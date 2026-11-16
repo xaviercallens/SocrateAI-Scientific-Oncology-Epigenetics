@@ -1,0 +1,268 @@
+# Two negative results, and a check nobody had run
+
+[![License: CC BY 4.0](https://img.shields.io/badge/paper-CC--BY--4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
+[![License: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE-CODE.txt)
+
+Two independent bodies of work, both pre-registered, both reporting what they
+found rather than what they set out to find. No clinical recommendation follows
+from either.
+
+| | What it asks | Answer |
+|---|---|---|
+| **[I. Persistent homology in oncogenomics](#i-persistent-homology-in-oncogenomics)** | Does topology beat a topology-free baseline? | No, and the gate stays uncleared |
+| **[II. Surrogate endpoint determinacy](#ii-surrogate-endpoint-determinacy)** | Do published surrogacy conclusions follow from their own intervals? | 72 % do not |
+
+> ### ⚠️ Read this before anything else
+> **No human read any of the 119 abstracts in study II.** Screening and
+> extraction were performed entirely by language model agents, double-passed
+> and blinded, with **no value verified by a human**. What that establishes and
+> what it does not is set out in [`protocol/AI-INVOLVEMENT.md`](protocol/AI-INVOLVEMENT.md).
+> If a venue requires human-verified extraction, study II does not meet that
+> bar as it stands.
+
+---
+
+## I. Persistent homology in oncogenomics
+
+**A pre-registered negative result.** No biological data. Every empirical
+result comes from simulation.
+
+📄 [English](paper/en/tda_oncogenomics_v3_en.pdf) · [français](paper/fr/tda_hma_positioning_v3.pdf) — main study
+📄 [English](paper/followup/en/tda_followup_en.pdf) · [français](paper/followup/fr/tda_followup_fr.pdf) — follow-up
+
+We set a gate: before touching real data, show one effect regime where a
+persistent-homology descriptor beats a baseline using no topology. **It is not
+cleared.**
+
+| Effect class, realistic counts | Topology | Topology-free baseline |
+|---|---|---|
+| Module strength (70 % reactivated) | 0.07–0.27 | **0.88** |
+| Loop (18 % disrupted, 120 studies) | 0.74 | 0.72 |
+
+Version 2 had reported a decisive topological advantage on loop effects — 4 %
+disruption against 18 %. That advantage was an artefact of the Gaussian
+generative model and does not survive a realistic count layer. A follow-up
+claimed a specificity advantage instead (index 0.93 vs 0.00); a direct AUC test
+collapsed it into a three-way tie at 1.000.
+
+**The diagnostic chain.** Realistic counts first produced 43 % false positives
+under the null. Three hypotheses, two refuted: batch confounding (refuted,
+0.48 vs 0.43), per-arm normalisation (refuted, all three variants invalid),
+and — confirmed — a generative model whose two arms differed by construction.
+That flaw is undetectable without an explicit calibration check and mimics a
+method failure closely enough to drive opposite conclusions.
+
+**What survives.** A Lean 4 formal layer proving input stability of the
+Vietoris–Rips filtration with no `sorry` and no added axiom, including a proof
+that no Lipschitz constant exists for the √ conversion; and the finding that β₁
+is not a dysregulation index — a random network beats a structured one in all
+108 configurations swept.
+
+---
+
+## II. Surrogate endpoint determinacy
+
+📄 [English](paper/direction-d1/en/tda_d1_en.pdf) · [français](paper/direction-d1/fr/tda_d1_fr.pdf)
+
+### How it started, and what was withdrawn on the way
+
+A review recommended validating surrogate endpoints as the one direction
+needing no patient access. Deepened, it became a proposal to build a harmonised
+cross-cancer surrogacy atlas. **A prior-art check closed it**: the grading
+framework exists, its authors state it generalises to any indication, the
+extraction pipeline exists in prototype under the same senior author, and
+class-stratified analyses exist piecemeal. The atlas was withdrawn rather than
+claimed.
+
+A candidate finding replaced it — two measures reported side by side in one
+meta-analysis ranking three nested strata in opposite order — and **was then
+retracted**: simulating the real design, a complete reversal arises from
+sampling noise alone in 12.5–13.3 % of draws.
+
+### What survived, and what it cost to establish
+
+**Rule:** take the 95 % interval the authors publish themselves; ask whether it
+lies inside one category band (weak < 0.50 ≤ moderate < 0.70 ≤ strong).
+
+| Pooled across both pre-registered queries, n = 40 articles | count | share |
+|---|---|---|
+| Category **determined** by the paper's own published interval | 11 | 28 % |
+| Category **indeterminate** | **29** | **72 %** |
+| Interval compatible with *both* weak **and** strong | 16 | 40 % |
+
+**A second figure depends on no convention at all: 38–48 % of the screened
+corpus prints a trial-level surrogacy estimate with no confidence interval of
+any kind.** Those articles are unassessable by anyone, their own readers
+included.
+
+### Why — and the decidable region is the one nobody disputes
+
+The obvious explanation was sample size. **It is wrong**: median n is fifteen
+trials whether the category is determined or not (permutation p = 0.80). What
+drives it is interval *width* (p < 0.0001) and boundary proximity (p = 0.036):
+
+| Position of the estimate | indeterminate |
+|---|---|
+| R² < 0.35 — clearly weak | 3/6 (50 %) |
+| 0.35–0.55 — weak/moderate boundary | **4/4 (100 %)** |
+| 0.55–0.85 — moderate/strong boundary | **12/14 (86 %)** |
+| R² > 0.85 — clearly strong | 1/4 (25 %) |
+
+**Required sample sizes**, simulated with *no measurement error* and therefore
+lower bounds: a true R² of 0.55 needs **> 500 trials** under every threshold
+convention in the corpus; 0.75 needs 120–500; 0.90 needs 10–30. Corpus median:
+fifteen. The shortfall is structural — the number of randomised trials in an
+indication is bounded by clinical practice.
+
+**The constructive reading:** when the sample cannot determine the category,
+publish the interval and withhold the label.
+
+### Robustness
+
+| Varied | Range |
+|---|---|
+| Threshold convention (0.65 / 0.70 / 0.80) | 25–32 % determinate |
+| Reading of the one ambiguous criterion | 27 % vs 29 % |
+| Removing our own r→R² conversions | 28 % |
+| **Query formulation** (54 articles the first query missed) | **25 % vs 29 %** |
+| Removing four implausibly narrow intervals | 20 % *(we keep them)* |
+
+Every borderline call was settled by checking which direction it cuts and
+taking the one that works **against** the hypothesis. Four intervals in the
+corpus are 15–50× narrower than the sampling floor allows; they count as
+*determinate* and are kept, because removing them would flatter the result.
+
+### The ordering is checkable, not asserted
+
+| | committed |
+|---|---|
+| Protocol, no results | 18:34 |
+| Analysis script, data does not yet exist | 18:37 |
+| First data | 18:44 |
+| Query-sensitivity protocol, before that query was run | 20:52 |
+
+The script prints the pre-registered verdict itself.
+
+---
+
+## III. Watch note — epigenetics, oncology and personalisation
+
+📄 [English](paper/epigenetics/en/tda_epi_en.pdf) · [français](paper/epigenetics/fr/tda_epi_fr.pdf)
+
+A four-page, non-systematic watch note (16 November 2026) from PubMed abstracts
+and congress reports; no full text read, no figure checked by a human. Its one
+analytical point: epigenetic drugs and methylation-based tests are both judged
+almost entirely on intermediate endpoints, and 2026 tested two of them —
+tazemetostat withdrawn after its confirmatory trial, and the first randomised
+methylation screening trial missing its primary endpoint. It proposes applying
+study II's instrument to this class's endpoints.
+
+---
+
+## IV. Research note — personalised medicine through machine learning
+
+📄 [English](paper/ml-personalisation/en/tda_ml_en.pdf) · [français](paper/ml-personalisation/fr/tda_ml_fr.pdf)
+
+Twelve publications (PubMed abstracts only, non-systematic search) placed on a
+three-rung ladder: classifying a tumour, predicting who benefits from a
+treatment, randomising the model itself. Three checks, reproducible with
+`python3 sim/ml_personalisation_checks.py`:
+
+- feature selection outside cross-validation yields AUC 0.98–1.00 on pure noise (truth 0.50);
+- the published treatment × biomarker interactions recompute from the subgroup
+  hazard ratios (0.039 and 0.023 against the published .04 and .02), but "no
+  benefit in biomarker-negative patients" is not determined by the authors' own
+  intervals (0.61–1.84; 0.63–1.09);
+- an interaction needs about four times the events of a main effect.
+
+The search found no randomised trial showing that a model-chosen treatment
+improves survival — "not found", not "does not exist". No therapeutic
+recommendation; not reviewed by a physician.
+
+## V. Research note — personalising on small samples
+
+📄 [English](paper/small-samples/en/tda_small_en.pdf) · [français](paper/small-samples/fr/tda_small_fr.pdf)
+
+Three pieces of work, each pre-registered before its data were touched.
+
+- **Non-benefit determinacy** (`protocol/PREREG-nonbenefit.md`,
+  `python3 sim/nonbenefit_study.py`): 24 records, 3 eligible, minimum 8 —
+  verdict **insufficient**. As the protocol required, note IV's wording was
+  reduced to the two cases it examined.
+- **Small-sample simulations** (`python3 sim/small_n_checks.py`): at n = 60 a
+  leak-free cross-validated AUC spans 0.39–0.78 across samples; best-of-eight
+  models on pure noise averages 0.59. Tabular foundation models were **not
+  run** (not installable here).
+- **An autoresearch-style loop on 13 hypotheses**
+  (`protocol/PREREG-autoresearch.md`, `python3 sim/autoresearch_loop.py --null 50`,
+  needs `pip install scikit-survival lifelines SurvSet`): an adaptation of the
+  structure of karpathy/autoresearch, not a run of it, with a locked control
+  sample and null loops added. On the colon trial the loop raises its metric
+  from 1.37 to 1.98; the locked control gives z = −0.41; null loops average
+  1.42 and exceed 1.96 in 38 % of runs. Verdict: **personalisation not found
+  on this dataset**. `sim/autoresearch_posthoc.py` is exploratory and was
+  written after the results.
+
+## VI. Positive control — registered, not yet run
+
+`protocol/PREREG-prostate-positive-control.md` registers the Byar & Green
+prostate trial as a positive control of the harness of note V, with the code
+frozen (`sim/prostate_positive_control.py`). **The real run has not been
+launched**: the directions of the three literature interactions are stated
+from memory and should be checked by a human reader first.
+
+🇫🇷 Mode d'emploi complet : [INSTRUCTIONS.md](INSTRUCTIONS.md).
+
+## ⚠️ Open items
+
+1. **A human has not checked a single extracted value.** The worksheet is
+   built and ready: [`data/VERIFICATION-SHEET.md`](data/VERIFICATION-SHEET.md)
+   — 40 rows, about a minute each, the four most suspect first. It carries no
+   machine reading of any abstract, by design: the verifier opens the source.
+   This ranks **ahead** of everything below.
+2. **The Lean proofs are not compiled.** Nothing in `lean/` is certified until
+   each of the 12 `#print axioms` returns exactly
+   `[propext, Classical.choice, Quot.sound]`.
+3. **Dr Maurin has not signed off** the non-therapeutic scope callout — which
+   now covers a much larger body of work than when it was drafted.
+4. **One database.** Embase, Scopus and Web of Science were unreachable.
+   Refutation thresholds for a replication are fixed in advance in the note.
+5. **Component A** — reliability of the published grading framework — needs
+   reviewers external to this programme. Nothing done since lifts that.
+
+Releases are marked **pre-release** for exactly these reasons.
+
+## Layout
+
+```
+paper/direction-d1/   surrogacy determinacy study, both editions
+paper/en/ paper/fr/   main oncogenomics study
+paper/followup/       follow-up study
+paper/addendum/ review/ superseded/
+protocol/             pre-registrations, amendments, AI declaration
+data/                 extraction rows, query sets
+sim/                  all simulation and analysis scripts, fixed seeds
+results/              raw output of every run
+lean/                 TopoStability.lean — NOT YET COMPILED
+```
+
+## Reproducing
+
+```bash
+pip install numpy scipy matplotlib ripser persim
+python3 -I sim/determinacy_study.py          # headline result
+python3 -I sim/determinacy_study.py data/determinacy_rows_pooled.psv
+python3 -I sim/required_n.py                 # refutes the sample-size story
+python3 -I sim/boundary_proximity.py         # what actually drives it
+python3 -I sim/ci_width_floor.py             # the impossible intervals
+python3 -I sim/estimand_precision.py         # why the reversal was retracted
+```
+
+Study I's full set takes roughly 5 h on 2 cores. Seeds fixed throughout. The
+scripts for refuted hypotheses are included deliberately: they are part of the
+result.
+
+## Licence and citation
+
+Manuscripts and figures [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/);
+code and Lean sources [MIT](LICENSE-CODE.txt). See [`CITATION.cff`](CITATION.cff).
