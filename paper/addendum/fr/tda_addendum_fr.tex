@@ -1,0 +1,341 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathpazo}
+\usepackage[expansion=false]{microtype}
+\newcommand{\og}{\guillemotleft\,}
+\newcommand{\fg}{\,\guillemotright}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+
+\captionsetup{font=small,labelfont=bf}
+\setlist{itemsep=1pt,topsep=3pt,parsep=0pt}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{0.8em}{}
+
+\theoremstyle{plain}
+\newtheorem{theoreme}{Théorème}
+\newtheorem{proposition}[theoreme]{Proposition}
+\newtheorem{lemme}[theoreme]{Lemme}
+\theoremstyle{definition}
+\newtheorem{definition}[theoreme]{Définition}
+\theoremstyle{remark}
+\newtheorem{remarque}[theoreme]{Remarque}
+
+\definecolor{codebg}{gray}{0.97}
+\definecolor{codekw}{RGB}{40,77,105}
+\definecolor{codecm}{RGB}{120,120,120}
+
+\lstdefinestyle{lean}{
+  backgroundcolor=\color{codebg},
+  basicstyle=\ttfamily\scriptsize,
+  keywordstyle=\color{codekw}\bfseries,
+  commentstyle=\color{codecm}\itshape,
+  breaklines=true,
+  frame=single,
+  framerule=0.3pt,
+  rulecolor=\color{gray!40},
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  morekeywords={theorem,lemma,def,noncomputable,abbrev,variable,namespace,end,
+    intro,exact,apply,rintro,rcases,obtain,constructor,refine,have,show,rw,
+    linarith,norm_num,fun,Prop,Type,by,at,with,this,structure},
+  morecomment=[n]{/-}{-/},
+  morecomment=[l]{--},
+  literate=
+    {ℝ}{{$\mathbb{R}$}}1 {ℕ}{{$\mathbb{N}$}}1
+    {ε}{{$\varepsilon$}}1 {δ}{{$\delta$}}1 {σ}{{$\sigma$}}1 {τ}{{$\tau$}}1
+    {ρ}{{$\rho$}}1 {α}{{$\alpha$}}1 {β}{{$\beta$}}1 {ι}{{$\iota$}}1
+    {∀}{{$\forall$}}1 {∃}{{$\exists$}}1 {∈}{{$\in$}}1 {∉}{{$\notin$}}1
+    {≤}{{$\leq$}}1 {≥}{{$\geq$}}1 {≠}{{$\neq$}}1 {→}{{$\to$}}1
+    {↔}{{$\leftrightarrow$}}1 {∧}{{$\wedge$}}1 {∨}{{$\vee$}}1 {¬}{{$\neg$}}1
+    {⊆}{{$\subseteq$}}1 {⟨}{{$\langle$}}1 {⟩}{{$\rangle$}}1
+    {×}{{$\times$}}1 {ˢ}{{$^{\mathrm{s}}$}}1 {∅}{{$\emptyset$}}1
+    {₀}{{$_0$}}1 {₁}{{$_1$}}1 {₂}{{$_2$}}1 {²}{{$^2$}}1
+    {‖}{{$\Vert$}}1 {∞}{{$\infty$}}1 {·}{{$\cdot$}}1 {⟹}{{$\Longrightarrow$}}1
+}
+\lstset{style=lean}
+
+\newcommand{\tiera}{\textbf{\textsf{A}}}
+\newcommand{\tierb}{\textbf{\textsf{B}}}
+\newcommand{\tierc}{\textbf{\textsf{C}}}
+
+\newenvironment{encadre}
+  {\begin{center}\begin{minipage}{0.94\textwidth}\vspace{2pt}\hrule\vspace{6pt}\small}
+  {\vspace{6pt}\hrule\vspace{2pt}\end{minipage}\end{center}}
+
+\title{\bfseries L'avantage topologique disparaît une troisième fois\\[4pt]
+\large Addendum : antériorité bibliographique, défaut de plan expérimental,\\
+et échec du verrou G0$'$}
+
+\author{%
+Xavier Callens\thanks{SocrateAI Lab, Cagnes-sur-Mer, France. Correspondance.}
+\and Aurélia Callens\thanks{AgoraAI Education \& Bioinformatics Initiative.}
+\and Henry Maurin, MD\thanks{Praticien indépendant, docteur en médecine.}}
+
+\date{Addendum à l'étude de suivi --- 7 novembre 2026}
+
+\renewcommand{\abstractname}{Résumé}
+\renewcommand{\refname}{Références}
+\renewcommand{\figurename}{Figure}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+L'étude de suivi concluait que l'homologie persistante n'est pas plus puissante
+mais plus \emph{spécifique} qu'une statistique corrélationnelle, et proposait un
+verrou G0$'$ fondé sur cette spécificité. Cet addendum retire cette conclusion.
+
+Deux corrections, l'une bibliographique, l'autre expérimentale.
+
+\textbf{Antériorité.} Une recherche PubMed fait apparaître trois travaux que
+l'étude de suivi aurait dû citer. Lim et Qiu \cite{lim2024} proposent cinq
+scores pour distinguer les données « en amas » des données « en trajectoire »,
+dont un fondé sur l'homologie persistante et quatre sans topologie, validés sur
+12\,000 jeux simulés et 169 jeux réels. Karin \emph{et al.} \cite{karin2023}
+publient dans \emph{Nature Biotechnology} une méthode \emph{spectrale} à priors
+topologiques qui sépare explicitement les signaux périodiques des signaux
+linéaires --- la discrimination même que G0$'$ demande, résolue sans homologie
+persistante. Schwabe \emph{et al.} \cite{schwabe2020} montrent par analyse
+\emph{linéaire} que le cycle cellulaire décrit une trajectoire circulaire
+\emph{plane} pilotée par deux composantes seulement.
+
+\textbf{Défaut de plan.} L'indice de spécificité de l'étude de suivi reposait
+sur un test à un échantillon contre un nul de permutation qui détruit toute
+structure. Ce plan favorise mécaniquement $H_1$ : il demande à chaque
+statistique si elle se distingue du \emph{bruit}, alors que la question posée
+est si elle distingue \emph{deux formes de structure}. Le test correct, sans
+direction imposée, mesure la séparation entre jeux « cycle » et jeux « gradient
+linéaire » par l'aire sous la courbe ROC.
+
+\textbf{Résultat corrigé.} Trois statistiques atteignent une séparation
+parfaite (AUC = 1,000) : $H_1$, la part de variance des deux premières
+composantes, et une mesure élémentaire de creux central. Les deux dernières
+n'emploient aucune topologie. \textbf{Le verrou G0$'$ n'est pas franchi} : il y
+a égalité, non supériorité.
+
+C'est la troisième fois dans ce programme qu'un avantage topologique apparent
+disparaît sous un plan expérimental plus rigoureux. Ce schéma est désormais le
+résultat le plus solide de l'ensemble du travail.
+\end{abstract}
+
+\begin{encadre}
+\textbf{Périmètre.} Addendum méthodologique. Aucune donnée patient, aucune
+expérimentation animale. Tous les résultats proviennent de données simulées.
+Aucun énoncé ne doit être lu comme une recommandation clinique.
+\end{encadre}
+
+\section{Antériorité que l'étude de suivi ignorait}
+
+\subsection{Lim et Qiu : la même famille de question}
+
+Lim et Qiu \cite{lim2024} proposent cinq scores pour déterminer si un jeu
+scRNA-seq ressemble à une collection d'amas distincts ou à un continuum de
+progression : entropie de la distribution des distances deux à deux, homologie
+persistante, magnitude vectorielle, fonction $K$ de Ripley, et degrés de
+connectivité. Validation sur 12\,000 jeux simulés puis 169 jeux réels issus
+d'études de référence.
+
+C'est la même famille de question que la nôtre : discriminer des \emph{formes}
+de structure plutôt que détecter un effet. La formulation « quelle question la
+méthode répond-elle » n'est donc pas neuve.
+
+Deux différences subsistent, et elles sont précises. Les auteurs n'emploient que
+$H_0$ --- « we specifically used 0-dimensional persistent homology » --- quand
+notre travail porte sur $H_1$. Et leur axe oppose amas et trajectoire, alors
+qu'un cycle et un gradient monotone tombent \emph{tous deux} du côté
+« trajectoire » dans leur taxonomie ; ils listent d'ailleurs « cycle » parmi les
+géométries présumées trajectoire. Leur cadre confond donc exactement ce que
+notre $H_1$ séparait. Les auteurs le reconnaissent : « The concept of
+clusterness and trajectoriness may not be sufficient to fully capture the rich
+geometry that scRNA-seq data can exhibit. »
+
+Un résultat annexe de leur travail renforce le nôtre : sur 169 jeux choisis
+comme références par des études antérieures, la géométrie mesurée et la
+géométrie présumée ne concordent que dans environ 70~\% des cas.
+
+\subsection{scPrisma : le problème de G0$'$, déjà résolu sans topologie}
+
+Karin, Bornfeld et Nitzan \cite{karin2023} publient dans \emph{Nature
+Biotechnology} une méthode spectrale à priors topologiques qui « découple,
+renforce et filtre différentes classes de processus biologiques \ldots\ tels que
+les signaux périodiques et linéaires », appliquée au cycle cellulaire de
+cellules HeLa, au rythme circadien et à la zonation hépatique.
+
+C'est la discrimination que notre verrou G0$'$ proposait comme épreuve, traitée
+sans homologie persistante et publiée dans une revue de premier plan.
+
+\subsection{Schwabe \emph{et al.} : le cycle cellulaire est plan}
+
+Schwabe \emph{et al.} \cite{schwabe2020} établissent par une analyse
+\emph{linéaire} que les cellules décrivent une trajectoire circulaire
+\emph{plane} dans l'espace du transcriptome au cours du cycle, et que « seules
+deux composantes dynamiques pilotent la dynamique du transcriptome ».
+
+Si le cycle cellulaire réel est plan et de rang~2, une méthode linéaire devrait
+suffire à le détecter. Le cas d'épreuve que G0$'$ proposait --- la phase du
+cycle cellulaire --- était donc le terrain le moins favorable possible à un
+argument topologique.
+
+\section{Le défaut de plan expérimental}
+
+L'indice de spécificité de l'étude de suivi se calculait comme la puissance sur
+un cycle moins la puissance sur un gradient linéaire, chaque puissance étant
+mesurée par un test à un échantillon contre un nul de permutation.
+
+Ce plan contient un biais. La permutation détruit \emph{toute} structure, de
+sorte que chaque statistique est interrogée sur sa capacité à se distinguer du
+\emph{bruit}. Une statistique qui mesure « y a-t-il une structure » déclenche
+alors sur les deux conditions et obtient un indice nul, non parce qu'elle est
+incapable de distinguer les deux formes, mais parce que la question ne lui est
+pas posée.
+
+Un symptôme l'a révélé. Nous avons ajouté comme comparateur la dégénérescence
+spectrale $\lambda_2/\lambda_1$, qui tend vers~1 pour un cercle plan et vers~0
+pour un gradient monotone --- un test de périodicité purement linéaire, dans
+l'esprit de scPrisma. Dans le plan à un échantillon, cette statistique obtient
+une puissance de 0,00 \emph{partout}, y compris sur un cycle fort. La raison est
+que du bruit isotrope est lui aussi maximalement dégénéré : le nul de
+permutation ressemble, pour cette statistique, à ce qu'elle est censée détecter.
+Sa direction de test n'est pas définie contre ce nul.
+
+\section{Le test corrigé}
+
+Le bon plan ne compare pas au bruit mais aux deux formes de structure entre
+elles : une statistique sépare-t-elle les jeux « cycle » des jeux « gradient
+linéaire » ? On mesure l'aire sous la courbe ROC, qui ne dépend d'aucune
+direction choisie à l'avance.
+
+\begin{center}
+\small
+\begin{tabular}{@{}llrr@{}}
+\toprule
+\textbf{statistique} & \textbf{type} & \textbf{AUC} & $|\mathrm{AUC}-0{,}5|$ \\
+\midrule
+$H_1$ (écart maximal)       & ATD & \textbf{1,000} & \textbf{0,500} \\
+$H_1$ persistance totale    & ATD & 0,679 & 0,179 \\
+variance CP1--2             & référence & \textbf{1,000} & \textbf{0,500} \\
+dégénérescence spectrale    & référence & 0,894 & 0,394 \\
+entropie angulaire          & référence & 0,844 & 0,344 \\
+creux central               & référence & \textbf{1,000} & \textbf{0,500} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent 40 jeux par condition, erreur-type approximative 0,046. Voir
+figure~\ref{fig:auc}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_auc_fr.pdf}
+\caption{(a)~Indice de spécificité du plan initial, qui attribuait 0,93 à $H_1$
+et 0,00 à la variance CP1--2. (b)~Pouvoir discriminant sous le plan corrigé :
+trois statistiques séparent parfaitement les deux formes, dont deux sans aucune
+topologie. L'avantage apparent du panneau (a) était un artefact du plan.}
+\label{fig:auc}
+\end{figure}
+
+\textbf{Trois statistiques atteignent une séparation parfaite}, dont deux sans
+aucune topologie. L'écart entre la meilleure statistique topologique et la
+meilleure référence est nul. \textbf{Le verrou G0$'$ n'est pas franchi.}
+
+Nous notons par ailleurs que la condition « cycle faible » n'est pas estimée de
+façon stable : la puissance de $H_1$ y vaut 0,17 sous une graine et 0,00 sous
+une autre, pour 30 études et une erreur-type de 0,07. Aucune conclusion ne doit
+en être tirée.
+
+\section{Le schéma, qui est le vrai résultat}
+
+Trois fois dans ce programme, un avantage topologique apparent a disparu sous un
+plan expérimental plus rigoureux.
+
+\begin{center}
+\small
+\begin{tabular}{@{}llp{6.4cm}@{}}
+\toprule
+\textbf{Étape} & \textbf{Avantage annoncé} & \textbf{Ce qui l'a dissous} \\
+\midrule
+Version 2 & Détection dès 4~\% contre 18~\% pour la référence, sur un effet de
+boucle & Le modèle génératif gaussien masquait un défaut d'échangeabilité ;
+l'avantage ne survit pas aux comptages réalistes \\
+\addlinespace
+Étude de suivi & Indice de spécificité 0,93 contre 0,00 & Le test à un
+échantillon contre un nul de bruit ne posait pas la question de la spécificité ;
+le test direct donne une égalité parfaite \\
+\addlinespace
+Addendum & --- & --- \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+À quoi s'ajoutent, à l'échelle des protocoles, un nul invalide en cellule unique
+et quatre défauts dans notre implémentation de Mapper, tous détectés par les
+contrôles que la version~3 impose.
+
+Ce schéma est désormais le résultat le plus solide de l'ensemble du travail. Il
+ne dit pas que l'analyse topologique des données est sans valeur. Il dit qu'un
+avantage topologique mesuré est fragile au plan expérimental, et qu'il faut
+soupçonner le plan avant de célébrer l'avantage.
+
+\section{Ce que cet addendum ne conclut pas}
+
+\begin{itemize}
+\item Il ne réfute ni Lim et Qiu, ni scPrisma, ni Schwabe \emph{et al.} Ces
+travaux ne sont pas testés ici ; ils sont cités parce qu'ils précèdent et
+encadrent nos questions.
+\item Il ne rouvre aucune ligne thérapeutique.
+\item Il ne conclut pas à l'infériorité de l'homologie persistante : les données
+montrent une égalité sur la tâche de discrimination testée, pas un désavantage.
+\item Il ne traite pas la persistance multiparamètre, toujours ouverte.
+\end{itemize}
+
+\section{Révision du verrou}
+
+G0$'$ exigeait qu'un descripteur topologique distingue deux formes de structure
+qu'une statistique corrélationnelle confond. Le test corrigé montre que, sur
+boucle contre gradient, aucune ne les confond.
+
+Un verrou G0$''$ qui aurait du sens devrait exiger davantage : un régime où un
+descripteur topologique bat, sur données réelles annotées, à la fois une
+référence géométrique élémentaire \emph{et} une méthode spectrale publiée telle
+que scPrisma. Nous ne proposons pas ce verrou comme programme : nous le
+formulons pour que quiconque reprendrait cette piste sache ce qu'il faudrait
+démontrer.
+
+\begin{thebibliography}{9}
+
+\bibitem{lim2024} H. S. Lim et P. Qiu,
+\emph{Quantifying the clusterness and trajectoriness of single-cell RNA-seq
+data}, PLoS Computational Biology \textbf{20}(2) (2024), e1011866.
+\texttt{doi:10.1371/journal.pcbi.1011866}
+
+\bibitem{karin2023} J. Karin, Y. Bornfeld et M. Nitzan,
+\emph{scPrisma infers, filters and enhances topological signals in single-cell
+data using spectral template matching}, Nature Biotechnology \textbf{41}(11)
+(2023), 1645--1654. \texttt{doi:10.1038/s41587-023-01663-5}
+
+\bibitem{schwabe2020} D. Schwabe, S. Formichetti, J. P. Junker, M. Falcke et
+N. Rajewsky, \emph{The transcriptome dynamics of single cells during the cell
+cycle}, Molecular Systems Biology \textbf{16}(11) (2020), e9946.
+\texttt{doi:10.15252/msb.20209946}
+
+\bibitem{hernandez2025} E. Hernández-Lemus,
+\emph{Topological data analysis in single cell biology}, Frontiers in
+Immunology \textbf{16} (2025), 1615278.
+\texttt{doi:10.3389/fimmu.2025.1615278}
+
+\end{thebibliography}
+
+\end{document}
