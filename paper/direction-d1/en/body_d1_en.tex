@@ -1,0 +1,1028 @@
+\title{\bfseries The Apparatus That Judges Surrogate Endpoints\\[4pt]
+\large Rescoping direction D1: what the literature has\\
+already done, and what remains checkable}
+
+\author{%
+Xavier Callens\thanks{SocrateAI Lab, Cagnes-sur-Mer, France. Corresponding author.}
+\and Aurélia Callens\thanks{AgoraAI Education \& Bioinformatics Initiative.}
+\and Henry Maurin, MD\thanks{Independent practitioner, Doctor of Medicine.}}
+
+\date{Research direction note --- 7 November 2026}
+
+\emergencystretch=2em
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+\textbf{Direction D1$'$, as formulated in our review of 7 November, is
+withdrawn.} We proposed to build a harmonised atlas of surrogate-endpoint
+validation across cancers, therapeutic classes and biomarker strata. A
+prior-art check shows that most of that ambition is already occupied: the
+grading framework exists and is published \cite{chia2026}, its authors write
+explicitly that it ``can be generalized to validation studies of any
+oncology indication'', the extraction pipeline exists in prototype
+\cite{ren2026} under the signature of the same biostatistician, and
+class-stratified analyses exist piecemeal
+\cite{pala2025,salomone2025,leone2025,martinez2026}. Claiming the atlas would
+repeat this programme's founding error.
+
+What remains is narrower, and a precision calculation rescoped it again while
+this note was being written. Leone \emph{et al.} \cite{leone2025} report, for
+three nested PD-L1 strata, two trial-level surrogacy measures that rank those
+strata in exactly opposite order: by rank correlation, overall population
+(0.82) $>$ CPS $\geq$ 1 (0.81) $>$ CPS $\geq$ 5 (0.77); by coefficient of
+determination, CPS $\geq$ 5 (0.85) $>$ CPS $\geq$ 1 (0.66) $>$ overall
+population (0.52). \textbf{We first took that reversal to be the central
+result. It is not.} Under the null hypothesis of identical surrogacy strength
+across the three strata, a complete reversal arises in 12.5 to 13.3~\% of
+draws from sampling noise alone, at the real sample size of roughly ten
+trials.
+
+What the calculation establishes instead is more serious. At $n \approx 10$
+the 95~\% interval of a single rank correlation runs from 0.30 to 0.95, and
+that of a weighted coefficient of determination from 0.14 to 0.92. The
+observed spread of the three published rank correlations is 0.05 ---
+\emph{smaller} than the spread chance ordinarily produces when the three
+strata are identical by construction (0.11 to 0.15). \textbf{The three strata
+cannot be ordered.} They are ordered nonetheless, with no per-stratum
+confidence interval published, and the recommendation to pre-specify the
+PD-L1-high subgroup rests on that order.
+
+We then pre-registered a protocol --- committed before the search was run,
+and the commit timestamps attest it --- and executed it over the 65
+meta-analyses the query returns, screened and extracted twice by independent
+readers. \textbf{Of the 28 eligible articles, 20 --- that is 71~\% ---
+announce a surrogacy category that their own published confidence interval does
+not distinguish from the neighbouring one.} A second query, also pre-registered
+and deliberately worded differently, gives 25~\% determinate over the 54
+articles it adds, against 29~\% here: the result does not turn on the wording.
+\textbf{Across 119 screened articles and 40 eligible ones, 29 --- 72~\% ---
+are indeterminate, and 16 have an interval compatible with both weak and strong
+surrogacy.} The result survives the threshold
+convention (25 to 32~\%), the reading of the ambiguous criterion (27 against
+29~\%) and the removal of our own transformations (28~\%). It comes with a
+second figure that depends on no convention at all: \textbf{25 of the 65
+articles --- 38~\% --- print a trial-level estimate with no interval
+whatsoever}, and are therefore assessable by nobody. \cite{leone2025} falls
+there, placed by the criteria rather than by us.
+
+From this we draw three pre-registered audit components, all feasible on
+published data with no patient access whatsoever: \textbf{(A)} inter-rater
+reliability of the framework, which its own authors call ``not yet
+validated'' and for which no agreement study exists for any surrogacy
+framework; \textbf{(B)} sensitivity of conclusions to the choice of estimand,
+which the observation above establishes is not hypothetical; \textbf{(C)} the
+effect of the optimistic selection rule written into the framework's own
+protocol, which retains ``the best analysis'' and ``the highest
+$R^2$''.
+
+\textbf{No human read any of the 119 abstracts}: screening and extraction were
+performed by language model agents, in a blinded double pass, with no value
+verified by a human. Section~\ref{sec:quialu} states what that establishes and what it does
+not.
+
+Each component carries a refutation criterion that makes the result
+interpretable either way. No therapeutic conclusion is drawn here, and none
+could be: this document concerns measuring instruments, not treatments.
+\end{abstract}
+
+\section{What the review recommended, and what invalidates it}
+
+Our review of 7 November 2026 closed on three candidate directions and
+recommended the first without hedging: ``If a single direction were to be
+retained, it would be D1. It requires neither patient access, nor industrial
+collaboration, nor an experimental platform.'' On being deepened, D1
+sharpened into D1$'$: build a harmonised, pre-registered surrogacy atlas
+re-analysing published trial-level data across cancers $\times$ therapeutic
+classes $\times$ biomarker strata, with one consistent estimand and explicit
+uncertainty quantification.
+
+\begin{quote}\small
+\textbf{Numbering warning.} The review's directions D1--D3 are numbered
+independently of the follow-up study's directions D1--D4, where ``D1'' denoted
+the Mapper algorithm, a closed direction. The D1 this note concerns is the
+review's: surrogate endpoint validation. The collision is a defect of our own
+documentation, and we flag it rather than renumber after the fact.
+\end{quote}
+
+Before writing a line of that atlas, we did what this programme's discipline
+requires: check whether someone had already done it. It is the same check
+that led us to withdraw the follow-up study's conclusion after
+we found scPrisma. It produces the same kind of result here.
+
+\paragraph{The framework exists.} Chia \emph{et al.} \cite{chia2026} publish in
+the \emph{Journal of the National Cancer Institute} a framework grading seven
+domains of the trial-level surrogate relationship: data source quality
+(A--B), disease-setting homogeneity (0--3), uniformness of the surrogate
+(0--3) and true (0--3) endpoint definitions, number of trials included
+(0--4), and individual-level (0--2) and trial-level (0--8) associations. Ranks
+sum to a global score from B0 to A23. The authors apply it to colorectal
+cancer: 18 articles, 39 evaluations, 12 distinct endpoints, scores from B6 to
+A23. Only disease-free survival shows high-quality surrogacy ($\geq$ A18,
+median $R^2$ 0.92); progression-free survival (B6--A15, median $R^2$ 0.55) and
+objective response rate (B6--A13, median $R^2$ 0.33) are low-quality
+surrogates in the metastatic setting. And crucially, the authors write:
+``although the focus of this evaluation was in CRC, this framework can be
+generalized to validation studies of any oncology indication''. The
+invitation to build the atlas is inside the paper.
+
+\paragraph{The automation exists.} Ren \emph{et al.} \cite{ren2026} describe an
+AI-assisted framework automating study identification and information
+extraction, applied to minimal residual disease in multiple mye\-loma: 20
+two-arm comparisons from 19 randomised trials, trial-level $R^2$ of 0.71
+(95~\% CI 0.52--0.89), then synthetic patient-level data reconstructed from
+Kaplan--Meier curves, giving a global odds ratio of 7.28 (95~\% CI
+5.60--8.95) for the individual-level association. The senior author is the
+same bio\-sta\-tis\-ti\-cian as on \cite{chia2026}.
+
+\paragraph{Class-stratified analyses exist piecemeal.}
+Table~\ref{tab:prior} lists what we found. Each row is a trial-level
+surrogacy meta-analysis in one disease or one class, with its own estimand.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Prior art: trial-level surrogacy meta-analyses identified. The
+\emph{measure} column gives the principal estimand as the authors report it.
+The heterogeneity of that column is the problem.}
+\label{tab:prior}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Scope & Endpoint & Measure reported & Ref. \\
+\midrule
+Colorectal (framework, 39 eval.) & 12 endpoints & $R^2$, scores B6--A23 & \cite{chia2026} \\
+Myeloma (automated) & MRD & $R^2 = 0.71$ & \cite{ren2026} \\
+Antibody--drug conjugates & ORR / PFS & $R^2 = 0.47$ / $0.79$ & \cite{pala2025} \\
+NSCLC, checkpoint inhibitors & PFS / ORR & $R^2$, thresholds $\geq 0.7$ & \cite{salomone2025} \\
+Gastroesophageal, immunotherapy & PFS & Spearman \emph{and} $R^2$ & \cite{leone2025} \\
+Gastroesophageal, 87 trials & ORR / PFS & $R^2$ \emph{and} AUC & \cite{zhu2026} \\
+Localised kidney & DFS & weighted Pearson $0.75$ & \cite{martinez2026} \\
+Biliary tract & ORR & $R^2 = 0.01$ & \cite{castet2025} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Consequence.} The group holding the framework also holds the
+automation and access to the individual-patient-data consortia (ACCENT,
+ARCAD, both cited in \cite{chia2026}). This programme has no individual
+patient data, no consortium and no funding. Competing head-on for the atlas
+would be a claim we could not keep. \textbf{D1$'$ is withdrawn.}
+
+\section{An arithmetic fact, and what it does not prove}
+
+The atlas presupposed that the literature's apparent heterogeneity might be,
+in part, an artefact of inconsistent measurement. We posed that as a
+hypothesis, and briefly believed we had established it. Section~2.1 shows why
+that was premature, and what survives in its place.
+
+Leone \emph{et al.} \cite{leone2025} evaluate progression-free survival as a
+surrogate for overall survival across 18 randomised gastroesophageal trials
+with immunotherapy, and report for each PD-L1 stratum \emph{two} measures: a
+Spearman rank correlation between treatment effects, and a coefficient of
+determination from weighted linear regression. Table~\ref{tab:reversal}
+reproduces their figures and adds, in the last column, the square of their
+rank correlation.
+
+\begin{table}[htbp]
+\centering\small
+\caption{The two measures reported by \cite{leone2025} and their rankings.
+Rank 1 denotes the strongest surrogacy. The last column shows that the
+reported $R^2$ is not the square of the reported $R$: these are two distinct
+estimands, not two notations for one.}
+\label{tab:reversal}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+& \multicolumn{2}{c}{Spearman $R$} & \multicolumn{2}{c}{regression $R^2$} & \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Stratum & value & rank & value & rank & $R^2$ if squared \\
+\midrule
+GEA, overall population & 0.82 & \textbf{1} & 0.52 & \textbf{3} & 0.672 \\
+GEA, CPS $\geq$ 1       & 0.81 & 2 & 0.66 & 2 & 0.656 \\
+GEA, CPS $\geq$ 5       & 0.77 & \textbf{3} & 0.85 & \textbf{1} & 0.593 \\
+GEA, CPS $<$ 1          & 0.67 & 4 & 0.51 & 4 & 0.449 \\
+ESCC, overall population& 0.64 & 5 & 0.47 & 5 & 0.410 \\
+ESCC, TPS $\geq$ 1~\%   & 0.40 & \textbf{6} & 0.005 & \textbf{7} & 0.160 \\
+ESCC, CPS $\geq$ 10     & 0.33 & \textbf{7} & 0.16 & \textbf{6} & 0.109 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three observations, all checkable by arithmetic on the published figures.
+
+\begin{enumerate}
+\item \textbf{The three gastroesophageal adenocarcinoma strata are reversed
+exactly.} By rank correlation the order is: overall population, then
+CPS $\geq$ 1, then CPS $\geq$ 5. By coefficient of determination the order is
+the strict reversal: CPS $\geq$ 5, then CPS $\geq$ 1, then overall
+population. These three strata are precisely what an investigator chooses
+between when pre-specifying a subgroup.
+
+\item \textbf{The reported $R^2$ is not the square of the reported
+correlation}, the gap reaching 0.257 for the CPS $\geq$ 5 stratum. The two
+columns measure different objects --- rank concordance on one side, variance
+explained by a weighted regression on the other --- and nothing in the
+presentation warns that they are not interchangeable.
+
+\item \textbf{One extreme case isolates the problem.} For the TPS $\geq$ 1~\%
+stratum the rank correlation is 0.40 while the coefficient of determination is
+0.005, that is half a percent of variance explained. The same pair of
+datasets supports ``moderate association'' and ``no association''
+depending on which column is read.
+\end{enumerate}
+
+Across all seven strata the Spearman correlation between the two rankings is
+$\rho = 0.82$, with four reversed pairs out of twenty-one.
+
+\subsection*{2.1 The reversal does not survive sampling noise}
+
+Our note first claimed that this reversal established disagreement between the
+estimands. Before publishing it we did what the note itself demanded: check
+that it was not noise. Largely, it is.
+
+Two properties of the design make the question decisive. The sample is about
+ten trials per stratum, and the strata are \emph{nested} --- the overall
+population contains CPS $\geq$ 1, which contains CPS $\geq$ 5 --- so they
+share trials and are not independent samples. We simulated exactly that design
+under the null hypothesis of \emph{identical} surrogacy strength in all three
+strata (\texttt{sim/estimand\_precision.py}, 50{,}000 replications).
+
+\begin{table}[htbp]
+\centering\small
+\caption{Simulation of the real design under the null: three nested strata
+($n = 10$, 8, 6), surrogacy strength identical by construction. A complete
+reversal of the three ranks between the two measures arises from sampling
+noise alone in more than one draw in eight.}
+\label{tab:noise}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+& true $\rho = 0.75$ & true $\rho = 0.85$ \\
+\midrule
+Complete reversal of the three ranks & 12.5~\% & 13.3~\% \\
+The two measures rank differently & 54.6~\% & 58.6~\% \\
+Median spread of the three Spearman $R$ & 0.15 & 0.11 \\
+Median spread of the three $R^2$ & 0.14 & 0.10 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Direct consequence: the observed reversal is not evidence that the two
+estimands systematically diverge.} A complete reversal arises one draw in eight
+when all three strata are identical. We withdraw that reading.
+
+What the simulation establishes instead is more serious. At $n = 10$ and a true
+$\rho$ of 0.80, the 95~\% interval of a rank correlation runs from
+\textbf{0.30 to 0.95}, and that of a weighted coefficient of determination
+from \textbf{0.14 to 0.92}. At $n = 18$ they are still 0.47 to 0.92 and 0.29
+to 0.87 respectively. At these sample sizes neither measure locates surrogacy
+strength to better than half a point.
+
+And the observed spread of the three published rank correlations is
+\textbf{0.05}: \emph{smaller} than the median spread (0.11--0.15) that chance
+produces when the strata are identical by construction. The three values are
+closer to one another than ordinary noise would push them apart. In that
+column there is no indication whatever of a difference between strata.
+
+\paragraph{The result that survives.} It no longer concerns disagreement
+between estimands, but precision:
+
+\begin{quote}
+\textbf{A trial-design recommendation --- pre-specify the PD-L1-high subgroup
+--- rests on an ordering of three nested strata that roughly ten trials cannot
+resolve, and no per-stratum confidence interval accompanies that ordering.}
+\end{quote}
+
+This is a weaker statement than the one we had made, and a sounder one. It
+depends on no interpretation: it follows from the sample sizes alone.
+
+\paragraph{What we are not saying.} We are not saying the authors miscalculated,
+nor that their conclusion is false. It may well be correct; our simulations do
+not contradict it, they show that the published data cannot separate it from
+its opposite. Choosing the coefficient of determination as the basis of the
+recommendation is the standard and defensible choice. The defect is collective:
+orderings of strata are published and communicated as results, at sample sizes
+where they are not.
+
+\paragraph{A second, independent indication.} Zhu \emph{et al.} \cite{zhu2026}
+deliberately compare two estimands over 87 gastroesophageal trials. Both rank
+progression-free survival above response rate ($R^2$: 0.45 versus 0.21; AUC:
+0.84 versus 0.71). But when used to predict a survival benefit, the
+sensitivity of the AUC-derived threshold reaches 81.3~\% for response rate,
+against \textbf{0~\%} for the one derived from linear regression. The ranking
+survives the change of estimand; the operational decision does not.
+
+\section{Pilot: the case is not isolated}
+
+The previous section left the decisive question open: is the precision defect
+found in \cite{leone2025} a particular case or a property of the literature?
+Our note had given itself an explicit abandonment criterion --- if the
+proportion of indeterminate evaluations is low, the case is isolated and the
+note loses its general interest. We ran that test.
+
+\paragraph{Rule.} No recomputation. For each evaluation we take the 95~\%
+confidence interval \emph{the authors publish themselves}, and ask whether it
+lies entirely within one category band. Thresholds: the modal convention, weak
+$< 0.50 \leq$ moderate $< 0.70 \leq$ strong, stated explicitly in several
+papers of the corpus \cite{salomone2025,li2023}.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Fifteen published evaluations that report a confidence interval.
+``Indet. $\times 2$'' means the interval is compatible with both weak and
+strong surrogacy. The asterisk marks the one row whose interval on $R^2$ is our
+transformation (squaring the bounds of an interval on the weighted Pearson
+correlation), not the authors'.}
+\label{tab:pilot}
+\begin{tabular}{@{}llcccl@{}}
+\toprule
+Study & Scope & $n$ & $R^2$ & 95~\% CI & Verdict \\
+\midrule
+Pala 2025 \cite{pala2025} & ADC, all (ORR) & 26 & 0.47 & 0.11--0.83 & indet. $\times 2$ \\
+Pala 2025 & ADC, all (PFS) & 26 & 0.79 & 0.66--0.92 & indeterminate \\
+Pala 2025 & ADC, breast (ORR) & 16 & 0.77 & 0.51--0.90 & indeterminate \\
+Li 2023 \cite{li2023} & Adj. IO, arm 2y & 15 & 0.58 & 0.25--0.92 & indet. $\times 2$ \\
+Li 2023 & Adj. IO, arm 3y & 15 & 0.72 & 0.38--1.00 & indet. $\times 2$ \\
+Li 2023 & Adj. IO, trial & 15 & 0.63 & 0.33--0.94 & indet. $\times 2$ \\
+Wainberg 2023 \cite{wainberg2023} & Gastric/GEJ (EFS) & 16 & 0.75 & 0.49--0.95 & indet. $\times 2$ \\
+Ren 2026 \cite{ren2026} & Myeloma (MRD) & 20 & 0.71 & 0.52--0.89 & indeterminate \\
+Zhu 2026 \cite{zhu2026} & Gastroeso. (PFS) & 87 & 0.45 & 0.30--0.61 & indeterminate \\
+Zhu 2026 & Gastroeso. (ORR) & 87 & 0.21 & 0.10--0.36 & \textbf{determinate} \\
+Chia 2026 \cite{chia2026} & CRC immuno. (PFS) & --- & 0.38 & 0.18--0.59 & indeterminate \\
+Chia 2026 & CRC immuno. (ORR) & --- & 0.35 & 0.12--0.59 & indeterminate \\
+Conforti 2021 \cite{conforti2021} & Breast neoadj. (DFS) & 54 & 0.14 & 0.00--0.29 & \textbf{determinate} \\
+Conforti 2021 & Breast neoadj. (OS) & 54 & 0.08 & 0.00--0.22 & \textbf{determinate} \\
+Martinez 2026 \cite{martinez2026} & Localised kidney (DFS) & 15 & 0.57 & 0.30--0.83$^{*}$ & indet. $\times 2$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Result.} \textbf{Twelve of fifteen evaluations --- 80~\% --- announce
+a category that their own confidence interval does not distinguish from the
+neighbouring one.} Six, that is 40~\%, are compatible with both weak and strong
+surrogacy. Since the rows are not independent we also group by paper: of the
+eight distinct papers, \textbf{seven contain at least one indeterminate
+conclusion}, and six contain no determinate one. The result is robust to the
+choice of threshold: 20~\% determinate under the modal convention, 27~\% under
+the 0.65 threshold of \cite{wainberg2023}, 20~\% under the 0.80 of
+\cite{chia2026}.
+
+\paragraph{The criterion is not trivially negative.} The three clearly
+determinate evaluations are the two from \cite{conforti2021}, which rests on 54
+trials and 32{,}611 patients, and the response-rate one from \cite{zhu2026},
+on 87 trials. The test is satisfied when the sample size suffices. What is
+missing is sample size, not a passable test.
+
+\paragraph{Selection bias runs the favourable way.} The corpus retains only
+evaluations that \emph{publish} a confidence interval. Those that do not ---
+including the seven strata of \cite{leone2025} that opened this note --- cannot
+be tested at all. Publishing an interval is rather a mark of rigour. The 80~\%
+figure is therefore most likely a lower bound.
+
+\paragraph{The thresholds themselves are not harmonised.} In four cases out of
+fifteen the announced verbal label does not match the modal band of the paper's
+own point estimate. This is not an authors' error: \cite{wainberg2023} sets
+``good'' surrogacy at 0.65, \cite{chia2026} requires 0.80 with a lower bound
+above 0.60, \cite{salomone2025} and \cite{li2023} take 0.70. The same $R^2$
+receives different names depending on which paper reports it.
+
+\paragraph{Consequence for the programme.} The abandonment criterion is not
+met. Component B is confirmed, and it changes in kind: it stops being the audit
+of an instrument and becomes the audit of a practice.
+
+\paragraph{Limits of this pilot, which are serious.} The sample is one of
+convenience, assembled from this session's PubMed queries, and is not
+systematic; fifteen evaluations from eight papers are not a census. An explicit,
+pre-registered sampling frame, with inclusion criteria and a multi-database
+search, is required before this result is published anywhere. The pilot
+establishes that the question deserves that work; it does not settle it.
+
+\section{The sampling frame, and what it gave}
+
+The previous section concluded that component~B deserved a full protocol. We
+wrote it, registered it, then ran it. The repository carries the ordering: the
+protocol is committed at 18:34, the analysis script at 18:37 --- it exits
+cleanly if run, since the data do not yet exist --- and the first data at
+18:44. The decision rule sits in the protocol, and the script prints the
+verdict itself rather than leaving it to be narrated afterwards.
+
+\paragraph{Search.} The pre-registered query returned \textbf{65 records},
+under the cap of 120: the full set, therefore, not a relevance-ranked subset.
+All 65 were screened and extracted \emph{twice}, by independent readers given
+only the criteria.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Selection flow. The E3 group is not a loss but a finding: those
+articles are not merely unassessable by us, they are unassessable by anyone,
+their own readers included.}
+\label{tab:flow}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Stage & $n$ \\
+\midrule
+Records returned by the query & 65 \\
+\midrule
+Excluded & 37 \\
+\quad E2 --- arm-level or rate-level association only & 3 \\
+\quad \textbf{E3 --- trial-level estimate, \emph{no} interval} & \textbf{25} \\
+\quad E4 --- purely methodological & 4 \\
+\quad E7 --- fails I4: no strength category, no threshold & 5 \\
+\midrule
+\textbf{Included} & \textbf{28} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Primary result.} One headline evaluation per article, 28 articles,
+modal thresholds:
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+& $n$ & share \\
+\midrule
+Category \textbf{determined} by the published interval & 8 & 29~\% \\
+Category \textbf{indeterminate} & \textbf{20} & \textbf{71~\%} \\
+Interval compatible with weak \emph{and} strong & 11 & 39~\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Robustness.} The result depends neither on the threshold convention
+--- 25~\% determinate under the 0.80 of \cite{chia2026}, 29~\% under the modal
+one, 32~\% under the 0.65 of \cite{wainberg2023} --- nor on the reading adopted
+for criterion I4 --- 27~\% against 29~\% --- nor on our own transformations:
+28~\% when the ten rows whose interval on $R^2$ is our squaring of an interval
+on a correlation are removed.
+
+\paragraph{Pre-registered verdict.} The rule put corroboration between 5~\% and
+35~\% determinate. The result is 29~\%. \textbf{The pilot is corroborated.} It
+is corroborated with a correction worth stating: the convenience sample gave
+20~\% determinate, the systematic one gives 29~\%. Our \emph{ad hoc}
+recruitment did therefore lean toward the more striking cases, by about nine
+points, in the direction one would fear --- but inside the tolerance declared
+in advance.
+
+\paragraph{The E3 group carries a finding that depends on no convention.}
+\textbf{Twenty-five of 65 articles --- 38~\% --- print a trial-level surrogacy
+estimate with no confidence interval at all.} Two of them print no numeric
+value whatever and assert the correlation in words. No reader can judge whether
+the announced category holds. The meta-analysis that opened this entire line of
+work \cite{leone2025} falls into that group, placed there by the pre-registered
+criteria with no intervention from us.
+
+\paragraph{What the double extraction established.} Across 65 articles screened
+twice: \textbf{zero disagreements on any interval bound}, one statistic-type
+disagreement with no effect on classification, and exactly two screening
+disagreements --- both from a single ambiguity in criterion I4. That is
+evidence the numbers were copied correctly. It is not a measure of inter-rater
+reliability, for the reason the protocol gave in advance: the two readers are
+not independent in training.
+
+\paragraph{Two amendments, made after the data were seen.} We say so rather
+than conceal it. The first fills a codebook gap with no effect on any inclusion
+decision. The second settles the I4 ambiguity, adopting the strict reading for
+two reasons: it is what the protocol text says, and \emph{it works against our
+hypothesis} --- both disputed articles are indeterminate, so excluding them
+lowers our figure. The alternative reading is reported alongside. Detail in
+\texttt{protocol/AMENDMENTS.md}.
+
+\paragraph{A limit that cannot be repaired here.} One database. Embase, Scopus
+and Web of Science were out of reach from the working environment. This is not
+a systematic review and must not be presented as one; it is a
+documented-sampling study, which is weaker and honest.
+
+\section{Why, and a check that would flatter us}
+
+A number without a mechanism is fragile. So we looked for why so many
+categories are indeterminate, and the first explanation we had in mind turned
+out to be wrong.
+
+\paragraph{It is not the sample size.} We tacitly assumed indeterminacy came
+from the small number of trials. In the corpus the median is \textbf{fifteen
+trials whether the category is determined or not} (permutation test on the
+difference of medians, $p = 0.80$). The sample-size explanation is refuted.
+
+\paragraph{It is interval width, and proximity to a boundary.} Median interval
+width is 0.16 among determinate evaluations against \textbf{0.57} among
+indeterminate ones ($p < 0.0001$). The distance from the point estimate to the
+nearest band boundary also separates the two groups, more weakly: 0.22 against
+0.07 ($p = 0.036$). Both operate; width dominates.
+
+\paragraph{And the decidable region is the one nobody disputes.}
+
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Position of the estimate & indeterminate \\
+\midrule
+$R^2 < 0.35$ \quad(clearly weak) & 3/6 \quad(50~\%) \\
+$0.35$ to $0.55$ \quad(weak/moderate boundary) & \textbf{4/4 \quad(100~\%)} \\
+$0.55$ to $0.85$ \quad(moderate/strong boundary) & \textbf{12/14 \quad(86~\%)} \\
+$R^2 > 0.85$ \quad(clearly strong) & 1/4 \quad(25~\%) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+An $R^2$ of 0.30 or of 0.92 is disputed by nobody. It is the central zone that
+carries the regulatory question --- can this endpoint support an approval? ---
+and it is precisely there that the available sample size cannot settle it.
+
+\paragraph{How many trials would it take?} We simulated the most favourable
+case possible: weighted regression on treatment effects, with no measurement
+error at all. The figures are therefore \emph{lower bounds}.
+
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+true $R^2$ & threshold 0.70 & threshold 0.65 & threshold 0.80 \\
+\midrule
+0.30 & 80 & 80 & 80 \\
+\textbf{0.55} & \textbf{$>500$} & \textbf{$>500$} & \textbf{$>500$} \\
+0.75 & 500 & 120 & 300 \\
+0.90 & 15 & 10 & 30 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Compare the corpus median: fifteen trials. A true $R^2$ near a boundary demands
+sample sizes the surrogacy literature will never reach --- and this is
+structural, the number of randomised trials available in an indication being
+bounded by clinical practice, not by the analyst's budget.
+
+\paragraph{The consequence is constructive.} When the sample size cannot
+determine the category, the answer is not to lower the threshold but to publish
+the interval and withhold the label, or to write that the question remains open
+at this sample size. That is less satisfying than an adjective, and it is what
+the data license.
+
+\paragraph{A check that would flatter us, which we do not apply.} Three
+intervals in the corpus are fifteen to twenty-five times narrower than the
+sampling floor computed above. An interval that narrow at fifteen trials is not
+measuring the same object as the others. Notably, those three rows are
+\emph{exactly} the ones our extractors had flagged for an unrelated reason ---
+the PubMed encoding had stripped their statistical symbols, leaving the
+identity of the reported quantity uncertain. A purely statistical check and a
+purely documentary one select the same subset.
+
+Those three rows count as \emph{determinate} in our primary analysis. Removing
+them would move determination from 29~\% to \textbf{20~\%}, and so would
+improve our result. \textbf{We keep them}, and report their removal only as a
+sensitivity. The pre-registered verdict is unchanged either way.
+
+\section{Does the result turn on how the query was worded?}
+
+One weakness remained that was distinct from the single database and testable
+from here: the result rests on \emph{one} query formulation, whose most
+restrictive element is the literal phrase ``trial-level''. Papers using it are
+plausibly the most methodologically explicit ones, and may differ from the rest
+of the literature. Protocol committed at 20:52, before execution.
+
+\paragraph{Neither query is the corpus.} The alternative query drops the phrase
+and routes through the statistics these analyses report. It returns 105 records
+against 65, and the overlap is partial \emph{in both directions}: 51 articles
+in common, 54 that only the second finds, and \textbf{14 that only the first
+found}. The test runs on the 54 disjoint articles; re-screening the overlap
+would merely reproduce the first result.
+
+\paragraph{Result.} The 54 were screened and extracted twice. \textbf{One
+inclusion disagreement}, consistent with the two in 65 from the first corpus.
+Twelve eligible articles, of which \textbf{3 determinate (25~\%)} --- against
+29~\% in the original corpus. The pre-registered rule put query-independence
+between 9~\% and 49~\%. \textbf{The result is not an artefact of the
+formulation.}
+
+\paragraph{Four borderline decisions, all settled against us.} One article
+whose level of association is doubtful, one whose conclusion rests on a
+calibration criterion rather than a strength threshold, one publishing a
+Bayesian \emph{credible} interval where the protocol asks for a confidence
+interval, and one whose ``trials'' are artificially re-paired arms. All four are
+\emph{indeterminate}: excluding them lowers our figure. We exclude them.
+
+\paragraph{A secondary result harsher than the main one.} The share of articles
+reporting an association with no interval at all rises from 38~\% in the
+original corpus to \textbf{about 48~\% in the disjoint set}. Our initial query
+was therefore selecting the methodologically most explicit fraction of the
+field. \textbf{The missing-interval problem is worse in the wider literature
+than in the part we had measured.}
+
+\paragraph{Pooled corpus.} The two queries together cover 119 screened
+articles, of which 40 are eligible:
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+& $n$ & share \\
+\midrule
+Category determined by the published interval & 11 & 28~\% \\
+Category \textbf{indeterminate} & \textbf{29} & \textbf{72~\%} \\
+Interval compatible with weak \emph{and} strong & 16 & 40~\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{And a fourth impossible interval.} The width-floor check flags, in
+the disjoint set, an interval of width 0.005 over fifty trials --- fifty times
+narrower than sampling allows. It counts as \emph{determinate}. It is kept.
+
+\section{The three components that remain open}
+
+\subsection*{Component A --- Inter-rater reliability of the framework}
+
+Chia \emph{et al.} \cite{chia2026} themselves note, among their limitations,
+that ``our evidence scores should be interpreted with caution as this
+framework is not yet validated''. Their procedure uses two reviewers
+blinded to each other, with disagreements resolved by consensus; no agreement
+statistic is reported. Our PubMed search found \emph{no} inter-rater
+reliability study of any surrogate-endpoint appraisal framework --- not this
+one, not BSES3, not the IQWiG criteria, all three discussed in
+\cite{chia2026}. An agreement literature does exist in oncology and is
+abundant, but it concerns immunohistochemical reading
+\cite{jepsen2026,liang2025}, an act of rating of a different nature.
+
+\textbf{Protocol.} Two independent reviewers, mutually blinded, apply the
+seven published domains to a corpus of validation studies defined \emph{a
+priori} and distinct from the colorectal corpus. Statistics reported per
+domain: raw percentage agreement, weighted $\kappa$ for the ordinal domains,
+and Gwet's AC1 --- the last because several domains have severely unbalanced
+marginal distributions (domain 6, individual-level association, was 0 in 28 of
+the 39 evaluations in \cite{chia2026}), a situation in which $\kappa$
+collapses for arithmetic rather than substantive reasons.
+
+\textbf{Refutation criterion.} If per-domain agreement exceeds 0.75
+throughout, the framework is reliable as published and we say so without
+reservation. The result is publishable either way: an instrument confirmed
+reliable is a useful result.
+
+\subsection*{Component B --- Sensitivity of conclusions to the estimand}
+
+Domain 7 of the framework funnels three incommensurable estimand families onto
+a single ordinal scale: Pearson or Spearman correlations on summary statistics
+receive 0 to 2; effects measured as differences of medians receive 0 to 2;
+$R^2$ from copula models or weighted least squares on hazard ratios receive 3
+to 8. The framework therefore resolves incomparability by \emph{ordination},
+which is a defensible decision, but it does not resolve it by
+\emph{harmonisation}, and it does not assess how far the conclusion moves with
+the family chosen. Section~2.1 reframes the question: at sample sizes of about
+ten trials neither family locates surrogacy strength to better than half a
+point, and the domain-7 rank that follows inherits that imprecision without
+carrying any trace of it.
+
+\textbf{Protocol.} For every evaluation in the corpus where the published
+summary data permit it, recompute the trial-level association under several
+pre-specified estimands, then report the resulting spread and the domain-7
+rank it implies. Quantity of interest: the proportion of evaluations whose
+domain-7 rank changes by at least one step across estimands.
+
+A second arm follows from section~2.1: for each evaluation, compute the
+confidence interval of the domain-7 rank at the study's real sample size, and
+report the proportion of evaluations whose rank is not determined to within
+one step.
+
+\textbf{Refutation criterion.} If the estimands agree within their confidence
+intervals and fewer than 10~\% of evaluations change rank, the
+measurement-artefact hypothesis is refuted and the literature's heterogeneity
+is real. That would be a more important result than ours. And if most ranks
+turn out to be determined despite the sample sizes, the precision problem
+raised in section~2.1 does not generalise, and we will say so.
+
+\subsection*{Component C --- Effect of the optimistic selection rule}
+
+The framework's protocol writes in two selection rules: ``if multiple
+analyses were performed for the same endpoint, the best analysis was
+selected'' and ``if multiple trial-level associations were reported, the
+highest $R^2$ was selected''. These rules are declared, hence transparent,
+but they tilt the aggregate evidence upward inside an instrument whose very
+function is to judge the quality of that evidence. A third rule acts in the
+opposite direction ---\,``$R^2$ estimates reported without confidence limits
+were assumed maximum uncertainty''\,--- and the net effect of the three is
+not quantified.
+
+\textbf{Protocol.} Re-grade the corpus under a pre-specified non-selective
+rule (for instance the median of reported associations, or the analysis whose
+population is closest to the target indication, chosen before the values are
+read) and compare global scores and per-endpoint conclusions.
+
+\textbf{Refutation criterion.} If no conclusion in \cite{chia2026} changes
+category (high quality / low quality) under the alternative rule, the
+selection rules are without practical consequence and we report that.
+
+\section{Pre-registration}
+
+Table~\ref{tab:prereg} fixes, before any collection, what would count as
+success and as failure. It is published here so that the result is
+interpretable when it arrives, and so that we cannot move the target
+afterwards. It is the only protection we have against the mechanism that has
+already forced us to withdraw two conclusions.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Criteria fixed before collection. ``Confirms'' means the
+measuring apparatus exhibits the suspected defect; ``refutes'' means it
+does not.}
+\label{tab:prereg}
+\begin{tabular}{@{}llp{4.1cm}p{4.1cm}@{}}
+\toprule
+& Quantity & Confirms if & Refutes if \\
+\midrule
+A & per-domain agreement & any domain below 0.60 & all above 0.75 \\
+B & \% of ranks changed & at least 25~\% & fewer than 10~\% \\
+C & conclusions displaced & at least one category changes & none changes \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+An undecided zone is accepted: between the two columns, the result is reported
+as undecided and not as a success. We commit to publishing all three
+components whatever the outcome, including if all three refute.
+
+\section{Why these questions, and not more ambitious ones}
+
+This programme has produced one robust result and one only:
+\textbf{an apparent advantage dissolves three times out of three when the
+experimental design is tightened.} Version 2's topological advantage
+(detection at 4~\% against 18~\%) was an artefact of the Gaussian model and
+does not survive a realistic count layer (0.74 against 0.72 over 120 studies).
+The follow-up study's specificity index of 0.93 was an artefact of the null
+employed and collapses into a tie at 1.000 under a direct AUC test. The 43~\%
+false-positive rate under the null came from a generator whose two arms
+differed by construction. To which must be added five protocol defects that
+our own positive controls intercepted.
+
+That is a competence, narrow but real: detecting that a reported effect is an
+artefact of the measuring apparatus. Components A, B and C put that same
+question to someone else's instrument instead of our own. Component B in
+particular is the direct transfer of the mechanism: we had shown that an
+advantage depended on the generator; we ask whether a surrogacy conclusion
+depends on the estimand. Section~2 suggests that it does, and does so with no
+new data.
+
+We claim no other competence. We have no patient access, no individual patient
+data, no experimental platform, and no clinical expertise in medical oncology
+beyond that of our practitioner co-author. The three components are chosen to
+fit entirely inside what we can actually do.
+
+\section{Feasibility constraints, stated without softening}
+
+Four obstacles are real and could make all or part of the programme fail. We
+state them now rather than in a conclusion of failure.
+
+\paragraph{Component A requires two qualified, independent reviewers.} The
+framework presupposes joint competence in medical oncology and statistical
+methodology. Our team has one practitioner. One is missing. A reliability
+component run by a single reviewer is not a reliability component.
+
+\paragraph{A structural conflict weighs on component A.} We propose to measure
+the reliability of an instrument we criticise elsewhere, in components B and
+C. Reviewers who wished to find poor agreement would find it more easily. The
+minimal safeguard is to recruit reviewers external to this programme, blinded
+to components B and C, and to deposit the protocol before recruiting them.
+Without that, component A should not be published.
+
+\paragraph{Component B's corpus may be too thin.} Recomputation under several
+estimands requires per-arm summary statistics to be published. In
+\cite{chia2026}, 26 of the 39 evaluations already rested on summary rather
+than individual data, which is favourable; but nothing guarantees that the
+necessary quantities are available for enough of them. If fewer than fifteen
+evaluations are recomputable, component B becomes an illustration rather than
+a test, and must be presented as such.
+
+\paragraph{The field moves faster than we do.} Two of this note's central
+papers appeared in 2026, and one already automates extraction \cite{ren2026}.
+A reliability study may well appear before ours. In that case the right
+response is to cite it and withdraw, not to publish a duplicate.
+
+\section{Limitations of this note}
+
+The prior-art check rests on PubMed, queried through a single connector. We
+could consult neither Embase, nor Scopus, nor Web of Science, and the bioRxiv
+and medRxiv preprint servers were unreachable from our working environment.
+Our claim that no reliability study of a surrogacy framework exists is
+therefore conditional on PubMed indexing and on the wording of our queries. It
+must be redone across multiple databases before being asserted in a
+publication.
+
+The figures in section~2 are taken from the PubMed abstracts of the cited
+articles. We sought the full text of \cite{leone2025}: it is not deposited in
+PubMed Central and the publisher sets an explicit text-and-data-mining
+reservation, which we did not circumvent. An independent secondary source
+(an editorial summary published by OncoDaily,
+\url{https://oncodaily.com/oncolibrary/pfs-vs-os-in-gea-and-escc-immunotherapy},
+accessed 7 November 2026) reproduces the seven values we use, which rules out
+transcription error, and states that no per-stratum confidence interval is
+reported; that last point
+comes from a third-party summary rather than the original table, and remains to
+be confirmed.
+
+This check, announced as the next step in a first version of this note, did
+weaken its central result --- not through the full text, which stayed out of
+reach, but through the precision calculation of section~2.1, which stripped the
+reversal of its evidential value. We leave visible the fact that the note
+changed its conclusion between two versions.
+
+The arithmetic verification script is deposited as
+\texttt{sim/estimand\_inversion.py}, together with its output, so that
+section~2's computation is reproducible independently of this write-up.
+
+\section{Since registration: two additions of 16 November}
+
+\paragraph{The adjectives follow no common scale.} In the pooled corpus, 33
+articles attach a classifiable adjective to their headline association. With a
+mapping fixed before computation (\texttt{sim/label\_concordance.py}),
+\textbf{10 of 33 --- 30~\% --- announce an adjective that is not the one of the
+modal band of their own point estimate}. The main source is identifiable:
+discordance affects 3 articles of 18 when the reported statistic is an $R^2$,
+and 7 of 15 when it is a correlation $r$. An $r$ of 0.80 reads ``strong'' as a
+correlation and ``moderate'' as variance explained; the adjective depends on
+the scale the author chose to write it on. Even re-read on the $r$ scale with
+the same cut-points, 4 of those 15 remain discordant. This is not authors'
+error: it is the absence of a convention.
+
+\paragraph{What has appeared since.} Seven articles matching our terms were
+indexed after the protocol was committed. One is eligible \cite{chen2026}:
+eighteen randomised trials, a search of MEDLINE, Embase and CENTRAL, a
+correlation of 0.80 (95~\% CI 0.64--0.91) described as ``moderate'' --- which
+on the $R^2$ scale is an interval from 0.41 to 0.83, compatible with weak and
+with strong surrogacy alike. A second \cite{conforti2026} itself describes its
+intervals as ``wide'' in its abstract, and prints none. \textbf{One eligible
+article is an anecdote, not a test}; we record it in
+\texttt{data/prospective\_log.psv} without analysing it, and the log will be
+continued.
+
+\paragraph{What did not work.} An attempt to query Europe PMC as a second
+database failed twice on a rate limit; the single-database limit is intact.
+These seven abstracts were read by the model alone, in a single pass.
+
+\section{Who read these articles}\label{sec:quialu}
+
+\begin{quote}
+\textbf{No human read any of this study's 119 abstracts.} Screening,
+eligibility decisions and numeric extraction were performed entirely by
+language model agents. The human authors have not independently verified a
+single extracted value.
+\end{quote}
+
+What follows qualifies that sentence without withdrawing it.
+
+Each article was screened and extracted twice, by agents that could not see one
+another's work and were given only the criteria --- not the hypothesis, not the
+expected answer, not the pilot's figures. Across 119 articles, \textbf{zero
+disagreements on any interval bound}.
+
+That establishes that the numbers were transcribed faithfully from the
+abstracts the agents were shown. It does \emph{not} establish inter-rater
+reliability in the sense a methods reviewer means. Two instances of one model
+family, given one prompt, are not two independent raters: they share training,
+failure modes and blind spots. A systematic misreading would be reproduced by
+both passes and would appear as perfect agreement --- which is what we observe,
+and which is therefore \emph{also} consistent with a shared error.
+
+This is the deepest unverified assumption in this work, and nothing reported
+here resolves it.
+
+\paragraph{What would falsify it, and what that costs.} A human with the 40
+included abstracts can check every estimate and every interval in an afternoon.
+The file \texttt{data/determinacy\_rows\_pooled.psv} carries the PMID and DOI
+for each row precisely so that this costs nothing to set up. \textbf{We rank
+that check ahead of the multi-database replication.}
+
+The live risk is identified: distinguishing a trial-level treatment-effect
+correlation from an arm-level or rate-level one requires reading the methods
+carefully. That is where a shared machine error would be expected, and it is
+what a human check should target first.
+
+\paragraph{And a consequence for publication.} No reporting guideline we are
+aware of covers a study whose entire screening and extraction layer is
+machine-performed. If a venue requires human-verified extraction, \textbf{this
+work does not meet that bar as it stands} and must be presented as a
+machine-extracted study pending human verification. Detail in
+\texttt{protocol/AI-INVOLVEMENT.md}.
+
+\section{Scope}
+
+This document concerns no treatment. It concerns instruments for appraising
+clinical trial endpoints. It neither recommends nor discourages any therapy,
+any endpoint for any given trial, or any regulatory decision. The surrogacy
+figures reproduced here are reproduced as objects of methodological study and
+must be read neither as an assessment of the efficacy of the treatments
+concerned, nor as an opinion on the approvals that followed from them.
+
+Nothing in this note commits the clinical judgement of our practitioner
+co-author, who has not signed a scope validation for the present document.
+That signature remains required before any submission, as for the programme's
+four earlier documents.
+
+\section*{Next step, single}
+
+One weakness of this work can still overturn its conclusion, and it is none of
+those we were able to handle ourselves. The threshold, the reading of the
+ambiguous criterion, our own transformations, transcription error: all of these
+have been bounded, and none moves the result by more than a few points.
+\textbf{What remains is the single database.}
+
+\textbf{Replicate on Embase, Scopus and Web of Science}, with the same query
+adapted to each syntax, the same criteria and the same double extraction. It is
+the only operation that could show our figure to be an artefact of PubMed
+indexing rather than a property of the literature. It needs institutional
+access we do not have from this environment.
+
+We fix now what would count as refutation: if the indeterminate share on a
+multi-database corpus falls below 50~\%, the result reported here is specific
+to PubMed and we will say so in those terms. Between 50 and 65~\%, it is
+attenuated and must be republished with the corrected figure. Above that, it
+stands.
+
+Component~A --- the reliability of the framework in \cite{chia2026} --- remains
+blocked by the same constraint as on day one: it needs reviewers external to
+this programme. Nothing we have done since lifts that.
+
+\begin{thebibliography}{99}
+
+\bibitem{castet2025} F. Castet \emph{et al.},
+\emph{Association of candidate surrogate endpoints with overall survival in
+advanced biliary tract cancer}, Journal of Hepatology \textbf{83}(5) (2025),
+1102--1115. \texttt{doi:10.1016/j.jhep.2025.05.020}
+
+\bibitem{chen2026} Chen \emph{et al.},
+\emph{Clinical Endpoints in Trials of Metastasis-Directed Therapy in
+Oligometastatic Cancer: A Systematic Review and Surrogacy Analysis}, The
+Oncologist (2026). \texttt{doi:10.1093/oncolo/oyag315}
+
+\bibitem{chia2026} B. J. Chia, C. Allegra, S. Krishnamurthi, C. Lieu,
+J. M. Loree and Q. Shi,
+\emph{A framework to evaluate surrogate endpoints at the trial level: analysis
+in colorectal cancer}, Journal of the National Cancer Institute
+\textbf{118}(9) (2026), 1618--1627. \texttt{doi:10.1093/jnci/djag088}
+
+\bibitem{conforti2021} F. Conforti \emph{et al.},
+\emph{Evaluation of pathological complete response as surrogate endpoint in
+neoadjuvant randomised clinical trials of early stage breast cancer: systematic
+review and meta-analysis}, BMJ \textbf{375} (2021), e066381.
+\texttt{doi:10.1136/bmj-2021-066381}
+
+\bibitem{conforti2026} F. Conforti \emph{et al.},
+\emph{CPS + EG and Neo-Bioscore predict individual outcomes but not trial
+results after neoadjuvant therapy for early breast cancer}, Cancer Cell (2026).
+\texttt{doi:10.1016/j.ccell.2026.10.002}
+
+\bibitem{jepsen2026} D. N. M. Jepsen \emph{et al.},
+\emph{Inter-Rater Agreement in PD-L1 (22C3) Expression Evaluation in Colon
+Cancer}, Applied Immunohistochemistry \& Molecular Morphology \textbf{34}(6)
+(2026), 403--411. \texttt{doi:10.1097/PAI.0000000000001345}
+
+\bibitem{leone2025} A. G. Leone \emph{et al.},
+\emph{Progression-free survival as a surrogate for overall survival in
+gastro-esophageal cancer trials with immunotherapy: A meta-analysis},
+European Journal of Cancer \textbf{232} (2025), 116155.
+\texttt{doi:10.1016/j.ejca.2025.116155}
+
+\bibitem{li2023} Y. Li \emph{et al.},
+\emph{Evaluating relapse-free survival as an endpoint for overall survival in
+adjuvant immunotherapy trials}, Journal of the National Cancer Institute
+\textbf{115}(9) (2023), 1085--1091. \texttt{doi:10.1093/jnci/djad125}
+
+\bibitem{liang2025} B. Liang \emph{et al.},
+\emph{Heterogeneity and Scoring Reproducibility of Folate Receptor 1
+Immunohistochemistry in High-grade Serous Carcinoma}, International Journal of
+Gynecological Pathology \textbf{45}(1) (2025), 9--17.
+\texttt{doi:10.1097/PGP.0000000000001140}
+
+\bibitem{mahumud2025} R. A. Mahumud,
+\emph{Overall survival as a safety guardrail in cancer drug trials}, Journal
+of Cancer Policy \textbf{46} (2025), 100666.
+\texttt{doi:10.1016/j.jcpo.2025.100666}
+
+\bibitem{martinez2026} C. Martinez \emph{et al.},
+\emph{Disease-free survival as a surrogate outcome for localized kidney
+cancer --- A systematic review and meta-analysis}, Cancer \textbf{132}(16)
+(2026), e70567. \texttt{doi:10.1002/cncr.70567}
+
+\bibitem{pala2025} L. Pala \emph{et al.},
+\emph{Surrogate endpoints for overall survival in randomized clinical trials
+testing antibody-drug conjugates}, Journal of the National Cancer Institute
+\textbf{117}(8) (2025), 1557--1564. \texttt{doi:10.1093/jnci/djaf049}
+
+\bibitem{ren2026} Z. Ren, Z. Zhao, A. J. Cowan, W. Ma, E. Xie and Q. Shi,
+\emph{Leveraging AI to Evaluate Minimal Residual Disease Endpoint Surrogacy in
+Multiple Myeloma}, Cancer Research Communications \textbf{6}(5) (2026),
+1206--1212. \texttt{doi:10.1158/2767-9764.CRC-25-0393}
+
+\bibitem{salomone2025} F. Salomone \emph{et al.},
+\emph{Correlation of ORR and PFS with OS outcomes in phase III trials of
+immunotherapy in advanced NSCLC: Systematic review and meta-analysis},
+Critical Reviews in Oncology/Hematology \textbf{218} (2025), 105092.
+\texttt{doi:10.1016/j.critrevonc.2025.105092}
+
+\bibitem{wainberg2023} Z. A. Wainberg \emph{et al.},
+\emph{Event-Free Survival as a Surrogate for Overall Survival in Gastric and
+Gastroesophageal Junction Adenocarcinoma: A Meta-analysis in the
+Neoadjuvant~$\pm$~Adjuvant Setting}, Clinical Cancer Research \textbf{29}(7)
+(2023), 1360--1367. \texttt{doi:10.1158/1078-0432.CCR-22-2920}
+
+\bibitem{zhu2026} X. Zhu, T. Yu and D. Xiao,
+\emph{An alternative method to validate surrogate endpoints in oncology}, BMC
+Medical Research Methodology \textbf{26}(1) (2026).
+\texttt{doi:10.1186/s12874-026-02846-9}
+
+\end{thebibliography}
+
+\end{document}
