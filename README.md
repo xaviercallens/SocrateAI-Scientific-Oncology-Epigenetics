@@ -203,13 +203,23 @@ Three pieces of work, each pre-registered before its data were touched.
   on this dataset**. `sim/autoresearch_posthoc.py` is exploratory and was
   written after the results.
 
-## VI. Positive control — registered, not yet run
+## VI. Positive control on the prostate trial — verdict: uninformative
 
-`protocol/PREREG-prostate-positive-control.md` registers the Byar & Green
-prostate trial as a positive control of the harness of note V, with the code
-frozen (`sim/prostate_positive_control.py`). **The real run has not been
-launched**: the directions of the three literature interactions are stated
-from memory and should be checked by a human reader first.
+Protocol `protocol/PREREG-prostate-positive-control.md`, code frozen before
+the run, log in `results/prostate_positive_control_log.txt`.
+
+| Component | Result |
+|---|---|
+| P3 — harness sensitivity to an injected signal | time × 2.72 in half the treated patients detected in **36 %** of replicates (× 1.82: 10 %; × 1.35: 8 %) |
+| P2 — score fixed from the literature, no fitting | interaction z = **−3.67**; treatment effect 0.61 (0.46–0.82) at high score, 1.06 (0.78–1.43) at low score; the three single interactions have the expected signs |
+| P1 — fitted reference model (contaminated, outside the verdict) | metric +2.89, permutation p = 0.008 |
+
+The pre-registered rule required at least 50 % detection in P3; at 36 % the
+verdict is **uninformative whatever P2 shows**. Read plainly: the data-driven
+harness of note V is too insensitive for its "not found" results to carry
+weight, while a three-variable score written down from prior knowledge
+recovers the heterogeneity described in this dataset. Those interactions were
+originally found in these same data, so this confirms no biology.
 
 🇫🇷 Mode d'emploi complet : [INSTRUCTIONS.md](INSTRUCTIONS.md).
 
