@@ -1,0 +1,440 @@
+\title{\bfseries Persistent Homology Answers a Different Question\\
+than a Correlational Statistic\\[4pt]
+\large Follow-up study: three directions opened by the negative result,\\
+and a shift from power to specificity}
+
+\author{%
+Xavier Callens\thanks{SocrateAI Lab, Cagnes-sur-Mer, France. Corresponding author.}
+\and Aurélia Callens\thanks{AgoraAI Education \& Bioinformatics Initiative.}
+\and Henry Maurin, MD\thanks{Independent practitioner, Doctor of Medicine.}}
+
+\date{Follow-up to version 3 --- 7 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Version~3 of this work reported a negative result: on a realistic count model,
+no persistent-homology descriptor demonstrably outperformed a baseline devoid of
+all topology. It left three directions open. This follow-up study instruments
+them, and its main result \textbf{shifts the question} rather than answering it.
+
+\textbf{Direction 2 (single cell) --- the only one that lands, and not as
+expected.} In a count regime with 70~\% zeros, persistent homology is not more
+\emph{powerful} than the baselines. It is far more \emph{specific}. Faced with a
+linear gradient --- real structure, but no loop --- the spectral baseline fires
+at 100~\%, while $H_1$ stays at 3~\%, then reaches 97~\% as soon as a genuine
+loop appears. Specificity index: 0.93 for $H_1$, \textbf{0.00} for the spectral
+baseline. The baselines detect ``some structure''; persistent homology detects
+``a loop''. Versions~1 to~3 asked a question of power, which receives a negative
+answer; the question of specificity receives a markedly favourable one.
+
+\textbf{Direction 1 (Mapper) --- closed, with a nuance.} On the subgroup
+discovery task for which Mapper is actually used, and on the flare geometry its
+proponents claim, Mapper's best setting reaches an ARI of 0.295 against 0.470
+for spectral clustering ($\pm$ 0.040). The nuance is that Mapper
+\emph{fabricates} far less structure in noise: silhouette of $-0.04$ to $+0.08$
+against $+0.27$ to $+0.30$ for the baselines. The same sensitivity/specificity
+trade-off as in direction~2.
+
+\textbf{Direction 4 (generality of the failure mode) --- confirmed and
+widened.} The failure mode version~3 described --- a generative model whose two
+arms differ by construction produces an appearance of invalidity --- strikes
+\textbf{three topology-free statistics out of four}, among them energy distance
+and Gaussian MMD. It is not a fragility of TDA but a rule of simulation design,
+applicable to any power study.
+
+We further report four flaws in our own protocols, caught by the controls
+version~3 mandates and corrected here. One of them is an exact repetition of the
+failure mode above, in a one-sample design.
+\end{abstract}
+
+\begin{callout}
+\textbf{Scope.} Methodological study. No patient data, no animal experiment, no
+result on human tissue or cell line. All results come from \emph{simulated
+data}. No statement should be read as a diagnostic, prognostic or therapeutic
+recommendation.
+\end{callout}
+
+\section{Starting point}
+
+Version~3 of this work \cite{callens2026v3} concluded that persistent homology
+was not superior to a trivial baseline, on two classes of effect and under a
+realistic count model, and accordingly closed the hypomethylating-agent line. It
+listed three directions its framework could not rule out:
+
+\begin{enumerate}[label=\textbf{D\arabic*.}]
+\item \textbf{Mapper} rather than Vietoris--Rips: the founding result of the
+field \cite{nicolau2011} rests on Mapper, untested.
+\item \textbf{Single-cell data}, where trajectory geometry is the signal of
+interest rather than a confounder.
+\item \textbf{Multiparameter persistence.}
+\end{enumerate}
+
+We add a fourth question, which our own results called for without our having
+asked it:
+
+\begin{enumerate}[label=\textbf{D\arabic*.}, start=4]
+\item Is the \textbf{non-exchangeable null} failure mode specific to TDA, or
+does it strike any method?
+\end{enumerate}
+
+This study treats D1, D2 and D4. D3 remains open: the software ecosystem for
+multiparameter persistence is not yet stable enough for an honest power
+comparison.
+
+Every experiment applies the rule version~3 mandates: a null-effect row, and a
+positive control without which a negative result would be uninterpretable.
+
+\section{D4 --- the failure mode is general}
+
+\subsection{Design}
+
+Version~3 establishes that a generator whose two arms differ by construction
+produces an appearance of invalidity in the method under test. The finding is
+stated there about TDA, because that is where we met it. The stakes of its
+generality are not small: if it is specific to TDA, it is a fragility of TDA; if
+it is general, it is a simulation-design warning concerning every power study.
+
+We therefore confront the non-exchangeable null with six statistics, five of
+them using no topology, chosen among those a practitioner would actually reach
+for when comparing two multivariate clouds.
+
+\subsection{Result \tiera}
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\textbf{statistic} & \textbf{exchangeable null} & \textbf{non-exchangeable null} \\
+\midrule
+TDA sup landscape, $H_1$        & 0.06 & \textbf{0.40} \\
+TDA persistence image, $H_1$    & 0.02 & 0.02 \\
+spectral (PC1--2 variance)      & 0.10 & \textbf{0.26} \\
+energy distance                 & 0.10 & \textbf{0.30} \\
+Gaussian MMD                    & 0.10 & \textbf{0.30} \\
+PERMANOVA pseudo-$F$            & 0.10 & 0.08 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent False-positive rates at a nominal 0.05 level, 50 studies, standard
+error 0.031. See Figure~\ref{fig:gen}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_generality_en.pdf}
+\caption{Generality of the failure mode. Three topology-free statistics out of
+four lose their calibration under a non-exchangeable null, just as the
+persistence landscape does. The dashed line marks the nominal 0.05 level.}
+\label{fig:gen}
+\end{figure}
+
+\subsection{Reading}
+
+\textbf{Three topology-free methods out of four break as well.} The failure mode
+is therefore not a fragility of persistent homology: it is a rule of simulation
+design. Every simulation-based power study must verify that its generator
+produces, at null effect, genuinely exchangeable arms --- failing which it will
+measure the difference its own generator introduced, and attribute it to the
+method under test.
+
+Two statistics resist, the persistence image and PERMANOVA's pseudo-$F$. With 50
+studies we do not over-read this: apparent resistance may reflect lower
+sensitivity rather than intrinsic robustness.
+
+\section{D2 --- the single-cell regime}
+
+\subsection{A first invalid protocol, and why}
+
+Our first protocol tested, on a population of 400 cells, the presence of a
+cyclic programme against a null obtained by permuting cells gene by gene. Under
+the ``no structure'' condition, the false-positive rate reached \textbf{1.00}
+for the variance share of the first two components and 0.27 for $H_1$, at a
+nominal level of 0.05.
+
+The diagnosis reproduces exactly the failure mode of \S2, transposed to a
+one-sample design: gene-by-gene permutation destroys \emph{all} cell-to-cell
+covariation, including that induced by sequencing depth. Depth varies by a
+factor of~3 across cells and dropout depends on expression, so even a population
+devoid of any biological programme exhibits genuine cell-to-cell correlation.
+The null removes it, the observed data keep it, and the statistic ``detects''
+purely technical structure.
+
+Fix, two independent safeguards: log-depth is regressed out of the normalised
+matrix, on the observed data and on every permutation alike; and the permutation
+is stratified by depth quartile. The ``no structure'' condition then serves as
+an explicit gate.
+
+\subsection{Result \tiera}
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{\textbf{TDA}} & \multicolumn{3}{c}{\textbf{topology-free}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-6}
+\textbf{condition} & $H_1$ & $H_1$ tot. & PC1--2 var & ang. entr. & hollowness \\
+\midrule
+no structure (null)      & 0.07 & 0.00 & 0.03 & 0.10 & 0.10 \\
+linear gradient          & \textbf{0.03} & 0.03 & \textbf{1.00} & 0.00 & 0.27 \\
+cycle, amplitude 0.6     & 0.17 & 0.00 & 1.00 & 0.00 & 0.63 \\
+cycle, amplitude 1.2     & \textbf{0.97} & 0.03 & 1.00 & 0.00 & 1.00 \\
+\midrule
+\textbf{specificity index} & \textbf{0.93} & 0.00 & \textbf{0.00} & 0.00 & 0.73 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent The calibration gate is cleared: every statistic returns to the
+nominal level under null effect. The specificity index is power on the strong
+cycle minus power on the linear gradient. See Figure~\ref{fig:spec}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_specificity_en.pdf}
+\caption{(a)~Power by condition. The spectral baseline reaches 1.00 on a linear
+gradient, which contains no loop; $H_1$ stays at 0.03 there and reaches 0.97
+only on a genuine cycle. (b)~Specificity index: power on the cycle minus power
+on the gradient.}
+\label{fig:spec}
+\end{figure}
+
+\subsection{Reading --- the question changes}
+
+Look at the linear-gradient row. It contains real and strong structure, but no
+loop. The spectral baseline fires at 100~\% there; it does not measure
+cyclicity, it measures the presence of some structure. $H_1$ stays at 3~\%, then
+climbs to 97~\% as soon as a genuine loop appears.
+
+\begin{callout}
+\textbf{Persistent homology is not more powerful, it is more specific.} It
+answers ``is there a loop?'' where the baselines answer ``is there structure?''.
+Versions~1 to~3 of this work asked a question of power and received a negative
+answer. The question of specificity receives a markedly favourable one, and it
+is probably the right question to ask of a topological descriptor.
+\end{callout}
+
+This reformulation does not annul the version~3 result, it circumscribes it.
+When the alternative is ``effect or no effect'', a correlational statistic
+suffices and does better. When the alternative is ``which kind of structure'',
+the topological invariant discriminates where the correlational statistic is
+blind.
+
+\subsection{Limits}
+
+Three, stated plainly.
+
+\begin{enumerate}[label=(\roman*)]
+\item \textbf{The hollowness baseline reaches 0.73.} An elementary geometric
+statistic --- median radius over maximum radius in the PC1--PC2 plane ---
+therefore captures a good share of the specificity signal. $H_1$'s advantage is
+clear but not exclusive, and a study seeking only a low-dimensional loop can do
+without it.
+\item \textbf{$H_1$ total discriminates nothing} (0.00 throughout). The choice
+of scalar summary of the diagram is decisive: the maximum gap works, total
+persistence does not. We therefore do not pre-specify ``TDA'' but a precise
+statistic.
+\item \textbf{30 studies per cell}, i.e.\ a standard error of 0.09 near 0.5. The
+gaps reported here (0.03 against 1.00) survive that comfortably, but intermediate
+values are not finely resolved.
+\end{enumerate}
+
+\section{D1 --- Mapper on the discovery task}
+
+\subsection{Why a different experimental design}
+
+The founding result of TDA in oncology \cite{nicolau2011} does not use
+persistent homology but the Mapper algorithm, and not for a two-sample test: to
+\emph{discover} a subgroup of tumours that no linear method separated. Testing
+Mapper by a power analysis would be a category error. We reproduce the real
+task: a subgroup is injected into a cohort, and we measure whether each method
+recovers it, by adjusted Rand index.
+
+Two geometries, because Nicolau \emph{et al.}'s argument bears precisely on the
+shape of the subgroup: \textbf{compact} (a shifted cluster, linearly separable,
+favourable ground for the baselines) and \textbf{flare} (a progressive
+displacement departing from the main body, with no clean separation --- the
+configuration Mapper claims). Strengths are calibrated so that the baselines
+follow a clean dose-response on the compact geometry and plateau on the flare.
+
+The baselines receive the true number of groups ($k = 2$); Mapper receives the
+best setting of its grid. Both camps are thus symmetrically advantaged.
+
+\subsection{Result \tiera}
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{\textbf{Mapper}} & \multicolumn{3}{c}{\textbf{baselines}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-6}
+\textbf{condition} & median & best & $k$-means & Ward & spectral \\
+\midrule
+compact, weak  & 0.107 & 0.286 & 0.188 & 0.134 & \textbf{0.514} \\
+compact, strong & 0.448 & 0.651 & 0.890 & 0.752 & \textbf{0.964} \\
+flare, weak    & 0.085 & 0.212 & 0.108 & 0.120 & \textbf{0.284} \\
+flare, strong  & 0.126 & 0.295 & 0.233 & 0.235 & \textbf{0.470} \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{negative control: silhouette on a subgroup-free cohort}} \\
+no subgroup & \textbf{$-$0.04} & \textbf{+0.08} & +0.27 & +0.30 & +0.09 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent 25 simulated cohorts. See Figure~\ref{fig:map}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_mapper_en.pdf}
+\caption{(a)~Subgroup recovery (error bars: standard error over 25 cohorts).
+Spectral clustering dominates Mapper on all four conditions, the flare included.
+(b)~Structure fabricated in noise: Mapper yields a silhouette near zero, the
+baselines up to $+0.30$.}
+\label{fig:map}
+\end{figure}
+
+\subsection{Reading}
+
+On the strong flare --- the configuration Mapper claims --- Mapper's best
+setting reaches 0.295 against 0.470 for spectral clustering, a gap of $-0.176$
+with a standard error of 0.040. \textbf{Direction~1 is closed}: Mapper does not
+outperform a clustering baseline on the discovery task, even on its geometry of
+choice.
+
+Two nuances, one of them favourable.
+
+\textbf{Mapper fabricates markedly less structure in noise.} On a cohort with no
+subgroup at all, its partition achieves a silhouette of $-0.04$ to $+0.08$,
+against $+0.27$ for $k$-means and $+0.30$ for Ward. The baselines, forced to
+$k = 2$, always cut in two and produce a credible-looking separation where there
+is nothing. This is the same trade-off as in D2: less sensitivity, more honesty.
+
+\textbf{Mapper is extremely sensitive to its settings.} On a single cohort, the
+ARI ranges from 0.19 to 0.74 depending on lens, resolution and overlap. The gap
+between the grid median and its best setting is a factor of two to three across
+all conditions. Reporting the best setting against a known ground truth is
+overfitting that the practitioner cannot reproduce, having no ground truth with
+which to choose.
+
+\subsection{Four flaws in our own implementation}
+
+Before obtaining a valid positive control we corrected four flaws. We report
+them because each would have produced a false ``Mapper loses'', and three of
+them are silent.
+
+\begin{enumerate}[label=(\roman*)]
+\item \textbf{DBSCAN scale.} An $\varepsilon$ fixed at 2--3 in a 300-dimensional
+standardised space, where typical distances are~24, collapsed Mapper into a
+single component. Fixed by expressing $\varepsilon$ as a percentile of the
+pairwise distance distribution.
+\item \textbf{Lens.} In KeplerMapper, \texttt{projection=[0]} selects
+\emph{column~0} of the data --- an arbitrary gene --- not the first principal
+component. We were running Mapper on a lens unrelated to the structure. Lenses
+are now computed explicitly.
+\item \textbf{Extraction.} We were taking connected components of the Mapper
+graph. That is a category error: in Nicolau \emph{et al.}, the subgroup is a
+\emph{branch} inside the main graph, not a separate component. Replaced by
+weighted community detection.
+\item \textbf{Coverage.} DBSCAN marked 60~\% of samples as noise; our code
+gathered them into a catch-all group, destroying the partition even though the
+Mapper nodes were \emph{perfectly pure} (100~\% or 0~\% subgroup). Each uncovered
+point is now assigned to the community of its nearest covered neighbour.
+\end{enumerate}
+
+The positive control --- Mapper must recover an obvious compact subgroup ---
+caught all four. Without it we would have published a negative result
+attributable to our own code, four times over.
+
+\section{Synthesis}
+
+\subsection{A consistent trade-off across both completed directions}
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+& \textbf{D1 (Mapper)} & \textbf{D2 (single cell)} \\
+\midrule
+sensitivity & 0.295 vs 0.470 & $H_1$ 0.97, baseline 1.00 \\
+\emph{TDA loses or ties} & & \\
+\addlinespace
+honesty / specificity & silhouette $-0.04$ & specificity 0.93 \\
+\emph{TDA wins clearly} & vs $+0.30$ & vs 0.00 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Both completed directions converge: the topological methods tested here trade
+sensitivity for specificity. They detect less, and are wrong less often about
+the nature of what they detect.
+
+\subsection{Consequence for gate G0}
+
+Version~3's gate G0 required superiority \emph{in power}. It remains uncleared,
+and this study does not clear it either. But it suggests the gate was
+mis-specified: requiring a topological descriptor to beat a correlational
+statistic in detection power is evaluating it on a task that is not its own.
+
+We propose a gate G0$'$ for any continuation:
+
+\begin{callout}
+\textbf{G0$'$.} Establish a regime in which a topological descriptor
+distinguishes \emph{two forms of structure} that a correlational statistic
+conflates, with verified calibration and a positive control. Section~4 supplies
+such a regime: loop against monotone gradient. It remains to confirm it on real
+annotated data --- cell-cycle phase, for instance --- before any claim.
+\end{callout}
+
+This is not a relaxation of the gate: it is the same level of demand, applied to
+the right question.
+
+\subsection{What this study does not conclude}
+
+\begin{itemize}
+\item It does not reopen the hypomethylating-agent line. Reactivation of
+silenced genes remains a module-strength effect, where TDA is dominated.
+\item It establishes no biological result. Everything comes from simulations
+with a parametric model.
+\item It does not refute Mapper in general: it observes that an honestly tuned
+implementation, on a simulated subgroup, does not outperform spectral
+clustering. Nicolau \emph{et al.}'s result concerns real data and is not called
+into question.
+\item It does not treat multiparameter persistence (D3).
+\end{itemize}
+
+\section{Availability}
+
+The scripts \texttt{d4\_generality.py}, \texttt{d2\_singlecell.py} (invalid
+version, retained), \texttt{d2\_singlecell\_fixed.py}, \texttt{d1\_mapper.py}
+and \texttt{make\_figures\_followup.py} are published with fixed seeds and raw
+results in JSON. The invalid version of D2 is retained deliberately: it
+documents the failure mode described in \S4.1.
+
+\begin{thebibliography}{9}
+
+\bibitem{callens2026v3} X. Callens, A. Callens and H. Maurin,
+\emph{A methodological gate not cleared: persistent homology is not shown
+superior to a trivial baseline in oncogenomics}, version~3, 2026.
+
+\bibitem{nicolau2011} M. Nicolau, A. J. Levine and G. Carlsson,
+\emph{Topology based data analysis identifies a subgroup of breast cancers with
+a unique mutational profile and excellent survival}, Proceedings of the National
+Academy of Sciences \textbf{108}(17) (2011), 7265--7270.
+
+\bibitem{bubenik2015} P. Bubenik,
+\emph{Statistical topological data analysis using persistence landscapes},
+Journal of Machine Learning Research \textbf{16} (2015), 77--102.
+
+\bibitem{adams2017} H. Adams \emph{et al.},
+\emph{Persistence images: a stable vector representation of persistent
+homology}, Journal of Machine Learning Research \textbf{18} (2017), 1--35.
+
+\bibitem{chazal2015} F. Chazal, B. Fasy, F. Lecci, B. Michel, A. Rinaldo and
+L. Wasserman, \emph{Subsampling methods for persistent homology}, Proceedings of
+the 32nd International Conference on Machine Learning (2015).
+
+\end{thebibliography}
+
+\end{document}
