@@ -1,0 +1,441 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathpazo}
+\usepackage[expansion=false]{microtype}
+\newcommand{\og}{\guillemotleft\,}
+\newcommand{\fg}{\,\guillemotright}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+
+\captionsetup{font=small,labelfont=bf}
+\setlist{itemsep=1pt,topsep=3pt,parsep=0pt}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{0.8em}{}
+
+\theoremstyle{plain}
+\newtheorem{theoreme}{Theorem}
+\newtheorem{proposition}[theoreme]{Proposition}
+\newtheorem{lemme}[theoreme]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theoreme]{Definition}
+\theoremstyle{remark}
+\newtheorem{remarque}[theoreme]{Remark}
+
+\definecolor{codebg}{gray}{0.97}
+\definecolor{codekw}{RGB}{40,77,105}
+\definecolor{codecm}{RGB}{120,120,120}
+
+\lstdefinestyle{lean}{
+  backgroundcolor=\color{codebg},
+  basicstyle=\ttfamily\scriptsize,
+  keywordstyle=\color{codekw}\bfseries,
+  commentstyle=\color{codecm}\itshape,
+  breaklines=true,
+  frame=single,
+  framerule=0.3pt,
+  rulecolor=\color{gray!40},
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  morekeywords={theorem,lemma,def,noncomputable,abbrev,variable,namespace,end,
+    intro,exact,apply,rintro,rcases,obtain,constructor,refine,have,show,rw,
+    linarith,norm_num,fun,Prop,Type,by,at,with,this,structure},
+  morecomment=[n]{/-}{-/},
+  morecomment=[l]{--},
+  literate=
+    {ℝ}{{$\mathbb{R}$}}1 {ℕ}{{$\mathbb{N}$}}1
+    {ε}{{$\varepsilon$}}1 {δ}{{$\delta$}}1 {σ}{{$\sigma$}}1 {τ}{{$\tau$}}1
+    {ρ}{{$\rho$}}1 {α}{{$\alpha$}}1 {β}{{$\beta$}}1 {ι}{{$\iota$}}1
+    {∀}{{$\forall$}}1 {∃}{{$\exists$}}1 {∈}{{$\in$}}1 {∉}{{$\notin$}}1
+    {≤}{{$\leq$}}1 {≥}{{$\geq$}}1 {≠}{{$\neq$}}1 {→}{{$\to$}}1
+    {↔}{{$\leftrightarrow$}}1 {∧}{{$\wedge$}}1 {∨}{{$\vee$}}1 {¬}{{$\neg$}}1
+    {⊆}{{$\subseteq$}}1 {⟨}{{$\langle$}}1 {⟩}{{$\rangle$}}1
+    {×}{{$\times$}}1 {ˢ}{{$^{\mathrm{s}}$}}1 {∅}{{$\emptyset$}}1
+    {₀}{{$_0$}}1 {₁}{{$_1$}}1 {₂}{{$_2$}}1 {²}{{$^2$}}1
+    {‖}{{$\Vert$}}1 {∞}{{$\infty$}}1 {·}{{$\cdot$}}1 {⟹}{{$\Longrightarrow$}}1
+}
+\lstset{style=lean}
+
+\newcommand{\tiera}{\textbf{\textsf{A}}}
+\newcommand{\tierb}{\textbf{\textsf{B}}}
+\newcommand{\tierc}{\textbf{\textsf{C}}}
+
+\newenvironment{callout}
+  {\begin{center}\begin{minipage}{0.94\textwidth}\vspace{2pt}\hrule\vspace{6pt}\small}
+  {\vspace{6pt}\hrule\vspace{2pt}\end{minipage}\end{center}}
+
+\title{\bfseries What Has Moved in Oncology, and Where the Bottlenecks Are\\[4pt]
+\large A literature review aimed at identifying\\
+a research direction}
+
+\author{%
+Xavier Callens\thanks{SocrateAI Lab, Cagnes-sur-Mer, France. Corresponding author.}
+\and Aurélia Callens\thanks{AgoraAI Education \& Bioinformatics Initiative.}
+\and Henry Maurin, MD\thanks{Independent practitioner, Doctor of Medicine.}}
+
+\date{Review --- 7 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+This review recommends no treatment. It describes the state of the evidence on
+recent therapeutic advances in oncology, and extracts from it the
+methodological gaps that are exploitable as research directions.
+
+The central finding is that \textbf{the field's bottleneck is no longer
+molecule discovery but measurement and inference}. Four facts converge. First,
+objective response rate, now a primary endpoint in many trials, has a
+coefficient of determination of \textbf{0.01} with overall survival in biliary
+tract cancer \cite{castet2025}: a responder analysis there finds \emph{no}
+association between response and survival. Second, circulating tumour DNA has
+become a prognostic marker of considerable power --- a hazard ratio of 7.95 for
+postoperative detection in colorectal cancer \cite{hoang2025} --- yet its
+\emph{clinical utility remains unproven}, for want of randomised trials showing
+that acting on it improves outcomes \cite{deplacido2025,sahwan2025}. Third,
+resistance to RAS inhibitors is now legible longitudinally: paired
+pre-treatment and end-of-treatment circulating DNA sequencing reveals
+\emph{convergent} RAS-pathway reactivation in 59~\% of patients
+\cite{aronchik2026}. Fourth, unmeasured effect modifiers persist in unexpected
+places: the time of day of CAR T-cell infusion is associated with
+progression-free survival, hazard ratio 1.11 per hour, across 1{,}052 patients
+\cite{luan2026}.
+
+From these we draw three candidate directions, ranked by expected value against
+cost of entry, and state for each what would have to be shown for it to be
+credible. The most solid requires no patient access at all: it concerns the
+validation of surrogate endpoints.
+\end{abstract}
+
+\begin{callout}
+\textbf{Scope and warning.} This is a literature review. It describes what
+publications report, with their level of evidence. A review establishes the
+\emph{state of the evidence}, never which treatment is better --- only
+comparative trials do that. No statement here is a diagnostic, prognostic or
+therapeutic recommendation, and none should guide the care of any patient.
+References come from PubMed.
+\end{callout}
+
+\section{Method and limits}
+
+Searches run on PubMed in November 2026, by therapeutic modality and by type of
+gap, with date filters (2023--2026) and relevance sorting. Articles were
+retained on design quality: randomised phase~3 trials, meta-analyses,
+systematic reviews, and mechanistic studies anchored in trial samples.
+
+Three limits, stated up front.
+
+\begin{enumerate}[label=(\roman*)]
+\item \textbf{This is not a systematic review.} No PRISMA protocol, no double
+extraction, no formal risk-of-bias assessment. The search choices are ours and
+introduce a selection bias we have not quantified.
+\item \textbf{Publication bias uncorrected.} Negative trials are
+under-represented in what PubMed surfaces by relevance.
+\item \textbf{No access to source data.} We report what the authors report.
+Data repositories and preprint servers were unreachable from our working
+environment.
+\end{enumerate}
+
+\section{What has moved}
+
+\subsection{Antibody-drug conjugates: rapid expansion, new targets}
+
+The class is expanding along three routes. \emph{New targets}: the anti-c-Met
+conjugate telisotuzumab adizutecan achieves a disease control rate of 74.6~\%
+in heavily pretreated metastatic colorectal cancer, with a median overall
+survival of 10.4~months in phase~1 \cite{sharma2026}. \emph{Bispecific
+formats}: izalontamab brengitecan, directed against EGFR and HER3, doubles the
+response rate against chemotherapy in recurrent nasopharyngeal carcinoma
+(54.6~\% versus 27.0~\%) in phase~3 \cite{yang2025}. \emph{Central nervous
+system penetration}: trastuzumab deruxtecan shows substantial intracranial
+activity in HER2-positive breast cancer with active brain metastases, with
+12-month intracranial progression-free survival of 58.9~\% \cite{harbeck2024}.
+
+Worth noting for what follows: the bispecific phase~3 trial reports response
+rate as a primary endpoint, with overall survival not mature at the interim
+analysis \cite{yang2025}. We return to this in \S\ref{sec:gaps}.
+
+\subsection{RAS: from undruggable to resistant}
+
+Multi-selective tri-complex RAS inhibitors are the substantive change.
+Daraxonrasib targets the active forms of N-, H- and KRAS, mutant and wild-type.
+Its interest for a research-oriented review lies less in its efficacy than in
+what its failure teaches: paired circulating DNA sequencing before treatment
+and at progression, in 44~patients, identifies emergent RAS-pathway alterations
+in 59~\% of them, including mutant KRAS amplification in 36~\% --- and
+\emph{no} secondary KRAS mutations, a profile distinct from that of selective
+G12C inhibitors \cite{aronchik2026}. A structural analysis of 40~patients shows
+that acquired mutations disrupt the molecular glue itself, either by preventing
+binding or by strengthening the RAS--RAF interaction \cite{sang2026}. For G12D,
+reactivation of the unfolded protein response via MEK/ERK has been identified
+as a resistance mechanism, with a combination that reverses it preclinically
+\cite{xue2026}.
+
+The exploitable lesson is not the list of mechanisms. It is that
+\textbf{resistance is convergent and now observable in real time,
+non-invasively, across dozens of patients}.
+
+\subsection{Perioperative immunotherapy and genitourinary oncology}
+
+Muscle-invasive bladder cancer illustrates the recomposition: perioperative
+durvalumab added to neoadjuvant chemotherapy improves event-free survival
+\emph{and} overall survival, and enfortumab vedotin with pembrolizumab
+redefines standards \cite{meng2025,ismaili2026}. A systematic review of forty
+randomised trials presented in 2025 records standard-of-care changes in
+bladder, kidney, prostate, testis and penis, with a general emphasis on
+biomarker-guided selection \cite{ismaili2026}.
+
+\subsection{Circulating tumour DNA: a very powerful prognostic marker}
+
+Postoperative detection of circulating tumour DNA carries a progression hazard
+ratio of 7.95 in non-metastatic colorectal cancer, and the network
+meta-analysis designates the post-adjuvant timepoint as the most informative
+\cite{hoang2025}. The prognostic signal is, by general agreement, established.
+
+\section{The bottlenecks, and why they matter}
+\label{sec:gaps}
+
+\subsection{B1 --- The most used surrogate endpoint substitutes for nothing}
+
+Castet \emph{et al.} \cite{castet2025} conducted the most complete surrogacy
+validation to date in biliary tract cancer: 41~studies, 88~arms,
+7{,}817~patients at trial level, plus 2{,}506~patients at individual level.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+\textbf{Candidate endpoint} & \textbf{$R^2$ with overall survival} \\
+\midrule
+Progression-free survival & 0.71 \quad (95~\% CI: 0.56--0.86) \\
+Disease control rate & 0.39 \quad (0.14--0.64) \\
+\textbf{Objective response rate} & \textbf{0.01} \quad (0--0.08) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent And at individual level, ``a responder analysis found no association
+between response and survival''.
+
+A coefficient of determination of 0.01 means response rate explains
+\emph{nothing} of the variation in overall survival between arms. Yet this
+endpoint remains in use as a primary endpoint, including in phase~3 trials
+published in leading journals \cite{yang2025}. The gap between what is measured
+and what matters is, here, maximal.
+
+\subsection{B2 --- Prognostic is not useful}
+
+Circulating tumour DNA predicts relapse with remarkable power. It has not been
+shown that \emph{acting} on that prediction improves outcomes. Recent reviews
+are explicit: ``the clinical utility of ctDNA remains unproven''
+\cite{deplacido2025}, and ``a lack of randomized data showing that ctDNA-guided
+changes improve outcomes'' \cite{sahwan2025}.
+
+This is the classic distinction between a prognostic and a predictive marker,
+and the field often crosses it without establishing it. Guided escalation and
+de-escalation trials are under way \cite{meng2025}; their results will decide.
+
+\subsection{B3 --- Under-exploited longitudinal molecular trajectories}
+
+The daraxonrasib resistance work \cite{aronchik2026,sang2026} establishes a
+methodological fact whose reach extends beyond RAS: it is now possible to
+observe, across dozens of patients and non-invasively, \emph{how a tumour
+deforms under therapeutic pressure}. Paired before/at-progression samples
+constitute a new object of study.
+
+What is missing is not the data but the inference framework. Published analyses
+remain descriptive: emergent alterations are counted. Whether the
+\emph{trajectory} --- the order of appearance, the kinetics, the co-occurrence
+structure --- carries predictive information beyond the count is not, to our
+knowledge, treated with the required rigour.
+
+\subsection{B4 --- Effect modifiers nobody measures}
+
+Luan \emph{et al.} \cite{luan2026} retrospectively examined 1{,}052~adults
+treated with CD19-directed CAR T-cells for large B-cell lymphoma across seven
+centres. Each hour later in infusion time is associated with an increased risk
+of progression, relapse or death (hazard ratio 1.11; 95~\% CI: 1.03--1.20).
+One-year progression-free survival reaches 51.4~\% for infusions before noon
+against 35.2~\% after.
+
+The result is retrospective and needs prospective confirmation. But it
+illustrates a general point: variables of extreme banality --- the time of day
+--- can carry an effect of the same order of magnitude as the drugs, and appear
+in no protocol.
+
+\section{Three candidate directions}
+
+Ranked by expected value against cost of entry.
+
+\subsection{D1 --- Surrogate endpoint validation, by disease and by therapeutic
+class}
+
+\textbf{Why.} Castet \emph{et al.}'s work \cite{castet2025} is exemplary but
+covers \emph{one} cancer. How far response rate fails as a surrogate elsewhere
+is unknown, and above all whether its failure depends on \emph{therapeutic
+class} --- it is plausible that an endpoint valid for cytotoxic chemotherapy
+ceases to be so for antibody-drug conjugates or immunotherapy, whose response
+kinetics differ.
+
+\textbf{What would have to be shown.} A surrogacy analysis stratified by class,
+at two levels (trial and patient), with a pre-registered protocol and explicit
+quantification of the uncertainty on $R^2$.
+
+\textbf{Why it is within reach.} No new patient data is required: published
+trial data suffices at trial level. The obstacle is methodological, not
+logistical --- and methodology is precisely what this programme has
+demonstrated it can do, including by recognising its own design errors.
+
+\textbf{Risk.} Thankless, unspectacular work that cuts against established
+interests. That is also what makes it useful.
+
+\subsection{D2 --- The structure of resistance trajectories}
+
+\textbf{Why.} B3. The data exists, the inference framework is missing.
+
+\textbf{What would have to be shown.} That the temporal structure of alteration
+emergence predicts something --- duration of response, efficacy of a
+combination --- beyond what the plain count of present alterations predicts.
+With, mandatorily, a trivial comparator: the ``bag of alterations'' model with
+no order and no kinetics.
+
+\textbf{A warning from our own work.} This is exactly the kind of question on
+which we have already failed three times: a sophisticated structural
+descriptor, an apparent advantage, then the disappearance of that advantage
+under a more rigorous experimental design. Any resumption must begin with the
+trivial comparator and a calibration check, not with the descriptor.
+
+\textbf{Obstacle.} Access to paired samples, which belong to trial sponsors.
+
+\subsection{D3 --- Unprotocolised effect modifiers}
+
+\textbf{Why.} B4. A drug-sized effect, free to exploit if confirmed.
+
+\textbf{What would have to be shown.} First, replication of the circadian
+result in an independent cohort with a pre-specified design; retrospective
+multicentre analyses are fertile in chance correlations. Only then, a
+prospective trial of infusion timing.
+
+\textbf{Obstacle.} A retrospective signal of this kind may reflect
+organisational differences between centres --- later infusions being, for
+instance, those of more complex patients. The authors adjust for centre and
+several clinical variables, but residual confounding remains the principal
+danger.
+
+\section{What this review does not conclude}
+
+\begin{itemize}
+\item It does not say which treatment is better. It reports what published
+trials show, with their endpoints and their limits.
+\item It carries no clinical recommendation and must guide the care of no
+patient.
+\item It does not claim completeness: several major modalities --- CAR T-cells
+in solid tumours, neoantigen vaccines, targeted degraders, radioligands beyond
+PSMA --- are not covered, for want of enough search work to treat them
+honestly.
+\item It does not reopen the topological analysis programme. Direction~D2
+touches it by subject, not by method, and the warning in \S4.2 applies in full.
+\end{itemize}
+
+\section{Recommendation}
+
+If a single direction had to be chosen, it would be \textbf{D1}. It requires no
+patient access, no industrial collaboration, no experimental platform. It
+attacks a bottleneck whose demonstration already exists for one cancer and
+whose generality is unknown. And it rests on the one competence this programme
+has demonstrated unambiguously: building experimental designs that survive
+their own scrutiny, and publishing the result when they do not.
+
+\section*{Attribution}
+
+The references in this review come from PubMed. Each article is cited with its
+digital object identifier (DOI).
+
+\begin{thebibliography}{99}
+
+\bibitem{aronchik2026} I. Aronchik \emph{et al.},
+\emph{Acquired resistance to the RAS(ON) multi-selective inhibitor daraxonrasib
+guides rational combination therapy strategies in pancreatic cancer}, Nature
+Medicine \textbf{32}(8) (2026), 2865--2877.
+\texttt{doi:10.1038/s41591-026-04537-w}
+
+\bibitem{castet2025} F. Castet \emph{et al.},
+\emph{Association of candidate surrogate endpoints with overall survival in
+advanced biliary tract cancer}, Journal of Hepatology \textbf{83}(5) (2025),
+1102--1115. \texttt{doi:10.1016/j.jhep.2025.05.020}
+
+\bibitem{deplacido2025} P. De Placido et H. A. Parsons,
+\emph{Circulating tumor DNA in early-stage triple-negative breast cancer:
+clinical landscape and key open challenges}, Current Opinion in Oncology
+\textbf{37}(6) (2025), 534--545. \texttt{doi:10.1097/CCO.0000000000001180}
+
+\bibitem{harbeck2024} N. Harbeck \emph{et al.},
+\emph{Trastuzumab deruxtecan in HER2-positive advanced breast cancer with or
+without brain metastases: a phase 3b/4 trial}, Nature Medicine \textbf{30}(12)
+(2024), 3717--3727. \texttt{doi:10.1038/s41591-024-03261-7}
+
+\bibitem{hoang2025} T. Hoang \emph{et al.},
+\emph{Utility of circulating tumor DNA to detect minimal residual disease in
+colorectal cancer: A systematic review and network meta-analysis},
+International Journal of Cancer \textbf{157}(4) (2025), 722--740.
+\texttt{doi:10.1002/ijc.35442}
+
+\bibitem{ismaili2026} N. Ismaili,
+\emph{Redefining standards: a comprehensive systematic review of practice
+changing advances in GU oncology from ASCO and ESMO 2025}, Frontiers in
+Endocrinology \textbf{17} (2026), 1780259.
+\texttt{doi:10.3389/fendo.2026.1780259}
+
+\bibitem{luan2026} D. Luan \emph{et al.},
+\emph{Time of day of CAR T-cell infusion and outcomes in large B-cell
+lymphoma}, Blood \textbf{147}(12) (2026), 1315--1322.
+\texttt{doi:10.1182/blood.2025031476}
+
+\bibitem{meng2025} L. Meng, A. Khorasanchi et R. Jain,
+\emph{Advancing Bladder Cancer Management: The Role of Neoadjuvant and Adjuvant
+Therapies and Biomarkers in Muscle Invasive Bladder Cancer}, Current Treatment
+Options in Oncology \textbf{26}(11) (2025), 929--942.
+\texttt{doi:10.1007/s11864-025-01355-z}
+
+\bibitem{sahwan2025} O. Sahwan \emph{et al.},
+\emph{Circulating Tumor DNA (ctDNA) in Gastroesophageal Adenocarcinoma (GEA):
+Evidence and Emerging Applications}, Cancers \textbf{17}(22) (2025), 3692.
+\texttt{doi:10.3390/cancers17223692}
+
+\bibitem{sang2026} B. Sang \emph{et al.},
+\emph{Disrupted molecular glue complex drives RAS inhibitor resistance}, Cell
+\textbf{189}(10) (2026), 2918--2933.
+\texttt{doi:10.1016/j.cell.2026.03.031}
+
+\bibitem{sharma2026} M. R. Sharma \emph{et al.},
+\emph{Phase I Study of Telisotuzumab Adizutecan (Temab-A, ABBV-400), a Novel
+c-Met Antibody-Drug Conjugate, in Patients With Late-Line Colorectal Cancer and
+Advanced Solid Tumors}, Journal of Clinical Oncology \textbf{44}(20) (2026),
+1876--1888. \texttt{doi:10.1200/JCO-25-01525}
+
+\bibitem{xue2026} S. Xue \emph{et al.},
+\emph{Reversal of KRAS G12D inhibitor resistance by nimotuzumab via MEK/ERK-
+mediated unfolded protein response in pancreatic cancer}, Cancer Letters
+\textbf{656} (2026), 218684. \texttt{doi:10.1016/j.canlet.2026.218684}
+
+\bibitem{yang2025} Y. Yang \emph{et al.},
+\emph{Izalontamab brengitecan, an EGFR and HER3 bispecific antibody-drug
+conjugate, versus chemotherapy in heavily pretreated recurrent or metastatic
+nasopharyngeal carcinoma: a multicentre, randomised, open-label, phase 3 study
+in China}, The Lancet \textbf{406}(10516) (2025), 2235--2243.
+\texttt{doi:10.1016/S0140-6736(25)01954-3}
+
+\end{thebibliography}
+
+\end{document}
