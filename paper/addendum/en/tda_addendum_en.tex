@@ -1,0 +1,330 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathpazo}
+\usepackage[expansion=false]{microtype}
+\newcommand{\og}{\guillemotleft\,}
+\newcommand{\fg}{\,\guillemotright}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+
+\captionsetup{font=small,labelfont=bf}
+\setlist{itemsep=1pt,topsep=3pt,parsep=0pt}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{0.8em}{}
+
+\theoremstyle{plain}
+\newtheorem{theoreme}{Theorem}
+\newtheorem{proposition}[theoreme]{Proposition}
+\newtheorem{lemme}[theoreme]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theoreme]{Definition}
+\theoremstyle{remark}
+\newtheorem{remarque}[theoreme]{Remark}
+
+\definecolor{codebg}{gray}{0.97}
+\definecolor{codekw}{RGB}{40,77,105}
+\definecolor{codecm}{RGB}{120,120,120}
+
+\lstdefinestyle{lean}{
+  backgroundcolor=\color{codebg},
+  basicstyle=\ttfamily\scriptsize,
+  keywordstyle=\color{codekw}\bfseries,
+  commentstyle=\color{codecm}\itshape,
+  breaklines=true,
+  frame=single,
+  framerule=0.3pt,
+  rulecolor=\color{gray!40},
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  morekeywords={theorem,lemma,def,noncomputable,abbrev,variable,namespace,end,
+    intro,exact,apply,rintro,rcases,obtain,constructor,refine,have,show,rw,
+    linarith,norm_num,fun,Prop,Type,by,at,with,this,structure},
+  morecomment=[n]{/-}{-/},
+  morecomment=[l]{--},
+  literate=
+    {ℝ}{{$\mathbb{R}$}}1 {ℕ}{{$\mathbb{N}$}}1
+    {ε}{{$\varepsilon$}}1 {δ}{{$\delta$}}1 {σ}{{$\sigma$}}1 {τ}{{$\tau$}}1
+    {ρ}{{$\rho$}}1 {α}{{$\alpha$}}1 {β}{{$\beta$}}1 {ι}{{$\iota$}}1
+    {∀}{{$\forall$}}1 {∃}{{$\exists$}}1 {∈}{{$\in$}}1 {∉}{{$\notin$}}1
+    {≤}{{$\leq$}}1 {≥}{{$\geq$}}1 {≠}{{$\neq$}}1 {→}{{$\to$}}1
+    {↔}{{$\leftrightarrow$}}1 {∧}{{$\wedge$}}1 {∨}{{$\vee$}}1 {¬}{{$\neg$}}1
+    {⊆}{{$\subseteq$}}1 {⟨}{{$\langle$}}1 {⟩}{{$\rangle$}}1
+    {×}{{$\times$}}1 {ˢ}{{$^{\mathrm{s}}$}}1 {∅}{{$\emptyset$}}1
+    {₀}{{$_0$}}1 {₁}{{$_1$}}1 {₂}{{$_2$}}1 {²}{{$^2$}}1
+    {‖}{{$\Vert$}}1 {∞}{{$\infty$}}1 {·}{{$\cdot$}}1 {⟹}{{$\Longrightarrow$}}1
+}
+\lstset{style=lean}
+
+\newcommand{\tiera}{\textbf{\textsf{A}}}
+\newcommand{\tierb}{\textbf{\textsf{B}}}
+\newcommand{\tierc}{\textbf{\textsf{C}}}
+
+\newenvironment{callout}
+  {\begin{center}\begin{minipage}{0.94\textwidth}\vspace{2pt}\hrule\vspace{6pt}\small}
+  {\vspace{6pt}\hrule\vspace{2pt}\end{minipage}\end{center}}
+
+\title{\bfseries The Topological Advantage Vanishes a Third Time\\[4pt]
+\large Addendum: prior art, an experimental-design flaw,\\
+and the failure of gate G0$'$}
+
+\author{%
+Xavier Callens\thanks{SocrateAI Lab, Cagnes-sur-Mer, France. Corresponding author.}
+\and Aurélia Callens\thanks{AgoraAI Education \& Bioinformatics Initiative.}
+\and Henry Maurin, MD\thanks{Independent practitioner, Doctor of Medicine.}}
+
+\date{Addendum to the follow-up study --- 7 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+The follow-up study concluded that persistent homology is not more powerful but
+more \emph{specific} than a correlational statistic, and proposed a gate G0$'$
+built on that specificity. This addendum withdraws that conclusion.
+
+Two corrections, one bibliographic, one experimental.
+
+\textbf{Prior art.} A PubMed search surfaces three works the follow-up should
+have cited. Lim and Qiu \cite{lim2024} propose five scores to distinguish
+``cluster-like'' from ``trajectory-like'' data, one based on persistent homology
+and four topology-free, validated on 12{,}000 simulated and 169 real datasets.
+Karin \emph{et al.} \cite{karin2023} publish in \emph{Nature Biotechnology} a
+\emph{spectral} method with topological priors that explicitly separates
+periodic from linear signals --- the very discrimination G0$'$ asks for, solved
+without persistent homology. Schwabe \emph{et al.} \cite{schwabe2020} show by
+\emph{linear} analysis that the cell cycle traces a \emph{planar} circular
+trajectory driven by only two components.
+
+\textbf{Design flaw.} The follow-up's specificity index rested on a one-sample
+test against a permutation null that destroys all structure. That design
+mechanically favours $H_1$: it asks each statistic whether it differs from
+\emph{noise}, when the question posed is whether it distinguishes \emph{two
+forms of structure}. The correct test, with no direction imposed, measures the
+separation between ``cycle'' and ``linear gradient'' datasets by area under the
+ROC curve.
+
+\textbf{Corrected result.} Three statistics achieve perfect separation
+(AUC = 1.000): $H_1$, the variance share of the first two components, and an
+elementary hollowness measure. The latter two use no topology at all.
+\textbf{Gate G0$'$ is not cleared}: this is a tie, not superiority.
+
+This is the third time in this programme that an apparent topological advantage
+has vanished under a more rigorous experimental design. That pattern is now the
+most robust result of the entire body of work.
+\end{abstract}
+
+\begin{callout}
+\textbf{Scope.} Methodological addendum. No patient data, no animal experiment.
+All results come from simulated data. No statement should be read as a clinical
+recommendation.
+\end{callout}
+
+\section{Prior art the follow-up missed}
+
+\subsection{Lim and Qiu: the same family of question}
+
+Lim and Qiu \cite{lim2024} propose five scores to decide whether an scRNA-seq
+dataset looks like a collection of distinct clusters or a continuum of
+progression: entropy of the pairwise distance distribution, persistent homology,
+vector magnitude, Ripley's $K$ function, and degrees of connectivity. Validated
+on 12{,}000 simulated datasets and then 169 real datasets drawn from benchmark
+studies.
+
+This is the same family of question as ours: discriminating \emph{forms} of
+structure rather than detecting an effect. The ``which question does the method
+answer'' framing is therefore not new.
+
+Two differences remain, and they are precise. The authors use only $H_0$ ---
+``we specifically used 0-dimensional persistent homology'' --- where our work
+concerns $H_1$. And their axis opposes clusters to trajectories, whereas a cycle
+and a monotone gradient both fall on the ``trajectory'' side of their taxonomy;
+they list ``cycle'' among the presumed trajectory geometries. Their framework
+therefore conflates exactly what our $H_1$ separated. The authors acknowledge
+this: ``The concept of clusterness and trajectoriness may not be sufficient to
+fully capture the rich geometry that scRNA-seq data can exhibit.''
+
+A side result of their work strengthens ours: across 169 datasets chosen as
+benchmarks by earlier studies, measured and presumed geometry agree in only
+about 70~\% of cases.
+
+\subsection{scPrisma: G0$'$'s problem, already solved without topology}
+
+Karin, Bornfeld and Nitzan \cite{karin2023} publish in \emph{Nature
+Biotechnology} a spectral method with topological priors that ``decouples,
+enhances and filters different classes of biological processes \ldots\ such as
+periodic and linear signals'', applied to the cell cycle in HeLa cells,
+circadian rhythm and liver zonation.
+
+This is the discrimination our gate G0$'$ proposed as its test, handled without
+persistent homology and published in a leading journal.
+
+\subsection{Schwabe \emph{et al.}: the cell cycle is planar}
+
+Schwabe \emph{et al.} \cite{schwabe2020} establish by \emph{linear} analysis
+that cells move along a \emph{planar} circular trajectory in transcriptome space
+during the cycle, and that ``only two dynamic components \ldots\ drive
+transcriptome dynamics''.
+
+If the real cell cycle is planar and of rank~2, a linear method should suffice
+to detect it. The test case G0$'$ proposed --- cell-cycle phase --- was
+therefore the least favourable possible ground for a topological argument.
+
+\section{The experimental-design flaw}
+
+The follow-up's specificity index was computed as power on a cycle minus power
+on a linear gradient, each power measured by a one-sample test against a
+permutation null.
+
+That design carries a bias. Permutation destroys \emph{all} structure, so each
+statistic is asked whether it can distinguish itself from \emph{noise}. A
+statistic that measures ``is there structure'' then fires on both conditions and
+scores zero, not because it cannot tell the two forms apart, but because it was
+never asked to.
+
+One symptom revealed it. We added spectral degeneracy $\lambda_2/\lambda_1$ as a
+comparator --- it tends to~1 for a planar circle and to~0 for a monotone
+gradient, a purely linear periodicity test in the spirit of scPrisma. Under the
+one-sample design this statistic scores a power of 0.00 \emph{everywhere},
+including on a strong cycle. The reason is that isotropic noise is also
+maximally degenerate: for this statistic, the permutation null resembles what it
+is meant to detect. Its test direction is undefined against that null.
+
+\section{The corrected test}
+
+The right design compares not against noise but between the two forms of
+structure: does a statistic separate ``cycle'' datasets from ``linear
+gradient'' datasets? We measure area under the ROC curve, which depends on no
+direction chosen in advance.
+
+\begin{center}
+\small
+\begin{tabular}{@{}llrr@{}}
+\toprule
+\textbf{statistic} & \textbf{type} & \textbf{AUC} & $|\mathrm{AUC}-0.5|$ \\
+\midrule
+$H_1$ (maximum gap)         & TDA & \textbf{1.000} & \textbf{0.500} \\
+$H_1$ total persistence     & TDA & 0.679 & 0.179 \\
+PC1--2 variance share       & baseline & \textbf{1.000} & \textbf{0.500} \\
+spectral degeneracy         & baseline & 0.894 & 0.394 \\
+angular entropy             & baseline & 0.844 & 0.344 \\
+hollowness                  & baseline & \textbf{1.000} & \textbf{0.500} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent 40 datasets per condition, approximate standard error 0.046. See
+Figure~\ref{fig:auc}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_auc_en.pdf}
+\caption{(a)~The original design's specificity index, which gave 0.93 to $H_1$
+and 0.00 to PC1--2 variance. (b)~Discriminating power under the corrected
+design: three statistics separate the two forms perfectly, two of them with no
+topology at all. The apparent advantage in panel (a) was an artefact of the
+design.}
+\label{fig:auc}
+\end{figure}
+
+\textbf{Three statistics achieve perfect separation}, two of them topology-free.
+The gap between the best topological statistic and the best baseline is zero.
+\textbf{Gate G0$'$ is not cleared.}
+
+We note further that the ``weak cycle'' condition is not stably estimated:
+$H_1$'s power there is 0.17 under one seed and 0.00 under another, at 30 studies
+and a standard error of 0.07. No conclusion should be drawn from it.
+
+\section{The pattern, which is the real result}
+
+Three times in this programme, an apparent topological advantage has vanished
+under a more rigorous experimental design.
+
+\begin{center}
+\small
+\begin{tabular}{@{}llp{6.4cm}@{}}
+\toprule
+\textbf{Stage} & \textbf{Claimed advantage} & \textbf{What dissolved it} \\
+\midrule
+Version 2 & Detection from 4~\% against 18~\% for the baseline, on a loop effect
+& The Gaussian generative model masked an exchangeability flaw; the advantage
+does not survive realistic counts \\
+\addlinespace
+Follow-up & Specificity index 0.93 against 0.00 & The one-sample test against a
+noise null never posed the specificity question; the direct test gives a perfect
+tie \\
+\addlinespace
+Addendum & --- & --- \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+To which, at protocol level, add an invalid null in the single-cell experiment
+and four flaws in our Mapper implementation, all caught by the controls
+version~3 mandates.
+
+That pattern is now the most robust result of the entire body of work. It does
+not say topological data analysis is worthless. It says a measured topological
+advantage is fragile to experimental design, and that one should suspect the
+design before celebrating the advantage.
+
+\section{What this addendum does not conclude}
+
+\begin{itemize}
+\item It refutes neither Lim and Qiu, nor scPrisma, nor Schwabe \emph{et al.}
+Those works are not tested here; they are cited because they precede and frame
+our questions.
+\item It reopens no therapeutic line.
+\item It does not conclude that persistent homology is inferior: the data show a
+tie on the discrimination task tested, not a disadvantage.
+\item It does not treat multiparameter persistence, still open.
+\end{itemize}
+
+\section{Revising the gate}
+
+G0$'$ required a topological descriptor to distinguish two forms of structure
+that a correlational statistic conflates. The corrected test shows that, on loop
+against gradient, none of them conflates the two.
+
+A gate G0$''$ that would mean something must demand more: a regime in which a
+topological descriptor beats, on real annotated data, both an elementary
+geometric baseline \emph{and} a published spectral method such as scPrisma. We
+do not propose this gate as a programme: we state it so that anyone resuming
+this line knows what would have to be shown.
+
+\begin{thebibliography}{9}
+
+\bibitem{lim2024} H. S. Lim and P. Qiu,
+\emph{Quantifying the clusterness and trajectoriness of single-cell RNA-seq
+data}, PLoS Computational Biology \textbf{20}(2) (2024), e1011866.
+\texttt{doi:10.1371/journal.pcbi.1011866}
+
+\bibitem{karin2023} J. Karin, Y. Bornfeld and M. Nitzan,
+\emph{scPrisma infers, filters and enhances topological signals in single-cell
+data using spectral template matching}, Nature Biotechnology \textbf{41}(11)
+(2023), 1645--1654. \texttt{doi:10.1038/s41587-023-01663-5}
+
+\bibitem{schwabe2020} D. Schwabe, S. Formichetti, J. P. Junker, M. Falcke and
+N. Rajewsky, \emph{The transcriptome dynamics of single cells during the cell
+cycle}, Molecular Systems Biology \textbf{16}(11) (2020), e9946.
+\texttt{doi:10.15252/msb.20209946}
+
+\bibitem{hernandez2025} E. Hernández-Lemus,
+\emph{Topological data analysis in single cell biology}, Frontiers in
+Immunology \textbf{16} (2025), 1615278.
+\texttt{doi:10.3389/fimmu.2025.1615278}
+
+\end{thebibliography}
+
+\end{document}
