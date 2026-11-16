@@ -1,0 +1,463 @@
+\title{\bfseries Personnaliser sur de petits effectifs\\[4pt]
+\large Une étude pré-enregistrée insuffisante, quatre simulations, et une boucle
+de recherche automatique mise à l'épreuve sur cinq essais randomisés}
+\author{Xavier Callens\thanks{SocrateAI Lab, Cagnes-sur-Mer, France. Correspondance.}
+\and Aurélia Callens\thanks{AgoraAI Education \& Bioinformatics Initiative.}
+\and Henry Maurin, MD\thanks{Praticien indépendant, docteur en médecine.}}
+\date{Note de recherche V --- 16 novembre 2026}
+\renewcommand{\abstractname}{Résumé}
+\renewcommand{\refname}{Références}
+\renewcommand{\tablename}{Tableau}
+\emergencystretch=2em
+\hyphenation{bio-mar-queur bio-mar-queurs ran-do-mi-sé ran-do-mi-sés
+in-ter-ac-tion in-ter-valle per-son-na-li-sa-tion dé-ve-lop-pe-ment
+hy-po-thèse hy-po-thèses}
+\begin{document}
+\maketitle
+\begin{abstract}
+\noindent
+Cette note rend compte de trois travaux menés le même jour, chacun
+pré-enregistré avant de toucher aux données.
+
+\textbf{(1)} L'étude annoncée dans la note~IV --- l'affirmation \og pas de
+bénéfice chez les patients négatifs\fg{} est-elle déterminée par les
+intervalles publiés ? --- rend le verdict \textbf{insuffisant} : la requête
+fixée d'avance ne livre que trois publications exploitables, contre un minimum
+de huit. Conformément au protocole, la formulation de la note~IV a été
+restreinte aux cas examinés.
+
+\textbf{(2)} Quatre simulations chiffrent ce qu'un petit effectif permet de
+conclure. À 60 patients, une aire sous la courbe validée correctement varie
+de 0,39 à 0,78 d'un échantillon à l'autre pour un même modèle ; essayer huit
+modèles sur du bruit pur et garder le meilleur donne 0,59 en moyenne. Les
+modèles de fondation tabulaires, conçus pour ce régime, n'ont pas pu être
+exécutés ici ; la littérature de 2026 les situe à parité avec les méthodes
+établies sur données cliniques.
+
+\textbf{(3)} Une boucle inspirée d'\emph{autoresearch} (Karpathy, 2026) a
+essayé treize hypothèses pour mieux prédire qui bénéficie d'un traitement,
+sur cinq essais randomisés publics. Sur l'essai principal, la boucle fait
+monter sa métrique de 1,37 à 1,98 ; l'échantillon de contrôle verrouillé ne
+confirme rien ($z = -0{,}41$), et la même boucle rejouée sur des traitements
+permutés atteint 1,42 en moyenne et dépasse 1,96 dans 38~\% des cas.
+\textbf{Verdict pré-enregistré : personnalisation non trouvée sur ce jeu.}
+Aucune recommandation thérapeutique n'est formulée.
+\end{abstract}
+
+\section{L'étude \og non-bénéfice\fg{} : verdict insuffisant}
+
+Le protocole (\texttt{protocol/PREREG-nonbenefit.md}, enregistré avant la
+requête) fixait la question, la requête PubMed, les critères, une marge
+principale de 0,80 et un tableau de verdict exigeant au moins huit
+publications. Résultat : 24 notices, dont 4 exclues parce que nous les avions
+déjà lues (ce sont elles qui avaient suggéré l'hypothèse), 4 qui ne sont pas
+des analyses originales d'essais, 13 dont le résumé ne donne pas l'effet du
+traitement dans le sous-groupe \og négatif\fg{} avec son intervalle, et
+\textbf{3 éligibles}.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}llccl@{}}
+\toprule
+Publication & Essai & Sous-groupe négatif & $n$ & À la marge 0,80\\
+\midrule
+Thompson 2026 \cite{thompson2026} & SWOG-8814 & 0,91 (0,49--1,68) & 197 & indéterminé\\
+Leo 2026 \cite{leo2026} & OAK & 0,94 (0,78--1,13) & 518 & indéterminé\\
+Shen 2026 \cite{shen2026} & ARISTOTLE & 1,29 (0,85--1,95) & 226 & non-bénéfice déterminé\\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Déjà lues avant l'enregistrement, hors décompte :}}\\
+Spratt 2023 \cite{spratt2023} & RTOG 9408 & 0,92 (0,59--1,43) & 1051 & indéterminé\\
+Armstrong 2025 \cite{armstrong2025} & RTOG 9202 & 1,06 (0,61--1,84) & 407 & indéterminé\\
+Parker 2026 \cite{parker2026} & STAMPEDE & 0,83 (0,63--1,09) & 869 & indéterminé\\
+\bottomrule
+\end{tabular}
+\caption{Rapports de risque et intervalles à 95~\% publiés, dans le
+sous-groupe présenté comme bénéficiant moins. D'après PubMed.}
+\end{table}
+
+Deux sur trois sont indéterminées à la marge principale ; une sur trois à
+0,70 ; trois sur trois à 0,90. \textbf{Avec trois cas, le protocole interdit
+toute affirmation générale}, dans un sens comme dans l'autre, et imposait de
+ramener la note~IV aux seuls cas examinés. C'est fait.
+
+Deux remarques, non prévues au protocole et à lire comme telles. D'abord la
+publication qui ne conclut \emph{pas} à l'absence de bénéfice est aussi la
+plus prudente : Thompson 2026 qualifie son interaction ($p = 0{,}053$) de
+suggestive et demande une validation prospective. Ensuite, la cause de
+l'insuffisance est elle-même un constat : treize résumés sur vingt-quatre
+donnent l'effet dans le sous-groupe favorable, ou une valeur $p$
+d'interaction, sans chiffrer ce qui se passe chez les autres. Or c'est ce
+second chiffre qui fonde la décision de ne pas traiter.
+
+\section{Ce qu'un petit effectif permet de conclure}
+
+Le script \texttt{sim/small\_n\_checks.py} (graines fixées, données
+synthétiques dont la vérité est connue) produit les quatre tableaux qui
+suivent. Ils portent sur l'\emph{évaluation}, et valent donc pour tout
+modèle, ancien ou nouveau.
+
+\paragraph{A et B. Une mesure validée correctement reste très imprécise, et
+ne dit pas quel modèle est le meilleur.} Cinquante variables dont cinq
+informatives ; régression logistique pénalisée et forêt aléatoire ;
+validation croisée sans fuite. La \og vraie\fg{} performance est celle du
+modèle entraîné sur $n$ patients, mesurée sur 5\,000 autres.
+
+\begin{center}\small
+\begin{tabular}{@{}rcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Régression} & \multicolumn{2}{c}{Forêt}\\
+$n$ & AUC vraie & AUC validée, 95~\% des échantillons & AUC vraie &
+déclarée gagnante\\
+\midrule
+40 & 0,57 & 0,36 -- 0,81 & 0,55 & 42~\% des échantillons\\
+60 & 0,59 & 0,39 -- 0,78 & 0,57 & 40~\%\\
+100 & 0,60 & 0,44 -- 0,74 & 0,58 & 37~\%\\
+200 & 0,64 & 0,51 -- 0,72 & 0,60 & 25~\%\\
+500 & 0,70 & 0,63 -- 0,74 & 0,65 & 3~\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+À 60 patients, le même procédé appliqué à la même population rend, selon
+l'échantillon tiré, une valeur entre 0,39 et 0,78. Et la forêt, moins bonne
+en moyenne sur ce problème, est déclarée gagnante quatre fois sur dix.
+Affirmer qu'un modèle \og bat\fg{} un autre sur quelques dizaines de patients
+n'est donc, en général, pas une affirmation vérifiable.
+
+\paragraph{C. À petit effectif, c'est l'information préalable qui compte.}
+Deux mille variables dont dix informatives. L'\og oracle\fg{} est la même
+régression, limitée aux dix bonnes variables connues d'avance.
+
+\begin{center}\small
+\begin{tabular}{@{}rcccc@{}}
+\toprule
+$n$ & Ridge & Lasso & Forêt & Oracle\\
+\midrule
+40 & 0,52 & 0,51 & 0,50 & 0,74\\
+100 & 0,54 & 0,54 & 0,51 & 0,79\\
+200 & 0,55 & 0,62 & 0,52 & 0,81\\
+500 & 0,58 & 0,71 & 0,53 & 0,82\\
+1000 & 0,61 & 0,74 & 0,56 & 0,82\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Aucun algorithme ne rattrape, à 100 patients, ce que donne le fait de savoir
+où regarder. C'est l'idée même des modèles de fondation : apporter de
+l'extérieur une connaissance que l'échantillon ne peut pas fournir. La
+question devient alors de savoir si la connaissance apportée est la bonne.
+
+\paragraph{D. Essayer huit modèles et garder le meilleur.} Données
+\emph{sans aucun signal} ; chaque modèle est validé sans fuite.
+
+\begin{center}\small
+\begin{tabular}{@{}rcccc@{}}
+\toprule
+$n$ & Un seul modèle & Meilleur des huit & Part au-dessus de 0,60 & de 0,65\\
+\midrule
+40 & 0,52 & 0,62 & 58~\% & 37~\%\\
+60 & 0,50 & 0,59 & 48~\% & 20~\%\\
+100 & 0,50 & 0,56 & 27~\% & 8~\%\\
+200 & 0,50 & 0,55 & 12~\% & 1~\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+La note~IV montrait qu'une fuite fabrique un classifieur parfait. Ici il n'y
+a aucune fuite : le biais vient du seul fait de choisir après coup. C'est
+exactement ce que fait une boucle de recherche automatique, et c'est ce que
+la section~\ref{sec:boucle} mesure sur données réelles.
+
+\section{Les modèles récents conçus pour les petits effectifs}
+
+Les modèles de fondation tabulaires sont pré-entraînés sur des millions de
+tableaux synthétiques et prédisent en une passe, sans ajustement. Le premier
+à avoir fait référence, TabPFN, annonçait surpasser les méthodes antérieures
+jusqu'à 10\,000 lignes \cite{hollmann2025}. La famille a évolué vite : un
+rapport technique de mai 2026 décrit TabPFN-3, étendu à un million de lignes,
+dont les poids sont publiés sous une licence qui exclut l'usage commercial ou
+en production \cite{tabpfn3}. D'autres familles existent (TabICL, Mitra).
+
+Trois travaux de 2026 tempèrent l'enthousiasme, et nous les rapportons parce
+qu'ils portent précisément sur notre terrain.
+\begin{itemize}
+\item Un banc d'essai de 142 jeux et 11 modèles, signé en partie par les
+auteurs de TabPFN, conclut que ces modèles excellent sur des données petites
+à moyennes et indépendantes, mais que les arbres et réseaux classiques
+dominent encore sur les données groupées, temporelles, volumineuses ou de
+grande dimension \cite{purucker2026}.
+\item Sur douze tâches cliniques binaires, TabPFN~2.5 dépasse le meilleur
+modèle établi dans deux cas sur douze, avec des écarts d'aire sous la courbe
+le plus souvent inférieurs à 0,01 \cite{shaktah2026}. Les cohortes vont de 788
+à 139\,528 patients : ce n'est pas le régime des très petits effectifs.
+\item Une simulation pré-enregistrée contre le risque vrai conclut que ces
+modèles ne sont pas un raccourci vers des probabilités bien calibrées, et que
+3\,000 patients n'y suffisent souvent pas, quel que soit le modèle
+\cite{ebrahim2026}. Ce dernier travail est une prépublication d'un seul
+auteur.
+\end{itemize}
+
+Pour l'épigénétique, une contrainte pratique s'ajoute : le modèle documente
+un usage jusqu'à 2\,000 variables pour TabPFN-3, quand une puce de méthylation en mesure
+plusieurs centaines de milliers. Il faut donc réduire d'abord, et cette
+réduction est l'étape où la fuite de la note~IV se produit.
+
+\textbf{Nous n'avons exécuté aucun de ces modèles.} L'environnement de
+calcul refuse l'accès à Hugging Face et au dépôt de PyTorch ; nous
+n'avons pas contourné ce refus. Une recherche PubMed renvoie 34 notices
+associant TabPFN et cancer ; nous ne les avons pas lues.
+
+\section{Une boucle de recherche automatique, treize hypothèses}
+\label{sec:boucle}
+
+\paragraph{Ce qui est repris d'\emph{autoresearch}.} Le dépôt de Karpathy
+\cite{karpathy2026} laisse un agent modifier un fichier d'entraînement,
+lancer un essai de cinq minutes, garder le changement si une métrique unique
+s'améliore, et recommencer ; le fichier d'évaluation est fixe. Il entraîne un
+petit modèle de langage sur processeur graphique : nous ne l'avons pas
+exécuté. Nous en avons repris la structure --- évaluation figée, métrique
+unique, règle \og garder si mieux\fg{} --- avec treize hypothèses fixées
+d'avance dans le code, et ajouté deux garde-fous que la section précédente
+rend nécessaires : un \textbf{échantillon de contrôle verrouillé} (40~\% des
+patients, consulté une seule fois) et des \textbf{boucles nulles} (la boucle
+entière rejouée cinquante fois sur des traitements permutés, où aucun effet
+différentiel ne peut exister).
+
+\paragraph{Données.} Une recherche sur Hugging Face n'a trouvé, en oncologie,
+que des jeux synthétiques ou textuels, et non des données individuelles
+d'essais randomisés ; le site n'est de toute façon pas joignable depuis
+l'environnement de calcul. Nous avons utilisé cinq essais randomisés anciens,
+publics, distribués avec le paquet Python \texttt{SurvSet}
+\cite{drysdale2022} : chimiothérapie adjuvante du cancer du côlon (principal,
+619 patients) \cite{moertel1990}, GBSG2 (sein), l'essai d'\oe strogènes dans
+le cancer de la prostate, ECOG 1684 (mélanome) et l'essai des Vétérans
+(poumon). Ils comportent quelques covariables cliniques, aucune donnée
+moléculaire.
+
+\paragraph{Métrique.} Chaque candidat produit un score de bénéfice prédit,
+calculé hors pli. La métrique est l'opposé du $z$ du terme traitement
+$\times$ score dans un modèle de Cox : elle vaut zéro en moyenne s'il n'y a
+rien à personnaliser.
+
+\paragraph{Résultat sur l'essai principal.}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}llcl@{}}
+\toprule
+ & Hypothèse & Métrique & \\
+\midrule
+H0 & référence : Cox, toutes interactions, pénalité ridge & $+1{,}37$ & \\
+H1 & pénalité $\times 10$ & $+1{,}47$ & gardée\\
+H2 & pénalité $\div 10$ & $+1{,}37$ & \\
+H3 & pénalité L1 & $0{,}00$ & score constant\\
+H4 & un modèle de Cox par bras & $+1{,}60$ & gardée\\
+H5 & forêt de survie par bras & $+1{,}21$ & \\
+H6 & \emph{boosting} de survie par bras & $+1{,}32$ & \\
+H7 & bénéfice proportionnel au risque & $+0{,}35$ & \\
+H8 & transformations non linéaires & $+1{,}55$ & \\
+H9 & issue binaire à horizon fixe & $0{,}00$ & \\
+H10 & covariables modifiées \cite{tian2014} & $+1{,}82$ & gardée\\
+H11 & trois covariables les plus pronostiques & $+0{,}39$ & \\
+H12 & agrégation \emph{bootstrap} & $+1{,}98$ & gardée\\
+H13 & forêt unique, traitement en variable & $+1{,}35$ & \\
+\bottomrule
+\end{tabular}
+\caption{Essai côlon, échantillon de développement (372 patients, 175
+décès). Chaque hypothèse est appliquée à la meilleure configuration
+courante.}
+\end{table}
+
+La boucle \og progresse\fg{} de 1,37 à 1,98, et franchit le seuil
+conventionnel de 1,96. Voici ce que valent ces chiffres.
+
+\begin{center}\small
+\begin{tabular}{@{}lc@{}}
+\toprule
+Contrôle verrouillé (247 patients, 116 décès), modèle final : $z$ & $-0{,}41$\\
+\quad effet du traitement, bénéfice prédit élevé & 0,71 (0,42--1,20)\\
+\quad effet du traitement, bénéfice prédit faible & 0,65 (0,38--1,08)\\
+Contrôle verrouillé, référence H0 : $z$ & $-0{,}63$\\
+\midrule
+Boucles nulles, modèle unique H0 : métrique moyenne & $-0{,}08$\\
+Boucles nulles, après treize hypothèses : métrique moyenne & $+1{,}42$\\
+\quad 95\textsuperscript{e} centile & $+2{,}79$\\
+\quad part dépassant $+1{,}96$ & 38~\%\\
+Valeur $p$ de la boucle réelle, corrigée de la sélection & 0,37\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Le seuil à atteindre sur le contrôle était $z \leq -1{,}96$. Le modèle final
+n'y sépare rien : les patients à bénéfice prédit \og élevé\fg{} ne
+bénéficient pas davantage que les autres, et le modèle retenu par la boucle
+fait un peu moins bien que la référence qu'elle était censée améliorer.
+Surtout, \textbf{treize essais sur des données où il n'y a rien à trouver
+produisent 1,42 en moyenne, et un résultat \og significatif\fg{} plus d'une
+fois sur trois}. Le gain observé (de 1,37 à 1,98) est de l'ordre de ce que la
+sélection fabrique seule.
+
+Verdict selon le tableau fixé d'avance : aucune des deux conditions n'est
+remplie, donc \textbf{personnalisation non trouvée sur ce jeu} --- et non
+\og inexistante\fg{}. La prédiction du protocole est confirmée ; elle était
+peu risquée, puisque le contrôle ne compte que 116 décès quand la note~IV en
+demandait plus de 260 pour détecter une interaction forte.
+
+\paragraph{Les quatre autres essais (descriptif, sans verdict).}
+
+\begin{center}\small
+\begin{tabular}{@{}lrcccc@{}}
+\toprule
+ & & \multicolumn{2}{c}{Métrique de développement} &
+\multicolumn{2}{c}{$z$ sur le contrôle}\\
+Essai & $n$ & H0 & après la boucle & H0 & modèle final\\
+\midrule
+GBSG2 & 686 & $+3{,}28$ & $+3{,}95$ & $+0{,}90$ & $+0{,}57$\\
+Prostate & 502 & $+1{,}53$ & $+2{,}68$ & $-1{,}20$ & $-1{,}02$\\
+ECOG 1684 & 284 & $+0{,}97$ & $+0{,}98$ & $+0{,}22$ & $+0{,}22$\\
+Vétérans & 137 & $-0{,}42$ & $+0{,}47$ & $-2{,}09$ & $-0{,}20$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Dans les cinq essais, la boucle améliore sa métrique. Sur le contrôle, le
+modèle final fait moins bien que la référence dans trois essais, jeu égal
+dans un, et dans le dernier (GBSG2) les deux vont dans le mauvais sens. GBSG2 est le cas le plus instructif : une métrique de 3,95, qui
+passerait pour une découverte, et un contrôle de signe contraire. Une seule
+évaluation sur dix franchit le seuil (Vétérans, référence H0, sur 56
+patients), là où la métrique de développement pointait dans l'autre sens ;
+sur dix évaluations, un franchissement fortuit n'a rien d'improbable.
+
+\paragraph{Vérification exploratoire, écrite après lecture des résultats.}
+L'écart de GBSG2 tient-il au découpage tiré ? Vingt découpages différents,
+modèle de référence seul ; le script est
+\texttt{sim/autoresearch\_posthoc.py}.
+
+\begin{center}\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Essai & Métrique dév., moyenne & Contrôle, moyenne & Corrélation &
+Contrôle franchi\\
+\midrule
+Côlon & $+1{,}03$ & $+0{,}13$ & $-0{,}63$ & 0/20\\
+GBSG2 & $+0{,}78$ & $-0{,}02$ & $-0{,}49$ & 0/20\\
+Prostate & $+1{,}75$ & $+1{,}74$ & $-0{,}82$ & 8/20\\
+ECOG 1684 & $-0{,}67$ & $-0{,}35$ & $-0{,}69$ & 0/20\\
+Vétérans & $+0{,}97$ & $+0{,}62$ & $-0{,}22$ & 4/20\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+(Le contrôle est ici compté positivement quand il va dans le sens attendu.)
+Deux enseignements. Le 3,28 de GBSG2 était un tirage : en moyenne la métrique
+y vaut 0,78 et le contrôle zéro. Et la corrélation est partout
+\emph{négative} : quand la moitié de développement reçoit par hasard plus que
+sa part du signal, la moitié de contrôle en reçoit moins. Un seul découpage
+peut donc tromper dans les deux sens. Seul l'essai prostate montre un signal
+cohérent entre les deux moitiés ; c'est aussi, de mémoire et sans l'avoir
+revérifié, un jeu classiquement utilisé pour illustrer une interaction entre
+traitement et covariables. Ces vingt découpages se recouvrent et ne sont pas
+indépendants : cette observation est une piste, pas un résultat.
+
+\section{Ce que cela change pour la suite}
+
+\begin{enumerate}
+\item \textbf{Une boucle automatique est un amplificateur de sélection.}
+L'utiliser pour chercher une meilleure personnalisation n'a de sens qu'avec
+un contrôle verrouillé et des boucles nulles ; sans eux, elle rapporte une
+progression dans tous les cas. Le coût est modeste : ici, cinquante boucles
+nulles tournent en un quart d'heure.
+\item \textbf{Le levier, à petit effectif, n'est pas l'algorithme.} Forêts et
+\emph{boosting} n'ont rien apporté sur ces cinq essais, et le tableau~C dit
+pourquoi. Le levier est l'information préalable : hypothèses biologiques
+fixées d'avance, variables choisies hors des données, ou modèle pré-entraîné
+--- à condition de vérifier ce dernier comme n'importe quel autre.
+\item \textbf{Le nombre d'événements borne tout.} Aucun des cinq contrôles
+n'atteignait les 260 événements. Une recherche sérieuse de personnalisation
+demande des essais regroupés.
+\item \textbf{Trois prolongements faisables}, par ordre d'intérêt :
+pré-enregistrer l'essai prostate comme cas de vérification positive, avec
+boucles nulles ; exécuter un modèle de fondation tabulaire sur une machine
+qui y a accès, dans le même harnais et face aux mêmes boucles nulles ;
+élargir la requête \og non-bénéfice\fg{} aux textes intégraux, seule manière
+d'atteindre huit publications.
+\end{enumerate}
+
+\section{Limites}
+
+\emph{Étude non-bénéfice} : résumés seulement, une base, extraction simple par
+un modèle de langage sans double lecture ; la distinction entre \og pas de
+différence significative\fg{} et \og pas de bénéfice\fg{} dans les textes
+n'était pas prévue au protocole et n'a pas été exploitée.
+\emph{Simulations} : données gaussiennes à signal linéaire, 30 à 100
+répétitions par ligne ; une première version plus lourde a été interrompue par
+la limite de temps et remplacée par celle-ci avant tout résultat.
+\emph{Boucle} : essais anciens, cinq à vingt et une covariables ; dans GBSG2
+l'hormonothérapie n'était pas randomisée pour toutes les patientes ; la
+permutation supprime l'effet moyen en même temps que l'hétérogénéité ;
+cinquante boucles nulles ne donnent pas une valeur $p$ plus fine que 0,02 ;
+l'ordre des hypothèses est un chemin parmi d'autres. Deux défauts
+d'implémentation, découverts après coup et laissés en l'état puisque le code
+était gelé : la pénalité L1 de H3 est trop forte et annule tous les
+coefficients sur l'essai côlon (H3 n'y est donc pas réellement testée) ; pour
+H9 sur ce même essai, les deux répétitions donnent des $z$ opposés et égaux à
+six chiffres, coïncidence que nous n'expliquons pas et qui ne change pas la
+décision. Aucun modèle de fondation n'a été exécuté. Lectures, code et calculs
+ont été réalisés par un modèle de langage (Claude, Anthropic) sous la
+direction du premier auteur.
+
+\section{Portée}
+
+Travail de méthodologie sur des données publiques anciennes. Rien ici ne
+renseigne sur le traitement d'un patient, ni sur la valeur clinique des
+biomarqueurs cités, dont les auteurs disposent de données que nous n'avons
+pas. Le Dr~Maurin n'a, à ce jour, ni relu ni validé ce texte ; sa mention
+parmi les auteurs désigne sa participation au programme.
+
+\begin{thebibliography}{99}
+\bibitem{armstrong2025} A. J. Armstrong \emph{et al.}, Journal of Clinical
+Oncology \textbf{43}(32) (2025), 3494--3504. \texttt{doi:10.1200/JCO.24.00365}
+\bibitem{drysdale2022} E. Drysdale, \emph{SurvSet: An open-source
+time-to-event dataset repository} (2022). \texttt{arXiv:2203.03094}
+\bibitem{ebrahim2026} E. K. Ebrahim, \emph{Tabular foundation models are not a
+shortcut to calibrated clinical risk prediction: a pre-registered simulation
+against the true risk} (2026). \texttt{arXiv:2610.39065}
+\bibitem{hollmann2025} N. Hollmann \emph{et al.}, \emph{Accurate predictions on
+small data with a tabular foundation model}, Nature \textbf{637} (2025),
+319--326. \texttt{doi:10.1038/s41586-024-08328-6}
+\bibitem{karpathy2026} A. Karpathy, \emph{autoresearch} (2026), licence MIT.
+\texttt{github.com/karpathy/autoresearch}
+\bibitem{leo2026} Leo \emph{et al.}, \emph{Automated measurement of CD8+
+T-cell distribution at the tumor epithelial-stromal interface is associated
+with NSCLC immunotherapy benefit and transcriptomic pathways}, Journal of
+Pathology Informatics (2026). \texttt{doi:10.1016/j.jpi.2026.100688}
+\bibitem{moertel1990} C. G. Moertel \emph{et al.}, \emph{Levamisole and
+fluorouracil for adjuvant therapy of resected colon carcinoma}, New England
+Journal of Medicine \textbf{322} (1990), 352--358.
+\texttt{doi:10.1056/NEJM199002083220602}
+\bibitem{parker2026} C. T. A. Parker \emph{et al.}, Annals of Oncology
+\textbf{37}(10) (2026), 1334--1344. \texttt{doi:10.1016/j.annonc.2026.05.708}
+\bibitem{purucker2026} L. Purucker \emph{et al.}, \emph{Beyond IID: How General
+Are Tabular Foundation Models, Really?} (2026). \texttt{arXiv:2606.30410}
+\bibitem{shaktah2026} L. A. Shaktah \emph{et al.}, \emph{Established Machine
+Learning Matches Tabular Foundation Models in Clinical Predictions},
+prépublication medRxiv (2026), lue dans cette version ; version publiée :
+\texttt{doi:10.1186/s12911-026-03654-3}
+\bibitem{shen2026} Shen \emph{et al.}, \emph{Tumour cell density quantified by
+artificial intelligence is associated with differential benefit from
+irinotecan-based chemo-radiotherapy in locally advanced rectal cancer},
+EBioMedicine (2026). \texttt{doi:10.1016/j.ebiom.2026.106397}
+\bibitem{spratt2023} D. E. Spratt \emph{et al.}, NEJM Evidence \textbf{2}(8)
+(2023). \texttt{doi:10.1056/EVIDoa2300023}
+\bibitem{tabpfn3} Prior Labs, \emph{TabPFN-3: Technical Report} (2026).
+\texttt{arXiv:2605.13986}
+\bibitem{thompson2026} Thompson \emph{et al.}, \emph{AI-based prognosis and
+chemotherapy benefit in node-positive, HR+ breast cancer: a blinded external
+validation on SWOG-8814 trial}, prépublication medRxiv (2026).
+\texttt{doi:10.64898/2026.10.21.26366092}
+\bibitem{tian2014} L. Tian \emph{et al.}, \emph{A simple method for estimating
+interactions between a treatment and a large number of covariates}, Journal of
+the American Statistical Association \textbf{109} (2014), 1517--1532.
+\texttt{doi:10.1080/01621459.2014.951443}
+\end{thebibliography}
+\end{document}
