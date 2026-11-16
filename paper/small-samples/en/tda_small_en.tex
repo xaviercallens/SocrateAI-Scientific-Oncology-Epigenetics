@@ -1,0 +1,518 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathpazo}
+\usepackage[expansion=false]{microtype}
+\newcommand{\og}{\guillemotleft\,}
+\newcommand{\fg}{\,\guillemotright}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+
+\captionsetup{font=small,labelfont=bf}
+\setlist{itemsep=1pt,topsep=3pt,parsep=0pt}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{0.8em}{}
+
+\theoremstyle{plain}
+\newtheorem{theoreme}{Theorem}
+\newtheorem{proposition}[theoreme]{Proposition}
+\newtheorem{lemme}[theoreme]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theoreme]{Definition}
+\theoremstyle{remark}
+\newtheorem{remarque}[theoreme]{Remark}
+
+\definecolor{codebg}{gray}{0.97}
+\definecolor{codekw}{RGB}{40,77,105}
+\definecolor{codecm}{RGB}{120,120,120}
+
+\lstdefinestyle{lean}{
+  backgroundcolor=\color{codebg},
+  basicstyle=\ttfamily\scriptsize,
+  keywordstyle=\color{codekw}\bfseries,
+  commentstyle=\color{codecm}\itshape,
+  breaklines=true,
+  frame=single,
+  framerule=0.3pt,
+  rulecolor=\color{gray!40},
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  morekeywords={theorem,lemma,def,noncomputable,abbrev,variable,namespace,end,
+    intro,exact,apply,rintro,rcases,obtain,constructor,refine,have,show,rw,
+    linarith,norm_num,fun,Prop,Type,by,at,with,this,structure},
+  morecomment=[n]{/-}{-/},
+  morecomment=[l]{--},
+  literate=
+    {ℝ}{{$\mathbb{R}$}}1 {ℕ}{{$\mathbb{N}$}}1
+    {ε}{{$\varepsilon$}}1 {δ}{{$\delta$}}1 {σ}{{$\sigma$}}1 {τ}{{$\tau$}}1
+    {ρ}{{$\rho$}}1 {α}{{$\alpha$}}1 {β}{{$\beta$}}1 {ι}{{$\iota$}}1
+    {∀}{{$\forall$}}1 {∃}{{$\exists$}}1 {∈}{{$\in$}}1 {∉}{{$\notin$}}1
+    {≤}{{$\leq$}}1 {≥}{{$\geq$}}1 {≠}{{$\neq$}}1 {→}{{$\to$}}1
+    {↔}{{$\leftrightarrow$}}1 {∧}{{$\wedge$}}1 {∨}{{$\vee$}}1 {¬}{{$\neg$}}1
+    {⊆}{{$\subseteq$}}1 {⟨}{{$\langle$}}1 {⟩}{{$\rangle$}}1
+    {×}{{$\times$}}1 {ˢ}{{$^{\mathrm{s}}$}}1 {∅}{{$\emptyset$}}1
+    {₀}{{$_0$}}1 {₁}{{$_1$}}1 {₂}{{$_2$}}1 {²}{{$^2$}}1
+    {‖}{{$\Vert$}}1 {∞}{{$\infty$}}1 {·}{{$\cdot$}}1 {⟹}{{$\Longrightarrow$}}1
+}
+\lstset{style=lean}
+
+\newcommand{\tiera}{\textbf{\textsf{A}}}
+\newcommand{\tierb}{\textbf{\textsf{B}}}
+\newcommand{\tierc}{\textbf{\textsf{C}}}
+
+\newenvironment{callout}
+  {\begin{center}\begin{minipage}{0.94\textwidth}\vspace{2pt}\hrule\vspace{6pt}\small}
+  {\vspace{6pt}\hrule\vspace{2pt}\end{minipage}\end{center}}
+
+\title{\bfseries Personalising on small samples\\[4pt]
+\large An inconclusive pre-registered study, four simulations, and an automated
+research loop put to the test on five randomised trials}
+\author{Xavier Callens\thanks{SocrateAI Lab, Cagnes-sur-Mer, France. Corresponding author.}
+\and Aurélia Callens\thanks{AgoraAI Education \& Bioinformatics Initiative.}
+\and Henry Maurin, MD\thanks{Independent practitioner, Doctor of Medicine.}}
+\date{Research note V --- 16 November 2026}
+\emergencystretch=2em
+\begin{document}
+\maketitle
+\begin{abstract}
+\noindent
+This note reports three pieces of work done on the same day, each
+pre-registered before its data were touched.
+
+\textbf{(1)} The study announced in note~IV --- is the statement ``no benefit
+in biomarker-negative patients'' determined by the published intervals? ---
+returns the verdict \textbf{insufficient}: the query fixed in advance yields
+only three usable publications, against a minimum of eight. As the protocol
+required, the wording of note~IV has been restricted to the cases examined.
+
+\textbf{(2)} Four simulations put numbers on what a small sample allows one
+to conclude. At 60 patients, a correctly validated area under the curve
+ranges from 0.39 to 0.78 from one sample to the next for the same model;
+trying eight models on pure noise and keeping the best gives 0.59 on average.
+Tabular foundation models, designed for this regime, could not be run here;
+the 2026 literature places them at parity with established methods on
+clinical data.
+
+\textbf{(3)} A loop modelled on \emph{autoresearch} (Karpathy, 2026) tried
+thirteen hypotheses for better predicting who benefits from a treatment, on
+five public randomised trials. On the primary trial the loop raises its
+metric from 1.37 to 1.98; the locked control sample confirms nothing
+($z = -0.41$), and the same loop replayed on permuted treatments reaches 1.42
+on average and exceeds 1.96 in 38\% of runs. \textbf{Pre-registered verdict:
+personalisation not found on this dataset.} No therapeutic recommendation is
+made.
+\end{abstract}
+
+\section{The ``non-benefit'' study: verdict insufficient}
+
+The protocol (\texttt{protocol/PREREG-nonbenefit.md}, registered before the
+query) fixed the question, the PubMed query, the criteria, a primary margin
+of 0.80 and a verdict table requiring at least eight publications. Result: 24
+records, of which 4 excluded because we had already read them (they are what
+suggested the hypothesis), 4 that are not original trial analyses, 13 whose
+abstract does not give the treatment effect in the ``negative'' subgroup with
+its interval, and \textbf{3 eligible}.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}llccl@{}}
+\toprule
+Publication & Trial & Negative subgroup & $n$ & At margin 0.80\\
+\midrule
+Thompson 2026 \cite{thompson2026} & SWOG-8814 & 0.91 (0.49--1.68) & 197 & indeterminate\\
+Leo 2026 \cite{leo2026} & OAK & 0.94 (0.78--1.13) & 518 & indeterminate\\
+Shen 2026 \cite{shen2026} & ARISTOTLE & 1.29 (0.85--1.95) & 226 & non-benefit determined\\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Read before registration, not counted:}}\\
+Spratt 2023 \cite{spratt2023} & RTOG 9408 & 0.92 (0.59--1.43) & 1051 & indeterminate\\
+Armstrong 2025 \cite{armstrong2025} & RTOG 9202 & 1.06 (0.61--1.84) & 407 & indeterminate\\
+Parker 2026 \cite{parker2026} & STAMPEDE & 0.83 (0.63--1.09) & 869 & indeterminate\\
+\bottomrule
+\end{tabular}
+\caption{Hazard ratios and 95\% intervals as published, in the subgroup
+presented as benefiting less. According to PubMed.}
+\end{table}
+
+Two of three are indeterminate at the primary margin; one of three at 0.70;
+three of three at 0.90. \textbf{With three cases the protocol forbids any
+general statement}, in either direction, and required note~IV to be reduced
+to the cases examined. That has been done.
+
+Two remarks, not planned in the protocol and to be read as such. First, the
+publication that does \emph{not} conclude to an absence of benefit is also the
+most cautious: Thompson 2026 calls its interaction ($p = 0.053$) suggestive
+and asks for prospective validation. Second, the cause of the shortfall is
+itself a finding: thirteen abstracts out of twenty-four give the effect in
+the favourable subgroup, or an interaction $p$-value, without putting a number
+on what happens in the others. Yet it is that second number which supports a
+decision not to treat.
+
+\section{What a small sample allows one to conclude}
+
+The script \texttt{sim/small\_n\_checks.py} (fixed seeds, synthetic data
+with known truth) produces the four tables below. They concern
+\emph{evaluation}, and therefore hold for any model, old or new.
+
+\paragraph{A and B. A correctly validated measure remains very imprecise,
+and does not say which model is better.} Fifty variables of which five are
+informative; penalised logistic regression and random forest;
+cross-validation without leakage. ``True'' performance is that of the model
+trained on $n$ patients, measured on 5\,000 others.
+
+\begin{center}\small
+\begin{tabular}{@{}rcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Regression} & \multicolumn{2}{c}{Forest}\\
+$n$ & True AUC & Validated AUC, 95\% of samples & True AUC & declared the winner\\
+\midrule
+40 & 0.57 & 0.36 -- 0.81 & 0.55 & 42\% of samples\\
+60 & 0.59 & 0.39 -- 0.78 & 0.57 & 40\%\\
+100 & 0.60 & 0.44 -- 0.74 & 0.58 & 37\%\\
+200 & 0.64 & 0.51 -- 0.72 & 0.60 & 25\%\\
+500 & 0.70 & 0.63 -- 0.74 & 0.65 & 3\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At 60 patients, the same procedure applied to the same population returns,
+depending on the sample drawn, a value between 0.39 and 0.78. And the forest,
+worse on average on this problem, is declared the winner four times in ten.
+Claiming that one model ``beats'' another on a few dozen patients is
+therefore, in general, not a checkable claim.
+
+\paragraph{C. On small samples, prior information is what counts.} Two
+thousand variables of which ten are informative. The ``oracle'' is the same
+regression restricted to the ten right variables, known in advance.
+
+\begin{center}\small
+\begin{tabular}{@{}rcccc@{}}
+\toprule
+$n$ & Ridge & Lasso & Forest & Oracle\\
+\midrule
+40 & 0.52 & 0.51 & 0.50 & 0.74\\
+100 & 0.54 & 0.54 & 0.51 & 0.79\\
+200 & 0.55 & 0.62 & 0.52 & 0.81\\
+500 & 0.58 & 0.71 & 0.53 & 0.82\\
+1000 & 0.61 & 0.74 & 0.56 & 0.82\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+No algorithm recovers, at 100 patients, what knowing where to look provides.
+That is the very idea of foundation models: bringing in from outside a
+knowledge the sample cannot supply. The question then becomes whether the
+knowledge brought in is the right one.
+
+\paragraph{D. Trying eight models and keeping the best.} Data with \emph{no
+signal at all}; each model is validated without leakage.
+
+\begin{center}\small
+\begin{tabular}{@{}rcccc@{}}
+\toprule
+$n$ & One model & Best of eight & Share above 0.60 & above 0.65\\
+\midrule
+40 & 0.52 & 0.62 & 58\% & 37\%\\
+60 & 0.50 & 0.59 & 48\% & 20\%\\
+100 & 0.50 & 0.56 & 27\% & 8\%\\
+200 & 0.50 & 0.55 & 12\% & 1\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Note~IV showed that leakage manufactures a perfect classifier. Here there is
+no leakage: the bias comes solely from choosing after the fact. That is
+exactly what an automated research loop does, and it is what
+section~\ref{sec:boucle} measures on real data.
+
+\section{Recent models designed for small samples}
+
+Tabular foundation models are pre-trained on millions of synthetic tables and
+predict in one pass, without fitting. The first to become a reference,
+TabPFN, reported outperforming earlier methods up to 10\,000 rows
+\cite{hollmann2025}. The family has moved fast: a technical report of May 2026
+describes TabPFN-3, extended to a million rows, whose weights are released
+under a licence that excludes commercial or production use \cite{tabpfn3}.
+Other families exist (TabICL, Mitra).
+
+Three pieces of work from 2026 temper the enthusiasm, and we report them
+because they bear precisely on our ground.
+\begin{itemize}
+\item A benchmark of 142 datasets and 11 models, co-authored by some of
+TabPFN's authors, concludes that these models excel on small to medium
+independent data, but that trees and classical networks still dominate on
+grouped, temporal, large or high-dimensional data \cite{purucker2026}.
+\item On twelve binary clinical tasks, TabPFN~2.5 exceeds the best
+established model in two cases out of twelve, with differences in area under
+the curve mostly below 0.01 \cite{shaktah2026}. Cohorts range from 788 to
+139\,528 patients: this is not the very-small-sample regime.
+\item A pre-registered simulation against the true risk concludes that these
+models are not a shortcut to well-calibrated probabilities, and that 3\,000
+patients often do not suffice, whatever the model \cite{ebrahim2026}. This
+last work is a single-author preprint.
+\end{itemize}
+
+For epigenetics there is a further practical constraint: the documented use
+is up to 2\,000 variables for TabPFN-3, where a methylation array measures
+several hundred thousand. One must therefore reduce first, and that reduction
+is the step where the leakage of note~IV occurs.
+
+\textbf{We ran none of these models.} The computing environment refuses
+access to Hugging Face and to the PyTorch repository; we did not work around
+that refusal. A PubMed search returns 34 records associating TabPFN and
+cancer; we have not read them.
+
+\section{An automated research loop, thirteen hypotheses}
+\label{sec:boucle}
+
+\paragraph{What is taken from \emph{autoresearch}.} Karpathy's repository
+\cite{karpathy2026} lets an agent modify a training file, launch a
+five-minute run, keep the change if a single metric improves, and start
+again; the evaluation file is fixed. It trains a small language model on a
+graphics processor: we did not run it. We took its structure --- frozen
+evaluation, single metric, ``keep if better'' rule --- with thirteen
+hypotheses fixed in advance in code, and added two safeguards that the
+previous section makes necessary: a \textbf{locked control sample} (40\% of
+patients, consulted once) and \textbf{null loops} (the whole loop replayed
+fifty times on permuted treatments, where no differential effect can exist).
+
+\paragraph{Data.} A search of Hugging Face found, in oncology, only synthetic
+or text datasets, not individual patient data from randomised trials; the
+site is in any case not reachable from the computing environment. We used
+five old, public randomised trials distributed with the Python package
+\texttt{SurvSet} \cite{drysdale2022}: adjuvant chemotherapy for colon cancer
+(primary, 619 patients) \cite{moertel1990}, GBSG2 (breast), the oestrogen
+trial in prostate cancer, ECOG 1684 (melanoma) and the Veterans' trial
+(lung). They carry a few clinical covariates and no molecular data.
+
+\paragraph{Metric.} Each candidate produces a predicted-benefit score,
+computed out of fold. The metric is minus the $z$ of the treatment $\times$
+score term in a Cox model: it is zero on average if there is nothing to
+personalise.
+
+\paragraph{Result on the primary trial.}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}llcl@{}}
+\toprule
+ & Hypothesis & Metric & \\
+\midrule
+H0 & reference: Cox, all interactions, ridge penalty & $+1.37$ & \\
+H1 & penalty $\times 10$ & $+1.47$ & kept\\
+H2 & penalty $\div 10$ & $+1.37$ & \\
+H3 & L1 penalty & $0.00$ & constant score\\
+H4 & one Cox model per arm & $+1.60$ & kept\\
+H5 & survival forest per arm & $+1.21$ & \\
+H6 & survival boosting per arm & $+1.32$ & \\
+H7 & benefit proportional to risk & $+0.35$ & \\
+H8 & non-linear transformations & $+1.55$ & \\
+H9 & binary outcome at a fixed horizon & $0.00$ & \\
+H10 & modified covariates \cite{tian2014} & $+1.82$ & kept\\
+H11 & three most prognostic covariates & $+0.39$ & \\
+H12 & bootstrap aggregation & $+1.98$ & kept\\
+H13 & single forest, treatment as a feature & $+1.35$ & \\
+\bottomrule
+\end{tabular}
+\caption{Colon trial, development sample (372 patients, 175 deaths). Each
+hypothesis is applied to the current best configuration.}
+\end{table}
+
+The loop ``progresses'' from 1.37 to 1.98, and crosses the conventional
+threshold of 1.96. Here is what those figures are worth.
+
+\begin{center}\small
+\begin{tabular}{@{}lc@{}}
+\toprule
+Locked control (247 patients, 116 deaths), final model: $z$ & $-0.41$\\
+\quad treatment effect, high predicted benefit & 0.71 (0.42--1.20)\\
+\quad treatment effect, low predicted benefit & 0.65 (0.38--1.08)\\
+Locked control, reference H0: $z$ & $-0.63$\\
+\midrule
+Null loops, single model H0: mean metric & $-0.08$\\
+Null loops, after thirteen hypotheses: mean metric & $+1.42$\\
+\quad 95th percentile & $+2.79$\\
+\quad share exceeding $+1.96$ & 38\%\\
+$p$-value of the real loop, corrected for selection & 0.37\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The threshold to reach on the control was $z \leq -1.96$. The final model
+separates nothing there: patients with ``high'' predicted benefit do not
+benefit more than the others, and the model retained by the loop does
+slightly worse than the reference it was meant to improve. Above all,
+\textbf{thirteen tries on data where there is nothing to find produce 1.42 on
+average, and a ``significant'' result more than one time in three}. The
+observed gain (from 1.37 to 1.98) is of the order of what selection
+manufactures alone.
+
+Verdict under the table fixed in advance: neither condition is met, hence
+\textbf{personalisation not found on this dataset} --- not ``non-existent''.
+The protocol's prediction is confirmed; it carried little risk, since the
+control has only 116 deaths where note~IV called for more than 260 to detect
+a strong interaction.
+
+\paragraph{The four other trials (descriptive, no verdict).}
+
+\begin{center}\small
+\begin{tabular}{@{}lrcccc@{}}
+\toprule
+ & & \multicolumn{2}{c}{Development metric} &
+\multicolumn{2}{c}{$z$ on the control}\\
+Trial & $n$ & H0 & after the loop & H0 & final model\\
+\midrule
+GBSG2 & 686 & $+3.28$ & $+3.95$ & $+0.90$ & $+0.57$\\
+Prostate & 502 & $+1.53$ & $+2.68$ & $-1.20$ & $-1.02$\\
+ECOG 1684 & 284 & $+0.97$ & $+0.98$ & $+0.22$ & $+0.22$\\
+Veterans & 137 & $-0.42$ & $+0.47$ & $-2.09$ & $-0.20$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In all five trials the loop improves its metric. On the control, the final
+model does worse than the reference in three trials, the same in one, and in
+the last (GBSG2) both point the wrong way. GBSG2 is the most instructive
+case: a metric of 3.95, which would pass for a discovery, and a control of
+opposite sign. A single evaluation out of ten crosses the threshold
+(Veterans, reference H0, on 56 patients), where the development metric
+pointed the other way; among ten evaluations, one chance crossing is not
+improbable.
+
+\paragraph{Exploratory check, written after reading the results.} Is the
+GBSG2 gap a matter of the split drawn? The script
+\texttt{sim/autoresearch\_posthoc.py} draws twenty different splits and
+evaluates the reference model only.
+
+\begin{center}\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Trial & Dev. metric, mean & Control, mean & Correlation & Control crossed\\
+\midrule
+Colon & $+1.03$ & $+0.13$ & $-0.63$ & 0/20\\
+GBSG2 & $+0.78$ & $-0.02$ & $-0.49$ & 0/20\\
+Prostate & $+1.75$ & $+1.74$ & $-0.82$ & 8/20\\
+ECOG 1684 & $-0.67$ & $-0.35$ & $-0.69$ & 0/20\\
+Veterans & $+0.97$ & $+0.62$ & $-0.22$ & 4/20\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+(The control is counted positive here when it goes in the expected
+direction.) Two lessons. The 3.28 of GBSG2 was a draw: on average the metric
+there is 0.78 and the control zero. And the correlation is \emph{negative}
+everywhere: when the development half happens to receive more than its share
+of the signal, the control half receives less. A single split can therefore
+mislead in both directions. Only the prostate trial shows a signal that is
+consistent between the two halves; it is also, from memory and without
+having re-checked it, a dataset classically used to illustrate a
+treatment-by-covariate interaction. These twenty splits overlap and are not
+independent: this observation is a lead, not a result.
+
+\section{What this changes for what comes next}
+
+\begin{enumerate}
+\item \textbf{An automated loop is a selection amplifier.} Using one to look
+for better personalisation only makes sense with a locked control and null
+loops; without them it reports progress in every case. The cost is modest:
+here, fifty null loops run in a quarter of an hour.
+\item \textbf{On small samples the lever is not the algorithm.} Forests and
+boosting added nothing on these five trials, and table~C says why. The lever
+is prior information: biological hypotheses fixed in advance, variables
+chosen outside the data, or a pre-trained model --- provided the last is
+checked like any other.
+\item \textbf{The number of events bounds everything.} None of the five
+controls reached 260 events. A serious search for personalisation requires
+pooled trials.
+\item \textbf{Three feasible extensions}, in order of interest: pre-register
+the prostate trial as a positive-control case, with null loops; run a tabular
+foundation model on a machine that has access to one, in the same harness and
+against the same null loops; widen the ``non-benefit'' query to full texts,
+the only way to reach eight publications.
+\end{enumerate}
+
+\section{Limitations}
+
+\emph{Non-benefit study}: abstracts only, one database, single extraction by
+a language model without double reading; the distinction between ``no
+significant difference'' and ``no benefit'' in the texts was not planned in
+the protocol and was not exploited. \emph{Simulations}: Gaussian data with a
+linear signal, 30 to 100 repetitions per row; a heavier first version was cut
+off by the time limit and replaced by this one before any result.
+\emph{Loop}: old trials, five to twenty-one covariates; in GBSG2 hormonal
+therapy was not randomised for every patient; permutation removes the average
+effect together with heterogeneity; fifty null loops give a $p$-value no
+finer than 0.02; the order of hypotheses is one path among others. Two
+implementation defects, discovered afterwards and left as they are since the
+code was frozen: the L1 penalty of H3 is too strong and zeroes every
+coefficient on the colon trial (so H3 is not really tested there); for H9 on
+the same trial, the two repetitions give $z$ values that are opposite and
+equal to six digits, a coincidence we do not explain and which does not
+change the decision. No foundation model was run. Reading, code and
+calculation were carried out by a language model (Claude, Anthropic) under
+the direction of the first author.
+
+\section{Scope}
+
+Methodological work on old public data. Nothing here informs the treatment of
+any patient, nor the clinical value of the biomarkers cited, whose authors
+hold data we do not have. Dr~Maurin has not, to date, reviewed or validated
+this text; his listing among the authors denotes his participation in the
+programme.
+
+\begin{thebibliography}{99}
+\bibitem{armstrong2025} A. J. Armstrong \emph{et al.}, Journal of Clinical
+Oncology \textbf{43}(32) (2025), 3494--3504. \texttt{doi:10.1200/JCO.24.00365}
+\bibitem{drysdale2022} E. Drysdale, \emph{SurvSet: An open-source
+time-to-event dataset repository} (2022). \texttt{arXiv:2203.03094}
+\bibitem{ebrahim2026} E. K. Ebrahim, \emph{Tabular foundation models are not a
+shortcut to calibrated clinical risk prediction: a pre-registered simulation
+against the true risk} (2026). \texttt{arXiv:2610.39065}
+\bibitem{hollmann2025} N. Hollmann \emph{et al.}, \emph{Accurate predictions on
+small data with a tabular foundation model}, Nature \textbf{637} (2025),
+319--326. \texttt{doi:10.1038/s41586-024-08328-6}
+\bibitem{karpathy2026} A. Karpathy, \emph{autoresearch} (2026), MIT licence.
+\texttt{github.com/karpathy/autoresearch}
+\bibitem{leo2026} Leo \emph{et al.}, \emph{Automated measurement of CD8+
+T-cell distribution at the tumor epithelial-stromal interface is associated
+with NSCLC immunotherapy benefit and transcriptomic pathways}, Journal of
+Pathology Informatics (2026). \texttt{doi:10.1016/j.jpi.2026.100688}
+\bibitem{moertel1990} C. G. Moertel \emph{et al.}, \emph{Levamisole and
+fluorouracil for adjuvant therapy of resected colon carcinoma}, New England
+Journal of Medicine \textbf{322} (1990), 352--358.
+\texttt{doi:10.1056/NEJM199002083220602}
+\bibitem{parker2026} C. T. A. Parker \emph{et al.}, Annals of Oncology
+\textbf{37}(10) (2026), 1334--1344. \texttt{doi:10.1016/j.annonc.2026.05.708}
+\bibitem{purucker2026} L. Purucker \emph{et al.}, \emph{Beyond IID: How General
+Are Tabular Foundation Models, Really?} (2026). \texttt{arXiv:2606.30410}
+\bibitem{shaktah2026} L. A. Shaktah \emph{et al.}, \emph{Established Machine
+Learning Matches Tabular Foundation Models in Clinical Predictions},
+medRxiv preprint (2026), read in that version; published version:
+\texttt{doi:10.1186/s12911-026-03654-3}
+\bibitem{shen2026} Shen \emph{et al.}, \emph{Tumour cell density quantified by
+artificial intelligence is associated with differential benefit from
+irinotecan-based chemo-radiotherapy in locally advanced rectal cancer},
+EBioMedicine (2026). \texttt{doi:10.1016/j.ebiom.2026.106397}
+\bibitem{spratt2023} D. E. Spratt \emph{et al.}, NEJM Evidence \textbf{2}(8)
+(2023). \texttt{doi:10.1056/EVIDoa2300023}
+\bibitem{tabpfn3} Prior Labs, \emph{TabPFN-3: Technical Report} (2026).
+\texttt{arXiv:2605.13986}
+\bibitem{thompson2026} Thompson \emph{et al.}, \emph{AI-based prognosis and
+chemotherapy benefit in node-positive, HR+ breast cancer: a blinded external
+validation on SWOG-8814 trial}, medRxiv preprint (2026).
+\texttt{doi:10.64898/2026.10.21.26366092}
+\bibitem{tian2014} L. Tian \emph{et al.}, \emph{A simple method for estimating
+interactions between a treatment and a large number of covariates}, Journal of
+the American Statistical Association \textbf{109} (2014), 1517--1532.
+\texttt{doi:10.1080/01621459.2014.951443}
+\end{thebibliography}
+\end{document}
