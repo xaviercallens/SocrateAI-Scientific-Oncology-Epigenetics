@@ -1,0 +1,539 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathpazo}
+\usepackage[expansion=false]{microtype}
+\newcommand{\og}{\guillemotleft\,}
+\newcommand{\fg}{\,\guillemotright}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+
+\captionsetup{font=small,labelfont=bf}
+\setlist{itemsep=1pt,topsep=3pt,parsep=0pt}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{0.8em}{}
+
+\theoremstyle{plain}
+\newtheorem{theoreme}{Théorème}
+\newtheorem{proposition}[theoreme]{Proposition}
+\newtheorem{lemme}[theoreme]{Lemme}
+\theoremstyle{definition}
+\newtheorem{definition}[theoreme]{Définition}
+\theoremstyle{remark}
+\newtheorem{remarque}[theoreme]{Remarque}
+
+\definecolor{codebg}{gray}{0.97}
+\definecolor{codekw}{RGB}{40,77,105}
+\definecolor{codecm}{RGB}{120,120,120}
+
+\lstdefinestyle{lean}{
+  backgroundcolor=\color{codebg},
+  basicstyle=\ttfamily\scriptsize,
+  keywordstyle=\color{codekw}\bfseries,
+  commentstyle=\color{codecm}\itshape,
+  breaklines=true,
+  frame=single,
+  framerule=0.3pt,
+  rulecolor=\color{gray!40},
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  morekeywords={theorem,lemma,def,noncomputable,abbrev,variable,namespace,end,
+    intro,exact,apply,rintro,rcases,obtain,constructor,refine,have,show,rw,
+    linarith,norm_num,fun,Prop,Type,by,at,with,this,structure},
+  morecomment=[n]{/-}{-/},
+  morecomment=[l]{--},
+  literate=
+    {ℝ}{{$\mathbb{R}$}}1 {ℕ}{{$\mathbb{N}$}}1
+    {ε}{{$\varepsilon$}}1 {δ}{{$\delta$}}1 {σ}{{$\sigma$}}1 {τ}{{$\tau$}}1
+    {ρ}{{$\rho$}}1 {α}{{$\alpha$}}1 {β}{{$\beta$}}1 {ι}{{$\iota$}}1
+    {∀}{{$\forall$}}1 {∃}{{$\exists$}}1 {∈}{{$\in$}}1 {∉}{{$\notin$}}1
+    {≤}{{$\leq$}}1 {≥}{{$\geq$}}1 {≠}{{$\neq$}}1 {→}{{$\to$}}1
+    {↔}{{$\leftrightarrow$}}1 {∧}{{$\wedge$}}1 {∨}{{$\vee$}}1 {¬}{{$\neg$}}1
+    {⊆}{{$\subseteq$}}1 {⟨}{{$\langle$}}1 {⟩}{{$\rangle$}}1
+    {×}{{$\times$}}1 {ˢ}{{$^{\mathrm{s}}$}}1 {∅}{{$\emptyset$}}1
+    {₀}{{$_0$}}1 {₁}{{$_1$}}1 {₂}{{$_2$}}1 {²}{{$^2$}}1
+    {‖}{{$\Vert$}}1 {∞}{{$\infty$}}1 {·}{{$\cdot$}}1 {⟹}{{$\Longrightarrow$}}1
+}
+\lstset{style=lean}
+
+\newcommand{\tiera}{\textbf{\textsf{A}}}
+\newcommand{\tierb}{\textbf{\textsf{B}}}
+\newcommand{\tierc}{\textbf{\textsf{C}}}
+
+\newenvironment{encadre}
+  {\begin{center}\begin{minipage}{0.94\textwidth}\vspace{2pt}\hrule\vspace{6pt}\small}
+  {\vspace{6pt}\hrule\vspace{2pt}\end{minipage}\end{center}}
+
+\title{\bfseries L'homologie persistante répond à une autre question\\
+qu'une statistique corrélationnelle\\[4pt]
+\large Étude de suivi : trois directions ouvertes par le résultat négatif,\\
+et un déplacement de la question de la puissance vers la spécificité}
+
+\author{%
+Xavier Callens\thanks{SocrateAI Lab, Cagnes-sur-Mer, France. Correspondance.}
+\and Aurélia Callens\thanks{AgoraAI Education \& Bioinformatics Initiative.}
+\and Henry Maurin, MD\thanks{Praticien indépendant, docteur en médecine.}}
+
+\date{Étude de suivi de la version 3 --- 7 novembre 2026}
+
+\renewcommand{\abstractname}{Résumé}
+\renewcommand{\refname}{Références}
+\renewcommand{\appendixname}{Annexe}
+\renewcommand{\figurename}{Figure}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+La version~3 de notre travail rapportait un résultat négatif : sur un modèle de
+comptage réaliste, aucun descripteur d'homologie persistante ne dépassait de
+façon démontrable une référence dépourvue de toute topologie. Elle laissait
+trois directions ouvertes. Cette étude de suivi les instruit, et son résultat
+principal \textbf{déplace la question} plutôt qu'il n'y répond.
+
+\textbf{Direction 2 (cellule unique) --- la seule qui aboutisse, et pas comme
+attendu.} Sur un régime de comptage à 70~\% de zéros, l'homologie persistante
+n'est pas plus \emph{puissante} que les références. Elle est beaucoup plus
+\emph{spécifique}. Confrontée à un gradient linéaire --- une structure réelle
+mais sans boucle --- la référence spectrale déclenche à 100~\%, alors que $H_1$
+reste à 3~\%, puis atteint 97~\% dès qu'une boucle authentique apparaît. Indice
+de spécificité : 0,93 pour $H_1$, \textbf{0,00} pour la référence spectrale.
+Les références détectent « une structure quelconque » ; l'homologie persistante
+détecte « une boucle ». Les versions~1 à~3 posaient une question de puissance,
+à laquelle la réponse est négative ; la question de spécificité reçoit une
+réponse nettement favorable.
+
+\textbf{Direction 1 (Mapper) --- fermée, avec une nuance.} Sur la tâche de
+découverte de sous-groupe pour laquelle Mapper est réellement employé, et sur
+la géométrie en excroissance que ses promoteurs revendiquent, le meilleur
+réglage de Mapper atteint un ARI de 0,295 contre 0,470 pour un clustering
+spectral ($\pm$ 0,040). La nuance est que Mapper \emph{fabrique} beaucoup moins
+de structure dans du bruit : silhouette de $-0{,}04$ à $+0{,}08$ contre $+0{,}27$
+à $+0{,}30$ pour les références. Le même arbitrage sensibilité/spécificité
+qu'en direction~2.
+
+\textbf{Direction 4 (généralité du mode d'échec) --- confirmée et élargie.} Le
+mode d'échec que la version~3 décrivait --- un modèle génératif dont les deux
+bras diffèrent par construction produit une apparence d'invalidité --- frappe
+\textbf{trois statistiques sans topologie sur quatre}, dont la distance
+d'énergie et le MMD gaussien. Ce n'est pas une fragilité de l'ATD mais une
+règle de conception de simulation, valable pour toute étude de puissance.
+
+Nous rapportons en outre quatre défauts de nos propres protocoles, détectés par
+les contrôles que la version~3 impose et corrigés ici. L'un d'eux est une
+répétition exacte du mode d'échec ci-dessus, dans un plan à un échantillon.
+\end{abstract}
+
+\begin{encadre}
+\textbf{Périmètre.} Étude méthodologique. Aucune donnée patient, aucune
+expérimentation animale, aucun résultat sur tissu humain ou lignée cellulaire.
+Tous les résultats proviennent de \emph{données simulées}. Aucun énoncé ne doit
+être lu comme une recommandation diagnostique, pronostique ou thérapeutique.
+\end{encadre}
+
+\section{Point de départ}
+
+La version~3 de ce travail \cite{callens2026v3} concluait à la non-supériorité
+de l'homologie persistante face à une référence triviale, sur deux classes
+d'effet et sous un modèle de comptage réaliste, et arrêtait en conséquence la
+ligne des agents hypométhylants. Elle énumérait trois directions que son cadre
+ne permettait pas d'écarter :
+
+\begin{enumerate}[label=\textbf{D\arabic*.}]
+\item \textbf{Mapper} plutôt que Vietoris--Rips : le résultat fondateur du
+domaine \cite{nicolau2011} repose sur Mapper, non testé.
+\item \textbf{Cellule unique}, où la géométrie des trajectoires est le signal
+d'intérêt plutôt qu'un confondant.
+\item \textbf{Persistance multiparamètre.}
+\end{enumerate}
+
+Nous y ajoutons une quatrième question, que nos propres résultats appelaient
+sans que nous l'ayons posée :
+
+\begin{enumerate}[label=\textbf{D\arabic*.}, start=4]
+\item Le mode d'échec du \textbf{nul non échangeable} est-il spécifique à
+l'ATD, ou frappe-t-il toute méthode ?
+\end{enumerate}
+
+Cette étude traite D1, D2 et D4. D3 reste ouverte : l'outillage logiciel de la
+persistance multiparamètre n'est pas encore assez stabilisé pour qu'une
+comparaison de puissance y soit honnête.
+
+Chaque expérience applique la règle que la version~3 impose : une ligne d'effet
+nul, et un contrôle positif sans lequel un résultat négatif serait
+ininterprétable.
+
+\section{D4 --- le mode d'échec est général}
+
+\subsection{Dispositif}
+
+La version~3 établit qu'un générateur dont les deux bras diffèrent par
+construction produit une apparence d'invalidité de la méthode testée. Le
+constat y est formulé à propos de l'ATD, parce que c'est là que nous l'avons
+rencontré. L'enjeu de sa généralité n'est pas mince : s'il est propre à l'ATD,
+c'est une fragilité de l'ATD ; s'il est général, c'est un avertissement de
+conception de simulation qui concerne toute étude de puissance.
+
+Nous confrontons donc le nul non échangeable à six statistiques, dont cinq sans
+aucune topologie, choisies parmi celles qu'un praticien emploierait réellement
+pour comparer deux nuages multivariés.
+
+\subsection{Résultat \tiera}
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\textbf{statistique} & \textbf{nul échangeable} & \textbf{nul non échangeable} \\
+\midrule
+ATD paysage sup, $H_1$        & 0,06 & \textbf{0,40} \\
+ATD image de persistance, $H_1$ & 0,02 & 0,02 \\
+spectral (var CP1--2)         & 0,10 & \textbf{0,26} \\
+distance d'énergie            & 0,10 & \textbf{0,30} \\
+MMD gaussien                  & 0,10 & \textbf{0,30} \\
+PERMANOVA pseudo-$F$          & 0,10 & 0,08 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent Taux de faux positifs au seuil nominal 0,05, 50 études, erreur-type
+0,031. Voir figure~\ref{fig:gen}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_generality_fr.pdf}
+\caption{Généralité du mode d'échec. Trois statistiques sans topologie sur
+quatre perdent leur calibration sous un nul non échangeable, au même titre que
+le paysage de persistance. Le trait tireté marque le seuil nominal 0,05.}
+\label{fig:gen}
+\end{figure}
+
+\subsection{Lecture}
+
+\textbf{Trois méthodes sans topologie sur quatre cassent également.} Le mode
+d'échec n'est donc pas une fragilité de l'homologie persistante : c'est une
+règle de conception de simulation. Toute étude de puissance par simulation doit
+vérifier que son générateur produit, à effet nul, des bras réellement
+échangeables --- faute de quoi elle mesurera la différence que son propre
+générateur a introduite, et l'attribuera à la méthode testée.
+
+Deux statistiques résistent, l'image de persistance et le pseudo-$F$ de
+PERMANOVA. Avec 50 études, nous ne surinterprétons pas : une résistance apparente
+peut tenir à une sensibilité moindre plutôt qu'à une robustesse propre.
+
+\section{D2 --- le régime cellule unique}
+
+\subsection{Un premier protocole invalide, et pourquoi}
+
+Notre premier protocole testait, sur une population de 400 cellules, la
+présence d'un programme cyclique contre un nul obtenu en permutant les cellules
+gène par gène. Sous la condition « aucune structure », le taux de faux positifs
+atteignait \textbf{1,00} pour la variance des deux premières composantes et
+0,27 pour $H_1$, au seuil nominal de 0,05.
+
+Le diagnostic reproduit exactement le mode d'échec de la \S2, transposé au plan
+à un échantillon : la permutation gène par gène détruit \emph{toute} covariation
+entre cellules, y compris celle qu'induit la profondeur de séquençage. Or la
+profondeur varie d'un facteur~3 entre cellules et l'abandon dépend de
+l'expression, de sorte que même une population dépourvue de tout programme
+biologique présente une corrélation cellule-cellule réelle. Le nul la supprime,
+les données observées la conservent, et la statistique « détecte » une structure
+purement technique.
+
+Correctif, deux verrous indépendants : la log-profondeur est régressée hors de
+la matrice normalisée, sur les données observées comme sur chaque permutation ;
+et la permutation est stratifiée par quartile de profondeur. La condition
+« aucune structure » sert alors de verrou explicite.
+
+\subsection{Résultat \tiera}
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{\textbf{ATD}} & \multicolumn{3}{c}{\textbf{sans topologie}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-6}
+\textbf{condition} & $H_1$ & $H_1$ tot. & var CP1--2 & entr. ang. & creux \\
+\midrule
+aucune structure (nul)       & 0,07 & 0,00 & 0,03 & 0,10 & 0,10 \\
+gradient linéaire            & \textbf{0,03} & 0,03 & \textbf{1,00} & 0,00 & 0,27 \\
+cycle, amplitude 0,6         & 0,17 & 0,00 & 1,00 & 0,00 & 0,63 \\
+cycle, amplitude 1,2         & \textbf{0,97} & 0,03 & 1,00 & 0,00 & 1,00 \\
+\midrule
+\textbf{indice de spécificité} & \textbf{0,93} & 0,00 & \textbf{0,00} & 0,00 & 0,73 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent Le verrou de calibration est franchi : toutes les statistiques
+reviennent au niveau nominal sous l'effet nul. L'indice de spécificité est la
+puissance sur le cycle fort moins la puissance sur le gradient linéaire. Voir
+figure~\ref{fig:spec}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_specificity_fr.pdf}
+\caption{(a)~Puissance par condition. La référence spectrale atteint 1,00 sur un
+gradient linéaire, qui ne contient aucune boucle ; $H_1$ y reste à 0,03 et
+n'atteint 0,97 que sur un cycle authentique. (b)~Indice de spécificité :
+puissance sur le cycle moins puissance sur le gradient.}
+\label{fig:spec}
+\end{figure}
+
+\subsection{Lecture --- la question change}
+
+Regardons la ligne du gradient linéaire. Elle contient une structure réelle et
+forte, mais aucune boucle. La référence spectrale y déclenche à 100~\% ; elle ne
+mesure pas la cyclicité, elle mesure la présence d'une structure quelconque.
+$H_1$ y reste à 3~\%, puis monte à 97~\% dès qu'une boucle authentique apparaît.
+
+\begin{encadre}
+\textbf{L'homologie persistante n'est pas plus puissante, elle est plus
+spécifique.} Elle répond à « y a-t-il une boucle ? » quand les références
+répondent à « y a-t-il une structure ? ». Les versions~1 à~3 de ce travail
+posaient une question de puissance et recevaient une réponse négative. La
+question de spécificité reçoit une réponse nettement favorable, et c'est
+probablement la bonne question à poser d'un descripteur topologique.
+\end{encadre}
+
+Cette reformulation n'annule pas le résultat de la version~3, elle le
+circonscrit. Quand l'alternative est « effet ou pas d'effet », une statistique
+corrélationnelle suffit et fait mieux. Quand l'alternative est « quelle sorte de
+structure », l'invariant topologique discrimine là où elle est aveugle.
+
+\subsection{Limites}
+
+Trois, à énoncer franchement.
+
+\begin{enumerate}[label=(\roman*)]
+\item \textbf{La référence « creux central » obtient 0,73.} Une statistique
+géométrique élémentaire --- la médiane du rayon rapportée au rayon maximal dans
+le plan CP1--CP2 --- capture donc une bonne part du signal de spécificité.
+L'avantage de $H_1$ est net mais pas exclusif, et une étude qui cherche
+seulement une boucle en basse dimension peut s'en passer.
+\item \textbf{$H_1$ total ne discrimine rien} (0,00 partout). Le choix du
+résumé scalaire du diagramme est décisif : l'écart maximal fonctionne, la
+persistance totale non. Nous ne pré-spécifions donc pas « l'ATD » mais une
+statistique précise.
+\item \textbf{30 études par cellule}, soit une erreur-type de 0,09 au
+voisinage de 0,5. Les écarts rapportés ici (0,03 contre 1,00) y survivent
+largement, mais les valeurs intermédiaires ne sont pas finement résolues.
+\end{enumerate}
+
+\section{D1 --- Mapper sur la tâche de découverte}
+
+\subsection{Pourquoi un autre plan expérimental}
+
+Le résultat fondateur de l'ATD en oncologie \cite{nicolau2011} n'utilise pas
+l'homologie persistante mais l'algorithme Mapper, et pas pour un test à deux
+échantillons : pour \emph{découvrir} un sous-groupe de tumeurs qu'aucune méthode
+linéaire ne séparait. Tester Mapper par une analyse de puissance serait un
+contresens. Nous reproduisons la tâche réelle : un sous-groupe est injecté dans
+une cohorte, et l'on mesure si chaque méthode le retrouve, à l'indice de Rand
+ajusté.
+
+Deux géométries, parce que l'argument de Nicolau \emph{et al.} porte précisément
+sur la forme du sous-groupe : \textbf{compact} (amas décalé, séparable
+linéairement, terrain favorable aux références) et \textbf{excroissance}
+(déplacement progressif partant du corps principal, sans séparation nette --- la
+configuration que Mapper revendique). Les forces sont calibrées pour que les
+références suivent une dose-réponse propre sur la géométrie compacte et
+plafonnent sur l'excroissance.
+
+Les références reçoivent le vrai nombre de groupes ($k = 2$) ; Mapper reçoit le
+meilleur réglage de sa grille. Les deux camps sont donc avantagés
+symétriquement.
+
+\subsection{Résultat \tiera}
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{\textbf{Mapper}} & \multicolumn{3}{c}{\textbf{références}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-6}
+\textbf{condition} & médiane & meilleur & $k$-moyennes & Ward & spectral \\
+\midrule
+compact, faible  & 0,107 & 0,286 & 0,188 & 0,134 & \textbf{0,514} \\
+compact, fort    & 0,448 & 0,651 & 0,890 & 0,752 & \textbf{0,964} \\
+excroissance, faible & 0,085 & 0,212 & 0,108 & 0,120 & \textbf{0,284} \\
+excroissance, forte  & 0,126 & 0,295 & 0,233 & 0,235 & \textbf{0,470} \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{contrôle négatif : silhouette sur cohorte sans sous-groupe}} \\
+sans sous-groupe & \textbf{$-$0,04} & \textbf{+0,08} & +0,27 & +0,30 & +0,09 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent 25 cohortes simulées. Voir figure~\ref{fig:map}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_mapper_fr.pdf}
+\caption{(a)~Récupération du sous-groupe (barres d'erreur : erreur-type sur 25
+cohortes). Le clustering spectral domine Mapper sur les quatre conditions, y
+compris l'excroissance. (b)~Structure fabriquée dans du bruit : Mapper produit
+une silhouette proche de zéro, les références jusqu'à $+0{,}30$.}
+\label{fig:map}
+\end{figure}
+
+\subsection{Lecture}
+
+Sur l'excroissance forte --- la configuration que Mapper revendique --- le
+meilleur réglage de Mapper atteint 0,295 contre 0,470 pour le clustering
+spectral, soit un écart de $-0{,}176$ pour une erreur-type de 0,040. La
+\textbf{direction~1 est fermée} : Mapper ne dépasse pas une référence de
+clustering sur la tâche de découverte, même sur sa géométrie de prédilection.
+
+Deux nuances, dont une favorable.
+
+\textbf{Mapper fabrique nettement moins de structure dans du bruit.} Sur une
+cohorte sans aucun sous-groupe, sa partition obtient une silhouette de $-0{,}04$
+à $+0{,}08$, contre $+0{,}27$ pour les $k$-moyennes et $+0{,}30$ pour Ward. Les
+références, à qui l'on impose $k = 2$, coupent toujours en deux et produisent
+une séparation d'apparence crédible là où il n'y a rien. C'est le même arbitrage
+qu'en D2 : moins de sensibilité, plus d'honnêteté.
+
+\textbf{Mapper est extrêmement sensible à ses réglages.} Sur une même cohorte,
+l'ARI varie de 0,19 à 0,74 selon la lentille, la résolution et le recouvrement.
+L'écart entre la médiane de la grille et son meilleur réglage est d'un facteur
+deux à trois sur toutes les conditions. Rapporter le meilleur réglage contre une
+vérité terrain connue est un surapprentissage que le praticien ne peut pas
+reproduire, puisqu'il ne dispose d'aucune vérité terrain pour choisir.
+
+\subsection{Quatre défauts de notre propre implémentation}
+
+Avant d'obtenir un contrôle positif valide, nous avons corrigé quatre défauts.
+Nous les rapportons parce que chacun aurait produit un « Mapper perd » faux, et
+que trois d'entre eux sont silencieux.
+
+\begin{enumerate}[label=(\roman*)]
+\item \textbf{Échelle de DBSCAN.} Un $\varepsilon$ fixé à 2--3 dans un espace à
+300 dimensions standardisées, où les distances typiques valent~24, faisait
+s'effondrer Mapper en une composante unique. Corrigé par un $\varepsilon$
+exprimé en percentile de la distribution des distances.
+\item \textbf{Lentille.} Dans KeplerMapper, \texttt{projection=[0]} sélectionne
+la \emph{colonne~0} des données --- un gène arbitraire --- et non la première
+composante principale. Nous faisions tourner Mapper sur une lentille sans
+rapport avec la structure. Les lentilles sont désormais calculées explicitement.
+\item \textbf{Extraction.} Nous prenions les composantes connexes du graphe
+Mapper. C'est un contresens : chez Nicolau \emph{et al.}, le sous-groupe est une
+\emph{branche} à l'intérieur du graphe principal, non une composante séparée.
+Remplacé par une détection de communautés pondérée.
+\item \textbf{Couverture.} DBSCAN marquait 60~\% des échantillons comme bruit ;
+notre code les rassemblait dans un groupe fourre-tout, ce qui détruisait la
+partition alors même que les n\oe uds Mapper étaient \emph{parfaitement purs}
+(100~\% ou 0~\% de sous-groupe). Chaque point non couvert est désormais affecté
+à la communauté de son plus proche voisin couvert.
+\end{enumerate}
+
+Le contrôle positif --- Mapper doit retrouver un sous-groupe compact évident ---
+a détecté les quatre. Sans lui, nous aurions publié quatre fois un résultat
+négatif imputable à notre code.
+
+\section{Synthèse}
+
+\subsection{Un arbitrage cohérent entre les deux directions abouties}
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+& \textbf{D1 (Mapper)} & \textbf{D2 (cellule unique)} \\
+\midrule
+sensibilité & 0,295 contre 0,470 & $H_1$ 0,97, référence 1,00 \\
+\emph{l'ATD perd ou égale} & & \\
+\addlinespace
+honnêteté / spécificité & silhouette $-0{,}04$ & spécificité 0,93 \\
+\emph{l'ATD gagne nettement} & contre $+0{,}30$ & contre 0,00 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Les deux directions abouties convergent : les méthodes topologiques testées ici
+échangent de la sensibilité contre de la spécificité. Elles détectent moins, et
+se trompent moins sur la nature de ce qu'elles détectent.
+
+\subsection{Conséquence pour le verrou G0}
+
+Le verrou G0 de la version~3 exigeait une supériorité \emph{en puissance}. Il
+reste non franchi, et cette étude ne le franchit pas davantage. Mais elle
+suggère qu'il était mal spécifié : exiger d'un descripteur topologique qu'il
+batte une statistique corrélationnelle en puissance de détection, c'est
+l'évaluer sur une tâche qui n'est pas la sienne.
+
+Nous proposons un verrou G0$'$ pour toute suite éventuelle :
+
+\begin{encadre}
+\textbf{G0$'$.} Établir un régime où un descripteur topologique distingue
+\emph{deux formes de structure} qu'une statistique corrélationnelle confond,
+avec calibration vérifiée et contrôle positif. La §4 fournit un tel régime :
+boucle contre gradient monotone. Il reste à le confirmer sur données réelles
+annotées --- phase du cycle cellulaire, par exemple --- avant toute
+revendication.
+\end{encadre}
+
+Ce n'est pas un assouplissement du verrou : c'est le même niveau d'exigence,
+appliqué à la bonne question.
+
+\subsection{Ce que cette étude ne conclut pas}
+
+\begin{itemize}
+\item Elle ne rouvre pas la ligne des agents hypométhylants. La réactivation de
+gènes réduits au silence reste un effet de force de module, où l'ATD est
+dominée.
+\item Elle n'établit aucun résultat biologique. Tout provient de simulations à
+modèle paramétrique.
+\item Elle ne réfute pas Mapper en général : elle constate qu'une implémentation
+honnêtement réglée, sur un sous-groupe simulé, ne dépasse pas un clustering
+spectral. Le résultat de Nicolau \emph{et al.} porte sur des données réelles et
+n'est pas remis en cause.
+\item Elle ne traite pas la persistance multiparamètre (D3).
+\end{itemize}
+
+\section{Disponibilité}
+
+Les scripts \texttt{d4\_generality.py}, \texttt{d2\_singlecell.py} (version
+invalide, conservée), \texttt{d2\_singlecell\_fixed.py}, \texttt{d1\_mapper.py}
+et \texttt{make\_figures\_followup.py} sont publiés avec graines fixées et
+résultats bruts au format JSON. La version invalide de D2 est conservée
+délibérément : elle documente le mode d'échec décrit en \S4.1.
+
+\begin{thebibliography}{9}
+
+\bibitem{callens2026v3} X. Callens, A. Callens et H. Maurin,
+\emph{Un verrou méthodologique non franchi : l'homologie persistante n'est pas
+démontrée supérieure à une référence triviale en oncogénomique}, version~3,
+2026.
+
+\bibitem{nicolau2011} M. Nicolau, A. J. Levine et G. Carlsson,
+\emph{Topology based data analysis identifies a subgroup of breast cancers with
+a unique mutational profile and excellent survival}, Proceedings of the National
+Academy of Sciences \textbf{108}(17) (2011), 7265--7270.
+
+\bibitem{bubenik2015} P. Bubenik,
+\emph{Statistical topological data analysis using persistence landscapes},
+Journal of Machine Learning Research \textbf{16} (2015), 77--102.
+
+\bibitem{adams2017} H. Adams \emph{et al.},
+\emph{Persistence images: a stable vector representation of persistent
+homology}, Journal of Machine Learning Research \textbf{18} (2017), 1--35.
+
+\bibitem{chazal2015} F. Chazal, B. Fasy, F. Lecci, B. Michel, A. Rinaldo et
+L. Wasserman, \emph{Subsampling methods for persistent homology}, Proceedings of
+the 32nd International Conference on Machine Learning (2015).
+
+\end{thebibliography}
+
+\end{document}
