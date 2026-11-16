@@ -1,0 +1,175 @@
+# Amendments to PREREG-determinacy.md
+
+Each amendment below was made **after** the screening data were seen. That is
+stated here rather than hidden, because an amendment whose timing is concealed
+is worth nothing. For each, the entry records what was ambiguous, which way the
+decision cuts, and what the alternative reading would have produced.
+
+---
+
+## Amendment 1 — codebook gap: no code for an inclusion-criterion failure
+
+**Raised by:** all six extraction passes, independently.
+
+**The gap.** The protocol lists inclusion criteria I1–I4 and exclusion codes
+E1–E6. An article that satisfies I1–I3 but fails I4 — it reports a trial-level
+association with a confidence interval, but attaches no verbal strength
+category to it and states no numeric threshold — has no code. Every pass
+flagged this rather than forcing such articles into E3 or E4, which would have
+been factually wrong: they *do* print a confidence interval, and they *are*
+applied analyses of real trials.
+
+**Resolution.** Add code **E7 — fails I4: no verbal strength category on the
+association, and no threshold-dependent conclusion.**
+
+**Effect on results: none.** These articles are excluded under I4 whatever code
+documents the exclusion. The amendment is nomenclature only.
+
+**Articles affected:** 32651542, 41906095, 39938127, and — under the strict
+reading adopted in Amendment 2 — 37882339 and 28747249.
+
+---
+
+## Amendment 2 — I4 ambiguity: per-association or per-article?
+
+**Raised by:** the divergence between pass A and pass B on batch 2. Across all
+65 articles this was the **only** source of screening disagreement between the
+two independent passes, and it affected **exactly two articles**.
+
+**The ambiguity.** I4 reads: *"The paper assigns a verbal strength category to
+that association, or its stated conclusion turns on a numeric threshold."* One
+pass read the first limb per-association (strict); the other read it
+per-article — a strength word anywhere in the surrogacy assessment satisfies it
+(lenient).
+
+**Resolution: the strict reading.** Two reasons, and the second is the one that
+matters:
+
+1. It is what the text says. *"to that association"* is singular and refers to
+   the association being graded. The second limb stays article-level, since a
+   conclusion is a property of the paper.
+2. **It is conservative against our own hypothesis.** Both disputed articles
+   are *indeterminate*: Zhan 2023 (r = 0.750, 95 % CI 0.228–0.937; on the R²
+   scale 0.052–0.878) and Kataoka 2017 (R² = 0.283, 95 % CI 0.00–0.90) are each
+   compatible with both weak and strong surrogacy. Including them raises the
+   indeterminate share; excluding them lowers it. We adopted the reading that
+   works against the result we were looking for.
+
+**Sensitivity, both readings reported.**
+
+| Reading | n | determinate | indeterminate |
+|---|---|---|---|
+| Strict (adopted) | 28 | 8 (29 %) | 20 (71 %) |
+| Lenient | 30 | 8 (27 %) | 22 (73 %) |
+
+Both fall inside the pre-registered corroboration band of 5–35 % determinate.
+The ambiguity does not change the verdict.
+
+**Residual, declared.** Saad 2019 (30709633) attaches no verbal label to its
+trial-level R² and was retained on I4's second limb, because its conclusion
+rests on numeric surrogate threshold effects. A surrogate threshold effect is a
+minimum treatment effect, not a strength threshold, so this is the loosest
+inclusion in the corpus. Both passes included it. Removing it would leave 27
+rows and does not change the verdict.
+
+---
+
+## Amendment 3 — one statistic-type disagreement, recorded not resolved
+
+**Yang 2022 (35155246).** One pass recorded the trial-level statistic as R²,
+the other as r; the PubMed text strips the superscript and the abstract's
+methods say only "correlation analysis ... by a weighted linear regression
+model". We record **r**, the more conservative transcription, and flag it.
+
+**Effect on results: none.** Under either reading the evaluation is
+*determinate*: as r, the R²-scale interval is 0.594–0.630 (moderate
+throughout); as R², it is 0.771–0.794 (strong throughout).
+
+This was the **only** numeric or typing disagreement between the two passes
+across all 65 articles. No confidence-interval bound differed anywhere.
+
+---
+
+## What the double extraction did and did not establish
+
+It established that transcription is reliable: zero disagreements on any
+confidence-interval bound across 65 articles screened twice.
+
+It did **not** establish inter-rater reliability in the proper sense. The two
+passes are not independent in training or disposition, as the protocol said in
+advance. The agreement reported here is evidence that the numbers were copied
+correctly, and nothing more.
+
+---
+
+## Amendment 4 — four borderline decisions in the disjoint set
+
+Raised by the query-sensitivity extraction. All four were settled the same way
+as Amendment 2: by checking which direction the decision cuts, and taking the
+one that works against the hypothesis.
+
+| Article | Issue | Decision | Determinacy if included |
+|---|---|---|---|
+| Huang 2024 | abstract never states the association is between treatment effects | exclude E2 | indeterminate |
+| Ajani 2022 | conclusion rests on a LOOCV calibration criterion, not a strength threshold | exclude E7 | indeterminate |
+| Shore 2025 | publishes a Bayesian 95 % **credible** interval; I3 asks for a confidence interval | exclude E3 | indeterminate |
+| Bommier 2026 | "trials" are arms of real RCTs artificially re-paired, so not randomised comparisons | exclude I1 | indeterminate |
+
+All four are indeterminate, so every exclusion *lowers* our headline figure.
+Including all four would give 16 eligible articles and 3 determinate (19 %),
+further from 29 % than the adopted 25 %, in the direction that favours us.
+
+Both passes included Ajani and Shore, reading I4's threshold limb literally.
+We overrode that convergent reading because Amendment 2 had already fixed the
+limb as a threshold on association *strength*, and because the override is
+conservative. The alternative reading is recorded here.
+
+## Amendment 5 — one headline disagreement, immaterial
+
+Ficek 2023: one pass marked the odds-ratio row as headline, the other the
+rate-difference row. The abstract's conclusion states that rate differences are
+more strongly associated than odds ratios, so the rate-difference row is
+correct. Both rows are indeterminate; the choice changes nothing.
+
+## Inter-pass agreement, disjoint set
+
+54 articles screened twice. **One** inclusion disagreement (Huang 2024, settled
+above). Two statistic-type disagreements (Roviello 2017, Zhao 2019), both on
+articles whose superscripts PubMed had stripped; both are immaterial —
+Roviello is indeterminate and Zhao determinate under either reading. Zero
+disagreements on any confidence-interval bound.
+
+---
+
+# 16 November 2026 — non-benefit study and autoresearch-style loop
+
+## Note IV wording reduced, as pre-committed
+
+`PREREG-nonbenefit.md` fixed that with fewer than eight eligible
+publications, note IV's sentence calling the pattern "the same confusion" as
+study II would be reduced to the cases examined. Three were eligible. The
+sentence was replaced in both editions.
+
+## Non-benefit study: one coding choice not foreseen
+
+The protocol listed verbal claims of "no benefit" without separating them
+from "no significant difference". Leo 2026 and Shen 2026 use the weaker form.
+They are recorded under their own labels (`not-observed`, `not-significant`)
+and no count is drawn from this field. Direction: against the hypothesis that
+authors over-claim.
+
+## Small-sample simulations: scale reduced before any result
+
+The first version (100 trees, 100 repetitions, 20 000 test points) was killed
+by the execution time limit having printed nothing. It was rerun with 50
+trees, 60 repetitions and 5 000 test points. No result of the first version
+was ever seen.
+
+## Autoresearch-style loop: two defects left in place
+
+Found after the run, in code frozen at commit 604b81b and therefore not
+altered: (1) the L1 penalty of H3 zeroes every coefficient on the colon trial
+and on the self-test, so H3 is not a real test there; (2) for H9 on the colon
+trial the two cross-validation repeats return z = −0.74698 and +0.74698,
+unexplained. Neither changes a keep/discard decision. `autoresearch_posthoc.py`
+was written after reading the results and is labelled exploratory.
