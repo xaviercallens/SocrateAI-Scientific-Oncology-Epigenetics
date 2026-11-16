@@ -1,0 +1,371 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathpazo}
+\usepackage[expansion=false]{microtype}
+\newcommand{\og}{\guillemotleft\,}
+\newcommand{\fg}{\,\guillemotright}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+
+\captionsetup{font=small,labelfont=bf}
+\setlist{itemsep=1pt,topsep=3pt,parsep=0pt}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{0.8em}{}
+
+\theoremstyle{plain}
+\newtheorem{theoreme}{Theorem}
+\newtheorem{proposition}[theoreme]{Proposition}
+\newtheorem{lemme}[theoreme]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theoreme]{Definition}
+\theoremstyle{remark}
+\newtheorem{remarque}[theoreme]{Remark}
+
+\definecolor{codebg}{gray}{0.97}
+\definecolor{codekw}{RGB}{40,77,105}
+\definecolor{codecm}{RGB}{120,120,120}
+
+\lstdefinestyle{lean}{
+  backgroundcolor=\color{codebg},
+  basicstyle=\ttfamily\scriptsize,
+  keywordstyle=\color{codekw}\bfseries,
+  commentstyle=\color{codecm}\itshape,
+  breaklines=true,
+  frame=single,
+  framerule=0.3pt,
+  rulecolor=\color{gray!40},
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  morekeywords={theorem,lemma,def,noncomputable,abbrev,variable,namespace,end,
+    intro,exact,apply,rintro,rcases,obtain,constructor,refine,have,show,rw,
+    linarith,norm_num,fun,Prop,Type,by,at,with,this,structure},
+  morecomment=[n]{/-}{-/},
+  morecomment=[l]{--},
+  literate=
+    {ℝ}{{$\mathbb{R}$}}1 {ℕ}{{$\mathbb{N}$}}1
+    {ε}{{$\varepsilon$}}1 {δ}{{$\delta$}}1 {σ}{{$\sigma$}}1 {τ}{{$\tau$}}1
+    {ρ}{{$\rho$}}1 {α}{{$\alpha$}}1 {β}{{$\beta$}}1 {ι}{{$\iota$}}1
+    {∀}{{$\forall$}}1 {∃}{{$\exists$}}1 {∈}{{$\in$}}1 {∉}{{$\notin$}}1
+    {≤}{{$\leq$}}1 {≥}{{$\geq$}}1 {≠}{{$\neq$}}1 {→}{{$\to$}}1
+    {↔}{{$\leftrightarrow$}}1 {∧}{{$\wedge$}}1 {∨}{{$\vee$}}1 {¬}{{$\neg$}}1
+    {⊆}{{$\subseteq$}}1 {⟨}{{$\langle$}}1 {⟩}{{$\rangle$}}1
+    {×}{{$\times$}}1 {ˢ}{{$^{\mathrm{s}}$}}1 {∅}{{$\emptyset$}}1
+    {₀}{{$_0$}}1 {₁}{{$_1$}}1 {₂}{{$_2$}}1 {²}{{$^2$}}1
+    {‖}{{$\Vert$}}1 {∞}{{$\infty$}}1 {·}{{$\cdot$}}1 {⟹}{{$\Longrightarrow$}}1
+}
+\lstset{style=lean}
+
+\newcommand{\tiera}{\textbf{\textsf{A}}}
+\newcommand{\tierb}{\textbf{\textsf{B}}}
+\newcommand{\tierc}{\textbf{\textsf{C}}}
+
+\newenvironment{callout}
+  {\begin{center}\begin{minipage}{0.94\textwidth}\vspace{2pt}\hrule\vspace{6pt}\small}
+  {\vspace{6pt}\hrule\vspace{2pt}\end{minipage}\end{center}}
+
+\title{\bfseries Personalised medicine through computation and machine learning\\[4pt]
+\large What is established in oncology, what is not, and three numerical checks}
+\author{Xavier Callens\thanks{SocrateAI Lab, Cagnes-sur-Mer, France. Corresponding author.}
+\and Aurélia Callens\thanks{AgoraAI Education \& Bioinformatics Initiative.}
+\and Henry Maurin, MD\thanks{Independent practitioner, Doctor of Medicine.}}
+\date{Research note --- 16 November 2026}
+\emergencystretch=2em
+\begin{document}
+\maketitle
+\begin{abstract}
+\noindent
+This note extends the programme's two studies (persistent homology;
+determinacy of surrogate endpoints) to a broader question: what can be
+personalised in oncology today with machine-learning models, and on what
+level of evidence? Twelve publications, read from their PubMed abstracts, are
+placed on a three-rung ladder: classifying a tumour; predicting who benefits
+from a treatment; submitting the model itself to a randomised trial.
+
+Three findings. \textbf{(1)} Methylation-based classification is the most
+solid rung, and the best models know how to abstain. \textbf{(2)} Predictive
+biomarkers built with artificial intelligence are validated on completed
+randomised trials through an interaction test; we recompute those
+interactions from the published figures and recover the reported values, but
+the statement ``no benefit in biomarker-negative patients'' is \emph{not
+determined} by the authors' own intervals. \textbf{(3)} Our search, which was
+not systematic, found no randomised trial showing that a treatment
+\emph{chosen by a model} improves survival; the randomised trials that exist
+concern detection. Three reproducible calculations accompany the note. No
+therapeutic recommendation is made.
+\end{abstract}
+
+\section{Why a ladder}
+
+The word ``personalised'' covers three claims of very unequal strength.
+Saying that a model \emph{recognises} a tumour type can be checked against a
+reference diagnosis. Saying that it \emph{predicts who will benefit} from a
+treatment is a causal claim: it requires a randomised control group and a test
+of interaction between treatment and biomarker. Saying, finally, that
+\emph{deciding with the model} does better than deciding without it requires
+randomising the use of the model. Each rung needs more patients than the one
+below; section~\ref{sec:calculs} puts a number on how many more.
+
+\section{First rung: classifying}
+
+The methylation classifier for central nervous system tumours changed the
+diagnosis in up to 12\% of prospective cases \cite{capper2018}. The same
+approach was extended to sarcomas: 1077 training profiles, 62 classes, and a
+validation cohort of 428 tumours of which 322 were assigned a class
+\cite{koelsche2021} --- so roughly a quarter were not. Sturgeon returns a
+result during the operation, by nanopore sequencing, in under 90 minutes: 45
+correct diagnoses out of 50 retrospective samples, and 18 out of 25 in live
+surgery \cite{vermeulen2023}. CUPiD applies the principle to circulating DNA
+in cancers of unknown primary: 23 consistent predictions out of 26 evaluable
+\cite{conway2024}.
+
+Two remarks. Prospective numbers remain small, and a percentage on 25
+patients is imprecise: 72\% comes with an interval of 52 to 86\%
+(section~\ref{sec:calculs}). But Sturgeon's seven unresolved cases in live
+surgery were \emph{abstentions} below the confidence threshold, not errors. A
+model that says ``I do not know'' rather than being wrong is exactly what one
+wants from a clinical tool; it is also why the classification rate (322 of
+428; 32 of 41 for CUPiD) matters as much as accuracy.
+
+\section{Second rung: predicting who benefits}
+
+The most mature series concerns prostate cancer. A multimodal model ---
+digitised pathology slides plus clinical data --- was trained on five phase III
+trials (5727 patients) and validated on a sixth, RTOG 9408 (1594 patients):
+in the 543 patients classed positive (34\%), adding short-term hormone therapy
+to radiotherapy brings a benefit; in the 1051 negatives the authors observe
+none \cite{spratt2023}. Three further analyses followed, summarised in
+table~\ref{tab:inter}.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}p{3.1cm}p{3.6cm}ccc@{}}
+\toprule
+Trial & Question & Positives & Negatives & Interaction $p$\\
+\midrule
+RTOG 9202 \cite{armstrong2025} & long or short hormone therapy &
+0.55 (0.41--0.73) & 1.06 (0.61--1.84) & 0.04\\
+STAMPEDE \cite{parker2026} & adding abiraterone &
+0.47 (0.31--0.70) & 0.83 (0.63--1.09) & 0.02\\
+SPARTAN \cite{feng2025} & adding apalutamide &
+\multicolumn{2}{c}{(420 patients)} & 0.01\\
+\bottomrule
+\end{tabular}
+\caption{Hazard ratios and 95\% intervals as published by the authors, in the
+subgroups defined by the biomarker. According to PubMed.}
+\label{tab:inter}
+\end{table}
+
+These are serious results: validation is on randomised trials, the model is
+locked before it is applied, and the interaction is formally tested. Three
+reservations remain.
+
+\paragraph{The interaction is established; the absence of benefit is not.}
+Apply the determinacy rule of our study~II: a conclusion is determinate if the
+interval published by the authors lies entirely on one side. For the negatives
+of RTOG 9202 the interval runs from 0.61 to 1.84: it is compatible with a 39\%
+reduction in risk as with an 84\% increase. For the standard-risk group of
+STAMPEDE, from 0.63 to 1.09: a 37\% reduction is not excluded, and the point
+estimate (0.83) even leans towards benefit. The authors write that a third of
+patients could be spared twenty-four months of hormone therapy
+\cite{armstrong2025}; the data show that the benefit \emph{differs} between
+groups, not that it is zero in the negatives. This observation holds
+for these two publications and for them alone: the pre-registered study run
+afterwards (note~V) found only three further usable cases, fewer than the
+minimum of eight fixed in advance, and licenses no generalisation.
+
+\paragraph{The validations are retrospective or post hoc.} The trials are
+old, available slides cover only part of the randomised patients, and the
+STAMPEDE analysis is declared post hoc by its authors. The authors of the
+SPARTAN analysis themselves call for further validation \cite{feng2025}.
+
+\paragraph{$p$-values close to the threshold.} 0.04, 0.02, 0.01: each result
+alone is fragile. Their agreement across three independent trials is the
+strongest argument, provided no unfavourable analysis went unpublished ---
+which we cannot check.
+
+\section{Third rung: randomising the model}
+
+Two studies put the tool itself to the test. MASAI randomised 105\,934 women
+between mammography reading supported by artificial intelligence and standard
+double reading: 6.4 cancers detected per 1000 against 5.0 (ratio 1.29;
+1.09--1.51), with no increase in false positives and a 44\% reduction in
+reading workload \cite{hernstrom2025}. The trial's primary endpoint --- the
+interval cancer rate --- was not yet reported in the publications we read
+\cite{lang2023}. PI-CAI compared a system with 62 radiologists on prostate
+MRI: area under the curve 0.91 against 0.86, but non-inferiority to routine
+multidisciplinary practice was not confirmed, and the authors call for
+prospective validation \cite{saha2024}.
+
+Both concern \emph{detection}. Detecting more is an intermediate endpoint: the
+previous note recalled that a screening test can shift stages without meeting
+its primary endpoint. Above all, \textbf{our search found no randomised trial
+showing that a treatment chosen by a machine-learning model improves
+survival}. The exact wording is ``not found by a non-systematic PubMed
+search'', not ``does not exist''.
+
+\section{Three numerical checks}\label{sec:calculs}
+
+The script \texttt{sim/ml\_personalisation\_checks.py} (fixed seeds)
+reproduces what follows.
+
+\paragraph{1. Misplaced feature selection manufactures a perfect classifier
+from noise.} We simulate methylation matrices with \emph{no signal at all},
+then select the most discriminating sites either on all patients before
+cross-validation (the leak) or inside each fold.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrcc@{}}
+\toprule
+Patients & CpG sites & Kept & AUC with leak & AUC without\\
+\midrule
+60 & 5\,000 & 20 & 0.99 & 0.50\\
+100 & 20\,000 & 50 & 1.00 & 0.50\\
+200 & 20\,000 & 50 & 0.98 & 0.51\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The truth is 0.50 throughout. The error has been known for more than twenty
+years; it remains the first thing to check in any study announcing a signature
+from a few dozen patients and thousands of variables. The trap is close to
+that of our study~I, where an apparent topological signal did not survive the
+appropriate control.
+
+\paragraph{2. The published interactions can be recomputed.} From the hazard
+ratios and intervals of table~\ref{tab:inter} alone, the ratio of hazard
+ratios is 0.52 (0.28--0.97), $p = 0.039$ for RTOG 9202, and 0.57 (0.35--0.93),
+$p = 0.023$ for STAMPEDE. The authors publish 0.04 and 0.02: the figures are
+mutually consistent. The upper bounds (0.97 and 0.93) show, on the other
+hand, how thin the margin is.
+
+\paragraph{3. An interaction costs four times as much as an effect.} At 80\%
+power and two-sided 5\% risk:
+
+\begin{center}\small
+\begin{tabular}{@{}ccc@{}}
+\toprule
+Effect size (hazard ratio) & Events, main effect & Events, interaction\\
+\midrule
+0.50 & 65 & 261\\
+0.65 & 169 & 677\\
+0.75 & 379 & 1517\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The factor of four assumes a biomarker positive in half the patients; at 25\%
+positive it becomes 5.3. This is a lower bound: it ignores measurement error
+in the biomarker. This is why predictive biomarkers can only be validated on
+large trials or pooled trials, and why a study of a hundred patients (for
+example \cite{dercle2025}) cannot by itself establish a prediction of benefit.
+
+\paragraph{Intervals on small counts.} Wilson method: Sturgeon in live
+surgery, 18/25 = 72\% (52--86\%); Sturgeon retrospective, 45/50 = 90\%
+(79--96\%); CUPiD, 23/26 = 88\% (71--96\%).
+
+\section{What the programme can contribute}
+
+\begin{enumerate}
+\item \textbf{Extend the determinacy rule to predictive biomarkers.} The
+protocol of study~II transposes: for each publication announcing that a
+subgroup ``does not benefit'', record the authors' interval and classify the
+conclusion as determinate or not against a margin fixed in advance. The
+question is falsifiable, cheap, and should be pre-registered before any
+extraction.
+\item \textbf{A leakage checklist}, applied to methylation-signature studies:
+are feature selection, normalisation, batch correction and hyperparameter
+tuning all inside the cross-validation? Is there an external cohort?
+\item \textbf{Report abstention.} Ask systematically for the rate of
+unclassified cases alongside accuracy.
+\end{enumerate}
+
+What the programme can \emph{not} do: train a clinical model. It has no
+patient data, no validation cohort and no regulatory framework, and study~I
+showed what an attractive method is worth without an adequate control.
+
+\section{Limitations}
+
+PubMed abstracts only, without access to full texts; a non-systematic search
+in a single database; no human check of the extracted figures; a selection
+centred on prostate, breast and methylation classification, which leaves
+aside radiomics, clinical language models, pharmacogenomics and prediction of
+response to hypomethylating agents. The calculations of
+section~\ref{sec:calculs} start from published aggregate figures, not
+individual data; the sample-size calculation is a standard approximation.
+Reading and calculation were carried out by a language model (Claude,
+Anthropic) under the direction of the first author; see
+\texttt{protocol/AI-INVOLVEMENT.md}.
+
+\section{Scope}
+
+This note is methodological work. It makes no diagnostic or therapeutic
+recommendation, says nothing about the use of these tools for any given
+patient, and does not replace the advice of a care team. Dr~Maurin has not, to
+date, reviewed or validated its content; his listing among the authors
+denotes his participation in the programme, not a medical endorsement of this
+text.
+
+\begin{thebibliography}{99}
+\bibitem{armstrong2025} A. J. Armstrong \emph{et al.}, \emph{Development and
+Validation of an Artificial Intelligence Digital Pathology Biomarker to Predict
+Benefit of Long-Term Hormonal Therapy and Radiotherapy in Men With High-Risk
+Prostate Cancer Across Multiple Phase III Trials}, Journal of Clinical Oncology
+\textbf{43}(32) (2025), 3494--3504. \texttt{doi:10.1200/JCO.24.00365}
+\bibitem{capper2018} D. Capper \emph{et al.}, \emph{DNA methylation-based
+classification of central nervous system tumours}, Nature \textbf{555} (2018),
+469--474. \texttt{doi:10.1038/nature26000}
+\bibitem{conway2024} A.-M. Conway \emph{et al.}, \emph{A cfDNA
+methylation-based tissue-of-origin classifier for cancers of unknown primary},
+Nature Communications \textbf{15} (2024), 3292.
+\texttt{doi:10.1038/s41467-024-47195-7}
+\bibitem{dercle2025} L. Dercle \emph{et al.}, \emph{Artificial intelligence and
+radiomics biomarkers for treatment response prediction in advanced
+HER2-negative breast cancer}, The Breast \textbf{84} (2025), 104571.
+\texttt{doi:10.1016/j.breast.2025.104571}
+\bibitem{feng2025} F. Y. Feng \emph{et al.}, \emph{Digital Pathology-Based
+Multimodal Artificial Intelligence Scores and Outcomes in a Randomized Phase
+III Trial in Men With Nonmetastatic Castration-Resistant Prostate Cancer}, JCO
+Precision Oncology \textbf{9} (2025), e2400653.
+\texttt{doi:10.1200/PO-24-00653}
+\bibitem{hernstrom2025} V. Hernström \emph{et al.}, \emph{Screening performance
+and characteristics of breast cancer detected in the Mammography Screening
+with Artificial Intelligence trial (MASAI)}, The Lancet Digital Health
+\textbf{7}(3) (2025), e175--e183.
+\texttt{doi:10.1016/S2589-7500(24)00267-X}
+\bibitem{koelsche2021} C. Koelsche \emph{et al.}, \emph{Sarcoma classification
+by DNA methylation profiling}, Nature Communications \textbf{12} (2021), 498.
+\texttt{doi:10.1038/s41467-020-20603-4}
+\bibitem{lang2023} K. Lång \emph{et al.}, \emph{Artificial
+intelligence-supported screen reading versus standard double reading in the
+Mammography Screening with Artificial Intelligence trial (MASAI): a clinical
+safety analysis}, The Lancet Oncology \textbf{24}(8) (2023), 936--944.
+\texttt{doi:10.1016/S1470-2045(23)00298-X}
+\bibitem{parker2026} C. T. A. Parker \emph{et al.}, \emph{Multimodal artificial
+intelligence prediction of abiraterone efficacy in two STAMPEDE phase III
+trials of nonmetastatic very high-risk prostate cancer}, Annals of Oncology
+\textbf{37}(10) (2026), 1334--1344.
+\texttt{doi:10.1016/j.annonc.2026.05.708}
+\bibitem{saha2024} A. Saha \emph{et al.}, \emph{Artificial intelligence and
+radiologists in prostate cancer detection on MRI (PI-CAI): an international,
+paired, non-inferiority, confirmatory study}, The Lancet Oncology
+\textbf{25}(7) (2024), 879--887.
+\texttt{doi:10.1016/S1470-2045(24)00220-1}
+\bibitem{spratt2023} D. E. Spratt \emph{et al.}, \emph{Artificial Intelligence
+Predictive Model for Hormone Therapy Use in Prostate Cancer}, NEJM Evidence
+\textbf{2}(8) (2023), EVIDoa2300023. \texttt{doi:10.1056/EVIDoa2300023}
+\bibitem{vermeulen2023} C. Vermeulen \emph{et al.}, \emph{Ultra-fast
+deep-learned CNS tumour classification during surgery}, Nature \textbf{622}
+(2023), 842--849. \texttt{doi:10.1038/s41586-023-06615-2}
+\end{thebibliography}
+\end{document}
