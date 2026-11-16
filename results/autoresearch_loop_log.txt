@@ -1,0 +1,135 @@
+==============================================================================
+colon : 619 patients, 291 evenements, 10 covariables ; developpement 372 (175 evt), controle 247 (116 evt)
+  effet moyen du traitement (tous patients) : 0.69 (0.55-0.87)
+  BOUCLE (metrique = -z d'interaction, hors pli ; plus haut = mieux)
+    H0  reference (Cox, toutes interactions, ridge)    metrique +1.37
+    H1  retrecissement x10                           +1.47  GARDEE
+    H2  retrecissement /10                           +1.37  rejetee
+    H3  penalite L1 (selection d'interactions)       +0.00  rejetee
+    H4  un modele de Cox par bras (T-learner)        +1.60  GARDEE
+    H5  foret de survie par bras                     +1.21  rejetee
+    H6  boosting de survie par bras                  +1.32  rejetee
+    H7  benefice proportionnel au risque             +0.35  rejetee
+    H8  transformations non lineaires                +1.55  rejetee
+    H9  issue binaire a horizon fixe                 +0.00  rejetee
+    H10 covariables modifiees (Tian 2014)            +1.82  GARDEE
+    H11 trois covariables les plus pronostiques      +0.39  rejetee
+    H12 agregation bootstrap (10 reechantillons)     +1.98  GARDEE
+    H13 foret unique, traitement en variable         +1.35  rejetee
+  gardees : H1, H4, H10, H12 ; metrique +1.37 -> +1.98
+  CONTROLE VERROUILLE, reference H0 : z d'interaction = -0.63 (attendu negatif ; seuil -1,96)
+      benefice predit haut (n=125) : effet du traitement 0.63 (0.37-1.08)
+      benefice predit bas  (n=122) : effet du traitement 0.73 (0.44-1.21)
+  CONTROLE VERROUILLE, modele final : z d'interaction = -0.41 (attendu negatif ; seuil -1,96)
+      benefice predit haut (n=125) : effet du traitement 0.71 (0.42-1.20)
+      benefice predit bas  (n=122) : effet du traitement 0.65 (0.38-1.08)
+    ... 10 boucles nulles
+    ... 20 boucles nulles
+    ... 30 boucles nulles
+    ... 40 boucles nulles
+    ... 50 boucles nulles
+  BOUCLES NULLES (50, traitement permute — verite : aucune interaction)
+      modele unique H0   : metrique moyenne -0.08 (95e centile +2.04)
+      apres 13 hypotheses : metrique moyenne +1.42 (95e centile +2.79) ; 3.8 hypotheses 'gardees' en moyenne
+      part des boucles nulles depassant +1,96 : 38 %
+      valeur p de la boucle reelle, corrigee de la selection : 0.373
+==============================================================================
+GBSG2 : 686 patients, 299 evenements, 8 covariables ; developpement 411 (179 evt), controle 275 (120 evt)
+  effet moyen du traitement (tous patients) : 0.69 (0.54-0.89)
+  BOUCLE (metrique = -z d'interaction, hors pli ; plus haut = mieux)
+    H0  reference (Cox, toutes interactions, ridge)    metrique +3.28
+    H1  retrecissement x10                           +3.18  rejetee
+    H2  retrecissement /10                           +3.33  GARDEE
+    H3  penalite L1 (selection d'interactions)       +3.63  GARDEE
+    H4  un modele de Cox par bras (T-learner)        +3.56  rejetee
+    H5  foret de survie par bras                     -0.59  rejetee
+    H6  boosting de survie par bras                  +1.42  rejetee
+    H7  benefice proportionnel au risque             -3.16  rejetee
+    H8  transformations non lineaires                +3.05  rejetee
+    H9  issue binaire a horizon fixe                 +2.21  rejetee
+    H10 covariables modifiees (Tian 2014)            -0.81  rejetee
+    H11 trois covariables les plus pronostiques      +3.95  GARDEE
+    H12 agregation bootstrap (10 reechantillons)     +3.64  rejetee
+    H13 foret unique, traitement en variable         +2.08  rejetee
+  gardees : H2, H3, H11 ; metrique +3.28 -> +3.95
+  CONTROLE VERROUILLE, reference H0 : z d'interaction = +0.90 (attendu negatif ; seuil -1,96)
+      benefice predit haut (n=138) : effet du traitement 0.78 (0.40-1.50)
+      benefice predit bas  (n=137) : effet du traitement 0.54 (0.33-0.88)
+  CONTROLE VERROUILLE, modele final : z d'interaction = +0.57 (attendu negatif ; seuil -1,96)
+      benefice predit haut (n=138) : effet du traitement 0.69 (0.34-1.39)
+      benefice predit bas  (n=137) : effet du traitement 0.67 (0.42-1.07)
+==============================================================================
+prostate : 502 patients, 354 evenements, 21 covariables ; developpement 301 (212 evt), controle 201 (142 evt)
+  effet moyen du traitement (tous patients) : 0.82 (0.66-1.01)
+  BOUCLE (metrique = -z d'interaction, hors pli ; plus haut = mieux)
+    H0  reference (Cox, toutes interactions, ridge)    metrique +1.53
+    H1  retrecissement x10                           +1.45  rejetee
+    H2  retrecissement /10                           +1.58  GARDEE
+    H3  penalite L1 (selection d'interactions)       +1.34  rejetee
+    H4  un modele de Cox par bras (T-learner)        +1.51  rejetee
+    H5  foret de survie par bras                     -0.21  rejetee
+    H6  boosting de survie par bras                  -0.12  rejetee
+    H7  benefice proportionnel au risque             -0.69  rejetee
+    H8  transformations non lineaires                +1.74  GARDEE
+    H9  issue binaire a horizon fixe                 +1.42  rejetee
+    H10 covariables modifiees (Tian 2014)            +2.68  GARDEE
+    H11 trois covariables les plus pronostiques      +1.75  rejetee
+    H12 agregation bootstrap (10 reechantillons)     +2.16  rejetee
+    H13 foret unique, traitement en variable         -0.97  rejetee
+  gardees : H2, H8, H10 ; metrique +1.53 -> +2.68
+  CONTROLE VERROUILLE, reference H0 : z d'interaction = -1.20 (attendu negatif ; seuil -1,96)
+      benefice predit haut (n=101) : effet du traitement 0.59 (0.36-0.95)
+      benefice predit bas  (n=100) : effet du traitement 1.09 (0.68-1.74)
+  CONTROLE VERROUILLE, modele final : z d'interaction = -1.02 (attendu negatif ; seuil -1,96)
+      benefice predit haut (n=101) : effet du traitement 0.67 (0.42-1.08)
+      benefice predit bas  (n=100) : effet du traitement 0.93 (0.58-1.49)
+==============================================================================
+e1684 : 284 patients, 196 evenements, 2 covariables ; developpement 171 (118 evt), controle 113 (78 evt)
+  effet moyen du traitement (tous patients) : 0.70 (0.53-0.93)
+  BOUCLE (metrique = -z d'interaction, hors pli ; plus haut = mieux)
+    H0  reference (Cox, toutes interactions, ridge)    metrique +0.97
+    H1  retrecissement x10                           +0.91  rejetee
+    H2  retrecissement /10                           +0.98  GARDEE
+    H3  penalite L1 (selection d'interactions)       +0.83  rejetee
+    H4  un modele de Cox par bras (T-learner)        +0.95  rejetee
+    H5  foret de survie par bras                     -1.08  rejetee
+    H6  boosting de survie par bras                  -1.92  rejetee
+    H7  benefice proportionnel au risque             +0.22  rejetee
+    H8  transformations non lineaires                +0.33  rejetee
+    H9  issue binaire a horizon fixe                 +0.37  rejetee
+    H10 covariables modifiees (Tian 2014)            +0.93  rejetee
+    H11 trois covariables les plus pronostiques      +0.98  rejetee
+    H12 agregation bootstrap (10 reechantillons)     +0.62  rejetee
+    H13 foret unique, traitement en variable         -0.48  rejetee
+  gardees : H2 ; metrique +0.97 -> +0.98
+  CONTROLE VERROUILLE, reference H0 : z d'interaction = +0.22 (attendu negatif ; seuil -1,96)
+      benefice predit haut (n=57) : effet du traitement 1.02 (0.53-1.94)
+      benefice predit bas  (n=56) : effet du traitement 0.52 (0.27-1.01)
+  CONTROLE VERROUILLE, modele final : z d'interaction = +0.22 (attendu negatif ; seuil -1,96)
+      benefice predit haut (n=57) : effet du traitement 1.02 (0.53-1.94)
+      benefice predit bas  (n=56) : effet du traitement 0.52 (0.27-1.01)
+==============================================================================
+veteran : 137 patients, 128 evenements, 7 covariables ; developpement 81 (76 evt), controle 56 (52 evt)
+  effet moyen du traitement (tous patients) : 1.02 (0.71-1.45)
+  BOUCLE (metrique = -z d'interaction, hors pli ; plus haut = mieux)
+    H0  reference (Cox, toutes interactions, ridge)    metrique -0.42
+    H1  retrecissement x10                           -0.51  rejetee
+    H2  retrecissement /10                           -0.40  GARDEE
+    H3  penalite L1 (selection d'interactions)       -0.37  GARDEE
+    H4  un modele de Cox par bras (T-learner)        -0.42  rejetee
+    H5  foret de survie par bras                     -1.52  rejetee
+    H6  boosting de survie par bras                  +0.42  GARDEE
+    H7  benefice proportionnel au risque             -1.85  rejetee
+    H8  transformations non lineaires                +0.47  GARDEE
+    H9  issue binaire a horizon fixe                 -0.43  rejetee
+    H10 covariables modifiees (Tian 2014)            -1.52  rejetee
+    H11 trois covariables les plus pronostiques      -0.96  rejetee
+    H12 agregation bootstrap (10 reechantillons)     -0.03  rejetee
+    H13 foret unique, traitement en variable         -0.72  rejetee
+  gardees : H2, H3, H6, H8 ; metrique -0.42 -> +0.47
+  CONTROLE VERROUILLE, reference H0 : z d'interaction = -2.09 (attendu negatif ; seuil -1,96)
+      benefice predit haut (n=28) : effet du traitement 0.54 (0.24-1.23)
+      benefice predit bas  (n=28) : effet du traitement 2.59 (1.08-6.20)
+  CONTROLE VERROUILLE, modele final : z d'interaction = -0.20 (attendu negatif ; seuil -1,96)
+      benefice predit haut (n=28) : effet du traitement 0.95 (0.42-2.13)
+      benefice predit bas  (n=28) : effet du traitement 1.21 (0.56-2.65)
