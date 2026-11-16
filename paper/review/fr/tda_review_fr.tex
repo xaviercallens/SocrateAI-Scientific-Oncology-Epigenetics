@@ -1,0 +1,463 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathpazo}
+\usepackage[expansion=false]{microtype}
+\newcommand{\og}{\guillemotleft\,}
+\newcommand{\fg}{\,\guillemotright}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+
+\captionsetup{font=small,labelfont=bf}
+\setlist{itemsep=1pt,topsep=3pt,parsep=0pt}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{0.8em}{}
+
+\theoremstyle{plain}
+\newtheorem{theoreme}{Théorème}
+\newtheorem{proposition}[theoreme]{Proposition}
+\newtheorem{lemme}[theoreme]{Lemme}
+\theoremstyle{definition}
+\newtheorem{definition}[theoreme]{Définition}
+\theoremstyle{remark}
+\newtheorem{remarque}[theoreme]{Remarque}
+
+\definecolor{codebg}{gray}{0.97}
+\definecolor{codekw}{RGB}{40,77,105}
+\definecolor{codecm}{RGB}{120,120,120}
+
+\lstdefinestyle{lean}{
+  backgroundcolor=\color{codebg},
+  basicstyle=\ttfamily\scriptsize,
+  keywordstyle=\color{codekw}\bfseries,
+  commentstyle=\color{codecm}\itshape,
+  breaklines=true,
+  frame=single,
+  framerule=0.3pt,
+  rulecolor=\color{gray!40},
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  morekeywords={theorem,lemma,def,noncomputable,abbrev,variable,namespace,end,
+    intro,exact,apply,rintro,rcases,obtain,constructor,refine,have,show,rw,
+    linarith,norm_num,fun,Prop,Type,by,at,with,this,structure},
+  morecomment=[n]{/-}{-/},
+  morecomment=[l]{--},
+  literate=
+    {ℝ}{{$\mathbb{R}$}}1 {ℕ}{{$\mathbb{N}$}}1
+    {ε}{{$\varepsilon$}}1 {δ}{{$\delta$}}1 {σ}{{$\sigma$}}1 {τ}{{$\tau$}}1
+    {ρ}{{$\rho$}}1 {α}{{$\alpha$}}1 {β}{{$\beta$}}1 {ι}{{$\iota$}}1
+    {∀}{{$\forall$}}1 {∃}{{$\exists$}}1 {∈}{{$\in$}}1 {∉}{{$\notin$}}1
+    {≤}{{$\leq$}}1 {≥}{{$\geq$}}1 {≠}{{$\neq$}}1 {→}{{$\to$}}1
+    {↔}{{$\leftrightarrow$}}1 {∧}{{$\wedge$}}1 {∨}{{$\vee$}}1 {¬}{{$\neg$}}1
+    {⊆}{{$\subseteq$}}1 {⟨}{{$\langle$}}1 {⟩}{{$\rangle$}}1
+    {×}{{$\times$}}1 {ˢ}{{$^{\mathrm{s}}$}}1 {∅}{{$\emptyset$}}1
+    {₀}{{$_0$}}1 {₁}{{$_1$}}1 {₂}{{$_2$}}1 {²}{{$^2$}}1
+    {‖}{{$\Vert$}}1 {∞}{{$\infty$}}1 {·}{{$\cdot$}}1 {⟹}{{$\Longrightarrow$}}1
+}
+\lstset{style=lean}
+
+\newcommand{\tiera}{\textbf{\textsf{A}}}
+\newcommand{\tierb}{\textbf{\textsf{B}}}
+\newcommand{\tierc}{\textbf{\textsf{C}}}
+
+\newenvironment{encadre}
+  {\begin{center}\begin{minipage}{0.94\textwidth}\vspace{2pt}\hrule\vspace{6pt}\small}
+  {\vspace{6pt}\hrule\vspace{2pt}\end{minipage}\end{center}}
+
+\title{\bfseries Ce qui a bougé en oncologie, et où sont les verrous\\[4pt]
+\large Revue de littérature orientée identification\\
+d'une direction de recherche}
+
+\author{%
+Xavier Callens\thanks{SocrateAI Lab, Cagnes-sur-Mer, France. Correspondance.}
+\and Aurélia Callens\thanks{AgoraAI Education \& Bioinformatics Initiative.}
+\and Henry Maurin, MD\thanks{Praticien indépendant, docteur en médecine.}}
+
+\date{Revue --- 7 novembre 2026}
+
+\renewcommand{\abstractname}{Résumé}
+\renewcommand{\refname}{Références}
+\renewcommand{\figurename}{Figure}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Cette revue ne recommande aucun traitement. Elle décrit l'état des preuves sur
+les avancées thérapeutiques récentes en oncologie, et en extrait les lacunes
+méthodologiques exploitables comme directions de recherche.
+
+Le constat central est que \textbf{le goulot d'étranglement du domaine n'est
+plus la découverte de molécules mais la mesure et l'inférence}. Quatre faits
+convergent. Premièrement, le taux de réponse objective, devenu critère
+d'évaluation principal de nombreux essais, présente un coefficient de
+détermination de \textbf{0,01} avec la survie globale dans le cancer des voies
+biliaires \cite{castet2025} : une analyse par répondeur n'y trouve
+\emph{aucune} association entre réponse et survie. Deuxièmement, l'ADN tumoral
+circulant est devenu un marqueur pronostique d'une puissance considérable ---
+rapport de risque de 7,95 pour la détection postopératoire dans le cancer
+colorectal \cite{hoang2025} --- mais sa \emph{utilité clinique reste non
+démontrée}, faute d'essais randomisés montrant qu'agir sur lui améliore les
+résultats \cite{deplacido2025,sahwan2025}. Troisièmement, la résistance aux
+inhibiteurs de RAS est désormais lisible longitudinalement : le séquençage
+d'ADN circulant apparié avant et après traitement révèle des mécanismes
+\emph{convergents} de réactivation de la voie RAS chez 59~\% des patients
+\cite{aronchik2026}. Quatrièmement, des modificateurs d'effet non mesurés
+subsistent à des endroits inattendus : l'heure de perfusion des cellules CAR-T
+est associée à la survie sans progression, avec un rapport de risque de 1,11
+par heure, sur 1\,052 patients \cite{luan2026}.
+
+Nous en tirons trois directions candidates, classées par rapport entre valeur
+attendue et coût d'entrée, et nous énonçons pour chacune ce qu'il faudrait
+démontrer pour qu'elle soit crédible. La plus solide ne demande aucun accès à
+des patients : elle porte sur la validation des critères de substitution.
+\end{abstract}
+
+\begin{encadre}
+\textbf{Périmètre et avertissement.} Revue de littérature. Elle décrit ce que
+les publications rapportent, avec leur niveau de preuve. Une revue établit
+l'\emph{état des preuves}, jamais quel traitement est meilleur --- seuls les
+essais comparatifs le font. Aucun énoncé de ce texte n'est une recommandation
+diagnostique, pronostique ou thérapeutique, et aucun ne doit guider la prise en
+charge d'un patient. Les références proviennent de PubMed.
+\end{encadre}
+
+\section{Méthode et limites}
+
+Recherches menées sur PubMed en novembre 2026, par modalité thérapeutique et
+par type de lacune, avec filtres de date (2023--2026) et tri par pertinence. Les
+articles ont été retenus sur la qualité du devis : essais randomisés de phase~3,
+méta-analyses, revues systématiques, et études mécanistiques adossées à des
+échantillons d'essai.
+
+Trois limites, à poser d'emblée.
+
+\begin{enumerate}[label=(\roman*)]
+\item \textbf{Ce n'est pas une revue systématique.} Aucun protocole PRISMA,
+aucune double extraction, aucune évaluation formelle du risque de biais. Les
+choix de recherche sont les nôtres et introduisent un biais de sélection que
+nous n'avons pas quantifié.
+\item \textbf{Biais de publication non corrigé.} Les essais négatifs sont
+sous-représentés dans ce que PubMed fait remonter par pertinence.
+\item \textbf{Aucun accès aux données sources.} Nous rapportons ce que les
+auteurs rapportent. Les dépôts de données et les préprints n'étaient pas
+accessibles depuis notre environnement de travail.
+\end{enumerate}
+
+\section{Ce qui a bougé}
+
+\subsection{Conjugués anticorps-médicament : expansion rapide, cibles nouvelles}
+
+La classe s'étend par trois voies. \emph{Nouvelles cibles} : le conjugué
+anti-c-Met telisotuzumab adizutecan obtient un taux de contrôle de la maladie de
+74,6~\% en cancer colorectal métastatique lourdement prétraité, pour une survie
+globale médiane de 10,4~mois en phase~1 \cite{sharma2026}. \emph{Formats
+bispécifiques} : l'izalontamab brengitecan, dirigé contre EGFR et HER3, double
+le taux de réponse face à la chimiothérapie dans le carcinome nasopharyngé
+récidivant (54,6~\% contre 27,0~\%) en phase~3 \cite{yang2025}.
+\emph{Pénétration du système nerveux central} : le trastuzumab déruxtécan
+montre une activité intracrânienne substantielle dans le cancer du sein HER2
+positif avec métastases cérébrales actives, avec une survie sans progression
+intracrânienne à 12~mois de 58,9~\% \cite{harbeck2024}.
+
+À noter pour la suite : l'essai de phase~3 du bispécifique rapporte le taux de
+réponse comme critère principal, la survie globale n'étant pas mature à
+l'analyse intermédiaire \cite{yang2025}. Nous y revenons en
+\S\ref{sec:lacunes}.
+
+\subsection{RAS : de l'indruggable au résistant}
+
+Les inhibiteurs multi-sélectifs de RAS à tri-complexe constituent le changement
+de fond. Le daraxonrasib cible les formes actives de N-, H- et KRAS, mutées et
+sauvages. Son intérêt pour une revue orientée recherche tient moins à son
+efficacité qu'à ce que son échec enseigne : le séquençage apparié d'ADN
+circulant avant traitement et à progression, chez 44~patients, identifie des
+altérations émergentes de la voie RAS chez 59~\% d'entre eux, dont
+l'amplification de KRAS muté chez 36~\% --- et \emph{aucune} mutation secondaire
+de KRAS, profil distinct de celui des inhibiteurs sélectifs G12C
+\cite{aronchik2026}. Une analyse structurale sur 40~patients montre que les
+mutations acquises perturbent la colle moléculaire elle-même, soit en empêchant
+la liaison, soit en renforçant l'interaction RAS--RAF \cite{sang2026}. Pour le
+G12D, la réactivation de la réponse aux protéines mal repliées via MEK/ERK a été
+identifiée comme mécanisme de résistance, avec une combinaison qui le renverse
+en préclinique \cite{xue2026}.
+
+La leçon exploitable n'est pas la liste des mécanismes. C'est que \textbf{la
+résistance est convergente et désormais observable en temps réel, de façon non
+invasive, chez des dizaines de patients}.
+
+\subsection{Immunothérapie périopératoire et oncologie génito-urinaire}
+
+Le cancer de la vessie infiltrant le muscle illustre la recomposition : le
+durvalumab périopératoire ajouté à la chimiothérapie néoadjuvante améliore la
+survie sans événement \emph{et} la survie globale, et l'enfortumab védotine
+associée au pembrolizumab redéfinit les standards \cite{meng2025,ismaili2026}.
+Une revue systématique de quarante essais randomisés présentés en 2025 recense
+des changements de standard en vessie, rein, prostate, testicule et pénis, avec
+une insistance générale sur la sélection guidée par biomarqueur
+\cite{ismaili2026}.
+
+\subsection{ADN tumoral circulant : un marqueur pronostique très puissant}
+
+La détection postopératoire d'ADN tumoral circulant est associée à un rapport de
+risque de progression de 7,95 dans le cancer colorectal non métastatique, et la
+méta-analyse en réseau désigne le moment post-traitement adjuvant comme le plus
+informatif \cite{hoang2025}. Le signal pronostique est, de l'avis général,
+établi.
+
+\section{Les verrous, et pourquoi ils comptent}
+\label{sec:lacunes}
+
+\subsection{V1 --- Le critère de substitution le plus utilisé ne substitue rien}
+
+Castet \emph{et al.} \cite{castet2025} ont mené la validation de substitution la
+plus complète à ce jour dans le cancer des voies biliaires : 41~études,
+88~bras, 7\,817~patients au niveau essai, plus 2\,506~patients au niveau
+individuel.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+\textbf{Critère candidat} & \textbf{$R^2$ avec la survie globale} \\
+\midrule
+Survie sans progression & 0,71 \quad (IC 95~\% : 0,56--0,86) \\
+Taux de contrôle de la maladie & 0,39 \quad (0,14--0,64) \\
+\textbf{Taux de réponse objective} & \textbf{0,01} \quad (0--0,08) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent Et au niveau individuel, « une analyse par répondeur n'a trouvé aucune
+association entre réponse et survie ».
+
+Un coefficient de détermination de 0,01 signifie que le taux de réponse
+n'explique \emph{rien} de la variation de survie globale entre bras. Or ce
+critère reste employé comme critère d'évaluation principal, y compris dans des
+essais de phase~3 publiés dans les meilleures revues \cite{yang2025}. L'écart
+entre ce qui est mesuré et ce qui importe est, ici, maximal.
+
+\subsection{V2 --- Pronostique n'est pas utile}
+
+L'ADN tumoral circulant prédit la rechute avec une puissance remarquable. Il n'a
+pas été démontré qu'\emph{agir} sur cette prédiction améliore les résultats. Les
+revues récentes sont explicites : « l'utilité clinique reste non prouvée »
+\cite{deplacido2025}, et « un manque de données randomisées montrant que les
+modifications thérapeutiques guidées par l'ADN tumoral circulant améliorent les
+résultats » \cite{sahwan2025}.
+
+C'est la distinction classique entre marqueur pronostique et marqueur prédictif,
+et le domaine la franchit souvent sans l'établir. Les essais d'escalade et de
+désescalade guidées sont en cours \cite{meng2025} ; leurs résultats décideront.
+
+\subsection{V3 --- Des trajectoires moléculaires longitudinales sous-exploitées}
+
+Les travaux sur la résistance au daraxonrasib \cite{aronchik2026,sang2026}
+établissent un fait méthodologique dont la portée dépasse RAS : il est désormais
+possible d'observer, chez des dizaines de patients et de façon non invasive,
+\emph{comment une tumeur se déforme sous pression thérapeutique}. Les
+échantillons appariés avant/à progression constituent un objet d'étude nouveau.
+
+Ce qui manque n'est pas la donnée mais le cadre d'inférence. Les analyses
+publiées restent descriptives : on dénombre les altérations émergentes. La
+question de savoir si la \emph{trajectoire} --- l'ordre d'apparition, la
+cinétique, la structure de co-occurrence --- porte une information prédictive
+au-delà du comptage n'est, à notre connaissance, pas traitée avec la rigueur
+requise.
+
+\subsection{V4 --- Des modificateurs d'effet que personne ne mesure}
+
+Luan \emph{et al.} \cite{luan2026} ont examiné rétrospectivement 1\,052~adultes
+traités par CAR-T anti-CD19 pour lymphome B à grandes cellules, dans sept
+centres. Chaque heure plus tardive de perfusion est associée à un risque accru
+de progression, de rechute ou de décès (rapport de risque 1,11 ; IC 95~\% :
+1,03--1,20). La survie sans progression à un~an atteint 51,4~\% pour les
+perfusions avant midi contre 35,2~\% après.
+
+Le résultat est rétrospectif et demande confirmation prospective. Mais il
+illustre un point général : des variables d'une banalité extrême --- l'heure de
+la journée --- peuvent porter un effet de l'ordre de grandeur de celui des
+médicaments, et ne figurent dans aucun protocole.
+
+\section{Trois directions candidates}
+
+Classées par rapport entre valeur attendue et coût d'entrée.
+
+\subsection{D1 --- Validation des critères de substitution, par maladie et par
+classe thérapeutique}
+
+\textbf{Pourquoi.} Le travail de Castet \emph{et al.} \cite{castet2025} est
+exemplaire mais porte sur \emph{un} cancer. On ignore dans quelle mesure le taux
+de réponse échoue comme substitut ailleurs, et surtout si son échec dépend de la
+\emph{classe thérapeutique} --- il est plausible qu'un critère valide pour la
+chimiothérapie cytotoxique cesse de l'être pour les conjugués
+anticorps-médicament ou l'immunothérapie, dont les cinétiques de réponse
+diffèrent.
+
+\textbf{Ce qu'il faudrait démontrer.} Une analyse de substitution stratifiée par
+classe, à deux niveaux (essai et patient), avec un protocole pré-enregistré et
+une quantification explicite de l'incertitude sur $R^2$.
+
+\textbf{Pourquoi c'est à notre portée.} Aucune donnée patient nouvelle n'est
+requise : les données publiées d'essais suffisent au niveau essai. L'obstacle
+est méthodologique, non logistique --- et la méthodologie est précisément ce que
+ce programme a démontré savoir faire, y compris en reconnaissant ses propres
+erreurs de plan.
+
+\textbf{Risque.} Travail ingrat, peu spectaculaire, et qui contrarie des
+intérêts établis. C'est aussi ce qui le rend utile.
+
+\subsection{D2 --- Structure des trajectoires de résistance}
+
+\textbf{Pourquoi.} V3. La donnée existe, le cadre d'inférence manque.
+
+\textbf{Ce qu'il faudrait démontrer.} Que la structure temporelle de l'émergence
+des altérations prédit quelque chose --- durée de réponse, efficacité d'une
+combinaison --- au-delà de ce que prédit le simple dénombrement des altérations
+présentes. Avec, impérativement, un comparateur trivial : le modèle
+« sac d'altérations » sans ordre ni cinétique.
+
+\textbf{Avertissement issu de notre propre travail.} C'est exactement le type de
+question où nous avons déjà échoué trois fois : un descripteur structurel
+sophistiqué, un avantage apparent, puis la disparition de cet avantage sous un
+plan expérimental plus rigoureux. Toute reprise doit commencer par le
+comparateur trivial et un contrôle de calibration, non par le descripteur.
+
+\textbf{Obstacle.} Accès aux échantillons appariés, qui sont la propriété des
+promoteurs d'essais.
+
+\subsection{D3 --- Modificateurs d'effet non protocolisés}
+
+\textbf{Pourquoi.} V4. Un effet de taille médicamenteuse, gratuit à exploiter
+s'il se confirme.
+
+\textbf{Ce qu'il faudrait démontrer.} D'abord la réplication du résultat
+circadien sur une cohorte indépendante, avec un plan préspécifié ; les analyses
+rétrospectives multicentriques sont fertiles en corrélations fortuites. Ensuite
+seulement, un essai prospectif de l'horaire de perfusion.
+
+\textbf{Obstacle.} Un signal rétrospectif de cette nature peut refléter des
+différences d'organisation entre centres --- les perfusions tardives étant, par
+exemple, celles des patients plus complexes. Les auteurs ajustent sur le centre
+et plusieurs variables cliniques, mais la confusion résiduelle reste le danger
+principal.
+
+\section{Ce que cette revue ne conclut pas}
+
+\begin{itemize}
+\item Elle ne dit pas quel traitement est meilleur. Elle rapporte ce que les
+essais publiés montrent, avec leurs critères d'évaluation et leurs limites.
+\item Elle ne porte aucune recommandation clinique et ne doit guider la prise en
+charge d'aucun patient.
+\item Elle ne prétend pas à l'exhaustivité : plusieurs modalités majeures ---
+cellules CAR-T en tumeur solide, vaccins néo-antigéniques, dégradeurs ciblés,
+radioligands au-delà du PSMA --- ne sont pas couvertes faute d'un travail de
+recherche suffisant pour les traiter honnêtement.
+\item Elle ne rouvre pas le programme d'analyse topologique. La direction~D2 y
+touche par le sujet, non par la méthode, et l'avertissement de la
+\S4.2 vaut pleinement.
+\end{itemize}
+
+\section{Recommandation}
+
+Si une seule direction devait être retenue, ce serait \textbf{D1}. Elle ne
+requiert ni accès patient, ni collaboration industrielle, ni plateforme
+expérimentale. Elle attaque un verrou dont la démonstration existe déjà pour un
+cancer et dont la généralité est inconnue. Et elle s'appuie sur la seule
+compétence que ce programme a démontrée sans ambiguïté : construire des plans
+expérimentaux qui résistent à leur propre examen, et publier le résultat quand
+ils n'y résistent pas.
+
+\section*{Attribution}
+
+Les références de cette revue proviennent de PubMed. Chaque article est cité
+avec son identifiant d'objet numérique (DOI).
+
+\begin{thebibliography}{99}
+
+\bibitem{aronchik2026} I. Aronchik \emph{et al.},
+\emph{Acquired resistance to the RAS(ON) multi-selective inhibitor daraxonrasib
+guides rational combination therapy strategies in pancreatic cancer}, Nature
+Medicine \textbf{32}(8) (2026), 2865--2877.
+\texttt{doi:10.1038/s41591-026-04537-w}
+
+\bibitem{castet2025} F. Castet \emph{et al.},
+\emph{Association of candidate surrogate endpoints with overall survival in
+advanced biliary tract cancer}, Journal of Hepatology \textbf{83}(5) (2025),
+1102--1115. \texttt{doi:10.1016/j.jhep.2025.05.020}
+
+\bibitem{deplacido2025} P. De Placido et H. A. Parsons,
+\emph{Circulating tumor DNA in early-stage triple-negative breast cancer:
+clinical landscape and key open challenges}, Current Opinion in Oncology
+\textbf{37}(6) (2025), 534--545. \texttt{doi:10.1097/CCO.0000000000001180}
+
+\bibitem{harbeck2024} N. Harbeck \emph{et al.},
+\emph{Trastuzumab deruxtecan in HER2-positive advanced breast cancer with or
+without brain metastases: a phase 3b/4 trial}, Nature Medicine \textbf{30}(12)
+(2024), 3717--3727. \texttt{doi:10.1038/s41591-024-03261-7}
+
+\bibitem{hoang2025} T. Hoang \emph{et al.},
+\emph{Utility of circulating tumor DNA to detect minimal residual disease in
+colorectal cancer: A systematic review and network meta-analysis},
+International Journal of Cancer \textbf{157}(4) (2025), 722--740.
+\texttt{doi:10.1002/ijc.35442}
+
+\bibitem{ismaili2026} N. Ismaili,
+\emph{Redefining standards: a comprehensive systematic review of practice
+changing advances in GU oncology from ASCO and ESMO 2025}, Frontiers in
+Endocrinology \textbf{17} (2026), 1780259.
+\texttt{doi:10.3389/fendo.2026.1780259}
+
+\bibitem{luan2026} D. Luan \emph{et al.},
+\emph{Time of day of CAR T-cell infusion and outcomes in large B-cell
+lymphoma}, Blood \textbf{147}(12) (2026), 1315--1322.
+\texttt{doi:10.1182/blood.2025031476}
+
+\bibitem{meng2025} L. Meng, A. Khorasanchi et R. Jain,
+\emph{Advancing Bladder Cancer Management: The Role of Neoadjuvant and Adjuvant
+Therapies and Biomarkers in Muscle Invasive Bladder Cancer}, Current Treatment
+Options in Oncology \textbf{26}(11) (2025), 929--942.
+\texttt{doi:10.1007/s11864-025-01355-z}
+
+\bibitem{sahwan2025} O. Sahwan \emph{et al.},
+\emph{Circulating Tumor DNA (ctDNA) in Gastroesophageal Adenocarcinoma (GEA):
+Evidence and Emerging Applications}, Cancers \textbf{17}(22) (2025), 3692.
+\texttt{doi:10.3390/cancers17223692}
+
+\bibitem{sang2026} B. Sang \emph{et al.},
+\emph{Disrupted molecular glue complex drives RAS inhibitor resistance}, Cell
+\textbf{189}(10) (2026), 2918--2933.
+\texttt{doi:10.1016/j.cell.2026.03.031}
+
+\bibitem{sharma2026} M. R. Sharma \emph{et al.},
+\emph{Phase I Study of Telisotuzumab Adizutecan (Temab-A, ABBV-400), a Novel
+c-Met Antibody-Drug Conjugate, in Patients With Late-Line Colorectal Cancer and
+Advanced Solid Tumors}, Journal of Clinical Oncology \textbf{44}(20) (2026),
+1876--1888. \texttt{doi:10.1200/JCO-25-01525}
+
+\bibitem{xue2026} S. Xue \emph{et al.},
+\emph{Reversal of KRAS G12D inhibitor resistance by nimotuzumab via MEK/ERK-
+mediated unfolded protein response in pancreatic cancer}, Cancer Letters
+\textbf{656} (2026), 218684. \texttt{doi:10.1016/j.canlet.2026.218684}
+
+\bibitem{yang2025} Y. Yang \emph{et al.},
+\emph{Izalontamab brengitecan, an EGFR and HER3 bispecific antibody-drug
+conjugate, versus chemotherapy in heavily pretreated recurrent or metastatic
+nasopharyngeal carcinoma: a multicentre, randomised, open-label, phase 3 study
+in China}, The Lancet \textbf{406}(10516) (2025), 2235--2243.
+\texttt{doi:10.1016/S0140-6736(25)01954-3}
+
+\end{thebibliography}
+
+\end{document}
