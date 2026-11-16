@@ -1,0 +1,866 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathpazo}
+\usepackage[expansion=false]{microtype}
+\newcommand{\og}{\guillemotleft\,}
+\newcommand{\fg}{\,\guillemotright}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+
+\captionsetup{font=small,labelfont=bf}
+\setlist{itemsep=1pt,topsep=3pt,parsep=0pt}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{0.8em}{}
+
+\theoremstyle{plain}
+\newtheorem{theoreme}{Théorème}
+\newtheorem{proposition}[theoreme]{Proposition}
+\newtheorem{lemme}[theoreme]{Lemme}
+\theoremstyle{definition}
+\newtheorem{definition}[theoreme]{Définition}
+\theoremstyle{remark}
+\newtheorem{remarque}[theoreme]{Remarque}
+
+\definecolor{codebg}{gray}{0.97}
+\definecolor{codekw}{RGB}{40,77,105}
+\definecolor{codecm}{RGB}{120,120,120}
+
+\lstdefinestyle{lean}{
+  backgroundcolor=\color{codebg},
+  basicstyle=\ttfamily\scriptsize,
+  keywordstyle=\color{codekw}\bfseries,
+  commentstyle=\color{codecm}\itshape,
+  breaklines=true,
+  frame=single,
+  framerule=0.3pt,
+  rulecolor=\color{gray!40},
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  morekeywords={theorem,lemma,def,noncomputable,abbrev,variable,namespace,end,
+    intro,exact,apply,rintro,rcases,obtain,constructor,refine,have,show,rw,
+    linarith,norm_num,fun,Prop,Type,by,at,with,this,structure},
+  morecomment=[n]{/-}{-/},
+  morecomment=[l]{--},
+  literate=
+    {ℝ}{{$\mathbb{R}$}}1 {ℕ}{{$\mathbb{N}$}}1
+    {ε}{{$\varepsilon$}}1 {δ}{{$\delta$}}1 {σ}{{$\sigma$}}1 {τ}{{$\tau$}}1
+    {ρ}{{$\rho$}}1 {α}{{$\alpha$}}1 {β}{{$\beta$}}1 {ι}{{$\iota$}}1
+    {∀}{{$\forall$}}1 {∃}{{$\exists$}}1 {∈}{{$\in$}}1 {∉}{{$\notin$}}1
+    {≤}{{$\leq$}}1 {≥}{{$\geq$}}1 {≠}{{$\neq$}}1 {→}{{$\to$}}1
+    {↔}{{$\leftrightarrow$}}1 {∧}{{$\wedge$}}1 {∨}{{$\vee$}}1 {¬}{{$\neg$}}1
+    {⊆}{{$\subseteq$}}1 {⟨}{{$\langle$}}1 {⟩}{{$\rangle$}}1
+    {×}{{$\times$}}1 {ˢ}{{$^{\mathrm{s}}$}}1 {∅}{{$\emptyset$}}1
+    {₀}{{$_0$}}1 {₁}{{$_1$}}1 {₂}{{$_2$}}1 {²}{{$^2$}}1
+    {‖}{{$\Vert$}}1 {∞}{{$\infty$}}1 {·}{{$\cdot$}}1 {⟹}{{$\Longrightarrow$}}1
+}
+\lstset{style=lean}
+
+\newcommand{\tiera}{\textbf{\textsf{A}}}
+\newcommand{\tierb}{\textbf{\textsf{B}}}
+\newcommand{\tierc}{\textbf{\textsf{C}}}
+
+\newenvironment{encadre}
+  {\begin{center}\begin{minipage}{0.94\textwidth}\vspace{2pt}\hrule\vspace{6pt}\small}
+  {\vspace{6pt}\hrule\vspace{2pt}\end{minipage}\end{center}}
+
+\title{\bfseries Un verrou méthodologique non franchi :\\
+l'homologie persistante n'est pas démontrée supérieure\\
+à une référence triviale en oncogénomique\\[4pt]
+\large Garanties formelles vérifiées en Lean 4, analyse de puissance comparative\\
+sur modèle de comptage réaliste, et résultat négatif pré-enregistré}
+
+\author{%
+Xavier Callens\thanks{SocrateAI Lab, Cagnes-sur-Mer, France. Correspondance.}
+\and Aurélia Callens\thanks{AgoraAI Education \& Bioinformatics Initiative.}
+\and Henry Maurin, MD\thanks{Praticien indépendant, docteur en médecine.}}
+
+\date{Version 3 --- article de positionnement --- 7 novembre 2026}
+
+\renewcommand{\abstractname}{Résumé}
+\renewcommand{\refname}{Références}
+\renewcommand{\appendixname}{Annexe}
+\renewcommand{\figurename}{Figure}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Cet article rapporte un \textbf{résultat négatif} et les garanties formelles qui
+l'encadrent. Il ne contient aucune donnée biologique et ne propose aucun
+traitement.
+
+Nous avions posé, en version~2 de ce manuscrit, un verrou méthodologique
+préalable : avant tout accès à des données réelles, établir au moins un régime
+d'effet où un descripteur d'homologie persistante dépasse une référence
+dépourvue de toute topologie. \textbf{Ce verrou n'est pas franchi.} Sur un
+modèle génératif gaussien continu, un tel régime existait, et nettement : sur un
+effet de boucle, les descripteurs topologiques détectaient dès 4~\%
+d'échantillons perturbés contre 18~\% pour la meilleure référence. Transposé à
+un modèle de comptage réaliste --- binomiale négative, abandons, taille de
+librairie variable, effet de lot --- cet avantage \textbf{disparaît} : à
+effectif renforcé (120 études simulées), le meilleur descripteur topologique
+atteint une puissance de 0,74 contre 0,72 pour la référence, écart non
+significatif (erreur-type de l'écart : 0,065). Ni supériorité ni infériorité
+démontrable. L'avantage net mesuré en version~2 était un artefact du modèle
+gaussien.
+
+Le diagnostic qui a conduit là constitue la contribution méthodologique
+principale. Une calibration aberrante (43~\% de faux positifs au seuil nominal
+de 5~\%) nous a d'abord paru imputable à un effet de lot confondu, puis à la
+normalisation par bras : \textbf{les deux hypothèses sont réfutées} par plan
+factoriel. La cause réelle est que l'hypothèse nulle de notre propre simulation
+n'en était pas une --- les deux bras y différaient par construction. Nous
+documentons ce mode d'échec parce qu'il produit une invalidité qui ressemble
+trait pour trait à une défaillance de la méthode testée, et qu'il est
+indétectable sans contrôle de calibration explicite.
+
+Nous conservons trois résultats positifs : une formalisation Lean~4 de la
+stabilité en entrée de la filtration de Vietoris--Rips, sans \texttt{sorry} ni
+axiome ajouté, incluant la preuve qu'aucune constante de Lipschitz n'existe pour
+la conversion par racine carrée ; la réfutation du nombre de Betti $\beta_1$
+comme indice de dysrégulation, sur 108 configurations sans exception ; et la
+confirmation, sur comptages réalistes, que l'homologie persistante est dominée
+sur les effets de force de module --- la classe à laquelle appartient
+précisément la réactivation de gènes par un agent hypométhylant.
+
+Conformément au protocole pré-enregistré, le programme s'arrête à ce stade et
+publie ce résultat négatif. Aucune étude sur données réelles, aucune
+expérimentation animale n'est engagée.
+\end{abstract}
+
+\begin{encadre}
+\textbf{Périmètre --- à lire avant toute citation.}
+Article de \emph{positionnement méthodologique}. Aucune donnée patient, aucune
+expérimentation animale, aucun résultat sur tissu humain ou lignée cellulaire.
+Tous les résultats empiriques proviennent de \emph{données simulées}. Aucun
+énoncé ne doit être interprété comme une recommandation diagnostique,
+pronostique ou thérapeutique, ni comme justifiant une modification de posologie
+d'un médicament autorisé. Les agents hypométhylants (azacitidine, décitabine)
+disposent d'indications et de posologies validées ; rien ici ne les remet en
+cause.
+\end{encadre}
+
+\section{Ce que cet article établit}
+
+\subsection{Un verrou que nous nous étions imposé}
+
+La version~2 de ce manuscrit posait un verrou préalable, nommé G0 :
+
+\begin{quote}
+\emph{Avant tout accès aux données réelles, établir par simulation au moins un
+régime d'effet dans lequel un descripteur d'homologie persistante dépasse une
+référence sans topologie pré-spécifiée, à calibration vérifiée. Falsification :
+aucun régime trouvé --- le programme s'arrête et publie ce résultat négatif.}
+\end{quote}
+
+La présente version exécute ce test sur un modèle de comptage réaliste. Le
+verrou n'est pas franchi, et nous publions donc le résultat négatif, comme
+engagé.
+
+\subsection{Pourquoi un résultat négatif mérite publication}
+
+L'analyse topologique des données est en expansion rapide en génomique. Les
+travaux publiés rapportent des succès ; peu rapportent la comparaison qui
+déciderait de leur portée, c'est-à-dire la confrontation à une statistique
+triviale évaluée par la même procédure. Un lecteur qui envisage d'appliquer
+l'homologie persistante à des données transcriptomiques a besoin de savoir, et
+dans quelles conditions, qu'elle peut être dominée par une mesure sans
+topologie. C'est ce que nous documentons.
+
+\subsection{Structure épistémique}
+
+\begin{center}
+\small
+\begin{tabular}{@{}clp{9.4cm}@{}}
+\toprule
+\textbf{Tier} & \textbf{Statut} & \textbf{Critère} \\
+\midrule
+\tiera & Vérifié machine & Démontré dans le noyau Lean~4, sans \texttt{sorry},
+sans déclaration \texttt{axiom}, certificat \verb|#print axioms| reproductible ;
+ou calcul numérique déterministe reproductible à graine fixée. \\
+\addlinespace
+\tierb & Importé & Résultat établi de la littérature, cité, non redémontré ici. \\
+\addlinespace
+\tierc & Conjectural & Hypothèse à tester, sans statut probatoire, accompagnée
+de son critère de falsification. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{État de l'art}
+
+Le travail fondateur de l'ATD en oncologie est celui de Nicolau, Levine et
+Carlsson, qui ont isolé par Mapper un sous-groupe de tumeurs mammaires à survie
+remarquable, invisible à l'analyse en composantes principales
+\cite{nicolau2011}. L'ATD a depuis été appliquée à des données précliniques
+hétérogènes \cite{nielson2015} ; les revues méthodologiques de référence sont
+\cite{carlsson2009,otter2017}.
+
+La justification de son emploi sur données bruitées est le théorème de stabilité
+de Cohen-Steiner, Edelsbrunner et Harer \cite{cohensteiner2007}, généralisé par
+Chazal \emph{et al.} \cite{chazal2009} puis Bauer et Lesnick \cite{bauer2015} ;
+pour les complexes géométriques, \cite{chazal2014}. L'exploitation statistique
+passe par des plongements : paysages \cite{bubenik2015}, images
+\cite{adams2017}, courbes de Betti.
+
+À notre connaissance, aucun travail publié n'établit qu'un invariant homologique
+d'un réseau de co-expression constitue un biomarqueur validé, ni ne caractérise
+la classe d'effet pour laquelle il surpasse une statistique corrélationnelle
+évaluée sous la même procédure de test.
+
+\section{Couche formelle}
+\label{sec:formel}
+
+Cette section est inchangée depuis la version~2 et constitue le socle positif du
+travail.
+
+\subsection{Construction}
+
+Soit $V$ un ensemble fini d'entités. Une matrice de dissimilarité est une
+application $d : V \times V \to \mathbb{R}$. Le complexe de Vietoris--Rips
+$\mathrm{Rips}(d,t)$ a pour simplexes les parties finies de diamètre au plus
+$t$ ; la valeur de filtration d'un simplexe non vide est son diamètre.
+
+\subsection{Ce qui est démontré en Lean 4 \tiera}
+
+\begin{proposition}[Filtration]
+$\mathrm{Rips}(d,t)$ est clos par sous-ensembles, et $t \le t'$ implique
+$\mathrm{Rips}(d,t) \subseteq \mathrm{Rips}(d,t')$.
+\end{proposition}
+
+\begin{theoreme}[Entrelacement simplicial]
+Si $|d(a,b)-e(a,b)| \le \varepsilon$ pour tous $a,b$, alors
+$\mathrm{Rips}(d,t) \subseteq \mathrm{Rips}(e,t+\varepsilon) \subseteq
+\mathrm{Rips}(d,t+2\varepsilon)$, et le composé coïncide avec le morphisme de
+transition de la filtration de $d$.
+\end{theoreme}
+
+\begin{theoreme}[Lipschitzianité de la fonction de filtration]
+\label{thm:lip}
+Sous la même hypothèse, pour tout simplexe non vide $\sigma$,
+$\bigl|\mathrm{diam}_d(\sigma) - \mathrm{diam}_e(\sigma)\bigr| \le \varepsilon$.
+\end{theoreme}
+
+\subsection{Le choix de la conversion corrélation \texorpdfstring{$\to$}{->} distance}
+\label{sec:conv}
+
+\begin{proposition}[Conversions admissibles, \tiera]
+$r \mapsto 1-r$ est une isométrie de $\mathbb{R}$ ; $r \mapsto 1-|r|$ est
+$1$-lipschitzienne. Les deux transportent le théorème~\ref{thm:lip} à constante
+inchangée.
+\end{proposition}
+
+\begin{theoreme}[Non-lipschitzianité de la racine, \tiera]
+\label{thm:nonlip}
+Pour tout $K > 0$, il existe $x, y \ge 0$ tels que
+$K\,|x-y| < |\sqrt{x} - \sqrt{y}|$. Témoin explicite : $x = 1/(4K^2)$, $y = 0$.
+\end{theoreme}
+
+\begin{theoreme}[Module de continuité exact, \tiera]
+\label{thm:holder}
+Pour $x, y \ge 0$, $|\sqrt{x} - \sqrt{y}| \le \sqrt{|x-y|}$, borne atteinte en
+$y = 0$ et donc optimale.
+\end{theoreme}
+
+Le témoin du théorème~\ref{thm:nonlip} se situe au voisinage de la corrélation
+parfaite, exactement la région où vivent les paires de gènes co-exprimés. Pour
+une perturbation de $10^{-3}$ de $\rho$ :
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$\rho$ & $\delta$ sous $1-\rho$ & $\delta$ sous $\sqrt{2(1-\rho)}$ & amplification \\
+\midrule
+0,9000      & 0,001 & 0,00223 & 2,2$\times$ \\
+0,9900      & 0,001 & 0,00690 & 6,9$\times$ \\
+0,9990      & 0,001 & 0,01852 & 18,5$\times$ \\
+0,99999     & 0,001 & 0,04047 & 40,5$\times$ \\
+0,9999999   & 0,001 & 0,04428 & 44,3$\times$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Le pipeline retient donc $d = 1-\rho$.
+
+\subsection{La norme sur les paysages n'est pas libre}
+\label{sec:norme}
+
+La stabilité des paysages \tierb{} ne vaut, sans hypothèse supplémentaire, que
+pour la norme sup : $\Lambda_\infty(D,D') \le W_\infty(D,D')$
+\cite[Thm.~5.2]{bubenik2015}. Pour $p$ fini, elle exige une persistance totale
+de degré~$k$ bornée avec $p \ge k$ \cite[Thm.~5.5]{bubenik2015}, hypothèse ni
+vérifiée ni vérifiable sur données transcriptomiques. La version~1 de ce
+manuscrit spécifiait $L^2$ comme statistique primaire : c'était incorrect.
+
+\subsection{Ce qui est importé et non démontré ici \tierb}
+
+Le théorème de stabilité algébrique
+\cite{cohensteiner2007,chazal2009,bauer2015} n'est pas formalisé ici et n'est
+pas disponible dans Mathlib. Notre contribution formelle établit mécaniquement
+son \emph{hypothèse} dans le cadre exact du pipeline ; sa conclusion est
+empruntée.
+
+\subsection{Statut de compilation}
+
+\emph{Les preuves Lean n'ont pas été compilées par le noyau au moment de la
+rédaction.} Chaque énoncé a été soumis à une recherche de contre-exemple par
+tirage aléatoire à graine fixée ($\sim$$4{,}4\times10^4$ tirages pour les
+énoncés initiaux, $4{,}5\times10^5$ pour ceux de la \S\ref{sec:conv}) : aucun
+contre-exemple, et les deux constantes sont atteintes donc optimales. Cela ne
+vaut pas vérification : un énoncé non compilé n'est pas \tiera{}. La procédure
+de compilation et les critères d'acceptation sont joints au dépôt.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_stability.pdf}
+\caption{Validation empirique de la chaîne de stabilité sur un réseau de
+co-expression simulé. (a)~Diagrammes $H_1$ avant et après perturbation
+d'amplitude $\|d-e\|_\infty = 0{,}24$. (b)~Distance bottleneck observée en
+fonction de l'amplitude ; la droite est la borne théorique. Aucune violation sur
+14 niveaux.}
+\label{fig:stab}
+\end{figure}
+
+\section{Premier confondant : ce que \texorpdfstring{$\beta_1$}{beta1} mesure}
+\label{sec:betti}
+
+Lire le premier nombre de Betti d'un réseau de co-expression comme un indice de
+désordre biologique est une erreur de signe.
+
+Nous comparons un réseau modulaire simulé à un contrôle obtenu en permutant
+indépendamment les échantillons de chaque gène --- opération qui détruit la
+co-expression en préservant les distributions marginales. Sur le réglage de
+référence, le contrôle atteint $\beta_1 = 70{,}2 \pm 8{,}5$ contre
+$5{,}5 \pm 1{,}4$ pour le réseau structuré (figure~\ref{fig:betti}).
+
+Pour écarter un artefact de réglage, nous avons balayé 108 configurations
+($n_{\text{gènes}} \in \{40,60,100\}$, $n_{\text{éch.}} \in \{30,80,200\}$,
+$\rho \in \{0{,}5 ; 0{,}7 ; 0{,}85 ; 0{,}95\}$,
+$n_{\text{modules}} \in \{2,4,8\}$), 5 réplicats chacune
+(figure~\ref{fig:rob}). Le constat ne s'inverse dans \textbf{aucune}
+configuration : rapport médian 7,2, minimum 1,5, maximum 41,7, croissant avec
+$\rho$ (3,1 à $\rho = 0{,}5$ ; 13,7 à $\rho = 0{,}95$). $\beta_1$ mesure la
+décorrélation, non la dysrégulation.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_betti.pdf}
+\caption{Courbes de Betti moyennes ($\pm$ 1 écart-type, 12 réplicats).
+(a)~$\beta_0$. (b)~$\beta_1$ : le contrôle permuté, dépourvu de toute structure,
+produit environ treize fois plus de boucles que le réseau structuré.}
+\label{fig:betti}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_robustness.pdf}
+\caption{Robustesse sur 108 configurations. (a)~Distribution du rapport
+$\beta_1^{\text{bruit}}/\beta_1^{\text{structure}}$ ; le seuil d'inversion n'est
+jamais atteint. (b)~Le rapport croît avec la force de co-expression.}
+\label{fig:rob}
+\end{figure}
+
+\section{Dispositif comparatif}
+\label{sec:dispositif}
+
+Nous simulons deux classes d'effet et comparons à chaque fois les descripteurs
+topologiques à une \textbf{référence sans aucune topologie}, testée par la
+\emph{même} procédure de permutation. Sans ce comparateur, un résultat
+significatif ne dit rien sur l'utilité de la topologie.
+
+\paragraph{Classe 1 --- force de module (vue gène).} Un agent hypométhylant
+réactive des gènes réduits au silence : dans le bras traité, une fraction des
+gènes décorrélés rejoint un module de co-expression. Référence : norme de
+Frobenius de la différence des matrices de corrélation.
+
+\paragraph{Classe 2 --- boucle (vue échantillon).} Les échantillons sont placés
+sur un cercle dans l'espace des gènes ; le bras traité voit cette périodicité
+détruite pour une fraction des échantillons, à variance marginale conservée.
+Référence : part de variance portée par les deux premières composantes
+principales, un cercle étant de rang~2.
+
+\paragraph{Couche de comptage (nouvelle en version~3).} Les signaux continus
+sont convertis en comptages : moyennes exponentielles, surdispersion binomiale
+négative ($\phi = 0{,}3$), taille de librairie log-normale, inflation en zéro
+dépendante de l'expression (21~\% de zéros), effet de lot multiplicatif
+spécifique au gène. Puis pipeline standard : filtrage, log-CPM, corrélation de
+Spearman.
+
+\paragraph{Procédure de test.} Permutation sur les \emph{comptages bruts}, la
+normalisation étant refaite à chaque permutation. C'est la seule variante où le
+nul reproduit exactement le pipeline appliqué aux données observées.
+
+\begin{remarque}[Une référence écartée]
+En vue échantillon, la norme de Frobenius présente un taux de faux positifs de
+1,00 sous l'hypothèse nulle : il n'existe aucune correspondance entre
+l'échantillon $i$ du bras~A et celui du bras~B, de sorte qu'elle compare des
+étiquetages arbitraires. Elle est invalide dans cette vue et a été remplacée par
+la référence spectrale. Une référence mal construite peut donner l'illusion d'un
+comparateur exigeant.
+\end{remarque}
+
+\section{Le diagnostic : trois hypothèses, deux réfutations}
+\label{sec:diagnostic}
+
+Le passage aux comptages réalistes a d'abord produit, en vue échantillon et
+\textbf{sous l'hypothèse nulle}, des taux de faux positifs de 0,43 (paysage sup)
+et 0,37 (paysage $L^2$) au seuil nominal de 0,05. Une invalidité, non une perte
+de puissance. Nous rapportons la chaîne de diagnostic complète, parce que les
+deux réfutations sont aussi informatives que la conclusion.
+
+\subsection{H-A --- un effet de lot confondu ? Réfutée}
+
+Notre modèle appliquait l'effet de lot \emph{par bras}, donc totalement confondu
+avec le traitement. Hypothèse naturelle. Plan factoriel $2\times2$
+(\{lot, sans lot\} $\times$ \{comptages, signal continu\}), ligne d'effet nul
+seule :
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+& \textbf{paysage sup} & \textbf{paysage $L^2$} \\
+\midrule
+signal continu, sans lot      & 0,03 & 0,07 \\
+signal continu, lot confondu  & 0,00 & 0,02 \\
+comptages, sans lot           & \textbf{0,48} & \textbf{0,58} \\
+comptages, lot confondu       & \textbf{0,43} & \textbf{0,43} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+L'invalidité suit la couche de comptage et \emph{non} le lot : elle est même
+légèrement plus forte sans lot. H-A est réfutée.
+
+\subsection{H-B --- la normalisation par bras ? Réfutée}
+
+Chaque bras était normalisé séparément, de sorte que le filtrage retenait des
+ensembles de gènes différents. Trois variantes testées, dont un étalon-or où la
+permutation englobe tout le prétraitement :
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+& \textbf{paysage sup} & \textbf{paysage $L^2$} \\
+\midrule
+(i) normalisation par bras       & 0,47 & 0,65 \\
+(ii) normalisation conjointe     & 0,53 & 0,62 \\
+(iii) normalisation dans la boucle & 0,50 & 0,60 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Les trois variantes sont également invalides, l'étalon-or compris. H-B est
+réfutée.
+
+\subsection{H-C --- l'hypothèse nulle n'en était pas une ? Confirmée}
+
+Reste une possibilité que nous avions écartée trop vite : le défaut n'est pas
+dans la méthode testée mais dans notre modèle génératif.
+
+Dans notre générateur, chaque appel tirait ses propres vecteurs de charge : le
+cercle du bras~A vivait dans un plan de l'espace des gènes, celui du bras~B dans
+un \emph{autre} plan. Sous « aucun effet de traitement », les deux bras
+différaient donc par construction. Les échantillons n'étaient pas échangeables,
+et le test de permutation rejetait à juste titre une différence qui existait
+réellement.
+
+Pourquoi la version à signal continu passait-elle ? Parce que la corrélation
+entre deux points d'un cercle ne dépend que de l'écart de phase, le plan
+s'annulant par invariance par rotation. La couche de comptage --- exponentielle,
+abandons, passage aux rangs --- brise cette invariance et rend l'identité du
+bras lisible dans la géométrie.
+
+Test décisif, charges partagées contre indépendantes :
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\textbf{plan d'immersion} & \textbf{paysage sup} & \textbf{paysage $L^2$} \\
+\midrule
+partagé entre les deux bras & \textbf{0,03} & \textbf{0,05} \\
+indépendant par bras        & 0,55 & 0,62 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Avec un plan partagé, la calibration est exacte. H-C est confirmée
+(figure~\ref{fig:diag}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_diagnostic.pdf}
+\caption{Chaîne de diagnostic, taux de faux positifs sous l'hypothèse nulle au
+seuil nominal 0,05 (trait pointillé ; bande claire : zone de calibration
+acceptable). (a)~H-A : l'invalidité suit les comptages, non le lot.
+(b)~H-B : les trois variantes de normalisation sont également invalides.
+(c)~H-C : un plan d'immersion partagé restaure la calibration. Statistique
+affichée : paysage en norme sup, $H_1$.}
+\label{fig:diag}
+\end{figure}
+
+\subsection{La règle méthodologique qui en découle}
+
+\begin{encadre}
+\textbf{Un modèle génératif dont les deux bras diffèrent par construction
+produit une apparence d'invalidité de la méthode testée.} Ce mode d'échec est
+indétectable sans contrôle de calibration explicite, et il imite une défaillance
+de la méthode au point de conduire à des conclusions inverses. Toute étude de
+puissance par simulation doit donc inclure une ligne d'effet nul \emph{et}
+vérifier que le générateur produit, à effet nul, des bras réellement
+échangeables.
+\end{encadre}
+
+Cette règle entre au protocole. Nous signalons qu'elle invalide la conclusion de
+la section~5.4 de la version~2 de ce manuscrit, où nous écrivions que le test de
+permutation était valide : cette conclusion n'avait été établie que sur le
+modèle gaussien, où le défaut était masqué par l'invariance par rotation.
+
+\section{Résultat central : le verrou G0 n'est pas franchi}
+\label{sec:g0}
+
+Le diagnostic corrigé, la question initiale redevient posable.
+
+\subsection{Classe 1 --- confirmée}
+
+Sur comptages réalistes, avec effet de lot confondu, vue gène :
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+fraction réactivée & 0,00 & 0,30 & 0,70 \\
+\midrule
+référence sans topologie   & 0,05 & \textbf{0,60} & \textbf{0,88} \\
+paysage sup, $H_1$         & 0,05 & 0,08 & 0,07 \\
+paysage $L^2$, $H_1$       & 0,02 & 0,02 & 0,10 \\
+image de persistance, $H_1$ & 0,03 & 0,03 & 0,27 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Le résultat de la version~2 tient : sur un effet de force de module,
+l'homologie persistante est dominée par une statistique qui n'utilise aucune
+topologie. L'écart est moins extrême que sur modèle gaussien --- la couche de
+comptage pénalise aussi la référence --- mais le sens est identique.
+
+\subsection{Classe 2 --- renversée}
+
+C'est ici que le verrou échoue. Sur comptages réalistes, avec nul échangeable et
+permutation étalon-or :
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+fraction perturbée & 0,00 & 0,08 & 0,18 & 0,35 \\
+\midrule
+référence sans topologie    & 0,03 & 0,23 & \textbf{0,85} & \textbf{1,00} \\
+paysage sup, $H_1$          & 0,10 & 0,25 & 0,53 & 0,70 \\
+paysage $L^2$, $H_1$        & 0,07 & 0,30 & 0,75 & 0,90 \\
+image de persistance, $H_1$ & 0,05 & 0,03 & 0,47 & \textbf{1,00} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Comparée au modèle gaussien de la version~2, où les descripteurs topologiques
+atteignaient 1,00 dès 4~\% de perturbation contre 0,05 pour la référence,
+l'avantage topologique s'est \textbf{effacé} (figure~\ref{fig:rev}).
+
+Avec 40 études par cellule, l'erreur-type sur une puissance de 0,7 vaut 0,07 :
+l'écart apparent entre 0,85 et 0,75 à perturbation 0,18 n'est pas concluant.
+Nous avons donc repris le niveau décisif à 120 études :
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\textbf{120 études simulées} & \textbf{effet nul} & \textbf{perturbation 0,18} \\
+\midrule
+référence sans topologie    & 0,07 & 0,72 \\
+paysage sup, $H_1$          & 0,08 & 0,57 \\
+paysage $L^2$, $H_1$        & 0,07 & \textbf{0,74} \\
+image de persistance, $H_1$ & 0,05 & 0,52 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Le meilleur descripteur topologique atteint 0,74 contre 0,72 pour la référence,
+soit un écart de $+0{,}03$ pour une erreur-type de l'écart de 0,065. La
+calibration est correcte sur les quatre statistiques. Le constat exact est donc
+une \textbf{non-supériorité} : à effectif de simulation renforcé, les deux
+approches sont statistiquement indistinguables, et l'avantage net de la
+version~2 ne subsiste pas. Nous ne concluons pas à l'infériorité de l'homologie
+persistante sur cette classe d'effet, que nos données ne permettent pas
+davantage d'établir.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_reversal.pdf}
+\caption{L'effacement de l'avantage topologique. (a)~Sur modèle gaussien continu
+(version~2), les descripteurs topologiques détectent dès 4~\% d'échantillons
+perturbés contre 18~\% pour la référence. (b)~Sur comptages réalistes
+(version~3), les courbes se confondent : la confirmation à 120 études donne 0,74
+contre 0,72 au niveau décisif, écart non significatif. Même effet injecté, même
+procédure de test : seule la couche d'observation change. Le panneau (b) repose
+sur 40 études par cellule et ses écarts individuels ne sont pas concluants ;
+c'est la disparition de la séparation nette du panneau (a) qui est le résultat.}
+\label{fig:rev}
+\end{figure}
+
+\subsection{Verdict}
+
+\begin{encadre}
+\textbf{G0 n'est pas franchi.} Sur modèle de comptage réaliste, aucun des trois
+descripteurs d'homologie persistante testés ne dépasse de façon démontrable une
+référence dépourvue de toute topologie, sur aucune des deux classes d'effet
+examinées : nettement dominé sur la classe~1, statistiquement indistinguable sur
+la classe~2. Le verrou exigeait une supériorité établie ; elle ne l'est pas.
+Conformément au protocole pré-enregistré, le programme s'arrête et publie ce
+résultat négatif. Aucune étude sur données réelles n'est engagée.
+\end{encadre}
+
+\subsection{Ce que ce verdict ne dit pas}
+
+Il ne dit pas que l'homologie persistante est inutile en génomique. Il dit que,
+\emph{dans les conditions que nous avons testées}, elle n'est pas démontrée
+supérieure à une référence triviale. Quatre limites bornent cette portée.
+
+\begin{enumerate}[label=(\roman*)]
+\item \textbf{Deux classes d'effet.} Choisies pour être défavorable l'une à la
+topologie, l'autre à la corrélation. Rien ne garantit que les effets
+biologiques réels s'y réduisent, ni qu'une troisième classe n'existe pas où
+l'avantage topologique survivrait aux comptages.
+\item \textbf{Un modèle paramétrique.} Notre couche de comptage reproduit
+surdispersion, abandons, taille de librairie et lot, mais reste un modèle. Les
+données réelles ont des structures de dépendance qu'il ne capture pas.
+\item \textbf{Effectif de simulation.} 40 à 120 études par cellule, soit une
+erreur-type de 0,03 à 0,05 sur une puissance, et de 0,065 sur un écart entre
+deux puissances. Les écarts inférieurs à 0,13 ne sont pas concluants ; nous les
+rapportons comme non-supériorité, jamais comme infériorité.
+\item \textbf{Trois vectorisations, un seul complexe.} Vietoris--Rips
+uniquement ; Mapper, les complexes témoins et la persistance multiparamètre ne
+sont pas testés. Le résultat fondateur du domaine \cite{nicolau2011} repose sur
+Mapper, que ce travail n'examine pas.
+\end{enumerate}
+
+La portée honnête de ce travail est donc : \emph{non-supériorité démontrée dans
+un cadre précis}, et non réfutation générale.
+
+\section{Conséquences pour le programme}
+
+\paragraph{Arrêt de la ligne hypométhylants.} La réactivation de gènes réduits
+au silence appartient à la classe~1, où l'homologie persistante est dominée sur
+les deux modèles. Cette ligne est close.
+
+\paragraph{Les trois résultats conservés.} La formalisation Lean~4, la
+réfutation de $\beta_1$ comme biomarqueur, et la règle méthodologique de la
+\S\ref{sec:diagnostic} ne dépendent pas du verdict G0 et restent valides.
+
+\paragraph{Ce qu'il faudrait pour rouvrir.} Un régime où l'avantage topologique
+survit à une couche d'observation réaliste. Les candidats que notre travail ne
+permet pas d'écarter : Mapper plutôt que Vietoris--Rips, les données de cellule
+unique où la géométrie des trajectoires est le signal d'intérêt, et la
+persistance multiparamètre. Chacun exigerait de refranchir G0 dans ses propres
+conditions.
+
+\section{Ce que cet article ne conclut pas}
+
+\begin{itemize}
+\item Il n'établit pas que l'analyse topologique des données est inutile en
+oncogénomique, mais qu'elle n'est pas démontrée supérieure à une référence
+triviale dans le cadre testé.
+\item Il n'établit pas que le cancer est une brisure de symétrie topologique.
+Cette formule n'a pas de contenu opérationnel et n'est pas employée ici.
+\item Il n'établit pas que $\beta_1$ soit un biomarqueur ; la \S\ref{sec:betti}
+montre que sa lecture naïve est fautive.
+\item Il ne propose aucune posologie, aucun schéma d'administration, aucune
+désescalade de dose. Le sous-dosage des agents hypométhylants est un mode
+d'échec thérapeutique documenté.
+\item Il n'établit aucun lien causal entre topologie du réseau de co-expression
+et prolifération cellulaire.
+\item Il n'affirme aucune analogie formelle entre métabolisme tumoral et
+singularité en temps fini des équations de Navier--Stokes.
+\end{itemize}
+
+\section{Disponibilité, contributions et déclarations}
+
+\paragraph{Code et données.} Le fichier Lean, les scripts de falsification, de
+simulation et de figures sont publiés sous licence libre, avec graines
+aléatoires et versions de dépendances gelées. Aucune donnée non publique n'est
+utilisée. Les scripts du diagnostic (\S\ref{sec:diagnostic}) sont inclus, y
+compris ceux des deux hypothèses réfutées.
+
+\paragraph{Contributions.} À compléter et valider par chaque co-auteur avant
+soumission. Le Dr H. Maurin est responsable de la revue de la section clinique ;
+sa signature vaut validation du périmètre non thérapeutique énoncé en tête
+d'article.
+
+\paragraph{Conflits d'intérêts.} À déclarer.
+
+\paragraph{Emploi d'outils d'IA générative.} À déclarer conformément aux
+politiques éditoriales en vigueur, en précisant le périmètre : rédaction,
+formalisation, génération de code, ou analyse.
+
+\appendix
+
+\section{Réfutation formelle d'une hypothèse antérieure}
+
+Un brouillon antérieur comportait le lemme suivant, marqué \texttt{sorry} avec
+la mention \og{}trivialement soluble\fg{}.
+
+\begin{quote}
+\emph{Si toute arête d'un graphe non orienté vérifie la contrainte de
+divisibilité stricte $\mathrm{Sym}^2$, alors le graphe est acyclique
+($\beta_1 = 0$).}
+\end{quote}
+
+Ce lemme est faux : la contrainte est locale à chaque arête et n'induit aucun
+ordre global cohérent le long d'un cycle non orienté.
+
+\begin{proposition}[Contre-exemple, \tiera]
+Les valeurs $1$, $2$, $4$ sont deux à deux verrouillées. Le graphe induit est le
+triangle complet $K_3$, dont $\beta_1 = |E| - |V| + 1 = 1 \neq 0$.
+\end{proposition}
+
+Une recherche exhaustive sur les valeurs de $1$ à $40$ dénombre $138$ triangles
+verrouillés : le contre-exemple est la situation générique. L'objectif
+thérapeutique \og{}faire tendre $\beta_1$ vers $0$\fg{} est retiré. Un réseau de
+régulation génique acyclique serait d'ailleurs dépourvu de toute boucle de
+rétroaction, donc de toute homéostasie.
+
+\section{Extraits du fichier Lean}
+
+\begin{lstlisting}
+/-- Entrelacement simplicial : Rips(d,t) inclus dans Rips(e,t+eps). -/
+theorem rips_shift {ε : ℝ} {d e : Dissim V} (hde : Close ε d e) (t : ℝ)
+    {σ : Finset V} (h : RipsSimplex d t σ) : RipsSimplex e (t + ε) σ := by
+  intro a ha b hb
+  have habs := abs_le.mp (hde a b)
+  have hd := h a ha b hb
+  linarith [habs.1, habs.2]
+
+/-- THEOREME PRINCIPAL : la fonction de filtration est 1-lipschitzienne. -/
+theorem ripsValue_lipschitz {ε : ℝ} {d e : Dissim V} (hde : Close ε d e)
+    {σ : Finset V} (hσ : σ.Nonempty) :
+    |ripsValue d σ hσ - ripsValue e σ hσ| ≤ ε := by
+  rw [abs_sub_le_iff]
+  constructor
+  · have h1 : RipsSimplex e (ripsValue e σ hσ) σ := ripsSimplex_ripsValue e hσ
+    have h2 : RipsSimplex d (ripsValue e σ hσ + ε) σ := rips_shift hde.symm _ h1
+    have h3 := (ripsValue_le_iff d hσ _).mpr h2
+    linarith
+  · have h1 : RipsSimplex d (ripsValue d σ hσ) σ := ripsSimplex_ripsValue d hσ
+    have h2 : RipsSimplex e (ripsValue d σ hσ + ε) σ := rips_shift hde _ h1
+    have h3 := (ripsValue_le_iff e hσ _).mpr h2
+    linarith
+
+/-- Aucune constante de Lipschitz n'existe pour la racine.
+    Temoin : x = 1/(4K^2), y = 0, le voisinage de rho = 1. -/
+theorem sqrt_not_lipschitz (K : ℝ) (hK : 0 < K) :
+    ∃ x y : ℝ, 0 ≤ x ∧ 0 ≤ y ∧ K * |x - y| < |Real.sqrt x - Real.sqrt y| := by
+  refine ⟨1 / (4 * K ^ 2), 0, by positivity, le_refl 0, ?_⟩
+  have hx : (0 : ℝ) < 1 / (4 * K ^ 2) := by positivity
+  have hval : Real.sqrt (1 / (4 * K ^ 2)) = 1 / (2 * K) := by
+    rw [show (1 : ℝ) / (4 * K ^ 2) = (1 / (2 * K)) ^ 2 by field_simp; ring]
+    exact Real.sqrt_sq (by positivity)
+  rw [Real.sqrt_zero, sub_zero, sub_zero, hval,
+      abs_of_pos hx, abs_of_pos (by positivity : (0:ℝ) < 1 / (2 * K))]
+  have h4 : (0 : ℝ) < 4 * K := by linarith
+  have h2 : (0 : ℝ) < 2 * K := by linarith
+  have e : K * (1 / (4 * K ^ 2)) = 1 / (4 * K) := by field_simp; ring
+  rw [e, div_lt_div_iff h4 h2]
+  linarith
+\end{lstlisting}
+
+\section{Journal des versions}
+
+\begin{center}
+\small
+\begin{tabular}{@{}llp{9.2cm}@{}}
+\toprule
+\textbf{Version} & \textbf{Thèse} & \textbf{Ce qui l'a renversée} \\
+\midrule
+v1 & Les descripteurs topologiques se déplacent sous traitement
+hypométhylant ; protocole translationnel jusqu'à l'\emph{in vivo}. &
+Question mal posée : un déplacement significatif n'établit rien sans
+comparateur. Statistique primaire $L^2$ invalide. Seuil $n \ge 12$ sans calcul.
+Pas de contrôle positif. \\
+\addlinespace
+v2 & L'ATD a un domaine de compétence : dominée sur les effets de force de
+module, dominante sur les effets de boucle. & Le modèle génératif gaussien
+masquait un défaut d'échangeabilité ; l'avantage sur les effets de boucle ne
+survit pas aux comptages réalistes (0,74 contre 0,72 à 120 études). \\
+\addlinespace
+v3 & Verrou G0 non franchi : non-supériorité à une référence triviale dans le
+cadre testé. Résultat négatif publié. & --- \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{99}
+
+\bibitem{adams2017} H. Adams \emph{et al.},
+\emph{Persistence images: a stable vector representation of persistent
+homology}, Journal of Machine Learning Research \textbf{18} (2017), 1--35.
+
+\bibitem{bauer2015} U. Bauer et M. Lesnick,
+\emph{Induced matchings and the algebraic stability of persistence barcodes},
+Journal of Computational Geometry \textbf{6}(2) (2015), 162--191.
+
+\bibitem{bubenik2015} P. Bubenik,
+\emph{Statistical topological data analysis using persistence landscapes},
+Journal of Machine Learning Research \textbf{16} (2015), 77--102.
+
+\bibitem{carlsson2009} G. Carlsson,
+\emph{Topology and data}, Bulletin of the American Mathematical Society
+\textbf{46}(2) (2009), 255--308.
+
+\bibitem{chazal2009} F. Chazal, D. Cohen-Steiner, M. Glisse, L. J. Guibas et
+S. Y. Oudot, \emph{Proximity of persistence modules and their diagrams},
+Proceedings of the 25th Annual Symposium on Computational Geometry (2009),
+237--246.
+
+\bibitem{chazal2014} F. Chazal, V. de Silva et S. Oudot,
+\emph{Persistence stability for geometric complexes}, Geometriae Dedicata
+\textbf{173}(1) (2014), 193--214.
+
+\bibitem{chazal2015} F. Chazal, B. Fasy, F. Lecci, B. Michel, A. Rinaldo et
+L. Wasserman, \emph{Subsampling methods for persistent homology}, Proceedings of
+the 32nd International Conference on Machine Learning (2015).
+
+\bibitem{cohensteiner2007} D. Cohen-Steiner, H. Edelsbrunner et J. Harer,
+\emph{Stability of persistence diagrams}, Discrete \& Computational Geometry
+\textbf{37}(1) (2007), 103--120.
+
+\bibitem{nicolau2011} M. Nicolau, A. J. Levine et G. Carlsson,
+\emph{Topology based data analysis identifies a subgroup of breast cancers with
+a unique mutational profile and excellent survival}, Proceedings of the National
+Academy of Sciences \textbf{108}(17) (2011), 7265--7270.
+
+\bibitem{nielson2015} J. L. Nielson \emph{et al.},
+\emph{Topological data analysis for discovery in preclinical spinal cord injury
+and traumatic brain injury}, Nature Communications \textbf{6} (2015), 8581.
+
+\bibitem{otter2017} N. Otter, M. A. Porter, U. Tillmann, P. Grindrod et
+H. A. Harrington, \emph{A roadmap for the computation of persistent homology},
+EPJ Data Science \textbf{6}(1) (2017), 17.
+
+\end{thebibliography}
+
+\end{document}
