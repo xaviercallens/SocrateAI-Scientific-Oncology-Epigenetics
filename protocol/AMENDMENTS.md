@@ -173,3 +173,23 @@ and on the self-test, so H3 is not a real test there; (2) for H9 on the colon
 trial the two cross-validation repeats return z = −0.74698 and +0.74698,
 unexplained. Neither changes a keep/discard decision. `autoresearch_posthoc.py`
 was written after reading the results and is labelled exploratory.
+
+## Prostate positive control: run on 16 November 2026, verdict uninformative
+
+Run once, with the code and the three directions exactly as registered
+(commit f8e6c7c; the directions had been stated from memory and were not
+checked beforehand, at the first author's decision). P3 detected the largest
+injected signal in 36 % of replicates, below the 50 % required, so the
+registered verdict is "uninformative whatever P2 shows". P2 itself passed
+(z = −3.67, three signs as expected) and is reported, but the verdict is not
+upgraded on that account.
+
+Consequence for note V, stated here rather than by editing the note: its
+"personalisation not found" results come from a harness now measured as
+insensitive, and should be read as "could not have been found with this
+harness at these sample sizes".
+
+Observation, not planned: the unspiked permutation distribution of the
+cross-fitted metric has a 95th percentile of +2.18, above the +1.64 a
+standard normal would give. Thresholds for this metric must therefore come
+from permutation, as they did here, never from the normal table.
