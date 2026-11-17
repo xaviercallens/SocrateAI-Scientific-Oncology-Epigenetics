@@ -206,3 +206,27 @@ and calls `lean +leanprover/lean4:v4.34.0-rc2` directly with `LEAN_PATH` set
 to that directory's built packages. Controls, audit copy, producer gate and
 verdict table are unchanged. Direction of the deviation: none intended; the
 examiner stays independent of `lean_runner` and of the producer environment.
+
+## G0.2 Lean gate: run on 17 November 2026, verdict not established
+
+Run once after the amendment above (commit abe8686). All four controls
+behaved as required. The shipped file does not compile in the producer
+environment (Lean v4.34.1, Mathlib v4.34.1), so the registered verdict is
+"not established at this pin". Two deviations from the registered procedure,
+neither able to change that verdict:
+
+1. **The examiner did not work.** Its environment answered "incompatible
+   header" on a Batteries olean: those libraries were not built by the
+   toolchain their Mathlib package names. The examiner line of the log
+   ("0 of 21") therefore reflects a broken environment, not the file. Had the
+   producer gate passed, the verdict would have been "uninformative".
+2. **`lean_runner` reports one row per file on a compile failure**, not one
+   per theorem, so the log reads "0 of 1".
+
+Exploratory, after reading the verdict (`results/lean_gate_diagnostic.txt`):
+six errors in four theorems (`ripsSimplex_empty`, `ripsValue_le_iff`,
+`sqrt_not_lipschitz`, `sqrt_holder_half`); two are identifiers that no longer
+exist in this Mathlib (`Finset.not_mem_empty`, `div_lt_div_iff`). This is
+compatible with Mathlib drift but does not show that the file ever compiled:
+the repository pins no version. Lean replaces a failed proof by `sorryAx`,
+which then reaches `ripsValue_lipschitz` and `pipeline_stability`.

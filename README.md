@@ -237,6 +237,13 @@ originally found in these same data, so this confirms no biology.
 2. **The Lean proofs are not compiled.** Nothing in `lean/` is certified until
    each of the 12 `#print axioms` returns exactly
    `[propext, Classical.choice, Quot.sound]`.
+   **Update 2026-11-17, pre-registered gate (`protocol/PREREG-G0.2-lean-gate.md`):
+   not established.** Under Lean v4.34.1 / Mathlib v4.34.1 the file does not
+   compile: 6 errors in 4 theorems, and 5 of the 11 printed theorems then
+   depend on `sorryAx`. The file declares 21 theorems and prints axioms for
+   11, not 12. Until a repaired file passes the gate, the sentence in
+   section I ("no `sorry` and no added axiom") is unsupported. Log:
+   `results/lean_gate_log.txt`.
 3. **Dr Maurin has not signed off** the non-therapeutic scope callout — which
    now covers a much larger body of work than when it was drafted.
 4. **One database.** Embase, Scopus and Web of Science were unreachable.
