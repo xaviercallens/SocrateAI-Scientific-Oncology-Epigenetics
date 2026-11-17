@@ -1,0 +1,1090 @@
+\documentclass[11pt,a4paper]{report}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parskip}{0.5em}\setlength{\parindent}{0pt}
+\newtheorem{theorem}{Théorème}
+\newtheorem*{remark}{Remarque}
+\newtcolorbox{keybox}[1]{colback=gray!6,colframe=gray!55,title={#1},fonttitle=\bfseries,breakable}
+\newtcolorbox{warnbox}[1]{colback=red!3,colframe=red!45!black,title={#1},fonttitle=\bfseries,breakable}
+\newtcolorbox{exbox}[1]{colback=blue!3,colframe=blue!40!black,title={#1},fonttitle=\bfseries,breakable}
+\newcommand{\tierA}{\textbf{[A]}}\newcommand{\tierC}{\textbf{[C]}}
+\newcommand{\tierL}{\textbf{[L]}}\newcommand{\tierX}{\textbf{[X]}}
+\newcommand{\repo}{\url{https://github.com/xaviercallens/SocrateAI-Scientific-Oncology-Epigenetics}}
+
+\begin{document}
+\begin{titlepage}
+\centering
+{\Large Un livre d'étudiant\par}\vspace{1.2cm}
+{\Huge\bfseries La mémoire épigénétique\\[0.2em] comme interrupteur\par}\vspace{0.5cm}
+{\Large Des mathématiques vérifiables pour la médecine :\\ un modèle de méthylation de l'ADN, ses preuves, ses calculs,\\ et le relevé honnête de ce qui a échoué\par}
+\vspace{1.2cm}
+{\large AUTHORBLOCK\par}
+\vspace{0.9cm}
+{\large Prépublication, version 1 --- 17 novembre 2026\\ Édition française augmentée\par}
+\vspace{0.8cm}
+\begin{warnbox}{Statut de ce document --- à lire en premier}
+\raggedright
+\textbf{Non évalué par les pairs.} Ce texte est une prépublication soumise à relecture. À
+la date ci-dessus, \textbf{aucune personne n'a relu} le texte, la recopie du modèle publié
+qu'il utilise, ni les démonstrations. STATUSLINE
+
+\textbf{Rédigé par une IA.} Le texte, le code, les lectures d'articles et les démonstrations
+ont été produits par un grand modèle de langage (Claude, Anthropic) travaillant sous la
+direction du premier auteur. Le modèle n'est pas auteur. Chaque affirmation porte un niveau
+qui dit comment elle a été contrôlée.
+
+\textbf{Aucun contenu clinique.} Rien ici n'est une recommandation diagnostique ou
+thérapeutique. Les résultats portent sur des équations et sur des données publiques.
+\end{warnbox}
+\vfill
+{\small Dépôt : \repo\\ révision \texttt{COMMITHASH}. Texte : CC BY 4.0. Code : MIT.}
+\end{titlepage}
+
+\tableofcontents
+
+\chapter*{Comment lire ce livre}
+\addcontentsline{toc}{chapter}{Comment lire ce livre}
+
+Ce livre s'adresse à deux lecteurs qui partagent rarement une salle de cours. L'une étudie
+la biologie : elle connaît la cellule, moins les équations et les ordinateurs. L'autre est
+médecin : il connaît le malade et l'essai clinique, moins la biologie moléculaire récente
+et les mathématiques. Chacun trouvera une partie facile et une autre neuve. Aucune
+connaissance préalable n'est supposée en mathématiques au-delà du collège, ni en
+informatique.
+
+\begin{keybox}{Deux parcours de lecture}
+\textbf{Pour l'étudiante en biologie.} Les chapitres 2 et 3 sont une révision : lis-les
+vite, en cherchant les erreurs. Prends ton temps sur les chapitres 4 à 7 (raisonner,
+mettre en équation, calculer, prouver), puis lis les résultats.
+
+\textbf{Pour le médecin.} Le chapitre 3 et la section sur les critères de substitution sont
+un terrain connu : c'est là que ta relecture est la plus utile. Le chapitre 2 rappelle la
+biologie moléculaire nécessaire. Les chapitres 4 à 7 donnent le vocabulaire pour lire les
+résultats sans faire de calcul.
+
+\textbf{Pour tous.} Le chapitre~\ref{ch:erreurs}, sur les erreurs, se lit seul.
+\end{keybox}
+
+Le sujet est étroit, à dessein. On se demande comment une cellule se souvient des gènes
+qu'elle tient éteints ; on prend dans la littérature récente un modèle mathématique de cette
+mémoire ; et l'on établit à son sujet un petit nombre d'énoncés qu'un lecteur peut contrôler
+sans nous croire sur parole. En chemin, on rapporte chaque résultat négatif et chaque erreur
+commise, parce que c'est là que l'on a le plus appris.
+
+\begin{keybox}{Les quatre niveaux de preuve}
+\begin{tabular}{@{}lp{11.5cm}@{}}
+\tierA & Vérifié par le noyau : démontré dans l'assistant de preuve Lean~4, avec un contrôle
+montrant qu'aucune hypothèse non démontrée n'a été utilisée.\\
+\tierC & Calculé et audité : produit par un programme du dépôt, avec des témoins, et
+reproductible par une commande indiquée.\\
+\tierL & Cité : repris de la littérature ; on précise si le texte entier a été lu, ou
+seulement le résumé.\\
+\tierX & Non vérifié.\\
+\end{tabular}
+
+L'expression \og formellement vérifié \fg{} est réservée au niveau A. À la date de cette
+version, le registre compte 5 affirmations de niveau A, 10 de niveau C, 5 de niveau L et 4
+de niveau X.
+\end{keybox}
+
+Chaque chapitre se termine par ce qu'il établit et ce qu'il n'établit pas. Les exercices
+corrigés sont au chapitre~\ref{ch:exercices} ; un lexique clôt le livre.
+
+%======================================================================
+\part{Les connaissances de départ}
+
+\chapter{La question}
+
+Toutes les cellules d'une personne portent le même ADN. Une cellule du foie et un neurone
+diffèrent pourtant, et chacune transmet son identité quand elle se divise. Cette identité
+n'est pas écrite dans la suite des lettres de l'ADN. Elle tient à des marques chimiques
+posées sur l'ADN et sur les protéines autour desquelles il s'enroule. L'étude de ces
+marques s'appelle l'\emph{épigénétique}.
+
+Une marque se comporte comme un interrupteur : une région est marquée ou ne l'est pas, et
+elle le reste à travers les divisions sans que rien ne la maintienne de l'extérieur. Dans
+beaucoup de cancers, les enzymes qui écrivent ou effacent ces marques sont mutées ou
+déréglées : des gènes qui devraient rester éteints s'allument, ou l'inverse. Des
+médicaments ont été conçus contre plusieurs de ces enzymes.
+
+Un interrupteur qui tient sa position est, en mathématiques, un système qui possède deux
+états stables. La question de ce livre est modeste :
+
+\begin{quote}
+\emph{Prenons un modèle publié de la mémoire épigénétique. Que peut-on dire de ses deux
+états stables qu'un lecteur puisse contrôler ligne à ligne, par la machine, sans faire
+confiance aux auteurs ?}
+\end{quote}
+
+Il ne s'agit pas de \og résoudre le cancer \fg{}. Il s'agit d'une méthode pour produire
+quelques énoncés qui ne reposent sur l'autorité de personne, et d'un exemple traité jusqu'au
+bout.
+
+\chapter{La biologie nécessaire}
+
+\section{De l'ADN à la protéine}
+L'ADN est une longue molécule faite de deux brins enroulés en double hélice. Chaque brin est
+une suite de quatre \og lettres \fg{}, les bases A, T, C et G. Les deux brins se font face
+selon une règle fixe : A avec T, C avec G. Connaître un brin suffit donc à reconstruire
+l'autre. Chez l'humain, un jeu de chromosomes compte environ trois milliards de paires de
+bases et de l'ordre de vingt mille gènes codant des protéines.
+
+Un \emph{gène} est un segment d'ADN qui contient la recette d'une molécule, le plus souvent
+une protéine. Il est lu en deux temps. La \emph{transcription} recopie le gène en ARN
+messager. La \emph{traduction} lit cet ARN trois lettres à la fois et assemble la chaîne
+d'acides aminés qui se replie en protéine. Un gène est dit \emph{exprimé}, ou allumé, quand
+il est transcrit. Devant chaque gène, une région appelée \emph{promoteur} sert de point de
+départ ; des protéines, les \emph{facteurs de transcription}, s'y fixent pour lancer ou
+empêcher la lecture.
+
+Toutes les cellules ont les mêmes gènes ; elles diffèrent par ceux qu'elles expriment.
+
+Une \emph{mutation} change la suite des lettres et se transmet à toutes les cellules
+filles : c'est une modification génétique. Un gène intact mais jamais lu dans un tissu,
+c'est autre chose : la séquence est inchangée, c'est son usage qui diffère.
+
+\section{La chromatine}
+Mis bout à bout, l'ADN d'une cellule humaine mesure environ deux mètres, dans un noyau de
+quelques millièmes de millimètre. Il est donc enroulé. L'unité d'enroulement est le
+\emph{nucléosome} : environ 147 paires de bases d'ADN autour de huit protéines, les
+histones. L'ensemble de l'ADN et de ses protéines s'appelle la \emph{chromatine}. Une
+chromatine serrée rend les gènes peu accessibles, donc peu lus ; une chromatine ouverte les
+laisse lire.
+
+\section{Les marques}
+Deux familles comptent ici.
+
+\textbf{La méthylation de l'ADN.} Un groupe méthyle est ajouté à une cytosine suivie d'une
+guanine ; un tel endroit s'écrit CpG. Les CpG sont rares dans le génome, sauf dans de
+courtes régions où ils abondent, les \emph{îlots CpG}, souvent situés dans les promoteurs.
+Un promoteur dont les CpG sont méthylés est en général éteint. Les enzymes qui écrivent
+s'appellent ADN méthyltransférases : DNMT3A et DNMT3B posent la marque sur un site vierge
+(méthylation \emph{de novo}), DNMT1 l'entretient. Les enzymes TET amorcent l'effacement.
+
+\textbf{Les marques des histones.} Les extrémités des histones dépassent du nucléosome et
+peuvent porter des groupes chimiques. Le nom d'une marque se lit ainsi : H3K27me3 désigne
+l'histone H3, la lysine (K) en position 27, portant trois groupes méthyle. Cette marque
+accompagne des gènes éteints. Elle est posée par un complexe appelé PRC2, dont l'enzyme
+active est EZH2.
+
+\section{Écrire, lire, effacer}
+Pour chaque marque il existe des enzymes qui la posent, des protéines qui la reconnaissent
+et des enzymes qui la retirent. Le point décisif : certaines protéines \emph{lisent et
+écrivent à la fois}. Elles reconnaissent une marque et, une fois fixées, posent la même
+marque sur les voisins. C'est une boucle de renforcement : plus il y a de marques, plus il
+s'en pose.
+
+\section{Le problème de la réplication}
+Avant de se diviser, la cellule copie son ADN. Les deux brins se séparent et chacun sert de
+modèle à un brin neuf. Deux conséquences :
+\begin{itemize}[leftmargin=1.4em]
+\item les anciens nucléosomes sont répartis au hasard entre les deux molécules filles et
+complétés par des nucléosomes neufs, sans marque : chaque fille hérite d'environ la moitié
+des marques ;
+\item le brin neuf d'ADN n'est pas méthylé : chaque CpG méthylé se retrouve méthylé sur un
+seul brin. On le dit \emph{hémiméthylé}.
+\end{itemize}
+Si rien ne se passait, les marques seraient divisées par deux à chaque division et
+disparaîtraient en quelques générations. La boucle lire-écrire les reconstitue. C'est le
+mécanisme proposé pour la mémoire épigénétique, et c'est pourquoi le modèle du
+chapitre~\ref{ch:modele} décrit un site CpG par trois états : non méthylé, hémiméthylé,
+méthylé.
+
+\section{Trois exemples classiques}
+L'inactivation de l'un des deux chromosomes X chez les femelles de mammifères, visible sur
+le pelage des chattes tricolores. L'empreinte parentale : certains gènes ne sont exprimés
+que sur la copie venue du père, ou de la mère. La vernalisation : une plante \og se
+souvient \fg{} de l'hiver et fleurit au printemps, grâce à la marque H3K27me3 posée sur un
+gène pendant le froid \cite{angel2011}.
+
+\begin{keybox}{Ce que ce chapitre établit}
+Rien de nouveau. C'est de la matière de manuel, écrite par une IA et non relue ; un manuel
+fait foi, et toute contradiction est à signaler.
+\end{keybox}
+
+\chapter{La médecine nécessaire}
+
+\section{Le cancer en deux idées}
+Un cancer naît de cellules qui se divisent sans obéir aux contrôles habituels. Deux
+familles de gènes sont en cause. Les \emph{oncogènes} poussent à la division ; trop actifs,
+ils agissent comme un accélérateur bloqué. Les \emph{gènes suppresseurs de tumeurs} sont des
+freins ; il faut en général perdre les deux copies pour que le frein lâche.
+
+Un gène suppresseur peut être perdu par mutation. Il peut aussi être \emph{éteint} par des
+marques, la séquence restant intacte : pour la cellule, le résultat est le même. La
+différence est capitale : une mutation est définitive, une marque est en principe
+réversible. C'est ce qui a motivé des médicaments visant les enzymes qui écrivent ou
+effacent.
+
+\begin{warnbox}{Non vérifié dans cette version}
+Les énoncés suivants ont été écrits de mémoire par le modèle de langage, sans source
+ouverte ; ils attendent la vérification des coauteurs : mutations de \emph{DNMT3A} et de
+\emph{TET2} dans des hémopathies myéloïdes ; mutations d'\emph{IDH1} et \emph{IDH2}
+produisant un métabolite qui inhibe les enzymes TET ; mutations activatrices d'\emph{EZH2}
+dans certains lymphomes ; mutation H3K27M des gliomes diffus de la ligne médiane ;
+méthylation des promoteurs de \emph{MLH1} et \emph{MGMT} ; agents hypométhylants
+(azacitidine, décitabine) ; tazémétostat, inhibiteur d'EZH2. Ils sont cités pour situer
+l'intérêt clinique, non comme des faits établis par ce travail. \tierX
+\end{warnbox}
+
+\section{L'essai clinique en quelques mots}
+Pour savoir si un traitement est utile, on compare deux groupes de malades constitués par
+tirage au sort : l'un reçoit le traitement, l'autre non. Le tirage au sort rend les groupes
+comparables. On mesure ensuite un \emph{critère de jugement}. Le plus solide est la survie.
+Le résultat s'exprime souvent par un \emph{rapport de risques} : 1 signifie aucune
+différence, 0,8 signifie un risque réduit d'un cinquième à chaque instant.
+
+Aucune mesure n'est exacte. Un essai sur d'autres malades aurait donné un autre chiffre.
+L'\emph{intervalle de confiance à 95\,\%} donne la fourchette des valeurs compatibles avec
+les données : peu de malades, fourchette large. Un chiffre sans son intervalle est une
+mesure sans indication de sa précision.
+
+\section{Critères de substitution}
+\label{sec:substitution}
+Mesurer la survie prend des années. On mesure donc souvent autre chose, plus tôt : la tumeur
+a-t-elle rétréci, combien de temps avant qu'elle ne progresse. C'est un \emph{critère de
+substitution}. Il n'est utile que si un traitement qui l'améliore améliore aussi la survie.
+On le vérifie sur de nombreux essais, par un nombre $R^2$ compris entre 0 et 1, lu par
+convention comme faible (moins de 0,50), modéré (de 0,50 à 0,70) ou fort (0,70 et plus).
+
+Une étude antérieure de ce programme a appliqué une seule règle à 40 analyses publiées :
+\emph{l'intervalle donné par les auteurs tient-il tout entier dans une seule catégorie ?}
+Dans 29 cas sur 40 (72\,\%), non ; dans 16, l'intervalle était compatible à la fois avec
+\og faible \fg{} et \og fort \fg{}. \tierC{} pour le calcul. Les 40 valeurs ont été
+relevées dans les articles par un modèle de langage et \textbf{aucune n'a été vérifiée par
+une personne} \tierX{} ; une vérification par deux lecteurs humains est enregistrée et n'a
+pas commencé.
+
+La leçon vaut pour la suite : une précision annoncée n'est pas une précision obtenue. Le
+chapitre~\ref{ch:numerique} montre la même chose pour un logiciel de calcul.
+
+%======================================================================
+\part{Les outils}
+
+\chapter{Raisonner : énoncé, preuve, témoin}
+\label{ch:raisonner}
+
+Ce chapitre fixe le vocabulaire. Il ne demande aucun calcul.
+
+\section{Énoncé, preuve, contre-exemple}
+Un \emph{énoncé} est une phrase qui est vraie ou fausse. \og Tout nombre pair plus grand
+que 2 est la somme de deux nombres premiers \fg{} est un énoncé ; \og ce modèle est
+intéressant \fg{} n'en est pas un.
+
+Une \emph{preuve} établit un énoncé pour \emph{tous} les cas à la fois. Vérifier mille cas
+à l'ordinateur ne prouve pas un énoncé général : cela montre seulement qu'il n'a pas été
+pris en défaut. À l'inverse, un seul \emph{contre-exemple} suffit à le réfuter.
+
+Un énoncé d'\emph{existence} (\og il existe des valeurs pour lesquelles\dots \fg{}) se
+prouve en exhibant un exemple. Le théorème~\ref{thm:temoin} est de ce type.
+
+\section{Nécessaire, suffisant, si et seulement si}
+\begin{itemize}[leftmargin=1.4em]
+\item \og Avoir de la fièvre est \emph{nécessaire} pour avoir la grippe \fg{} voudrait dire :
+pas de grippe sans fièvre. Cela ne dit pas que toute fièvre est une grippe.
+\item \og Être majeur est \emph{suffisant} pour voter \fg{} voudrait dire : tout majeur peut
+voter. Cela ne dit pas que c'est la seule manière.
+\item \og \emph{Si et seulement si} \fg{} réunit les deux : la condition est nécessaire et
+suffisante. On a alors la frontière exacte.
+\end{itemize}
+Le théorème~\ref{thm:region} est un \og si et seulement si \fg{}. Le
+théorème~\ref{thm:necessaire} donne une condition nécessaire, qui n'est pas suffisante.
+
+\section{Témoin positif, témoin négatif}
+Avant de lire le résultat d'un instrument, on vérifie l'instrument. Un \emph{témoin positif}
+est un cas où l'effet existe à coup sûr : l'instrument doit le voir. Un \emph{témoin négatif}
+est un cas où il n'y a rien : l'instrument ne doit rien voir. Au laboratoire, c'est le tube
+avec une quantité connue d'enzyme, et le tube sans enzyme. Si un témoin échoue,
+l'expérience ne dit rien, quel que soit le résultat principal.
+
+\section{Le hasard}
+Un test qui annonce \og significatif \fg{} quand un écart dépasse un certain seuil se
+trompe, par construction, environ une fois sur vingt quand il n'y a rien à trouver. Si un
+outil s'alarme bien plus souvent sur des données sans effet, ses alarmes ne veulent rien
+dire. La question à poser devant un résultat frappant est toujours : à quelle fréquence le
+hasard seul produit-il cela ?
+
+\chapter{Mettre en équation}
+\label{ch:maths}
+
+\section{Une proportion et sa vitesse}
+Soit $m$ la proportion de nucléosomes marqués dans une région : un nombre entre 0 et 1.
+Un modèle dit à quelle \emph{vitesse} $m$ change. On note cette vitesse $dm/dt$ ; elle se
+lit \og variation de $m$ par unité de temps \fg{}. Si elle est positive, $m$ augmente ; si
+elle est négative, $m$ diminue ; si elle est nulle, $m$ ne bouge pas. Une équation qui
+donne la vitesse en fonction de l'état s'appelle une \emph{équation différentielle}. Il
+n'est pas nécessaire de savoir la résoudre : presque tout se lit sur le signe de la vitesse.
+
+Un exemple jouet, proche d'un modèle publié à deux états \cite{micheelsen2010} :
+\[
+\frac{dm}{dt} \;=\; a\,m^2(1-m) \;-\; b\,m .
+\]
+Le premier terme est le gain. Pour qu'un nucléosome soit marqué, il faut qu'il ne le soit
+pas encore, d'où $(1-m)$, et il faut \emph{deux} nucléosomes marqués qui coopèrent, d'où
+$m^2$. Le nombre $a$ mesure la force de l'enzyme qui écrit. Le second terme est la perte :
+chaque marque a une chance de disparaître, et $b$ en mesure la vitesse.
+
+\section{États stationnaires}
+Un \emph{état stationnaire} est une valeur de $m$ où la vitesse est nulle. Avec $a=16$ et
+$b=3$ :
+\[
+16\,m^2(1-m)-3m \;=\; -\,m\,(4m-1)(4m-3).
+\]
+Un produit est nul quand l'un de ses facteurs l'est. Les états stationnaires sont donc
+exactement $m=0$, $m=\tfrac14$ et $m=\tfrac34$. Ce sont des fractions exactes : on peut le
+vérifier à la main, sans ordinateur.
+
+\section{Stable, instable, bistable}
+On regarde le signe de la vitesse de chaque côté.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+$m$ & entre 0 et $\tfrac14$ & entre $\tfrac14$ et $\tfrac34$ & au-dessus de $\tfrac34$\\ \midrule
+vitesse & négative : $m$ diminue & positive : $m$ augmente & négative : $m$ diminue\\
+\bottomrule
+\end{tabular}
+\end{center}
+Autour de 0 et de $\tfrac34$, on y revient : ce sont des états \emph{stables}. Autour de
+$\tfrac14$, on s'en éloigne : c'est un état \emph{instable}, le \emph{seuil}. Un système qui
+a deux états stables est \emph{bistable} : \og éteint \fg{} à 0, \og allumé \fg{} à
+$\tfrac34$. Après une réplication qui divise les marques par deux, $\tfrac34$ devient
+$\tfrac38$, encore au-dessus du seuil : la mémoire est conservée.
+
+\begin{exbox}{Une image}
+Une bille sur un relief à deux creux séparés par une bosse. Les creux sont les états
+stables, le sommet de la bosse est le seuil. Une petite poussée ramène la bille au fond de
+son creux ; une poussée assez forte lui fait passer la bosse, et elle reste de l'autre
+côté.
+\end{exbox}
+
+\section{Affaiblir l'enzyme : un seuil}
+Pour $m>0$, la vitesse est nulle quand $a\,m(1-m)=b$. Or $m(1-m)$ ne dépasse jamais
+$\tfrac14$ (il vaut $\tfrac14$ pour $m=\tfrac12$). Il n'y a donc de solution que si
+$a\ge 4b$. En dessous, l'état \og allumé \fg{} n'existe plus. Il existe une valeur critique
+de l'activité de l'enzyme : au-dessus, la mémoire tient ; en dessous, elle est perdue, et
+brutalement. Ces faits sont vérifiés par Lean \tierA{} dans \texttt{lean/ToySwitch.lean}.
+Ils sont élémentaires et connus ; le fichier sert d'exemple de ce que \og vérifié par
+ordinateur \fg{} veut dire.
+
+Si l'on retire la coopération (on remplace $m^2$ par $m$), l'équation n'a plus qu'un seul
+état stable : plus d'interrupteur. Ce thème, la coopération est nécessaire à la mémoire,
+revient au théorème~\ref{thm:necessaire}.
+
+\section{Deux variables}
+Le modèle du chapitre~\ref{ch:modele} suit deux proportions, $u$ et $m$. Un état
+stationnaire est alors un point où les deux vitesses s'annulent en même temps. Pour savoir
+s'il est stable, on regarde comment chaque vitesse réagit à une petite variation de chaque
+variable. Cela fait quatre nombres, rangés dans un tableau $2\times 2$ appelé
+\emph{jacobienne} :
+\[
+J=\begin{pmatrix} J_{11} & J_{12}\\ J_{21} & J_{22}\end{pmatrix}.
+\]
+Deux nombres en résument l'essentiel : la \emph{trace}, $J_{11}+J_{22}$, et le
+\emph{déterminant}, $J_{11}J_{22}-J_{12}J_{21}$.
+\begin{itemize}[leftmargin=1.4em]
+\item Trace négative et déterminant positif : les petites perturbations s'éteignent,
+l'état est \textbf{stable}.
+\item Déterminant négatif : l'état attire dans une direction et repousse dans une autre.
+C'est un \textbf{col}, comme un col de montagne ; il joue le rôle du seuil.
+\end{itemize}
+Ce critère est un théorème classique (méthode indirecte de Liapounov). Nous
+\textbf{l'utilisons sans le démontrer} ; ce que nous démontrons, ce sont les signes.
+
+\chapter{Calculer sans se tromper}
+\label{ch:calcul}
+
+\section{Les nombres d'un ordinateur}
+Un ordinateur ne stocke qu'un nombre fini de chiffres. Demandez-lui $0{,}1+0{,}2$ : il
+répond $0{,}30000000000000004$. L'écart est minuscule, mais il existe, et il s'accumule
+sur des millions d'opérations. Pour l'éviter, on peut calculer en \emph{fractions exactes}
+($\tfrac1{10}+\tfrac2{10}=\tfrac3{10}$, sans arrondi). C'est plus lent ; c'est ce que font
+nos contrôles.
+
+\section{Suivre une équation pas à pas}
+Pour suivre $m$ dans le temps, l'ordinateur avance par petits pas : nouvelle valeur
+$=$ ancienne valeur $+$ pas $\times$ vitesse. C'est la méthode d'Euler.
+
+\begin{exbox}{À la main}
+Jouet avec $a=16$, $b=3$, départ $m=0{,}30$, pas de $0{,}1$.\\
+Vitesse en $0{,}30$ : $16\times0{,}09\times0{,}70-0{,}90=0{,}108$. Donc
+$m\approx0{,}30+0{,}1\times0{,}108=0{,}3108$.\\
+Vitesse en $0{,}3108$ : environ $0{,}133$. Donc $m\approx0{,}3241$.\\
+La valeur monte, comme prévu au-dessus du seuil $0{,}25$. Mais chaque pas commet une petite
+erreur, puisque la vitesse change pendant le pas.
+\end{exbox}
+
+Les logiciels sérieux, comme CVODE, choisissent leurs pas pour que l'erreur \emph{de chaque
+pas} reste sous une \emph{tolérance} demandée. L'erreur accumulée sur l'ensemble des pas
+n'est pas contrôlée directement. Lire la tolérance comme la précision du résultat est une
+erreur courante.
+
+\section{Encadrer la vraie solution}
+Un \emph{encadrement validé} est une paire de bornes entre lesquelles la vraie solution se
+trouve à coup sûr. Le nôtre travaille en fractions exactes. On construit une solution
+approchée, faite de morceaux de polynômes. On calcule exactement de combien elle manque à
+vérifier l'équation : c'est son \emph{défaut}. Un lemme classique, sur la \og norme
+logarithmique \fg{}, transforme ce défaut en une borne sur la distance à la vraie solution.
+Ce lemme est \textbf{utilisé en prose, non formalisé} ; les résultats qui en dépendent sont
+donc de niveau C, non A.
+
+\chapter{Prouver et chercher avec une machine}
+\label{ch:machine}
+
+\section{L'assistant de preuve}
+Lean~4 est un logiciel qui vérifie une démonstration étape par étape et n'admet rien. Avec
+sa bibliothèque Mathlib, il connaît les nombres réels, les dérivées, les racines carrées.
+
+\begin{exbox}{Lire un énoncé Lean}
+\begin{verbatim}
+theorem no_memory_below (a b m : R) (ha : 0 <= a) (hb : 0 < b)
+    (hab : a < 4 * b) (hm : 0 < m) : f a b m < 0
+\end{verbatim}
+Ce qui précède les deux-points finaux, ce sont les hypothèses : $a$, $b$, $m$ sont des
+nombres réels, $a\ge0$, $b>0$, $a<4b$, $m>0$. Ce qui suit est la conclusion : la vitesse
+$f$ est négative. En français : si l'enzyme est trop faible, la proportion de marques
+diminue, quelle que soit sa valeur de départ. L'énoncé vaut pour toutes les valeurs à la
+fois, ce qu'aucune simulation ne peut faire.
+\end{exbox}
+
+Une démonstration peut tricher, en contenant le mot \texttt{sorry} (\og admis \fg{}) ou un
+axiome ajouté. Chaque théorème est donc suivi d'un audit, et notre contrôle n'accepte que
+les trois axiomes ordinaires des mathématiques classiques. Ce contrôle est lui-même testé à
+chaque fois : il doit accepter un théorème vrai et refuser trois fichiers fautifs. Chaque
+fichier est en outre vérifié sous une seconde version de Lean.
+
+Lean vérifie qu'une démonstration établit son énoncé. Il ne vérifie pas que l'énoncé dit
+bien ce que la phrase française prétend, ni que les équations décrivent une cellule.
+
+\section{Garder la trace : dépôt et pré-enregistrement}
+Tous les fichiers du projet vivent dans un \emph{dépôt}, qui garde l'historique daté de
+chaque modification. Avant chaque test, on y enregistre un texte qui fixe ce qu'on va
+mesurer et quel résultat nous donnerait tort : c'est le \emph{pré-enregistrement}. Sa date
+précède celle du résultat, et chacun peut le vérifier. Tout écart ultérieur est noté dans
+une liste d'\emph{amendements}, avec le sens dans lequel il joue.
+
+\section{Les modèles de langage}
+Un modèle de langage est un programme entraîné sur d'immenses quantités de texte à prédire
+la suite d'un texte. Il rédige, programme et résume très vite. Il se trompe aussi avec
+assurance : il peut citer de mémoire un auteur qui n'existe pas (c'est arrivé ici,
+chapitre~\ref{ch:erreurs}). D'où la règle du projet : rien n'est dit \og relu \fg{} tant
+qu'une personne nommée ne l'a pas relu, et ce qui vient de la mémoire du modèle est signalé.
+
+\section{Chercher des articles par ressemblance}
+Une recherche par mots-clés échoue quand les auteurs emploient d'autres mots que nous. Nous
+avons aussi classé 686 résumés de PubMed selon leur ressemblance avec une phrase décrivant
+le résultat cherché, à l'aide d'un modèle librement disponible \cite{neuml}. Un tel modèle
+classe par ressemblance, non par vérité. Son usage est contrôlé par des articles connus, qui
+doivent sortir en tête, et par des articles sans rapport, qui doivent sortir en queue.
+
+%======================================================================
+\part{La méthode}
+
+\chapter{La boucle de l'elenchus}
+\label{ch:methode}
+
+Le mot vient de Socrate : mettre une affirmation à l'épreuve en cherchant à la réfuter.
+Chaque étape du programme suit le même ordre.
+
+\begin{enumerate}[leftmargin=1.6em]
+\item \textbf{Chercher d'abord.} Si le résultat existe, on le cite et on se retire.
+\item \textbf{Enregistrer.} Écrire, avant tout résultat, ce qui sera testé, la mesure, et un
+tableau de verdicts qui contient l'issue qui nous réfuterait.
+\item \textbf{Produire} le calcul ou la preuve.
+\item \textbf{Contrôler l'instrument} par un témoin positif et un témoin négatif. Si un
+témoin échoue, le verdict est \emph{non informatif}, quel que soit le résultat principal.
+\item \textbf{Examiner} par une voie indépendante : un autre programme, une autre version
+du vérificateur, et pour finir une personne.
+\item \textbf{Inscrire} une ligne au registre, avec son niveau.
+\item \textbf{Publier}, les résultats négatifs au même rang que les autres, et chaque écart
+dans les amendements.
+\end{enumerate}
+
+En cas d'ambiguïté, on retient la lecture qui joue contre notre hypothèse. Le registre est
+contrôlé automatiquement à chaque modification du dépôt.
+
+\begin{warnbox}{Ce que la méthode ne fournit pas}
+Tout au long de cette version, celui qui produit et celui qui examine ont été le même
+agent, une IA, avec des outils différents. Un second outil n'est pas un second esprit.
+L'examen humain indépendant que la méthode exige reste dû pour chaque résultat de ce livre.
+\end{warnbox}
+
+%======================================================================
+\part{Les résultats}
+
+\chapter{Ce qui était déjà connu}
+\label{ch:connu}
+
+Nous sommes partis de trois familles de modèles d'interrupteurs épigénétiques, en demandant
+pour chacune si la bistabilité avait déjà été traitée rigoureusement. La réponse a été oui
+chaque fois, et les trois familles ont été retirées. \tierL
+
+\begin{longtable}{@{}p{3.6cm}p{6.6cm}p{4.0cm}@{}}
+\toprule
+Famille & Ce que la littérature contient déjà & Comment nous le savons\\ \midrule
+Rétroaction sur les marques des nucléosomes \cite{dodd2007} &
+Conditions exactes : bistabilité pour $F>4$ \cite{micheelsen2010} ; point critique
+$\epsilon_c=3k_0$ et frontière exacte dans le cas asymétrique \cite{jost2014} ; stabilité
+pour $k_c>k_d+2$ \cite{movilla2024}. Résultats rigoureux sur la version aléatoire
+\cite{bruno2024}. & Textes entiers lus par l'IA ; numéros d'équations relevés\\
+PRC2 et H3K27me3 \cite{angel2011,berry2017} &
+La forme générale à trois états est couverte par \cite{jost2014}, qui cite la méthylation
+de H3K27 comme cas d'application. Variantes particulières non examinées. &
+Texte entier lu par l'IA\\
+Maintien de la méthylation de l'ADN \cite{haerter2014} &
+Un modèle de 2006 avec bifurcations et coexistence d'états hypo- et hyperméthylés
+\cite{sontag2006}. & Résumé seul ; trouvé par le classement par ressemblance\\
+\bottomrule
+\end{longtable}
+
+Deux points méritent l'attention. D'abord, nos premières recherches par mots-clés
+renvoyaient entre 0 et 6 articles chacune et avaient manqué l'article fondateur d'une
+famille ; deux verdicts \og conservée \fg{} fondés sur elles étaient des artefacts d'une
+recherche trop mince. Ensuite, l'article qui a fait retirer la dernière famille
+\cite{sontag2006} n'est apparu qu'au huitième rang du classement par ressemblance. Une
+recherche trouve ; elle n'exclut pas.
+
+\chapter{Le modèle}
+\label{ch:modele}
+
+Un modèle plus particulier et récent a passé le même crible \tierL{} : un modèle de la
+méthylation des CpG à trois états par site, avec entraide entre sites voisins, sous l'action
+des enzymes DNMT et TET \cite{bonsu2026}, lui-même adapté de \cite{haerter2014}. Dans la
+source, chaque site est non méthylé ($u$), hémiméthylé ($h$) ou méthylé ($m$). Les sites
+changent d'état à des vitesses de base, et quatre réactions d'\emph{entraide} ajoutent une
+vitesse proportionnelle au nombre de sites voisins dans l'état $m$ (pour les étapes qui
+méthylent) ou $u$ (pour celles qui déméthylent), pondérée par la distance. La source résout
+une version aléatoire par le calcul. Elle n'écrit pas d'équations différentielles.
+
+\begin{warnbox}{L'objet étudié ici est notre simplification}
+Nous prenons le \emph{champ moyen bien mélangé} de ces réactions : chaque site ressent
+l'état moyen des autres, et la distance est ignorée. Avec les proportions $u,m\ge 0$ et
+$h=1-u-m$ :
+\begin{align*}
+\frac{du}{dt} &= (k_3 + c\,u)\,h \;-\; (k_1 + a\,m)\,u,\\
+\frac{dm}{dt} &= (k_2 + b\,m)\,h \;-\; (k_4 + d\,u)\,m .
+\end{align*}
+Cette simplification est la nôtre. Elle abandonne la dépendance en distance sur laquelle
+reposent les conclusions de la source. \textbf{Personne n'a vérifié que les huit constantes
+ci-dessous recopient correctement la source.} Tous les résultats du chapitre suivant portent
+sur ces deux équations.
+\end{warnbox}
+
+\begin{center}
+\begin{tabular}{@{}cll@{}}
+\toprule
+Constantes & Réaction & Sens\\ \midrule
+$k_1$, $a$ & $u\to h$ & vitesse de base ; aide des sites méthylés\\
+$k_2$, $b$ & $h\to m$ & vitesse de base ; aide des sites méthylés\\
+$k_3$, $c$ & $h\to u$ & vitesse de base ; aide des sites non méthylés\\
+$k_4$, $d$ & $m\to h$ & vitesse de base ; aide des sites non méthylés\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Comment lire la première équation.} La proportion $u$ de sites non méthylés gagne
+ce que lui rendent les sites hémiméthylés, à la vitesse $k_3$ augmentée de $c\,u$ (plus il
+y a de sites non méthylés, plus ils aident à déméthyler). Elle perd les sites qui commencent
+à se méthyler, à la vitesse $k_1$ augmentée de $a\,m$ (plus il y a de sites méthylés, plus
+ils aident à méthyler). La seconde équation se lit de même pour $m$.
+
+Ainsi $a$ et $b$ sont les deux étapes par lesquelles les sites \emph{méthylés} recrutent la
+méthylation ; $c$ et $d$ sont les deux étapes par lesquelles les sites \emph{non méthylés}
+recrutent la déméthylation. Les seconds membres sont \emph{linéaires dans les huit
+constantes} : si l'on impose un état stationnaire, on obtient pour les constantes des
+équations du premier degré, qui se résolvent exactement.
+
+\chapter{Trois théorèmes sur le modèle}
+\label{ch:theoremes}
+
+Chacun des théorèmes ci-dessous est vérifié par le noyau de Lean \tierA{}, sous les
+versions 4.34.1 et 4.34.0-rc2, avec les seuls trois axiomes ordinaires. \og Stable \fg{}
+veut toujours dire \og trace négative et déterminant positif de la jacobienne \fg{}, et
+\og col \fg{} veut dire \og déterminant négatif \fg{} ; le chapitre~\ref{ch:maths} explique
+pourquoi, et rappelle que le passage à la stabilité proprement dite est importé. Que les
+quatre nombres utilisés soient bien les dérivées partielles est lui-même démontré dans Lean.
+
+\section{Un exemple exact}
+
+\begin{theorem}[un témoin ; \texttt{lean/MethylationSwitch.lean}]\label{thm:temoin}
+Pour $k_1=5243$, $k_2=360$, $k_3=2205$, $k_4=4014$, $a=14210$, $b=11520$, $c=d=8820$, les
+points
+\[
+P_{\mathrm{bas}}=\bigl(\tfrac12,\tfrac1{20}\bigr),\qquad
+P_{\mathrm{milieu}}=\bigl(\tfrac3{10},\tfrac15\bigr),\qquad
+P_{\mathrm{haut}}=\bigl(\tfrac1{10},\tfrac12\bigr)
+\]
+sont des états stationnaires ; $P_{\mathrm{bas}}$ et $P_{\mathrm{haut}}$ sont stables et
+$P_{\mathrm{milieu}}$ est un col. Sans entraide ($a=b=c=d=0$), l'état stationnaire est unique.
+\end{theorem}
+
+\textbf{En mots.} Pour ce jeu de valeurs, le modèle a un état peu méthylé (la moitié des
+sites non méthylés, un vingtième méthylés) et un état très méthylé (la moitié des sites
+méthylés), séparés par un seuil. C'est le dessin du chapitre~\ref{ch:maths}, avec deux
+variables. Les constantes sont des nombres entiers choisis pour que le calcul soit exact ;
+ce ne sont pas des mesures, et l'unité de temps est arbitraire. Le témoin a été confirmé
+par un second programme en fractions exactes, qui rejette aussi quatre variantes faussées
+\tierC.
+
+\section{Une région exacte, dans le cas symétrique}
+
+Imposons la symétrie entre méthyler et déméthyler : $k_3=k_2$, $k_4=k_1$, $c=b$, $d=a$. Il
+reste quatre constantes, et le système est inchangé quand on échange $u$ et $m$.
+
+\begin{theorem}[\texttt{lean/MethylationRegion.lean}]\label{thm:region}
+Dans le cas symétrique, toutes constantes positives, soit
+\[
+\mathcal R:\qquad k_1<b \quad\text{et}\quad 4\,k_1k_2\,b \;<\; a\,(b-k_1)^2 .
+\]
+Dans $\mathcal R$, il existe deux états stationnaires images l'un de l'autre, hors de la
+diagonale, tous deux stables, et un état stationnaire sur la diagonale qui est un col. Hors
+de $\mathcal R$ (frontière comprise), tout état stationnaire à coordonnées positives est sur
+la diagonale, et l'état stationnaire diagonal est unique.
+\end{theorem}
+
+\textbf{En mots.} Le modèle symétrique a une mémoire si et seulement si l'entraide dépasse
+un seuil : il faut que $b$, l'aide à la seconde étape, dépasse la perte de base $k_1$, et
+que $a$, l'aide à la première étape, dépasse une valeur donnée par la formule.
+
+\begin{proof}[Idée de la preuve]
+En soustrayant les deux équations, on trouve $\tfrac{du}{dt}-\tfrac{dm}{dt}=(b\,h-k_1)(u-m)$.
+Un état stationnaire hors de la diagonale ($u\ne m$) doit donc avoir $h=k_1/b$, d'où
+$u+m=s:=1-k_1/b$, ce qui exige $k_1<b$. En additionnant les équations, on obtient alors
+$u\,m=P:=k_1k_2/(ab)$. Connaissant leur somme et leur produit, $u$ et $m$ sont les deux
+racines de $z^2-sz+P=0$ ; elles sont réelles et distinctes exactement quand $s^2>4P$, ce
+qui est la seconde inégalité. En un tel point, le calcul donne une trace égale à
+$-2k_2-(a+b)(u+m)$, négative, et un déterminant égal à $ab\,(u-m)^2$, positif. Sur la
+diagonale, la vitesse est une parabole tournée vers le bas, positive en 0 : elle a une
+seule racine positive ; le déterminant s'y écrit comme le produit de $b(1-2x)-k_1$ par un
+nombre négatif, et le premier facteur est positif exactement dans $\mathcal R$.
+\end{proof}
+
+\begin{exbox}{Un exemple à vérifier soi-même}
+Prenons $k_1=1$, $k_2=1$, $b=3$. La région demande $1<3$, ce qui est vrai, et
+$4\times1\times1\times3<a\times(3-1)^2$, c'est-à-dire $a>3$.\\
+Avec $a=9$ : $h=\tfrac13$, $u+m=\tfrac23$ et $u\,m=\tfrac1{27}$. Vérifions la première
+équation :
+\[
+(1+3u)\cdot\tfrac13-(1+9m)\,u \;=\; \tfrac13+u-u-9\,u\,m \;=\; \tfrac13-\tfrac9{27} \;=\; 0 .
+\]
+Les deux états valent $\tfrac13\pm\tfrac{\sqrt6}{9}$, soit environ $0{,}605$ et $0{,}061$.
+\end{exbox}
+
+Un balayage de 2\,000 jeux de constantes symétriques tirés au hasard, qui cherche les états
+stationnaires sans utiliser la formule, s'accorde avec elle sur chaque jeu : trois états
+pour les 1\,561 jeux dans $\mathcal R$, un seul pour les 424 jeux hors de $\mathcal R$, 15
+jeux à moins de 1\,\% de la frontière mis à part \tierC.
+
+\begin{remark}
+Le cas symétrique est une tranche à quatre dimensions d'un espace qui en a huit. La symétrie
+n'a pas de justification biologique ; c'est elle qui rend le calcul possible. L'analyse est
+du même type que celles publiées pour des modèles voisins \cite{jost2014,micheelsen2010}.
+Nous ne l'avons pas trouvée pour ce modèle ; ce n'est pas une prétention de nouveauté.
+\end{remark}
+
+\section{Une condition nécessaire, pour le modèle complet}
+
+\begin{theorem}[\texttt{lean/MethylationNecessity.lean}]\label{thm:necessaire}
+Dans le modèle complet à huit constantes, vitesses de base positives et constantes
+d'entraide positives ou nulles, si $a=d=0$, ou $b=c=0$, ou $a=c=0$, ou $b=d=0$, il existe au
+plus un état stationnaire à l'intérieur du domaine. Par conséquent, avoir plus d'un état
+stationnaire exige
+\[
+a\,b>0 \quad\text{ou}\quad c\,d>0 .
+\]
+La condition ne peut pas être améliorée : il existe des constantes avec $c=d=0$, et des
+constantes avec $a=b=0$, pour lesquelles deux états stationnaires stables distincts existent.
+\end{theorem}
+
+\textbf{En mots.} Un site devient méthylé en deux étapes, et se déméthyle en deux étapes.
+Pour que le modèle ait une mémoire, il faut que les \emph{deux} étapes d'un même sens soient
+aidées par les voisins. Aider une seule étape dans chaque sens ne donne jamais deux états.
+C'est une condition nécessaire, non suffisante : la remplir ne garantit pas la mémoire.
+
+\begin{proof}[Idée de la preuve, cas $a=d=0$]
+Les deux équations deviennent $(k_3+cu)\,h=k_1u$ et $(k_2+bm)\,h=k_4m$. Chacune permet
+d'exprimer une variable comme fonction croissante de $h$ : plus il y a de sites
+hémiméthylés, plus il y a de chacun des deux autres. Mais $u+m+h=1$, et une somme de trois
+quantités qui croissent ensemble ne prend la valeur 1 qu'une fois. Les trois autres cas
+suivent le même schéma, avec un autre choix de la variable qui entraîne les autres.
+\end{proof}
+
+L'énoncé a d'abord été suggéré par un balayage exploratoire de 300\,000 jeux de constantes
+tirés au hasard, non pré-enregistré, qui ne prouve rien ; il a ensuite été enregistré, puis
+démontré. Il fait écho à une exigence connue de longue date : sans coopération, pas
+d'interrupteur \cite{dodd2007,micheelsen2010}.
+
+\begin{keybox}{Établi, et non établi}
+\textbf{Établi \tierA{} :} les trois théorèmes, comme énoncés sur les deux équations du
+chapitre~\ref{ch:modele}.\\
+\textbf{Non établi :} que le modèle publié se comporte ainsi ; que les constantes soient
+réalistes ; ce qui se passe sur le bord du domaine ; qu'une cellule possède un tel
+interrupteur ; que rien de ceci soit nouveau.
+\end{keybox}
+
+\chapter{Calculer une trajectoire, et mesurer le logiciel}
+\label{ch:numerique}
+
+Aux constantes du théorème~\ref{thm:temoin}, nous avons suivi deux évolutions du modèle sur
+l'intervalle de temps $[0\,;\,0{,}02]$, partant de part et d'autre du col. Chacune a été
+calculée deux fois : par un logiciel rapide, le portage en Rust de CVODE (rusty-SUNDIALS,
+révision \texttt{122b6e8}), et par l'encadrement validé du chapitre~\ref{ch:calcul}.
+
+\textbf{Encadrement \tierC.} Demi-largeur inférieure à $10^{-22}$ à chaque instant contrôlé
+(objectif : $10^{-10}$). Un calcul indépendant à quarante chiffres tombe dedans à tous les
+instants ; le même calcul avec une constante fausse de 0,1\,\% tombe dehors.
+
+\textbf{Logiciel \tierC.} Plus grand rapport entre l'erreur réelle du logiciel et son
+propre test de tolérance :
+
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & tolérance $10^{-4}$ & $10^{-6}$ & $10^{-8}$\\ \midrule
+Évolution vers l'état peu méthylé & 4,3 & 2,1 & 7,8\\
+Évolution vers l'état très méthylé & 1,4 & 2,1 & 6,6\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+L'erreur réelle dépasse la tolérance, jusqu'à 7,8 fois, jamais 10. Ce n'est pas une panne :
+la tolérance limite l'erreur d'un pas, non leur cumul. C'est la mesure qui manque
+d'ordinaire, et elle montre qu'on ne peut pas lire la précision demandée comme la précision
+obtenue. Le parallèle avec les critères de substitution de la
+section~\ref{sec:substitution} est voulu.
+
+\begin{warnbox}{Limites de ce chapitre}
+Pour ces constantes, le système n'est guère \og raide \fg{} (ses vitesses propres diffèrent
+d'un facteur dix environ) : ce n'est pas une épreuve difficile pour le logiciel.
+L'encadrement repose sur un lemme utilisé en prose. Le premier passage de l'encadrement a
+été \emph{non informatif}, parce que l'un de nos propres témoins négatifs était mal réglé ;
+il a été corrigé après coup, et le second passage a réussi (chapitre~\ref{ch:erreurs}). Les
+fichiers d'encadrement des deux passages sont identiques.
+\end{warnbox}
+
+\chapter{Un premier regard sur des données réelles}
+\label{ch:donnees}
+
+Les modèles de ce type existent pour expliquer une observation : un site CpG, dans un tissu
+donné, est soit presque toujours méthylé, soit presque jamais. Avant de bâtir là-dessus,
+nous l'avons contrôlée sur un jeu de données public \cite{openaging} : 7\,270 échantillons
+humains, presque tous de sang, issus de 65 études, avec pour chacun le niveau de méthylation
+de 13\,655 sites CpG. Ce niveau, la \emph{valeur bêta}, est la proportion de molécules
+d'ADN méthylées à cet endroit dans l'échantillon : 0, jamais ; 1, toujours.
+
+Un échantillon était dit \emph{bimodal} si ses sites s'entassent aux deux bouts avec un
+creux entre eux, selon deux critères fixés d'avance ; le seuil enregistré pour \og
+confirmé \fg{} était 90\,\% des échantillons. Quatre témoins sur données fabriquées ont
+réussi : un mélange à deux bosses reconnu 100 fois sur 100 ; des données uniformes, une
+bosse centrale, un tas d'un seul côté, reconnus 0 fois chacun.
+
+\textbf{Résultat \tierC{} :} 6\,525 échantillons sur 7\,270, soit \textbf{89,8\,\%}. Le
+verdict est \emph{partiel}. Il n'a pas été arrondi.
+
+\begin{center}
+\begin{tabular}{@{}lcccccccccc@{}}
+\toprule
+Bêta moyen & 0--,1 & ,1--,2 & ,2--,3 & ,3--,4 & ,4--,5 & ,5--,6 & ,6--,7 & ,7--,8 & ,8--,9 & ,9--1\\ \midrule
+Sites & 7345 & 2051 & 621 & 438 & 318 & 284 & 325 & 533 & 1252 & 488\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Trois précautions. Les sites ont été choisis par les fabricants de puces, surtout près des
+débuts de gènes, où la méthylation est rare : 69\,\% des sites sont non méthylés et 13\,\%
+méthylés, ce qui n'est pas le génome. Le sang est un mélange de cellules : une valeur de
+0,5 peut vouloir dire \og à moitié méthylé dans chaque cellule \fg{} ou \og méthylé dans la
+moitié des cellules \fg{}. Enfin, deux groupes de sites à un instant donné sont compatibles
+avec un interrupteur à chaque site sans le démontrer : la séquence d'ADN autour du site
+pourrait fixer son état une fois pour toutes et donner la même image.
+
+%======================================================================
+\part{Ce qui a échoué, et ce qui n'est pas établi}
+
+\chapter{Douze erreurs, et comment chacune a été vue}
+\label{ch:erreurs}
+
+Ce chapitre est celui que nous aimerions le plus voir lu. Aucune de ces erreurs n'a été
+trouvée à force de soin. Chacune l'a été par un témoin, une voie indépendante, ou une règle
+fixée d'avance.
+
+\begin{enumerate}[leftmargin=1.6em]
+\item \textbf{La preuve jamais exécutée.} Le dépôt annonçait une démonstration Lean \og
+sans rien admettre \fg{}. Soumise à Lean, elle échouait : six erreurs dans quatre
+théorèmes. Quatre démonstrations ont été réécrites, énoncés gelés. \emph{Vue en exécutant
+le contrôle au lieu de croire l'étiquette.}
+\item \textbf{L'avantage qui venait du simulateur.} Une étude antérieure trouvait qu'une
+méthode de topologie battait une méthode simple. Sur des données simulées sans effet,
+l'outil en \og détectait \fg{} dans 43\,\% des cas : le simulateur fabriquait deux groupes
+différents par construction. \emph{Vue par un témoin négatif.}
+\item \textbf{L'inversion due au hasard.} Une inversion frappante entre deux mesures, dans
+une méta-analyse publiée, apparaît par le seul hasard dans 12,5 à 13,3\,\% des tirages ;
+elle a été retirée. \emph{Vue en demandant à quelle fréquence le hasard fait cela.}
+\item \textbf{L'outil qui trouve toujours quelque chose.} Une recherche automatique
+d'hypothèses dépassait le seuil habituel dans 38\,\% des essais sur des données sans
+signal, et ne retrouvait un effet placé exprès que dans 36\,\% des cas. \emph{Vue par les
+deux témoins.}
+\item \textbf{La recherche qui manque l'article fondateur.} Des requêtes fixées d'avance
+n'ont pas renvoyé l'article le plus connu d'une famille ; le verdict a été enregistré comme
+non informatif. \emph{Vue par un témoin d'article connu.}
+\item \textbf{\og Conservée \fg{} sur une recherche trop mince.} Deux familles avaient
+d'abord été conservées parce que rien n'avait été trouvé ; la lecture des textes entiers et
+le classement de 686 résumés ont ensuite trouvé des traitements exacts. \emph{Vue en
+élargissant la recherche avant de construire.}
+\item \textbf{Le jouet \og inventé \fg{}.} L'équation d'enseignement du
+chapitre~\ref{ch:maths} avait d'abord été présentée comme inventée. La lecture de
+\cite{micheelsen2010} a montré que c'est une variante d'un modèle publié, avec la même
+condition. \emph{Vue en lisant la source.}
+\item \textbf{Un critère qui aurait échoué par construction.} En programmant le test sur les
+données, nous avons vu que le critère du \og creux \fg{}, tel qu'enregistré, serait rempli
+par hasard une fois sur trois sur des données uniformes. Il a été durci avant toute lecture
+des données, dans le sens qui rend l'hypothèse plus difficile à confirmer. \emph{Vue en
+écrivant le témoin.}
+\item \textbf{Un seuil manqué de 0,2 point.} 89,8\,\% pour un seuil de 90\,\%. Le verdict
+est resté \og partiel \fg{}. \emph{Tenu par le pré-enregistrement.}
+\item \textbf{La seconde version de Lean a dit non.} Une démonstration acceptée par Lean
+4.34.1 a été refusée par 4.34.0-rc2. Elle a été réécrite sans toucher à l'énoncé.
+\emph{Vue par le second outil.}
+\item \textbf{Le témoin négatif trop doux.} Un témoin \og certificat cassé \fg{} abîmait
+le certificat d'une quantité trop petite pour compter ; le contrôle, à juste titre,
+produisait encore un encadrement valide, et le témoin \og échouait \fg{}. Le passage a été
+enregistré comme non informatif ; le témoin a été refait ensuite, ce qui favorise un succès
+et est déclaré comme tel. \emph{Vue par la règle qu'un témoin en échec annule le passage.}
+\item \textbf{Un nom venu de la mémoire.} Un article de 2006 a été cité pendant des heures
+avec un troisième auteur erroné. Les journaux des programmes portaient le bon identifiant ;
+le nom venait de la mémoire du modèle. \emph{Vue en vérifiant les références pour ce livre.}
+\end{enumerate}
+
+\chapter{Limites, et ce qui reste à faire par des personnes}
+\label{ch:limites}
+
+\begin{itemize}[leftmargin=1.4em]
+\item \textbf{La recopie du modèle n'est pas vérifiée.} Une personne doit comparer les huit
+constantes et les quatre réactions d'entraide du chapitre~\ref{ch:modele} à la source
+\cite{bonsu2026}. D'ici là, rien ne peut être dit du modèle publié.
+\item \textbf{La simplification est la nôtre} et abandonne la distance.
+\item \textbf{Deux articles voisins n'ont pas été lus en entier}
+\cite{sontag2006,utsey2020} et contiennent peut-être déjà une partie de ces résultats.
+\item \textbf{Personne n'a lu les démonstrations,} ni vérifié que les énoncés Lean
+correspondent aux phrases françaises.
+\item \textbf{La stabilité est importée.} Nous démontrons des signes de trace et de
+déterminant.
+\item \textbf{La garantie numérique repose sur un lemme non formalisé.}
+\item \textbf{Les 40 valeurs de l'étude sur les critères de substitution ne sont pas
+vérifiées.}
+\item \textbf{Un seul agent a tout fait.} Producteur et examinateur diffèrent par leurs
+outils, non par leur identité.
+\item \textbf{Les énoncés cliniques du chapitre 3 ne sont pas vérifiés.}
+\item \textbf{Rien ici ne concerne un patient.}
+\end{itemize}
+
+\begin{keybox}{Ce que chaque relecteur peut apporter}
+\textbf{L'étudiante en biologie :} vérifier le chapitre 2 contre son manuel ; vérifier cinq
+des énoncés signalés du chapitre 3, source à l'appui ; lire l'article \cite{angel2011} et
+dire ce qui y est mesuré, simulé, supposé.
+
+\textbf{Le médecin :} relire le chapitre 3 et dire ce qui est faux ou daté ; vérifier
+quatre des 40 valeurs de l'étude sur les critères de substitution ; dire si la phrase \og
+aucun contenu clinique \fg{} de la page de titre est exacte et suffisante.
+\end{keybox}
+
+%======================================================================
+\part{Matériel de travail}
+
+\chapter{Exercices}
+\label{ch:exercices}
+
+\begin{enumerate}[leftmargin=1.6em]
+\item Une cellule de peau et une cellule de muscle : mêmes gènes ? mêmes protéines ? Une
+phrase pour chaque.
+\item Décode H3K4me3 et H3K9me2.
+\item Une région compte 60 nucléosomes marqués. Combien environ le sont sur chaque fille
+juste après la réplication ? Après trois divisions sans réécriture ?
+\item Pourquoi un site hémiméthylé peut-il servir de \og pense-bête \fg{} à l'enzyme
+d'entretien ?
+\item \og Vérifier un énoncé sur dix mille cas le prouve. \fg{} Vrai ou faux ? Pourquoi ?
+\item Dis si la condition est nécessaire, suffisante, les deux ou aucune : \og être un
+carré \fg{} pour \og être un rectangle \fg{}.
+\item Pour $\tfrac{dm}{dt}=16m^2(1-m)-3m$, vérifie à la main que $m=\tfrac34$ est un état
+stationnaire, et calcule la vitesse en $m=\tfrac12$.
+\item Pour quelles valeurs de $a$ l'équation $\tfrac{dm}{dt}=a\,m^2(1-m)-3m$ a-t-elle un
+état \og allumé \fg{} ?
+\item Refais deux pas de la méthode d'Euler pour le jouet, en partant de $m=0{,}20$ avec un
+pas de $0{,}1$. Dans quel sens va $m$ ? Est-ce attendu ?
+\item Classe : $R^2=0{,}62$, intervalle $0{,}35$--$0{,}82$ ; $R^2=0{,}90$, intervalle
+$0{,}70$--$0{,}99$ ; $R^2=0{,}71$, sans intervalle.
+\item Dans le modèle symétrique, prends $k_1=1$, $k_2=2$, $b=5$. Pour quelles valeurs de $a$
+le modèle est-il bistable ?
+\item Dans le théorème~\ref{thm:necessaire}, quelles paires de constantes d'entraide peuvent
+être nulles sans exclure la bistabilité ? Qu'ont en commun les paires permises ?
+\item Un site a une valeur bêta de 0,9 dans du sang. Donne deux situations cellulaires qui
+la produisent.
+\item Un collègue propose d'écarter les 112 échantillons de la puce la plus ancienne pour
+passer au-dessus de 90\,\%. Que réponds-tu ?
+\item Un test \og a détecté un effet \fg{}. Quelles deux questions poses-tu avant d'y
+croire ?
+\end{enumerate}
+
+\section*{Corrigés}
+\begin{enumerate}[leftmargin=1.6em]
+\item Mêmes gènes ; protéines différentes, car elles n'expriment pas les mêmes gènes.
+\item Histone H3, lysine 4, trois groupes méthyle ; histone H3, lysine 9, deux groupes
+méthyle.
+\item Environ 30 ; puis environ $60/8$, soit 7 ou 8.
+\item Le brin ancien porte encore le méthyle : il indique que le site était méthylé, et
+l'enzyme complète le brin neuf en face.
+\item Faux. Cela montre qu'il n'a pas été pris en défaut ; un énoncé général demande une
+preuve valable pour tous les cas.
+\item Suffisante, non nécessaire : tout carré est un rectangle, mais tout rectangle n'est
+pas un carré.
+\item $16\times\tfrac9{16}\times\tfrac14-\tfrac94=0$. En $\tfrac12$ :
+$16\times\tfrac14\times\tfrac12-\tfrac32=\tfrac12$, positive.
+\item Pour $a\ge12$ (deux états positifs distincts dès que $a>12$).
+\item Vitesse en $0{,}20$ : $16\times0{,}04\times0{,}8-0{,}6=-0{,}088$, donc
+$m\approx0{,}1912$ ; puis vitesse environ $-0{,}100$, donc $m\approx0{,}181$. $m$ diminue :
+attendu, puisqu'on part sous le seuil $0{,}25$.
+\item Indéterminé (faible, modéré et fort tous possibles) ; fort, déterminé ; non évaluable.
+\item $\mathcal R$ : $1<5$, vrai, et $4\times1\times2\times5<a\times(5-1)^2$, soit
+$40<16a$, donc $a>2{,}5$.
+\item $(a,b)$ nuls, ou $(c,d)$ nuls : la paire qui reste est un recrutement complet, en
+deux étapes, par une même sorte de site.
+\item 90\,\% des cellules méthylées sur leurs deux copies et 10\,\% non méthylées ; ou un
+mélange de types cellulaires dans des états différents.
+\item Que la règle d'exclusion n'était pas écrite d'avance. On peut montrer l'analyse avec
+et sans, en la disant exploratoire ; le verdict enregistré reste \og partiel \fg{}.
+\item Le test voit-il un effet quand il y en a un ? Se tait-il quand il n'y en a pas ?
+\end{enumerate}
+
+\chapter{Données, code, et comment reproduire}
+\label{ch:repro}
+
+Tout se trouve dans le dépôt
+
+{\small\repo}
+
+à la révision \texttt{COMMITHASH}. Les pré-enregistrements sont dans \texttt{protocol/}, avec
+\texttt{AMENDMENTS.md} ; le registre est \texttt{program/CLAIMS.psv} ; le modèle est décrit
+dans \texttt{program/MODEL.md}.
+
+\begin{longtable}{@{}p{4.4cm}p{9.8cm}@{}}
+\toprule
+Résultat & Fichiers et commande\\ \midrule
+Théorème~\ref{thm:temoin} & \texttt{lean/MethylationSwitch.lean} ; \texttt{data/witness.json} ;
+\texttt{python3 sim/witness\_check.py}\\
+Théorème~\ref{thm:region} & \texttt{lean/MethylationRegion.lean} ;
+\texttt{python3 sim/region\_check.py}\\
+Théorème~\ref{thm:necessaire} & \texttt{lean/MethylationNecessity.lean} ;
+\texttt{data/witness2.json} ; balayage exploratoire \texttt{sim/necessity\_scan.py}\\
+Interrupteur jouet & \texttt{lean/ToySwitch.lean} ; \texttt{cours/tp/interrupteur.py}\\
+Contrôle Lean & \texttt{python3 sim/lean\_gate\_file.py FICHIER noms\ldots}\\
+Encadrement & \texttt{python3 sim/enclosure.py} (une demi-heure de calcul environ)\\
+Logiciel rapide & \texttt{numerics/cvode\_methylation/} ;
+\texttt{python3 sim/solver\_error.py}\\
+Données réelles & \texttt{python3 sim/methylation\_bimodality.py MAIN.csv META.csv}\\
+Recherche d'articles & \texttt{python3 sim/lit\_screen.py} ; résultats dans
+\texttt{results/g1*.md}\\
+Contrôle du registre & \texttt{python3 sim/check\_ledger.py} (lancé à chaque dépôt)\\
+\bottomrule
+\end{longtable}
+
+\sloppy\textbf{Versions fixées.} Lean 4.34.1 avec Mathlib à la version correspondante, et
+Lean 4.34.0-rc2 comme examinateur. rusty-SUNDIALS à la révision \texttt{122b6e8}. Jeu de
+données \texttt{openaging/\allowbreak human\_methylation\_\allowbreak bench\_ver1\_train},
+révision \texttt{86aeb0f5} (CC BY 4.0), obtenu sur Hugging Face. Modèle de classement
+\texttt{NeuML/\allowbreak pubmedbert-base-embeddings}, révision \texttt{b79526d6}
+(Apache 2.0). Notices bibliographiques : PubMed, PubMed Central, arXiv.
+
+\textbf{Pour aller plus loin en français.} Le dépôt contient un parcours de sept modules
+(\texttt{cours/}) avec des travaux pratiques sur l'interrupteur jouet, sur les données
+réelles, et sur la vérification des valeurs relevées dans les articles. Une édition
+anglaise, plus courte, de ce livre se trouve dans \texttt{paper/book/}.
+
+\chapter*{Lexique}
+\addcontentsline{toc}{chapter}{Lexique}
+\begin{description}[leftmargin=1.4em,style=nextline]
+\item[Amendement] Note datée qui signale un écart par rapport à ce qui avait été enregistré.
+\item[Bistable] Qui possède deux états stables.
+\item[Champ moyen] Simplification où chaque élément ressent l'état moyen de tous les autres.
+\item[Col] État stationnaire qui attire dans une direction et repousse dans une autre.
+\item[CpG] Cytosine suivie d'une guanine ; lieu habituel de la méthylation de l'ADN.
+\item[Critère de substitution] Mesure précoce utilisée à la place de la survie.
+\item[Défaut] Ce dont une solution approchée manque à vérifier l'équation.
+\item[Dépôt] Dossier partagé qui garde tous les fichiers et l'historique daté de leurs
+modifications.
+\item[Encadrement] Deux bornes entre lesquelles la vraie valeur se trouve à coup sûr.
+\item[Équation différentielle] Équation qui donne la vitesse de variation d'une quantité en
+fonction de son état.
+\item[État stationnaire] État où plus rien ne varie.
+\item[Hémiméthylé] Méthylé sur un seul brin, comme après la réplication.
+\item[Intervalle de confiance] Fourchette des valeurs compatibles avec les données.
+\item[Jacobienne] Tableau des réactions de chaque vitesse à une petite variation de chaque
+variable ; sa trace et son déterminant décident de la stabilité.
+\item[Lean] Assistant de preuve : logiciel qui vérifie les démonstrations.
+\item[Nucléosome] ADN enroulé autour de huit histones ; unité d'emballage de l'ADN.
+\item[Pré-enregistrement] Texte daté, écrit avant un test, qui fixe ce qui comptera comme
+succès ou comme échec.
+\item[Témoin] Cas de contrôle dont la réponse est connue.
+\item[Tolérance] Erreur par pas qu'un logiciel de calcul est prié de respecter.
+\item[Valeur bêta] Proportion de molécules d'ADN méthylées à un site dans un échantillon.
+\end{description}
+
+\begin{thebibliography}{99}\raggedright\sloppy
+\bibitem{dodd2007} I.B. Dodd, M.A. Micheelsen, K. Sneppen, G. Thon. Theoretical analysis of
+epigenetic cell memory by nucleosome modification. \emph{Cell} 129:813--822, 2007.
+doi:10.1016/j.cell.2007.02.053. \emph{Résumé lu.}
+\bibitem{micheelsen2010} M.A. Micheelsen, N. Mitarai, K. Sneppen, I.B. Dodd. Theory for
+stability and regulation of epigenetic landscapes. \emph{Phys. Biol.} 7:026010, 2010.
+arXiv:1002.1600. \emph{Texte entier lu par l'IA.}
+\bibitem{jost2014} D. Jost. Bifurcation in epigenetics: implications in development,
+proliferation and diseases. arXiv:1401.2749, 2014. \emph{Texte entier lu par l'IA ;
+supplément non ouvert ; référence de revue non vérifiée.}
+\bibitem{movilla2024} A. Movilla Miangolarra, M. Howard. Theory of epigenetic switching due
+to stochastic histone mark loss during DNA replication. \emph{Phys. Biol.} 22(1), 2024.
+doi:10.1088/1478-3975/ad942c ; arXiv:2407.06019. \emph{Texte entier lu par l'IA.}
+\bibitem{bruno2024} S. Bruno, F.A. Campos, Y. Fu, D. Del Vecchio, R.J. Williams. Analysis of
+singularly perturbed stochastic chemical reaction networks motivated by applications to
+epigenetic cell memory. arXiv:2405.10184, 2024. \emph{Pages choisies lues par l'IA.}
+\bibitem{haerter2014} J.O. Haerter, C. L\"ovkvist, I.B. Dodd, K. Sneppen. Collaboration
+between CpG sites is needed for stable somatic inheritance of DNA methylation states.
+\emph{Nucleic Acids Res.} 42:2235--2244, 2014. doi:10.1093/nar/gkt1235. \emph{Résumé lu.}
+\bibitem{sontag2006} L.B. Sontag, M.C. Lorincz, E.G. Luebeck. Dynamics, stability and
+inheritance of somatic DNA methylation imprints. \emph{J. Theor. Biol.} 242:890--899, 2006.
+doi:10.1016/j.jtbi.2006.05.012. \emph{Résumé lu.}
+\bibitem{utsey2020} K. Utsey, J.P. Keener. A mathematical model for inheritance of DNA
+methylation patterns in somatic cells. \emph{Bull. Math. Biol.} 82:84, 2020.
+doi:10.1007/s11538-020-00765-4. \emph{Résumé lu.}
+\bibitem{bonsu2026} K.A. Bonsu, N. Laszik, A. Trinh, T.L. Downing, E.L. Read. A tunable,
+ultrasensitive threshold in enzymatic activity governs the DNA methylation landscape.
+\emph{Biophys. J.} 125:1802--1819, 2026. doi:10.1016/j.bpj.2026.03.013. \emph{Méthodes et
+discussion lues par l'IA dans PubMed Central (PMC13351868) ; pas de bout en bout.}
+\bibitem{angel2011} A. Angel, J. Song, C. Dean, M. Howard. A Polycomb-based switch
+underlying quantitative epigenetic memory. \emph{Nature} 476:105--108, 2011.
+doi:10.1038/nature10241. \emph{Résumé lu.}
+\bibitem{berry2017} S. Berry, C. Dean, M. Howard. Slow chromatin dynamics allow Polycomb
+target genes to filter fluctuations in transcription factor activity. \emph{Cell Syst.}
+4:445--457, 2017. doi:10.1016/j.cels.2017.02.013. \emph{Résumé lu.}
+\bibitem{openaging} openaging. Human DNA Methylation Dataset ver1 (partie
+d'entraînement). Jeu de données Hugging Face
+\texttt{openaging/\allowbreak human\_methylation\_\allowbreak bench\_ver1\_train}, révision
+\texttt{86aeb0f5}, CC BY 4.0 ; dérivé, selon sa notice, de D. Kriukov et al., bioRxiv
+10.1101/2024.06.06.597715, 2024 (\emph{non ouvert}).
+\bibitem{neuml} NeuML. \texttt{pubmedbert-base-embeddings}. Modèle Hugging Face, révision
+\texttt{b79526d6}, Apache 2.0.
+\bibitem{mathlib} L'assistant de preuve Lean 4 et la bibliothèque Mathlib,
+\url{https://leanprover-community.github.io}.
+\bibitem{rusty} X. Callens. rusty-SUNDIALS, portage en Rust des solveurs SUNDIALS,
+\url{https://github.com/xaviercallens/rusty-SUNDIALS}, révision \texttt{122b6e8}.
+\bibitem{lognorm} G. S\"oderlind. The logarithmic norm. History and modern theory.
+\emph{BIT Numer. Math.} 46:631--652, 2006. \emph{Cité de mémoire par l'IA pour le lemme du
+chapitre~\ref{ch:calcul} ; non ouvert.}
+\end{thebibliography}
+
+\end{document}
