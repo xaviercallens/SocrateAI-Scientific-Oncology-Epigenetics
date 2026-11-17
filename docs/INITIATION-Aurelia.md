@@ -95,8 +95,8 @@ Chaque affirmation du projet est inscrite dans un registre
 
 | Lettre | Sens | Aujourd'hui |
 |---|---|---|
-| A | Vérifié par Lean, sans rien admettre | 4 |
-| C | Calculé, et le calcul a été refait à l'identique | 9 |
+| A | Vérifié par Lean, sans rien admettre | 5 |
+| C | Calculé, et le calcul a été refait à l'identique | 10 |
 | L | Repris de la littérature, cité | 5 |
 | X | Non vérifié | 4 |
 
@@ -166,6 +166,17 @@ l'IA, pas encore par une personne. Le détail est dans
   2 000 tirages. C'est la version à deux variables du seuil « a supérieur à
   4 fois b » du module 4. Réserve : la symétrie est une commodité de calcul,
   pas une propriété connue des cellules.
+
+- **Une condition nécessaire, pour le modèle complet.** Dans ce modèle, un
+  site passe de non méthylé à méthylé en deux étapes, et chaque étape peut
+  être aidée par les voisins déjà méthylés ; de même en sens inverse avec
+  les voisins non méthylés. Il est maintenant démontré que le modèle ne
+  peut avoir deux états que si les **deux** étapes d'un même sens sont
+  aidées : aider une seule étape dans chaque sens ne suffit jamais
+  (`lean/MethylationNecessity.lean`). C'est la même leçon que la section 4
+  du module 4 : sans coopération, pas d'interrupteur. L'idée est venue d'un
+  balayage au hasard de 300 000 jeux de valeurs, qui ne prouvait rien ; la
+  preuve est venue ensuite.
 
 ## 8. Ta place dans le projet
 

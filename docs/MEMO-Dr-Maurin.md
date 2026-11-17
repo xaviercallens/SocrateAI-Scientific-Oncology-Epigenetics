@@ -479,3 +479,47 @@ recopie du modèle et vos deux fichiers.
 
 Bien à toi,
 Xavier
+
+---
+
+## Dixième envoi — 17 novembre 2026
+
+**Objet :** Programme oncologie et épigénétique — une condition nécessaire pour le modèle complet, point du 17 novembre 2026
+
+Cher Henry,
+
+**1. Ce qui a été fait depuis le dernier mémo**
+- Un balayage au hasard du modèle complet de méthylation (300 000 jeux de
+  valeurs) a suggéré une règle ; elle a ensuite été démontrée dans Lean
+  (`lean/MethylationNecessity.lean`).
+
+**2. Ce que cela établit, et ce que cela n'établit pas**
+Dans ce modèle, un site devient méthylé en deux étapes, chacune pouvant être
+favorisée par les sites voisins déjà méthylés ; et il se déméthyle en deux
+étapes, chacune pouvant être favorisée par les voisins non méthylés.
+Établi (niveau A), sans hypothèse de symétrie cette fois : le modèle ne peut
+avoir plus d'un état d'équilibre que si les deux étapes d'un même sens sont
+favorisées par les voisins. Favoriser une seule étape dans chaque sens ne
+donne jamais de mémoire. Deux exemples exacts montrent qu'un seul des deux
+sens, complet, peut suffire.
+Non établi : que cette condition suffise (elle est nécessaire, pas
+suffisante) ; que le modèle publié soit bien recopié ; quoi que ce soit sur
+une cellule. Le thème est connu (sans coopération, pas d'interrupteur) ; je
+ne prétends pas que le résultat soit nouveau.
+Le balayage était exploratoire et l'est resté dans le dépôt : c'est la
+démonstration, non le balayage, qui fonde l'énoncé.
+État du registre : 5 affirmations de niveau A, 10 de niveau C, 5 citées,
+4 non vérifiées.
+
+**3. Ce qui t'est demandé**
+Rien de nouveau : les quatre lignes de la feuille de vérification.
+
+**4. Limites à garder en tête**
+Aucune recommandation diagnostique ou thérapeutique ne découle de ce travail.
+
+**5. Prochaine étape**
+Le travail possible sans relecture humaine arrive à son terme utile. La
+suite dépend de la vérification de la recopie du modèle et de vos fichiers.
+
+Bien à toi,
+Xavier

@@ -324,3 +324,13 @@ statements drop the unused ones (k1 in the first and third; k1 and k2 in the
 second). The theorems proved are therefore slightly stronger than
 registered, not different. No conclusion is changed.
 
+## 2026-11-17 — G3.3: hypotheses lighter than registered
+
+The four uniqueness theorems were registered with k1, k2, k3, k4 > 0, all
+collaborative constants ≥ 0 and both points in the open simplex. The proofs
+do not use all of these, and the Lean statements drop the unused ones (for
+example `unique_of_a_d_zero` needs only k2, k3 > 0; `unique_of_b_c_zero` does
+not need u + m < 1). The theorems proved are slightly stronger than
+registered, not different. One gate run; the helper lemma `pos_of_pos_mul`
+carries its audit line.
+

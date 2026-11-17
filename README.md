@@ -248,7 +248,12 @@ that model, the bistability region is proved exactly in Lean: two stable
 states and a saddle if and only if `k1 < b` and `4·k1·k2·b < a·(b − k1)²`
 ([file](lean/MethylationRegion.lean), [scan](results/region_check_log.txt)).
 That sub-family is a slice of measure zero of the parameter space, and its
-symmetry is a mathematical convenience. Data anchor: on 7,270
+symmetry is a mathematical convenience. For the **full** model, with no
+symmetry, a necessary condition is proved: more than one steady state requires
+both recruitment steps of the same kind of site, `a·b > 0` or `c·d > 0`
+([file](lean/MethylationNecessity.lean), [gate log](results/lean_gate_necessity_log.txt));
+the claim came from an exploratory scan ([log](results/necessity_scan_log.txt))
+and was then proved. Data anchor: on 7,270
 public methylation arrays, 89.8 % of samples are called bimodal against a
 pre-registered bar of 90 %: verdict PARTIAL
 ([log](results/methylation_bimodality_log.txt)). 🇫🇷 For Aurélia Callens, AI-drafted:
