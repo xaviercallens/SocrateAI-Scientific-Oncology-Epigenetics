@@ -20,7 +20,9 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SRC = ROOT / "lean" / "TopoStability.lean"
+ORIG = ROOT / "lean" / "TopoStability.lean"
+# G0.2b: LEAN_GATE_SRC selects the file under test (default: the original).
+SRC = Path(os.environ["LEAN_GATE_SRC"]).resolve() if os.environ.get("LEAN_GATE_SRC") else ORIG
 ENV_A = Path(os.environ.get("LEAN_ENV_A", "/mnt/data/xdev-cache/lean-env/qfenv"))
 ENV_B = Path(os.environ.get("LEAN_ENV_B", "/mnt/data/home/xavkal/lean-builds/anse-formal-lake"))
 RUNNER_REPO = Path(os.environ.get("ANSE_REPO", "/home/xavkal/AutoevolveAI"))
@@ -59,10 +61,29 @@ def audit_copy(text: str) -> tuple[str, list[str]]:
     return head + extra + "\n" + sep + tail, missing
 
 
+def statements(text: str) -> dict[str, str]:
+    """Theorem name -> statement (text between the name and the first ':='), whitespace-normalised."""
+    out: dict[str, str] = {}
+    for m in re.finditer(r"^(?:theorem|lemma)\s+(\S+)(.*?):=", strip_comments(text), flags=re.M | re.S):
+        out[m.group(1)] = re.sub(r"\s+", " ", m.group(2)).strip()
+    return out
+
+
+def non_theorem_code(text: str) -> str:
+    """Everything that is not a theorem body or a #print line: defs, variables, imports, namespaces."""
+    code = strip_comments(text)
+    code = re.sub(r"^(?:theorem|lemma)\s.*?(?=^(?:theorem|lemma|def|noncomputable|abbrev|structure|"
+                  r"section|end|namespace|variable|open|#print|example|instance)\b|\Z)", "", code,
+                  flags=re.M | re.S)
+    code = re.sub(r"^#print axioms.*$", "", code, flags=re.M)
+    return re.sub(r"\s+", " ", code).strip()
+
+
 def toolchain(env: Path) -> str:
     # Amendment 2026-11-17: ENV_B is a bare .lake with no project files; its pin
     # is the one recorded by its Mathlib package.
-    for f in (env / "lean-toolchain", env / ".lake" / "packages" / "mathlib" / "lean-toolchain"):
+    for f in (env / "lean-toolchain", env / ".lake" / "packages" / "mathlib" / "lean-toolchain",
+              env / "mathlib" / "lean-toolchain"):
         if f.is_file():
             return f.read_text().strip()
     raise SystemExit(f"no lean-toolchain found for {env}")
@@ -70,7 +91,9 @@ def toolchain(env: Path) -> str:
 
 def examiner_cmd_env() -> tuple[list[str], dict[str, str]]:
     """Amendment 2026-11-17: no lakefile in ENV_B, so call `lean` directly with LEAN_PATH."""
-    libs = sorted(str(p) for p in (ENV_B / ".lake" / "packages").glob("*/.lake/build/lib/lean"))
+    pk = ENV_B / ".lake" / "packages"
+    pk = pk if pk.is_dir() else ENV_B  # G0.2b: ENV_B may itself be a packages directory
+    libs = sorted(str(p) for p in pk.glob("*/.lake/build/lib/lean"))
     env = dict(os.environ, LEAN_PATH=":".join(libs))
     return ["lean", "+" + toolchain(ENV_B)], env
 
@@ -115,7 +138,19 @@ def main() -> int:
     text = SRC.read_text(encoding="utf-8")
     sha = hashlib.sha256(SRC.read_bytes()).hexdigest()
     decl, prt = declared(text), printed(text)
-    print("STRICT LEAN GATE — lean/TopoStability.lean")
+    print(f"STRICT LEAN GATE — {SRC.relative_to(ROOT)}")
+    same_file = SRC == ORIG
+    if not same_file:
+        o = ORIG.read_text(encoding="utf-8")
+        so, sn = statements(o), statements(text)
+        changed = [k for k in so if sn.get(k) != so[k]]
+        added = [k for k in sn if k not in so]
+        defs_same = non_theorem_code(o) == non_theorem_code(text)
+        identity_ok = not changed and not added and defs_same
+        print(f"  statement identity vs original: {len(so) - len(changed)} of {len(so)} identical ; "
+              f"added theorems {added} ; definitions and context identical: {defs_same}")
+    else:
+        identity_ok = True
     print(f"  sha256 {sha}")
     print(f"  declared theorems {len(decl)} ; with #print axioms as shipped {len(prt)}")
     print(f"  producer env {ENV_A} [{toolchain(ENV_A)}]")
@@ -194,6 +229,8 @@ def main() -> int:
         verdict = "NOT ESTABLISHED at this pin (the file does not compile in the producer environment)"
     elif dirty:
         verdict = "REFUTED (a theorem depends on sorryAx or a non-whitelisted axiom)"
+    elif not identity_ok:
+        verdict = "NOT ESTABLISHED (a statement or definition differs from the original file)"
     elif prod_ok and exam_ok:
         verdict = "ESTABLISHED (all declared theorems clean in producer gate and examiner)"
     elif prod_ok:
@@ -201,7 +238,7 @@ def main() -> int:
     else:
         verdict = "NOT ESTABLISHED (producer gate not clean on all declared theorems)"
     print(" ", verdict)
-    print(f"  As shipped the file audits {len(prt)} of {len(decl)} theorems; README.md says 12.")
+    print(f"  The file under test prints axioms for {len(prt)} of {len(decl)} theorems before the audit copy.")
     print("  Valid for the Lean/Mathlib pins above only. No human has read the proofs.")
     return 0 if verdict.startswith("ESTABLISHED") else 1
 
