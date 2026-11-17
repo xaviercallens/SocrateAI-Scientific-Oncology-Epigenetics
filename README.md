@@ -231,7 +231,14 @@ yet:** for all three candidate families of epigenetic switch, the bistability
 is already treated analytically in the literature
 ([abstracts](results/g1_prior_art_screen.md),
 [full texts](results/g1b_fulltext_reading.md),
-[semantic screen](results/g1c_semantic_screen.md)). Data anchor: on 7,270
+[semantic screen](results/g1c_semantic_screen.md)). A narrower model was then screened and retained, provisionally: the mean field
+of a three-state CpG methylation model with DNMT and TET collaboration
+([model](program/MODEL.md), [screen](results/g1d_narrow_candidates.md)). For it,
+one exact rational bistability witness is kernel-checked in Lean
+([file](lean/MethylationSwitch.lean), [gate log](results/lean_gate_methylation_log.txt),
+[exact check](results/witness_check_log.txt)): two stable steady states and a
+saddle at one parameter point. It is a statement about our reduction of a
+published model, not about a cell. Data anchor: on 7,270
 public methylation arrays, 89.8 % of samples are called bimodal against a
 pre-registered bar of 90 %: verdict PARTIAL
 ([log](results/methylation_bimodality_log.txt)). 🇫🇷 For Aurélia Callens, AI-drafted:

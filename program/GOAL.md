@@ -110,10 +110,11 @@ harness must first detect an injected effect in at least 50 % of replicates
 | Tier A rows reproduced by a party other than the producer | 0 (one Tier A row exists since 2026-11-17, checked under two toolchains by its producer) |
 | Tier C rows whose script output matches the committed log | 4 (reproduced this session, see ledger) |
 | Extracted values verified by a human | 0 of 40 (protocol registered for rows 1 to 10; not started) |
-| Lean files passing the strict gate | original: fails; repaired `TopoStability_v2.lean`: passes; `TopoStability_v3.lean` (pinned imports): passes; `ToySwitch.lean` (G3 positive control, known result): passes |
+| Lean files passing the strict gate | original: fails; repaired `TopoStability_v2.lean`: passes; `TopoStability_v3.lean` (pinned imports): passes; `ToySwitch.lean` (G3 positive control, known result): passes; `MethylationSwitch.lean` (G3.1): passes |
 | Pre-registered verdicts published, including negative ones | see `protocol/` |
 | G1 prior-art screen (agent readings, no human reading) | **closed with a negative note, provisional**: all three families withdrawn (`results/g1c_semantic_screen.md` §5) |
 | G1d narrower candidate | Bonsu et al. 2026 three-state collaborative methylation model, mean-field reduction: retained, provisional (`program/MODEL.md`) |
+| G2.1 / G3.1 exact bistability witness on that model | ESTABLISHED: seven Lean theorems, independent exact checker (`lean/MethylationSwitch.lean`, `data/witness.json`); one parameter point, our reduction, transcription unchecked |
 | Data anchor G4d: bimodality of CpG methylation, public arrays | PARTIAL: 89.8 % of 7,270 samples, bar 90 % |
 
 ## Out of scope

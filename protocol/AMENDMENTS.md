@@ -269,3 +269,18 @@ true only if the density in [0.4, 0.6] is **less than half** the density in
 each end band, [0.0, 0.2] and [0.8, 1.0]. Direction of the deviation:
 against the hypothesis; "bimodal" becomes harder to obtain. Controls,
 thresholds and verdict table are otherwise unchanged.
+
+## 2026-11-17 — G3.1: second gate run after an examiner failure on an optional theorem
+
+First gate run (`results/lean_gate_methylation_log_run1.txt`): the five
+required theorems were clean in both environments; `no_collab_unique`
+(stretch) also; `jacobian_is_derivative` (optional by `PREREG-G2.1-G3.1` §2)
+was clean in the producer environment and **failed in the examiner**
+(Lean v4.34.0-rc2: `ring_nf made no progress` after `convert`). The agent
+had passed all seven names as required, so the script printed
+UNINFORMATIVE. The proof body of that one theorem was rewritten to avoid
+`convert` (statement unchanged) and the gate was run a second time. Both
+logs are kept. Direction of the deviation: a second run favours the
+hypothesis; it is limited to an optional theorem, the five required ones
+passed in run 1, and the protocol did not fix the number of runs. The
+episode shows the examiner environment doing its job.

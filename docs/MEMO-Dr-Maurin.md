@@ -339,3 +339,49 @@ Décision sur la suite ; lecture, par une personne, de l'article de 2006.
 
 Bien à toi,
 Xavier
+
+---
+
+## Septième envoi — 17 novembre 2026
+
+**Objet :** Programme oncologie et épigénétique — un modèle retenu et un premier résultat démontré, point du 17 novembre 2026
+
+Cher Henry,
+
+**1. Ce qui a été fait depuis le dernier mémo**
+- Après le retrait des trois grandes familles, un modèle plus particulier a
+  été examiné et retenu, provisoirement : un modèle de 2026 de la
+  méthylation de l'ADN, où les sites voisins s'entraident sous l'action des
+  enzymes DNMT et TET (`results/g1d_narrow_candidates.md`,
+  `program/MODEL.md`).
+- Pour un jeu de valeurs choisies, ce modèle simplifié possède deux états
+  stables, l'un peu méthylé, l'autre très méthylé, et un état intermédiaire
+  instable. C'est démontré dans Lean (`lean/MethylationSwitch.lean`) et
+  recalculé indépendamment en fractions exactes
+  (`results/witness_check_log.txt`).
+
+**2. Ce que cela établit, et ce que cela n'établit pas**
+Établi (niveau A) : sept énoncés mathématiques sur ces équations, vérifiés
+sous deux versions de Lean. Au premier passage, la seconde version a refusé
+l'une des démonstrations ; elle a été réécrite, et les deux journaux sont
+conservés.
+Non établi : que le modèle publié se comporte ainsi (la simplification est
+la nôtre, et personne n'a vérifié la recopie des équations) ; que les
+valeurs soient réalistes ; quoi que ce soit sur une cellule ou un patient.
+Un seul jeu de valeurs, pas une région.
+État du registre : 3 affirmations de niveau A, 6 de niveau C, 5 citées,
+4 non vérifiées.
+
+**3. Ce qui t'est demandé**
+Rien de nouveau : les quatre lignes de la feuille de vérification.
+
+**4. Limites à garder en tête**
+Aucune recommandation diagnostique ou thérapeutique ne découle de ce travail.
+Le choix du modèle repose sur des lectures faites par une IA.
+
+**5. Prochaine étape**
+Calculer des trajectoires de ce modèle avec un solveur rapide et avec un
+encadrement garanti, et comparer les deux.
+
+Bien à toi,
+Xavier

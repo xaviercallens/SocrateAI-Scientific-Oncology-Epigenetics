@@ -95,9 +95,9 @@ Chaque affirmation du projet est inscrite dans un registre
 
 | Lettre | Sens | Aujourd'hui |
 |---|---|---|
-| A | Vérifié par Lean, sans rien admettre | 2 |
-| C | Calculé, et le calcul a été refait à l'identique | 5 |
-| L | Repris de la littérature, cité | 4 |
+| A | Vérifié par Lean, sans rien admettre | 3 |
+| C | Calculé, et le calcul a été refait à l'identique | 6 |
+| L | Repris de la littérature, cité | 5 |
 | X | Non vérifié | 4 |
 
 Une phrase comme « formellement vérifié » n'est permise que pour le niveau A.
@@ -142,6 +142,20 @@ voulait démontrer sur ces modèles l'a déjà été. C'est un résultat négati
 et il est publié comme tel. Ces verdicts viennent de lectures faites par
 l'IA, pas encore par une personne. Le détail est dans
 `results/g1c_semantic_screen.md`.
+
+- **Un modèle plus particulier a ensuite été retenu, provisoirement** : un
+  modèle de 2026 où chaque site CpG est non méthylé, à moitié méthylé ou
+  méthylé, et où les sites voisins s'entraident, avec les enzymes DNMT
+  (qui écrivent) et TET (qui effacent). Aucune analyse exacte de ce modèle
+  n'a été trouvée. Sa version simplifiée est écrite dans `program/MODEL.md`.
+- **Premier résultat sur ce modèle** : pour un jeu de valeurs choisies, il
+  possède deux états stables, l'un peu méthylé, l'autre très méthylé,
+  séparés par un seuil. C'est démontré dans Lean
+  (`lean/MethylationSwitch.lean`) et recalculé par un second programme en
+  fractions exactes. C'est le même dessin que l'interrupteur du module 4,
+  avec deux variables au lieu d'une. Réserves : la simplification est la
+  nôtre, pas celle des auteurs ; personne n'a vérifié que les équations
+  ont été bien recopiées ; les valeurs ne sont pas réalistes.
 
 ## 8. Ta place dans le projet
 
