@@ -48,10 +48,9 @@ in the ledger.
 - G0.3 Reconcile documentation: `INSTRUCTIONS.md` §5 says the prostate control
   was not launched; `README.md` reports its verdict.
 - G0.4 Claim ledger live and checked in CI (`python3 sim/check_ledger.py`).
-  Workflow written 2026-11-17 and parked in `docs/ci/ledger.yml`, **not
-  active**: GitHub refused the push because this machine's login lacks the
-  `workflow` scope. To activate, the owner moves it to
-  `.github/workflows/`. It has never run. G0.4 stays open.
+  Workflow active since 2026-11-17 (`.github/workflows/ledger.yml`): it
+  runs the gate self-test and the ledger check on every push. First run:
+  see the Actions tab; its outcome is not recorded here yet.
 
 ### G1 — Choose the model (weeks)
 
