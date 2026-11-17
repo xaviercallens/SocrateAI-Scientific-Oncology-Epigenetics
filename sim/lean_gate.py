@@ -25,6 +25,8 @@ ORIG = ROOT / "lean" / "TopoStability.lean"
 SRC = Path(os.environ["LEAN_GATE_SRC"]).resolve() if os.environ.get("LEAN_GATE_SRC") else ORIG
 ENV_A = Path(os.environ.get("LEAN_ENV_A", "/mnt/data/xdev-cache/lean-env/qfenv"))
 ENV_B = Path(os.environ.get("LEAN_ENV_B", "/mnt/data/home/xavkal/lean-builds/anse-formal-lake"))
+# G0.2c: import lines exempt from the identity check; code compared to v2.
+IMPORTS_FREE = os.environ.get("LEAN_GATE_IMPORTS_FREE") == "1"
 RUNNER_REPO = Path(os.environ.get("ANSE_REPO", "/home/xavkal/AutoevolveAI"))
 WHITELIST = {"propext", "Classical.choice", "Quot.sound"}
 TIMEOUT = 1800
@@ -76,6 +78,8 @@ def non_theorem_code(text: str) -> str:
                   r"section|end|namespace|variable|open|#print|example|instance)\b|\Z)", "", code,
                   flags=re.M | re.S)
     code = re.sub(r"^#print axioms.*$", "", code, flags=re.M)
+    if IMPORTS_FREE:  # G0.2c: import lines are exempt from the identity comparison
+        code = re.sub(r"^import\s.*$", "", code, flags=re.M)
     return re.sub(r"\s+", " ", code).strip()
 
 
@@ -147,6 +151,16 @@ def main() -> int:
         added = [k for k in sn if k not in so]
         defs_same = non_theorem_code(o) == non_theorem_code(text)
         identity_ok = not changed and not added and defs_same
+        if IMPORTS_FREE:
+            blanket = bool(re.search(r"^import Mathlib\s*$", strip_comments(text), flags=re.M))
+            imps = re.findall(r"^import\s+(\S+)", strip_comments(text), flags=re.M)
+            ref = ROOT / "lean" / "TopoStability_v2.lean"
+            strip = lambda t: re.sub(r"\s+", " ", re.sub(r"^import\s.*$", "", strip_comments(t), flags=re.M)).strip()
+            body_same = strip(ref.read_text(encoding="utf-8")) == strip(text)
+            identity_ok = identity_ok and not blanket and body_same
+            print(f"  G0.2c: blanket 'import Mathlib' present: {blanket} ; imports ({len(imps)}): {', '.join(imps)}")
+            print(f"  G0.2c: umbrella modules: {[i for i in imps if i in ('Mathlib.Tactic',)]} ; "
+                  f"code identical to v2 outside imports and comments: {body_same}")
         print(f"  statement identity vs original: {len(so) - len(changed)} of {len(so)} identical ; "
               f"added theorems {added} ; definitions and context identical: {defs_same}")
     else:
