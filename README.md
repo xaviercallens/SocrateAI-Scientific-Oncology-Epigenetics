@@ -238,7 +238,12 @@ one exact rational bistability witness is kernel-checked in Lean
 ([file](lean/MethylationSwitch.lean), [gate log](results/lean_gate_methylation_log.txt),
 [exact check](results/witness_check_log.txt)): two stable steady states and a
 saddle at one parameter point. It is a statement about our reduction of a
-published model, not about a cell. Data anchor: on 7,270
+published model, not about a cell. Two trajectories of that model are enclosed
+rigorously (half-width below 1e-22) and the Rust port of CVODE is measured
+against them: its true error reaches 7.8 times its tolerance test, never ten
+([enclosure](results/enclosure_log.txt), [solver error](results/solver_error_log.txt));
+the first enclosure run was uninformative and a control was redesigned
+([first run](results/enclosure_log_run1.txt)). Data anchor: on 7,270
 public methylation arrays, 89.8 % of samples are called bimodal against a
 pre-registered bar of 90 %: verdict PARTIAL
 ([log](results/methylation_bimodality_log.txt)). 🇫🇷 For Aurélia Callens, AI-drafted:

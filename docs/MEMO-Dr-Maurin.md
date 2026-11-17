@@ -385,3 +385,53 @@ encadrement garanti, et comparer les deux.
 
 Bien à toi,
 Xavier
+
+---
+
+## Huitième envoi — 17 novembre 2026
+
+**Objet :** Programme oncologie et épigénétique — calcul rapide contre calcul garanti, point du 17 novembre 2026
+
+Cher Henry,
+
+**1. Ce qui a été fait depuis le dernier mémo**
+- Deux évolutions du modèle de méthylation ont été calculées de deux
+  façons : par un logiciel rapide (rusty-SUNDIALS) et par une méthode qui
+  encadre la vraie solution entre deux bornes garanties
+  (`results/enclosure_log.txt`, `results/solver_error_log.txt`).
+- Le contrôle automatique du registre est maintenant actif à chaque dépôt
+  de fichiers ; son premier passage a réussi.
+
+**2. Ce que cela établit, et ce que cela n'établit pas**
+- L'encadrement est très serré (moins de 1e-22). Un calcul indépendant à
+  quarante chiffres tombe dedans à chaque instant contrôlé ; un calcul
+  volontairement faussé tombe dehors.
+- Le logiciel rapide s'écarte de la vraie solution de jusqu'à 7,8 fois la
+  précision qu'on lui demande, jamais dix fois. Ce n'est pas une panne :
+  la précision demandée limite l'erreur de chaque pas, pas leur cumul. Mais
+  c'est la mesure qui manque d'ordinaire, et elle montre qu'on ne peut pas
+  lire la précision demandée comme la précision obtenue.
+- Réserve de méthode : au premier passage, l'un de mes cinq témoins a
+  échoué, parce que je l'avais mal réglé ; le verdict de ce passage est
+  « non informatif » et il est conservé. Le témoin a été corrigé après
+  coup, ce qui est noté comme tel, et le second passage a réussi.
+- Le système n'est guère « raide » pour ces valeurs : ce n'est pas un test
+  difficile pour le logiciel. Le théorème qui garantit l'encadrement est
+  cité, non vérifié par Lean.
+État du registre : 3 affirmations de niveau A, 8 de niveau C, 5 citées,
+4 non vérifiées.
+
+**3. Ce qui t'est demandé**
+Rien de nouveau : les quatre lignes de la feuille de vérification.
+
+**4. Limites à garder en tête**
+Aucune recommandation diagnostique ou thérapeutique ne découle de ce travail.
+Ces calculs portent sur des équations, avec des valeurs choisies pour le
+calcul exact, pas sur des cellules.
+
+**5. Prochaine étape**
+Une région de valeurs, et non plus un seul jeu, où le modèle a deux états
+stables ; et la vérification, par une personne, de la recopie du modèle.
+
+Bien à toi,
+Xavier

@@ -96,7 +96,7 @@ Chaque affirmation du projet est inscrite dans un registre
 | Lettre | Sens | Aujourd'hui |
 |---|---|---|
 | A | Vérifié par Lean, sans rien admettre | 3 |
-| C | Calculé, et le calcul a été refait à l'identique | 6 |
+| C | Calculé, et le calcul a été refait à l'identique | 8 |
 | L | Repris de la littérature, cité | 5 |
 | X | Non vérifié | 4 |
 

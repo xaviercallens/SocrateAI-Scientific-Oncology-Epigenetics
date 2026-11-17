@@ -114,6 +114,7 @@ harness must first detect an injected effect in at least 50 % of replicates
 | G1 prior-art screen (agent readings, no human reading) | **closed with a negative note, provisional**: all three families withdrawn (`results/g1c_semantic_screen.md` §5) |
 | G1d narrower candidate | Bonsu et al. 2026 three-state collaborative methylation model, mean-field reduction: retained, provisional (`program/MODEL.md`) |
 | G2.1 / G3.1 exact bistability witness on that model | ESTABLISHED: seven Lean theorems, independent exact checker (`lean/MethylationSwitch.lean`, `data/witness.json`); one parameter point, our reduction, transcription unchecked |
+| G2.2 / G2.3 trajectories: solver against validated enclosure | ENCLOSED on a second run (first run uninformative, control redesigned); enclosure half-width below 1e-22; solver true error up to 7.8 times its tolerance test, never above 10; not a stiff test; lemma in prose |
 | Data anchor G4d: bimodality of CpG methylation, public arrays | PARTIAL: 89.8 % of 7,270 samples, bar 90 % |
 
 ## Out of scope
