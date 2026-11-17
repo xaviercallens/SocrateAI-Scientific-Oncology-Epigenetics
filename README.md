@@ -226,6 +226,10 @@ originally found in these same data, so this confirms no biology.
 🧭 Where the programme goes next (AI-drafted 2026-11-17, not human-reviewed):
 [MANIFESTO.md](MANIFESTO.md) · [goal](program/GOAL.md) · [loop](program/LOOP.md) ·
 [claim ledger](program/CLAIMS.psv) · [references](program/REFERENCES.md).
+Model choice (G1), prior-art screen at abstract level, no human reading yet:
+family 1 withdrawn, family 2 uninformative, family 3 retained, all provisional
+([result](results/g1_prior_art_screen.md)). 🇫🇷 For Aurélia Callens, AI-drafted:
+[primer](docs/INITIATION-Aurelia.md) · [biological dossier to correct](docs/ETUDE-BIOLOGIQUE-G1.md).
 
 ## ⚠️ Open items
 

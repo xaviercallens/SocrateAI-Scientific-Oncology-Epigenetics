@@ -47,6 +47,9 @@ Aurélia Callens (AgoraAI Education & Bioinformatics Initiative, co-author in
 `CITATION.cff`) is the programme's source for the biological study and its
 references, as stated by the owner on 2026-11-17. **Her study and reference
 list are not in this repository yet** and were not read in this session.
+An AI-written draft prepared for her to correct is in
+`docs/ETUDE-BIOLOGIQUE-G1.md`, with a primer in `docs/INITIATION-Aurelia.md`;
+neither is her work nor reviewed by her.
 When supplied they go in `data/` or `paper/` with their own status rows here,
 and they take precedence over the memory-recalled candidates of §4 as the
 input to milestone G1.
@@ -64,6 +67,27 @@ These are starting points for the prior-art screen, not citations.
   2011 on vernalisation; later PRC2 read-write models).
 - Chemical reaction network theory for multistationarity (Feinberg;
   Craciun and Feinberg) — the theory behind the census method.
+
+### 4b. Retrieved in the G1 screen, 2026-11-17 (abstract only)
+
+Full table with classification: `results/g1_prior_art_screen.md` §3.
+
+- Dodd et al. 2007, 10.1016/j.cell.2007.02.053 — confirmed as recalled.
+- Angel et al. 2011, 10.1038/nature10241 — confirmed as recalled.
+- Haerter, Lövkvist, Dodd, Sneppen, *Nucleic Acids Res* — found by Consensus
+  only (listed there as 2013).
+- Movilla Miangolarra, Howard 2024, 10.1088/1478-3975/ad942c.
+- Menon, Howard 2022, 10.1007/978-1-0716-2481-4_19.
+- Chen, Al-Radhawi, Sontag 2020, 10.1080/15592294.2020.1805686.
+- Utsey, Keener 2020, 10.1007/s11538-020-00765-4.
+- Qüesta et al. 2020, 10.1101/gad.333245.119.
+- Giaroli, Rischter, Millán, Dickenstein 2019, 10.3934/mbe.2019381 (control).
+- Via Consensus: Sood and Zhang 2020 *Phys Rev E*; Sneppen and Ringrose 2019
+  *Nat Commun*; Berry, Dean, Howard 2017 *Cell Systems*; Lövkvist et al. 2021
+  *eLife*; Lövkvist and Howard 2021 *Biochem Soc Trans*; Zagkos et al. 2018
+  *J Theor Biol*.
+- Via alphaXiv, title and truncated abstract: arXiv 2405.10184; 1002.1600.
+- Still memory only: Otto and Walbot 1990; Jost 2014 *Phys Rev E*.
 
 ## 5. Methods literature — from memory, to verify
 

@@ -108,6 +108,7 @@ harness must first detect an injected effect in at least 50 % of replicates
 | Extracted values verified by a human | 0 of 40 |
 | Lean files passing the strict gate | original: fails; repaired `TopoStability_v2.lean`: passes |
 | Pre-registered verdicts published, including negative ones | see `protocol/` |
+| G1 prior-art screen (abstract level, no human reading) | family 1 withdrawn, family 2 uninformative, family 3 retained; all provisional |
 
 ## Out of scope
 
@@ -129,3 +130,6 @@ Phase 0; "formally verified" for anything below Tier A.
    G1 (`REFERENCES.md` §3b; not yet in the repository).
 3. Compute budget for G2 enclosures (the Robertson run took 8.31 core-hours).
 4. Who performs G0.1; it cannot be an AI agent.
+5. G1 (opened 2026-11-17): the choice of the model, after a human reading
+   of the papers listed in `docs/ETUDE-BIOLOGIQUE-G1.md` §6. The screen in
+   `results/g1_prior_art_screen.md` is provisional and decides nothing.

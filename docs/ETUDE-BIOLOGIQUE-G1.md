@@ -1,0 +1,166 @@
+# Dossier biologique pour le choix du modèle (G1) — brouillon à corriger
+
+**Rédigé le 17 novembre 2026** par un modèle de langage (Claude, Anthropic),
+à la demande de Xavier, **pour Aurélia Callens et non par elle**. Non relu.
+Ce brouillon ne remplace pas son étude : il lui donne un point de départ à
+corriger. Aucune recommandation diagnostique ou thérapeutique n'en découle.
+
+Étiquettes :
+- **[R]** : article retrouvé pendant cette session ; seul le résumé a été lu.
+- **[M]** : connaissance générale restituée de mémoire par le modèle, sans
+  source ouverte. À confirmer ou corriger, référence à l'appui.
+
+Données bibliographiques : PubMed, Consensus, alphaXiv.
+
+## 1. La question
+
+Quel petit modèle d'« interrupteur » épigénétique retenir pour la suite
+(calcul certifié, puis preuve en Lean) ? Il doit avoir un lien avec une
+enzyme qui compte en cancérologie, s'écrire avec peu de variables (six au
+plus), et sa bistabilité ne doit pas avoir déjà été démontrée
+rigoureusement.
+
+## 2. Famille 1 — rétroaction sur les marques des nucléosomes
+
+**Mécanisme.** Un nucléosome marqué recrute l'enzyme qui pose la même marque
+sur d'autres nucléosomes. Le modèle fondateur a été construit sur la région
+silencieuse du type sexuel de la levure *S. pombe*. Il obtient une
+bistabilité robuste, qui résiste au bruit et au partage aléatoire des
+nucléosomes à la réplication, à deux conditions : une coopérativité (plus
+d'un nucléosome marqué intervient) et une action à distance, au-delà du
+voisin immédiat [R : Dodd et al. 2007, *Cell*,
+[10.1016/j.cell.2007.02.053](https://doi.org/10.1016/j.cell.2007.02.053)].
+
+**Travaux théoriques postérieurs.** Paysage épigénétique et apparition de la
+bistabilité par calcul analytique [R : Sood et Zhang 2020, *Phys Rev E*] ;
+taux de basculement dû à la réplication, obtenu analytiquement [R : Movilla
+Miangolarra et Howard 2024, *Phys Biol*,
+[10.1088/1478-3975/ad942c](https://doi.org/10.1088/1478-3975/ad942c)] ;
+analyse mathématique d'un circuit de modification de la chromatine [R, titre
+et début du résumé seulement : arXiv 2405.10184].
+
+**Lien avec le cancer.** Indirect : c'est le schéma général dont les deux
+autres familles sont des cas particuliers. [M]
+
+**Verdict de la recherche d'antériorité : retirée (provisoire).**
+
+## 3. Famille 2 — maintien de la méthylation de l'ADN
+
+**Mécanisme.** Après la réplication, chaque site CpG méthylé se retrouve
+méthylé sur un seul brin. Le modèle classique traite les sites comme
+indépendants. Des simulations sur plusieurs cycles cellulaires montrent que
+ce modèle ne reproduit pas les observations, alors qu'une collaboration
+entre sites voisins (les sites méthylés recrutent les enzymes de
+méthylation, les sites non méthylés celles de déméthylation) donne deux
+états hérités stables, îlot hyperméthylé ou hypométhylé [R : Haerter et al.,
+*Nucleic Acids Res*, paru en ligne en 2013]. Un modèle stochastique avec
+recrutement des Dnmt et interaction Dnmt1–PCNA prédit aussi une bistabilité
+[R : Utsey et Keener 2020, *Bull Math Biol*,
+[10.1007/s11538-020-00765-4](https://doi.org/10.1007/s11538-020-00765-4)].
+Autres modèles : [R : Zagkos et al. 2018, *J Theor Biol*] ; couplage avec un
+réseau de gènes [R : Chen, Al-Radhawi, Sontag 2020, *Epigenetics*,
+[10.1080/15592294.2020.1805686](https://doi.org/10.1080/15592294.2020.1805686)].
+
+**Lien avec le cancer.** [M], tout ce paragraphe est à vérifier :
+- DNMT1 entretient la méthylation, DNMT3A et DNMT3B l'établissent ; les
+  enzymes TET l'effacent par oxydation.
+- Mutations de *DNMT3A* et de *TET2* fréquentes dans les leucémies aiguës
+  myéloïdes et l'hématopoïèse clonale.
+- Mutations d'*IDH1* et *IDH2* : production de 2-hydroxyglutarate, qui
+  inhibe les TET, d'où une hyperméthylation (gliomes, leucémies).
+- Hyperméthylation de promoteurs de gènes suppresseurs de tumeurs ;
+  exemples : *MLH1* dans le cancer colorectal, *MGMT* dans le glioblastome.
+- Agents hypométhylants (azacitidine, décitabine) utilisés dans les
+  syndromes myélodysplasiques et certaines leucémies.
+
+**Verdict : sans conclusion.** La recherche PubMed fixée à l'avance n'a pas
+retrouvé l'article fondateur ; elle est à refaire par une personne.
+
+## 4. Famille 3 — propagation de H3K27me3 par PRC2
+
+**Mécanisme.** PRC2 pose la marque H3K27me3, associée à une extinction
+stable des gènes. La marque recrute et active PRC2, qui la pose sur les
+histones voisines : un mécanisme de lecture-écriture qui permet la
+transmission à travers la réplication [R : Lövkvist et al. 2021, *eLife*].
+Le cas le mieux étudié est végétal : la vernalisation chez *Arabidopsis*, où
+le gène *FLC* est éteint après le froid. La marque s'accumule d'abord dans
+une petite région de nucléation ; les simulations prédisent un basculement
+tout ou rien de chaque copie du gène, ce que l'expérience confirme [R : Angel
+et al. 2011, *Nature*,
+[10.1038/nature10241](https://doi.org/10.1038/nature10241)]. Une phase
+supplémentaire de maintien à long terme a été décrite [R : Qüesta et al.
+2020, *Genes Dev*,
+[10.1101/gad.333245.119](https://doi.org/10.1101/gad.333245.119)]. Un modèle
+où la transcription s'oppose à l'extinction par PRC2 donne des états actif
+et réprimé bistables, et la lenteur de la dynamique filtre les fluctuations
+passagères [R : Berry et al. 2017, *Cell Systems*]. Un modèle à 144 états
+conclut que la chromatine dite « en attente » serait bistable plutôt que
+bivalente [R : Sneppen et Ringrose 2019, *Nat Commun*]. Revue et guide de
+simulation : [R : Lövkvist et Howard 2021, *Biochem Soc Trans* ; Menon et
+Howard 2022, *Methods Mol Biol*,
+[10.1007/978-1-0716-2481-4_19](https://doi.org/10.1007/978-1-0716-2481-4_19)].
+
+**Lien avec le cancer.** [M], tout ce paragraphe est à vérifier :
+- EZH2 est la sous-unité catalytique de PRC2.
+- Mutations activatrices d'*EZH2* (tyrosine 641) dans des lymphomes
+  folliculaires et diffus à grandes cellules B.
+- Mutation H3K27M des gliomes diffus de la ligne médiane : l'histone mutée
+  inhibe PRC2 et fait chuter H3K27me3.
+- Pertes de fonction de PRC2 dans d'autres tumeurs : le même complexe peut
+  jouer dans les deux sens selon le tissu.
+- Le tazémétostat, inhibiteur d'EZH2 ; le dépôt note un retrait en mars
+  2026, connu par des articles de presse seulement (`program/REFERENCES.md`).
+- Dialogue entre EZH2 et méthylation de l'ADN [R, résumé :
+  10.1038/s41467-026-69308-0].
+
+**Verdict : conservée (provisoire).** Aucune analyse rigoureuse parmi les
+articles vus. Réserve importante : ces modèles sont, mathématiquement, des
+variantes de la famille 1 ; les analyses qui font retirer la famille 1
+couvrent peut-être déjà leur forme la plus simple.
+
+## 5. Comparaison
+
+| Critère | Famille 1 | Famille 2 | Famille 3 |
+|---|---|---|---|
+| Enzyme d'intérêt en cancérologie | générique | DNMT, TET, IDH [M] | EZH2 / PRC2 [M] |
+| Bistabilité annoncée dans la littérature | oui [R] | oui [R] | oui [R] |
+| Analyse rigoureuse déjà publiée | indiquée par les résumés | non déterminé | non trouvée |
+| Données expérimentales quantitatives | levure [R] | cellules de mammifères [R] | surtout la plante [R] |
+| Verdict | retirée | sans conclusion | conservée |
+
+Limite de la famille 3 à garder en tête : les mesures les plus fines
+viennent d'une plante. Passer à une cellule tumorale humaine est une
+extrapolation que le modèle ne justifie pas à lui seul.
+
+## 6. Lectures demandées, par ordre de priorité
+
+Pour chacune, la question est la même : la bistabilité y est-elle
+**démontrée** (théorème, calcul exact) ou **simulée** ?
+
+1. arXiv 2405.10184 — analyse mathématique du circuit de modification de la
+   chromatine. Décide du retrait de la famille 1 et peut-être de la 3.
+2. Sood et Zhang 2020, *Phys Rev E*, « Quantifying epigenetic stability with
+   minimum action paths ».
+3. Utsey et Keener 2020 — l'approximation de champ moyen y donne-t-elle les
+   états stationnaires sous forme exacte ?
+4. Berry et al. 2017, *Cell Systems* — existe-t-il une version déterministe
+   du modèle, et comment est-elle analysée ?
+5. De mémoire, non retrouvé : Jost 2014, *Phys Rev E*, « Bifurcation in
+   epigenetics ». Existe-t-il, et que démontre-t-il ? [M]
+
+## 7. Questions ouvertes pour Aurélia
+
+- Les paragraphes [M] des sections 3 et 4 sont-ils exacts ? Quelles
+  références de synthèse recommandes-tu pour les remplacer ?
+- Entre méthylation de l'ADN et H3K27me3, laquelle offre les mesures
+  cinétiques les plus fiables dans des cellules humaines ?
+- Un modèle à une seule marque a-t-il un sens biologique, ou faut-il au
+  moins le couplage entre les deux ?
+- Y a-t-il une famille de modèles que cette liste oublie ?
+
+## 8. Limites de ce dossier
+
+Résumés seulement, aucun texte intégral ouvert. Sept requêtes PubMed fixées à
+l'avance, trop étroites (0 à 6 résultats chacune). Les revues de
+mathématiques sont mal couvertes par PubMed. Une recherche trouve, elle
+n'exclut pas : « non trouvé » ne veut pas dire « n'existe pas ».

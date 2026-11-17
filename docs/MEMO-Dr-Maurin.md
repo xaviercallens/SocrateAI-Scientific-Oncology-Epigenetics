@@ -142,3 +142,51 @@ dans le dépôt, ou à défaut à partir des références à vérifier.
 
 Bien à toi,
 Xavier
+
+---
+
+## Troisième envoi — 17 novembre 2026
+
+**Objet :** Programme oncologie et épigénétique — choix du modèle, point du 17 novembre 2026
+
+Cher Henry,
+
+**1. Ce qui a été fait depuis le dernier mémo**
+- Les trois familles de modèles ont été confrontées à la littérature, selon
+  un protocole fixé avant toute recherche
+  (`protocol/PREREG-G1-prior-art-screen.md`, résultat dans
+  `results/g1_prior_art_screen.md`).
+- Un dossier biologique a été rédigé par l'IA pour qu'Aurélia le corrige
+  (`docs/ETUDE-BIOLOGIQUE-G1.md`), avec une présentation du programme sans
+  prérequis (`docs/INITIATION-Aurelia.md`).
+
+**2. Ce que cela établit, et ce que cela n'établit pas**
+Verdicts provisoires, tirés des seuls résumés d'articles :
+- rétroaction sur les marques des nucléosomes : **retirée**, des analyses
+  mathématiques existent déjà ;
+- maintien de la méthylation de l'ADN : **sans conclusion**, la recherche a
+  manqué l'article fondateur et doit être refaite par une personne ;
+- propagation de H3K27me3 par PRC2 : **conservée**, faute d'avoir trouvé une
+  analyse rigoureuse, ce qui ne prouve pas qu'il n'en existe pas.
+Rien de nouveau sur le plan scientifique ; aucun modèle n'est encore choisi.
+État du registre : 1 affirmation de niveau A, 4 de niveau C, 3 citées,
+5 non vérifiées.
+
+**3. Ce qui t'est demandé**
+Si tu as dix minutes : dans `docs/ETUDE-BIOLOGIQUE-G1.md`, les deux
+paragraphes « Lien avec le cancer » (sections 3 et 4) ont été écrits de
+mémoire par l'IA. Un mot de ta part sur ce qui est faux ou daté suffirait.
+La feuille `data/VERIFICATION-SHEET.md` reste le point bloquant.
+
+**4. Limites à garder en tête**
+Aucune recommandation diagnostique ou thérapeutique ne découle de ce travail.
+Les textes sont produits par une IA ; aucun n'est présenté comme relu par
+toi ni par Aurélia. Aucun article n'a été lu en entier. Le dossier
+biologique n'est pas l'étude d'Aurélia.
+
+**5. Prochaine étape**
+Lecture par Aurélia des quatre ou cinq articles qui décident du choix, puis
+décision sur le modèle.
+
+Bien à toi,
+Xavier
