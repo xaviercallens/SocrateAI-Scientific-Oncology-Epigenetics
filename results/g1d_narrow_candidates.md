@@ -19,7 +19,7 @@ Methods and Discussion, not cover to cover).
 | R3 at most six variables | two independent fractions (u, m; h = 1 − u − m) | yes |
 | R4 bistability or switch claimed | bimodal methylation, "ultrasensitive switch"; model "adapted from Haerter et al." where collaboration gives bistability | yes |
 | R5 cancer-relevant enzymes | DNMT1, DNMT3A/B, TET1–3 named by the authors | yes |
-| R6 no rigorous treatment of that model | The paper computes steady-state distributions numerically (eigenvalue solver). Semantic screen with a probe naming the three-state collaborative mean field: controls pass (Haerter rank 1, candidate paper rank 7, decoys below rank 640); none of the top 30 abstracts states a proof or closed-form bistability region for this model. Neighbouring models not read in full: Sontag, Lorincz, Singer 2006 (rank 5), Utsey and Keener 2020 (rank 4) | yes, "not found" |
+| R6 no rigorous treatment of that model | The paper computes steady-state distributions numerically (eigenvalue solver). Semantic screen with a probe naming the three-state collaborative mean field: controls pass (Haerter rank 1, candidate paper rank 7, decoys below rank 640); none of the top 30 abstracts states a proof or closed-form bistability region for this model. Neighbouring models not read in full: Sontag, Lorincz, Luebeck 2006 (rank 5), Utsey and Keener 2020 (rank 4) | yes, "not found" |
 
 **Verdict: RETAINED (provisional) as the G2 model.** Human confirmation owed
 on two points: the transcription in `program/MODEL.md`, and whether Sontag

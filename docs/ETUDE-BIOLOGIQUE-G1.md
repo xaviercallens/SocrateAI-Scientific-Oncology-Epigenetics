@@ -80,7 +80,7 @@ réseau de gènes [R : Chen, Al-Radhawi, Sontag 2020, *Epigenetics*,
   syndromes myélodysplasiques et certaines leucémies.
 
 **Mise à jour (recherche sémantique, `results/g1c_semantic_screen.md`) :
-retirée, sous réserve.** Un article de 2006 (Sontag, Lorincz et Singer,
+retirée, sous réserve.** Un article de 2006 (Sontag, Lorincz et Luebeck,
 *J Theor Biol*) décrit un modèle de méthylation des CpG avec bifurcations
 et coexistence de deux états stables ; seul son résumé a été lu.
 
@@ -157,7 +157,7 @@ Pour chacune, la question est la même : la bistabilité y est-elle
 
 Liste mise à jour après la lecture des textes entiers par l'IA.
 
-0. **En premier :** Sontag, Lorincz, Singer 2006, *J Theor Biol* 242:890
+0. **En premier :** Sontag, Lorincz, Luebeck 2006, *J Theor Biol* 242:890
    (PMID 16806276) — les états d'équilibre et la bifurcation y sont-ils
    calculés exactement ? Décide du sort de la famille 2.
 1. Utsey et Keener 2020, *Bull Math Biol* — l'approximation de champ moyen

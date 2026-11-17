@@ -334,3 +334,15 @@ not need u + m < 1). The theorems proved are slightly stronger than
 registered, not different. One gate run; the helper lemma `pos_of_pos_mul`
 carries its audit line.
 
+
+## 2026-11-17 — Citation corrected: Sontag, Lorincz and Luebeck (2006)
+
+The paper found at rank 8 of the G1c semantic screen (PMID 16806276,
+doi 10.1016/j.jtbi.2006.05.012, *J Theor Biol* 242:890–9) was cited in
+several files, including result files, as "Sontag, Lorincz, Singer". The
+third author's name came from the agent's memory and was wrong: the PubMed
+record gives Sontag LB, Lorincz MC, Luebeck EG. The scripts' logs carried
+only the PMID and title, which were right. The name is corrected everywhere;
+no verdict depends on it. Also noted: the *Phys Rev E* 2016 paper on
+nucleosome occupancy lists Sneppen K, Dodd IB (the bioRxiv version read
+lists them in the other order).

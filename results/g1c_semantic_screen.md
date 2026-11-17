@@ -27,7 +27,7 @@ abstracts; not reviewed by a human. Bibliographic data from PubMed.
 | 4, 7, 13 | Zagkos et al. 2019, 2018, 2021 | Linear and nonlinear models; nonlinear one "predicts" bistability | ambiguous / simulation |
 | 5 | Utsey, Keener 2020, PMID 32613387 | Stochastic model, mean-field keyword, predicts bistability | ambiguous |
 | 6 | Dodd et al. 2007 | Family 1 | simulation |
-| **8** | **Sontag, Lorincz, Singer 2006, *J Theor Biol*, "Dynamics, stability and inheritance of somatic DNA methylation imprints", PMID 16806276** | "a mathematical model of CpG methylation … consistent with the cooperative roles of de novo and maintenance methylation. This model describes … bifurcations in methylation levels, thus the dual stability of both hypo- and hypermethylated genomic regions" | **analytical treatment of bistability indicated** |
+| **8** | **Sontag, Lorincz, Luebeck 2006, *J Theor Biol*, "Dynamics, stability and inheritance of somatic DNA methylation imprints", PMID 16806276** | "a mathematical model of CpG methylation … consistent with the cooperative roles of de novo and maintenance methylation. This model describes … bifurcations in methylation levels, thus the dual stability of both hypo- and hypermethylated genomic regions" | **analytical treatment of bistability indicated** |
 | 9 | Cluster mean-field theory, *J R Soc Interface* 2022, PMID 35078341 | Mean-field models "solved numerically" | numerical |
 | 10 | Lövkvist et al. 2016 | Data analysis and simulation | simulation |
 | 11 | RNA-directed DNA methylation, 2024 | Plant pathway, stochastic model | other system |
@@ -47,7 +47,7 @@ abstracts; not reviewed by a human. Bibliographic data from PubMed.
 
 ## 4. Verdict, by the pre-registered table
 
-Controls pass. Rank 8, Sontag, Lorincz and Singer (2006), describes a CpG
+Controls pass. Rank 8, Sontag, Lorincz and Luebeck (2006), describes a CpG
 methylation model with cooperative de novo and maintenance methylation whose
 analysis gives bifurcations and the coexistence of hypo- and hypermethylated
 stable states. The abstract does not say "closed form". Under ambiguity the
@@ -68,7 +68,7 @@ sections warned.
 
 ## 6. What a human should check (twenty minutes)
 
-1. Sontag, Lorincz, Singer 2006, *J Theor Biol* 242:890 (PMID 16806276):
+1. Sontag, Lorincz, Luebeck 2006, *J Theor Biol* 242:890 (PMID 16806276):
    are the equilibria and the bifurcation derived analytically for the
    deterministic model? If not, family 2 returns to "narrow candidate".
 2. The three equation references of `results/g1b_fulltext_reading.md` §2.

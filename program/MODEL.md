@@ -61,7 +61,7 @@ linear equations for the constants.
 2. That nothing in the source makes the well-mixed limit meaningless for the
    question asked (the source's own conclusions depend on distance).
 3. That no earlier paper analyses this same mean field exactly (candidates:
-   Sontag, Lorincz, Singer 2006; Utsey and Keener 2020; supplements of
+   Sontag, Lorincz, Luebeck 2006; Utsey and Keener 2020; supplements of
    Haerter et al. 2014 and Lövkvist et al. 2016).
 
 ## What this model is not
