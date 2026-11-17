@@ -6,7 +6,8 @@ modèle, remplir les cinq rubriques, ne rien ajouter qui ne figure pas dans le
 dépôt.
 
 Destinataire : Dr Henry Maurin (relecture médicale).
-Copie : Aurélia Callens (étude biologique et références).
+Copie : Aurélia Callens (étudiante en biologie ; elle apprend avec le
+projet, parcours dans `cours/`).
 
 ---
 
@@ -156,9 +157,14 @@ Cher Henry,
   un protocole fixé avant toute recherche
   (`protocol/PREREG-G1-prior-art-screen.md`, résultat dans
   `results/g1_prior_art_screen.md`).
-- Un dossier biologique a été rédigé par l'IA pour qu'Aurélia le corrige
-  (`docs/ETUDE-BIOLOGIQUE-G1.md`), avec une présentation du programme sans
-  prérequis (`docs/INITIATION-Aurelia.md`).
+- Un dossier biologique a été rédigé par l'IA (`docs/ETUDE-BIOLOGIQUE-G1.md`),
+  avec une présentation du programme sans prérequis
+  (`docs/INITIATION-Aurelia.md`).
+- Un parcours de sept modules a été écrit pour qu'Aurélia apprenne la
+  biologie et la génétique à partir de ce que le projet a fait et trouvé
+  (`cours/README.md`) : ADN et gènes, épigénétique, cancer, modèle de
+  l'interrupteur avec un petit programme, méthode de vérification, lecture
+  d'un chiffre médical, lecture d'un article.
 
 **2. Ce que cela établit, et ce que cela n'établit pas**
 Verdicts provisoires, tirés des seuls résumés d'articles :
@@ -176,6 +182,8 @@ Rien de nouveau sur le plan scientifique ; aucun modèle n'est encore choisi.
 Si tu as dix minutes : dans `docs/ETUDE-BIOLOGIQUE-G1.md`, les deux
 paragraphes « Lien avec le cancer » (sections 3 et 4) ont été écrits de
 mémoire par l'IA. Un mot de ta part sur ce qui est faux ou daté suffirait.
+Et si tu le veux bien : accompagner Aurélia sur les modules 3 (cancer) et 6
+(critères de substitution), où ton regard de médecin compte le plus.
 La feuille `data/VERIFICATION-SHEET.md` reste le point bloquant.
 
 **4. Limites à garder en tête**
@@ -185,8 +193,9 @@ toi ni par Aurélia. Aucun article n'a été lu en entier. Le dossier
 biologique n'est pas l'étude d'Aurélia.
 
 **5. Prochaine étape**
-Lecture par Aurélia des quatre ou cinq articles qui décident du choix, puis
-décision sur le modèle.
+Aurélia commence le parcours. Les articles qui décident du choix du modèle
+doivent être lus en entier par une personne ; sa lecture d'étudiante y
+contribue, sans suffire à elle seule.
 
 Bien à toi,
 Xavier

@@ -3,7 +3,8 @@
 **Rédigé le 17 novembre 2026** par un modèle de langage (Claude, Anthropic)
 sous la direction de Xavier. Non relu par une personne. Aucune connaissance
 préalable n'est supposée, ni en mathématiques, ni en informatique. Lecture :
-quinze minutes. Ce qui t'est demandé se trouve à la section 8.
+quinze minutes. C'est la porte d'entrée du parcours `cours/README.md`, fait
+pour que tu apprennes la biologie et la génétique en participant au projet.
 
 ## 1. En trois phrases
 
@@ -139,22 +140,25 @@ interviens.
 
 Le détail est dans `results/g1_prior_art_screen.md`.
 
-## 8. Ce qui t'est demandé
+## 8. Ta place dans le projet
 
-Par ordre d'utilité :
+Tu es là pour apprendre, à ton rythme, avec ton père et ton grand-père. Le
+parcours `cours/README.md` compte sept modules ; chacun se termine par une
+chose à faire qui sert au projet. Rien n'est exigé, et « je ne sais pas »
+est une réponse acceptée. Au fil des modules, tu pourras :
 
-1. **Corriger le dossier biologique** `docs/ETUDE-BIOLOGIQUE-G1.md`. Il a été
+1. **Vérifier le dossier biologique** `docs/ETUDE-BIOLOGIQUE-G1.md`. Il a été
    rédigé par l'IA, en grande partie de mémoire. Chaque fait y porte une
    étiquette ; ceux marqués « mémoire » attendent ta confirmation ou ta
-   correction, avec une référence.
-2. **Lire trois ou quatre articles** de la liste de la section 6 du dossier
+   correction, avec une référence (module 3).
+2. **Lire un ou deux articles** de la liste de la section 6 du dossier
    et dire, pour chacun, si l'analyse mathématique y est réellement
    démontrée ou seulement simulée. C'est l'examen que la méthode exige et
-   que l'IA ne peut pas faire à sa propre place.
-3. **Donner ton avis sur le choix** de la famille de modèles, du point de
-   vue de la pertinence biologique.
-4. Déposer ta propre étude et tes références dans le dépôt quand tu le
-   souhaites ; elles priment sur ce que l'IA a rassemblé.
+   que l'IA ne peut pas faire à sa propre place (module 7). Ta lecture est
+   inscrite comme celle d'une étudiante ; une personne qualifiée confirme
+   avant qu'un verdict ne change.
+3. **Tenir ton carnet** `cours/CARNET.md` : ce que tu as fait, compris, pas
+   compris, et les erreurs trouvées dans le cours.
 
 ## 9. Petit lexique
 

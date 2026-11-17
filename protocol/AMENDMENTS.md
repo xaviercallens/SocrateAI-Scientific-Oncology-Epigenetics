@@ -230,3 +230,20 @@ exist in this Mathlib (`Finset.not_mem_empty`, `div_lt_div_iff`). This is
 compatible with Mathlib drift but does not show that the file ever compiled:
 the repository pins no version. Lean replaces a failed proof by `sorryAx`,
 which then reaches `ripsValue_lipschitz` and `pipeline_stability`.
+
+## 2026-11-17 — G1 screen: status of the named examiner
+
+`PREREG-G1-prior-art-screen.md` §6 names "a human reading by Aurélia Callens"
+as the examination step. After the result was committed, the owner clarified
+that Aurélia Callens is a biology student who is learning with the project.
+Change: her readings are recorded as a student's human readings
+(`cours/CARNET.md`); a verdict of the screen changes or becomes final only
+after a qualified person has read the paper concerned. Direction of the
+deviation: **against** the hypothesis-friendly reading — it makes the
+examination harder to discharge, and leaves all three verdicts provisional.
+No verdict is altered by this entry.
+
+Process note: commit `95f4a04` (the course) states in its message that this
+entry was recorded; the script that writes it had failed, and the entry was
+added in the following commit.
+

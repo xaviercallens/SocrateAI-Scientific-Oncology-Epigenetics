@@ -88,3 +88,7 @@ G1 is not closed: one withdrawal, not three.
 The protocol names the examiner: a human reading by Aurélia Callens of the
 full texts cited in §3. It has not taken place. Until then every row of
 this screen is tier L, provisional.
+
+Added 2026-11-17, after the owner's clarification: Aurélia Callens is a
+biology student. Her reading is a learning exercise and a human reading; it
+does not on its own discharge this examination. See `protocol/AMENDMENTS.md`.

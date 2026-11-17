@@ -2,8 +2,9 @@
 
 **Rédigé le 17 novembre 2026** par un modèle de langage (Claude, Anthropic),
 à la demande de Xavier, **pour Aurélia Callens et non par elle**. Non relu.
-Ce brouillon ne remplace pas son étude : il lui donne un point de départ à
-corriger. Aucune recommandation diagnostique ou thérapeutique n'en découle.
+Aurélia est étudiante en biologie et apprend avec le projet : ce brouillon
+est un support de travail (modules 3 et 7 de `cours/`), à vérifier avec
+l'aide d'Henry et de ses enseignants. Aucune recommandation diagnostique ou thérapeutique n'en découle.
 
 Étiquettes :
 - **[R]** : article retrouvé pendant cette session ; seul le résumé a été lu.
@@ -148,10 +149,12 @@ Pour chacune, la question est la même : la bistabilité y est-elle
 5. De mémoire, non retrouvé : Jost 2014, *Phys Rev E*, « Bifurcation in
    epigenetics ». Existe-t-il, et que démontre-t-il ? [M]
 
-## 7. Questions ouvertes pour Aurélia
+## 7. Questions ouvertes
 
-- Les paragraphes [M] des sections 3 et 4 sont-ils exacts ? Quelles
-  références de synthèse recommandes-tu pour les remplacer ?
+Pour Aurélia, Henry, et toute personne compétente qui lira ce dossier.
+
+- Les paragraphes [M] des sections 3 et 4 sont-ils exacts ? Par quelles
+  références de synthèse les remplacer ?
 - Entre méthylation de l'ADN et H3K27me3, laquelle offre les mesures
   cinétiques les plus fiables dans des cellules humaines ?
 - Un modèle à une seule marque a-t-il un sens biologique, ou faut-il au

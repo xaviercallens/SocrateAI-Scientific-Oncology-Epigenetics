@@ -94,9 +94,7 @@ c'est la même règle que pour tout le monde dans ce projet, IA comprise.
 
 ## Exercices
 
-1. Dans le résumé d'Angel et al. (reproduit dans
-   `results/g1_prior_art_screen.md` par extraits, ou sur la page de
-   l'article), trouve une affirmation mesurée, une simulée, une supposée.
+1. Dans le résumé d'Angel et al. (sur la page de l'article), trouve une affirmation mesurée, une simulée, une supposée.
 2. Fais la première passe sur l'article d'Angel et al. et remplis les
    lignes 1, 2 et 8 de la fiche.
 3. **Le travail de ce module.** Une fiche complète sur un article de ton

@@ -44,8 +44,11 @@ not opened — verify before any use. Nothing here was checked by a human.
 ## 3b. Biological study and references — Aurélia Callens
 
 Aurélia Callens (AgoraAI Education & Bioinformatics Initiative, co-author in
-`CITATION.cff`) is the programme's source for the biological study and its
-references, as stated by the owner on 2026-11-17. **Her study and reference
+`CITATION.cff`) was named by the owner on 2026-11-17 for the biological study and its
+references. **Clarified by the owner the same day: she is a biology student
+who learns with the project**; a French course built on the project's work
+is in `cours/`. Her signed readings and checks are recorded as a student's,
+in `cours/CARNET.md`; they are human readings but not expert review. **Her study and reference
 list are not in this repository yet** and were not read in this session.
 An AI-written draft prepared for her to correct is in
 `docs/ETUDE-BIOLOGIQUE-G1.md`, with a primer in `docs/INITIATION-Aurelia.md`;

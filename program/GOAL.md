@@ -126,8 +126,10 @@ Phase 0; "formally verified" for anything below Tier A.
    the owner states that the co-authors agree to the extension.** This is
    agreement to the direction, not a review: no text is thereby validated.
    Dr Maurin is kept informed by the memo in `docs/MEMO-Dr-Maurin.md`.
-   Aurélia Callens supplies the biological study and references that feed
-   G1 (`REFERENCES.md` §3b; not yet in the repository).
+   Aurélia Callens, a biology student, learns with the project through the
+   course in `cours/` and contributes readings and checks recorded as a
+   student's (`REFERENCES.md` §3b). Verdicts that depend on them stay
+   provisional until a qualified person confirms.
 3. Compute budget for G2 enclosures (the Robertson run took 8.31 core-hours).
 4. Who performs G0.1; it cannot be an AI agent.
 5. G1 (opened 2026-11-17): the choice of the model, after a human reading
