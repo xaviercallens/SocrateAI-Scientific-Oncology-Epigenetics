@@ -1,0 +1,121 @@
+# Module 4 — L'interrupteur : un modèle mathématique
+
+Rédigé par une IA, non relu. L'équation de ce module est un **jouet inventé
+pour le cours** : ce n'est ni un modèle publié ni un résultat du projet.
+
+**Question de départ.** Comment une simple boucle de renforcement peut-elle
+donner deux états stables, et que se passe-t-il quand on affaiblit l'enzyme ?
+
+## Objectifs
+
+Tu sais ce qu'est un état stationnaire, stable ou instable ; ce que veut
+dire bistable ; lire le résultat d'une simulation ; expliquer la différence
+entre un calcul exact et un calcul approché.
+
+## 1. Mettre la boucle en équation
+
+Soit *m* la proportion de nucléosomes marqués, entre 0 et 1.
+
+    vitesse de variation de m  =  a·m²·(1 − m)  −  b·m
+
+- **a·m²·(1 − m)** : gain. Il faut un nucléosome non marqué (1 − m) et
+  **deux** nucléosomes marqués qui coopèrent (m²). *a* mesure la force de
+  l'enzyme qui écrit.
+- **b·m** : perte. Chaque marque a une chance de disparaître ; *b* en
+  mesure la vitesse.
+
+On prend a = 16 et b = 3.
+
+## 2. États stationnaires
+
+Un **état stationnaire** est une valeur de *m* où la vitesse est nulle. En
+factorisant :
+
+    16·m²·(1 − m) − 3·m  =  −m·(4m − 1)·(4m − 3)
+
+La vitesse s'annule pour m = 0, m = 1/4 et m = 3/4. Ce sont des fractions
+exactes : on peut le vérifier à la main, sans ordinateur.
+
+## 3. Stable ou instable
+
+Regarde le signe de la vitesse de part et d'autre :
+
+| *m* | entre 0 et 1/4 | entre 1/4 et 3/4 | au-dessus de 3/4 |
+|---|---|---|---|
+| vitesse | négative, *m* diminue | positive, *m* augmente | négative, *m* diminue |
+
+- Autour de 0 et de 3/4, on y revient : états **stables**.
+- Autour de 1/4, on s'en éloigne : état **instable**, c'est le **seuil**.
+
+Deux états stables : le système est **bistable**. « Éteint » à 0, « allumé »
+à 3/4. Après une réplication qui divise les marques par deux, 3/4 devient
+3/8, encore au-dessus du seuil de 1/4 : la mémoire est conservée.
+
+## 4. Pourquoi la coopération
+
+Remplace m² par m (un seul nucléosome marqué suffit). L'équation devient
+a·m·(1 − m) − b·m, qui n'a que deux états stationnaires, dont un seul
+stable. Plus d'interrupteur. C'est, en miniature, la conclusion de Dodd et
+de ses collègues en 2007 : sans coopération, pas de mémoire robuste.
+
+## 5. Affaiblir l'enzyme
+
+Si *a* diminue, les états 1/4 et 3/4 se rapprochent. Ils se rejoignent à
+m = 1/2 quand a = 12, puis disparaissent : il ne reste que « éteint ». Il
+existe donc une **valeur critique** de l'activité de l'enzyme. Au-dessus, la
+mémoire tient ; en dessous, elle est perdue, et brutalement.
+
+C'est le type d'énoncé que le projet voudrait établir pour un modèle
+réaliste : pas « autour de 12 », mais « exactement 12, et en voici la
+preuve vérifiée par ordinateur ».
+
+## 6. Le TP
+
+Dans un terminal, depuis le dossier `cours/tp` :
+
+    python3 interrupteur.py
+
+Le programme fait quatre choses : il vérifie les trois états stationnaires
+en fractions exactes ; il suit le système depuis plusieurs points de
+départ ; il diminue *a* ; il ajoute du hasard, avec un petit nombre de
+nucléosomes.
+
+## Lien avec le projet
+
+- Les parties 1 et 2 du TP illustrent la différence entre **exact** (des
+  fractions, aucun arrondi) et **approché** (un calcul pas à pas). Le projet
+  a mesuré, sur un problème de chimie de référence, qu'un logiciel sérieux
+  pouvait se tromper jusqu'à 169 fois plus que la précision demandée.
+- La partie 4 montre que le hasard peut faire basculer l'interrupteur. Les
+  modèles publiés sont presque tous de ce type, aléatoires et étudiés par
+  simulation. C'est pourquoi la recherche d'antériorité du projet demandait
+  pour chacun : démontré, ou simulé ?
+
+## Exercices
+
+1. Vérifie à la main que m = 3/4 annule la vitesse pour a = 16, b = 3.
+2. Calcule la vitesse en m = 1/2. Son signe est-il celui du tableau ?
+3. Lance le TP. Dans la partie 2, deux départs voisins, 0,24 et 0,26,
+   finissent à des endroits opposés. Explique pourquoi en une phrase.
+4. Dans la partie 3, que vaut l'état « allumé » pour a = 12,1 ? Compare à
+   la valeur 1/2 annoncée pour a = 12.
+5. Dans la partie 4, combien de cellules restent allumées avec 10
+   nucléosomes ? Avec 80 ? Qu'en déduis-tu sur la taille d'un domaine de
+   chromatine capable de mémoire ?
+6. Pour aller plus loin : dans le fichier, remplace 16.0 par une autre
+   valeur de `A` et relance. Que deviennent les états stationnaires de la
+   partie 1 ? Pourquoi la partie 1 n'est-elle plus juste ?
+
+## Corrigé
+
+1. 16 × (9/16) × (1/4) − 3 × (3/4) = 9/4 − 9/4 = 0.
+2. 16 × (1/4) × (1/2) − 3/2 = 2 − 1,5 = 0,5 : positive, comme attendu.
+3. Le seuil est à 0,25 : l'un part en dessous, l'autre au-dessus.
+4. Environ 0,545 : tout près de 1/2, et un peu au-dessus puisque *a* est un
+   peu au-dessus de 12.
+5. Aucune sur 200 avec 10 ; 198 sur 200 avec 80. Un domaine trop petit ne
+   retient pas l'état : le hasard l'emporte. (Résultat du jouet, pas d'une
+   cellule.)
+6. La partie 1 teste les valeurs 1/4 et 3/4, qui ne sont les bonnes que
+   pour a = 16 et b = 3 ; la vitesse affichée n'y est plus nulle. Un
+   certificat exact vaut pour des paramètres précis, pas pour d'autres.
