@@ -60,7 +60,19 @@ def audit_copy(text: str) -> tuple[str, list[str]]:
 
 
 def toolchain(env: Path) -> str:
-    return (env / "lean-toolchain").read_text().strip()
+    # Amendment 2026-11-17: ENV_B is a bare .lake with no project files; its pin
+    # is the one recorded by its Mathlib package.
+    for f in (env / "lean-toolchain", env / ".lake" / "packages" / "mathlib" / "lean-toolchain"):
+        if f.is_file():
+            return f.read_text().strip()
+    raise SystemExit(f"no lean-toolchain found for {env}")
+
+
+def examiner_cmd_env() -> tuple[list[str], dict[str, str]]:
+    """Amendment 2026-11-17: no lakefile in ENV_B, so call `lean` directly with LEAN_PATH."""
+    libs = sorted(str(p) for p in (ENV_B / ".lake" / "packages").glob("*/.lake/build/lib/lean"))
+    env = dict(os.environ, LEAN_PATH=":".join(libs))
+    return ["lean", "+" + toolchain(ENV_B)], env
 
 
 def run_gate(path: Path) -> tuple[int, list[dict], str, float]:
@@ -80,7 +92,8 @@ def run_gate(path: Path) -> tuple[int, list[dict], str, float]:
 def run_examiner(path: Path) -> tuple[int, dict[str, list[str]], str, float]:
     """Independent check: compile in ENV_B and parse `#print axioms` output here."""
     t0 = time.time()
-    p = subprocess.run(["lake", "env", "lean", str(path)], cwd=ENV_B,
+    cmd, env = examiner_cmd_env()
+    p = subprocess.run(cmd + [str(path)], cwd=path.parent, env=env,
                        capture_output=True, text=True, timeout=TIMEOUT)
     raw = p.stdout + p.stderr
     found: dict[str, list[str]] = {}

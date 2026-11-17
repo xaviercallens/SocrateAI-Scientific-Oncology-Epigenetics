@@ -193,3 +193,16 @@ Observation, not planned: the unspiked permutation distribution of the
 cross-fitted metric has a 95th percentile of +2.18, above the +1.64 a
 standard normal would give. Thresholds for this metric must therefore come
 from permutation, as they did here, never from the normal table.
+
+## G0.2 Lean gate: examiner invocation changed before any compilation
+
+2026-11-17. The first launch of `sim/lean_gate.py` (as registered at commit
+39facef) stopped with `FileNotFoundError` while printing its header: the
+examiner directory `/mnt/data/home/xavkal/lean-builds/anse-formal-lake` holds
+a built `.lake` (Mathlib tag v4.34.0-rc2) but no `lean-toolchain` and no
+lakefile, so `lake env lean` cannot run there. **No file had been compiled and
+no result seen.** Change: the examiner reads its pin from the Mathlib package
+and calls `lean +leanprover/lean4:v4.34.0-rc2` directly with `LEAN_PATH` set
+to that directory's built packages. Controls, audit copy, producer gate and
+verdict table are unchanged. Direction of the deviation: none intended; the
+examiner stays independent of `lean_runner` and of the producer environment.
