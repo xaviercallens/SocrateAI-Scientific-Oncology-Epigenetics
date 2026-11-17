@@ -90,7 +90,19 @@ Full table with classification: `results/g1_prior_art_screen.md` §3.
   *eLife*; Lövkvist and Howard 2021 *Biochem Soc Trans*; Zagkos et al. 2018
   *J Theor Biol*.
 - Via alphaXiv, title and truncated abstract: arXiv 2405.10184; 1002.1600.
-- Still memory only: Otto and Walbot 1990; Jost 2014 *Phys Rev E*.
+- Still memory only: Otto and Walbot 1990.
+
+### 4c. Read in full by the agent in G1b, 2026-11-17
+
+Locations quoted in `results/g1b_fulltext_reading.md`.
+
+- Micheelsen, Mitarai, Sneppen, Dodd 2010, arXiv 1002.1600 (*Phys Biol* 7:026010).
+- Jost 2014, arXiv 1401.2749 (supplement not opened).
+- Movilla Miangolarra, Howard 2024, arXiv 2407.06019.
+- Bruno, Campos, Fu, Del Vecchio, Williams 2024, arXiv 2405.10184 (ranked pages).
+- Haerter et al., PMID 24288373, 10.1093/nar/gkt1235 (abstract).
+- Zagkos et al. 2021, 10.1016/j.exger.2021.111623; Ghimire and Joh 2025,
+  10.3390/ijms26104751; Grácio et al. 2013, 10.1371/journal.pone.0060240 (abstracts).
 
 ## 5. Methods literature — from memory, to verify
 

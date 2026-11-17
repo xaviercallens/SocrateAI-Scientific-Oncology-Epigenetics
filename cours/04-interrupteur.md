@@ -1,7 +1,10 @@
 # Module 4 — L'interrupteur : un modèle mathématique
 
-Rédigé par une IA, non relu. L'équation de ce module est un **jouet inventé
-pour le cours** : ce n'est ni un modèle publié ni un résultat du projet.
+Rédigé par une IA, non relu. L'équation de ce module est un **jouet écrit
+pour le cours**, pas un résultat du projet. Elle n'est pas originale : c'est
+une variante simplifiée d'un modèle publié (Micheelsen et ses collègues,
+2010), où la même condition apparaît. L'IA l'avait d'abord présentée comme
+inventée ; la lecture de l'article a montré que non (voir la section 5).
 
 **Question de départ.** Comment une simple boucle de renforcement peut-elle
 donner deux états stables, et que se passe-t-il quand on affaiblit l'enzyme ?
@@ -64,6 +67,12 @@ Si *a* diminue, les états 1/4 et 3/4 se rapprochent. Ils se rejoignent à
 m = 1/2 quand a = 12, puis disparaissent : il ne reste que « éteint ». Il
 existe donc une **valeur critique** de l'activité de l'enzyme. Au-dessus, la
 mémoire tient ; en dessous, elle est perdue, et brutalement.
+
+Dans le jouet, la mémoire existe quand a/b dépasse 4. L'article de
+Micheelsen et de ses collègues (2010) écrit, pour un modèle à deux états
+très proche, qu'il y a bistabilité quand leur rapport F dépasse 4 : c'est
+la même condition, déjà publiée. Le projet a donc retiré cette famille de
+modèles de sa liste : on ne redécouvre pas ce qui est connu.
 
 C'est le type d'énoncé que le projet voudrait établir pour un modèle
 réaliste : pas « autour de 12 », mais « exactement 12, et en voici la

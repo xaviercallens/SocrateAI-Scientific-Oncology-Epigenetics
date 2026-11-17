@@ -43,7 +43,12 @@ et début du résumé seulement : arXiv 2405.10184].
 **Lien avec le cancer.** Indirect : c'est le schéma général dont les deux
 autres familles sont des cas particuliers. [M]
 
-**Verdict de la recherche d'antériorité : retirée (provisoire).**
+**Verdict de la recherche d'antériorité : retirée.** Mise à jour après
+lecture des textes entiers par l'IA (`results/g1b_fulltext_reading.md`) :
+la condition de bistabilité est publiée sous forme exacte dans trois
+articles (Micheelsen et al. 2010, équation 3 ; Jost 2014, équations 5 et
+6 ; Movilla Miangolarra et Howard 2024, équations 3 à 7 et annexe A).
+Confirmation par une personne encore due.
 
 ## 3. Famille 2 — maintien de la méthylation de l'ADN
 
@@ -74,8 +79,14 @@ réseau de gènes [R : Chen, Al-Radhawi, Sontag 2020, *Epigenetics*,
 - Agents hypométhylants (azacitidine, décitabine) utilisés dans les
   syndromes myélodysplasiques et certaines leucémies.
 
-**Verdict : sans conclusion.** La recherche PubMed fixée à l'avance n'a pas
-retrouvé l'article fondateur ; elle est à refaire par une personne.
+**Verdict : conservée comme piste étroite (provisoire).** La première
+recherche avait manqué l'article fondateur ; refaite, elle le retrouve.
+Aucune formule exacte ni preuve de la région de bistabilité d'un modèle
+déterministe de collaboration entre CpG n'a été trouvée. Deux articles non
+lus en entier pourraient en contenir une : Utsey et Keener 2020 ; Chen,
+Al-Radhawi et Sontag 2020. Des résultats rigoureux existent sur une autre
+question, le comportement aléatoire d'un circuit incluant la méthylation
+(arXiv 2405.10184).
 
 ## 4. Famille 3 — propagation de H3K27me3 par PRC2
 
@@ -114,10 +125,11 @@ Howard 2022, *Methods Mol Biol*,
 - Dialogue entre EZH2 et méthylation de l'ADN [R, résumé :
   10.1038/s41467-026-69308-0].
 
-**Verdict : conservée (provisoire).** Aucune analyse rigoureuse parmi les
-articles vus. Réserve importante : ces modèles sont, mathématiquement, des
-variantes de la famille 1 ; les analyses qui font retirer la famille 1
-couvrent peut-être déjà leur forme la plus simple.
+**Verdict : retirée pour sa forme générale.** Jost (2014) traite le modèle
+à trois états sous forme exacte et cite la méthylation de H3K27 de type
+Polycomb comme cas d'application. Les variantes propres à PRC2 (niveaux
+me0 à me3, transcription qui s'oppose à l'extinction, Berry et al. 2017)
+n'ont pas été examinées.
 
 ## 5. Comparaison
 
@@ -125,9 +137,9 @@ couvrent peut-être déjà leur forme la plus simple.
 |---|---|---|---|
 | Enzyme d'intérêt en cancérologie | générique | DNMT, TET, IDH [M] | EZH2 / PRC2 [M] |
 | Bistabilité annoncée dans la littérature | oui [R] | oui [R] | oui [R] |
-| Analyse rigoureuse déjà publiée | indiquée par les résumés | non déterminé | non trouvée |
+| Analyse exacte déjà publiée | oui, trois articles | non trouvée ; deux articles à lire | oui pour la forme générale |
 | Données expérimentales quantitatives | levure [R] | cellules de mammifères [R] | surtout la plante [R] |
-| Verdict | retirée | sans conclusion | conservée |
+| Verdict | retirée | piste étroite, provisoire | retirée (forme générale) |
 
 Limite de la famille 3 à garder en tête : les mesures les plus fines
 viennent d'une plante. Passer à une cellule tumorale humaine est une
@@ -138,16 +150,18 @@ extrapolation que le modèle ne justifie pas à lui seul.
 Pour chacune, la question est la même : la bistabilité y est-elle
 **démontrée** (théorème, calcul exact) ou **simulée** ?
 
-1. arXiv 2405.10184 — analyse mathématique du circuit de modification de la
-   chromatine. Décide du retrait de la famille 1 et peut-être de la 3.
-2. Sood et Zhang 2020, *Phys Rev E*, « Quantifying epigenetic stability with
-   minimum action paths ».
-3. Utsey et Keener 2020 — l'approximation de champ moyen y donne-t-elle les
-   états stationnaires sous forme exacte ?
+Liste mise à jour après la lecture des textes entiers par l'IA.
+
+1. Utsey et Keener 2020, *Bull Math Biol* — l'approximation de champ moyen
+   y donne-t-elle les états stationnaires sous forme exacte ? Décide du
+   sort de la famille 2.
+2. Chen, Al-Radhawi, Sontag 2020, *Epigenetics* — même question.
+3. Pour confirmer les retraits, trois vérifications courtes : Micheelsen et
+   al. 2010 (arXiv 1002.1600), équation 3 ; Jost 2014 (arXiv 1401.2749),
+   équations 5 et 6 et page 2 ; Movilla Miangolarra et Howard 2024 (arXiv
+   2407.06019), annexe A.
 4. Berry et al. 2017, *Cell Systems* — existe-t-il une version déterministe
    du modèle, et comment est-elle analysée ?
-5. De mémoire, non retrouvé : Jost 2014, *Phys Rev E*, « Bifurcation in
-   epigenetics ». Existe-t-il, et que démontre-t-il ? [M]
 
 ## 7. Questions ouvertes
 

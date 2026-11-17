@@ -247,3 +247,12 @@ Process note: commit `95f4a04` (the course) states in its message that this
 entry was recorded; the script that writes it had failed, and the entry was
 added in the following commit.
 
+## 2026-11-17 — G1b: the agent redoes the family 2 search
+
+`PREREG-G1-prior-art-screen.md` §5 said that after a failed retrieval control
+the family 2 search was "to be redone by a human". `PREREG-G1b` has the agent
+redo it with three new fixed queries while the human readings are pending.
+Direction of the deviation: neutral as to the hypothesis; it weakens the
+independence of the redo. The human redo remains owed and the family 2
+verdict stays provisional.
+

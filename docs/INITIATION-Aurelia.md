@@ -97,8 +97,8 @@ Chaque affirmation du projet est inscrite dans un registre
 |---|---|---|
 | A | Vérifié par Lean, sans rien admettre | 1 |
 | C | Calculé, et le calcul a été refait à l'identique | 4 |
-| L | Repris de la littérature, cité | 3 |
-| X | Non vérifié | 5 |
+| L | Repris de la littérature, cité | 4 |
+| X | Non vérifié | 4 |
 
 Une phrase comme « formellement vérifié » n'est permise que pour le niveau A.
 
@@ -129,16 +129,16 @@ interviens.
 - Preuve Lean : réparée, 21 théorèmes vérifiés. Ils portent sur de la
   géométrie, pas encore sur la biologie.
 - **Choix du modèle (étape en cours).** Trois familles d'interrupteurs
-  épigénétiques ont été confrontées à la littérature, à partir des seuls
-  résumés d'articles :
+  épigénétiques ont été confrontées à la littérature :
 
 | Famille | Verdict provisoire |
 |---|---|
-| Rétroaction sur les marques des nucléosomes | Retirée : des analyses mathématiques existent déjà |
-| Maintien de la méthylation de l'ADN | Sans conclusion : la recherche a manqué l'article fondateur |
-| Propagation de H3K27me3 par PRC2 | Conservée, faute d'avoir trouvé une analyse rigoureuse |
+| Rétroaction sur les marques des nucléosomes | Retirée : la condition de bistabilité est déjà publiée sous forme exacte |
+| Propagation de H3K27me3 par PRC2 | Retirée pour sa forme générale, couverte par les mêmes travaux |
+| Maintien de la méthylation de l'ADN | Conservée comme piste étroite : aucune formule exacte trouvée, mais deux articles restent à lire |
 
-Le détail est dans `results/g1_prior_art_screen.md`.
+Ces verdicts viennent d'articles lus en entier par l'IA, pas encore par une
+personne. Le détail est dans `results/g1b_fulltext_reading.md`.
 
 ## 8. Ta place dans le projet
 

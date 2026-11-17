@@ -246,3 +246,45 @@ Vos deux fichiers, puis le calcul du taux d'erreur de l'IA.
 
 Bien à toi,
 Xavier
+
+---
+
+## Cinquième envoi — 17 novembre 2026
+
+**Objet :** Programme oncologie et épigénétique — choix du modèle après lecture des articles, point du 17 novembre 2026
+
+Cher Henry,
+
+**1. Ce qui a été fait depuis le dernier mémo**
+- En attendant les lectures humaines, l'IA a lu en entier quatre articles
+  de mathématiques et refait la recherche sur la méthylation de l'ADN, selon
+  un protocole fixé d'avance (`protocol/PREREG-G1b-fulltext-reading.md`,
+  résultat dans `results/g1b_fulltext_reading.md`).
+
+**2. Ce que cela établit, et ce que cela n'établit pas**
+- Deux des trois familles de modèles sont **retirées** : la condition exacte
+  de bistabilité y est déjà publiée (trois articles, équations citées). Il
+  n'y a là rien à découvrir ; seule une vérification formelle d'un résultat
+  connu resterait possible, et elle serait présentée comme telle.
+- La troisième, le maintien de la méthylation de l'ADN, reste une **piste
+  étroite et provisoire** : aucune formule exacte trouvée, mais deux
+  articles non lus en entier pourraient la contenir.
+- Ces lectures sont celles d'une IA. Aucune personne ne les a confirmées.
+État du registre : 1 affirmation de niveau A, 4 de niveau C, 4 citées,
+4 non vérifiées.
+
+**3. Ce qui t'est demandé**
+Rien de plus que la dernière fois : les quatre lignes de la feuille de
+vérification.
+
+**4. Limites à garder en tête**
+Aucune recommandation diagnostique ou thérapeutique ne découle de ce travail.
+Une recherche trouve, elle n'exclut pas : « non trouvé » ne veut pas dire
+« n'existe pas ».
+
+**5. Prochaine étape**
+Lecture, par une personne, des deux articles qui décident du sort de la
+piste restante.
+
+Bien à toi,
+Xavier
