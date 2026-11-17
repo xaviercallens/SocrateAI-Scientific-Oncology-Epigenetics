@@ -95,7 +95,7 @@ Xavier
 
 ---
 
-## Deuxième envoi — 17 novembre 2026 (soir)
+## Deuxième envoi — 17 novembre 2026
 
 **Objet :** Programme oncologie et épigénétique — preuves Lean, point du 17 novembre 2026
 
