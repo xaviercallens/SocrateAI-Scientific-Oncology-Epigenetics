@@ -112,7 +112,8 @@ harness must first detect an injected effect in at least 50 % of replicates
 | Extracted values verified by a human | 0 of 40 (protocol registered for rows 1 to 10; not started) |
 | Lean files passing the strict gate | original: fails; repaired `TopoStability_v2.lean`: passes; `TopoStability_v3.lean` (pinned imports): passes; `ToySwitch.lean` (G3 positive control, known result): passes |
 | Pre-registered verdicts published, including negative ones | see `protocol/` |
-| G1 prior-art screen (agent full-text reading, no human reading) | family 1 withdrawn; family 3 withdrawn for its generic form; family 2 retained as a narrow candidate, provisional |
+| G1 prior-art screen (agent readings, no human reading) | **closed with a negative note, provisional**: all three families withdrawn (`results/g1c_semantic_screen.md` §5) |
+| Data anchor G4d: bimodality of CpG methylation, public arrays | PARTIAL: 89.8 % of 7,270 samples, bar 90 % |
 
 ## Out of scope
 
@@ -140,6 +141,13 @@ Phase 0; "formally verified" for anything below Tier A.
    1 to 4, blind to each other; this counts as the required human
    verification for the rows covered (10 of 40). Protocol:
    `protocol/PREREG-G0.1-human-verification.md`. Not started.
+6. **After G1 (2026-11-17).** All three families are withdrawn,
+   provisionally. The owner chooses between: (a) a formal-certificate track,
+   kernel-checking the published bistability conditions (Micheelsen 2010,
+   Jost 2014), described as certificates of known results; (b) screening
+   one of the narrower models of `results/g1c_semantic_screen.md` §7;
+   (c) keeping the programme an audit programme. G2 does not open until
+   this is decided.
 5. G1 (opened 2026-11-17): the choice of the model, after a human reading
    of the papers listed in `docs/ETUDE-BIOLOGIQUE-G1.md` §6. The screen in
    `results/g1_prior_art_screen.md` is provisional and decides nothing.

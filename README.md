@@ -226,11 +226,15 @@ originally found in these same data, so this confirms no biology.
 🧭 Where the programme goes next (AI-drafted 2026-11-17, not human-reviewed):
 [MANIFESTO.md](MANIFESTO.md) · [goal](program/GOAL.md) · [loop](program/LOOP.md) ·
 [claim ledger](program/CLAIMS.psv) · [references](program/REFERENCES.md).
-Model choice (G1), prior-art screen, no human reading yet: closed-form
-bistability conditions are already published for family 1 and for the generic
-form of family 3, both withdrawn; family 2 (DNA methylation) stays as a narrow,
-provisional candidate ([abstracts](results/g1_prior_art_screen.md),
-[full texts](results/g1b_fulltext_reading.md)). 🇫🇷 For Aurélia Callens, AI-drafted:
+**Model choice (G1) closed with a negative note, provisional, no human reading
+yet:** for all three candidate families of epigenetic switch, the bistability
+is already treated analytically in the literature
+([abstracts](results/g1_prior_art_screen.md),
+[full texts](results/g1b_fulltext_reading.md),
+[semantic screen](results/g1c_semantic_screen.md)). Data anchor: on 7,270
+public methylation arrays, 89.8 % of samples are called bimodal against a
+pre-registered bar of 90 %: verdict PARTIAL
+([log](results/methylation_bimodality_log.txt)). 🇫🇷 For Aurélia Callens, AI-drafted:
 [primer](docs/INITIATION-Aurelia.md) · [biological dossier to verify](docs/ETUDE-BIOLOGIQUE-G1.md) ·
 [seven-module course in biology and genetics built on the project](cours/README.md).
 

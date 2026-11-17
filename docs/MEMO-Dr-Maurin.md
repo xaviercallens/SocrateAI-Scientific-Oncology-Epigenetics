@@ -291,3 +291,51 @@ piste restante.
 
 Bien à toi,
 Xavier
+
+---
+
+## Sixième envoi — 17 novembre 2026
+
+**Objet :** Programme oncologie et épigénétique — étape du choix du modèle close, premières données réelles, point du 17 novembre 2026
+
+Cher Henry,
+
+**1. Ce qui a été fait depuis le dernier mémo**
+- Recherche bibliographique élargie : 686 résumés PubMed classés par un
+  modèle de langage spécialisé en biomédecine, mis à disposition sur Hugging
+  Face (`results/g1c_semantic_screen.md`).
+- Première analyse de données réelles : 7 270 échantillons humains publics
+  de méthylation de l'ADN, presque tous de sang
+  (`results/methylation_bimodality_log.txt`).
+
+**2. Ce que cela établit, et ce que cela n'établit pas**
+- La troisième et dernière famille de modèles est **retirée, sous réserve** :
+  un article de 2006 semble déjà contenir l'analyse (seul son résumé a été
+  lu). Les trois familles étant retirées, l'étape du choix du modèle est
+  **close par un résultat négatif, provisoire** : ce que nous voulions
+  démontrer sur ces modèles l'a déjà été par d'autres.
+- Données : la méthylation des sites mesurés se répartit bien en deux
+  groupes, presque jamais ou presque toujours méthylés, dans 89,8 % des
+  échantillons. Le seuil fixé d'avance était 90 % ; le verdict enregistré
+  est donc « partiel », et il n'a pas été arrondi. C'est un fait connu,
+  vérifié ici pour contrôler nos outils. Il ne démontre pas un mécanisme.
+État du registre : 2 affirmations de niveau A, 5 de niveau C, 4 citées,
+4 non vérifiées.
+
+**3. Ce qui t'est demandé**
+Rien de nouveau : les quatre lignes de la feuille de vérification. La suite
+du programme dépend maintenant d'une décision de Xavier (certifier
+formellement des résultats connus, examiner un modèle plus particulier, ou
+en rester à l'audit).
+
+**4. Limites à garder en tête**
+Aucune recommandation diagnostique ou thérapeutique ne découle de ce travail.
+Les lectures sont celles d'une IA, non confirmées par une personne. Les
+données sont du sang de personnes pour la plupart non atteintes de cancer,
+sur des sites choisis par les fabricants de puces.
+
+**5. Prochaine étape**
+Décision sur la suite ; lecture, par une personne, de l'article de 2006.
+
+Bien à toi,
+Xavier

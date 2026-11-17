@@ -96,7 +96,7 @@ Chaque affirmation du projet est inscrite dans un registre
 | Lettre | Sens | Aujourd'hui |
 |---|---|---|
 | A | Vérifié par Lean, sans rien admettre | 2 |
-| C | Calculé, et le calcul a été refait à l'identique | 4 |
+| C | Calculé, et le calcul a été refait à l'identique | 5 |
 | L | Repris de la littérature, cité | 4 |
 | X | Non vérifié | 4 |
 
@@ -135,10 +135,13 @@ interviens.
 |---|---|
 | Rétroaction sur les marques des nucléosomes | Retirée : la condition de bistabilité est déjà publiée sous forme exacte |
 | Propagation de H3K27me3 par PRC2 | Retirée pour sa forme générale, couverte par les mêmes travaux |
-| Maintien de la méthylation de l'ADN | Conservée comme piste étroite : aucune formule exacte trouvée, mais deux articles restent à lire |
+| Maintien de la méthylation de l'ADN | Retirée, sous réserve : un article de 2006 semble déjà contenir l'analyse |
 
-Ces verdicts viennent d'articles lus en entier par l'IA, pas encore par une
-personne. Le détail est dans `results/g1b_fulltext_reading.md`.
+Les trois pistes sont donc retirées, provisoirement : ce que le projet
+voulait démontrer sur ces modèles l'a déjà été. C'est un résultat négatif,
+et il est publié comme tel. Ces verdicts viennent de lectures faites par
+l'IA, pas encore par une personne. Le détail est dans
+`results/g1c_semantic_screen.md`.
 
 ## 8. Ta place dans le projet
 

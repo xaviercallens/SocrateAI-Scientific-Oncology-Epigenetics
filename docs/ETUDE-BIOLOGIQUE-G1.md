@@ -79,7 +79,12 @@ réseau de gènes [R : Chen, Al-Radhawi, Sontag 2020, *Epigenetics*,
 - Agents hypométhylants (azacitidine, décitabine) utilisés dans les
   syndromes myélodysplasiques et certaines leucémies.
 
-**Verdict : conservée comme piste étroite (provisoire).** La première
+**Mise à jour (recherche sémantique, `results/g1c_semantic_screen.md`) :
+retirée, sous réserve.** Un article de 2006 (Sontag, Lorincz et Singer,
+*J Theor Biol*) décrit un modèle de méthylation des CpG avec bifurcations
+et coexistence de deux états stables ; seul son résumé a été lu.
+
+**Verdict précédent : conservée comme piste étroite (provisoire).** La première
 recherche avait manqué l'article fondateur ; refaite, elle le retrouve.
 Aucune formule exacte ni preuve de la région de bistabilité d'un modèle
 déterministe de collaboration entre CpG n'a été trouvée. Deux articles non
@@ -139,7 +144,7 @@ n'ont pas été examinées.
 | Bistabilité annoncée dans la littérature | oui [R] | oui [R] | oui [R] |
 | Analyse exacte déjà publiée | oui, trois articles | non trouvée ; deux articles à lire | oui pour la forme générale |
 | Données expérimentales quantitatives | levure [R] | cellules de mammifères [R] | surtout la plante [R] |
-| Verdict | retirée | piste étroite, provisoire | retirée (forme générale) |
+| Verdict | retirée | retirée, sous réserve | retirée (forme générale) |
 
 Limite de la famille 3 à garder en tête : les mesures les plus fines
 viennent d'une plante. Passer à une cellule tumorale humaine est une
@@ -152,6 +157,9 @@ Pour chacune, la question est la même : la bistabilité y est-elle
 
 Liste mise à jour après la lecture des textes entiers par l'IA.
 
+0. **En premier :** Sontag, Lorincz, Singer 2006, *J Theor Biol* 242:890
+   (PMID 16806276) — les états d'équilibre et la bifurcation y sont-ils
+   calculés exactement ? Décide du sort de la famille 2.
 1. Utsey et Keener 2020, *Bull Math Biol* — l'approximation de champ moyen
    y donne-t-elle les états stationnaires sous forme exacte ? Décide du
    sort de la famille 2.
