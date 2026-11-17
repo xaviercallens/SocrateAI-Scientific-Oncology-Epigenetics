@@ -307,3 +307,20 @@ Direction of the deviation: favours a pass, and it is made after seeing a
 result. It is justified only by the control having been mis-sized; readers
 should weigh the second run accordingly. The first-run enclosures and the
 second-run enclosures are compared in the log of the second run.
+
+## 2026-11-17 — G3.2: two gate runs; hypotheses of three statements lighter than registered
+
+First gate run (`results/lean_gate_region_log_run1.txt`): the six registered
+theorems were clean in both environments, but the file also contains a
+helper lemma, `offdiag_h`, without its `#print axioms` line; the strict gate
+counts any unaudited theorem as a failure and printed NOT ESTABLISHED. The
+audit line was added (no proof or statement changed) and the gate rerun,
+as `PREREG-G3.2` §3 allows; both logs are kept.
+
+Statements as proved, against the registration: `asym_stable`,
+`no_asym_outside` and `diag_unique` were registered "for any positive
+constants"; the proofs need fewer positivity hypotheses and the Lean
+statements drop the unused ones (k1 in the first and third; k1 and k2 in the
+second). The theorems proved are therefore slightly stronger than
+registered, not different. No conclusion is changed.
+

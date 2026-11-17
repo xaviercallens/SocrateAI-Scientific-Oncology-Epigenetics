@@ -95,8 +95,8 @@ Chaque affirmation du projet est inscrite dans un registre
 
 | Lettre | Sens | Aujourd'hui |
 |---|---|---|
-| A | Vérifié par Lean, sans rien admettre | 3 |
-| C | Calculé, et le calcul a été refait à l'identique | 8 |
+| A | Vérifié par Lean, sans rien admettre | 4 |
+| C | Calculé, et le calcul a été refait à l'identique | 9 |
 | L | Repris de la littérature, cité | 5 |
 | X | Non vérifié | 4 |
 
@@ -156,6 +156,16 @@ l'IA, pas encore par une personne. Le détail est dans
   avec deux variables au lieu d'une. Réserves : la simplification est la
   nôtre, pas celle des auteurs ; personne n'a vérifié que les équations
   ont été bien recopiées ; les valeurs ne sont pas réalistes.
+
+- **Une région entière, pour un cas particulier.** Quand on impose au modèle
+  d'être symétrique (méthyler et déméthyler vont à la même vitesse), on sait
+  maintenant dire exactement pour quelles valeurs il a deux états stables :
+  il faut que l'entraide entre sites voisins dépasse un seuil, donné par une
+  formule. C'est démontré dans Lean (`lean/MethylationRegion.lean`) pour
+  toutes les valeurs à la fois, et retrouvé par un calcul indépendant sur
+  2 000 tirages. C'est la version à deux variables du seuil « a supérieur à
+  4 fois b » du module 4. Réserve : la symétrie est une commodité de calcul,
+  pas une propriété connue des cellules.
 
 ## 8. Ta place dans le projet
 

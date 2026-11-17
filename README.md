@@ -243,7 +243,12 @@ rigorously (half-width below 1e-22) and the Rust port of CVODE is measured
 against them: its true error reaches 7.8 times its tolerance test, never ten
 ([enclosure](results/enclosure_log.txt), [solver error](results/solver_error_log.txt));
 the first enclosure run was uninformative and a control was redesigned
-([first run](results/enclosure_log_run1.txt)). Data anchor: on 7,270
+([first run](results/enclosure_log_run1.txt)). For the symmetric sub-family of
+that model, the bistability region is proved exactly in Lean: two stable
+states and a saddle if and only if `k1 < b` and `4·k1·k2·b < a·(b − k1)²`
+([file](lean/MethylationRegion.lean), [scan](results/region_check_log.txt)).
+That sub-family is a slice of measure zero of the parameter space, and its
+symmetry is a mathematical convenience. Data anchor: on 7,270
 public methylation arrays, 89.8 % of samples are called bimodal against a
 pre-registered bar of 90 %: verdict PARTIAL
 ([log](results/methylation_bimodality_log.txt)). 🇫🇷 For Aurélia Callens, AI-drafted:

@@ -435,3 +435,47 @@ stables ; et la vérification, par une personne, de la recopie du modèle.
 
 Bien à toi,
 Xavier
+
+---
+
+## Neuvième envoi — 17 novembre 2026
+
+**Objet :** Programme oncologie et épigénétique — une région de bistabilité démontrée, point du 17 novembre 2026
+
+Cher Henry,
+
+**1. Ce qui a été fait depuis le dernier mémo**
+- Pour une version symétrique du modèle de méthylation (méthyler et
+  déméthyler aux mêmes vitesses), la condition exacte pour que le modèle ait
+  deux états stables a été trouvée et démontrée dans Lean
+  (`lean/MethylationRegion.lean`).
+- Un calcul indépendant sur 2 000 jeux de valeurs tirés au hasard retrouve
+  la même frontière (`results/region_check_log.txt`).
+
+**2. Ce que cela établit, et ce que cela n'établit pas**
+Établi (niveau A) : dans ce cas symétrique, le modèle a deux états stables
+séparés par un seuil si et seulement si l'entraide entre sites voisins
+dépasse une valeur donnée par une formule simple ; sinon il n'a qu'un seul
+état. Ce n'est plus un exemple isolé mais toute une région de valeurs.
+Non établi : que les cellules soient symétriques de cette façon (rien ne le
+suggère : c'est une commodité de calcul) ; que le résultat s'étende au
+modèle général ; que la recopie du modèle publié soit exacte ; que ce
+résultat soit nouveau (il est élémentaire, et du même type que des analyses
+publiées pour des modèles voisins).
+État du registre : 4 affirmations de niveau A, 9 de niveau C, 5 citées,
+4 non vérifiées.
+
+**3. Ce qui t'est demandé**
+Rien de nouveau : les quatre lignes de la feuille de vérification.
+
+**4. Limites à garder en tête**
+Aucune recommandation diagnostique ou thérapeutique ne découle de ce travail.
+Ce sont des énoncés sur des équations.
+
+**5. Prochaine étape**
+Ce qui peut encore avancer sans relecture humaine est limité : étendre la
+région au-delà du cas symétrique. Le reste attend la vérification de la
+recopie du modèle et vos deux fichiers.
+
+Bien à toi,
+Xavier
