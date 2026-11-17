@@ -1,0 +1,16 @@
+name: claim-ledger
+on:
+  push:
+  pull_request:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Gate self-test (1 positive, 8 negative controls)
+        run: python3 sim/check_ledger.py --selftest
+      - name: Ledger check
+        run: python3 sim/check_ledger.py

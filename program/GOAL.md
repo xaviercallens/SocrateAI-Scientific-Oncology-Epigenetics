@@ -48,6 +48,8 @@ in the ledger.
 - G0.3 Reconcile documentation: `INSTRUCTIONS.md` §5 says the prostate control
   was not launched; `README.md` reports its verdict.
 - G0.4 Claim ledger live and checked in CI (`python3 sim/check_ledger.py`).
+  Workflow added 2026-11-17 (`.github/workflows/ledger.yml`); see the
+  Measures table for whether it has run.
 
 ### G1 — Choose the model (weeks)
 
@@ -105,7 +107,7 @@ harness must first detect an injected effect in at least 50 % of replicates
 |---|---|
 | Tier A rows reproduced by a party other than the producer | 0 (one Tier A row exists since 2026-11-17, checked under two toolchains by its producer) |
 | Tier C rows whose script output matches the committed log | 4 (reproduced this session, see ledger) |
-| Extracted values verified by a human | 0 of 40 |
+| Extracted values verified by a human | 0 of 40 (protocol registered for rows 1 to 10; not started) |
 | Lean files passing the strict gate | original: fails; repaired `TopoStability_v2.lean`: passes |
 | Pre-registered verdicts published, including negative ones | see `protocol/` |
 | G1 prior-art screen (abstract level, no human reading) | family 1 withdrawn, family 2 uninformative, family 3 retained; all provisional |
@@ -131,7 +133,11 @@ Phase 0; "formally verified" for anything below Tier A.
    student's (`REFERENCES.md` §3b). Verdicts that depend on them stay
    provisional until a qualified person confirms.
 3. Compute budget for G2 enclosures (the Robertson run took 8.31 core-hours).
-4. Who performs G0.1; it cannot be an AI agent.
+4. ~~Who performs G0.1; it cannot be an AI agent.~~ **Decided 2026-11-17
+   (owner):** Aurélia Callens checks rows 1 to 10, Dr Maurin re-checks rows
+   1 to 4, blind to each other; this counts as the required human
+   verification for the rows covered (10 of 40). Protocol:
+   `protocol/PREREG-G0.1-human-verification.md`. Not started.
 5. G1 (opened 2026-11-17): the choice of the model, after a human reading
    of the papers listed in `docs/ETUDE-BIOLOGIQUE-G1.md` §6. The screen in
    `results/g1_prior_art_screen.md` is provisional and decides nothing.

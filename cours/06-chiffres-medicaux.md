@@ -79,9 +79,10 @@ ne l'est peut-être pas. La feuille `data/VERIFICATION-SHEET.md` attend
 cette vérification : 40 lignes, environ une minute chacune.
 
 C'est un exercice à ta portée : il s'agit de retrouver un nombre dans un
-article et de le comparer. Si Xavier et Henry sont d'accord, tu peux en
-faire dix, et Henry en recontrôler quelques-unes. À eux de décider si cela
-compte comme la vérification exigée.
+article et de le comparer. Xavier a décidé le 17 novembre 2026 que ta
+vérification de dix lignes, recoupée par Henry sur quatre, compte comme la
+première vérification humaine du projet. La marche à suivre est dans
+[`TP-verification.md`](TP-verification.md).
 
 ## Exercices
 

@@ -199,3 +199,47 @@ contribue, sans suffire à elle seule.
 
 Bien à toi,
 Xavier
+
+---
+
+## Quatrième envoi — 17 novembre 2026
+
+**Objet :** Programme oncologie et épigénétique — vérification des valeurs, point du 17 novembre 2026
+
+Cher Henry,
+
+**1. Ce qui a été fait depuis le dernier mémo**
+- Xavier a décidé que la vérification humaine des valeurs de l'étude II
+  commencerait ainsi : Aurélia vérifie les lignes 1 à 10 de
+  `data/VERIFICATION-SHEET.md`, et tu revérifies les lignes 1 à 4, chacun
+  sans voir le travail de l'autre
+  (`protocol/PREREG-G0.1-human-verification.md`).
+- Deux fichiers vides attendent : `data/verification/aurelia.psv` et
+  `data/verification/henry.psv`. Aucune IA n'y écrit.
+- Le registre des affirmations est désormais contrôlé automatiquement à
+  chaque dépôt de fichiers.
+
+**2. Ce que cela établit, et ce que cela n'établit pas**
+Rien encore : aucune valeur n'a été vérifiée. Le protocole fixe d'avance ce
+qui sera publié, y compris si l'IA s'est trompée, et y compris si Aurélia
+et toi n'êtes pas d'accord.
+État du registre : 1 affirmation de niveau A, 4 de niveau C, 3 citées,
+5 non vérifiées.
+
+**3. Ce qui t'est demandé**
+Quatre lignes, environ une demi-heure : pour les articles 1 à 4 de la
+feuille, retrouver dans le résumé la corrélation au niveau des essais, son
+intervalle, et dire si c'est bien un lien entre effets du traitement. Ces
+quatre intervalles sont anormalement étroits ; nous n'espérons pas que tu
+les confirmes. Merci de remplir ton fichier avant d'en parler avec Aurélia.
+
+**4. Limites à garder en tête**
+Aucune recommandation diagnostique ou thérapeutique ne découle de ce travail.
+Dix lignes sur quarante seront couvertes ; les trente autres resteront non
+vérifiées et seront annoncées comme telles.
+
+**5. Prochaine étape**
+Vos deux fichiers, puis le calcul du taux d'erreur de l'IA.
+
+Bien à toi,
+Xavier
