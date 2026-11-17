@@ -523,3 +523,42 @@ suite dépend de la vérification de la recopie du modèle et de vos fichiers.
 
 Bien à toi,
 Xavier
+
+---
+
+## Onzième envoi — 17 novembre 2026
+
+**Objet :** Programme oncologie et épigénétique — un livre d'étudiant à relire avant publication, point du 17 novembre 2026
+
+Cher Henry,
+
+**1. Ce qui a été fait depuis le dernier mémo**
+- L'ensemble du travail a été rédigé sous la forme d'un petit livre pour
+  étudiants, en anglais, 34 pages
+  (`paper/book/epigenetic_switch_student_book.pdf`) : la biologie expliquée
+  aux informaticiens, les mathématiques et l'informatique expliquées aux
+  médecins, la méthode, les résultats, douze erreurs commises en route et
+  la manière dont chacune a été vue, des exercices corrigés.
+- Il est déposé sur Zenodo à l'état de **brouillon non publié**. Rien n'est
+  public. Ton nom et celui d'Aurélia y figurent comme auteurs.
+
+**2. Ce que cela établit, et ce que cela n'établit pas**
+Rien de nouveau par rapport aux mémos précédents. La page de titre dit que
+le texte n'a été relu par personne et qu'il a été rédigé par une IA.
+
+**3. Ce qui t'est demandé**
+Lire au moins le chapitre 3 (médecine : cancer et épigénétique, critères de
+substitution) et l'encadré de la page de titre, et dire si tu acceptes que
+ton nom y figure. Les énoncés cliniques du chapitre 3 sont signalés comme
+non vérifiés : c'est là que ta lecture compte le plus. Une publication sur
+Zenodo est définitive ; elle n'aura lieu qu'après ton accord et celui
+d'Aurélia.
+
+**4. Limites à garder en tête**
+Aucune recommandation diagnostique ou thérapeutique ne découle de ce travail.
+
+**5. Prochaine étape**
+Vos lectures, les corrections, puis la publication si vous êtes d'accord.
+
+Bien à toi,
+Xavier

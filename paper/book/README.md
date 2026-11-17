@@ -9,3 +9,12 @@ the co-authors have read it.
   filled at build time: `AUTHORBLOCK`, `STATUSLINE`, `COMMITHASH`.
 - `epigenetic_switch_student_book.pdf` — built with `pdflatex` (three passes).
   The commit it cites is the one that contains the source it was built from.
+
+## Zenodo
+
+Unpublished draft created 2026-11-17: deposit 24307467, reserved DOI
+10.5281/zenodo.24307467 (**not active until the draft is published**), files
+`epigenetic_switch_student_book.pdf` and `repository-snapshot-5ec905d.zip`.
+Details in `ZENODO-DRAFT.json`. Owner's decision of the same day: draft only,
+until the co-authors have read the text. Do not cite the DOI before then.
+
