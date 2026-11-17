@@ -92,3 +92,53 @@ de l'art antérieur sur la première famille de modèles.
 
 Bien à toi,
 Xavier
+
+---
+
+## Deuxième envoi — 17 novembre 2026 (soir)
+
+**Objet :** Programme oncologie et épigénétique — preuves Lean, point du 17 novembre 2026
+
+Cher Henry,
+
+**1. Ce qui a été fait depuis le dernier mémo**
+- La boucle a tourné deux fois, sur le même point : la preuve formelle
+  `lean/TopoStability.lean`, jamais compilée jusqu'ici.
+- Premier tour (`protocol/PREREG-G0.2-lean-gate.md`) : le fichier d'origine
+  **ne compile pas** avec la version actuelle de la bibliothèque Mathlib.
+  Six erreurs dans quatre théorèmes ; cinq des onze théorèmes contrôlés
+  reposent alors sur un « sorry », c'est-à-dire sur rien.
+- Second tour (`protocol/PREREG-G0.2b-lean-repair.md`) : quatre démonstrations
+  ont été réécrites dans `lean/TopoStability_v2.lean`, sans toucher à aucun
+  énoncé ni à aucune définition (vérifié par programme). Les 21 théorèmes
+  passent le contrôle strict sous deux versions de Lean.
+
+**2. Ce que cela établit, et ce que cela n'établit pas**
+Établi (niveau A, première ligne de ce niveau dans le registre) : les 21
+énoncés mathématiques du fichier réparé sont vérifiés par le noyau de Lean,
+sans axiome ajouté.
+Non établi : que le fichier d'origine ait jamais été correct ; la phrase du
+README qui l'affirmait est maintenant signalée comme non étayée. Ces
+théorèmes portent sur la stabilité d'une construction géométrique, pas sur
+une cellule, une tumeur ou un patient. La réparation et le contrôle viennent
+de la même IA ; aucune personne n'a relu les démonstrations.
+État du registre : 1 affirmation de niveau A, 4 de niveau C, 1 citée,
+4 non vérifiées.
+
+**3. Ce qui t'est demandé**
+Rien cette fois, pour information. La feuille `data/VERIFICATION-SHEET.md`
+reste le point bloquant.
+
+**4. Limites à garder en tête**
+Aucune recommandation diagnostique ou thérapeutique ne découle de ce travail.
+Les textes, le code et les preuves sont produits par une IA ; aucun n'est
+présenté comme relu par toi. Le résultat vaut pour deux versions précises de
+Lean et de Mathlib.
+
+**5. Prochaine étape**
+Revue de l'art antérieur sur la première famille de modèles (rétroaction sur
+les modifications des nucléosomes), dès que l'étude biologique d'Aurélia est
+dans le dépôt, ou à défaut à partir des références à vérifier.
+
+Bien à toi,
+Xavier

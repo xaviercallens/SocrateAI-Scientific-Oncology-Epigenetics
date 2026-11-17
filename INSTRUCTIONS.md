@@ -18,7 +18,7 @@ résultats ; ce fichier dit comment installer, reproduire, prolonger et publier.
 | `data/` | Valeurs extraites des publications, feuille de vérification humaine |
 | `sim/` | Tous les scripts, graines fixées |
 | `results/` | Journaux produits par ces scripts |
-| `lean/` | Preuves Lean 4, **non compilées** |
+| `lean/` | Preuves Lean 4 : l'original ne compile pas ; `TopoStability_v2.lean` passe le contrôle strict (17 nov. 2026) |
 
 Les cinq volets : I. homologie persistante (résultat négatif) ; II.
 déterminance des critères de substitution ; III. veille épigénétique ; IV.
@@ -63,7 +63,12 @@ git log --format='%h %ci %s' -- protocol/ results/
 Chaque fichier `protocol/PREREG-*.md` doit apparaître dans un commit
 **antérieur** à celui du journal de résultats correspondant.
 
-## 5. Cas de vérification positive (essai prostate) — pas encore lancé
+## 5. Cas de vérification positive (essai prostate) — lancé le 16 novembre 2026
+
+> **Mise à jour du 17 novembre 2026.** Le texte ci-dessous date d'avant
+> l'exécution. Le contrôle a été lancé une fois ; verdict « non informatif »
+> (36 % de détection pour 50 % requis). Voir `README.md` section VI et
+> `protocol/AMENDMENTS.md`. Ne pas le relancer.
 
 Protocole : `protocol/PREREG-prostate-positive-control.md`. Le code est gelé
 et n'a tourné que sur données synthétiques.

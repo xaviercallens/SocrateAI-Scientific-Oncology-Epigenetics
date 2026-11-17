@@ -103,10 +103,10 @@ harness must first detect an injected effect in at least 50 % of replicates
 
 | Measure | Today (2026-11-17) |
 |---|---|
-| Tier A rows reproduced by a party other than the producer | 0 |
+| Tier A rows reproduced by a party other than the producer | 0 (one Tier A row exists since 2026-11-17, checked under two toolchains by its producer) |
 | Tier C rows whose script output matches the committed log | 4 (reproduced this session, see ledger) |
 | Extracted values verified by a human | 0 of 40 |
-| Lean files passing the strict gate | 0 of 1 |
+| Lean files passing the strict gate | original: fails; repaired `TopoStability_v2.lean`: passes |
 | Pre-registered verdicts published, including negative ones | see `protocol/` |
 
 ## Out of scope

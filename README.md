@@ -244,6 +244,13 @@ originally found in these same data, so this confirms no biology.
    11, not 12. Until a repaired file passes the gate, the sentence in
    section I ("no `sorry` and no added axiom") is unsupported. Log:
    `results/lean_gate_log.txt`.
+   **Repair, same day, pre-registered (`protocol/PREREG-G0.2b-lean-repair.md`):
+   established for `lean/TopoStability_v2.lean`.** Four proof bodies were
+   rewritten; all 21 statements and every definition are mechanically
+   identical to the original. All 21 theorems are clean under two pins
+   (Lean v4.34.1 and v4.34.0-rc2). The repair was written by the same AI
+   agent that ran the gate, and no human has read the proofs. Log:
+   `results/lean_gate_v2_log.txt`.
 3. **Dr Maurin has not signed off** the non-therapeutic scope callout — which
    now covers a much larger body of work than when it was drafted.
 4. **One database.** Embase, Scopus and Web of Science were unreachable.
