@@ -113,6 +113,7 @@ harness must first detect an injected effect in at least 50 % of replicates
 | Lean files passing the strict gate | original: fails; repaired `TopoStability_v2.lean`: passes; `TopoStability_v3.lean` (pinned imports): passes; `ToySwitch.lean` (G3 positive control, known result): passes |
 | Pre-registered verdicts published, including negative ones | see `protocol/` |
 | G1 prior-art screen (agent readings, no human reading) | **closed with a negative note, provisional**: all three families withdrawn (`results/g1c_semantic_screen.md` §5) |
+| G1d narrower candidate | Bonsu et al. 2026 three-state collaborative methylation model, mean-field reduction: retained, provisional (`program/MODEL.md`) |
 | Data anchor G4d: bimodality of CpG methylation, public arrays | PARTIAL: 89.8 % of 7,270 samples, bar 90 % |
 
 ## Out of scope

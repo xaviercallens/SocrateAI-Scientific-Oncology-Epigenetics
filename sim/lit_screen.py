@@ -35,6 +35,11 @@ PROBE = ("We prove analytically that the deterministic mean-field model of DNA "
          "methylation maintenance with collaboration between CpG sites is bistable, "
          "and we derive the exact parameter region of bistability in closed form.")
 KNOWN = {"24288373": "Haerter et al.", "32613387": "Utsey and Keener"}
+# G1d: another probe and known-item set can be given without changing the corpus.
+if os.environ.get("LIT_PROBE"):
+    PROBE = os.environ["LIT_PROBE"]
+    KNOWN = dict(kv.split("=", 1) for kv in os.environ.get("LIT_KNOWN", "").split(";") if kv)
+TAG = os.environ.get("LIT_TAG", "g1c")
 TOP_READ, TOP_CONTROL = 30, 60
 CACHE = Path(os.environ.get("LIT_CACHE", "/mnt/data/xdev-cache/elenchus-lit"))
 EUTILS = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/"
@@ -109,7 +114,7 @@ def embed(texts: list[str]):
 
 def main() -> int:
     CACHE.mkdir(parents=True, exist_ok=True)
-    print("G1c — SEMANTIC LITERATURE SCREEN, family 2")
+    print(f"SEMANTIC LITERATURE SCREEN — run {TAG}")
     print(f"  model {MODEL} @ {REVISION}")
     print(f"  probe: {PROBE}\n")
     source: dict[str, list[str]] = {}
@@ -162,10 +167,9 @@ def main() -> int:
               f"{','.join(source[p])} | {r['title'][:150]}")
         if len(top) == TOP_READ:
             break
-    (CACHE / "g1c_top.json").write_text(json.dumps([recs[p] for p in top], indent=1))
+    (CACHE / f"{TAG}_top.json").write_text(json.dumps([recs[p] for p in top], indent=1))
     print(f"\nCONTROLS {'PASSED' if ok else 'FAILED'}")
-    print("The verdict needs the agent's reading of the abstracts above: see "
-          "results/g1c_semantic_screen.md.")
+    print("The verdict needs the agent's reading of the abstracts above.")
     return 0 if ok else 1
 
 
