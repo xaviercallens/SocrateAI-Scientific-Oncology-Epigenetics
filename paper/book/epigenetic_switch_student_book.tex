@@ -1,0 +1,807 @@
+\documentclass[11pt,a4paper]{report}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parskip}{0.5em}\setlength{\parindent}{0pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem*{remark}{Remark}
+\newtcolorbox{keybox}[1]{colback=gray!6,colframe=gray!55,title=#1,fonttitle=\bfseries,breakable}
+\newtcolorbox{warnbox}[1]{colback=red!3,colframe=red!45!black,title=#1,fonttitle=\bfseries,breakable}
+\newcommand{\tierA}{\textbf{[A]}}\newcommand{\tierC}{\textbf{[C]}}
+\newcommand{\tierL}{\textbf{[L]}}\newcommand{\tierX}{\textbf{[X]}}
+\newcommand{\repo}{\url{https://github.com/xaviercallens/SocrateAI-Scientific-Oncology-Epigenetics}}
+\renewcommand{\chaptername}{Chapter}
+
+\begin{document}
+\begin{titlepage}
+\centering
+{\Large A student's book\par}\vspace{1.2cm}
+{\Huge\bfseries Epigenetic Memory as a Switch\par}\vspace{0.5cm}
+{\Large Checkable mathematics for medicine:\\ a DNA-methylation model, its proofs, its numerics,\\ and an honest record of what failed\par}
+\vspace{1.4cm}
+{\large AUTHORBLOCK\par}
+\vspace{1.0cm}
+{\large Preprint, version 1 --- 17 November 2026\par}
+\vspace{1.0cm}
+\begin{warnbox}{Status of this document --- read first}
+\raggedright
+\textbf{Not peer-reviewed.} This is a preprint released for review. At the date above
+\textbf{no person has reviewed} the text, the transcription of the published model it uses,
+or the proofs. STATUSLINE
+
+\textbf{Drafted by an AI.} The text, code, literature readings and proofs were produced by a
+large language model (Claude, Anthropic) working under the direction of the first author.
+The model is not an author. Every claim carries a tier that says how it was checked.
+
+\textbf{No clinical content.} Nothing here is a diagnostic or therapeutic recommendation.
+The results are statements about equations and about public data.
+\end{warnbox}
+\vfill
+{\small Repository: \repo\\ commit \texttt{COMMITHASH}. Text: CC BY 4.0. Code: MIT.}
+\end{titlepage}
+
+\tableofcontents
+
+\chapter*{How to read this book}
+\addcontentsline{toc}{chapter}{How to read this book}
+
+This book is written for two readers who rarely share a classroom: a student of medicine or
+biology, and a student of mathematics or computing. Each will find one part easy and another
+new. Chapters 2 and 3 explain the biology and the medicine to the computational reader.
+Chapters 4 and 5 explain the mathematics and the computing to the medical reader. From
+Chapter 6 on, both are needed.
+
+The subject is narrow on purpose. We ask how a cell can remember which of its genes are
+switched off, we take one mathematical model of that memory from the recent literature, and
+we establish a small number of statements about it in a way that a reader can check without
+trusting us. Along the way we report every result that came out negative, and every mistake
+we caught in our own work, because that is where most of the learning was.
+
+\begin{keybox}{The four tiers used throughout}
+\begin{tabular}{@{}lp{11.5cm}@{}}
+\tierA & Kernel-checked: proved in the Lean~4 proof assistant, with an audit showing that no
+unproved assumption was used.\\
+\tierC & Computed and audited: produced by a script in the repository, with controls, and
+reproducible by a stated command.\\
+\tierL & Cited from the literature; we say whether we read the full text or only the abstract.\\
+\tierX & Unverified.\\
+\end{tabular}
+
+The phrase ``formally verified'' is used only for tier~A. At the date of this version the
+ledger holds 5 claims at tier A, 10 at tier C, 5 at tier L and 4 at tier X.
+\end{keybox}
+
+Each chapter ends with a short list of what it established and what it did not. Exercises
+with solutions are in Chapter~\ref{ch:exercises}; a glossary closes the book.
+
+%======================================================================
+\part{Background for two audiences}
+
+\chapter{The question}
+
+Every cell of a person carries the same DNA. A liver cell and a neuron nevertheless differ,
+and each passes its identity on when it divides. That identity is not written in the
+sequence of the DNA. It is carried by chemical marks placed on the DNA and on the proteins
+around which the DNA is wound. The study of these marks is \emph{epigenetics}.
+
+A mark behaves like a switch: a region is marked or it is not, and it stays that way through
+cell division without anything holding it there. In many cancers the enzymes that write or
+erase these marks are mutated or misregulated, and genes that should stay off are turned on,
+or the reverse. Drugs have been developed against several of these enzymes.
+
+A switch that holds its position is, in mathematics, a system with two stable states. The
+question of this book is modest:
+
+\begin{quote}
+\emph{Take one published model of epigenetic memory. What can be said about its two stable
+states that a reader can check line by line, by machine, without trusting the authors?}
+\end{quote}
+
+``Solving cancer'' is not on offer. What is on offer is a method for making a small number
+of statements that do not rest on anyone's authority, together with a worked example.
+
+\chapter{Biology for the computational reader}
+
+\section{From DNA to protein}
+DNA is a long molecule made of two strands. Each strand is a sequence of four letters, the
+bases A, T, C and G, and the strands pair by a fixed rule: A with T, C with G. A \emph{gene}
+is a segment of DNA that holds the recipe for a molecule, usually a protein. A gene is
+\emph{expressed} (switched on) when it is copied into messenger RNA, which is then
+translated into protein. All cells hold the same genes; they differ in which ones they
+express.
+
+A \emph{mutation} changes the sequence and is inherited by all daughter cells: it is a
+genetic change. A gene that is intact but not expressed in a tissue is a different matter:
+the sequence is unchanged, its use differs.
+
+\section{Chromatin and marks}
+The DNA of a human cell, about two metres long, is packed into a nucleus a few thousandths
+of a millimetre across. The unit of packing is the \emph{nucleosome}: about 147 base pairs
+of DNA wound around eight histone proteins. DNA together with its proteins is called
+\emph{chromatin}.
+
+Two families of marks matter here.
+\begin{itemize}[leftmargin=1.4em]
+\item \textbf{DNA methylation.} A methyl group is added to a cytosine that is followed by a
+guanine, a site written CpG. A promoter rich in methylated CpGs is usually silent. The
+writing enzymes are the DNA methyltransferases, DNMT1, DNMT3A and DNMT3B; the TET enzymes
+start the erasure.
+\item \textbf{Histone marks.} The tails of histones can carry chemical groups. The name
+H3K27me3 reads: histone H3, lysine (K) number 27, three methyl groups. This mark goes with
+silent genes and is written by a complex called PRC2, whose catalytic subunit is EZH2.
+\end{itemize}
+
+\section{Write, read, erase --- and the problem of replication}
+Some proteins both read a mark and write the same mark on neighbours. That is a positive
+feedback: the more marks, the more are written.
+
+When DNA is copied, the old nucleosomes are shared at random between the two daughter
+molecules and completed with new, unmarked ones; and the new DNA strand is unmethylated, so
+each methylated CpG becomes \emph{hemimethylated} (methylated on one strand only). Without
+repair, marks would be halved at each division. The read--write feedback restores them. This
+is the proposed mechanism of epigenetic memory, and the reason a three-state description of
+a CpG site (unmethylated, hemimethylated, methylated) appears in the model of
+Chapter~\ref{ch:model}.
+
+\begin{keybox}{Established in this chapter}
+Nothing new. This is textbook material, written by an AI and not reviewed; a student
+should hold it against a textbook and report any disagreement.
+\end{keybox}
+
+\chapter{Medicine for the computational reader}
+
+\section{Cancer and epigenetics}
+A cancer arises from cells that divide without obeying the usual controls. Two families of
+genes are involved: \emph{oncogenes}, which push division and act like a stuck accelerator
+when overactive, and \emph{tumour suppressor genes}, which act as brakes and usually have to
+be lost on both copies. A suppressor gene can be lost by mutation, or silenced by marks with
+its sequence intact; for the cell the effect is the same. The difference matters: a
+mutation is permanent, a mark is in principle reversible.
+
+\begin{warnbox}{Unverified in this version}
+The following statements were written from the language model's memory, with no source
+opened, and are flagged for verification by the human co-authors: mutations of
+\emph{DNMT3A} and \emph{TET2} in myeloid malignancies; \emph{IDH1/2} mutations producing a
+metabolite that inhibits TET enzymes; activating \emph{EZH2} mutations in some lymphomas;
+the H3K27M histone mutation in diffuse midline gliomas; promoter methylation of \emph{MLH1}
+and \emph{MGMT}; hypomethylating agents (azacitidine, decitabine); the EZH2 inhibitor
+tazemetostat. They are listed so that the reader knows where the clinical interest lies,
+not as established facts of this work. \tierX
+\end{warnbox}
+
+\section{Reading a number in a clinical paper}
+\label{sec:surrogate}
+What matters to a patient is to live longer or better. Measuring survival takes years, so
+trials often measure something earlier, such as tumour shrinkage: a \emph{surrogate
+endpoint}. It is useful only if a treatment that improves it also improves survival. This is
+assessed across many trials by a number $R^2$ between 0 and 1, conventionally read as weak
+(below 0.50), moderate (0.50 to 0.70) or strong (0.70 and above).
+
+An $R^2$ computed from fifteen trials is an estimate. Its 95\,\% confidence interval gives
+the range of values compatible with the data. An earlier study of this programme applied one
+rule to 40 published analyses: \emph{does the authors' own interval fit inside a single
+category?} In 29 of 40 (72\,\%) it did not; in 16 the interval was compatible with both
+``weak'' and ``strong''. \tierC{} for the arithmetic. The 40 values were extracted from the
+papers by a language model and \textbf{no person has verified one of them} \tierX; a
+verification by two human readers is registered and has not started.
+
+The lesson carried into the rest of the book: a requested or announced precision is not the
+precision obtained. Chapter~\ref{ch:numerics} shows the same thing for a numerical solver.
+
+%======================================================================
+\chapter{Mathematics for the medical reader}
+\label{ch:maths}
+
+\section{Rates, and what ``steady'' means}
+Let $m$ be the proportion of marked nucleosomes in a region, between 0 and 1. A model states
+how fast $m$ changes. A toy example, close to a published two-state model
+\cite{micheelsen2010}:
+\[
+\frac{dm}{dt} \;=\; a\,m^2(1-m) \;-\; b\,m .
+\]
+The first term is the gain: it needs an unmarked nucleosome, $(1-m)$, and \emph{two} marked
+ones that cooperate, $m^2$; $a$ measures the strength of the writing enzyme. The second term
+is the loss.
+
+A \emph{steady state} is a value of $m$ at which the rate is zero. With $a=16$, $b=3$,
+\[
+16\,m^2(1-m)-3m \;=\; -\,m\,(4m-1)(4m-3),
+\]
+so the steady states are exactly $m=0$, $m=\tfrac14$ and $m=\tfrac34$.
+
+\section{Stable, unstable, bistable}
+Look at the sign of the rate on each side. Between 0 and $\tfrac14$ it is negative and $m$
+falls to 0. Between $\tfrac14$ and $\tfrac34$ it is positive and $m$ rises to $\tfrac34$.
+Above $\tfrac34$ it is negative. So 0 and $\tfrac34$ attract (they are \emph{stable}) and
+$\tfrac14$ repels (it is the \emph{threshold}). A system with two stable states is
+\emph{bistable}: ``off'' at 0, ``on'' at $\tfrac34$. After a replication that halves the
+marks, $\tfrac34$ becomes $\tfrac38$, still above the threshold: the memory survives.
+
+\section{Weakening the enzyme}
+For $m>0$ the steady states solve $a\,m(1-m)=b$. Since $m(1-m)\le\tfrac14$, there is a
+solution only if $a\ge 4b$. Below that value the ``on'' state does not exist. So there is a
+critical activity of the enzyme under which the memory is lost, abruptly. These facts are
+kernel-checked \tierA{} in \texttt{lean/ToySwitch.lean}: the three zeros, the three signs,
+no positive steady state when $a<4b$, two when $a>4b$. They are elementary and known; the
+file is a worked example of what ``checked by machine'' means.
+
+If cooperation is removed ($m^2$ replaced by $m$) the equation has a single stable state:
+no switch. This theme, cooperation is needed for memory, returns in Theorem~\ref{thm:nec}.
+
+\section{Two variables}
+With two variables $u$ and $m$, a steady state is a point where both rates vanish. Its
+stability is read from the $2\times 2$ matrix of partial derivatives of the rates, the
+\emph{Jacobian} $J$. If its trace is negative and its determinant positive, small
+perturbations die out: the state is stable. If the determinant is negative, the state is a
+\emph{saddle}: it attracts along one direction and repels along another, and plays the role
+of the threshold. This criterion is a classical theorem (Lyapunov's indirect method). We
+\textbf{use it without proving it}; what we prove are the signs.
+
+%======================================================================
+\chapter{Computing for the medical reader}
+\label{ch:computing}
+
+\section{Solvers and tolerances}
+A computer follows a differential equation step by step. A solver such as CVODE chooses its
+steps so that the error \emph{of each step} stays below a requested tolerance. The error
+accumulated over many steps is not controlled directly. Reading the tolerance as the
+accuracy of the result is a common mistake.
+
+\section{Validated enclosures}
+A \emph{validated enclosure} is a pair of bounds between which the true solution provably
+lies. Ours works in exact fractions. An approximate solution is built as a chain of
+polynomials. Its \emph{defect}, the amount by which it fails to satisfy the equation, is
+itself a polynomial and can be bounded exactly. A lemma on the \emph{logarithmic norm} of
+the Jacobian then converts the defect into a bound on the distance to the true solution.
+This lemma is classical; \textbf{we use it in prose and did not formalise it}, so results
+that depend on it are tier C, not tier A.
+
+\section{Proof assistants}
+Lean~4 is a program that checks a mathematical proof step by step and accepts nothing on
+faith. With the library Mathlib it knows real numbers, derivatives and square roots. A
+proof may still cheat by containing the placeholder \texttt{sorry} or an added axiom, so
+each theorem is followed by an audit, \texttt{\#print axioms}, and our gate accepts only
+the three standard axioms of classical mathematics. The gate is tested each time on a true
+theorem it must accept and on three faulty files it must reject, and each file is checked
+again under a second version of Lean.
+
+Lean checks that a proof establishes its statement. It does not check that the statement
+says what the prose around it claims, nor that the equations describe a cell.
+
+\section{Finding papers with a language model}
+Keyword search fails when authors use other words than ours. We also ranked 686 PubMed
+abstracts by their similarity to a sentence describing the result we were looking for,
+using an openly available embedding model \cite{neuml}. Such a model ranks by resemblance,
+not by truth; its use here is controlled by known papers that must come out near the top
+and unrelated ones that must come out at the bottom.
+
+%======================================================================
+\part{Method}
+
+\chapter{The Elenchus loop}
+\label{ch:method}
+
+\emph{Elenchus} is Socrates' word for testing a claim by trying to refute it. Each step of
+the programme follows the same order.
+
+\begin{enumerate}[leftmargin=1.6em]
+\item \textbf{Search first.} If the result exists, cite it and withdraw.
+\item \textbf{Register.} Write, before any result, what will be tested, the measure, and a
+verdict table that includes the outcome that would refute us. The file is committed on its
+own; its timestamp precedes the result.
+\item \textbf{Produce} the computation or the proof.
+\item \textbf{Control the instrument.} It must succeed on a case whose answer is known and
+reject a case made wrong on purpose. If a control fails, the verdict is
+\emph{uninformative}, whatever the main result shows.
+\item \textbf{Examine} by an independent route: another program, another version of the
+proof checker, and in the end a person.
+\item \textbf{Record} one row in the claim ledger, with its tier.
+\item \textbf{Publish}, negative results at the same rank as the others, and every
+deviation in a dated list of amendments that states in which direction it cuts.
+\end{enumerate}
+
+Under ambiguity the reading that works against our hypothesis is taken. The ledger is
+checked automatically at each change of the repository.
+
+\begin{warnbox}{What the method does not provide}
+Producer and examiner were, throughout this version, the same AI agent using different
+tools. A second toolchain is not a second mind. The independent human examination that the
+method requires is still owed for every result in this book.
+\end{warnbox}
+
+%======================================================================
+\part{Results}
+
+\chapter{What was already known}
+\label{ch:prior}
+
+We began with three families of models of epigenetic switches and asked, for each, whether
+the bistability had already been treated rigorously. The answer was yes each time, and the
+three families were withdrawn. \tierL
+
+\begin{longtable}{@{}p{3.6cm}p{6.6cm}p{4.0cm}@{}}
+\toprule
+Family & What the literature already contains & How we know\\ \midrule
+Nucleosome-modification feedback \cite{dodd2007} &
+Closed-form conditions: bistability for $F>4$ \cite{micheelsen2010}; critical point
+$\epsilon_c=3k_0$ and an exact boundary in the asymmetric case \cite{jost2014}; stability
+for $k_c>k_d+2$ \cite{movilla2024}. Rigorous results on the stochastic version \cite{bruno2024}. &
+Full texts read by the AI; equation numbers recorded\\
+PRC2 / H3K27me3 \cite{angel2011,berry2017} &
+The generic three-state form is covered by \cite{jost2014}, which names Polycomb-type
+H3K27 methylation as an instance. Specific variants not examined. &
+Full text read by the AI\\
+DNA-methylation maintenance \cite{haerter2014} &
+A 2006 model with bifurcations and coexisting hypo- and hypermethylated states
+\cite{sontag2006}. &
+Abstract only; found by the embedding ranking\\
+\bottomrule
+\end{longtable}
+
+Two points deserve a student's attention. First, our early keyword searches returned between
+0 and 6 records each and missed the founding paper of one family; two ``retained'' verdicts
+based on them were artefacts of a thin search. Second, the paper that withdrew the last
+family \cite{sontag2006} surfaced only at rank~8 of the embedding ranking. A search finds;
+it does not exclude.
+
+\chapter{The model}
+\label{ch:model}
+
+A narrower, recent model passed the same screen \tierL: a model of CpG methylation with
+three site states and collaboration between neighbouring sites, driven by DNMT and TET
+enzymes \cite{bonsu2026}, itself adapted from \cite{haerter2014}. In the source, each site
+is unmethylated ($u$), hemimethylated ($h$) or methylated ($m$); sites change state at
+basal rates, and four \emph{collaborative} reactions add a rate proportional to the number
+of nearby sites in state $m$ (for the methylating steps) or $u$ (for the demethylating
+steps), weighted by a function of distance. The source solves a stochastic version
+numerically. It does not write differential equations.
+
+\begin{warnbox}{The object studied here is our reduction}
+We take the \emph{well-mixed mean field} of those reactions: every site feels the average
+state of the others and distance is ignored. With fractions $u,m\ge 0$ and $h=1-u-m$:
+\begin{align*}
+\frac{du}{dt} &= (k_3 + c\,u)\,h \;-\; (k_1 + a\,m)\,u,\\
+\frac{dm}{dt} &= (k_2 + b\,m)\,h \;-\; (k_4 + d\,u)\,m .
+\end{align*}
+This reduction is ours. It drops the distance dependence on which the source's conclusions
+rely. \textbf{No person has checked that the eight constants below transcribe the source
+correctly.} Every result of the next chapter is a result about these two equations.
+\end{warnbox}
+
+\begin{center}
+\begin{tabular}{@{}cll@{}}
+\toprule
+Constant & Reaction & Meaning\\ \midrule
+$k_1$, $a$ & $u\to h$ & basal; helped by methylated sites\\
+$k_2$, $b$ & $h\to m$ & basal; helped by methylated sites\\
+$k_3$, $c$ & $h\to u$ & basal; helped by unmethylated sites\\
+$k_4$, $d$ & $m\to h$ & basal; helped by unmethylated sites\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+So $a$ and $b$ are the two steps by which methylated sites recruit methylation; $c$ and $d$
+are the two steps by which unmethylated sites recruit demethylation. The right-hand sides
+are polynomials of degree two in $(u,m)$ and are \emph{linear in the eight constants}. That
+linearity is what makes exact certificates cheap: prescribing a steady state gives linear
+equations for the constants.
+
+\chapter{Three theorems about the model}
+\label{ch:theorems}
+
+Each theorem below is kernel-checked \tierA{} under Lean 4.34.1 and 4.34.0-rc2 with Mathlib,
+with only the three standard axioms. ``Stable'' always means ``negative trace and positive
+determinant of the Jacobian'', and ``saddle'' means ``negative determinant'';
+Chapter~\ref{ch:maths} explains why, and that the step to actual stability is imported.
+That the Jacobian entries used are the partial derivatives is itself proved in Lean.
+
+\section{One exact example}
+
+\begin{theorem}[a witness; \texttt{lean/MethylationSwitch.lean}]\label{thm:wit}
+For $k_1=5243$, $k_2=360$, $k_3=2205$, $k_4=4014$, $a=14210$, $b=11520$, $c=d=8820$, the
+points
+\[
+P_{\mathrm{lo}}=\bigl(\tfrac12,\tfrac1{20}\bigr),\qquad
+P_{\mathrm{mid}}=\bigl(\tfrac3{10},\tfrac15\bigr),\qquad
+P_{\mathrm{hi}}=\bigl(\tfrac1{10},\tfrac12\bigr)
+\]
+are steady states in the open simplex; $P_{\mathrm{lo}}$ and $P_{\mathrm{hi}}$ are stable and
+$P_{\mathrm{mid}}$ is a saddle. Without collaboration ($a=b=c=d=0$) the steady state is unique.
+\end{theorem}
+
+The constants are whole numbers chosen so that the arithmetic is exact; they are not
+measurements and the unit of time is arbitrary. The witness was found by solving the linear
+equations for the constants given the three points, and confirmed by a separate program
+working in exact fractions that also rejects four corrupted variants \tierC.
+
+\section{An exact region, for the symmetric case}
+
+Impose symmetry between methylation and demethylation: $k_3=k_2$, $k_4=k_1$, $c=b$, $d=a$.
+Four constants remain and the system is unchanged when $u$ and $m$ are exchanged.
+
+\begin{theorem}[\texttt{lean/MethylationRegion.lean}]\label{thm:reg}
+In the symmetric case, with all constants positive, let
+\[
+\mathcal R:\qquad k_1<b \quad\text{and}\quad 4\,k_1k_2\,b \;<\; a\,(b-k_1)^2 .
+\]
+In $\mathcal R$ there are two mirror-image steady states off the diagonal, both stable, and a
+steady state on the diagonal that is a saddle. Outside $\mathcal R$ (boundary included)
+every steady state with positive coordinates lies on the diagonal, and the diagonal steady
+state is unique.
+\end{theorem}
+
+\begin{proof}[Idea of the proof]
+Subtracting the two equations gives $\dot u-\dot m=(b\,h-k_1)(u-m)$. So a steady state off
+the diagonal must have $h=k_1/b$, hence $u+m=s:=1-k_1/b$, which requires $k_1<b$. Adding
+the equations then gives $u\,m=P:=k_1k_2/(ab)$. Thus $u$ and $m$ are the two roots of
+$z^2-sz+P=0$, real and distinct exactly when $s^2>4P$, which is the second inequality. At
+such a point a direct computation gives trace $=-2k_2-(a+b)(u+m)<0$ and
+determinant $=ab\,(u-m)^2>0$. On the diagonal the rate is a downward parabola in $x$,
+positive at $0$, so it has one positive root; there the determinant factors as
+$(b(1-2x)-k_1)\cdot(\text{a negative number})$, and the first factor is positive exactly in
+$\mathcal R$.
+\end{proof}
+
+A scan of 2{,}000 random symmetric constant sets, which finds steady states without using
+the formula, agrees with it on every set: three steady states for all 1{,}561 sets inside
+$\mathcal R$, one for all 424 outside, 15 within 1\,\% of the boundary set aside \tierC.
+
+\begin{remark}
+The symmetric case is a four-dimensional slice of an eight-dimensional space. The symmetry
+has no biological justification; it is what makes the algebra solvable. The analysis is of
+the same kind as the pitchfork analyses published for neighbouring models
+\cite{jost2014,micheelsen2010}. We did not find it for this model; that is not a claim of
+novelty.
+\end{remark}
+
+\section{A necessary condition, for the full model}
+
+\begin{theorem}[\texttt{lean/MethylationNecessity.lean}]\label{thm:nec}
+In the full eight-constant model, with positive basal rates and non-negative collaborative
+constants, if $a=d=0$, or $b=c=0$, or $a=c=0$, or $b=d=0$, then there is at most one steady
+state in the open simplex. Consequently, more than one steady state requires
+\[
+a\,b>0 \quad\text{or}\quad c\,d>0 .
+\]
+The condition is sharp: there are constants with $c=d=0$, and constants with $a=b=0$, for
+which two distinct stable steady states exist.
+\end{theorem}
+
+\begin{proof}[Idea of the proof, case $a=d=0$]
+The two equations become $(k_3+cu)h=k_1u$ and $(k_2+bm)h=k_4m$. Each can be solved for one
+variable as an increasing function of $h$: more hemimethylated sites means more of each of
+the other two. But $u+m+h=1$, and a sum of three increasing functions takes the value 1 at
+most once. The other three cases follow the same pattern with a different choice of the
+variable that drives the others.
+\end{proof}
+
+In words: memory needs \emph{both} steps of recruitment by the same kind of site.
+Helping one step in each direction never gives two states. The claim was first suggested
+by an exploratory scan of 300{,}000 random constant sets, which was not pre-registered and
+proves nothing; it was then registered and proved. It is a necessary condition, not a
+sufficient one, and it echoes the long-known requirement of cooperativity
+\cite{dodd2007,micheelsen2010}.
+
+\begin{keybox}{{Established, and not}}
+\textbf{Established \tierA:} the three theorems, as statements about the two equations of
+Chapter~\ref{ch:model}.\\
+\textbf{Not established:} that the published model behaves this way; that the constants are
+realistic; that steady states on the boundary of the simplex are covered; that a cell has
+such a switch; that any of this is new.
+\end{keybox}
+
+\chapter{Computing a trajectory, and measuring the solver}
+\label{ch:numerics}
+
+At the constants of Theorem~\ref{thm:wit} we followed two trajectories on $[0,\,0.02]$,
+started on either side of the saddle. Each was computed twice: with a fast solver, the Rust
+port of CVODE (rusty-SUNDIALS, commit \texttt{122b6e8}), and with the validated enclosure of
+Chapter~\ref{ch:computing}.
+
+\textbf{Enclosure \tierC.} Half-width below $10^{-22}$ at every output time (target
+$10^{-10}$). An independent integration to 40 digits lies inside it at all output times; the
+same integration with one constant wrong by 0.1\,\% falls outside.
+
+\textbf{Solver \tierC.} The largest ratio of the solver's true error to its own tolerance
+test, $\text{rtol}\cdot|y|+\text{atol}$:
+
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & rtol $10^{-4}$ & rtol $10^{-6}$ & rtol $10^{-8}$\\ \midrule
+Trajectory to the unmethylated state & 4.3 & 2.1 & 7.8\\
+Trajectory to the methylated state & 1.4 & 2.1 & 6.6\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The true error exceeds the tolerance test, by up to 7.8 times and never 10. This is a
+measurement, not a failure: a tolerance bounds the error of a step, not the accumulated
+error. It is the measurement that is usually missing, and it shows that the requested
+precision cannot be read as the precision obtained.
+
+\begin{warnbox}{Limits of this chapter}
+At these constants the system is only mildly stiff (eigenvalue ratio about ten): this is not
+a hard test for the solver. The enclosure rests on a lemma used in prose. The first run of
+the enclosure was \emph{uninformative} because one of our own negative controls was badly
+sized; it was redesigned after the fact and the second run passed
+(Chapter~\ref{ch:errors}). The enclosure files of the two runs are identical.
+\end{warnbox}
+
+\chapter{A first look at real data}
+\label{ch:data}
+
+Models of this kind exist to explain one observation: a CpG site is, in a given tissue,
+either mostly methylated or mostly unmethylated. Before building on it we checked it on a
+public dataset \cite{openaging}: 7{,}270 human samples, almost all blood, from 65 studies,
+with the methylation level (beta value) of 13{,}655 CpG sites.
+
+A sample was called \emph{bimodal} if its sites pile up at both ends with a valley between,
+by two criteria fixed in advance, and the registered bar for ``supported'' was 90\,\% of
+samples. Four synthetic controls passed (a two-humped mixture recognised 100 times in 100;
+uniform data, a single central hump and a pile at one end each recognised 0 times).
+
+\textbf{Result \tierC:} 6{,}525 of 7{,}270 samples, \textbf{89.8\,\%}. The verdict is
+\emph{partial}. It was not rounded.
+
+\begin{center}
+\begin{tabular}{@{}lcccccccccc@{}}
+\toprule
+Mean beta & 0--.1 & .1--.2 & .2--.3 & .3--.4 & .4--.5 & .5--.6 & .6--.7 & .7--.8 & .8--.9 & .9--1\\ \midrule
+Sites & 7345 & 2051 & 621 & 438 & 318 & 284 & 325 & 533 & 1252 & 488\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Three cautions. The sites were chosen by array manufacturers, mostly near gene starts, where
+methylation is rare: 69\,\% of sites are unmethylated and 13\,\% methylated, which is not the
+genome. Blood is a mixture of cells: a value of 0.5 can mean half-methylated in every cell
+or methylated in half the cells. And two groups of sites at one moment are compatible with a
+switch at each site without demonstrating it; a fixed feature of the DNA sequence could
+give the same picture.
+
+%======================================================================
+\part{What went wrong, and what is not established}
+
+\chapter{Twelve mistakes and how each was caught}
+\label{ch:errors}
+
+This chapter is the one we would most like a student to read. None of these was found by
+being careful. Each was found by a control, an independent route, or a rule fixed in
+advance.
+
+\begin{enumerate}[leftmargin=1.6em]
+\item \textbf{The proof that had never been run.} The repository announced a Lean proof
+``with no \texttt{sorry} and no added axiom''. Submitted to Lean, it failed: six errors in
+four theorems. Four proofs were rewritten with the statements frozen.
+\emph{Caught by running the check instead of trusting the label.}
+\item \textbf{The advantage that came from the simulator.} An earlier study found that a
+topological method beat a simple one. On simulated data with no effect, the pipeline
+``detected'' one in 43\,\% of runs: the simulator made the two groups different by
+construction. \emph{Caught by a negative control.}
+\item \textbf{The reversal produced by chance.} A striking reversal between two measures in
+a published meta-analysis arose from sampling noise alone in 12.5--13.3\,\% of simulated
+draws, and was retracted. \emph{Caught by asking how often chance does this.}
+\item \textbf{The search tool that always finds something.} An automated hypothesis search
+exceeded the usual significance threshold in 38\,\% of runs on data without signal, and
+recovered a planted effect in only 36\,\%. \emph{Caught by both controls.}
+\item \textbf{The search that missed the founding paper.} Keyword queries fixed in advance
+did not return the best-known paper of one family; the verdict was recorded as
+uninformative. \emph{Caught by a known-item control.}
+\item \textbf{``Retained'' on a thin search.} Two families were first retained because
+nothing was found; reading full texts and ranking 686 abstracts then found closed-form
+treatments. \emph{Caught by widening the search before building.}
+\item \textbf{The ``invented'' toy.} The teaching equation of Chapter~\ref{ch:maths} was
+first presented as invented. Reading \cite{micheelsen2010} showed it to be a variant of a
+published model with the same condition. \emph{Caught by reading the source.}
+\item \textbf{A criterion that would fail by construction.} While coding the data test we
+saw that the ``valley'' criterion as registered would be met by chance one time in three on
+uniform data. It was tightened before any data was read, in the direction that makes the
+hypothesis harder to support. \emph{Caught while writing the control.}
+\item \textbf{A threshold missed by 0.2 points.} 89.8\,\% against a bar of 90\,\%. The
+verdict stayed ``partial''. \emph{Held by the pre-registration.}
+\item \textbf{The second Lean version said no.} One proof accepted by Lean 4.34.1 was
+rejected by 4.34.0-rc2. It was rewritten without changing the statement.
+\emph{Caught by the second toolchain.}
+\item \textbf{The negative control that was too gentle.} A ``broken certificate'' control
+corrupted the certificate by an amount too small to matter; the checker, correctly, still
+produced a valid enclosure, and the control ``failed''. The run was recorded as
+uninformative; the control was redesigned afterwards, which favours a pass and is declared
+as such. \emph{Caught by the rule that a failed control voids the run.}
+\item \textbf{A name from memory.} A 2006 paper was cited for hours under a wrong third
+author. The scripts' logs carried the right identifier; the name had come from the model's
+memory. \emph{Caught while checking references for this book.}
+\end{enumerate}
+
+\chapter{Limits, and what remains to be done by people}
+\label{ch:limits}
+
+\begin{itemize}[leftmargin=1.4em]
+\item \textbf{The transcription of the model is unchecked.} A person must compare the eight
+constants and four collaborative reactions of Chapter~\ref{ch:model} with the source
+\cite{bonsu2026}. Until then nothing may be said about the published model.
+\item \textbf{The reduction is ours} and drops distance.
+\item \textbf{Two neighbouring papers were not read in full} \cite{sontag2006,utsey2020}
+and may already contain some of these results.
+\item \textbf{No human has read the proofs,} nor checked that the Lean statements match the
+prose.
+\item \textbf{Stability is imported.} We prove signs of trace and determinant.
+\item \textbf{The numerical guarantee rests on an unformalised lemma.}
+\item \textbf{The 40 extracted values of the surrogate-endpoint study are unverified.}
+\item \textbf{One agent did everything.} Producer and examiner differ in tools, not in
+identity.
+\item \textbf{The clinical statements of Chapter 3 are unverified.}
+\item \textbf{Nothing here concerns a patient.}
+\end{itemize}
+
+%======================================================================
+\part{Working material}
+
+\chapter{Exercises}
+\label{ch:exercises}
+
+\begin{enumerate}[leftmargin=1.6em]
+\item A skin cell and a muscle cell: same genes? same proteins? One sentence each.
+\item Decode H3K4me3 and H3K9me2.
+\item A region has 60 marked nucleosomes. About how many are marked on each daughter just
+after replication? After three divisions with no rewriting?
+\item For $dm/dt=16m^2(1-m)-3m$, check by hand that $m=\tfrac34$ is a steady state, and
+compute the rate at $m=\tfrac12$.
+\item For which values of $a$ does $dm/dt=a\,m^2(1-m)-3m$ have an ``on'' state?
+\item Classify: $R^2=0.62$ with interval $0.35$--$0.82$; $R^2=0.90$ with interval
+$0.70$--$0.99$; $R^2=0.71$ with no interval.
+\item In the symmetric model take $k_1=1$, $k_2=1$, $b=3$. For which $a$ is the model
+bistable? Give $u+m$ and $u\,m$ at the off-diagonal states when $a=9$, and then $u$ and $m$.
+\item In Theorem~\ref{thm:nec}, which pairs of collaborative constants can be zero without
+excluding bistability? Explain in one sentence what the allowed pairs have in common.
+\item A site has beta value 0.9 in blood. Give two cellular situations that produce it.
+\item A colleague proposes to drop the 112 samples of the oldest array so as to pass 90\,\%.
+What do you answer?
+\item A test ``detected an effect''. Which two questions do you ask before believing it?
+\end{enumerate}
+
+\section*{Solutions}
+\begin{enumerate}[leftmargin=1.6em]
+\item Same genes; different proteins, because they express different genes.
+\item Histone H3, lysine 4, three methyl groups; histone H3, lysine 9, two methyl groups.
+\item About 30; then about $60/8$, that is 7 or 8.
+\item $16\cdot\tfrac9{16}\cdot\tfrac14-\tfrac94=0$. At $\tfrac12$: $16\cdot\tfrac14\cdot\tfrac12-\tfrac32=\tfrac12>0$.
+\item $a\ge 12$ (two distinct positive states for $a>12$).
+\item Indeterminate (weak, moderate and strong all possible); strong, determined; not assessable.
+\item $\mathcal R$: $1<3$ and $4\cdot1\cdot1\cdot3<a\,(3-1)^2$, that is $a>3$. For $a=9$:
+$u+m=1-\tfrac13=\tfrac23$ and $u\,m=\tfrac1{27}$; so $u,m=\tfrac13\pm\sqrt{\tfrac19-\tfrac1{27}}=\tfrac13\pm\tfrac{\sqrt6}{9}$,
+about $0.605$ and $0.061$.
+\item $(a,b)$ zero, or $(c,d)$ zero: the pair that remains is a complete two-step
+recruitment by one kind of site.
+\item 90\,\% of cells methylated on both copies and 10\,\% unmethylated; or a mixture of
+cell types in different states.
+\item That the exclusion rule was not written in advance. The analysis can be shown with and
+without, labelled exploratory; the registered verdict stays ``partial''.
+\item Does the test see an effect when there is one? Does it stay silent when there is none?
+\end{enumerate}
+
+\chapter{Data, code and how to reproduce}
+\label{ch:repro}
+
+Everything is in the repository
+
+{\small\repo}
+
+at commit \texttt{COMMITHASH}. Pre-registrations are
+in \texttt{protocol/}, with \texttt{AMENDMENTS.md}; the ledger is
+\texttt{program/CLAIMS.psv}; the model is \texttt{program/MODEL.md}.
+
+\begin{longtable}{@{}p{4.6cm}p{9.6cm}@{}}
+\toprule
+Result & Files and command\\ \midrule
+Theorem~\ref{thm:wit} & \texttt{lean/MethylationSwitch.lean}; \texttt{data/witness.json};
+\texttt{python3 sim/witness\_check.py}\\
+Theorem~\ref{thm:reg} & \texttt{lean/MethylationRegion.lean}; \texttt{python3 sim/region\_check.py}\\
+Theorem~\ref{thm:nec} & \texttt{lean/MethylationNecessity.lean}; \texttt{data/witness2.json};
+exploratory \texttt{sim/necessity\_scan.py}\\
+Toy switch & \texttt{lean/ToySwitch.lean}\\
+Lean gate & \texttt{python3 sim/lean\_gate\_file.py FILE names\ldots}; logs
+\texttt{results/lean\_gate\_*\_log.txt}\\
+Enclosure & \texttt{python3 sim/enclosure.py} (about 30 core-minutes); logs of both runs\\
+Solver & \texttt{numerics/cvode\_methylation/}; \texttt{python3 sim/solver\_error.py}\\
+Data test & \texttt{python3 sim/methylation\_bimodality.py MAIN.csv META.csv}\\
+Literature ranking & \texttt{python3 sim/lit\_screen.py}; results in \texttt{results/g1*.md}\\
+Ledger check & \texttt{python3 sim/check\_ledger.py} (run automatically at each push)\\
+\bottomrule
+\end{longtable}
+
+\sloppy\textbf{Pins.} Lean 4.34.1 with Mathlib at the matching tag, and Lean 4.34.0-rc2 as
+examiner. rusty-SUNDIALS at commit \texttt{122b6e8}, built from a clean export. Dataset
+\texttt{openaging/\allowbreak human\_methylation\_\allowbreak bench\_ver1\_train} at revision \texttt{86aeb0f5}
+(CC BY 4.0), obtained from the Hugging Face hub. Embedding model
+\texttt{NeuML/\allowbreak pubmedbert-base-embeddings} at revision \texttt{b79526d6} (Apache 2.0).
+Bibliographic records from PubMed, PubMed Central and arXiv.
+
+\textbf{For the French-speaking student.} The repository contains a seven-module course in
+French built on the same material (\texttt{cours/}), with practicals on the toy switch, on
+the real data, and on the verification of extracted values.
+
+\chapter*{Glossary}
+\addcontentsline{toc}{chapter}{Glossary}
+\begin{description}[leftmargin=1.4em,style=nextline]
+\item[Bistable] Having two stable states.
+\item[Beta value] Proportion of DNA molecules methylated at a site in a sample, from 0 to 1.
+\item[CpG] A cytosine followed by a guanine; the usual site of DNA methylation.
+\item[Defect] The amount by which an approximate solution fails to satisfy the equation.
+\item[Enclosure] Bounds between which the true value provably lies.
+\item[Hemimethylated] Methylated on one DNA strand only, as after replication.
+\item[Jacobian] The matrix of partial derivatives of the rates; its trace and determinant
+decide stability in two dimensions.
+\item[Lean] A proof assistant: a program that checks mathematical proofs.
+\item[Pre-registration] A dated text, written before a test, fixing what will count as
+success or failure.
+\item[Saddle] A steady state that attracts in one direction and repels in another.
+\item[Steady state] A state at which nothing changes.
+\item[Surrogate endpoint] An early measurement used in place of survival.
+\item[Tolerance] The error per step that a numerical solver is asked to respect.
+\end{description}
+
+\begin{thebibliography}{99}\raggedright\sloppy
+\bibitem{dodd2007} I.B. Dodd, M.A. Micheelsen, K. Sneppen, G. Thon. Theoretical analysis of
+epigenetic cell memory by nucleosome modification. \emph{Cell} 129:813--822, 2007.
+doi:10.1016/j.cell.2007.02.053. \emph{Abstract read.}
+\bibitem{micheelsen2010} M.A. Micheelsen, N. Mitarai, K. Sneppen, I.B. Dodd. Theory for
+stability and regulation of epigenetic landscapes. \emph{Phys. Biol.} 7:026010, 2010.
+arXiv:1002.1600. \emph{Full text read by the AI.}
+\bibitem{jost2014} D. Jost. Bifurcation in epigenetics: implications in development,
+proliferation and diseases. arXiv:1401.2749, 2014. \emph{Full text read by the AI;
+supplement not opened; journal reference not verified.}
+\bibitem{movilla2024} A. Movilla Miangolarra, M. Howard. Theory of epigenetic switching due
+to stochastic histone mark loss during DNA replication. \emph{Phys. Biol.} 22(1), 2024.
+doi:10.1088/1478-3975/ad942c; arXiv:2407.06019. \emph{Full text read by the AI.}
+\bibitem{bruno2024} S. Bruno, F.A. Campos, Y. Fu, D. Del Vecchio, R.J. Williams. Analysis of
+singularly perturbed stochastic chemical reaction networks motivated by applications to
+epigenetic cell memory. arXiv:2405.10184, 2024. \emph{Selected pages read by the AI.}
+\bibitem{haerter2014} J.O. Haerter, C. L\"ovkvist, I.B. Dodd, K. Sneppen. Collaboration
+between CpG sites is needed for stable somatic inheritance of DNA methylation states.
+\emph{Nucleic Acids Res.} 42:2235--2244, 2014. doi:10.1093/nar/gkt1235. \emph{Abstract read.}
+\bibitem{sontag2006} L.B. Sontag, M.C. Lorincz, E.G. Luebeck. Dynamics, stability and
+inheritance of somatic DNA methylation imprints. \emph{J. Theor. Biol.} 242:890--899, 2006.
+doi:10.1016/j.jtbi.2006.05.012. \emph{Abstract read.}
+\bibitem{utsey2020} K. Utsey, J.P. Keener. A mathematical model for inheritance of DNA
+methylation patterns in somatic cells. \emph{Bull. Math. Biol.} 82:84, 2020.
+doi:10.1007/s11538-020-00765-4. \emph{Abstract read.}
+\bibitem{bonsu2026} K.A. Bonsu, N. Laszik, A. Trinh, T.L. Downing, E.L. Read. A tunable,
+ultrasensitive threshold in enzymatic activity governs the DNA methylation landscape.
+\emph{Biophys. J.} 125:1802--1819, 2026. doi:10.1016/j.bpj.2026.03.013. \emph{Methods and
+discussion read by the AI from PubMed Central (PMC13351868); not cover to cover.}
+\bibitem{angel2011} A. Angel, J. Song, C. Dean, M. Howard. A Polycomb-based switch
+underlying quantitative epigenetic memory. \emph{Nature} 476:105--108, 2011.
+doi:10.1038/nature10241. \emph{Abstract read.}
+\bibitem{berry2017} S. Berry, C. Dean, M. Howard. Slow chromatin dynamics allow Polycomb
+target genes to filter fluctuations in transcription factor activity. \emph{Cell Syst.}
+4:445--457, 2017. doi:10.1016/j.cels.2017.02.013. \emph{Abstract read.}
+\bibitem{sneppen2016} K. Sneppen, I.B. Dodd. Nucleosome dynamics and maintenance of
+epigenetic states of CpG islands. \emph{Phys. Rev. E} 93:062417, 2016.
+doi:10.1103/PhysRevE.93.062417. \emph{Preprint version read by the AI.}
+\bibitem{chen2020} T. Chen, M.A. Al-Radhawi, E.D. Sontag. A mathematical model exhibiting the
+effect of DNA methylation on the stability boundary in cell-fate networks.
+\emph{Epigenetics} 16:436--457, 2021. doi:10.1080/15592294.2020.1805686. \emph{Abstract read.}
+\bibitem{openaging} openaging. Human DNA Methylation Dataset ver1 (training split). Hugging
+Face dataset \texttt{openaging/\allowbreak human\_methylation\_\allowbreak bench\_ver1\_train}, revision
+\texttt{86aeb0f5}, CC BY 4.0; derived, according to its card, from D. Kriukov et al.,
+bioRxiv 10.1101/2024.06.06.597715, 2024 (\emph{not opened}).
+\bibitem{neuml} NeuML. \texttt{pubmedbert-base-embeddings}. Hugging Face model, revision
+\texttt{b79526d6}, Apache 2.0.
+\bibitem{mathlib} The Lean 4 theorem prover and the Mathlib library,
+\url{https://leanprover-community.github.io}. Versions as pinned in Chapter~\ref{ch:repro}.
+\bibitem{rusty} X. Callens. rusty-SUNDIALS, a Rust port of the SUNDIALS solvers,
+\url{https://github.com/xaviercallens/rusty-SUNDIALS}, commit \texttt{122b6e8}.
+\bibitem{lognorm} G. S\"oderlind. The logarithmic norm. History and modern theory.
+\emph{BIT Numer. Math.} 46:631--652, 2006. \emph{Cited from the AI's memory for the lemma of
+Chapter~\ref{ch:computing}; not opened.}
+\end{thebibliography}
+
+\end{document}
