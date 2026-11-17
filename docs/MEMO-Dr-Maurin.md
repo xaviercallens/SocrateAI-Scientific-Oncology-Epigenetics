@@ -260,6 +260,9 @@ Cher Henry,
   de mathématiques et refait la recherche sur la méthylation de l'ADN, selon
   un protocole fixé d'avance (`protocol/PREREG-G1b-fulltext-reading.md`,
   résultat dans `results/g1b_fulltext_reading.md`).
+- Le petit modèle d'interrupteur du cours d'Aurélia a été démontré dans
+  Lean (`lean/ToySwitch.lean`) : résultat connu, sans nouveauté, qui sert
+  d'exemple et de répétition de la chaîne de preuve.
 
 **2. Ce que cela établit, et ce que cela n'établit pas**
 - Deux des trois familles de modèles sont **retirées** : la condition exacte
@@ -270,7 +273,7 @@ Cher Henry,
   étroite et provisoire** : aucune formule exacte trouvée, mais deux
   articles non lus en entier pourraient la contenir.
 - Ces lectures sont celles d'une IA. Aucune personne ne les a confirmées.
-État du registre : 1 affirmation de niveau A, 4 de niveau C, 4 citées,
+État du registre : 2 affirmations de niveau A, 4 de niveau C, 4 citées,
 4 non vérifiées.
 
 **3. Ce qui t'est demandé**

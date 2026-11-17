@@ -89,6 +89,30 @@ en fractions exactes ; il suit le système depuis plusieurs points de
 départ ; il diminue *a* ; il ajoute du hasard, avec un petit nombre de
 nucléosomes.
 
+## 7. La preuve vérifiée par ordinateur
+
+Tout ce module a été démontré dans le logiciel Lean, qui a contrôlé chaque
+étape (`lean/ToySwitch.lean`, résultat dans `results/lean_gate_toy_log.txt`).
+C'est un résultat connu et élémentaire : rien de nouveau, mais un exemple
+complet de ce que « vérifié par ordinateur » veut dire. Tu peux ouvrir le
+fichier et lire les énoncés sans lire les démonstrations. Leur traduction :
+
+| Nom dans le fichier | Ce que l'énoncé dit |
+|---|---|
+| `toy_zeros` | pour a = 16 et b = 3, la vitesse est nulle exactement en 0, 1/4 et 3/4 |
+| `toy_neg_low` | entre 0 et 1/4, la vitesse est négative |
+| `toy_pos_mid` | entre 1/4 et 3/4, elle est positive |
+| `toy_neg_high` | au-dessus de 3/4, elle est négative |
+| `no_memory_below` | si a est inférieur à 4 fois b, la vitesse est négative partout : pas de mémoire |
+| `memory_above` | si a est supérieur à 4 fois b, il existe deux états stationnaires entre 0 et 1 |
+
+Les deux derniers valent pour **toutes** les valeurs de a et b, ce qu'aucune
+simulation ne peut faire : un programme n'essaie jamais qu'un nombre fini de
+cas. Le TP, lui, n'a testé que huit valeurs de a.
+
+Ce que la preuve ne dit pas : rien sur une cellule, et rien sur la version
+avec hasard de la partie 4 du TP.
+
 ## Lien avec le projet
 
 - Les parties 1 et 2 du TP illustrent la différence entre **exact** (des
@@ -111,7 +135,9 @@ nucléosomes.
 5. Dans la partie 4, combien de cellules restent allumées avec 10
    nucléosomes ? Avec 80 ? Qu'en déduis-tu sur la taille d'un domaine de
    chromatine capable de mémoire ?
-6. Pour aller plus loin : dans le fichier, remplace 16.0 par une autre
+6. Dans `lean/ToySwitch.lean`, trouve l'énoncé `no_memory_below` et
+   recopie-le. À quoi correspondent `a < 4 * b` et `f a b m < 0` ?
+7. Pour aller plus loin : dans le fichier `interrupteur.py`, remplace 16.0 par une autre
    valeur de `A` et relance. Que deviennent les états stationnaires de la
    partie 1 ? Pourquoi la partie 1 n'est-elle plus juste ?
 
@@ -125,6 +151,9 @@ nucléosomes.
 5. Aucune sur 200 avec 10 ; 198 sur 200 avec 80. Un domaine trop petit ne
    retient pas l'état : le hasard l'emporte. (Résultat du jouet, pas d'une
    cellule.)
-6. La partie 1 teste les valeurs 1/4 et 3/4, qui ne sont les bonnes que
+6. `a < 4 * b` : l'enzyme est trop faible par rapport à la perte.
+   `f a b m < 0` : la proportion de marques diminue, quelle que soit sa
+   valeur de départ.
+7. La partie 1 teste les valeurs 1/4 et 3/4, qui ne sont les bonnes que
    pour a = 16 et b = 3 ; la vitesse affichée n'y est plus nulle. Un
    certificat exact vaut pour des paramètres précis, pas pour d'autres.

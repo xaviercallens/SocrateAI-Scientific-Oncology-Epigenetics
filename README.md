@@ -261,6 +261,9 @@ provisional candidate ([abstracts](results/g1_prior_art_screen.md),
    **Pinned imports (`protocol/PREREG-G0.2c-lean-imports.md`): established for
    `lean/TopoStability_v3.lean`**, which is v2 with nine module imports in
    place of `import Mathlib`. Log: `results/lean_gate_v3_log.txt`.
+   A second file, `lean/ToySwitch.lean`, is the positive control of the
+   proof pipeline: six kernel-checked theorems on a one-variable switch, a
+   known elementary result used in the course (`results/lean_gate_toy_log.txt`).
 3. **Dr Maurin has not signed off** the non-therapeutic scope callout — which
    now covers a much larger body of work than when it was drafted.
 4. **One database.** Embase, Scopus and Web of Science were unreachable.
