@@ -216,8 +216,8 @@ Cher Henry,
   (`protocol/PREREG-G0.1-human-verification.md`).
 - Deux fichiers vides attendent : `data/verification/aurelia.psv` et
   `data/verification/henry.psv`. Aucune IA n'y écrit.
-- Le registre des affirmations est désormais contrôlé automatiquement à
-  chaque dépôt de fichiers.
+- Un contrôle automatique du registre des affirmations est écrit, mais pas
+  encore actif.
 
 **2. Ce que cela établit, et ce que cela n'établit pas**
 Rien encore : aucune valeur n'a été vérifiée. Le protocole fixe d'avance ce
