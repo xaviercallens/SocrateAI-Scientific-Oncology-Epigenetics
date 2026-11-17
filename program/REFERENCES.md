@@ -1,0 +1,66 @@
+# References and their status
+
+**Compiled 2026-11-17** by a language model. Status column: **read** = file
+read in this session; **abstract** = title and the opening of the abstract
+only; **news** = secondary web report; **memory** = recalled by the model,
+not opened — verify before any use. Nothing here was checked by a human.
+
+## 1. Our own repositories
+
+| Item | Status | Used for |
+|---|---|---|
+| This repository: `README.md`, `INSTRUCTIONS.md`, result logs | read | Baseline, rules, verdicts |
+| `xaviercallens/SocrateAI-Numerica` — README, owner brainstorm, evidence index, operating-model gates | read | Solve / Certify / Audit, tiers, Elenchus gates |
+| `xaviercallens/AutoevolveAI` — README (first 120 lines), `CLAUDE.md`, `anse/astrophysics/elenchus_vetting.py` (first 70 lines) | read, local checkout at `2b39a12`, behind `origin` | Strict Lean gate, GWAYA gate, control battery |
+| `xaviercallens/rusty-SUNDIALS` | not opened; described via Numerica's evidence index | Solver |
+| `xaviercallens/SocrateAI-Scientific-Genetic` (`rust_solver/genetics.rs`, Paper E) | not opened; location from Numerica `docs/03_phase0_results.md` | Structure-preserving integrators |
+
+## 2. Our Zenodo records (as listed in Numerica's evidence index; not opened)
+
+- 10.5281/zenodo.24216837 — validated enclosure of Robertson's problem [C]
+- 10.5281/zenodo.24131124 — partial census of bistability, 754 exact rational witnesses [C]
+- 10.5281/zenodo.23247730 — kernel-checked DESI DR2 BAO enclosures [A/C]
+- 10.5281/zenodo.24051700 — lonely-runner counterexample; Lean scale lesson
+- 10.5281/zenodo.23525664 — Paper E, edition of record
+
+## 3. 2026 literature found in this session
+
+| Topic | Reference | Status |
+|---|---|---|
+| LLM extraction, numeric fields weak | 10.1186/s12874-025-02729-5 ; 10.1017/rsm.2025.10030 | abstract |
+| Trial-level surrogacy, 2026 | 10.1002/cncr.70220 ; 10.1016/j.ejca.2026.116602 ; 10.1186/s12885-026-15914-6 ; 10.1016/j.esmogo.2026.100368 | abstract |
+| AI biomarkers tested in randomised trials | 10.1016/j.annonc.2026.05.708 ; 10.64898/2026.10.21.26366092 ; 10.1016/S1470-2045(26)00247-0 ; 10.64898/2026.04.23.26351499 | abstract |
+| EZH2 and DNA methylation crosstalk | 10.1038/s41467-026-69308-0 | abstract |
+| Survival tabular foundation models | arXiv 2610.22242, 2607.09577, 2603.29475, 2601.22259 | title |
+| Survival treatment-effect benchmark | arXiv 2603.05483 | title |
+| Predictive versus causal performance of tabular foundation models | arXiv 2611.11381 | title |
+| Valid adaptive testing for LLM discovery | arXiv 2610.11289 | title |
+| How research agents fail | arXiv 2608.14905, 2605.08956 | title |
+| Tazemetostat withdrawal, March 2026 | pharmacytimes.com, targetedonc.com reports | news |
+| NHS-Galleri primary endpoint missed | ascopost.com (June 2026) | news |
+| FDA draft guidance, MRD and CR in myeloma, January 2026 | targetedonc.com, onclive.com reports | news; guidance itself not opened |
+| EZH2 inhibition and myeloid risk | 10.1158/1078-0432.ccr-26-2216 | title only, via an aggregator |
+
+## 4. Candidate models for milestone G1 — all from memory, to verify
+
+These are starting points for the prior-art screen, not citations.
+
+- Dodd, Micheelsen, Sneppen, Thon (2007), *Cell* — nucleosome-modification
+  feedback model of epigenetic memory; bistability needs cooperative,
+  non-local recruitment.
+- Models of DNA-methylation maintenance with collaborative recruitment
+  (Otto and Walbot 1990; Haerter, Lövkvist, Dodd, Sneppen 2014).
+- Polycomb / H3K27me3 spreading and memory models (Angel, Song, Dean, Howard
+  2011 on vernalisation; later PRC2 read-write models).
+- Chemical reaction network theory for multistationarity (Feinberg;
+  Craciun and Feinberg) — the theory behind the census method.
+
+## 5. Methods literature — from memory, to verify
+
+- Lohner's method and Taylor-model validated integration; CAPD, VNODE-LP.
+- Radii-polynomial approach to computer-assisted proofs.
+- Ketcheson, relaxation Runge–Kutta methods.
+- Cohen-Steiner, Edelsbrunner, Harer (2007) stability theorem (cited in the
+  Lean file header as imported, not proved).
+- LeanCert, verified interval arithmetic in Lean 4 (via Numerica's index, [L]).
+- karpathy/autoresearch (structure adapted in `sim/autoresearch_loop.py`).

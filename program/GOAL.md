@@ -1,0 +1,129 @@
+# Goal — programme "Elenchus-Epi"
+
+**Drafted 2026-11-17** by a language model; not reviewed by a human. Working
+title. Tiers as in `MANIFESTO.md`: [A] kernel-checked, [C] computed and
+audited, [L] cited, [X] unverified.
+
+## The goal in one sentence
+
+> Produce **machine-checkable mathematical statements about epigenetic
+> regulation that bear on cancer**, each computed with certified numerics
+> (Numerica / rusty-SUNDIALS), proved in Lean 4 where a proof is claimed, and
+> connected to clinical evidence only through pre-registered, falsifiable
+> tests.
+
+"Solving cancer" is the horizon, not the deliverable. The deliverable is the
+ledger in `program/CLAIMS.psv`: the count of Tier A and Tier C rows that an
+outsider has reproduced.
+
+## Why the earlier goal is improved
+
+The repository so far is an audit programme: it shows where others' claims,
+and our own, fail. That stays. The improved goal adds a **constructive
+object** — a mathematical model of epigenetic memory — so that the same
+discipline produces positive, checkable knowledge and not only refutations.
+The three source projects each cover one missing piece:
+
+| Need | Source | State today |
+|---|---|---|
+| Stiff kinetics with a trustworthy error | SocrateAI-Numerica, rusty-SUNDIALS | Rust `cvode` port exists; enclosure engine is Python/Sage only [C]; Numerica is a plan |
+| Exact, cheap-to-check certificates | Bistability census, 754 rational witnesses (Zenodo 10.5281/zenodo.24131124) | [C], independently re-verified |
+| Strict Lean gate | AutoevolveAI `anse/formal/lean_runner.py` | Exists; local checkout is behind `origin` |
+| Hypothesis search with gates and nulls | AutoevolveAI evolution lab; this repo's `sim/autoresearch_loop.py` | Exists; null calibration needed (38 % null exceedance here) |
+| Structure-preserving integrators | `genetics.rs` in SocrateAI-Scientific-Genetic | [X] not read in this session |
+| Clinical anchoring | This repo: determinacy instrument, pre-registrations | [C], inputs not human-verified |
+
+## Milestones, each with a kill criterion
+
+Order is binding: a milestone opens only when the previous gate is recorded
+in the ledger.
+
+### G0 — Foundations (price of entry; no kill criterion)
+
+- G0.1 Human verification of the 40 values in `data/VERIFICATION-SHEET.md`;
+  publish the agent-versus-human error rate.
+- G0.2 Compile `lean/TopoStability.lean` under the strict gate. The file does
+  `import Mathlib`; replace with pinned module imports. Record all 12
+  `#print axioms` outputs. Until then its tier is [X], whatever its header says.
+- G0.3 Reconcile documentation: `INSTRUCTIONS.md` §5 says the prostate control
+  was not launched; `README.md` reports its verdict.
+- G0.4 Claim ledger live and checked in CI (`python3 sim/check_ledger.py`).
+
+### G1 — Choose the model (weeks)
+
+Select **one** minimal ODE model of an epigenetic switch from the published
+literature (candidates in `REFERENCES.md` §4: nucleosome-modification
+feedback, methylation maintenance, PRC2/H3K27me3 spreading). Requirements:
+polynomial or rational right-hand side, at most about six species, a
+published bistability claim, a link to a cancer-relevant enzyme.
+
+- Prior-art screen first: has its bistability region already been proved or
+  rigorously enclosed?
+- **Kill:** if a rigorous treatment exists, withdraw and cite it; pick the
+  next candidate. Three withdrawals in a row closes G1 with a negative note.
+
+### G2 — Certified numerics on the model (1–3 months)
+
+- G2.1 Exact rational steady-state witnesses, reusing the census method.
+- G2.2 Trajectories with `cvode` (rusty-SUNDIALS) **and** a validated
+  enclosure; report the true error against the tolerance test, per species.
+- G2.3 Negative control: a deliberately broken solver or certificate must be
+  rejected by the checker.
+- **Kill:** if no enclosure reaches the switching time scale within the
+  compute budget, publish the fast-solver results as [X] with that statement,
+  and keep only the steady-state certificates.
+
+### G3 — Lean Tier A (3–6 months)
+
+- G3.1 Kernel-checked existence of two stable steady states at stated rational
+  parameters, checked from the exact certificate.
+- G3.2 Stretch: a proved parameter region of bistability, or a proved
+  threshold at which inhibiting the writer enzyme removes the memory state.
+- **Kill:** no sorry-free statement of G3.1 after the allotted weeks →
+  release Tier C with prose proof and an independent checker; say so.
+
+### G4 — Clinical anchor (parallel, pre-registered)
+
+- G4.1 Apply the study II determinacy instrument to endpoints of epigenetic
+  drugs and methylation tests (note III proposal).
+- G4.2 Prospective re-opening of the non-benefit study with an accrual window
+  fixed before counting (currently 3 eligible of 8 required).
+- G4.3 Any model-derived prediction about patient data is written down before
+  the data are opened, with a refuting row.
+- **Kill:** verdict tables decide. An "insufficient" verdict is published as
+  such.
+
+### G5 — Discovery loop (only after G2)
+
+Run the hypothesis-search loop of `LOOP.md` over model variants. Gate: the
+harness must first detect an injected effect in at least 50 % of replicates
+(the bar it missed at 36 % on the prostate control). Null loops ≥ 50 per run.
+
+## Measures
+
+| Measure | Today (2026-11-17) |
+|---|---|
+| Tier A rows reproduced by a party other than the producer | 0 |
+| Tier C rows whose script output matches the committed log | 4 (reproduced this session, see ledger) |
+| Extracted values verified by a human | 0 of 40 |
+| Lean files passing the strict gate | 0 of 1 |
+| Pre-registered verdicts published, including negative ones | see `protocol/` |
+
+## Out of scope
+
+Treatment recommendations; patient-level data without governance; any claim
+of human review that has not happened; new features in Numerica before its
+Phase 0; "formally verified" for anything below Tier A.
+
+## Decisions the owner must make
+
+1. ~~Which candidate model family for G1.~~ **Decided 2026-11-17 (owner):
+   the loop screens all three families** (nucleosome-modification feedback,
+   methylation maintenance, PRC2/H3K27me3 spreading), one prior-art screen
+   per iteration, in that order.
+2. ~~Whether the co-authors agree to this extension.~~ **Recorded 2026-11-17:
+   the owner states that the co-authors agree to the extension.** This is
+   agreement to the direction, not a review: no text is thereby validated.
+   Dr Maurin is kept informed by the memo in `docs/MEMO-Dr-Maurin.md`.
+3. Compute budget for G2 enclosures (the Robertson run took 8.31 core-hours).
+4. Who performs G0.1; it cannot be an AI agent.

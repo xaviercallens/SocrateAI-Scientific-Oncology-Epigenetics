@@ -1,0 +1,13 @@
+# Claim ledger. Tiers: A kernel-checked | C computed and audited | L cited | X unverified.
+# evidence = path in this repository (required for A and C). axioms = yes only after the strict Lean gate.
+# human = name and date of a human reviewer, or "none".
+id|tier|claim|evidence|command|axioms|human|note
+C-001|C|Study II primary set: script output identical to committed log|results/determinacy_study_log.txt|python3 sim/determinacy_study.py|na|none|Reproduced 2026-11-17. Arithmetic only: the 40 input values are unverified.
+C-002|C|Study II pooled set, 29 of 40 indeterminate: output identical to committed log|results/determinacy_pooled_log.txt|python3 sim/determinacy_study.py data/determinacy_rows_pooled.psv|na|none|Reproduced 2026-11-17. Inputs unverified.
+C-003|C|Label concordance: output identical to committed log|results/label_concordance_log.txt|python3 sim/label_concordance.py|na|none|Reproduced 2026-11-17.
+C-004|C|Non-benefit study verdict INSUFFICIENT (3 eligible of 8): output identical to committed log|results/nonbenefit_study_log.txt|python3 sim/nonbenefit_study.py|na|none|Reproduced 2026-11-17.
+X-001|X|Extracted values of study II match their source articles|data/VERIFICATION-SHEET.md|na|na|none|G0.1. No value checked by a human.
+X-002|X|Vietoris-Rips input stability, no sorry, standard axioms only|lean/TopoStability.lean|na|no|none|G0.2. Not compiled. Becomes A only after the strict gate.
+X-003|X|Autoresearch loop: null loops exceed 1.96 in 38 percent of runs|results/autoresearch_loop_log.txt|python3 sim/autoresearch_loop.py --null 50|na|none|Not re-run 2026-11-17: scikit-survival, lifelines, SurvSet missing.
+X-004|X|Prostate positive control: 36 percent detection, verdict uninformative|results/prostate_positive_control_log.txt|na|na|none|Run once by design; not re-run. INSTRUCTIONS.md section 5 still says not launched.
+L-001|L|rusty-SUNDIALS cvode port: y2 error up to 169 times rtol*abs(y2) on Robertson|na|na|na|none|From Numerica evidence index, Zenodo 10.5281/zenodo.24216837. Not re-run here.

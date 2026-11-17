@@ -223,6 +223,10 @@ originally found in these same data, so this confirms no biology.
 
 🇫🇷 Mode d'emploi complet : [INSTRUCTIONS.md](INSTRUCTIONS.md).
 
+🧭 Where the programme goes next (AI-drafted 2026-11-17, not human-reviewed):
+[MANIFESTO.md](MANIFESTO.md) · [goal](program/GOAL.md) · [loop](program/LOOP.md) ·
+[claim ledger](program/CLAIMS.psv) · [references](program/REFERENCES.md).
+
 ## ⚠️ Open items
 
 1. **A human has not checked a single extracted value.** The worksheet is
