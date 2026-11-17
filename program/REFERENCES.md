@@ -41,6 +41,16 @@ not opened — verify before any use. Nothing here was checked by a human.
 | FDA draft guidance, MRD and CR in myeloma, January 2026 | targetedonc.com, onclive.com reports | news; guidance itself not opened |
 | EZH2 inhibition and myeloid risk | 10.1158/1078-0432.ccr-26-2216 | title only, via an aggregator |
 
+## 3b. Biological study and references — Aurélia Callens
+
+Aurélia Callens (AgoraAI Education & Bioinformatics Initiative, co-author in
+`CITATION.cff`) is the programme's source for the biological study and its
+references, as stated by the owner on 2026-11-17. **Her study and reference
+list are not in this repository yet** and were not read in this session.
+When supplied they go in `data/` or `paper/` with their own status rows here,
+and they take precedence over the memory-recalled candidates of §4 as the
+input to milestone G1.
+
 ## 4. Candidate models for milestone G1 — all from memory, to verify
 
 These are starting points for the prior-art screen, not citations.
