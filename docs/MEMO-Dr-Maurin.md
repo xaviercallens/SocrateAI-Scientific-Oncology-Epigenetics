@@ -539,6 +539,12 @@ Cher Henry,
   aux informaticiens, les mathématiques et l'informatique expliquées aux
   médecins, la méthode, les résultats, douze erreurs commises en route et
   la manière dont chacune a été vue, des exercices corrigés.
+- Une **édition française augmentée**, 43 pages, est faite pour Aurélia et
+  toi (`paper/book/memoire_epigenetique_livre_etudiant.pdf`) : elle ajoute
+  un chapitre sur la manière de raisonner (preuve, condition nécessaire ou
+  suffisante, témoins), des exemples refaits à la main, la lecture d'un
+  énoncé vérifié par ordinateur, les bases de l'essai clinique, et un
+  parcours de lecture pour chacun de vous. C'est celle-là qu'il faut lire.
 - Il est déposé sur Zenodo à l'état de **brouillon non publié**. Rien n'est
   public. Ton nom et celui d'Aurélia y figurent comme auteurs.
 
@@ -547,8 +553,9 @@ Rien de nouveau par rapport aux mémos précédents. La page de titre dit que
 le texte n'a été relu par personne et qu'il a été rédigé par une IA.
 
 **3. Ce qui t'est demandé**
-Lire au moins le chapitre 3 (médecine : cancer et épigénétique, critères de
-substitution) et l'encadré de la page de titre, et dire si tu acceptes que
+Lire, dans l'édition française, au moins le chapitre 3 (médecine : cancer et
+épigénétique, essai clinique, critères de substitution) et l'encadré de la
+page de titre, et dire si tu acceptes que
 ton nom y figure. Les énoncés cliniques du chapitre 3 sont signalés comme
 non vérifiés : c'est là que ta lecture compte le plus. Une publication sur
 Zenodo est définitive ; elle n'aura lieu qu'après ton accord et celui

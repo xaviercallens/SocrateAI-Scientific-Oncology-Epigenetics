@@ -7,6 +7,10 @@ the co-authors have read it.
 
 - `epigenetic_switch_student_book.tex` — source. Three placeholders are
   filled at build time: `AUTHORBLOCK`, `STATUSLINE`, `COMMITHASH`.
+- `memoire_epigenetique_livre_etudiant.tex` and `.pdf` — French edition, 43
+  pages, with more background (reasoning, worked examples by hand, reading a
+  Lean statement, clinical-trial basics, two reading paths). Same results,
+  same caveats, same placeholders.
 - `epigenetic_switch_student_book.pdf` — built with `pdflatex` (three passes).
   The commit it cites is the one that contains the source it was built from.
 
