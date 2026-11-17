@@ -256,3 +256,16 @@ Direction of the deviation: neutral as to the hypothesis; it weakens the
 independence of the redo. The human redo remains owed and the family 2
 verdict stays provisional.
 
+
+## 2026-11-17 — G4d: valley criterion tightened before any data was read
+
+While writing `sim/methylation_bimodality.py`, and before any beta value or
+any control was computed, the agent saw that the valley criterion of
+`PREREG-G4d` §3 ("density in [0.4, 0.6] lower than in both end bands") would
+be met by pure chance about one time in three on uniform data, where the
+bimodality coefficient also sits at its threshold of 5/9. The negative
+control "uniform" would then fail by construction. Change: the valley is
+true only if the density in [0.4, 0.6] is **less than half** the density in
+each end band, [0.0, 0.2] and [0.8, 1.0]. Direction of the deviation:
+against the hypothesis; "bimodal" becomes harder to obtain. Controls,
+thresholds and verdict table are otherwise unchanged.
