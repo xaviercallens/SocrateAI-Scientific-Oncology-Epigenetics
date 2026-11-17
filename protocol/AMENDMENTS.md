@@ -284,3 +284,26 @@ logs are kept. Direction of the deviation: a second run favours the
 hypothesis; it is limited to an optional theorem, the five required ones
 passed in run 1, and the protocol did not fix the number of runs. The
 episode shows the examiner environment doing its job.
+
+## 2026-11-17 — G2.2/G2.3: first enclosure run UNINFORMATIVE; negative control 2 redesigned
+
+First run (`results/enclosure_log_run1.txt`, 1,804 s): both enclosures valid,
+half-widths below 1e-22; positive controls 1 and 2 passed; negative controls
+1 and 3 passed; **negative control 2 failed**, so the pre-registered verdict
+of that run is UNINFORMATIVE and stands.
+
+Cause, found after the run: the control corrupted the cubic Taylor
+coefficient by 1e-3 on one step. With a step of 5e-6 this moves the
+polynomial by about 1e-19. The script recomputed the defect honestly and
+returned a valid enclosure of half-width 2e-20, which still contains the
+true solution. The checker was right and the control was wrong: the
+corruption was too small to make the certificate bad at the 1e-10 target.
+
+Change for a second run: negative control 2 corrupts the **linear**
+coefficient by 1 (a displacement of about 5e-6 over one step, far above the
+tube radius of 1e-8); negative control 3 uses the same corruption. Nothing
+else changes: method, constants, steps, degree, targets, the other controls.
+Direction of the deviation: favours a pass, and it is made after seeing a
+result. It is justified only by the control having been mis-sized; readers
+should weigh the second run accordingly. The first-run enclosures and the
+second-run enclosures are compared in the log of the second run.

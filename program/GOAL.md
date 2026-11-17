@@ -49,8 +49,8 @@ in the ledger.
   was not launched; `README.md` reports its verdict.
 - G0.4 Claim ledger live and checked in CI (`python3 sim/check_ledger.py`).
   Workflow active since 2026-11-17 (`.github/workflows/ledger.yml`): it
-  runs the gate self-test and the ledger check on every push. First run:
-  see the Actions tab; its outcome is not recorded here yet.
+  runs the gate self-test and the ledger check on every push. First run
+  2026-11-17: success (run 44056601907). G0.4 met.
 
 ### G1 — Choose the model (weeks)
 

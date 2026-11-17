@@ -1,0 +1,47 @@
+G2.2 / G2.3 — VALIDATED ENCLOSURE
+  constants k1=5243, k2=360, k3=2205, k4=4014, a=14210, b=11520, c=8820, d=8820
+  interval [0, 1/50] ; 4000 steps ; Taylor degree 14 ; tube radius 1e-08 ; target half-width 1e-10
+  error bound: logarithmic-norm lemma, used in prose, not proved in Lean
+
+CONTROLS
+[PASS] positive 1: started at P_hi, the enclosure contains P_hi at every output time
+[PASS] positive 2, T_lo: independent 40-digit integration inside the enclosure at all 10 output times
+[PASS] positive 2, T_hi: independent 40-digit integration inside the enclosure at all 10 output times
+[PASS] negative 1, broken solver (constant a wrong by 0.1 %): outside the enclosure
+[FAIL] negative 2, broken certificate (one Taylor coefficient corrupted): half-width 1.99e-20 above target
+[PASS] negative 3, defect term dropped on the corrupted certificate: the resulting box excludes the 40-digit reference
+
+ENCLOSURES
+  T_lo: valid (bound stays inside the tube) True ; largest in-step bound 6.225e-26 ; largest half-width at outputs 4.833e-26
+        t          u (centre)            m (centre)        half-width u   m   h
+    0.0000  0.320000000000000  0.180000000000000   0.00e+00 0.00e+00 0.00e+00
+    0.0020  0.384379011149229  0.124529484414123   7.16e-27 2.49e-27 6.14e-27
+    0.0040  0.480330842248723  0.060583074880922   4.83e-26 1.68e-26 4.14e-26
+    0.0060  0.498880889128649  0.050579577328586   3.86e-27 1.34e-27 3.31e-27
+    0.0080  0.499945015471081  0.050028411967464   1.94e-28 6.75e-29 1.66e-28
+    0.0100  0.499997320069502  0.050001384637857   9.64e-30 3.35e-30 8.26e-30
+    0.0120  0.499999869432307  0.050000067459956   4.79e-31 1.66e-31 4.10e-31
+    0.0140  0.499999993638792  0.050000003286622   2.38e-32 8.26e-33 2.04e-32
+    0.0160  0.499999999690085  0.050000000160123   1.18e-33 4.10e-34 1.01e-33
+    0.0180  0.499999999984901  0.050000000007801   5.86e-35 2.04e-35 5.02e-35
+    0.0200  0.499999999999264  0.050000000000380   2.91e-36 1.01e-36 2.49e-36
+    distance of the last centre to P_lo: 7.36e-13, 3.80e-13
+  T_hi: valid (bound stays inside the tube) True ; largest in-step bound 6.432e-23 ; largest half-width at outputs 6.320e-23
+        t          u (centre)            m (centre)        half-width u   m   h
+    0.0000  0.280000000000000  0.220000000000000   0.00e+00 0.00e+00 0.00e+00
+    0.0020  0.214468655980966  0.300960675128415   1.11e-24 1.65e-24 1.94e-24
+    0.0040  0.113965175071132  0.469691537699699   3.62e-23 5.37e-23 6.32e-23
+    0.0060  0.100482765613082  0.498912638534110   1.97e-24 2.92e-24 3.44e-24
+    0.0080  0.100014948562458  0.499966285428012   6.29e-26 9.34e-26 1.10e-25
+    0.0100  0.100000461181997  0.499998959819829   2.00e-27 2.97e-27 3.50e-27
+    0.0120  0.100000014226435  0.499999967912723   6.38e-29 9.47e-29 1.12e-28
+    0.0140  0.100000000438852  0.499999999010183   2.03e-30 3.02e-30 3.55e-30
+    0.0160  0.100000000013538  0.499999999969466   6.47e-32 9.61e-32 1.13e-31
+    0.0180  0.100000000000418  0.499999999999058   2.06e-33 3.06e-33 3.60e-33
+    0.0200  0.100000000000013  0.499999999999971   6.57e-35 9.75e-35 1.15e-34
+    distance of the last centre to P_hi: 1.29e-14, 2.91e-14
+
+  wall time 1804 s
+
+PRE-REGISTERED VERDICT (enclosure part)
+  UNINFORMATIVE (a control failed)
