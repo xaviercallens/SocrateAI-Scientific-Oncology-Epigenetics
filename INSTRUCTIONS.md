@@ -18,7 +18,7 @@ résultats ; ce fichier dit comment installer, reproduire, prolonger et publier.
 | `data/` | Valeurs extraites des publications, feuille de vérification humaine |
 | `sim/` | Tous les scripts, graines fixées |
 | `results/` | Journaux produits par ces scripts |
-| `lean/` | Preuves Lean 4 : l'original ne compile pas ; `TopoStability_v2.lean` passe le contrôle strict (17 nov. 2026) |
+| `lean/` | Preuves Lean 4 : l'original ne compile pas ; `TopoStability_v2.lean` passe le contrôle strict, ainsi que `TopoStability_v3.lean` aux imports restreints (17 nov. 2026) |
 
 Les cinq volets : I. homologie persistante (résultat négatif) ; II.
 déterminance des critères de substitution ; III. veille épigénétique ; IV.

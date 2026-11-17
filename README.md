@@ -256,6 +256,9 @@ family 1 withdrawn, family 2 uninformative, family 3 retained, all provisional
    (Lean v4.34.1 and v4.34.0-rc2). The repair was written by the same AI
    agent that ran the gate, and no human has read the proofs. Log:
    `results/lean_gate_v2_log.txt`.
+   **Pinned imports (`protocol/PREREG-G0.2c-lean-imports.md`): established for
+   `lean/TopoStability_v3.lean`**, which is v2 with nine module imports in
+   place of `import Mathlib`. Log: `results/lean_gate_v3_log.txt`.
 3. **Dr Maurin has not signed off** the non-therapeutic scope callout — which
    now covers a much larger body of work than when it was drafted.
 4. **One database.** Embase, Scopus and Web of Science were unreachable.

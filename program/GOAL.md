@@ -110,7 +110,7 @@ harness must first detect an injected effect in at least 50 % of replicates
 | Tier A rows reproduced by a party other than the producer | 0 (one Tier A row exists since 2026-11-17, checked under two toolchains by its producer) |
 | Tier C rows whose script output matches the committed log | 4 (reproduced this session, see ledger) |
 | Extracted values verified by a human | 0 of 40 (protocol registered for rows 1 to 10; not started) |
-| Lean files passing the strict gate | original: fails; repaired `TopoStability_v2.lean`: passes |
+| Lean files passing the strict gate | original: fails; repaired `TopoStability_v2.lean`: passes; `TopoStability_v3.lean` (pinned imports): passes |
 | Pre-registered verdicts published, including negative ones | see `protocol/` |
 | G1 prior-art screen (abstract level, no human reading) | family 1 withdrawn, family 2 uninformative, family 3 retained; all provisional |
 
