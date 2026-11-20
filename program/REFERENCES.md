@@ -161,3 +161,12 @@ encodeproject.org. Checksums (first 8 hex digits) in `sim/chromatin_lag.py`.
 
 None of these was read in full text, and none by a human.
 
+## Expression data (G4k; downloaded 2026-11-20, anonymous)
+
+ENCODE gene quantifications (RSEM, GENCODE V29): HCT116 polyA plus RNA-seq
+ENCSR000CWM, files ENCFF092ZUO, ENCFF906KQM; Caco-2 total RNA-seq
+ENCSR469WPG, files ENCFF810HIG, ENCFF351WNJ. Gene names: HGNC complete set
+(`hgnc_complete_set.txt`, public-download-files/hgnc). Checksum prefixes in
+`sim/transcription_or_mark.py`. Experimental conditions of the RNA-seq
+experiments not read by a human.
+

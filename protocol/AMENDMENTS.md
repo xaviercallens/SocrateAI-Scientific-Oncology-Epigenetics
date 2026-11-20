@@ -583,3 +583,31 @@ was checked beforehand on made-up intervals (`--selftest`), without data.
   the model's threshold is drawn from it.
 - Not causal. One culture per series in GSE51810.
 
+
+## 2026-11-20 — G4k: no deviation; a prediction of ours refuted
+
+`sim/transcription_or_mark.py` was run once and not modified. Its
+stratified AUC was checked beforehand on made-up numbers (`--selftest`).
+
+- T2 refuted. We predicted that the mark, at fixed expression, would carry
+  more than expression at fixed mark. It is the reverse: 0.676 against
+  0.754, difference −0.078 (−0.115 to −0.042). The registered verdict is
+  "both go with recovery; not separated".
+- T1 confirmed, but half of the raw association goes when expression is
+  held fixed (0.807 becomes 0.676; 0.5 means none).
+- T5 refuted by a hair (0.548 for a bar of 0.55, interval above 0.5). The
+  bar is not moved. In Caco-2 both groups are near full recovery at day
+  21, as noted in G4j.
+- Two readings fit and this analysis cannot choose. (a) The mark does the
+  work; peak calls measure it badly; the gene's expression is a better
+  measure of the true level of mark. (b) Transcription favours
+  remethylation by a route that does not pass through this mark.
+- Descriptive, not registered: without DNMT3B the association of
+  expression with recovery is nearly gone as well, and at fixed
+  expression the mark has no advantage left (0.489). Under reading (b),
+  the other route would also need DNMT3B. This is one culture.
+- Choices made at registration that a reader may question: the polyA
+  RNA-seq experiment ENCSR000CWM was taken for HCT116 because the many
+  total RNA-seq experiments of the line were not examined for their
+  conditions; ten expression classes; probes naming exactly one gene.
+

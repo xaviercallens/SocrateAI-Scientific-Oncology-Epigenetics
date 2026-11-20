@@ -915,3 +915,60 @@ de ma part consignée ici.
 Bien à toi,
 Xavier
 
+---
+
+## Dix-neuvième envoi — 20 novembre 2026
+
+Cher Henry,
+
+**1. Ce qui a été fait depuis le dernier mémo**
+Dans le mémo précédent je te posais une question : la transcription
+pourrait-elle, à elle seule, expliquer ce que nous attribuons à la marque ?
+J'ai demandé à l'IA de regarder ce que les données publiques en disent, en
+attendant ton avis, qui reste demandé.
+
+Il existe des mesures publiques d'ARN pour les deux lignées. On a donc
+rangé les sites selon l'expression de leur gène, en dix classes, et comparé
+les sites avec et sans marque *à expression égale*. Prédictions écrites
+avant le calcul.
+
+**2. Ce que cela établit, et ce que cela n'établit pas**
+- À expression égale, la marque garde un avantage, mais il est réduit de
+  moitié environ (0,68 au lieu de 0,81, sur une échelle où 0,5 veut dire
+  « aucun avantage »).
+- Dans l'autre sens — même quantité de marque, gène plus ou moins
+  exprimé — l'avantage est plus fort : 0,75.
+- **Une de nos prédictions est donc réfutée.** Nous avions écrit que la
+  marque compterait davantage que l'expression. C'est l'inverse.
+- À expression égale, l'avantage de la marque n'existe plus sans DNMT3B
+  (0,49). Il se retrouve dans l'autre laboratoire (0,61), et manque de peu
+  la barre fixée dans la seconde lignée (0,548 pour 0,55).
+- Conclusion enregistrée : les deux vont avec la récupération ; nous ne
+  savons pas les séparer.
+
+Deux lectures restent possibles. Soit la marque fait le travail, et notre
+mesure de la marque (des pics dessinés par un logiciel) est plus grossière
+que la mesure d'ARN. Soit la transcription agit par une autre voie. Une
+observation, non prévue donc à prendre avec prudence : sans DNMT3B, le lien
+entre expression et récupération disparaît presque lui aussi.
+
+**3. Ce qui t'est demandé**
+La même question qu'au mémo précédent, précisée : connais-tu une voie par
+laquelle la transcription favoriserait la reméthylation sans la marque
+H3K36me3, et qui dépendrait elle aussi de DNMT3B ?
+
+**4. Limites à garder en tête**
+L'ARN, la carte de la marque et la méthylation viennent de cultures
+différentes. La quantité d'ARN d'un gène n'est pas la vitesse à laquelle il
+est lu à un endroit donné. Une seule culture par lignée. Rien de causal ;
+rien sur un malade.
+
+**5. Prochaine étape**
+Ces données ne peuvent pas aller plus loin sur cette question. Il faudrait
+une expérience où l'on retire la marque d'un gène encore transcrit (des
+cellules sans SETD2, l'enzyme qui pose la marque) ; l'IA peut chercher si
+un tel jeu de données public existe. Rien d'autre avant vos relectures.
+
+Bien à toi,
+Xavier
+

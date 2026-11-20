@@ -151,6 +151,16 @@ pic à moins de 2 500 bases, 23 %. Sans DNMT3B : 19 % et 14 %. La marque
 compte donc au-delà des pics dessinés par le logiciel. Ce n'est pas une
 preuve de cause : un voisinage riche en marque est aussi un gène très lu.
 
+Alors, la marque ou la lecture du gène ? On a comparé des sites dont le gène
+est lu *autant* (mesure d'ARN publique), avec ou sans marque. La marque
+garde un avantage, mais réduit de moitié. Et dans l'autre sens — même
+marque, gène plus ou moins lu — l'avantage est plus grand encore. Notre
+prédiction (« la marque compte davantage ») était fausse. On ne sait pas
+séparer les deux : c'est le résultat.
+
+*Question pour le carnet :* pourquoi ne peut-on pas trancher en comparant
+seulement des cellules existantes ? Quelle expérience trancherait ?
+
 *Question pour le carnet :* dans le modèle, la marque est une « entrée » et
 non une « boucle ». Quelle observation faudrait-il pour parler de boucle ?
 (Indice : dans quel sens va la flèche entre la marque et la méthylation ?)
