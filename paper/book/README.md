@@ -1,6 +1,6 @@
 # Student book — "Epigenetic Memory as a Switch"
 
-Preprint, version 1, draft of 20 November 2026 (37 pages; includes G3.4 and the experimental re-analyses G4e and G4f). Drafted by a language model (Claude,
+Preprint, version 1, draft of 20 November 2026 (37 pages; includes G3.4 and the experimental re-analyses G4e, G4f and the confirmation G4g). Drafted by a language model (Claude,
 Anthropic) under the direction of X. Callens. **Not peer-reviewed; no person
 has reviewed the text.** On Zenodo it exists as an unpublished draft until
 the co-authors have read it.
