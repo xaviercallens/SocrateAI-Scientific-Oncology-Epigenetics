@@ -611,8 +611,9 @@ la machine ; même agent pour produire et pour contrôler ; aucune relecture
 humaine. Détail des écarts au protocole : `protocol/AMENDMENTS.md`.
 
 **5. Prochaine étape**
-Le livre (deux éditions) ne contient pas encore ce résultat ; il y sera
-ajouté avant toute publication.
+Ce résultat a été ajouté aux deux éditions du livre (section « Quelle est
+la largeur de la mémoire ? », 44 pages en français). Le dépôt Zenodo reste
+un brouillon non publié, dans l'attente de ta lecture et de celle d'Aurélia.
 
 Bien à toi,
 Xavier
