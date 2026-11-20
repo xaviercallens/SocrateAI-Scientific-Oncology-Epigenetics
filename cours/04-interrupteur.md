@@ -98,6 +98,19 @@ tiendrait qu'à 4 % près serait-il un mauvais support de mémoire pour une
 cellule ? Que faudrait-il mesurer pour savoir si le vrai système est plus
 robuste ?
 
+**Et dans de vraies cellules ?** Le projet a ensuite regardé deux expériences
+publiées : des cellules de cancer en culture, traitées par un médicament qui
+freine la méthylation, puis laissées tranquilles. Si chaque site était un
+interrupteur à deux positions, certains resteraient déméthylés pour de bon.
+Résultat : au 68e jour, un tiers des sites n'ont pas récupéré la moitié de
+leur perte, mais ils **remontent encore**. La prédiction « ils ont cessé de
+remonter », écrite à l'avance, est réfutée. C'est un retour lent, pas une
+seconde position stable — du moins pour la plupart des sites.
+
+*Question pour le carnet :* un retour qui prend plus de cent jours et une
+« mémoire », est-ce la même chose pour une cellule qui se divise une fois
+par jour ? Quelle expérience distinguerait les deux ?
+
 ## 6. Le TP
 
 Dans un terminal, depuis le dossier `cours/tp` :

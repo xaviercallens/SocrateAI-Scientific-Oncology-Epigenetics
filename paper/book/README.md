@@ -1,13 +1,13 @@
 # Student book — "Epigenetic Memory as a Switch"
 
-Preprint, version 1, draft of 20 November 2026 (36 pages; includes G3.4). Drafted by a language model (Claude,
+Preprint, version 1, draft of 20 November 2026 (37 pages; includes G3.4 and the experimental re-analysis G4e). Drafted by a language model (Claude,
 Anthropic) under the direction of X. Callens. **Not peer-reviewed; no person
 has reviewed the text.** On Zenodo it exists as an unpublished draft until
 the co-authors have read it.
 
 - `epigenetic_switch_student_book.tex` — source. Three placeholders are
   filled at build time: `AUTHORBLOCK`, `STATUSLINE`, `COMMITHASH`.
-- `memoire_epigenetique_livre_etudiant.tex` and `.pdf` — French edition, 44
+- `memoire_epigenetique_livre_etudiant.tex` and `.pdf` — French edition, 45
   pages, with more background (reasoning, worked examples by hand, reading a
   Lean statement, clinical-trial basics, two reading paths). Same results,
   same caveats, same placeholders.
