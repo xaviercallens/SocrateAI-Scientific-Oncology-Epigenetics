@@ -1,13 +1,13 @@
 # Student book — "Epigenetic Memory as a Switch"
 
-Preprint, version 1, 17 November 2026. Drafted by a language model (Claude,
+Preprint, version 1, draft of 20 November 2026 (36 pages; includes G3.4). Drafted by a language model (Claude,
 Anthropic) under the direction of X. Callens. **Not peer-reviewed; no person
 has reviewed the text.** On Zenodo it exists as an unpublished draft until
 the co-authors have read it.
 
 - `epigenetic_switch_student_book.tex` — source. Three placeholders are
   filled at build time: `AUTHORBLOCK`, `STATUSLINE`, `COMMITHASH`.
-- `memoire_epigenetique_livre_etudiant.tex` and `.pdf` — French edition, 43
+- `memoire_epigenetique_livre_etudiant.tex` and `.pdf` — French edition, 44
   pages, with more background (reasoning, worked examples by hand, reading a
   Lean statement, clinical-trial basics, two reading paths). Same results,
   same caveats, same placeholders.
@@ -21,4 +21,9 @@ Unpublished draft created 2026-11-17: deposit 24307467, reserved DOI
 `epigenetic_switch_student_book.pdf` and `repository-snapshot-5ec905d.zip`.
 Details in `ZENODO-DRAFT.json`. Owner's decision of the same day: draft only,
 until the co-authors have read the text. Do not cite the DOI before then.
+
+2026-11-20: the owner asked to publish, then, asked who should be named as
+author on a permanent record, chose to keep the draft unpublished until the
+co-authors have read the text. The draft's files were replaced by the
+rebuilt books and a new snapshot.
 
