@@ -78,6 +78,26 @@ C'est le type d'énoncé que le projet voudrait établir pour un modèle
 réaliste : pas « autour de 12 », mais « exactement 12, et en voici la
 preuve vérifiée par ordinateur ».
 
+**Ce que le projet a obtenu depuis (20 novembre 2026).** Sur le modèle à
+trois états retenu ensuite (sites non méthylés, à moitié méthylés,
+méthylés), on a multiplié par un même facteur θ toutes les vitesses de
+méthylation. Le calcul exact donne deux seuils : la mémoire n'existe que
+pour θ entre 0,957 et 1,037 environ. En dessous, il ne reste qu'un état peu
+méthylé ; au-dessus, un seul état très méthylé. Et l'ordinateur a vérifié
+une preuve : pour tout θ jusqu'à 2/3, un seul équilibre possible.
+
+Deux choses à retenir. D'abord, c'est le même phénomène que dans le jouet,
+avec deux seuils au lieu d'un. Ensuite, la fenêtre est très étroite : 4 %
+de variation suffisent à perdre la mémoire. Cela vient sans doute de la
+façon dont nous avons choisi les constantes, et le projet l'écrit tel quel,
+parce qu'un résultat qui affaiblit les précédents se publie comme les
+autres. Rien de cela ne parle d'un médicament ni d'un malade.
+
+*Question pour le carnet :* pourquoi un interrupteur biologique qui ne
+tiendrait qu'à 4 % près serait-il un mauvais support de mémoire pour une
+cellule ? Que faudrait-il mesurer pour savoir si le vrai système est plus
+robuste ?
+
 ## 6. Le TP
 
 Dans un terminal, depuis le dossier `cours/tp` :

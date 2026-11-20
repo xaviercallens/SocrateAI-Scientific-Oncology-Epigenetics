@@ -109,7 +109,7 @@ harness must first detect an injected effect in at least 50 % of replicates
 | Tier A rows reproduced by a party other than the producer | 0 (one Tier A row exists since 2026-11-17, checked under two toolchains by its producer) |
 | Tier C rows whose script output matches the committed log | 4 (reproduced this session, see ledger) |
 | Extracted values verified by a human | 0 of 40 (protocol registered for rows 1 to 10; not started) |
-| Lean files passing the strict gate | original: fails; repaired `TopoStability_v2.lean`: passes; `TopoStability_v3.lean` (pinned imports): passes; `ToySwitch.lean` (G3 positive control, known result): passes; `MethylationSwitch.lean` (G3.1): passes; `MethylationRegion.lean` (G3.2): passes; `MethylationNecessity.lean` (G3.3): passes |
+| Lean files passing the strict gate | original: fails; repaired `TopoStability_v2.lean`: passes; `TopoStability_v3.lean` (pinned imports): passes; `ToySwitch.lean` (G3 positive control, known result): passes; `MethylationSwitch.lean` (G3.1): passes; `MethylationRegion.lean` (G3.2): passes; `MethylationNecessity.lean` (G3.3): passes; `MethylationThreshold.lean` (G3.4): passes on the second run |
 | Pre-registered verdicts published, including negative ones | see `protocol/` |
 | G1 prior-art screen (agent readings, no human reading) | **closed with a negative note, provisional**: all three families withdrawn (`results/g1c_semantic_screen.md` §5) |
 | G1d narrower candidate | Bonsu et al. 2026 three-state collaborative methylation model, mean-field reduction: retained, provisional (`program/MODEL.md`) |
@@ -117,6 +117,7 @@ harness must first detect an injected effect in at least 50 % of replicates
 | G2.2 / G2.3 trajectories: solver against validated enclosure | ENCLOSED on a second run (first run uninformative, control redesigned); enclosure half-width below 1e-22; solver true error up to 7.8 times its tolerance test, never above 10; not a stiff test; lemma in prose |
 | G3.2 proved region | ESTABLISHED for the symmetric sub-family: bistable exactly when `k1 < b` and `4·k1·k2·b < a·(b − k1)²` (`lean/MethylationRegion.lean`); a slice of measure zero of the full parameter space |
 | G3.3 necessary condition, full model | ESTABLISHED: more than one steady state in the open simplex requires `a·b > 0` or `c·d > 0` (`lean/MethylationNecessity.lean`); suggested by an exploratory scan, then proved; sharp by two exact witnesses |
+| G3.4 thresholds under scaling of the writer rates (witness constants) | ESTABLISHED at tier C: three steady states only for θ between about 0.9574 and 1.0372; one low-methylation state below, one high-methylation state above (`results/threshold_log.txt`); tier A: at most one steady state for every θ ≤ 2/3 (`lean/MethylationThreshold.lean`). The witness is bistable only within about 4 % of its writer rates |
 | Data anchor G4d: bimodality of CpG methylation, public arrays | PARTIAL: 89.8 % of 7,270 samples, bar 90 % |
 
 ## Out of scope

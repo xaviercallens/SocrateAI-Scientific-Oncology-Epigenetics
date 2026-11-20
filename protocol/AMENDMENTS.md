@@ -346,3 +346,44 @@ only the PMID and title, which were right. The name is corrected everywhere;
 no verdict depends on it. Also noted: the *Phys Rev E* 2016 paper on
 nucleosome occupancy lists Sneppen K, Dodd IB (the bioRxiv version read
 lists them in the other order).
+
+
+## 2026-11-20 — G3.4: what differed from the registration
+
+- **Script repaired before its first complete run.** The first execution of
+  `sim/threshold.py` stopped on a programming error (a sign taken on a
+  symbolic value) after printing the four roots of the discriminant and
+  before any count of steady states. Three things were then changed: the
+  sign function; the choice of sample points (midpoint of each gap between
+  discriminant roots); and the line that evaluates prediction P1, which was
+  wrong as first written. The agent had seen the four discriminant roots,
+  not the counts, when it rewrote that line. The predictions themselves are
+  those of the registration, unchanged.
+- **Two discriminant roots change nothing.** The discriminant has four roots
+  in (0, 10]; the count changes at two of them. The other two (near 0.1227
+  and 1.9306) correspond to multiple roots that are complex or outside the
+  simplex. Predictions P1 and P3 are about changes of the count and are
+  confirmed as written.
+- **Negative control weaker than it looks.** With a = d = 0 the polynomial
+  drops to degree 3 and its leading coefficient vanishes at one θ of the
+  range, so the prose lemma's hypothesis does not hold for the control
+  system; its count of 1 rests on one exact sample and on theorem
+  `unique_of_a_d_zero` (A-005), not on the lemma. The lemma's hypotheses do
+  hold for the system studied.
+- **Lean statement chosen after the computation, and stronger than
+  registered.** The stretch was registered as uniqueness "at one rational θ
+  below θ_lo". After the computation the agent looked at the coefficients of
+  the eliminated quartic and saw that the four lower ones are negative for
+  θ up to about 0.676; the theorem proved covers every θ in (0, 2/3] and
+  needs only u > 0. It does not reach the threshold (about 0.957): between
+  2/3 and the threshold, uniqueness is tier C only.
+- **Two gate runs.** The first failed on a missing import
+  (`Mathlib.Data.Real.Basic`); log kept as
+  `results/lean_gate_threshold_log_run1.txt`. No proof was changed between
+  the runs.
+- **A finding against the earlier results' weight.** The bistability window
+  is narrow (θ from about 0.957 to 1.037). The G3.1 witness was found by
+  fitting constants to three chosen points, which may explain it; whether
+  the published model is as fragile at biologically estimated constants is
+  not known and is not claimed.
+

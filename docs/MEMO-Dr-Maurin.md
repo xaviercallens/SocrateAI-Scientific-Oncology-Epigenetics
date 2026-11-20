@@ -569,3 +569,51 @@ Vos lectures, les corrections, puis la publication si vous êtes d'accord.
 
 Bien à toi,
 Xavier
+
+## Douzième envoi — 20 novembre 2026
+
+Cher Henry,
+
+**1. Ce qui a été fait depuis le dernier mémo**
+Une question simple a été posée au modèle : que devient la « mémoire » si
+l'on affaiblit ou renforce d'un même facteur θ toutes les vitesses de
+méthylation, sans toucher à la déméthylation ? θ = 1 est le jeu de
+constantes déjà étudié ; θ = 0,5 veut dire « deux fois moins vite ».
+Les prédictions ont été écrites avant le calcul
+(`protocol/PREREG-G3.4-writer-threshold.md`).
+
+**2. Ce que cela établit, et ce que cela n'établit pas**
+- Par calcul exact (fractions, pas de nombres à virgule) : le modèle n'a
+  deux états stables que pour θ compris entre 0,957 et 1,037 environ.
+  En dessous, il ne reste qu'un état, peu méthylé ; au-dessus, un seul
+  état, très méthylé. Les trois prédictions écrites à l'avance sont
+  confirmées.
+- Vérifié par le logiciel de preuve : pour tout θ jusqu'à 2/3, il y a au
+  plus un état d'équilibre.
+- **Ce que cela ne dit pas.** Ce n'est pas un résultat sur un médicament
+  hypométhylant, une dose ou un malade. C'est une propriété d'un jeu de
+  constantes que nous avons choisi nous-mêmes pour obtenir trois points
+  d'équilibre simples.
+- **Un résultat qui affaiblit les précédents, et qu'il faut dire.** La
+  fenêtre est étroite : 4 % de variation des vitesses de méthylation
+  suffisent à faire disparaître la mémoire. Notre exemple est donc fragile.
+  Nous ne savons pas si le modèle publié l'est autant avec des constantes
+  mesurées.
+
+**3. Ce qui t'est demandé**
+Rien de nouveau. La lecture du chapitre 3 de l'édition française reste la
+demande en cours.
+
+**4. Limites à garder en tête**
+Un seul chemin dans un espace à huit paramètres ; la constance du nombre
+d'états entre deux seuils repose sur un argument rédigé, non vérifié par
+la machine ; même agent pour produire et pour contrôler ; aucune relecture
+humaine. Détail des écarts au protocole : `protocol/AMENDMENTS.md`.
+
+**5. Prochaine étape**
+Le livre (deux éditions) ne contient pas encore ce résultat ; il y sera
+ajouté avant toute publication.
+
+Bien à toi,
+Xavier
+

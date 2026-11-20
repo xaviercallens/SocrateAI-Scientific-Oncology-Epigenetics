@@ -253,7 +253,7 @@ symmetry, a necessary condition is proved: more than one steady state requires
 both recruitment steps of the same kind of site, `a·b > 0` or `c·d > 0`
 ([file](lean/MethylationNecessity.lean), [gate log](results/lean_gate_necessity_log.txt));
 the claim came from an exploratory scan ([log](results/necessity_scan_log.txt))
-and was then proved. Data anchor: on 7,270
+and was then proved. Along one path, the witness constants with the four methylation rates multiplied by a factor θ, the number of steady states is computed exactly: three only for θ between about 0.957 and 1.037, one low-methylation state below, one high-methylation state above ([log](results/threshold_log.txt)); in Lean, at most one steady state for every θ ≤ 2/3 ([file](lean/MethylationThreshold.lean), [gate log](results/lean_gate_threshold_log.txt)). The witness is therefore bistable only within about 4 % of its writer rates. Data anchor: on 7,270
 public methylation arrays, 89.8 % of samples are called bimodal against a
 pre-registered bar of 90 %: verdict PARTIAL
 ([log](results/methylation_bimodality_log.txt)). 🇫🇷 For Aurélia Callens, AI-drafted:
