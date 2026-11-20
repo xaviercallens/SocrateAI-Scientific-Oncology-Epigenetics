@@ -1,0 +1,36 @@
+G4l — REMOVE THE MARK, KEEP THE TRANSCRIPTION: 786-O empty vector (EV) and SETD2 knockout (KO), one 24 h pulse of decitabine, EPIC at day 0, 5, 15, 39 (GSE198673); H3K36me3 peaks and total RNA-seq at day 0 (GSE198670)
+  series matrix sha256 prefix c344d29b
+  mapped EPIC CpG probes on autosomes and X: 862179 ; gene-body probes: 332912 (design I 36729)
+  EV: eligible gene-body probes 145447 (drop required 0.3) ; median beta day 0 / 5 / 15 / 39 on them: 0.932 / 0.497 / 0.562 / 0.545
+  KO: eligible gene-body probes 132501 (drop required 0.3) ; median beta day 0 / 5 / 15 / 39 on them: 0.938 / 0.532 / 0.624 / 0.653
+
+CONTROLS
+[SKIP] L1 replaced by the paper's Western blot (tier L, not checked here); peaks inside: EV 28.8 %, KO 21.0 %
+[PASS] L2 transcription persists: Spearman of EV with KO transcription over gene-body probes 0.957 (needs >= 0.7)
+[PASS] L3 RNA replicates, EV: Spearman 0.974 (needs >= 0.9)
+[PASS] L3 RNA replicates, KO: Spearman 0.969 (needs >= 0.9)
+[PASS] L4 the mark follows transcription in EV: MARK 91.0 % in the top third, 0.9 % in the bottom third (needs a ratio >= 2)
+[PASS] L5 sizes: eligible gene-body probes EV 145447, KO 132501 ; common set 107817, MARK 73715, FAR 34102
+[PASS] L6 peaks moved by 1,000,000 bases: Q1 quantity 0.499 (needs 0.45 to 0.55)
+
+PREDICTIONS
+  EV, R39, 145447 probes: AUC of MARK against FAR at fixed transcription 0.547 [0.528, 0.562] (19 strata kept, 1 left out) ; without strata 0.569
+Q1 (positive control; >= 0.55, lower bound > 0.5): REFUTED
+  common set, 107817 probes: mark at fixed transcription, EV 0.551, KO 0.492 ; difference +0.059 [+0.046, +0.073]
+    median R39: EV MARK 0.110, FAR 0.079 ; KO MARK 0.313, FAR 0.322
+Q2 (difference > 0, lower bound > 0): CONFIRMED
+  common set: transcription (high against low) at fixed mark, EV 0.493, KO 0.492 [0.481, 0.504] ; difference +0.001 [-0.011, +0.012]
+    median R39: EV HIGH 0.107, LOW 0.093 ; KO HIGH 0.312, LOW 0.321
+Q3 (decisive; difference > 0, lower bound > 0): REFUTED
+Q4 (strong form; KO <= 0.55): CONFIRMED
+
+DESCRIPTIVE (tier X, no prediction)
+  R15 on the common set: EV median 0.140 ; KO median 0.223 ; all eligible, not gene body: EV 0.149, KO 0.228
+  R39 on the common set: EV median 0.100 ; KO median 0.316 ; all eligible, not gene body: EV 0.086, KO 0.284
+  R15: mark at fixed transcription EV 0.511, KO 0.487 ; transcription at fixed mark EV 0.481, KO 0.477
+  EV transcription bottom third: median R39 EV 0.087, KO 0.322 (n 35939)
+  EV transcription middle third: median R39 EV 0.106, KO 0.313 (n 35939)
+  EV transcription top third: median R39 EV 0.108, KO 0.313 (n 35939)
+
+==============================================================================
+VERDICT: the advantage of transcription survives the loss of the mark: supports a route other than H3K36me3

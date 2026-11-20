@@ -635,3 +635,31 @@ had been read at that point.
   This is not a comparison between regions, but it is outcome information
   and any later analysis of these data must declare it.
 
+
+## 2026-11-21 — G4l-b: what the run says, and where its verdict line misleads
+
+`sim/setd2_knockout.py --l1-from-paper` was run once. The only code change
+since G4l is the option that skips L1 (five lines; `git diff f91f3a1`).
+
+- The verdict line printed by the script, chosen from the registered
+  table, is "the advantage of transcription survives the loss of the
+  mark". **That wording does not fit the numbers**: Q3 is refuted because
+  transcription has no advantage in either line (0.493 in EV, 0.492 in
+  KO), not because an advantage survived. The table did not foresee the
+  case "no advantage in the control line". The line is left as printed;
+  the ledger gives the reading.
+- Q1 refuted narrowly (0.547 for a bar of 0.55, interval above 0.5): the
+  mark's advantage at fixed transcription exists in EV but is small,
+  against 0.68 in HCT116 (G4k).
+- Q2 confirmed: that small advantage is gone in KO (0.492; difference
+  +0.059, +0.046 to +0.073). This is the only result here that fits model
+  H's reading, and it is small.
+- Against model H, seen before G4l-b was registered: the KO line as a
+  whole drops less and recovers more (median R39 0.32 against 0.10).
+  Model H with no mark predicts less recovery. Other differences between
+  the clone and the control (proliferation, which the paper reports as
+  lower in KO after DAC; other roles of SETD2) could explain it; not
+  tested.
+- Different cell type (kidney), drug schedule (one pulse) and platform
+  (EPIC) from G4e–G4k; the HCT116 associations are not reproduced here.
+

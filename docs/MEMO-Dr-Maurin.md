@@ -972,3 +972,53 @@ un tel jeu de données public existe. Rien d'autre avant vos relectures.
 Bien à toi,
 Xavier
 
+---
+
+## Vingtième envoi — 21 novembre 2026
+
+Cher Henry,
+
+**1. Ce qui a été fait depuis le dernier mémo**
+Le mémo précédent disait qu'il faudrait retirer la marque d'un gène encore
+transcrit. L'IA a trouvé une telle expérience, publiée (Li et coll.,
+*Cell Reports*, 2023) : cellules de cancer du rein 786-O avec et sans
+SETD2, une seule exposition de 24 heures à la décitabine, méthylation
+mesurée aux jours 0, 5, 15 et 39, avec la carte de la marque et l'ARN.
+
+**2. Ce que cela établit, et ce que cela n'établit pas**
+- Le test enregistré s'est arrêté sur un contrôle. Les pics de la marque
+  détectés sans SETD2 couvraient encore 21 % des sites contre 29 % : la
+  méthode de détection ne montre pas une perte globale. Résultat : non
+  concluant.
+- Une seconde analyse, enregistrée *après* cet échec, s'appuie sur
+  l'immunoblot de l'article pour la perte de la marque. Elle est plus
+  faible et je te demande de la lire comme telle.
+- Dans ces cellules de rein, presque rien ne revient : 10 % de la perte au
+  jour 39 dans la lignée témoin, 32 % sans SETD2.
+- La marque n'y donne qu'un petit avantage à transcription égale (0,55 sur
+  une échelle où 0,5 veut dire « aucun »), qui disparaît sans SETD2.
+- La transcription ne donne aucun avantage, dans aucune des deux lignées.
+- Les cellules **sans** marque reviennent davantage. C'est l'inverse de ce
+  qu'attendrait notre modèle. L'article le signale déjà (niveaux plus
+  élevés sans SETD2).
+- Conclusion : ce que nous voyions dans le côlon ne se retrouve pas dans
+  ce rein. Le modèle H n'en sort pas renforcé.
+
+**3. Ce qui t'est demandé**
+Rien de nouveau. Ta question sur la transcription reste ouverte, et ces
+données ne permettent pas d'y répondre.
+
+**4. Limites à garder en tête**
+Un seul échantillon par lignée et par jour, un seul clone. SETD2 a d'autres
+rôles (épissage, réparation de l'ADN) ; les cellules sans SETD2 se
+divisent moins après le médicament, ce qui peut à lui seul changer la
+récupération. Cartes faites avant le traitement. Rien sur un malade.
+
+**5. Prochaine étape**
+Aucune. La question « marque ou transcription » ne peut pas être tranchée
+avec les données publiques que j'ai trouvées. Je m'arrête jusqu'à vos
+relectures.
+
+Bien à toi,
+Xavier
+

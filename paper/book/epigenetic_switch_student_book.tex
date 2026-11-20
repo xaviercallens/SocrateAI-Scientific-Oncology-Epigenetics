@@ -75,7 +75,7 @@ reproducible by a stated command.\\
 \end{tabular}
 
 The phrase ``formally verified'' is used only for tier~A. At the date of this version the
-ledger holds 7 claims at tier A, 19 at tier C, 5 at tier L and 6 at tier X.
+ledger holds 7 claims at tier A, 20 at tier C, 5 at tier L and 6 at tier X.
 \end{keybox}
 
 Each chapter ends with a short list of what it established and what it did not. Exercises
@@ -791,6 +791,18 @@ our measure of it, built from peak calls, is poorer than the RNA measure; or tra
 helps remethylation by another route. These data cannot choose, and only an experiment
 that removes the mark while the gene is still transcribed could.
 
+\textbf{Removing the mark. \tierC} Such an experiment is public: kidney cancer cells with
+and without SETD2, the only enzyme that lays H3K36me3, given one pulse of decitabine and
+followed to day 39 \cite{li2023}. Our registered test stopped at a control: the peaks
+called in the knockout still covered 21\,\% of gene-body sites against 29\,\%, because peak
+calling cannot show a global loss. A second run, registered after that failure and
+relying on the paper's protein blot for the loss of the mark, is weaker. It finds little
+recovery in either line (a median of 0.10 of the loss in the control line, 0.32 in the
+knockout), a small advantage of marked sites at equal transcription that disappears without
+SETD2 (0.55 against 0.49), and no advantage at all of transcription. The strong
+associations seen in the colon line are absent in this kidney line, and the knockout
+recovering \emph{more} is the opposite of what model H would expect.
+
 \begin{keybox}{What the experiment says}
 For most sites of this experiment the simplest reading is a \emph{slow return}, over more
 than a hundred days, not a stable second state. That does not support our model as a
@@ -949,7 +961,7 @@ Enclosure & \texttt{python3 sim/enclosure.py} (about 30 core-minutes); logs of b
 Solver & \texttt{numerics/cvode\_methylation/}; \texttt{python3 sim/solver\_error.py}\\
 Data test & \texttt{python3 sim/methylation\_bimodality.py MAIN.csv META.csv}\\
 Experiment (Section~\ref{sec:exp}) & \texttt{python3 sim/demethylation\_memory.py DIR}; exploratory
-\texttt{sim/demethylation\_memory\_explore.py}, \texttt{sim/which\_sites\_stay.py}, \texttt{sim/confirm\_other\_lines.py}, \texttt{sim/chromatin\_lag.py}, \texttt{sim/histone\_reader\_ko.py}, \texttt{sim/mark\_dose.py}, \texttt{sim/transcription\_or\_mark.py}; files from GEO and ENCODE, checksums in the script\\
+\texttt{sim/demethylation\_memory\_explore.py}, \texttt{sim/which\_sites\_stay.py}, \texttt{sim/confirm\_other\_lines.py}, \texttt{sim/chromatin\_lag.py}, \texttt{sim/histone\_reader\_ko.py}, \texttt{sim/mark\_dose.py}, \texttt{sim/transcription\_or\_mark.py}, \texttt{sim/setd2\_knockout.py}; files from GEO and ENCODE, checksums in the script\\
 Literature ranking & \texttt{python3 sim/lit\_screen.py}; results in \texttt{results/g1*.md}\\
 Ledger check & \texttt{python3 sim/check\_ledger.py} (run automatically at each push)\\
 \bottomrule
@@ -1047,6 +1059,10 @@ at the single-cell level. \emph{Clin. Epigenetics} 12:142, 2020. Data: GEO GSE14
 \bibitem{baubec2015} T. Baubec, D. F. Colombo, C. Wirbelauer, et al. Genomic profiling of DNA
 methyltransferases reveals a role for DNMT3B in genic methylation. \emph{Nature} 520:243--247, 2015.
 doi:10.1038/nature14176.
+
+\bibitem{li2023} H.-T. Li, H.J. Jang, K. Rohena-Rivera, et al. RNA mis-splicing drives viral mimicry
+response after DNMTi therapy in SETD2-mutant kidney cancer. \emph{Cell Rep.} 42:112016, 2023.
+doi:10.1016/j.celrep.2023.112016. \emph{Parts of the full text read by the AI.}
 
 \bibitem{neri2017} F. Neri, S. Rapelli, A. Krepelova, et al. Intragenic DNA methylation prevents
 spurious transcription initiation. \emph{Nature} 543:72--77, 2017. doi:10.1038/nature21373.

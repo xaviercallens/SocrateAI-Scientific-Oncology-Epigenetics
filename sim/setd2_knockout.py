@@ -200,8 +200,11 @@ def main() -> int:
     ok = True
     sev, sko = IN["EV"][body].mean(), IN["KO"][body].mean()
     c = sko <= 0.5 * sev
-    ok &= c
-    print(f"[{'PASS' if c else 'FAIL'}] L1 the mark is gone: gene-body probes inside a peak, EV {100 * sev:.1f} %, KO {100 * sko:.1f} % (needs KO <= half of EV)")
+    if "--l1-from-paper" in sys.argv:          # G4l-b (protocol/PREREG-G4l-b-setd2-knockout-rerun.md)
+        print(f"[SKIP] L1 replaced by the paper's Western blot (tier L, not checked here); peaks inside: EV {100 * sev:.1f} %, KO {100 * sko:.1f} %")
+    else:
+        ok &= c
+        print(f"[{'PASS' if c else 'FAIL'}] L1 the mark is gone: gene-body probes inside a peak, EV {100 * sev:.1f} %, KO {100 * sko:.1f} % (needs KO <= half of EV)")
     r = spearmanr(T["EV"][body], T["KO"][body]).statistic
     c = r >= 0.7
     ok &= c

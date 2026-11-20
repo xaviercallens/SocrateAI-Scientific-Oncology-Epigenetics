@@ -170,3 +170,14 @@ ENCSR469WPG, files ENCFF810HIG, ENCFF351WNJ. Gene names: HGNC complete set
 `sim/transcription_or_mark.py`. Experimental conditions of the RNA-seq
 experiments not read by a human.
 
+## SETD2 knockout time course (G4l; downloaded 2026-11-21, anonymous)
+
+Li H-T, Jang HJ, Rohena-Rivera K, et al. RNA mis-splicing drives viral
+mimicry response after DNMTi therapy in SETD2-mutant kidney cancer.
+*Cell Rep* 42:112016, 2023. doi 10.1016/j.celrep.2023.112016 (PubMed
+36662621, PMC10034851; full text read by the AI in parts, by keyword).
+GEO GSE198674: methylation GSE198673 (series matrix), H3K36me3 peaks and
+total RNA-seq GSE198670 (day 0). EPIC hg38 manifest: Zhou laboratory,
+InfiniumAnnotationV1. GENCODE v29 basic. Checksum prefixes in
+`sim/setd2_knockout.py`.
+

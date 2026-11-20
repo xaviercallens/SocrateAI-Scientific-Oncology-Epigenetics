@@ -161,6 +161,13 @@ séparer les deux : c'est le résultat.
 *Question pour le carnet :* pourquoi ne peut-on pas trancher en comparant
 seulement des cellules existantes ? Quelle expérience trancherait ?
 
+On a trouvé une telle expérience, publiée : des cellules de rein privées de
+SETD2, l'enzyme qui pose la marque. Résultat décevant et instructif. Dans
+ces cellules-là, presque rien ne revient après le médicament (10 % au
+jour 39), et les cellules *sans* marque reviennent plus que les autres
+(32 %). Ce que nous avions vu dans le côlon ne se retrouve pas dans le
+rein. Le modèle n'en sort pas renforcé.
+
 *Question pour le carnet :* dans le modèle, la marque est une « entrée » et
 non une « boucle ». Quelle observation faudrait-il pour parler de boucle ?
 (Indice : dans quel sens va la flèche entre la marque et la méthylation ?)
