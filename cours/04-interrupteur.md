@@ -143,6 +143,14 @@ l'avantage. C'est ce qu'on observe : dans la marque, le retour au jour 68
 passe de 98 % à 51 %. Il ne tombe pas à zéro — la prédiction la plus forte
 est réfutée — et l'article d'origine avait déjà vu l'essentiel.
 
+Dernière vérification, plus fine. Jusqu'ici un site était « dans la marque »
+ou « dehors ». Mais la carte de la marque est faite de petits pics, et un
+site peut être hors de tout pic avec des pics tout autour. Parmi ces sites
+« voisins », le retour au jour 42 est de 82 % ; parmi ceux qui n'ont aucun
+pic à moins de 2 500 bases, 23 %. Sans DNMT3B : 19 % et 14 %. La marque
+compte donc au-delà des pics dessinés par le logiciel. Ce n'est pas une
+preuve de cause : un voisinage riche en marque est aussi un gène très lu.
+
 *Question pour le carnet :* dans le modèle, la marque est une « entrée » et
 non une « boucle ». Quelle observation faudrait-il pour parler de boucle ?
 (Indice : dans quel sens va la flèche entre la marque et la méthylation ?)

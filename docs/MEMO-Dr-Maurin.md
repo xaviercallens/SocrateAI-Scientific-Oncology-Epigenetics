@@ -860,3 +860,58 @@ Aucune avant vos relectures.
 Bien à toi,
 Xavier
 
+---
+
+## Dix-huitième envoi — 20 novembre 2026
+
+Cher Henry,
+
+**1. Ce qui a été fait depuis le dernier mémo**
+J'avais écrit « aucune étape avant vos relectures ». J'ai tout de même
+demandé à l'IA une vérification de plus, parce qu'elle porte sur une
+faiblesse du travail précédent et non sur une idée nouvelle.
+
+Jusqu'ici, un site était compté « dans la marque H3K36me3 » ou « dehors ».
+Or la carte publique de cette marque est faite de petits pics de quelques
+centaines de bases, alors que la marque couvre des gènes entiers. Un site
+peut donc être hors de tout pic et pourtant entouré de pics. La question,
+écrite avant tout calcul : ces sites « voisins » se comportent-ils comme
+ceux de la marque, ou comme les autres ?
+
+**2. Ce que cela établit, et ce que cela n'établit pas**
+- Parmi les sites hors de tout pic, ceux qui ont de la marque à moins de
+  2 500 bases ont récupéré 82 % de leur méthylation au jour 42 ; ceux qui
+  n'en ont pas, 23 %.
+- Sans DNMT3B, ces deux groupes sont à 19 % et 14 % : l'écart a presque
+  disparu.
+- Le même contraste se retrouve, plus faible, dans l'autre laboratoire et
+  dans la seconde lignée (Caco-2) avec sa propre carte. Il tient aussi
+  quand on ne garde que les sites du corps des gènes.
+- Les huit prédictions sont confirmées. Les seuils fixés étaient bas ; huit
+  sur huit n'est pas en soi un gage de solidité.
+- Lecture la plus simple : le logiciel qui dessine les pics ne voit qu'une
+  partie de la région marquée (3,4 % des sites sont dans un pic, 18,7 % en
+  ont un tout près). Notre mesure par oui ou non sous-estimait la marque.
+  Ce n'est pas un mécanisme nouveau.
+- Ce n'est pas une preuve de cause. Un voisinage riche en cette marque est
+  aussi un gène très transcrit, et nous n'avons pas séparé les deux.
+
+**3. Ce qui t'est demandé**
+Rien de nouveau. Une question si tu as un avis : existe-t-il, à ta
+connaissance, une raison biologique pour que la transcription elle-même,
+sans passer par la marque, favorise la reméthylation ? C'est l'explication
+concurrente que je ne sais pas écarter.
+
+**4. Limites à garder en tête**
+Un des contrôles (les pics déplacés d'un million de bases, qui ne devraient
+plus rien prédire) n'est passé que de justesse. Une seule culture par
+lignée dans l'expérience principale. La mesure vient des pics dessinés, non
+du signal brut. Des cellules en culture ; rien sur un malade.
+
+**5. Prochaine étape**
+Aucune avant vos relectures, cette fois pour de bon, sauf demande contraire
+de ma part consignée ici.
+
+Bien à toi,
+Xavier
+

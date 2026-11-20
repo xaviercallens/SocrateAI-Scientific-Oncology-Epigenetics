@@ -554,3 +554,32 @@ simplex and nothing changes inside.
   is the only test of model H on data not used to build it, and it is a
   reproduction.
 
+
+## 2026-11-20 — G4j: no deviation; what the confirmation is worth
+
+`sim/mark_dose.py` was run once and not modified. Its coverage function
+was checked beforehand on made-up intervals (`--selftest`), without data.
+
+- S1 to S8 confirmed. Eight confirmations out of eight is a reason for
+  suspicion as much as for comfort: the thresholds registered for the new
+  predictions were low (AUC ≥ 0.55), and S4, S5 follow from G4i if NEAR
+  probes are simply marked probes that the peak caller missed.
+- That is the simplest reading and it is modest: the called peaks are a
+  few hundred bases wide in a mark that covers whole gene bodies. 3.4 % of
+  probes are inside a peak, 18.7 % have a peak within 2,500 bases. The
+  yes/no measure of G4h and G4i undercounted the marked region.
+- The shift control passed narrowly: AUC 0.529 (limit 0.55), ρ +0.037
+  (limit 0.05). Peaks moved by a million bases still carry a little
+  information, so part of the association lives at a scale larger than a
+  gene. The registered limits were not changed.
+- The other laboratory gives a much weaker contrast (AUC 0.61 against
+  0.81). Drug, day and eligibility rule differ; the comparison of sizes
+  means nothing.
+- Caco-2: both groups are close to full recovery at day 21 (medians 1.04
+  and 0.99); the AUC of 0.62 rests on small differences.
+- Descriptive only: by dose class the curve is a step (0.23 at dose 0,
+  0.75 to 0.93 above) and flat in the DNMT3B-deficient series (0.14, then
+  about 0.20). Not registered; arrays average over cells; no claim about
+  the model's threshold is drawn from it.
+- Not causal. One culture per series in GSE51810.
+
