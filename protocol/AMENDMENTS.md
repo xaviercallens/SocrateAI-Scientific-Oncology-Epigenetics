@@ -611,3 +611,27 @@ stratified AUC was checked beforehand on made-up numbers (`--selftest`).
   total RNA-seq experiments of the line were not examined for their
   conditions; ten expression classes; probes naming exactly one gene.
 
+
+## 2026-11-21 — G4l: UNINFORMATIVE, control L1 failed
+
+`sim/setd2_knockout.py` was run once (`results/setd2_knockout_log.txt`).
+Before the run, its self-test failed because the *expected* value written
+in the test was wrong (2·4 + 3·2 instead of 2·5 + 3·2 for a window of five
+bases); the expectation was corrected, the code was not touched. No data
+had been read at that point.
+
+- L1 failed: gene-body probes inside a called H3K36me3 peak, EV 28.8 %,
+  KO 21.0 %; the bar was KO ≤ half of EV. The run stopped before the
+  predictions; Q1–Q4 were not computed.
+- Likely reason, the agent's reading: peaks are called relative to the
+  input of the same cells, with no spike-in, so a global loss of the mark
+  does not have to show as a loss of peaks. The control was badly chosen
+  for that reason; the risk was noted in the registration (§2) but the bar
+  was not changed. The paper shows the loss by Western blot (tier L).
+- **Seen in this run, beyond the controls**: medians of β on eligible
+  gene-body probes, day 0 / 5 / 15 / 39 — EV 0.932 / 0.497 / 0.562 / 0.545,
+  KO 0.938 / 0.532 / 0.624 / 0.653. The KO line drops less and regains
+  more, in agreement with the paper's statement of higher levels in KO.
+  This is not a comparison between regions, but it is outcome information
+  and any later analysis of these data must declare it.
+
