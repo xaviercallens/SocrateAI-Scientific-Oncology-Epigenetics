@@ -75,7 +75,7 @@ reproducible by a stated command.\\
 \end{tabular}
 
 The phrase ``formally verified'' is used only for tier~A. At the date of this version the
-ledger holds 6 claims at tier A, 11 at tier C, 5 at tier L and 4 at tier X.
+ledger holds 6 claims at tier A, 12 at tier C, 5 at tier L and 5 at tier X.
 \end{keybox}
 
 Each chapter ends with a short list of what it established and what it did not. Exercises
@@ -617,6 +617,51 @@ or methylated in half the cells. And two groups of sites at one moment are compa
 switch at each site without demonstrating it; a fixed feature of the DNA sequence could
 give the same picture.
 
+\section{An experiment that could contradict the switch}
+\label{sec:exp}
+
+The switch picture makes one prediction that a laboratory experiment can contradict. If
+methylation is inhibited for a while and then released, a site with a single steady state
+comes back; a site with two may stay demethylated (Section~\ref{sec:theta}: in the model, a
+pulse at $\theta=1/2$ from the methylated state ends in the unmethylated one and stays
+there). Two public experiments on a colorectal cancer cell line, HCT116, treated with the
+demethylating drug decitabine, were re-analysed: a time course over 68 days
+\cite{yang2014} and nine clones each grown from one treated cell \cite{takeshima2020}.
+The statistics and thresholds were registered before any value was downloaded. The
+direction of the results was not unknown to us: the authors' summaries suggest it.
+
+\textbf{Time course \tierC.} Of 60{,}142 sites that were methylated before treatment and
+clearly demethylated at day 5:
+\begin{center}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Day & 14 & 24 & 42 & 54 & 68\\ \midrule
+Median fraction of the loss recovered & 0.12 & 0.20 & 0.35 & 0.53 & 0.65\\
+Sites having recovered at most half & 92\,\% & 79\,\% & 62\,\% & 47\,\% & 35\,\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+Prediction ``at least 10\,\% of sites have recovered at most half at day 68'':
+\emph{confirmed} (35\,\%). Prediction ``those sites have stopped rising'':
+\emph{refuted}; they gained a further 0.03 between days 54 and 68. Afterwards, and
+therefore without evidential value \tierX, we looked closer: 85\,\% of the sites are still
+rising after day 42, and only 3\,\% are both flat and unrecovered.
+
+\textbf{Clones: uninformative.} Two registered controls failed. The registration assumed
+that the treated bulk culture would show which sites the drug had hit; it is almost
+unchanged, while every clone is strongly demethylated. The predictions for the clones are
+not judged. Described afterwards \tierX: at sites methylated in the untreated cells, 42\,\%
+of the clone values are at or below 0.6, and they are spread over the whole range, not
+grouped near 0, one half and 1 as an all-or-nothing switch on each DNA copy would give.
+
+\begin{keybox}{What the experiment says}
+For most sites of this experiment the simplest reading is a \emph{slow return}, over more
+than a hundred days, not a stable second state. That does not support our model as a
+description of these cells; it does not exclude a memory at a minority of sites. One cell
+line in culture, one run with no replicate, a drug that also damages DNA. Nothing here
+bears on whether a patient benefits from such a drug.
+\end{keybox}
+
 %======================================================================
 \part{What went wrong, and what is not established}
 
@@ -764,6 +809,8 @@ Lean gate & \texttt{python3 sim/lean\_gate\_file.py FILE names\ldots}; logs
 Enclosure & \texttt{python3 sim/enclosure.py} (about 30 core-minutes); logs of both runs\\
 Solver & \texttt{numerics/cvode\_methylation/}; \texttt{python3 sim/solver\_error.py}\\
 Data test & \texttt{python3 sim/methylation\_bimodality.py MAIN.csv META.csv}\\
+Experiment (Section~\ref{sec:exp}) & \texttt{python3 sim/demethylation\_memory.py DIR}; exploratory
+\texttt{sim/demethylation\_memory\_explore.py}; files from GEO, checksums in the script\\
 Literature ranking & \texttt{python3 sim/lit\_screen.py}; results in \texttt{results/g1*.md}\\
 Ledger check & \texttt{python3 sim/check\_ledger.py} (run automatically at each push)\\
 \bottomrule
@@ -851,6 +898,13 @@ bioRxiv 10.1101/2024.06.06.597715, 2024 (\emph{not opened}).
 \url{https://leanprover-community.github.io}. Versions as pinned in Chapter~\ref{ch:repro}.
 \bibitem{rusty} X. Callens. rusty-SUNDIALS, a Rust port of the SUNDIALS solvers,
 \url{https://github.com/xaviercallens/rusty-SUNDIALS}, commit \texttt{122b6e8}.
+\bibitem{yang2014} X. Yang, H. Han, D. D. De Carvalho, F. D. Lay, P. A. Jones, G. Liang. Gene body
+methylation can alter gene expression and is a therapeutic target in cancer.
+\emph{Cancer Cell} 26:577--590, 2014. Data: GEO GSE51810. (Record only; paper not read.)
+\bibitem{takeshima2020} H. Takeshima, Y. Yoda, M. Wakabayashi, N. Hattori, S. Yamashita, T. Ushijima.
+Low-dose DNA demethylating therapy induces reprogramming of diverse cancer-related pathways
+at the single-cell level. \emph{Clin. Epigenetics} 12:142, 2020. Data: GEO GSE149255.
+(Record only; paper not read.)
 \bibitem{lognorm} G. S\"oderlind. The logarithmic norm. History and modern theory.
 \emph{BIT Numer. Math.} 46:631--652, 2006. \emph{Cited from the AI's memory for the lemma of
 Chapter~\ref{ch:computing}; not opened.}

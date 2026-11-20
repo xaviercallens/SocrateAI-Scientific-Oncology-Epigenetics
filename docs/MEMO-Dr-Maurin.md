@@ -618,3 +618,53 @@ un brouillon non publié, dans l'attente de ta lecture et de celle d'Aurélia.
 Bien à toi,
 Xavier
 
+## Treizième envoi — 20 novembre 2026
+
+Cher Henry,
+
+**1. Ce qui a été fait depuis le dernier mémo**
+Pour la première fois, le projet a confronté son idée à des expériences de
+laboratoire publiées par d'autres. Deux jeux de données publics, sur une
+lignée de cancer colorectal en culture (HCT116) traitée par la décitabine :
+un suivi sur 68 jours après traitement, et neuf clones issus chacun d'une
+seule cellule traitée. La question, écrite avant de télécharger les
+mesures : après une inhibition passagère de la méthylation, les sites
+reviennent-ils à leur état, ou certains restent-ils déméthylés ? Le modèle
+« interrupteur » prédit que certains restent.
+
+**2. Ce que cela établit, et ce que cela n'établit pas**
+- Suivi dans le temps : au 68e jour, 35 % des sites déméthylés ont récupéré
+  moins de la moitié de leur perte (prédiction confirmée). Mais ils
+  continuent de remonter : la prédiction d'un **plateau** est **réfutée**.
+  85 % des sites remontent encore après le 42e jour.
+- Clones : jeu **non informatif**. Deux témoins prévus ont échoué, par une
+  erreur de conception de ma part (le protocole supposait que la culture
+  traitée en masse indiquait quels sites avaient été touchés ; ce n'est pas
+  le cas). Les prédictions correspondantes ne sont pas jugées.
+- En clair : pour la plupart des sites de cette expérience, la lecture la
+  plus simple est un retour lent, pas un second état stable. Cela ne
+  réfute pas l'existence d'une mémoire pour certains sites ; cela ne la
+  soutient pas non plus.
+- Description faite après coup, donc sans valeur de preuve : les clones
+  restent fortement déméthylés, mais leurs valeurs sont étalées, pas
+  regroupées en « tout ou rien ».
+
+**3. Ce qui t'est demandé**
+Un avis de médecin, si tu en as un : dans ta lecture des essais des agents
+hypométhylants, l'effet est-il décrit comme durable après l'arrêt, ou
+comme demandant des cures répétées ? Je ne veux pas l'écrire de mémoire.
+
+**4. Limites à garder en tête**
+Une lignée cellulaire en culture, une expérience sans répétition, des
+puces. La décitabine endommage aussi l'ADN : ce n'est pas un simple
+« ralentissement de la méthylation ». Les résumés des auteurs laissaient
+deviner le sens des résultats avant mon enregistrement. Rien de ceci ne
+dit si un malade tire bénéfice d'un traitement.
+
+**5. Prochaine étape**
+Un test enregistré, sur les clones, avec un protocole corrigé — ou sur un
+autre jeu de données indépendant.
+
+Bien à toi,
+Xavier
+

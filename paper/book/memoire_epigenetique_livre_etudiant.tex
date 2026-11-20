@@ -92,7 +92,7 @@ seulement le résumé.\\
 \end{tabular}
 
 L'expression \og formellement vérifié \fg{} est réservée au niveau A. À la date de cette
-version, le registre compte 6 affirmations de niveau A, 11 de niveau C, 5 de niveau L et 4
+version, le registre compte 6 affirmations de niveau A, 12 de niveau C, 5 de niveau L et 5
 de niveau X.
 \end{keybox}
 
@@ -865,6 +865,64 @@ moitié des cellules \fg{}. Enfin, deux groupes de sites à un instant donné so
 avec un interrupteur à chaque site sans le démontrer : la séquence d'ADN autour du site
 pourrait fixer son état une fois pour toutes et donner la même image.
 
+\section{Une expérience qui pouvait contredire l'interrupteur}
+\label{sec:exp}
+
+L'image de l'interrupteur fait une prédiction qu'une expérience de laboratoire peut
+contredire. Si l'on freine la méthylation pendant un temps, puis qu'on relâche, un site qui
+n'a qu'un état d'équilibre y revient ; un site qui en a deux peut rester déméthylé
+(section~\ref{sec:theta} : dans le modèle, un passage à $\theta=1/2$ fait tomber l'état
+méthylé dans l'état non méthylé, et il y reste quand on revient à $\theta=1$).
+
+Deux expériences publiques ont été réanalysées. Elles portent sur une lignée de cellules de
+cancer colorectal cultivée en laboratoire, HCT116, traitée par la décitabine, un médicament
+qui empêche la recopie de la méthylation. La première suit les cellules pendant 68 jours
+après le traitement \cite{yang2014}. La seconde a isolé des cellules traitées une à une et
+laissé chacune se multiplier : on obtient neuf \emph{clones}, populations issues d'une seule
+cellule \cite{takeshima2020}. Les mesures et les seuils ont été enregistrés avant de
+télécharger la moindre valeur. Le sens des résultats ne nous était pas inconnu : les
+résumés des auteurs le laissent deviner.
+
+\textbf{Suivi dans le temps \tierC.} Sur 60\,142 sites méthylés avant traitement et
+nettement déméthylés au 5\ieme{} jour :
+\begin{center}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Jour & 14 & 24 & 42 & 54 & 68\\ \midrule
+Part de la perte récupérée (médiane) & 0,12 & 0,20 & 0,35 & 0,53 & 0,65\\
+Sites ayant récupéré au plus la moitié & 92\,\% & 79\,\% & 62\,\% & 47\,\% & 35\,\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+Prédiction \og au moins 10\,\% des sites ont récupéré au plus la moitié au 68\ieme{}
+jour \fg{} : \emph{confirmée} (35\,\%). Prédiction \og ces sites ont cessé de remonter \fg{} :
+\emph{réfutée} ; ils ont encore gagné 0,03 entre le 54\ieme{} et le 68\ieme{} jour. Après coup,
+donc sans valeur de preuve \tierX, nous avons regardé de plus près : 85\,\% des sites
+remontent encore après le 42\ieme{} jour, et 3\,\% seulement sont à la fois stables et non
+revenus.
+
+\textbf{Clones : non informatif.} Deux témoins enregistrés ont échoué. Le protocole
+supposait que la culture traitée en masse montrerait quels sites le médicament avait
+touchés ; or elle est presque inchangée, alors que chaque clone est fortement déméthylé.
+Les prédictions sur les clones ne sont donc pas jugées. Décrit après coup \tierX : aux sites
+méthylés dans les cellules non traitées, 42\,\% des valeurs des clones sont à 0,6 ou en
+dessous, et elles sont étalées sur toute l'échelle, au lieu d'être regroupées près de 0,
+de un demi et de 1 comme le voudrait un interrupteur \og tout ou rien \fg{} sur chaque
+exemplaire de l'ADN.
+
+\textbf{En mots.} On a éteint la lumière un moment, puis relâché le bouton. La plupart des
+lampes se rallument, mais lentement : plus de cent jours. Un vrai interrupteur à deux
+positions serait resté éteint. Notre prédiction d'un arrêt de la remontée était fausse
+pour cette expérience.
+
+\begin{keybox}{Ce que dit l'expérience}
+Pour la plupart des sites de cette expérience, la lecture la plus simple est un
+\emph{retour lent}, pas un second état stable. Cela ne soutient pas notre modèle comme
+description de ces cellules ; cela n'exclut pas une mémoire pour une minorité de sites.
+Une seule lignée en culture, une seule série sans répétition, un médicament qui abîme aussi
+l'ADN. Rien de ceci ne dit si un malade tire bénéfice d'un tel traitement.
+\end{keybox}
+
 %======================================================================
 \part{Ce qui a échoué, et ce qui n'est pas établi}
 
@@ -1143,6 +1201,13 @@ d'entraînement). Jeu de données Hugging Face
 \url{https://leanprover-community.github.io}.
 \bibitem{rusty} X. Callens. rusty-SUNDIALS, portage en Rust des solveurs SUNDIALS,
 \url{https://github.com/xaviercallens/rusty-SUNDIALS}, révision \texttt{122b6e8}.
+\bibitem{yang2014} X. Yang, H. Han, D. D. De Carvalho, F. D. Lay, P. A. Jones, G. Liang. Gene body
+methylation can alter gene expression and is a therapeutic target in cancer.
+\emph{Cancer Cell} 26:577--590, 2014. Données : GEO GSE51810. (Notice seule ; article non lu.)
+\bibitem{takeshima2020} H. Takeshima, Y. Yoda, M. Wakabayashi, N. Hattori, S. Yamashita, T. Ushijima.
+Low-dose DNA demethylating therapy induces reprogramming of diverse cancer-related pathways
+at the single-cell level. \emph{Clin. Epigenetics} 12:142, 2020. Données : GEO GSE149255.
+(Notice seule ; article non lu.)
 \bibitem{lognorm} G. S\"oderlind. The logarithmic norm. History and modern theory.
 \emph{BIT Numer. Math.} 46:631--652, 2006. \emph{Cité de mémoire par l'IA pour le lemme du
 chapitre~\ref{ch:calcul} ; non ouvert.}

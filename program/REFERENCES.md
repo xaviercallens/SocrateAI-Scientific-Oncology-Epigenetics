@@ -113,3 +113,16 @@ Locations quoted in `results/g1b_fulltext_reading.md`.
   Lean file header as imported, not proved).
 - LeanCert, verified interval arithmetic in Lean 4 (via Numerica's index, [L]).
 - karpathy/autoresearch (structure adapted in `sim/autoresearch_loop.py`).
+
+## Datasets used in G4e (records fetched from PubMed and GEO on 2026-11-20; papers not read)
+
+- Yang X, Han H, De Carvalho DD, Lay FD, Jones PA, Liang G. Gene body
+  methylation can alter gene expression and is a therapeutic target in
+  cancer. *Cancer Cell* 2014;26(4):577–90. doi 10.1016/j.ccr.2014.07.028,
+  PMID 25263941. Data: GEO GSE51810.
+- Takeshima H, Yoda Y, Wakabayashi M, Hattori N, Yamashita S, Ushijima T.
+  Low-dose DNA demethylating therapy induces reprogramming of diverse
+  cancer-related pathways at the single-cell level. *Clin Epigenetics*
+  2020;12(1):142. doi 10.1186/s13148-020-00937-y, PMID 32958049. Data: GEO
+  GSE149255.
+

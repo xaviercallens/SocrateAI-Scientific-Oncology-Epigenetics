@@ -119,6 +119,7 @@ harness must first detect an injected effect in at least 50 % of replicates
 | G3.3 necessary condition, full model | ESTABLISHED: more than one steady state in the open simplex requires `a·b > 0` or `c·d > 0` (`lean/MethylationNecessity.lean`); suggested by an exploratory scan, then proved; sharp by two exact witnesses |
 | G3.4 thresholds under scaling of the writer rates (witness constants) | ESTABLISHED at tier C: three steady states only for θ between about 0.9574 and 1.0372; one low-methylation state below, one high-methylation state above (`results/threshold_log.txt`); tier A: at most one steady state for every θ ≤ 2/3 (`lean/MethylationThreshold.lean`). The witness is bistable only within about 4 % of its writer rates |
 | Data anchor G4d: bimodality of CpG methylation, public arrays | PARTIAL: 89.8 % of 7,270 samples, bar 90 % |
+| Experimental anchor G4e: does demethylation persist after decitabine (two public HCT116 experiments) | MIXED: time course, incomplete return at day 68 (34.6 % of sites) but no plateau, the sites are still rising — the plateau prediction is REFUTED; clone dataset UNINFORMATIVE (two controls failed). Exploratory description in `results/demethylation_memory_explore_log.txt` |
 
 ## Out of scope
 

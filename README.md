@@ -256,7 +256,7 @@ the claim came from an exploratory scan ([log](results/necessity_scan_log.txt))
 and was then proved. Along one path, the witness constants with the four methylation rates multiplied by a factor θ, the number of steady states is computed exactly: three only for θ between about 0.957 and 1.037, one low-methylation state below, one high-methylation state above ([log](results/threshold_log.txt)); in Lean, at most one steady state for every θ ≤ 2/3 ([file](lean/MethylationThreshold.lean), [gate log](results/lean_gate_threshold_log.txt)). The witness is therefore bistable only within about 4 % of its writer rates. Data anchor: on 7,270
 public methylation arrays, 89.8 % of samples are called bimodal against a
 pre-registered bar of 90 %: verdict PARTIAL
-([log](results/methylation_bimodality_log.txt)). 🇫🇷 For Aurélia Callens, AI-drafted:
+([log](results/methylation_bimodality_log.txt)). Experimental anchor: in a public time course of cancer cells after a demethylating drug, a third of the demethylated sites have recovered less than half of their loss at day 68, but they are still rising: the pre-registered plateau prediction is refuted, and a second dataset (clones) is uninformative because two controls failed ([log](results/demethylation_memory_log.txt), [exploratory description](results/demethylation_memory_explore_log.txt)). 🇫🇷 For Aurélia Callens, AI-drafted:
 [primer](docs/INITIATION-Aurelia.md) · [biological dossier to verify](docs/ETUDE-BIOLOGIQUE-G1.md) ·
 [seven-module course in biology and genetics built on the project](cours/README.md).
 

@@ -1,0 +1,49 @@
+G4e — PERSISTENCE OF DEMETHYLATION, TWO PUBLIC DECITABINE EXPERIMENTS (HCT116, 450K arrays)
+  GSE51810_average_beta.txt.gz sha256 ok
+  GSE149255_unmethylated_methylated.txt.gz sha256 ok
+==============================================================================
+CLONES — GSE149255
+==============================================================================
+probes 485577 ; kept after filters 440815
+mean beta: mock bulk 0.594 ; treated bulk 0.575 ; H3-01 0.423 ; H3-21 0.360 ; H3-25 0.366 ; H3-30 0.405 ; H3-32 0.469 ; H3-33 0.398 ; H3-71 0.369 ; H3-22 0.410 ; H3-72 0.435
+sites high in mock: 223858 ; S (demethylated in treated bulk): 9332 ; unaffected: 177939
+
+CONTROLS
+[PASS] data quality: mock bulk, low or high zone 78.2 % (needs >= 70)
+[FAIL] unaffected sites high in clones: 35.3 % of pairs (needs >= 90)
+[FAIL] label shuffle: S with mock and treated exchanged has 1991 sites, 21.34 % of S (needs < 5)
+VERDICT (clones): UNINFORMATIVE
+
+==============================================================================
+TIME COURSE — GSE51810, wild type
+==============================================================================
+probes 485577 ; kept after filters 484615
+mean beta: control 0.625 ; D5 0.466 ; D14 0.486 ; D24 0.507 ; D42 0.529 ; D54 0.571 ; D68 0.592
+sites high in control: 265636 ; T (demethylated at day 5): 60142
+
+CONTROLS
+[PASS] data quality: control, low or high zone 80.3 % (needs >= 70)
+[PASS] treatment effect: T is 22.6 % of the sites high in control (needs >= 5)
+[PASS] synthetic system without memory: 0.00 % of sites with R <= 0.5 at day 68 (must fail T1: < 10)
+
+RECOVERY R(t) over the sites of T (descriptive)
+  D14 : median R 0.118 ; R <= 0.5 for  92.5 % ; R >= 0.9 for   0.1 %
+  D24 : median R 0.197 ; R <= 0.5 for  79.2 % ; R >= 0.9 for   3.2 %
+  D42 : median R 0.346 ; R <= 0.5 for  61.7 % ; R >= 0.9 for  13.6 %
+  D54 : median R 0.531 ; R <= 0.5 for  47.1 % ; R >= 0.9 for  20.9 %
+  D68 : median R 0.652 ; R <= 0.5 for  34.6 % ; R >= 0.9 for  28.7 %
+
+PREDICTIONS
+sites of T with R <= 0.5 at day 68: 34.6 % (20831 sites)
+T1 (at least 10 % of T sites with R <= 0.5 at day 68): CONFIRMED
+for those, median of beta(D68) - beta(D54): +0.0294
+T2 (that median below 0.02): REFUTED
+
+==============================================================================
+MODEL ILLUSTRATION (not a test): pulse of reduced writer rates
+==============================================================================
+  base theta = 1.0: before m = 0.5000 ; during theta = 0.5, m = 0.0043 ; after return to theta = 1.0, m = 0.0500  -> STAYS LOW
+  base theta = 1.2: before m = 0.6493 ; during theta = 0.5, m = 0.0043 ; after return to theta = 1.2, m = 0.6493  -> RETURNS
+
+==============================================================================
+VERDICT: UNINFORMATIVE for at least one dataset (see above)

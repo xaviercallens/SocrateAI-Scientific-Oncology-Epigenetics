@@ -387,3 +387,35 @@ lists them in the other order).
   the published model is as fragile at biologically estimated constants is
   not known and is not claimed.
 
+
+## 2026-11-20 — G4e: nothing changed after the run; what the failed controls mean
+
+`sim/demethylation_memory.py` was run once and not modified afterwards. The
+verdicts are those of the registered table.
+
+- **Clone dataset uninformative, by a design error of the registration.**
+  The control "sites unaffected in the treated bulk must be high in the
+  clones" assumed that the treated bulk shows which sites the drug hit. It
+  does not: the treated bulk of GSE149255 is almost unchanged (median
+  difference +0.01 at sites high in the mock), while every clone is strongly
+  demethylated. The set S built from the bulk is therefore mostly noise, as
+  the label-shuffle control shows (21 % against a bar of 5 %). The registered
+  verdict UNINFORMATIVE stands. The predictions D1 to D3 are **not** judged.
+- **Assumption not in the registration.** The file of GSE149255 names its
+  columns SAMPLE 1 to 11 and the GEO records do not say which sample is
+  which; accession order was assumed. The two first columns have a mean
+  beta near 0.59 and the nine others between 0.36 and 0.47, which fits that
+  order but does not prove it. For GSE51810 the records carry the labels.
+- **Filter.** The detection p-value filter was applied (both files carry
+  the column), as registered conditionally.
+- **Exploratory script.** `sim/demethylation_memory_explore.py` was written
+  after the registered run, to describe the clones against the mock bulk and
+  the shape of the recovery. Its numbers are tier X (ledger X-005). One of
+  them goes against the digital picture the agent had registered as D1: the
+  clones' values are spread over the whole range.
+- **Reading, against our hypothesis.** The registered sentence "D2 and T1
+  both refuted: the data contradict persistent demethylation" does not
+  apply (T1 is confirmed). But T2 is refuted and 85 % of the sites are still
+  rising: for most sites of this experiment the simplest reading is a slow
+  return, not a stable second state.
+
