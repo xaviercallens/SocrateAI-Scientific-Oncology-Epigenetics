@@ -801,3 +801,62 @@ relecture humaine de l'ensemble avant d'aller plus loin.
 Bien à toi,
 Xavier
 
+## Dix-septième envoi — 20 novembre 2026
+
+Cher Henry,
+
+**1. Ce qui a été fait depuis le dernier mémo**
+Le dernier mémo se terminait sur un reproche à notre modèle : il ignore la
+marque d'histone H3K36me3, alors que les données la désignent. En attendant
+ta relecture et celle d'Aurélia, j'ai ajouté cette marque au modèle, puis
+cherché une conséquence que l'on puisse confronter à des données.
+
+J'ai d'abord vérifié la littérature (résumés seulement, lus par l'IA). Le
+mécanisme est publié : la marque est posée derrière la polymérase qui lit
+le gène, et elle attire DNMT3B, une des enzymes qui posent la méthylation
+nouvelle (Baubec 2015, Neri 2017, *Nature*). C'est une **entrée**, pas une
+boucle : rien n'indique que la méthylation de l'ADN pose en retour cette
+marque. J'avais demandé à l'IA une « rétroaction » ; ce qui est construit
+est plus modeste, et il faut le dire.
+
+**2. Ce que cela établit, et ce que cela n'établit pas**
+- *Mathématiques.* Dans le modèle, la marque ajoute une quantité σ à la
+  vitesse de la première étape de méthylation. Avec les constantes de notre
+  exemple, dès que cet ajout dépasse 9,3 % de la vitesse de base, l'état
+  « non méthylé » n'existe plus : le site finit toujours méthylé. Pour tout
+  ajout supérieur à un seuil légèrement plus haut, c'est démontré et
+  vérifié par l'assistant de preuve.
+- Juste au-dessus du seuil, le retour est très lent, sans palier. C'est ce
+  que l'expérience montrait, mais on le savait déjà : le modèle l'explique
+  après coup, il ne l'a pas prédit.
+- *Données.* Le modèle dit : sans l'enzyme qui lit la marque, la marque ne
+  sert plus à rien. Le laboratoire de l'expérience initiale avait aussi
+  traité des cellules dépourvues de DNMT3B. Prédictions écrites avant de
+  regarder. Parmi les sites situés dans la marque, la récupération au
+  jour 68 est de 98 % dans les cellules normales, 104 % dans une lignée où
+  c'est une autre enzyme (DNMT1) qui est diminuée, et **51 %** sans DNMT3B.
+  Hors de la marque : 54 %, 47 %, 40 %.
+- Quatre prédictions sur cinq sont confirmées. La cinquième, la plus forte
+  (l'avantage disparaît complètement), est réfutée : il reste un avantage.
+- Ce n'est pas une découverte. L'article d'origine dit déjà que la
+  reméthylation du corps des gènes demande DNMT3B ; nous le retrouvons par
+  un autre chemin, la carte de la marque.
+
+**3. Ce qui t'est demandé**
+Rien de nouveau. Si un jour tu lis l'article de Yang et collaborateurs
+(*Cancer Cell*, 2014), une vérification serait utile : la nature exacte des
+deux lignées modifiées, que je n'ai lue que dans la fiche publique.
+
+**4. Limites à garder en tête**
+Une seule culture par lignée, sans répétition. Une carte faite sur des
+cellules normales, pas sur les cellules modifiées. Un programme corrigé
+après sa première exécution, dans un sens qui nous arrange (c'est consigné,
+avec les deux sorties). Un modèle étendu après avoir vu les données qu'il
+explique. Des cellules en culture ; rien sur un malade.
+
+**5. Prochaine étape**
+Aucune avant vos relectures.
+
+Bien à toi,
+Xavier
+

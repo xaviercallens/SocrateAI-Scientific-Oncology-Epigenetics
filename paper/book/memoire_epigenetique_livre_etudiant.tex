@@ -92,7 +92,7 @@ seulement le résumé.\\
 \end{tabular}
 
 L'expression \og formellement vérifié \fg{} est réservée au niveau A. À la date de cette
-version, le registre compte 6 affirmations de niveau A, 15 de niveau C, 5 de niveau L et 6
+version, le registre compte 7 affirmations de niveau A, 17 de niveau C, 5 de niveau L et 6
 de niveau X.
 \end{keybox}
 
@@ -602,7 +602,7 @@ recrutent la déméthylation. Les seconds membres sont \emph{linéaires dans les
 constantes} : si l'on impose un état stationnaire, on obtient pour les constantes des
 équations du premier degré, qui se résolvent exactement.
 
-\chapter{Quatre théorèmes sur le modèle}
+\chapter{Cinq théorèmes sur le modèle}
 \label{ch:theoremes}
 
 Chacun des théorèmes ci-dessous est vérifié par le noyau de Lean \tierA{}, sous les
@@ -781,8 +781,67 @@ celui qui avait été enregistré ; le programme a échoué une fois avant sa pr
 complète et a été réparé. Rien de ceci ne concerne un médicament hypométhylant, une dose ou
 un malade.
 
+\section{Ajouter une marque d'histone comme entrée}
+\label{sec:histone}
+
+L'expérience de la section~\ref{sec:exp} montre que les sites situés dans la marque
+d'histone H3K36me3 retrouvent leur méthylation, et que les sites situés en dehors peuvent
+ne pas la retrouver. Des travaux publiés en donnent une raison : la marque est posée
+derrière la polymérase qui lit un gène, et elle attire DNMT3B, une enzyme qui pose la
+méthylation nouvelle \cite{baubec2015,neri2017}. Nos deux équations n'ont aucun terme de ce
+genre. Le plus petit changement qui en ajoute un tient en un nombre $\sigma\ge 0$ : la
+vitesse supplémentaire de l'étape $u\to h$ là où la marque est présente,
+\[
+\frac{du}{dt} = (k_3 + c\,u)\,h \;-\; (k_1 + \sigma + a\,m)\,u ,
+\]
+la seconde équation restant la même. $\sigma=0$ décrit un site hors de la marque, ou une
+cellule privée de l'enzyme qui la lit. La marque est une \emph{entrée} : rien dans les
+équations ne la modifie. Ce n'est pas une boucle de rétroaction. Des modèles comportant une
+vraie boucle entre marques d'histones et méthylation de l'ADN sont publiés
+\cite{bruno2022} ; nous les citons, nous n'en avons pas reconstruit.
+
+\textbf{Calculé \tierC.} Cinq prédictions ont été enregistrées avant le calcul. Avec les
+constantes de l'exemple du théorème~\ref{thm:temoin}, le comptage exact donne trois états
+d'équilibre pour $\sigma<\sigma^*$ et un seul, méthylé, au-dessus, avec
+$\sigma^*\approx 487{,}63$, soit 9,3\,\% de $k_1$. Juste au-dessus de $\sigma^*$, un site
+parti de l'état entièrement déméthylé revient, mais lentement : le temps nécessaire croît
+comme $1/\sqrt{\sigma-\sigma^*}$ (exposant ajusté $-0{,}505$).
+
+\begin{theorem}[\texttt{lean/MethylationHistone.lean}]\label{thm:mark}
+Pour tout $\sigma\ge 500$, deux états d'équilibre avec $u>0$ et $m>0$ sont égaux, et un
+tel état vérifie $1/2\le m<167/250$ : c'est l'état méthylé.
+\end{theorem}
+
+\begin{proof}[Idée de la preuve]
+La seconde équation ne contient pas $\sigma$ et elle est du premier degré en $u$ : elle
+donne $u$ en fonction de $m$. En reportant dans la première, on obtient
+$Q(m)=\sigma\,P(m)$ avec $P(m)>0$ : la marque n'apparaît qu'une fois, en facteur. Deux
+états d'équilibre $m,m'$ pour le même $\sigma$ vérifient alors $Q(m)P(m')=Q(m')P(m)$, où
+$\sigma$ a disparu. La différence des deux membres est $(m-m')$ multiplié par un polynôme,
+et ce polynôme est positif sur le carré où se trouvent les solutions. On le montre en
+l'écrivant comme une somme de seize termes, chacun étant un nombre positif multiplié par des
+puissances de quantités positives sur ce carré. Un programme a trouvé les seize nombres ;
+Lean a vérifié l'égalité et les signes : on n'a donc pas à faire confiance au programme.
+\end{proof}
+
+\textbf{En mots.} On ajoute au modèle un petit coup de pouce à la méthylation, là où la
+marque est présente. Si le coup de pouce est assez fort (un dixième de la vitesse de base
+suffit, dans notre exemple), l'interrupteur perd sa position \og non méthylé \fg{} : il
+revient toujours à \og méthylé \fg{}. S'il est à peine assez fort, il y revient très
+lentement.
+
+\textbf{Ce qui est fragile ici.} La première exécution du programme annonçait quatre
+prédictions sur cinq \emph{réfutées} : elle avait pris la mauvaise racine du discriminant
+pour le seuil. Le programme a été corrigé pour suivre le texte enregistré, et la correction
+va dans notre sens ; les deux sorties sont conservées. Le retour lent près du seuil
+ressemble à l'expérience, mais l'expérience était connue avant : c'est une explication
+après coup. Entre $487{,}63$ et $500$, l'unicité est calculée, non vérifiée par l'assistant
+de preuve. Dans le théorème, $\sigma$ est un nombre ajouté à une vitesse : rien n'y parle
+d'histone. Et un modèle étendu après avoir vu des données ne prouve rien en s'accordant
+avec elles : le seul test indépendant est à la section~\ref{sec:exp}.
+
 \begin{keybox}{Établi, et non établi}
-\textbf{Établi \tierA{} :} les quatre théorèmes, comme énoncés sur les deux équations du
+\textbf{Établi \tierA{} :} les cinq théorèmes, comme énoncés sur les deux équations du
 chapitre~\ref{ch:modele}.\\
 \textbf{Non établi :} que le modèle publié se comporte ainsi ; que les constantes soient
 réalistes ; ce qui se passe sur le bord du domaine ; qu'une cellule possède un tel
@@ -954,8 +1013,8 @@ avant de télécharger les cartes. Dans HCT116, 23\,\% des sites qui reviennent 
 dans des régions portant la marque H3K36me3, celle des gènes en cours de lecture ; parmi
 les sites en retard, 0,1\,\%. Dans le jeu de données indépendant, les sites situés dans
 cette marque récupèrent davantage, dans les deux lignées. Cela s'accorde avec un mécanisme
-publié : l'enzyme qui pose la méthylation nouvelle serait attirée par H3K36me3 (cité de
-mémoire par l'IA, non vérifié).
+publié : l'enzyme qui pose la méthylation nouvelle serait attirée par H3K36me3
+\cite{baubec2015,neri2017} (résumés lus par l'IA, pas par une personne).
 
 Le test décisif était un \emph{croisement}. Si c'est la chromatine propre à la lignée qui
 décide, la carte d'une lignée doit mieux prédire sa propre récupération que la carte de
@@ -964,7 +1023,25 @@ et où presque tout avait déjà récupéré. Le verdict enregistré est donc \e
 lecture \og chromatine \fg{} est soutenue, mais pas départagée des autres. Une conséquence
 joue contre nos propres équations : elles supposent que les sites méthylés attirent la
 méthylation, alors que ces données désignent une marque d'histone que le modèle ne contient
-pas.
+pas. La section~\ref{sec:histone} l'ajoute.
+
+\textbf{La marque a-t-elle besoin de son lecteur ? \tierC} Le modèle de la
+section~\ref{sec:histone} dit que la marque n'aide qu'à travers l'enzyme qui la lit. Le
+laboratoire de l'expérience initiale \cite{yang2014} avait aussi traité deux lignées
+modifiées des mêmes cellules : l'une privée de DNMT3B, le lecteur, l'autre où DNMT1, une
+autre enzyme de méthylation, est diminuée (c'est notre lecture de la fiche publique, non
+vérifiée dans l'article par une personne). Cinq prédictions ont été enregistrées avant de
+regarder ces séries selon la marque. Parmi les sites situés dans H3K36me3, la récupération
+médiane au jour 68 est de 0,98 dans les cellules non modifiées, 1,04 dans la lignée DNMT1
+et \textbf{0,51} sans DNMT3B ; hors de la marque, 0,54, 0,47 et 0,40. Mesuré comme la
+probabilité qu'un site dans la marque ait plus récupéré qu'un site en dehors, l'avantage
+passe de 0,87 à 0,63 (différence 0,24, intervalle 0,22 à 0,26).
+
+Quatre prédictions sont confirmées. La cinquième, la plus forte, est \emph{réfutée} :
+l'avantage ne disparaît pas ; soit une autre enzyme lit aussi la marque, soit la marque
+signale autre chose. Ce n'est pas une découverte : l'article d'origine dit déjà que la
+reméthylation du corps des gènes demande DNMT3B, et nous le retrouvons par la carte d'une
+marque d'histone. Il n'y a qu'une culture par lignée, sans répétition.
 
 \textbf{En mots.} On a éteint la lumière un moment, puis relâché le bouton. La plupart des
 lampes se rallument, mais lentement : plus de cent jours. Un vrai interrupteur à deux
@@ -976,7 +1053,7 @@ restent éteintes. Dans une autre maison, les mêmes lampes se rallument comme l
 Pour la plupart des sites de cette expérience, la lecture la plus simple est un
 \emph{retour lent}, pas un second état stable. Cela ne soutient pas notre modèle comme
 description générale de ces cellules. Une minorité de sites reste en retard de façon reproductible dans cette lignée, dans deux
-laboratoires et avec deux médicaments, et pas dans d'autres lignées.
+laboratoires et avec deux médicaments, et pas dans d'autres lignées. Dans la marque d'histone H3K36me3 le retour est presque complet, et il est réduit de moitié dans des cellules privées de l'enzyme qui lit cette marque.
 Une seule lignée en culture, une seule série sans répétition, un médicament qui abîme aussi
 l'ADN. Rien de ceci ne dit si un malade tire bénéfice d'un tel traitement.
 \end{keybox}
@@ -1160,6 +1237,8 @@ Théorème~\ref{thm:necessaire} & \texttt{lean/MethylationNecessity.lean} ;
 \texttt{data/witness2.json} ; balayage exploratoire \texttt{sim/necessity\_scan.py}\\
 Théorème~\ref{thm:theta} et section~\ref{sec:theta} & \texttt{lean/MethylationThreshold.lean} ;
 \texttt{python3 sim/threshold.py}\\
+Théorème~\ref{thm:mark} et section~\ref{sec:histone} & \texttt{lean/MethylationHistone.lean} ;
+\texttt{python3 sim/histone\_input.py} ; \texttt{python3 sim/histone\_reader\_ko.py DOSSIER}\\
 Interrupteur jouet & \texttt{lean/ToySwitch.lean} ; \texttt{cours/tp/interrupteur.py}\\
 Contrôle Lean & \texttt{python3 sim/lean\_gate\_file.py FICHIER noms\ldots}\\
 Encadrement & \texttt{python3 sim/enclosure.py} (une demi-heure de calcul environ)\\
@@ -1266,6 +1345,17 @@ methylation can alter gene expression and is a therapeutic target in cancer.
 Low-dose DNA demethylating therapy induces reprogramming of diverse cancer-related pathways
 at the single-cell level. \emph{Clin. Epigenetics} 12:142, 2020. Données : GEO GSE149255.
 (Notice seule ; article non lu.)
+\bibitem{baubec2015} T. Baubec, D. F. Colombo, C. Wirbelauer, et al. Genomic profiling of DNA
+methyltransferases reveals a role for DNMT3B in genic methylation. \emph{Nature} 520:243--247, 2015.
+doi:10.1038/nature14176.
+
+\bibitem{neri2017} F. Neri, S. Rapelli, A. Krepelova, et al. Intragenic DNA methylation prevents
+spurious transcription initiation. \emph{Nature} 543:72--77, 2017. doi:10.1038/nature21373.
+
+\bibitem{bruno2022} S. Bruno, R. J. Williams, D. Del Vecchio. Epigenetic cell memory: the gene's inner
+chromatin modification circuit. \emph{PLoS Computational Biology} 18:e1009961, 2022.
+doi:10.1371/journal.pcbi.1009961.
+
 \bibitem{li2014} H. Li, K. B. Chiappinelli, A. A. Guzzetta, et al. Immune regulation by low doses of
 the DNA methyltransferase inhibitor 5-azacitidine in common human epithelial cancers.
 \emph{Oncotarget} 5:587--598, 2014. Données : GEO GSE57342. (Notice vérifiée sur PubMed ; article non lu.)

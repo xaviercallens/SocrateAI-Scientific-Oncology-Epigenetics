@@ -75,7 +75,7 @@ reproducible by a stated command.\\
 \end{tabular}
 
 The phrase ``formally verified'' is used only for tier~A. At the date of this version the
-ledger holds 6 claims at tier A, 15 at tier C, 5 at tier L and 6 at tier X.
+ledger holds 7 claims at tier A, 17 at tier C, 5 at tier L and 6 at tier X.
 \end{keybox}
 
 Each chapter ends with a short list of what it established and what it did not. Exercises
@@ -393,7 +393,7 @@ are polynomials of degree two in $(u,m)$ and are \emph{linear in the eight const
 linearity is what makes exact certificates cheap: prescribing a steady state gives linear
 equations for the constants.
 
-\chapter{Four theorems about the model}
+\chapter{Five theorems about the model}
 \label{ch:theorems}
 
 Each theorem below is kernel-checked \tierA{} under Lean 4.34.1 and 4.34.0-rc2 with Mathlib,
@@ -539,8 +539,57 @@ discriminant is written in prose. The theorem was chosen after the computation a
 stronger than the one registered; the script failed once before its first complete run and
 was repaired. Nothing here concerns a hypomethylating drug, a dose or a patient.
 
+\section{Adding a histone mark as an input}
+\label{sec:histone}
+
+The experiment of Section~\ref{sec:exp} shows that sites inside the histone mark H3K36me3
+regain their methylation and that sites outside it may not. Published work gives a reason:
+the mark is laid down behind the polymerase that reads a gene, and it recruits DNMT3B, an
+enzyme that adds new methylation \cite{baubec2015,neri2017}. Our two equations have no such
+term. The smallest change that adds one is a single number $\sigma\ge 0$, the extra rate of
+the step $u\to h$ where the mark is present:
+\[
+\frac{du}{dt} = (k_3 + c\,u)\,h \;-\; (k_1 + \sigma + a\,m)\,u ,
+\]
+the second equation being unchanged. $\sigma=0$ is a site outside the mark, or a cell
+without the enzyme that reads it. The mark is an \emph{input}: nothing in the equations
+changes it. This is not a feedback loop. Models with a true loop between histone marks and
+DNA methylation are published \cite{bruno2022}; we cite them and did not rebuild one.
+
+\textbf{Computed \tierC.} Five predictions were registered before computing. At the
+constants of the example of Theorem~\ref{thm:wit}, the exact count gives three steady states
+for $\sigma<\sigma^*$ and a single, methylated one above, with $\sigma^*\approx 487.63$:
+9.3\,\% of $k_1$. Just above $\sigma^*$ a site that starts fully unmethylated does return,
+but slowly: the time needed grows like $1/\sqrt{\sigma-\sigma^*}$ (fitted exponent $-0.505$).
+
+\begin{theorem}[\texttt{lean/MethylationHistone.lean}]\label{thm:mark}
+For every $\sigma\ge 500$, two steady states with $u>0$ and $m>0$ are equal, and such a
+state has $1/2\le m<167/250$: it is the methylated one.
+\end{theorem}
+
+\begin{proof}[Idea of the proof]
+The second equation does not contain $\sigma$ and is linear in $u$, so it gives $u$ as a
+function of $m$. Substituting in the first gives $Q(m)=\sigma\,P(m)$ with $P(m)>0$: the
+mark enters once, as a factor. Two steady states $m,m'$ at the same $\sigma$ then satisfy
+$Q(m)P(m')=Q(m')P(m)$, where $\sigma$ has disappeared. The difference of the two sides is
+$(m-m')$ times a polynomial, and that polynomial is positive on the square where the
+solutions live. Positivity is shown by writing it as a sum of sixteen terms, each a
+positive number times powers of quantities that are positive on the square. A script found
+the sixteen numbers; Lean checked the identity and the signs, so the script is not trusted.
+\end{proof}
+
+\textbf{What is weak here.} The first run of the program announced four of the five
+predictions \emph{refuted}: it had taken the wrong root of the discriminant for the
+threshold. It was corrected to follow the wording of the registration, and the correction
+is in our favour; both outputs are kept. The slow return near the threshold matches the
+experiment, but the experiment was known first: this is an explanation after the fact.
+Between $487.63$ and $500$ uniqueness is computed, not kernel-checked. In the theorem
+$\sigma$ is a number added to a rate; nothing in it is about a histone. And a model
+extended after seeing data proves nothing by agreeing with those data: the one independent
+test is in Section~\ref{sec:exp}.
+
 \begin{keybox}{{Established, and not}}
-\textbf{Established \tierA:} the four theorems, as statements about the two equations of
+\textbf{Established \tierA:} the five theorems, as statements about the two equations of
 Chapter~\ref{ch:model}.\\
 \textbf{Not established:} that the published model behaves this way; that the constants are
 realistic; that steady states on the boundary of the simplex are covered; that a cell has
@@ -689,19 +738,36 @@ predictions registered before the maps were downloaded. In HCT116, 23\,\% of the
 sites lie in regions carrying H3K36me3, the mark of genes being transcribed; of the lagging
 sites, 0.1\,\%. In the independent dataset, sites in that mark recover more in both lines
 examined. This agrees with a published mechanism in which the enzyme that adds new
-methylation is recruited by H3K36me3 (cited from the AI's memory, unverified). The decisive
+methylation is recruited by H3K36me3 \cite{baubec2015,neri2017} (abstracts read by the AI, not by a person). The decisive
 test was a cross-over: if the line's own chromatin decides, a line's map should predict its
 recovery better than the other line's map. That holds for HCT116 and fails for the other
 line, whose map is sparse and where almost everything had already recovered. The registered
 verdict is \emph{refuted}: the chromatin reading is supported, not separated from the
 alternatives. One consequence goes against our own equations: they let methylated sites
 recruit methylation, whereas these data point to a histone mark the model does not contain.
+Section~\ref{sec:histone} adds it.
+
+\textbf{Does the mark need its reader? \tierC} The model of Section~\ref{sec:histone} says
+that the mark helps only through the enzyme that reads it. The laboratory of the time
+course \cite{yang2014} also treated two modified lines of the same cells: one lacking
+DNMT3B, the reader, and one with reduced DNMT1, another methylating enzyme (our reading of
+the public record, not checked in the paper by a person). Five predictions were registered
+before these series were looked at by histone mark. Among sites inside H3K36me3 the median
+recovery at day 68 is 0.98 in the unmodified cells, 1.04 in the DNMT1 line and
+\textbf{0.51} without DNMT3B; outside the mark, 0.54, 0.47 and 0.40. Measured as the
+probability that a site inside the mark has recovered more than a site outside, the
+advantage falls from 0.87 to 0.63 (difference 0.24, interval 0.22 to 0.26). Four
+predictions are confirmed. The fifth, the strongest, is \emph{refuted}: the advantage does
+not vanish, so either another enzyme also reads the mark or the mark stands for something
+else. This is not a discovery: the source paper already reports that remethylation of gene
+bodies requires DNMT3B, and we find it again through a histone map. There is one culture
+per line and no replicate.
 
 \begin{keybox}{What the experiment says}
 For most sites of this experiment the simplest reading is a \emph{slow return}, over more
 than a hundred days, not a stable second state. That does not support our model as a
 general description of these cells. A minority of sites does lag reproducibly in this cell line, in two laboratories and under two drugs, and not in other lines. One cell
-line in culture, one run with no replicate, a drug that also damages DNA. Nothing here
+line in culture, one run with no replicate, a drug that also damages DNA. Inside the histone mark H3K36me3 the return is nearly complete, and it is halved in cells lacking the enzyme that reads the mark. Nothing here
 bears on whether a patient benefits from such a drug.
 \end{keybox}
 
@@ -846,6 +912,8 @@ Theorem~\ref{thm:nec} & \texttt{lean/MethylationNecessity.lean}; \texttt{data/wi
 exploratory \texttt{sim/necessity\_scan.py}\\
 Theorem~\ref{thm:theta} and Section~\ref{sec:theta} & \texttt{lean/MethylationThreshold.lean};
 \texttt{python3 sim/threshold.py}\\
+Theorem~\ref{thm:mark} and Section~\ref{sec:histone} & \texttt{lean/MethylationHistone.lean};
+\texttt{python3 sim/histone\_input.py}; \texttt{program/MODEL-H.md}\\
 Toy switch & \texttt{lean/ToySwitch.lean}\\
 Lean gate & \texttt{python3 sim/lean\_gate\_file.py FILE names\ldots}; logs
 \texttt{results/lean\_gate\_*\_log.txt}\\
@@ -853,7 +921,7 @@ Enclosure & \texttt{python3 sim/enclosure.py} (about 30 core-minutes); logs of b
 Solver & \texttt{numerics/cvode\_methylation/}; \texttt{python3 sim/solver\_error.py}\\
 Data test & \texttt{python3 sim/methylation\_bimodality.py MAIN.csv META.csv}\\
 Experiment (Section~\ref{sec:exp}) & \texttt{python3 sim/demethylation\_memory.py DIR}; exploratory
-\texttt{sim/demethylation\_memory\_explore.py}, \texttt{sim/which\_sites\_stay.py}, \texttt{sim/confirm\_other\_lines.py}, \texttt{sim/chromatin\_lag.py}; files from GEO and ENCODE, checksums in the script\\
+\texttt{sim/demethylation\_memory\_explore.py}, \texttt{sim/which\_sites\_stay.py}, \texttt{sim/confirm\_other\_lines.py}, \texttt{sim/chromatin\_lag.py}, \texttt{sim/histone\_reader\_ko.py}; files from GEO and ENCODE, checksums in the script\\
 Literature ranking & \texttt{python3 sim/lit\_screen.py}; results in \texttt{results/g1*.md}\\
 Ledger check & \texttt{python3 sim/check\_ledger.py} (run automatically at each push)\\
 \bottomrule
@@ -948,6 +1016,17 @@ methylation can alter gene expression and is a therapeutic target in cancer.
 Low-dose DNA demethylating therapy induces reprogramming of diverse cancer-related pathways
 at the single-cell level. \emph{Clin. Epigenetics} 12:142, 2020. Data: GEO GSE149255.
 (Record only; paper not read.)
+\bibitem{baubec2015} T. Baubec, D. F. Colombo, C. Wirbelauer, et al. Genomic profiling of DNA
+methyltransferases reveals a role for DNMT3B in genic methylation. \emph{Nature} 520:243--247, 2015.
+doi:10.1038/nature14176.
+
+\bibitem{neri2017} F. Neri, S. Rapelli, A. Krepelova, et al. Intragenic DNA methylation prevents
+spurious transcription initiation. \emph{Nature} 543:72--77, 2017. doi:10.1038/nature21373.
+
+\bibitem{bruno2022} S. Bruno, R. J. Williams, D. Del Vecchio. Epigenetic cell memory: the gene's inner
+chromatin modification circuit. \emph{PLoS Computational Biology} 18:e1009961, 2022.
+doi:10.1371/journal.pcbi.1009961.
+
 \bibitem{li2014} H. Li, K. B. Chiappinelli, A. A. Guzzetta, et al. Immune regulation by low doses of
 the DNA methyltransferase inhibitor 5-azacitidine in common human epithelial cancers.
 \emph{Oncotarget} 5:587--598, 2014. Data: GEO GSE57342. (Record checked on PubMed; paper not read.)

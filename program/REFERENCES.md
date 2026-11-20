@@ -139,3 +139,25 @@ ENCFF282NVG; H3K4me1 ENCFF505EDN. Caco-2: H3K36me3 ENCFF190DNT; H3K27me3
 ENCFF604KXO; H3K4me3 ENCFF876QHF. Source: the ENCODE Project,
 encodeproject.org. Checksums (first 8 hex digits) in `sim/chromatin_lag.py`.
 
+## Histone mark H3K36me3 and de novo methylation (G3.5, G4i; PubMed records checked 2026-11-20, abstracts only)
+
+- Baubec T, Colombo DF, Wirbelauer C, et al. Genomic profiling of DNA
+  methyltransferases reveals a role for DNMT3B in genic methylation.
+  *Nature* 2015;520:243–7. doi 10.1038/nature14176. PubMed 25607372.
+- Neri F, Rapelli S, Krepelova A, et al. Intragenic DNA methylation
+  prevents spurious transcription initiation. *Nature* 2017;543:72–77.
+  doi 10.1038/nature21373. PubMed 28225755.
+- Bruno S, Williams RJ, Del Vecchio D. Epigenetic cell memory: the gene's
+  inner chromatin modification circuit. *PLoS Comput Biol*
+  2022;18:e1009961. doi 10.1371/journal.pcbi.1009961. PubMed 35385468.
+  (A published model with a loop between histone marks and DNA
+  methylation; cited, not rebuilt.)
+- Bruno S, Schlaeger TM, Del Vecchio D. Epigenetic OCT4 regulatory
+  network: stochastic analysis of cellular reprogramming. *NPJ Syst Biol
+  Appl* 2024;10:3. doi 10.1038/s41540-023-00326-0. PubMed 38184707.
+- Cho C-C et al. Histone modification–driven structural remodeling
+  unleashes DNMT3B in DNA methylation. *Science Advances* 2025. Seen
+  through a search engine only; DOI not retrieved; tier X until checked.
+
+None of these was read in full text, and none by a human.
+

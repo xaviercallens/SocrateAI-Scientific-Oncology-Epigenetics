@@ -132,6 +132,21 @@ test qui aurait montré que c'est bien la chromatine de la lignée qui décide
 a échoué pour une des deux lignées. On sait donc avec quoi le retour va de
 pair, pas encore ce qui le cause.
 
+Puisque le modèle ne contenait pas cette marque, on la lui a ajoutée, de la
+façon la plus simple : là où la marque est présente, la première étape de
+méthylation va un peu plus vite (on ajoute un nombre σ à sa vitesse). Deux
+résultats. Sur le papier : dès que σ dépasse environ 9 % de la vitesse de
+base, la position « non méthylé » de l'interrupteur disparaît ; il ne reste
+que « méthylé ». Dans les données : si c'est bien une enzyme, DNMT3B, qui
+lit la marque, alors des cellules privées de cette enzyme doivent perdre
+l'avantage. C'est ce qu'on observe : dans la marque, le retour au jour 68
+passe de 98 % à 51 %. Il ne tombe pas à zéro — la prédiction la plus forte
+est réfutée — et l'article d'origine avait déjà vu l'essentiel.
+
+*Question pour le carnet :* dans le modèle, la marque est une « entrée » et
+non une « boucle ». Quelle observation faudrait-il pour parler de boucle ?
+(Indice : dans quel sens va la flèche entre la marque et la méthylation ?)
+
 *Question pour le carnet :* une lignée cancéreuse a aussi ses propres
 mutations et ses morceaux de chromosomes en trop ou en moins. Comment cela
 pourrait-il donner le même résultat sans aucune « mémoire » ? Quelle mesure
