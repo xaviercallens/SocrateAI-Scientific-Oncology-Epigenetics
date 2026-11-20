@@ -115,6 +115,20 @@ souvent ceux de gènes du développement. L'analyse prévue à l'avance avait
 compte pas comme preuve. Il faudra la refaire, annoncée à l'avance, sur
 d'autres données.
 
+Et c'est ce qui a été fait. Sur des données d'un autre laboratoire, avec un
+autre médicament, annoncées à l'avance : dans la **même lignée** de
+cellules, les mêmes sites sont de nouveau en retard (confirmé). Dans six
+**autres lignées**, ils ne le sont pas (réfuté). Le retard ne tient donc pas
+à la séquence d'ADN du site, puisqu'elle est presque la même d'une lignée à
+l'autre. Il tient à quelque chose que cette lignée porte et transmet. Relis
+la définition de l'épigénétique au module 2 : c'est exactement cela — à une
+réserve près, que la question ci-dessous te fera trouver.
+
+*Question pour le carnet :* une lignée cancéreuse a aussi ses propres
+mutations et ses morceaux de chromosomes en trop ou en moins. Comment cela
+pourrait-il donner le même résultat sans aucune « mémoire » ? Quelle mesure
+permettrait de trancher ?
+
 *Question pour le carnet :* un retour qui prend plus de cent jours et une
 « mémoire », est-ce la même chose pour une cellule qui se divise une fois
 par jour ? Quelle expérience distinguerait les deux ?

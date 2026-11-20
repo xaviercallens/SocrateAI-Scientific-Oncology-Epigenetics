@@ -121,6 +121,7 @@ harness must first detect an injected effect in at least 50 % of replicates
 | Data anchor G4d: bimodality of CpG methylation, public arrays | PARTIAL: 89.8 % of 7,270 samples, bar 90 % |
 | Experimental anchor G4e: does demethylation persist after decitabine (two public HCT116 experiments) | MIXED: time course, incomplete return at day 68 (34.6 % of sites) but no plateau, the sites are still rising — the plateau prediction is REFUTED; clone dataset UNINFORMATIVE (two controls failed). Exploratory description in `results/demethylation_memory_explore_log.txt` |
 | G4f which sites stay demethylated | Registered run UNINFORMATIVE (96 % of the set are design I probes; stratification impossible). Exploratory continuation on design I probes, tier X: the set lags again in two other cultures (AUC 0.99 and 0.91) and in nine clones from another laboratory (AUC 0.92); enriched in CpG islands (odds ratio 3.0) and promoters (7.4). A registered confirmation on unseen data is the next step |
+| G4g confirmation on unseen data (63 cell lines, another laboratory, azacitidine) | C1 CONFIRMED: the frozen set lags again in HCT116 (AUC 0.78, also within CpG islands). C2 and C3 REFUTED: the same sites do not lag in six other colorectal lines (median AUC 0.48). The lag is site-specific and line-specific |
 
 ## Out of scope
 

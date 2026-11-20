@@ -125,4 +125,9 @@ Locations quoted in `results/g1b_fulltext_reading.md`.
   cancer-related pathways at the single-cell level. *Clin Epigenetics*
   2020;12(1):142. doi 10.1186/s13148-020-00937-y, PMID 32958049. Data: GEO
   GSE149255.
+- Li H, Chiappinelli KB, Guzzetta AA, et al. Immune regulation by low doses
+  of the DNA methyltransferase inhibitor 5-azacitidine in common human
+  epithelial cancers. *Oncotarget* 2014. PMID 24583822. Data: GEO GSE57342.
+  (Author list and journal from the agent's memory; PMID and title from
+  the GEO record. Paper not read.)
 

@@ -448,3 +448,26 @@ verdicts are those of the registered table.
   whether the two "knockout" series are what their GEO labels say (both
   carry the characteristic "DNMT3B KO"; one title reads "1KO").
 
+
+## 2026-11-20 — G4g: one wording bug fixed after the run; reading of the result
+
+- `sim/confirm_other_lines.py` was run once. Its last line printed
+  "C2 UNINFORMATIVE" although the prediction line above it printed
+  "C2 ... REFUTED": a programming error in the sentence, not in a number.
+  The sentence was corrected and the script rerun; the two logs differ by
+  that line only (`results/confirm_other_lines_log_run1.txt` kept).
+- The registered verdict is the third row of the table: reproducible in
+  HCT116 across laboratories and drugs; not shown to be general.
+- Lines not evaluable: RKO, SW480 and COLO205 have almost no probe that
+  drops by 0.2 at day 3, while COLO201 and DLD1 have more than 60 %. Such a
+  spread between lines was not anticipated; whether it reflects the drug's
+  effect, the timing, or sample handling was not examined.
+- HCT116 itself: 10.9 % of probes eligible, 581 STAY and 2,446 BACK probes.
+- The agent had written "C1 likely, C2 uncertain". C2 is not close: several
+  lines are below 0.5, that is, the HCT116 "stay" probes recover slightly
+  faster than the "back" probes there.
+- What the pair C1 confirmed, C2 refuted allows one to say: the set is a
+  property of the sites **in this cell line**. It does not say why. A
+  line-specific chromatin state is one reading; a line-specific genetic
+  feature (copy number, a deletion) is another; neither was tested.
+

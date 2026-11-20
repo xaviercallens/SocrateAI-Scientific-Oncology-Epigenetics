@@ -711,3 +711,46 @@ indépendant.
 Bien à toi,
 Xavier
 
+## Quinzième envoi — 20 novembre 2026
+
+Cher Henry,
+
+**1. Ce qui a été fait depuis le dernier mémo**
+La piste du mémo précédent (certains sites restent déméthylés, toujours les
+mêmes) a été mise à l'épreuve sur des données que je n'avais pas encore
+ouvertes : un autre laboratoire, un autre médicament (azacitidine), 63
+lignées cellulaires. Les prédictions ont été écrites avant le
+téléchargement.
+
+**2. Ce que cela établit, et ce que cela n'établit pas**
+- **Confirmé.** Dans la même lignée (HCT116), les mêmes sites sont de
+  nouveau en retard, 21 jours après le traitement : ils ont récupéré 66 %
+  de leur perte contre 91 % pour les autres. Deux laboratoires, deux
+  médicaments, même liste de sites.
+- **Réfuté.** Dans six autres lignées de cancer colorectal, ces mêmes
+  sites ne sont pas en retard. Ce n'est donc pas la séquence d'ADN autour
+  du site qui décide, ni le simple fait d'être dans un promoteur.
+- En clair : le retard est propre aux sites **et** à la lignée. C'est ce
+  qu'on attend d'un état porté par la cellule et transmis à ses filles —
+  mais une particularité génétique de cette lignée donnerait la même
+  image, et je ne l'ai pas écartée.
+- C'est le premier résultat expérimental du projet obtenu dans les règles
+  (prédiction écrite avant, données non vues), avec une moitié confirmée
+  et une moitié réfutée.
+
+**3. Ce qui t'est demandé**
+Toujours la question du treizième mémo, sur la durée de l'effet des agents
+hypométhylants après l'arrêt.
+
+**4. Limites à garder en tête**
+Des lignées en culture ; 21 jours ; une seule puce par condition ; la liste
+de sites vient d'une étape exploratoire, seul son comportement dans les
+nouvelles données était annoncé. Aucune conséquence pour un malade.
+
+**5. Prochaine étape**
+Chercher si la lignée HCT116 a, à ces endroits, une particularité
+génétique connue ; sinon, chercher une mesure de l'état de la chromatine.
+
+Bien à toi,
+Xavier
+

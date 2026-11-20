@@ -75,7 +75,7 @@ reproducible by a stated command.\\
 \end{tabular}
 
 The phrase ``formally verified'' is used only for tier~A. At the date of this version the
-ledger holds 6 claims at tier A, 13 at tier C, 5 at tier L and 6 at tier X.
+ledger holds 6 claims at tier A, 14 at tier C, 5 at tier L and 6 at tier X.
 \end{keybox}
 
 Each chapter ends with a short list of what it established and what it did not. Exercises
@@ -669,10 +669,24 @@ a recognisable minority of sites. It was obtained after a failed protocol, the p
 enrichment was expected from the literature, and 68 days is not for ever. It is a
 hypothesis to confirm on data not yet seen.
 
+\textbf{Confirmation on unseen data \tierC.} That hypothesis was then put to a registered
+test on a dataset not yet opened: another laboratory, another drug (azacitidine), 63 cancer
+cell lines \cite{li2014}. The list of 1{,}931 sites was frozen beforehand. In HCT116 again,
+21 days after treatment, those sites had recovered 66\,\% of their loss against 91\,\% for
+the returning sites (the two groups are separated with probability 0.78, against 0.46 to
+0.53 when the labels are shuffled); the prediction is \emph{confirmed}, and it holds within
+CpG islands alone. In six other colorectal cancer lines the same sites do \emph{not} lag
+(0.37 to 0.61, median 0.48): the prediction that they would is \emph{refuted}.
+
+So the lag belongs to the sites \emph{and} to the cell line. The DNA sequence around a site
+does not decide it, and neither does being in a promoter. That is what a state carried by
+the cell and passed to its daughters would look like; a genetic peculiarity of this line
+at those places would look the same, and was not excluded.
+
 \begin{keybox}{What the experiment says}
 For most sites of this experiment the simplest reading is a \emph{slow return}, over more
 than a hundred days, not a stable second state. That does not support our model as a
-general description of these cells. A minority of sites, mostly in CpG-island promoters, does lag reproducibly: a lead, not yet a result. One cell
+general description of these cells. A minority of sites does lag reproducibly in this cell line, in two laboratories and under two drugs, and not in other lines. One cell
 line in culture, one run with no replicate, a drug that also damages DNA. Nothing here
 bears on whether a patient benefits from such a drug.
 \end{keybox}
@@ -825,7 +839,7 @@ Enclosure & \texttt{python3 sim/enclosure.py} (about 30 core-minutes); logs of b
 Solver & \texttt{numerics/cvode\_methylation/}; \texttt{python3 sim/solver\_error.py}\\
 Data test & \texttt{python3 sim/methylation\_bimodality.py MAIN.csv META.csv}\\
 Experiment (Section~\ref{sec:exp}) & \texttt{python3 sim/demethylation\_memory.py DIR}; exploratory
-\texttt{sim/demethylation\_memory\_explore.py}, \texttt{sim/which\_sites\_stay.py}; files from GEO, checksums in the script\\
+\texttt{sim/demethylation\_memory\_explore.py}, \texttt{sim/which\_sites\_stay.py}, \texttt{sim/confirm\_other\_lines.py}; files from GEO, checksums in the script\\
 Literature ranking & \texttt{python3 sim/lit\_screen.py}; results in \texttt{results/g1*.md}\\
 Ledger check & \texttt{python3 sim/check\_ledger.py} (run automatically at each push)\\
 \bottomrule
@@ -920,6 +934,10 @@ methylation can alter gene expression and is a therapeutic target in cancer.
 Low-dose DNA demethylating therapy induces reprogramming of diverse cancer-related pathways
 at the single-cell level. \emph{Clin. Epigenetics} 12:142, 2020. Data: GEO GSE149255.
 (Record only; paper not read.)
+\bibitem{li2014} H. Li, K. B. Chiappinelli, A. A. Guzzetta, et al. Immune regulation by low doses of
+the DNA methyltransferase inhibitor 5-azacitidine in common human epithelial cancers.
+\emph{Oncotarget}, 2014. Data: GEO GSE57342. (Authors and journal from the AI's memory;
+title from the GEO record; paper not read.)
 \bibitem{lognorm} G. S\"oderlind. The logarithmic norm. History and modern theory.
 \emph{BIT Numer. Math.} 46:631--652, 2006. \emph{Cited from the AI's memory for the lemma of
 Chapter~\ref{ch:computing}; not opened.}
