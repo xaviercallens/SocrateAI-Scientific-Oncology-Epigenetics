@@ -107,6 +107,14 @@ leur perte, mais ils **remontent encore**. La prédiction « ils ont cessé de
 remonter », écrite à l'avance, est réfutée. C'est un retour lent, pas une
 seconde position stable — du moins pour la plupart des sites.
 
+Une suite, à prendre comme une piste : 3 % des sites ne remontent pas, et ce
+sont **les mêmes** dans trois cultures et dans les clones d'un autre
+laboratoire. Ils sont surtout dans des promoteurs riches en CpG (module 2),
+souvent ceux de gènes du développement. L'analyse prévue à l'avance avait
+échoué pour une raison technique ; celle-ci a été faite après, donc elle ne
+compte pas comme preuve. Il faudra la refaire, annoncée à l'avance, sur
+d'autres données.
+
 *Question pour le carnet :* un retour qui prend plus de cent jours et une
 « mémoire », est-ce la même chose pour une cellule qui se divise une fois
 par jour ? Quelle expérience distinguerait les deux ?

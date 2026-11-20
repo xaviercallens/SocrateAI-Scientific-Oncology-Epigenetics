@@ -668,3 +668,46 @@ autre jeu de données indépendant.
 Bien à toi,
 Xavier
 
+## Quatorzième envoi — 20 novembre 2026
+
+Cher Henry,
+
+**1. Ce qui a été fait depuis le dernier mémo**
+Le mémo précédent disait : la plupart des sites déméthylés par la
+décitabine reviennent lentement, et 3 % environ ne bougent plus. Nous avons
+cherché qui sont ces 3 % (2 012 sites sur 60 142).
+
+**2. Ce que cela établit, et ce que cela n'établit pas**
+- Le test prévu à l'avance est **non informatif** : 96 % de ces sites sont
+  mesurés par un seul des deux types de sondes de la puce, ce qui empêchait
+  la comparaison prévue. C'est le verdict officiel.
+- Ensuite, **hors protocole** (donc une piste, pas un résultat), en se
+  limitant à ce type de sonde :
+  - les mêmes sites sont de nouveau en retard dans deux autres cultures du
+    même laboratoire, et dans neuf clones d'un autre laboratoire. Ce n'est
+    donc probablement pas du bruit de mesure ;
+  - ils sont trois fois plus souvent dans des « îlots CpG » et sept fois
+    plus souvent dans des promoteurs que les sites qui reviennent ;
+  - on y trouve beaucoup de gènes du développement (GATA3, gènes HOX, PAX7,
+    NKX6-2…).
+- Ce que cela suggère : une minorité de sites, reconnaissable, garde la
+  trace du traitement au moins 68 jours. C'est la première observation du
+  projet qui aille dans le sens d'une « mémoire », et elle est à confirmer
+  sur des données que je n'ai pas encore regardées.
+
+**3. Ce qui t'est demandé**
+Rien de plus que dans le mémo précédent.
+
+**4. Limites à garder en tête**
+Analyse faite après un échec du protocole ; une seule lignée et ses
+dérivées ; 68 jours ne sont pas « pour toujours » ; l'enrichissement en
+promoteurs était attendu d'après la littérature ; une liste de gènes d'une
+lignée cellulaire n'est pas une liste de cibles.
+
+**5. Prochaine étape**
+Enregistrer à l'avance un test de confirmation sur un jeu de données
+indépendant.
+
+Bien à toi,
+Xavier
+

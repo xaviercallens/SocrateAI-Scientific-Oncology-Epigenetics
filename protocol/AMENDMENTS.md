@@ -419,3 +419,32 @@ verdicts are those of the registered table.
   rising: for most sites of this experiment the simplest reading is a slow
   return, not a stable second state.
 
+
+## 2026-11-20 — G4f: registered run uninformative; an exploratory continuation was added
+
+- The registered run of `sim/which_sites_stay.py` stopped at its controls:
+  the set STAY has 1,931 probes of Infinium design I and 81 of design II,
+  below the registered minimum of 100 per design. Verdict UNINFORMATIVE, as
+  registered. H1 to H4 are not judged.
+- After that verdict, a flag `--explore-design-I` was added to the script.
+  It continues past the failed control and restricts STAY, BACK and T to
+  design I probes. Nothing else differs from the registration: same
+  definitions, same thresholds. The output prints CONFIRMED or REFUTED
+  beside each hypothesis; in this continuation those words only say on
+  which side of the registered threshold the number falls. The results are
+  tier X (ledger X-006) and are worded as such everywhere.
+- This change favours a positive reading: it was made after a failure and
+  removes the obstacle. It is defensible (one probe chemistry, no
+  stratification needed) but it was not planned.
+- Why the imbalance matters: within T, 4.5 % of design I probes are STAY
+  against 0.5 % of design II probes, and the median recovery at day 68 is
+  0.58 against 0.80. Design I probes lie in CpG-dense regions and read a
+  wider range of beta. The registration did not anticipate this.
+- The shuffle control of H3 was not recomputed in the continuation; the
+  observed AUCs (0.99, 0.91) are far from the shuffled range seen in the
+  registered run.
+- Not checked: copy number (chromosome 18 has an unusual STAY to BACK
+  ratio, 0.79 against 0.18 overall), cross-reactive or SNP probes, and
+  whether the two "knockout" series are what their GEO labels say (both
+  carry the characteristic "DNMT3B KO"; one title reads "1KO").
+
