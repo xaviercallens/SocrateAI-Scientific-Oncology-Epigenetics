@@ -754,3 +754,50 @@ génétique connue ; sinon, chercher une mesure de l'état de la chromatine.
 Bien à toi,
 Xavier
 
+## Seizième envoi — 20 novembre 2026
+
+Cher Henry,
+
+**1. Ce qui a été fait depuis le dernier mémo**
+Restait à comprendre pourquoi certains sites reviennent et d'autres non,
+dans une lignée et pas dans une autre. J'ai comparé nos listes de sites à
+des cartes publiques (projet ENCODE) des marques portées par les histones
+dans des cellules **non traitées**, pour deux lignées. Prédictions écrites
+avant de télécharger les cartes.
+
+**2. Ce que cela établit, et ce que cela n'établit pas**
+- Les sites qui **reviennent** se trouvent, pour 23 % d'entre eux, dans des
+  zones portant la marque H3K36me3 (celle des gènes en cours de lecture).
+  Les sites qui **restent** déméthylés : 0,1 %. Autrement dit, un site en
+  retard n'est presque jamais dans une telle zone.
+- Dans les données indépendantes, les sites situés dans cette marque
+  récupèrent davantage, dans les deux lignées étudiées.
+- **Le test décisif est réfuté.** Si c'était bien la chromatine de la
+  lignée qui décidait, la carte d'une lignée devrait mieux prédire sa
+  propre récupération que la carte de l'autre. C'est vrai pour HCT116, pas
+  pour l'autre lignée (dont la carte est pauvre et où presque tout avait
+  déjà récupéré : le test y avait peu de chances de conclure).
+- En clair : la marque H3K36me3 accompagne le retour de la méthylation —
+  ce qui correspond à un mécanisme déjà publié, que je cite de mémoire —
+  mais nous n'avons pas démontré que c'est l'état de la chromatine propre
+  à la lignée qui explique le retard.
+- Une conséquence pour notre modèle mathématique, et elle joue contre
+  lui : il suppose que les sites méthylés attirent la méthylation. Les
+  données désignent plutôt une marque d'histone, que le modèle ne contient
+  pas.
+
+**3. Ce qui t'est demandé**
+Rien de nouveau.
+
+**4. Limites à garder en tête**
+Une association, pas un mécanisme ; les rapports très élevés reposent sur
+une poignée de sites ; des cartes issues d'autres cultures que celles qui
+ont été traitées ; des lignées en culture.
+
+**5. Prochaine étape**
+Mettre à jour le modèle ou le déclarer insuffisant ; et demander une
+relecture humaine de l'ensemble avant d'aller plus loin.
+
+Bien à toi,
+Xavier
+

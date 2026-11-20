@@ -471,3 +471,28 @@ verdicts are those of the registered table.
   line-specific chromatin state is one reading; a line-specific genetic
   feature (copy number, a deletion) is another; neither was tested.
 
+
+## 2026-11-20 — G4h: no deviation; how far the numbers can be trusted
+
+`sim/chromatin_lag.py` was run once and not modified. Notes for the reader:
+
+- The odds ratio of 293 for H3K36me3 is the ratio of 23.3 % to about 0.1 %,
+  that is about 2 lagging probes out of 1,931 inside a peak. With 2 probes
+  the size of the ratio is unstable (interval 114 to 700); what is solid is
+  that lagging probes are almost never in H3K36me3.
+- The odds ratio of 56 for H3K27me3 compares 2.6 % (about 50 probes) with
+  almost none. K2 is confirmed as registered, but 97 % of the lagging
+  probes are **not** in an H3K27me3 peak: the guess "Polycomb targets" made
+  from the gene names does not describe the set.
+- K5 fails on the Caco-2 side. That side had little power, which the
+  registration did not foresee: the Caco-2 H3K36me3 map covers 0.5 % of the
+  probes against 3.4 % for HCT116 (an older, sparser ENCODE experiment),
+  and in Caco-2 the median recovery at day 21 is already 1.0, so there is
+  little difference left to explain. The registered verdict stands: the
+  cross-over is not shown.
+- The negative control passed close to its bound (1.19 for an allowed
+  0.8 to 1.25): gene-rich regions keep some H3K36me3 a megabase away.
+- A consequence for our model, against it: the equations of
+  `program/MODEL.md` let methylated sites recruit methylation. These data
+  point to recruitment by a histone mark that the model does not contain.
+

@@ -130,3 +130,12 @@ Locations quoted in `results/g1b_fulltext_reading.md`.
   5-azacitidine in common human epithelial cancers. *Oncotarget*
   2014;5(3):587–98. doi 10.18632/oncotarget.1782, PMID 24583822. Data: GEO
   GSE57342. (Record fetched from PubMed 2026-11-20; paper not read.)
+
+## ENCODE files used in G4h (hg19 replicated peaks, untreated cells; downloaded 2026-11-20)
+
+HCT116: H3K36me3 ENCFF108HPY, ENCFF506OSH; H3K27me3 ENCFF255ARD; H3K4me3
+ENCFF982EZU, ENCFF699VYO; H3K9me3 ENCFF723YDW; H2AFZ ENCFF782UBH; H3K27ac
+ENCFF282NVG; H3K4me1 ENCFF505EDN. Caco-2: H3K36me3 ENCFF190DNT; H3K27me3
+ENCFF604KXO; H3K4me3 ENCFF876QHF. Source: the ENCODE Project,
+encodeproject.org. Checksums (first 8 hex digits) in `sim/chromatin_lag.py`.
+

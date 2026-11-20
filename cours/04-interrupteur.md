@@ -124,6 +124,14 @@ l'autre. Il tient à quelque chose que cette lignée porte et transmet. Relis
 la définition de l'épigénétique au module 2 : c'est exactement cela — à une
 réserve près, que la question ci-dessous te fera trouver.
 
+Dernière étape à ce jour : on a comparé ces sites aux marques des histones
+(module 2) dans des cellules non traitées. Les sites qui reviennent sont
+souvent dans des zones marquées H3K36me3, la marque des gènes en train
+d'être lus ; les sites en retard n'y sont presque jamais (0,1 %). Mais le
+test qui aurait montré que c'est bien la chromatine de la lignée qui décide
+a échoué pour une des deux lignées. On sait donc avec quoi le retour va de
+pair, pas encore ce qui le cause.
+
 *Question pour le carnet :* une lignée cancéreuse a aussi ses propres
 mutations et ses morceaux de chromosomes en trop ou en moins. Comment cela
 pourrait-il donner le même résultat sans aucune « mémoire » ? Quelle mesure
