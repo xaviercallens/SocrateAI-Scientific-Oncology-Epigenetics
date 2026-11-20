@@ -92,7 +92,7 @@ seulement le résumé.\\
 \end{tabular}
 
 L'expression \og formellement vérifié \fg{} est réservée au niveau A. À la date de cette
-version, le registre compte 5 affirmations de niveau A, 10 de niveau C, 5 de niveau L et 4
+version, le registre compte 6 affirmations de niveau A, 11 de niveau C, 5 de niveau L et 4
 de niveau X.
 \end{keybox}
 
@@ -602,7 +602,7 @@ recrutent la déméthylation. Les seconds membres sont \emph{linéaires dans les
 constantes} : si l'on impose un état stationnaire, on obtient pour les constantes des
 équations du premier degré, qui se résolvent exactement.
 
-\chapter{Trois théorèmes sur le modèle}
+\chapter{Quatre théorèmes sur le modèle}
 \label{ch:theoremes}
 
 Chacun des théorèmes ci-dessous est vérifié par le noyau de Lean \tierA{}, sous les
@@ -722,8 +722,67 @@ tirés au hasard, non pré-enregistré, qui ne prouve rien ; il a ensuite été 
 démontré. Il fait écho à une exigence connue de longue date : sans coopération, pas
 d'interrupteur \cite{dodd2007,micheelsen2010}.
 
+\section{Quelle est la largeur de la mémoire ? Ralentir ou accélérer la méthylation}
+\label{sec:theta}
+
+Une question que poserait un médecin à un tel modèle : que devient la mémoire si toutes les
+étapes de méthylation sont ralenties, ou accélérées, du même facteur ? On multiplie
+$k_1,k_2,a,b$ de l'exemple du théorème~\ref{thm:temoin} par un même nombre $\theta>0$, sans
+toucher aux vitesses de déméthylation. $\theta=1$ est l'exemple ; $\theta=0{,}5$ veut dire
+\og méthylation deux fois plus lente \fg{}. Trois prédictions ont été écrites avant le
+calcul : un seuil en dessous de 1, sous lequel il ne reste qu'un état peu méthylé ; un seuil
+au-dessus de 1, au-delà duquel il ne reste qu'un état très méthylé.
+
+\textbf{Calculé exactement \tierC.} En éliminant $m$, il reste un polynôme de degré 4 en $u$
+dont les coefficients dépendent de $\theta$. Le nombre de ses racines ne peut changer que
+là où une quantité appelée \emph{discriminant} s'annule (c'est le $b^2-4ac$ du second degré,
+généralisé) ; et les racines du discriminant se comptent et s'encadrent avec des fractions
+exactes, par une méthode due à Sturm (1829). Résultat, pour $0<\theta\le 10$ :
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+$\theta$ & états d'équilibre à l'intérieur du domaine\\ \midrule
+en dessous de $0{,}957382$ & un seul, stable, avec $m<u$ (surtout non méthylé)\\
+de $0{,}957383$ à $1{,}037228$ & trois : deux stables et un col\\
+au-dessus de $1{,}037229$ & un seul, stable, avec $m>u$ (surtout méthylé)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Les trois prédictions sont confirmées. Un comptage indépendant, en nombres à virgule, sur
+399 valeurs de $\theta$, donne partout le même résultat.
+
+\begin{theorem}[\texttt{lean/MethylationThreshold.lean}]\label{thm:theta}
+Pour tout $\theta$ tel que $0<\theta\le 2/3$, deux états d'équilibre avec $u>0$ sont
+égaux : le modèle a au plus un état d'équilibre.
+\end{theorem}
+
+\begin{proof}[Idée de la preuve]
+Après élimination, $u$ est racine de $c_4u^4+c_3u^3+c_2u^2+c_1u+c_0$, et pour
+$\theta\le 2/3$ les coefficients $c_3,c_2,c_1$ sont négatifs ou nuls et $c_0$ est négatif.
+En divisant par $u^4$ on obtient $c_4 + c_3/u + c_2/u^2 + c_1/u^3 + c_0/u^4$, qui augmente
+quand $u$ augmente : cette quantité ne s'annule donc qu'une fois au plus. (C'est la règle
+des signes de Descartes, avec un seul changement de signe.)
+\end{proof}
+
+\textbf{En mots.} Si l'on ralentit assez la méthylation, l'interrupteur n'en est plus un :
+il n'a plus qu'une position, \og peu méthylé \fg{}. Si on l'accélère assez, il n'a plus que
+la position \og très méthylé \fg{}. Entre les deux, une plage où les deux positions
+coexistent : c'est là, et là seulement, qu'il y a mémoire.
+
+\textbf{Ce que ce résultat dit contre notre propre exemple.} La plage est étroite : une
+variation de 4\,\% des vitesses de méthylation suffit à détruire la mémoire. Notre exemple
+a été construit en choisissant trois points commodes puis en calculant les constantes, ce
+qui explique sans doute sa fragilité. On ne sait pas si le modèle publié est aussi fragile
+avec des constantes mesurées. Le théorème ne couvre que $\theta\le 2/3$ ; entre $2/3$ et le
+seuil, l'unicité est calculée, non vérifiée par l'assistant de preuve ; et l'argument selon
+lequel le nombre d'états ne change pas entre deux racines du discriminant est rédigé en
+français, pas en Lean. Le théorème a été choisi après le calcul et il est plus fort que
+celui qui avait été enregistré ; le programme a échoué une fois avant sa première exécution
+complète et a été réparé. Rien de ceci ne concerne un médicament hypométhylant, une dose ou
+un malade.
+
 \begin{keybox}{Établi, et non établi}
-\textbf{Établi \tierA{} :} les trois théorèmes, comme énoncés sur les deux équations du
+\textbf{Établi \tierA{} :} les quatre théorèmes, comme énoncés sur les deux équations du
 chapitre~\ref{ch:modele}.\\
 \textbf{Non établi :} que le modèle publié se comporte ainsi ; que les constantes soient
 réalistes ; ce qui se passe sur le bord du domaine ; qu'une cellule possède un tel
@@ -983,6 +1042,8 @@ Théorème~\ref{thm:region} & \texttt{lean/MethylationRegion.lean} ;
 \texttt{python3 sim/region\_check.py}\\
 Théorème~\ref{thm:necessaire} & \texttt{lean/MethylationNecessity.lean} ;
 \texttt{data/witness2.json} ; balayage exploratoire \texttt{sim/necessity\_scan.py}\\
+Théorème~\ref{thm:theta} et section~\ref{sec:theta} & \texttt{lean/MethylationThreshold.lean} ;
+\texttt{python3 sim/threshold.py}\\
 Interrupteur jouet & \texttt{lean/ToySwitch.lean} ; \texttt{cours/tp/interrupteur.py}\\
 Contrôle Lean & \texttt{python3 sim/lean\_gate\_file.py FICHIER noms\ldots}\\
 Encadrement & \texttt{python3 sim/enclosure.py} (une demi-heure de calcul environ)\\

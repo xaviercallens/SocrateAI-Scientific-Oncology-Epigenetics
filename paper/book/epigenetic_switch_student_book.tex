@@ -75,7 +75,7 @@ reproducible by a stated command.\\
 \end{tabular}
 
 The phrase ``formally verified'' is used only for tier~A. At the date of this version the
-ledger holds 5 claims at tier A, 10 at tier C, 5 at tier L and 4 at tier X.
+ledger holds 6 claims at tier A, 11 at tier C, 5 at tier L and 4 at tier X.
 \end{keybox}
 
 Each chapter ends with a short list of what it established and what it did not. Exercises
@@ -393,7 +393,7 @@ are polynomials of degree two in $(u,m)$ and are \emph{linear in the eight const
 linearity is what makes exact certificates cheap: prescribing a steady state gives linear
 equations for the constants.
 
-\chapter{Three theorems about the model}
+\chapter{Four theorems about the model}
 \label{ch:theorems}
 
 Each theorem below is kernel-checked \tierA{} under Lean 4.34.1 and 4.34.0-rc2 with Mathlib,
@@ -489,8 +489,58 @@ proves nothing; it was then registered and proved. It is a necessary condition, 
 sufficient one, and it echoes the long-known requirement of cooperativity
 \cite{dodd2007,micheelsen2010}.
 
+\section{How wide is the memory? Scaling the writer rates}
+\label{sec:theta}
+
+A question a physician would ask of such a model: what happens to the memory if every
+methylation step is slowed, or sped up, by the same factor? We multiply $k_1,k_2,a,b$ of the
+example of Theorem~\ref{thm:wit} by one number $\theta>0$ and leave the demethylation rates
+alone. $\theta=1$ is the example; $\theta=0.5$ means ``methylation half as fast''.
+Three predictions were written down before computing: one threshold below 1, with a single
+low-methylation state under it; one threshold above 1, with a single high-methylation state
+over it.
+
+\textbf{Computed exactly \tierC.} Eliminating $m$ leaves a polynomial of degree 4 in $u$
+whose coefficients depend on $\theta$. The number of its roots can change only where its
+discriminant vanishes, and the roots of the discriminant can be counted and enclosed with
+exact fractions (Sturm's method). Result, for $0<\theta\le 10$:
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+$\theta$ & steady states in the open simplex\\ \midrule
+below $0.957382$ & one, stable, with $m<u$ (mostly unmethylated)\\
+$0.957383$ to $1.037228$ & three: two stable and a saddle\\
+above $1.037229$ & one, stable, with $m>u$ (mostly methylated)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The three predictions are confirmed. An independent floating-point count on 399 values of
+$\theta$ agrees everywhere.
+
+\begin{theorem}[\texttt{lean/MethylationThreshold.lean}]\label{thm:theta}
+For every $\theta$ with $0<\theta\le 2/3$, two steady states with $u>0$ are equal: the
+model has at most one steady state.
+\end{theorem}
+
+\begin{proof}[Idea of the proof]
+After elimination, $u$ is a root of $c_4u^4+c_3u^3+c_2u^2+c_1u+c_0$, and for
+$\theta\le 2/3$ the coefficients $c_3,c_2,c_1$ are negative or zero and $c_0$ is negative.
+Dividing by $u^4$ gives $c_4 + c_3/u + c_2/u^2 + c_1/u^3 + c_0/u^4$, which increases with $u$:
+it vanishes at most once. (This is Descartes' rule of signs, with one change of sign.)
+\end{proof}
+
+\textbf{What this says against our own example.} The window is narrow: a change of 4\,\% in
+the methylation rates destroys the memory. Our example was built by choosing three
+convenient points and solving for the constants, which probably explains its fragility.
+Whether the published model is as fragile at measured constants is not known. The theorem
+covers $\theta\le 2/3$ only; between $2/3$ and the threshold, uniqueness is computed, not
+kernel-checked; and the argument that the count is constant between two roots of the
+discriminant is written in prose. The theorem was chosen after the computation and is
+stronger than the one registered; the script failed once before its first complete run and
+was repaired. Nothing here concerns a hypomethylating drug, a dose or a patient.
+
 \begin{keybox}{{Established, and not}}
-\textbf{Established \tierA:} the three theorems, as statements about the two equations of
+\textbf{Established \tierA:} the four theorems, as statements about the two equations of
 Chapter~\ref{ch:model}.\\
 \textbf{Not established:} that the published model behaves this way; that the constants are
 realistic; that steady states on the boundary of the simplex are covered; that a cell has
@@ -706,6 +756,8 @@ Theorem~\ref{thm:wit} & \texttt{lean/MethylationSwitch.lean}; \texttt{data/witne
 Theorem~\ref{thm:reg} & \texttt{lean/MethylationRegion.lean}; \texttt{python3 sim/region\_check.py}\\
 Theorem~\ref{thm:nec} & \texttt{lean/MethylationNecessity.lean}; \texttt{data/witness2.json};
 exploratory \texttt{sim/necessity\_scan.py}\\
+Theorem~\ref{thm:theta} and Section~\ref{sec:theta} & \texttt{lean/MethylationThreshold.lean};
+\texttt{python3 sim/threshold.py}\\
 Toy switch & \texttt{lean/ToySwitch.lean}\\
 Lean gate & \texttt{python3 sim/lean\_gate\_file.py FILE names\ldots}; logs
 \texttt{results/lean\_gate\_*\_log.txt}\\
