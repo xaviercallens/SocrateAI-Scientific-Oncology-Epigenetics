@@ -41,5 +41,5 @@ marker detects a cancer. The book says so, and presents the personal
 model and the follow-up as things to be proven, not as things to do.
 
 The two editions differ slightly: the English one has ten exercises (the
-French eight) and a longer glossary; the French one keeps a section of
-questions to Dr Maurin in the first book only.
+French eight) and a longer glossary; the French one has a section listing
+the questions put to Dr Maurin, which the English one omits.
