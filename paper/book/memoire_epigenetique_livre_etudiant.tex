@@ -94,7 +94,7 @@ seulement le résumé.\\
 \end{tabular}
 
 L'expression \og formellement vérifié \fg{} est réservée au niveau A. À la date de cette
-version, le registre compte 7 affirmations de niveau A, 32 de niveau C, 5 de niveau L et 6
+version, le registre compte 7 affirmations de niveau A, 33 de niveau C, 5 de niveau L et 6
 de niveau X.
 \end{keybox}
 
@@ -1118,7 +1118,7 @@ perturbent les hormones pourraient-ils en être une cause, par l'épigénétique
 dépend-il du métier, du revenu, de l'alimentation ? Peut-on le voir dans des données
 publiques ?
 
-Cette partie rend compte de douze analyses, toutes écrites avant de regarder les données.
+Cette partie rend compte de treize analyses, toutes écrites avant de regarder les données.
 Tout y est de niveau~C, sauf mention contraire. Elle a été écrite par un modèle de langage
 et n'a pas été relue par une personne.
 
@@ -1668,6 +1668,95 @@ mélanome et la prostate. C'est une part que nos modèles ne voient pas du tout.
 par cancer ; le signal d'un phtalate n'a pas été retrouvé dans des vagues indépendantes ;
 l'épigénome mesuré n'ajoute rien au tabac ; des modèles bien réglés ne font pas mieux
 qu'une formule. Non établi : l'absence d'un effet faible ; quoi que ce soit sur les gènes.
+\end{keybox}
+
+\chapter{Inverser la démarche : un modèle biologique d'abord}
+\label{ch:modeleE}
+Jusqu'ici on cherchait dans les données ce qui annonce un décès par cancer. On peut faire
+l'inverse : écrire d'abord ce que la biologie suggère, puis regarder si les données le
+contredisent.
+
+\section{Le modèle}
+L'idée date des années 1950. Une lignée de cellules devient un cancer après $k$ événements
+rares successifs. S'il en faut $k$, et si chacun survient à un rythme constant, le rythme
+d'apparition du cancer monte comme l'âge à la puissance $k-1$. Trois idées biologiques
+s'y ajoutent.
+
+\begin{description}[leftmargin=1.4em,style=nextline]
+\item[Les dommages accumulés] Ce qui abîme l'ADN accélère les premiers événements. La
+mesure retenue est le cadmium du sang, qui s'accumule pendant des dizaines d'années.
+\item[La promotion] L'inflammation fait se multiplier les cellules déjà touchées. La mesure
+est un indice fait de trois analyses courantes : globules blancs, indice de distribution
+des globules rouges, albumine.
+\item[La base héréditaire] Une fragilité héritée multiplie le rythme.
+\end{description}
+\[
+\text{rythme}(a) \;=\; c_{\text{sexe}} \times a^{\,k-1} \times \Bigl(1+\tfrac{Cd}{Cd_0}\Bigr)^{m} \times e^{\,p\,I}
+\]
+Cinq nombres sont à régler : un par sexe, $k$, $m$ et $p$.
+
+\section{Le test : régler sur le passé, lire sur la suite}
+Le modèle a été écrit et enregistré avant tout réglage. Il a été réglé sur les vagues
+1999--2004 seulement (596 décès par cancer), puis lu sur les vagues 2005--2014 (502 décès)
+sans rien retoucher.
+
+\begin{center}
+\begin{tabular}{@{}lp{9.2cm}@{}}
+\toprule
+Question & Réponse sur 2005--2014\\
+\midrule
+Combien d'étapes ? & $k = 5{,}7$ : environ six, dans la fourchette classique (4 à 8).\\
+Le nombre de décès est-il prévu ? & 502 observés pour 553 attendus : rapport 0,91
+(0,83--0,98). Le modèle en prévoit 9\,\% de trop.\\
+Et selon le niveau de risque ? & Du cinquième le moins exposé au plus exposé : 0,80 ;
+0,85 ; 0,86 ; 0,95 (le premier cinquième a trop peu de décès pour être lu).\\
+Classe-t-il bien les personnes ? & 0,853, contre 0,848 pour une formule libre avec âge,
+sexe et tabac déclaré.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{warnbox}{Ce que ce succès ne prouve pas}
+Une formule sans aucune biologie, à qui l'on donne les mêmes trois mesures, fait
+\emph{exactement} aussi bien (0,853). Le gain vient donc des mesures --- cadmium et
+inflammation à la place du tabac déclaré --- et non de la forme du modèle. Beaucoup de
+mécanismes différents donnent la même courbe en fonction de l'âge : un modèle qui prédit
+bien est compatible avec les données, il n'est pas démontré. Et celui-ci a été écrit en
+connaissant déjà les résultats des chapitres précédents.
+\end{warnbox}
+
+\section{L'hérédité : ce que l'enquête permet}
+L'enquête ne demande pas les cancers des parents, des grands-parents, des oncles et des
+tantes. Elle ne relève qu'une chose : le cancer de la prostate chez les hommes de la
+famille, demandé aux hommes de 40 ans et plus entre 2003 et 2008.
+
+Parmi 4\,885 hommes interrogés, 13,7\,\% en déclarent. Ceux-là ont eux-mêmes un cancer de
+la prostate deux fois plus souvent : 7,0\,\% contre 4,0\,\%, rapport de cotes 1,96
+(1,36--2,72) à âge égal. C'est une observation à un instant, pas un suivi.
+
+Pour le décès par cancer en général, rien n'est montré (0,88 ; 0,74--1,05) : le cancer de
+la prostate n'est qu'une petite part des décès par cancer. La \og base héréditaire \fg{}
+du modèle n'est donc pas appuyée par ces données.
+
+\section{Ce que le modèle répond quand on le perturbe}
+Ce sont des sorties du modèle, pas des effets mesurés (niveau~X).
+\begin{itemize}[leftmargin=1.4em]
+\item Cadmium au niveau des 10\,\% les plus exposés contre les 10\,\% les moins exposés :
+rythme multiplié par 2,5.
+\item Inflammation, de même : multiplié par 1,6.
+\item Les deux ensemble : multiplié par 4.
+\item Dix ans de plus, de 55 à 65 ans : multiplié par 2,2.
+\end{itemize}
+Ajouter un perturbateur endocrinien au score du modèle ne change rien de sûr : aucun des
+neuf produits n'a un intervalle qui exclut 1.
+
+\begin{keybox}{Établi, et non établi, dans ce chapitre}
+Établi dans ces données : un modèle biologique à cinq nombres, écrit à l'avance et réglé
+sur 1999--2004, prédit les décès de 2005--2014 à 9\,\% près et classe les personnes aussi
+bien qu'une formule libre ; un antécédent familial de cancer de la prostate va avec un
+cancer de la prostate deux fois plus fréquent. Non établi : que le modèle soit vrai ; que
+le cadmium ou l'inflammation soient des causes ; quoi que ce soit sur l'hérédité des
+autres cancers.
 \end{keybox}
 
 \chapter{Prédire n'est pas détecter}
