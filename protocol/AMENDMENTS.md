@@ -857,3 +857,29 @@ committed, then the script was run once.
   year before have a faster clock (+0.61 against -1.07) but fewer cancer
   deaths (7.1 % against 10.0 %, not adjusted for age).
 - Body-mass index under 18.5 among never smokers: 6 people; no reading.
+
+## 2026-11-21 — E9 UNINFORMATIVE, then E9-b
+
+- E9 (`sim/pooled_risk_factors.py`, one run): control K1 failed, 57
+  cancer deaths in the 2013–2014 wave against a bar of 80. Verdict
+  UNINFORMATIVE; log kept (`results/pooled_risk_factors_log.txt`). The
+  script printed the Part 1 table before stopping, so those numbers were
+  seen.
+- E9-b (`protocol/PREREG-E9-b-pooled-rerun.md`, registered after the
+  failure): bar lowered to 50; white cells entered as a logarithm. One
+  run with `--rerun-b`. Part 1 is identical to what had been seen except
+  the white-cell row (1.077, through 1).
+- A placement error in the first edit of the option (a list used before
+  its definition) was corrected before the re-run; the self-test was
+  re-run.
+- Not foreseen: on the locked part, adding body, income, education and
+  diet **lowers** the concordance (−0.0051, interval below 0). Sixteen
+  more coefficients fitted on 738 deaths; over-fitting is the likely
+  reason. It does not mean these factors protect.
+- Fibre and vitamin C have 95 % intervals that touch or just exclude 1
+  (0.92; 0.94) and do not pass the correction for 25 factors. Leaving
+  out the first two years, fibre is 0.897 (0.829 to 0.970). Reported as
+  suggestive, not as confirmed.
+- Education has only four waves: the college category has fewer than 20
+  cancer deaths in the others.
+- "Under 18.5" has no row: fewer than 20 cancer deaths in every wave.
