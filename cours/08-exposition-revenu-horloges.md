@@ -309,6 +309,18 @@ reconnue ? Par quel mécanisme le papillomavirus rend-il une cellule
 cancéreuse, et à quelle étape (initiation, promotion, conversion) le
 placerais-tu ?
 
+## 4 quaterdecies. Corriger, puis tout refaire (E21)
+
+Un défaut a été trouvé dans un programme : un zéro mal lu excluait
+environ 700 personnes de l'étude. On l'a corrigé, puis on a relancé les
+sept tests concernés, en écrivant d'abord ce qu'on s'attendait à voir.
+Résultat : aucune conclusion ne change, les chiffres bougent à peine.
+
+C'est la bonne nouvelle d'une étude solide : elle résiste à la
+correction de ses propres erreurs. Et c'est une habitude à prendre :
+quand tu trouves une erreur, tu ne corriges pas seulement le chiffre
+qui te gêne, tu refais tout ce qui en dépend.
+
 ## 5. Ce qui n'est pas établi
 
 - Aucun lien entre perturbateurs endocriniens et cancer.

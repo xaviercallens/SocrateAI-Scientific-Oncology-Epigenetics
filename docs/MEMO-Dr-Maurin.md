@@ -1780,3 +1780,38 @@ Aucune avant vos relectures.
 
 Bien à toi,
 Xavier
+
+
+## Trente-neuvième envoi — 21 novembre 2026
+
+Cher Henry,
+
+**1. Ce qui a été fait depuis le dernier mémo**
+J'ai corrigé le défaut signalé au mémo précédent (environ 700 personnes
+écartées par erreur) et relancé les sept tests concernés, de E14 à E20.
+J'ai aussi préparé une maquette de questionnaire et une liste
+d'expériences de laboratoire (voir question).
+
+**2. Ce que cela établit, et ce que cela n'établit pas**
+- Aucune des 56 conclusions ne change.
+- Les chiffres bougent à peine : une année fumée compte pour 0,24 année
+  d'âge au lieu de 0,25 ; le modèle cellulaire donne 94 décès observés
+  pour 100 prévus au lieu de 95.
+- Ce n'est pas une preuve de plus : ce sont les mêmes décès, relus.
+
+**3. Ce qui reste incertain, et pourquoi**
+Je n'ai pas relu pour ce même piège les programmes des tout premiers
+tests (E1 à E9).
+
+**4. Ma question pour toi**
+J'ai rédigé une proposition (`docs/PROPOSITION-CARNET-ET-EX-VIVO.md`) :
+un carnet de vie rempli par la personne, où chaque exposition est
+datée. Si tu devais poser cinq questions datées à un patient pour
+comprendre son risque de cancer, lesquelles choisirais-tu ? Et
+lesquelles un patient ne saurait-il pas dater ?
+
+**5. Prochaine étape**
+Aucune avant vos relectures.
+
+Bien à toi,
+Xavier

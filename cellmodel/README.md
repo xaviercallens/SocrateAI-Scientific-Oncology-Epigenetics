@@ -58,7 +58,7 @@ is fixed from outside.
 
 ## What we learnt using it (and what it cannot do)
 
-From [our tests E17–E20](../docs/MODELE-BIOLOGIQUE.md), on public US survey data:
+From [our tests E17–E21](../docs/MODELE-BIOLOGIQUE.md), on public US survey data:
 
 - With **dated** exposures (age at starting and stopping smoking) the data favour one site
   (clonal growth) over the others. With a factor measured **once** (waist, inflammation,

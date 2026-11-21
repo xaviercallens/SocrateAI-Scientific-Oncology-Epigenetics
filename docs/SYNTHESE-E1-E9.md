@@ -338,7 +338,16 @@ Journal : `results/cell_leads_model_log.txt`.
 - **Défaut trouvé dans un script antérieur** : le zéro est stocké comme
   un nombre minuscule dans les fichiers ; jusqu'à 995 personnes « jamais
   fumeur régulier » ont été exclues des échantillons de E14 à E19.
-  Aucune valeur fausse ; non recalculé.
+  Aucune valeur fausse ; recalculé dans E21 (ci-dessous).
+
+## 6 duodecies. Reprise après correction (E21, ajouté après coup)
+
+Le défaut du zéro (voir 6 undecies) est corrigé ; E14 à E20 ont été
+relancés. 736 personnes retrouvées ; **aucun des 56 verdicts ne
+change** ; les chiffres bougent à la deuxième ou troisième décimale
+(une année fumée vaut 0,24 année d'âge au lieu de 0,25 ; le modèle
+cellulaire donne 0,94 au lieu de 0,95 sur 2005–2014). Comparaison :
+`results/zero_fix/comparison_log.txt`.
 
 ## 7. Ce que tout cela ne dit pas
 

@@ -268,6 +268,32 @@ aspirine et anti-inflammatoires ; soleil ; radon et pollution de l'air
 selon le lieu de vie (non public) ; la valeur du PSA elle-même (mesurée
 de 2001 à 2010).
 
+## Reprise après correction d'un défaut (E21)
+
+Les fichiers de l'enquête stockent le zéro comme un nombre minuscule.
+Un programme écrit pour E14 testait « n'a jamais fumé régulièrement »
+par une égalité qui ne marchait donc jamais : ces personnes étaient
+exclues au lieu d'être comptées avec zéro année fumée. Le défaut est
+corrigé et les tests E14 à E20 ont été relancés une fois chacun.
+
+- 736 personnes retrouvées (échantillon de réglage : 11 490 au lieu de
+  11 126 ; 569 décès au lieu de 551).
+- **Aucun des 56 verdicts ne change.**
+
+| Nombre | Avant | Après correction |
+|---|---|---|
+| Une année fumée, en années d'âge | 0,25 | 0,24 (0,14–0,34) |
+| Tabac sur la croissance du clone | ×1,25 ; soutien 33,5 | ×1,25 ; soutien 32,7 |
+| Modèle cellulaire, observés / attendus 2005–2014 | 0,95 (0,86–1,03) | 0,94 (0,85–1,02) |
+| Quantité de cigarettes (E16) | 5,40 | 5,36 |
+| Tour de taille (E18), échantillon complet | 4,91 | 4,12 |
+| Prostate avec dépistage, 2007–2014 | 1,05 (0,94–1,15) | 1,08 (0,97–1,18) |
+| Hérédité, prostate (premier site) | 11,3 | 10,9 |
+
+Les journaux d'origine ne sont pas modifiés ; les journaux corrigés
+sont dans `results/zero_fix/`. Les chiffres « après correction » sont
+désormais ceux de référence.
+
 ## Et les « cellules virtuelles » ?
 
 Depuis 2025, de grands modèles appris sur des millions de cellules
@@ -304,5 +330,5 @@ des personnes.
   une seule fois.
 - Il porte sur le décès par cancer, tous types confondus, chez des
   adultes américains, sans pondération.
-- Les vagues de test ont été lues plusieurs fois (E13 à E20).
+- Les vagues de test ont été lues plusieurs fois (E13 à E21).
 - Il ne dit rien des cancers de l'enfant.

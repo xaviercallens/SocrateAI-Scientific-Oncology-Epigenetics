@@ -1195,3 +1195,23 @@ run again on the final file, with the same output. Notes:
   answer; they reflect income, access to care, screening, exposures
   and diet as much as biology. For prostate cancer **told by the man**,
   a group that is screened less also reports fewer cancers.
+
+## E21 — the stored zero corrected, E14 to E20 run again (2026-11-21)
+
+- Correction as registered: under `ELENCHUS_ZERO_FIX=1`, `years_smoked`
+  tests the survey's "never smoked regularly" code with a tolerance.
+  Without the switch nothing changes.
+- **The first launch failed for six of the seven scripts** on a shell
+  error of the launcher (the output folder variable was not passed);
+  they stopped before starting and wrote nothing. Only E14 ran. The
+  six were launched again, unchanged. No result was seen in between.
+- Result: 736 people regained (364 in the fitting waves, 372 in the
+  later ones); **0 of 56 verdict lines changes**; the main numbers move
+  in the second or third digit (comparison in
+  `results/zero_fix/comparison_log.txt`, ledger C-041).
+- The waist result weakens a little more (4.12 on the full sample,
+  1.74 on the weight-history sample): consistent with its withdrawal
+  after E19.
+- Documents now give the corrected figure where they state a number
+  for the reference model; the registered figures stay in their ledger
+  rows.
