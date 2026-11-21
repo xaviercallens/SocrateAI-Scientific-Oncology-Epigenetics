@@ -260,7 +260,7 @@ pre-registered bar of 90 %: verdict PARTIAL
 [primer](docs/INITIATION-Aurelia.md) · [biological dossier to verify](docs/ETUDE-BIOLOGIQUE-G1.md) ·
 [eight-module course in biology and genetics built on the project](cours/README.md).
 
-## VII. Exposure, income, epigenetic clocks and cancer — seventeen pre-registered tests on public data
+## VII. Exposure, income, epigenetic clocks and cancer — eighteen pre-registered tests on public data
 
 Question from the owner (2026-11-21), after a discussion with the two co-authors: are cancers, in children
 too, becoming more frequent because of endocrine disruptors, through epigenetics; and does it depend on
@@ -286,11 +286,12 @@ Written by a language model; not reviewed by a person; no clinical statement.
 | E15 | The entry effect modelled: cancer deaths missing just after the examination, the deficit fading with time; and a version that discards the first five years | With numbers learnt on 1999–2004, the model is calibrated on 2005–2014: observed/expected 0.95 (0.86–1.03); 0.95 (0.85–1.06) when the first five years are discarded. Years smoked: 0.25 year of age per year (0.15–0.35), unchanged. The shape was chosen after seeing E14 ([log](results/entry_effect_model_log.txt)) |
 | E16 | Four ideas from biology and medicine added to the model by a fixed rule: tobacco also acting late, intensity of smoking, a different age curve by sex, an unobserved inherited susceptibility | One is kept: intensity (the more cigarettes a day, the more time added; likelihood ratio 5.4). The other three are not shown. The evolved model stays calibrated (0.96, 0.87–1.05) and predicts no better than before. A living description of the model, in French: [`docs/MODELE-BIOLOGIQUE.md`](docs/MODELE-BIOLOGIQUE.md) ([log](results/mechanistic_model_v4_log.txt)) |
 | E17 | The model written at the level of the cell (initiated cell, growing clone, malignant cell), after a reading of recent work on "virtual cell" models; which cell property does smoking move | Mostly the growth of the clone (a quarter faster while smoking), clearly ahead of initiation and conversion. Calibrated on 2005–2014 (0.95, 0.86–1.03), also in former smokers by time since stopping; predicts no better than the event-count model, so both are kept. Nothing was measured in cells. One line of the log had a unit defect, corrected in a post-hoc check ([log](results/cell_level_model_log.txt), [check](results/cell_level_unit_check_log.txt)) |
+| E18 | The same cell model, asked where each factor acts (first alteration, growth of the clone, or malignant conversion): inflammation, cadmium and waist in everyone; nine disruptors and pesticides, three epigenetic measures and family history of prostate cancer where measured | The data do not tell the three sites apart for any factor. Waist circumference is kept (weak support, against expectation); the model stays calibrated (0.94, 0.85–1.02) and predicts no better. No disruptor, no epigenetic measure and no hereditary effect is shown at the corrected bar ([log](results/cell_factors_model_log.txt)) |
 
 Unweighted: these describe the people examined, not a population. Deaths, not diagnoses. Nothing about
-children. Pre-registrations: `protocol/PREREG-E1` to `PREREG-E17`; deviations and post-hoc checks, with
-their direction, in [`protocol/AMENDMENTS.md`](protocol/AMENDMENTS.md); ledger rows C-021 to C-037. A synthesis in French: [`docs/SYNTHESE-E1-E9.md`](docs/SYNTHESE-E1-E9.md). A second student book, in French and English, on what a personal risk model would need before being of use — a research proposal, not a health guide: [`paper/book2/`](paper/book2/README.md).
-Memos 21 to 35 to Dr Maurin (in French) in [`docs/MEMO-Dr-Maurin.md`](docs/MEMO-Dr-Maurin.md);
+children. Pre-registrations: `protocol/PREREG-E1` to `PREREG-E18`; deviations and post-hoc checks, with
+their direction, in [`protocol/AMENDMENTS.md`](protocol/AMENDMENTS.md); ledger rows C-021 to C-038. A synthesis in French: [`docs/SYNTHESE-E1-E9.md`](docs/SYNTHESE-E1-E9.md). A second student book, in French and English, on what a personal risk model would need before being of use — a research proposal, not a health guide: [`paper/book2/`](paper/book2/README.md).
+Memos 21 to 36 to Dr Maurin (in French) in [`docs/MEMO-Dr-Maurin.md`](docs/MEMO-Dr-Maurin.md);
 course module 8 in [`cours/08-exposition-revenu-horloges.md`](cours/08-exposition-revenu-horloges.md).
 
 ## ⚠️ Open items

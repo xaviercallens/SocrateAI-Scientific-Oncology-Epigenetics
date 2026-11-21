@@ -1657,3 +1657,45 @@ Aucune avant vos relectures.
 
 Bien à toi,
 Xavier
+
+
+## Trente-sixième envoi — 21 novembre 2026
+
+Cher Henry,
+
+**1. Ce qui a été fait depuis le dernier mémo**
+Dans le modèle écrit au niveau de la cellule, j'ai demandé où agit
+chaque facteur (test E18) : sur la première altération, sur la
+croissance du clone, ou sur le passage à la cellule maligne.
+Inflammation, cadmium et tour de taille chez tous ; perturbateurs,
+horloges épigénétiques et hérédité là où ils sont mesurés.
+
+**2. Ce que cela établit, et ce que cela n'établit pas**
+- Pour l'inflammation, le cadmium et le tour de taille, les données ne
+  permettent pas de dire sur quelle étape ils agissent.
+- Le tour de taille est ajouté au modèle, avec un soutien faible. Je ne
+  m'y attendais pas. Le modèle reste juste (94 décès observés pour 100
+  prévus) et ne prévoit pas mieux.
+- Aucun des neuf perturbateurs ou pesticides ne passe le seuil.
+- Aucune des trois mesures épigénétiques ne passe le seuil.
+- Un cancer de la prostate dans la famille ne va pas avec plus de décès
+  par cancer en général (254 décès chez les hommes interrogés).
+
+**3. Ce qui reste incertain, et pourquoi**
+Chaque facteur est mesuré une seule fois, à l'âge adulte. Pour le
+tabac, les dates de début et d'arrêt ont permis de le placer ; pour le
+reste, il faudrait savoir depuis quand la personne est exposée.
+« Aucun ne passe » veut dire non montré avec 100 à 250 décès, pas
+absent.
+
+**4. Ma question pour toi**
+L'enquête demande aussi le poids à 25 ans et le poids le plus élevé
+atteint. Pour le cancer, qu'est-ce qui compte le plus à ton avis : le
+poids actuel, la durée de l'obésité, ou la prise de poids à l'âge
+adulte ?
+
+**5. Prochaine étape**
+Aucune avant vos relectures.
+
+Bien à toi,
+Xavier

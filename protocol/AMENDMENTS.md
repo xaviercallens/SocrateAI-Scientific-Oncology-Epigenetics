@@ -1079,3 +1079,32 @@ One run of `sim/cell_level_model.py`; the log is not edited. Notes:
   carried into `program/REFERENCES.md` as a result.
 - The self-test took 28 minutes; the script was not changed between
   self-test and run.
+
+## E18 — each factor placed on a cell property (2026-11-21)
+
+One run of `sim/cell_factors_model.py`; nothing changed after it. One
+line of the script was changed after the self-test and before any data
+was read (a `.copy()` on the epigenetic columns, to avoid writing into
+a read-only array); it does not touch the model. Notes:
+
+- **Waist is kept, against the model's expectation** (F3: likelihood
+  ratio 4.91 on initiation, 4.58 and 4.26 on the other sites). Three
+  sites were tried and no correction for three was registered: weak
+  support. On 2005–2014 the evolved model predicts no better (−2.71,
+  −7.12 to +1.89) and ranks slightly lower (0.8536 against 0.8545).
+- **The sites are not told apart for any factor.** Largest lead: 1.49
+  units (cadmium on clonal growth), under the registered bar of 2.
+  F1 is CONFIRMED only in the sense registered (higher likelihood on
+  clonal growth, +0.29); it is not evidence that inflammation acts on
+  clonal growth.
+- **F8 was expected UNINFORMATIVE and is REFUTED**: the men asked about
+  prostate cancer in a relative count 254 cancer deaths, enough by the
+  registered threshold; the coefficient is −0.133 (likelihood ratio
+  0.53). Direction: against a hereditary effect on all-cancer death,
+  with one question on one cancer.
+- Bisphenol A (3.90 on conversion) and the Horvath residual (3.78,
+  4.41, 4.74) exceed the uncorrected 3.84 and not the registered bar of
+  10.4 for 39 tests. With 39 tests about two are expected above 3.84 by
+  chance; four are. They are not reported as findings.
+- Part B used the model kept in Part A (with waist), as registered.
+- The self-test took 22 minutes.

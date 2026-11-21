@@ -281,6 +281,25 @@ qui grandit, cellule maligne. Journal :
 - Les grands modèles de « cellule virtuelle » (2025–2026) ont été lus
   en résumé ; aucun n'est utilisable sur ces données.
 
+## 6 nonies. Où agit chaque facteur dans le modèle cellulaire (E18, ajouté après coup)
+
+Journal : `results/cell_factors_model_log.txt`.
+
+- **Inflammation, cadmium, tour de taille** : les données ne disent pas
+  sur quelle propriété des cellules ils agissent (écart le plus grand :
+  1,5 unité, sous le seuil fixé de 2).
+- **Le tour de taille est ajouté au modèle** (rapport 4,9 pour un seuil
+  de 3,84). Soutien faible ; je m'attendais à ce qu'il ne passe pas.
+  Le modèle reste juste (0,94 ; 0,85–1,02) et ne prévoit pas mieux.
+- **Perturbateurs et pesticides** : aucun des neuf ne passe (plus grand
+  rapport 3,9 pour un seuil corrigé de 10,4).
+- **Épigénétique** : aucune des trois mesures ne passe ; l'écart d'âge
+  de Horvath s'en approche le plus (4,7).
+- **Hérédité** (cancer de la prostate dans la famille) : non montrée
+  pour le décès par cancer en général, sens inverse.
+- Chaque facteur est mesuré une fois et appliqué à toute la vie : c'est
+  la limite principale.
+
 ## 7. Ce que tout cela ne dit pas
 
 - Aucune cause n'est démontrée : ce sont des associations.

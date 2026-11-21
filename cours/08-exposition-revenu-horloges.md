@@ -236,6 +236,26 @@ pendant vingt ans. Les deux échelles ne se rejoignent pas encore.
 Question pour le carnet : pourquoi un effet sur la promotion
 explique-t-il que la **durée** du tabagisme compte plus que la quantité ?
 
+## 4 undecies. Où agit chaque facteur ? (E18)
+
+Après le tabac, on a posé la même question pour l'inflammation, le
+cadmium, le tour de taille, neuf perturbateurs, trois horloges
+épigénétiques et l'hérédité : initiation, promotion ou conversion ?
+
+Réponse honnête : **on ne peut pas le dire**. Les trois lectures
+s'ajustent presque aussi bien. La raison est simple. Pour le tabac, on
+connaît l'âge de début et l'âge d'arrêt ; on voit donc ce qui se passe
+avant, pendant, après. Pour le tour de taille ou une prise de sang, on
+n'a qu'une mesure, un jour. On ne sait pas depuis quand.
+
+Ce qu'on retient quand même : le tour de taille ajoute un peu
+d'information (faiblement) ; aucun perturbateur, aucune horloge et la
+seule question d'hérédité de l'enquête ne passent le seuil.
+
+Question pour le carnet : quelle étude faudrait-il pour savoir si
+l'obésité agit sur l'initiation ou sur la promotion ? Que faudrait-il
+mesurer, chez qui, et combien de fois ?
+
 ## 5. Ce qui n'est pas établi
 
 - Aucun lien entre perturbateurs endocriniens et cancer.

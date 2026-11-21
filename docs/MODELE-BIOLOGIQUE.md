@@ -131,6 +131,47 @@ départager. Le modèle cellulaire a un avantage pratique : ses trois
 nombres sont des propriétés de cellules, qu'une expérience sur cellules
 ou une mesure de clones dans un tissu pourrait un jour fixer.
 
+## Où agit chaque facteur ? (E18)
+
+Dans le modèle cellulaire, un facteur peut agir sur trois propriétés :
+la première altération (initiation), la croissance du clone, ou le
+passage à la cellule maligne. Un facteur sur l'initiation multiplie le
+risque autant à tout âge ; un facteur sur la croissance du clone pèse
+de plus en plus avec l'âge. C'est ce qui permet, en principe, de les
+distinguer.
+
+**Chez tout le monde** (réglé sur 1999–2004) :
+
+| Facteur | Meilleur site | Écart avec les autres sites | Décision |
+|---|---|---|---|
+| Inflammation | croissance du clone | 0,3 unité : non net | reste sur l'initiation |
+| Cadmium | croissance du clone | 1,5 unité, sous le seuil de 2 | reste sur l'initiation |
+| Tour de taille | initiation (rapport 4,9 ; les deux autres 4,6 et 4,3) | non net | **ajouté** (soutien faible) |
+
+Avec le tour de taille, le modèle reste juste sur 2005–2014 (0,94 ;
+0,85–1,02) et ne prévoit pas mieux (écart −2,7 ; −7,1 à +1,9). Je
+m'attendais à ce que le tour de taille ne passe pas.
+
+**Là où ils sont mesurés** (les nombres du modèle sont fixés ; seuil
+corrigé pour 39 essais : 10,4) :
+
+| Facteur | Personnes, décès par cancer | Plus grand rapport | Lecture |
+|---|---|---|---|
+| Neuf perturbateurs et pesticides | 4 040 à 5 936 ; 104 à 143 | 3,9 (bisphénol A) | aucun ne passe |
+| Âge de Horvath (écart à l'âge) | 1 962 ; 190 | 4,7 | ne passe pas |
+| GrimAge2 (écart à l'âge) | 1 962 ; 190 | 0,2 | rien |
+| Rythme DunedinPoAm | 1 962 ; 190 | 2,0 | rien |
+| Cancer de la prostate dans la famille (hommes) | 3 530 ; 254 | 0,5, sens inverse | non montré |
+
+**Ce que cela dit.** Avec ces données, on ne sait pas dire **où**
+agissent l'inflammation, le cadmium ou l'obésité : les trois lectures
+s'ajustent aussi bien. Seul le tabac, dont on connaît les dates de
+début et d'arrêt, a pu être placé (E17). Pour placer un facteur, il
+faut savoir **quand** il a été présent dans la vie.
+
+**Limite forte.** Chaque facteur est mesuré une seule fois, à l'âge
+adulte, et appliqué à toute la vie.
+
 ## Et les « cellules virtuelles » ?
 
 Depuis 2025, de grands modèles appris sur des millions de cellules
@@ -156,7 +197,7 @@ des personnes.
 | Les cancers des parents, grands-parents, oncles et tantes | Mettre une vraie base héréditaire à la place d'un terme non observé | Une cohorte avec antécédents familiaux et données individuelles ; aucune trouvée en accès public |
 | Le type de cancer | Un k et des expositions par organe (poumon, côlon, sein, prostate) ; aujourd'hui tous les cancers sont mêlés | Les fichiers publics ne donnent que « décès par cancer » |
 | Le diagnostic, et non le décès | Séparer l'apparition du cancer de sa survie | Registres reliés à l'enquête (accès restreint) |
-| Des mesures répétées | Suivre l'exposition au cours de la vie au lieu d'une seule prise de sang | Cohortes avec plusieurs visites |
+| Des mesures répétées, avec leurs dates | Suivre l'exposition au cours de la vie au lieu d'une seule prise de sang ; c'est la condition pour dire sur quelle propriété des cellules un facteur agit (E18) | Cohortes avec plusieurs visites ; poids à 25 ans et poids maximal déclarés dans l'enquête (non utilisés jusqu'ici) |
 | La méthylation chez plus de personnes | Tester si l'horloge porte de l'information au-delà du tabac | 2 532 personnes seulement aujourd'hui |
 | Des expériences sur cellules | Vérifier un mécanisme (dommage, multiplication) plutôt qu'une association | Jeux de données d'exposition contrôlée, avec témoins |
 
@@ -167,5 +208,5 @@ des personnes.
   une seule fois.
 - Il porte sur le décès par cancer, tous types confondus, chez des
   adultes américains, sans pondération.
-- Les vagues de test ont été lues plusieurs fois (E13 à E17).
+- Les vagues de test ont été lues plusieurs fois (E13 à E18).
 - Il ne dit rien des cancers de l'enfant.

@@ -216,3 +216,8 @@ Mathematical model of the cell population that becomes a cancer:
 - Google Research and Yale, C2S-Scale (research.google/blog, "Teaching machines the language of biology"): a language model reading each cell as a sentence of its most active genes; one drug hypothesis reported, as a preprint.
 - Google DeepMind, AlphaGenome (Nature, January 2026) and AlphaGenome 2 (announced 11 November 2026; news item nature.com/articles/d41586-026-03673-0): from DNA sequence to gene regulation, by cell type in version 2. News pages read, not the papers.
 - Anthropic, 2026 (anthropic.com/news/claude-science-ai-workbench; anthropic.com/research/claude-discovers-novel-enzyme-system): a general model used as a research agent in biology. No cell simulator found in these announcements.
+
+## Factors placed on cell properties (E18; abstracts only, tier L)
+
+- Cox LA. Dose-response modeling of NLRP3 inflammasome-mediated diseases: asbestos, lung cancer, and malignant mesothelioma as examples. Crit Rev Toxicol 2019;49(7):614-35. doi 10.1080/10408444.2019.1692779. Abstract read via PubMed.
+- Luebeck EG, Moolgavkar SH, Liu AY, Boynton A, Ulrich CM. Does folic acid supplementation prevent or promote colorectal cancer? Results from model-based predictions. Cancer Epidemiol Biomarkers Prev 2008;17(6):1360-7. doi 10.1158/1055-9965.EPI-07-2878. Abstract read via PubMed.
