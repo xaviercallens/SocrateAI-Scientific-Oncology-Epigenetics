@@ -10,7 +10,7 @@ describes are research proposals: neither has been built for real use or
 validated.
 
 - `risque_cancer_donnees_modeles.tex` / `.pdf` — French edition, 55 pages.
-- `cancer_risk_data_models.tex` / `.pdf` — English edition, 55 pages.
+- `cancer_risk_data_models.tex` / `.pdf` — English edition, 56 pages.
 
 Three placeholders are filled at build time (`AUTHORBLOCK`, `STATUSLINE`,
 `COMMITHASH`); three passes of `pdflatex`.

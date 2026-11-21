@@ -73,3 +73,7 @@ of the cell. Still unpublished.
 
 2026-11-21, after test E20: files replaced again (44 and 81 pages; the second
 book 55 and 55 pages). Still unpublished.
+
+2026-11-21, after test E21 (a defect corrected, E14 to E20 run again): files
+replaced again (44 and 81 pages; the second book 55 and 56 pages). Still
+unpublished.
