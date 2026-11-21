@@ -663,3 +663,28 @@ since G4l is the option that skips L1 (five lines; `git diff f91f3a1`).
 - Different cell type (kidney), drug schedule (one pulse) and platform
   (EPIC) from G4e–G4k; the HCT116 associations are not reproduced here.
 
+
+## 2026-11-21 — E1-a, the test of E1 changed before any data was read
+
+Found by the self-test on synthetic data, before the series matrix of
+GSE75133 was downloaded. Direction: **it makes P1 easier to confirm than
+the registered statistic would have, and removes three verdicts.**
+
+- With three experiments and four labels, a relabelling keeps a given
+  chemical "aligned" (same role in the three experiments) once in 16.
+  So for the statistics registered in
+  `protocol/PREREG-E1-exposure-methylation.md` (counts against the
+  vehicle), p cannot go much below 1/16 = 0.0625, whatever the data. The
+  bar p ≤ 0.05 was out of reach by construction. The self-test showed it
+  (planted effect, p = 0.055).
+- P1 now uses the number of moved probes summed over the **six pairs of
+  labels**, which does not depend on which label is the vehicle. With
+  effects in two chemicals or more, p can go down to about 0.005. With
+  an effect in one chemical only, the floor of 1/16 remains: **P1 can
+  only be confirmed if at least two of the four conditions differ from
+  the rest in distinct ways.**
+- P2, P3, P4 (one chemical each) keep their registered statistic but
+  give **no verdict**; the observed count, the relabelling distribution
+  and their ratio are printed.
+- The self-test now plants two effects. P5, P6 and the controls are
+  unchanged.
