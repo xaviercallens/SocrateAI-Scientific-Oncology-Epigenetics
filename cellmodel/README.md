@@ -58,7 +58,7 @@ is fixed from outside.
 
 ## What we learnt using it (and what it cannot do)
 
-From [our tests E17–E18](../docs/MODELE-BIOLOGIQUE.md), on public US survey data:
+From [our tests E17–E19](../docs/MODELE-BIOLOGIQUE.md), on public US survey data:
 
 - With **dated** exposures (age at starting and stopping smoking) the data favour one site
   (clonal growth) over the others. With a factor measured **once** (waist, inflammation,
@@ -68,7 +68,11 @@ From [our tests E17–E18](../docs/MODELE-BIOLOGIQUE.md), on public US survey da
   biology. Its value is that its numbers mean something and can be fixed by an experiment.
 - Two stages with clonal growth and five or six stages without it give nearly the same
   curve: ages at onset alone do not prove the model.
-- All cancers mixed blur everything. Use it organ by organ where you can.
+- All cancers mixed blur everything. Use it organ by organ where you can. On one organ
+  (prostate, diagnoses told by the men, test E19) heredity appeared clearly and smoking did
+  not, as expected; but the model learnt on early years expected too few cancers later.
+  A cell model knows nothing of screening.
+- A weak result (waist, E18) did not hold on a slightly different sample (E19).
 
 ## How to contribute
 

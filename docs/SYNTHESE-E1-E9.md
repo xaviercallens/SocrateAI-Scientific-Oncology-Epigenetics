@@ -300,6 +300,26 @@ Journal : `results/cell_factors_model_log.txt`.
 - Chaque facteur est mesuré une fois et appliqué à toute la vie : c'est
   la limite principale.
 
+## 6 decies. Le poids au cours de la vie ; la prostate (E19, ajouté après coup)
+
+Journal : `results/cell_weight_prostate_log.txt` ; vérification après
+coup : `results/cell_prostate_b1_check_log.txt`.
+
+- **Durée d'obésité** (poids à 25 ans, poids maximal, poids mesuré) :
+  non gardée, sur aucun des trois sites. **Corpulence à 25 ans** : non
+  gardée.
+- **Le tour de taille d'E18 ne tient pas** sur cet échantillon (2,2
+  pour un seuil de 3,84). Il est retiré du modèle de référence.
+- **Prostate** (627 cancers déclarés par les hommes) : le modèle réglé
+  sur 1999–2006 attend trop peu de cancers en 2007–2014 (rapport 1,32 ;
+  1,19–1,46). Il ne tient pas dans le temps pour cet organe.
+- **Tabac et prostate** : pas d'association (contrôle négatif réussi).
+- **Hérédité** : nettement soutenue (11,3 à 16,6), sans que le site
+  soit tranché ; effet plus fort chez l'homme jeune dans les lectures
+  les mieux ajustées.
+- Une ligne du journal avait un défaut (âge du diagnostic au lieu de
+  l'âge à l'examen), corrigé par une vérification déclarée.
+
 ## 7. Ce que tout cela ne dit pas
 
 - Aucune cause n'est démontrée : ce sont des associations.

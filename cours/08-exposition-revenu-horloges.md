@@ -256,6 +256,32 @@ Question pour le carnet : quelle étude faudrait-il pour savoir si
 l'obésité agit sur l'initiation ou sur la promotion ? Que faudrait-il
 mesurer, chez qui, et combien de fois ?
 
+## 4 duodecies. Le poids dans la vie, et un seul organe (E19)
+
+**Le poids.** Pour placer l'obésité comme le tabac, il faut des dates.
+L'enquête demande le poids à 25 ans et le poids le plus élevé. On en
+tire une « période d'obésité ». Résultat : rien n'est retenu. Et le
+tour de taille, qui passait de justesse au test précédent, ne passe
+plus sur ce groupe de personnes. Un résultat faible qui disparaît quand
+on change un peu l'échantillon : c'est exactement ce qu'un seuil sert à
+repérer.
+
+**La prostate.** On a réglé le modèle sur un seul organe, à partir de
+ce que les hommes disent de leur propre diagnostic.
+
+- Le tabac ne compte pas pour ce cancer. C'était attendu, et c'est
+  rassurant : le modèle ne « trouve » pas du tabac partout.
+- Un père, un frère ou un oncle atteint compte nettement. C'est la
+  première fois que l'hérédité apparaît clairement dans l'étude.
+- Le modèle réglé sur les premières années prévoit trop peu de cancers
+  ensuite. Entre-temps, on a davantage cherché ce cancer (dosage du
+  PSA). Un modèle de cellules ne sait rien du dépistage.
+
+Question pour le carnet : pourquoi l'effet d'un antécédent familial
+serait-il plus fort chez un homme de 55 ans que chez un homme de
+75 ans ? Propose une explication biologique et une explication qui ne
+l'est pas.
+
 ## 5. Ce qui n'est pas établi
 
 - Aucun lien entre perturbateurs endocriniens et cancer.

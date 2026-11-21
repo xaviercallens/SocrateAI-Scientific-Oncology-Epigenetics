@@ -1699,3 +1699,42 @@ Aucune avant vos relectures.
 
 Bien à toi,
 Xavier
+
+
+## Trente-septième envoi — 21 novembre 2026
+
+Cher Henry,
+
+**1. Ce qui a été fait depuis le dernier mémo**
+Deux ajouts au modèle cellulaire (test E19) : le poids à 25 ans et le
+poids le plus élevé atteint, pour dater l'obésité ; et le même modèle
+réglé sur un seul organe, la prostate, avec l'hérédité.
+
+**2. Ce que cela établit, et ce que cela n'établit pas**
+- La durée d'obésité et le poids à 25 ans ne sont pas retenus.
+- Le tour de taille, ajouté au mémo précédent, ne tient pas sur ce
+  nouvel échantillon. Je le retire.
+- Prostate : le tabac n'y est pas associé (c'était le contrôle
+  attendu). Un parent masculin atteint l'est nettement.
+- Le modèle réglé sur 1999–2006 attend 259 hommes atteints en
+  2007–2014 ; il y en a 342. Il ne tient pas dans le temps pour cet
+  organe.
+
+**3. Ce qui reste incertain, et pourquoi**
+Les diagnostics sont ceux que les hommes déclarent ; les hommes décédés
+manquent ; un homme atteint connaît peut-être mieux les cancers de sa
+famille. J'ai encore corrigé après coup une ligne fausse du journal (le
+nombre attendu était calculé à l'âge du diagnostic) ; la conclusion ne
+change pas. C'est la deuxième erreur de ce type en trois tests : je
+renforce les contrôles.
+
+**4. Ma question pour toi**
+Entre 1999 et 2014, comment le dépistage du cancer de la prostate par
+le PSA a-t-il évolué dans ta pratique ? Et l'effet d'un antécédent
+familial te paraît-il plus fort chez l'homme jeune ?
+
+**5. Prochaine étape**
+Aucune avant vos relectures.
+
+Bien à toi,
+Xavier

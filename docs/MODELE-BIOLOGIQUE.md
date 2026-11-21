@@ -146,7 +146,7 @@ distinguer.
 |---|---|---|---|
 | Inflammation | croissance du clone | 0,3 unité : non net | reste sur l'initiation |
 | Cadmium | croissance du clone | 1,5 unité, sous le seuil de 2 | reste sur l'initiation |
-| Tour de taille | initiation (rapport 4,9 ; les deux autres 4,6 et 4,3) | non net | **ajouté** (soutien faible) |
+| Tour de taille | initiation (rapport 4,9 ; les deux autres 4,6 et 4,3) | non net | ajouté dans E18 (soutien faible), **retiré après E19** |
 
 Avec le tour de taille, le modèle reste juste sur 2005–2014 (0,94 ;
 0,85–1,02) et ne prévoit pas mieux (écart −2,7 ; −7,1 à +1,9). Je
@@ -171,6 +171,46 @@ faut savoir **quand** il a été présent dans la vie.
 
 **Limite forte.** Chaque facteur est mesuré une seule fois, à l'âge
 adulte, et appliqué à toute la vie.
+
+## Le poids au cours de la vie, et un organe : la prostate (E19)
+
+**Le poids.** L'enquête demande le poids à 25 ans et le poids le plus
+élevé atteint. Avec le poids mesuré, cela donne trois points, donc une
+« période d'obésité » avec un début et parfois une fin, comme pour le
+tabac. La moitié des personnes en ont une (13 ans en médiane).
+
+| Idée | Soutien (seuil 5,73) | Décision |
+|---|---|---|
+| Période d'obésité, sur l'un des trois sites | 0,4 ; 1,4 ; 1,2 | non gardée |
+| Corpulence à 25 ans, toute la vie | 2,1 ; 1,8 ; 2,6 | non gardée |
+| Tour de taille à l'examen (E18), sur cet échantillon | 2,2 pour un seuil de 3,84 | **ne tient pas** |
+
+Le tour de taille, ajouté dans E18 avec un soutien faible, n'est pas
+retrouvé ici. Il est retiré du modèle de référence. Les poids sont
+déclarés de mémoire, des dizaines d'années après.
+
+**La prostate.** Le même modèle, réglé sur les hommes qui disent avoir
+eu un cancer de la prostate, avec l'âge du diagnostic (627 cancers).
+On remonte leur vie depuis la naissance : ce n'est pas un suivi, et les
+hommes décédés manquent.
+
+- Le clone grandirait plus vite que pour l'ensemble des cancers : il
+  double en 3,1 ans (sortie du modèle).
+- **Le modèle ne tient pas dans le temps** : réglé sur 1999–2006, il
+  attend 259 hommes atteints en 2007–2014 ; il y en a 342 (rapport
+  1,32 ; 1,19–1,46). L'écart est chez les moins de 70 ans. Le dépistage
+  par PSA a changé pendant ces années ; nous ne l'avons pas examiné.
+- **Le tabac n'est pas associé au cancer de la prostate** (0,35 pour un
+  seuil de 3,84). C'était le contrôle négatif : le résultat d'E17 sur
+  le tabac n'est pas un artefact du modèle.
+- **L'hérédité est nettement soutenue** : un parent masculin atteint
+  (rapports 11,3 à 16,6). Le site ne se laisse pas trancher. Les deux
+  lectures qui s'ajustent le mieux donnent un effet fort chez l'homme
+  jeune (environ ×3 à 55 ans) et faible à 75 ans (×1,2).
+
+Une ligne du journal calculait le nombre attendu à l'âge du diagnostic
+au lieu de l'âge à l'examen ; le chiffre ci-dessus vient d'une
+vérification faite après coup.
 
 ## Et les « cellules virtuelles » ?
 
@@ -208,5 +248,5 @@ des personnes.
   une seule fois.
 - Il porte sur le décès par cancer, tous types confondus, chez des
   adultes américains, sans pondération.
-- Les vagues de test ont été lues plusieurs fois (E13 à E18).
+- Les vagues de test ont été lues plusieurs fois (E13 à E19).
 - Il ne dit rien des cancers de l'enfant.

@@ -1108,3 +1108,45 @@ a read-only array); it does not touch the model. Notes:
   chance; four are. They are not reported as findings.
 - Part B used the model kept in Part A (with waist), as registered.
 - The self-test took 22 minutes.
+
+## E19 — weight history; the cell model on prostate cancer (2026-11-21)
+
+One run of `sim/cell_weight_prostate.py`; the log is not edited. Notes:
+
+- **Defect in the registered script, found after the run (line B1).**
+  The expected number of men with a prostate cancer is computed at the
+  age of *diagnosis* for the men who have one, instead of the age at
+  the examination, and the table "examined at" sorts them by age at
+  diagnosis. The log prints 342 observed, 244.8 expected, ratio 1.397
+  [1.255, 1.530]. Post-hoc check, declared as such:
+  `sim/cell_prostate_b1_check.py` rebuilds the same men, refits the
+  same three numbers (g 0.227, log-likelihood −1776.74, as in the log)
+  and uses the age at the examination: **258.9 expected, ratio 1.321
+  [1.187, 1.461]**. Direction: the defect made the model look worse.
+  B1 is REFUTED in both readings. This is the second defect of this
+  kind in three tests (E17: units); the self-tests covered the
+  likelihood, not the read-out lines. Future scripts must self-test
+  every printed comparison.
+- The same check shows that the age pattern is poorly fitted **in the
+  fitting waves themselves** (examined under 70: 66 observed, 39.5
+  expected; at 80 or more: 104 against 137.5). The three-number cell
+  model does not describe prostate diagnoses told by survivors well.
+  Not registered; reported as a limit.
+- **A4 REFUTED: the waist result of E18 does not hold on the E19
+  sample** (likelihood ratio 2.23 on 8,980 adults and 515 deaths,
+  against 4.91 on 11,126 and 551). The two samples differ by the people
+  without a weight history and those under 27. Direction: against the
+  E18 addition, already called weak. Waist is no longer counted as part
+  of the reference cell model.
+- A1 and A3 failed as expected: neither a duration of obesity drawn
+  from reported weights nor the body-mass index at 25 is kept.
+- B4: heredity is supported on every site; the registered site
+  (initiation) is the least supported (11.25 against 15.84 and 16.56).
+  The sites that fit better make the rate ratio fall with age (about 3
+  at 55, 1.2 at 75, model output). Whether this reflects biology,
+  earlier screening of men with a family history, or better recall
+  among men with a cancer cannot be told here.
+- The sample of Part B (men aged 20 or more) includes men with a past
+  cancer, unlike all earlier tests; the body-mass index at 25 is read
+  on men aged 27 or more.
+- The self-test took 33 minutes.
