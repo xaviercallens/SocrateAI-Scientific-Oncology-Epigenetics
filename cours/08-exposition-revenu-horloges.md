@@ -25,8 +25,8 @@ chacun, ce que des données publiques permettent de dire.
 
 ## 2. Ce qui a été trouvé
 
-Six tests, tous écrits avant de regarder les données (dossier `protocol/`,
-fichiers `PREREG-E1` à `PREREG-E6`). Les journaux sont dans `results/`.
+Sept tests, tous écrits avant de regarder les données (dossier `protocol/`,
+fichiers `PREREG-E1` à `PREREG-E7`). Les journaux sont dans `results/`.
 
 | Test | Question | Réponse |
 |---|---|---|
@@ -37,6 +37,7 @@ fichiers `PREREG-E1` à `PREREG-E6`). Les journaux sont dans `results/`.
 | E4 | Bas revenu, plus de décès par cancer ? | Oui. Le tabac en explique une partie, pas tout |
 | E5 | Une horloge épigénétique relie-t-elle revenu et cancer ? | Oui en apparence |
 | E6 | Quelle partie de l'horloge ? | Celle qui enregistre le tabac. E5 est corrigé |
+| E7 | L'horloge annonce-t-elle mieux le décès par cancer qu'une prise de sang courante ? | Non : ni l'une ni l'autre n'ajoute à l'âge, au sexe et au tabac déclaré |
 
 ## 3. Ce qu'est une horloge épigénétique
 
@@ -63,6 +64,27 @@ Deux choses à retenir :
 - **Ajuster sur une variable mal mesurée n'ajuste qu'à moitié.** C'est ce
   qu'on appelle la confusion résiduelle (voir le module 6).
 
+## 4 bis. Le tabac et l'horloge (test E7)
+
+Le tabac est ce qui dérègle le plus l'horloge GrimAge2 :
+
+- un non-fumeur a en médiane 2 ans de « retard » sur son âge, un fumeur
+  5,5 ans d'« avance » ;
+- plus on fume, plus l'avance est grande (mesurée par la cotinine du sang) ;
+- après l'arrêt, l'horloge ralentit : moins de 5 ans après, +2,4 ans ; plus
+  de 30 ans après, −1,9 an, presque comme un non-fumeur (−2,1) ;
+- vingt ans après l'arrêt, il reste une petite trace.
+
+C'est un exemple de **mémoire épigénétique** chez l'humain, le sujet des
+modules 2 et 4 : la marque dure bien après la cause, puis s'efface
+lentement. Attention : chaque personne n'a donné qu'une prise de sang. On
+compare des personnes différentes, on ne suit pas une personne dans le
+temps.
+
+**Un indicateur n'est pas un test de dépistage.** Dans E7, connaître
+l'horloge n'aide pas à deviner qui mourra d'un cancer, une fois connus
+l'âge, le sexe et le tabac. Onze analyses de sang courantes non plus.
+
 ## 5. Ce qui n'est pas établi
 
 - Aucun lien entre perturbateurs endocriniens et cancer.
@@ -82,5 +104,8 @@ Deux choses à retenir :
    mais en meurent moins. Comment les deux peuvent-ils être vrais ?
 4. Pourquoi E6 a-t-il été écrit *avant* d'ouvrir les neuf autres
    composantes de l'horloge ? Qu'aurait-on risqué en regardant d'abord ?
+6. E5 trouve un rapport de risque de 1,48 ; E7 ne trouve aucun gain de
+   prédiction. Pourquoi les deux ne se contredisent-ils pas ? (Indice : un
+   risque multiplié par 1,5 sépare-t-il bien deux personnes prises au hasard ?)
 5. Trouve dans `protocol/AMENDMENTS.md` la vérification faite « après coup »
    sur E4. Va-t-elle dans le sens de la conclusion enregistrée, ou contre ?

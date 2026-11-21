@@ -811,3 +811,26 @@ registration), cancer death per standard deviation of acceleration:
 - The summary line of N4 reads "REFUTED" because it required both lead
   and body-mass index; body-mass index alone is clearly associated
   (+0.218).
+
+## 2026-11-21 — E7, after the run
+
+`sim/clock_vs_blood.py`, one run on the data. Before the run the
+self-test stopped on two coding slips (an array treated as a table; the
+code "50 years or more since quitting" filtered out before being read).
+Both were corrected before any data was read.
+
+- Part A CONFIRMED (A1 to A4); Part B: B1, B2, B3, B5 REFUTED, B4
+  CONFIRMED. Verdict as printed.
+- Not a contradiction with E5: there the hazard ratio of the clock with
+  declared tobacco was 1.337 in the fitted model; here the question is
+  whether it helps to rank people out of sample, and the gain is +0.001.
+  A hazard ratio of that size moves a concordance very little.
+- B2 was expected to pass and did not: eleven routine tests add nothing
+  measurable (+0.0019, interval -0.019 to +0.016). With 199 deaths the
+  intervals are wide; a gain of one or two points of concordance cannot
+  be excluded.
+- B5 just misses (1.183, lower bound 0.984).
+- Part A compares different people at one time. "The clock slows after
+  quitting" is the registered wording; it is a cross-sectional gradient,
+  and people who quit long ago differ from recent quitters in other ways
+  (they smoked less, are older).

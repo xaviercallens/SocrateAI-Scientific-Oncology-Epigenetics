@@ -260,7 +260,7 @@ pre-registered bar of 90 %: verdict PARTIAL
 [primer](docs/INITIATION-Aurelia.md) · [biological dossier to verify](docs/ETUDE-BIOLOGIQUE-G1.md) ·
 [eight-module course in biology and genetics built on the project](cours/README.md).
 
-## VII. Exposure, income, epigenetic clocks and cancer — six pre-registered tests on public data
+## VII. Exposure, income, epigenetic clocks and cancer — seven pre-registered tests on public data
 
 Question from the owner (2026-11-21), after a discussion with the two co-authors: are cancers, in children
 too, becoming more frequent because of endocrine disruptors, through epigenetics; and does it depend on
@@ -275,11 +275,12 @@ Written by a language model; not reviewed by a person; no clinical statement.
 | E4 | Autoresearch-style loop, 13 hypotheses, income and cancer death (876 cancer deaths) | Income gradient confirmed (hazard ratio 0.909 per unit). Tobacco found and replicated; one day of diet recall is not. Most of the gradient is unexplained ([log](results/autoresearch_income_diet_log.txt)) |
 | E5 | Income, epigenetic clocks, cancer death (NHANES 1999–2002 methylation biomarkers, 17 years) | GrimAge2 acceleration goes with lower income and with later cancer death (1.482 per standard deviation), on both income sides ([log](results/epigenetic_clocks_log.txt)) |
 | E6 | Which component of the clock | **Corrects E5**: with the methylation estimate of lifetime smoking in the model the clock predicts nothing more (1.068 [0.847, 1.345]); no other component links income to cancer death ([log](results/grimage_components_log.txt)) |
+| E7 | The clock as an indicator of future cancer death, against eleven ordinary blood tests; tobacco as its accelerator | Tobacco speeds every clock, with dose; the clock slows after quitting and keeps a trace 20 years on. For prediction, neither the clock nor the blood tests add to age, sex and declared tobacco (concordance 0.676, +0.001 to +0.002). Not a screening test ([log](results/clock_vs_blood_log.txt)) |
 
 Unweighted: these describe the people examined, not a population. Deaths, not diagnoses. Nothing about
-children. Pre-registrations: `protocol/PREREG-E1` to `PREREG-E6`; deviations and post-hoc checks, with
-their direction, in [`protocol/AMENDMENTS.md`](protocol/AMENDMENTS.md); ledger rows C-021 to C-026.
-Memos 21 to 25 to Dr Maurin (in French) in [`docs/MEMO-Dr-Maurin.md`](docs/MEMO-Dr-Maurin.md);
+children. Pre-registrations: `protocol/PREREG-E1` to `PREREG-E7`; deviations and post-hoc checks, with
+their direction, in [`protocol/AMENDMENTS.md`](protocol/AMENDMENTS.md); ledger rows C-021 to C-027.
+Memos 21 to 26 to Dr Maurin (in French) in [`docs/MEMO-Dr-Maurin.md`](docs/MEMO-Dr-Maurin.md);
 course module 8 in [`cours/08-exposition-revenu-horloges.md`](cours/08-exposition-revenu-horloges.md).
 
 ## ⚠️ Open items

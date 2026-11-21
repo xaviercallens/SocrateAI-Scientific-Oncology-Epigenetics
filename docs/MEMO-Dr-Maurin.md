@@ -1242,3 +1242,42 @@ Aucune avant vos relectures.
 
 Bien à toi,
 Xavier
+
+## Vingt-sixième envoi — 21 novembre 2026
+
+Cher Henry,
+
+**1. Ce qui a été fait depuis le dernier mémo**
+Deux questions sur l'horloge épigénétique (test E7, enregistré à
+l'avance) : comment le tabac la dérègle ; et vaut-elle mieux, pour
+annoncer un décès par cancer, que les analyses de sang courantes ?
+
+**2. Ce que cela établit, et ce que cela n'établit pas**
+- Le tabac accélère l'horloge : en médiane −2,1 ans chez les
+  non-fumeurs, −0,2 chez les anciens fumeurs, +5,5 chez les fumeurs.
+- L'effet suit la dose (cotinine : corrélation +0,37).
+- Après l'arrêt, l'avance diminue : +2,4 ans moins de cinq ans après,
+  −1,9 plus de trente ans après. Vingt ans après, une petite trace
+  reste. Les quatre autres horloges réagissent aussi au tabac.
+- Comme indicateur, c'est décevant. Une fois connus l'âge, le sexe, le
+  tabac déclaré et la cotinine, ni l'horloge ni onze analyses courantes
+  (numération, albumine, créatinine, glycémie, CRP, HbA1c) n'améliorent
+  le classement des personnes (gain de 0,001 à 0,002).
+- Le dixième des personnes au score le plus haut ne contient que 14 %
+  des décès par cancer. Ce n'est pas un test de dépistage.
+- Ce sont des personnes différentes comparées à un instant, non des
+  personnes suivies : « l'horloge ralentit » est une lecture.
+
+**3. Ce qui reste incertain, et pourquoi**
+199 décès : un petit gain a pu échapper. Décès tous cancers confondus,
+non diagnostics.
+
+**4. Ma question pour toi**
+Parmi les analyses courantes, seul le volume globulaire moyen ressort
+(1,26 par écart-type, à tabac égal). Est-ce l'alcool, selon toi ?
+
+**5. Prochaine étape**
+Aucune avant vos relectures.
+
+Bien à toi,
+Xavier
