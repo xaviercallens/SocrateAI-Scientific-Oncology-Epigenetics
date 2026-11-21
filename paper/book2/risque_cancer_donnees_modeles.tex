@@ -1,0 +1,1115 @@
+\documentclass[11pt,a4paper]{report}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parskip}{0.5em}\setlength{\parindent}{0pt}
+\newtheorem*{remark}{Remarque}
+\newtcolorbox{keybox}[1]{colback=gray!6,colframe=gray!55,title={#1},fonttitle=\bfseries,breakable}
+\newtcolorbox{warnbox}[1]{colback=red!3,colframe=red!45!black,title={#1},fonttitle=\bfseries,breakable}
+\newtcolorbox{exbox}[1]{colback=blue!3,colframe=blue!40!black,title={#1},fonttitle=\bfseries,breakable}
+\newcommand{\tierC}{\textbf{[C]}}\newcommand{\tierL}{\textbf{[L]}}\newcommand{\tierX}{\textbf{[X]}}
+\newcommand{\repo}{\url{https://github.com/xaviercallens/SocrateAI-Scientific-Oncology-Epigenetics}}
+
+\begin{document}
+\begin{titlepage}
+\centering
+{\Large Un livre d'étudiant\par}\vspace{1.2cm}
+{\Huge\bfseries Peut-on prédire\\[0.2em] son risque de cancer ?\par}\vspace{0.5cm}
+{\Large Les données, les modèles possibles, ce que l'intelligence artificielle\\ peut apporter,
+et ce qu'il faudrait prouver\\ avant d'en faire un outil pour une personne\par}
+\vspace{1.2cm}
+{\large AUTHORBLOCK\par}
+\vspace{0.9cm}
+{\large Prépublication, version 1, brouillon du 21 novembre 2026\par}
+\vspace{0.8cm}
+\begin{warnbox}{Statut de ce document --- à lire en premier}
+\raggedright
+\textbf{Ce livre n'est pas un guide de santé.} Il ne donne ni diagnostic, ni traitement, ni
+programme de surveillance à suivre. Le modèle et la procédure de suivi qu'il décrit sont
+des \emph{propositions de recherche} : aucun n'a été construit pour un usage réel ni validé.
+Pour toute décision de santé, la personne compétente est un médecin.
+
+\textbf{Non évalué par les pairs.} À la date ci-dessus, \textbf{aucune personne n'a relu}
+ce texte. STATUSLINE
+
+\textbf{Rédigé par une IA.} Le texte et les calculs ont été produits par un grand modèle de
+langage (Claude, Anthropic) travaillant sous la direction du premier auteur. Le modèle
+n'est pas auteur. Chaque affirmation porte un niveau qui dit comment elle a été contrôlée.
+\end{warnbox}
+\vfill
+{\small Dépôt : \repo\\ révision \texttt{COMMITHASH}. Texte : CC BY 4.0. Code : MIT.}
+\end{titlepage}
+
+\tableofcontents
+
+\chapter*{Comment lire ce livre}
+\addcontentsline{toc}{chapter}{Comment lire ce livre}
+Ce livre fait suite à \emph{La mémoire épigénétique comme interrupteur}. Il part d'une
+demande simple : avec tout ce que l'on sait mesurer aujourd'hui --- une prise de sang, une
+puce de méthylation de l'ADN, un questionnaire --- et avec les progrès de l'intelligence
+artificielle, une personne pourrait-elle connaître son propre risque de cancer, le suivre
+au cours de sa vie, et agir pour le réduire ?
+
+La réponse du livre tient en trois phrases.
+\begin{enumerate}[leftmargin=1.6em]
+\item \textbf{Ce que nos analyses montrent} : dans des données publiques portant sur près
+de 38\,000 adultes, l'âge et le tabac disent presque tout ce que l'on peut dire du risque
+de mourir d'un cancer. La corpulence, l'alimentation, dix analyses de sang courantes et
+une horloge épigénétique n'améliorent pas la prédiction de façon mesurable.
+\item \textbf{Ce que l'on peut proposer} : la forme qu'aurait un modèle honnête, les
+données qu'il lui faudrait, et la liste de ce qui doit être prouvé avant de le mettre
+entre les mains de quelqu'un.
+\item \textbf{Ce que l'on peut faire dès maintenant} ne vient pas d'un modèle : ce sont
+les recommandations de santé publique, connues depuis longtemps.
+\end{enumerate}
+
+\begin{keybox}{Les niveaux de preuve}
+\begin{tabular}{@{}lp{11.5cm}@{}}
+\tierC & Calculé par un programme du dépôt, avec contrôles, reproductible.\\
+\tierL & Cité de la littérature ou d'une autorité de santé ; nous disons si la source a été
+ouverte.\\
+\tierX & Non vérifié : proposition, idée, ou souvenir du modèle de langage.\\
+\end{tabular}
+
+Les chapitres~\ref{ch:resultats} à \ref{ch:predireE} sont de niveau~C. Les
+chapitres~\ref{ch:pistesE} à \ref{ch:suivi} sont des pistes et des propositions, de
+niveau~X. Le chapitre~\ref{ch:vie} mêle les deux et le dit ligne par ligne.
+
+Le lecteur pressé lit les chapitres~\ref{ch:resultats}, \ref{ch:modeles} et \ref{ch:vie}.
+\end{keybox}
+
+%======================================================================
+\part{Ce que nous savons}
+
+\chapter{Ce que neuf analyses ont montré}
+\label{ch:resultats}
+Les analyses sont reprises en détail dans la deuxième partie de ce livre, et dans le dépôt
+(\texttt{docs/SYNTHESE-E1-E9.md}). Toutes ont été écrites avant de regarder les données.
+Elles utilisent l'enquête de santé américaine NHANES, de 1999 à 2014, reliée au registre
+des décès jusqu'en 2019. Ce chapitre n'en retient que ce qui sert à la suite.
+
+\section{Le critère : le décès par cancer}
+Nos données disent si une personne est \emph{morte d'un cancer}, pas si elle en a eu un,
+ni quand il a été découvert. Toute la suite hérite de cette limite. Un outil de prédiction
+ou de détection demanderait la date du diagnostic.
+
+\section{Les facteurs}
+Huit vagues de l'enquête regroupées : 37\,763 adultes sans cancer antérieur, 1\,230 décès
+par cancer, onze ans de suivi médian. Le \emph{rapport de risque} compare les rythmes de
+survenue : 1 signifie aucune différence, 2 un rythme doublé.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Facteur & Rapport de risque & Solidité\\
+\midrule
+Fumeur actuel contre jamais fumé & 2,88 (2,38--3,49) & solide\\
+Ancien fumeur contre jamais fumé & 1,47 (1,23--1,77) & solide\\
+Cotinine sanguine & 1,49 (1,41--1,58) & solide\\
+Indice de distribution des globules rouges & 1,23 (1,16--1,32) & solide\\
+Albumine & 0,80 (0,71--0,89) & solide\\
+CRP (inflammation) & 1,17 (1,06--1,29) & solide, de justesse\\
+Bas revenu contre haut revenu & 1,43 (1,13--1,80) & probable\\
+Obésité contre poids normal & 1,23 (1,04--1,45) & probable\\
+Tour de taille & 1,10 (1,02--1,19) & probable\\
+Vitamine C alimentaire & 0,94 (0,88--0,995) & indice\\
+Fibres & 0,92 (0,84--1,00) & indice\\
+Sucres, graisses saturées, sodium & 1,04 ; 1,03 ; 1,00 & non montré\\
+Alcool d'un ou deux jours & 0,96 & non montré\\
+\bottomrule
+\end{tabular}
+\end{center}
+Entre parenthèses, l'intervalle à 95\,\%. \og Solide \fg{} : résiste à la correction pour 25 facteurs testés. \og Probable \fg{} :
+l'intervalle ordinaire exclut 1, pas l'intervalle corrigé. Sauf pour le tabac, tout est
+calculé à tabac égal. \tierC
+
+\begin{warnbox}{Deux réserves sur ce tableau}
+Le test enregistré a échoué sur un de ses contrôles ; ces chiffres viennent d'une seconde
+passe déclarée après cet échec. Et ce sont des associations : aucune ligne ne démontre une
+cause.
+\end{warnbox}
+
+\section{L'horloge épigénétique}
+Une horloge épigénétique combine quelques centaines de sites de méthylation de l'ADN du
+sang en un \og âge \fg{}. Chez 2\,532 adultes de 50 ans et plus :
+\begin{itemize}[leftmargin=1.4em]
+\item le tabac l'accélère, d'autant plus que la dose est forte : $+5{,}5$ ans chez les
+fumeurs, $-2{,}1$ chez ceux qui n'ont jamais fumé ;
+\item après l'arrêt du tabac, l'avance est plus faible chez ceux qui ont arrêté depuis
+longtemps : $+2{,}4$ ans à moins de cinq ans, $-1{,}9$ à plus de trente ans ;
+\item la corpulence l'accélère aussi, palier par palier, chez les non-fumeurs ;
+\item elle semble annoncer le décès par cancer (1,48), mais ce lien disparaît (1,07 ;
+0,85--1,35) quand on tient compte de l'estimation du tabac qu'elle contient. \tierC
+\end{itemize}
+L'horloge est un bon \emph{enregistreur} des expositions passées. Elle n'est pas, dans ces
+données, un indicateur de cancer futur au-delà de ces expositions.
+
+\section{Ce que vaut un score}
+Un score réglé sur 60\,\% des personnes et lu sur les 40\,\% restants (15\,105 adultes, 492
+décès par cancer). La \emph{capacité à classer} vaut 0,5 au hasard et 1 au mieux.
+
+\begin{center}
+\begin{tabular}{@{}lc@{}}
+\toprule
+Ce que l'on connaît & Capacité à classer\\
+\midrule
+Âge et sexe & 0,826\\
++ tabac & 0,846\\
++ corpulence, revenu, études, alimentation & 0,841\\
++ dix analyses de sang courantes & 0,844\\
+\bottomrule
+\end{tabular}
+\end{center}
+Seul le tabac ajoute de façon sûre. \tierC
+
+\begin{keybox}{Établi dans ce chapitre}
+Dans ces données, l'âge et le tabac portent l'essentiel de l'information sur le risque de
+mourir d'un cancer. Le reste est associé, parfois solidement, sans améliorer le classement
+des personnes. Rien ici ne détecte un cancer.
+\end{keybox}
+
+\chapter{Les données d'une personne}
+\label{ch:donnees}
+Avant de parler de modèle, il faut savoir ce que chaque mesure \emph{mesure}.
+
+\section{Le questionnaire}
+Âge, sexe, tabac, alcool, métier, revenu, alimentation, antécédents familiaux. Gratuit,
+mais fragile : la mémoire et la gêne déforment les réponses. Nos analyses en donnent un
+exemple net : la cotinine du sang ajoute à ce que les fumeurs déclarent, et la méthylation
+ajoute encore à la cotinine.
+
+L'alimentation est la mesure la plus bruitée : une ou deux journées déclarées de mémoire
+disent peu de trente ans d'habitudes. C'est sans doute pourquoi nous n'y trouvons presque
+rien, et cela n'établit pas que l'alimentation ne compte pas.
+
+\section{La prise de sang courante}
+Numération (globules rouges, blancs, plaquettes), albumine, créatinine, glycémie, CRP.
+Peu coûteuse, répétable. Trois de ces analyses sont associées au décès par cancer à tabac
+égal : indice de distribution des globules rouges élevé, albumine basse, CRP élevée.
+
+Ce sont des signes \emph{généraux} : inflammation, dénutrition, maladie déjà présente.
+Ils ne sont pas propres au cancer, et ils sont perturbés par une infection, un traitement,
+une grossesse.
+
+\section{La puce de méthylation}
+Une puce mesure la méthylation de plusieurs centaines de milliers de sites de l'ADN du
+sang. On en tire des horloges et des estimations : âge, tabac d'une vie, inflammation.
+
+Trois choses à savoir :
+\begin{itemize}[leftmargin=1.4em]
+\item ce n'est pas une analyse courante : elle coûte cher et n'est pas faite pour un usage
+individuel ;
+\item elle mesure le sang, pas le tissu où naît un cancer ;
+\item elle enregistre surtout ce que la personne sait déjà : si elle a fumé, et son poids.
+\end{itemize}
+\begin{remark}
+Des tests sanguins de détection de plusieurs cancers, fondés sur la méthylation de fragments
+d'ADN circulant, sont à l'étude. Ils cherchent autre chose que les horloges décrites ici.
+À notre connaissance, il n'est pas établi qu'ils réduisent les décès. \tierX{} Souvenir du
+modèle de langage, non vérifié pour ce livre.
+\end{remark}
+
+\section{Ce qui manque}
+\begin{itemize}[leftmargin=1.4em]
+\item La date du diagnostic, et le type de cancer.
+\item Plusieurs mesures de la même personne au fil des années.
+\item L'hérédité : antécédents familiaux et gènes de prédisposition, absents de nos
+analyses.
+\item Les expositions de l'enfance et de la grossesse.
+\end{itemize}
+
+\begin{exbox}{Une mesure, trois questions}
+Devant toute mesure : (1) que mesure-t-elle vraiment ? (2) change-t-elle d'un jour à
+l'autre ? (3) m'apprend-elle quelque chose que je ne sais pas déjà ? La puce de méthylation
+répond bien à la première, bien à la deuxième, et mal à la troisième.
+\end{exbox}
+
+\begin{keybox}{Établi dans ce chapitre}
+Les mesures les plus informatives sont aussi les plus simples : l'âge, le tabac. Les
+mesures les plus sophistiquées enregistrent surtout ces mêmes informations.
+\end{keybox}
+
+%======================================================================
+\part{L'enquête en détail}
+
+\chapter{La question, et comment on la découpe}
+\label{ch:exposition}
+En novembre 2026, nous nous sommes posé à trois une question. Les cancers sont
+enregistrés plus souvent qu'autrefois, chez l'enfant aussi. Des produits chimiques qui
+perturbent les hormones pourraient-ils en être une cause, par l'épigénétique ? Cela
+dépend-il du métier, du revenu, de l'alimentation ? Peut-on le voir dans des données
+publiques ?
+
+Cette partie reprend en détail les neuf analyses résumées au chapitre~\ref{ch:resultats}, toutes écrites avant de regarder les données.
+Tout y est de niveau~C, sauf mention contraire. Elle a été écrite par un modèle de langage
+et n'a pas été relue par une personne.
+
+\begin{warnbox}{À lire avant d'aller plus loin}
+Rien dans cette partie n'est un avis médical. Aucun marqueur décrit ici ne détecte un
+cancer. Rien ici ne doit orienter une prise de sang, un régime ou une décision de soin.
+\end{warnbox}
+
+\section{Une chaîne de quatre maillons}
+\og Les perturbateurs endocriniens causent des cancers par l'épigénétique \fg{} contient
+quatre affirmations :
+\begin{enumerate}[leftmargin=1.6em]
+\item les cancers deviennent plus fréquents ;
+\item un produit modifie les marques épigénétiques de cellules humaines ;
+\item la modification dure après l'exposition ;
+\item la modification durable cause un cancer.
+\end{enumerate}
+Une chaîne ne vaut que son maillon le plus faible. Chaque maillon demande sa propre preuve,
+et une preuve du premier ne dit rien du quatrième.
+
+\section{Ce que l'on savait en commençant}
+D'après les seuls résumés d'articles (niveau~L) :
+\begin{itemize}[leftmargin=1.4em]
+\item les cancers de l'enfant enregistrés sont passés de 124,0 à 140,6 cas par million et
+par an entre les années 1980 et 2001--2010~\cite{steliarova2017}. Ce sont des cas
+\emph{enregistrés} : une part de la hausse peut venir d'un meilleur diagnostic ;
+\item une hormone de synthèse prise pendant la grossesse, le diéthylstilbestrol, multiplie
+par 24 un cancer rare chez les filles exposées, sans augmenter leur risque de cancer en
+général~\cite{verloop2010}. C'est la preuve qu'un perturbateur \emph{peut} causer un
+cancer ; elle concerne un médicament à forte dose ;
+\item pour les expositions de tous les jours, les plus grandes études de la méthylation à
+la naissance n'ont rien trouvé.
+\end{itemize}
+
+\section{Pourquoi les données publiques ne suffisent pas pour l'enfant}
+Nous n'avons trouvé aucun jeu de données public qui suive, chez les mêmes enfants,
+l'exposition avant la naissance, la méthylation et le cancer. Le cancer de l'enfant est
+rare : il faudrait suivre des centaines de milliers de naissances. Et l'exposition d'une
+personne est une donnée de santé, rarement publiée.
+
+Nous avons donc changé de terrain : l'adulte, avec une grande enquête américaine,
+NHANES~\cite{nhanes}. Elle examine des milliers de personnes (sang, urine, questionnaire),
+puis relève leurs décès pendant des années. C'est un déplacement de la question, et il faut
+le garder en tête : \textbf{rien de ce qui suit ne porte sur l'enfant}.
+
+\begin{keybox}{Établi dans ce chapitre}
+La question se découpe en quatre maillons. Le premier est observé, le quatrième est prouvé
+dans un seul cas particulier. Aucune donnée publique trouvée ne couvre la chaîne entière
+chez l'enfant.
+\end{keybox}
+
+\chapter{Les outils de cette enquête}
+\label{ch:outilsE}
+Cette enquête n'utilise ni théorème ni équation différentielle. Elle compare des groupes de
+personnes. Six idées suffisent pour la lire.
+
+\section{Association n'est pas cause}
+Les personnes qui portent un briquet meurent plus souvent d'un cancer du poumon. Le briquet
+n'y est pour rien : il accompagne le tabac. Une variable qui accompagne à la fois ce qu'on
+étudie et ce qu'on observe s'appelle un \emph{facteur de confusion}.
+
+On s'en protège en comparant \og à tabac égal \fg{} : on ne compare que des personnes qui
+fument autant. Tout le chapitre~\ref{ch:horlogeE} montre la limite de ce remède : il ne
+vaut que ce que vaut la mesure du tabac.
+
+\section{Comparer deux groupes : le nombre entre 0 et 1}
+On tire au hasard une personne du groupe~A et une du groupe~B, de même sexe, même âge,
+même période. Quelle est la probabilité que celle de A ait la valeur la plus élevée ?
+\begin{itemize}[leftmargin=1.4em]
+\item 0,5 : aucune différence, c'est pile ou face ;
+\item 0,65 : A est plus souvent au-dessus ;
+\item 0,40 : A est plus souvent en dessous.
+\end{itemize}
+C'est la mesure employée pour les expositions. Elle ne dit pas \emph{de combien} A dépasse
+B, seulement à quelle fréquence.
+
+\section{Le rapport de risque}
+Pour un événement qui survient au fil du temps, comme un décès, on compare les rythmes.
+Un \emph{rapport de risque} de 2 veut dire que, à chaque instant, l'événement survient deux
+fois plus souvent dans un groupe que dans l'autre. 1 veut dire aucune différence ; 0,8,
+un rythme réduit d'un cinquième.
+
+\begin{exbox}{Un rapport de risque ne dit pas tout}
+Un rapport de 3 sur un événement rare reste un événement rare. Dans nos données, 3,3\,\% des
+adultes suivis sont morts d'un cancer. Tripler un risque de 1\,\% donne 3\,\% : 97 personnes
+sur 100 ne sont pas concernées.
+\end{exbox}
+
+\section{L'intervalle, et la question \og contient-il 1 ? \fg{}}
+Chaque rapport est donné avec un intervalle, par exemple 1,23 (1,04--1,45). Il dit entre
+quelles valeurs la vraie réponse se trouve vraisemblablement. Si l'intervalle contient 1,
+les données sont compatibles avec \og aucune différence \fg{}.
+
+Attention au sens des mots. \og L'intervalle contient 1 \fg{} veut dire \emph{non montré}.
+Cela ne veut pas dire \emph{montré absent}. Avec peu d'événements, l'intervalle est large
+et ne tranche rien.
+
+\section{Tester beaucoup de choses à la fois}
+Si l'on teste 25 facteurs qui n'ont aucun effet, on en trouvera un \og significatif \fg{}
+par hasard plus d'une fois sur deux. Le remède est de relever la barre : on exige un
+intervalle plus large, calculé pour que le risque d'une fausse alerte \emph{sur l'ensemble}
+reste de 5\,\%. C'est la \emph{correction de Bonferroni}. Un résultat qui y résiste est dit
+ici \og solide \fg{} ; un résultat qui n'y résiste pas, mais dont l'intervalle ordinaire
+exclut 1, est dit \og probable \fg{}.
+
+\section{Prédire : la capacité à classer}
+Un facteur peut être fortement associé à un événement et mal distinguer qui sera touché.
+Pour le mesurer, on donne un score à chaque personne, puis on tire deux personnes dont une
+seule est décédée : le score de celle-ci était-il le plus élevé ? La fréquence de la bonne
+réponse est la \emph{capacité à classer} : 0,5 au hasard, 1 si le score ne se trompe jamais.
+
+Deux précautions, décrites dans le premier livre~\cite{livre1} :
+\begin{itemize}[leftmargin=1.4em]
+\item on règle le score sur une partie des personnes et on le lit sur une autre, mise de
+côté et consultée une seule fois ;
+\item on rejoue toute la recherche sur des données où l'on a volontairement détruit le
+lien, pour savoir ce que le hasard seul produit.
+\end{itemize}
+
+\begin{keybox}{Établi dans ce chapitre}
+Six outils : le facteur de confusion ; la comparaison de deux groupes (0,5 = aucune
+différence) ; le rapport de risque ; l'intervalle ; la correction pour tests multiples ; la
+capacité à classer. Aucun ne prouve une cause.
+\end{keybox}
+
+\chapter{Qui est exposé ? Métier, revenu, alimentation bio}
+\label{ch:expoE}
+
+\section{Un produit change-t-il la méthylation ? (E1)}
+Une équipe a exposé des cellules humaines en culture à trois produits (une dioxine, un
+composé perfluoré, un composé de l'étain) et annoncé un changement de méthylation. Nous
+avons repris leurs données avec un test simple : compte-t-on plus de sites déplacés avec
+les vraies étiquettes qu'avec des étiquettes mélangées au hasard ?
+
+Réponse : non. 84\,823 sites déplacés, contre une médiane de 82\,788 après mélange. Avec
+trois échantillons témoins seulement, le test est peu puissant : il ne prouve pas que ces
+produits ne font rien. Il dit que ces données ne permettent pas d'affirmer le maillon~2.
+
+\begin{remark}
+Avant de lire les données, l'auto-test du programme a montré que la mesure prévue ne
+pouvait, par construction, jamais passer la barre fixée. Elle a été changée, et le
+changement noté, \emph{avant} toute lecture. C'est à cela que sert un auto-test.
+\end{remark}
+
+\section{Les ouvriers sont-ils plus exposés ? (E2, E3)}
+L'enquête dose des produits dans le sang et l'urine, et note le métier. Comparaison des
+métiers manuels aux métiers de bureau, à sexe, âge et période égaux (0,5 = aucune
+différence) :
+
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Dosage & Ouvriers contre bureau & Bas contre hauts revenus\\
+\midrule
+Plomb (contrôle) & \textbf{0,65} & 0,59\\
+Bisphénol~A & 0,53 & \textbf{0,54}\\
+Un phtalate (MnBP) & 0,53 & \textbf{0,58}\\
+PFOS (composé perfluoré) & \textbf{0,44} & \textbf{0,40}\\
+PFOA (composé perfluoré) & \textbf{0,44} & \textbf{0,37}\\
+Pesticides organophosphorés & 0,48 & \textbf{0,44}\\
+Herbicide 2,4-D & \textbf{0,46} & \textbf{0,43}\\
+\bottomrule
+\end{tabular}
+\end{center}
+En gras : l'intervalle exclut 0,5.
+
+Le plomb sert de contrôle : c'est une exposition professionnelle connue, et la méthode la
+retrouve. Pour les perturbateurs et les pesticides, le métier manuel ne ressort pas. Le
+revenu ressort, mais \emph{dans les deux sens} : bisphénol et phtalate plus élevés chez les
+bas revenus, composés perfluorés et pesticides plus élevés chez les hauts revenus.
+
+Les agriculteurs, chez qui l'on attend l'effet des pesticides, sont trop peu nombreux dans
+l'enquête (40 à 50 personnes) pour conclure.
+
+\section{Acheter bio protège-t-il ? (E3)}
+L'hypothèse était : les hauts revenus achètent plus de bio, donc portent moins de
+pesticides et de perturbateurs. L'enquête demande : \og avez-vous acheté des aliments
+étiquetés bio ces trente derniers jours ? \fg{}
+\begin{itemize}[leftmargin=1.4em]
+\item Premier maillon, confirmé : 47,9\,\% des hauts revenus contre 24,8\,\% des bas.
+\item Deuxième maillon, réfuté : à revenu comparable, les acheteurs n'ont pas moins de
+pesticides dans l'urine ; pour les organophosphorés ils en ont un peu \emph{plus} (0,56).
+\item Troisième maillon, réfuté : ils n'ont pas moins de perturbateurs.
+\end{itemize}
+Deux explications possibles, non testées : ces produits se trouvent aussi sur les fruits et
+légumes, que les acheteurs de bio mangent peut-être davantage ; et \og avoir acheté un
+aliment bio \fg{} ne dit pas quelle part de l'alimentation est bio.
+
+\begin{keybox}{Établi, et non établi, dans ce chapitre}
+Établi dans ces données : l'exposition dépend du revenu dans des sens opposés selon le
+produit ; le métier manuel ne ressort que pour le plomb ; acheter bio ne va pas avec moins
+de pesticides dans l'urine. Non établi : quoi que ce soit sur les agriculteurs ; un lien
+entre ces expositions et un cancer.
+\end{keybox}
+
+\chapter{Revenu, tabac, alimentation et décès par cancer}
+\label{ch:revenuE}
+
+\section{Le critère : le décès par cancer}
+L'enquête est reliée au registre des décès jusqu'en 2019. Le critère est le décès dont la
+cause principale est un cancer, tous cancers confondus. Ce n'est pas la survenue d'un
+cancer : dépistage, stade au diagnostic et traitement y comptent autant.
+
+\section{Treize hypothèses essayées dans l'ordre (E4)}
+Sur 27\,403 adultes (876 décès par cancer), un revenu plus bas va avec plus de décès par
+cancer : rapport de risque 0,91 par unité de revenu, sur une échelle de 0 à 5. Pour chercher
+ce qui l'explique, treize hypothèses fixées à l'avance ont été essayées l'une après
+l'autre, en gardant chacune seulement si elle améliorait la capacité à classer.
+
+Le tabac est trouvé nettement, et retrouvé sur les personnes mises de côté. Le dosage
+sanguin de cotinine, qui reflète le tabac réellement inhalé, ajoute encore à ce que les
+personnes déclarent. Les mesures d'alimentation d'une seule journée ne sont pas
+confirmées.
+
+\begin{remark}
+Sur les personnes mises de côté, l'écart de revenu fondait de 62\,\% une fois le tabac et
+le reste pris en compte. Vérification faite après coup sur tout le monde : 10\,\% seulement.
+Le premier chiffre était un tirage favorable. La vérification allait contre notre propre
+conclusion ; elle est notée comme telle.
+\end{remark}
+
+\section{Huit vagues regroupées (E9)}
+Pour gagner en précision, huit vagues de l'enquête (1999--2014) ont été regroupées :
+37\,763 adultes sans cancer antérieur, 1\,230 décès par cancer, onze ans de suivi médian,
+deux journées d'alimentation au lieu d'une. Vingt-cinq facteurs, estimés vague par vague
+puis combinés.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Facteur & Rapport de risque & Solidité\\
+\midrule
+Fumeur actuel contre jamais fumé & 2,88 (2,38--3,49) & solide\\
+Ancien fumeur contre jamais fumé & 1,47 (1,23--1,77) & solide\\
+Cotinine sanguine & 1,49 (1,41--1,58) & solide\\
+Indice de distribution des globules rouges & 1,23 (1,16--1,32) & solide\\
+Albumine & 0,80 (0,71--0,89) & solide\\
+CRP (inflammation) & 1,17 (1,06--1,29) & solide, de justesse\\
+Bas revenu contre haut revenu & 1,43 (1,13--1,80) & probable\\
+Obésité contre poids normal & 1,23 (1,04--1,45) & probable\\
+Tour de taille & 1,10 (1,02--1,19) & probable\\
+Vitamine C alimentaire & 0,94 (0,88--0,995) & indice\\
+Fibres & 0,92 (0,84--1,00) & indice\\
+Sucres, graisses saturées, sodium & 1,04 ; 1,03 ; 1,00 & non montré\\
+\bottomrule
+\end{tabular}
+\end{center}
+Sauf pour le tabac, tout est calculé à tabac égal. Les facteurs continus sont donnés par
+écart-type.
+
+\begin{warnbox}{Comment ces chiffres ont été obtenus}
+Le test enregistré a échoué sur un de ses contrôles : la dernière vague n'avait que 57
+décès par cancer, sous la barre de 80 que nous avions fixée. Verdict : non informatif. Le
+tableau s'étant affiché avant l'arrêt, une seconde passe a été enregistrée en déclarant ce
+qui avait été vu. Les chiffres ci-dessus en viennent. Ils sont donc moins sûrs qu'un
+résultat obtenu du premier coup.
+\end{warnbox}
+
+Une vague, celle de 2003--2004, n'avait jamais été ouverte. Elle redonne seule le tabac
+(2,36), l'indice de distribution des globules rouges (1,24) et l'albumine (0,82).
+
+\section{L'alimentation}
+Aucun nutriment ne passe la correction pour 25 tests. Fibres et vitamine C vont dans le
+sens attendu, avec des intervalles qui frôlent 1. C'est un indice, pas un résultat.
+
+Deux limites sérieuses : l'alimentation est déclarée de mémoire sur une ou deux journées,
+ce qui est une mesure très bruitée ; et les groupes d'aliments (fruits, légumes, viande
+rouge, charcuterie) n'ont pas pu être analysés.
+
+\begin{keybox}{Établi, et non établi, dans ce chapitre}
+Établi dans ces données : un revenu plus bas va avec plus de décès par cancer ; le tabac en
+explique une partie, pas tout ; trois analyses de sang courantes sont associées au décès
+par cancer à tabac égal ; l'obésité l'est probablement. Non établi : un effet de
+l'alimentation ; une cause, pour quoi que ce soit.
+\end{keybox}
+
+\chapter{L'horloge épigénétique}
+\label{ch:horlogeE}
+
+\section{Ce qu'est une horloge}
+Avec l'âge, la méthylation de certains sites de l'ADN change de façon régulière. En
+combinant quelques centaines de sites mesurés dans le sang, on calcule un \og âge
+épigénétique \fg{}. L'écart avec l'âge réel s'appelle l'\emph{accélération}.
+
+Il existe plusieurs horloges. Certaines ont été réglées pour retrouver l'âge (Horvath,
+Hannum). D'autres pour prédire le décès : GrimAge combine dix estimations lues dans la
+méthylation, dont une du tabac fumé pendant la vie. Ce détail est la clef du chapitre.
+
+L'enquête a publié ces horloges pour 2\,532 adultes de 50 ans et plus, examinés en
+1999--2002 et suivis dix-sept ans (271 décès par cancer).
+
+\section{Un résultat séduisant (E5)}
+Sept prédictions, toutes confirmées :
+\begin{itemize}[leftmargin=1.4em]
+\item un revenu plus bas va avec une horloge plus rapide (corrélation $-0{,}20$) ;
+\item une horloge plus rapide va avec plus de décès par cancer ensuite : rapport de
+risque 1,48 par écart-type, et encore 1,34 \og à tabac égal \fg{} ;
+\item c'est vrai chez les bas comme chez les hauts revenus ;
+\item l'horloge porte 29\,\% du lien entre revenu et décès par cancer.
+\end{itemize}
+Revenu, épigénome et cancer chez les mêmes personnes : c'était le résultat espéré.
+
+\section{La correction (E6)}
+\og À tabac égal \fg{} voulait dire : à statut déclaré égal (jamais, ancien, actuel) et à
+cotinine égale. Or l'horloge contient sa propre estimation du tabac d'une vie. Nous avons
+donc décomposé l'horloge en ses dix composantes, en l'écrivant \emph{avant} d'ouvrir les
+neuf autres.
+\begin{itemize}[leftmargin=1.4em]
+\item L'estimation du tabac porte l'essentiel du lien.
+\item Une fois celle-ci prise en compte, l'horloge n'annonce plus rien : 1,07 (0,85--1,35).
+\item Aucune des neuf autres composantes n'annonce le décès par cancer.
+\end{itemize}
+La méthylation garde une meilleure trace d'une vie de tabac qu'un questionnaire. Le lien
+de E5 était du tabac mal mesuré.
+
+\begin{keybox}{La leçon de E5 et E6}
+Un ajustement ne vaut que ce que vaut la mesure de ce sur quoi on ajuste. C'est ce qu'on
+appelle la \emph{confusion résiduelle}. Et un marqueur n'est pas une cause : l'horloge
+enregistre le tabac, elle ne cause pas le cancer.
+\end{keybox}
+
+\section{Le tabac accélère l'horloge, puis elle ralentit (E7)}
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Groupe & Accélération médiane\\
+\midrule
+Fumeurs actuels & $+5{,}5$ ans\\
+Arrêt depuis moins de 5 ans & $+2{,}4$ ans\\
+Arrêt depuis 5 à 9 ans & $+1{,}6$ an\\
+Arrêt depuis 10 à 19 ans & $+0{,}4$ an\\
+Arrêt depuis 20 à 29 ans & $-0{,}8$ an\\
+Arrêt depuis 30 ans ou plus & $-1{,}9$ an\\
+Jamais fumé & $-2{,}1$ ans\\
+\bottomrule
+\end{tabular}
+\end{center}
+L'effet suit la dose : chez les fumeurs, plus la cotinine est élevée, plus l'horloge
+avance. Vingt ans après l'arrêt, il reste une petite trace.
+
+\section{La corpulence aussi (E8)}
+Pour écarter le tabac, on ne regarde que les 1\,093 personnes qui n'ont jamais fumé.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Indice de masse corporelle & Personnes & Accélération médiane\\
+\midrule
+18,5 à 25 & 281 & $-3{,}3$ ans\\
+25 à 30 & 427 & $-2{,}6$ ans\\
+30 à 35 & 225 & $-1{,}9$ an\\
+35 et plus & 154 & $-0{,}4$ an\\
+\bottomrule
+\end{tabular}
+\end{center}
+Là encore il y a une mémoire : à corpulence actuelle égale, celle d'il y a dix ans compte
+encore. Les composantes de l'horloge qui portent ce lien sont les estimations de leptine,
+d'inflammation, de PAI-1 et de glycémie.
+
+Mais le pas suivant n'est pas montré. Ni la corpulence (1,13), ni une horloge construite
+sans le tabac (1,15), n'annoncent de façon sûre le décès par cancer dans ce groupe de 2\,532
+personnes : tous les intervalles contiennent 1. Avec moins de 200 décès, on ne peut ni
+affirmer ni exclure un effet de cette taille.
+
+\begin{keybox}{Le lien avec le premier livre}
+Le premier livre~\cite{livre1} cherchait une mémoire épigénétique dans un modèle, puis
+dans des cellules en culture. En voici un exemple chez l'humain : une
+trace qui survit à sa cause et s'efface lentement, sur des dizaines d'années. Une réserve :
+chaque personne n'a donné qu'une prise de sang. On compare des personnes différentes ; on
+ne suit pas une personne dans le temps.
+\end{keybox}
+
+\begin{keybox}{Établi, et non établi, dans ce chapitre}
+Établi dans ces données : l'horloge enregistre le tabac et la corpulence, avec la dose et
+avec une mémoire de plusieurs années ; le bas revenu y laisse aussi une trace. Non établi :
+que l'horloge annonce un cancer au-delà de ces expositions ; qu'elle en cause un.
+\end{keybox}
+
+\chapter{Prédire n'est pas détecter}
+\label{ch:predireE}
+
+\section{Ce que vaut un score}
+Un score a été réglé sur 60\,\% des personnes des huit vagues, puis lu sur les 40\,\%
+restants (15\,105 adultes, 492 décès par cancer).
+
+\begin{center}
+\begin{tabular}{@{}lc@{}}
+\toprule
+Ce que l'on connaît & Capacité à classer\\
+\midrule
+Âge et sexe & 0,826\\
++ tabac & 0,846\\
++ corpulence, revenu, études, alimentation & 0,841\\
++ dix analyses de sang courantes & 0,844\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Seul le tabac ajoute de façon sûre. Le reste n'apporte rien de mesurable, et la troisième
+ligne fait même un peu moins bien que la deuxième : on a réglé seize coefficients de plus
+sur le même nombre de décès, et le score s'est ajusté au hasard de l'échantillon.
+
+L'horloge épigénétique ne fait pas mieux : ajoutée à l'âge, au sexe et au tabac déclaré,
+elle améliore le classement de 0,001 (E7).
+
+\section{Un rapport de risque élevé, un classement médiocre}
+Comment un facteur de rapport 1,3 peut-il ne rien apporter au classement ? Parce qu'un
+risque multiplié par 1,3 déplace à peine les personnes les unes par rapport aux autres :
+les deux groupes se recouvrent presque entièrement.
+
+Dans le dixième des personnes au score le plus élevé, 11,5\,\% sont mortes d'un cancer,
+contre 3,3\,\% dans l'ensemble. Ce dixième regroupe 35\,\% des décès par cancer. L'essentiel
+de ce pouvoir vient de l'âge.
+
+\section{Ce qu'il faudrait pour un test de dépistage}
+Un test de dépistage se juge sur trois choses que rien, ici, ne fournit :
+\begin{itemize}[leftmargin=1.4em]
+\item un seuil, fixé à l'avance ;
+\item le nombre de fausses alertes, c'est-à-dire de personnes inquiétées à tort ;
+\item la preuve, par un essai, que tester réduit les décès.
+\end{itemize}
+De plus, nos données ne contiennent pas la date du diagnostic. On ne peut donc ni y
+construire ni y évaluer un test de détection.
+
+Les trois analyses de sang associées au décès par cancer (indice de distribution des
+globules rouges élevé, albumine basse, CRP élevée) sont des signes généraux d'inflammation,
+de dénutrition ou de maladie déjà présente. Elles ne sont pas propres au cancer.
+
+\begin{keybox}{Établi, et non établi, dans ce chapitre}
+Établi dans ces données : pour classer les personnes selon leur risque de décès par
+cancer, seul le tabac ajoute à l'âge et au sexe. Non établi, et non établissable ici :
+qu'un marqueur détecte un cancer.
+\end{keybox}
+
+\chapter{Les pistes ouvertes}
+\label{ch:pistesE}
+Ce chapitre ne contient aucun résultat. Il liste ce que l'enquête a laissé ouvert, et ce
+qu'il faudrait pour avancer. Tout y est de niveau~X.
+
+\section{Ce qui reste inexpliqué}
+\begin{itemize}[leftmargin=1.4em]
+\item \textbf{L'écart de revenu.} Le tabac en explique une partie. Le reste peut tenir au
+retard de diagnostic, à l'accès au traitement, ou à la survenue elle-même : des décès ne
+permettent pas de les séparer.
+\item \textbf{Hauts revenus : plus de cancers déclarés, moins de décès.} Les deux sont
+compatibles si les hauts revenus sont plus dépistés et survivent mieux. Non testé.
+\item \textbf{Le signal chez les non-fumeurs.} L'horloge y annonce encore faiblement le
+décès par cancer (1,29 ; 1,02--1,63), sur 75 décès. Trop peu pour conclure.
+\item \textbf{L'horloge de Horvath.} Non construite sur le tabac, sans lien avec le
+revenu, elle donne 1,15 (0,99--1,34). Un effet réel et petit, ou rien : indécidable ici.
+\item \textbf{Le bio et les pesticides.} Pourquoi les acheteurs de bio en ont-ils un peu
+plus dans l'urine ?
+\end{itemize}
+
+\section{Ce qui pourrait intervenir, et n'a pas été testé}
+Du côté des bas revenus : tabac passif, pollution de l'air, travail de nuit, stress
+durable, insécurité alimentaire. Du côté des hauts revenus : alcool, exposition solaire,
+grossesses plus tardives, davantage de dépistage. Pour l'épigénome : l'inflammation, que
+plusieurs composantes de l'horloge reflètent.
+
+\section{Les données qu'il faudrait}
+\begin{itemize}[leftmargin=1.4em]
+\item Le \emph{diagnostic} de cancer, par type, et non le seul décès.
+\item Plusieurs prises de sang par personne, pour suivre l'horloge dans le temps.
+\item Une cohorte d'agriculteurs pour les pesticides.
+\item Une cohorte de naissances, avec exposition mesurée pendant la grossesse, pour la
+question de départ.
+\item L'alimentation par groupes d'aliments, sur plus de deux jours.
+\end{itemize}
+Aucune de ces données n'a été trouvée en accès public sous forme individuelle.
+
+\section{Questions posées au Dr Maurin}
+Elles figurent dans les mémos~21 à~28 du dépôt. Les principales :
+\begin{enumerate}[leftmargin=1.6em]
+\item Une exposition par la consommation plutôt que par le poste de travail correspond-elle
+à ce qui se voit en pratique ?
+\item À tabac égal, qu'est-ce qui explique le mieux la surmortalité des bas revenus :
+retard au diagnostic, accès au traitement, ou survenue ?
+\item Que la méthylation \og se souvienne \fg{} du tabac mieux que le patient : est-ce
+connu, et utilisable ?
+\item Indice de distribution des globules rouges élevé, albumine basse, CRP élevée :
+cancer déjà là, ou terrain général ?
+\end{enumerate}
+
+\begin{keybox}{Ce que cette enquête a appris sur la méthode}
+\begin{itemize}[leftmargin=1.2em]
+\item Un contrôle mal réglé arrête un test. On garde l'échec, on déclare ce qu'on a vu, et
+la seconde passe vaut moins que la première (E9).
+\item Un résultat positif se vérifie en cherchant ce qui pourrait le défaire. E6 a défait
+E5 ; c'est le meilleur résultat de l'enquête.
+\item Une vérification faite après coup se note comme telle, surtout quand elle va contre
+la conclusion (E4).
+\end{itemize}
+\end{keybox}
+
+%======================================================================
+\part{Ce que l'on peut proposer}
+
+\chapter{Les modèles possibles}
+\label{ch:modeles}
+Tout ce chapitre est une proposition \tierX, sauf les chiffres repris du
+chapitre~\ref{ch:resultats}.
+
+\section{Quatre familles}
+\begin{description}[leftmargin=1.4em,style=nextline]
+\item[Le calculateur simple] Une formule qui combine l'âge, le sexe et le tabac. C'est le
+modèle de survie classique, dit de Cox. Dans nos données il atteint 0,846. Il est lisible :
+on voit ce que pèse chaque facteur.
+\item[Le calculateur enrichi] Le même, avec la corpulence et les analyses de sang. Dans
+nos données il ne fait pas mieux, et parfois un peu moins bien.
+\item[L'apprentissage automatique] Forêts d'arbres, arbres renforcés, réseaux de neurones
+pour la survie. Ils savent trouver des combinaisons et des seuils qu'une formule ne voit
+pas. Ils demandent beaucoup de données et se trompent avec assurance quand ils en manquent.
+\item[Les modèles sur données brutes] Apprendre directement sur les centaines de milliers
+de sites d'une puce, ou sur des séries de prises de sang, plutôt que sur des résumés tout
+faits. C'est là que l'intelligence artificielle a le plus progressé.
+\end{description}
+
+\section{Ce que l'intelligence artificielle peut apporter, et ce qu'elle ne peut pas}
+Elle peut :
+\begin{itemize}[leftmargin=1.4em]
+\item exploiter des données trop vastes pour une formule : une puce entière, un dossier
+médical, des mesures répétées ;
+\item repérer une \emph{trajectoire} plutôt qu'une valeur : une albumine qui baisse sur
+trois ans dit peut-être plus qu'une albumine basse ;
+\item expliquer un résultat dans une langue simple, et dire son incertitude.
+\end{itemize}
+Elle ne peut pas :
+\begin{itemize}[leftmargin=1.4em]
+\item créer une information qui n'est pas dans les données. Notre résultat le plus
+instructif est là : ajouter seize variables à l'âge et au tabac a \emph{dégradé} le
+classement ;
+\item remplacer la preuve. Un modèle qui classe bien dans une base de données n'a pas
+montré qu'il aide une personne ;
+\item corriger des données biaisées. Si les personnes aisées sont plus dépistées, un
+modèle apprendra que l'aisance \og donne \fg{} le cancer.
+\end{itemize}
+
+\begin{keybox}{La leçon de nos analyses pour l'intelligence artificielle}
+Le progrès à attendre ne viendra pas d'un modèle plus savant appliqué aux mêmes mesures. Il
+viendra de meilleures données : le diagnostic et non le décès, le type de cancer, des
+mesures répétées, l'hérédité.
+\end{keybox}
+
+\section{Comment on juge un modèle}
+\begin{description}[leftmargin=1.4em,style=nextline]
+\item[Le classement] Sait-il ranger les personnes par risque ? C'est la capacité à classer.
+\item[Le calibrage] Quand il annonce 5\,\%, est-ce que 5 personnes sur 100 sont touchées ?
+Un modèle peut bien classer et annoncer des chiffres faux.
+\item[La validation ailleurs] Fonctionne-t-il sur d'autres personnes, dans un autre pays,
+dix ans plus tard ?
+\item[L'équité] Fonctionne-t-il aussi bien pour les femmes et les hommes, pour tous les
+revenus, toutes les origines ?
+\item[L'utilité] Quelqu'un vit-il mieux ou plus longtemps parce que le modèle existe ?
+C'est la seule question qui compte, et elle demande un essai.
+\end{description}
+
+\begin{exbox}{Un risque de 11,5\,\% : beaucoup, ou peu ?}
+Dans le dixième des personnes au score le plus élevé, 11,5\,\% sont mortes d'un cancer en
+onze ans, contre 3,3\,\% dans l'ensemble. C'est trois fois et demie plus. Mais 88 personnes
+sur 100 de ce groupe \og à haut risque \fg{} n'en sont pas mortes. Et ce groupe est
+surtout composé de personnes âgées qui fument : rien qu'elles ignoraient.
+\end{exbox}
+
+\chapter{Un modèle tenu par la personne elle-même}
+\label{ch:personne}
+Proposition \tierX. Rien de ce chapitre n'a été construit.
+
+\section{Ce que cela voudrait dire}
+Un outil que la personne garde, où elle entre ses propres données, et qui lui rend une
+estimation de son risque, lisible, avec son incertitude, et qui se met à jour au fil des
+années.
+
+\section{Ce qu'il devrait afficher}
+\begin{itemize}[leftmargin=1.4em]
+\item Un \textbf{risque absolu} sur une durée, pas un rapport : \og sur 100 personnes
+comme vous, environ 3 mourront d'un cancer dans les dix ans \fg{}.
+\item Une \textbf{fourchette}, pas un chiffre seul.
+\item La \textbf{comparaison} avec une personne du même âge et du même sexe.
+\item Ce qui pèse dans le résultat, et \textbf{ce sur quoi on peut agir}.
+\item Ce que le modèle \textbf{ne sait pas} : l'hérédité, le type de cancer.
+\end{itemize}
+
+\begin{exbox}{Ce que donnerait le calculateur simple, sur nos données}
+Pourcentage de personnes mortes d'un cancer en onze ans, par dixième du score, du plus bas
+au plus haut : 0,1 ; 0,5 ; 0,3 ; 0,8 ; 0,9 ; 1,5 ; 3,9 ; 5,8 ; 8,1 ; 10,7. \tierC{}
+C'est une description d'une enquête américaine, dominée par l'âge. Ce n'est pas un
+barème : personne ne doit y chercher son propre risque.
+\end{exbox}
+
+\section{Les conditions}
+\begin{itemize}[leftmargin=1.4em]
+\item \textbf{Les données restent à la personne.} Le calcul se fait sur son appareil ;
+rien n'est transmis sans son accord.
+\item \textbf{Le modèle est public} : formule, données d'apprentissage, performances, par
+groupe de population.
+\item \textbf{Il dit ce qu'il n'est pas} : ni un diagnostic, ni un dépistage.
+\item \textbf{Il renvoie vers un médecin} pour toute décision.
+\end{itemize}
+
+\section{Les dangers}
+\begin{description}[leftmargin=1.4em,style=nextline]
+\item[La fausse réassurance] \og Mon risque est bas \fg{} : et la personne ne va pas à un
+dépistage organisé, ou néglige un symptôme.
+\item[L'inquiétude inutile] Un chiffre élevé sans rien à faire, sinon s'inquiéter.
+\item[Les examens en cascade] Une valeur un peu anormale entraîne un examen, qui en
+entraîne un autre, avec ses propres risques.
+\item[L'inégalité] L'outil profite à ceux qui ont déjà le plus accès aux soins. Nos
+données montrent que le revenu compte, y compris à tabac égal.
+\item[Le mésusage] Un assureur, un employeur.
+\end{description}
+
+\begin{warnbox}{Ce que nos résultats disent de cette idée}
+Avec les mesures que nous avons analysées, un tel outil dirait à peu près ceci : \og vous
+avez tel âge, et vous fumez ou non \fg{}. La personne le sait déjà. L'intérêt d'un modèle
+personnel dépend entièrement de mesures que nous n'avions pas.
+\end{warnbox}
+
+\chapter{Une procédure de suivi : ce qu'il faudrait prouver}
+\label{ch:suivi}
+Proposition \tierX. Ce chapitre décrit une \emph{étude}, pas un programme à suivre.
+
+\section{L'idée}
+Répéter des mesures au cours de la vie --- un questionnaire, une prise de sang courante,
+éventuellement une puce de méthylation --- et regarder si leur évolution annonce un cancer
+assez tôt pour que cela serve.
+
+\section{Pourquoi on ne peut pas la recommander aujourd'hui}
+\begin{itemize}[leftmargin=1.4em]
+\item Dans nos données, ni les analyses de sang ni l'horloge n'améliorent la prédiction.
+\item Nos données ne contiennent qu'une mesure par personne : nous n'avons \emph{rien}
+testé sur des mesures répétées.
+\item Surveiller des personnes bien portantes a un coût : fausses alertes, examens
+inutiles, cancers découverts qui n'auraient jamais fait parler d'eux.
+\end{itemize}
+
+\section{L'étude qu'il faudrait}
+\begin{center}
+\begin{tabular}{@{}lp{10.4cm}@{}}
+\toprule
+Étape & Contenu\\
+\midrule
+1. Question & Une trajectoire de mesures simples annonce-t-elle un diagnostic de cancer
+mieux que l'âge et le tabac ? Écrite avant toute donnée.\\
+2. Personnes & Des volontaires adultes, de tous revenus, suivis au moins dix ans.\\
+3. Mesures & Questionnaire et prise de sang courante à intervalles fixes ; puce de
+méthylation au début et après quelques années, dans le cadre de la recherche seulement.\\
+4. Critère & Le \emph{diagnostic} de cancer, par type, relevé dans un registre.\\
+5. Règle & Les résultats ne sont pas rendus aux participants tant que leur valeur n'est pas
+établie : sinon on crée de l'inquiétude et des examens sur une base inconnue.\\
+6. Contrôles & Un échantillon mis de côté ; des comparaisons \og à blanc \fg{} ; des
+performances par groupe de population.\\
+7. Suite & Seulement si l'étape 1 est gagnée : un essai comparant des personnes suivies et
+non suivies, jugé sur les décès et sur les torts causés.\\
+\bottomrule
+\end{tabular}
+\end{center}
+Cette étude prendrait plus de dix ans. Il n'y a pas de raccourci connu.
+
+\section{Ce qui existe déjà}
+Des programmes de dépistage organisé existent pour quelques cancers. Ils ont été évalués
+par des essais, ce qui n'est le cas de rien dans ce livre. Y participer se décide avec un
+médecin. \tierL{} Non vérifié pour ce livre.
+
+\begin{keybox}{Établi, et non établi, dans ce chapitre}
+Rien n'est établi : c'est un plan d'étude. Ce qui est établi ailleurs dans ce livre, c'est
+qu'aucune donnée analysée ne justifie aujourd'hui un suivi personnel par prise de sang ou
+par puce de méthylation.
+\end{keybox}
+
+%======================================================================
+\part{Ce que l'on peut faire}
+
+\chapter{Réduire son risque au cours de la vie}
+\label{ch:vie}
+Ce chapitre sépare trois choses : ce que nos analyses soutiennent \tierC, ce que
+recommandent les autorités de santé \tierL, et ce qui n'est pas établi.
+
+\begin{warnbox}{D'où viennent les recommandations de ce chapitre}
+Les recommandations générales sont celles du \emph{Code européen contre le cancer}, publié
+par le Centre international de recherche sur le cancer. Elles sont citées ici \textbf{de
+mémoire par le modèle de langage} et n'ont pas été relues dans leur source pour ce livre.
+Le lecteur doit se reporter au texte officiel et à son médecin.
+\end{warnbox}
+
+\section{Ce que nos analyses soutiennent}
+\begin{center}
+\begin{tabular}{@{}lp{9.6cm}@{}}
+\toprule
+Sujet & Ce que nos données montrent\\
+\midrule
+Tabac & Le facteur le plus net : rythme de décès par cancer presque triplé chez les
+fumeurs. Chez les anciens fumeurs il est moitié moindre que chez les fumeurs, et la trace
+dans la méthylation est plus faible chez ceux qui ont arrêté depuis longtemps.\\
+Corpulence & Probable : obésité 1,23 (1,04--1,45). La méthylation en garde la trace, y
+compris du poids d'il y a dix ans.\\
+Alimentation & Non montré avec une ou deux journées de rappel. Fibres et vitamine C vont
+dans le sens attendu, sans plus.\\
+Alcool & Non montré dans nos données, mesuré sur un ou deux jours.\\
+Bio & Acheter bio ne va pas avec moins de pesticides dans l'urine.\\
+Activité physique, soleil, vaccins & Non analysés.\\
+\bottomrule
+\end{tabular}
+\end{center}
+\og Non montré \fg{} ne veut pas dire \og sans effet \fg{} : nos mesures de l'alimentation
+et de l'alcool sont trop grossières pour conclure.
+
+\section{Ce que recommandent les autorités de santé}
+\tierL{} De mémoire, non vérifié.
+\begin{itemize}[leftmargin=1.4em]
+\item Ne pas fumer, et ne pas exposer les autres à la fumée.
+\item Garder un poids de forme ; être actif chaque jour.
+\item Manger surtout des céréales complètes, des légumes secs, des légumes et des fruits ;
+limiter les aliments très caloriques, les boissons sucrées, la viande rouge, le sel ;
+éviter la charcuterie.
+\item Limiter l'alcool ; ne pas en boire est préférable.
+\item Éviter l'excès de soleil, surtout pour les enfants.
+\item Se protéger des substances cancérogènes au travail ; s'informer sur le radon chez
+soi.
+\item Faire vacciner les enfants contre l'hépatite~B et les papillomavirus.
+\item Participer aux dépistages organisés proposés.
+\end{itemize}
+
+\section{Au fil de la vie}
+\begin{center}
+\begin{tabular}{@{}lp{10.2cm}@{}}
+\toprule
+Période & Ce qui compte, selon les recommandations\\
+\midrule
+Grossesse, petite enfance & Pas de tabac autour de l'enfant ; allaitement si possible ;
+vaccination contre l'hépatite~B.\\
+Enfance, adolescence & Protection solaire ; vaccination contre les papillomavirus ;
+activité physique ; ne pas commencer à fumer.\\
+Jeune adulte & Ne pas fumer ou arrêter ; alcool limité ; poids stable ; protection au
+travail.\\
+Âge mûr & Les mêmes ; dépistages organisés aux âges prévus ; arrêter le tabac reste utile.\\
+Grand âge & Les mêmes, adaptés ; parler à son médecin de tout symptôme nouveau.\\
+\bottomrule
+\end{tabular}
+\end{center}
+\tierL{} De mémoire, non vérifié. La seule ligne que nos propres données appuient
+directement est celle du tabac.
+
+\section{Ce qui n'est pas établi}
+\begin{itemize}[leftmargin=1.4em]
+\item Qu'agir sur son horloge épigénétique réduise un risque. L'horloge enregistre ; rien
+ne montre qu'elle soit un levier.
+\item Qu'une prise de sang répétée ou une puce de méthylation, chez une personne bien
+portante, permette de découvrir un cancer plus tôt.
+\item Qu'un perturbateur endocrinien donné cause un cancer aux doses de la vie courante :
+nos analyses ne l'ont ni montré ni écarté.
+\end{itemize}
+
+\begin{keybox}{Établi, et non établi, dans ce chapitre}
+Établi par nos données : le tabac, nettement ; la corpulence, probablement. Recommandé par
+les autorités de santé, sans que nous l'ayons vérifié : le reste de la liste. Non établi :
+tout bénéfice d'un suivi par horloge ou par prise de sang.
+\end{keybox}
+
+\chapter{Limites, et ce qui reste à faire par des personnes}
+\label{ch:limites}
+\begin{itemize}[leftmargin=1.4em]
+\item \textbf{Aucune relecture humaine.} Ni le texte, ni les calculs, ni les
+recommandations rappelées de mémoire n'ont été relus par une personne. Le Dr Maurin et
+Aurélia Callens sont les premiers lecteurs prévus.
+\item \textbf{Des décès, pas des diagnostics.} Tous cancers confondus ; le cancer du poumon
+domine, ce qui favorise le tabac.
+\item \textbf{Une seule enquête}, américaine, non pondérée ; huit vagues ne valent pas huit
+études indépendantes.
+\item \textbf{Une mesure par personne.} Rien sur les trajectoires, qui sont pourtant le
+cœur de l'idée de suivi.
+\item \textbf{Pas d'hérédité, pas d'enfance.}
+\item \textbf{Aucun modèle construit pour un usage réel.} Les chapitres~\ref{ch:modeles} à
+\ref{ch:suivi} sont des plans.
+\end{itemize}
+
+\section*{Ce qui revient à des personnes}
+\begin{enumerate}[leftmargin=1.6em]
+\item Relire ce livre, en particulier le chapitre~\ref{ch:vie}, contre les textes
+officiels.
+\item Dire si le plan d'étude du chapitre~\ref{ch:suivi} est réaliste et éthique.
+\item Décider si ce texte peut être montré à quelqu'un d'autre.
+\end{enumerate}
+
+\chapter{Exercices}
+\begin{enumerate}[leftmargin=1.6em]
+\item Un outil annonce : \og votre risque est 3,5 fois celui de la moyenne \fg{}. Quelle
+information manque pour savoir si c'est grave ?
+\item Dans nos données, ajouter seize variables à l'âge et au tabac a fait baisser la
+capacité à classer. Comment est-ce possible ?
+\item Pourquoi un modèle appris sur des décès risque-t-il de mal prédire des diagnostics ?
+\item Les personnes aisées sont plus dépistées. Qu'apprendra un modèle sur le lien entre
+revenu et cancer \emph{diagnostiqué} ?
+\item Cite deux torts qu'un suivi par prise de sang peut causer à une personne bien
+portante.
+\item Pourquoi, dans le plan d'étude, ne rend-on pas les résultats aux participants ?
+\item Classe par niveau de preuve dans ce livre : \og fumer triple presque le rythme de
+décès par cancer \fg{} ; \og éviter la charcuterie \fg{} ; \og ralentir son horloge réduit
+le risque \fg{}.
+\item Une puce de méthylation estime le tabac d'une vie mieux qu'un questionnaire. À qui
+cette information est-elle utile : à la personne, ou au chercheur ?
+\end{enumerate}
+
+\section*{Corrigés}
+\begin{enumerate}[leftmargin=1.6em]
+\item Le risque de départ. 3,5 fois 0,1\,\% fait 0,35\,\% ; 3,5 fois 3\,\% fait plus de 10\,\%.
+\item Plus on règle de coefficients sur un nombre fixe de décès, plus le modèle épouse le
+hasard de l'échantillon ; sur d'autres personnes, il fait moins bien.
+\item Le décès mêle la survenue, le stade au diagnostic et le traitement. Un facteur qui
+retarde le diagnostic augmente les décès sans augmenter les cancers.
+\item Que l'aisance augmente le risque, alors qu'elle augmente seulement la chance d'être
+diagnostiqué.
+\item Une fausse alerte et les examens qu'elle entraîne ; la découverte d'une anomalie qui
+n'aurait jamais causé de maladie.
+\item Parce qu'on ne sait pas encore ce qu'ils valent : les rendre provoquerait des
+décisions sur une base inconnue, et fausserait l'étude.
+\item Niveau~C ; niveau~L, de mémoire ; non établi.
+\item Surtout au chercheur : la personne sait si elle a fumé. C'est pour ajuster une
+analyse que la mesure est précieuse.
+\end{enumerate}
+
+\chapter*{Lexique}
+\addcontentsline{toc}{chapter}{Lexique}
+\begin{description}[leftmargin=1.4em,style=nextline]
+\item[Calibrage] Accord entre le risque annoncé par un modèle et la fréquence observée.
+\item[Capacité à classer] Fréquence à laquelle un score donne la valeur la plus élevée à
+celle des deux personnes qui a connu l'événement ; 0,5 au hasard, 1 au mieux.
+\item[Cotinine] Produit de transformation de la nicotine, dosé dans le sang.
+\item[Dépistage] Recherche d'une maladie chez des personnes sans symptôme.
+\item[Horloge épigénétique] Combinaison de sites de méthylation qui donne un âge, ou un
+risque, à partir d'une prise de sang.
+\item[Modèle de Cox] Formule classique reliant des facteurs au rythme de survenue d'un
+événement.
+\item[Puce de méthylation] Dispositif de laboratoire mesurant la méthylation de centaines
+de milliers de sites de l'ADN.
+\item[Rapport de risque] Rapport des rythmes de survenue d'un événement entre deux groupes.
+\item[Risque absolu] Probabilité qu'un événement survienne chez une personne sur une durée
+donnée.
+\item[Surdiagnostic] Découverte d'une anomalie qui n'aurait jamais causé de symptôme.
+\item[Validation externe] Vérification d'un modèle sur des personnes qui n'ont pas servi à
+le construire, de préférence ailleurs et plus tard.
+\end{description}
+
+\begin{thebibliography}{9}\raggedright\sloppy
+\bibitem{nhanes} National Center for Health Statistics. National Health and Nutrition
+Examination Survey : fichiers publics 1999--2014, fichiers publics de mortalité (jusqu'en
+2019) et biomarqueurs épigénétiques de méthylation de l'ADN 1999--2002. Centers for Disease
+Control and Prevention. \emph{Fichiers de données utilisés ; documentation non lue en
+entier.}
+
+\bibitem{steliarova2017} E. Steliarova-Foucher, M. Colombet, L.A.G. Ries, et al. International
+incidence of childhood cancer, 2001--10: a population-based registry study. \emph{Lancet Oncol.}
+18:719--731, 2017. \emph{Résumé lu par l'IA.}
+
+\bibitem{verloop2010} J. Verloop, F.E. van Leeuwen, T.J.M. Helmerhorst, et al. Cancer risk in DES
+daughters. \emph{Cancer Causes Control} 21:999--1007, 2010. \emph{Résumé lu par l'IA.}
+
+\bibitem{livre1} X. Callens, A. Callens, H. Maurin. \emph{La mémoire épigénétique comme
+interrupteur}. Prépublication, 2026, même dépôt. \emph{Non relu par une personne.}
+
+\bibitem{code} Centre international de recherche sur le cancer. \emph{Code européen contre
+le cancer}, 4\ieme{} édition. \emph{Cité de mémoire par l'IA ; non ouvert pour ce livre.}
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,45 @@
+# Second student book — "Can One Predict One's Own Cancer Risk?"
+
+Draft of 21 November 2026, in two editions. Drafted by a language model
+(Claude, Anthropic) under the direction of X. Callens. **Not peer-reviewed;
+no person has reviewed the text.** Not deposited anywhere; not published.
+
+**This is not a health guide.** It gives no diagnosis, no treatment and no
+monitoring programme. The personal model and the follow-up procedure it
+describes are research proposals: neither has been built for real use or
+validated.
+
+- `risque_cancer_donnees_modeles.tex` / `.pdf` — French edition, 40 pages.
+- `cancer_risk_data_models.tex` / `.pdf` — English edition, 41 pages.
+
+Three placeholders are filled at build time (`AUTHORBLOCK`, `STATUSLINE`,
+`COMMITHASH`); three passes of `pdflatex`.
+
+## Contents
+
+1. What nine pre-registered analyses showed (tests E1 to E9; tier C).
+2. A person's data: questionnaire, ordinary blood sample, methylation
+   array; what each measures and what is missing.
+3. The inquiry in detail (seven chapters, as in the French edition of the
+   first book).
+4. The possible models; what artificial intelligence can and cannot add;
+   how a model is judged (proposal, tier X).
+5. A model held by the person: what it should display, conditions,
+   dangers (proposal, tier X; nothing built).
+6. A follow-up procedure: the study that would be needed before any
+   recommendation (proposal, tier X).
+7. Reducing one's risk through life: what our data support (tobacco;
+   corpulence probably), and what health authorities recommend — the
+   latter **cited from memory by the model and not checked against the
+   source**.
+
+## What the book does not claim
+
+Our analyses show that, in these data, nothing beyond age and tobacco
+measurably improves the prediction of death from cancer, and that no
+marker detects a cancer. The book says so, and presents the personal
+model and the follow-up as things to be proven, not as things to do.
+
+The two editions differ slightly: the English one has ten exercises (the
+French eight) and a longer glossary; the French one keeps a section of
+questions to Dr Maurin in the first book only.

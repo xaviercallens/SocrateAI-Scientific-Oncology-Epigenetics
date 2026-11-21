@@ -1,0 +1,1044 @@
+\documentclass[11pt,a4paper]{report}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parskip}{0.5em}\setlength{\parindent}{0pt}
+\newtheorem*{remark}{Remark}
+\newtcolorbox{keybox}[1]{colback=gray!6,colframe=gray!55,title={#1},fonttitle=\bfseries,breakable}
+\newtcolorbox{warnbox}[1]{colback=red!3,colframe=red!45!black,title={#1},fonttitle=\bfseries,breakable}
+\newtcolorbox{exbox}[1]{colback=blue!3,colframe=blue!40!black,title={#1},fonttitle=\bfseries,breakable}
+\newcommand{\tierC}{\textbf{[C]}}\newcommand{\tierL}{\textbf{[L]}}\newcommand{\tierX}{\textbf{[X]}}
+\newcommand{\repo}{\url{https://github.com/xaviercallens/SocrateAI-Scientific-Oncology-Epigenetics}}
+
+\begin{document}
+\begin{titlepage}
+\centering
+{\Large A student's book\par}\vspace{1.2cm}
+{\Huge\bfseries Can One Predict\\[0.2em] One's Own Cancer Risk?\par}\vspace{0.5cm}
+{\Large The data, the possible models, what artificial intelligence can add,\\
+and what would have to be proven\\ before making it a tool for a person\par}
+\vspace{1.2cm}
+{\large AUTHORBLOCK\par}
+\vspace{0.9cm}
+{\large Preprint, version 1, draft of 21 November 2026\par}
+\vspace{0.8cm}
+\begin{warnbox}{Status of this document --- read first}
+\raggedright
+\textbf{This book is not a health guide.} It gives no diagnosis, no treatment and no
+monitoring programme to follow. The model and the follow-up procedure it describes are
+\emph{research proposals}: neither has been built for real use or validated. For any health
+decision, the competent person is a doctor.
+
+\textbf{Not peer-reviewed.} At the date above \textbf{no person has reviewed} this text.
+STATUSLINE
+
+\textbf{Drafted by an AI.} The text and the computations were produced by a large language
+model (Claude, Anthropic) working under the direction of the first author. The model is not
+an author. Every claim carries a tier that says how it was checked.
+\end{warnbox}
+\vfill
+{\small Repository: \repo\\ commit \texttt{COMMITHASH}. Text: CC BY 4.0. Code: MIT.}
+\end{titlepage}
+
+\tableofcontents
+
+\chapter*{How to read this book}
+\addcontentsline{toc}{chapter}{How to read this book}
+This book follows \emph{Epigenetic Memory as a Switch}. It starts from a simple request:
+with all that can be measured today --- a blood sample, a DNA-methylation array, a
+questionnaire --- and with the progress of artificial intelligence, could a person know
+their own cancer risk, follow it through life, and act to reduce it?
+
+The answer of the book fits in three sentences.
+\begin{enumerate}[leftmargin=1.6em]
+\item \textbf{What our analyses show}: in public data on nearly 38,000 adults, age and
+tobacco say almost all that can be said about the risk of dying of cancer. Corpulence,
+diet, ten ordinary blood tests and an epigenetic clock do not measurably improve the
+prediction.
+\item \textbf{What can be proposed}: the shape an honest model would have, the data it would
+need, and the list of what must be proven before putting it in someone's hands.
+\item \textbf{What can be done now} does not come from a model: it is the public-health
+advice that has been known for a long time.
+\end{enumerate}
+
+\begin{keybox}{The tiers of evidence}
+\begin{tabular}{@{}lp{11.5cm}@{}}
+\tierC & Computed by a program in the repository, with controls, reproducible.\\
+\tierL & Cited from the literature or from a health authority; we say whether the source was
+opened.\\
+\tierX & Unverified: a proposal, an idea, or the language model's memory.\\
+\end{tabular}
+
+Chapters~\ref{ch:resultats} to \ref{ch:predireE} are tier~C. Chapters~\ref{ch:pistesE} to
+\ref{ch:suivi} are leads and proposals, tier~X. Chapter~\ref{ch:vie} mixes both and says so
+line by line.
+
+A reader in a hurry reads chapters~\ref{ch:resultats}, \ref{ch:modeles} and \ref{ch:vie}.
+\end{keybox}
+
+%======================================================================
+\part{What we know}
+
+\chapter{What nine analyses showed}
+\label{ch:resultats}
+The analyses are taken up in detail in the second part of this book, and in the repository
+(\texttt{docs/SYNTHESE-E1-E9.md}, in French). All were written before looking at the data.
+They use the US health survey NHANES, 1999 to 2014, linked to the death register up to
+2019. This chapter keeps only what the rest needs.
+
+\section{The outcome: death from cancer}
+Our data say whether a person \emph{died of a cancer}, not whether they had one, nor when
+it was found. Everything that follows inherits this limit. A tool for prediction or
+detection would need the date of diagnosis.
+
+\section{The factors}
+Eight waves of the survey pooled: 37,763 adults without a past cancer, 1,230 cancer deaths,
+a median follow-up of eleven years. The \emph{hazard ratio} compares rates of occurrence: 1
+means no difference, 2 a doubled rate.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Factor & Hazard ratio & Strength\\
+\midrule
+Current smoker against never & 2.88 (2.38--3.49) & solid\\
+Former smoker against never & 1.47 (1.23--1.77) & solid\\
+Blood cotinine & 1.49 (1.41--1.58) & solid\\
+Red cell distribution width & 1.23 (1.16--1.32) & solid\\
+Albumin & 0.80 (0.71--0.89) & solid\\
+CRP (inflammation) & 1.17 (1.06--1.29) & solid, narrowly\\
+Low against high income & 1.43 (1.13--1.80) & probable\\
+Obesity against normal weight & 1.23 (1.04--1.45) & probable\\
+Waist & 1.10 (1.02--1.19) & probable\\
+Dietary vitamin C & 0.94 (0.88--0.995) & hint\\
+Fibre & 0.92 (0.84--1.00) & hint\\
+Sugars, saturated fat, sodium & 1.04; 1.03; 1.00 & not shown\\
+Alcohol over one or two days & 0.96 & not shown\\
+\bottomrule
+\end{tabular}
+\end{center}
+In brackets, the 95\% interval. ``Solid'': survives the correction for 25 factors tested.
+``Probable'': the ordinary interval excludes 1, the corrected one does not. Except for
+tobacco, everything is computed at equal tobacco. \tierC
+
+\begin{warnbox}{Two reservations about this table}
+The registered test failed one of its controls; these figures come from a second pass
+declared after that failure. And these are associations: no line demonstrates a cause.
+\end{warnbox}
+
+\section{The epigenetic clock}
+An epigenetic clock combines a few hundred DNA-methylation sites of blood into an ``age''.
+In 2,532 adults aged 50 or more:
+\begin{itemize}[leftmargin=1.4em]
+\item tobacco speeds it, more with a higher dose: $+5.5$ years in smokers, $-2.1$ in people
+who never smoked;
+\item after quitting, the advance is smaller in those who quit long ago: $+2.4$ years
+within five years, $-1.9$ after more than thirty;
+\item corpulence speeds it too, step by step, in never smokers;
+\item it seems to predict death from cancer (1.48), but that link disappears (1.07;
+0.85--1.35) once the estimate of smoking it contains is taken into account. \tierC
+\end{itemize}
+The clock is a good \emph{recorder} of past exposures. In these data it is not an indicator
+of future cancer beyond those exposures.
+
+\section{What a score is worth}
+A score fitted on 60\% of people and read on the remaining 40\% (15,105 adults, 492 cancer
+deaths). The \emph{ability to rank} is 0.5 by chance and 1 at best.
+
+\begin{center}
+\begin{tabular}{@{}lc@{}}
+\toprule
+What is known & Ability to rank\\
+\midrule
+Age and sex & 0.826\\
++ tobacco & 0.846\\
++ corpulence, income, education, diet & 0.841\\
++ ten ordinary blood tests & 0.844\\
+\bottomrule
+\end{tabular}
+\end{center}
+Only tobacco adds reliably. \tierC
+
+\begin{keybox}{Established in this chapter}
+In these data, age and tobacco carry most of the information on the risk of dying of
+cancer. The rest is associated, sometimes solidly, without improving the ranking of people.
+Nothing here detects a cancer.
+\end{keybox}
+
+\chapter{A person's data}
+\label{ch:donnees}
+Before speaking of a model, one must know what each measurement \emph{measures}.
+
+\section{The questionnaire}
+Age, sex, tobacco, alcohol, occupation, income, diet, family history. Free, but fragile:
+memory and embarrassment distort the answers. Our analyses give a clear example: blood
+cotinine adds to what smokers declare, and methylation adds again to cotinine.
+
+Diet is the noisiest measurement: one or two days recalled from memory say little about
+thirty years of habits. That is probably why we find almost nothing there, and it does not
+establish that diet does not matter.
+
+\section{The ordinary blood sample}
+Blood count (red cells, white cells, platelets), albumin, creatinine, glucose, CRP. Cheap
+and repeatable. Three of these tests are associated with death from cancer at equal
+tobacco: a high red cell distribution width, a low albumin, a high CRP.
+
+These are \emph{general} signs: inflammation, poor nutrition, illness already present. They
+are not specific to cancer, and they are disturbed by an infection, a treatment, a
+pregnancy.
+
+\section{The methylation array}
+An array measures the methylation of several hundred thousand sites of the DNA of blood.
+From it one derives clocks and estimates: age, lifetime smoking, inflammation.
+
+Three things to know:
+\begin{itemize}[leftmargin=1.4em]
+\item it is not an ordinary test: it is expensive and not made for individual use;
+\item it measures blood, not the tissue where a cancer arises;
+\item it mostly records what the person already knows: whether they smoked, and their
+weight.
+\end{itemize}
+\begin{remark}
+Blood tests for the detection of several cancers, based on the methylation of fragments of
+circulating DNA, are under study. They look for something other than the clocks described
+here. To our knowledge it is not established that they reduce deaths. \tierX{} The language
+model's memory, not checked for this book.
+\end{remark}
+
+\section{What is missing}
+\begin{itemize}[leftmargin=1.4em]
+\item The date of diagnosis, and the type of cancer.
+\item Several measurements of the same person over the years.
+\item Heredity: family history and predisposition genes, absent from our analyses.
+\item Exposures in childhood and pregnancy.
+\end{itemize}
+
+\begin{exbox}{One measurement, three questions}
+Before any measurement: (1) what does it really measure? (2) does it change from one day to
+the next? (3) does it tell me something I do not already know? The methylation array
+answers the first well, the second well, and the third poorly.
+\end{exbox}
+
+\begin{keybox}{Established in this chapter}
+The most informative measurements are also the simplest: age, tobacco. The most
+sophisticated ones mostly record that same information.
+\end{keybox}
+
+%======================================================================
+\part{The inquiry in detail}
+
+\chapter{The question, and how to cut it up}
+\label{ch:exposition}
+In November 2026 the three of us asked a question. Cancers are recorded more often than
+before, in children too. Could chemicals that disturb hormones be a cause, through
+epigenetics? Does it depend on occupation, income, diet? Can it be seen in public data?
+
+This part takes up in detail the nine analyses summarised in chapter~\ref{ch:resultats},
+all written before looking at the data. Everything in it is tier~C unless stated. It was
+written by a language model and was not reviewed by a person.
+
+\begin{warnbox}{Read before going further}
+Nothing in this part is medical advice. No marker described here detects a cancer. Nothing
+here should guide a blood test, a diet or a decision about care.
+\end{warnbox}
+
+\section{A chain of four links}
+``Endocrine disruptors cause cancers through epigenetics'' contains four claims:
+\begin{enumerate}[leftmargin=1.6em]
+\item cancers are becoming more frequent;
+\item a chemical changes the epigenetic marks of human cells;
+\item the change lasts after the exposure;
+\item the lasting change causes a cancer.
+\end{enumerate}
+A chain is worth its weakest link. Each link needs its own evidence, and evidence for the
+first says nothing about the fourth.
+
+\section{What was known at the start}
+From abstracts only (tier~L):
+\begin{itemize}[leftmargin=1.4em]
+\item registered childhood cancers rose from 124.0 to 140.6 cases per million per year
+between the 1980s and 2001--2010~\cite{steliarova2017}. These are \emph{registered} cases:
+part of the rise may come from better diagnosis;
+\item a synthetic hormone taken in pregnancy, diethylstilbestrol, multiplies a rare cancer
+of the exposed daughters by 24, without raising their overall cancer
+risk~\cite{verloop2010}. It is proof that a disruptor \emph{can} cause a cancer; it
+concerns a drug at a high dose;
+\item for everyday exposures, the largest studies of methylation at birth found nothing.
+\end{itemize}
+
+\section{Why public data are not enough for children}
+We found no public dataset that follows, in the same children, exposure before birth,
+methylation and cancer. Childhood cancer is rare: hundreds of thousands of births would
+have to be followed. And a person's exposure is health data, rarely published.
+
+So we changed ground: adults, with a large US survey, NHANES~\cite{nhanes}. It examines
+thousands of people (blood, urine, questionnaire), then records their deaths for years.
+This is a shift of the question and must be kept in mind: \textbf{nothing that follows is
+about children}.
+
+\begin{keybox}{Established in this chapter}
+The question cuts into four links. The first is observed, the fourth is proven in a single
+special case. No public data found cover the whole chain in children.
+\end{keybox}
+
+\chapter{The tools of this inquiry}
+\label{ch:outilsE}
+This inquiry uses no theorem and no differential equation. It compares groups of people.
+Six ideas are enough to read it.
+
+\section{Association is not cause}
+People who carry a lighter die more often of lung cancer. The lighter has nothing to do
+with it: it goes with tobacco. A variable that goes with both what is studied and what is
+observed is called a \emph{confounder}.
+
+The protection is to compare ``at equal tobacco'': only people who smoke as much are
+compared. The whole of chapter~\ref{ch:horlogeE} shows the limit of this remedy: it is
+worth only what the measurement of tobacco is worth.
+
+\section{Comparing two groups: the number between 0 and 1}
+Draw at random one person from group~A and one from group~B, of the same sex, age and
+period. What is the probability that the one from A has the higher value?
+\begin{itemize}[leftmargin=1.4em]
+\item 0.5: no difference, a coin toss;
+\item 0.65: A is more often above;
+\item 0.40: A is more often below.
+\end{itemize}
+This is the measure used for exposures. It does not say \emph{by how much} A exceeds B,
+only how often.
+
+\section{The hazard ratio}
+For an event that occurs over time, such as a death, rates are compared. A \emph{hazard
+ratio} of 2 means that at every moment the event occurs twice as often in one group as in
+the other. 1 means no difference; 0.8, a rate reduced by a fifth.
+
+\begin{exbox}{A hazard ratio does not say everything}
+A ratio of 3 on a rare event is still a rare event. In our data 3.3\% of the adults
+followed died of a cancer. Tripling a risk of 1\% gives 3\%: 97 people in 100 are not
+concerned.
+\end{exbox}
+
+\section{The interval, and the question ``does it contain 1?''}
+Each ratio comes with an interval, for example 1.23 (1.04--1.45). It says between which
+values the true answer plausibly lies. If the interval contains 1, the data are compatible
+with ``no difference''.
+
+Mind the words. ``The interval contains 1'' means \emph{not shown}. It does not mean
+\emph{shown absent}. With few events the interval is wide and settles nothing.
+
+\section{Testing many things at once}
+If 25 factors with no effect are tested, one will come out ``significant'' by chance more
+than half the time. The remedy is to raise the bar: a wider interval is required, computed
+so that the risk of a false alarm \emph{over the whole set} stays at 5\%. This is the
+\emph{Bonferroni correction}. A result that survives it is called ``solid'' here; one that
+does not, but whose ordinary interval excludes 1, is called ``probable''.
+
+\section{Predicting: the ability to rank}
+A factor can be strongly associated with an event and still tell poorly who will be
+affected. To measure this, each person gets a score, then two people are drawn of whom only
+one died: was that one's score the higher? The frequency of the right answer is the
+\emph{ability to rank}: 0.5 by chance, 1 if the score is never wrong.
+
+Two precautions, described in the first book~\cite{livre1}:
+\begin{itemize}[leftmargin=1.4em]
+\item the score is fitted on one part of the people and read on another, set aside and
+consulted once;
+\item the whole search is replayed on data where the link has been deliberately destroyed,
+to know what chance alone produces.
+\end{itemize}
+
+\begin{keybox}{Established in this chapter}
+Six tools: the confounder; the comparison of two groups (0.5 = no difference); the hazard
+ratio; the interval; the correction for multiple tests; the ability to rank. None proves a
+cause.
+\end{keybox}
+
+\chapter{Who is exposed? Occupation, income, organic food}
+\label{ch:expoE}
+
+\section{Does a chemical change methylation? (E1)}
+A team exposed human cells in culture to three chemicals (a dioxin, a perfluorinated
+compound, a tin compound) and reported a change in methylation. We took their data with a
+simple test: are more sites moved with the true labels than with labels shuffled at
+random?
+
+Answer: no. 84,823 sites moved, against a median of 82,788 after shuffling. With only three
+control samples the test has little power: it does not prove that these chemicals do
+nothing. It says that these data do not allow link~2 to be affirmed.
+
+\begin{remark}
+Before the data were read, the program's self-test showed that the planned measure could
+never, by construction, clear the bar that had been set. It was changed, and the change
+noted, \emph{before} any reading. That is what a self-test is for.
+\end{remark}
+
+\section{Are manual workers more exposed? (E2, E3)}
+The survey measures chemicals in blood and urine and records occupation. Manual occupations
+compared with office occupations, at equal sex, age and period (0.5 = no difference):
+
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Measurement & Manual against office & Low against high income\\
+\midrule
+Lead (control) & \textbf{0.65} & 0.59\\
+Bisphenol~A & 0.53 & \textbf{0.54}\\
+A phthalate (MnBP) & 0.53 & \textbf{0.58}\\
+PFOS (perfluorinated) & \textbf{0.44} & \textbf{0.40}\\
+PFOA (perfluorinated) & \textbf{0.44} & \textbf{0.37}\\
+Organophosphate pesticides & 0.48 & \textbf{0.44}\\
+Herbicide 2,4-D & \textbf{0.46} & \textbf{0.43}\\
+\bottomrule
+\end{tabular}
+\end{center}
+In bold: the interval excludes 0.5.
+
+Lead serves as a control: it is a known occupational exposure, and the method finds it. For
+disruptors and pesticides, manual work does not show. Income does, but \emph{in both
+directions}: bisphenol and phthalate higher at low income, perfluorinated compounds and
+pesticides higher at high income.
+
+Farm workers, in whom the effect of pesticides is expected, are too few in the survey (40
+to 50 people) to conclude.
+
+\section{Does buying organic protect? (E3)}
+The hypothesis was: higher incomes buy more organic food, so carry fewer pesticides and
+disruptors. The survey asks: ``in the past thirty days, did you buy any food labelled
+organic?''
+\begin{itemize}[leftmargin=1.4em]
+\item First link, confirmed: 47.9\% of high incomes against 24.8\% of low.
+\item Second link, refuted: at similar income, buyers do not have fewer pesticides in
+urine; for organophosphates they have slightly \emph{more} (0.56).
+\item Third link, refuted: they do not have fewer disruptors.
+\end{itemize}
+Two possible explanations, not tested: these chemicals are also on fruit and vegetables,
+which buyers of organic food may eat more of; and ``having bought an organic food'' does
+not say what share of the diet is organic.
+
+\begin{keybox}{Established, and not, in this chapter}
+Established in these data: exposure depends on income in opposite directions for different
+chemicals; manual work shows for lead only; buying organic does not go with fewer
+pesticides in urine. Not established: anything about farm workers; a link between these
+exposures and a cancer.
+\end{keybox}
+
+\chapter{Income, tobacco, diet and death from cancer}
+\label{ch:revenuE}
+
+\section{The outcome: death from cancer}
+The survey is linked to the death register up to 2019. The outcome is a death whose main
+cause is a cancer, all cancers together. It is not the occurrence of a cancer: screening,
+stage at diagnosis and treatment count as much.
+
+\section{Thirteen hypotheses tried in order (E4)}
+In 27,403 adults (876 cancer deaths), a lower income goes with more death from cancer:
+hazard ratio 0.91 per unit of income, on a scale from 0 to 5. To look for what explains it,
+thirteen hypotheses fixed in advance were tried one after the other, each kept only if it
+improved the ability to rank.
+
+Tobacco is found clearly, and found again in the people set aside. The blood measurement of
+cotinine, which reflects the tobacco actually inhaled, adds again to what people declare.
+The measures of one day of diet are not confirmed.
+
+\begin{remark}
+In the people set aside, the income gap shrank by 62\% once tobacco and the rest were taken
+into account. A check made afterwards on everyone: 10\% only. The first figure was a
+favourable draw. The check went against our own conclusion; it is recorded as such.
+\end{remark}
+
+\section{Eight waves pooled (E9)}
+To gain precision, eight waves of the survey (1999--2014) were pooled, with two days of
+diet instead of one. Twenty-five factors, estimated wave by wave and then combined. The
+table is that of chapter~\ref{ch:resultats}.
+
+\begin{warnbox}{How these figures were obtained}
+The registered test failed one of its controls: the last wave had only 57 cancer deaths,
+under the bar of 80 that we had set. Verdict: uninformative. As the table had been printed
+before the stop, a second pass was registered, declaring what had been seen. The figures
+come from it. They are therefore less sure than a result obtained at the first attempt.
+\end{warnbox}
+
+One wave, 2003--2004, had never been opened. Alone it gives tobacco again (2.36), the red
+cell distribution width (1.24) and albumin (0.82).
+
+\section{Diet}
+No nutrient passes the correction for 25 tests. Fibre and vitamin C go in the expected
+direction, with intervals that graze 1. It is a hint, not a result.
+
+Two serious limits: diet is recalled from memory over one or two days, a very noisy
+measurement; and food groups (fruit, vegetables, red meat, processed meat) could not be
+analysed.
+
+\begin{keybox}{Established, and not, in this chapter}
+Established in these data: a lower income goes with more death from cancer; tobacco
+explains part of it, not all; three ordinary blood tests are associated with death from
+cancer at equal tobacco; obesity probably is. Not established: an effect of diet; a cause,
+for anything.
+\end{keybox}
+
+\chapter{The epigenetic clock}
+\label{ch:horlogeE}
+
+\section{What a clock is}
+With age, the methylation of some sites of DNA changes regularly. By combining a few
+hundred sites measured in blood, an ``epigenetic age'' is computed. The gap with real age
+is called \emph{acceleration}.
+
+There are several clocks. Some were tuned to recover age (Horvath, Hannum). Others to
+predict death: GrimAge combines ten estimates read in methylation, one of which is the
+tobacco smoked in a lifetime. This detail is the key to the chapter.
+
+The survey published these clocks for 2,532 adults aged 50 or more, examined in 1999--2002
+and followed for seventeen years (271 cancer deaths).
+
+\section{An attractive result (E5)}
+Seven predictions, all confirmed:
+\begin{itemize}[leftmargin=1.4em]
+\item a lower income goes with a faster clock (correlation $-0.20$);
+\item a faster clock goes with more death from cancer later: hazard ratio 1.48 per standard
+deviation, and still 1.34 ``at equal tobacco'';
+\item this holds at low and at high income;
+\item the clock carries 29\% of the link between income and death from cancer.
+\end{itemize}
+Income, epigenome and cancer in the same people: it was the result hoped for.
+
+\section{The correction (E6)}
+``At equal tobacco'' meant: at equal declared status (never, former, current) and equal
+cotinine. But the clock contains its own estimate of lifetime smoking. So we took the clock
+apart into its ten components, writing the test \emph{before} opening the nine others.
+\begin{itemize}[leftmargin=1.4em]
+\item The estimate of smoking carries most of the link.
+\item Once it is taken into account, the clock predicts nothing more: 1.07 (0.85--1.35).
+\item None of the nine other components predicts death from cancer.
+\end{itemize}
+Methylation keeps a better record of a life of smoking than a questionnaire does. The link
+of E5 was badly measured tobacco.
+
+\begin{keybox}{The lesson of E5 and E6}
+An adjustment is only as good as the measurement of what one adjusts for. This is called
+\emph{residual confounding}. And a marker is not a cause: the clock records tobacco, it
+does not cause cancer.
+\end{keybox}
+
+\section{Tobacco speeds the clock, then it slows (E7)}
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Group & Median acceleration\\
+\midrule
+Current smokers & $+5.5$ years\\
+Quit less than 5 years ago & $+2.4$ years\\
+Quit 5 to 9 years ago & $+1.6$ years\\
+Quit 10 to 19 years ago & $+0.4$ years\\
+Quit 20 to 29 years ago & $-0.8$ years\\
+Quit 30 years ago or more & $-1.9$ years\\
+Never smoked & $-2.1$ years\\
+\bottomrule
+\end{tabular}
+\end{center}
+The effect follows the dose: in smokers, the higher the cotinine, the faster the clock.
+Twenty years after quitting, a small trace remains.
+
+\section{Corpulence too (E8)}
+To set tobacco aside, only the 1,093 people who never smoked are considered.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Body-mass index & People & Median acceleration\\
+\midrule
+18.5 to 25 & 281 & $-3.3$ years\\
+25 to 30 & 427 & $-2.6$ years\\
+30 to 35 & 225 & $-1.9$ years\\
+35 and above & 154 & $-0.4$ years\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here too there is a memory: at equal present corpulence, that of ten years earlier still
+counts. The components of the clock that carry this link are the estimates of leptin,
+inflammation, PAI-1 and blood sugar.
+
+But the next step is not shown. Neither corpulence (1.13) nor a clock built without tobacco
+(1.15) reliably predicts death from cancer in this group of 2,532 people: every interval
+contains 1. With fewer than 200 deaths an effect of that size can be neither affirmed nor
+excluded.
+
+\begin{keybox}{The link with the first book}
+The first book~\cite{livre1} looked for an epigenetic memory in a model, then in cells in
+culture. Here is an example in humans: a trace that outlasts its cause and fades slowly,
+over decades. One reservation: each person gave one blood sample. Different people are
+compared; one person is not followed in time.
+\end{keybox}
+
+\begin{keybox}{Established, and not, in this chapter}
+Established in these data: the clock records tobacco and corpulence, with dose and with a
+memory of several years; low income leaves a trace in it too. Not established: that the
+clock predicts a cancer beyond these exposures; that it causes one.
+\end{keybox}
+
+\chapter{Predicting is not detecting}
+\label{ch:predireE}
+
+\section{What a score is worth}
+The table of chapter~\ref{ch:resultats} gives the ability to rank on the people set aside:
+0.826 with age and sex, 0.846 with tobacco, then 0.841 and 0.844 when corpulence, income,
+education, diet and ten blood tests are added.
+
+Only tobacco adds reliably. The rest brings nothing measurable, and the third step does
+slightly worse than the second: sixteen more coefficients were fitted on the same number of
+deaths, and the score adjusted itself to the chance of the sample.
+
+The epigenetic clock does no better: added to age, sex and declared tobacco, it improves
+the ranking by 0.001 (E7).
+
+\section{A high hazard ratio, a mediocre ranking}
+How can a factor with a ratio of 1.3 bring nothing to the ranking? Because a risk
+multiplied by 1.3 barely moves people relative to one another: the two groups overlap
+almost entirely.
+
+In the tenth of people with the highest score, 11.5\% died of a cancer, against 3.3\%
+overall. That tenth holds 35\% of the cancer deaths. Most of this power comes from age.
+
+\section{What a screening test would need}
+A screening test is judged on three things that nothing here provides:
+\begin{itemize}[leftmargin=1.4em]
+\item a threshold, set in advance;
+\item the number of false alarms, that is, of people worried for nothing;
+\item proof, from a trial, that testing reduces deaths.
+\end{itemize}
+Moreover our data do not contain the date of diagnosis. A detection test can therefore be
+neither built nor evaluated in them.
+
+The three blood tests associated with death from cancer (high red cell distribution width,
+low albumin, high CRP) are general signs of inflammation, poor nutrition or illness already
+present. They are not specific to cancer.
+
+\begin{keybox}{Established, and not, in this chapter}
+Established in these data: for ranking people by their risk of dying of cancer, only
+tobacco adds to age and sex. Not established, and not establishable here: that a marker
+detects a cancer.
+\end{keybox}
+
+\chapter{The open leads}
+\label{ch:pistesE}
+This chapter contains no result. It lists what the inquiry left open, and what would be
+needed to go further. Everything in it is tier~X.
+
+\section{What remains unexplained}
+\begin{itemize}[leftmargin=1.4em]
+\item \textbf{The income gap.} Tobacco explains part of it. The rest may be delay in
+diagnosis, access to treatment, or occurrence itself: deaths cannot separate them.
+\item \textbf{High incomes: more cancers reported, fewer deaths.} Both are compatible if
+high incomes are screened more and survive better. Not tested.
+\item \textbf{The signal in never smokers.} The clock still weakly predicts death from
+cancer there (1.29; 1.02--1.63), on 75 deaths. Too few to conclude.
+\item \textbf{The Horvath clock.} Not built on tobacco, unrelated to income, it gives 1.15
+(0.99--1.34). A real small effect, or nothing: undecidable here.
+\item \textbf{Organic food and pesticides.} Why do buyers of organic food have slightly
+more in their urine?
+\end{itemize}
+
+\section{What might matter, and was not tested}
+On the low-income side: passive smoking, air pollution, night work, lasting stress, food
+insecurity. On the high-income side: alcohol, sun exposure, later pregnancies, more
+screening. For the epigenome: inflammation, which several components of the clock reflect.
+
+\section{The data that would be needed}
+\begin{itemize}[leftmargin=1.4em]
+\item The \emph{diagnosis} of cancer, by type, and not death alone.
+\item Several blood samples per person, to follow the clock in time.
+\item A cohort of farm workers for pesticides.
+\item A birth cohort, with exposure measured during pregnancy, for the starting question.
+\item Diet by food groups, over more than two days.
+\end{itemize}
+None of these was found in public access in individual form.
+
+\begin{keybox}{What this inquiry taught about method}
+\begin{itemize}[leftmargin=1.2em]
+\item A badly set control stops a test. The failure is kept, what was seen is declared, and
+the second pass is worth less than the first (E9).
+\item A positive result is checked by looking for what could undo it. E6 undid E5; it is
+the best result of the inquiry.
+\item A check made afterwards is recorded as such, above all when it goes against the
+conclusion (E4).
+\end{itemize}
+\end{keybox}
+
+%======================================================================
+\part{What can be proposed}
+
+\chapter{The possible models}
+\label{ch:modeles}
+This whole chapter is a proposal \tierX, except the figures taken from
+chapter~\ref{ch:resultats}.
+
+\section{Four families}
+\begin{description}[leftmargin=1.4em,style=nextline]
+\item[The simple calculator] A formula combining age, sex and tobacco. It is the classical
+survival model, called Cox's. In our data it reaches 0.846. It is readable: one sees what
+each factor weighs.
+\item[The enriched calculator] The same, with corpulence and blood tests. In our data it
+does no better, and sometimes slightly worse.
+\item[Machine learning] Random forests, boosted trees, neural networks for survival. They
+can find combinations and thresholds that a formula does not see. They need a lot of data
+and are confidently wrong when short of it.
+\item[Models on raw data] Learning directly on the hundreds of thousands of sites of an
+array, or on series of blood samples, rather than on ready-made summaries. This is where
+artificial intelligence has progressed most.
+\end{description}
+
+\section{What artificial intelligence can add, and what it cannot}
+It can:
+\begin{itemize}[leftmargin=1.4em]
+\item use data too vast for a formula: a whole array, a medical record, repeated
+measurements;
+\item spot a \emph{trajectory} rather than a value: an albumin falling over three years may
+say more than a low albumin;
+\item explain a result in plain language, and state its uncertainty.
+\end{itemize}
+It cannot:
+\begin{itemize}[leftmargin=1.4em]
+\item create information that is not in the data. Our most instructive result is there:
+adding sixteen variables to age and tobacco \emph{degraded} the ranking;
+\item replace proof. A model that ranks well in a database has not shown that it helps a
+person;
+\item correct biased data. If well-off people are screened more, a model will learn that
+being well-off ``gives'' cancer.
+\end{itemize}
+
+\begin{keybox}{The lesson of our analyses for artificial intelligence}
+The progress to expect will not come from a cleverer model applied to the same
+measurements. It will come from better data: diagnosis and not death, the type of cancer,
+repeated measurements, heredity.
+\end{keybox}
+
+\section{How a model is judged}
+\begin{description}[leftmargin=1.4em,style=nextline]
+\item[Ranking] Can it order people by risk? This is the ability to rank.
+\item[Calibration] When it says 5\%, are 5 people in 100 affected? A model can rank well
+and announce wrong figures.
+\item[Validation elsewhere] Does it work on other people, in another country, ten years
+later?
+\item[Fairness] Does it work as well for women and men, for all incomes, all origins?
+\item[Usefulness] Does anyone live better or longer because the model exists? This is the
+only question that counts, and it needs a trial.
+\end{description}
+
+\begin{exbox}{A risk of 11.5\%: a lot, or a little?}
+In the tenth of people with the highest score, 11.5\% died of a cancer in eleven years,
+against 3.3\% overall. That is three and a half times more. But 88 people in 100 of this
+``high-risk'' group did not die of it. And this group is mostly made of older people who
+smoke: nothing they did not know.
+\end{exbox}
+
+\chapter{A model held by the person}
+\label{ch:personne}
+Proposal \tierX. Nothing in this chapter has been built.
+
+\section{What it would mean}
+A tool the person keeps, where they enter their own data, and which returns an estimate of
+their risk, readable, with its uncertainty, updated over the years.
+
+\section{What it should display}
+\begin{itemize}[leftmargin=1.4em]
+\item An \textbf{absolute risk} over a period, not a ratio: ``out of 100 people like you,
+about 3 will die of a cancer within ten years''.
+\item A \textbf{range}, not a single figure.
+\item The \textbf{comparison} with a person of the same age and sex.
+\item What weighs in the result, and \textbf{what can be acted upon}.
+\item What the model \textbf{does not know}: heredity, the type of cancer.
+\end{itemize}
+
+\begin{exbox}{What the simple calculator would give, on our data}
+Percentage of people who died of a cancer in eleven years, by tenth of the score, lowest to
+highest: 0.1; 0.5; 0.3; 0.8; 0.9; 1.5; 3.9; 5.8; 8.1; 10.7. \tierC{} This describes a US
+survey and is dominated by age. It is not a scale: nobody should look for their own risk in
+it.
+\end{exbox}
+
+\section{The conditions}
+\begin{itemize}[leftmargin=1.4em]
+\item \textbf{The data stay with the person.} The computation is done on their device;
+nothing is sent without their consent.
+\item \textbf{The model is public}: formula, training data, performance, by population
+group.
+\item \textbf{It says what it is not}: neither a diagnosis nor a screening.
+\item \textbf{It refers to a doctor} for any decision.
+\end{itemize}
+
+\section{The dangers}
+\begin{description}[leftmargin=1.4em,style=nextline]
+\item[False reassurance] ``My risk is low'': and the person skips an organised screening,
+or neglects a symptom.
+\item[Useless worry] A high figure with nothing to do but worry.
+\item[Cascades of tests] A slightly abnormal value leads to a test, which leads to another,
+each with its own risks.
+\item[Inequality] The tool benefits those who already have the most access to care. Our
+data show that income counts, even at equal tobacco.
+\item[Misuse] An insurer, an employer.
+\end{description}
+
+\begin{warnbox}{What our results say about this idea}
+With the measurements we analysed, such a tool would say roughly this: ``you are this old,
+and you smoke or you do not''. The person already knows. The value of a personal model
+depends entirely on measurements we did not have.
+\end{warnbox}
+
+\chapter{A follow-up procedure: what would have to be proven}
+\label{ch:suivi}
+Proposal \tierX. This chapter describes a \emph{study}, not a programme to follow.
+
+\section{The idea}
+Repeat measurements over life --- a questionnaire, an ordinary blood sample, possibly a
+methylation array --- and see whether their evolution announces a cancer early enough to be
+of use.
+
+\section{Why it cannot be recommended today}
+\begin{itemize}[leftmargin=1.4em]
+\item In our data, neither the blood tests nor the clock improve the prediction.
+\item Our data hold one measurement per person: we tested \emph{nothing} on repeated
+measurements.
+\item Monitoring healthy people has a cost: false alarms, needless tests, cancers found
+that would never have been heard of.
+\end{itemize}
+
+\section{The study that would be needed}
+\begin{center}
+\begin{tabular}{@{}lp{10.4cm}@{}}
+\toprule
+Step & Content\\
+\midrule
+1. Question & Does a trajectory of simple measurements announce a diagnosis of cancer
+better than age and tobacco? Written before any data.\\
+2. People & Adult volunteers, of all incomes, followed for at least ten years.\\
+3. Measurements & Questionnaire and ordinary blood sample at fixed intervals; methylation
+array at the start and after some years, within research only.\\
+4. Outcome & The \emph{diagnosis} of cancer, by type, taken from a register.\\
+5. Rule & Results are not returned to participants until their value is established:
+otherwise worry and tests are created on an unknown basis.\\
+6. Controls & A sample set aside; ``blank'' comparisons; performance by population
+group.\\
+7. Next & Only if step 1 is won: a trial comparing people followed and not followed,
+judged on deaths and on harms caused.\\
+\bottomrule
+\end{tabular}
+\end{center}
+This study would take more than ten years. No shortcut is known.
+
+\section{What already exists}
+Organised screening programmes exist for a few cancers. They were evaluated by trials,
+which is true of nothing in this book. Taking part is decided with a doctor. \tierL{} Not
+checked for this book.
+
+\begin{keybox}{Established, and not, in this chapter}
+Nothing is established: it is a study plan. What is established elsewhere in this book is
+that no data analysed justify, today, a personal follow-up by blood sample or by
+methylation array.
+\end{keybox}
+
+%======================================================================
+\part{What can be done}
+
+\chapter{Reducing one's risk through life}
+\label{ch:vie}
+This chapter separates three things: what our analyses support \tierC, what health
+authorities recommend \tierL, and what is not established.
+
+\begin{warnbox}{Where the recommendations of this chapter come from}
+The general recommendations are those of the \emph{European Code Against Cancer}, published
+by the International Agency for Research on Cancer. They are cited here \textbf{from memory
+by the language model} and were not re-read in their source for this book. The reader
+should go to the official text and to their doctor.
+\end{warnbox}
+
+\section{What our analyses support}
+\begin{center}
+\begin{tabular}{@{}lp{9.6cm}@{}}
+\toprule
+Subject & What our data show\\
+\midrule
+Tobacco & The clearest factor: the rate of death from cancer is almost tripled in smokers.
+In former smokers it is about half that of smokers, and the trace in methylation is smaller
+in those who quit long ago.\\
+Corpulence & Probable: obesity 1.23 (1.04--1.45). Methylation keeps its trace, including of
+the weight of ten years earlier.\\
+Diet & Not shown with one or two days of recall. Fibre and vitamin C go in the expected
+direction, no more.\\
+Alcohol & Not shown in our data, measured over one or two days.\\
+Organic food & Buying organic does not go with fewer pesticides in urine.\\
+Physical activity, sun, vaccines & Not analysed.\\
+\bottomrule
+\end{tabular}
+\end{center}
+``Not shown'' does not mean ``without effect'': our measurements of diet and alcohol are too
+coarse to conclude.
+
+\section{What health authorities recommend}
+\tierL{} From memory, not checked.
+\begin{itemize}[leftmargin=1.4em]
+\item Do not smoke, and do not expose others to smoke.
+\item Keep a healthy weight; be active every day.
+\item Eat mostly whole grains, pulses, vegetables and fruit; limit high-calorie foods,
+sugary drinks, red meat, salt; avoid processed meat.
+\item Limit alcohol; not drinking is better.
+\item Avoid too much sun, especially for children.
+\item Protect yourself from cancer-causing substances at work; find out about radon at
+home.
+\item Have children vaccinated against hepatitis~B and papillomaviruses.
+\item Take part in the organised screenings offered.
+\end{itemize}
+
+\section{Through life}
+\begin{center}
+\begin{tabular}{@{}lp{10.2cm}@{}}
+\toprule
+Period & What counts, according to the recommendations\\
+\midrule
+Pregnancy, early childhood & No tobacco around the child; breastfeeding if possible;
+vaccination against hepatitis~B.\\
+Childhood, adolescence & Sun protection; vaccination against papillomaviruses; physical
+activity; not starting to smoke.\\
+Young adult & Not smoking, or quitting; limited alcohol; stable weight; protection at
+work.\\
+Middle age & The same; organised screenings at the planned ages; quitting tobacco is still
+useful.\\
+Old age & The same, adapted; telling a doctor about any new symptom.\\
+\bottomrule
+\end{tabular}
+\end{center}
+\tierL{} From memory, not checked. The only line that our own data directly support is that
+of tobacco.
+
+\section{What is not established}
+\begin{itemize}[leftmargin=1.4em]
+\item That acting on one's epigenetic clock reduces a risk. The clock records; nothing
+shows that it is a lever.
+\item That a repeated blood sample or a methylation array, in a healthy person, allows a
+cancer to be found earlier.
+\item That a given endocrine disruptor causes a cancer at the doses of everyday life: our
+analyses neither showed nor excluded it.
+\end{itemize}
+
+\begin{keybox}{Established, and not, in this chapter}
+Established by our data: tobacco, clearly; corpulence, probably. Recommended by health
+authorities, without our having checked it: the rest of the list. Not established: any
+benefit of a follow-up by clock or by blood sample.
+\end{keybox}
+
+\chapter{Limits, and what remains to be done by people}
+\label{ch:limites}
+\begin{itemize}[leftmargin=1.4em]
+\item \textbf{No human review.} Neither the text, nor the computations, nor the
+recommendations recalled from memory have been reviewed by a person. Dr Maurin and Aurélia
+Callens are the first intended readers.
+\item \textbf{Deaths, not diagnoses.} All cancers together; lung cancer dominates, which
+favours tobacco.
+\item \textbf{One survey}, from the United States, unweighted; eight waves are not eight
+independent studies.
+\item \textbf{One measurement per person.} Nothing on trajectories, which are the heart of
+the idea of follow-up.
+\item \textbf{No heredity, no childhood.}
+\item \textbf{No model built for real use.} Chapters~\ref{ch:modeles} to \ref{ch:suivi} are
+plans.
+\end{itemize}
+
+\section*{What falls to people}
+\begin{enumerate}[leftmargin=1.6em]
+\item Review this book, chapter~\ref{ch:vie} in particular, against the official texts.
+\item Say whether the study plan of chapter~\ref{ch:suivi} is realistic and ethical.
+\item Decide whether this text may be shown to anyone else.
+\end{enumerate}
+
+\chapter{Exercises}
+\begin{enumerate}[leftmargin=1.6em]
+\item A tool says: ``your risk is 3.5 times the average''. What information is missing to
+know whether this is serious?
+\item In our data, adding sixteen variables to age and tobacco lowered the ability to rank.
+How is that possible?
+\item Why may a model learned on deaths predict diagnoses poorly?
+\item Well-off people are screened more. What will a model learn about the link between
+income and \emph{diagnosed} cancer?
+\item Name two harms that a follow-up by blood sample can cause to a healthy person.
+\item Why, in the study plan, are results not returned to participants?
+\item Rank by tier of evidence in this book: ``smoking almost triples the rate of death
+from cancer''; ``avoid processed meat''; ``slowing one's clock reduces the risk''.
+\item A methylation array estimates lifetime smoking better than a questionnaire. To whom
+is this information useful: the person, or the researcher?
+\item A measurement gives 0.44 for ``manual against office'', with an interval of 0.41 to
+0.48. Who has the higher values? Is it established?
+\item Twenty-five factors with no effect are tested, each with a 5\% risk of false alarm.
+What is the probability of finding at least one ``significant''?
+\end{enumerate}
+
+\section*{Solutions}
+\begin{enumerate}[leftmargin=1.6em]
+\item The starting risk. 3.5 times 0.1\% is 0.35\%; 3.5 times 3\% is more than 10\%.
+\item The more coefficients are fitted on a fixed number of deaths, the more the model
+follows the chance of the sample; on other people it does worse.
+\item Death mixes occurrence, stage at diagnosis and treatment. A factor that delays
+diagnosis raises deaths without raising cancers.
+\item That being well-off raises the risk, when it only raises the chance of being
+diagnosed.
+\item A false alarm and the tests it brings; the discovery of an anomaly that would never
+have caused illness.
+\item Because their worth is not yet known: returning them would trigger decisions on an
+unknown basis, and would distort the study.
+\item Tier~C; tier~L, from memory; not established.
+\item Mostly the researcher: the person knows whether they smoked. The measurement is
+precious for adjusting an analysis.
+\item Office workers. Yes: the whole interval is under 0.5.
+\item $1-0.95^{25}\approx 0.72$: nearly three chances in four.
+\end{enumerate}
+
+\chapter*{Glossary}
+\addcontentsline{toc}{chapter}{Glossary}
+\begin{description}[leftmargin=1.4em,style=nextline]
+\item[Ability to rank] Frequency with which a score gives the higher value to the one of two
+people who had the event; 0.5 by chance, 1 at best. Also called concordance.
+\item[Absolute risk] Probability that an event occurs in a person over a given period.
+\item[Calibration] Agreement between the risk a model announces and the frequency observed.
+\item[Confounder] A variable linked both to what is studied and to what is observed, which
+can create an association without a cause.
+\item[Cotinine] A breakdown product of nicotine, measured in blood.
+\item[Cox model] The classical formula linking factors to the rate of occurrence of an
+event.
+\item[Epigenetic clock] A combination of methylation sites giving an age, or a risk, from a
+blood sample.
+\item[External validation] Checking a model on people who were not used to build it,
+preferably elsewhere and later.
+\item[Hazard ratio] Ratio of the rates of occurrence of an event between two groups.
+\item[Methylation array] A laboratory device measuring the methylation of hundreds of
+thousands of sites of DNA.
+\item[Overdiagnosis] Finding an anomaly that would never have caused a symptom.
+\item[Residual confounding] What remains of a confounder after adjusting on an imperfect
+measurement of it.
+\item[Screening] Looking for a disease in people without symptoms.
+\end{description}
+
+\begin{thebibliography}{9}\raggedright\sloppy
+\bibitem{nhanes} National Center for Health Statistics. National Health and Nutrition
+Examination Survey: public data files 1999--2014, public-use Linked Mortality Files (to
+2019), and DNA methylation epigenetic biomarkers 1999--2002. Centers for Disease Control
+and Prevention. \emph{Data files used; documentation not read in full.}
+
+\bibitem{steliarova2017} E. Steliarova-Foucher, M. Colombet, L.A.G. Ries, et al. International
+incidence of childhood cancer, 2001--10: a population-based registry study. \emph{Lancet
+Oncol.} 18:719--731, 2017. \emph{Abstract read by the AI.}
+
+\bibitem{verloop2010} J. Verloop, F.E. van Leeuwen, T.J.M. Helmerhorst, et al. Cancer risk in
+DES daughters. \emph{Cancer Causes Control} 21:999--1007, 2010. \emph{Abstract read by the
+AI.}
+
+\bibitem{livre1} X. Callens, A. Callens, H. Maurin. \emph{Epigenetic Memory as a Switch}.
+Preprint, 2026, same repository. \emph{Not reviewed by a person.}
+
+\bibitem{code} International Agency for Research on Cancer. \emph{European Code Against
+Cancer}, 4th edition. \emph{Cited from memory by the AI; not opened for this book.}
+\end{thebibliography}
+
+\end{document}
