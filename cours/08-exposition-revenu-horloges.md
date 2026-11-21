@@ -282,6 +282,33 @@ serait-il plus fort chez un homme de 55 ans que chez un homme de
 75 ans ? Propose une explication biologique et une explication qui ne
 l'est pas.
 
+## 4 terdecies. Ce que le modèle ne peut pas savoir, et d'autres pistes (E20)
+
+**Chercher fait trouver.** Le modèle de la prostate prévoyait trop peu
+de cancers pour les années récentes. La biologie n'avait pas changé :
+on s'est mis à chercher ce cancer par une prise de sang (le PSA). Avec
+un seul nombre pour « après 1990 », le compte redevient juste. Leçon :
+le nombre de cancers *diagnostiqués* dépend de la maladie et de
+l'effort pour la trouver.
+
+**Alcool et virus.** L'alcool et l'hépatite C vont dans le sens attendu
+(un peu plus de décès par cancer), sans passer le seuil. Ce sont
+pourtant des causes établies. Pourquoi ne les voit-on pas mieux ? Parce
+qu'ils causent *certains* cancers (foie, œsophage, sein), et que nous
+ne connaissons que « décès par cancer ». Pour le papillomavirus, les
+personnes testées avaient moins de 60 ans : presque aucun décès.
+
+**Les origines.** Les personnes nées hors des États-Unis meurent moins
+de cancer, à âge et tabac égaux. Ce n'est pas de la génétique : ceux
+qui migrent sont souvent en meilleure santé au départ, et vivent
+autrement. Un écart entre groupes parle d'abord des conditions de vie
+et de l'accès aux soins.
+
+Question pour le carnet : pour quels cancers un virus est-il une cause
+reconnue ? Par quel mécanisme le papillomavirus rend-il une cellule
+cancéreuse, et à quelle étape (initiation, promotion, conversion) le
+placerais-tu ?
+
 ## 5. Ce qui n'est pas établi
 
 - Aucun lien entre perturbateurs endocriniens et cancer.

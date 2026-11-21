@@ -260,7 +260,7 @@ pre-registered bar of 90 %: verdict PARTIAL
 [primer](docs/INITIATION-Aurelia.md) · [biological dossier to verify](docs/ETUDE-BIOLOGIQUE-G1.md) ·
 [eight-module course in biology and genetics built on the project](cours/README.md).
 
-## VII. Exposure, income, epigenetic clocks and cancer — nineteen pre-registered tests on public data
+## VII. Exposure, income, epigenetic clocks and cancer — twenty pre-registered tests on public data
 
 Question from the owner (2026-11-21), after a discussion with the two co-authors: are cancers, in children
 too, becoming more frequent because of endocrine disruptors, through epigenetics; and does it depend on
@@ -288,13 +288,14 @@ Written by a language model; not reviewed by a person; no clinical statement.
 | E17 | The model written at the level of the cell (initiated cell, growing clone, malignant cell), after a reading of recent work on "virtual cell" models; which cell property does smoking move | Mostly the growth of the clone (a quarter faster while smoking), clearly ahead of initiation and conversion. Calibrated on 2005–2014 (0.95, 0.86–1.03), also in former smokers by time since stopping; predicts no better than the event-count model, so both are kept. Nothing was measured in cells. One line of the log had a unit defect, corrected in a post-hoc check ([log](results/cell_level_model_log.txt), [check](results/cell_level_unit_check_log.txt)) |
 | E18 | The same cell model, asked where each factor acts (first alteration, growth of the clone, or malignant conversion): inflammation, cadmium and waist in everyone; nine disruptors and pesticides, three epigenetic measures and family history of prostate cancer where measured | The data do not tell the three sites apart for any factor. Waist circumference is kept (weak support, against expectation); the model stays calibrated (0.94, 0.85–1.02) and predicts no better. No disruptor, no epigenetic measure and no hereditary effect is shown at the corrected bar ([log](results/cell_factors_model_log.txt)) |
 | E19 | Weight at 25 and greatest weight, turned into a duration of obesity in the cell model; and the cell model on one organ, prostate cancer as told by the men, with heredity | Neither the duration of obesity nor the weight at 25 is kept, and the waist result of E18 does not hold on this sample. For the prostate, the model learnt on 1999–2006 expects too few cancers in 2007–2014 (ratio 1.32, 1.19–1.46). Smoking is not associated with prostate cancer (negative control passed). Prostate cancer in a male relative is clearly supported, without the data telling on which cell property. One line of the log had a defect, corrected in a post-hoc check ([log](results/cell_weight_prostate_log.txt), [check](results/cell_prostate_b1_check_log.txt)) |
+| E20 | The change in screening taken into the prostate model (one number for "diagnosed after 1990"); and other leads on death from cancer: alcohol, hepatitis B and C, papillomavirus, country of birth, ethnic group as recorded | With the screening term, the prostate model learnt on 1999–2006 gives the right count for 2007–2014 (1.05, 0.94–1.15, against 1.32 without); heredity holds; the recorded ethnic groups differ markedly, which reflects care and screening as much as biology. For death from cancer, alcohol and hepatitis C point in the expected direction without passing the corrected bar; hepatitis B and papillomavirus antibodies are not shown; people born outside the United States die less of cancer at equal age and smoking ([log](results/cell_leads_model_log.txt)) |
 
 **Reusable cell model.** The engine of E17–E18 is available as a standalone file, with an example and tests, for other work: [`cellmodel/`](cellmodel/README.md).
 
 Unweighted: these describe the people examined, not a population. Deaths, not diagnoses. Nothing about
-children. Pre-registrations: `protocol/PREREG-E1` to `PREREG-E19`; deviations and post-hoc checks, with
-their direction, in [`protocol/AMENDMENTS.md`](protocol/AMENDMENTS.md); ledger rows C-021 to C-039. A synthesis in French: [`docs/SYNTHESE-E1-E9.md`](docs/SYNTHESE-E1-E9.md). A second student book, in French and English, on what a personal risk model would need before being of use — a research proposal, not a health guide: [`paper/book2/`](paper/book2/README.md).
-Memos 21 to 37 to Dr Maurin (in French) in [`docs/MEMO-Dr-Maurin.md`](docs/MEMO-Dr-Maurin.md);
+children. Pre-registrations: `protocol/PREREG-E1` to `PREREG-E20`; deviations and post-hoc checks, with
+their direction, in [`protocol/AMENDMENTS.md`](protocol/AMENDMENTS.md); ledger rows C-021 to C-040. A synthesis in French: [`docs/SYNTHESE-E1-E9.md`](docs/SYNTHESE-E1-E9.md). A second student book, in French and English, on what a personal risk model would need before being of use — a research proposal, not a health guide: [`paper/book2/`](paper/book2/README.md).
+Memos 21 to 38 to Dr Maurin (in French) in [`docs/MEMO-Dr-Maurin.md`](docs/MEMO-Dr-Maurin.md);
 course module 8 in [`cours/08-exposition-revenu-horloges.md`](cours/08-exposition-revenu-horloges.md).
 
 ## ⚠️ Open items

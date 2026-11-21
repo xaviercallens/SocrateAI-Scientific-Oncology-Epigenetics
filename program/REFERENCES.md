@@ -221,3 +221,9 @@ Mathematical model of the cell population that becomes a cancer:
 
 - Cox LA. Dose-response modeling of NLRP3 inflammasome-mediated diseases: asbestos, lung cancer, and malignant mesothelioma as examples. Crit Rev Toxicol 2019;49(7):614-35. doi 10.1080/10408444.2019.1692779. Abstract read via PubMed.
 - Luebeck EG, Moolgavkar SH, Liu AY, Boynton A, Ulrich CM. Does folic acid supplementation prevent or promote colorectal cancer? Results from model-based predictions. Cancer Epidemiol Biomarkers Prev 2008;17(6):1360-7. doi 10.1158/1055-9965.EPI-07-2878. Abstract read via PubMed.
+
+## Alcohol and infections (E20; abstracts only, tier L)
+
+- Rumgay H, Shield K, Charvat H, et al. Global burden of cancer in 2020 attributable to alcohol consumption: a population-based study. Lancet Oncol 2021;22(8):1071-80. doi 10.1016/S1470-2045(21)00279-5. Abstract read via PubMed.
+- Rumgay H, Georges D, Huang Y, et al. Global burden of cancer attributable to infections in 2024: a worldwide incidence analysis. Lancet Oncol 2026;27(10):1237-48. doi 10.1016/S1470-2045(26)00307-4. Abstract read via PubMed.
+- The spread of PSA testing in the United States around 1990 is stated from general knowledge; a PubMed search made for it returned nothing and no source was read (tier X).

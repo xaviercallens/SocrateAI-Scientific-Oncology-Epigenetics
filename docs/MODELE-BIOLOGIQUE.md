@@ -212,6 +212,62 @@ Une ligne du journal calculait le nombre attendu à l'âge du diagnostic
 au lieu de l'âge à l'examen ; le chiffre ci-dessus vient d'une
 vérification faite après coup.
 
+## Le dépistage, et d'autres pistes (E20)
+
+**La prostate, avec le dépistage.** Un modèle de cellules ne sait pas
+qu'on cherche un cancer. On lui ajoute donc un nombre, hors des
+cellules : à partir de 1990, le rythme de *diagnostic* est multiplié
+par M. L'année 1990 a été fixée d'avance.
+
+| | Sans le terme | Avec le terme |
+|---|---|---|
+| Hommes atteints en 2007–2014, observés / attendus | 1,32 (1,19–1,46) | **1,05 (0,94–1,15)** |
+| Examinés avant 60 ans | 3,8 | 2,0 (13 attendus) |
+| Examinés entre 60 et 69 ans | 2,1 | 1,3 |
+| Examinés entre 70 et 79 ans | 1,2 | 1,0 |
+| Examinés à 80 ans ou plus | 0,9 | 0,8 |
+
+Le modèle tient maintenant dans le temps pour le nombre total ; il
+sous-estime encore les hommes jeunes. M vaut 5,2, mais ce n'est pas une
+mesure du dépistage : il repose sur 19 diagnostics d'avant 1990, chez
+des hommes qui ont ensuite vécu assez longtemps pour être interrogés.
+L'hérédité tient (×1,8). Les groupes d'origine notés par l'enquête
+diffèrent fortement (hommes noirs non hispaniques ×1,9 ; hommes
+d'origine mexicaine ×0,5) : un groupe moins dépisté déclare aussi moins
+de cancers.
+
+**Autres pistes, pour le décès par cancer** (modèle cellulaire fixé ;
+seuil corrigé 7,24) :
+
+| Piste | Effet sur le rythme | Soutien | Lecture |
+|---|---|---|---|
+| Alcool, forte consommation un jour dans la vie | ×1,16 | 3,8 | sens attendu, ne passe pas |
+| Alcool, verres par semaine aujourd'hui | ×0,96 | 1,5 | rien |
+| Hépatite C | ×1,48 | 4,8 | sens attendu, ne passe pas (36 décès) |
+| Hépatite B (contact ancien) | ×0,94 | 0,3 | rien |
+| Papillomavirus 16 ou 18 (anticorps) | ×0,73 | 1,4 | rien (15 décès ; moins de 60 ans) |
+| Né hors des États-Unis | ×0,73 | 14,9 | **passe** |
+| Groupe d'origine noté par l'enquête | de ×0,61 à ×1,06 | 16,5 (seuil 14,0) | **passe** |
+
+L'alcool et l'hépatite C sont des causes établies de certains cancers
+(foie, œsophage, sein). Ici, tous les cancers sont mêlés et les décès
+peu nombreux chez les personnes concernées : « ne passe pas » veut dire
+non visible, pas absent.
+
+**Sur les origines.** Le groupe est ce que la personne a répondu à
+l'enquête. Un écart reflète le revenu, l'accès aux soins, le dépistage,
+le travail, l'alimentation, autant ou plus que la biologie. Il ne dit
+rien d'une personne, ni des gènes. L'écart pour les personnes nées à
+l'étranger est connu sous le nom d'« effet du migrant en bonne santé ».
+
+**Pistes non testées** (chacune demanderait son propre test) :
+Helicobacter pylori (mesuré en 1999–2000 seulement), virus
+d'Epstein-Barr, VIH ; vie reproductive et traitements hormonaux chez la
+femme ; diabète et insuline ; activité physique ; travail de nuit ;
+aspirine et anti-inflammatoires ; soleil ; radon et pollution de l'air
+selon le lieu de vie (non public) ; la valeur du PSA elle-même (mesurée
+de 2001 à 2010).
+
 ## Et les « cellules virtuelles » ?
 
 Depuis 2025, de grands modèles appris sur des millions de cellules
@@ -248,5 +304,5 @@ des personnes.
   une seule fois.
 - Il porte sur le décès par cancer, tous types confondus, chez des
   adultes américains, sans pondération.
-- Les vagues de test ont été lues plusieurs fois (E13 à E19).
+- Les vagues de test ont été lues plusieurs fois (E13 à E20).
 - Il ne dit rien des cancers de l'enfant.

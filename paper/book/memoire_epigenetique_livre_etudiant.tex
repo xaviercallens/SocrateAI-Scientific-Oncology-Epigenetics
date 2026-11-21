@@ -1118,7 +1118,7 @@ perturbent les hormones pourraient-ils en être une cause, par l'épigénétique
 dépend-il du métier, du revenu, de l'alimentation ? Peut-on le voir dans des données
 publiques ?
 
-Cette partie rend compte de dix-neuf analyses, toutes écrites avant de regarder les données.
+Cette partie rend compte de vingt analyses, toutes écrites avant de regarder les données.
 Tout y est de niveau~C, sauf mention contraire. Elle a été écrite par un modèle de langage
 et n'a pas été relue par une personne.
 
@@ -1965,6 +1965,44 @@ dépistage par PSA a changé pendant ces années ; un modèle de cellules n'en s
 \end{itemize}
 Ici encore, une ligne du journal était fausse (le nombre attendu était calculé à l'âge du
 diagnostic) ; le chiffre vient d'une vérification déclarée après coup.
+
+\section{Le dépistage, et d'autres pistes (E20)}
+\textbf{Chercher fait trouver.} Un modèle de cellules ne sait pas qu'on cherche un cancer.
+On lui a ajouté un nombre, hors des cellules : à partir de 1990 (année fixée d'avance), le
+rythme de \emph{diagnostic} du cancer de la prostate est multiplié par $M$. Réglé sur
+1999--2006, le modèle donne alors 324 hommes atteints en 2007--2014 pour 342 observés
+(1,05 ; 0,94--1,15), contre 1,32 sans ce terme. Il sous-estime encore les hommes de moins
+de 70 ans. $M$ vaut 5,2, mais ce n'est pas une mesure du dépistage : il repose sur
+19 diagnostics d'avant 1990, chez des hommes encore en vie dix ans après. L'antécédent
+familial tient ($\times 1{,}8$).
+
+\textbf{Autres pistes, pour le décès par cancer} (modèle cellulaire fixé ; seuil corrigé
+7,24) :
+\begin{center}
+\begin{tabular}{p{0.44\textwidth}lp{0.28\textwidth}}
+\toprule
+Piste & Effet, soutien & Lecture\\
+\midrule
+Alcool, forte consommation dans la vie & $\times 1{,}16$ ; 3,8 & sens attendu, ne passe pas\\
+Alcool, verres par semaine aujourd'hui & $\times 0{,}96$ ; 1,5 & rien\\
+Hépatite C & $\times 1{,}48$ ; 4,8 & sens attendu, ne passe pas\\
+Hépatite B (contact ancien) & $\times 0{,}94$ ; 0,3 & rien\\
+Papillomavirus 16 ou 18 (anticorps) & $\times 0{,}73$ ; 1,4 & rien (15 décès)\\
+Né hors des États-Unis & $\times 0{,}73$ ; 14,9 & passe\\
+Groupe d'origine noté par l'enquête & 16,5 (seuil 14,0) & passe\\
+\bottomrule
+\end{tabular}
+\end{center}
+L'alcool et l'hépatite C sont des causes établies de \emph{certains} cancers ; ici tous les
+cancers sont mêlés, et « ne passe pas » veut dire non visible, pas absent. Le groupe
+d'origine est ce que la personne a répondu : un écart reflète le revenu, l'accès aux
+soins, le dépistage et le mode de vie autant que la biologie, et ne dit rien d'une personne
+ni des gènes.
+
+En préparant ce test, un défaut a été trouvé dans un programme antérieur : les fichiers
+stockent le zéro comme un nombre minuscule, et jusqu'à 995 personnes « jamais fumeur
+régulier » avaient été exclues des échantillons des tests E14 à E19. Aucune valeur n'est
+fausse ; c'est signalé, non recalculé.
 
 \section{Et les « cellules virtuelles » ?}
 Depuis 2025, de grands modèles appris sur des millions de cellules prédisent comment

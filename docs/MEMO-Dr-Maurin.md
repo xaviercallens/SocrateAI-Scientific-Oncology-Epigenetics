@@ -1738,3 +1738,45 @@ Aucune avant vos relectures.
 
 Bien à toi,
 Xavier
+
+
+## Trente-huitième envoi — 21 novembre 2026
+
+Cher Henry,
+
+**1. Ce qui a été fait depuis le dernier mémo**
+J'ai tenu compte du dépistage par PSA dans le modèle de la prostate, et
+essayé d'autres pistes pour le décès par cancer : alcool, hépatites B
+et C, papillomavirus, origines (test E20).
+
+**2. Ce que cela établit, et ce que cela n'établit pas**
+- Prostate : avec un seul nombre pour « diagnostiqué après 1990 », le
+  modèle retrouve le nombre d'hommes atteints en 2007–2014 (342
+  observés pour 324 prévus, contre 259 avant). Il sous-estime encore
+  les hommes de moins de 70 ans.
+- L'antécédent familial tient (×1,8).
+- Alcool (forte consommation dans la vie, ×1,16) et hépatite C (×1,48) :
+  dans le sens attendu, mais sous le seuil fixé. Non montrés.
+- Hépatite B ancienne, anticorps contre le papillomavirus : rien.
+- Les personnes nées hors des États-Unis meurent moins de cancer à âge
+  et tabac égaux (×0,73).
+
+**3. Ce qui reste incertain, et pourquoi**
+Le nombre trouvé pour le dépistage (×5) n'en est pas une mesure : il
+repose sur 19 diagnostics d'avant 1990, chez des hommes encore en vie
+dix ans après. Tous les cancers restent mêlés pour l'alcool et les
+virus. J'ai aussi trouvé un défaut dans un programme antérieur : environ
+mille personnes « jamais fumeur régulier » avaient été écartées des
+échantillons par erreur. Aucun chiffre n'est faux, mais je le signale.
+
+**4. Ma question pour toi**
+Quelles autres pistes te paraissent les plus sérieuses parmi : la vie
+reproductive et les traitements hormonaux chez la femme, le diabète,
+Helicobacter pylori, l'aspirine, le travail de nuit ? Et laquelle
+écarterais-tu d'emblée ?
+
+**5. Prochaine étape**
+Aucune avant vos relectures.
+
+Bien à toi,
+Xavier

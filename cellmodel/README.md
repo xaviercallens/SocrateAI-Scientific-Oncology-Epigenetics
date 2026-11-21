@@ -58,7 +58,7 @@ is fixed from outside.
 
 ## What we learnt using it (and what it cannot do)
 
-From [our tests E17–E19](../docs/MODELE-BIOLOGIQUE.md), on public US survey data:
+From [our tests E17–E20](../docs/MODELE-BIOLOGIQUE.md), on public US survey data:
 
 - With **dated** exposures (age at starting and stopping smoking) the data favour one site
   (clonal growth) over the others. With a factor measured **once** (waist, inflammation,
@@ -71,7 +71,8 @@ From [our tests E17–E19](../docs/MODELE-BIOLOGIQUE.md), on public US survey da
 - All cancers mixed blur everything. Use it organ by organ where you can. On one organ
   (prostate, diagnoses told by the men, test E19) heredity appeared clearly and smoking did
   not, as expected; but the model learnt on early years expected too few cancers later.
-  A cell model knows nothing of screening.
+  A cell model knows nothing of screening: one detection factor outside the cells, for
+  diagnoses after 1990, brought the later count back in line (test E20).
 - A weak result (waist, E18) did not hold on a slightly different sample (E19).
 
 ## How to contribute

@@ -320,6 +320,26 @@ coup : `results/cell_prostate_b1_check_log.txt`.
 - Une ligne du journal avait un défaut (âge du diagnostic au lieu de
   l'âge à l'examen), corrigé par une vérification déclarée.
 
+## 6 undecies. Dépistage, alcool, origines, virus (E20, ajouté après coup)
+
+Journal : `results/cell_leads_model_log.txt`.
+
+- **Prostate et dépistage** : avec un seul nombre pour « diagnostiqué
+  après 1990 », le modèle réglé sur 1999–2006 retrouve le nombre
+  d'hommes atteints en 2007–2014 (1,05 ; 0,94–1,15, contre 1,32 sans).
+  Il sous-estime encore les hommes de moins de 70 ans. L'hérédité tient.
+- **Alcool** (×1,16) et **hépatite C** (×1,48) : sens attendu, sous le
+  seuil corrigé. Non montrés, non absents.
+- **Hépatite B, papillomavirus** (anticorps) : rien.
+- **Origines** : les personnes nées hors des États-Unis meurent moins de
+  cancer à âge et tabac égaux (×0,73) ; les groupes notés par l'enquête
+  diffèrent. Cela reflète les conditions de vie et de soins autant que
+  la biologie.
+- **Défaut trouvé dans un script antérieur** : le zéro est stocké comme
+  un nombre minuscule dans les fichiers ; jusqu'à 995 personnes « jamais
+  fumeur régulier » ont été exclues des échantillons de E14 à E19.
+  Aucune valeur fausse ; non recalculé.
+
 ## 7. Ce que tout cela ne dit pas
 
 - Aucune cause n'est démontrée : ce sont des associations.

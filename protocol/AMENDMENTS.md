@@ -1150,3 +1150,48 @@ One run of `sim/cell_weight_prostate.py`; the log is not edited. Notes:
   cancer, unlike all earlier tests; the body-mass index at 25 is read
   on men aged 27 or more.
 - The self-test took 33 minutes.
+
+## E20 — screening era; alcohol, origins, viruses (2026-11-21)
+
+One run of `sim/cell_leads_model.py`; nothing changed after it. Two
+edits were made after the first self-test and before any data was read,
+in parts the self-test does not exercise (the alcohol zero, below; the
+E19 reproduction made with the E19 fitting routine). The self-test was
+run again on the final file, with the same output. Notes:
+
+- **A defect found in earlier scripts while preparing this one.** The
+  survey's transport files store 0 as a number near 5e-79, not as 0.
+  `years_smoked` (written for E14) tests "age started = 0" (never
+  smoked regularly) with an equality that therefore never holds. Up to
+  995 people over the eight waves who smoked 100 cigarettes but never
+  regularly were **excluded** from the samples of E14 to E19 (their
+  years smoked were left unknown) instead of being counted with 0 year.
+  No value is wrong; the samples are slightly smaller and miss a group
+  of very light smokers. Direction unknown, expected small. The earlier
+  tests are not rerun (their controls reproduce one another on that
+  sample); a future test should correct `years_smoked` and say what
+  changes. The same trap was avoided here for "no drink in the past
+  year".
+- **M = 5.23 is not a measure of screening.** It rests on 19 diagnoses
+  before 1990 in the fitting waves, among men who then lived ten years
+  or more to be examined: survival and screening are mixed. What is
+  shown is narrower: one number for "after 1990", learnt on 1999–2006,
+  brings the count of 2007–2014 from 1.32 to 1.05 (0.94–1.15).
+- A3 passes on the registered rule (bands with at least 20 expected);
+  the band under 60 has 13.2 expected and 26 observed (1.97) and the
+  band 60–69 stands at 1.34. The model still under-predicts younger
+  men in the later waves. The model expected A3 to fail.
+- The model expected HPV 16/18 to be UNINFORMATIVE; 149 deaths and 15
+  among the positive made it informative; it does not pass (× 0.73).
+  Serology misses most infections and the people tested were under 60.
+- B1 and B2 failed against the model's expectation: lifetime heavy
+  drinking × 1.16 (3.76) and hepatitis C × 1.48 (4.81) are in the
+  expected direction and exceed neither the corrected bar (7.24) nor,
+  for alcohol, the uncorrected one. Not shown; not absent.
+- Origins: the two measures pass (born outside the United States
+  × 0.73; ethnic group 16.46 on 4 degrees of freedom). For prostate
+  cancer the differences are larger (non-Hispanic Black men × 1.87,
+  Mexican American men × 0.47). These are records of the person's own
+  answer; they reflect income, access to care, screening, exposures
+  and diet as much as biology. For prostate cancer **told by the man**,
+  a group that is screened less also reports fewer cancers.
