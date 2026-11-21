@@ -25,8 +25,8 @@ chacun, ce que des données publiques permettent de dire.
 
 ## 2. Ce qui a été trouvé
 
-Huit tests, tous écrits avant de regarder les données (dossier `protocol/`,
-fichiers `PREREG-E1` à `PREREG-E8`). Les journaux sont dans `results/`.
+Neuf tests, tous écrits avant de regarder les données (dossier `protocol/`,
+fichiers `PREREG-E1` à `PREREG-E9`). Les journaux sont dans `results/`.
 
 | Test | Question | Réponse |
 |---|---|---|
@@ -38,6 +38,7 @@ fichiers `PREREG-E1` à `PREREG-E8`). Les journaux sont dans `results/`.
 | E5 | Une horloge épigénétique relie-t-elle revenu et cancer ? | Oui en apparence |
 | E6 | Quelle partie de l'horloge ? | Celle qui enregistre le tabac. E5 est corrigé |
 | E8 | La corpulence accélère-t-elle l'horloge, et cela mène-t-il au cancer ? | Oui pour l'horloge (avec la dose, et une trace du poids passé). Non établi pour le cancer |
+| E9 | En regroupant huit vagues de l'enquête, quels facteurs restent ? | Le tabac, nettement ; trois analyses de sang courantes ; pas l'alimentation. Rien ne détecte un cancer |
 | E7 | L'horloge annonce-t-elle mieux le décès par cancer qu'une prise de sang courante ? | Non : ni l'une ni l'autre n'ajoute à l'âge, au sexe et au tabac déclaré |
 
 ## 3. Ce qu'est une horloge épigénétique
@@ -103,6 +104,18 @@ ni exclure un effet de cette taille.
 
 « Non montré » n'est pas « montré absent » : c'est la différence entre
 *réfuté* et *non concluant* du module 5.
+
+## 4 quater. Regrouper, et corriger pour le nombre de tests (E9)
+
+Quand on teste 25 facteurs, on en trouve un « significatif » par hasard
+plus d'une fois sur deux. D'où une barre plus haute (correction de
+Bonferroni). Après correction, il reste le tabac et trois analyses de sang
+courantes ; l'obésité et le revenu ne passent pas, bien que leur
+intervalle ordinaire exclue 1.
+
+Autre leçon : le test enregistré a échoué sur un contrôle mal réglé. On a
+gardé l'échec, déclaré ce qu'on avait déjà vu, et refait une passe plus
+faible. La synthèse complète est dans `docs/SYNTHESE-E1-E9.md`.
 
 ## 5. Ce qui n'est pas établi
 

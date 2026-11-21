@@ -28,7 +28,7 @@ dont on a besoin, puis la manière de vérifier ce qu'on croit savoir.
 | [5](05-verifier.md) | Comment on se trompe, comment on le voit | 2 h | Analyse d'une des cinq erreurs du projet |
 | [6](06-chiffres-medicaux.md) | Lire un chiffre médical | 2 h | Classement de dix intervalles |
 | [7](07-lecture-guidee.md) | Lire un article de recherche | 4 h et plus | Une fiche de lecture |
-| [8](08-exposition-revenu-horloges.md) | Exposition, revenu et horloges épigénétiques | 2 h | Six réponses au carnet sur les tests E1 à E8 |
+| [8](08-exposition-revenu-horloges.md) | Exposition, revenu et horloges épigénétiques | 2 h | Six réponses au carnet sur les tests E1 à E9 |
 | [TP](TP-donnees-reelles.md) | Des données réelles : la méthylation est-elle bimodale ? (après le module 2) | 1 h | Ta lecture d'un histogramme et d'un verdict « partiel » |
 | [TP](TP-verification.md) | Vérifier dix valeurs dans les articles (après le module 6) | 2 à 3 h | `data/verification/aurelia.psv` : la première vérification humaine du projet |
 

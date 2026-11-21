@@ -1,0 +1,154 @@
+# Synthèse des tests E1 à E9 : exposition, revenu, alimentation, horloge épigénétique et décès par cancer
+
+**21 novembre 2026. Rédigée par un modèle de langage (Claude, Anthropic) à
+la demande de Xavier Callens. Non relue par une personne. Niveau C
+(calculé) ; chaque chiffre renvoie à un journal du dossier `results/`.**
+
+**Ce document n'est pas un avis médical. Aucun marqueur décrit ici ne
+détecte un cancer, et rien ici ne doit orienter une prise de sang, un
+régime ou une décision de soin.**
+
+## 1. Ce qui a été fait
+
+Neuf tests écrits avant de regarder les données (`protocol/PREREG-E1` à
+`E9`), sur des données publiques : une expérience sur cellules (GEO) et
+l'enquête de santé américaine NHANES, 1999–2014, reliée aux décès jusqu'en
+2019. Les écarts au plan, avec leur sens, sont dans
+`protocol/AMENDMENTS.md`.
+
+Le critère suivi est le **décès par cancer**, tous cancers confondus. Ce
+n'est ni la survenue d'un cancer, ni son diagnostic.
+
+## 2. Les facteurs, classés par solidité
+
+Regroupement de huit vagues de l'enquête (37 763 adultes sans cancer
+antérieur, 1 230 décès par cancer, 11 ans de suivi médian). Rapport de
+risque de décès par cancer, intervalle à 95 %. Sauf pour le tabac, tout
+est calculé à tabac égal (statut déclaré et cotinine). Journal :
+`results/pooled_risk_factors_b_log.txt`.
+
+**Solides (résistent à la correction pour 25 facteurs testés)**
+
+| Facteur | Rapport de risque |
+|---|---|
+| Fumeur actuel contre jamais fumé | 2,88 (2,38–3,49) |
+| Ancien fumeur contre jamais fumé | 1,47 (1,23–1,77) |
+| Cotinine sanguine, par écart-type | 1,49 (1,41–1,58) |
+| Indice de distribution des globules rouges (IDR), par écart-type | 1,23 (1,16–1,32) |
+| Albumine, par écart-type | 0,80 (0,71–0,89) |
+| CRP, par écart-type | 1,17 (1,06–1,29), de justesse |
+
+**Probables (intervalle à 95 % hors de 1, mais ne résistent pas à la
+correction)**
+
+| Facteur | Rapport de risque |
+|---|---|
+| Revenu bas contre revenu élevé | 1,43 (1,13–1,80) |
+| Obésité (IMC ≥ 30) contre IMC 18,5–25 | 1,23 (1,04–1,45) |
+| Tour de taille, par écart-type | 1,10 (1,02–1,19) |
+| Hémoglobine, par écart-type | 0,88 (0,80–0,98) |
+| Créatinine, par écart-type | 1,06 (1,01–1,12) |
+| Vitamine C alimentaire, par écart-type | 0,94 (0,88–0,995) |
+
+**Non montrés**
+
+Fibres 0,92 (0,84–1,00) ; sucres 1,04 ; graisses saturées 1,03 ; sodium
+1,00 ; alcool d'un ou deux jours 0,96 ; HbA1c 1,00 ; volume globulaire
+moyen 1,06 ; globules blancs 1,08 ; lymphocytes 0,99 ; plaquettes 1,01 ;
+surpoids (IMC 25–30) 1,05 ; niveau d'études 1,26 (0,95–1,66).
+
+La vague 2003–2004, jamais utilisée auparavant, redonne seule le tabac
+(2,36 ; 1,59–3,49), l'IDR (1,24) et l'albumine (0,82).
+
+## 3. L'alimentation
+
+Deux journées de rappel alimentaire au lieu d'une, sur huit vagues.
+Aucun nutriment ne passe la correction. Fibres et vitamine C vont dans le
+sens attendu (moins de décès) avec des intervalles qui frôlent 1 ; en
+écartant les deux premières années de suivi, les fibres donnent 0,90
+(0,83–0,97). C'est un indice, pas un résultat.
+
+Les groupes d'aliments (fruits, légumes, viande rouge, charcuterie) n'ont
+pas pu être analysés : les fichiers publics sont des archives exécutables
+qui n'ont pas été ouvertes.
+
+## 4. L'horloge épigénétique
+
+Mesurée chez 2 532 adultes de 50 ans et plus (1999–2002). Elle n'est pas
+dans le regroupement ci-dessus.
+
+| Question | Réponse | Test |
+|---|---|---|
+| Le tabac accélère-t-il l'horloge ? | Oui, avec la dose (+5,5 ans chez les fumeurs, −2,1 chez les non-fumeurs) | E7 |
+| Ralentit-elle après l'arrêt ? | Oui, sur des dizaines d'années ; une trace reste à 20 ans | E7 |
+| La corpulence l'accélère-t-elle ? | Oui, chez les non-fumeurs, palier par palier, avec une trace du poids d'il y a dix ans | E8 |
+| Le bas revenu l'accélère-t-il ? | Oui (−0,20 ; −0,14 à tabac déclaré égal) | E5 |
+| Annonce-t-elle le décès par cancer ? | Oui en apparence (1,48), mais ce lien est l'estimation du tabac qu'elle contient (1,07 une fois celle-ci retirée) | E5, E6 |
+| Améliore-t-elle le classement des personnes ? | Non (+0,001) | E7 |
+| Une horloge sans tabac annonce-t-elle le cancer ? | Non montré (1,15 ; 0,99–1,34) | E8 |
+
+L'horloge est un bon **enregistreur** des expositions passées (tabac,
+corpulence). Elle n'est pas, dans ces données, un indicateur de cancer
+futur au-delà de ces expositions.
+
+## 5. Peut-on prédire ? Ce que vaut un score combiné
+
+Score réglé sur 60 % des personnes et lu sur les 40 % restants (15 105
+adultes, 492 décès par cancer). La mesure est la capacité à classer
+correctement deux personnes (0,5 = hasard, 1 = parfait).
+
+| Ce que l'on connaît | Capacité à classer |
+|---|---|
+| Âge et sexe | 0,826 |
+| + tabac | 0,846 |
+| + corpulence, revenu, études, alimentation | 0,841 |
+| + dix analyses de sang | 0,844 |
+
+- Seul le tabac améliore le classement de façon sûre (+0,020).
+- Le reste n'ajoute rien de mesurable, et la deuxième étape le dégrade
+  légèrement (trop de coefficients pour le nombre de décès).
+- Le dixième des personnes au score le plus élevé regroupe 35 % des
+  décès par cancer, et 11,5 % de ce dixième est mort d'un cancer, contre
+  3,3 % dans l'ensemble. **L'essentiel de ce pouvoir vient de l'âge.**
+
+## 6. « Des marqueurs pour prédire et détecter en avance » : la réponse honnête
+
+**Détecter : non.** Aucune de ces données ne contient le moment du
+diagnostic. On ne peut pas y construire, ni y évaluer, un test de
+détection.
+
+**Prédire un risque : très peu au-delà de l'âge et du tabac.** Trois
+analyses courantes sont associées au décès par cancer à tabac égal : IDR
+élevé, albumine basse, CRP élevée. Ce sont des signes généraux
+d'inflammation, de dénutrition ou de maladie déjà présente ; ils ne sont
+pas propres au cancer et n'améliorent pas le classement des personnes.
+
+Un test de dépistage se juge sur d'autres critères, qu'aucune analyse
+d'ici ne fournit : un seuil, le nombre de fausses alertes, et la preuve
+que tester réduit les décès.
+
+## 7. Ce que tout cela ne dit pas
+
+- Aucune cause n'est démontrée : ce sont des associations.
+- Rien sur les perturbateurs endocriniens et le cancer (E1 à E3 : non
+  montré), ni sur l'enfant.
+- Les huit vagues viennent d'une même enquête ; leur accord vaut moins
+  que celui d'équipes indépendantes.
+- Données américaines, non pondérées, une seule prise de sang.
+- Le test E9 enregistré a échoué sur un contrôle ; les chiffres viennent
+  d'une seconde passe déclarée après cet échec, dont la première partie
+  avait été vue.
+
+## 8. Où trouver le détail
+
+| Test | Journal |
+|---|---|
+| E1 cellules exposées | `results/exposure_methylation_log.txt` |
+| E2 travail et revenu | `results/exposure_work_income_log.txt` |
+| E3 pesticides, bio | `results/pesticides_organic_log.txt` |
+| E4 revenu, alimentation, cancer | `results/autoresearch_income_diet_log.txt` |
+| E5 horloges, revenu, cancer | `results/epigenetic_clocks_log.txt` |
+| E6 composantes de l'horloge | `results/grimage_components_log.txt` |
+| E7 horloge, tabac, prises de sang | `results/clock_vs_blood_log.txt` |
+| E8 corpulence et horloge | `results/corpulence_clock_log.txt` |
+| E9 regroupement de huit vagues | `results/pooled_risk_factors_b_log.txt` |

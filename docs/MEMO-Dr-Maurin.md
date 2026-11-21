@@ -1321,3 +1321,46 @@ Aucune avant vos relectures.
 
 Bien à toi,
 Xavier
+
+## Vingt-huitième envoi — 21 novembre 2026
+
+Cher Henry,
+
+**1. Ce qui a été fait depuis le dernier mémo**
+J'ai demandé un regroupement de tout ce qui précède : huit vagues de
+l'enquête américaine (1999–2014), 37 763 adultes sans cancer antérieur,
+1 230 décès par cancer, avec cette fois deux journées d'alimentation.
+Vingt-cinq facteurs, chacun estimé vague par vague puis regroupé (test
+E9). Une synthèse en français est dans `docs/SYNTHESE-E1-E9.md`.
+
+**2. Ce que cela établit, et ce que cela n'établit pas**
+- Le test enregistré a échoué sur un contrôle (trop peu de décès dans la
+  dernière vague). Les chiffres viennent d'une seconde passe, déclarée
+  après coup, plus faible.
+- Tabac : fumeur 2,88 (2,38–3,49), ancien fumeur 1,47, cotinine 1,49.
+- À tabac égal, trois analyses courantes résistent à la correction pour
+  25 tests : indice de distribution des globules rouges 1,23, albumine
+  0,80, CRP 1,17.
+- Probables, sans résister à la correction : bas revenu 1,43, obésité
+  1,23, tour de taille 1,10.
+- Alimentation : aucun nutriment ne passe. Fibres (0,92) et vitamine C
+  (0,94) vont dans le sens attendu, sans plus.
+- Pour classer les personnes, seul le tabac ajoute à l'âge et au sexe.
+  Ni la corpulence, ni l'alimentation, ni dix analyses de sang.
+- Aucun de ces marqueurs ne détecte un cancer : ce sont des décès, des
+  années après une seule prise de sang.
+
+**3. Ce qui reste incertain, et pourquoi**
+Huit vagues d'une même enquête ne sont pas huit études indépendantes.
+Les groupes d'aliments n'ont pas pu être analysés.
+
+**4. Ma question pour toi**
+IDR élevé, albumine basse, CRP élevée : y lis-tu un cancer déjà là et
+non diagnostiqué, ou un terrain général ? Ces trois signes restent
+présents quand on écarte les deux premières années de suivi.
+
+**5. Prochaine étape**
+Aucune avant vos relectures.
+
+Bien à toi,
+Xavier
