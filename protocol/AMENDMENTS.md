@@ -787,3 +787,27 @@ registration), cancer death per standard deviation of acceleration:
   (1.143, interval through 1) while GrimAge2 still does (1.316), on 75
   deaths only.
 - M7 is confirmed but small (-0.058).
+
+## 2026-11-21 — E6, after the run
+
+`sim/grimage_components.py`, one run, no code change.
+
+- **E6 corrects the reading of E5.** E5's "beyond measured tobacco"
+  (1.337) used declared status and cotinine. With the methylation
+  estimate of pack-years added, GrimAge2 acceleration no longer predicts
+  death from cancer (1.068, 0.847 to 1.345), and none of the nine other
+  components does. The E5 verdict line stays as printed; ledger row
+  C-025 now points to C-026.
+- Caveat on N3: the pack-years estimate is one of the components of
+  GrimAge2, so adjusting for it removes part of the clock from itself.
+  The component table (N2) does not have that problem and gives the same
+  answer.
+- Not foreseen: several components go with lower income at fixed tobacco
+  (B2M, cystatin C, TIMP1, CRP, HbA1c) without predicting cancer death.
+  Lower income does leave a trace in blood methylation beyond tobacco;
+  it is the step to cancer death that is not shown.
+- Not foreseen: measured HbA1c has a hazard ratio below 1 (0.812, upper
+  bound 0.995). Descriptive, one of many lines; not interpreted.
+- The summary line of N4 reads "REFUTED" because it required both lead
+  and body-mass index; body-mass index alone is clearly associated
+  (+0.218).

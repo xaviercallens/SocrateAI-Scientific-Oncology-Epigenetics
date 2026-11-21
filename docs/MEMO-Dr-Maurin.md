@@ -1200,3 +1200,45 @@ Aucune avant vos relectures.
 
 Bien à toi,
 Xavier
+
+## Vingt-cinquième envoi — 21 novembre 2026
+
+Cher Henry,
+
+**1. Ce qui a été fait depuis le dernier mémo**
+Le mémo précédent annonçait un résultat positif : l'horloge épigénétique
+GrimAge2 reliait bas revenu et décès par cancer, « même à tabac égal ».
+J'ai fait décomposer cette horloge en ses dix composantes (test E6,
+enregistré à l'avance). **Ce test corrige le précédent.**
+
+**2. Ce que cela établit, et ce que cela n'établit pas**
+- L'une des dix composantes est une estimation du tabagisme cumulé lue
+  dans la méthylation. C'est elle qui porte l'essentiel du lien.
+- Une fois cette estimation prise en compte, en plus du tabac déclaré et
+  de la cotinine, l'horloge ne prédit plus le décès par cancer (1,07 ;
+  0,85 à 1,35). Aucune des neuf autres composantes ne le prédit.
+- Le « à tabac égal » du mémo précédent reposait sur le questionnaire :
+  il sous-estimait le tabac. La méthylation mesure mieux la dose d'une
+  vie que la déclaration.
+- Ce qui reste vrai : le bas revenu laisse une trace dans la méthylation
+  du sang au-delà du tabac (inflammation, fonction rénale, glycémie),
+  mais cette trace-là n'annonce pas le décès par cancer dans ces données.
+- La corpulence va nettement avec l'accélération de l'horloge ; le plomb,
+  non.
+- Chez les non-fumeurs, un signal faible subsiste (1,29 ; 1,02 à 1,63),
+  sur peu de décès. Je ne le tiens pas pour établi.
+
+**3. Ce qui reste incertain, et pourquoi**
+Retirer d'une horloge l'une de ses propres composantes est en partie
+circulaire ; mais le tableau composante par composante donne la même
+réponse.
+
+**4. Ma question pour toi**
+Que la méthylation « se souvienne » du tabac mieux que le patient : est-ce
+connu en clinique, et cela te paraît-il utilisable ?
+
+**5. Prochaine étape**
+Aucune avant vos relectures.
+
+Bien à toi,
+Xavier
