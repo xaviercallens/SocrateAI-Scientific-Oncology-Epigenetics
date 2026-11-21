@@ -1544,3 +1544,40 @@ Aucune avant vos relectures.
 
 Bien à toi,
 Xavier
+
+## Trente-troisième envoi — 21 novembre 2026
+
+Cher Henry,
+
+**1. Ce qui a été fait depuis le dernier mémo**
+Nous avons ajouté au modèle biologique l'effet d'entrée vu la dernière
+fois : juste après l'examen, des décès par cancer manquent, puis ce
+manque s'efface. Test E15 : réglé sur 1999–2004, lu sur 2005–2014.
+
+**2. Ce que cela établit, et ce que cela n'établit pas**
+- À un an de l'examen, le modèle compte 47 % des décès par cancer
+  attendus pour l'âge ; à deux ans 63 % ; à cinq ans 88 %.
+- Sur 2005–2014 : 457 décès observés pour 482 attendus, rapport 0,95
+  (0,86 à 1,03). L'excès de 9 % est ramené à 5 %, et n'est plus
+  distinguable de zéro.
+- En écartant simplement les cinq premières années de suivi, sans terme
+  d'entrée : même rapport, 0,95 (0,85 à 1,06).
+- Les années fumées gardent le même poids : un quart d'année d'âge par
+  année fumée (0,15 à 0,35).
+- Cela ne montre pas que le modèle est vrai, ni une cause.
+
+**3. Ce qui reste incertain, et pourquoi**
+La forme de ce terme a été choisie après avoir vu les données du test
+précédent ; seuls ses nombres sont appris à l'avance. Le délai de 2,7
+ans est très imprécis (1 à 7 ans) et n'est pas une durée de maladie.
+
+**4. Ma question pour toi**
+Un délai de deux à trois ans entre un examen sans cancer connu et le
+retour à une mortalité par cancer « normale pour l'âge » : est-ce
+l'ordre de grandeur que tu attendrais ?
+
+**5. Prochaine étape**
+Aucune avant vos relectures.
+
+Bien à toi,
+Xavier

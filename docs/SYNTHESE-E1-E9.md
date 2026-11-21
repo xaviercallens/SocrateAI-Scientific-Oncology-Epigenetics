@@ -221,6 +221,25 @@ Journal : `results/mechanistic_model_v2_log.txt`.
   Siegel 2020, résumé seul) vient en grande partie du recul du tabac,
   que le modèle porte déjà dans ses mesures. Non testé.
 
+## 6 sexies. L'effet d'entrée modélisé (E15, ajouté après coup)
+
+Le modèle reçoit un terme de plus : juste après l'examen, une part b des
+décès par cancer manque, et ce manque s'efface en s années. Réglé sur
+1999–2004, lu sur 2005–2014. Journal : `results/entry_effect_model_log.txt`.
+
+- b = 0,76 (0,37–0,95) ; s = 2,7 ans (1,0–7,3). À un an de l'examen, le
+  modèle compte 47 % des décès attendus ; à cinq ans, 88 %.
+- Décès observés / attendus sur 2005–2014 : 0,95 (0,86–1,03).
+  L'intervalle contient 1 ; il reste 5 % de trop en valeur centrale.
+- En écartant simplement les cinq premières années de suivi, sans aucun
+  terme d'entrée : 0,95 (0,85–1,06). Le résultat ne dépend donc pas de
+  la forme choisie.
+- Les années fumées : 0,25 année d'âge par année fumée (0,15–0,35),
+  inchangé.
+- Réserve : la forme du terme a été choisie après avoir vu E14, y
+  compris sur les vagues de test. Seuls ses nombres sont appris sur les
+  premières vagues.
+
 ## 7. Ce que tout cela ne dit pas
 
 - Aucune cause n'est démontrée : ce sont des associations.

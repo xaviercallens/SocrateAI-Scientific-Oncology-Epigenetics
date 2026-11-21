@@ -1013,3 +1013,21 @@ model had offered:
   deaths, far more than the 551 real ones; it checks the code, not the
   power. A first self-test launch was stopped for slowness and the
   optimiser changed before any data were read.
+
+## E15 — the entry effect modelled (2026-11-21)
+
+One run, nothing changed after it. All six predictions CONFIRMED. Notes:
+
+- **Not a blind test of the shape.** The fading shape of g was chosen
+  after E14 showed the ratio by time since examination on all eight
+  waves, back-test waves included. Only the numbers b and s are learnt
+  on 1999–2004. This is the third reading of the 2005–2014 waves.
+- C1: b lies between 0 and 1 by construction, so its lower bound cannot
+  reach 0; the script used 0.02 as the bar. The interval is 0.37–0.95.
+- The ratio is 0.948 (0.857–1.034): the interval now contains 1, but
+  the point estimate is still a 5 % over-prediction. "Calibrated" means
+  "not distinguishable from 1 with 457 deaths".
+- The landmark version (no g at all, first five years discarded) gives
+  the same ratio (0.952) and the same θ (0.242); it does not depend on
+  the chosen shape, at the price of fewer deaths (295).
+- s = 2.7 years (1.0–7.3) is wide and is not a duration of disease.

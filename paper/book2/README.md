@@ -17,7 +17,7 @@ Three placeholders are filled at build time (`AUTHORBLOCK`, `STATUSLINE`,
 
 ## Contents
 
-1. What the pre-registered analyses showed (tests E1 to E14; tier C).
+1. What the pre-registered analyses showed (tests E1 to E15; tier C).
 2. A person's data: questionnaire, ordinary blood sample, methylation
    array; what each measures and what is missing.
 3. The inquiry in detail (seven chapters, as in the French edition of the

@@ -176,6 +176,21 @@ le pendant, pour le cancer, de ce que E7 montrait pour l'horloge
 À retenir : une explication donnée après coup est une hypothèse. Celle-ci
 était de moi, elle était raisonnable, et elle était fausse ici.
 
+## 4 octies. Corriger le piège de l'entrée (E15)
+
+Nous avons ajouté au modèle ce que E14 avait montré : juste après
+l'examen, des décès par cancer « manquent », puis ce manque s'efface en
+quelques années. Avec ce terme, réglé sur les premières années
+seulement, le modèle prévoit 482 décès là où il y en a eu 457 : rapport
+0,95, et l'intervalle contient 1.
+
+Deuxième façon, plus simple : ne compter le suivi qu'à partir de cinq
+ans après l'examen. Même réponse (0,95). Deux méthodes différentes qui
+s'accordent, c'est plus solide qu'une seule.
+
+Réserve à garder en tête : la forme du terme a été choisie après avoir
+vu les données. C'est moins fort qu'une prédiction faite à l'aveugle.
+
 ## 5. Ce qui n'est pas établi
 
 - Aucun lien entre perturbateurs endocriniens et cancer.

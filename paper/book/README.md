@@ -11,7 +11,7 @@ the co-authors have read it.
   pages, with more background (reasoning, worked examples by hand, reading a
   Lean statement, clinical-trial basics, two reading paths), and, since
   21 November 2026, a full part of eight chapters on the second inquiry
-  (tests E1 to E14: tools, results, open leads, twelve exercises with
+  (tests E1 to E15: tools, results, open leads, twelve exercises with
   solutions, glossary). Same results,
   same caveats, same placeholders.
 - `epigenetic_switch_student_book.pdf` — built with `pdflatex` (three passes).

@@ -260,7 +260,7 @@ pre-registered bar of 90 %: verdict PARTIAL
 [primer](docs/INITIATION-Aurelia.md) · [biological dossier to verify](docs/ETUDE-BIOLOGIQUE-G1.md) ·
 [eight-module course in biology and genetics built on the project](cours/README.md).
 
-## VII. Exposure, income, epigenetic clocks and cancer — fourteen pre-registered tests on public data
+## VII. Exposure, income, epigenetic clocks and cancer — fifteen pre-registered tests on public data
 
 Question from the owner (2026-11-21), after a discussion with the two co-authors: are cancers, in children
 too, becoming more frequent because of endocrine disruptors, through epigenetics; and does it depend on
@@ -283,11 +283,12 @@ Written by a language model; not reviewed by a person; no clinical statement.
 | E12 | Replication of the phthalate result in waves never used for it (200 cancer deaths) | Not found again: 1.04 [0.91, 1.20] ([log](results/phthalate_replication_log.txt)) |
 | E13 | The approach reversed: a multistage biological model written first (five fitted numbers), fitted on 1999–2004, back-tested on 2005–2014 | Holds in time: age exponent k = 5.72 (classical range), observed/expected deaths 0.91, concordance 0.853 against 0.848 for a free model with age, sex and tobacco. A free model on the same inputs does exactly as well. Heredity is measurable only as prostate cancer in male relatives: odds ratio 1.96 for one's own prostate cancer ([log](results/mechanistic_backtest_log.txt)) |
 | E14 | The decline over the years, and the biological model continued (years smoked counted as added biological time; metabolic promotion) | No fall over calendar time is seen at equal age and exposures (−1.1 % a year, interval through 0, opposite sign). The over-prediction of E13 goes with time since examination: 0.60 of expected deaths in the first two years, people examined being free of cancer and well. Each year smoked counts as 0.25 year of age (0.15–0.35); ranking 0.857 against 0.851, the same as a free model on the same inputs ([log](results/mechanistic_model_v2_log.txt)) |
+| E15 | The entry effect modelled: cancer deaths missing just after the examination, the deficit fading with time; and a version that discards the first five years | With numbers learnt on 1999–2004, the model is calibrated on 2005–2014: observed/expected 0.95 (0.86–1.03); 0.95 (0.85–1.06) when the first five years are discarded. Years smoked: 0.25 year of age per year (0.15–0.35), unchanged. The shape was chosen after seeing E14 ([log](results/entry_effect_model_log.txt)) |
 
 Unweighted: these describe the people examined, not a population. Deaths, not diagnoses. Nothing about
-children. Pre-registrations: `protocol/PREREG-E1` to `PREREG-E14`; deviations and post-hoc checks, with
-their direction, in [`protocol/AMENDMENTS.md`](protocol/AMENDMENTS.md); ledger rows C-021 to C-034. A synthesis in French: [`docs/SYNTHESE-E1-E9.md`](docs/SYNTHESE-E1-E9.md). A second student book, in French and English, on what a personal risk model would need before being of use — a research proposal, not a health guide: [`paper/book2/`](paper/book2/README.md).
-Memos 21 to 32 to Dr Maurin (in French) in [`docs/MEMO-Dr-Maurin.md`](docs/MEMO-Dr-Maurin.md);
+children. Pre-registrations: `protocol/PREREG-E1` to `PREREG-E15`; deviations and post-hoc checks, with
+their direction, in [`protocol/AMENDMENTS.md`](protocol/AMENDMENTS.md); ledger rows C-021 to C-035. A synthesis in French: [`docs/SYNTHESE-E1-E9.md`](docs/SYNTHESE-E1-E9.md). A second student book, in French and English, on what a personal risk model would need before being of use — a research proposal, not a health guide: [`paper/book2/`](paper/book2/README.md).
+Memos 21 to 33 to Dr Maurin (in French) in [`docs/MEMO-Dr-Maurin.md`](docs/MEMO-Dr-Maurin.md);
 course module 8 in [`cours/08-exposition-revenu-horloges.md`](cours/08-exposition-revenu-horloges.md).
 
 ## ⚠️ Open items

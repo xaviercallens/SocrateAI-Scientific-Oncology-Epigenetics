@@ -1,0 +1,29 @@
+E15 — THE ENTRY EFFECT MODELLED, AND THE BACK-TEST REDONE (NHANES 1999-2014, deaths to 2019; unweighted)
+  rate = c_sex * (a + theta*D)^(k-1) * (1 + Cd/Cd0)^m * exp(p*I) * g(tau) ; g(tau) = 1 - b*exp(-tau/s)
+
+CONTROLS
+[PASS] K2 same sample as E14: 11126 and 19413 adults, 551 and 457 cancer deaths (11126, 19413, 551, 457)
+
+THE MODEL WITH AN ENTRY EFFECT (fitted on 1999-2004 only)
+  k = 5.66 ; m (cadmium) = 0.467 ; p (inflammation) = 0.289 ; theta (years smoked) = 0.250 [0.149, 0.350] ; men/women 1.67
+  b (share of cancer deaths missing on the day of examination) = 0.76 [0.37, 0.95] ; s (years over which the deficit fades) = 2.7 [1.0, 7.3] ; minus log-likelihood 1991.94
+  g at 1, 2, 5, 10 years: 0.47 ; 0.63 ; 0.88 ; 0.98
+C1 (b above 0, lower bound above 0): CONFIRMED
+C5 (theta above 0, lower bound above 0): CONFIRMED
+
+BACK-TEST ON 2005-2014
+  cancer deaths observed 457, expected 482.3 : ratio 0.948 [0.857, 1.034]
+C2 (ratio between 0.90 and 1.10, interval contains 1): CONFIRMED
+  by time since examination: 0-2 years: 49/47.5 = 1.03 ; 2-5: 113/129.0 = 0.88 ; more than 5: 295/305.8 = 0.96
+C3 (each cell with at least 20 expected between 0.7 and 1.4): CONFIRMED
+  concordance on 2005-2014: 0.8557
+
+LANDMARK VERSION (no g; follow-up counted from five years after examination, fit and back-test alike)
+  fitting waves: 10561 adults alive at five years, 440 cancer deaths ; back-test waves: 18594 adults, 295 cancer deaths
+  k = 5.76 ; m = 0.365 ; p = 0.213 ; theta = 0.242 [0.130, 0.354]
+  cancer deaths observed 295, expected 309.9 : ratio 0.952 [0.852, 1.061]
+C4 (interval contains 1): CONFIRMED
+C6 (k between 4 and 8 in both versions): CONFIRMED (5.66, 5.76)
+
+==============================================================================
+VERDICT: with an entry effect learnt on the early waves, the biological model is calibrated on the later ones
