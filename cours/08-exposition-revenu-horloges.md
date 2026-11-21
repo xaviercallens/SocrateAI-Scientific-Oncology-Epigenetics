@@ -25,8 +25,8 @@ chacun, ce que des données publiques permettent de dire.
 
 ## 2. Ce qui a été trouvé
 
-Sept tests, tous écrits avant de regarder les données (dossier `protocol/`,
-fichiers `PREREG-E1` à `PREREG-E7`). Les journaux sont dans `results/`.
+Huit tests, tous écrits avant de regarder les données (dossier `protocol/`,
+fichiers `PREREG-E1` à `PREREG-E8`). Les journaux sont dans `results/`.
 
 | Test | Question | Réponse |
 |---|---|---|
@@ -37,6 +37,7 @@ fichiers `PREREG-E1` à `PREREG-E7`). Les journaux sont dans `results/`.
 | E4 | Bas revenu, plus de décès par cancer ? | Oui. Le tabac en explique une partie, pas tout |
 | E5 | Une horloge épigénétique relie-t-elle revenu et cancer ? | Oui en apparence |
 | E6 | Quelle partie de l'horloge ? | Celle qui enregistre le tabac. E5 est corrigé |
+| E8 | La corpulence accélère-t-elle l'horloge, et cela mène-t-il au cancer ? | Oui pour l'horloge (avec la dose, et une trace du poids passé). Non établi pour le cancer |
 | E7 | L'horloge annonce-t-elle mieux le décès par cancer qu'une prise de sang courante ? | Non : ni l'une ni l'autre n'ajoute à l'âge, au sexe et au tabac déclaré |
 
 ## 3. Ce qu'est une horloge épigénétique
@@ -84,6 +85,24 @@ temps.
 **Un indicateur n'est pas un test de dépistage.** Dans E7, connaître
 l'horloge n'aide pas à deviner qui mourra d'un cancer, une fois connus
 l'âge, le sexe et le tabac. Onze analyses de sang courantes non plus.
+
+## 4 ter. La corpulence et l'horloge (test E8)
+
+Chez les personnes qui n'ont jamais fumé, l'horloge avance d'autant plus que
+l'indice de masse corporelle (IMC) est élevé : −3,3 ans pour un IMC de 18,5
+à 25, −2,6 de 25 à 30, −1,9 de 30 à 35, −0,4 au-delà de 35.
+
+Comme pour le tabac, il y a une mémoire : à IMC actuel égal, l'IMC d'il y a
+dix ans compte encore.
+
+Mais le pas suivant n'est pas établi. Ni la corpulence, ni une horloge
+construite sans le tabac (Horvath) n'annoncent de façon sûre le décès par
+cancer : les rapports de risque vont de 1,13 à 1,26, et tous les
+intervalles contiennent 1. Avec moins de 200 décès, on ne peut ni affirmer
+ni exclure un effet de cette taille.
+
+« Non montré » n'est pas « montré absent » : c'est la différence entre
+*réfuté* et *non concluant* du module 5.
 
 ## 5. Ce qui n'est pas établi
 

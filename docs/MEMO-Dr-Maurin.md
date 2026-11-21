@@ -1281,3 +1281,43 @@ Aucune avant vos relectures.
 
 Bien à toi,
 Xavier
+
+## Vingt-septième envoi — 21 novembre 2026
+
+Cher Henry,
+
+**1. Ce qui a été fait depuis le dernier mémo**
+Deux questions (test E8, enregistré à l'avance) : la corpulence
+accélère-t-elle l'horloge épigénétique ; et une horloge débarrassée du
+tabac annonce-t-elle le décès par cancer ?
+
+**2. Ce que cela établit, et ce que cela n'établit pas**
+- Chez les 1 093 personnes n'ayant jamais fumé, l'horloge avance à chaque
+  palier d'IMC : −3,3 ans (18,5 à 25), −2,6 (25 à 30), −1,9 (30 à 35),
+  −0,4 (35 et plus).
+- Le tour de taille donne la même chose (corrélation +0,21 à tabac égal).
+- Il y a une mémoire du poids : à IMC actuel égal, l'IMC d'il y a dix ans
+  compte encore (+0,13).
+- Les composantes de l'horloge qui portent ce lien sont les estimations
+  de leptine, CRP, PAI-1 et HbA1c.
+- Le pas vers le cancer n'est pas montré. À tabac égal : IMC 1,13 ;
+  horloge de Horvath (non construite sur le tabac) 1,15 ; à cinq ans et
+  plus 1,15 ; chez les non-fumeurs 1,18. Tous les intervalles contiennent
+  1.
+- Rien ici ne peut montrer que l'horloge « induit » un cancer : une
+  seule prise de sang, un marqueur.
+
+**3. Ce qui reste incertain, et pourquoi**
+Moins de 200 décès : un effet de 1,15 n'est ni montré ni exclu. Les
+cancers liés à l'obésité ne peuvent pas être isolés dans le fichier
+public. Les poids passés sont déclarés de mémoire.
+
+**4. Ma question pour toi**
+Les personnes ayant perdu 5 % de leur poids dans l'année ont une horloge
+plus rapide. Y vois-tu une maladie débutante plutôt qu'un effet du poids ?
+
+**5. Prochaine étape**
+Aucune avant vos relectures.
+
+Bien à toi,
+Xavier

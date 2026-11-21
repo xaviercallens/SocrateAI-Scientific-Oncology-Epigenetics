@@ -834,3 +834,26 @@ Both were corrected before any data was read.
   quitting" is the registered wording; it is a cross-sectional gradient,
   and people who quit long ago differ from recent quitters in other ways
   (they smoked less, are older).
+
+## 2026-11-21 — E8, after the run
+
+`sim/corpulence_clock.py`. A first launch stopped on a table join (a
+column present twice) before any analysis; one line was corrected and
+committed, then the script was run once.
+
+- F1 to F6 CONFIRMED; G1 to G5 REFUTED. Verdict as printed.
+- The five hazard ratios of part G are all above 1 (1.13 to 1.26) and
+  all their intervals include 1. Read as "not shown", not as "absent":
+  with 194 to 199 deaths (68 to 73 in the subgroups) the test could not
+  detect an effect of that size.
+- G3 was partly seen before registration (Horvath 1.194 with declared
+  tobacco). With the methylation estimate of smoking, body-mass index
+  and waist in the model it is 1.153 and no longer clears 1.
+- Not foreseen, descriptive: DunedinPoAm has a hazard ratio **below** 1
+  (0.780, 0.645 to 0.943) at fixed tobacco, body-mass index and waist.
+  It is highly correlated with the smoking estimate already in the
+  model; the sign should not be read alone.
+- Not foreseen, descriptive: people who lost 5 % of their weight in the
+  year before have a faster clock (+0.61 against -1.07) but fewer cancer
+  deaths (7.1 % against 10.0 %, not adjusted for age).
+- Body-mass index under 18.5 among never smokers: 6 people; no reading.
