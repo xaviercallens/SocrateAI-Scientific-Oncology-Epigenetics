@@ -1215,3 +1215,27 @@ run again on the final file, with the same output. Notes:
 - Documents now give the corrected figure where they state a number
   for the reference model; the registered figures stay in their ledger
   rows.
+
+## E22 — clonal growth measured directly (2026-11-21)
+
+- One run, as registered. D1, D3, D4 CONFIRMED; D2 REFUTED (0.040 per
+  year against a lower bound of 0.044). No post-hoc check was run.
+- Between the self-test and the real run one printed label was changed
+  ("people not identified" for file 2, which has no person identifier,
+  instead of a count of clones called people). No computation changed;
+  the self-test was run again before the real run.
+- Direction of the refuted line: the primary set of file 2 keeps clones
+  already at 0.02 at the first measurement, which pulls the rate down
+  (stated beforehand). The sensitivity read-outs give 0.046 (both
+  measurements at 0.02 or more), 0.053 (logit) and 0.063 (all clones):
+  inside the band, but they carry no verdict.
+- What the result is not: a validation of the cell model. It shows
+  that the inferred g (0.088 per year) has the size of a growth rate
+  seen in living people, in another tissue. The model's value is above
+  the interval of file 1 (0.060 to 0.076).
+- D4 (no change with age) concerns people examined from 55 to 103 and
+  the slope of ln(VAF) only. Fabre et al. report a slowing in old age
+  with another method (growth before the study compared with growth
+  during it); that comparison was not redone here.
+- A quarter of the clones shrink over the follow-up. The model has one
+  net rate; this spread is not in it.

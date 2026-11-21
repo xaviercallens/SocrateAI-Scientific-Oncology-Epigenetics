@@ -58,7 +58,7 @@ is fixed from outside.
 
 ## What we learnt using it (and what it cannot do)
 
-From [our tests E17–E21](../docs/MODELE-BIOLOGIQUE.md), on public US survey data:
+From [our tests E17–E22](../docs/MODELE-BIOLOGIQUE.md), on public US survey data:
 
 - With **dated** exposures (age at starting and stopping smoking) the data favour one site
   (clonal growth) over the others. With a factor measured **once** (waist, inflammation,
@@ -74,6 +74,10 @@ From [our tests E17–E21](../docs/MODELE-BIOLOGIQUE.md), on public US survey da
   A cell model knows nothing of screening: one detection factor outside the cells, for
   diagnoses after 1990, brought the later count back in line (test E20).
 - A weak result (waist, E18) did not hold on a slightly different sample (E19).
+- The fitted `g` (0.088 per year) was compared with clones followed in living people: blood
+  clones in two public tables grow by 0.069 and 0.040 per year at the median (test E22).
+  Same size, in another tissue. They also differ by mutated gene (0.04 to 0.10) and a
+  quarter shrink: one `g` for all clones is a simplification.
 
 ## How to contribute
 

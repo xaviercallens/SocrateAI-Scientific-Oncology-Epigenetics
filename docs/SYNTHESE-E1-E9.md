@@ -349,6 +349,19 @@ change** ; les chiffres bougent à la deuxième ou troisième décimale
 cellulaire donne 0,94 au lieu de 0,95 sur 2005–2014). Comparaison :
 `results/zero_fix/comparison_log.txt`.
 
+## 6 terdecies. La vitesse des clones mesurée directement (E22, ajouté après coup)
+
+Le modèle cellulaire déduit des âges au décès qu'un clone grossit de
+0,088 par an. Deux tables publiques suivent des clones du sang chez les
+mêmes personnes pendant des années : la vitesse médiane y est de 0,069
+par an (0,060–0,076 ; Sardaigne, 791 clones) et de 0,040 (0,033–0,048 ;
+hôpital américain, 736 clones). La fourchette fixée d'avance (0,044 à
+0,176) contient la première valeur, pas la seconde. Les clones
+diffèrent selon le gène muté (0,04 à 0,10 par an) ; un quart
+rétrécissent ; pas de changement avec l'âge. Même ordre de grandeur,
+dans un autre tissu : une vérification de taille, pas une preuve.
+Journal : `results/clone_growth_measured_log.txt`.
+
 ## 7. Ce que tout cela ne dit pas
 
 - Aucune cause n'est démontrée : ce sont des associations.

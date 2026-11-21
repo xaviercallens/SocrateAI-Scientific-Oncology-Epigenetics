@@ -1815,3 +1815,48 @@ Aucune avant vos relectures.
 
 Bien à toi,
 Xavier
+
+## Quarantième envoi — 21 novembre 2026
+
+Cher Henry,
+
+**1. Ce qui a été fait depuis le dernier mémo**
+Le modèle cellulaire suppose qu'un clone de cellules altérées grossit
+de 9 % par an environ. Ce nombre était déduit des âges au décès, jamais
+mesuré. J'ai cherché des données publiques où des clones sont suivis
+chez les mêmes personnes. Je n'en ai trouvé que pour le sang :
+l'hématopoïèse clonale, mesurée sur des prises de sang espacées de
+plusieurs années (une cohorte sarde, Fabre et al., Nature 2022 ; une
+biobanque hospitalière américaine, Mack, Pershad et al., Haematologica
+2025).
+
+**2. Ce que cela établit, et ce que cela n'établit pas**
+- La vitesse médiane mesurée est de 7 % par an en Sardaigne (6 à 8 %)
+  et de 4 % par an dans la biobanque (3 à 5 %). J'avais écrit d'avance
+  « entre 4,4 et 17,6 % » : la première y est, la seconde est juste en
+  dessous.
+- Le nombre du modèle a donc la taille d'une vitesse réelle, un peu
+  trop élevée.
+- La vitesse dépend du gène muté (DNMT3A : 5 % ; TET2 : 8 % ; ASXL1,
+  SF3B1, PPM1D : 10 %). Le modèle n'a qu'une vitesse.
+- Un quart des clones rétrécissent.
+- Cela n'établit pas que le modèle est juste : ce sont des clones du
+  sang, pas d'un épithélium.
+
+**3. Ce qui reste incertain, et pourquoi**
+Je n'ai trouvé aucune table publique de clones d'organe, de polypes ou
+d'organoïdes mesurés un par un pendant des années. Aucune des deux
+tables ne donne le tabac : l'effet du tabac sur la croissance des
+clones (un quart plus vite, selon le modèle) reste non vérifié.
+
+**4. Ma question pour toi**
+En pratique clinique, quelles lésions précancéreuses sont mesurées
+plusieurs fois chez le même patient sans être retirées (polypes
+surveillés, nodules pulmonaires, PSA répété, œsophage de Barrett) ?
+Lesquelles donneraient, à ton avis, une vitesse de croissance fiable ?
+
+**5. Prochaine étape**
+Aucune avant vos relectures.
+
+Bien à toi,
+Xavier

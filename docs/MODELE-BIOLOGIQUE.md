@@ -294,6 +294,38 @@ Les journaux d'origine ne sont pas modifiés ; les journaux corrigés
 sont dans `results/zero_fix/`. Les chiffres « après correction » sont
 désormais ceux de référence.
 
+## La vitesse des clones, mesurée directement (E22)
+
+Dans le modèle, la vitesse de croissance d'un clone (g) n'est jamais
+observée : elle est déduite des âges au décès. Nous l'avons comparée à
+des clones réellement suivis chez des personnes : des clones de
+cellules souches du sang porteurs d'une mutation, mesurés à plusieurs
+prises de sang espacées de plusieurs années, dans deux tables
+publiques.
+
+| | Croissance par an | Temps de doublement |
+|---|---|---|
+| Modèle (déduit des décès par cancer) | 0,088 | 7,8 ans |
+| Sardaigne, 791 clones, 317 personnes (Fabre et al. 2022) | 0,069 (0,060–0,076) | 10,0 ans |
+| Hôpital américain, 736 clones (Mack, Pershad et al. 2025) | 0,040 (0,033–0,048) | 17 ans |
+
+- La fourchette fixée d'avance allait de la moitié au double de la
+  valeur du modèle (0,044 à 0,176). La première table y est, la seconde
+  est juste en dessous (0,046 à 0,063 avec d'autres choix de clones).
+- **Même ordre de grandeur ; le modèle est un peu rapide.**
+- Les clones diffèrent selon le gène muté : de 0,04 à 0,10 par an. Le
+  modèle n'a qu'une seule vitesse : c'est une simplification.
+- Un quart des clones rétrécissent. Le modèle ne le décrit pas.
+- La vitesse ne change pas avec l'âge entre 55 et 100 ans, comme le
+  modèle le suppose.
+
+Limites : ce sont des clones du sang, pas d'un organe ; les clones
+visibles sont ceux qui ont déjà grossi ; aucune des deux tables ne
+donne le tabac. Ce n'est pas une preuve du modèle : c'est la
+vérification qu'un de ses nombres a une taille réaliste. Aucune table
+publique de clones d'organe, de polypes ou d'organoïdes suivis pendant
+des années n'a été trouvée.
+
 ## Et les « cellules virtuelles » ?
 
 Depuis 2025, de grands modèles appris sur des millions de cellules
@@ -330,5 +362,5 @@ des personnes.
   une seule fois.
 - Il porte sur le décès par cancer, tous types confondus, chez des
   adultes américains, sans pondération.
-- Les vagues de test ont été lues plusieurs fois (E13 à E21).
+- Les vagues de test ont été lues plusieurs fois (E13 à E21 ; E22 utilise d'autres données).
 - Il ne dit rien des cancers de l'enfant.

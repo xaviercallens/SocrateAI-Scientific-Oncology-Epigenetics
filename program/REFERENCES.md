@@ -227,3 +227,11 @@ Mathematical model of the cell population that becomes a cancer:
 - Rumgay H, Shield K, Charvat H, et al. Global burden of cancer in 2020 attributable to alcohol consumption: a population-based study. Lancet Oncol 2021;22(8):1071-80. doi 10.1016/S1470-2045(21)00279-5. Abstract read via PubMed.
 - Rumgay H, Georges D, Huang Y, et al. Global burden of cancer attributable to infections in 2024: a worldwide incidence analysis. Lancet Oncol 2026;27(10):1237-48. doi 10.1016/S1470-2045(26)00307-4. Abstract read via PubMed.
 - The spread of PSA testing in the United States around 1990 is stated from general knowledge; a PubMed search made for it returned nothing and no source was read (tier X).
+
+## Clonal growth measured in people (E22)
+
+- Fabre MA, de Almeida JG, Fiorillo E, et al. The longitudinal dynamics and natural history of clonal haematopoiesis. Nature 2022;606:335-42. doi 10.1038/s41586-022-04785-z. Supplementary Table 2 read and computed on (tier C for our numbers; the paper's own figures, read in a search summary, tier L).
+- Mack TM, Pershad Y, et al. Letter in Haematologica 2025 on growth rates of clonal haematopoiesis from two blood draws (haematologica.org/article/view/11825); table `Mack_Pershad_s01.txt`, repository github.com/bicklab/mtp, commit 9530bb5, no licence stated. Table read and computed on; the letter itself read only in a search summary (tier L).
+- Robertson NA, Latorre-Crespo E, Terradas-Terradas M, et al. Longitudinal dynamics of clonal hematopoiesis identifies gene-specific fitness effects. Nat Med 2022;28:1439-46. doi 10.1038/s41591-022-01883-3. Not computed on; cited (tier L).
+- Weinstock JS, Gopakumar J, Burugula BB, et al. Aberrant activation of TCL1A promotes stem cell expansion in clonal haematopoiesis. Nature 2023;616:755-63. doi 10.1038/s41586-023-05806-1. Abstract read via PubMed (growth inferred from one time point; not used).
+- Searched and not found (2026-11-21): a public table of solid-tissue premalignant clones, polyps or organoids measured individually over years in people.

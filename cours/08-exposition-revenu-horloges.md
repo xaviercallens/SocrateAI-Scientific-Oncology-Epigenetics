@@ -321,6 +321,36 @@ correction de ses propres erreurs. Et c'est une habitude à prendre :
 quand tu trouves une erreur, tu ne corriges pas seulement le chiffre
 qui te gêne, tu refais tout ce qui en dépend.
 
+## 4 quindecies. Mesurer ce que le modèle ne faisait que deviner (E22)
+
+Notre modèle contient un nombre, g : la vitesse à laquelle un clone
+(une famille de cellules issues d'une même cellule altérée) grossit.
+Ce nombre n'avait jamais été mesuré : le programme l'avait choisi pour
+que les âges des décès tombent juste. Il vaut 0,088 par an : le clone
+double en huit ans.
+
+Peut-on voir un clone grossir chez une vraie personne ? Dans le sang,
+oui. Avec l'âge, certaines cellules souches du sang portent une
+mutation et leur descendance prend peu à peu plus de place
+(hématopoïèse clonale). Une prise de sang donne la part des cellules
+mutées. Deux prises de sang à dix ans d'écart donnent une vitesse.
+
+Deux équipes ont publié leurs mesures. Nous avons écrit d'avance :
+« la vitesse médiane sera entre la moitié et le double de 0,088 ».
+
+- Sardaigne : 0,069 par an. Dans la fourchette.
+- Hôpital américain : 0,040 par an. Juste en dessous.
+
+Donc g a la taille d'une vraie vitesse biologique, un peu surestimée.
+Mais attention à trois choses : le sang n'est pas un poumon ; on ne
+voit que les clones déjà assez gros pour être détectés ; et les clones
+ne vont pas tous à la même vitesse (selon le gène muté, de 0,04 à
+0,10 par an ; un quart rétrécissent).
+
+Retenir : un paramètre ajusté n'est crédible que si on peut le mesurer
+autrement. Quand deux chemins indépendants donnent le même ordre de
+grandeur, c'est un bon signe, pas une preuve.
+
 ## 5. Ce qui n'est pas établi
 
 - Aucun lien entre perturbateurs endocriniens et cancer.
