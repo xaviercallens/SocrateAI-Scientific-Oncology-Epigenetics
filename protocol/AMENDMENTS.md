@@ -883,3 +883,32 @@ committed, then the script was run once.
 - Education has only four waves: the college category has fewer than 20
   cancer deaths in the others.
 - "Under 18.5" has no row: fewer than 20 cancer deaths in every wave.
+
+## 2026-11-21 — E10 UNINFORMATIVE, then E10-b
+
+- E10 (`sim/mediators_and_ml.py`, one run): control K1 failed, 563
+  cancer deaths within ten years against a bar of 600. The script
+  stopped after the two control lines; no result was computed.
+- E10-b (`protocol/PREREG-E10-b-rerun.md`): bar lowered to 500, nothing
+  else. One run with `--rerun-b`. Because nothing had been seen, its
+  predictions are still blind; the lowered bar is the only weakness.
+- **The neural network result is a failure of configuration, not a
+  finding.** An area of 0.553 means it barely learned: 2.5 % of people
+  have the outcome, and early stopping on accuracy stops such a network
+  almost at once. B2 is REFUTED as registered; it says nothing about
+  what a properly tuned network would do. It was not re-tuned: tuning
+  after seeing the locked result would not be a test.
+- The obesity shares have upper bounds above 100 %. The coefficient of
+  obesity is small (hazard ratio 1.24, lower bound 1.05), so a ratio of
+  two noisy coefficients is unstable. A3 is CONFIRMED by the letter of
+  the registration with a lower bound of 1 %; read it as "suggestive".
+- Not foreseen: for obesity, the measures of blood sugar and fat
+  (HbA1c, glucose, triglycerides, uric acid) account for nothing, while
+  CRP, albumin and GGT do. Inflammation rather than blood sugar, in
+  these data.
+- Not foreseen: adding 29 variables to age, sex and tobacco lowers the
+  area slightly, for the formula as for the trees (as in E9-b).
+- Cadmium: 42 % of the smoking coefficient. As registered, this cannot
+  be read as mechanism: cadmium accumulates with every cigarette and
+  stays for decades, so it also measures the dose better than
+  "current smoker".

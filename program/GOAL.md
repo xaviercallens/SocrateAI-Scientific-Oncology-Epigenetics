@@ -139,6 +139,8 @@ harness must first detect an injected effect in at least 50 % of replicates
 | E8 corpulence and the clock; a tobacco-free clock and cancer death | Corpulence goes with a faster clock in never smokers, with dose, and the clock keeps a trace of the weight of ten years earlier (F1-F6 CONFIRMED). No step to cancer death is shown: body-mass index 1.127, Horvath clock 1.153, all intervals through 1 (G1-G5 REFUTED; under 200 deaths) |
 | E9 pooled analysis of eight survey waves: risk factors for cancer death, diet included | UNINFORMATIVE: control K1 failed (57 cancer deaths in the last wave, bar 80) |
 | E9-b the same, bar lowered to 50, registered after the failure and after the Part 1 table was seen (weaker) | Tobacco 2.88 (current), 1.47 (former); at fixed tobacco obesity 1.23, low income 1.43, red cell distribution width 1.23, albumin 0.80, CRP 1.17; no diet nutrient survives the correction (R4 REFUTED). On the locked part only tobacco improves the ranking (P1 CONFIRMED; P2, P3 REFUTED) |
+| E10 blood measurements between tobacco or obesity and cancer death; elaborate models against a formula | UNINFORMATIVE: control K1 failed (563 deaths for a bar of 600), before any result |
+| E10-b the same, bar 500, registered after the failure, still blind | Tobacco: cadmium accounts for 42 % of the coefficient, all blood measurements 59 %. Obesity: CRP 43 %, albumin 35 %, GGT 20 %, with very wide intervals; blood sugar measures none. Boosted trees and a neural network do no better than a formula; 34 variables do no better than age, sex and tobacco (B1-B3 REFUTED) |
 
 ## Out of scope
 

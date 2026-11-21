@@ -1364,3 +1364,50 @@ Aucune avant vos relectures.
 
 Bien à toi,
 Xavier
+
+## Vingt-neuvième envoi — 21 novembre 2026
+
+Cher Henry,
+
+**1. Ce qui a été fait depuis le dernier mémo**
+Nous sommes partis de ton idée : tabac et obésité ne sont que des
+habitudes de vie ; ce qui compte, c'est ce qu'ils dérèglent dans le
+corps. Test E10, en deux parties : quelles mesures sanguines « portent »
+le lien entre tabac ou obésité et décès par cancer ; et des modèles
+d'intelligence artificielle plus élaborés font-ils mieux qu'une formule.
+
+**2. Ce que cela établit, et ce que cela n'établit pas**
+- Comme pour E9, le test enregistré a échoué sur un contrôle (563 décès
+  pour une barre de 600). Il s'est arrêté avant tout résultat ; la
+  seconde passe reste donc à l'aveugle.
+- Tabac : le cadmium du sang porte 42 % du lien (25 à 59) ; le plomb
+  8 % ; l'inflammation 7 % ; le reste presque rien. Toutes les mesures
+  ensemble : 59 %.
+- Attention : le cadmium est un cancérogène, mais il s'accumule aussi à
+  chaque cigarette et reste des dizaines d'années. Il mesure donc la
+  dose mieux que « fumeur ». Biologie ou meilleure mesure : ces données
+  ne peuvent pas trancher. C'est la leçon de l'horloge, encore.
+- Obésité : la CRP porte 43 %, l'albumine 35 %, la GGT 20 %, avec des
+  intervalles très larges. La glycémie, l'HbA1c, les triglycérides et
+  l'acide urique : rien. L'inflammation plutôt que le sucre.
+- Modèles : des arbres renforcés ne font pas mieux qu'une formule sur
+  les mêmes 34 variables, et ces 34 variables ne font pas mieux que
+  l'âge, le sexe et le tabac. Le réseau de neurones a échoué à
+  apprendre : c'est mon réglage qui est en cause, pas la méthode.
+- Les vrais intermédiaires supposés — mutations, hormones dans les
+  tissus, inflammation locale — ne sont pas mesurés dans l'enquête.
+
+**3. Ce qui reste incertain, et pourquoi**
+Une prise de sang faite en même temps que la mesure de l'exposition ne
+dit pas ce qui précède quoi. Et le lien obésité-cancer est faible
+(1,24), ce qui rend les parts instables.
+
+**4. Ma question pour toi**
+Inflammation et foie (CRP, albumine, GGT) plutôt que glycémie pour
+l'obésité : est-ce ce que tu attendais ?
+
+**5. Prochaine étape**
+Aucune avant vos relectures.
+
+Bien à toi,
+Xavier

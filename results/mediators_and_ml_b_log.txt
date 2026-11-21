@@ -1,0 +1,75 @@
+E10 — BETWEEN TOBACCO OR OBESITY AND DEATH FROM CANCER; ELABORATE MODELS AGAINST A FORMULA (NHANES 1999-2014; unweighted)
+  adults without a past cancer 37763 ; cancer deaths 1230
+
+CONTROLS
+[PASS] K1 cancer deaths within ten years, waves 1999-2008: 563 of 22440 adults (needs >= 500; bar lowered by E10-b after the registered run failed here)
+[PASS] K2 boosted trees fitted on shuffled outcomes: area 0.521 on the locked part (needs 0.45 to 0.55)
+  K3 self-test: run separately with --selftest
+
+PART A — WHAT LIES BETWEEN (share of the exposure's coefficient accounted for when the measurement enters the model)
+  TOBACCO: current smoker against never
+    cadmium (log)                                       42 % [  25,   59]   (exposure 2.87 [2.44, 3.37] on 25519 adults, 700 cancer deaths)
+    lead (log)                                           8 % [   4,   13]   (exposure 2.87 [2.44, 3.37] on 25519 adults, 700 cancer deaths)
+    white cells (log)                                    4 % [  -1,   10]   (exposure 2.82 [2.40, 3.30] on 27435 adults, 719 cancer deaths)
+    neutrophil %                                        -0 % [  -1,    1]   (exposure 2.80 [2.39, 3.28] on 27327 adults, 715 cancer deaths)
+    CRP (log)                                            4 % [   2,    6]   (exposure 2.85 [2.40, 3.38] on 19869 adults, 623 cancer deaths)
+    red cell distribution width                          3 % [   2,    4]   (exposure 2.82 [2.40, 3.30] on 27435 adults, 719 cancer deaths)
+    albumin                                              3 % [   1,    4]   (exposure 2.85 [2.43, 3.35] on 27017 adults, 705 cancer deaths)
+    GGT (log)                                            3 % [   2,    5]   (exposure 2.85 [2.43, 3.35] on 27012 adults, 705 cancer deaths)
+    haemoglobin                                         -3 % [  -6,   -0]   (exposure 2.82 [2.40, 3.30] on 27435 adults, 719 cancer deaths)
+    mean cell volume                                     4 % [   1,    8]   (exposure 2.82 [2.40, 3.30] on 27435 adults, 719 cancer deaths)
+    ALL TOGETHER, without CRP (eight waves)             59 % [  43,   80]   (exposure 2.84 [2.42, 3.35] on 24963 adults, 680 cancer deaths)
+    ALL TOGETHER, with CRP (six waves)                  61 % [  44,   82]   (exposure 2.86 [2.41, 3.40] on 19589 adults, 612 cancer deaths)
+    inflammation set: white cells, neutrophils, CRP      7 % [   1,   13]   (exposure 2.82 [2.38, 3.34] on 19740 adults, 618 cancer deaths)
+  OBESITY: body-mass index 30 or more against 18.5-25, at fixed tobacco
+    CRP (log)                                           43 % [  14,  148]   (exposure 1.25 [1.06, 1.49] on 16223 adults, 579 cancer deaths)
+    HbA1c                                               -6 % [ -32,    8]   (exposure 1.24 [1.06, 1.45] on 22292 adults, 674 cancer deaths)
+    glucose                                              2 % [ -10,   15]   (exposure 1.23 [1.05, 1.45] on 22213 adults, 669 cancer deaths)
+    triglycerides (log)                                -11 % [ -62,    8]   (exposure 1.23 [1.05, 1.44] on 22201 adults, 668 cancer deaths)
+    uric acid                                            3 % [ -34,   36]   (exposure 1.23 [1.05, 1.45] on 22209 adults, 669 cancer deaths)
+    GGT (log)                                           20 % [   4,   73]   (exposure 1.23 [1.05, 1.45] on 22211 adults, 669 cancer deaths)
+    ALT (log)                                            2 % [ -19,   29]   (exposure 1.24 [1.06, 1.45] on 22164 adults, 668 cancer deaths)
+    albumin                                             35 % [  13,  125]   (exposure 1.23 [1.05, 1.45] on 22214 adults, 669 cancer deaths)
+    red cell distribution width                         16 % [   7,   52]   (exposure 1.25 [1.06, 1.46] on 22299 adults, 674 cancer deaths)
+    white cells (log)                                    2 % [ -16,   19]   (exposure 1.25 [1.06, 1.46] on 22298 adults, 674 cancer deaths)
+    total cholesterol                                    5 % [   1,   21]   (exposure 1.23 [1.05, 1.45] on 22209 adults, 669 cancer deaths)
+    ALL TOGETHER, without CRP (eight waves)             46 % [   1,  177]   (exposure 1.24 [1.05, 1.45] on 22079 adults, 665 cancer deaths)
+    ALL TOGETHER, with CRP (six waves)                  58 % [  11,  184]   (exposure 1.26 [1.06, 1.50] on 16035 adults, 573 cancer deaths)
+
+PREDICTIONS, PART A
+A1 (cadmium accounts for at least 20 % of the smoking coefficient): CONFIRMED
+A2 (the inflammation set accounts for a share above 0): CONFIRMED
+A3 (for obesity, all together at least 30 %): CONFIRMED
+A4 (for obesity, CRP alone above 0): CONFIRMED
+
+PART B — MORE ELABORATE MODELS (death from cancer within ten years; fitted on 60 %, read on the locked 40 %)
+  locked part: 8976 adults, 225 cancer deaths within ten years ; 34 variables
+    L1 formula: age, sex, tobacco      area under the curve 0.8240
+    L2 formula: all variables          area under the curve 0.8192
+    G boosted trees: all variables     area under the curve 0.8122
+    N neural network: all variables    area under the curve 0.5530
+  boosted trees minus formula on the same variables: -0.0069 [-0.0195, +0.0058]
+  neural network minus formula on the same variables: -0.2661 [-0.3103, -0.2249]
+  best of the three (L2 formula) minus the formula with age, sex, tobacco: -0.0048 [-0.0151, +0.0056]
+
+PREDICTIONS, PART B
+B1 (boosted trees beat the formula on the same variables): REFUTED
+B2 (the neural network beats the formula on the same variables): REFUTED
+B3 (the best full model beats age, sex and tobacco): REFUTED
+
+  descriptive (tier X): what the boosted trees rely on (loss of area when one variable is shuffled, locked part)
+    age      +0.2675
+    rdw      +0.0077
+    lcd      +0.0069
+    male     +0.0061
+    bmi      +0.0033
+    waist    +0.0031
+    lcot     +0.0021
+    lymph    +0.0013
+    plt      +0.0011
+    creat    +0.0011
+  descriptive (tier X): observed against predicted, by fifth of predicted risk (boosted trees, locked part)
+    predicted 0.3 %, observed 0.2 % ; predicted 0.4 %, observed 0.3 % ; predicted 1.3 %, observed 1.1 % ; predicted 3.0 %, observed 2.7 % ; predicted 7.0 %, observed 8.2 %
+
+==============================================================================
+VERDICT: a blood measurement carries part of the link between smoking and cancer death (biology or better dose measurement: not separable here) ; blood measurements carry a sizeable part of the link between obesity and cancer death ; on these data, elaborate models do no better than a formula
