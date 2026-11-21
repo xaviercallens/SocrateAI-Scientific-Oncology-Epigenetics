@@ -260,7 +260,7 @@ pre-registered bar of 90 %: verdict PARTIAL
 [primer](docs/INITIATION-Aurelia.md) · [biological dossier to verify](docs/ETUDE-BIOLOGIQUE-G1.md) ·
 [eight-module course in biology and genetics built on the project](cours/README.md).
 
-## VII. Exposure, income, epigenetic clocks and cancer — ten pre-registered tests on public data
+## VII. Exposure, income, epigenetic clocks and cancer — twelve pre-registered tests on public data
 
 Question from the owner (2026-11-21), after a discussion with the two co-authors: are cancers, in children
 too, becoming more frequent because of endocrine disruptors, through epigenetics; and does it depend on
@@ -279,11 +279,13 @@ Written by a language model; not reviewed by a person; no clinical statement.
 | E8 | Corpulence and the clock; a clock not built on tobacco and cancer death | In never smokers the clock runs faster at each step of body-mass index (−3.3 to −0.4 years) and keeps a trace of the weight of ten years earlier. No step from corpulence, or from a tobacco-free clock, to cancer death is shown (hazard ratios 1.13 to 1.26, all intervals through 1) ([log](results/corpulence_clock_log.txt)) |
 | E9 | Pooled analysis of eight survey waves (37,763 adults, 1,230 cancer deaths), diet with two days of recall | Registered run UNINFORMATIVE (a control); declared re-run: current smoking 2.88, former 1.47; at fixed tobacco obesity 1.23, low income 1.43, red cell distribution width 1.23, albumin 0.80, CRP 1.17; no diet nutrient survives the correction. For ranking people, only tobacco adds to age and sex. **No marker here detects a cancer** ([log](results/pooled_risk_factors_b_log.txt)) |
 | E10 | What lies between tobacco or obesity and cancer death (blood measurements); boosted trees and a neural network against a formula | Registered run UNINFORMATIVE (a control, before any result); declared re-run, still blind: blood cadmium accounts for 42 % of the smoking coefficient (a carcinogen, and also a marker of the amount smoked); for obesity, inflammation (CRP 43 %) and not blood sugar, with wide intervals. Elaborate models do no better than a formula, and 34 variables no better than age, sex and tobacco ([log](results/mediators_and_ml_b_log.txt)) |
+| E11 | Ten measured chemicals and later cancer death; 29 epigenetic biomarkers together; tuned boosted trees, neural network, curves, ensemble | No chemical passes the correction for ten tests (one phthalate metabolite suggestive, 1.21). The whole epigenetic set adds nothing to tobacco (+0.001). No tuned elaborate model beats a tuned formula, and 34 variables do not beat age, sex and tobacco ([log](results/disruptors_epigenome_models_log.txt)) |
+| E12 | Replication of the phthalate result in waves never used for it (200 cancer deaths) | Not found again: 1.04 [0.91, 1.20] ([log](results/phthalate_replication_log.txt)) |
 
 Unweighted: these describe the people examined, not a population. Deaths, not diagnoses. Nothing about
-children. Pre-registrations: `protocol/PREREG-E1` to `PREREG-E10`; deviations and post-hoc checks, with
-their direction, in [`protocol/AMENDMENTS.md`](protocol/AMENDMENTS.md); ledger rows C-021 to C-030. A synthesis in French: [`docs/SYNTHESE-E1-E9.md`](docs/SYNTHESE-E1-E9.md). A second student book, in French and English, on what a personal risk model would need before being of use — a research proposal, not a health guide: [`paper/book2/`](paper/book2/README.md).
-Memos 21 to 29 to Dr Maurin (in French) in [`docs/MEMO-Dr-Maurin.md`](docs/MEMO-Dr-Maurin.md);
+children. Pre-registrations: `protocol/PREREG-E1` to `PREREG-E12`; deviations and post-hoc checks, with
+their direction, in [`protocol/AMENDMENTS.md`](protocol/AMENDMENTS.md); ledger rows C-021 to C-032. A synthesis in French: [`docs/SYNTHESE-E1-E9.md`](docs/SYNTHESE-E1-E9.md). A second student book, in French and English, on what a personal risk model would need before being of use — a research proposal, not a health guide: [`paper/book2/`](paper/book2/README.md).
+Memos 21 to 30 to Dr Maurin (in French) in [`docs/MEMO-Dr-Maurin.md`](docs/MEMO-Dr-Maurin.md);
 course module 8 in [`cours/08-exposition-revenu-horloges.md`](cours/08-exposition-revenu-horloges.md).
 
 ## ⚠️ Open items

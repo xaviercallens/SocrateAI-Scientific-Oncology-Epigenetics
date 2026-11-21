@@ -1411,3 +1411,46 @@ Aucune avant vos relectures.
 
 Bien à toi,
 Xavier
+
+## Trentième envoi — 21 novembre 2026
+
+Cher Henry,
+
+**1. Ce qui a été fait depuis le dernier mémo**
+Deux tests. E11 : les perturbateurs dosés annoncent-ils un décès par
+cancer ensuite ; tous les marqueurs épigénétiques ensemble ajoutent-ils
+au tabac ; des modèles d'IA bien réglés font-ils mieux. E12 : la
+réplication d'un résultat tentant de E11.
+
+**2. Ce que cela établit, et ce que cela n'établit pas**
+- Sur dix produits (bisphénol A, deux phtalates, quatre pesticides, deux
+  perfluorés, plomb), aucun ne passe la correction pour dix tests. Avec
+  120 à 180 décès par produit, seul un effet fort était visible.
+- Un phtalate (MnBP) donnait 1,21 (1,04–1,41), et résistait aux
+  ajustements. C'était exactement notre hypothèse de départ.
+- Je l'ai donc fait prédire dans les vagues 1999–2004, jamais utilisées
+  pour cela (200 décès) : 1,04 (0,91–1,20). Non retrouvé. Le premier
+  chiffre était très probablement le hasard parmi dix tests.
+- Les 29 marqueurs épigénétiques ensemble n'ajoutent rien au tabac.
+- Arbres renforcés, réseau de neurones (qui apprend, cette fois),
+  formule avec courbes, moyenne des trois : aucun ne fait mieux qu'une
+  formule simple, et 34 variables ne font pas mieux que l'âge, le sexe
+  et le tabac.
+- La génétique ne peut pas être testée : l'enquête ne publie pas de
+  données génétiques. D'après une étude de jumeaux nordiques (résumé
+  seulement), l'hérédité expliquerait un tiers des écarts de risque.
+
+**3. Ce qui reste incertain, et pourquoi**
+Un effet faible d'un perturbateur (rapport de 1,1) ne peut pas être
+exclu. Un prélèvement d'urine reflète un jour ou deux.
+
+**4. Ma question pour toi**
+Un tiers d'hérédité, et un tabac qui domine le reste : la part laissée
+aux expositions diffuses te paraît-elle forcément petite, ou seulement
+mal mesurée ?
+
+**5. Prochaine étape**
+Aucune avant vos relectures.
+
+Bien à toi,
+Xavier

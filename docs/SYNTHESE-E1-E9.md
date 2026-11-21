@@ -146,6 +146,23 @@ Journal : `results/mediators_and_ml_b_log.txt`.
 - Les intermédiaires supposés par la littérature (mutations, hormones
   dans les tissus) ne sont pas mesurés dans l'enquête.
 
+## 6 ter. Perturbateurs mesurés, épigénome complet, modèles réglés (E11, E12, ajoutés après coup)
+
+- **Perturbateurs et décès par cancer (E11).** Dix produits dosés, à tabac
+  égal, 118 à 176 décès par produit. Aucun ne passe la correction pour dix
+  tests. Un phtalate (MnBP) était suggestif : 1,21 (1,04–1,41).
+- **Réplication (E12).** Dans les vagues 1999–2004, jamais utilisées pour
+  cela (200 décès) : 1,04 (0,91–1,20). Non retrouvé. Le chiffre de E11 se
+  lit comme le hasard parmi dix tests.
+- **Épigénome complet (E11).** Les 29 marqueurs du fichier ensemble
+  n'ajoutent rien au tabac (+0,001).
+- **Modèles réglés (E11).** Formule 0,821 ; avec courbes 0,816 ; arbres
+  renforcés 0,817 ; réseau de neurones 0,812 (il a appris, cette fois) ;
+  moyenne des trois 0,824 ; âge, sexe, tabac seuls 0,822. Aucun gain.
+- **Génétique.** Non testable : pas de données génétiques publiques dans
+  l'enquête. Littérature (résumé seulement) : héritabilité du cancer de
+  33 % chez les jumeaux nordiques.
+
 ## 7. Ce que tout cela ne dit pas
 
 - Aucune cause n'est démontrée : ce sont des associations.

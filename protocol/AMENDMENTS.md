@@ -912,3 +912,32 @@ committed, then the script was run once.
   be read as mechanism: cadmium accumulates with every cigarette and
   stays for decades, so it also measures the dose better than
   "current smoker".
+
+## 2026-11-21 — E11 and E12, after the runs
+
+E11 (`sim/disruptors_epigenome_models.py`), one run, no change. All
+predictions REFUTED; the two positive controls passed (cotinine in Part
+A; the neural network learned, 0.8118, in Part C).
+
+- Post-hoc, after seeing Part A (tier X, not registered): the phthalate
+  metabolite MnBP (1.207, 1.035–1.408, not passing the correction for
+  ten) was refitted with income and education (1.259), body-mass index
+  (1.258), urinary creatinine as a covariate (1.285, 1.087–1.519) and
+  without the first two years (1.227). Bisphenol A stayed near 1.15
+  with an interval touching 1. Direction: these checks made the result
+  look stronger. That is why it was not reported as a finding but put
+  to a registered replication.
+- E12 (`sim/phthalate_replication.py`), registered before the 1999–2004
+  phthalate files were read, one run: R1 REFUTED (1.041, 0.906–1.195),
+  R2 REFUTED. The E11 figure is read as chance among ten tests.
+- The eight waves together give 1.117 (1.005–1.242). This pools the
+  discovery waves with the replication waves and is not evidence on its
+  own.
+- Part C: the neural network and the formula with curves are slightly
+  **worse** than the straight formula (intervals below 0). With 563
+  events, added flexibility costs more than it gives.
+- Part C pools within-fold ranks to compute one area over the five
+  folds; the registration said "pooled out-of-fold predictions".
+- Part B: DunedinPoAm again has a hazard ratio below 1 at fixed tobacco
+  including the pack-years estimate (0.808), as in E8; it is strongly
+  correlated with that estimate and is not interpreted.

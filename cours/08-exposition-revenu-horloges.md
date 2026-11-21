@@ -25,8 +25,8 @@ chacun, ce que des données publiques permettent de dire.
 
 ## 2. Ce qui a été trouvé
 
-Dix tests, tous écrits avant de regarder les données (dossier `protocol/`,
-fichiers `PREREG-E1` à `PREREG-E10`). Les journaux sont dans `results/`.
+Douze tests, tous écrits avant de regarder les données (dossier `protocol/`,
+fichiers `PREREG-E1` à `PREREG-E12`). Les journaux sont dans `results/`.
 
 | Test | Question | Réponse |
 |---|---|---|
@@ -40,6 +40,8 @@ fichiers `PREREG-E1` à `PREREG-E10`). Les journaux sont dans `results/`.
 | E8 | La corpulence accélère-t-elle l'horloge, et cela mène-t-il au cancer ? | Oui pour l'horloge (avec la dose, et une trace du poids passé). Non établi pour le cancer |
 | E9 | En regroupant huit vagues de l'enquête, quels facteurs restent ? | Le tabac, nettement ; trois analyses de sang courantes ; pas l'alimentation. Rien ne détecte un cancer |
 | E10 | Qu'est-ce que le tabac et l'obésité dérèglent dans le sang ? Des modèles d'IA plus élaborés font-ils mieux ? | Cadmium pour le tabac (mais il mesure aussi la dose) ; inflammation pour l'obésité ; les modèles élaborés ne font pas mieux |
+| E11 | Les perturbateurs dosés annoncent-ils un décès par cancer ? Des modèles bien réglés font-ils mieux ? | Aucun ne passe la correction ; un phtalate était suggestif ; les modèles réglés ne font pas mieux |
+| E12 | Ce phtalate, dans d'autres vagues ? | Non retrouvé : c'était très probablement le hasard |
 | E7 | L'horloge annonce-t-elle mieux le décès par cancer qu'une prise de sang courante ? | Non : ni l'une ni l'autre n'ajoute à l'âge, au sexe et au tabac déclaré |
 
 ## 3. Ce qu'est une horloge épigénétique
@@ -117,6 +119,20 @@ intervalle ordinaire exclue 1.
 Autre leçon : le test enregistré a échoué sur un contrôle mal réglé. On a
 gardé l'échec, déclaré ce qu'on avait déjà vu, et refait une passe plus
 faible. La synthèse complète est dans `docs/SYNTHESE-E1-E9.md`.
+
+## 4 quinquies. Un résultat tentant, et sa réplication (E11, E12)
+
+Sur dix produits testés, un phtalate donnait 1,21 avec un intervalle qui
+excluait 1. C'est tentant : c'est précisément l'hypothèse de départ. Mais
+sur dix tests, en trouver un par hasard n'a rien d'étonnant.
+
+La seule façon d'y croire était de le **prédire** dans des données
+jamais utilisées. Les vagues 1999–2004 dosaient le même produit chez
+d'autres personnes. Résultat : 1,04 (0,91–1,20). Non retrouvé.
+
+C'est la démarche la plus importante de tout ce module : un résultat
+choisi après coup n'est qu'une hypothèse ; il ne devient un résultat que
+s'il survit à une prédiction.
 
 ## 5. Ce qui n'est pas établi
 
