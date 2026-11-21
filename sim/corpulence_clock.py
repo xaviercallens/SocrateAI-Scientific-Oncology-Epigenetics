@@ -69,7 +69,7 @@ def main() -> int:
         return pd.concat([pd.read_sas(d / n, format="xport").set_index("SEQN") for n in names])
 
     ep = pd.read_sas(d / "dnmepi.sas7bdat").set_index("SEQN")
-    df = df.join(ep[["PACKYRSMort"] + [c for _, c in PARTS]])
+    df = df.join(ep[[c for c in ["PACKYRSMort"] + [c for _, c in PARTS] if c not in df.columns]])
     df = df.join(rd("BMX.xpt", "BMX_B.xpt")[["BMXWAIST", "BMXHT", "BMXWT"]])
     df = df.join(rd("WHQ.xpt", "WHQ_B.xpt")[["WHD020", "WHD050", "WHD110", "WHD120", "WHD140"]])
     rng = np.random.default_rng(SEED)
