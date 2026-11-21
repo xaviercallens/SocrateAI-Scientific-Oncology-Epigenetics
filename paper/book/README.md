@@ -31,3 +31,6 @@ rebuilt books and a new snapshot.
 50 pages, snapshot of commit 663350e) and a paragraph on tests E1 to E6 was
 added to the description. The snapshot omits the contact e-mail line of
 `CITATION.cff`. Still unpublished.
+
+2026-11-21, later: the owner asked for a first publication, then, asked which
+form it should take, chose to publish nothing. The draft stays unpublished.
