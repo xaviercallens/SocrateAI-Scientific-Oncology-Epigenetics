@@ -104,8 +104,8 @@ l'âge, le sexe et le tabac. Onze analyses de sang courantes non plus.
    mais en meurent moins. Comment les deux peuvent-ils être vrais ?
 4. Pourquoi E6 a-t-il été écrit *avant* d'ouvrir les neuf autres
    composantes de l'horloge ? Qu'aurait-on risqué en regardant d'abord ?
+5. Trouve dans `protocol/AMENDMENTS.md` la vérification faite « après coup »
+   sur E4. Va-t-elle dans le sens de la conclusion enregistrée, ou contre ?
 6. E5 trouve un rapport de risque de 1,48 ; E7 ne trouve aucun gain de
    prédiction. Pourquoi les deux ne se contredisent-ils pas ? (Indice : un
    risque multiplié par 1,5 sépare-t-il bien deux personnes prises au hasard ?)
-5. Trouve dans `protocol/AMENDMENTS.md` la vérification faite « après coup »
-   sur E4. Va-t-elle dans le sens de la conclusion enregistrée, ou contre ?
