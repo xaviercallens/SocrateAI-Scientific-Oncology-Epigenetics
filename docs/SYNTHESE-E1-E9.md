@@ -260,6 +260,27 @@ la soutiennent, avec le sens attendu. Journal :
 - « Non montré » ne veut pas dire « absent » : avec tous les cancers
   mêlés et 551 décès, ces effets sont difficiles à voir.
 
+## 6 octies. Un modèle écrit au niveau de la cellule (E17, ajouté après coup)
+
+Modèle à deux étapes avec expansion clonale : cellule initiée, clone
+qui grandit, cellule maligne. Journal :
+`results/cell_level_model_log.txt`.
+
+- **Le tabac déplace surtout la croissance du clone** (× 1,25 pendant
+  qu'on fume ; soutien 33,5 contre 20,8 pour l'initiation et 10,7 pour
+  la conversion). L'écart est net (6,3 unités) ; je l'attendais faible.
+- Ajouter l'initiation à la croissance n'apporte rien.
+- Le modèle tient sur 2005–2014 (0,95 ; 0,86–1,03), y compris chez les
+  anciens fumeurs selon le temps depuis l'arrêt (0,91, 0,93, 1,04).
+- Il ne prévoit pas mieux que le modèle de référence, avec le même
+  nombre de réglages (écart −4,9 ; −11,4 à +1,0). Il classe aussi bien
+  (0,855 contre 0,856).
+- Une ligne du journal compare des taux par an à des taux par
+  décennie ; le chiffre corrigé vient d'une vérification faite après
+  coup (`results/cell_level_unit_check_log.txt`).
+- Les grands modèles de « cellule virtuelle » (2025–2026) ont été lus
+  en résumé ; aucun n'est utilisable sur ces données.
+
 ## 7. Ce que tout cela ne dit pas
 
 - Aucune cause n'est démontrée : ce sont des associations.

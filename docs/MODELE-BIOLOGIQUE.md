@@ -89,6 +89,66 @@ fois sur cinq.
 « Écartée pour l'instant » veut dire : non visible avec 551 décès, tous
 cancers mêlés. Ces idées se retestent dès qu'on a le type de cancer.
 
+## Une seconde lecture, au niveau de la cellule (E17)
+
+Le modèle de référence compte des « événements » abstraits. Le modèle à
+deux étapes avec expansion clonale (Moolgavkar, Venzon, Knudson) décrit
+des cellules :
+
+1. une cellule normale devient **initiée** (premier événement) ;
+2. la cellule initiée se divise : son **clone grandit** lentement ;
+3. une cellule du clone devient **maligne** ;
+4. le décès suit, cinq ans après (délai fixé).
+
+La vie de chaque personne est coupée en trois périodes : avant, pendant
+et après le tabac. On demande quelle propriété le tabac déplace.
+
+| Propriété déplacée pendant qu'on fume | Soutien (rapport de vraisemblance, seuil 3,84) |
+|---|---|
+| L'initiation (× 3,0) | 20,8 |
+| **La croissance du clone (× 1,25)** | **33,5** |
+| La conversion maligne (× 1,7) | 10,7 |
+| Initiation en plus de la croissance | 0,0 : n'ajoute rien |
+
+La croissance du clone l'emporte nettement, comme dans la littérature
+sur le cancer du poumon (Hazelton 2005). Je m'attendais à un écart trop
+faible pour trancher ; il est de 6,3 unités.
+
+Sorties du modèle (non mesurées dans des cellules) : un clone initié
+double en 8,0 ans sans tabac et en 6,3 ans pendant qu'on fume. À 60 ans,
+pour qui fume depuis 18 ans : rythme × 2,1 ; arrêt à 50 ans : × 1,9 ;
+arrêt à 40 ans : × 1,5.
+
+Lu sur 2005–2014 : décès observés / attendus 0,95 (0,86–1,03) ; capacité
+à classer 0,855 contre 0,856. Chez les anciens fumeurs, selon le temps
+depuis l'arrêt : 0,91, 0,93, 1,04. Avec le même nombre de réglages, il
+ne prévoit pas mieux que le modèle de référence (écart de
+vraisemblance −4,9 ; −11,4 à +1,0).
+
+**Décision.** Les deux modèles sont gardés côte à côte. Ils donnent
+presque les mêmes chiffres : les âges au décès ne permettent pas de les
+départager. Le modèle cellulaire a un avantage pratique : ses trois
+nombres sont des propriétés de cellules, qu'une expérience sur cellules
+ou une mesure de clones dans un tissu pourrait un jour fixer.
+
+## Et les « cellules virtuelles » ?
+
+Depuis 2025, de grands modèles appris sur des millions de cellules
+(Arc Institute, Google et Yale avec C2S-Scale, Google DeepMind avec
+AlphaGenome 2) prédisent comment l'activité des gènes d'une cellule
+change quand on la perturbe. Ils travaillent à l'échelle des molécules,
+sur des heures ou des jours. Ils ne sont pas utilisables ici : nos
+données sont une prise de sang et un certificat de décès par personne,
+sur vingt ans. Une étude de 2025 (Ahlmann-Eltze et coll.) a aussi
+montré qu'ils ne battaient pas encore une formule linéaire simple pour
+prédire l'effet d'une perturbation. Références, lues en résumé
+seulement : `program/REFERENCES.md`.
+
+Le lien possible, plus tard : ces modèles pourraient dire si un produit
+fait se diviser davantage une cellule ; ce serait une valeur à mettre
+dans le terme « croissance du clone » ci-dessus, à vérifier ensuite sur
+des personnes.
+
 ## Ce qui ferait évoluer le modèle
 
 | Ce qui manque | Ce que cela permettrait | Où le trouver |
@@ -107,5 +167,5 @@ cancers mêlés. Ces idées se retestent dès qu'on a le type de cancer.
   une seule fois.
 - Il porte sur le décès par cancer, tous types confondus, chez des
   adultes américains, sans pondération.
-- Les vagues de test ont été lues plusieurs fois (E13 à E16).
+- Les vagues de test ont été lues plusieurs fois (E13 à E17).
 - Il ne dit rien des cancers de l'enfant.

@@ -1,0 +1,55 @@
+POST-HOC CHECK: v4 log-likelihood put on the per-year scale; everything else is the registered script
+
+E17 — A MODEL WRITTEN AT THE LEVEL OF THE CELL: TWO-STAGE CLONAL EXPANSION (NHANES 1999-2014, deaths to 2019; unweighted)
+  initiation r, net clonal growth g per year, malignant conversion rho ; death 5 years after the first malignant cell ;
+  life in three periods (before, during, after smoking) ; sex, cadmium, inflammation multiply the rate ; entry effect as in v3
+  fitting waves 1999-2004: 11126 adults, 551 cancer deaths ; back-test waves 2005-2014: 19413 adults, 457 cancer deaths
+  ever-regular smokers 13387 ; still smoking at the examination 6737
+
+CONTROLS
+[PASS] K2 v4 reproduces E16: k 5.65 (5.65), theta 0.273 (0.273), observed/expected 0.961 (0.961)
+[PASS] K3 smokers with unknown age at starting: 0 of 13387 (treated as never smokers by the cell model)
+
+WHICH CELL PROPERTY DOES SMOKING MOVE (fitted on 1999-2004)
+  C0 no effect of smoking on cells: log-likelihood -3274.81 ; g 0.091 per year
+  C1 initiation x 2.99 while smoking (e = +1.094) ; log-likelihood -3264.40 ; likelihood ratio against C0 20.82
+  C2 promotion  x 1.25 while smoking (e = +0.227) ; log-likelihood -3258.09 ; likelihood ratio against C0 33.45
+  C3 conversion x 1.67 while smoking (e = +0.513) ; log-likelihood -3269.49 ; likelihood ratio against C0 10.65
+S1 (promotion supported: likelihood ratio above 3.84, e2 > 0): CONFIRMED
+  promotion leads the better of the other two by +6.31 units of log-likelihood (decisive)
+S2 (promotion has the highest likelihood of the three): CONFIRMED
+  C4 promotion + initiation: initiation x 0.98, promotion x 1.26 ; likelihood ratio against C2 0.00
+S3 (initiation adds to promotion): REFUTED
+
+THE CELL MODEL KEPT: C2
+  r (women) = 0.168 ; men/women 1.66 ; g = 0.087 per year ; rho = 4.43e-06 ; m = 0.402 ; p = 0.284 ; b = 0.77 ; s = 2.3 years
+  observed/expected on 2005-2014: cell model 0.946 [0.855, 1.032] (457 observed, 483.0 expected) ; v4 0.961
+S4 (ratio between 0.90 and 1.10, interval contains 1): CONFIRMED
+  log-likelihood on 2005-2014, cell model minus v4: -4.94 [-11.41, +0.96] ; on 1999-2004 (same number of fitted numbers: 9 against 9): -0.13
+S5 (the cell model predicts later waves better than v4): REFUTED
+  concordance on 2005-2014: cell model 0.8545 ; v4 0.8560 ; difference -0.0016 [-0.0036, +0.0002]
+S6 (the cell-level form costs nothing for ranking): CONFIRMED
+
+BY SMOKING HISTORY, 2005-2014 (observed ; expected by the cell model, ratio ; expected by v4, ratio)
+    never smokers               152 ;  159.8, 0.95 ;  158.8, 0.96
+    current smokers             136 ;  148.9, 0.91 ;  140.7, 0.97
+    stopped under 10 years       40 ;   43.9, 0.91 ;   43.5, 0.92
+    stopped 10 to 25 years       56 ;   60.3, 0.93 ;   62.2, 0.90
+    stopped 25 years or more     73 ;   70.0, 1.04 ;   70.4, 1.04
+S7 (former smokers by time since stopping, each ratio between 0.75 and 1.33): CONFIRMED
+
+MODEL OUTPUT (tier X: numbers fitted to ages at death, not measured in cells)
+    doubling time of an initiated clone: 8.0 years without smoking ; 6.3 years while smoking
+    at 60, smoked from 18, still smoking: rate x 2.09 against a never smoker (v4, 20 cigarettes a day: x 2.26)
+    at 60, smoked from 18, stopped at 50: rate x 1.87 against a never smoker (v4, 20 cigarettes a day: x 1.88)
+    at 60, smoked from 18, stopped at 40: rate x 1.52 against a never smoker (v4, 20 cigarettes a day: x 1.56)
+    never smoker, rate at 65 against 55: cell model x 2.27, v4 x 2.17 ; at 85 against 75: cell model x 1.86, v4 x 1.79
+
+SENSITIVITY OF THE KEPT MODEL (refitted on 1999-2004 ; log-likelihood there ; observed/expected on 2005-2014)
+    as registered (lag 5 years, current smokers go on): -3258.09 ; 0.946
+    lag 0 years: -3257.89 ; 0.945
+    lag 10 years: -3258.80 ; 0.948
+    current smokers assumed to stop at the examination: -3257.62 ; 0.944
+
+==============================================================================
+VERDICT: the cell-level model is compatible with the data and predicts no better; kept beside v4 as a second reading

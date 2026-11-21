@@ -207,6 +207,35 @@ voir.
 La description du modèle, terme par terme, est dans
 `docs/MODELE-BIOLOGIQUE.md`.
 
+## 4 decies. Descendre au niveau de la cellule (E17)
+
+Jusqu'ici le modèle comptait des « événements » sans dire lesquels. On
+peut l'écrire avec des cellules, comme dans ton cours :
+
+- **initiation** : une cellule normale subit une première altération ;
+- **promotion** : cette cellule se divise un peu plus qu'elle ne meurt,
+  son clone grandit pendant des années ;
+- **conversion** : une cellule du clone devient maligne.
+
+On a demandé aux données laquelle de ces trois étapes le tabac modifie.
+Réponse : surtout la **promotion**. Pendant qu'on fume, le clone
+grandit un quart plus vite (il double en 6 ans au lieu de 8, d'après le
+modèle). C'est aussi ce que la littérature trouve pour le poumon.
+
+Deux prudences. Ces nombres sont réglés sur des âges au décès : personne
+n'a compté de cellules. Et ce modèle ne prévoit pas mieux que le
+précédent : deux descriptions différentes donnent presque la même
+courbe.
+
+À côté, il existe depuis 2025 de grands modèles appris sur des millions
+de cellules (« cellules virtuelles »), qui prédisent comment les gènes
+d'une cellule réagissent à une perturbation. Ils regardent l'intérieur
+d'une cellule pendant quelques heures ; nous regardons des personnes
+pendant vingt ans. Les deux échelles ne se rejoignent pas encore.
+
+Question pour le carnet : pourquoi un effet sur la promotion
+explique-t-il que la **durée** du tabagisme compte plus que la quantité ?
+
 ## 5. Ce qui n'est pas établi
 
 - Aucun lien entre perturbateurs endocriniens et cancer.

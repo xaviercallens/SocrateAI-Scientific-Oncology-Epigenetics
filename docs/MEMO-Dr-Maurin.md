@@ -1616,3 +1616,44 @@ Aucune avant vos relectures.
 
 Bien à toi,
 Xavier
+
+
+## Trente-cinquième envoi — 21 novembre 2026
+
+Cher Henry,
+
+**1. Ce qui a été fait depuis le dernier mémo**
+J'ai regardé les travaux récents sur la modélisation des cellules, puis
+écrit notre modèle au niveau de la cellule (test E17) : une cellule
+« initiée », son clone qui grandit lentement, puis une cellule maligne.
+
+**2. Ce que cela établit, et ce que cela n'établit pas**
+- Dans ce modèle, le tabac agit surtout en faisant grandir plus vite le
+  clone de cellules déjà altérées (un quart plus vite), plutôt qu'en
+  créant la première altération. L'écart entre les deux lectures est net.
+- Le modèle prévoit correctement les années suivantes (95 décès
+  observés pour 100 prévus), y compris chez les anciens fumeurs, quel
+  que soit le temps depuis l'arrêt.
+- Il ne prévoit pas mieux que le modèle précédent. Les deux sont gardés.
+- Rien n'a été mesuré dans des cellules : ce sont des nombres réglés sur
+  des âges au décès.
+
+**3. Ce qui reste incertain, et pourquoi**
+Tous les cancers sont mêlés. Le résultat sur le tabac vient
+probablement du poumon, sans que je puisse le vérifier. Les grands
+modèles de « cellule virtuelle » publiés depuis 2025 ne sont pas
+utilisables avec nos données ; je ne les ai lus qu'en résumé. J'ai aussi
+corrigé après coup une ligne de comparaison fausse dans le journal (une
+erreur d'unité de ma part) ; la conclusion ne change pas.
+
+**4. Ma question pour toi**
+L'idée qu'un cancérogène agit surtout en faisant proliférer des
+cellules déjà altérées, plutôt qu'en les créant, correspond-elle à ce
+que tu as vu et appris, pour le tabac et pour d'autres expositions
+(alcool, hormones, inflammation chronique) ?
+
+**5. Prochaine étape**
+Aucune avant vos relectures.
+
+Bien à toi,
+Xavier

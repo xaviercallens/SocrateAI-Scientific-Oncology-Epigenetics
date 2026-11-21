@@ -1049,3 +1049,33 @@ One run, nothing changed after it. Notes:
   susceptibility (v = 0.36) cannot be told from nothing.
 - The self-test took 34 minutes (12 numbers on 60,000 synthetic people);
   the script was not changed between self-test and run.
+
+## E17 — a model written at the level of the cell (2026-11-21)
+
+One run of `sim/cell_level_model.py`; the log is not edited. Notes:
+
+- **Defect in the registered script, found after the run.** The S5 line
+  compares the log-likelihood of the cell model (rates per year) with
+  that of v4 (rates per decade): each death adds ln 10 to v4. The log
+  prints −1057.22 [−1151.14, −963.96] on 2005–2014 and −1268.85 on
+  1999–2004. Post-hoc check, declared as such:
+  `sim/cell_level_unit_check.py` reruns the registered script unchanged
+  with the v4 contribution put on the per-year scale;
+  `results/cell_level_unit_check_log.txt` differs from the log in that
+  line only: **−4.94 [−11.41, +0.96]** and **−0.13**. Direction: the
+  defect made the cell model look far worse than it is. S5 is REFUTED
+  in both readings; no other line is touched. Units were not covered
+  by the self-test; they should have been.
+- The model expected promotion to lead the other two sites by less than
+  2 units of log-likelihood. It leads by 6.31. Direction: against the
+  model's expectation, towards the literature (Hazelton 2005).
+- S3 failed as expected (initiation adds nothing to promotion: × 0.98).
+- Sensitivity (lag 0 or 10 years; current smokers stopping at the
+  examination): log-likelihood within 0.7 unit, observed/expected
+  0.944 to 0.948.
+- The pre-registration cites a Cell paper on the Virtual Cell Challenge
+  2026 (S0092-8674(26)00931-1) from one search result; a second search
+  did not find the 2026 results. That citation is unverified and is not
+  carried into `program/REFERENCES.md` as a result.
+- The self-test took 28 minutes; the script was not changed between
+  self-test and run.

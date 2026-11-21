@@ -201,3 +201,18 @@ InfiniumAnnotationV1. GENCODE v29 basic. Checksum prefixes in
 ## Cancer mortality over calendar time (E14; abstract only, tier L)
 
 - Siegel RL, Miller KD, Jemal A. Cancer statistics, 2020. CA Cancer J Clin 2020;70(1):7-30. doi 10.3322/caac.21590. Abstract read via PubMed, not the full text.
+
+## Cell-level models (E17; abstracts, announcements and news pages only, tier L; searched 2026-11-21)
+
+Mathematical model of the cell population that becomes a cancer:
+
+- Hazelton WD, Clements MS, Moolgavkar SH. Multistage carcinogenesis and lung cancer mortality in three cohorts. Cancer Epidemiol Biomarkers Prev 2005;14(5):1171-81. doi 10.1158/1055-9965.EPI-04-0756. Abstract read via PubMed.
+- Luebeck EG, Heidenreich WF, Hazelton WD, Paretzke HG, Moolgavkar SH. Biologically based analysis of the data for the Colorado uranium miners cohort. Radiat Res 1999;152(4):339-51 (PubMed 10477911). Abstract read via PubMed.
+
+"Virtual cell" models learnt from single-cell measurements (none was run or tested here):
+
+- Ahlmann-Eltze C, Huber W, Anders S. Deep-learning-based gene perturbation effect prediction does not yet outperform simple linear baselines. Nat Methods 2025;22(8):1657-61. doi 10.1038/s41592-025-02772-6. Summary read, not the full text.
+- Arc Institute, Virtual Cell Challenge 2025 and 2026 (arcinstitute.org/news/virtual-cell-challenge-2026): prediction of the response of a cell's gene activity to gene knock-downs. The 2026 results could not be checked on a primary page: two searches disagreed on whether they are out.
+- Google Research and Yale, C2S-Scale (research.google/blog, "Teaching machines the language of biology"): a language model reading each cell as a sentence of its most active genes; one drug hypothesis reported, as a preprint.
+- Google DeepMind, AlphaGenome (Nature, January 2026) and AlphaGenome 2 (announced 11 November 2026; news item nature.com/articles/d41586-026-03673-0): from DNA sequence to gene regulation, by cell type in version 2. News pages read, not the papers.
+- Anthropic, 2026 (anthropic.com/news/claude-science-ai-workbench; anthropic.com/research/claude-discovers-novel-enzyme-system): a general model used as a research agent in biology. No cell simulator found in these announcements.
