@@ -21,6 +21,7 @@ from scipy.special import expit
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from autoresearch_income_diet import concordance  # noqa: E402
+from mechanistic_model_v2 import RERUN, k2tag  # noqa: E402
 
 SEED, N_BOOT, LAND = 2026, 500, 0.5
 GX, GW = np.polynomial.legendre.leggauss(8)
@@ -183,8 +184,8 @@ def main() -> int:
     print("  rate = c_sex * (a + theta*D)^(k-1) * (1 + Cd/Cd0)^m * exp(p*I) * g(tau) ; g(tau) = 1 - b*exp(-tau/s)")
     print("\nCONTROLS")
     k2 = counts == (11126, 19413, 551, 457)
-    print(f"[{'PASS' if k2 else 'FAIL'}] K2 same sample as E14: {counts[0]} and {counts[1]} adults, {counts[2]} and {counts[3]} cancer deaths (11126, 19413, 551, 457)")
-    if not k2:
+    print(f"[{k2tag(k2)}] K2 same sample as E14: {counts[0]} and {counts[1]} adults, {counts[2]} and {counts[3]} cancer deaths (11126, 19413, 551, 457)")
+    if not (k2 or RERUN):
         print("\nVERDICT: UNINFORMATIVE")
         return 1
 

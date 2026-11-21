@@ -23,6 +23,7 @@ from scipy.stats import chi2
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cell_level_model as c17  # noqa: E402
 from autoresearch_income_diet import concordance  # noqa: E402
+from mechanistic_model_v2 import RERUN, k2tag  # noqa: E402
 from cell_level_model import EPS, GW, GX, LAG, piece, roots  # noqa: E402
 
 SEED, N_BOOT = 2026, 500
@@ -261,9 +262,9 @@ def main() -> int:
     nB = negll(thB, De, base_spec)
     rB = read(thB, base_spec)
     k2 = f"{np.exp(thB[2]):.3f}" == "0.087" and f"{rB['oe']:.3f}" == "0.946" and abs(nB - n17) < 1e-6
-    print(f"[{'PASS' if k2 else 'FAIL'}] K2 the base model reproduces E17: g {np.exp(thB[2]):.3f} (0.087), observed/expected {rB['oe']:.3f} (0.946), "
+    print(f"[{k2tag(k2)}] K2 the base model reproduces E17: g {np.exp(thB[2]):.3f} (0.087), observed/expected {rB['oe']:.3f} (0.946), "
           f"log-likelihood {-nB:.2f} (E17 code {-n17:.2f})")
-    if not k2:
+    if not (k2 or RERUN):
         print("\nVERDICT: UNINFORMATIVE")
         return 1
 

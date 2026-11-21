@@ -24,6 +24,7 @@ from scipy.special import expit
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from autoresearch_income_diet import concordance  # noqa: E402
+from mechanistic_model_v2 import RERUN, k2tag  # noqa: E402
 
 SEED, N_BOOT, LAG, EPS = 2026, 500, 5.0, 0.01
 GX, GW = np.polynomial.legendre.leggauss(8)
@@ -262,10 +263,10 @@ def main() -> int:
     E4 = m4.cumhaz(th4, Dl4["x0"], Dl4["x1"], Dl4)
     oe4 = Dl["e"].sum() / E4.sum()
     k2 = f"{th4[2]:.2f}" == "5.65" and f"{th4[5]:.3f}" == "0.273" and f"{oe4:.3f}" == "0.961"
-    print(f"[{'PASS' if k2 else 'FAIL'}] K2 v4 reproduces E16: k {th4[2]:.2f} (5.65), theta {th4[5]:.3f} (0.273), observed/expected {oe4:.3f} (0.961)")
+    print(f"[{k2tag(k2)}] K2 v4 reproduces E16: k {th4[2]:.2f} (5.65), theta {th4[5]:.3f} (0.273), observed/expected {oe4:.3f} (0.961)")
     k3 = unknown.sum() <= 0.02 * smoker.sum()
     print(f"[{'PASS' if k3 else 'FAIL'}] K3 smokers with unknown age at starting: {int(unknown.sum())} of {int(smoker.sum())} (treated as never smokers by the cell model)")
-    if not (k2 and k3):
+    if not ((k2 or RERUN) and k3):
         print("\nVERDICT: UNINFORMATIVE")
         return 1
     ll4 = m4.contrib(th4, Dl4)

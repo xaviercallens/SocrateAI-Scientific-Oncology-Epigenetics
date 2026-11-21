@@ -24,6 +24,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cell_level_model as c17  # noqa: E402
 import cell_weight_prostate as cw  # noqa: E402
 from cell_weight_prostate import BASE_A, Hcum, hazard, lin, rd, sub  # noqa: E402
+from mechanistic_model_v2 import RERUN, k2tag  # noqa: E402
 
 SEED, N_BOOT, ERA = 2026, 500, 1990.0
 GROUPS = [(1, "Mexican American"), (2, "other Hispanic"), (4, "non-Hispanic Black"), (5, "other or several")]     # reference: 3, non-Hispanic white
@@ -199,8 +200,8 @@ def part_a(d, rng):
             best = r
     f0, n0 = np.append(best[0], 0.0), best[1]
     k2 = f"{np.exp(f0[2]):.3f}" == "0.227" and f"{-n0:.2f}" == "-1776.74"
-    print(f"[{'PASS' if k2 else 'FAIL'}] K2 without the era term, E19 is reproduced: g {np.exp(f0[2]):.3f} (0.227), log-likelihood {-n0:.2f} (-1776.74)")
-    if not k2:
+    print(f"[{k2tag(k2)}] K2 without the era term, E19 is reproduced: g {np.exp(f0[2]):.3f} (0.227), log-likelihood {-n0:.2f} (-1776.74)")
+    if not (k2 or RERUN):
         print("PART A: UNINFORMATIVE")
         return
     best = None
@@ -340,8 +341,8 @@ def part_b(d, rng):
     th = np.array([t17[0], t17[1], t17[2], t17[3], t17[6], t17[7], t17[9], t17[4], t17[5]])
     oe = Dl["e"].sum() / cw.cumrate(th, Dl, BASE_A).sum()
     k2 = f"{np.exp(th[2]):.3f}" == "0.087" and f"{oe:.3f}" == "0.946"
-    print(f"[{'PASS' if k2 else 'FAIL'}] K2 the base model reproduces E17: g {np.exp(th[2]):.3f} (0.087), observed/expected on 2005-2014 {oe:.3f} (0.946)")
-    if not k2:
+    print(f"[{k2tag(k2)}] K2 the base model reproduces E17: g {np.exp(th[2]):.3f} (0.087), observed/expected on 2005-2014 {oe:.3f} (0.946)")
+    if not (k2 or RERUN):
         print("PART B: UNINFORMATIVE")
         return
     L = leads(d, df.index, age, male)

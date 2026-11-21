@@ -12,6 +12,7 @@ The outcome is death from cancer, all types. Compatibility is not proof. Not a t
 """
 from __future__ import annotations
 
+import os
 import sys
 import warnings
 from pathlib import Path
@@ -29,6 +30,13 @@ FREE = {"M0": [0, 1, 2, 3, 4], "M1": [0, 1, 2, 3, 4, 5], "M2": [0, 1, 2, 3, 4, 5
         "M3": [0, 1, 2, 3, 4, 5, 6, 7], "M4": [0, 1, 2, 3, 4, 5, 6, 7, 8]}
 GX, GW = np.polynomial.legendre.leggauss(8)
 ENTRY = 0.2                                     # two years, in decades
+
+
+RERUN = os.environ.get("ELENCHUS_ZERO_FIX") == "1"      # corrected rerun, protocol/PREREG-E21-zero-fix-rerun.md
+
+
+def k2tag(ok):
+    return "PASS" if ok else ("NOT COMPARED (corrected rerun)" if RERUN else "FAIL")
 
 
 def base(th, D):
@@ -173,7 +181,8 @@ def years_smoked(d: Path, waves) -> pd.Series:
         frm = (s["SMQ020"] == 1) & (s["SMQ040"] == 3)
         dur[cur] = (a - start)[cur]
         dur[frm] = (stop - start).fillna(a - since - start)[frm]
-        dur[(s["SMQ020"] == 1) & (s["SMD030"] == 0)] = 0.0          # never smoked regularly
+        zero = (s["SMD030"].abs() < 1e-6) if RERUN else (s["SMD030"] == 0)     # the files store 0 as about 5e-79: the equality never holds (E21)
+        dur[(s["SMQ020"] == 1) & zero] = 0.0          # never smoked regularly
         dur[s["SMQ020"] == 2] = 0.0
         out.append(dur.clip(lower=0))
     return pd.concat(out)
@@ -230,7 +239,7 @@ def main() -> int:
     E13, _ = e13.expected(r.x, a0[~e13_early], a1[~e13_early], mm[~e13_early], dd[~e13_early], ii[~e13_early])
     oe13 = ee[~e13_early].sum() / E13.sum()
     k2 = f"{r.x[2]:.2f}" == "5.72" and f"{oe13:.3f}" == "0.908"
-    print(f"[{'PASS' if k2 else 'FAIL'}] K2 M0 on the E13 sample reproduces E13: k {r.x[2]:.2f} (5.72), observed/expected {oe13:.3f} (0.908)")
+    print(f"[{k2tag(k2)}] K2 M0 on the E13 sample reproduces E13: k {r.x[2]:.2f} (5.72), observed/expected {oe13:.3f} (0.908)")
     df = df[~df[need13 + ["dur", "met"]].isna().any(axis=1).to_numpy()].copy()
     early = df["wave"].isin(waves[:3]).to_numpy()
     late = ~early
@@ -242,7 +251,7 @@ def main() -> int:
     k3 = De["e"].sum() >= 400 and Dl["e"].sum() >= 400
     print(f"[{'PASS' if k3 else 'FAIL'}] K3 common sample (years smoked and metabolic index known): fitting waves {int(early.sum())} adults, "
           f"{int(De['e'].sum())} cancer deaths ; back-test waves {int(late.sum())} adults, {int(Dl['e'].sum())} cancer deaths (each needs >= 400)")
-    if not (k2 and k3):
+    if not ((k2 or RERUN) and k3):
         print("\nVERDICT: UNINFORMATIVE")
         return 1
     smk = De["dur"] > 0

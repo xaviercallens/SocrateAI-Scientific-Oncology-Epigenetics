@@ -23,6 +23,7 @@ from scipy.special import expit
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from autoresearch_income_diet import concordance  # noqa: E402
+from mechanistic_model_v2 import RERUN, k2tag  # noqa: E402
 
 SEED, N_BOOT = 2026, 500
 GX, GW = np.polynomial.legendre.leggauss(8)
@@ -216,8 +217,8 @@ def main() -> int:
     th3, n3 = fit(De, V3, [START])
     r3 = read(th3)
     k2 = f"{th3[2]:.2f}" == "5.66" and f"{th3[5]:.3f}" == "0.250" and f"{r3['oe']:.3f}" == "0.948"
-    print(f"[{'PASS' if k2 else 'FAIL'}] K2 v3 reproduces E15: k {th3[2]:.2f} (5.66), theta {th3[5]:.3f} (0.250), observed/expected {r3['oe']:.3f} (0.948)")
-    if not k2:
+    print(f"[{k2tag(k2)}] K2 v3 reproduces E15: k {th3[2]:.2f} (5.66), theta {th3[5]:.3f} (0.250), observed/expected {r3['oe']:.3f} (0.948)")
+    if not (k2 or RERUN):
         print("\nVERDICT: UNINFORMATIVE")
         return 1
 
