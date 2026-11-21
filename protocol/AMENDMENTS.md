@@ -688,3 +688,26 @@ the registered statistic would have, and removes three verdicts.**
   and their ratio are printed.
 - The self-test now plants two effects. P5, P6 and the controls are
   unchanged.
+
+## 2026-11-21 — E1 and E2, after the runs
+
+E1 (`sim/exposure_methylation.py`), one run. A first launch stopped at
+`import numpy` before reading anything and was relaunched; no code
+change. P1 and P5 REFUTED, P6 CONFIRMED. Not foreseen: hold-out
+agreement below 0.5 for two chemicals (0.443, 0.402); not investigated.
+The test has little power and does not show that the chemicals do
+nothing.
+
+E2 (`sim/exposure_work_income.py`), one run, no change.
+
+- The printed verdict combines two rows of the registered table ("follows
+  income but not manual work" and "no single social direction"); both
+  apply.
+- Not foreseen: for PFOS and PFOA the raw medians are higher in manual
+  workers (12.8 against 10.5) while the stratified AUC is below 0.5.
+  Manual workers are mostly men and men carry more PFOS; within sex and
+  age, manual workers carry less. The stratified figure is the
+  registered one.
+- Many cells of the occupation table are empty (fewer than 10 per
+  stratum): the urine and serum measures cover a third of the sample.
+- The cancer lines are descriptive: all intervals include 0.5.
