@@ -1112,3 +1112,48 @@ Aucune avant vos relectures.
 
 Bien à toi,
 Xavier
+
+## Vingt-troisième envoi — 21 novembre 2026
+
+Cher Henry,
+
+**1. Ce qui a été fait depuis le dernier mémo**
+J'ai demandé de tester plusieurs hypothèses à la fois sur le lien entre
+revenu, alimentation et cancer, avec la méthode « autoresearch » déjà
+employée dans le projet : treize hypothèses fixées à l'avance, une seule
+mesure, 40 % des personnes mises de côté pour vérifier à la fin. Le
+critère est cette fois prospectif : les décès par cancer survenus après
+l'enquête (27 403 adultes américains, 876 décès par cancer, 9 ans de
+suivi médian). Test E4.
+
+**2. Ce que cela établit, et ce que cela n'établit pas**
+- Le gradient existe : à âge et sexe égaux, chaque unité de revenu en
+  plus (rapport au seuil de pauvreté, de 0 à 5) va avec 9 % de décès par
+  cancer en moins (rapport de risque 0,909 ; 0,845 à 0,977).
+- Le tabac est trouvé, nettement, et retrouvé sur l'échantillon mis de
+  côté. La cotinine sanguine ajoute encore à la déclaration des fumeurs.
+- L'alimentation : fibres et graisses saturées améliorent un peu la
+  prédiction sur le premier échantillon, mais pas sur le second (+0,0019,
+  intervalle touchant zéro). Sucres, vitamine C, sodium : rien.
+- Le gradient de revenu n'est expliqué qu'en petite partie. Sur
+  l'échantillon mis de côté il fond de 62 %, mais c'est un tirage
+  favorable : sur l'ensemble il ne fond que de 10 % (27 % avec le tabac
+  seul). Je l'ai vérifié après coup et noté comme tel.
+- Ce sont des décès, pas des cas : dépistage, stade au diagnostic et
+  traitement y entrent autant que la survenue du cancer.
+
+**3. Ce qui reste incertain, et pourquoi**
+L'alimentation est mesurée par un seul rappel de 24 heures : une mesure
+trop bruitée pour conclure qu'elle ne compte pas. Le cancer du poumon
+domine les décès, ce qui favorise le tabac.
+
+**4. Ma question pour toi**
+À tabac égal, qu'est-ce qui, d'après ton expérience, explique le mieux
+qu'on meure plus du cancer avec un bas revenu : le retard au diagnostic,
+l'accès au traitement, ou la survenue elle-même ?
+
+**5. Prochaine étape**
+Aucune avant vos relectures.
+
+Bien à toi,
+Xavier

@@ -731,3 +731,32 @@ had been read, and the tolerance was not changed.
   meaningless.
 - The cancer line (+2.8 points at high income) is descriptive. It counts
   living people who report a diagnosis.
+
+## 2026-11-21 — E4, after the run
+
+`sim/autoresearch_income_diet.py`, one run, no code change.
+
+- A5 is CONFIRMED as registered (the income coefficient shrinks by 62 %
+  on the locked control) **but the figure is not robust**. A check made
+  after seeing the output (post-hoc, tier X; not in the registration)
+  refitted the reference and the final model on each part:
+
+  | Sample | cancer deaths | reference | with tobacco and cotinine | final model |
+  |---|---|---|---|---|
+  | development | 526 | 0.822 | 0.850 | 0.816 |
+  | locked control | 350 | 0.909 | 0.961 | 0.964 |
+  | all adults | 876 | 0.856 | 0.893 | 0.870 [0.824, 0.919] |
+
+  On all adults the coefficient shrinks by about 10 % (27 % with tobacco
+  alone). The two halves differ by chance more than expected; the
+  registered reading (locked control) is the favourable one. The honest
+  summary is that most of the income gradient is **not** accounted for.
+- Direction of this note: against the registered conclusion.
+- In the final model education has a hazard ratio above 1 at fixed
+  income (1.09 per standard deviation); income and education are
+  correlated and the sign should not be read alone.
+- The "missing" indicators of the three diet variables are the same
+  column; their intervals are meaningless (the ridge penalty keeps the
+  fit defined).
+- Alcohol on the recall day has a hazard ratio below 1 (0.91). One day
+  of recall, and people who are ill drink less: not a protective effect.

@@ -1,0 +1,87 @@
+E4 — AUTORESEARCH-STYLE LOOP: INCOME, DIET AND DEATH FROM CANCER (NHANES 2005-2014, public-use linked mortality to 2019; unweighted)
+  adults eligible for linkage: 27403 ; deaths 3832 ; deaths from cancer 876 ; median follow-up 9.3 years
+
+CONTROLS
+[PASS] K1 layout: died within follow-up, aged 70 or more 50.3 %, under 50 2.4 % (needs five times) ; cancer deaths 876 (needs 300 to 3,000)
+  K2 self-test: run separately with --selftest
+[PASS] K3 reference concordance on the development sample: 0.8360 (needs >= 0.70)
+  development sample 16442 (526 cancer deaths) ; locked control 10961 (350 cancer deaths)
+
+THE LOOP (development sample, out-of-fold concordance; kept if higher than the best so far)
+    H0 reference (age, sex, cycle, income): 0.8360
+    H1 tobacco: never / former / current: 0.8429 (+0.0069) -> KEPT
+    H2 serum cotinine: 0.8455 (+0.0026) -> KEPT
+    H3 alcohol on the recall day: 0.8462 (+0.0007) -> KEPT
+    H4 body-mass index: 0.8463 (+0.0000) -> KEPT
+    H5 fibre per 1,000 kcal: 0.8469 (+0.0007) -> KEPT
+    H6 share of energy from sugars: 0.8467 (-0.0002) -> discarded
+    H7 share of energy from saturated fat: 0.8470 (+0.0001) -> KEPT
+    H8 vitamin C per 1,000 kcal: 0.8469 (-0.0001) -> discarded
+    H9 sodium per 1,000 kcal: 0.8469 (-0.0001) -> discarded
+    H10 food security: 0.8478 (+0.0007) -> KEPT
+    H11 education: 0.8488 (+0.0010) -> KEPT
+    H12 health insurance: 0.8484 (-0.0004) -> discarded
+    H13 blood lead: 0.8493 (+0.0005) -> KEPT
+  kept: ['H1', 'H2', 'H3', 'H4', 'H5', 'H7', 'H10', 'H11', 'H13'] ; final metric 0.8493 (reference 0.8360, gain +0.0133)
+
+NULL LOOPS (20 replays; the 13 candidate blocks moved to another person of the same sex, age band and cycle)
+  gain over the reference in the null loops: median +0.0004, largest +0.0014 ; hypotheses kept per null loop: median 1, largest 6
+  real gain +0.0133 is above all 20 null loops
+
+LOCKED CONTROL (used once)
+  concordance: reference 0.8271 ; final model 0.8469 ; difference +0.0197 [+0.0128, +0.0265]
+  kept diet hypotheses: ['H5', 'H7'] ; final model against the same without them: +0.0019 [-0.0000, +0.0038]
+  income, hazard ratio of cancer death per unit of income-to-poverty ratio (fitted on the locked control):
+    reference: 0.909 [0.845, 0.977] ; final model: 0.964 [0.886, 1.049]
+    the income coefficient shrinks by 62 %
+
+PREDICTIONS
+A1 (income gradient: hazard ratio below 1, upper bound below 1): CONFIRMED
+A2 (gain above all null loops, and found again on the locked control): CONFIRMED
+A3 (tobacco kept): CONFIRMED
+A4 (a diet hypothesis kept and adding on the locked control): REFUTED
+A5 (income coefficient shrinks by at least 30 %): CONFIRMED
+
+  descriptive (tier X), locked control: each block added alone to the reference
+    H1 tobacco: never / former / current: income coefficient shrinks by +44 % ; concordance 0.8406 (+0.0134)
+    H2 serum cotinine: income coefficient shrinks by +54 % ; concordance 0.8415 (+0.0144)
+    H3 alcohol on the recall day: income coefficient shrinks by +3 % ; concordance 0.8257 (-0.0014)
+    H4 body-mass index: income coefficient shrinks by +3 % ; concordance 0.8289 (+0.0018)
+    H5 fibre per 1,000 kcal: income coefficient shrinks by +7 % ; concordance 0.8296 (+0.0024)
+    H6 share of energy from sugars: income coefficient shrinks by +1 % ; concordance 0.8258 (-0.0014)
+    H7 share of energy from saturated fat: income coefficient shrinks by -2 % ; concordance 0.8275 (+0.0004)
+    H8 vitamin C per 1,000 kcal: income coefficient shrinks by +13 % ; concordance 0.8269 (-0.0003)
+    H9 sodium per 1,000 kcal: income coefficient shrinks by +0 % ; concordance 0.8258 (-0.0014)
+    H10 food security: income coefficient shrinks by +10 % ; concordance 0.8259 (-0.0012)
+    H11 education: income coefficient shrinks by -1 % ; concordance 0.8271 (-0.0001)
+    H12 health insurance: income coefficient shrinks by -19 % ; concordance 0.8273 (+0.0002)
+    H13 blood lead: income coefficient shrinks by +12 % ; concordance 0.8340 (+0.0069)
+  descriptive (tier X), all adults: cancer deaths per 1,000 people by income class (not adjusted for age)
+    income ratio below 1.3: 8155 adults ; all ages 35.9 ; 50-69 58.4 ; 70 and over 109.9
+    income ratio 1.3 to 3.5: 9278 adults ; all ages 36.8 ; 50-69 46.9 ; 70 and over 99.0
+    income ratio 3.5 and above: 7754 adults ; all ages 23.1 ; 50-69 26.5 ; 70 and over 89.9
+  descriptive (tier X), final model fitted on all adults: hazard ratio per standard deviation
+    male: 1.187 [1.104, 1.275]
+    pir: 0.804 [0.739, 0.876]
+    pir missing: 0.917 [0.852, 0.986]
+    former: 1.211 [1.130, 1.297]
+    current: 1.350 [1.202, 1.515]
+    lcot: 1.110 [0.993, 1.241]
+    lcot missing: 1.095 [1.008, 1.191]
+    lalc: 0.912 [0.843, 0.988]
+    lalc missing: 1.008 [0.000, 9591504562068461191168.000]
+    bmi: 0.807 [0.675, 0.965]
+    bmi missing: 1.030 [0.978, 1.083]
+    bmi2: 1.220 [1.051, 1.417]
+    fibre: 0.876 [0.809, 0.949]
+    fibre missing: 1.008 [0.000, 9591504550434550317056.000]
+    sfat: 1.023 [0.954, 1.098]
+    sfat missing: 1.008 [0.000, 9591504550434550317056.000]
+    foodsec: 0.930 [0.854, 1.013]
+    foodsec missing: 1.040 [0.964, 1.122]
+    edu: 1.092 [1.016, 1.174]
+    llead: 1.095 [1.007, 1.189]
+    llead missing: 1.143 [1.015, 1.287]
+
+==============================================================================
+VERDICT: lower income goes with more cancer death; tobacco is found, the diet measures are not
