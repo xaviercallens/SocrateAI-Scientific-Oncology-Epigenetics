@@ -27,3 +27,7 @@ author on a permanent record, chose to keep the draft unpublished until the
 co-authors have read the text. The draft's files were replaced by the
 rebuilt books and a new snapshot.
 
+2026-11-21: the draft's files were replaced again (English 43 pages, French
+50 pages, snapshot of commit 663350e) and a paragraph on tests E1 to E6 was
+added to the description. The snapshot omits the contact e-mail line of
+`CITATION.cff`. Still unpublished.
