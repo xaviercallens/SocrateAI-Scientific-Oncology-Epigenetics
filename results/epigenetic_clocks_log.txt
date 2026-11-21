@@ -1,0 +1,39 @@
+E5 — INCOME, EPIGENETIC AGEING AND DEATH FROM CANCER (NHANES 1999-2002 epigenetic biomarkers, adults aged 50 or more; public-use linked mortality to 2019; unweighted)
+  adults with clocks: 2532 ; with a mortality record: 2532 ; deaths 1361 ; deaths from cancer 271 ; median follow-up 17.1 years
+  with income: 2235 ; with tobacco status and cotinine: 2476 ; current smokers 388, former 946
+
+CONTROLS
+[PASS] K1 Horvath clock against age: Pearson 0.793 (needs >= 0.70)
+[PASS] K2 adults with a clock and a mortality record: 2532 (needs >= 2,000) ; cancer deaths 271 (enough)
+[PASS] K3 GrimAge2 acceleration, current against never smokers: AUC 0.887 (needs >= 0.60)
+[PASS] K4 death from any cause, hazard ratio per standard deviation of acceleration: 1.516 [1.435, 1.602]
+
+PREDICTIONS (GrimAge2 acceleration)
+  income and acceleration (2235 adults): Spearman -0.199 [-0.239, -0.161]
+M1 (negative, upper bound < 0): CONFIRMED
+  the same at fixed tobacco status and cotinine (2181 adults): -0.143 [-0.188, -0.101]
+M2 (beyond tobacco): CONFIRMED
+  cancer death per standard deviation of acceleration (2532 adults, 271 cancer deaths): hazard ratio 1.482 [1.316, 1.668]
+M3 (above 1, lower bound > 1): CONFIRMED
+  the same with tobacco status and cotinine in the model (2476 adults, 269 cancer deaths): 1.337 [1.157, 1.545]
+M4 (beyond tobacco): CONFIRMED
+  income and cancer death (2235 adults, 236 cancer deaths), hazard ratio per unit of income ratio: 0.897 [0.823, 0.977] ; with acceleration in the model: 0.926 [0.849, 1.009]
+    the income coefficient shrinks by 29 %
+M5 (shrinks by at least 20 %): CONFIRMED
+  low income (ratio below 2): 1036 adults, 121 cancer deaths ; hazard ratio per standard deviation 1.378 [1.149, 1.653]
+  high income (2 and above): 1199 adults, 115 cancer deaths ; hazard ratio per standard deviation 1.442 [1.205, 1.725]
+M6 (holds on both sides): CONFIRMED
+  fibre per 1,000 kcal and acceleration at fixed tobacco, cotinine, income and body-mass index (1986 adults): -0.058 [-0.105, -0.014]
+M7 (negative, upper bound < 0): CONFIRMED
+
+  descriptive (tier X): the other clocks (acceleration = residual on age, sex, cycle)
+    GrimAge2: income -0.199 [-0.239, -0.159], beyond tobacco -0.143 [-0.185, -0.102] ; cancer death 1.482 [1.316, 1.668], beyond tobacco 1.337 [1.157, 1.545]
+    Horvath: income -0.012 [-0.052, +0.032], beyond tobacco -0.013 [-0.052, +0.030] ; cancer death 1.254 [1.108, 1.420], beyond tobacco 1.227 [1.084, 1.390]
+    Hannum: income -0.100 [-0.143, -0.060], beyond tobacco -0.099 [-0.138, -0.058] ; cancer death 1.173 [1.035, 1.329], beyond tobacco 1.157 [1.020, 1.312]
+    PhenoAge: income -0.099 [-0.140, -0.058], beyond tobacco -0.086 [-0.128, -0.045] ; cancer death 1.195 [1.055, 1.354], beyond tobacco 1.145 [1.010, 1.297]
+    DunedinPoAm (pace): income -0.147 [-0.185, -0.108], beyond tobacco -0.089 [-0.130, -0.045] ; cancer death 1.231 [1.093, 1.388], beyond tobacco 1.050 [0.914, 1.206]
+    methylation estimate of pack-years: income -0.125 [-0.161, -0.087], beyond tobacco -0.045 [-0.086, -0.004] ; cancer death 1.481 [1.326, 1.654], beyond tobacco 1.351 [1.153, 1.583]
+  descriptive (tier X): acceleration in people reporting a past cancer at examination (343) against the others (2186): AUC 0.563
+
+==============================================================================
+VERDICT: lower income goes with faster epigenetic ageing, and that ageing goes with later death from cancer, beyond measured tobacco

@@ -133,6 +133,7 @@ harness must first detect an injected effect in at least 50 % of replicates
 | E2 do adults' exposures follow work and income (NHANES 2005-2014) | Lead control passes (manual 0.647). Manual or factory work: W1, W2 REFUTED for the five disruptors. Income: bisphenol A and MnBP higher at low income (S1 CONFIRMED), PFOS and PFOA higher at high income (S2 CONFIRMED) |
 | E3 pesticides by work and income; organic food as a proxy (NHANES) | Manual work: X1 REFUTED; farm work too few to test. Three of four pesticide measures are higher at high income (I1 REFUTED). High incomes buy organic twice as often (O1 CONFIRMED), but buyers do not carry fewer pesticides (DMTP higher, O2 REFUTED) nor fewer disruptors (O3 REFUTED) |
 | E4 autoresearch-style loop: income, diet and cancer death (NHANES linked mortality, 876 cancer deaths) | Income gradient CONFIRMED (hazard ratio 0.909 per unit on the locked control). Tobacco and cotinine found and replicated; diet measures kept on development but not adding on the locked control (A4 REFUTED). The gradient is mostly not accounted for (post-hoc: 0.856 to 0.870 on all adults) |
+| E5 income, epigenetic clocks and cancer death (NHANES 1999-2002 methylation biomarkers, 271 cancer deaths, 17 years) | M1-M7 CONFIRMED: lower income goes with faster GrimAge2 ageing (-0.199; -0.143 beyond tobacco); acceleration goes with later cancer death (1.482; 1.337 beyond tobacco), on both income sides; it carries 29 % of the income gradient. A marker, not a cause; may record lifetime smoking dose |
 
 ## Out of scope
 

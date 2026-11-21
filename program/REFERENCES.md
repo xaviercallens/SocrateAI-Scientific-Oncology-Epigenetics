@@ -192,3 +192,8 @@ InfiniumAnnotationV1. GENCODE v29 basic. Checksum prefixes in
 - Harlid S, et al. *PLoS One* 2015. doi 10.1371/journal.pone.0118757 (25751399).
 - Sol CM, et al. *Clin Epigenetics* 2022. doi 10.1186/s13148-022-01345-0 (36217170).
 - NHANES public data files, cycles 2005-06 to 2013-14, US Centers for Disease Control and Prevention, wwwn.cdc.gov/Nchs/Data/Nhanes/Public.
+
+## NHANES mortality linkage and epigenetic biomarkers (E4, E5; downloaded 2026-11-21, anonymous)
+
+- National Center for Health Statistics. NHANES public-use Linked Mortality Files, follow-up to 31 December 2019 (ftp.cdc.gov/pub/Health_Statistics/NCHS/datalinkage/linked_mortality).
+- National Center for Health Statistics. NHANES 1999-2002 DNA Methylation Array and Epigenetic Biomarkers, file `dnmepi` (wwwn.cdc.gov/nchs/nhanes/dnam). The documentation PDF was not read.

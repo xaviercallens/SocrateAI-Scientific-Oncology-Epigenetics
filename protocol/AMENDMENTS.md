@@ -760,3 +760,30 @@ had been read, and the tolerance was not changed.
   fit defined).
 - Alcohol on the recall day has a hazard ratio below 1 (0.91). One day
   of recall, and people who are ill drink less: not a protective effect.
+
+## 2026-11-21 — E5, after the run
+
+`sim/epigenetic_clocks.py`, one run, no code change. M1 to M7 CONFIRMED.
+
+Checks made after seeing the output (post-hoc, tier X; not in the
+registration), cancer death per standard deviation of acceleration:
+
+| | people | cancer deaths | GrimAge2 | Horvath | pack-years estimate |
+|---|---|---|---|---|---|
+| no past cancer at examination | 2,186 | 201 | 1.391 [1.213, 1.594] | 1.226 [1.059, 1.420] | 1.444 [1.272, 1.638] |
+| the same, with tobacco in the model | 2,134 | 199 | 1.245 [1.052, 1.474] | 1.194 [1.030, 1.384] | 1.344 [1.118, 1.615] |
+| never smokers only | 1,013 | 75 | 1.316 [1.037, 1.670] | 1.240 [0.972, 1.581] | 1.143 [0.905, 1.444] |
+| deaths in the first two years left out | 2,066 | 186 | 1.191 [1.001, 1.417] | 1.185 [1.016, 1.383] | 1.270 [1.048, 1.538] |
+
+- Direction: these checks weaken the registered figures (1.337 becomes
+  1.19 to 1.25) without removing them.
+- Why they were made: people who reported a past cancer have a higher
+  acceleration (AUC 0.563), so part of M3 could be an existing cancer.
+- Reading that the registration did not foresee: the methylation
+  estimate of pack-years predicts cancer death **beyond declared
+  smoking status and cotinine** (1.351). "Beyond measured tobacco" may
+  therefore still be tobacco, measured better by methylation than by a
+  questionnaire. In never smokers that estimate no longer predicts
+  (1.143, interval through 1) while GrimAge2 still does (1.316), on 75
+  deaths only.
+- M7 is confirmed but small (-0.058).

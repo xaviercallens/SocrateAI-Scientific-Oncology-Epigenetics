@@ -1157,3 +1157,46 @@ Aucune avant vos relectures.
 
 Bien à toi,
 Xavier
+
+## Vingt-quatrième envoi — 21 novembre 2026
+
+Cher Henry,
+
+**1. Ce qui a été fait depuis le dernier mémo**
+L'enquête américaine a publié des « horloges épigénétiques » : des
+résumés de la méthylation de l'ADN du sang, mesurés chez 2 532 adultes
+de 50 ans et plus en 1999–2002, suivis ensuite 17 ans (271 décès par
+cancer). C'est le premier jeu public que nous trouvons où revenu,
+épigénome et décès par cancer sont connus chez les mêmes personnes.
+Test E5, enregistré à l'avance, sept prédictions.
+
+**2. Ce que cela établit, et ce que cela n'établit pas**
+- Les sept prédictions sont confirmées.
+- Bas revenu, vieillissement épigénétique plus rapide (horloge
+  GrimAge2) : corrélation −0,20 ; −0,14 à tabac égal.
+- Ce vieillissement accéléré va avec plus de décès par cancer ensuite :
+  rapport de risque 1,48 par écart-type ; 1,34 à tabac égal. Vrai chez
+  les bas comme chez les hauts revenus.
+- Il porte 29 % du lien entre revenu et décès par cancer.
+- Vérifié après coup : en retirant ceux qui avaient déjà eu un cancer,
+  il reste 1,25 ; chez les non-fumeurs seuls, 1,32 (75 décès).
+- Ce n'est pas une preuve de cause. Une horloge est un marqueur. Et
+  GrimAge contient par construction une estimation du tabagisme : la
+  méthylation enregistre peut-être simplement la dose de tabac d'une vie
+  mieux que le questionnaire.
+- Rien sur les perturbateurs endocriniens ni sur l'enfant.
+
+**3. Ce qui reste incertain, et pourquoi**
+Sang et non tissu tumoral ; décès et non survenue ; tous cancers
+confondus ; adultes américains de plus de 50 ans.
+
+**4. Ma question pour toi**
+Qu'une marque dans le sang annonce un décès par cancer quinze ans plus
+tard, même chez des non-fumeurs : y vois-tu l'inflammation, une maladie
+déjà là, ou autre chose ?
+
+**5. Prochaine étape**
+Aucune avant vos relectures.
+
+Bien à toi,
+Xavier
