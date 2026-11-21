@@ -1,0 +1,33 @@
+E16 — FOUR BIOLOGICAL IDEAS ADDED TO THE MODEL BY A FIXED RULE (NHANES 1999-2014, deaths to 2019; unweighted)
+  h(a) = c_sex * (a + theta*D*(c/20)^gamma)^(k_sex-1) * (1 + Cd/Cd0)^m * exp(p*I + r*current) ; rate = h * g(tau) / (1 + v*H)
+  fitting waves 1999-2004: 11126 adults, 551 cancer deaths ; back-test waves 2005-2014: 19413 adults, 457 cancer deaths
+  cigarettes per day among ever-regular smokers: median 15 ; missing and set to the median: 7 %
+
+CONTROLS
+[PASS] K2 v3 reproduces E15: k 5.66 (5.66), theta 0.250 (0.250), observed/expected 0.948 (0.948)
+
+EACH IDEA ADDED ALONE TO v3 (fitted on 1999-2004; the last column is read on 2005-2014)
+  tobacco also acts late (r)               estimate +0.149 ; likelihood ratio 1.10 (bar 3.84) ; expected sign yes ; held-out log-likelihood against v3 -1.33 [-2.97, +0.37]
+R1 (tobacco also acts late (r) kept by the rule): REFUTED (not kept)
+  intensity (gamma)                        estimate +0.303 ; likelihood ratio 5.40 (bar 3.84) ; expected sign yes ; held-out log-likelihood against v3 +2.18 [-2.64, +7.50]
+R2 (intensity (gamma) kept by the rule): CONFIRMED
+  age curve by sex (k men minus k women)   estimate +0.027 ; likelihood ratio 0.00 (bar 3.84) ; expected sign yes ; held-out log-likelihood against v3 +0.10 [-0.01, +0.21]
+R3 (age curve by sex (k men minus k women) kept by the rule): REFUTED (not kept)
+  unobserved susceptibility (v)            estimate +0.362 ; likelihood ratio 1.21 (bar 2.71) ; expected sign yes ; held-out log-likelihood against v3 -0.07 [-1.68, +1.58]
+R4 (unobserved susceptibility (v) kept by the rule): REFUTED (not kept)
+
+THE EVOLVED MODEL v4
+  kept: gamma = +0.303
+  k (women) = 5.65 ; m = 0.446 ; p = 0.287 ; theta = 0.273 ; b = 0.76 ; s = 2.8 years ; likelihood ratio against v3 5.40 on 1 added numbers
+  observed/expected on 2005-2014: v3 0.948 [0.857, 1.034] ; v4 0.961 [0.873, 1.047]
+R5 (v4 ratio between 0.90 and 1.10, interval contains 1): CONFIRMED
+  log-likelihood on 2005-2014, v4 minus v3: +2.18 [-2.69, +6.87]
+R6 (v4 predicts later waves better than v3): REFUTED
+  concordance on 2005-2014: v3 0.8557 ; v4 0.8560 (v4 minus v3 +0.0003 [-0.0013, +0.0017]) ; free model on the same inputs 0.8550 (free minus v4 -0.0011 [-0.0025, +0.0003])
+R7 (the biological form costs nothing): CONFIRMED
+
+PERTURBATIONS OF v4 (tier X: model output, not a measured effect)
+    40 cigarettes a day against 10, same years smoked: added time x 1.52
+
+==============================================================================
+VERDICT: the kept ideas are compatible with the data but predict nothing more on the later waves

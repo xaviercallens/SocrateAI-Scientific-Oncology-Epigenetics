@@ -240,6 +240,26 @@ décès par cancer manque, et ce manque s'efface en s années. Réglé sur
   compris sur les vagues de test. Seuls ses nombres sont appris sur les
   premières vagues.
 
+## 6 septies. Quatre idées biologiques, une retenue (E16, ajouté après coup)
+
+Règle fixée à l'avance : une idée est gardée si les données de 1999–2004
+la soutiennent, avec le sens attendu. Journal :
+`results/mechanistic_model_v4_log.txt`. Fiche du modèle :
+`docs/MODELE-BIOLOGIQUE.md`.
+
+- **La quantité fumée : retenue.** Plus on fume de cigarettes par jour,
+  plus chaque année fumée ajoute de temps (40 par jour contre 10 : une
+  fois et demie plus). Soutien faible : une idée sur quatre passe, et
+  une sur cinq passerait par hasard.
+- **Le tabac agissant aussi tard : non montré.** Je m'attendais à ce
+  qu'il passe.
+- **Une courbe différente chez l'homme et la femme : non montrée.**
+- **Une fragilité héritée non observée : non montrée.**
+- Le modèle obtenu reste juste sur 2005–2014 (0,96 ; 0,87–1,05), mais
+  ne prévoit pas mieux qu'avant.
+- « Non montré » ne veut pas dire « absent » : avec tous les cancers
+  mêlés et 551 décès, ces effets sont difficiles à voir.
+
 ## 7. Ce que tout cela ne dit pas
 
 - Aucune cause n'est démontrée : ce sont des associations.

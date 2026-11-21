@@ -1581,3 +1581,38 @@ Aucune avant vos relectures.
 
 Bien à toi,
 Xavier
+
+## Trente-quatrième envoi — 21 novembre 2026
+
+Cher Henry,
+
+**1. Ce qui a été fait depuis le dernier mémo**
+Nous avons essayé d'enrichir le modèle biologique avec quatre idées de
+bon sens médical, selon une règle fixée à l'avance (test E16). Un mémo
+de vulgarisation séparé te demande aussi ton avis d'ensemble.
+
+**2. Ce que cela établit, et ce que cela n'établit pas**
+- La quantité de cigarettes par jour : gardée. À durée égale, 40
+  cigarettes par jour ajoutent une fois et demie plus de « temps » que
+  10. Le soutien est faible.
+- Un effet tardif du tabac, qui disparaîtrait vite à l'arrêt : non
+  montré. Je m'y attendais pourtant.
+- Une montée avec l'âge différente chez l'homme et chez la femme : non
+  montrée.
+- Une fragilité héritée que nous ne mesurons pas : non montrée.
+- Le modèle reste juste (96 décès observés pour 100 prévus) mais ne
+  prévoit pas mieux qu'avant.
+
+**3. Ce qui reste incertain, et pourquoi**
+« Non montré » n'est pas « absent ». Tous les cancers sont mêlés : un
+effet propre au sein ou au poumon se dilue.
+
+**4. Ma question pour toi**
+Après l'arrêt du tabac, en combien d'années vois-tu le risque de cancer
+baisser en pratique, et pour quels cancers ?
+
+**5. Prochaine étape**
+Aucune avant vos relectures.
+
+Bien à toi,
+Xavier

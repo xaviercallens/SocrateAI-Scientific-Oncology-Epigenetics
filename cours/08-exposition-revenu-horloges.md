@@ -191,6 +191,22 @@ s'accordent, c'est plus solide qu'une seule.
 Réserve à garder en tête : la forme du terme a été choisie après avoir
 vu les données. C'est moins fort qu'une prédiction faite à l'aveugle.
 
+## 4 nonies. Faire évoluer un modèle avec une règle (E16)
+
+Un modèle biologique peut grandir : on lui ajoute une idée, on regarde si
+les données la soutiennent. Le danger est d'ajouter tout ce qui plaît.
+Nous avons donc fixé la règle avant : une idée est gardée seulement si
+les premières années la soutiennent nettement.
+
+Quatre idées essayées, une gardée : la quantité de cigarettes par jour.
+Les trois autres (le tabac qui agirait aussi tard, une courbe différente
+selon le sexe, une fragilité héritée) ne sont pas montrées. Ce n'est pas
+une preuve qu'elles sont fausses : les données ne suffisent pas à les
+voir.
+
+La description du modèle, terme par terme, est dans
+`docs/MODELE-BIOLOGIQUE.md`.
+
 ## 5. Ce qui n'est pas établi
 
 - Aucun lien entre perturbateurs endocriniens et cancer.

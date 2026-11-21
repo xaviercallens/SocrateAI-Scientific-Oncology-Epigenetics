@@ -1031,3 +1031,21 @@ One run, nothing changed after it. All six predictions CONFIRMED. Notes:
   the same ratio (0.952) and the same θ (0.242); it does not depend on
   the chosen shape, at the price of fewer deaths (295).
 - s = 2.7 years (1.0–7.3) is wide and is not a duration of disease.
+
+## E16 — four biological ideas, one kept (2026-11-21)
+
+One run, nothing changed after it. Notes:
+
+- The model expected R1 (tobacco also acts late) to pass. It did not
+  (likelihood ratio 1.10). Direction: against the model's expectation.
+- Only intensity is kept (likelihood ratio 5.40 against 3.84). With four
+  ideas tried, the chance that at least one passes by chance alone is
+  about 19 %; no correction for four was registered. Read as weak
+  support.
+- The kept term predicts nothing more on 2005–2014 (held-out gain
+  +2.18, −2.69 to +6.87; concordance +0.0003). R6 REFUTED.
+- "Not kept" is not "absent": with all cancers together and 551 deaths,
+  a sex difference in the age curve (+0.027) and an unobserved
+  susceptibility (v = 0.36) cannot be told from nothing.
+- The self-test took 34 minutes (12 numbers on 60,000 synthetic people);
+  the script was not changed between self-test and run.
