@@ -37,3 +37,6 @@ form it should take, chose to publish nothing. The draft stays unpublished.
 
 2026-11-21, after test E7: files replaced again (English 44 pages, French 51
 pages). Still unpublished.
+
+2026-11-21, after test E8: files replaced again (44 and 51 pages). Still
+unpublished.
