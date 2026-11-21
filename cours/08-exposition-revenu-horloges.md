@@ -154,6 +154,28 @@ Deux réserves. Un modèle qui prédit bien n'est pas forcément vrai : une
 simple formule sans biologie fait aussi bien avec les mêmes mesures. Et
 il a été écrit en connaissant déjà les résultats précédents.
 
+## 4 septies. Une explication qui tombe, et un terme qui tient (E14)
+
+Le modèle prévoyait 9 % de décès en trop. Explication tentante : on
+meurt de moins en moins de cancer d'année en année. Nous l'avons testée
+au lieu de la croire. Elle ne tient pas dans ces données.
+
+Ce qui explique l'écart est plus simple, et c'est un piège classique :
+les personnes de l'enquête n'avaient pas de cancer connu le jour de
+l'examen. Dans les deux années suivantes, elles meurent de cancer
+presque deux fois moins que prévu (0,60). On appelle cela un effet
+d'entrée. Les vagues récentes sont suivies moins longtemps, donc cet
+effet y pèse plus.
+
+Nous avons aussi ajouté une idée biologique : chaque année fumée fait
+avancer le compte des événements comme un peu d'âge en plus. Résultat :
+une année fumée compte comme un quart d'année d'âge (0,15 à 0,35). C'est
+le pendant, pour le cancer, de ce que E7 montrait pour l'horloge
+épigénétique.
+
+À retenir : une explication donnée après coup est une hypothèse. Celle-ci
+était de moi, elle était raisonnable, et elle était fausse ici.
+
 ## 5. Ce qui n'est pas établi
 
 - Aucun lien entre perturbateurs endocriniens et cancer.

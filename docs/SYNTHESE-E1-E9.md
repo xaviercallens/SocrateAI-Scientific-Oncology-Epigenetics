@@ -188,6 +188,39 @@ décès) sans rien retoucher. Journal : `results/mechanistic_backtest_log.txt`.
 - Un test réussi montre que le modèle est compatible avec les données,
   pas que les cellules se comportent ainsi.
 
+## 6 quinquies. La baisse au fil des années, et le modèle continué (E14, ajouté après coup)
+
+Le modèle E13 prévoyait 9 % de décès en trop sur 2005–2014. J'avais
+avancé une explication : la mortalité par cancer baisse d'année en
+année. Le test E14 la met à l'épreuve, et elle ne tient pas.
+Journal : `results/mechanistic_model_v2_log.txt`.
+
+- **Pas de baisse visible au fil du calendrier**, à âge, cadmium et
+  inflammation égaux : le terme réglé va dans l'autre sens (hausse de
+  1,1 % par an sur les huit vagues, intervalle d'une baisse de 0,3 % à
+  une hausse de 2,5 %).
+- **L'écart suit le temps écoulé depuis l'examen.** Décès observés /
+  attendus : 0,60 les deux premières années, 0,82 de deux à cinq ans,
+  puis 1,11 et 1,04. Les personnes retenues n'ont pas de cancer connu et
+  sont assez bien pour venir à l'examen : elles meurent peu de cancer
+  dans les premières années. Les vagues récentes, suivies moins
+  longtemps, comptent plus de ces années-là.
+- La correction enregistrée (une marche de deux ans) était trop
+  grossière : elle n'a pas rapproché le rapport de 1 (0,87 au lieu de
+  0,91). Prédiction réfutée.
+- **Les années fumées comme du temps biologique ajouté** : chaque année
+  fumée compte comme 0,25 année d'âge de plus (0,15–0,35). Avec ce
+  terme, la part attribuée au cadmium baisse (exposant 0,80 → 0,47).
+- Capacité à classer : 0,857 contre 0,851 pour le modèle E13 (gain
+  +0,005 ; 0,002–0,009). C'est le premier gain enregistré de la série.
+  Il est petit, et une formule libre avec les mêmes mesures fait pareil
+  (0,856).
+- Le terme métabolique (tour de taille, gamma-GT, hémoglobine glyquée)
+  n'est pas montré (0,08 ; −0,05 à 0,22).
+- La baisse nationale (environ 1,3 % par an aux États-Unis depuis 1991,
+  Siegel 2020, résumé seul) vient en grande partie du recul du tabac,
+  que le modèle porte déjà dans ses mesures. Non testé.
+
 ## 7. Ce que tout cela ne dit pas
 
 - Aucune cause n'est démontrée : ce sont des associations.

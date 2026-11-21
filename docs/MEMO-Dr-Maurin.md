@@ -1498,3 +1498,49 @@ Aucune avant vos relectures.
 
 Bien à toi,
 Xavier
+
+## Trente-deuxième envoi — 21 novembre 2026
+
+Cher Henry,
+
+**1. Ce qui a été fait depuis le dernier mémo**
+Dans le dernier mémo, je supposais que les 9 % de décès prévus en trop
+venaient de la baisse de la mortalité par cancer au fil des années. Nous
+l'avons testé (E14), et nous avons continué le modèle biologique : les
+années fumées y comptent comme du temps biologique ajouté.
+
+**2. Ce que cela établit, et ce que cela n'établit pas**
+- Mon explication ne tient pas. À âge, cadmium et inflammation égaux,
+  aucune baisse au fil du calendrier n'apparaît (le terme va même dans
+  l'autre sens, intervalle passant par zéro).
+- L'écart suit le temps écoulé depuis l'examen. Les deux premières
+  années, il y a 0,60 décès par cancer observé pour 1 attendu ; de deux
+  à cinq ans 0,82 ; ensuite 1,11 et 1,04. Les personnes examinées
+  n'avaient pas de cancer connu et étaient assez bien pour venir.
+- La correction que j'avais enregistrée (une marche de deux ans) était
+  trop grossière et n'a pas amélioré la prévision. Prédiction réfutée.
+- Chaque année fumée compte comme 0,25 année d'âge de plus (0,15 à
+  0,35). Trente ans de tabac à 60 ans : un « âge effectif » de 67 ans
+  dans le modèle. C'est une sortie de modèle, pas une mesure.
+- Le classement s'améliore un peu (0,857 contre 0,851). Une formule sans
+  biologie, avec les mêmes mesures, fait pareil.
+- Le terme métabolique (tour de taille, gamma-GT, hémoglobine glyquée)
+  n'est pas montré.
+
+**3. Ce qui reste incertain, et pourquoi**
+Dans ces données, l'année du calendrier et le temps depuis l'examen
+avancent ensemble ; ils sont mal séparés. « Pas de baisse visible » ne
+veut pas dire que la mortalité par cancer n'a pas baissé : la baisse
+nationale vient en grande partie du recul du tabac, que le modèle porte
+déjà dans ses mesures. Et il s'agit de décès, pas de diagnostics.
+
+**4. Ma question pour toi**
+Un cancer qui tue dans les deux ans après un examen était-il, en
+général, déjà là et décelable ce jour-là ? Et combien d'années de suivi
+écarterais-tu au début pour ne pas compter ces cas ?
+
+**5. Prochaine étape**
+Aucune avant vos relectures.
+
+Bien à toi,
+Xavier

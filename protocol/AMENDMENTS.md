@@ -972,3 +972,44 @@ T7 UNINFORMATIVE. Verdict as printed.
 - 4,885 men were asked about family history, of whom 216 report their
   own prostate cancer; these include men with a past cancer, who are
   excluded from the mortality analyses.
+
+## E14 — the decline over the years, and the model continued (2026-11-21)
+
+One run, nothing changed after it. Notes, each against the reading the
+model had offered:
+
+- **The explanation given after E13 is not supported.** The E13 note
+  said a fall of cancer mortality over calendar time "would produce"
+  the 9 % over-prediction. The fitted calendar term has the opposite
+  sign (−1.70 % a year, −3.53 to +0.13, on the early waves; −1.09 %,
+  −2.52 to +0.33, on all waves). A4 and A5, which the model expected to
+  pass, are REFUTED.
+- The over-prediction goes with **time since examination**: observed/
+  expected of the E13 model is 0.60 in the first two years, 0.82 from
+  two to five, then 1.11 and 1.04. The later waves have a shorter
+  follow-up, hence more of the low-ratio years.
+- The log prints "A2 REFUTED" for h = 0.71 (0.49–1.04). More exactly:
+  not confirmed on the early waves, the interval reaching 1.04; on all
+  waves 0.63 (0.50–0.80), a description, not a registered test.
+- A3 is REFUTED and the reason is a **flaw of the registered shape**: a
+  two-year step is too crude (the effect fades over about five years),
+  so the calendar term absorbed the rest with a rising sign, and the
+  ratio on the later waves went from 0.910 to 0.871 instead of towards
+  1. The continued model M4 is worse calibrated still (0.827,
+  0.759–0.894). Direction: against the model. No re-fit with another
+  shape was done; that would need a new registration.
+- Calendar time and time since examination are poorly separated in
+  these data (in the early waves they differ by at most six years).
+  "No fall seen" means "not seen at equal age, cadmium and
+  inflammation", not "cancer mortality did not fall".
+- B5 was expected to fail and is CONFIRMED (+0.0054, 0.0019–0.0091):
+  the first registered gain in ranking over an earlier model in this
+  series. It is small, it comes with years smoked as an input (a free
+  model on the same inputs gives 0.8562), and the held-out
+  log-likelihood gain (B2) has an interval through 0.
+- The sample is smaller than in E13 (people with years smoked and the
+  metabolic index known: 551 and 457 deaths instead of 596 and 502).
+- The self-test recovered the planted values on 38,752 synthetic
+  deaths, far more than the 551 real ones; it checks the code, not the
+  power. A first self-test launch was stopped for slowness and the
+  optimiser changed before any data were read.

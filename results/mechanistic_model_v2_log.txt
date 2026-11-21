@@ -1,0 +1,55 @@
+E14 — THE DECLINE OVER THE YEARS, AND THE BIOLOGICAL MODEL CONTINUED (NHANES 1999-2014, deaths to 2019; unweighted)
+  rate(a) = c_sex * (a + theta*D)^(k-1) * (1 + Cd/Cd0)^m * exp(p*I + q*M) * exp(-delta*(year - 2010)) * h^[first two years]
+
+CONTROLS
+[PASS] K2 M0 on the E13 sample reproduces E13: k 5.72 (5.72), observed/expected 0.908 (0.908)
+[PASS] K3 common sample (years smoked and metabolic index known): fitting waves 11126 adults, 551 cancer deaths ; back-test waves 19413 adults, 457 cancer deaths (each needs >= 400)
+  years smoked among ever-regular smokers of the fitting waves: median 21 (45 % of adults)
+
+NESTED MODELS FITTED ON 1999-2004 ONLY, READ ON 2005-2014
+  model  k      m      p      delta/yr  h      theta  q      -logL(fit)  obs/exp 2005-2014        logL per person (2005-2014)  concordance
+  M0     5.75   0.796  0.288  +0.0000   1.00   0.000  0.000  2016.48     0.910 [0.824, 0.993]   -0.08937                    0.8511
+  M1     5.70   0.800  0.305  -0.0251   1.00   0.000  0.000  2011.78     0.832 [0.758, 0.903]   -0.08946                    0.8513
+  M2     5.69   0.800  0.310  -0.0170   0.71   0.000  0.000  2010.14     0.871 [0.795, 0.944]   -0.08907                    0.8514
+  M3     5.66   0.468  0.280  -0.0218   0.71   0.249  0.000  1995.43     0.829 [0.758, 0.909]   -0.08872                    0.8558
+  M4     5.66   0.480  0.264  -0.0218   0.71   0.245  0.084  1994.68     0.827 [0.759, 0.894]   -0.08864                    0.8565
+
+PART A — THE DECLINE
+  delta in M2 (1999-2004 fit): -1.70 % a year [-3.53, +0.13]
+A1 (delta above 0, lower bound above 0): UNINFORMATIVE (interval includes 0)
+  entry effect h in M2: 0.71 [0.49, 1.04] (rate in the first two years after examination, against later)
+A2 (h below 1, upper bound below 1): REFUTED
+  observed/expected on 2005-2014: M0 0.910 ; M1 (calendar only) 0.832 ; M2 (calendar and entry) 0.871 [0.795, 0.944]
+A3 (M2 closer to 1 than M0, interval contains 1): REFUTED
+  all eight waves together (description): delta -1.09 % a year [-2.52, +0.33] ; h 0.63 [0.50, 0.80] ; k 5.88
+A4 (all waves: delta above 0, lower bound above 0): REFUTED
+A5 (all waves: delta between 0.5 % and 3 % a year): REFUTED
+  M0, observed/expected by calendar period, all waves: to 2009: 237/292.3 = 0.81 ; 2010-2014: 341/346.7 = 0.98 ; 2015-2019: 430/413.9 = 1.04
+  M0, observed/expected by time since examination, all waves: 0-2 years: 85/141.5 = 0.60 ; 2-5: 188/229.3 = 0.82 ; 5-10: 401/360.9 = 1.11 ; more than 10: 334/321.3 = 1.04
+  (M0 is fitted on 1999-2004, so its overall ratio there is 1 by construction; the pattern across cells is what is read)
+
+PART B — THE MODEL CONTINUED
+  theta in M3: 0.249 [0.149, 0.349] (years of effective age per year smoked) ; cadmium exponent m falls from 0.800 to 0.468
+B1 (theta above 0, lower bound above 0): CONFIRMED
+  log-likelihood on 2005-2014, M3 minus M2: +6.70 [-4.01, +19.18]
+B2 (M3 predicts later waves better than M2): REFUTED
+  q in M4: 0.084 [-0.049, 0.217] (per unit of the metabolic index)
+B3 (q above 0, lower bound above 0): REFUTED
+  log-likelihood on 2005-2014, M4 minus M3: +1.69 [-0.76, +4.38]
+B4 (M4 predicts later waves better than M3): REFUTED
+  concordance on 2005-2014: M0 0.8511 ; M3 0.8558 ; M4 0.8565 ; free model on the same inputs 0.8562
+  M4 minus M0: +0.0054 [+0.0019, +0.0091]
+B5 (M4 ranks better than M0): CONFIRMED
+  free (same inputs) minus M4: -0.0003 [-0.0014, +0.0009]
+B6 (the biological form costs nothing): CONFIRMED
+  M4, observed/expected on 2005-2014: 0.827 [0.759, 0.894] ; by fifth of predicted risk: 2/3.9 = 0.52 ; 12/15.6 = 0.77 ; 40/49.8 = 0.80 ; 97/129.9 = 0.75 ; 306/353.6 = 0.87
+B7 (each fifth with at least 20 expected between 0.7 and 1.4): CONFIRMED
+
+PERTURBATIONS OF THE FITTED MODEL M4 (tier X: model output, not a measured effect)
+    30 years smoked, at age 60 (effective age 67): rate x 1.71, before the cadmium term
+    metabolic index, 90th against 10th percentile: rate x 1.15
+    ten calendar years later, at equal age and exposures: rate x 1.24
+    first two years after examination against later: rate x 0.71
+
+==============================================================================
+VERDICT: the over-prediction of E13 is not accounted for by calendar time and time since examination learnt on the early waves ; for the added biological terms see B2 and B4
