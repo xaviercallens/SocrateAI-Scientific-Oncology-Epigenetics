@@ -1,0 +1,48 @@
+E13 — A MULTISTAGE BIOLOGICAL MODEL WRITTEN FIRST, THEN BACK-TESTED IN TIME (NHANES; unweighted)
+  rate(a) = c_sex * a^(k-1) * (1 + Cd/Cd0)^m * exp(p * I) * phi^G
+  fitting waves 1999-2004: 11975 adults, 596 cancer deaths ; back-test waves 2005-2014: 20788 adults, 502 cancer deaths ; Cd0 = 0.300 ug/L
+
+CONTROLS
+[PASS] K2 the optimiser converged (minus log-likelihood 2171.18)
+[PASS] K3 cancer deaths: 596 and 502 (each needs >= 400)
+
+THE FITTED MODEL (1999-2004 only): k = 5.72 ; m (cadmium) = 0.770 ; p (inflammation) = 0.310 ; men/women rate ratio at equal exposures = 2.01
+
+BACK-TEST ON 2005-2014
+T1 (k between 4 and 8): CONFIRMED (5.72)
+  cancer deaths observed 502, expected by the model 552.6 : ratio 0.908 [0.832, 0.984]
+T2 (ratio between 0.80 and 1.25): CONFIRMED
+  observed/expected by fifth of predicted risk, lowest to highest: 2/3.9 = 0.51 ; 13/16.3 = 0.80 ; 43/50.9 = 0.85 ; 113/131.9 = 0.86 ; 331/349.6 = 0.95
+T3 (each fifth with at least 20 expected between 0.6 and 1.6): CONFIRMED
+  concordance on 2005-2014: biological model 0.8529 ; free model with age, sex, smoking status, cotinine 0.8476 ; free model with the same three inputs 0.8529
+  free (age, sex, tobacco) minus model: -0.0053 [-0.0111, -0.0001] ; free (same inputs) minus model: +0.0000 [-0.0013, +0.0013]
+T4 (not worse than the free tobacco model by more than 0.010): CONFIRMED
+T5 (the biological form costs nothing against a free model on the same inputs): CONFIRMED
+
+HEREDITY, WHERE IT IS MEASURED (prostate cancer in a male blood relative; men aged 40 or more, 2003-2008)
+  men asked: 4885 ; with a family history: 667 (13.7 %) ; reporting their own prostate cancer: 216
+  own prostate cancer by family history, adjusted for age: 7.0 % against 4.0 % ; odds ratio 1.96 [1.36, 2.72]
+T6 (odds ratio above 1, lower bound above 1; cross-sectional): CONFIRMED
+  phi fitted on the men asked in 2003-2004 (1196 men, 114 cancer deaths, 20 with a family history): 1.41
+  family history and death from any cancer, men asked in 2005-2008 (2648 men, 164 cancer deaths): 0.88 [0.74, 1.05]
+T7: UNINFORMATIVE (interval includes 1)
+
+PERTURBATIONS OF THE FITTED MODEL (tier X: model output, not a measured effect)
+    cadmium, 90th against 10th percentile: rate x 2.48
+    inflammation index, 90th against 10th percentile: rate x 1.61
+    hereditary base (prostate cancer in a male relative; fitted on one wave): rate x 1.41
+    cadmium and inflammation together: x 3.99 ; with the hereditary base as well: x 5.64
+    ten more years of age: x 2.20 (from 55 to 65)
+    each disruptor added to the model's own risk score, 2005-2014 (hazard ratio per standard deviation of the logarithm):
+      bisphenol A (urine)                1.143 [0.989, 1.320] (157 cancer deaths)
+      MnBP, a phthalate (urine)          1.137 [0.971, 1.331] (157 cancer deaths)
+      MEHHP, DEHP metabolite (urine)     0.971 [0.819, 1.152] (157 cancer deaths)
+      DMTP, organophosphates (urine)     0.884 [0.735, 1.063] (117 cancer deaths)
+      TCPy, chlorpyrifos (urine)         1.083 [0.915, 1.281] (109 cancer deaths)
+      3-PBA, pyrethroids (urine)         1.024 [0.853, 1.228] (111 cancer deaths)
+      2,4-D, herbicide (urine)           1.105 [0.926, 1.319] (111 cancer deaths)
+      PFOS (serum)                       0.989 [0.836, 1.169] (154 cancer deaths)
+      PFOA (serum)                       1.039 [0.879, 1.228] (154 cancer deaths)
+
+==============================================================================
+VERDICT: a biological model with five fitted numbers, written in advance, predicts later waves as well as a free statistical model

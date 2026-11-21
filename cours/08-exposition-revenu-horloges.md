@@ -25,8 +25,8 @@ chacun, ce que des données publiques permettent de dire.
 
 ## 2. Ce qui a été trouvé
 
-Douze tests, tous écrits avant de regarder les données (dossier `protocol/`,
-fichiers `PREREG-E1` à `PREREG-E12`). Les journaux sont dans `results/`.
+Treize tests, tous écrits avant de regarder les données (dossier `protocol/`,
+fichiers `PREREG-E1` à `PREREG-E13`). Les journaux sont dans `results/`.
 
 | Test | Question | Réponse |
 |---|---|---|
@@ -42,6 +42,7 @@ fichiers `PREREG-E1` à `PREREG-E12`). Les journaux sont dans `results/`.
 | E10 | Qu'est-ce que le tabac et l'obésité dérèglent dans le sang ? Des modèles d'IA plus élaborés font-ils mieux ? | Cadmium pour le tabac (mais il mesure aussi la dose) ; inflammation pour l'obésité ; les modèles élaborés ne font pas mieux |
 | E11 | Les perturbateurs dosés annoncent-ils un décès par cancer ? Des modèles bien réglés font-ils mieux ? | Aucun ne passe la correction ; un phtalate était suggestif ; les modèles réglés ne font pas mieux |
 | E12 | Ce phtalate, dans d'autres vagues ? | Non retrouvé : c'était très probablement le hasard |
+| E13 | Et si l'on écrit d'abord un modèle biologique, pour le tester ensuite ? | Il tient dans le temps (2005–2014 prédit à partir de 1999–2004), aussi bien qu'une formule libre |
 | E7 | L'horloge annonce-t-elle mieux le décès par cancer qu'une prise de sang courante ? | Non : ni l'une ni l'autre n'ajoute à l'âge, au sexe et au tabac déclaré |
 
 ## 3. Ce qu'est une horloge épigénétique
@@ -133,6 +134,25 @@ d'autres personnes. Résultat : 1,04 (0,91–1,20). Non retrouvé.
 C'est la démarche la plus importante de tout ce module : un résultat
 choisi après coup n'est qu'une hypothèse ; il ne devient un résultat que
 s'il survit à une prédiction.
+
+## 4 sexies. Inverser la démarche : le modèle d'abord (E13)
+
+Jusqu'ici on cherchait dans les données. On peut faire l'inverse : écrire
+d'abord ce que la biologie suggère, puis voir si les données le
+contredisent. C'est ce que tu as fait au module 4 avec l'interrupteur.
+
+Le modèle : un cancer demande plusieurs événements rares successifs dans
+une lignée de cellules. S'il en faut k, le risque monte comme l'âge à la
+puissance k−1. Ce qui abîme l'ADN accélère les premiers événements ; ce
+qui fait se multiplier les cellules accélère la suite.
+
+Réglé sur les années 1999–2004, il a prédit les décès de 2005–2014 à 9 %
+près, et k vaut 5,7 : environ six étapes, comme on le propose depuis les
+années 1950.
+
+Deux réserves. Un modèle qui prédit bien n'est pas forcément vrai : une
+simple formule sans biologie fait aussi bien avec les mêmes mesures. Et
+il a été écrit en connaissant déjà les résultats précédents.
 
 ## 5. Ce qui n'est pas établi
 

@@ -143,6 +143,7 @@ harness must first detect an injected effect in at least 50 % of replicates
 | E10-b the same, bar 500, registered after the failure, still blind | Tobacco: cadmium accounts for 42 % of the coefficient, all blood measurements 59 %. Obesity: CRP 43 %, albumin 35 %, GGT 20 %, with very wide intervals; blood sugar measures none. Boosted trees and a neural network do no better than a formula; 34 variables do no better than age, sex and tobacco (B1-B3 REFUTED) |
 | E11 measured disruptors and later cancer death; 29 epigenetic biomarkers together; properly tuned models | No chemical passes the correction (A1 REFUTED; MnBP 1.207 suggestive); the whole epigenetic set adds +0.0014 (B1, B2 REFUTED); tuned trees, a tuned neural network, curves and an ensemble do not beat a tuned formula, nor 34 variables age, sex and tobacco (C1-C5 REFUTED) |
 | E12 replication of the phthalate result in waves 1999-2004 (200 cancer deaths) | REFUTED: 1.041 [0.906, 1.195]. The E11 figure is best read as chance among ten tests |
+| E13 a multistage biological model written first (age power law, cadmium on early events, inflammation as promotion, hereditary factor), fitted on 1999-2004, back-tested on 2005-2014 | T1-T6 CONFIRMED: k = 5.72; observed/expected 0.908; concordance 0.853 against 0.848 for the free tobacco model; family history of prostate cancer odds ratio 1.96. A free model on the same inputs does as well; heredity not shown for all-cancer death (T7 UNINFORMATIVE) |
 
 ## Out of scope
 

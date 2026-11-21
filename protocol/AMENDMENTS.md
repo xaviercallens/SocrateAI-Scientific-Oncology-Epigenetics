@@ -941,3 +941,34 @@ A; the neural network learned, 0.8118, in Part C).
 - Part B: DunedinPoAm again has a hazard ratio below 1 at fixed tobacco
   including the pack-years estimate (0.808), as in E8; it is strongly
   correlated with that estimate and is not interpreted.
+
+## 2026-11-21 — E13, after the run
+
+`sim/mechanistic_backtest.py`, one run, no change. T1 to T6 CONFIRMED,
+T7 UNINFORMATIVE. Verdict as printed.
+
+- The printed verdict says the model predicts "as well as a free
+  statistical model". More exactly: slightly better than the free model
+  with age, sex, smoking status and cotinine (0.8529 against 0.8476;
+  difference with an interval just excluding 0), and **identical** to a
+  free model given the same three inputs. So the gain comes from the
+  inputs (cadmium and the inflammation index in place of declared
+  smoking and cotinine), not from the biological form. Superiority was
+  not a registered prediction.
+- Observed/expected is 0.908 with an interval below 1: the model
+  over-predicts deaths in 2005–2014 by about 9 %. Not foreseen; a fall
+  of cancer mortality over calendar time, which the model ignores, would
+  produce it. Not tested.
+- The lowest fifth has a ratio of 0.51 on 3.9 expected deaths; it is
+  outside the registered rule's scope (fewer than 20 expected).
+- phi = 1.41 rests on 20 cancer deaths with a family history, and the
+  later waves give 0.88 (0.74–1.05) for death from any cancer. The
+  hereditary factor of the model is therefore **not supported** for
+  all-cancer death; only the cross-sectional link with one's own
+  prostate cancer is (1.96, 1.36–2.72). The "with the hereditary base"
+  perturbation line should not be used.
+- The disruptor lines against the model's own score repeat E11 with a
+  different adjustment; they are descriptive and none excludes 1.
+- 4,885 men were asked about family history, of whom 216 report their
+  own prostate cancer; these include men with a past cancer, who are
+  excluded from the mortality analyses.

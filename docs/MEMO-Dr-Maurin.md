@@ -1454,3 +1454,47 @@ Aucune avant vos relectures.
 
 Bien à toi,
 Xavier
+
+## Trente et unième envoi — 21 novembre 2026
+
+Cher Henry,
+
+**1. Ce qui a été fait depuis le dernier mémo**
+Nous avons inversé la démarche, comme tu le suggérais : au lieu de
+chercher dans les données, écrire d'abord un modèle biologique, puis le
+confronter aux données. Modèle à étapes (Armitage et Doll) : un cancer
+demande k événements rares successifs ; le cadmium, qui s'accumule,
+accélère les premiers ; l'inflammation favorise la suite. Test E13 :
+réglé sur 1999–2004, lu sur 2005–2014 sans rien retoucher.
+
+**2. Ce que cela établit, et ce que cela n'établit pas**
+- k = 5,7 : environ six étapes, dans la fourchette classique.
+- Sur 2005–2014 : 502 décès par cancer observés pour 553 attendus
+  (rapport 0,91). Le modèle en prévoit 9 % de trop.
+- Il classe les personnes un peu mieux qu'une formule avec âge, sexe et
+  tabac déclaré (0,853 contre 0,848).
+- Mais une formule sans aucune biologie, avec les mêmes trois mesures,
+  fait exactement aussi bien. Le gain vient des mesures (cadmium,
+  inflammation), pas de la forme du modèle.
+- Hérédité : l'enquête ne demande pas les cancers des parents,
+  grands-parents, oncles et tantes. Elle ne relève que le cancer de la
+  prostate chez les hommes de la famille. Ceux qui en déclarent ont deux
+  fois plus souvent un cancer de la prostate eux-mêmes (1,96 ; 1,36 à
+  2,72). Pour le décès par cancer en général, rien n'est montré.
+- Un modèle qui prédit bien n'est pas pour autant vrai, et il a été
+  écrit en connaissant les résultats précédents.
+
+**3. Ce qui reste incertain, et pourquoi**
+Le cadmium mesure aussi la quantité fumée. Les 9 % de trop viennent
+peut-être de la baisse de la mortalité par cancer avec le temps ; ce
+n'est pas testé.
+
+**4. Ma question pour toi**
+Six étapes pour un cancer : est-ce une image que tu utilises encore, ou
+la biologie des tumeurs l'a-t-elle remplacée ?
+
+**5. Prochaine étape**
+Aucune avant vos relectures.
+
+Bien à toi,
+Xavier

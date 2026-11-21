@@ -163,6 +163,31 @@ Journal : `results/mediators_and_ml_b_log.txt`.
   l'enquête. Littérature (résumé seulement) : héritabilité du cancer de
   33 % chez les jumeaux nordiques.
 
+## 6 quater. L'approche inversée : un modèle biologique écrit d'abord (E13, ajouté après coup)
+
+Modèle à étapes : un cancer demande k événements rares successifs ; le
+cadmium (dommages accumulés) accélère les premiers, l'inflammation
+favorise la multiplication des cellules déjà touchées.
+
+    rythme(âge) = c_sexe × âge^(k−1) × (1 + Cd/Cd0)^m × exp(p × I)
+
+Réglé sur 1999–2004 seulement (596 décès), puis lu sur 2005–2014 (502
+décès) sans rien retoucher. Journal : `results/mechanistic_backtest_log.txt`.
+
+- k = 5,72 : dans la fourchette classique (4 à 8).
+- Décès observés / attendus : 0,91 (0,83–0,98). Le modèle en prévoit 9 %
+  de trop.
+- Capacité à classer : 0,853, contre 0,848 pour une formule libre avec
+  âge, sexe et tabac. Une formule libre avec les mêmes trois entrées fait
+  exactement aussi bien : la forme biologique ne coûte rien, et ne
+  rapporte rien de plus.
+- Hérédité : l'enquête ne relève que le cancer de la prostate chez les
+  hommes de la famille. Ceux qui en déclarent ont deux fois plus souvent
+  un cancer de la prostate eux-mêmes (rapport de cotes 1,96 ; 1,36–2,72).
+  Pour le décès par cancer en général : non montré.
+- Un test réussi montre que le modèle est compatible avec les données,
+  pas que les cellules se comportent ainsi.
+
 ## 7. Ce que tout cela ne dit pas
 
 - Aucune cause n'est démontrée : ce sont des associations.
