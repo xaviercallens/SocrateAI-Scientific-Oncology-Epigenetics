@@ -1071,3 +1071,44 @@ Aucune avant vos relectures.
 
 Bien à toi,
 Xavier
+
+## Vingt-deuxième envoi — 21 novembre 2026
+
+Cher Henry,
+
+**1. Ce qui a été fait depuis le dernier mémo**
+J'ai fait ajouter les pesticides (quatre dosages urinaires) et tester une
+idée : les hauts revenus achèteraient plus de bio et porteraient donc
+moins de ces produits. L'enquête américaine pose justement la question
+« avez-vous acheté des aliments étiquetés bio ces 30 derniers jours ? »
+(8 797 adultes, 2007–2010). Test E3, enregistré à l'avance.
+
+**2. Ce que cela établit, et ce que cela n'établit pas**
+- Les hauts revenus achètent bien plus de bio : 47,9 % contre 24,8 %.
+- Mais à revenu comparable, les acheteurs de bio n'ont pas moins de
+  pesticides dans l'urine. Pour les organophosphorés (DMTP) ils en ont
+  même un peu plus (0,556 ; 0,5 = aucune différence).
+- Ils n'ont pas non plus moins de bisphénol, de phtalates ou de
+  perfluorés.
+- Trois dosages de pesticides sur quatre sont plus élevés chez les hauts
+  revenus, pas chez les bas.
+- Les ouvriers n'ont pas plus de pesticides que les employés de bureau.
+  Les agriculteurs sont trop peu nombreux (40 à 50) pour conclure.
+- Descriptif seulement : 2,8 points de plus d'adultes à haut revenu
+  déclarent avoir eu un cancer, à âge et sexe égaux. Dépistage plus
+  fréquent et meilleure survie suffisent à produire cet écart.
+
+**3. Ce qui reste incertain, et pourquoi**
+La question posée ne dit pas quelle part de l'alimentation est bio. Et
+ces métabolites se trouvent aussi sur les fruits et légumes eux-mêmes :
+qui en mange plus en a plus, bio ou non. Cela n'a pas été testé.
+
+**4. Ma question pour toi**
+Un dosage urinaire isolé d'organophosphorés te paraît-il un bon reflet
+de l'exposition habituelle, ou surtout du dernier repas ?
+
+**5. Prochaine étape**
+Aucune avant vos relectures.
+
+Bien à toi,
+Xavier

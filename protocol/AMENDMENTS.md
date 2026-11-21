@@ -711,3 +711,23 @@ E2 (`sim/exposure_work_income.py`), one run, no change.
 - Many cells of the occupation table are empty (fewer than 10 per
   stratum): the urine and serum measures cover a third of the sample.
 - The cancer lines are descriptive: all intervals include 0.5.
+
+## 2026-11-21 — E3, after the run
+
+`sim/pesticides_organic.py`, one run on the data. Before the run the
+synthetic self-test failed once (+0.231 for a planted +0.200 with 6,000
+draws); the synthetic sample was enlarged to 60,000 (+0.196). No data
+had been read, and the tolerance was not changed.
+
+- O2 is refuted **in the opposite direction**: organic buyers have more
+  DMTP (0.556, interval above 0.5), and more 2,4-D (0.540). Not
+  foreseen. A possible reason, not tested: these metabolites are also
+  present on fruit and vegetables, and buyers may eat more of them; and
+  "bought any organic food in 30 days" does not mean an organic diet.
+- I1 is refuted in the opposite direction too: DMTP, TCPy and 2,4-D are
+  higher at high income.
+- The farm lines print "AUC nan": no stratum has 10 farm workers. They
+  are UNINFORMATIVE as expected; the printed interval there is
+  meaningless.
+- The cancer line (+2.8 points at high income) is descriptive. It counts
+  living people who report a diagnosis.

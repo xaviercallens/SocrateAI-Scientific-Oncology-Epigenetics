@@ -131,6 +131,7 @@ harness must first detect an injected effect in at least 50 % of replicates
 | G4l-b the same, control L1 replaced by the paper's Western blot (registered after the failure; weaker) | In this kidney line recovery by day 39 is small (EV 0.10, KO 0.32). Mark at fixed transcription: 0.547 in EV (Q1 REFUTED narrowly), 0.492 in KO (Q2 CONFIRMED, +0.059). Transcription at fixed mark: 0.49 in both lines (Q3 REFUTED: nothing to lose). The colon association does not carry over; the knockout recovers more overall, against model H |
 | E1 do TCDD, PFOS or TBT move DNA methylation in human cells (GSE75133, relabelling within experiments) | P1 REFUTED (p = 0.42); hold-out P5 REFUTED. Low power; not evidence of no effect |
 | E2 do adults' exposures follow work and income (NHANES 2005-2014) | Lead control passes (manual 0.647). Manual or factory work: W1, W2 REFUTED for the five disruptors. Income: bisphenol A and MnBP higher at low income (S1 CONFIRMED), PFOS and PFOA higher at high income (S2 CONFIRMED) |
+| E3 pesticides by work and income; organic food as a proxy (NHANES) | Manual work: X1 REFUTED; farm work too few to test. Three of four pesticide measures are higher at high income (I1 REFUTED). High incomes buy organic twice as often (O1 CONFIRMED), but buyers do not carry fewer pesticides (DMTP higher, O2 REFUTED) nor fewer disruptors (O3 REFUTED) |
 
 ## Out of scope
 
