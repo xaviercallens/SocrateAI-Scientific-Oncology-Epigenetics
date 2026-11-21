@@ -662,6 +662,93 @@ here. As for E9, the registered test failed a control, before any result; the fi
 from a declared second pass.
 \end{keybox}
 
+\chapter{Disruptors, epigenome, tuned models: three checks}
+\label{ch:verifE}
+
+\section{Do disruptors predict death from cancer? (E11)}
+This is the most direct test of the starting question, in adults. Ten chemicals measured in
+blood or urine; deaths from cancer occurring afterwards are counted, at equal tobacco.
+
+\begin{center}
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Chemical & Deaths & Hazard ratio\\
+\midrule
+Bisphenol~A & 176 & 1.14 (0.99--1.32)\\
+Phthalate MnBP & 176 & 1.21 (1.04--1.41)\\
+Phthalate MEHHP & 176 & 1.04 (0.88--1.23)\\
+Organophosphates (DMTP) & 118 & 0.91 (0.75--1.10)\\
+Chlorpyrifos (TCPy) & 125 & 1.10 (0.93--1.29)\\
+Pyrethroids (3-PBA) & 127 & 1.04 (0.87--1.23)\\
+Herbicide 2,4-D & 127 & 1.15 (0.97--1.36)\\
+PFOS & 155 & 0.99 (0.82--1.19)\\
+PFOA & 155 & 1.02 (0.85--1.22)\\
+Lead & 510 & 1.07 (0.96--1.19)\\
+\bottomrule
+\end{tabular}
+\end{center}
+None passes the correction for ten tests. With so few deaths only a ratio above 1.2 or 1.3
+could be seen: a weaker effect is not excluded.
+
+\section{An attractive result, and its replication (E12)}
+One chemical stood out: the phthalate MnBP, 1.21, with an interval that excludes 1. It was
+exactly the starting hypothesis. Checked afterwards, it survived adjustment for income,
+corpulence and urine dilution.
+
+But among ten tests, finding one by chance is not surprising, and checks made after seeing
+a result prove nothing. The only way to believe it was to \emph{predict} it in data never
+used for it. The waves 1999--2004 measured the same chemical in other people (200 cancer
+deaths).
+
+Result: 1.04 (0.91--1.20). Not found again.
+
+\begin{keybox}{The lesson}
+A result picked afterwards among several is only a hypothesis. It becomes a result only if
+it survives a prediction made in advance, on other data.
+\end{keybox}
+
+\section{The whole measured epigenome (E11)}
+The file holds 29 epigenetic biomarkers: clocks, components, proportions of blood cells.
+Taken together they add nothing to age, sex and tobacco for predicting death from cancer
+(gain of 0.001). None, taken alone, passes the correction.
+
+\section{Well-tuned models (E11)}
+This time each model was tuned with care, inside each validation fold, and the neural
+network really learned.
+
+\begin{center}
+\begin{tabular}{@{}lc@{}}
+\toprule
+Model (34 variables, except the first) & Ability to rank\\
+\midrule
+Age, sex, tobacco & 0.822\\
+Tuned formula & 0.821\\
+Formula with curves & 0.816\\
+Tuned boosted trees & 0.817\\
+Tuned neural network & 0.812\\
+Average of three & 0.824\\
+\bottomrule
+\end{tabular}
+\end{center}
+No elaborate model exceeds the formula. The network and the curves even do slightly worse:
+with 563 deaths, flexibility costs more than it gives.
+
+Newer models, called ``foundation models'' for tabular data, are reported as better than
+trees in 2026 preprints (tier~X, titles only). They were not tested here.
+
+\section{Genetics}
+It cannot be tested: the survey publishes no genetic data. According to a study of more
+than 200,000 Nordic twins (tier~L, abstract only), heredity would explain a third of the
+differences in cancer risk between people, more for melanoma and prostate. That is a part
+our models do not see at all.
+
+\begin{keybox}{Established, and not, in this chapter}
+Established in these data: none of the ten measured chemicals is reliably associated with
+death from cancer; the signal of one phthalate was not found again in independent waves;
+the measured epigenome adds nothing to tobacco; well-tuned models do no better than a
+formula. Not established: the absence of a weak effect; anything about genes.
+\end{keybox}
+
 \chapter{Predicting is not detecting}
 \label{ch:predireE}
 
