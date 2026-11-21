@@ -127,6 +127,25 @@ Un test de dépistage se juge sur d'autres critères, qu'aucune analyse
 d'ici ne fournit : un seuil, le nombre de fausses alertes, et la preuve
 que tester réduit les décès.
 
+## 6 bis. Ce que le tabac et l'obésité dérèglent, et les modèles élaborés (E10, ajouté après coup)
+
+Le test enregistré a échoué sur un contrôle avant tout résultat ; les
+chiffres viennent d'une seconde passe déclarée, restée à l'aveugle.
+Journal : `results/mediators_and_ml_b_log.txt`.
+
+- **Tabac.** Le cadmium du sang porte 42 % (25–59) du lien avec le décès
+  par cancer ; le plomb 8 % ; l'inflammation 7 % ; toutes les mesures
+  ensemble 59 %. Le cadmium est un cancérogène et aussi un marqueur
+  durable de la quantité fumée : mécanisme ou meilleure mesure de la
+  dose, ces données ne peuvent pas trancher.
+- **Obésité.** CRP 43 %, albumine 35 %, GGT 20 %, avec des intervalles
+  très larges ; glycémie, HbA1c, triglycérides, acide urique : rien.
+- **Modèles élaborés.** Sur le décès par cancer à dix ans : formule âge,
+  sexe, tabac 0,824 ; formule à 34 variables 0,819 ; arbres renforcés
+  0,812. Un réseau de neurones mal réglé a échoué (0,553).
+- Les intermédiaires supposés par la littérature (mutations, hormones
+  dans les tissus) ne sont pas mesurés dans l'enquête.
+
 ## 7. Ce que tout cela ne dit pas
 
 - Aucune cause n'est démontrée : ce sont des associations.

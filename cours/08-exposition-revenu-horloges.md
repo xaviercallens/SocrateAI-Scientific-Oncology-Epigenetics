@@ -25,8 +25,8 @@ chacun, ce que des données publiques permettent de dire.
 
 ## 2. Ce qui a été trouvé
 
-Neuf tests, tous écrits avant de regarder les données (dossier `protocol/`,
-fichiers `PREREG-E1` à `PREREG-E9`). Les journaux sont dans `results/`.
+Dix tests, tous écrits avant de regarder les données (dossier `protocol/`,
+fichiers `PREREG-E1` à `PREREG-E10`). Les journaux sont dans `results/`.
 
 | Test | Question | Réponse |
 |---|---|---|
@@ -39,6 +39,7 @@ fichiers `PREREG-E1` à `PREREG-E9`). Les journaux sont dans `results/`.
 | E6 | Quelle partie de l'horloge ? | Celle qui enregistre le tabac. E5 est corrigé |
 | E8 | La corpulence accélère-t-elle l'horloge, et cela mène-t-il au cancer ? | Oui pour l'horloge (avec la dose, et une trace du poids passé). Non établi pour le cancer |
 | E9 | En regroupant huit vagues de l'enquête, quels facteurs restent ? | Le tabac, nettement ; trois analyses de sang courantes ; pas l'alimentation. Rien ne détecte un cancer |
+| E10 | Qu'est-ce que le tabac et l'obésité dérèglent dans le sang ? Des modèles d'IA plus élaborés font-ils mieux ? | Cadmium pour le tabac (mais il mesure aussi la dose) ; inflammation pour l'obésité ; les modèles élaborés ne font pas mieux |
 | E7 | L'horloge annonce-t-elle mieux le décès par cancer qu'une prise de sang courante ? | Non : ni l'une ni l'autre n'ajoute à l'âge, au sexe et au tabac déclaré |
 
 ## 3. Ce qu'est une horloge épigénétique
