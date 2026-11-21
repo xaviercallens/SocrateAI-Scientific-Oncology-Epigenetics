@@ -181,3 +181,14 @@ total RNA-seq GSE198670 (day 0). EPIC hg38 manifest: Zhou laboratory,
 InfiniumAnnotationV1. GENCODE v29 basic. Checksum prefixes in
 `sim/setd2_knockout.py`.
 
+
+## Endocrine disruptors (E1, E2; 2026-11-21, anonymous downloads; abstracts only)
+
+- van den Dungen MW, et al. *Toxicol In Vitro* 2017. doi 10.1016/j.tiv.2016.12.011 (PubMed 28011154). GEO GSE75133.
+- Belova A, et al. *Environ Health* 2013. doi 10.1186/1476-069X-12-114 (24354733).
+- Steliarova-Foucher E, et al. *Lancet Oncol* 2017. doi 10.1016/S1470-2045(17)30186-9 (28410997).
+- Verloop J, et al. *Cancer Causes Control* 2010. doi 10.1007/s10552-010-9526-5 (20204493).
+- Karalexi MA, et al. *Environ Pollut* 2021. doi 10.1016/j.envpol.2021.117376 (34380208).
+- Harlid S, et al. *PLoS One* 2015. doi 10.1371/journal.pone.0118757 (25751399).
+- Sol CM, et al. *Clin Epigenetics* 2022. doi 10.1186/s13148-022-01345-0 (36217170).
+- NHANES public data files, cycles 2005-06 to 2013-14, US Centers for Disease Control and Prevention, wwwn.cdc.gov/Nchs/Data/Nhanes/Public.

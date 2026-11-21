@@ -1022,3 +1022,52 @@ relectures.
 Bien à toi,
 Xavier
 
+
+## Vingt et unième envoi — 21 novembre 2026
+
+Cher Henry,
+
+**1. Ce qui a été fait depuis le dernier mémo**
+Après notre discussion avec Aurélia sur les perturbateurs endocriniens,
+j'ai demandé à l'IA de chercher ce que les données publiques permettent
+de dire. Elle a lu des résumés d'articles (pas les textes complets) et
+fait deux calculs enregistrés à l'avance : E1, sur des cellules humaines
+exposées en culture ; E2, sur une enquête de santé américaine (NHANES,
+2005–2014) qui dose ces produits chez des adultes dont on connaît le
+revenu et le métier.
+
+**2. Ce que cela établit, et ce que cela n'établit pas**
+- Le contrôle de E2 fonctionne : le plomb est plus élevé chez les
+  ouvriers que chez les employés de bureau (0,647 ; 0,5 = aucune
+  différence).
+- Pour les cinq perturbateurs dosés, travailler en usine ou dans un
+  métier manuel ne s'accompagne pas d'une exposition plus forte. Deux
+  d'entre eux (PFOS, PFOA) sont même plus bas chez les ouvriers, à sexe
+  et âge égaux.
+- Le revenu compte, mais dans les deux sens : bisphénol A et un phtalate
+  plus élevés chez les bas revenus (0,543 et 0,577) ; PFOS et PFOA plus
+  élevés chez les hauts revenus (0,404 et 0,372).
+- E1 est négatif : les écarts de méthylation attribués à trois produits
+  ne dépassent pas ceux obtenus en mélangeant les étiquettes (p = 0,42).
+  Le test est peu puissant ; il ne prouve pas l'absence d'effet.
+- Rien ici ne relie ces expositions à un cancer. Chez les personnes
+  ayant eu un cancer, les dosages ne diffèrent pas des autres, mais ils
+  sont faits après le diagnostic : cela ne dit rien d'une cause.
+- Données américaines, non pondérées, un seul prélèvement par personne.
+
+**3. Ce qui reste incertain, et pourquoi**
+L'hypothèse de départ n'est ni prouvée ni écartée. Aucun jeu public
+trouvé ne relie, chez les mêmes personnes, une exposition mesurée avant
+la maladie, l'épigénome et le cancer.
+
+**4. Ma question pour toi**
+Pour ces produits, l'exposition semble venir de la consommation
+(alimentation, emballages, cosmétiques) plus que du poste de travail.
+Est-ce cohérent avec ce que tu as vu en pratique, et quels métiers
+aurais-tu regardés en priorité ?
+
+**5. Prochaine étape**
+Aucune avant vos relectures.
+
+Bien à toi,
+Xavier

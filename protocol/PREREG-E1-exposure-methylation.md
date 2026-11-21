@@ -16,7 +16,7 @@ show it. That claim is a chain of four links:
 3. such a change lasts after the exposure stops (memory);
 4. the lasting change causes a cancer.
 
-A literature screen (`docs/ETUDE-PERTURBATEURS-ENDOCRINIENS.md`, tier L,
+A literature screen (not written as a file; summarised in the memo of 2026-11-21, tier L,
 abstracts only) covers link 1 and what is published on links 2 to 4.
 **This file registers one computation, on link 2 only.** Nothing here can
 bear on links 3 and 4.
