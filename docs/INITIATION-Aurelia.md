@@ -181,7 +181,7 @@ l'IA, pas encore par une personne. Le détail est dans
 ## 8. Ta place dans le projet
 
 Tu es là pour apprendre, à ton rythme, avec ton père et ton grand-père. Le
-parcours `cours/README.md` compte sept modules ; chacun se termine par une
+parcours `cours/README.md` compte huit modules ; chacun se termine par une
 chose à faire qui sert au projet. Rien n'est exigé, et « je ne sais pas »
 est une réponse acceptée. Au fil des modules, tu pourras :
 

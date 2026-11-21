@@ -1,13 +1,13 @@
 # Student book — "Epigenetic Memory as a Switch"
 
-Preprint, version 1, draft of 20 November 2026 (40 pages; includes G3.4, the experimental re-analyses G4e, G4f, the confirmation G4g, the chromatin test G4h, model H with its reader-knockout test, G3.5 and G4i, the dose test G4j the expression test G4k and the SETD2-knockout test G4l). Drafted by a language model (Claude,
+Preprint, version 1, draft of 21 November 2026 (43 pages; includes G3.4, the experimental re-analyses G4e, G4f, the confirmation G4g, the chromatin test G4h, model H with its reader-knockout test, G3.5 and G4i, the dose test G4j the expression test G4k the SETD2-knockout test G4l, and a chapter on exposure, income and epigenetic clocks, tests E1 to E6). Drafted by a language model (Claude,
 Anthropic) under the direction of X. Callens. **Not peer-reviewed; no person
 has reviewed the text.** On Zenodo it exists as an unpublished draft until
 the co-authors have read it.
 
 - `epigenetic_switch_student_book.tex` — source. Three placeholders are
   filled at build time: `AUTHORBLOCK`, `STATUSLINE`, `COMMITHASH`.
-- `memoire_epigenetique_livre_etudiant.tex` and `.pdf` — French edition, 48
+- `memoire_epigenetique_livre_etudiant.tex` and `.pdf` — French edition, 50
   pages, with more background (reasoning, worked examples by hand, reading a
   Lean statement, clinical-trial basics, two reading paths). Same results,
   same caveats, same placeholders.
