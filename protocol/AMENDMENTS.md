@@ -1810,6 +1810,17 @@ mismatches). Declared before the run:
   **not committed**; a copy is kept on the data disk (`/mnt/data/xdev-cache/elenchus-geo/e38/`).
 - Command, one run only: `TMPDIR=/mnt/data/xdev-cache/tmp OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 -P sim/immune_known_answer.py /mnt/data/xdev-cache/elenchus-geo/e38/immunodeficiency_sir_transcription.psv`
 
+## E38 — after the run
+
+Run once; log `results/immune_known_answer_log.txt`; safeguards K0–K5 and gate G1 passed.
+- **A1 refuted, A2 confirmed:** the transplant table predicts the order of the HIV table on the 26
+  virus-unrelated sites, but only with a generic factor; the strict one-λ form of R-pop fails by far.
+- **V refuted:** the virus-driven sites are not shown to scale differently (very wide interval).
+- **W uninformative** in its specific form; the generic read-out fits under the ceiling.
+- **Part B:** the linear link is refuted and the tail link survives, in both readings, as the audit
+  had shown the algebra forces. What it says: if R-pop is right, the effect of lymphocytes on
+  cancer death must be small, about 0.03 per SD, which E37 cannot see.
+
 ## E39 — before the run (iteration 65)
 
 Pre-registration `protocol/PREREG-E39-metabric-topology.md` committed and pushed alone
