@@ -1,0 +1,32 @@
+# Verdict arithmetic. One row = one comparison that a pre-registered verdict rests on.
+# name|log|left|op|right|verdict|what
+# `left` and `right` are decimal numbers exactly as printed in the log (the generator refuses a row whose two numbers
+# are not both found in that log) or a registered bar written in the pre-registration and printed in the log.
+# sim/verdict_lean.py turns each row into a Lean theorem over the rationals, proved by norm_num.
+# The kernel checks the comparison. It does not check that the numbers are right: those stay at tier C.
+E24b_K2_low|results/organs_stem_cells_b_log.txt|0.18|<=|0.219|safeguard passes|prostate clonal growth is at least the lower bound of the registered range
+E24b_K2_high|results/organs_stem_cells_b_log.txt|0.219|<=|0.27|safeguard passes|prostate clonal growth is at most the upper bound of the registered range
+E24b_O1|results/organs_stem_cells_b_log.txt|12.59|<|196.85|CONFIRMED|organs differ in clonal growth: likelihood ratio above the chi-square bar
+E24b_K1_stem|results/organs_stem_cells_b_log.txt|0.05|<=|0.085|REFUTED|the exact p of the rank correlation with stem-cell divisions is not under 0.05
+E24b_K2_slope|results/organs_stem_cells_b_log.txt|-0.10|<=|0|UNINFORMATIVE|the interval of the slope reaches zero
+E24b_K3_S|results/organs_stem_cells_b_log.txt|14.07|<|120.94|REFUTED|the constraint 'stem cells alone' is rejected
+E24b_K3_D|results/organs_stem_cells_b_log.txt|14.07|<|247.91|REFUTED|the constraint 'stem cells x divisions' is rejected
+E25_H1|results/coupling_loop_log.txt|0.00|<|6.24|not kept|thymic rise of conversion: likelihood ratio under the bar
+E25_H2|results/coupling_loop_log.txt|0.31|<|6.24|not kept|lymphocyte count: likelihood ratio under the bar
+E25_H3|results/coupling_loop_log.txt|0.03|<|6.24|not kept|neutrophil-to-lymphocyte ratio: likelihood ratio under the bar
+E25_H4|results/coupling_loop_log.txt|0.65|<|6.24|not kept|clonal growth after 70: likelihood ratio under the bar
+E26_V2|results/dual_model_log.txt|0.0021|<|0.005|CONFIRMED|the concordances of the cell model and of the statistical model differ by less than the registered margin
+E26_V3|results/dual_model_log.txt|0.82|<|19.68|REFUTED|the statistical layer sees nothing missing in the cell model: likelihood ratio under the bar
+E26_V1_M|results/dual_model_log.txt|-1.34|<=|2|REFUTED|the dual model does not beat the cell model by more than 2
+E26_V1_S|results/dual_model_log.txt|-7.44|<=|2|REFUTED|the dual model does not beat the statistical model by more than 2
+E27_K2|results/specificity_log.txt|0.0005|<=|0.0006|safeguard passes|the coefficients of E26 are reproduced within the allowed difference
+E27_K4|results/specificity_log.txt|9|<=|18|safeguard passes|null loops label a factor 'stronger for cancer' no more often than the limit
+E27_S3|results/specificity_log.txt|0|<|0.046|REFUTED|the difference of the tobacco score (cancer minus other deaths) has an interval above zero, so it is not 'shared'
+E28_C1|results/clone_competition_log.txt|0.414|<|0.80|UNINFORMATIVE|the smallest power is under the floor: the real slope is not computed
+E32_KA|results/known_answer_trial_log.txt|3.84|<=|19.07|CONFIRMED|the published answer is recovered: likelihood ratio at or above the bar
+E32_H1|results/known_answer_trial_log.txt|4.70|<|5.73|REFUTED|the proliferation score is not kept on top of MammaPrint class: likelihood ratio under the bar
+E32_H1_gain|results/known_answer_trial_log.txt|0.41|<|2.01|REFUTED|its out-of-fold gain is under the null bar
+E32_H0p_power|results/known_answer_trial_log.txt|0.19|<|0.8|UNINFORMATIVE|power under the gate: the real result is not computed
+E32_H2_power|results/known_answer_trial_log.txt|0.30|<|0.8|UNINFORMATIVE|power under the gate: the real result is not computed
+E32_H1_power|results/known_answer_trial_log.txt|0.8|<=|0.94|step read|power at or above the gate
+E32_K3|results/known_answer_trial_log.txt|1.7|<=|7|safeguard passes|share of null loops passing the fixed bars within the limit
