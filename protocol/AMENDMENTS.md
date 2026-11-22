@@ -1787,6 +1787,31 @@ K3 positive control on red cell distribution width +0.199, LR 18.90; null loops 
 - Read-out, not a result: albumin −0.159, LR 9.11, just under the bar; lymphocytes −0.018, LR 0.18.
 - Nothing enters the cell model. Tally: three verdict lines, all refuted, one against prediction.
 
+## E39 — before the run (iteration 65)
+
+Pre-registration `protocol/PREREG-E39-metabric-topology.md` committed and pushed alone
+(ca9c429), after an independent audit (READY-AFTER-FIXES: 20 planted mutants, 11 missed and 2
+caught only by chance before, all 20 caught after; self-test PASS, 35 checks; the alpha-complex H1
+agrees with gudhi 3.13.0 to 6e-13 µm on 154 point clouds, 59 of them from real images). Declared
+before the run:
+
+- Second test of the third model R, stage 2 (tissue topology). Three departures from the first
+  draft were made before registration, from a preview on simulated worlds and on real positions
+  and phenotypes only (no outcome): largest H1 persistence instead of total H1; a permutation null
+  within 200 µm blocks instead of a global one; Basel replication on T cells (Basel has no CD8).
+  No separate written approval of these departures by the owner is on record.
+- In the preview the positive control K4 found 0.683 and gate G1 0.672, both under the 0.80
+  floor. Decision: run as written. A denser control ring or a moved gate is not taken, because
+  changing a control or a gate after seeing its power on the real design defeats the gate. P1 and
+  P1-CD8 are therefore expected UNINFORMATIVE (a failed K4 blocks both, as registered); P2
+  (generic versus breast-specific tissue markers) is still read if G2a or G2b passes (G2a was at
+  its floor, 0.800, in the preview).
+- Text notes from the audit, kept in section 9 of the pre-registration: 56 Basel deaths in the
+  preparer's output against 55 in section 0 (the 55 of complete cases, which K1 checks, is
+  unaffected); 718 patients and 794 images in the files against the paper's 693 tumours.
+- Raw data are not redistributed (licences in the pre-registration and `README-downloads.md`).
+- Command, one run only: `TMPDIR=/mnt/data/xdev-cache/tmp python3 -P sim/tissue_topology.py /mnt/data/xdev-cache/elenchus-geo/tissue/metabric_imc /mnt/data/xdev-cache/elenchus-geo/tissue/basel_zurich_imc`
+
 ## E40 — before the run (iteration 66)
 
 Pre-registration `protocol/PREREG-E40-immunotherapy-phenotype.md` committed and pushed alone
