@@ -1,0 +1,38 @@
+E25 — COUPLING THE CELL MODEL WITH MODELS BUILT FROM BELOW (death from cancer; NHANES 1999-2014; unweighted; corrected sample of E21)
+[PASS] K1 the engine against the published test values of the R package msce: ln survival -0.01164061 (-0.01164061), hazard 0.0006881582 (0.0006881582)
+[PASS] K2 the base model reproduces the corrected run of E21: g 0.088 (0.088), observed/expected on 2005-2014 0.937 (0.937)
+  31275 adults, 1035 cancer deaths ; with covariates and the blood count: 31158 adults, 1032 cancer deaths
+PART A — development and locked control
+  development 18695 adults, 619 cancer deaths ; locked control 12463 adults, 413 cancer deaths
+  the loop on development (bar 6.24 with the registered sign ; a kept term stays in the model):
+    H1 conversion rising with age (thymus), per year                   18695 adults,  619 cancer deaths : a = -0.0001 interval not given (likelihood ratio under 1) ; likelihood ratio 0.00 (bar 6.24) : not kept
+    H2 lymphocyte count on conversion (log, per SD)                    18695 adults,  619 cancer deaths : a = -0.0260 interval not given (likelihood ratio under 1) ; likelihood ratio 0.31 (bar 6.24) : not kept
+    H3 neutrophil-to-lymphocyte ratio on clonal growth (log, per SD)   18695 adults,  619 cancer deaths : a = -0.0017 interval not given (likelihood ratio under 1) ; likelihood ratio 0.03 (bar 6.24) : not kept
+    H4 clonal growth after age 70 (log of the multiplier)              18695 adults,  619 cancer deaths : a = +0.0900 interval not given (likelihood ratio under 1) ; likelihood ratio 0.65 (bar 6.24) : not kept
+    H1 with the rate fixed at the thymic value 0.044: likelihood ratio against the free rate 45.00 ; g = 0.029 per year at the fixed rate, 0.084 without the term, 0.084 at the free rate (blood clones measured in E22: 0.069 and 0.040)
+A2 (the thymic rate: 0 rejected and 0.044 not rejected): REFUTED
+  the locked control, read once (each hypothesis alone ; bar 3.84 with the registered sign):
+    H1 conversion rising with age (thymus), per year                   12463 adults,  413 cancer deaths : a = +0.0047 interval not given (likelihood ratio under 1) ; likelihood ratio 0.90 (bar 3.84) : not kept (read-out)
+    H2 lymphocyte count on conversion (log, per SD)                    12463 adults,  413 cancer deaths : a = -0.0620 interval not given (likelihood ratio under 1) ; likelihood ratio 0.94 (bar 3.84) : not kept (read-out)
+    H3 neutrophil-to-lymphocyte ratio on clonal growth (log, per SD)   12463 adults,  413 cancer deaths : a = -0.0082 interval not given (likelihood ratio under 1) ; likelihood ratio 0.44 (bar 3.84) : not kept (read-out)
+    H4 clonal growth after age 70 (log of the multiplier)              12463 adults,  413 cancer deaths : a = +0.2694 [-0.0710, +0.6098] ; likelihood ratio 2.41 (bar 3.84) : not kept (read-out)
+A1 (H1 kept: conversion rises with age): REFUTED
+A3 (H2 kept: fewer lymphocytes, more conversion): REFUTED
+A4 (H3 kept: a higher ratio, faster clonal growth): REFUTED
+A5 (H3 replicated on the locked control): UNINFORMATIVE (H3 not kept on development)
+A6 (H4 kept: clones slow down after 70): REFUTED
+  read-outs, no verdict (development, each alone):
+    H2 lymphocyte count on conversion (log, per SD), first five years left out  17834 adults,  446 cancer deaths : a = -0.0205 interval not given (likelihood ratio under 1) ; likelihood ratio 0.12 (bar 6.24) : not kept
+       H2 on initiation    : a = -0.0335 ; likelihood ratio 0.81
+       H2 on clonal growth : a = -0.0064 ; likelihood ratio 0.47
+       H2 on conversion    : a = -0.0260 ; likelihood ratio 0.31
+    H3 neutrophil-to-lymphocyte ratio on clonal growth (log, per SD), first five years left out  17834 adults,  446 cancer deaths : a = -0.0072 interval not given (likelihood ratio under 1) ; likelihood ratio 0.37 (bar 6.24) : not kept
+       H3 on initiation    : a = -0.0129 ; likelihood ratio 0.10
+       H3 on clonal growth : a = -0.0017 ; likelihood ratio 0.03
+       H3 on conversion    : a = -0.0159 ; likelihood ratio 0.10
+[PASS] K3 shuffled loops keeping a hypothesis: 0 of 20 (at most 3) ; largest shuffled likelihood ratio 4.17
+PART B — replicative history, 1999-2002 (no locked control ; bar 5.02)
+    H5 measured telomere length on clonal growth (residual, per SD)     6793 adults,  343 cancer deaths : a = -0.0054 interval not given (likelihood ratio under 1) ; likelihood ratio 0.15 (bar 5.02) : not kept
+    H6 methylation counter of divisions on initiation (residual, per SD)   2025 adults,  194 cancer deaths : a = +0.0657 interval not given (likelihood ratio under 1) ; likelihood ratio 0.91 (bar 5.02) : not kept
+B1 (measured telomere length passes, either sign): REFUTED
+B2 (the methylation counter of divisions passes with a > 0): REFUTED
