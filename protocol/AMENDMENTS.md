@@ -1682,3 +1682,45 @@ One run, log not edited.
   all; two more (E32) and all of E28 and E29 stopped by power gates.
   At 5 % each, 0.35 false positive was expected among seven. Kept as a
   new term of the dual model: nothing, as the plan predicted.
+
+## Four tests from the physician's remarks, E33 to E36 — before the runs (2026-11-22)
+
+Written before any real run of E33 to E36. The owner asked for these
+four tests to be run and finished without further questions.
+
+- **Origin.** Each question comes from an oral remark of Dr Maurin
+  (`docs/RELECTURE-Dr-Maurin-2026-11-22.md`, a summary he has not
+  read). A remark is an expert opinion, not a source.
+- **Preparation and audit** as for E27 to E32: one language-model agent
+  wrote each pre-registration and script, a second audited it. All four
+  audits found blindness intact and no blocking defect, and
+  strengthened the self-tests without changing a rule. No person has
+  read them.
+- **What is foreseeable, said before the runs.**
+  - *E33 (threshold at 15 cigarettes a day).* The gate was set, on
+    simulated data only and before registration, at a complete
+    threshold; a threshold of the size E16 could have seen is invisible
+    to this test (5 to 14 % of simulated worlds). Likely outcome:
+    UNINFORMATIVE. It will be neither for nor against the remark.
+  - *E34 (dose shape of disruptors; mixture).* Only four of nine
+    chemicals pass the power gate; the mixture does not (0.54). The
+    first verdict can end CONFIRMED or UNINFORMATIVE, never REFUTED;
+    the mixture verdict will be UNINFORMATIVE. The run is made all the
+    same, at the owner's request, because a confirmed non-monotone
+    shape would matter.
+  - *E35 (gamma-GT).* Correction to the record: gamma-GT was not "never
+    tested" — it was a candidate mediator in E10-b and a feature in E10,
+    E11 and E14 on all waves, so the locked waves are not untouched for
+    it. The power gate sits at 0.20 per standard deviation; two of
+    three sources suggest about 0.13, where the test would confirm in
+    57 % of simulated worlds. A REFUTED will be read as "not kept under
+    this bar", never as "no association".
+  - *E36 (organic buying at equal intake).* No fruit-and-vegetable
+    quantity can be built from the files held: the test uses a proxy
+    (fibre, vitamin C, potassium), named as such in every verdict
+    line. Given what E3 printed, a REFUTED on A3 is close to
+    predetermined and will say almost nothing about the remark; a
+    CONFIRMED would keep its meaning.
+- The four are run together; none waits for another. The stop rule of
+  the earlier loop does not apply: this is a separate set, asked for
+  by the owner.
