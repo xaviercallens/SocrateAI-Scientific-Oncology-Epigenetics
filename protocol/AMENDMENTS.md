@@ -1436,3 +1436,40 @@ Written before the real run.
 - Self-test rewritten twice before any real fit (a wrong expectation
   of mine about a world with both drift and a missing effect; a noise
   assertion).
+
+### E25 and E26 after the runs (2026-11-22)
+
+- **E25.** No safeguard failed; no deviation. Five of six predictions
+  held (H1, H2, H4, H5, H6 not kept); the one positive prediction
+  (H3, the neutrophil-to-lymphocyte ratio) failed. The sample is
+  smaller than the pre-registration implied when it counted blood
+  measurements: 31,158 adults and 1,032 cancer deaths enter Part A
+  (the E23 sample), 619 of them in development. In simulation a
+  personal effect of −0.30 per SD needed no more than 1,746 deaths to
+  give a likelihood ratio of 30; with 619 deaths an effect of that
+  size would still be expected to pass, a smaller one might not. The
+  rejection of the thymic rate concerns one form only: conversion
+  multiplied by exp(0.044 × age) on top of the cell model as written.
+  It does not test immune surveillance in general.
+- **E26.** No safeguard failed. Two of my five predictions failed (V3,
+  V4). **Post-hoc explanation of V3, not registered:** the cell model
+  was fitted by maximum likelihood on the same people with the same
+  information; its own nine numbers already sit at their optimum, so
+  the eleven-term layer has few free directions left, and a likelihood
+  ratio far below eleven is what one should have expected. In the
+  self-test the cell model held the true values, not fitted ones,
+  which is why the ratio there behaved as a chi-square with eleven
+  degrees of freedom. The bar of 19.68 was therefore the wrong
+  yardstick for "nothing is missing"; the result still says that a
+  free curve of age, sex, smoking status, years smoked and time since
+  examination add nothing the cell model had not captured on its
+  fitting sample. V4: the level had not drifted (0.98), so the shrunk
+  recalibration could only add noise; this was announced by the
+  self-test before the run.
+- Citation corrected: the flexible parametric framework is cited as
+  Crowther et al. 2014 (the pre-registration wrote "Crowther and
+  Lambert 2014"; the search record gives the first author and year
+  only).
+- E24 (organs, stem cells) was still computing when E25 and E26 were
+  recorded; ledger rows C-046 and C-047 were therefore given to E25
+  and E26.

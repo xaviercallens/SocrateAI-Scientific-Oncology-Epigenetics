@@ -125,6 +125,41 @@ examinées en 1999–2004, lus sur celles de 2005–2014 ; auto-ajustement
 vague par vague avec ce qui était connaissable au début de la vague.
 Les résultats sont en section 7.
 
+## 7. Résultats d'E26 (exécution unique, 22 novembre 2026)
+
+31 275 adultes ; ajustement sur 11 490 examinés en 1999–2004 (569
+décès) ; lecture sur 19 785 examinés en 2005–2014 (466 décès).
+
+| Modèle | Observé/attendu | Vraisemblance (log) | Concordance |
+|---|---|---|---|
+| M, cellulaire figé | 0,937 [0,852 ; 1,022] | −3281,95 | 0,7935 |
+| S, statistique | 0,929 [0,845 ; 1,013] | −3275,85 | 0,7956 |
+| D, dual | 0,940 [0,854 ; 1,025] | −3283,29 | 0,7900 |
+
+- **V1** (D bat M et S de plus de 2) : RÉFUTÉ, comme prédit.
+- **V2** (M et S s'accordent, écart de concordance 0,0021) : CONFIRMÉ.
+- **V3** (la couche statistique voit un manque : 0,82 pour une barre
+  de 19,68) : RÉFUTÉ, contre ma prédiction. Test peu puissant : M a
+  été ajusté sur ces mêmes personnes (explication après coup, déclarée).
+- **V4** (l'auto-ajustement rapproche de 1 pour les trois) : RÉFUTÉ,
+  contre ma prédiction : M 0,980 → 1,027 ; S 0,971 → 1,023 ; D 0,983 →
+  1,023. Il n'y avait pas de dérive à corriger.
+- **V5** (tous entre 0,90 et 1,10 après ajustement) : CONFIRMÉ.
+
+Regard en avant, profils **inventés**, risque à dix ans de mort par
+cancer (M / S) : femme n'ayant jamais fumé à 60 ans 1,93 % / 2,11 % ;
+homme n'ayant jamais fumé 3,22 % / 3,55 % ; homme fumant depuis 18 ans
+9,18 % / 9,09 % ; homme ayant fumé de 18 à 40 ans 4,70 % / 4,56 %.
+Âge où le profil atteint le risque de la femme de référence à 60 ans :
+54 ans (M et S) ; 44 et 45 ans ; 49 et 51 ans. Ce ne sont pas des âges
+de dépistage.
+
+**Lecture.** Le modèle statistique confirme le modèle biologique
+plutôt qu'il ne l'améliore. Le dual sert de contrôle : le jour où un
+couplage « par le bas » ou un nouvel organe laissera un écart, c'est
+lui qui le montrera. L'auto-ajustement est prêt, mais il n'a pas été
+mis à l'épreuve par une vraie dérive.
+
 ## Sources
 
 Articles obtenus par PubMed :

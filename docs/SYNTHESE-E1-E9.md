@@ -381,6 +381,41 @@ mieux, comme dans la partie I. Journaux :
 `results/comutation_topology_log.txt`. Pistes :
 `docs/PISTES-ENERGIE-TOPOLOGIE-GEOMETRIE.md`.
 
+## 6 quindecies. Coupler le modèle avec des modèles « par le bas » (E25, ajouté après coup)
+
+Six couplages tirés de la littérature, essayés dans une boucle à règle
+fixe (garder si le rapport de vraisemblance dépasse 6,24 avec le signe
+annoncé), sur 31 158 adultes et 1 032 décès par cancer, 40 % mis de
+côté et lus une fois.
+
+| Hypothèse | Estimation | Rapport de vraisemblance | Verdict |
+|---|---|---|---|
+| H1 conversion montant avec l'âge (thymus) | −0,0001 par an | 0,00 | non gardée ; 0,044 par an rejeté (45,0) |
+| H2 lymphocytes sur la conversion | −0,026 par écart-type | 0,31 | non gardée |
+| H3 rapport neutrophiles/lymphocytes sur g | −0,002 | 0,03 | non gardée (prédite gardée) |
+| H4 g après 70 ans | +0,09 | 0,65 | non gardée |
+| H5 télomères mesurés (1999–2002, 343 décès) | −0,005 | 0,15 | ne passe pas |
+| H6 compteur épigénétique de divisions (194 décès) | +0,066 | 0,91 | ne passe pas |
+
+Aucune boucle nulle sur vingt ne garde quoi que ce soit. En
+simulation, la méthode retrouve un effet personnel de −0,30 par
+écart-type et une montée de 0,044 par an ; des effets plus petits ne
+sont pas exclus.
+
+## 6 sexdecies. Un modèle dual (E26, ajouté après coup)
+
+| Modèle (ajusté sur 1999–2004, lu sur 2005–2014 : 466 décès) | Observé/attendu | Concordance |
+|---|---|---|
+| M, cellulaire, figé | 0,937 [0,852 ; 1,022] | 0,7935 |
+| S, statistique | 0,929 [0,845 ; 1,013] | 0,7956 |
+| D, dual (M en point de départ) | 0,940 [0,854 ; 1,025] | 0,7900 |
+
+V1 (D bat les deux) réfuté comme prédit ; V2 (M et S s'accordent)
+confirmé ; V3 (la couche statistique voit un manque) réfuté, test peu
+puissant ; V4 (l'auto-ajustement rapproche de 1) réfuté : 0,98 avant,
+1,03 après, il n'y avait pas de dérive ; V5 (calibration entre 0,90 et
+1,10) confirmé.
+
 ## 7. Ce que tout cela ne dit pas
 
 - Aucune cause n'est démontrée : ce sont des associations.

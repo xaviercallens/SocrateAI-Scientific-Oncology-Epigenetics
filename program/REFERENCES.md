@@ -253,3 +253,22 @@ Mathematical model of the cell population that becomes a cancer:
 - Watson CJ, Papula AL, Poon GYP, et al. The evolutionary dynamics and fitness landscape of clonal hematopoiesis. Science 2020;367:1449. doi 10.1126/science.aay9333. Code: blundelllab/ClonalHematopoiesis (Zenodo 10.5281/zenodo.3706791), not run. Search summary (tier L).
 - Tomasetti C, Vogelstein B. Variation in cancer risk among tissues can be explained by the number of stem cell divisions. Science 2015. doi 10.1126/science.1260825. Its Table S1 was not found in a verified machine-readable form (community transcriptions only): no value used.
 - Luebeck EG, Moolgavkar SH. Multistage carcinogenesis and the incidence of colorectal cancer. PNAS 2002; Kendall DG, Ann Math Stat 1948. Cited from memory of the field, not re-read.
+
+## Couplings from below and the dual model (E25, E26)
+
+Tier L. Read on 22 November 2026; full text where marked, otherwise abstract.
+
+- Palmer et al. 2018, PNAS, doi 10.1073/pnas.1714478115 (full text) — thymic output falls as exp(-0.044 t); immune models of incidence.
+- Brouwer, Meza, Eisenberg 2017, PLoS Comput Biol, doi 10.1371/journal.pcbi.1005431 (full text) — practical identifiability of multistage models.
+- Watson et al. 2020, Science, doi 10.1126/science.aay9333; code github.com/blundelllab/ClonalHematopoiesis (GPL 3; notebooks read) — fitness of blood clones by variant.
+- Mon Père et al. 2026, Cancer Discovery, doi 10.1158/2159-8290.CD-25-0990 — polyclonal competition in ageing blood.
+- Cox 2019, Crit Rev Toxicol, doi 10.1080/10408444.2019.1692779 — inflammation-driven two-stage model.
+- Zhu et al. 2024, Nat Commun, doi 10.1038/s41467-024-48649-8 (full text); package github.com/aet21/EpiMitClocks (GPL 2) — methylation counters of mitotic age.
+- Cagan et al. 2022, Nature, doi 10.1038/s41586-022-04618-z (full text) — 47 substitutions per year in human colonic crypts; rates scale inversely with lifespan.
+- Simonetto et al. 2023, PLoS Comput Biol, doi 10.1371/journal.pcbi.1010831 (full text) — adenoma growth below 0.08 per year against about twice that from incidence fits.
+- R package msce 1.0.2 (C. Simonetto; GPL >= 2), cran.r-project.org/package=msce — test values of the exact two-stage model quoted; no code copied.
+- Ng et al. 2023 (doi 10.1038/s41388-023-02802-7); Olafsson et al. 2020 (doi 10.1016/j.cell.2020.06.036); Lee-Six et al. 2019 (doi 10.1038/s41586-019-1672-7); Baker et al. 2014 (doi 10.1016/j.celrep.2014.07.019); Nicholson et al. 2018 (doi 10.1016/j.stem.2018.04.020); Mohammad Mirzaei et al. 2025 (doi 10.1158/0008-5472.CAN-25-0186); Luebeck et al. 2021 (doi 10.1371/journal.pcbi.1008961) — untested leads.
+- Binuya et al. 2022, BMC Med Res Methodol, doi 10.1186/s12874-022-01801-8 — guidance on updating prediction models.
+- Hippisley-Cox et al. 2025, Nat Commun, doi 10.1038/s41467-025-57990-5 — early-diagnosis algorithms with blood tests.
+- Crowther et al. 2014, Statistics in Medicine — flexible parametric survival; Paolucci et al. 2023 — Bayesian updating; Nicolò et al. 2020; Eriksson et al. 2026 — hybrid models; Alagoz et al. 2026; He et al. 2024; Wang et al. 2024 — risk-based screening and starting age; Bansal et al. 2022 (doi 10.1177/0272989X211049213); Wolff et al. 2019 (doi 10.7326/M18-1376). Links in docs/MODELE-DUAL.md.
+- NHANES telomere files TELO_A, TELO_B (CDC, public domain), downloaded 22 November 2026, not redistributed.

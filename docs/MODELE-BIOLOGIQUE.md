@@ -383,6 +383,39 @@ Le même moteur décrit d'autres sujets que le cancer : tout ce qui commence par
 œsophage de Barrett, lignée résistante d'un microbe chez un malade, cellules qui héritent
 d'un état épigénétique). Aucun de ces sujets n'a été testé ici.
 
+## Coupler le modèle « par le bas », et le doubler « par le haut » (E25, E26)
+
+**Par le bas (E25).** Six modèles ou mesures venus de la cellule ont
+été branchés sur le modèle, un par un, avec un échantillon témoin
+verrouillé : la surveillance immunitaire qui décline avec le thymus
+(ρ montant avec l'âge), la numération des lymphocytes, le rapport
+neutrophiles/lymphocytes, le ralentissement des clones après 70 ans,
+la longueur des télomères, un compteur épigénétique de divisions.
+**Aucun n'est gardé** (rapports de vraisemblance tous inférieurs à 1 ;
+barre 6,24). Le rythme du thymus (0,044 par an) est rejeté : si on
+l'impose, g tombe à 0,029 par an et le modèle ajuste nettement moins
+bien (rapport de vraisemblance 45). Le g de 0,088 n'est donc pas, dans
+ces données, un déclin immunitaire déguisé — sous cette forme-là du
+moins. Limites : une seule prise de sang ; 619 décès en
+développement ; toutes localisations confondues.
+
+**Par le haut (E26).** Un modèle statistique sans biologie (régression
+de Poisson par année de suivi, courbe libre de l'âge) a été ajusté sur
+les mêmes personnes avec les mêmes informations. Hors échantillon, il
+donne presque la même chose que le modèle cellulaire : observé/attendu
+0,929 contre 0,937, concordance 0,796 contre 0,794, et les mêmes
+risques à dix ans pour quatre profils inventés (à 0,4 point près). Un
+modèle dual, qui part du modèle cellulaire et n'apprend que l'écart, ne
+trouve rien à corriger. L'auto-ajustement du niveau, vague après vague,
+n'avait pas de dérive à corriger.
+
+Ce que cela change : le modèle cellulaire n'est pas meilleur qu'une
+bonne formule statistique pour prédire, mais il n'est pas moins bon, et
+lui seul dit où placer une exposition. Les deux se contrôlent. Le
+moteur a aussi été comparé au paquet R `msce` : mêmes valeurs à dix
+chiffres. Détail : `docs/COUPLAGES-MODELES-ASCENDANTS.md`,
+`docs/MODELE-DUAL.md`.
+
 ## Et les « cellules virtuelles » ?
 
 Depuis 2025, de grands modèles appris sur des millions de cellules

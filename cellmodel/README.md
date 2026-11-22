@@ -42,6 +42,7 @@ published work of other groups, so that the model can grow without being rewritt
 | [`clones.py`](clones.py) | The clone itself: chance of dying out, size if alive, number of clones visible at an age (polyps counted, share of people with a blood clone) | Kendall 1948; Dewanji, Venzon, Moolgavkar 1989; Watson, Blundell et al. 2020 for blood |
 | [`exposures.py`](exposures.py) | A dose that changes with age, an effect that fades after stopping, the passage from four biological rates to the three numbers the model can learn | Heidenreich et al. 1997 and Brouwer, Meza, Eisenberg 2017 (what can and cannot be identified); Tomasetti and Vogelstein 2015 (stem-cell divisions) |
 | [`tissues.py`](tissues.py), [`tissues.json`](tissues.json) | A registry of parameter sets. Each carries a source and a level of evidence (`measured`, `fitted`, `cited`, `assumed`); a number without a source is refused | our own tests E17 to E22 for the four sets shipped |
+| [`dual.py`](dual.py) | A statistical layer beside the cell model or on top of it: a Poisson model on intervals of follow-up with a spline of age (absolute risks), the same model with the cell model as offset (it learns only what the cell model misses), a shrunk self-adjustment of the level from observed and expected counts, and the age at which a profile reaches a reference risk. Tried in our test E26: the statistical model agrees with the cell model and finds nothing missing. Not validated for a patient | Crowther et al. 2014 (flexible parametric survival); Binuya et al. 2022 (updating: recalibration, revision, extension); He et al. 2024 and Wang et al. 2024 (risk-adapted starting age), read as abstracts |
 
 ```python
 import multistage, clones, exposures, tissues
@@ -89,7 +90,8 @@ lineage that grows on its own → second rare event*. None of the lines below wa
 - **A new engine** keeps the same call: `hazard(age, ..., periods, lag)`, people in arrays.
 
 Try it: `python3 example.py`, then `python3 example_extensions.py`. Check it: `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python3 -m pytest -q`
-(nineteen tests: against the published closed form, against the differential equation, on
+(twenty-six tests; the exact engine reproduces the published test values of the R package `msce` to ten digits, and periods on each
+site agree with a direct integration of the backward equation; also: against the published closed form, against the differential equation, on
 overlapping periods, on simulated lives and simulated clones; the multi-stage engine against
 the exact two-stage one and against the Armitage–Doll power law).
 
@@ -116,7 +118,7 @@ is fixed from outside.
 
 ## What we learnt using it (and what it cannot do)
 
-From [our tests E17–E23](../docs/MODELE-BIOLOGIQUE.md), on public US survey data:
+From [our tests E17–E26](../docs/MODELE-BIOLOGIQUE.md), on public US survey data:
 
 - With **dated** exposures (age at starting and stopping smoking) the data favour one site
   (clonal growth) over the others. With a factor measured **once** (waist, inflammation,

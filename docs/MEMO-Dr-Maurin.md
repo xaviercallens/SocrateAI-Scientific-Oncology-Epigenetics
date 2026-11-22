@@ -1955,3 +1955,50 @@ Aucune avant vos relectures.
 
 Bien à toi,
 Xavier
+
+## Quarante-troisième envoi — 22 novembre 2026
+
+Cher Henry,
+
+**1. Ce qui a été fait depuis le dernier mémo**
+Deux tests, annoncés à l'avance. Le premier (E25) branche sur le
+modèle cellulaire six idées tirées de la littérature : la surveillance
+immunitaire qui décline avec le thymus, le nombre de lymphocytes, le
+rapport neutrophiles/lymphocytes, le ralentissement des clones après
+70 ans, la longueur des télomères, un compteur de divisions lu dans la
+méthylation. Le second (E26) construit, à côté du modèle biologique,
+un modèle purement statistique avec les mêmes informations, puis un
+modèle « dual » qui part du premier et n'apprend que l'écart. Un
+troisième test, organe par organe, calcule encore.
+
+**2. Ce que cela établit, et ce que cela n'établit pas**
+- Aucune des six idées n'améliore le modèle (31 158 adultes, 1 032
+  décès par cancer). L'hypothèse d'un risque qui monterait au rythme
+  de l'atrophie du thymus est rejetée sous la forme testée.
+- Le modèle statistique et le modèle biologique prédisent presque la
+  même chose sur des personnes non vues : observé/attendu 0,93 et
+  0,94, même classement des personnes.
+- Le modèle dual ne trouve rien à corriger.
+- Cela n'établit pas que le système immunitaire ne compte pas : une
+  numération un jour donné est une mesure pauvre. Et rien ici ne vaut
+  pour un patient : il s'agit de la mort par cancer, tous organes
+  confondus.
+
+**3. Ce qui reste incertain, et pourquoi**
+Je m'attendais à ce que le rapport neutrophiles/lymphocytes passe : il
+est décrit partout comme un marqueur pronostique. Il ne passe pas. Je
+ne sais pas si c'est parce que les globules blancs sont déjà dans le
+modèle, ou parce que ce marqueur vaut surtout chez des malades déjà
+diagnostiqués.
+
+**4. Ma question pour toi**
+Chez une personne sans cancer connu, une lymphopénie ou un rapport
+neutrophiles/lymphocytes élevé te disent-ils quelque chose sur un
+cancer à venir, ou seulement sur un cancer déjà là ?
+
+**5. Prochaine étape**
+Consigner le test par organe quand il sera fini. Rien d'autre avant
+vos relectures.
+
+Bien à toi,
+Xavier

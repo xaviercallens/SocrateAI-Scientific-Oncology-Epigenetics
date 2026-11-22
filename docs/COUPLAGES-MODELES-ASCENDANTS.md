@@ -84,6 +84,30 @@ Pré-enregistrement : `protocol/PREREG-E25-couplings-from-below.md`.
 
 Les résultats sont en section 5.
 
+## 5. Résultats d'E25 (exécution unique, 22 novembre 2026)
+
+31 158 adultes avec numération, 1 032 décès par cancer ; développement
+18 695 (619 décès), témoin verrouillé 12 463 (413 décès).
+
+| | Estimation | Rapport de vraisemblance (développement) | Témoin | Verdict |
+|---|---|---|---|---|
+| H1 thymus | −0,0001 par an | 0,00 | 0,90 | non gardée ; le rythme 0,044 est rejeté (45,0 ; g tomberait à 0,029) |
+| H2 lymphocytes | −0,026 | 0,31 | 0,94 | non gardée |
+| H3 neutrophiles/lymphocytes | −0,002 | 0,03 | 0,44 | non gardée (ma prédiction est réfutée) |
+| H4 ralentissement après 70 ans | +0,09 | 0,65 | 2,41 | non gardée |
+| H5 télomères (6 793 adultes, 343 décès) | −0,005 | 0,15 | — | ne passe pas |
+| H6 compteur de divisions (2 025 adultes, 194 décès) | +0,066 | 0,91 | — | ne passe pas |
+
+Garde-fous : moteur conforme aux valeurs du paquet `msce` ; modèle de
+base d'E21 reproduit ; 0 boucle nulle sur 20 ne garde une hypothèse.
+
+**Lecture.** Aucun des couplages testables avec nos données n'ajoute
+quoi que ce soit. Le g de 0,088 par an n'est pas, ici, un déclin
+immunitaire déguisé sous la forme de Palmer et coll. Ce que cela ne
+dit pas : qu'une meilleure mesure immunitaire échouerait ; qu'un effet
+plus petit que −0,3 par écart-type n'existe pas ; ce qui se passe
+organe par organe.
+
 ## 6. Ce qui reste à faire, par ordre d'intérêt
 
 1. **Joindre E24** : r par organe contraint par les cellules souches

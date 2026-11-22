@@ -411,6 +411,35 @@ faite au laboratoire. C'est là que ton métier entre.
 grandit seule : c'est un clone du sang, un polype, mais aussi une
 bactérie devenue résistante chez un malade.
 
+## 4 octodecies. Brancher d'autres modèles, et se faire contrôler (E25, E26)
+
+**Des idées séduisantes, et rien.** On a branché six idées de la
+littérature sur le modèle : le thymus qui s'atrophie (moins de
+lymphocytes T neufs, donc moins de surveillance), le nombre de
+lymphocytes dans le sang, l'inflammation vue par le rapport
+neutrophiles/lymphocytes, des clones qui ralentissent avec l'âge, les
+télomères, un compteur de divisions lu dans la méthylation. Chacune
+est défendue par de bons articles. Aucune n'améliore le modèle sur nos
+données. Ce n'est pas la preuve qu'elles sont fausses : une prise de
+sang un jour donné dit peu de chose de trente ans de surveillance
+immunitaire. Mais c'est une raison de ne pas les ajouter.
+
+**Vérifier que le test saurait voir.** Avant de regarder les données,
+on a fabriqué des personnes simulées avec un effet connu : le test l'a
+retrouvé. Sans cela, « on n'a rien vu » ne voudrait rien dire.
+
+**Deux modèles valent mieux qu'un.** Le modèle cellulaire part de la
+biologie. Un modèle statistique part des données, sans biologie. Avec
+les mêmes informations, ils prédisent presque la même chose sur des
+personnes qu'ils n'avaient jamais vues. Quand deux chemins différents
+mènent au même endroit, on a moins de raisons de soupçonner le chemin.
+
+**Un piège de tri.** Pour vérifier la calibration, on range les
+personnes par risque prédit. Si la grandeur qui sert à ranger dépend
+de la durée de suivi, ceux qui meurent tôt se retrouvent classés « à
+bas risque », et un modèle exact a l'air faux. On l'a vu sur des
+données simulées, avant le vrai calcul.
+
 ## 5. Ce qui n'est pas établi
 
 - Aucun lien entre perturbateurs endocriniens et cancer.
