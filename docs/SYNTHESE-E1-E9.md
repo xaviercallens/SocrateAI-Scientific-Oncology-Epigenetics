@@ -430,11 +430,80 @@ contraintes liant l'initiation aux cellules souches sont rejetées ; une
 étape de plus suggérée pour la prostate et le sein. Cinq heures de
 calcul. Rien n'est refait.
 
+## 6 octodecies. Organe par organe, refait (E24-b, ajouté après coup)
+
+Le même test, en laissant chaque organe choisir son taux de conversion
+(test non aveugle : le journal d'E24 avait été lu). Les quatre
+contrôles de reproduction passent. Col, utérus et ovaire sont écartés
+par une règle écrite à l'avance.
+
+- **Confirmé :** les sept organes gardés diffèrent en croissance
+  clonale, de 0,048 par an (mélanome) à 0,198 (prostate) ; rapport de
+  vraisemblance 196,85 pour une barre de 12,59.
+- **Confirmé :** un facteur de détection depuis 1990 dans 6 organes
+  sur 7.
+- **Non établi :** le lien avec les divisions de cellules souches
+  (corrélation +0,55, p = 0,085 ; pente +0,26 [−0,10 ; +0,62] ; huit
+  organes).
+- **Rejetées :** les deux contraintes tirées des cellules souches.
+- **Sans réponse :** une étape de plus avant le clone (la recherche a
+  échoué pour le mélanome).
+
+## 6 novodecies. La boucle sur le modèle dual (E27 à E32, ajouté après coup)
+
+Six tests préparés pour chercher ce qui manque au modèle dual. Chacun
+calcule d'abord, sur des données simulées, s'il pourrait voir l'effet
+cherché ; sinon il s'arrête sans lire le résultat réel.
+
+| Test | Question | Résultat |
+|---|---|---|
+| E27 | Chaque facteur est-il propre au décès par cancer ? | Inflammation, largeur des globules rouges et dose de tabac : partagés avec les autres décès. Score de tabac : plus fort pour le cancer (+0,368 contre +0,241), contre la prévision, et de façon fragile. Revenu, albumine : illisibles |
+| E28 | Les clones sanguins se freinent-ils entre eux ? | Sans réponse (puissance 0,41 pour 0,80) |
+| E29 | Les sites de méthylation « à deux états » reviennent-ils moins ? | Sans réponse (0 monde simulé sur 20) |
+| E30, E31 | Taille de niche ; combinaisons de gènes évitées | Non lancés : deux tests de suite sans réponse arrêtent la boucle |
+| E32 | Sur un essai publié (987 patientes), retrouve-t-on le résultat connu ? | Retrouvé (19,07 pour 3,84) ; un score de prolifération n'ajoute rien à la classe de la tumeur (4,70 pour 5,73), comme prévu |
+
+Rien n'entre dans le modèle dual, comme le plan le prédisait. La mesure
+utile : sur des données sans signal, « garder ce qui prédit un peu
+mieux » garde quelque chose dans 17 % des boucles ; avec des barres
+fixées à l'avance, 1,7 %.
+
+## 6 vicies. La première relecture humaine (22 novembre 2026)
+
+Le Dr Maurin a commenté de vive voix les mémos du 21 novembre
+(`docs/RELECTURE-Dr-Maurin-2026-11-22.md` ; compte rendu qu'il n'a pas
+relu ; avis d'expert, niveau X). Trois corrections :
+
+- des marqueurs sanguins de cancer existent ; nous n'en avions testé
+  aucun et ne pouvions rien en dire ;
+- tout le monde est exposé aux perturbateurs, et l'effet ne suit pas
+  forcément la dose : notre « non montré » est plus faible qu'écrit ;
+- l'écart de revenu peut venir des soins (diagnostic plus tardif), pas
+  des cellules.
+
+Quatre tests en sont tirés (E33 à E36).
+
+## 6 unvicies. Ce qui est vérifié par ordinateur, et la reproduction
+
+- `lean/DualModel.lean` : 26 propriétés des formules du modèle dual,
+  vérifiées par le noyau de Lean (l'auto-ajustement va dans le bon
+  sens et ne dépasse jamais ; les âges ne voient que le produit
+  initiation × conversion). Ce sont des propriétés de formules, pas de
+  données.
+- `lean/VerdictArithmetic.lean` : 26 comparaisons sur lesquelles
+  reposent des verdicts, engendrées à partir des journaux. Le noyau
+  vérifie la comparaison, pas les nombres.
+- `REPRODUCE.md` : cinq niveaux de reproduction ; un manifeste de 331
+  fichiers de données avec leurs empreintes ; trois tests relancés
+  dans une copie jetable du dépôt, journaux identiques.
+- Le paquet `callens_maurin` rend le modèle utilisable par d'autres.
+
 ## 7. Ce que tout cela ne dit pas
 
 - Aucune cause n'est démontrée : ce sont des associations.
 - Rien sur les perturbateurs endocriniens et le cancer (E1 à E3 : non
-  montré), ni sur l'enfant.
+  montré, avec des tests qui supposaient un effet régulier avec la
+  dose), ni sur l'enfant.
 - Les huit vagues viennent d'une même enquête ; leur accord vaut moins
   que celui d'équipes indépendantes.
 - Données américaines, non pondérées, une seule prise de sang.

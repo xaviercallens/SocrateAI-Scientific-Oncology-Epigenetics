@@ -453,6 +453,35 @@ ajustement « bute sur une borne » (ici, une vitesse de croissance
 collée au maximum autorisé pour le cancer du col), ce n'est pas un
 résultat : c'est le modèle qui dit qu'il ne convient pas.
 
+## 4 vicies. Refaire proprement, et s'arrêter quand on ne peut pas voir (E24-b, E27 à E32)
+
+**Refaire.** E24 avait échoué à son propre contrôle. E24-b corrige la
+cause (chaque organe choisit son taux de conversion) et dit d'avance
+qu'il n'est plus « à l'aveugle ». Résultat : les clones ne vont pas à
+la même vitesse selon l'organe (doublement en 3,5 ans pour la prostate,
+14 ans pour le mélanome) ; le lien avec les cellules souches n'est pas
+établi.
+
+**S'arrêter.** Avant de lire un résultat réel, chaque test de la
+dernière série fabrique des données où l'effet existe, et vérifie qu'il
+le retrouverait. Deux tests ont répondu « non, je ne le verrais pas » :
+ils se sont arrêtés sans rien lire. Ce n'est pas un échec : c'est
+savoir ce que les données ne peuvent pas dire.
+
+**Mesurer le bruit.** Sur un essai clinique dont la réponse est connue,
+la règle naïve « je garde ce qui prédit un peu mieux » garde quelque
+chose dans 17 % des essais faits sur du hasard pur. Avec une barre
+fixée à l'avance : 1,7 %.
+
+**Écouter le clinicien.** Henry a lu les mémos et corrigé trois
+choses (les marqueurs sanguins existent ; tout le monde est exposé et
+l'effet ne suit pas forcément la dose ; le revenu, c'est aussi les
+soins). Un modèle ne remplace pas quelqu'un qui a vu des malades.
+
+**Pour toi.** Le chapitre « Le modèle dual, pas à pas » du second
+livre reprend tout cela avec des images, cinq expériences de pensée et
+sept petits programmes Python (`paper/figdual/fr/`).
+
 ## 5. Ce qui n'est pas établi
 
 - Aucun lien entre perturbateurs endocriniens et cancer.
@@ -477,3 +506,12 @@ résultat : c'est le modèle qui dit qu'il ne convient pas.
 6. E5 trouve un rapport de risque de 1,48 ; E7 ne trouve aucun gain de
    prédiction. Pourquoi les deux ne se contredisent-ils pas ? (Indice : un
    risque multiplié par 1,5 sépare-t-il bien deux personnes prises au hasard ?)
+7. Lance `python3 paper/figdual/fr/fig2.py`. Combien de clones sur 300
+   s'éteignent ? Change `b` et `d` en gardant leur différence : que
+   devient cette part ? Qu'est-ce que cela dit d'un tissu qui se
+   renouvelle vite ?
+8. E28 et E29 se sont arrêtés avant de lire le résultat réel. Explique
+   à quelqu'un pourquoi c'est plus honnête que de regarder « pour voir ».
+9. Henry dit que l'effet des perturbateurs ne suit pas forcément la
+   dose. Dessine trois formes possibles de courbe dose-effet. Laquelle
+   nos tests pouvaient-ils voir ?
