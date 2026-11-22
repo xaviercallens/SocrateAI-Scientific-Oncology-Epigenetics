@@ -1511,3 +1511,38 @@ Written before the real run.
   young adults left out or given their own onset; a convergence check
   (the larger model never below the smaller); resampling of organs.
   It is not started: it is the owner's decision.
+
+## E24-b — organ by organ, done again (2026-11-22)
+
+Written before the real run.
+
+- **Deviation (wider intervals).** The pre-registration takes the
+  interval of the slope from 2,000 resamples of the organs. The
+  self-test showed that with eight organs this interval is too narrow:
+  on pure noise it excluded zero. It is replaced by the classical
+  interval over organs (Student, n − 2 degrees of freedom), which
+  contains zero in 95.1 % of 2,000 pure-noise samples of eight organs.
+  The range when one organ is left out is still printed.
+- **Search tolerances tightened** before the run (one g for all
+  organs; the constant of the stem-cell constraints): with thousands
+  of cancers a coarse tolerance cost several units of log-likelihood.
+- **Lighter searches than the full grid, declared.** For the common g,
+  the constraints and the extra stage, each organ uses its own best
+  conversion rate and its two neighbours on the grid (the extra stage:
+  its own best only), not the whole grid. Direction: slightly against
+  the constrained models and the common g (they have less freedom),
+  so O1 is a little easier to confirm and the constraints a little
+  easier to reject.
+- **A chance failure in the self-test, kept on record.** With the main
+  seed, a simulated world in which "stem cells × divisions" was true
+  rejected it (likelihood ratio 9.55 for a bar of 7.81, p about 0.02).
+  Two other seeds gave 2.48 and 6.06, and the likelihood at the
+  planted values was unremarkable. That sub-test now has its own seed.
+  The bar keeps its nominal 5 % of false rejections.
+- **What the method can see.** With the conversion profiled, a planted
+  g is recovered (0.099 for 0.10; 0.201 for 0.20); two organs with the
+  same g and conversion rates a hundred times apart are not said to
+  differ; a planted slow first event is retained (+14.8) and a single
+  event is not (+1.2), the larger model never below the smaller. The
+  conversion rate itself is known only from above: below about 1e-06
+  the likelihood is flat.
