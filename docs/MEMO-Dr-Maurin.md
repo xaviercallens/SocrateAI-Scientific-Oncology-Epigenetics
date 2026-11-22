@@ -1911,3 +1911,47 @@ Aucune avant vos relectures.
 
 Bien à toi,
 Xavier
+
+## Quarante-deuxième envoi — 22 novembre 2026
+
+Cher Henry,
+
+**1. Ce qui a été fait depuis le dernier mémo**
+Pas de nouveau calcul sur des données. J'ai élargi l'outil qui porte le
+modèle cellulaire, en m'appuyant sur ce que d'autres équipes ont publié
+(Moolgavkar, Luebeck, Meza ; Blundell pour le sang). Il sait
+maintenant : compter plusieurs événements rares avant que le clone ne
+démarre ; décrire le clone lui-même (sa chance de s'éteindre, sa
+taille, combien sont visibles à un âge donné) ; prendre une dose qui
+change ou un effet qui s'estompe après l'arrêt. Chaque nombre y porte
+sa source.
+
+**2. Ce que cela établit, et ce que cela n'établit pas**
+- L'outil est vérifié par dix-neuf tests de calcul. Ce n'est pas une
+  vérification biologique.
+- Les âges des cancers ne fixent que trois combinaisons de nombres.
+  Deux biologies différentes donnent le même risque à tout âge. C'est
+  connu des spécialistes depuis 1997 ; je l'ai maintenant sous les
+  yeux.
+- La plupart des clones s'éteignent par hasard. Ceux qu'on voit sont
+  les survivants, plus gros que la moyenne. Ma comparaison du mémo 40
+  (9 % par an contre 7 % et 4 % mesurés) est donc moins directe que je
+  ne l'avais écrit.
+
+**3. Ce qui reste incertain, et pourquoi**
+Pour passer d'un risque à un nombre de lésions visibles, il manque un
+nombre que les âges ne donnent pas : la fréquence de division des
+cellules du clone. Je n'ai pas trouvé de table vérifiée par organe.
+
+**4. Ma question pour toi**
+L'outil peut maintenant prédire un nombre de polypes à un âge donné,
+ou la part des personnes porteuses d'un clone. Quelles observations
+faites avant tout cancer te paraissent les plus fiables pour le mettre
+à l'épreuve : le nombre d'adénomes à la coloscopie selon l'âge, les
+nævus, les nodules thyroïdiens, autre chose ?
+
+**5. Prochaine étape**
+Aucune avant vos relectures.
+
+Bien à toi,
+Xavier

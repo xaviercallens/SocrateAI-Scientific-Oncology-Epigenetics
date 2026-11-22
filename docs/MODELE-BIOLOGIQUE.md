@@ -352,6 +352,37 @@ combinaisons de gènes mutés de 10 336 tumeurs : trois fois plus que le
 hasard, mais un simple comptage le voit mieux. Détail :
 [`PISTES-ENERGIE-TOPOLOGIE-GEOMETRIE.md`](PISTES-ENERGIE-TOPOLOGIE-GEOMETRIE.md).
 
+## Le modèle élargi : plus d'étapes, le clone lui-même, d'autres sujets (22 novembre 2026)
+
+Le module libre [`cellmodel/`](../cellmodel/README.md) a été étendu à partir de travaux
+publiés par d'autres équipes. Aucun nouveau résultat sur des données : ce sont des outils,
+vérifiés par dix-neuf tests.
+
+| Ajout | Ce qu'il permet | D'après |
+|---|---|---|
+| Plusieurs événements rares avant le clone | Poser la question « combien d'étapes ? » organe par organe. Avec une étape, on retrouve notre modèle ; sans croissance, le modèle des années 1950 | le paquet R `msce` ; Luebeck et Moolgavkar 2002 |
+| Le clone lui-même | Sa chance de s'éteindre, sa taille s'il survit, le nombre de clones visibles à un âge donné : des polypes comptés, la part des personnes avec un clone du sang | Kendall 1948 ; Dewanji, Venzon, Moolgavkar 1989 ; Watson, Blundell et coll. 2020 |
+| Des expositions plus riches | Une dose qui change avec l'âge ; un effet qui s'estompe après l'arrêt | — |
+| Un registre de valeurs | Chaque nombre porte sa source et son niveau de preuve (mesuré, ajusté, cité, supposé). Un nombre sans source est refusé | nos tests E17 à E22 |
+
+Trois choses que cette lecture nous apprend :
+
+- **Les âges des cancers ne fixent que trois combinaisons.** Deux biologies différentes
+  donnent exactement le même risque à tout âge (Heidenreich et coll. 1997 ; Brouwer, Meza,
+  Eisenberg 2017). Pour aller plus loin, il faut un nombre venu d'ailleurs : une vitesse de
+  division, un comptage de clones.
+- **La vitesse des clones visibles n'est pas g.** La plupart des clones s'éteignent par
+  hasard ; les survivants sont plus gros que la moyenne. Exemple avec une division par an :
+  après 30 ans, un clone sur dix survit, et il compte environ 150 cellules là où la formule
+  simple en annonce 14. La comparaison de E22 (0,088 contre 0,069 et 0,040) est donc à lire
+  avec cette réserve.
+- **Plus d'étapes ajuste toujours au moins aussi bien.** Ce n'est pas une preuve.
+
+Le même moteur décrit d'autres sujets que le cancer : tout ce qui commence par un
+événement rare suivi d'une lignée qui grandit seule (clones du sang, polypes du côlon,
+œsophage de Barrett, lignée résistante d'un microbe chez un malade, cellules qui héritent
+d'un état épigénétique). Aucun de ces sujets n'a été testé ici.
+
 ## Et les « cellules virtuelles » ?
 
 Depuis 2025, de grands modèles appris sur des millions de cellules

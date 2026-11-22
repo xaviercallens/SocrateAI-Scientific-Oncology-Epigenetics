@@ -388,6 +388,29 @@ Retenir : une bonne idée ne suffit pas. Il faut un seuil écrit
 d'avance, une référence au hasard bien construite, et un concurrent
 simple à battre.
 
+## 4 septdecies. Élargir le modèle sans le casser
+
+Notre modèle tenait dans un fichier. Il en compte cinq maintenant, et
+le premier n'a pas changé. Trois idées à retenir.
+
+**Un clone, c'est d'abord de la chance.** Une cellule altérée se divise
+ou meurt. Même si elle se divise un peu plus souvent qu'elle ne meurt,
+sa petite famille a toutes les chances de s'éteindre au début. Avec une
+division par an et un avantage de 9 %, un clone sur dix seulement est
+encore là après trente ans. Mais celui-là compte 150 cellules, pas 14.
+Ce qu'on observe, ce sont les survivants : ils donnent une image
+flatteuse de la croissance.
+
+**On ne peut pas tout savoir en regardant les âges.** Deux biologies
+différentes (plus de cellules altérées qui se divisent lentement, ou
+moins de cellules qui se divisent vite) donnent exactement la même
+courbe de cancers selon l'âge. Pour les départager, il faut une mesure
+faite au laboratoire. C'est là que ton métier entre.
+
+**Le même schéma sert ailleurs.** Événement rare, puis lignée qui
+grandit seule : c'est un clone du sang, un polype, mais aussi une
+bactérie devenue résistante chez un malade.
+
 ## 5. Ce qui n'est pas établi
 
 - Aucun lien entre perturbateurs endocriniens et cancer.

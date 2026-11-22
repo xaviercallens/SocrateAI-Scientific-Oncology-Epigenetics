@@ -1318,3 +1318,24 @@ run again on the final file, with the same output. Notes:
 - The tumour table was fetched through the storage endpoint named in
   the datahub repository (the files in the repository are pointers);
   the checksum registered beforehand matched (K1).
+
+## The cell-model module extended (2026-11-22, software, not a test)
+
+- Request from the owner: go further on the biological model, from
+  the work of other researchers and public code, to make it better,
+  easier to extend, and usable on other subjects.
+- What was done: four files added to `cellmodel/` (multi-stage
+  engine, the clone as a birth-death process, exposure helpers, a
+  registry of parameter sets with sources). The first file and its
+  results are unchanged. No data were read; no pre-registration.
+- What it changes in the reading of an earlier result (E22): under a
+  birth-death process most clones die out and the surviving ones are
+  larger than exp(g t), so the growth of visible clones is not the g
+  of the model. The comparison of 0.088 with 0.069 and 0.040 per year
+  remains a check of size; it is weaker than a like-for-like
+  comparison. Direction: unknown without the division rate of the
+  cells.
+- Not done, and said so: no fit of the multi-stage engine to our
+  data (it would be a new test, to be registered first); no tissue
+  values from the literature (no verified table found; one web
+  search); the public code of other groups was not run.
