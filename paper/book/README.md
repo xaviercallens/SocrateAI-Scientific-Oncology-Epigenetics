@@ -81,3 +81,7 @@ unpublished.
 2026-11-22, after tests E22 and E23 (clonal growth measured; body size, energy
 and the voids of the co-mutation complex): files replaced again (44 and 82
 pages; the second book 56 and 57 pages). Still unpublished.
+
+2026-11-22, after tests E25 and E26 (couplings from below; the dual
+model): files replaced again (44 and 82 pages; second book 56 and 57
+pages). E24 was still computing. Still unpublished.
