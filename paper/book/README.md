@@ -85,3 +85,7 @@ pages; the second book 56 and 57 pages). Still unpublished.
 2026-11-22, after tests E25 and E26 (couplings from below; the dual
 model): files replaced again (44 and 82 pages; second book 56 and 57
 pages). E24 was still computing. Still unpublished.
+
+2026-11-22, after test E24 (organ by organ; uninformative): files
+replaced again (44 and 83 pages; second book 57 and 57 pages). Still
+unpublished.

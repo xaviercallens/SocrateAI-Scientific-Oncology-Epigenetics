@@ -9,7 +9,7 @@ monitoring programme. The personal model and the follow-up procedure it
 describes are research proposals: neither has been built for real use or
 validated.
 
-- `risque_cancer_donnees_modeles.tex` / `.pdf` — French edition, 56 pages.
+- `risque_cancer_donnees_modeles.tex` / `.pdf` — French edition, 57 pages.
 - `cancer_risk_data_models.tex` / `.pdf` — English edition, 57 pages.
 
 Three placeholders are filled at build time (`AUTHORBLOCK`, `STATUSLINE`,
