@@ -162,6 +162,10 @@ harness must first detect an injected effect in at least 50 % of replicates
 | E28 competition between blood clones (loop, rank 2) | UNINFORMATIVE by its power gate (0.414 for 0.80); real slope not computed |
 | E29 switchable CpG sites and recovery after a pulse (rank 3) | UNINFORMATIVE: K6 failed (0 of 20 planted worlds); no real outcome read. Stop rule applied: E30, E31 registered, not run |
 | E32 the loop on a trial whose answer is published (I-SPY2; rank 6, owner's decision) | KA CONFIRMED (19.07, bar 3.84); H1 REFUTED (4.70, bar 5.73); H0' and H2 UNINFORMATIVE (power 0.19, 0.30); nothing kept; null loops 17.0 % without bars, 1.7 % with |
+| E33 threshold at 15 cigarettes a day (from the physician's remarks) | T1, T2 UNINFORMATIVE (step added to graded 0.12, graded added to step 1.46, bar 3.84) |
+| E34 dose shape of disruptors, mixture | D1, D2 UNINFORMATIVE (4 of 9 chemicals readable, none passing; mixture power 0.54) |
+| E35 gamma-GT and cancer death | G1 REFUTED by the rule (development +0.064, LR 1.94; locked +0.190, LR 16.44; five-year exclusion and alcohol clauses hold); G2, G3 not read |
+| E36 organic buying at equal fruit-and-vegetable proxy | A1, A2 CONFIRMED; A3 REFUTED (buyers' excess +25 % to +14 %, not reversed) |
 
 ## Out of scope
 

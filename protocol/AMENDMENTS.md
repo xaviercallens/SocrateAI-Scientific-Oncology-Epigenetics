@@ -1724,3 +1724,33 @@ four tests to be run and finished without further questions.
 - The four are run together; none waits for another. The stop rule of
   the earlier loop does not apply: this is a separate set, asked for
   by the owner.
+
+## E33 to E36 after the runs (2026-11-22)
+
+One run each, logs not edited.
+
+- **E33:** T1 and T2 uninformative. A threshold near 15 a day and a
+  graded effect describe the data about as well (0.12 and 1.46 for a
+  bar of 3.84). As foreseen.
+- **E34:** D1 and D2 uninformative. Four chemicals readable of nine,
+  none passing. As foreseen. One uncorrected read-out (MnBP, spline,
+  p 0.0056) is recorded as a read-out and nothing more; E12 had not
+  found this metabolite again.
+- **E35:** G1 refuted by the rule (the development clause fails), with
+  the three other clauses holding. Not foreseen in this form: the
+  association is absent in 1999–2004 (+0.064) and clear in 2005–2014
+  (+0.190). Post-hoc, not registered: pooled over all waves the
+  coefficient is +0.126 [+0.063, +0.189]; the reason for the difference
+  between periods is not known (chance, a change of assay, or a change
+  in who is examined). No second run with the waves swapped.
+- **E36:** A1 and A2 confirmed, A3 refuted. The adjustment moves the
+  buyers' excess in the direction the physician named (from +25 % to
+  +14 %), without reversing it.
+- **Tally of this set:** eight verdict lines; two confirmed (E36), two
+  refuted (E35 G1, E36 A3), four uninformative. Nothing changes in the
+  cell model. At 5 % each, 0.2 false positive was expected among the
+  four lines read as confirmed or refuted.
+- **The owner's clarification** (blood markers were examples; gamma-GT
+  an indirect sign of liver function) came while these tests were
+  running. A wider test on a panel of routine blood markers (E37) is
+  being prepared.

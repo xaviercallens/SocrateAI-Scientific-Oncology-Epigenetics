@@ -1,0 +1,44 @@
+E33 — SMOKING-THRESHOLD: A THRESHOLD AT 15 CIGARETTES A DAY, OR A GRADED EFFECT OF THE AMOUNT SMOKED? (NHANES 1999-2014, deaths to 2019; unweighted; corrected sample of E21)
+  rate = c_sex * (a + theta*D*(c/20)^gamma*exp(-delta*[c<15]))^(k-1) * (1 + Cd/Cd0)^m * exp(p*I) * g(tau) ; v3: gamma = delta = 0 ; graded: gamma ; step: delta ; both
+  The threshold 15 comes from an oral remark of the physician co-author; it is not fitted. Model output, tier X. Not a tool for a person.
+
+SAFEGUARDS
+[PASS] K1 corrected sample of E21 (flag set) ; 1999-2004: 11490 adults (11490), 569 cancer deaths (569) ; 2005-2014: 19785 adults (19785), 466 cancer deaths (466) ; median cigarettes per day among the smokers of 1999-2004 15 (15)
+  smokers (years smoked above 0) in 1999-2004: 5040 ; amount not given and set to the median: 533 (10.6 %) ; they count as 'at or above 15'
+  smokers below 15 cigarettes a day: 2112 ; at or above 15: 2928 (of which exactly 15, given or set: 794)
+[PASS] K2 v3 and the graded model reproduce E16 (corrected run): k 5.69 (5.69), theta 0.239 (0.239) ; graded against v3: likelihood ratio 5.36 (5.36), gamma +0.311 (+0.311)
+
+SIMULATED WORLDS ON THE REAL PEOPLE (outcomes drawn from the model; 200 worlds each; the rule of section 2 is replayed)
+  no effect of the amount (v3)                                             THRESHOLD   4 ; GRADED   8 ; BOTH   0 ; NEITHER 188   (of 200)
+  graded effect as fitted (gamma +0.311)                                   THRESHOLD   9 ; GRADED  59 ; BOTH   0 ; NEITHER 132   (of 200)
+  step at 15 planted (delta 5.000: below 15 a day, added time x 0.007)     THRESHOLD 197 ; GRADED   0 ; BOTH   3 ; NEITHER   0   (of 200) ; later waves read as better than v4 in 155
+  read-out: a smaller step (delta 0.431: below 15 a day, x 0.65)           THRESHOLD  20 ; GRADED   3 ; BOTH   0 ; NEITHER  77   (of 100) ; later waves read as better than v4 in 1
+  read-out: a smaller step (delta 0.862: below 15 a day, x 0.42)           THRESHOLD  55 ; GRADED   4 ; BOTH   0 ; NEITHER  41   (of 100) ; later waves read as better than v4 in 8
+[PASS] K4 false signals in the simulated worlds: step said to add with no effect 4, graded said to add with no effect 8, step said to add in a graded world 9, graded said to add in a step world 3 (each at most 18 of 200) ; searches that ended with a larger model below a smaller one: 0 (must be 0)
+[PASS] G1 power gate of T1: the planted threshold is labelled THRESHOLD in 98.5 % of worlds (floor 80 %)
+[FAIL] G2 power gate of T2: the planted threshold is retained and read as better than v4 on the later waves in 77.5 % of worlds (floor 80 %)
+  read-out: the graded effect as fitted is labelled GRADED in 29.5 % of worlds
+
+NULL LOOPS ON THE REAL DEATHS (cigarettes per day permuted among the smokers; 100 loops; the rule is replayed)
+  labels: THRESHOLD 3 ; GRADED 3 ; BOTH 0 ; NEITHER 94
+[PASS] K5 with the amount permuted, the step is said to add in 3 loops and the graded effect in 3 (each at most 11 of 100)
+
+THE THREE MODELS ON THE REAL DEATHS OF 1999-2004
+[PASS] K3 the search converged: log-likelihood v3 -2057.25 ; graded -2054.57 ; step -2055.24 ; both -2054.51 (a larger model never below a smaller one)
+  graded alone against v3: likelihood ratio 5.36 ; gamma +0.311
+  step alone against v3:   likelihood ratio 4.02 ; delta +0.519 (below 15 a day: added time x 0.59)
+  both: gamma +0.260 ; delta +0.137
+  does the step add to the graded effect?  likelihood ratio 0.12 (bar 3.84) ; delta above 0: yes
+  does the graded effect add to the step?  likelihood ratio 1.46 (bar 3.84) ; gamma above 0: yes
+  read-out: a complete threshold (delta fixed at 5.0) against the fitted step: likelihood ratio 7.67 (above 3.84, a complete threshold fits worse than a partial one)
+  label by the rule: NEITHER
+T1 (the amount smoked acts through a threshold at 15 cigarettes a day rather than through a graded effect): UNINFORMATIVE
+
+READ-OUTS WITHOUT VERDICT (1999-2004)
+  step at 10 instead of 15: step alone against v3 4.32 ; delta +0.779 ; step added to graded 0.32 ; graded added to step 1.36
+  step at 20 instead of 15: step alone against v3 1.92 ; delta +0.301 ; step added to graded 0.28 ; graded added to step 3.72
+  smokers with no amount given left out (533 people): step added to graded 0.09 ; graded added to step 1.35 ; label NEITHER
+
+THE 2005-2014 WAVES
+  label NEITHER: no new model is retained. The reference stays v4 of E16, whose reading of 2005-2014 is in the log of E16.
+  T2: not applicable ; the 2005-2014 waves are not read
