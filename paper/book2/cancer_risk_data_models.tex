@@ -27,7 +27,7 @@ and what would have to be proven\\ before making it a tool for a person\par}
 \vspace{1.2cm}
 {\large AUTHORBLOCK\par}
 \vspace{0.9cm}
-{\large Preprint, version 1, draft of 21 November 2026\par}
+{\large Preprint, version 1, draft of 22 November 2026\par}
 \vspace{0.8cm}
 \begin{warnbox}{Status of this document --- read first}
 \raggedright
@@ -1188,6 +1188,16 @@ themselves, with published stem-cell numbers, was \emph{uninformative}: a check 
 advance failed (and turned out to be badly written), and four fits ran to a limit of the
 search. A test that fails its own check does not count, however tempting its other lines.
 
+\emph{Organ by organ, done again (E24-b).} The test was done again, letting each organ
+choose its conversion, with a rule written in advance to set aside fits that run to a
+limit. It is not a blind test: the log of E24 had been read. The four reproduction checks
+pass (prostate: 0.219 per year). Over the seven organs kept, clonal growth differs
+clearly, from 0.048 per year (melanoma) to 0.198 (prostate), and a detection factor from
+1990 appears in six organs of seven. The link with stem-cell divisions is not established
+(correlation +0.55, $p = 0.085$, eight organs). Whether one more stage is needed has no
+answer: the numerical search failed for one organ. Chapter~\ref{ch:dual} goes over all of
+this step by step.
+
 \section{And ``virtual cells''?}
 Since 2025, large models learnt from millions of cells predict how a cell's gene activity
 changes when it is perturbed (Arc Institute; Google and Yale with C2S-Scale; Google
@@ -1205,6 +1215,393 @@ established: that cancers arise this way; that tobacco ``is'' a promoter (all ca
 mixed); where inflammation, cadmium and obesity act; an effect of disruptors or clocks;
 that the model holds for one organ (it does not hold in time for the prostate). Heredity
 appears only for the prostate, from what the men say. Nothing was measured in cells.
+\end{keybox}
+
+\chapter{The dual model, step by step}
+\label{ch:dual}
+
+This chapter goes slowly over what the previous sections say quickly. It is written for
+two readers: a biology student, and a physician who practised for forty years. It asks for
+the four operations, percentages, and some patience. Each idea comes with a picture, then
+its formula, then a thought experiment: a question one settles by imagining, with no
+laboratory.
+
+\begin{warnbox}{Before starting}
+The pictures of this chapter (the garden, the almanac, the tailor) help understanding.
+They prove nothing. What counts as evidence is the numbers in the tables, obtained by
+analyses written in advance and run once. Nothing here is validated for a patient, and
+none of the models says when to have an examination.
+\end{warnbox}
+
+\section{Two ways of forecasting}
+There are two ways to forecast the harvest of a field.
+
+\emph{The gardener} starts from below. He knows how a seed sprouts, how fast a plant
+grows, what rain does. He deduces the harvest. If he is wrong, he knows where to look: the
+seed, the growth, or the rain.
+
+\emph{The almanac} starts from above. It knows nothing about seeds. For fifty years it has
+recorded the harvest of thousands of fields, with their exposure and soil. For a new
+field, it looks up the fields that resemble it and answers their average.
+
+Our programme built both:
+\begin{itemize}
+\item \textbf{M}, the \emph{cell} model (the gardener). Three numbers that describe cells.
+\item \textbf{S}, the \emph{statistical} model (the almanac). Coefficients with no
+biological meaning, tuned on people.
+\item \textbf{D}, the \emph{dual} model: start from M, and let the almanac correct only
+what M misses.
+\end{itemize}
+All three answer the same question: among adults followed for years, how many will die of
+a cancer, and which ones rather than others?
+
+\section{The mathematical tools, one at a time}
+
+\subsection*{1. What doubles at regular intervals}
+A population of cells that gains 8.8\% a year does not grow in a straight line. Each
+year, the gain applies to a larger total. Its size after $t$ years is written
+\[ N(t) = e^{g\,t}, \qquad g = 0.088 \text{ per year}. \]
+The number $e$ is about 2.718; there is nothing mysterious about it, it is only the
+convenient base for this calculation. The \textbf{doubling time} is
+\[ T_2 = \frac{\ln 2}{g} = \frac{0.693}{0.088} \approx 7.9 \text{ years}. \]
+\emph{Picture: the water lily.} A water lily doubles in area every eight years. For forty
+years one sees almost nothing: five doublings, 32 times the starting size. Twenty-five
+years later it has doubled three more times: about 300 times. Almost everything happens at
+the end. This is why most cancers occur late, with no need to suppose that the body
+``changes'' at 60.
+
+\subsection*{2. A rate is not a risk}
+A \textbf{rate} says how fast events arrive: 2 deaths per 1,000 people per year. A
+\textbf{risk} says what share of people will be affected over a duration. One goes from
+one to the other by
+\[ \text{risk over a duration} = 1 - e^{-(\text{sum of the rates over that duration})}. \]
+Example: a rate of 0.2\% a year for ten years gives a sum of 0.02, and a risk of
+$1 - e^{-0.02} = 1.98$\%. While the risk is small, rates can simply be added; when it is
+large, the formula prevents it from exceeding 100\%.
+
+\subsection*{3. Counting rare events}
+If a model announces 497 deaths, one will not observe exactly 497. Chance alone moves the
+count by about the square root of the expected number: $\sqrt{497} \approx 22$. This is
+the \textbf{Poisson law}, that of rare and independent events. Observing 466 instead of
+497 is 31 fewer, or 1.4 times the usual deviation: compatible with chance, narrowly.
+
+\subsection*{4. Observed over expected}
+One divides what was seen by what the model announced:
+\[ \frac{O}{E} = \frac{466}{497} = 0.937. \]
+A correct model gives 1. The interval (0.852 to 1.022) says how far chance can move this
+ratio; here it contains 1. This is called \textbf{calibration}: does the model announce
+the right \emph{number}?
+
+\subsection*{5. Ranking: concordance}
+Draw two people at random: one died of a cancer during follow-up, the other did not. Had
+the model given the higher risk to the first? \textbf{Concordance} is the share of pairs
+for which it had. Heads or tails gives 0.50; an oracle would give 1. Our models give 0.79,
+and age does most of the work. Concordance answers a different question from calibration:
+does the model put people in the right \emph{order}?
+
+\subsection*{6. Comparing two models: the likelihood ratio}
+\textbf{Likelihood} measures how probable a model makes what was observed. If one adds a
+number to a model, it always explains a little better, even if that number is useless: it
+follows chance. So one computes the gain and compares it with a \textbf{bar}: the gain
+that chance alone exceeds one time in twenty (3.84 for one added number; more for
+several). Under the bar, the number is not kept.
+
+\section{M: the gardener's model}
+\emph{Picture: the lawn.} On a lawn, weed seeds fall from time to time. Each seed that
+takes forms a patch, which spreads slowly. One day a patch produces a seed of another,
+invasive kind, which crosses the fence.
+
+The two-stage model of Moolgavkar, Venzon and Knudson says the same of cells.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\draw[->,thick] (0,0)--(14.2,0) node[below left]{age};
+\draw (0.3,0.12)--(0.3,-0.12) node[below]{birth};
+\fill (3,0.9) circle (0.09);
+\node[above,align=center] at (3,1.05) {initiation\\(number $r$)};
+\draw[->] (3,0.75)--(3,0.1);
+\foreach \x/\r in {4.3/0.12,5.6/0.18,6.9/0.27,8.2/0.40,9.5/0.58}{\fill[gray!55] (\x,0.9) circle (\r);}
+\node[above,align=center] at (6.9,1.55) {the clone grows\\(number $g$)};
+\fill (10.9,0.9) circle (0.12);
+\node[above,align=center] at (10.9,1.5) {conversion\\(number $\rho$)};
+\draw[->] (10.9,0.75)--(10.9,0.1);
+\draw[<->] (10.9,-0.55)--(13.2,-0.55) node[midway,below]{5 years (fixed)};
+\draw (13.2,0.12)--(13.2,-0.12);
+\node[above] at (13.2,0.15) {death};
+\end{tikzpicture}
+\end{center}
+\begin{description}[leftmargin=1.2em]
+\item[$r$, initiation.] The rate at which a normal cell receives a first alteration. The
+seeds that fall.
+\item[$g$, growth of the clone.] Initiated cells divide a little more often than they
+die. The difference is $g$: 0.088 per year for all cancers together (doubling in about
+eight years). The patch that spreads.
+\item[$\rho$, conversion.] The rate at which a cell of the clone becomes malignant. The
+seed that crosses the fence. Death follows five years later in the model; this delay is
+fixed, not measured.
+\end{description}
+
+\subsection*{The formula, simplified}
+At age $t$, the clones born at all earlier ages have each grown since their birth. Adding
+their sizes and multiplying by the chance of conversion gives the cancer rate:
+\[ h(t) \;\approx\; r\,\rho \;\frac{e^{g\,t} - 1}{g}. \]
+Three things can be read in this formula.
+\begin{enumerate}
+\item $r$ and $\rho$ appear only through their \textbf{product}. With ages alone, one
+cannot say whether a cancer is frequent because seeds are many or because the fence is
+low. This is a limit of the data, not a fault of the calculation, and it is what made the
+first organ-by-organ attempt fail (E24).
+\item $g$ is in the \textbf{exponent}. A small change in $g$ changes the result a great
+deal.
+\item The formula is an approximation. The exact calculation, the one the programme uses,
+accounts for clones that die out by chance: the curve then rises less fast at old ages.
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[x=0.115cm,y=0.0042cm,font=\small]
+\draw[->] (0,0)--(84,0);
+\node[below] at (50,-110) {age (years)};
+\draw[->] (0,0)--(0,1250) node[above]{rate (arbitrary unit)};
+\foreach \x in {20,40,60,80}{\draw (\x,0)--(\x,-22) node[below]{\x};}
+\draw[thick,domain=5:80,samples=60] plot (\x,{0.2895*(exp(0.088*(\x-5))-1)});
+\draw[thick,dashed,domain=5:80,samples=60] plot (\x,{2*0.2895*(exp(0.088*(\x-5))-1)});
+\draw[thick,dotted,domain=5:80,samples=60] plot (\x,{0.2316*(exp(0.110*(\x-5))-1)});
+\node[right] at (80,212) {base setting};
+\node[right] at (80,424) {$r$ doubled};
+\node[right] at (80,886) {$g$ a quarter larger};
+\end{tikzpicture}
+\end{center}
+{\small\emph{A drawing of the simplified formula, not an output of the programme.} Solid
+line: $g = 0.088$. Dashes: twice as many initiations. Dots: growth a quarter faster
+($g = 0.110$).}
+
+\begin{exbox}{Thought experiment 1 --- More seeds, or a more vigorous weed?}
+Imagine two twins. In the first, initiations are twice as frequent all life long. In the
+second, clones grow a quarter faster all life long. Which has the higher rate at 70?
+
+\emph{With the simplified formula.} At 70, the useful time is $70 - 5 = 65$ years. For
+the first twin, the rate is simply multiplied by 2. For the second:
+\[ \frac{(e^{0.110 \times 65} - 1)/0.110}{(e^{0.088 \times 65} - 1)/0.088}
+= \frac{11{,}570}{3{,}450} \approx 3.4. \]
+A quarter more speed weighs more than a doubling of the seeds. This is what the data
+answered for tobacco (E17): it fits best as clones growing a quarter faster during the
+years smoked. The calculation above is an approximation for understanding; it does not
+replace the result of the test.
+\end{exbox}
+
+\begin{exbox}{Thought experiment 2 --- The man who stops smoking}
+A man smokes from 18 to 40, then stops. In the model, his clones grew faster for
+twenty-two years, then return to the ordinary pace. What becomes of his risk?
+
+The clones do not shrink when he stops: the lead they took remains. But they stop gaining
+more. So the risk does not return to that of a man who never smoked, and it stays far
+below that of a man who goes on. For three \emph{invented} profiles, risk of death from
+cancer between 60 and 70 according to M: 3.2\% (never smoked), 4.7\% (smoked from 18 to
+40), 9.2\% (smoking since 18). These are outputs of the model for fictitious people, not
+forecasts for anyone.
+\end{exbox}
+
+\section{S: the almanac's model}
+S does not know what a cell is. It cuts each person's follow-up into years. For each year
+it announces an expected number of deaths:
+\[ \text{expected} = \exp\bigl(\,\beta_0 + f(\text{age}) + \beta_1 x_1 + \beta_2 x_2 + \dots\bigr). \]
+The $x$ are what is known of the person (sex, current or past smoking, dose, duration,
+inflammation). The $\beta$ are weights, tuned so that the announced total matches the
+observed total in each group. The function $f$ is a \textbf{flexible curve} of age: the
+data are left to draw its shape, like a bendable ruler pressed on points.
+
+\emph{Why the exponential?} Because it turns additions into multiplications: smoking
+multiplies the rate by one factor, being a man by another, and the factors compound. And
+because a rate cannot be negative.
+
+\emph{What S does well.} It supposes almost nothing, so it cannot be wrong about biology.
+\emph{What it cannot do.} Answer ``what if?''. It cannot say what the risk would become if
+the person stopped smoking tomorrow other than by looking up people who stopped. And
+outside what it has seen, it has nothing to say.
+
+\section{D: the tailor}
+\emph{Picture.} A tailor does not cut a suit from scratch for each client. He starts from
+a ready-made suit --- here, M's --- and alters only where it does not fit.
+\[ \text{expected by D} = \underbrace{\text{expected by M}}_{\text{the suit}} \times
+\underbrace{\exp\bigl(\gamma_0 + \gamma_1 x_1 + \gamma_2 x_2 + \dots\bigr)}_{\text{the alterations}}. \]
+If M is right, every $\gamma$ is zero and the alteration factor is 1. If M systematically
+underestimates the risk of former smokers, the corresponding $\gamma$ becomes positive,
+and \emph{it says where M is wrong}. That is the whole point: D is not made to predict
+better, but to show the place where the written biology is not enough.
+
+\begin{center}
+\begin{tikzpicture}[font=\small,box/.style={draw,rounded corners,align=center,minimum width=3.3cm,minimum height=1.05cm}]
+\node[box] (M) at (0,2.2) {\textbf{M}: cells\\$r,\ g,\ \rho$};
+\node[box] (S) at (0,0) {\textbf{S}: data\\weights $\beta$, age curve};
+\node[box] (D) at (5.2,1.1) {\textbf{D}: M $\times$ alterations\\weights $\gamma$};
+\node[box] (O) at (10.4,1.1) {Unseen\\people\\$O/E$, concordance};
+\draw[->,thick] (M)--(D);
+\draw[->,thick] (S)--(D);
+\draw[->,thick] (D)--(O);
+\draw[->,dashed] (O.south) |- (5.2,-1.2) -- (D.south);
+\node[below] at (7.8,-1.2) {self-adjustment of the level};
+\end{tikzpicture}
+\end{center}
+
+\section{Self-adjustment: setting the clock right without upsetting it}
+A model tuned on people examined in 2000 can drift: treatments change, and habits too. One
+wants to reset it with what is observed afterwards. But if little is observed, one risks
+resetting it on chance.
+
+\emph{Picture.} Your watch may be slow. A passer-by tells you the time. You do not set
+your watch on one passer-by; on a hundred who agree, you do.
+
+The rule adopted does exactly that:
+\[ \text{factor} = \Bigl(\frac{O}{E}\Bigr)^{\,O/(O+50)}. \]
+The exponent is the trust given to the observation. With few deaths observed it is near 0
+and the factor near 1: nothing is touched. With many, it approaches 1 and the observation
+is followed. The number 50 was fixed in advance.
+
+\begin{exbox}{Thought experiment 3 --- The small island and the large country}
+\emph{Invented numbers.} On an island, the model expected 5 deaths; 10 are counted. In a
+country, it expected 500; 1,000 are counted. In both cases $O/E = 2$. Should forecasts be
+doubled?
+
+Island: exponent $10/60 = 0.17$; factor $2^{0.17} = 1.12$. Forecasts are raised by 12\%
+only: ten deaths instead of five happens by chance.\\
+Country: exponent $1000/1050 = 0.95$; factor $2^{0.95} = 1.94$. Forecasts almost double.
+
+And if the island counts no death at all? The rule leaves the model as it is: zero deaths
+observed does not say that the risk is zero.
+\end{exbox}
+
+\section{What the data answered (E26)}
+The three models were tuned on 11,490 adults examined in 1999--2004 (569 deaths from
+cancer), then read once on 19,785 adults examined in 2005--2014 (466 deaths), whom none of
+the three had seen.
+\begin{center}\small
+\begin{tabular}{p{0.34\textwidth}p{0.26\textwidth}p{0.16\textwidth}}
+\toprule
+Model & Observed/expected & Concordance\\
+\midrule
+M, cell & 0.937 (0.852--1.022) & 0.794\\
+S, statistical & 0.929 (0.845--1.013) & 0.796\\
+D, dual & 0.940 (0.854--1.025) & 0.790\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{What is positive.}
+\begin{itemize}
+\item The gardener and the almanac announce almost the same number and put people in
+almost the same order. Three numbers about cells do as well as a free formula. A
+prediction written in advance, confirmed.
+\item The intervals contain 1: the announced number is compatible with the observed
+number, ten years later, on other people.
+\end{itemize}
+\textbf{What is negative, and must be said too.}
+\begin{itemize}
+\item D does no better than M or S. Predicted, and confirmed: that was not its role.
+\item The tailor found no alteration to make (0.82 for a bar of 19.68). The prediction was
+that he would find some: a wrong prediction. Explanation proposed afterwards: M had been
+tuned on those same people, so the test had little chance of seeing a gap.
+\item Self-adjustment did not bring the models closer to 1 (for example M: 0.980 becomes
+1.027). A wrong prediction there too. There was no drift to correct; the tool is ready,
+it has not been put to the test.
+\end{itemize}
+
+\begin{exbox}{Thought experiment 4 --- Two physicians who agree}
+Two physicians examine the same file and reach the same opinion. Are you twice as sure?
+
+It depends on what makes them independent. If they went to the same school, read the same
+file, and the file omits an examination, they are wrong together. M and S read the same
+file: the same people, the same information. Their agreement shows that the biology
+written in M \emph{is enough to summarise these data}. It does not show that the file is
+complete. What the file lacks --- the organ, the diagnosis instead of the death --- is
+lacking for both.
+\end{exbox}
+
+\section{Organ by organ: what the second attempt gave (E24-b)}
+So far, all cancers were mixed. Model M was fitted separately on cancers told by the
+people themselves. A first attempt (E24) failed its own check and does not count. The
+second (E24-b) lets each organ choose its conversion $\rho$; it is not ``blind'', since
+the log of the first had been read. Its four reproduction checks pass. Three organs
+(cervix, uterus, ovary) are set aside by a rule written in advance: the two-stage model
+does not follow them.
+\begin{center}
+\begin{tikzpicture}[x=42cm,y=0.55cm,font=\small]
+\draw[->] (0,0)--(0.235,0) node[right]{$g$ per year};
+\foreach \x/\l in {0.05/{0.05},0.10/{0.10},0.15/{0.15},0.20/{0.20}}{\draw (\x,0)--(\x,-0.15) node[below]{\l};}
+\foreach \n/\g/\lo/\hi/\y/\d in {melanoma/0.048/0.048/0.055/1/14,skin (not melanoma)/0.061/0.056/0.071/2/11,colon and rectum/0.083/0.083/0.089/3/8,bladder/0.109/0.102/0.112/4/6,lung/0.121/0.121/0.148/5/6,breast/0.133/0.133/0.133/6/5,prostate/0.198/0.198/0.198/7/3.5}{
+ \node[left] at (0,\y) {\n};
+ \draw[line width=1.2pt] (\lo,\y)--(\hi,\y);
+ \fill (\g,\y) circle (0.07cm);
+ \node[right] at (0.215,\y) {\d{} years};
+}
+\draw[dashed] (0.088,0)--(0.088,7.5);
+\node[above] at (0.088,8.1) {all cancers, deaths: 0.088};
+\node[right] at (0.215,8.3) {doubling};
+\end{tikzpicture}
+\end{center}
+\begin{itemize}
+\item \textbf{Confirmed:} the seven organs kept do not have the same clonal growth
+(likelihood ratio 196.85 for a bar of 12.59). It runs from 0.048 per year for melanoma to
+0.198 for the prostate.
+\item \textbf{Confirmed:} a ``detection factor'' from 1990 appears in 6 organs of 7. At
+equal age, more of these cancers are told since 1990. This may be screening, habits of
+diagnosis, or what people remember; the model does not separate them.
+\item \textbf{Not established}, as predicted: the link with the number of stem-cell
+divisions published by Tomasetti and Vogelstein. Over eight organs, the correlation is
++0.55 ($p = 0.085$) and the slope +0.26 with an interval from $-0.10$ to $+0.62$, which
+contains zero.
+\item \textbf{Rejected:} the two simple ways of deducing risk from the number of stem
+cells. The prediction of which of the two would fit less badly was wrong.
+\item \textbf{No answer:} is one more stage needed before the clone? The numerical search
+failed for melanoma, so the check written in advance cancelled this verdict.
+\end{itemize}
+
+\begin{exbox}{Thought experiment 5 --- The country that buys binoculars}
+In 1990, a country gives binoculars to all its forest wardens. The next year, three times
+as many foxes are reported. Are foxes three times as many?
+
+Nothing in the reports can tell. To separate ``more foxes'' from ``better seen'', something
+else is needed: counting foxes killed on the roads, for example, which binoculars do not
+change. For prostate cancer, the PSA assay plays the part of the binoculars. The model
+puts this change in a separate number (4.6 for the prostate in E24-b) so as not to
+attribute it to cells. That number does not say what share is a real excess of disease.
+\end{exbox}
+
+\section{What the dual model is not}
+\begin{itemize}
+\item It is not a screening test. The outcome is death from cancer, all organs together:
+one does not screen for ``a cancer'', one screens an organ.
+\item It is not a tool for one person. A concordance of 0.79 ranks groups well; it ranks
+two individuals of the same age poorly.
+\item It is not a proof that cancers arise in two stages. A model that fits well is not a
+true model: S fits as well with no cell at all.
+\item The six biological ideas plugged into M (thymus, lymphocytes, telomeres\dots)
+improved nothing (E25). That does not refute them in biology: one blood sample on one day
+measures poorly thirty years of a tissue's life.
+\end{itemize}
+
+\section{Exercises}
+\begin{enumerate}
+\item A clone grows by 4\% a year (a value measured in one cohort of blood clones, E22).
+What is its doubling time? \emph{Answer: $0.693/0.04 \approx 17$ years.}
+\item A model expects 100 deaths; 85 are observed. Compute $O/E$, then the usual deviation
+of chance. Is the observed gap surprising? \emph{Answer: 0.85; $\sqrt{100} = 10$; 15
+fewer, or 1.5 deviations: not surprising.}
+\item With the self-adjustment rule, compute the factor for $O = 50$, $E = 40$.
+\emph{Answer: exponent $50/100 = 0.5$; $1.25^{0.5} = 1.12$.}
+\item Why can $r$ and $\rho$ not be separated with ages at diagnosis alone? What further
+measurement would allow it? \emph{Hint: one would have to see the clones themselves, their
+number and size, before any cancer.}
+\item A rate of 1\% a year for 20 years: what risk? Compare with simple addition.
+\emph{Answer: $1 - e^{-0.2} = 18.1$\%, against 20\%.}
+\item (For discussion.) M and S agree. Give two reasons why both could be wrong.
+\emph{Hints: same outcome (death, not diagnosis); same people, all well enough to come to
+the examination; same declared variables.}
+\end{enumerate}
+
+\begin{keybox}{To remember}
+Two constructions independent in principle --- one starting from the cell, the other from
+the data --- announce the same number of deaths and the same order, on people never seen.
+The dual model serves as a check: it will show where the written biology is no longer
+enough, the day that happens. Organ by organ, the speed of clones differs clearly; the
+link with stem cells is not established. None of this guides a decision for a patient.
 \end{keybox}
 
 \chapter{Predicting is not detecting}

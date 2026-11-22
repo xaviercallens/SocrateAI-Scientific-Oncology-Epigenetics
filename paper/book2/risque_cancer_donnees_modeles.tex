@@ -28,7 +28,7 @@ et ce qu'il faudrait prouver\\ avant d'en faire un outil pour une personne\par}
 \vspace{1.2cm}
 {\large AUTHORBLOCK\par}
 \vspace{0.9cm}
-{\large Prépublication, version 1, brouillon du 21 novembre 2026\par}
+{\large Prépublication, version 1, brouillon du 22 novembre 2026\par}
 \vspace{0.8cm}
 \begin{warnbox}{Statut de ce document --- à lire en premier}
 \raggedright
@@ -1259,6 +1259,17 @@ contrôle écrit à l'avance a échoué (et s'est révélé mal écrit), et quat
 buté sur une limite. Un test qui échoue à son propre contrôle ne compte pas, si tentantes
 que soient ses autres lignes.
 
+\emph{Organe par organe, refait (E24-b).} Le test a été refait en laissant chaque organe
+choisir sa conversion, avec une règle écrite à l'avance pour écarter les ajustements qui
+butent sur une limite. Ce n'est pas un test à l'aveugle : le journal d'E24 avait été lu.
+Les quatre contrôles de reproduction passent (prostate : 0,219 par an). Sur les sept
+organes gardés, la croissance clonale diffère nettement, de 0,048 par an (mélanome) à
+0,198 (prostate), et un facteur de détection depuis 1990 apparaît dans six organes sur
+sept. Le lien avec les divisions de cellules souches n'est pas établi (corrélation +0,55,
+$p = 0{,}085$, huit organes). La question d'une étape supplémentaire reste sans réponse :
+la recherche numérique a échoué pour un organe. Le chapitre~\ref{ch:dual} reprend tout cela
+pas à pas.
+
 \section{Et les « cellules virtuelles » ?}
 Depuis 2025, de grands modèles appris sur des millions de cellules prédisent comment
 l'activité des gènes d'une cellule change quand on la perturbe (Arc Institute ; Google et
@@ -1279,6 +1290,406 @@ promoteur (tous les cancers sont mêlés) ; où agissent l'inflammation, le cadm
 l'obésité ; un effet des perturbateurs ou des horloges ; que le modèle tienne pour un
 organe (il ne tient pas dans le temps pour la prostate). L'hérédité n'apparaît que pour la
 prostate, d'après ce que disent les hommes. Rien n'a été mesuré dans des cellules.
+\end{keybox}
+
+\chapter{Le modèle dual, pas à pas}
+\label{ch:dual}
+
+Ce chapitre reprend lentement ce que les sections précédentes disent vite. Il s'adresse à
+deux lecteurs : une étudiante en biologie, et un médecin qui a exercé quarante ans. Il ne
+demande que les quatre opérations, la notion de pourcentage, et un peu de patience. Chaque
+idée vient avec une image, puis avec sa formule, puis avec une expérience de pensée :
+une question que l'on résout en imaginant, sans laboratoire.
+
+\begin{warnbox}{Avant de commencer}
+Les images de ce chapitre (le jardin, l'almanach, le tailleur) aident à comprendre. Elles
+ne prouvent rien. Ce qui compte comme preuve, ce sont les nombres des tableaux, obtenus
+par des analyses écrites à l'avance et lancées une seule fois. Rien ici n'est validé pour
+un patient, et aucun des modèles ne dit quand faire un examen.
+\end{warnbox}
+
+\section{Deux façons de prévoir}
+Pour prévoir la récolte d'un champ, on peut s'y prendre de deux façons.
+
+\emph{Le jardinier} part du bas. Il sait comment une graine germe, à quelle vitesse une
+plante pousse, ce que fait la pluie. Il en déduit la récolte. S'il se trompe, il sait où
+chercher : la graine, la pousse, ou la pluie.
+
+\emph{L'almanach} part du haut. Il ne sait rien des graines. Il a noté, pendant cinquante
+ans, la récolte de milliers de champs, avec leur exposition et leur sol. Pour un champ
+nouveau, il cherche les champs qui lui ressemblent et répond leur moyenne.
+
+Notre programme a construit les deux :
+\begin{itemize}
+\item \textbf{M}, le modèle \emph{cellulaire} (le jardinier). Trois nombres qui décrivent
+des cellules.
+\item \textbf{S}, le modèle \emph{statistique} (l'almanach). Des coefficients sans
+signification biologique, réglés sur les personnes.
+\item \textbf{D}, le modèle \emph{dual} : on part de M, et on laisse l'almanach corriger
+seulement ce que M manque.
+\end{itemize}
+Tous trois répondent à la même question : parmi des adultes suivis pendant des années,
+combien mourront d'un cancer, et lesquels plutôt que d'autres ?
+
+\section{Les outils mathématiques, un par un}
+
+\subsection*{1. Ce qui double à intervalles réguliers}
+Une population de cellules qui gagne 8,8 \% par an ne grandit pas en ligne droite. Chaque
+année, le gain porte sur un total plus grand. On écrit sa taille après $t$ années
+\[ N(t) = e^{g\,t}, \qquad g = 0{,}088 \text{ par an}. \]
+Le nombre $e$ vaut environ 2,718 ; il n'a rien de mystérieux, c'est seulement la base
+commode pour ce calcul. Le \textbf{temps de doublement} est
+\[ T_2 = \frac{\ln 2}{g} = \frac{0{,}693}{0{,}088} \approx 7{,}9 \text{ ans}. \]
+\emph{Image : le nénuphar.} Un nénuphar double de surface tous les huit ans. Pendant
+quarante ans, on ne voit presque rien : cinq doublements, 32 fois la taille de départ.
+Vingt-cinq ans plus tard, il a encore doublé trois fois : environ 300 fois. Presque tout se
+passe à la fin. C'est pour cela que la plupart des cancers surviennent tard, sans qu'il
+faille supposer que le corps « change » à 60 ans.
+
+\subsection*{2. Un taux n'est pas un risque}
+Un \textbf{taux} dit à quelle vitesse les événements arrivent : 2 décès pour 1\,000
+personnes par an. Un \textbf{risque} dit quelle part des personnes sera touchée sur une
+durée. On passe de l'un à l'autre par
+\[ \text{risque sur une durée} = 1 - e^{-(\text{somme des taux sur cette durée})}. \]
+Exemple : un taux de 0,2 \% par an pendant dix ans donne une somme de 0,02, et un risque de
+$1 - e^{-0{,}02} = 1{,}98$ \%. Tant que le risque est petit, on peut additionner les taux ;
+quand il est grand, la formule empêche de dépasser 100 \%.
+
+\subsection*{3. Compter des événements rares}
+Si un modèle annonce 497 décès, on n'en observera pas exactement 497. Le hasard seul fait
+varier le compte d'environ la racine carrée du nombre attendu : $\sqrt{497} \approx 22$.
+C'est la \textbf{loi de Poisson}, celle des événements rares et indépendants. Observer 466
+au lieu de 497, c'est 31 de moins, soit 1,4 fois l'écart habituel : compatible avec le
+hasard, de justesse.
+
+\subsection*{4. Observé sur attendu}
+On divise ce que l'on a vu par ce que le modèle annonçait :
+\[ \frac{O}{E} = \frac{466}{497} = 0{,}937. \]
+Un modèle juste donne 1. L'intervalle (0,852 à 1,022) dit jusqu'où le hasard peut déplacer
+ce rapport ; ici il contient 1. On appelle cela la \textbf{calibration} : le modèle
+annonce-t-il le bon \emph{nombre} ?
+
+\subsection*{5. Classer : la concordance}
+On tire deux personnes au hasard : l'une est morte d'un cancer pendant le suivi, l'autre
+non. Le modèle avait-il donné le risque le plus élevé à la première ? La
+\textbf{concordance} est la proportion de paires pour lesquelles c'est le cas. Pile ou face
+donne 0,50 ; un oracle donnerait 1. Nos modèles donnent 0,79, et l'âge fait l'essentiel du
+travail. La concordance répond à une autre question que la calibration : le modèle
+range-t-il les personnes dans le bon \emph{ordre} ?
+
+\subsection*{6. Comparer deux modèles : le rapport de vraisemblance}
+La \textbf{vraisemblance} mesure à quel point un modèle rend probable ce qui a été observé.
+Si l'on ajoute un nombre à un modèle, il explique toujours un peu mieux, même si ce nombre
+ne sert à rien : il épouse le hasard. On calcule donc le gain, et on le compare à une
+\textbf{barre} : le gain que le hasard seul dépasse une fois sur vingt (3,84 pour un nombre
+ajouté ; plus pour plusieurs). Sous la barre, on ne garde pas le nombre.
+
+\section{M : le modèle du jardinier}
+\emph{Image : la pelouse.} Sur une pelouse, des graines de mauvaise herbe tombent de temps
+en temps. Chaque graine qui prend forme une tache, qui s'étend lentement. Un jour, une
+tache produit une graine d'une autre espèce, envahissante, qui passe la clôture.
+
+Le modèle à deux étapes de Moolgavkar, Venzon et Knudson dit la même chose de cellules.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\draw[->,thick] (0,0)--(14.2,0) node[below left]{âge};
+\draw (0.3,0.12)--(0.3,-0.12) node[below]{naissance};
+\fill (3,0.9) circle (0.09);
+\node[above,align=center] at (3,1.05) {initiation\\(nombre $r$)};
+\draw[->] (3,0.75)--(3,0.1);
+\foreach \x/\r in {4.3/0.12,5.6/0.18,6.9/0.27,8.2/0.40,9.5/0.58}{\fill[gray!55] (\x,0.9) circle (\r);}
+\node[above,align=center] at (6.9,1.55) {le clone grandit\\(nombre $g$)};
+\fill (10.9,0.9) circle (0.12);
+\node[above,align=center] at (10.9,1.5) {conversion\\(nombre $\rho$)};
+\draw[->] (10.9,0.75)--(10.9,0.1);
+\draw[<->] (10.9,-0.55)--(13.2,-0.55) node[midway,below]{5 ans (fixé)};
+\draw (13.2,0.12)--(13.2,-0.12);
+\node[above] at (13.2,0.15) {décès};
+\end{tikzpicture}
+\end{center}
+\begin{description}[leftmargin=1.2em]
+\item[$r$, l'initiation.] Le rythme auquel une cellule normale reçoit une première
+altération. Les graines qui tombent.
+\item[$g$, la croissance du clone.] Les cellules initiées se divisent un peu plus souvent
+qu'elles ne meurent. La différence est $g$ : 0,088 par an pour l'ensemble des cancers
+(doublement en huit ans environ). La tache qui s'étend.
+\item[$\rho$, la conversion.] Le rythme auquel une cellule du clone devient maligne. La
+graine qui passe la clôture. Le décès suit cinq ans plus tard dans le modèle ; ce délai est
+fixé, non mesuré.
+\end{description}
+
+\subsection*{La formule, en version simplifiée}
+À l'âge $t$, les clones nés à tous les âges précédents ont grandi chacun depuis sa
+naissance. Si l'on additionne leurs tailles et que l'on multiplie par la chance de
+conversion, on obtient le taux de cancer :
+\[ h(t) \;\approx\; r\,\rho \;\frac{e^{g\,t} - 1}{g}. \]
+Trois choses se lisent dans cette formule.
+\begin{enumerate}
+\item $r$ et $\rho$ n'apparaissent que par leur \textbf{produit}. Avec des âges seulement,
+on ne peut pas dire si un cancer est fréquent parce que les graines sont nombreuses ou
+parce que la clôture est basse. C'est une limite des données, pas un défaut de calcul, et
+c'est elle qui a fait échouer le premier essai organe par organe (E24).
+\item $g$ est dans l'\textbf{exposant}. Un petit changement de $g$ change beaucoup le
+résultat.
+\item La formule est une approximation. Le calcul exact, celui du programme, tient compte
+des clones qui s'éteignent par hasard : la courbe monte alors moins vite aux grands âges.
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[x=0.115cm,y=0.0042cm,font=\small]
+\draw[->] (0,0)--(84,0);
+\node[below] at (50,-110) {âge (ans)};
+\draw[->] (0,0)--(0,1250) node[above]{taux (unité arbitraire)};
+\foreach \x in {20,40,60,80}{\draw (\x,0)--(\x,-22) node[below]{\x};}
+\draw[thick,domain=5:80,samples=60] plot (\x,{0.2895*(exp(0.088*(\x-5))-1)});
+\draw[thick,dashed,domain=5:80,samples=60] plot (\x,{2*0.2895*(exp(0.088*(\x-5))-1)});
+\draw[thick,dotted,domain=5:80,samples=60] plot (\x,{0.2316*(exp(0.110*(\x-5))-1)});
+\node[right] at (80,212) {réglage de base};
+\node[right] at (80,424) {$r$ doublé};
+\node[right] at (80,886) {$g$ un quart plus grand};
+\end{tikzpicture}
+\end{center}
+{\small\emph{Dessin de la formule simplifiée, pas une sortie du programme.} Trait plein :
+$g = 0{,}088$. Tirets : deux fois plus d'initiations. Pointillé : croissance un quart plus
+rapide ($g = 0{,}110$).}
+
+\begin{exbox}{Expérience de pensée 1 --- Plus de graines, ou une herbe plus vigoureuse ?}
+Imaginez deux jumeaux. Chez le premier, les initiations sont deux fois plus fréquentes
+toute la vie. Chez le second, les clones grandissent un quart plus vite toute la vie.
+Lequel a le taux le plus élevé à 70 ans ?
+
+\emph{Avec la formule simplifiée.} À 70 ans, le temps utile est $70 - 5 = 65$ ans. Pour
+le premier jumeau, le taux est simplement multiplié par 2. Pour le second :
+\[ \frac{(e^{0{,}110 \times 65} - 1)/0{,}110}{(e^{0{,}088 \times 65} - 1)/0{,}088}
+= \frac{11\,570}{3\,450} \approx 3{,}4. \]
+
+Un quart de vitesse en plus pèse davantage qu'un doublement des graines. C'est ce que les
+données ont répondu pour le tabac (E17) : il s'ajuste le mieux comme une croissance des
+clones un quart plus rapide pendant les années fumées. Le calcul ci-dessus est une
+approximation pour comprendre ; il ne remplace pas le résultat du test.
+\end{exbox}
+
+\begin{exbox}{Expérience de pensée 2 --- Celui qui arrête de fumer}
+Un homme fume de 18 à 40 ans, puis arrête. Dans le modèle, ses clones ont grandi plus vite
+pendant vingt-deux ans, puis reprennent le rythme ordinaire. Que devient son risque ?
+
+Les clones ne rétrécissent pas à l'arrêt : l'avance prise reste. Mais ils cessent de
+prendre de l'avance. Le risque ne revient donc pas à celui d'un homme qui n'a jamais fumé,
+et il reste loin sous celui d'un homme qui continue. Sur trois profils \emph{inventés},
+risque de décès par cancer entre 60 et 70 ans selon M : 3,2 \% (jamais fumé), 4,7 \% (fumé
+de 18 à 40 ans), 9,2 \% (fume depuis ses 18 ans). Ce sont des sorties du modèle pour des
+personnes fictives, pas des prévisions pour quelqu'un.
+\end{exbox}
+
+\section{S : le modèle de l'almanach}
+S ne sait pas ce qu'est une cellule. Il découpe le suivi de chaque personne en années. Pour
+chaque année, il annonce un nombre attendu de décès :
+\[ \text{attendu} = \exp\bigl(\,\beta_0 + f(\text{âge}) + \beta_1 x_1 + \beta_2 x_2 + \dots\bigr). \]
+Les $x$ sont ce que l'on sait de la personne (sexe, tabac actuel ou passé, dose, durée,
+inflammation). Les $\beta$ sont des poids, réglés pour que le total annoncé colle au total
+observé dans chaque groupe. La fonction $f$ est une \textbf{courbe souple} de l'âge : on
+laisse les données en dessiner la forme, comme une règle flexible que l'on appuie sur des
+points.
+
+\emph{Pourquoi l'exponentielle ?} Parce qu'elle transforme des additions en
+multiplications : fumer multiplie le taux par un facteur, être un homme par un autre, et
+les facteurs se composent. Et parce qu'un taux ne peut pas être négatif.
+
+\emph{Ce que S fait bien.} Il ne suppose presque rien, donc il ne peut pas se tromper sur
+la biologie. \emph{Ce qu'il ne sait pas faire.} Répondre à « et si ? ». Il ne peut pas dire
+ce que deviendrait le risque si la personne arrêtait de fumer demain autrement qu'en
+cherchant des personnes qui ont arrêté. Et hors de ce qu'il a vu, il n'a rien à dire.
+
+\section{D : le tailleur}
+\emph{Image.} Un tailleur ne recoupe pas un costume de zéro pour chaque client. Il part
+d'un costume déjà fait --- ici, celui de M --- et ne retouche que là où il gêne.
+\[ \text{attendu par D} = \underbrace{\text{attendu par M}}_{\text{le costume}} \times
+\underbrace{\exp\bigl(\gamma_0 + \gamma_1 x_1 + \gamma_2 x_2 + \dots\bigr)}_{\text{les retouches}}. \]
+Si M est juste, tous les $\gamma$ valent zéro et le facteur de retouche vaut 1. Si M
+sous-estime systématiquement le risque des anciens fumeurs, le $\gamma$ correspondant
+devient positif, et \emph{il dit où M a tort}. C'est tout l'intérêt : D n'est pas fait pour
+prédire mieux, mais pour montrer l'endroit où la biologie écrite ne suffit pas.
+
+\begin{center}
+\begin{tikzpicture}[font=\small,box/.style={draw,rounded corners,align=center,minimum width=3.3cm,minimum height=1.05cm}]
+\node[box] (M) at (0,2.2) {\textbf{M} : cellules\\$r,\ g,\ \rho$};
+\node[box] (S) at (0,0) {\textbf{S} : données\\poids $\beta$, courbe d'âge};
+\node[box] (D) at (5.2,1.1) {\textbf{D} : M $\times$ retouches\\poids $\gamma$};
+\node[box] (O) at (10.4,1.1) {Personnes\\jamais vues\\$O/E$, concordance};
+\draw[->,thick] (M)--(D);
+\draw[->,thick] (S)--(D);
+\draw[->,thick] (D)--(O);
+\draw[->,dashed] (O.south) |- (5.2,-1.2) -- (D.south);
+\node[below] at (7.8,-1.2) {auto-ajustement du niveau};
+\end{tikzpicture}
+\end{center}
+
+\section{L'auto-ajustement : remettre l'horloge à l'heure, sans la dérégler}
+Un modèle réglé sur des personnes examinées en 2000 peut dériver : les traitements
+changent, les habitudes aussi. On veut le recaler avec ce que l'on observe ensuite. Mais
+si l'on observe peu, on risque de recaler sur du hasard.
+
+\emph{Image.} Votre montre retarde peut-être. Un passant vous donne l'heure. Vous ne
+réglez pas votre montre sur un seul passant ; sur cent passants d'accord, oui.
+
+La règle retenue fait exactement cela :
+\[ \text{facteur} = \Bigl(\frac{O}{E}\Bigr)^{\,O/(O+50)}. \]
+L'exposant est la confiance accordée à l'observation. Avec peu de décès observés, il est
+proche de 0 et le facteur proche de 1 : on ne touche à rien. Avec beaucoup, il approche 1
+et l'on suit l'observation. Le nombre 50 a été fixé à l'avance.
+
+\begin{exbox}{Expérience de pensée 3 --- La petite île et le grand pays}
+\emph{Nombres inventés.} Sur une île, le modèle attendait 5 décès ; on en compte 10. Dans
+un pays, il en attendait 500 ; on en compte 1\,000. Dans les deux cas $O/E = 2$. Faut-il
+doubler les prévisions ?
+
+Île : exposant $10/60 = 0{,}17$ ; facteur $2^{0{,}17} = 1{,}12$. On relève de 12 \%
+seulement : dix décès au lieu de cinq, cela arrive par hasard.\\
+Pays : exposant $1000/1050 = 0{,}95$ ; facteur $2^{0{,}95} = 1{,}94$. On double presque.
+
+Et si l'île ne compte aucun décès ? La règle laisse le modèle tel quel : zéro décès
+observé ne dit pas que le risque est nul.
+\end{exbox}
+
+\section{Ce que les données ont répondu (E26)}
+Les trois modèles ont été réglés sur 11\,490 adultes examinés en 1999--2004 (569 décès par
+cancer), puis lus une seule fois sur 19\,785 adultes examinés en 2005--2014 (466 décès),
+qu'aucun des trois n'avait vus.
+\begin{center}\small
+\begin{tabular}{p{0.34\textwidth}p{0.26\textwidth}p{0.16\textwidth}}
+\toprule
+Modèle & Observé/attendu & Concordance\\
+\midrule
+M, cellulaire & 0,937 (0,852--1,022) & 0,794\\
+S, statistique & 0,929 (0,845--1,013) & 0,796\\
+D, dual & 0,940 (0,854--1,025) & 0,790\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Ce qui est positif.}
+\begin{itemize}
+\item Le jardinier et l'almanach annoncent presque le même nombre et rangent les personnes
+presque dans le même ordre. Trois nombres sur des cellules font aussi bien qu'une formule
+libre. Prévision écrite à l'avance, confirmée.
+\item Les intervalles contiennent 1 : le nombre annoncé est compatible avec le nombre
+observé, dix ans plus tard, sur d'autres personnes.
+\end{itemize}
+\textbf{Ce qui est négatif, et qu'il faut dire aussi.}
+\begin{itemize}
+\item D ne fait pas mieux que M ni que S. Prévu, et confirmé : ce n'était pas son rôle.
+\item Le tailleur n'a trouvé aucune retouche (0,82 pour une barre de 19,68). La prévision
+était qu'il en trouverait : elle était fausse. Explication proposée après coup : M avait été réglé
+sur ces mêmes personnes, donc le test avait peu de chances de voir un manque.
+\item L'auto-ajustement n'a pas rapproché les modèles de 1 (par exemple M : 0,980 devient
+1,027). Prévision fausse là aussi. Il n'y avait pas de dérive à corriger ; l'outil est
+prêt, il n'a pas été mis à l'épreuve.
+\end{itemize}
+
+\begin{exbox}{Expérience de pensée 4 --- Deux médecins d'accord}
+Deux médecins examinent le même dossier et arrivent au même avis. Êtes-vous deux fois plus
+sûr ?
+
+Cela dépend de ce qui les rend indépendants. S'ils ont fait la même école, lu le même
+dossier, et que le dossier omet un examen, ils se trompent ensemble. M et S ont lu le même
+dossier : les mêmes personnes, les mêmes informations. Leur accord montre que la biologie
+écrite dans M \emph{suffit à résumer ces données}. Il ne montre pas que le dossier est
+complet. Ce qui manque au dossier --- l'organe, le diagnostic au lieu du décès --- manque
+aux deux.
+\end{exbox}
+
+\section{Organe par organe : ce que le second essai a donné (E24-b)}
+Jusqu'ici, tous les cancers étaient mêlés. Le modèle M a été ajusté séparément sur des
+cancers déclarés par les personnes elles-mêmes. Un premier essai (E24) a échoué à son
+propre contrôle et ne compte pas. Le second (E24-b) laisse chaque organe choisir sa
+conversion $\rho$ ; il n'est pas « à l'aveugle », puisque le journal du premier avait été
+lu. Ses quatre contrôles de reproduction passent. Trois organes (col de l'utérus, utérus,
+ovaire) sont écartés par une règle écrite à l'avance : le modèle à deux étapes ne les suit
+pas.
+\begin{center}
+\begin{tikzpicture}[x=42cm,y=0.55cm,font=\small]
+\draw[->] (0,0)--(0.235,0) node[right]{$g$ par an};
+\foreach \x/\l in {0.05/{0{,}05},0.10/{0{,}10},0.15/{0{,}15},0.20/{0{,}20}}{\draw (\x,0)--(\x,-0.15) node[below]{\l};}
+\foreach \n/\g/\lo/\hi/\y/\d in {mélanome/0.048/0.048/0.055/1/14,peau (hors mélanome)/0.061/0.056/0.071/2/11,côlon et rectum/0.083/0.083/0.089/3/8,vessie/0.109/0.102/0.112/4/6,poumon/0.121/0.121/0.148/5/6,sein/0.133/0.133/0.133/6/5,prostate/0.198/0.198/0.198/7/3{,}5}{
+ \node[left] at (0,\y) {\n};
+ \draw[line width=1.2pt] (\lo,\y)--(\hi,\y);
+ \fill (\g,\y) circle (0.07cm);
+ \node[right] at (0.215,\y) {\d{} ans};
+}
+\draw[dashed] (0.088,0)--(0.088,7.5);
+\node[above] at (0.088,8.1) {tous cancers, décès : 0,088};
+\node[right] at (0.215,8.3) {doublement};
+\end{tikzpicture}
+\end{center}
+\begin{itemize}
+\item \textbf{Confirmé :} les sept organes gardés n'ont pas la même croissance clonale
+(rapport de vraisemblance 196,85 pour une barre de 12,59). Elle va de 0,048 par an pour le
+mélanome à 0,198 pour la prostate.
+\item \textbf{Confirmé :} un « facteur de détection » depuis 1990 apparaît dans 6 organes
+sur 7. À âge égal, on déclare davantage de ces cancers depuis 1990. Cela peut être le
+dépistage, les habitudes de diagnostic, ou la mémoire des personnes ; le modèle ne les
+sépare pas.
+\item \textbf{Non établi}, comme prévu : le lien avec le nombre de divisions des cellules
+souches publié par Tomasetti et Vogelstein. Sur huit organes, la corrélation est de +0,55
+($p = 0{,}085$) et la pente de +0,26 avec un intervalle de $-0{,}10$ à $+0{,}62$, qui
+contient zéro.
+\item \textbf{Rejeté :} les deux façons simples de déduire le risque du nombre de cellules
+souches. La prévision sur celle des deux qui s'ajusterait le moins mal était fausse.
+\item \textbf{Sans réponse :} faut-il une étape de plus avant le clone ? La recherche
+numérique a échoué pour le mélanome, et le contrôle prévu a donc annulé ce verdict.
+\end{itemize}
+
+\begin{exbox}{Expérience de pensée 5 --- Le pays qui achète des jumelles}
+En 1990, un pays distribue des jumelles à tous ses gardes forestiers. L'année suivante, on
+signale trois fois plus de renards. Les renards sont-ils trois fois plus nombreux ?
+
+Rien dans les signalements ne permet de le dire. Pour séparer « plus de renards » de
+« mieux vus », il faut autre chose : compter les renards morts sur les routes, par exemple,
+que les jumelles ne changent pas. Pour le cancer de la prostate, le dosage du PSA joue le
+rôle des jumelles. Le modèle met ce changement dans un nombre à part (4,6 pour la
+prostate dans E24-b) pour ne pas l'attribuer aux cellules. Ce nombre ne dit pas quelle
+part est un vrai surcroît de maladie.
+\end{exbox}
+
+\section{Ce que le modèle dual n'est pas}
+\begin{itemize}
+\item Ce n'est pas un test de dépistage. Le critère est le décès par cancer, tous organes
+confondus : on ne dépiste pas « un cancer », on dépiste un organe.
+\item Ce n'est pas un outil pour une personne. Une concordance de 0,79 range bien des
+groupes ; elle range mal deux individus de même âge.
+\item Ce n'est pas une preuve que les cancers naissent en deux étapes. Un modèle qui
+s'ajuste bien n'est pas un modèle vrai : S s'ajuste aussi bien sans aucune cellule.
+\item Les six idées biologiques branchées sur M (thymus, lymphocytes, télomères\dots) n'ont
+rien amélioré (E25). Cela ne les réfute pas en biologie : une prise de sang un jour donné
+mesure mal trente ans de vie d'un tissu.
+\end{itemize}
+
+\section{Exercices}
+\begin{enumerate}
+\item Un clone grandit de 4 \% par an (valeur mesurée dans une cohorte de clones sanguins,
+E22). Quel est son temps de doublement ? \emph{Réponse : $0{,}693/0{,}04 \approx 17$ ans.}
+\item Un modèle attend 100 décès ; on en observe 85. Calculez $O/E$, puis l'écart habituel
+du hasard. L'écart observé est-il surprenant ? \emph{Réponse : 0,85 ; $\sqrt{100} = 10$ ;
+15 de moins, soit 1,5 écart : pas surprenant.}
+\item Avec la règle d'auto-ajustement, calculez le facteur pour $O = 50$, $E = 40$.
+\emph{Réponse : exposant $50/100 = 0{,}5$ ; $1{,}25^{0{,}5} = 1{,}12$.}
+\item Pourquoi ne peut-on pas séparer $r$ et $\rho$ avec des âges de diagnostic seulement ?
+Quelle mesure supplémentaire le permettrait ? \emph{Piste : il faudrait voir les clones
+eux-mêmes, leur nombre et leur taille, avant tout cancer.}
+\item Un taux de 1 \% par an pendant 20 ans : quel risque ? Comparez avec l'addition
+simple. \emph{Réponse : $1 - e^{-0{,}2} = 18{,}1$ \%, contre 20 \%.}
+\item (Pour discuter.) M et S s'accordent. Citez deux raisons pour lesquelles ils
+pourraient avoir tort tous les deux. \emph{Pistes : même critère (décès, pas diagnostic) ;
+mêmes personnes, toutes en assez bonne santé pour venir à l'examen ; mêmes variables
+déclarées.}
+\end{enumerate}
+
+\begin{keybox}{À retenir}
+Deux constructions indépendantes dans leur principe --- l'une partie de la cellule,
+l'autre des données --- annoncent le même nombre de décès et le même ordre, sur des
+personnes jamais vues. Le modèle dual sert de contrôle : il montrera où la biologie écrite
+ne suffit plus, le jour où ce sera le cas. Organe par organe, la vitesse des clones
+diffère nettement ; le lien avec les cellules souches n'est pas établi. Rien de cela ne
+guide une décision pour un patient.
 \end{keybox}
 
 \chapter{Prédire n'est pas détecter}
