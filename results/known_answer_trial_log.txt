@@ -1,0 +1,31 @@
+E32 - what the loop finds on a trial whose answer is published (I-SPY2, GEO GSE194040)
+  harness exercise: nothing enters the dual model ; outcome pCR, a surrogate ; no statement about any treatment or person
+  metric: out-of-fold log-loss, 4 x 5 folds, seed 32 ; bars: likelihood ratio 5.73 (1 df) and 10.24 (3 df), 0.05 over three steps ; KA 3.84
+[PASS] K0 checksums of the 3 downloaded files equal the registered ones
+  samples kept: 987 ; patients with two samples: 1 (the GPL20078 sample is kept) ; expression columns 988 ; genes found 11 of 11
+  patients 987 ; arms: control 210 ; trebananib 134 ; neratinib 114 ; ganitumab 106 ; MK-2206 94 ; ganetespib 93 ; veliparib-carboplatin 71 ; pembrolizumab 69 ; T-DM1-pertuzumab 52 ; pertuzumab 44
+  shares: HR+HER2- 38.4 % ; HR-HER2- 36.8 % ; HR-HER2+ 9.0 % ; HR+HER2+ 15.8 % ; MP2 48.9 % ; array type GPL20078: 654
+[PASS] K1 counts reproduce the published numbers: 987 patients, the ten arms, receptor and MammaPrint shares (patients ok, arms ok, shares ok) ; the outcome has not been opened
+  proliferation score: mean of 11 genes, then standardised ; raw mean 9.961, SD 0.633 ; correlation with MammaPrint class +0.59, HR -0.36, HER2 -0.22, array type -0.01 ; three largest experimental arms: trebananib, neratinib, ganitumab
+  power KA: 1.00 (odds x 1.50 per SD of the score ; bar on the out-of-fold gain from no-effect worlds +0.88 per 1000) ; gate 0.8
+  power H0': 0.19 (true link complementary log-log, linear terms x 1.0 ; bar on the out-of-fold gain from no-effect worlds +0.78 per 1000) ; gate 0.8
+  power H1: 0.94 (odds x 1.50 per SD of the score ; bar on the out-of-fold gain from no-effect worlds +1.71 per 1000) ; gate 0.8
+  power H2: 0.30 (odds ratio per SD of the score x 2.00 in the largest experimental arm ; bar on the out-of-fold gain from no-effect worlds +1.41 per 1000) ; gate 0.8
+  steps read: KA, H1 ; not read (power under 0.8): H0', H2
+[PASS] K1 overall pCR, opened now: 319 of 987 (32.3 %), registered range 30.1 to 33.1 %
+  pCR by arm (published kind of fact, no score): control 39/210 ; trebananib 39/134 ; neratinib 42/114 ; ganitumab 24/106 ; MK-2206 35/94 ; ganetespib 26/93 ; veliparib-carboplatin 27/71 ; pembrolizumab 31/69 ; T-DM1-pertuzumab 30/52 ; pertuzumab 26/44
+[PASS] K2 H0 reproduces the published pCR shares: control 19.0 % fitted (18.6 % observed) for 19 published ; nine experimental arms together 35.9 % fitted (36.0 % observed) for 35 published ; tolerance 2 points
+  null KA: 300 replays ; out-of-fold gain per 1000: median -0.75, registered quantile +0.79 ; replays with a gain above zero 16.7 % ; passing the likelihood-ratio bar and the other fixed bars 2.7 %
+  null H1: 300 replays ; out-of-fold gain per 1000: median -0.78, registered quantile +2.01 ; replays with a gain above zero 17.0 % ; passing the likelihood-ratio bar and the other fixed bars 1.7 %
+  what the loop makes from nothing (H1): null loops where 'keep if better out of fold' alone would keep something 17.0 % ; with the fixed bars of H1 and H2 1.7 %
+[PASS] K3 null loops passing the fixed bars of H1: 1.7 % (at most 7 %)
+  H0 (arm + HR + HER2 + MammaPrint class + array type, logistic): out-of-fold log-loss 0.5556 ; simple competitor (HR, HER2, MammaPrint class as given) 0.5711 ; link in force after H0': logit
+    KA: out-of-fold log-loss 0.5667 -> 0.5594, gain per 1000 +7.34 (null bar +0.79) ; likelihood ratio 19.07 (bar 3.84) ; coefficient +0.370 per SD (odds x 1.45)
+    H1: out-of-fold log-loss 0.5556 -> 0.5552, gain per 1000 +0.41 (null bar +2.01) ; likelihood ratio 4.70 (bar 5.73) ; coefficient +0.212 per SD (odds x 1.24) ; simple competitor 0.5711
+KA (the published answer is recovered: the proliferation score adds to arm, HR and HER2, higher score, more pCR ; power 1.00): CONFIRMED
+H0' (another link, complementary log-log, is kept in place of the logistic link ; power 0.19, under the gate, real result not computed): UNINFORMATIVE
+H1 (what was asked: one proliferation score is kept on top of arm, HR, HER2 and MammaPrint class ; power 0.94): REFUTED
+H2 (arm x proliferation score, three largest experimental arms, is kept ; power 0.30, under the gate, real result not computed): UNINFORMATIVE
+  kept by the loop: nothing ; steps without answer: H0', H2
+  a kept term is one line in the register at the level of this test ; nothing enters the dual model ; an association with a surrogate endpoint in one trial, arms open at different times, controls pooled over years ; no statement about any treatment or person
+  CPU time of this run: 113 s

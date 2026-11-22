@@ -1,0 +1,62 @@
+E29 — SWITCHABLE LOCI: GSE57342 (azacitidine, 450K arrays); predictor from breast and ovarian lines, outcome in colorectal lines
+One verdict on the hypothesis (G1). Cultured cancer cell lines, 21 days: nothing here concerns a tissue, a person or a treatment.
+
+INPUT
+  GSE57342_processed_data.txt.gz: sha256 ok
+  GSE51810_average_beta.txt.gz: sha256 ok
+  GPL13534_HumanMethylation450_15017482_v.1.1.csv.gz: sha256 ok
+  g4f_stay_sites_designI.txt: sha256 ok
+  cross-reactive list: sha256 ok
+[PASS] K1 checksums of the five input files
+  columns used (annex of the pre-registration):
+    predictor, breast: breast_MDA231_Mock_day3, breast_MDA468_Mock_day3, breast_MDA453_Mock_day3, breast_HCC1569_Mock_Day3, breast_T47D_Mock_Day3, breast_EFM19_Mock_Day3, breast_MCF7_Mock_Day3, breast_BT20_Mock_Day3, breast_HCC38_Mock_Day3, breast_SUM149_Mock_Day3, breast_SUM159_Mock_Day3, breast_ZR7530_Mock_Day3, breast_HCC1500_Mock_Day3, breast_MDA415_Mock_Day3, breast_MDA436_Mock_Day3, breast_EFM192A_Mock_Day3, breast_HCC1419_Mock_Day3, breast_MDA175_Mock_Day3, breast_HCC1954_Mock_Day3, breast_HCC1187_Mock_Day3, breast_SKBR3_Mock_Day3, breast_CAMA1_Mock_Day3, breast_BT474_Mock_Day3, breast_MDA361_Mock_day3, breast_ZR751_Mock_dye3, breast_HCC1937_Mock_day3
+    predictor, ovarian: ovarian_A2780_d3_Mock, ovarian_CAOV3_d3_Mock2, ovarian_EF027_d3_mock, ovarian_ES2_d3_mock, ovarian_Hey_d3_mock, ovarian_Kuramochi_d3_mock, ovarian_OAW28_d3_mock, ovarian_OV2008_d3_mock, ovarian_OVCAR3_d3_Mock, ovarian_OVCAR5_d3_Mock, ovarian_OVKATE_d3_mock, ovarian_SKOV3_d3_mock, ovarian_Tyknu_d3_mock
+    HCT116: mock colon_HCT116_Mock_D3 ; day 3 colon_HCT116_AZA_D3 ; day 21 colon_HCT116_AZA_D21
+    COLO201: mock colon_COLO201_Mock_D3 ; day 3 colon_COLO201_AZA_D3 ; day 21 colon_COLO201_AZA_D21
+    DLD1: mock colon_DLD1_Mock_Day1 ; day 3 colon_DLD1_AZA_Day3 ; day 21 colon_DLD1_AZA_Day21
+    Lovo: mock colon_Lovo_Mock_Day1 ; day 3 colon_Lovo_AZA_Day3 ; day 21 colon_Lovo_AZA_Day21
+    SW620: mock colon_SW620_Mock_D3 ; day 3 colon_SW620_AZA_D3 ; day 21 colon_SW620_AZA_D21
+    SKCO1: mock colon_SKCO1_Mock_D3 ; day 3 colon_SKCO1_AZA_D3 ; day 21 colon_SKCO1_AZA_D21
+    CACO2: mock colon_CACO2_Mock_D3 ; day 3 colon_CACO2_AZA_D3 ; day 21 colon_CACO2_AZA_D21
+[PASS] K5 each of the 60 registered columns is found exactly once, followed by its detection p, among the 678 columns of the file
+  read: 485577 probes ; manifest 486428 rows ; GSE51810 485577 probes ; cross-reactive list 29233 probes ; saved STAY list 1931 probes
+
+PROBES AND PREDICTOR (26 breast and 13 ovarian lines, day-3 mock; no colorectal line)
+  probes in the file 485577 ; predictor undefined (fewer than 35 valid lines) 676
+  before exclusions: switchable 68063 ; pinned 47679 ; other 369159
+
+SAFEGUARDS
+[PASS] K4 class sizes on the first 100000 probes, before exclusions: switchable 13864, pinned 10044, undefined 184 ; eligible / switchable / pinned per line: HCT116 4618/610/951, COLO201 19814/2268/5085, DLD1 29945/3902/5901, Lovo 16276/1519/3975, SW620 13495/1611/3010, SKCO1 9247/819/2015, CACO2 1871/233/454 (as registered)
+[PASS] K2 G4g reproduced: STAY recomputed equals the saved list (1931 probes) ; HCT116 STAY 581, BACK 2446, AUC 0.776 (registered 581, 2446, 0.776)
+  exclusions, in order (a probe is counted at the first reason that applies):
+    not a CpG probe or not in the manifest: 3156
+    chromosome X or Y: 11551
+    SNP flagged in the manifest: 88029
+    cross-reactive (Chen 2013): 20897
+    predictor undefined: 71
+  kept 361873 probes: switchable 52828 ; pinned 37281 ; other 271764
+
+  line     | eligible | switchable | pinned | evaluable
+  HCT116   |    17165 |       2488 |   3420 | yes
+  COLO201  |    73412 |       8972 |  19111 | yes
+  DLD1     |   109392 |      15510 |  21533 | yes
+  Lovo     |    59638 |       5801 |  15100 | yes
+  SW620    |    49385 |       6177 |  11110 | yes
+  SKCO1    |    33385 |       3134 |   7493 | yes
+  CACO2    |     7041 |        949 |   1757 | never in a verdict
+  how far the mean beta across the 39 lines already tells the class (eligible probes; no outcome involved):
+    HCT116   switchable 14.5 % of the eligible probes ; AUC of the mean beta for 'switchable' 0.901 ; share of the variance of S given by the mean beta and its square 0.65
+    COLO201  switchable 12.2 % of the eligible probes ; AUC of the mean beta for 'switchable' 0.947 ; share of the variance of S given by the mean beta and its square 0.70
+    DLD1     switchable 14.2 % of the eligible probes ; AUC of the mean beta for 'switchable' 0.923 ; share of the variance of S given by the mean beta and its square 0.65
+    Lovo     switchable 9.7 % of the eligible probes ; AUC of the mean beta for 'switchable' 0.951 ; share of the variance of S given by the mean beta and its square 0.63
+    SW620    switchable 12.5 % of the eligible probes ; AUC of the mean beta for 'switchable' 0.960 ; share of the variance of S given by the mean beta and its square 0.67
+    SKCO1    switchable 9.4 % of the eligible probes ; AUC of the mean beta for 'switchable' 0.960 ; share of the variance of S given by the mean beta and its square 0.61
+  switchable probes with both states inside each tissue (S >= 0.1 among breast lines and among ovarian lines): 79.9 % of 52823 ; Spearman of S(breast) and S(ovarian) over kept probes +0.647
+[PASS] K3 evaluable lines (at least 2000 switchable and 2000 pinned eligible probes): 6 (needs >= 4)
+[FAIL] K6 power on this design, outcome simulated: a switchable class whose recovery is lower by 0.545 SD (class AUC 0.65) is CONFIRMED by G1 in 0 of 20 planted worlds (needs >= 80%) ; median planted gain +0.0035 ; 37 s
+
+E29: UNINFORMATIVE
+A safeguard failed. No verdict is given and no day-21 value was set against the predictor.
+K6: on this design the gate cannot see the registered effect. This is not a refutation of the hypothesis.
+
+run time 1 min ; one core
