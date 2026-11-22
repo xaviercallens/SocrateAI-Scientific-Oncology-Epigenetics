@@ -1572,3 +1572,43 @@ One run, 70 minutes, log not edited.
 - **Set aside by the rule:** cervix (g at 0.800), ovary (g at 0.003)
   and uterus (conversion at the upper edge of the grid), as expected.
 - The run is not repeated.
+
+## The loop on the dual model, E27 to E32 — before the runs (2026-11-22)
+
+Written before any real run of E27 to E32.
+
+- **How the tests were prepared.** Each pre-registration and script was
+  written by a language-model agent working outside the repository,
+  then checked by a second, sceptical agent (blindness, script against
+  pre-registration, strength of the self-test). All five audits found
+  blindness intact and no blocking defect; four made small fixes to
+  the self-tests without changing a rule, a bar, a seed or an order
+  (listed at the end of each pre-registration). No person has read
+  them. E32 is being audited the same way and is registered only after.
+- **Seen beyond headers, declared.** For E27 the preparer ran the
+  loader on the 1999–2004 files and read marginal deaths by cause
+  group (no factor against any death). For E29 an earlier, already
+  seen number of G4f was reproduced. Both are in section 0 of the
+  pre-registrations.
+- **No locked control for E28, E29, E30** (too few independent units),
+  as the plan said; replaced by cross-validation by person, by line or
+  by family of tissues, and by null loops. The owner launched the loop
+  knowing this.
+- **Order and stop rule** (`docs/PLAN-BOUCLE-DUAL.md`, section 3,
+  rule 9). E27, E28 and E29 are started together, since no test waits
+  for another; their results are read in the order of the ranks. If
+  two tests in a row end UNINFORMATIVE by their own power gate, or a
+  safeguard K1 or K2 fails, the loop stops and the following ranks are
+  not run.
+- **Deviation, by the owner's decision.** Rank 6 (E32) is run whatever
+  the stop rule says: the owner asked for it explicitly on 22 November,
+  after the plan was written, and it is a harness exercise on another
+  disease that feeds nothing into the dual model. Direction: one more
+  set of verdict lines than the rule would allow; they are counted in
+  the final tally of verdicts.
+- **Count of verdicts.** The plan budgeted about eight verdict lines
+  for six tests. The scripts print more (E27 five, E32 four). The
+  tally at the end gives all of them and the number of false positives
+  expected at 5 %.
+- The cross-reactive probe list used by E29 is kept outside the
+  repository and is not redistributed.
