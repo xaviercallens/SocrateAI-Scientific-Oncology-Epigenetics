@@ -1786,3 +1786,19 @@ K3 positive control on red cell distribution width +0.199, LR 18.90; null loops 
 - **P3 refuted** (read-out): red cell distribution width is SHARED with death from other causes.
 - Read-out, not a result: albumin −0.159, LR 9.11, just under the bar; lymphocytes −0.018, LR 0.18.
 - Nothing enters the cell model. Tally: three verdict lines, all refuted, one against prediction.
+
+## E40 — before the run (iteration 66)
+
+Pre-registration `protocol/PREREG-E40-immunotherapy-phenotype.md` committed and pushed alone
+(d4e4b83), after an independent audit (READY-AFTER-FIXES: 28 planted mutants, all but one
+equivalent mutant caught; self-test PASS, 33 checks; the data reader and the normalisation agree
+with a second reader and with the package's own R code to 1e-13). Declared before the run:
+
+- First test of the third model R (`docs/MODELE-RESEAU.md`), stage 3. Registered before E38 and E39
+  although numbered after them; the numbers follow the model's stages, not the order of runs.
+- A five-row slip during preparation: five samples' phenotype, response and survival were seen
+  side by side. They stay in every line; no sensitivity analysis without them is registered.
+- P2 (phenotype beyond TMB and PD-L1) has power 0.688 under the 0.80 gate: it will print
+  UNINFORMATIVE, as foreseen. No replication cohort with the same phenotype is public.
+- One single-arm trial: a marker of response cannot be told from a marker of prognosis.
+- Command, one run only: `python3 -P sim/immunotherapy_phenotype.py /mnt/data/xdev-cache/elenchus-geo/tissue/imvigor210/extracted/IMvigor210CoreBiologies`
