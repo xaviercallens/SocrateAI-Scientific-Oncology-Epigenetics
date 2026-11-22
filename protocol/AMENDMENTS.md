@@ -1754,3 +1754,21 @@ One run each, logs not edited.
   an indirect sign of liver function) came while these tests were
   running. A wider test on a panel of routine blood markers (E37) is
   being prepared.
+
+## E37 — before the run (iteration 63)
+
+Pre-registration `protocol/PREREG-E37-biomarker-panel.md` was committed and pushed alone
+(0e96838), then audited by an independent agent before this entry (self-test: 45 checks pass,
+twelve planted mutants caught; the audit added a one-run guard and an argument check, with no
+change of rule, bar, seed or order). Declared here, before the run:
+
+- The main session knew E35's result (gamma-GT refuted by its development clause) when E37 was
+  written; E37 is not blind to that, only blind to every other marker's relation to death.
+- The power gate of 0.20 on the effect size is an assumption, not a measured value. At the
+  published size for alkaline phosphatase the test would see it about one time in three. A
+  "refuted" therefore means "no new marker as strong as the best known", not "no marker".
+- Alkaline phosphatase was published on partly the same people; if kept, it is a replication.
+  Prediction P2 is therefore not untouched.
+- Only straight-line effects are visible; a marker dangerous at both extremes would not show.
+- Foreseeable outcome: P1 weakly refuted, P2 weakly confirmed, P3 uninformative or refuted.
+- Command, one run only: `ELENCHUS_ZERO_FIX=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 -P sim/biomarker_panel.py /mnt/data/xdev-cache/elenchus-geo/nhanes/pool`
