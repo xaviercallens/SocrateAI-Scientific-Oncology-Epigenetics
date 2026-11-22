@@ -262,7 +262,7 @@ pre-registered bar of 90 %: verdict PARTIAL
 
 > **Published record (22 November 2026):** the four books and a snapshot of this repository are on Zenodo, DOI [10.5281/zenodo.24307467](https://doi.org/10.5281/zenodo.24307467). Not peer-reviewed; one co-author commented orally on summary memos only.
 
-## VII. Exposure, income, epigenetic clocks and cancer — thirty pre-registered tests run, three more registered on public data
+## VII. Exposure, income, epigenetic clocks and cancer — thirty-one pre-registered tests run, two more registered on public data
 
 Question from the owner (2026-11-21), after a discussion with the two co-authors: are cancers, in children
 too, becoming more frequent because of endocrine disruptors, through epigenetics; and does it depend on
@@ -303,13 +303,14 @@ the reading of the disruptor tests weakened. The scripts, logs and books have no
 | E28 | Loop on the dual model, rank 2: do blood clones in one person slow each other down as a well-mixed pool predicts? | **Uninformative** by the test's own power gate (0.41 for a floor of 0.80); the real slope was not computed ([log](results/clone_competition_log.txt)) |
 | E29 | Rank 3: do CpG sites found in both states across cell lines recover less after a demethylating pulse? | **Uninformative**: on this design the registered gate finds a planted effect in 0 of 20 simulated worlds; no real outcome read. Second test in a row without answer, so the loop stops: E30 and E31 are registered and not run ([log](results/switchable_loci_log.txt)) |
 | E32 | Rank 6, by the owner's decision: the loop on a randomised trial whose answer is published (I-SPY2, 987 patients) | The published answer is recovered (a proliferation score adds to arm and receptors, likelihood ratio 19.07); the same score adds nothing once MammaPrint class is known (4.70 for a bar of 5.73), as predicted; two steps without power. Without signal, "keep if better out of fold" would keep something in 17 % of loops; with fixed bars, 1.7 % ([log](results/known_answer_trial_log.txt)) |
-| E27, E30, E31 | Rank 1 (is each factor specific to death from cancer?), rank 4 (niche size), rank 5 (avoided gene combinations) | E27 registered and computing at the time of this version; E30 and E31 registered, not run (stop rule) |
+| E27 | Loop, rank 1: does each factor of the statistical model go with death from cancer only, or with other deaths too? (1999–2004 only) | Inflammation, red cell distribution width and the tobacco dose read from cadmium go **as much with other deaths** (shared). The tobacco score is **stronger for cancer** (+0.368 against +0.241), against the prediction, and not robustly (shared again when the first five years are left out). Income and albumin: not readable. A label is not a cause ([log](results/specificity_log.txt)) |
+| E30, E31 | Rank 4 (niche size), rank 5 (avoided gene combinations) | Registered, **not run**: the loop stopped after two tests in a row without answer |
 
 **Reusable cell model.** The engine of E17–E18 is available as a standalone module, with examples and tests, for other work: [`cellmodel/`](cellmodel/README.md). Since 22 November 2026 it also handles several rare events before the clone, the clone itself (chance of dying out, size, number of visible clones at an age), exposures that change or fade, and a registry of parameter sets in which every number carries its source. It was extended from published work of other groups (the R package `msce`; Brouwer, Meza and Eisenberg; Dewanji, Venzon and Moolgavkar; Watson, Blundell and colleagues), and the same engine describes other subjects than cancer; none of those was tested here.
 
 Unweighted: these describe the people examined, not a population. Deaths, not diagnoses. Nothing about
 children. Pre-registrations: `protocol/PREREG-E1` to `PREREG-E32` and `PREREG-E24b`; deviations and post-hoc checks, with
-their direction, in [`protocol/AMENDMENTS.md`](protocol/AMENDMENTS.md); ledger rows C-021 to C-052. A synthesis in French: [`docs/SYNTHESE-E1-E9.md`](docs/SYNTHESE-E1-E9.md). A second student book, in French and English, on what a personal risk model would need before being of use — a research proposal, not a health guide: [`paper/book2/`](paper/book2/README.md).
+their direction, in [`protocol/AMENDMENTS.md`](protocol/AMENDMENTS.md); ledger rows C-021 to C-053. A synthesis in French: [`docs/SYNTHESE-E1-E9.md`](docs/SYNTHESE-E1-E9.md). A second student book, in French and English, on what a personal risk model would need before being of use — a research proposal, not a health guide: [`paper/book2/`](paper/book2/README.md).
 Memos 21 to 45 to Dr Maurin (in French) in [`docs/MEMO-Dr-Maurin.md`](docs/MEMO-Dr-Maurin.md);
 course module 8 in [`cours/08-exposition-revenu-horloges.md`](cours/08-exposition-revenu-horloges.md).
 

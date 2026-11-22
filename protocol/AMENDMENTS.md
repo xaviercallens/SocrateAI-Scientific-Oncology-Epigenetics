@@ -1651,3 +1651,34 @@ Written before any real run of E27 to E32.
 - **Tally so far:** three verdict lines read on real outcomes (KA, H1
   of E32; none for E28 and E29), none of them a new term kept. At 5 %
   each, 0.15 false positive was expected among three.
+
+## E27 after the run, and the tally of the loop (2026-11-22)
+
+One run, log not edited.
+
+- **Verdicts.** S4 confirmed (three factors that pass the plain reading
+  on cancer death are shared with other deaths: inflammation, red cell
+  distribution width, tobacco dose). S3 refuted, against the
+  prediction: the tobacco score is stronger for cancer than for other
+  deaths. S1 and S2 uninformative. S5 refuted as predicted.
+- **Two predictions wrong or unreadable.** Tobacco was predicted
+  "shared"; it is stronger for cancer. Income and albumin were
+  predicted "shared"; their labels could not be read (power 0.34 and
+  0.69).
+- **Caution on the one positive label.** In the null loops some factor
+  among eleven is labelled "stronger for cancer" in 20.5 % of loops
+  (declared in the limits before the run). With the first five years
+  left out the tobacco score is labelled "shared". The label is not
+  robust and is not a cause.
+- **Order of reading.** E27 finished after E28, E29 and E32 were read,
+  because it was the longest; the tests do not depend on one another.
+  It is not UNINFORMATIVE as a whole, so the stop came from E28 and
+  E29 as recorded.
+- **The Zenodo record** published today says of E27 "registered;
+  computing at the date of this version". This result is not in it.
+- **Final tally of the loop.** Six tests registered; four run (E27,
+  E28, E29, E32); two not run by the stop rule (E30, E31). Verdict
+  lines read on real outcomes: five for E27 and two for E32, seven in
+  all; two more (E32) and all of E28 and E29 stopped by power gates.
+  At 5 % each, 0.35 false positive was expected among seven. Kept as a
+  new term of the dual model: nothing, as the plan predicted.
