@@ -7,7 +7,7 @@ the co-authors have read it.
 
 - `epigenetic_switch_student_book.tex` — source. Three placeholders are
   filled at build time: `AUTHORBLOCK`, `STATUSLINE`, `COMMITHASH`.
-- `memoire_epigenetique_livre_etudiant.tex` and `.pdf` — French edition, 92
+- `memoire_epigenetique_livre_etudiant.tex` and `.pdf` — French edition, 95
   pages, with more background (reasoning, worked examples by hand, reading a
   Lean statement, clinical-trial basics, two reading paths), and, since
   21 November 2026, a full part of eight chapters on the second inquiry
@@ -93,3 +93,9 @@ unpublished.
 2026-11-22, after E24-b: files replaced again (44 and 92 pages; second book 66
 and 66 pages), with a step-by-step chapter on the dual model in both French
 books and in the English second book. Still unpublished.
+
+2026-11-22, later: seven copyable Python drawings (`paper/figdual/`), two
+diagrams and a section on what is new and what is not were added to the
+dual-model chapter (44 and 95 pages; second book 72 and 70 pages). The
+figures are read from `../figdual/`, so the books are built from their own
+folder or from a sibling folder holding a copy of `figdual`. Still unpublished.

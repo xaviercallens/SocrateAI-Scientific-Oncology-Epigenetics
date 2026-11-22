@@ -9,8 +9,8 @@ monitoring programme. The personal model and the follow-up procedure it
 describes are research proposals: neither has been built for real use or
 validated.
 
-- `risque_cancer_donnees_modeles.tex` / `.pdf` — French edition, 66 pages.
-- `cancer_risk_data_models.tex` / `.pdf` — English edition, 66 pages.
+- `risque_cancer_donnees_modeles.tex` / `.pdf` — French edition, 72 pages.
+- `cancer_risk_data_models.tex` / `.pdf` — English edition, 70 pages.
 
 Three placeholders are filled at build time (`AUTHORBLOCK`, `STATUSLINE`,
 `COMMITHASH`); three passes of `pdflatex`.
@@ -25,7 +25,9 @@ Three placeholders are filled at build time (`AUTHORBLOCK`, `STATUSLINE`,
    array; what each measures and what is missing.
 3. The inquiry in detail, with (since 22 November 2026) a chapter "The dual
    model, step by step": the mathematics one tool at a time, pictures, five
-   thought experiments, six exercises, and the organ-by-organ results of E24-b.
+   thought experiments, six exercises, seven short Python programs to copy
+   (in `paper/figdual/`, with the figures they draw), a section on what is new
+   and what is not, and the organ-by-organ results of E24-b.
    The inquiry in detail (seven chapters, as in the French edition of the
    first book).
 4. The possible models; what artificial intelligence can and cannot add;
