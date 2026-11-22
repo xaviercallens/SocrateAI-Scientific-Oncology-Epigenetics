@@ -7,7 +7,7 @@ D  the same model with the expectation of a mechanistic model as offset: it lear
 Self-adjustment: a shrunk recalibration of the level from observed and expected counts (updating "in the large").
 Timing: the age at which a profile reaches a reference risk ("equal management of equal risk").
 
-References: Crowther and Lambert 2014 (flexible parametric models); Binuya et al. 2022 (updating: recalibration,
+References: Crowther et al. 2014 (flexible parametric models); Binuya et al. 2022 (updating: recalibration,
 revision, extension); He et al. 2024 and Wang et al. 2024 (risk-adapted starting age). See docs/MODELE-DUAL.md.
 """
 from __future__ import annotations
