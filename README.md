@@ -265,7 +265,9 @@ pre-registered bar of 90 %: verdict PARTIAL
 Question from the owner (2026-11-21), after a discussion with the two co-authors: are cancers, in children
 too, becoming more frequent because of endocrine disruptors, through epigenetics; and does it depend on
 work or income? **Answer: public data found do not show it. The hypothesis is neither proven nor excluded.**
-Written by a language model; not reviewed by a person; no clinical statement.
+Written by a language model; no clinical statement. On 22 November 2026 Dr Maurin commented orally on the memos
+of 21 November ([record](docs/RELECTURE-Dr-Maurin-2026-11-22.md), a summary he has not yet read): one sentence of ours was corrected and
+the reading of the disruptor tests weakened. The scripts, logs and books have not been reviewed by a person.
 
 | | Test | Result |
 |---|---|---|
@@ -302,7 +304,7 @@ Written by a language model; not reviewed by a person; no clinical statement.
 Unweighted: these describe the people examined, not a population. Deaths, not diagnoses. Nothing about
 children. Pre-registrations: `protocol/PREREG-E1` to `PREREG-E26` and `PREREG-E24b`; deviations and post-hoc checks, with
 their direction, in [`protocol/AMENDMENTS.md`](protocol/AMENDMENTS.md); ledger rows C-021 to C-049. A synthesis in French: [`docs/SYNTHESE-E1-E9.md`](docs/SYNTHESE-E1-E9.md). A second student book, in French and English, on what a personal risk model would need before being of use — a research proposal, not a health guide: [`paper/book2/`](paper/book2/README.md).
-Memos 21 to 44 to Dr Maurin (in French) in [`docs/MEMO-Dr-Maurin.md`](docs/MEMO-Dr-Maurin.md);
+Memos 21 to 45 to Dr Maurin (in French) in [`docs/MEMO-Dr-Maurin.md`](docs/MEMO-Dr-Maurin.md);
 course module 8 in [`cours/08-exposition-revenu-horloges.md`](cours/08-exposition-revenu-horloges.md).
 
 ## ⚠️ Open items

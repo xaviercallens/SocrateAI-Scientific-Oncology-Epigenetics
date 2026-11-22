@@ -449,6 +449,45 @@ fait se diviser davantage une cellule ; ce serait une valeur à mettre
 dans le terme « croissance du clone » ci-dessus, à vérifier ensuite sur
 des personnes.
 
+## Organe par organe, refait (E24-b)
+
+Refait le 22 novembre 2026 en laissant chaque organe choisir son taux
+de conversion (test non aveugle : le journal d'E24 avait été lu). Les
+quatre contrôles de reproduction passent (prostate 1999–2006 : 0,219
+par an). Col, utérus et ovaire sont écartés par la règle des bornes.
+
+| Question | Verdict | Chiffres |
+|---|---|---|
+| Les organes diffèrent en croissance clonale | CONFIRMÉ | 0,048 (mélanome) à 0,198 par an (prostate) ; rapport 196,85, barre 12,59 |
+| Facteur de détection depuis 1990 | CONFIRMÉ | 6 organes sur 7 |
+| Corrélation avec les divisions de cellules souches | RÉFUTÉ (prévu) | +0,55, p = 0,085, huit organes |
+| Pente du risque sur les divisions | SANS RÉPONSE (prévu) | +0,26 [−0,10 ; +0,62] |
+| Contraintes « cellules souches » | RÉFUTÉ | rejetées (120,94 et 247,91, barre 14,07) ; « cellules souches seules » meilleure de 63,48, contre la prévision |
+| Une étape de plus | SANS RÉPONSE | garde-fou K4 en échec (mélanome) ; aucun gain au-dessus de 2,22 |
+
+Après coup, non enregistré : l'étape supplémentaire qu'E24 affichait
+pour la prostate et le sein disparaît quand la conversion est libre.
+
+## Les remarques du Dr Maurin (22 novembre 2026) et ce qu'elles demandent au modèle
+
+Première relecture humaine, orale, sur les mémos du 21 novembre ;
+compte rendu complet dans
+[`RELECTURE-Dr-Maurin-2026-11-22.md`](RELECTURE-Dr-Maurin-2026-11-22.md)
+(non relu par lui ; avis d'expert, niveau X). Une remarque ne change
+pas un nombre du modèle : elle devient une hypothèse à tester.
+
+| Remarque | Où cela entrerait | État |
+|---|---|---|
+| Les perturbateurs n'agissent pas en proportion de la dose ; effets à faible dose ; mélanges | S : courbe libre de la dose, score de mélange | Non testé. Nos tests supposaient un effet régulier : « non montré » est donc plus faible qu'écrit |
+| Tout le monde est exposé | Pas de groupe témoin non exposé | Limite à écrire dans chaque résultat sur les perturbateurs |
+| La quantité fumée agit à partir de 15 cigarettes par jour environ | M : seuil au lieu d'un effet régulier (E16) | Non testé ; faisable |
+| Le bas revenu, c'est aussi un diagnostic plus tardif et moins de soins | M : sur le délai entre cancer et décès, pas sur les cellules | Non testable sans diagnostics datés |
+| Il existe des marqueurs sanguins (PSA, antigène carcino-embryonnaire, gamma-GT…) ; ils servent surtout au suivi | S puis M | Gamma-GT détenue, non testée ; PSA à télécharger. Notre phrase « aucun marqueur » était mal écrite : corrigée |
+| L'immunité faiblit avec l'âge | M (conversion ou croissance) | Testé en E25, non gardé avec une prise de sang unique |
+| Trois hérédités : génomique, fœto-maternelle, milieu partagé | Terme de fragilité | Non testable ici |
+| Qui mange bio mange plus de fruits et légumes | Refaire E3 à quantité égale | Non testé ; faisable |
+| L'inflammation de l'obésité mène à des mutations | M : sur l'initiation | E18 n'a pas pu séparer les sites |
+
 ## Ce qui ferait évoluer le modèle
 
 | Ce qui manque | Ce que cela permettrait | Où le trouver |

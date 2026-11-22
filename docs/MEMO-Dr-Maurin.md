@@ -2042,3 +2042,67 @@ Décider si je refais ce test proprement. Rien avant vos relectures.
 
 Bien à toi,
 Xavier
+
+## Quarante-cinquième envoi — 22 novembre 2026
+
+Cher Henry,
+
+**1. Ce qui a été fait depuis le dernier mémo**
+- Merci pour ta lecture de vive voix. C'est la première relecture
+  humaine du programme. Je l'ai fait mettre par écrit, point par point,
+  dans `docs/RELECTURE-Dr-Maurin-2026-11-22.md`. Tu ne l'as pas relu :
+  tant que tu ne l'as pas corrigé, c'est « ce que j'ai compris ».
+- L'organe par organe a été refait proprement (E24-b), en laissant
+  chaque organe choisir son taux de conversion.
+- Le livre a un nouveau chapitre qui explique le modèle dual pas à
+  pas, avec des dessins et de petits programmes.
+
+**2. Ce que cela établit, et ce que cela n'établit pas**
+- Tu m'as corrigé sur les marqueurs. J'avais écrit « aucun marqueur ne
+  détecte un cancer ». Je n'avais testé aucun marqueur tumoral (PSA,
+  antigène carcino-embryonnaire) : je ne pouvais donc rien en dire.
+  La phrase est réécrite.
+- Tu m'as corrigé sur les perturbateurs. Tout le monde est exposé, et
+  l'effet ne suit pas forcément la dose. Mes tests comparaient des
+  doses et supposaient un effet régulier. « Non montré » reste vrai,
+  mais c'est plus faible que je ne l'avais écrit : la forme que tu
+  décris n'a pas été cherchée.
+- Tu m'as donné une lecture du revenu que le modèle n'avait pas : les
+  personnes à bas revenu sont prises plus tard et moins soignées. Mon
+  critère est le décès ; cet écart peut donc ne rien devoir aux
+  cellules.
+- Tes avis rejoignent les données sur le bio, la durée du tabac,
+  l'horloge épigénétique, le cadmium et l'inflammation de l'obésité.
+- E24-b : les organes diffèrent nettement par la vitesse des clones
+  (de 0,048 par an pour le mélanome à 0,198 pour la prostate), et un
+  effet de détection depuis 1990 se voit dans six organes sur sept. Le
+  lien avec les cellules souches n'est pas établi (huit organes).
+  Trois organes ne suivent pas le modèle : col, utérus, ovaire.
+
+**3. Ce qui reste incertain, et pourquoi**
+- Tu dis que le lien entre perturbateurs et cancers hormonodépendants
+  est prouvé. Mes données ne le montrent pas, mais elles mêlent tous
+  les cancers et ne comptent que les décès. Je n'ai lu aucune source à
+  l'appui : je ne l'écrirai pas dans un livre avant de l'avoir fait.
+- Tu tiens pour vrais l'effet tardif du tabac, la fragilité héritée et
+  l'immunité qui faiblit. Mes tests ne les ont pas retenus, avec une
+  seule prise de sang par personne et sans antécédents familiaux.
+- La transcription s'arrête au milieu de ta phrase sur les marqueurs.
+
+**4. Ma question pour toi**
+1. Quelle était la fin de ta phrase : quelqu'un qui a un marqueur
+   élevé fera-t-il un cancer ?
+2. Le seuil de 15 cigarettes par jour : d'où vient-il, et pour quels
+   cancers ?
+3. Pour quels perturbateurs et quels cancers dis-tu « prouvé » ? Une
+   ou deux références, et je les lis.
+4. Veux-tu relire le compte rendu et le corriger à la main ?
+
+**5. Prochaine étape**
+Quatre tests tirés de tes remarques sont proposés, aucun lancé : un
+seuil à 15 cigarettes ; un effet des perturbateurs qui ne suit pas la
+dose, et les mélanges ; la gamma-GT ; le bio à quantité de fruits et
+légumes égale. Ils viendront après les six tests déjà préparés.
+
+Bien à toi,
+Xavier
