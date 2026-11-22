@@ -7,7 +7,7 @@ the co-authors have read it.
 
 - `epigenetic_switch_student_book.tex` — source. Three placeholders are
   filled at build time: `AUTHORBLOCK`, `STATUSLINE`, `COMMITHASH`.
-- `memoire_epigenetique_livre_etudiant.tex` and `.pdf` — French edition, 81
+- `memoire_epigenetique_livre_etudiant.tex` and `.pdf` — French edition, 82
   pages, with more background (reasoning, worked examples by hand, reading a
   Lean statement, clinical-trial basics, two reading paths), and, since
   21 November 2026, a full part of eight chapters on the second inquiry
@@ -77,3 +77,7 @@ book 55 and 55 pages). Still unpublished.
 2026-11-21, after test E21 (a defect corrected, E14 to E20 run again): files
 replaced again (44 and 81 pages; the second book 55 and 56 pages). Still
 unpublished.
+
+2026-11-22, after tests E22 and E23 (clonal growth measured; body size, energy
+and the voids of the co-mutation complex): files replaced again (44 and 82
+pages; the second book 56 and 57 pages). Still unpublished.
