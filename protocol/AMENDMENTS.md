@@ -1546,3 +1546,29 @@ Written before the real run.
   event is not (+1.2), the larger model never below the smaller. The
   conversion rate itself is known only from above: below about 1e-06
   the likelihood is flat.
+
+## E24-b after the run (2026-11-22)
+
+One run, 70 minutes, log not edited.
+
+- **Verdicts.** O1 and O3 confirmed on the seven organs kept. K1
+  refuted and K2 uninformative, both as predicted. K3 refuted. S1
+  uninformative: safeguard K4 failed for melanoma (the larger model
+  ended 1.39 below the smaller, for a tolerance of 0.5).
+- **A prediction that was wrong in its detail.** The pre-registration
+  expected both stem-cell constraints rejected with "× divisions"
+  the better of the two, as in E24. Both are rejected, but "stem
+  cells alone" fits better, by 63.48. The verdict (REFUTED) is the
+  one predicted; the reason given for it was not. Post-hoc: the
+  ranking of the two constraints changes with the treatment of the
+  conversion rate, so neither E24's ranking nor this one should be
+  read as a result.
+- **Post-hoc, not registered.** With the conversion rate profiled, no
+  organ gains more than 2.22 from one more stage (prostate +2.11,
+  breast +1.11; E24: +17.05 and +11.62 with conversion fixed). This
+  suggests the extra stage of E24 was making up for the fixed
+  conversion rate. S1 has no verdict, and Part C used only each
+  organ's own best conversion rate (declared before the run).
+- **Set aside by the rule:** cervix (g at 0.800), ovary (g at 0.003)
+  and uterus (conversion at the upper edge of the grid), as expected.
+- The run is not repeated.
