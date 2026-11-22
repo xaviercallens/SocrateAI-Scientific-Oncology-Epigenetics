@@ -2207,3 +2207,63 @@ d'une conversation avec vous.
 Bien à vous,
 Xavier
 
+## Quarante-septième envoi — 22 novembre 2026
+
+Cher Henry,
+
+**1. Ce qui a été fait depuis le dernier mémo**
+- J'ai transformé quatre de tes remarques en tests écrits à l'avance,
+  lancés une seule fois chacun.
+- J'ai corrigé le compte rendu sur un point : les marqueurs sanguins
+  que tu citais étaient des exemples, et la gamma-GT un signe indirect
+  d'un foie qui fonctionne moins bien, pas un marqueur de cancer.
+- Un test plus large, sur toutes les mesures d'une prise de sang
+  courante, est en préparation.
+
+**2. Ce que cela établit, et ce que cela n'établit pas**
+- **Le bio, à quantité de fruits et légumes égale.** Tu avais raison
+  sur le mécanisme. Les acheteurs de bio mangent plus de fruits et
+  légumes, et plus on en mange, plus on porte de résidu de pesticide.
+  Quand on compare à quantité égale, leur excès passe de +25 % à
+  +14 %. La correction va dans ton sens ; elle ne suffit pas à montrer
+  qu'ils en portent moins. Attention : je n'ai pas la quantité de
+  fruits et légumes, seulement un substitut (fibres, vitamine C,
+  potassium d'une journée).
+- **La gamma-GT.** Elle va avec plus de décès par cancer (risque
+  multiplié par 1,13 pour un écart habituel entre deux personnes),
+  même en tenant compte de l'alcool. Mais elle va encore plus avec les
+  autres décès. Elle dit donc l'état général, pas le cancer. Mon test
+  ne l'a pas « gardée » : le lien est absent chez les personnes
+  examinées avant 2005 et net après, et je ne sais pas pourquoi.
+- **Le seuil de quinze cigarettes par jour.** Sans réponse. Un seuil
+  et un effet qui monte régulièrement décrivent ces données aussi bien
+  l'un que l'autre. Ce n'est ni pour ni contre toi.
+- **Les perturbateurs à faible dose, et les mélanges.** Sans réponse.
+  Avec 118 à 176 décès par produit, on ne peut lire que quatre produits
+  sur neuf, et aucun ne montre de forme particulière. Le mélange n'a
+  pas pu être testé du tout.
+
+**3. Ce qui reste incertain, et pourquoi**
+- Deux tests sur quatre n'ont rien pu dire. Ce n'est pas que tu aies
+  tort : ces données sont trop petites pour ces questions.
+- Pour les perturbateurs, il faudrait des cancers par organe et
+  beaucoup plus de personnes. Je ne les ai pas.
+- Pour la gamma-GT, la différence entre les deux périodes peut venir
+  du hasard, d'un changement de dosage au laboratoire, ou des
+  personnes examinées.
+
+**4. Ma question pour toi**
+1. Quelles autres mesures d'une prise de sang courante regarderais-tu
+   en premier chez quelqu'un qui n'a pas encore de cancer connu ?
+2. La gamma-GT change-t-elle beaucoup d'un laboratoire à l'autre, ou
+   d'une époque à l'autre ?
+3. Pour le seuil de quinze cigarettes : parlais-tu du cancer du poumon
+   ou de tous les cancers ?
+
+**5. Prochaine étape**
+Le test sur le panel de biomarqueurs, puis une version 2 de la
+publication avec ces résultats.
+
+Bien à toi,
+Xavier
+
