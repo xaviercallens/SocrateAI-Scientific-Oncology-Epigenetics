@@ -260,6 +260,8 @@ pre-registered bar of 90 %: verdict PARTIAL
 [primer](docs/INITIATION-Aurelia.md) · [biological dossier to verify](docs/ETUDE-BIOLOGIQUE-G1.md) ·
 [eight-module course in biology and genetics built on the project](cours/README.md).
 
+> **Published record (22 November 2026):** the four books and a snapshot of this repository are on Zenodo, DOI [10.5281/zenodo.24307467](https://doi.org/10.5281/zenodo.24307467). Not peer-reviewed; one co-author commented orally on summary memos only.
+
 ## VII. Exposure, income, epigenetic clocks and cancer — thirty pre-registered tests run, three more registered on public data
 
 Question from the owner (2026-11-21), after a discussion with the two co-authors: are cancers, in children

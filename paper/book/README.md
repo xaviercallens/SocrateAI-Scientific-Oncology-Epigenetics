@@ -2,8 +2,9 @@
 
 Preprint, version 1, draft of 22 November 2026 (45 pages; includes G3.4, the experimental re-analyses G4e, G4f, the confirmation G4g, the chromatin test G4h, model H with its reader-knockout test, G3.5 and G4i, the dose test G4j the expression test G4k the SETD2-knockout test G4l, and a chapter on exposure, income and epigenetic clocks, tests E1 to E23). Drafted by a language model (Claude,
 Anthropic) under the direction of X. Callens. **Not peer-reviewed; no person
-has reviewed the text.** On Zenodo it exists as an unpublished draft until
-the co-authors have read it.
+has reviewed the text.** **Published on Zenodo on 22 November 2026**, DOI
+[10.5281/zenodo.24307467](https://doi.org/10.5281/zenodo.24307467), by the owner's decision (see the end of
+this file).
 
 - `epigenetic_switch_student_book.tex` — source. Three placeholders are
   filled at build time: `AUTHORBLOCK`, `STATUSLINE`, `COMMITHASH`.
@@ -99,3 +100,15 @@ diagrams and a section on what is new and what is not were added to the
 dual-model chapter (44 and 95 pages; second book 72 and 70 pages). The
 figures are read from `../figdual/`, so the books are built from their own
 folder or from a sibling folder holding a copy of `figdual`. Still unpublished.
+
+2026-11-22, **published**. The owner asked for publication after Dr Maurin's
+oral comments on the memos of 21 November had been recorded in the books,
+and, asked under which names, chose the three authors. Record:
+https://doi.org/10.5281/zenodo.24307467 (version 1.0; five files: the four
+books and `repository-snapshot-f96313b.zip`, whose `CITATION.cff` omits the
+contact e-mail line). The record states that it is not peer-reviewed, that
+one co-author commented orally on summary memos only, and that no person has
+read the books, the proofs, the scripts or the logs. A published record
+cannot be withdrawn or have its files changed; later changes need a new
+version. The history above, which says "still unpublished", is kept as it
+was written. `ZENODO-DRAFT.json` now holds the state of the published record.
