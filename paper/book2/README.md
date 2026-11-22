@@ -1,16 +1,19 @@
 # Second student book — "Can One Predict One's Own Cancer Risk?"
 
 Draft of 22 November 2026, in two editions. Drafted by a language model
-(Claude, Anthropic) under the direction of X. Callens. **Not peer-reviewed;
-no person has reviewed the text.** Not deposited anywhere; not published.
+(Claude, Anthropic) under the direction of X. Callens. **Not peer-reviewed.
+Dr Maurin commented orally on the memos of 21 November 2026 (a section of the
+book records it); no person has read the book itself.** Published on Zenodo on
+22 November 2026 with the first book, by the owner's decision (see
+`paper/book/README.md`).
 
 **This is not a health guide.** It gives no diagnosis, no treatment and no
 monitoring programme. The personal model and the follow-up procedure it
 describes are research proposals: neither has been built for real use or
 validated.
 
-- `risque_cancer_donnees_modeles.tex` / `.pdf` — French edition, 72 pages.
-- `cancer_risk_data_models.tex` / `.pdf` — English edition, 70 pages.
+- `risque_cancer_donnees_modeles.tex` / `.pdf` — French edition, 73 pages.
+- `cancer_risk_data_models.tex` / `.pdf` — English edition, 72 pages.
 
 Three placeholders are filled at build time (`AUTHORBLOCK`, `STATUSLINE`,
 `COMMITHASH`); three passes of `pdflatex`.
