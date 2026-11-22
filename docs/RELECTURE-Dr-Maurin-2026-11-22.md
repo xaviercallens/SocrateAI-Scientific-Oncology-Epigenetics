@@ -45,6 +45,27 @@ mots suivis de (?) sont incertains.
 | 17 | Obésité : inflammation ou sucre ? | Plutôt l'inflammation : elle agresse les mécanismes cellulaires et mène à des mutations. Le sucre mène surtout au diabète, un peu à l'athérosclérose. « Un peu plus compliqué que ça. » | E10 : inflammation (CRP 43 %) et non glycémie, intervalles larges. Concordant. |
 | 18 | **Correction : les marqueurs sanguins** | « Il y a des marqueurs sanguins de cancer. Vous dites qu'il n'y en avait pas. » PSA (prostate) ; antigène carcino-embryonnaire (côlon ; transcrit « carcinome bruyère ») ; un marqueur pour le foie ; « les bêta… » (?) ; aucun pour le pancréas selon lui ; gamma-GT pour le foie et l'inflammation. Un taux élevé ne veut pas dire que l'on fera un cancer ; ces marqueurs servent surtout à **suivre l'évolution** et l'effet d'un traitement. (La transcription s'arrête ici.) | Notre phrase « aucun marqueur ici ne détecte un cancer » parlait des mesures courantes que nous avions testées. Elle était mal écrite : corrigée (section 3). |
 
+### Précision apportée par Xavier le 22 novembre 2026, après relecture de ce compte rendu
+
+Sur le point 18, la transcription est hachée et le résumé ci-dessus
+est trop étroit. D'après Xavier, qui était présent :
+
+- les marqueurs cités étaient **des exemples**, pas une liste ;
+- la **CRP** et d'autres marqueurs de l'inflammation ont été évoqués ;
+- la **gamma-GT** a été citée de façon *indirecte* : elle monte quand
+  le foie fonctionne moins bien, par exemple à cause de l'alcool. Ce
+  n'est pas un marqueur de cancer en soi ;
+- la demande est d'**ouvrir l'examen à davantage de biomarqueurs**.
+
+Conséquence : le test E35 (gamma-GT seule) est trop étroit pour cette
+remarque. Un test plus large sur un panel de biomarqueurs sanguins
+courants est préparé (E37). La CRP, l'albumine et la largeur des
+globules rouges avaient déjà été testées (E9, E10, E27) : E37 le dit et
+ne les présente pas comme nouvelles.
+
+Cette précision vient de Xavier, pas du Dr Maurin, qui n'a toujours
+pas relu ce document.
+
 ## 2. Là où il nous corrige, et là où nos résultats ne disent pas la même chose
 
 **Il a raison contre notre texte.**
