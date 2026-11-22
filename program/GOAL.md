@@ -166,6 +166,7 @@ harness must first detect an injected effect in at least 50 % of replicates
 | E34 dose shape of disruptors, mixture | D1, D2 UNINFORMATIVE (4 of 9 chemicals readable, none passing; mixture power 0.54) |
 | E35 gamma-GT and cancer death | G1 REFUTED by the rule (development +0.064, LR 1.94; locked +0.190, LR 16.44; five-year exclusion and alcohol clauses hold); G2, G3 not read |
 | E36 organic buying at equal fruit-and-vegetable proxy | A1, A2 CONFIRMED; A3 REFUTED (buyers' excess +25 % to +14 %, not reversed) |
+| E37 panel of 32 routine blood markers | P1, P2, P3 REFUTED (no new marker kept; liver group LR 8.04 < 11.07; red cell distribution width shared) |
 
 ## Out of scope
 
