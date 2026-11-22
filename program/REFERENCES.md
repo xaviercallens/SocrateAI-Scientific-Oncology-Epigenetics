@@ -235,3 +235,12 @@ Mathematical model of the cell population that becomes a cancer:
 - Robertson NA, Latorre-Crespo E, Terradas-Terradas M, et al. Longitudinal dynamics of clonal hematopoiesis identifies gene-specific fitness effects. Nat Med 2022;28:1439-46. doi 10.1038/s41591-022-01883-3. Not computed on; cited (tier L).
 - Weinstock JS, Gopakumar J, Burugula BB, et al. Aberrant activation of TCL1A promotes stem cell expansion in clonal haematopoiesis. Nature 2023;616:755-63. doi 10.1038/s41586-023-05806-1. Abstract read via PubMed (growth inferred from one time point; not used).
 - Searched and not found (2026-11-21): a public table of solid-tissue premalignant clones, polyps or organoids measured individually over years in people.
+
+## Body size, energy, and the topology of co-mutation (E23)
+
+- Nunney L. Size matters: height, cell number and a person's risk of cancer. Proc R Soc B 2018;285:20181743. pmc.ncbi.nlm.nih.gov/articles/PMC6234890. Read in a search summary (tier L).
+- Resting heart rate as a predictor of cancer mortality: a systematic review and meta-analysis. ncbi.nlm.nih.gov/pmc/articles/PMC8037294. Read in a search summary (tier L).
+- Heart rate and risk of cancer death in healthy men. ncbi.nlm.nih.gov/pmc/articles/PMC3149594. Read in a search summary (tier L).
+- Serum lactate dehydrogenase and mortality in a general-population cohort. pmc.ncbi.nlm.nih.gov/articles/PMC4815785. Read in a search summary (tier L).
+- Zehir A, Benayed R, Shah RH, et al. Mutational landscape of metastatic cancer revealed from prospective clinical sequencing of 10,000 patients. Nat Med 2017;23:703-13. pmid 28481359. Data `msk_impact_2017` of the cBioPortal datahub (Open Database License), `data_mutations.txt` sha256 2623a33b…11dbbb3e; read and computed on (tier C for our numbers); not redistributed.
+- Multiscale topology characterises dynamic tumour vascular networks (arXiv 2008.08667); Topological inference for organoids (arXiv 2609.27668); Identifying key genes in cancer networks using persistent homology (arXiv 2409.19115). Titles and summaries only (tier L); none computes the homology of a co-mutation complex against a null stratified by cancer type. Absence of such a study is not established.

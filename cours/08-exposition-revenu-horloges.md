@@ -351,6 +351,43 @@ Retenir : un paramètre ajusté n'est crédible que si on peut le mesurer
 autrement. Quand deux chemins indépendants donnent le même ordre de
 grandeur, c'est un bon signe, pas une preuve.
 
+## 4 sexdecies. Trois idées nouvelles : la taille, l'énergie, les vides (E23)
+
+**La taille.** Un cancer part d'une cellule. Plus on a de cellules,
+plus il y a de départs possibles. Une personne plus grande de 10 %,
+de même forme, a 1,1 × 1,1 × 1,1 = 1,33 fois plus de cellules : 33 %
+de plus. C'est de la géométrie. Les grandes études trouvent bien plus
+de cancers chez les personnes grandes, mais moins que cette règle ne
+le prédit. Dans nos données : rien de net. Trop peu de personnes pour
+un effet aussi petit.
+
+**L'énergie.** Beaucoup de cellules tumorales tirent leur énergie du
+sucre par fermentation, comme la levure, même quand l'oxygène ne
+manque pas (effet Warburg). L'enzyme de cette fermentation, la LDH, se
+dose dans le sang. Ceux qui en ont plus meurent un peu plus de cancer
+dans nos données. Mais attention au sens de la flèche : une tumeur
+encore cachée fabrique de la LDH. En écartant les décès des cinq
+premières années, le signal faiblit un peu — trop peu pour qu'on
+puisse dire que la baisse est réelle. La LDH est peut-être un effet du
+cancer, pas une cause : nos données ne tranchent pas.
+
+**Les vides.** Prends quatre gènes A, B, C, D. Dans des milliers de
+tumeurs, on trouve A, B et C mutés ensemble ; A, B et D ; A, C et D ;
+B, C et D. Mais jamais les quatre. C'est une pyramide dont on a les
+quatre faces et pas l'intérieur : un vide. Les mathématiciens comptent
+ces vides avec le deuxième nombre de Betti (le premier compte les
+boucles). Dans 10 336 tumeurs, nous en trouvons 53 ; le hasard en
+donne 18. Les tumeurs évitent donc certaines combinaisons.
+
+Mais nous avions fixé une règle après notre premier échec en
+topologie : un nombre savant doit faire mieux qu'un nombre simple.
+Ici, compter les groupes de quatre gènes voit l'écart mieux que le
+nombre de Betti. La règle a tenu ; l'outil savant n'a pas gagné.
+
+Retenir : une bonne idée ne suffit pas. Il faut un seuil écrit
+d'avance, une référence au hasard bien construite, et un concurrent
+simple à battre.
+
 ## 5. Ce qui n'est pas établi
 
 - Aucun lien entre perturbateurs endocriniens et cancer.

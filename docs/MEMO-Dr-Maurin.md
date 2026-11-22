@@ -1860,3 +1860,54 @@ Aucune avant vos relectures.
 
 Bien à toi,
 Xavier
+
+## Quarante et unième envoi — 22 novembre 2026
+
+Cher Henry,
+
+**1. Ce qui a été fait depuis le dernier mémo**
+(Test E23.) J'ai cherché des pistes nouvelles à partir des travaux précédents, sur
+l'énergie, la géométrie et la topologie. Dans le modèle cellulaire,
+quatre facteurs : la taille (un corps plus grand a plus de cellules),
+le pouls au repos, la LDH (lactate déshydrogénase, l'enzyme de la
+fermentation lactique des tumeurs) et les calories d'une journée. Puis,
+sur 10 336 tumeurs séquencées (MSK-IMPACT, Zehir et al., Nat Med 2017),
+j'ai compté les combinaisons de gènes mutés que les tumeurs évitent,
+avec un outil de topologie.
+
+**2. Ce que cela établit, et ce que cela n'établit pas**
+- La LDH va avec plus de décès par cancer : taux multiplié par 1,13
+  par écart-type (1,06 à 1,20). C'est la seule piste qui passe le
+  seuil.
+- En retirant les décès des cinq premières années, l'effet est de
+  1,10 (1,02 à 1,18) et passe juste sous le seuil. Les deux intervalles
+  se recouvrent : je ne peux dire ni que la LDH précède le cancer, ni
+  qu'elle vient de tumeurs déjà là.
+- Taille : non montré. L'intervalle va de zéro à plus que la valeur
+  publiée.
+- Pouls : sous le seuil, et plus rien après cinq ans. Calories d'un
+  jour : rien, comme prévu.
+- Tumeurs : il existe trois fois plus de « vides » que le hasard n'en
+  produit (un vide : par exemple quatre gènes dont chaque trio se
+  rencontre, jamais les quatre). Mais un simple comptage le montre
+  mieux que l'outil de topologie.
+- Rien de cela ne s'applique à un patient.
+
+**3. Ce qui reste incertain, et pourquoi**
+La LDH et le pouls sont mesurés une seule fois. Une tumeur occulte les
+élève tous les deux ; cinq ans d'écart ne suffisent peut-être pas à
+l'exclure. Une combinaison de mutations absente peut être seulement
+rare, et non létale pour la cellule. Les tumeurs viennent d'un seul
+hôpital, avec un panel ciblé.
+
+**4. Ma question pour toi**
+Chez une personne sans cancer connu, une LDH un peu haute a beaucoup
+de causes (hémolyse, foie, muscle, effort). Lesquelles faudrait-il
+écarter, avec quelles autres analyses courantes, pour que ce signal
+garde un sens ?
+
+**5. Prochaine étape**
+Aucune avant vos relectures.
+
+Bien à toi,
+Xavier

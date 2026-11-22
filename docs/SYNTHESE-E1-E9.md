@@ -362,6 +362,25 @@ rétrécissent ; pas de changement avec l'âge. Même ordre de grandeur,
 dans un autre tissu : une vérification de taille, pas une preuve.
 Journal : `results/clone_growth_measured_log.txt`.
 
+## 6 quaterdecies. Taille, énergie, et vides topologiques (E23, ajouté après coup)
+
+Deux parties. Dans le modèle cellulaire : la LDH (enzyme de la
+fermentation lactique) va avec plus de décès par cancer (×1,13 par
+écart-type ; 1,06–1,20), mais l'effet faiblit sans les cinq premières
+années (×1,10, juste sous le seuil) : une tumeur cachée peut l'élever,
+mais les deux intervalles se recouvrent et la baisse n'est pas établie.
+La taille n'est pas montrée (puissance +0,8 ; −0,7 à +2,3 ; le nombre
+de cellules prédit 3, la littérature 1,7). Pouls : sous le seuil.
+Calories d'un jour : rien, comme prévu. En topologie : dans 10 336
+tumeurs, le complexe des 30 gènes le plus souvent mutés a 53 vides
+(deuxième nombre de Betti) contre 18 ± 9 dans des tables aléatoires de
+même type de cancer (z = +3,8). Mais le comptage simple des groupes de
+quatre gènes s'écarte davantage (z = −5,0) : la topologie ne fait pas
+mieux, comme dans la partie I. Journaux :
+`results/cell_size_energy_log.txt`,
+`results/comutation_topology_log.txt`. Pistes :
+`docs/PISTES-ENERGIE-TOPOLOGIE-GEOMETRIE.md`.
+
 ## 7. Ce que tout cela ne dit pas
 
 - Aucune cause n'est démontrée : ce sont des associations.

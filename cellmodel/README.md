@@ -58,7 +58,7 @@ is fixed from outside.
 
 ## What we learnt using it (and what it cannot do)
 
-From [our tests E17–E22](../docs/MODELE-BIOLOGIQUE.md), on public US survey data:
+From [our tests E17–E23](../docs/MODELE-BIOLOGIQUE.md), on public US survey data:
 
 - With **dated** exposures (age at starting and stopping smoking) the data favour one site
   (clonal growth) over the others. With a factor measured **once** (waist, inflammation,
@@ -78,6 +78,11 @@ From [our tests E17–E22](../docs/MODELE-BIOLOGIQUE.md), on public US survey da
   clones in two public tables grow by 0.069 and 0.040 per year at the median (test E22).
   Same size, in another tissue. They also differ by mutated gene (0.04 to 0.10) and a
   quarter shrink: one `g` for all clones is a simplification.
+- Height was tried as a power on `r` (a body of the same shape has cells in proportion to
+  height cubed): +0.8, from −0.7 to +2.3 (test E23). Not shown in a sample of this size.
+  Serum lactate dehydrogenase passed the bar (×1.13 per standard deviation; ×1.10 with the
+  first five years left out, overlapping intervals): a factor that a hidden tumour itself
+  raises cannot be read as a cause.
 
 ## How to contribute
 

@@ -1,6 +1,6 @@
 # Second student book — "Can One Predict One's Own Cancer Risk?"
 
-Draft of 21 November 2026, in two editions. Drafted by a language model
+Draft of 22 November 2026, in two editions. Drafted by a language model
 (Claude, Anthropic) under the direction of X. Callens. **Not peer-reviewed;
 no person has reviewed the text.** Not deposited anywhere; not published.
 
@@ -17,7 +17,10 @@ Three placeholders are filled at build time (`AUTHORBLOCK`, `STATUSLINE`,
 
 ## Contents
 
-1. What the pre-registered analyses showed (tests E1 to E16; tier C).
+1. What the pre-registered analyses showed (tests E1 to E23; tier C),
+   including the model written at the level of the cell (E17 to E21), the
+   clonal growth measured directly (E22), and body size, energy and the
+   voids of the co-mutation complex (E23).
 2. A person's data: questionnaire, ordinary blood sample, methylation
    array; what each measures and what is missing.
 3. The inquiry in detail (seven chapters, as in the French edition of the

@@ -260,7 +260,7 @@ pre-registered bar of 90 %: verdict PARTIAL
 [primer](docs/INITIATION-Aurelia.md) · [biological dossier to verify](docs/ETUDE-BIOLOGIQUE-G1.md) ·
 [eight-module course in biology and genetics built on the project](cours/README.md).
 
-## VII. Exposure, income, epigenetic clocks and cancer — twenty-two pre-registered tests on public data
+## VII. Exposure, income, epigenetic clocks and cancer — twenty-three pre-registered tests on public data
 
 Question from the owner (2026-11-21), after a discussion with the two co-authors: are cancers, in children
 too, becoming more frequent because of endocrine disruptors, through epigenetics; and does it depend on
@@ -291,13 +291,14 @@ Written by a language model; not reviewed by a person; no clinical statement.
 | E20 | The change in screening taken into the prostate model (one number for "diagnosed after 1990"); and other leads on death from cancer: alcohol, hepatitis B and C, papillomavirus, country of birth, ethnic group as recorded | With the screening term, the prostate model learnt on 1999–2006 gives the right count for 2007–2014 (1.05, 0.94–1.15, against 1.32 without); heredity holds; the recorded ethnic groups differ markedly, which reflects care and screening as much as biology. For death from cancer, alcohol and hepatitis C point in the expected direction without passing the corrected bar; hepatitis B and papillomavirus antibodies are not shown; people born outside the United States die less of cancer at equal age and smoking ([log](results/cell_leads_model_log.txt)) |
 | E21 | A defect found in an earlier script (the survey files store zero as a tiny number, so people who never smoked regularly had been excluded) is corrected, and tests E14 to E20 are run again | 736 people regained; none of the 56 verdicts changes; numbers move in the second or third digit (years smoked count as 0.24 year of age each instead of 0.25; the cell model's back-test ratio is 0.94, 0.85–1.02). Corrected logs in [`results/zero_fix/`](results/zero_fix/comparison_log.txt) |
 | E22 | The growth of clones, which the cell model only infers, measured directly: two public tables of blood clones followed for years in the same people (about 800 and 740 clones) | The typical clone grows by 7 % a year in one cohort (6–8 %; doubling in ten years) and 4 % in the other (3–5 %); the model had inferred 9 %. Same size, the model a little high. Clones differ by mutated gene (4 to 10 % a year), which the model's single rate ignores; a quarter of clones shrink. These are blood clones, not clones of an organ: a check of size, not a proof ([log](results/clone_growth_measured_log.txt)) |
+| E23 | New leads drawn from the earlier work. Energy and size in the cell model: height (a taller body has more cells), resting pulse, the enzyme of lactic fermentation (LDH), calories of one day. Topology: the "voids" (second Betti number) of the complex of genes mutated together in 10,336 tumours | LDH goes with more deaths from cancer (×1.13 per standard deviation), and a hidden tumour may itself raise it; leaving out the first five years gives ×1.10, an interval that overlaps the first, so the data do not say which way the arrow points. Height: not shown here (the interval is wide and contains the published value). Pulse and calories: not shown. Tumours have three times more voids than chance (53 against 18) — combinations they avoid — but simply counting the groups of four genes sees the departure better: the topological number again fails the gate set in Part I ([size and energy log](results/cell_size_energy_log.txt), [topology log](results/comutation_topology_log.txt); leads in French: [`docs/PISTES-ENERGIE-TOPOLOGIE-GEOMETRIE.md`](docs/PISTES-ENERGIE-TOPOLOGIE-GEOMETRIE.md)) |
 
 **Reusable cell model.** The engine of E17–E18 is available as a standalone file, with an example and tests, for other work: [`cellmodel/`](cellmodel/README.md).
 
 Unweighted: these describe the people examined, not a population. Deaths, not diagnoses. Nothing about
-children. Pre-registrations: `protocol/PREREG-E1` to `PREREG-E22`; deviations and post-hoc checks, with
-their direction, in [`protocol/AMENDMENTS.md`](protocol/AMENDMENTS.md); ledger rows C-021 to C-042. A synthesis in French: [`docs/SYNTHESE-E1-E9.md`](docs/SYNTHESE-E1-E9.md). A second student book, in French and English, on what a personal risk model would need before being of use — a research proposal, not a health guide: [`paper/book2/`](paper/book2/README.md).
-Memos 21 to 40 to Dr Maurin (in French) in [`docs/MEMO-Dr-Maurin.md`](docs/MEMO-Dr-Maurin.md);
+children. Pre-registrations: `protocol/PREREG-E1` to `PREREG-E23`; deviations and post-hoc checks, with
+their direction, in [`protocol/AMENDMENTS.md`](protocol/AMENDMENTS.md); ledger rows C-021 to C-044. A synthesis in French: [`docs/SYNTHESE-E1-E9.md`](docs/SYNTHESE-E1-E9.md). A second student book, in French and English, on what a personal risk model would need before being of use — a research proposal, not a health guide: [`paper/book2/`](paper/book2/README.md).
+Memos 21 to 41 to Dr Maurin (in French) in [`docs/MEMO-Dr-Maurin.md`](docs/MEMO-Dr-Maurin.md);
 course module 8 in [`cours/08-exposition-revenu-horloges.md`](cours/08-exposition-revenu-horloges.md).
 
 ## ⚠️ Open items
@@ -363,6 +364,9 @@ python3 -I sim/required_n.py                 # refutes the sample-size story
 python3 -I sim/boundary_proximity.py         # what actually drives it
 python3 -I sim/ci_width_floor.py             # the impossible intervals
 python3 -I sim/estimand_precision.py         # why the reversal was retracted
+python3 cellmodel/example.py                 # the cell model on its own
+python3 -P sim/clone_growth_measured.py --selftest   # E22, on simulated clones
+python3 -P sim/comutation_topology.py --selftest     # E23, Betti numbers of known shapes
 ```
 
 Study I's full set takes roughly 5 h on 2 cores. Seeds fixed throughout. The

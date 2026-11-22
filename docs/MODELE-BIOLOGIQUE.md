@@ -326,6 +326,32 @@ vérification qu'un de ses nombres a une taille réaliste. Aucune table
 publique de clones d'organe, de polypes ou d'organoïdes suivis pendant
 des années n'a été trouvée.
 
+## Taille du corps et énergie dans le modèle (E23)
+
+Quatre pistes, chacune un seul coefficient sur le taux des premières
+altérations. Seuil corrigé pour quatre pistes.
+
+| Piste | Effet sur le taux de décès par cancer | Verdict |
+|---|---|---|
+| Taille (puissance : 3 si le cancer suit le nombre de cellules) | puissance +0,8 (−0,7 à +2,3) ; ×1,05 par 10 cm | non montré |
+| LDH, enzyme de la fermentation lactique | ×1,13 par écart-type (1,06–1,20) | passe |
+| Pouls au repos | ×1,08 par écart-type | sous le seuil |
+| Calories d'une journée | rien | rien (prévu) |
+
+- La LDH passe le seuil. En retirant les décès des cinq premières
+  années, l'effet tombe à ×1,10, juste sous le seuil : une tumeur
+  cachée peut élever la LDH. La cause peut être à l'envers. Mais les
+  deux valeurs (1,13 et 1,10) ont des intervalles qui se recouvrent :
+  la baisse elle-même n'est pas établie.
+- La taille n'est pas montrée : l'intervalle contient zéro et la valeur
+  publiée (environ 1,7). L'échantillon est trop petit pour trancher.
+- Le modèle ne dit pas sur quelle étape ces facteurs agiraient.
+
+Le même test a compté les « vides » (deuxième nombre de Betti) dans les
+combinaisons de gènes mutés de 10 336 tumeurs : trois fois plus que le
+hasard, mais un simple comptage le voit mieux. Détail :
+[`PISTES-ENERGIE-TOPOLOGIE-GEOMETRIE.md`](PISTES-ENERGIE-TOPOLOGIE-GEOMETRIE.md).
+
 ## Et les « cellules virtuelles » ?
 
 Depuis 2025, de grands modèles appris sur des millions de cellules
@@ -362,5 +388,5 @@ des personnes.
   une seule fois.
 - Il porte sur le décès par cancer, tous types confondus, chez des
   adultes américains, sans pondération.
-- Les vagues de test ont été lues plusieurs fois (E13 à E21 ; E22 utilise d'autres données).
+- Les vagues de test ont été lues plusieurs fois (E13 à E21, E23 ; E22 utilise d'autres données).
 - Il ne dit rien des cancers de l'enfant.

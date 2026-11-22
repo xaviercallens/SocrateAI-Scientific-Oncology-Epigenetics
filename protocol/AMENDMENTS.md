@@ -1239,3 +1239,82 @@ run again on the final file, with the same output. Notes:
   during it); that comparison was not redone here.
 - A quarter of the clones shrink over the follow-up. The model has one
   net rate; this spread is not in it.
+
+## E23 — size, energy, and the second Betti number (2026-11-22)
+
+- One run of each part, as registered. Part A: A2, A3, A5 CONFIRMED;
+  A1, A4 REFUTED. Part B: T1 CONFIRMED; T2 REFUTED (as predicted);
+  T3 REFUTED (predicted CONFIRMED).
+- T3 failed by degeneracy, not by evidence against its idea. Its
+  registered measure was the number of pairs at k = 5; all 435 pairs
+  are faces in the data and in every random table of both references,
+  so both z are 0. The measure was badly chosen at registration (no
+  count had been looked at). The verdict stands as REFUTED and is not
+  re-run on another measure. Read-outs printed by the same run, which
+  carry no verdict: against the reference that ignores the cancer
+  type, beta_2 at k = 5 has z = +9.3 (against +3.8 stratified) and
+  triples z = -11.1 (against -4.4). Direction: ignoring the cancer
+  type inflates the departure, as the idea of T3 said.
+- The five avoided quadruples named in the log (for instance KRAS +
+  FAT1 + SMARCA4 + STK11: every three together in at least 15
+  tumours, the four in 4) are descriptive. None was tested one by
+  one; nothing says the four together are lethal for a cell.
+- No post-hoc check was run.
+- A2 is CONFIRMED by its letter (the interval of the power, -0.72 to
+  +2.33, overlaps 1 to 3) but the interval also contains 0: the sample
+  does not tell a power of 0 from a power of 1.7 or 2.3. A2 says
+  little. The value 3 (cancer in exact proportion to the number of
+  cells of a body of the same shape) lies just outside the interval.
+- Post-hoc arithmetic on the width of that interval (no new look at
+  the data; standard error 0.78): a true power of 3 would have passed
+  the bar about nine times in ten with these 1,026 deaths; a true
+  power of 1.7 needs about 2,400 deaths to pass four times in five.
+  Declared after the result; it carries no verdict.
+- After the run the owner pointed to the programme's summary document
+  (Parts I to VI). Its three lessons (selection after the fact makes
+  signal; prior knowledge before algorithms on small samples; the
+  number of events bounds everything) are used to frame the leads
+  document. No computation was added or changed.
+- Lactate dehydrogenase passes on the whole follow-up (likelihood
+  ratio 15.34) and falls to 6.21 with the first five years left out,
+  against a bar of 6.24. Direction: towards a part of the signal
+  coming from tumours already present at the examination. That
+  read-out is fitted on a different sample (entry five years after the
+  examination) and carries no verdict.
+- Correction of that reading, after the owner pointed to the
+  programme's note on surrogate endpoints (direction D1, 7 November
+  2026: an ordering of nested strata cannot be read without their
+  intervals; publish the interval and withhold the label). The two
+  coefficients are +0.121 [+0.061, +0.182] and +0.092 [+0.020,
+  +0.164]: the intervals overlap almost entirely, so a weakening is
+  not established. Arithmetic on the printed numbers, done after the
+  result: with the same coefficient and 753 deaths instead of 1,033
+  the likelihood ratio would be about 11; the observed 6.21 adds the
+  lower coefficient. Neither "the signal comes from hidden tumours"
+  nor the contrary can be said. The same holds for the pulse (+0.073
+  then +0.021) and for height in men and in women (+0.41 and +1.43):
+  not ordered.
+- Same rule for Part B: with 200 random tables a z is known to a few
+  tenths, and the null distribution of beta_2 at k = 5 is not normal
+  (18.1 +/- 9.2, never negative). T2 says that beta_2 does not do
+  better than the counts; it does not establish that the counts do
+  clearly better. The z of beta_2 at the four nested thresholds
+  (+5.3, +3.8, +7.7, +0.7) are not ordered.
+- Pulse: 5.59 on the whole follow-up, 0.33 with the first five years
+  left out. Same direction.
+- Part B: all 435 pairs of the 30 genes are faces at k = 3, 5 and 10.
+  beta_0 is 1 and beta_1 is 0 at k = 3 and 5 in the data and in every
+  random table. The number of avoided triples is then 4,060 minus the
+  number of triples: the two carry the same information (z of opposite
+  sign, same size).
+- Part B: the direction of T1 was not predicted. Observed: more voids
+  than the reference (53 against 18.1), with fewer triples and fewer
+  quadruples than the reference. The departure is seen at least as
+  well by the plain counts (|z| 5.0 and 4.4 against 3.8): the gate of
+  Part I is not cleared.
+- Part B, read-out at k = 20: beta_1 = 36 against 5.3 (z = +13.4) and
+  quadruples z = +9.4, while beta_2 does not depart (z = +0.7). The
+  primary threshold was k = 5; this is not a verdict.
+- The tumour table was fetched through the storage endpoint named in
+  the datahub repository (the files in the repository are pointers);
+  the checksum registered beforehand matched (K1).
