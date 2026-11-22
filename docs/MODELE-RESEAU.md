@@ -1,6 +1,6 @@
 # Un troisième modèle : l'organe comme réseau de cellules, avec le système immunitaire
 
-*22 novembre 2026. Proposition, pas un résultat. Aucun calcul n'a été fait sur ce modèle.
+*22 novembre 2026. Proposition écrite avant tout calcul ; les trois tests E38, E39 et E40 ont été lancés depuis (résultats en section 7 bis, 23 novembre 2026).
 Rédigé par un modèle de langage (Claude) à la demande de Xavier Callens, à partir de trois
 revues de littérature et d'une recherche de données faites le même jour par des agents ; non
 relu par une personne. Aucune affirmation clinique ou thérapeutique.*
@@ -240,7 +240,7 @@ et l'immunothérapie (NeoTRIP) exige une demande d'accès et interdit la redistr
   l'extérieur (SIR), au lieu d'être ajustée.
 - **La couche duale D accueille R sans paramètre libre** à l'étage 1.
 
-## 7. Trois tests possibles, dans l'ordre (aucun n'est enregistré)
+## 7. Trois tests possibles, dans l'ordre (proposés le 22 novembre ; enregistrés et lancés depuis, voir 7 bis)
 
 | Test | Données | Question | Pourquoi d'abord |
 |---|---|---|---|
@@ -254,6 +254,29 @@ Règles inchangées :
 3. Amendement avant le lancement.
 4. Une seule exécution.
 5. Un garde-fou en échec rend le test non informatif.
+
+## 7 bis. Ce que les trois tests ont donné (23 novembre 2026)
+
+Chaque test a été pré-enregistré seul, audité par un agent indépendant, puis lancé une seule fois.
+Niveau C (calculé), relu par des agents, pas par une personne.
+
+| Test | Étage | Verdicts | En une phrase |
+|---|---|---|---|
+| E38 (C-060) | R-pop | A1 réfuté ; A2 confirmé ; V réfuté ; W non informatif ; lien linéaire réfuté ; lien « en queue » survit | Le tableau des greffés prédit l'ordre du tableau VIH à un facteur commun près, mais pas sous la forme stricte à un seul facteur ; si R-pop est juste, l'effet des lymphocytes sur la mort par cancer est d'environ 0,03 par écart-type, trop petit pour E37. Cette dernière partie était fixée d'avance par l'algèbre (l'audit l'a montré avant le lancement) : elle teste les liens, pas les données. |
+| E39 (C-061) | R-tissu | topologie (P1, P1-CD8) non informative ; marqueurs spécifiques confirmés ; marqueurs génériques réfutés | Le contrôle positif de la topologie a échoué (anneau planté retrouvé dans 67 % des images, 80 % exigés), comme annoncé avant le lancement : la survie n'a jamais été lue contre le score d'anneau. La question des nombres de Betti reste ouverte. Pour le sein, ER, HER2, PAM50 et IntClust apportent de l'information ; fraction immunitaire, densité CD8 et Ki-67 n'ajoutent rien au-delà. |
+| E40 (C-059) | R-thérapie | réponses connues retrouvées ; P1 réfuté ; P2 non informatif | L'ordre prédit par R est vu (désert 20 %, exclu 25 %, inflammé 31 % de répondeurs) mais la pente est loin de la taille enregistrée (rapport de cotes 1,32 par étape, p = 0,17). Les marqueurs génériques (charge mutationnelle, néoantigènes) tiennent. |
+
+Ce qu'il en reste pour R :
+- **Le sens tient, les tailles non.** E38 (A2) et E40 vont dans le sens du modèle ; les formes
+  strictes (un seul facteur, une pente de 2 par étape) sont réfutées.
+- **Il prédit des effets petits** sur la mortalité par cancer toutes causes, ce qui rend compatibles
+  les résultats nuls d'E25 et d'E37. C'est une cohérence, pas une preuve : elle venait en partie de
+  l'algèbre.
+- **La topologie n'a pas encore été testée sur la survie.** Notre contrôle n'avait pas la puissance
+  voulue ; un nouveau test demanderait un nouveau plan, enregistré avant d'être lancé, et non une
+  retouche de celui-ci.
+- **Générique ou spécifique dépend de la question.** Les marqueurs spécifiques l'emportent pour la
+  survie du cancer du sein (E39), les marqueurs génériques pour la réponse à l'immunothérapie (E40).
 
 ## 8. Ce que Lean 4 peut vérifier ici (sans rien dire des données)
 
