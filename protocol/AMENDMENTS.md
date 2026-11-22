@@ -1369,3 +1369,36 @@ people.**
 - The simulation of the self-test was rewritten once (exact ages
   recorded in whole years, realistic risks) after its first version
   made every comparison fail for reasons unrelated to the method.
+
+## E25 — couplings from below (2026-11-22)
+
+Written before the real run.
+
+- **No deviation from the registered design.** Two implementation
+  points, without direction: the likelihood is summed over six chunks
+  of people in parallel (same value); the optimiser is a quasi-Newton
+  search followed by a short simplex polish (E23 used a long simplex).
+- **What the method can see (self-test, simulated people).** A planted
+  effect of a personal factor on conversion (−0.30 per SD) is kept
+  (−0.28), replicated on the locked control, and stays with the first
+  five years left out; 0 of 20 shuffled loops keeps anything. Sites are
+  **not** told apart cleanly: the same planted effect gives likelihood
+  ratios of 29.9 on conversion, 25.5 on clonal growth and 15.4 on
+  initiation — so a kept term says "this factor goes with the rate",
+  not "it acts on this site" (as in E18). A planted rise of conversion
+  with age at 0.044 per year is found with only 483 deaths (0.049
+  [0.036, 0.062]), and where none was planted the thymic rate is
+  rejected (likelihood ratio 110): in simulation the rise **can** be
+  told from g, against what the pre-registration expected. The
+  registered prediction for A1 and A2 is left as written.
+- **Cross-check with the R package `msce` (tier L).** With constant
+  parameters our engine reproduces the package's published test values
+  to ten digits. With a one-year change of the conversion rate, the
+  package's formula (ported by us to Python; the port reproduces the
+  package's own "spikes" test value) differs from our engine by 0.05 %
+  on the log-survival; a direct numerical integration of the backward
+  equation agrees with our engine to ten digits. We did not determine
+  the reason (a different convention for a time-varying conversion
+  rate is possible) and make no claim about the package. A change of
+  the division rate alone cannot be written in our three-number model.
+  Two tests added to `cellmodel/` (21 pass).

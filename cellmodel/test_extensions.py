@@ -144,3 +144,37 @@ def test_registry_carries_sources_and_refuses_numbers_without_one():
         tissues.register(tissues.get("prostate_diagnosis_us_men"))
     with pytest.raises(KeyError):
         tissues.get("unknown tissue")
+
+
+# ---- agreement with another implementation, and with the equation itself ------------------
+
+def test_two_stage_engine_reproduces_the_published_test_values_of_the_r_package_msce():
+    # tests/testthat/test_tsce.R of msce 1.0.2 (C. Simonetto, GPL >= 2): constant parameters, the expected numbers only are quoted.
+    # msce's gamma is alpha - beta, so our g is gamma - nu1; our model takes alpha = 1 as the unit (r is N nu0 / alpha, rho is alpha nu1).
+    nnu0, alpha, gamma, nu1 = 1e-2, 1.0, 0.1, 1e-6
+    assert abs(-float(two.cumulative_hazard(100.0, nnu0 / alpha, gamma - nu1, alpha * nu1)) / -0.01164061 - 1) < 1e-6
+    assert abs(float(two.hazard(100.0, nnu0 / alpha, gamma - nu1, alpha * nu1)) / 0.0006881582 - 1) < 1e-6
+
+
+def test_periods_on_each_site_agree_with_a_direct_integration_of_the_backward_equation():
+    # x(s) = P(no malignant cell by T from one initiated cell at s) - 1 ; dx/ds = -(x^2 + g x - rho) ; ln S = integral of r x
+    def direct(T, r, g, rho, n=40000):
+        h, x, total, s = T / n, 0.0, 0.0, T
+        for _ in range(n):
+            m = s - h / 2
+            f = lambda y: -(y * y + g(m) * y - rho(m))
+            k1 = f(x); k2 = f(x - h / 2 * k1); k3 = f(x - h / 2 * k2); k4 = f(x - h * k3)
+            new = x - h / 6 * (k1 + 2 * k2 + 2 * k3 + k4)
+            total += r(m) * h * (x + new) / 2
+            x, s = new, s - h
+        return -total
+
+    step = lambda base, lo, hi, mult: (lambda s: base * mult if lo < s <= hi else base)
+    flat = lambda v: (lambda s: v)
+    for site, mult in (("r", 10.0), ("g", 3.0), ("rho", 10.0)):
+        per = [Period(60, 70, site, np.log(mult))]
+        exact = float(two.cumulative_hazard(100.0, 1e-2, 0.1, 1e-6, per))
+        ref = direct(100.0, step(1e-2, 60, 70, mult) if site == "r" else flat(1e-2), step(0.1, 60, 70, mult) if site == "g" else flat(0.1),
+                     step(1e-6, 60, 70, mult) if site == "rho" else flat(1e-6))
+        assert abs(exact / ref - 1) < 1e-6
+        assert abs(exact / float(two.cumulative_hazard(100.0, 1e-2, 0.1, 1e-6)) - 1) > 0.01          # the period does change the answer
