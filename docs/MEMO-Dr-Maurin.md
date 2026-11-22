@@ -2267,3 +2267,67 @@ publication avec ces résultats.
 Bien à toi,
 Xavier
 
+
+## Quarante-huitième envoi — 23 novembre 2026
+
+Cher Henry,
+
+**1. Ce qui a été fait depuis le dernier mémo**
+- Le test sur une prise de sang courante est fait : 32 mesures, dont
+  14 jamais regardées dans ce travail.
+- J'ai ajouté un troisième modèle, entre le modèle statistique et le
+  modèle des cellules : l'organe vu comme un réseau de cellules, avec
+  le système immunitaire qui en élimine une partie.
+- Trois tests de ce modèle, écrits à l'avance et lancés une seule fois
+  chacun : sur les greffés et les personnes vivant avec le VIH, sur des
+  images de tumeurs du sein, et sur des patients traités par
+  immunothérapie pour un cancer de la vessie.
+
+**2. Ce que cela établit, et ce que cela n'établit pas**
+- **La prise de sang.** Aucune nouvelle mesure n'est gardée. Seule la
+  largeur de distribution des globules rouges (RDW) va avec plus de
+  décès par cancer, mais aussi avec les autres décès : elle dit l'état
+  général. Les phosphatases alcalines ne tiennent pas.
+- **Greffés et VIH.** Les cancers en excès chez les greffés prédisent
+  bien ceux en excès chez les personnes vivant avec le VIH, à un facteur
+  commun près. Mais la forme la plus simple du modèle est rejetée, et
+  je ne vois pas que les cancers liés à un virus suivent une autre
+  règle. Si le modèle est juste, l'effet des lymphocytes sur la mort
+  par cancer est très petit, trop petit pour nos données : cela
+  expliquerait nos résultats nuls. Cette partie découle surtout du
+  calcul, ce n'est pas une preuve.
+- **Tumeurs du sein.** La question de la « forme » de l'arrangement des
+  lymphocytes dans la tumeur n'a pas pu être posée : le contrôle de mon
+  outil a échoué, comme je l'avais annoncé avant de lancer le test. En
+  revanche, les marqueurs propres au sein (récepteurs aux œstrogènes,
+  HER2, sous-types) apportent de l'information sur la survie ; les
+  marqueurs généraux (part de cellules immunitaires, lymphocytes CD8,
+  Ki-67) n'ajoutent rien au-delà.
+- **Immunothérapie (vessie).** Les répondeurs sont plus nombreux quand
+  les lymphocytes entrent dans la tumeur (31 %) que quand ils restent
+  au bord (25 %) ou sont absents (20 %). L'ordre prévu est là, mais
+  l'écart est bien plus petit que prévu et peut venir du hasard. La
+  charge en mutations de la tumeur, elle, compte nettement.
+
+**3. Ce qui reste incertain, et pourquoi**
+- Un seul essai, sans groupe témoin, pour l'immunothérapie : on ne
+  sait pas si ces marqueurs disent la réponse au traitement ou
+  seulement le pronostic.
+- Les chiffres des greffés et du VIH sont recopiés d'articles ; je ne
+  sais pas encore si j'ai le droit de publier ce tableau.
+- Rien de tout cela ne dit quoi que ce soit pour un patient : ce sont
+  des associations dans des groupes.
+
+**4. Ma question pour toi**
+1. Quand tu regardes une biopsie, la place des lymphocytes (dans la
+   tumeur, au bord, absents) change-t-elle ce que tu en penses ?
+2. Le RDW est-il, pour toi, un signe d'état général plutôt qu'un
+   signe d'un organe en particulier ?
+3. Chez les greffés que tu as suivis, quels cancers voyais-tu le plus ?
+
+**5. Prochaine étape**
+Mettre ces résultats dans les livres d'Aurélia, puis une version 2 de
+la publication, quand j'aurai un nouvel accès à Zenodo.
+
+Bien à toi,
+Xavier
