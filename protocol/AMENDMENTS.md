@@ -1633,3 +1633,21 @@ Written before any real run of E27 to E32.
   are not redistributed.
 - One run. The script has no guard against a second launch; it will
   not be launched twice.
+
+## The loop after the runs of E28, E29 and E32 (2026-11-22)
+
+- **E28: UNINFORMATIVE** by its power gate (smallest power 0.414 for a
+  floor of 0.80). The real slope was not computed.
+- **E29: UNINFORMATIVE**: safeguard K6 (power on the real design with a
+  simulated outcome) failed, 0 of 20 planted worlds confirmed. No real
+  outcome was read.
+- **Stop rule applied.** Two tests in a row without answer by their own
+  power gate: E30 and E31 stay registered and are not run. The lack is
+  in the data, not in the ideas.
+- **E32** (run by the owner's decision): KA confirmed, H1 refuted, H0′
+  and H2 uninformative, all four as predicted. Nothing kept.
+- **E27** was still computing when this was written; its four first
+  safeguards had passed. Its result is recorded separately.
+- **Tally so far:** three verdict lines read on real outcomes (KA, H1
+  of E32; none for E28 and E29), none of them a new term kept. At 5 %
+  each, 0.15 false positive was expected among three.

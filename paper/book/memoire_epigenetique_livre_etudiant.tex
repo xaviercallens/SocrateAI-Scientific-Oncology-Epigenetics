@@ -35,7 +35,7 @@
 \raggedright
 \textbf{Non évalué par les pairs.} Ce texte est une prépublication soumise à relecture. À
 la date ci-dessus, \textbf{aucune personne n'a relu} le texte, la recopie du modèle publié
-qu'il utilise, ni les démonstrations. STATUSLINE
+qu'il utilise, ni les démonstrations. STATUSLINE Le Dr Maurin a commenté de vive voix les mémos du 21 novembre 2026 (section « Les réponses du Dr Maurin ») ; il n'a pas relu ce livre.
 
 \textbf{Rédigé par une IA.} Le texte, le code, les lectures d'articles et les démonstrations
 ont été produits par un grand modèle de langage (Claude, Anthropic) travaillant sous la
@@ -1123,8 +1123,8 @@ Tout y est de niveau~C, sauf mention contraire. Elle a été écrite par un mod�
 et n'a pas été relue par une personne.
 
 \begin{warnbox}{À lire avant d'aller plus loin}
-Rien dans cette partie n'est un avis médical. Aucun marqueur décrit ici ne détecte un
-cancer. Rien ici ne doit orienter une prise de sang, un régime ou une décision de soin.
+Rien dans cette partie n'est un avis médical. Aucune des mesures décrites ici ne détecte un
+cancer ; les marqueurs tumoraux de la clinique (PSA et autres) n'ont pas été testés. Rien ici ne doit orienter une prise de sang, un régime ou une décision de soin.
 \end{warnbox}
 
 \section{Une chaîne de quatre maillons}
@@ -2996,6 +2996,84 @@ la conclusion (E4).
 \end{keybox}
 
 %======================================================================
+
+\section{Les réponses du Dr Maurin (22 novembre 2026)}
+\label{sec:maurin}
+Le Dr Maurin a commenté de vive voix les mémos du 21 novembre. C'est la première relecture
+humaine de ce travail. Elle porte sur les questions et les résultats résumés, pas sur les
+calculs ni sur ce livre. Le compte rendu a été rédigé à partir d'une transcription
+automatique ; il ne l'a pas encore relu. Ses remarques sont des avis d'expert : aucune n'a
+été confrontée ici à la littérature \tierX.
+
+\begin{keybox}{Ce qu'il corrige dans notre texte}
+\begin{itemize}
+\item \textbf{Les marqueurs sanguins existent.} PSA pour la prostate, antigène
+carcino-embryonnaire pour le côlon, d'autres encore. Ils servent surtout à suivre
+l'évolution d'un cancer et l'effet d'un traitement ; un taux élevé ne veut pas dire que l'on
+fera un cancer. Nous n'avions testé aucun de ces marqueurs : nous ne pouvions donc rien en
+dire, et nos phrases ont été réécrites.
+\item \textbf{Tout le monde est exposé aux perturbateurs endocriniens}, et leur effet ne
+suit pas forcément la dose : une faible dose peut suffire, et les produits peuvent se
+renforcer entre eux. Nos tests comparaient des doses et supposaient un effet régulier.
+« Non montré » reste vrai, mais c'est plus faible que nous ne l'avions écrit : la forme
+d'effet qu'il décrit n'a pas été cherchée.
+\item \textbf{Le revenu, c'est aussi les soins.} Les personnes à bas revenu sont
+diagnostiquées plus tard et moins soignées. Notre critère est le décès : l'écart de revenu
+peut donc ne rien devoir aux cellules.
+\end{itemize}
+\end{keybox}
+
+\emph{Là où son avis et nos données diffèrent.} Il tient pour « connu et prouvé » que des
+perturbateurs endocriniens induisent des cancers hormonodépendants. Nos données ne le
+montrent pas ; elles mêlent tous les cancers et ne comptent que les décès, ce qui n'est pas
+le bon critère pour sa phrase. Nous n'avons lu aucune source à l'appui, et nous ne
+l'affirmons donc pas. Il tient aussi pour vrais un effet tardif du tabac, une fragilité
+héritée (génomique, fœto-maternelle, et de milieu partagé) et une immunité qui faiblit avec
+l'âge ; nos tests ne les ont pas retenus, avec une seule prise de sang par personne et sans
+antécédents familiaux. Les deux lectures sont consignées.
+
+\emph{Là où il rejoint les données.} Manger bio ne protège pas des pesticides (le label ne
+garantit pas l'absence ; on en reçoit par l'air et la maison ; qui mange bio mange plus de
+fruits et de légumes). Pour le tabac, c'est la durée qui compte. L'horloge épigénétique dit
+peu : elle reflète l'influence du dehors sur le corps, et dépend de chacun. Le cadmium
+n'est qu'un composant parmi un millier, selon lui, et marque autant la quantité fumée.
+Dans l'obésité, l'inflammation compte plus que le sucre.
+
+\emph{Ce que ses remarques demandent au modèle.} Quatre tests, proposés et non lancés :
+la quantité fumée par un seuil vers 15 cigarettes par jour ; un effet des perturbateurs qui
+ne suit pas la dose, et les mélanges ; la gamma-GT, mesurée chez tous ; le bio à quantité de
+fruits et légumes égale.
+
+\section{La boucle du 22 novembre (E27 à E32)}
+Six tests ont été préparés pour chercher ce qui manque au modèle dual. Chacun calcule
+d'abord, sur des données simulées, s'il \emph{pourrait} voir l'effet cherché. S'il ne le
+peut pas, il s'arrête sans lire le résultat réel.
+\begin{center}\small
+\begin{tabular}{p{0.07\textwidth}p{0.4\textwidth}p{0.42\textwidth}}
+\toprule
+Test & Question & Résultat\\
+\midrule
+E28 & Dans le sang d'une personne, les clones se freinent-ils les uns les autres ? &
+\textbf{Sans réponse} : puissance 0,41 pour un plancher de 0,80. Résultat réel non calculé.\\
+E29 & Les sites de méthylation que l'on trouve dans les deux états reviennent-ils moins
+bien après un traitement ? & \textbf{Sans réponse} : un effet planté n'est retrouvé dans
+aucun de 20 mondes simulés. Résultat réel non lu.\\
+E30, E31 & Taille de la niche des cellules souches ; combinaisons de gènes évitées &
+\textbf{Non lancés} : deux tests de suite sans réponse arrêtent la boucle, par une règle
+écrite à l'avance.\\
+E32 & Sur un essai clinique dont la réponse est publiée (987 patientes), la méthode
+retrouve-t-elle ce qui est connu ? & La réponse publiée est retrouvée (rapport 19,07 pour
+une barre de 3,84). Un score de prolifération n'ajoute rien une fois la classe de la
+tumeur connue (4,70 pour 5,73), comme prévu. Deux étapes sans puissance.\\
+E27 & Chaque facteur est-il propre au décès par cancer ? & Enregistré ; calcul en cours
+à la date de cette version.\\
+\bottomrule
+\end{tabular}
+\end{center}
+Le résultat le plus utile est une mesure du bruit. Sur des données sans aucun signal, la
+règle « garder ce qui prédit un peu mieux » garde quelque chose dans 17 \% des boucles.
+Avec les barres fixées à l'avance, 1,7 \%. E32 ne dit rien d'aucun traitement.
+
 \part{Ce qui a échoué, et ce qui n'est pas établi}
 
 \chapter{Douze erreurs, et comment chacune a été vue}
