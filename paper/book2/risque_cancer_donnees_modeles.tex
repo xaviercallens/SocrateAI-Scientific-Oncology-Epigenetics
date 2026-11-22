@@ -1650,6 +1650,322 @@ prostate dans E24-b) pour ne pas l'attribuer aux cellules. Ce nombre ne dit pas 
 part est un vrai surcroît de maladie.
 \end{exbox}
 
+\section{Sept dessins à refaire soi-même}
+Chacun des sept petits programmes ci-dessous tient en vingt lignes et dessine une figure. Ils
+sont écrits en Python, avec deux bibliothèques courantes (\texttt{numpy} pour calculer,
+\texttt{matplotlib} pour dessiner). On les copie dans un fichier, on lance
+\texttt{python3 fichier.py}, puis on change un nombre et on regarde ce qui bouge. Ils se
+trouvent aussi dans le dépôt, dossier \texttt{paper/figdual/fr}.
+
+\begin{warnbox}{Ce que sont ces programmes}
+Des jouets pour comprendre : formules simplifiées et personnes simulées. Ce ne sont pas les
+analyses du programme, et leurs sorties ne sont pas des résultats. Quand un nombre est
+inventé pour le jouet, c'est écrit.
+\end{warnbox}
+
+\subsection*{Dessin 1 --- Le nénuphar : ce qui double}
+\emph{Principe biologique.} Un clone est une famille de cellules issues d'une seule. Si
+chaque cellule a, chaque année, un peu plus de chances de se diviser que de mourir, la
+famille grandit en proportion de sa taille.
+\begin{center}\includegraphics[width=0.86\textwidth]{../figdual/fr/fig1.pdf}\end{center}
+\emph{Ce qu'il faut voir.} À gauche, presque rien pendant quarante ans, puis tout. À droite,
+la même courbe sur une échelle où chaque graduation multiplie par dix : c'est une droite.
+Une droite sur cette échelle veut dire « doublement à intervalles réguliers ». \emph{À
+essayer :} mettre $g = 0{,}198$ (prostate, E24-b) puis $0{,}048$ (mélanome).
+{\footnotesize
+\begin{verbatim}
+import numpy as np, matplotlib.pyplot as plt
+
+g = 0.088                              # croissance du clone, par an
+t = np.linspace(0, 70, 200)            # années
+N = np.exp(g * t)                      # taille du clone (1 cellule au départ)
+print("doublement:", round(np.log(2) / g, 1), "années")
+
+fig, (a, b) = plt.subplots(1, 2, figsize=(8, 3))
+a.plot(t, N, "k");     a.set_title("échelle ordinaire")
+b.semilogy(t, N, "k"); b.set_title("échelle des doublements")
+for ax in (a, b):
+    ax.set_xlabel("années"); ax.set_ylabel("taille du clone")
+plt.tight_layout(); plt.savefig("fig1.pdf")
+\end{verbatim}}
+
+\subsection*{Dessin 2 --- Le hasard : la plupart des clones s'éteignent}
+\emph{Principe biologique.} Une cellule initiée n'est pas condamnée à former un clone. Tant
+que la famille est petite, quelques morts de suite suffisent à l'éteindre.
+\begin{center}
+\begin{tikzpicture}[font=\small,cell/.style={circle,draw,fill=gray!30,minimum size=0.55cm}]
+\node[cell] (c) at (0,0) {};
+\node[cell] (d1) at (4.2,0.9) {}; \node[cell] (d2) at (4.9,0.9) {};
+\node[cell] (s) at (4.5,0) {};
+\node[cell,dashed,fill=white] (x) at (4.5,-0.9) {};
+\draw[->,thick] (c) -- node[above,sloped]{se divise : $b = 0{,}288$} (d1);
+\draw[->] (c) -- node[above]{reste} (s);
+\draw[->,thick] (c) -- node[below,sloped]{meurt : $d = 0{,}200$} (x);
+\node[right,align=left] at (5.8,0) {$g = b - d = 0{,}088$ par an};
+\end{tikzpicture}
+\end{center}
+Seul $g = 0{,}088$ vient des données. Les deux nombres $b$ et $d$ sont \emph{inventés} pour
+le jouet : les données ne voient que leur différence.
+\begin{center}\includegraphics[width=0.86\textwidth]{../figdual/fr/fig2.pdf}\end{center}
+\emph{Ce qu'il faut voir.} Sur 300 clones partis d'une cellule, environ deux sur trois
+disparaissent, presque tous dans les premières années. Ceux qui survivent sont ceux qui ont
+eu de la chance au début ; ils passent donc au-dessus de la droite en tirets. C'est pour
+cela que le calcul exact du modèle tient compte de l'extinction, et que la formule
+simplifiée ne suffit pas aux grands âges. \emph{À essayer :} garder $g$ et prendre
+$b = 0{,}488$, $d = 0{,}400$ : des cellules qui se renouvellent vite s'éteignent plus souvent.
+{\footnotesize
+\begin{verbatim}
+import numpy as np, matplotlib.pyplot as plt
+
+rng = np.random.default_rng(1)
+b, d = 0.288, 0.200                    # par cellule et par an : divisions, morts
+years, clones = 60, 300
+N = np.ones(clones, dtype=int)         # chaque clone part d'une cellule
+H = [N.copy()]
+for _ in range(years):
+    N = N + rng.binomial(N, b) - rng.binomial(N, d)   # une année de hasard
+    H.append(N.copy())
+H = np.array(H).astype(float)
+dead = (H[-1] == 0).mean()
+print("clones éteints:", round(100 * dead), "%")
+
+H[H == 0] = np.nan                     # un clone éteint n'est plus tracé
+plt.figure(figsize=(8, 3.2))
+plt.semilogy(H[:, :60], color="gray", lw=0.7)
+plt.semilogy(np.exp((b - d) * np.arange(years + 1)), "k--", label="sans hasard : exp(g t)")
+plt.xlabel("années"); plt.ylabel("cellules du clone"); plt.legend()
+plt.title("300 clones nés d'une cellule (%d %% éteints)" % round(100 * dead))
+plt.tight_layout(); plt.savefig("fig2.pdf")
+\end{verbatim}}
+
+\subsection*{Dessin 3 --- Les trois nombres : lequel pèse le plus ?}
+\emph{Principe.} Le taux de cancer à un âge additionne tous les clones nés avant.
+L'initiation multiplie ; la croissance est dans l'exposant.
+\begin{center}\includegraphics[width=0.86\textwidth]{../figdual/fr/fig3.pdf}\end{center}
+\emph{Ce qu'il faut voir.} Doubler l'initiation double la courbe. Accélérer la croissance
+d'un quart la multiplie par 3,4 à 70 ans (c'est l'expérience de pensée 1). \emph{À
+essayer :} que faut-il comme valeur de $r$ pour rattraper la courbe en pointillé à 70 ans ?
+Et à 80 ans ?
+{\footnotesize
+\begin{verbatim}
+import numpy as np, matplotlib.pyplot as plt
+
+def rate(age, r=1.0, g=0.088, rho=1.0, lag=5):
+    t = np.maximum(age - lag, 0)       # 5 ans entre cellule maligne et décès
+    return r * rho * (np.exp(g * t) - 1) / g
+
+age = np.linspace(0, 80, 200)
+base = rate(age)
+plt.figure(figsize=(8, 3.2))
+plt.plot(age, base, "k", label="réglage de base")
+plt.plot(age, rate(age, r=2.0), "k--", label="initiation doublée")
+plt.plot(age, rate(age, g=0.110), "k:", label="croissance un quart plus rapide")
+plt.xlabel("âge (ans)"); plt.ylabel("taux (unité arbitraire)"); plt.legend()
+plt.tight_layout(); plt.savefig("fig3.pdf")
+print("taux à 70 ans multiplié par:", round(float(rate(70, g=0.110) / rate(70)), 1))
+\end{verbatim}}
+
+\subsection*{Dessin 4 --- Celui qui arrête de fumer}
+\emph{Principe biologique.} Dans le modèle, le tabac ne crée pas plus de clones : il fait
+grandir un quart plus vite ceux qui existent, tant que la personne fume (E17).
+\begin{center}\includegraphics[width=0.86\textwidth]{../figdual/fr/fig4.pdf}\end{center}
+\emph{Ce qu'il faut voir.} La bande grise est la période fumée. Après l'arrêt, la courbe en
+tirets ne rejoint jamais la courbe pleine, mais elle cesse de s'en écarter en proportion.
+À 65 ans, le jouet donne 1,6 fois et 2,7 fois le taux de celui qui n'a jamais fumé ; le vrai
+modèle, pour des profils inventés, donnait 1,5 et 2,9 fois sur dix ans. \emph{À essayer :}
+arrêter à 30 ans au lieu de 40.
+{\footnotesize
+\begin{verbatim}
+import numpy as np, matplotlib.pyplot as plt
+
+g, ages = 0.088, np.arange(0, 81)
+
+def rate(start, stop, more=0.25):
+    """Taux à chaque âge si les clones grandissent plus vite entre deux âges."""
+    gt = np.where((ages >= start) & (ages < stop), g * (1 + more), g)
+    G = np.concatenate([[0.0], np.cumsum(gt)])[:-1]       # croissance cumulée
+    return np.array([np.exp(G[a] - G[:a + 1]).sum() for a in ages])
+
+never, former, current = rate(0, 0), rate(18, 40), rate(18, 81)
+plt.figure(figsize=(8, 3.2))
+plt.plot(ages, never, "k", label="n'a jamais fumé")
+plt.plot(ages, former, "k--", label="a fumé de 18 à 40 ans")
+plt.plot(ages, current, "k:", label="fume depuis ses 18 ans")
+plt.axvspan(18, 40, color="gray", alpha=0.15)
+plt.xlim(30, 80); plt.xlabel("âge (ans)"); plt.ylabel("taux (unité arbitraire)"); plt.legend()
+plt.tight_layout(); plt.savefig("fig4.pdf")
+f, c = former[65] / never[65], current[65] / never[65]
+print("à 65 ans, fois jamais fumé:", round(f, 2), round(c, 2))
+\end{verbatim}}
+
+\subsection*{Dessin 5 --- Compter : 466 pour 497 attendus, est-ce grave ?}
+\emph{Principe.} Même si le modèle a parfaitement raison, le nombre de décès varie d'un
+monde possible à l'autre.
+\begin{center}\includegraphics[width=0.86\textwidth]{../figdual/fr/fig5.pdf}\end{center}
+\emph{Ce qu'il faut voir.} Le programme fabrique 20\,000 mondes où le modèle a raison. Dans
+environ 8 mondes sur 100, on compte 466 décès ou moins. Notre observation n'a donc rien
+d'extraordinaire. \emph{À essayer :} remplacer 497 par 50 : l'écart habituel devient 7, soit
+14 \% du total. Avec peu de décès, on ne sait presque rien.
+{\footnotesize
+\begin{verbatim}
+import numpy as np, matplotlib.pyplot as plt
+
+rng = np.random.default_rng(3)
+expected, observed = 497, 466
+worlds = rng.poisson(expected, 20000)  # 20 000 mondes où le modèle a raison
+print("écart habituel:", round(worlds.std(), 1), " sqrt:", round(expected ** 0.5, 1))
+print("mondes avec 466 décès ou moins:", round(100 * (worlds <= observed).mean(), 1), "%")
+
+plt.figure(figsize=(8, 3))
+plt.hist(worlds, bins=range(420, 580, 4), color="lightgray", edgecolor="gray")
+plt.axvline(expected, color="k", ls="--", label="attendu : 497")
+plt.axvline(observed, color="k", label="observé : 466")
+plt.xlabel("nombre de décès"); plt.ylabel("nombre de mondes"); plt.legend()
+plt.tight_layout(); plt.savefig("fig5.pdf")
+\end{verbatim}}
+
+\subsection*{Dessin 6 --- Le tailleur : D trouve ce que M ignore}
+\emph{Principe.} On fabrique un monde où un facteur multiplie le risque par 1,5, et un
+modèle M qui ne connaît pas ce facteur. D apprend ses retouches sur une moitié des
+personnes ; on lit sur l'autre moitié.
+\begin{center}\includegraphics[width=0.86\textwidth]{../figdual/fr/fig6.pdf}\end{center}
+\emph{Ce qu'il faut voir.} M seul annonce le bon nombre chez les non-exposés et trop peu
+chez les exposés (barre claire à 1,5). La retouche apprise par D vaut 1,47 : D a retrouvé
+le facteur caché, et il dit dans quel groupe M se trompe. Dans les vraies données (E26),
+toutes les retouches étaient indiscernables de 1. \emph{À essayer :} mettre le facteur à
+1,05 : avec combien de personnes D le voit-il encore ?
+{\footnotesize
+\begin{verbatim}
+import numpy as np, matplotlib.pyplot as plt
+
+rng = np.random.default_rng(2)
+n = 400000
+age = rng.uniform(40, 80, n)
+exposed = rng.random(n) < 0.3
+M = 0.002 * np.exp(0.088 * (age - 40))             # M ne connaît que l'âge
+truth = M * np.where(exposed, 1.5, 1.0)            # le monde : un facteur que M ignore
+deaths = rng.poisson(truth)
+learn = np.arange(n) < n // 2                      # une moitié pour apprendre, l'autre pour lire
+read = ~learn
+
+groups = {"non exposés": ~exposed, "exposés": exposed}
+alter = {k: deaths[m & learn].sum() / M[m & learn].sum() for k, m in groups.items()}
+oeM = [deaths[m & read].sum() / M[m & read].sum() for m in groups.values()]
+oeD = [deaths[m & read].sum() / (M[m & read].sum() * alter[k]) for k, m in groups.items()]
+print("retouches apprises:", {k: round(v, 2) for k, v in alter.items()})
+
+x = np.arange(2)
+plt.figure(figsize=(8, 3))
+plt.bar(x - 0.2, oeM, 0.4, color="lightgray", edgecolor="k", label="M seul")
+plt.bar(x + 0.2, oeD, 0.4, color="gray", edgecolor="k", label="D = M x retouche")
+plt.axhline(1, color="k", ls="--"); plt.xticks(x, list(groups))
+plt.ylabel("observé / attendu"); plt.legend(); plt.tight_layout(); plt.savefig("fig6.pdf")
+\end{verbatim}}
+
+\subsection*{Dessin 7 --- L'auto-ajustement face à une dérive}
+\emph{Principe.} Le monde dérive de 4 \% par vague (inventé). Le modèle figé s'éloigne ; le
+modèle recalé suit.
+\begin{center}\includegraphics[width=0.86\textwidth]{../figdual/fr/fig7.pdf}\end{center}
+\emph{Ce qu'il faut voir.} À gauche, la règle : quand on observe deux fois plus de décès
+qu'attendu, on ne double pas tout de suite ; le facteur monte avec le nombre de décès. À
+droite, les tirets (sans recalage) dérivent jusqu'à 1,4 ; le trait plein reste près de 1,
+avec le bruit du hasard. Dans les vraies données, il n'y avait pas de dérive : le recalage
+n'a rien amélioré (E26). \emph{À essayer :} mettre \texttt{strength=0} (on suit chaque
+vague aveuglément) puis une dérive nulle (\texttt{1.00 ** wave}) : le recalage aveugle
+ajoute alors du bruit.
+{\footnotesize
+\begin{verbatim}
+import numpy as np, matplotlib.pyplot as plt
+
+def factor(O, E, strength=50):
+    """Recalage rétréci : peu de décès, peu de correction."""
+    return (O / E) ** (O / (O + strength)) if O > 0 and E > 0 else 1.0
+
+rng = np.random.default_rng(4)
+level, without, with_ = 1.0, [], []
+for wave in range(10):
+    world = 1.04 ** wave               # le monde dérive de 4 % par vague
+    E = 400 * level                    # ce que le modèle attend
+    O = rng.poisson(400 * world)       # ce que l'on observe
+    without.append(O / 400); with_.append(O / E)
+    level *= factor(O, E)              # le niveau est recalé pour la suite
+
+fig, (a, b) = plt.subplots(1, 2, figsize=(8, 3))
+O = np.arange(1, 400)
+a.plot(O, [factor(o, o / 2) for o in O], "k")
+a.set_xlabel("décès observés (attendu : la moitié)")
+a.set_ylabel("facteur appliqué"); a.set_ylim(1, 2.05)
+b.plot(without, "k--o", label="sans auto-ajustement")
+b.plot(with_, "k-o", label="avec auto-ajustement")
+b.axhline(1, color="gray"); b.legend()
+b.set_xlabel("vague de données"); b.set_ylabel("observé / attendu")
+plt.tight_layout(); plt.savefig("fig7.pdf")
+\end{verbatim}}
+
+\section{Ce qui est nouveau, et ce qui ne l'est pas}
+\subsection*{Les briques existent toutes}
+Rien, dans le modèle dual, n'est une invention mathématique.
+\begin{itemize}
+\item Le modèle à deux étapes avec expansion clonale est celui de Moolgavkar, Venzon et
+Knudson.
+\item Le modèle statistique est un modèle de survie paramétrique flexible, écrit comme une
+régression de Poisson (Crowther et coll. 2014).
+\item Recaler, réviser, étendre : ce sont les trois gestes décrits dans la revue de Binuya
+et coll. (2022) sur la mise à jour des modèles de prédiction.
+\item Marier un modèle mécaniste et une couche apprise est une idée présente dans la
+littérature (Nicolò et coll. 2020 ; revue d'Eriksson et coll. 2026).
+\end{itemize}
+
+\subsection*{Ce qui est propre à ce travail}
+À notre connaissance --- et sans avoir fait de recherche systématique d'antériorité, ce
+qu'il faudrait faire avant de l'écrire dans un article --- quatre choses sont assemblées
+ici d'une façon que nous n'avons pas trouvée ailleurs.
+\begin{enumerate}
+\item \textbf{Trois constructions sur les mêmes personnes, avec les mêmes informations}, et
+des prévisions écrites avant de regarder. On ne compare pas un modèle biologique à un
+modèle statistique publié par d'autres sur d'autres données : on enlève toute excuse.
+\item \textbf{La statistique tournée vers la biologie, pas contre elle.} D'ordinaire, le
+modèle statistique est le concurrent du modèle mécaniste. Ici il devient son instrument de
+contrôle : chaque retouche de D est une question posée à la biologie.
+\item \textbf{Le modèle ne change que par une règle.} C'est le sens de « auto-optimisé » :
+une échelle à trois barreaux, du plus prudent au plus ambitieux.
+\begin{center}
+\begin{tikzpicture}[font=\small,box/.style={draw,rounded corners,align=center,minimum width=2.9cm,minimum height=0.95cm}]
+\node[box] (p) at (0,3) {prévoir};
+\node[box] (o) at (4.4,3) {observer};
+\node[box] (c) at (8.8,3) {comparer\\$O/E$, concordance};
+\node[box] (a) at (0,0) {recaler le niveau\\(rétréci)};
+\node[box] (b) at (4.4,0) {réviser\\(les retouches de D)};
+\node[box] (e) at (8.8,0) {étendre\\(un terme biologique\\de plus, s'il passe)};
+\draw[->,thick] (p)--(o); \draw[->,thick] (o)--(c);
+\draw[->,thick] (c.south) -- ++(0,-0.55) -| (a.north);
+\draw[->,thick] (c.south) -- ++(0,-0.55) -| (b.north);
+\draw[->,thick] (c.south) -- (e.north);
+\draw[->,thick] (a.west) -- ++(-0.6,0) |- (p.west);
+\node[below,align=center,font=\small\itshape] at (0,-0.6) {à chaque vague};
+\node[below,align=center,font=\small\itshape] at (4.4,-0.6) {si D bat M\\hors échantillon};
+\node[below,align=center,font=\small\itshape] at (8.8,-0.75) {si le terme passe\\la barre et se réplique};
+\end{tikzpicture}
+\end{center}
+Un terme biologique nouveau n'entre que s'il passe sa barre, bat un concurrent plus simple,
+se retrouve sur des personnes mises sous clé, et dépasse ce que le hasard produit dans des
+boucles rejouées sans signal.
+\item \textbf{Les refus sont consignés.} Six idées biologiques ont été proposées au
+modèle ; aucune n'est entrée (E25). Un modèle qui s'optimise en acceptant tout ce qui
+améliore un peu son score apprend le hasard ; celui-ci a surtout dit non.
+\end{enumerate}
+
+\subsection*{Ce que « auto-optimisé » ne veut pas dire}
+\begin{itemize}
+\item Pas une intelligence artificielle qui s'améliore seule. La règle est écrite par des
+personnes, à l'avance ; le programme l'applique.
+\item Pas une amélioration démontrée. Sur les vraies données, le recalage n'avait rien à
+corriger et n'a rien amélioré (E26). Son intérêt n'est montré, pour l'instant, que sur une
+dérive simulée (dessin 7).
+\item Pas un outil clinique. Le jour où des diagnostics par organe seront disponibles, c'est
+cette échelle qui dira, barreau par barreau, ce qu'il faut changer.
+\end{itemize}
+
 \section{Ce que le modèle dual n'est pas}
 \begin{itemize}
 \item Ce n'est pas un test de dépistage. Le critère est le décès par cancer, tous organes

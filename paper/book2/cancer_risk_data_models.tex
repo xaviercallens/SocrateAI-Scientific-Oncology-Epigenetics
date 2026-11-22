@@ -1564,6 +1564,317 @@ puts this change in a separate number (4.6 for the prostate in E24-b) so as not 
 attribute it to cells. That number does not say what share is a real excess of disease.
 \end{exbox}
 
+\section{Seven drawings to redo yourself}
+Each of the seven small programs below fits in twenty lines and draws one figure. They are
+written in Python, with two common libraries (\texttt{numpy} to compute,
+\texttt{matplotlib} to draw). Copy one into a file, run \texttt{python3 file.py}, then
+change a number and watch what moves. They are also in the repository, folder
+\texttt{paper/figdual/en}.
+
+\begin{warnbox}{What these programs are}
+Toys for understanding: simplified formulas and simulated people. They are not the
+programme's analyses, and their outputs are not results. When a number is invented for the
+toy, it is said.
+\end{warnbox}
+
+\subsection*{Drawing 1 --- The water lily: what doubles}
+\emph{Biological principle.} A clone is a family of cells descended from one. If each cell
+has, each year, a slightly higher chance of dividing than of dying, the family grows in
+proportion to its size.
+\begin{center}\includegraphics[width=0.86\textwidth]{../figdual/en/fig1.pdf}\end{center}
+\emph{What to see.} On the left, almost nothing for forty years, then everything. On the
+right, the same curve on a scale where each mark multiplies by ten: it is a straight line.
+A straight line on that scale means ``doubling at regular intervals''. \emph{To try:} set
+$g = 0.198$ (prostate, E24-b) then $0.048$ (melanoma).
+{\footnotesize
+\begin{verbatim}
+import numpy as np, matplotlib.pyplot as plt
+
+g = 0.088                              # growth of the clone, per year
+t = np.linspace(0, 70, 200)            # years
+N = np.exp(g * t)                      # size of the clone (1 cell at the start)
+print("doubling:", round(np.log(2) / g, 1), "years")
+
+fig, (a, b) = plt.subplots(1, 2, figsize=(8, 3))
+a.plot(t, N, "k");     a.set_title("ordinary scale")
+b.semilogy(t, N, "k"); b.set_title("scale of doublings")
+for ax in (a, b):
+    ax.set_xlabel("years"); ax.set_ylabel("size of the clone")
+plt.tight_layout(); plt.savefig("fig1.pdf")
+\end{verbatim}}
+
+\subsection*{Drawing 2 --- Chance: most clones die out}
+\emph{Biological principle.} An initiated cell is not bound to form a clone. While the
+family is small, a few deaths in a row are enough to end it.
+\begin{center}
+\begin{tikzpicture}[font=\small,cell/.style={circle,draw,fill=gray!30,minimum size=0.55cm}]
+\node[cell] (c) at (0,0) {};
+\node[cell] (d1) at (4.2,0.9) {}; \node[cell] (d2) at (4.9,0.9) {};
+\node[cell] (s) at (4.5,0) {};
+\node[cell,dashed,fill=white] (x) at (4.5,-0.9) {};
+\draw[->,thick] (c) -- node[above,sloped]{divides : $b = 0.288$} (d1);
+\draw[->] (c) -- node[above]{stays} (s);
+\draw[->,thick] (c) -- node[below,sloped]{dies : $d = 0.200$} (x);
+\node[right,align=left] at (5.8,0) {$g = b - d = 0.088$ per year};
+\end{tikzpicture}
+\end{center}
+Only $g = 0.088$ comes from the data. The two numbers $b$ and $d$ are \emph{invented} for
+the toy: the data see only their difference.
+\begin{center}\includegraphics[width=0.86\textwidth]{../figdual/en/fig2.pdf}\end{center}
+\emph{What to see.} Of 300 clones started from one cell, about two in three disappear,
+almost all in the first years. Those that survive are those that were lucky early; so they
+run above the dashed line. This is why the model's exact calculation accounts for
+extinction, and why the simplified formula is not enough at old ages. \emph{To try:} keep
+$g$ and take $b = 0.488$, $d = 0.400$: cells that turn over fast die out more often.
+{\footnotesize
+\begin{verbatim}
+import numpy as np, matplotlib.pyplot as plt
+
+rng = np.random.default_rng(1)
+b, d = 0.288, 0.200                    # per cell and per year: divisions, deaths
+years, clones = 60, 300
+N = np.ones(clones, dtype=int)         # each clone starts from one cell
+H = [N.copy()]
+for _ in range(years):
+    N = N + rng.binomial(N, b) - rng.binomial(N, d)   # one year of chance
+    H.append(N.copy())
+H = np.array(H).astype(float)
+dead = (H[-1] == 0).mean()
+print("clones died out:", round(100 * dead), "%")
+
+H[H == 0] = np.nan                     # a clone that died out is no longer drawn
+plt.figure(figsize=(8, 3.2))
+plt.semilogy(H[:, :60], color="gray", lw=0.7)
+plt.semilogy(np.exp((b - d) * np.arange(years + 1)), "k--", label="without chance: exp(g t)")
+plt.xlabel("years"); plt.ylabel("cells in the clone"); plt.legend()
+plt.title("300 clones born from one cell (%d %% died out)" % round(100 * dead))
+plt.tight_layout(); plt.savefig("fig2.pdf")
+\end{verbatim}}
+
+\subsection*{Drawing 3 --- The three numbers: which weighs most?}
+\emph{Principle.} The cancer rate at an age adds up all the clones born before.
+Initiation multiplies; growth is in the exponent.
+\begin{center}\includegraphics[width=0.86\textwidth]{../figdual/en/fig3.pdf}\end{center}
+\emph{What to see.} Doubling initiation doubles the curve. Speeding growth by a quarter
+multiplies it by 3.4 at 70 (thought experiment 1). \emph{To try:} what value of $r$ is
+needed to catch up with the dotted curve at 70? And at 80?
+{\footnotesize
+\begin{verbatim}
+import numpy as np, matplotlib.pyplot as plt
+
+def rate(age, r=1.0, g=0.088, rho=1.0, lag=5):
+    t = np.maximum(age - lag, 0)       # 5 years between malignant cell and death
+    return r * rho * (np.exp(g * t) - 1) / g
+
+age = np.linspace(0, 80, 200)
+base = rate(age)
+plt.figure(figsize=(8, 3.2))
+plt.plot(age, base, "k", label="base setting")
+plt.plot(age, rate(age, r=2.0), "k--", label="initiation doubled")
+plt.plot(age, rate(age, g=0.110), "k:", label="growth a quarter faster")
+plt.xlabel("age (years)"); plt.ylabel("rate (arbitrary unit)"); plt.legend()
+plt.tight_layout(); plt.savefig("fig3.pdf")
+print("rate at 70 multiplied by:", round(float(rate(70, g=0.110) / rate(70)), 1))
+\end{verbatim}}
+
+\subsection*{Drawing 4 --- The man who stops smoking}
+\emph{Biological principle.} In the model, tobacco does not create more clones: it makes
+the existing ones grow a quarter faster, as long as the person smokes (E17).
+\begin{center}\includegraphics[width=0.86\textwidth]{../figdual/en/fig4.pdf}\end{center}
+\emph{What to see.} The grey band is the period smoked. After stopping, the dashed curve
+never rejoins the solid one, but it stops moving away in proportion. At 65, the toy gives
+1.6 times and 2.7 times the rate of the never-smoker; the real model, for invented
+profiles, gave 1.5 and 2.9 times over ten years. \emph{To try:} stop at 30 instead of 40.
+{\footnotesize
+\begin{verbatim}
+import numpy as np, matplotlib.pyplot as plt
+
+g, ages = 0.088, np.arange(0, 81)
+
+def rate(start, stop, more=0.25):
+    """Rate at each age if clones grow faster between two ages."""
+    gt = np.where((ages >= start) & (ages < stop), g * (1 + more), g)
+    G = np.concatenate([[0.0], np.cumsum(gt)])[:-1]       # cumulative growth
+    return np.array([np.exp(G[a] - G[:a + 1]).sum() for a in ages])
+
+never, former, current = rate(0, 0), rate(18, 40), rate(18, 81)
+plt.figure(figsize=(8, 3.2))
+plt.plot(ages, never, "k", label="never smoked")
+plt.plot(ages, former, "k--", label="smoked from 18 to 40")
+plt.plot(ages, current, "k:", label="smoking since 18")
+plt.axvspan(18, 40, color="gray", alpha=0.15)
+plt.xlim(30, 80); plt.xlabel("age (years)"); plt.ylabel("rate (arbitrary unit)"); plt.legend()
+plt.tight_layout(); plt.savefig("fig4.pdf")
+f, c = former[65] / never[65], current[65] / never[65]
+print("at 65, times never smoked:", round(f, 2), round(c, 2))
+\end{verbatim}}
+
+\subsection*{Drawing 5 --- Counting: 466 for 497 expected, is that serious?}
+\emph{Principle.} Even if the model is perfectly right, the number of deaths varies from
+one possible world to another.
+\begin{center}\includegraphics[width=0.86\textwidth]{../figdual/en/fig5.pdf}\end{center}
+\emph{What to see.} The program makes 20,000 worlds in which the model is right. In about
+8 worlds in 100, one counts 466 deaths or fewer. Our observation is therefore nothing
+extraordinary. \emph{To try:} replace 497 by 50: the usual deviation becomes 7, or 14\% of
+the total. With few deaths, one knows almost nothing.
+{\footnotesize
+\begin{verbatim}
+import numpy as np, matplotlib.pyplot as plt
+
+rng = np.random.default_rng(3)
+expected, observed = 497, 466
+worlds = rng.poisson(expected, 20000)  # 20,000 worlds in which the model is right
+print("usual deviation:", round(worlds.std(), 1), " sqrt:", round(expected ** 0.5, 1))
+print("worlds with 466 deaths or fewer:", round(100 * (worlds <= observed).mean(), 1), "%")
+
+plt.figure(figsize=(8, 3))
+plt.hist(worlds, bins=range(420, 580, 4), color="lightgray", edgecolor="gray")
+plt.axvline(expected, color="k", ls="--", label="expected: 497")
+plt.axvline(observed, color="k", label="observed: 466")
+plt.xlabel("number of deaths"); plt.ylabel("number of worlds"); plt.legend()
+plt.tight_layout(); plt.savefig("fig5.pdf")
+\end{verbatim}}
+
+\subsection*{Drawing 6 --- The tailor: D finds what M ignores}
+\emph{Principle.} We make a world in which a factor multiplies risk by 1.5, and a model M
+that does not know this factor. D learns its alterations on one half of the people; we
+read on the other half.
+\begin{center}\includegraphics[width=0.86\textwidth]{../figdual/en/fig6.pdf}\end{center}
+\emph{What to see.} M alone announces the right number in the unexposed and too few in the
+exposed (light bar at 1.5). The alteration learnt by D is 1.47: D has recovered the hidden
+factor, and it says in which group M is wrong. In the real data (E26), every alteration
+was indistinguishable from 1. \emph{To try:} set the factor to 1.05: with how many people
+does D still see it?
+{\footnotesize
+\begin{verbatim}
+import numpy as np, matplotlib.pyplot as plt
+
+rng = np.random.default_rng(2)
+n = 400000
+age = rng.uniform(40, 80, n)
+exposed = rng.random(n) < 0.3
+M = 0.002 * np.exp(0.088 * (age - 40))             # M knows age only
+truth = M * np.where(exposed, 1.5, 1.0)            # the world: a factor that M ignores
+deaths = rng.poisson(truth)
+learn = np.arange(n) < n // 2                      # one half to learn, the other to read
+read = ~learn
+
+groups = {"unexposed": ~exposed, "exposed": exposed}
+alter = {k: deaths[m & learn].sum() / M[m & learn].sum() for k, m in groups.items()}
+oeM = [deaths[m & read].sum() / M[m & read].sum() for m in groups.values()]
+oeD = [deaths[m & read].sum() / (M[m & read].sum() * alter[k]) for k, m in groups.items()]
+print("alterations learnt:", {k: round(v, 2) for k, v in alter.items()})
+
+x = np.arange(2)
+plt.figure(figsize=(8, 3))
+plt.bar(x - 0.2, oeM, 0.4, color="lightgray", edgecolor="k", label="M alone")
+plt.bar(x + 0.2, oeD, 0.4, color="gray", edgecolor="k", label="D = M x alteration")
+plt.axhline(1, color="k", ls="--"); plt.xticks(x, list(groups))
+plt.ylabel("observed / expected"); plt.legend(); plt.tight_layout(); plt.savefig("fig6.pdf")
+\end{verbatim}}
+
+\subsection*{Drawing 7 --- Self-adjustment facing a drift}
+\emph{Principle.} The world drifts by 4\% per wave (invented). The frozen model moves
+away; the reset model follows.
+\begin{center}\includegraphics[width=0.86\textwidth]{../figdual/en/fig7.pdf}\end{center}
+\emph{What to see.} On the left, the rule: when twice as many deaths as expected are
+observed, one does not double at once; the factor rises with the number of deaths. On the
+right, the dashes (no resetting) drift up to 1.4; the solid line stays near 1, with the
+noise of chance. In the real data there was no drift: resetting improved nothing (E26).
+\emph{To try:} set \texttt{strength=0} (each wave is followed blindly) then a zero drift
+(\texttt{1.00 ** wave}): blind resetting then adds noise.
+{\footnotesize
+\begin{verbatim}
+import numpy as np, matplotlib.pyplot as plt
+
+def factor(O, E, strength=50):
+    """Shrunk recalibration: few deaths, little correction."""
+    return (O / E) ** (O / (O + strength)) if O > 0 and E > 0 else 1.0
+
+rng = np.random.default_rng(4)
+level, without, with_ = 1.0, [], []
+for wave in range(10):
+    world = 1.04 ** wave               # the world drifts by 4% per wave
+    E = 400 * level                    # what the model expects
+    O = rng.poisson(400 * world)       # what is observed
+    without.append(O / 400); with_.append(O / E)
+    level *= factor(O, E)              # the level is reset for what follows
+
+fig, (a, b) = plt.subplots(1, 2, figsize=(8, 3))
+O = np.arange(1, 400)
+a.plot(O, [factor(o, o / 2) for o in O], "k")
+a.set_xlabel("deaths observed (expected: half as many)")
+a.set_ylabel("factor applied"); a.set_ylim(1, 2.05)
+b.plot(without, "k--o", label="without self-adjustment")
+b.plot(with_, "k-o", label="with self-adjustment")
+b.axhline(1, color="gray"); b.legend()
+b.set_xlabel("wave of data"); b.set_ylabel("observed / expected")
+plt.tight_layout(); plt.savefig("fig7.pdf")
+\end{verbatim}}
+
+\section{What is new, and what is not}
+\subsection*{Every brick exists}
+Nothing in the dual model is a mathematical invention.
+\begin{itemize}
+\item The two-stage model with clonal expansion is that of Moolgavkar, Venzon and Knudson.
+\item The statistical model is a flexible parametric survival model, written as a Poisson
+regression (Crowther et al. 2014).
+\item Recalibrate, revise, extend: these are the three moves described in the review by
+Binuya et al. (2022) on updating prediction models.
+\item Marrying a mechanistic model and a learnt layer is an idea present in the literature
+(Nicol\`o et al. 2020; review by Eriksson et al. 2026).
+\end{itemize}
+
+\subsection*{What is particular to this work}
+To our knowledge --- and without a systematic search for prior work, which would be needed
+before writing it in an article --- four things are assembled here in a way we did not
+find elsewhere.
+\begin{enumerate}
+\item \textbf{Three constructions on the same people, with the same information}, and
+predictions written before looking. A biological model is not compared with a statistical
+model published by others on other data: every excuse is removed.
+\item \textbf{Statistics turned towards biology, not against it.} Usually the statistical
+model is the competitor of the mechanistic one. Here it becomes its instrument of control:
+each alteration of D is a question put to biology.
+\item \textbf{The model changes only by a rule.} This is the meaning of
+``self-optimised'': a ladder of three rungs, from the most cautious to the most ambitious.
+\begin{center}
+\begin{tikzpicture}[font=\small,box/.style={draw,rounded corners,align=center,minimum width=2.9cm,minimum height=0.95cm}]
+\node[box] (p) at (0,3) {forecast};
+\node[box] (o) at (4.4,3) {observe};
+\node[box] (c) at (8.8,3) {compare\\$O/E$, concordance};
+\node[box] (a) at (0,0) {reset the level\\(shrunk)};
+\node[box] (b) at (4.4,0) {revise\\(D's alterations)};
+\node[box] (e) at (8.8,0) {extend\\(one more biological\\term, if it passes)};
+\draw[->,thick] (p)--(o); \draw[->,thick] (o)--(c);
+\draw[->,thick] (c.south) -- ++(0,-0.55) -| (a.north);
+\draw[->,thick] (c.south) -- ++(0,-0.55) -| (b.north);
+\draw[->,thick] (c.south) -- (e.north);
+\draw[->,thick] (a.west) -- ++(-0.6,0) |- (p.west);
+\node[below,align=center,font=\small\itshape] at (0,-0.6) {at each wave};
+\node[below,align=center,font=\small\itshape] at (4.4,-0.6) {if D beats M\\out of sample};
+\node[below,align=center,font=\small\itshape] at (8.8,-0.75) {if the term passes\\the bar and replicates};
+\end{tikzpicture}
+\end{center}
+A new biological term enters only if it passes its bar, beats a simpler competitor, is
+found again on people kept under lock, and exceeds what chance produces in loops replayed
+without signal.
+\item \textbf{Refusals are recorded.} Six biological ideas were proposed to the model;
+none entered (E25). A model that optimises itself by accepting whatever improves its score
+a little learns chance; this one has mostly said no.
+\end{enumerate}
+
+\subsection*{What ``self-optimised'' does not mean}
+\begin{itemize}
+\item Not an artificial intelligence improving on its own. The rule is written by people,
+in advance; the program applies it.
+\item Not a demonstrated improvement. On the real data, resetting had nothing to correct
+and improved nothing (E26). Its interest is shown, so far, only on a simulated drift
+(drawing 7).
+\item Not a clinical tool. The day diagnoses by organ are available, it is this ladder
+that will say, rung by rung, what to change.
+\end{itemize}
+
 \section{What the dual model is not}
 \begin{itemize}
 \item It is not a screening test. The outcome is death from cancer, all organs together:

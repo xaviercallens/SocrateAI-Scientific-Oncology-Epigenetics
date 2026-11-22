@@ -1,0 +1,166 @@
+\newcommand{\code1}{%
+{\footnotesize
+\begin{verbatim}
+import numpy as np, matplotlib.pyplot as plt
+
+g = 0.088                              # croissance du clone, par an
+t = np.linspace(0, 70, 200)            # années
+N = np.exp(g * t)                      # taille du clone (1 cellule au départ)
+print("doublement:", round(np.log(2) / g, 1), "années")
+
+fig, (a, b) = plt.subplots(1, 2, figsize=(8, 3))
+a.plot(t, N, "k");     a.set_title("échelle ordinaire")
+b.semilogy(t, N, "k"); b.set_title("échelle des doublements")
+for ax in (a, b):
+    ax.set_xlabel("années"); ax.set_ylabel("taille du clone")
+plt.tight_layout(); plt.savefig("fig1.pdf")
+\end{verbatim}}}
+
+\newcommand{\code2}{%
+{\footnotesize
+\begin{verbatim}
+import numpy as np, matplotlib.pyplot as plt
+
+rng = np.random.default_rng(1)
+b, d = 0.288, 0.200                    # par cellule et par an : divisions, morts
+years, clones = 60, 300
+N = np.ones(clones, dtype=int)         # chaque clone part d'une cellule
+H = [N.copy()]
+for _ in range(years):
+    N = N + rng.binomial(N, b) - rng.binomial(N, d)   # une année de hasard
+    H.append(N.copy())
+H = np.array(H).astype(float)
+dead = (H[-1] == 0).mean()
+print("clones éteints:", round(100 * dead), "%")
+
+H[H == 0] = np.nan                     # un clone éteint n'est plus tracé
+plt.figure(figsize=(8, 3.2))
+plt.semilogy(H[:, :60], color="gray", lw=0.7)
+plt.semilogy(np.exp((b - d) * np.arange(years + 1)), "k--", label="sans hasard : exp(g t)")
+plt.xlabel("années"); plt.ylabel("cellules du clone"); plt.legend()
+plt.title("300 clones nés d'une cellule (%d %% éteints)" % round(100 * dead))
+plt.tight_layout(); plt.savefig("fig2.pdf")
+\end{verbatim}}}
+
+\newcommand{\code3}{%
+{\footnotesize
+\begin{verbatim}
+import numpy as np, matplotlib.pyplot as plt
+
+def rate(age, r=1.0, g=0.088, rho=1.0, lag=5):
+    t = np.maximum(age - lag, 0)       # 5 ans entre cellule maligne et décès
+    return r * rho * (np.exp(g * t) - 1) / g
+
+age = np.linspace(0, 80, 200)
+base = rate(age)
+plt.figure(figsize=(8, 3.2))
+plt.plot(age, base, "k", label="réglage de base")
+plt.plot(age, rate(age, r=2.0), "k--", label="initiation doublée")
+plt.plot(age, rate(age, g=0.110), "k:", label="croissance un quart plus rapide")
+plt.xlabel("âge (ans)"); plt.ylabel("taux (unité arbitraire)"); plt.legend()
+plt.tight_layout(); plt.savefig("fig3.pdf")
+print("taux à 70 ans multiplié par:", round(float(rate(70, g=0.110) / rate(70)), 1))
+\end{verbatim}}}
+
+\newcommand{\code4}{%
+{\footnotesize
+\begin{verbatim}
+import numpy as np, matplotlib.pyplot as plt
+
+g, ages = 0.088, np.arange(0, 81)
+
+def rate(start, stop, more=0.25):
+    """Taux à chaque âge si les clones grandissent plus vite entre deux âges."""
+    gt = np.where((ages >= start) & (ages < stop), g * (1 + more), g)
+    G = np.concatenate([[0.0], np.cumsum(gt)])[:-1]       # croissance cumulée
+    return np.array([np.exp(G[a] - G[:a + 1]).sum() for a in ages])
+
+never, former, current = rate(0, 0), rate(18, 40), rate(18, 81)
+plt.figure(figsize=(8, 3.2))
+plt.plot(ages, never, "k", label="n'a jamais fumé")
+plt.plot(ages, former, "k--", label="a fumé de 18 à 40 ans")
+plt.plot(ages, current, "k:", label="fume depuis ses 18 ans")
+plt.axvspan(18, 40, color="gray", alpha=0.15)
+plt.xlim(30, 80); plt.xlabel("âge (ans)"); plt.ylabel("taux (unité arbitraire)"); plt.legend()
+plt.tight_layout(); plt.savefig("fig4.pdf")
+f, c = former[65] / never[65], current[65] / never[65]
+print("à 65 ans, fois jamais fumé:", round(f, 2), round(c, 2))
+\end{verbatim}}}
+
+\newcommand{\code5}{%
+{\footnotesize
+\begin{verbatim}
+import numpy as np, matplotlib.pyplot as plt
+
+rng = np.random.default_rng(3)
+expected, observed = 497, 466
+worlds = rng.poisson(expected, 20000)  # 20 000 mondes où le modèle a raison
+print("écart habituel:", round(worlds.std(), 1), " sqrt:", round(expected ** 0.5, 1))
+print("mondes avec 466 décès ou moins:", round(100 * (worlds <= observed).mean(), 1), "%")
+
+plt.figure(figsize=(8, 3))
+plt.hist(worlds, bins=range(420, 580, 4), color="lightgray", edgecolor="gray")
+plt.axvline(expected, color="k", ls="--", label="attendu : 497")
+plt.axvline(observed, color="k", label="observé : 466")
+plt.xlabel("nombre de décès"); plt.ylabel("nombre de mondes"); plt.legend()
+plt.tight_layout(); plt.savefig("fig5.pdf")
+\end{verbatim}}}
+
+\newcommand{\code6}{%
+{\footnotesize
+\begin{verbatim}
+import numpy as np, matplotlib.pyplot as plt
+
+rng = np.random.default_rng(2)
+n = 400000
+age = rng.uniform(40, 80, n)
+exposed = rng.random(n) < 0.3
+M = 0.002 * np.exp(0.088 * (age - 40))             # M ne connaît que l'âge
+truth = M * np.where(exposed, 1.5, 1.0)            # le monde : un facteur que M ignore
+deaths = rng.poisson(truth)
+learn = np.arange(n) < n // 2                      # une moitié pour apprendre, l'autre pour lire
+read = ~learn
+
+groups = {"non exposés": ~exposed, "exposés": exposed}
+alter = {k: deaths[m & learn].sum() / M[m & learn].sum() for k, m in groups.items()}
+oeM = [deaths[m & read].sum() / M[m & read].sum() for m in groups.values()]
+oeD = [deaths[m & read].sum() / (M[m & read].sum() * alter[k]) for k, m in groups.items()]
+print("retouches apprises:", {k: round(v, 2) for k, v in alter.items()})
+
+x = np.arange(2)
+plt.figure(figsize=(8, 3))
+plt.bar(x - 0.2, oeM, 0.4, color="lightgray", edgecolor="k", label="M seul")
+plt.bar(x + 0.2, oeD, 0.4, color="gray", edgecolor="k", label="D = M x retouche")
+plt.axhline(1, color="k", ls="--"); plt.xticks(x, list(groups))
+plt.ylabel("observé / attendu"); plt.legend(); plt.tight_layout(); plt.savefig("fig6.pdf")
+\end{verbatim}}}
+
+\newcommand{\code7}{%
+{\footnotesize
+\begin{verbatim}
+import numpy as np, matplotlib.pyplot as plt
+
+def factor(O, E, strength=50):
+    """Recalage rétréci : peu de décès, peu de correction."""
+    return (O / E) ** (O / (O + strength)) if O > 0 and E > 0 else 1.0
+
+rng = np.random.default_rng(4)
+level, without, with_ = 1.0, [], []
+for wave in range(10):
+    world = 1.04 ** wave               # le monde dérive de 4 % par vague
+    E = 400 * level                    # ce que le modèle attend
+    O = rng.poisson(400 * world)       # ce que l'on observe
+    without.append(O / 400); with_.append(O / E)
+    level *= factor(O, E)              # le niveau est recalé pour la suite
+
+fig, (a, b) = plt.subplots(1, 2, figsize=(8, 3))
+O = np.arange(1, 400)
+a.plot(O, [factor(o, o / 2) for o in O], "k")
+a.set_xlabel("décès observés (attendu : la moitié)")
+a.set_ylabel("facteur appliqué"); a.set_ylim(1, 2.05)
+b.plot(without, "k--o", label="sans auto-ajustement")
+b.plot(with_, "k-o", label="avec auto-ajustement")
+b.axhline(1, color="gray"); b.legend()
+b.set_xlabel("vague de données"); b.set_ylabel("observé / attendu")
+plt.tight_layout(); plt.savefig("fig7.pdf")
+\end{verbatim}}}
