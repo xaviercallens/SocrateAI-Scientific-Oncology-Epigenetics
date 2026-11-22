@@ -1612,3 +1612,24 @@ Written before any real run of E27 to E32.
   expected at 5 %.
 - The cross-reactive probe list used by E29 is kept outside the
   repository and is not redistributed.
+
+## E32 — before the run (2026-11-22)
+
+- The independent audit found blindness intact (one declared slip:
+  pCR by array-type file had been seen) and no rule broken. It found
+  the first self-test too weak: two planted errors (the 95th null
+  percentile in place of the 98.3rd; an arm permutation without
+  strata) passed it. Checks were added until seven planted errors are
+  each caught; no rule, bar, seed, effect size or order was changed
+  (section 11 of the pre-registration).
+- Undeclared details found by the audit and now written in section 11:
+  the power gate of KA is nearly vacuous (power 1.00); even when no
+  step passes its gate, the outcome is opened for K1 and K2, and pCR
+  by arm and the out-of-fold loss of H0 are printed; the deposit has
+  fourteen arm labels, not thirteen.
+- The series was downloaded by the owner's decision after the terms
+  were read (no restriction found; the GEO disclaimer page itself could
+  not be opened and is quoted only through a search engine). The data
+  are not redistributed.
+- One run. The script has no guard against a second launch; it will
+  not be launched twice.
