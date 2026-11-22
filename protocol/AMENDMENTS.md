@@ -1339,3 +1339,33 @@ run again on the final file, with the same output. Notes:
   data (it would be a new test, to be registered first); no tissue
   values from the literature (no verified table found; one web
   search); the public code of other groups was not run.
+
+## E24 — organs, stem cells, one more stage (2026-11-22)
+
+**Written before the real run, after the self-test on simulated
+people.**
+
+- Deviation from the registered likelihood. The registration said
+  "followed from birth", with people diagnosed before 20 left out. The
+  self-test showed that this biases the fit: on people simulated with
+  one event, the model with one more stage gained 9 to 12 units of
+  log-likelihood (bar 3.94) and was wrongly "retained"; the two-stage
+  fit itself sat 5 units above the truth. Cause: the early cases are
+  removed while the years before 20 are still counted. Corrected
+  before any real fit: each adult is followed **from age 20** to
+  diagnosis or examination. With this the false gain is 0.7. Direction
+  of the change: against the extra stage (S1 becomes easier to
+  confirm) and towards lower g.
+- The same flaw was in the prostate fits of E19 and E20. It is
+  negligible there (no prostate cancer before 20) and those tests are
+  not re-run.
+- What the method can see, learnt on simulated people before the run:
+  with people followed from 20, an extra stage is detected only when
+  the first event is the slow step (planted: gain 118). When the
+  first event is frequent (planted: gain 0.6 and 0.15), two-stage and
+  three-event models give the same ages. A verdict "no organ retains
+  the extra stage" will therefore not mean that organs need one event
+  only (Brouwer, Meza, Eisenberg 2017 say the same).
+- The simulation of the self-test was rewritten once (exact ages
+  recorded in whole years, realistic risks) after its first version
+  made every comparison fail for reasons unrelated to the method.
