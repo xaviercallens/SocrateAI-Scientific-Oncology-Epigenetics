@@ -1787,6 +1787,29 @@ K3 positive control on red cell distribution width +0.199, LR 18.90; null loops 
 - Read-out, not a result: albumin −0.159, LR 9.11, just under the bar; lymphocytes −0.018, LR 0.18.
 - Nothing enters the cell model. Tally: three verdict lines, all refuted, one against prediction.
 
+## E38 — before the run (iteration 64)
+
+Pre-registration `protocol/PREREG-E38-immunodeficiency-known-answer.md` committed and pushed
+alone (8b7d50f), after an independent audit (READY-AFTER-FIXES: 24 planted mutants, 11 of 22
+caught before (4 only by chance), 24 of 24 after; self-test PASS, 64 checks, run again from
+`sim/` before the run; all 182 transcribed rows compared with the re-retrieved sources, 0
+mismatches). Declared before the run:
+
+- First test of the third model R, stage 1 (R-pop). It fits nothing to the deaths of this
+  programme.
+- The audit found that all four Part B lines (B1-G, B2-G, B1-S, B2-S) are fixed by the algebra and
+  Warny's interval, not by the transcribed SIRs: with Γ = 1.097, B1-G is expected REFUTED and B2-G
+  SURVIVES whatever the table. Part B therefore tests the links, not the table; only A1, A2, V and
+  W depend on the SIRs. Recorded in section 8 of the pre-registration; no rule was changed.
+- Text slips fixed in the pre-registration and script: first author of the 2019 Annual Report is
+  Ward EM; Engels Table 2 has 49 rows plus 2 NHL sub-rows; rounding of HIV expected counts reaches
+  1.2 % (uterus). The comment lines of the `.psv` keep the old wording so the registered checksum
+  stays valid.
+- The input table (sha256 `d99cb739…65a0`) is a transcription of numbers from two PMC author
+  manuscripts, one PMC article and two abstracts. Its reuse terms are not established, so it is
+  **not committed**; a copy is kept on the data disk (`/mnt/data/xdev-cache/elenchus-geo/e38/`).
+- Command, one run only: `TMPDIR=/mnt/data/xdev-cache/tmp OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 -P sim/immune_known_answer.py /mnt/data/xdev-cache/elenchus-geo/e38/immunodeficiency_sir_transcription.psv`
+
 ## E39 — before the run (iteration 65)
 
 Pre-registration `protocol/PREREG-E39-metabric-topology.md` committed and pushed alone
