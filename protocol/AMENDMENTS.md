@@ -1802,3 +1802,14 @@ with a second reader and with the package's own R code to 1e-13). Declared befor
   UNINFORMATIVE, as foreseen. No replication cohort with the same phenotype is public.
 - One single-arm trial: a marker of response cannot be told from a marker of prognosis.
 - Command, one run only: `python3 -P sim/immunotherapy_phenotype.py /mnt/data/xdev-cache/elenchus-geo/tissue/imvigor210/extracted/IMvigor210CoreBiologies`
+
+## E40 — after the run
+
+Run once (100 s); log `results/immunotherapy_phenotype_log.txt`. Known answers KA1–KA4 recovered.
+- **P1 refuted**, against my prediction (confirmed, about 60 %): the shares are in R's order
+  (20.3 %, 24.8 %, 30.6 %) but the trend per step (odds ratio 1.32, p 0.17) is far from the
+  registered odds ratio 2.0. The way I expected P1 to fail (excluded against desert) did not
+  happen; the failure is the size. Stage 3 of R keeps its direction and loses its size.
+- **P2** uninformative by its gate, as foreseen.
+- Read-outs under Holm: generic markers hold (mutational burden, neoantigens; PD-L1 IC and CD8 on
+  survival); the bladder-specific block adds on survival only. No line of model R holds.

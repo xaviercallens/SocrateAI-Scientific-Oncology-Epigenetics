@@ -262,7 +262,7 @@ pre-registered bar of 90 %: verdict PARTIAL
 
 > **Published record (22 November 2026):** the four books and a snapshot of this repository are on Zenodo, DOI [10.5281/zenodo.24307467](https://doi.org/10.5281/zenodo.24307467). Not peer-reviewed; one co-author commented orally on summary memos only.
 
-## VII. Exposure, income, epigenetic clocks and cancer — thirty-six pre-registered tests run, two more registered on public data
+## VII. Exposure, income, epigenetic clocks and cancer — thirty-seven pre-registered tests run, two more registered on public data
 
 Question from the owner (2026-11-21), after a discussion with the two co-authors: are cancers, in children
 too, becoming more frequent because of endocrine disruptors, through epigenetics; and does it depend on
@@ -310,6 +310,7 @@ the reading of the disruptor tests weakened. The scripts, logs and books have no
 | E35 | From the physician's remarks: gamma-GT and later death from cancer | **Not kept** under the registered bar: absent in 1999–2004 (+0.064), clear in 2005–2014 (+0.190, likelihood ratio 16.44), +0.126 [+0.063, +0.189] over all waves; stronger still for other deaths. A sign of general state, not a cancer marker ([log](results/gamma_gt_log.txt)) |
 | E36 | From the physician's remarks: organic buyers at equal intake of fruit and vegetables (a proxy) | Buyers eat more of the proxy and the proxy goes with more pesticide metabolite (both **confirmed**); holding it equal cuts their excess from +25 % to +14 % but does not show them lower (**refuted**) ([log](results/organic_equal_intake_log.txt)) |
 | E37 | After the owner's clarification that the markers named were examples: 32 routine blood markers (14 new) against death from cancer | No new marker kept; the liver group adds nothing; the one marker that passes (red cell distribution width, already known) is shared with other deaths (all three **refuted**) ([log](results/biomarker_panel_log.txt)) |
+| E40 | Third model R, stage 3: does the immune phenotype of the tumour (desert, excluded, inflamed) order the response to an immunotherapy (IMvigor210)? | The four published answers are recovered. The order is seen (20 %, 25 %, 31 % responders) but the trend is not shown (odds ratio 1.32, p 0.17): **refuted** at the registered size. Generic markers (mutational burden, neoantigens) hold ([log](results/immunotherapy_phenotype_log.txt)) |
 
 **Reusable cell model.** The engine of E17–E18 is available as a standalone module, with examples and tests, for other work: [`cellmodel/`](cellmodel/README.md). Since 22 November 2026 it also handles several rare events before the clone, the clone itself (chance of dying out, size, number of visible clones at an age), exposures that change or fade, and a registry of parameter sets in which every number carries its source. It was extended from published work of other groups (the R package `msce`; Brouwer, Meza and Eisenberg; Dewanji, Venzon and Moolgavkar; Watson, Blundell and colleagues), and the same engine describes other subjects than cancer; none of those was tested here.
 
