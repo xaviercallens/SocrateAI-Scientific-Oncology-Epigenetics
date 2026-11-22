@@ -1772,3 +1772,17 @@ change of rule, bar, seed or order). Declared here, before the run:
 - Only straight-line effects are visible; a marker dangerous at both extremes would not show.
 - Foreseeable outcome: P1 weakly refuted, P2 weakly confirmed, P3 uninformative or refuted.
 - Command, one run only: `ELENCHUS_ZERO_FIX=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 -P sim/biomarker_panel.py /mnt/data/xdev-cache/elenchus-geo/nhanes/pool`
+
+## E37 — after the run
+
+Run once; log `results/biomarker_panel_log.txt`. All gates and safeguards pass (G1 0.86, G2 0.87,
+K3 positive control on red cell distribution width +0.199, LR 18.90; null loops 3 and 9 of 200).
+
+- **P1 refuted**, as foreseen: of 32 markers, one passes development, red cell distribution width,
+  already seen, which cannot count. None of the 14 new markers is kept.
+- **P2 refuted**, against the prediction (weakly confirmed): the liver group gives LR 8.04 for a bar
+  of 11.07 on development; alkaline phosphatase alone +0.056, LR 1.58. The published association is
+  not seen here, at this power.
+- **P3 refuted** (read-out): red cell distribution width is SHARED with death from other causes.
+- Read-out, not a result: albumin −0.159, LR 9.11, just under the bar; lymphocytes −0.018, LR 0.18.
+- Nothing enters the cell model. Tally: three verdict lines, all refuted, one against prediction.
