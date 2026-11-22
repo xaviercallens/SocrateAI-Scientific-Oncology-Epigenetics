@@ -2106,3 +2106,104 @@ légumes égale. Ils viendront après les six tests déjà préparés.
 
 Bien à toi,
 Xavier
+
+## Quarante-sixième envoi — 22 novembre 2026
+
+Cher Henry, chère Aurélia,
+
+Ce mémo est pour vous deux. Il dit une chose que vous devez savoir
+avant tout le reste, puis il résume le week-end en mots simples.
+
+**1. Ce qui a été fait depuis le dernier mémo**
+- **Le travail est publié, avec vos deux noms.** Depuis ce dimanche
+  22 novembre 2026, les quatre livres et une copie du dépôt sont sur
+  Zenodo, une archive scientifique publique :
+  https://doi.org/10.5281/zenodo.24307467. Les auteurs sont, dans cet
+  ordre : Xavier Callens, Aurélia Callens, Henry Maurin.
+- C'est moi qui ai décidé de publier, et de publier sous nos trois
+  noms. Une publication sur Zenodo ne se retire pas : vos noms y
+  resteront. Je vous le dis donc clairement, et tout de suite.
+- La page de publication et la première page de chaque livre disent
+  exactement où nous en sommes : texte rédigé par une intelligence
+  artificielle sous ma direction ; non évalué par des pairs ; Henry a
+  commenté les mémos de vive voix ; personne n'a encore lu les livres,
+  les calculs ni les démonstrations.
+- Les remarques d'Henry sont dans les livres, dans une section à son
+  nom, avec ce qu'elles ont corrigé.
+- Une dernière série de six tests a été préparée ; quatre ont tourné.
+
+**2. Ce que cela établit, et ce que cela n'établit pas**
+
+*Ce qui tient, en mots simples.*
+- **Le tabac.** Dans ces données, un fumeur meurt d'un cancer environ
+  trois fois plus qu'une personne qui n'a jamais fumé, un ancien fumeur
+  une fois et demie. C'est la durée qui pèse.
+- **Un modèle du cancer écrit avec des cellules.** Trois nombres : une
+  cellule est touchée une première fois ; sa descendance grandit
+  lentement, en doublant à peu près tous les huit ans ; un jour une
+  cellule devient maligne. Réglé sur des personnes examinées avant
+  2005, il annonce le bon nombre de décès chez d'autres personnes, dix
+  ans plus tard (94 pour 100 attendus).
+- **Deux chemins, même réponse.** Un second modèle, purement
+  statistique, qui ne sait rien des cellules, arrive au même nombre et
+  au même classement. Nous les avons mis ensemble : c'est le « modèle
+  dual ». Le second sert à surveiller le premier.
+- **Les organes ne vont pas à la même vitesse.** Les descendances de
+  cellules grandissent lentement pour le mélanome, vite pour la
+  prostate. Et depuis 1990, à âge égal, on trouve plus de cancers dans
+  six organes sur sept : c'est en bonne partie parce qu'on les cherche
+  mieux.
+- **Le tabac pèse plus sur le cancer que sur les autres causes de
+  décès**, alors que l'inflammation et deux mesures du sang pèsent
+  autant sur les autres décès : elles disent l'état général, pas le
+  cancer en particulier. Ce dernier résultat est fragile.
+
+*Ce qui n'a pas marché, et qu'il faut dire aussi.*
+- **La question de départ.** Nous n'avons pas vu de lien entre les
+  perturbateurs endocriniens mesurés et le décès par cancer. Henry
+  nous a montré pourquoi ce « non » est faible : tout le monde est
+  exposé, et l'effet ne suit pas forcément la dose. La question reste
+  ouverte.
+- **L'horloge épigénétique** enregistre surtout le tabac.
+- **Acheter bio** ne va pas avec moins de pesticides dans les urines.
+- **Les modèles compliqués** ne font pas mieux qu'une formule simple.
+- **Six idées de biologie** ajoutées au modèle n'ont rien amélioré, et
+  deux tests de la dernière série se sont arrêtés d'eux-mêmes : les
+  données ne suffisaient pas pour répondre.
+- **Rien ici ne dépiste un cancer**, et rien n'est un conseil de santé.
+
+**3. Ce qui reste incertain, et pourquoi**
+- Tout repose sur une enquête américaine, avec une seule prise de sang
+  par personne, et sur le décès, pas sur le diagnostic.
+- Aucun de vous n'a lu les livres. S'il y a une erreur de médecine ou
+  de biologie, elle est maintenant publique. Une version 2 peut la
+  corriger ; la version 1 restera visible.
+- Henry tient pour prouvé le lien entre perturbateurs et cancers
+  hormonodépendants. Je n'ai lu aucune source ; le livre dit que nos
+  données ne le montrent pas, et pourquoi elles ne peuvent pas
+  trancher.
+
+**4. Ma question pour toi**
+- *À tous les deux :* êtes-vous d'accord pour que votre nom reste sur
+  la version 2 ? Si l'un de vous préfère être remercié plutôt
+  qu'auteur, je le ferai dans la version suivante ; je ne peux pas
+  l'enlever de la première.
+- *Henry :* veux-tu relire la section qui porte ton nom, et le compte
+  rendu de tes remarques ? C'est une page et demie.
+- *Aurélia :* le chapitre « Le modèle dual, pas à pas » est fait pour
+  toi : des images, cinq expériences de pensée, sept petits programmes
+  à copier. Dis-moi où tu décroches.
+
+**5. Prochaine étape**
+Quatre tests tirés des remarques d'Henry sont en préparation : un
+seuil vers quinze cigarettes par jour ; un effet des perturbateurs qui
+ne suit pas la dose, et les mélanges ; la gamma-GT ; le bio à quantité
+de fruits et légumes égale. Leurs résultats, avec vos corrections,
+feront la version 2.
+
+Merci à tous les deux. Ce travail porte vos noms parce qu'il vient
+d'une conversation avec vous.
+
+Bien à vous,
+Xavier
+
