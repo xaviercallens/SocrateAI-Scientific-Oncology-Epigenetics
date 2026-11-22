@@ -22,3 +22,15 @@ not run again; that the analyses are right.
 
 The three runs took longer than the durations given in `repro/commands.psv` (more than ten
 minutes in all), because other jobs were using the machine.
+
+## The data manifest
+
+`repro/manifest.psv` lists 331 files (2.77 GB; 234 distinct contents). On 22 November 2026
+`python3 repro/fetch.py DATA --check-only` found all of them on the author's machine with
+the registered size and sha256 (`repro/check_only.txt`, last line `MANIFEST OK`).
+
+The addresses were **reconstructed** afterwards: the repository kept no log of the original
+downloads. For 30 files the address is confirmed by a checksum from the server or a second
+download; for 301 it is confirmed only by the server announcing the same size, so the proof
+is the sha256 that `fetch.py` computes after you download. One file (HGNC) is a moving
+release and will stop matching. How each address was checked: `repro/url_status.tsv`.
