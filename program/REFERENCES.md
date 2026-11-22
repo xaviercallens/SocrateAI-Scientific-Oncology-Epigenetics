@@ -272,3 +272,7 @@ Tier L. Read on 22 November 2026; full text where marked, otherwise abstract.
 - Hippisley-Cox et al. 2025, Nat Commun, doi 10.1038/s41467-025-57990-5 — early-diagnosis algorithms with blood tests.
 - Crowther et al. 2014, Statistics in Medicine — flexible parametric survival; Paolucci et al. 2023 — Bayesian updating; Nicolò et al. 2020; Eriksson et al. 2026 — hybrid models; Alagoz et al. 2026; He et al. 2024; Wang et al. 2024 — risk-based screening and starting age; Bansal et al. 2022 (doi 10.1177/0272989X211049213); Wolff et al. 2019 (doi 10.7326/M18-1376). Links in docs/MODELE-DUAL.md.
 - NHANES telomere files TELO_A, TELO_B (CDC, public domain), downloaded 22 November 2026, not redistributed.
+
+## Organs and stem cells (E24)
+
+- Tomasetti and Vogelstein 2015, Science, doi 10.1126/science.1260825, Table S1, **in a community transcription** (GitHub gist lmmx/4ab13755925e068d2999, version 2116ab99; sha256 fbcd0cc0…58455e98b5). Not the official supplement; not checked against it; not redistributed. Tier L.

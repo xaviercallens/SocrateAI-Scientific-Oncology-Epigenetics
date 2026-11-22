@@ -1473,3 +1473,41 @@ Written before the real run.
 - E24 (organs, stem cells) was still computing when E25 and E26 were
   recorded; ledger rows C-046 and C-047 were therefore given to E25
   and E26.
+
+### E24 after the run (2026-11-22)
+
+- **Safeguard K2 failed: E24 is UNINFORMATIVE.** Prostate gives
+  g = 0.129 per year for a registered range of 0.18 to 0.27. The
+  script printed its verdict lines all the same; they are kept in the
+  log, unedited, and are **read-outs, not verdicts**. The run is not
+  repeated.
+- **Why K2 failed (post-hoc, not registered).** The range came from
+  E20, where ρ was fitted for prostate (8.63e-08) on the 1999–2006
+  waves, people followed from birth. E24 fixes ρ at the all-cancer
+  value (4.38e-06), uses all waves to 2014 and follows people from age
+  20. With another ρ the fitted g is another number: the safeguard
+  compared two different parametrisations. That is my error in writing
+  the safeguard, found only when it failed.
+- **Other defects visible in the log.** Four fits sit on a bound of
+  the search (cervix and ovary at g = 0.800, uterus and thyroid at
+  0.003): the two-stage model with ρ fixed cannot follow cancers that
+  appear in young adults (cervix) or that hardly rise with age
+  (thyroid, uterus as told by the person). O2 ("0.088 lies between the
+  smallest and the largest") is then true by construction. In Part C
+  the model with one more stage lost up to 27.8 units of
+  log-likelihood (cervix, uterus): the search did not converge there,
+  so "not retained" means nothing for those organs. The interval of
+  the slope (+0.23 to +0.29) resamples people, not organs: with eight
+  organs it says nothing about tissues in general.
+- **What may be kept as a lead, tier X until tested again:** a
+  detection factor above 1 in eight of ten organs; a positive rank
+  correlation (+0.55) between lifetime stem-cell divisions and risk,
+  not significant with eight organs; "stem cells × divisions" fitting
+  better than "stem cells alone", both rejected; an extra stage
+  suggested for prostate and breast.
+- **Run time:** 5 h 12 min on one core.
+- A corrected test (E24-b) would need: ρ free or profiled per organ
+  with the safeguard written in the same parametrisation; organs of
+  young adults left out or given their own onset; a convergence check
+  (the larger model never below the smaller); resampling of organs.
+  It is not started: it is the owner's decision.

@@ -440,6 +440,19 @@ de la durée de suivi, ceux qui meurent tôt se retrouvent classés « à
 bas risque », et un modèle exact a l'air faux. On l'a vu sur des
 données simulées, avant le vrai calcul.
 
+## 4 novodecies. Un test qui s'annule lui-même (E24)
+
+Avant de lancer le calcul organe par organe, on avait écrit un
+garde-fou : « pour la prostate, on doit retrouver à peu près le nombre
+du test précédent ». On ne l'a pas retrouvé. La règle est alors
+simple : le test ne compte pas, même si ses autres lignes sont
+tentantes. En cherchant pourquoi, on a vu que le garde-fou lui-même
+était mal écrit : il comparait deux réglages différents du modèle.
+Deux leçons. Un garde-fou se vérifie comme le reste. Et quand un
+ajustement « bute sur une borne » (ici, une vitesse de croissance
+collée au maximum autorisé pour le cancer du col), ce n'est pas un
+résultat : c'est le modèle qui dit qu'il ne convient pas.
+
 ## 5. Ce qui n'est pas établi
 
 - Aucun lien entre perturbateurs endocriniens et cancer.

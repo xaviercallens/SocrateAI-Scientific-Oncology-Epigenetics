@@ -416,6 +416,20 @@ puissant ; V4 (l'auto-ajustement rapproche de 1) réfuté : 0,98 avant,
 1,03 après, il n'y avait pas de dérive ; V5 (calibration entre 0,90 et
 1,10) confirmé.
 
+## 6 septdecies. Organe par organe, cellules souches (E24, ajouté après coup) : non informatif
+
+Garde-fou K2 en échec : prostate g = 0,129 par an (attendu 0,18 à
+0,27). Le garde-fou venait d'E20 (ρ ajusté, vagues 1999–2006) ; E24
+fixe ρ et suit les personnes à partir de 20 ans : deux réglages
+différents. Quatre ajustements sur une borne (col de l'utérus et
+ovaire à 0,800 ; utérus et thyroïde à 0,003). Lectures sans verdict :
+facteur de détection supérieur à 1 dans 8 organes sur 10 ; corrélation
+de rang entre divisions de cellules souches sur la vie et risque à
+80 ans +0,55 sur huit organes (p = 0,085) ; pente +0,26 ; les deux
+contraintes liant l'initiation aux cellules souches sont rejetées ; une
+étape de plus suggérée pour la prostate et le sein. Cinq heures de
+calcul. Rien n'est refait.
+
 ## 7. Ce que tout cela ne dit pas
 
 - Aucune cause n'est démontrée : ce sont des associations.

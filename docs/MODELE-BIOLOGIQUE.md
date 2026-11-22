@@ -416,6 +416,21 @@ moteur a aussi été comparé au paquet R `msce` : mêmes valeurs à dix
 chiffres. Détail : `docs/COUPLAGES-MODELES-ASCENDANTS.md`,
 `docs/MODELE-DUAL.md`.
 
+## Organe par organe : un essai non concluant (E24)
+
+Le modèle a été ajusté organe par organe sur les cancers déclarés par
+les personnes, avec les nombres de cellules souches de Tomasetti et
+Vogelstein (transcription non officielle). **Le test est non
+informatif** : un garde-fou a échoué (prostate, g = 0,129 par an pour
+0,18 à 0,27 attendu), parce que je l'avais écrit pour un autre réglage
+du modèle (ρ ajusté, alors qu'ici ρ est fixé). Quatre ajustements sur
+dix butent sur une borne : le modèle à deux étapes avec ρ fixé ne suit
+pas les cancers de l'adulte jeune (col de l'utérus). À garder comme
+pistes seulement : un facteur de détection supérieur à 1 dans huit
+organes sur dix ; une corrélation de rang de +0,55 entre divisions de
+cellules souches et risque, non significative avec huit organes. Un
+test corrigé (E24-b) reste à décider.
+
 ## Et les « cellules virtuelles » ?
 
 Depuis 2025, de grands modèles appris sur des millions de cellules

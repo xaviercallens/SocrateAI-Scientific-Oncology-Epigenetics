@@ -2002,3 +2002,43 @@ vos relectures.
 
 Bien à toi,
 Xavier
+
+## Quarante-quatrième envoi — 22 novembre 2026
+
+Cher Henry,
+
+**1. Ce qui a été fait depuis le dernier mémo**
+Le test organe par organe (E24) a fini de calculer. Il ajustait le
+modèle cellulaire sur dix cancers déclarés par les personnes, puis le
+confrontait aux nombres de cellules souches de Tomasetti et
+Vogelstein, lus dans une transcription non officielle.
+
+**2. Ce que cela établit, et ce que cela n'établit pas**
+- Rien : le test est non informatif. Un contrôle prévu à l'avance a
+  échoué (pour la prostate, je ne retrouve pas le nombre du test
+  précédent). J'avais mal écrit ce contrôle : il comparait deux
+  réglages différents du modèle.
+- Pour le col de l'utérus et l'ovaire, l'ajustement bute sur la limite
+  autorisée : ce modèle, tel que réglé, ne convient pas aux cancers de
+  l'adulte jeune.
+- À titre de pistes seulement : dans huit organes sur dix, les
+  diagnostics sont plus fréquents à partir de 1990 à âge égal, ce qui
+  ressemble à un effet de dépistage ; et le risque suit à peu près le
+  nombre de divisions des cellules souches (corrélation de rang 0,55
+  sur huit organes, non significative).
+
+**3. Ce qui reste incertain, et pourquoi**
+Tout l'organe par organe. Les cancers sont déclarés par les personnes
+vivantes : ceux qui tuent vite manquent.
+
+**4. Ma question pour toi**
+Pour le cancer du col, déclaré surtout par des femmes jeunes, les
+personnes distinguent-elles un cancer invasif d'une lésion
+précancéreuse traitée ? Si non, cette ligne de l'enquête n'est pas un
+cancer au sens du modèle.
+
+**5. Prochaine étape**
+Décider si je refais ce test proprement. Rien avant vos relectures.
+
+Bien à toi,
+Xavier
