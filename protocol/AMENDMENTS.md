@@ -1402,3 +1402,37 @@ Written before the real run.
   rate is possible) and make no claim about the package. A change of
   the division rate alone cannot be written in our three-number model.
   Two tests added to `cellmodel/` (21 pass).
+
+## E26 — the dual model (2026-11-22)
+
+Written before the real run.
+
+- **Deviation (stricter).** The pre-registration gives V3 ten degrees
+  of freedom and a bar of 18.31. The statistical layer as registered
+  has eleven terms besides the level (three for age, sex, former,
+  current, dose, years smoked, inflammation, two for time since the
+  examination): the count was wrong. The bar used is 19.68 (eleven
+  degrees of freedom). Direction: harder to confirm V3.
+- **Concordance and calibration read-out, specified.** The
+  pre-registration does not say how people are ranked. Concordance
+  ranks by expected deaths per year of follow-up, the same for the
+  three models. The calibration read-out ranks people by the rate
+  predicted for their first interval: the self-test showed that
+  ranking by a quantity that depends on the length of follow-up puts
+  the people who die early in the lowest tenths (a selection on the
+  outcome), with the true model looking miscalibrated.
+- **What the method can see (self-test, simulated people).** An effect
+  the frozen cell model lacks (former smokers × 1.42) is found by the
+  dual model (+0.35 planted) and the dual model then beats both others
+  out of sample. With a planted fall of 22 % in the later waves, the
+  self-adjustment recovers about half of it (0.76 to 0.87 for M): it
+  is shrunk and it lags, by construction; V5 can therefore fail where
+  the drift is large. Without drift the adjustment moves the ratio by
+  less than 0.05, in either direction: **V4 can be confirmed or
+  refuted by noise alone when there is little drift to correct.** When
+  the cell model is the truth, the statistical model has a lower
+  concordance by about 0.01 and the dual model does not beat the cell
+  model.
+- Self-test rewritten twice before any real fit (a wrong expectation
+  of mine about a world with both drift and a missing effect; a noise
+  assertion).
