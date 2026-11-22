@@ -1846,6 +1846,18 @@ before the run:
 - Raw data are not redistributed (licences in the pre-registration and `README-downloads.md`).
 - Command, one run only: `TMPDIR=/mnt/data/xdev-cache/tmp python3 -P sim/tissue_topology.py /mnt/data/xdev-cache/elenchus-geo/tissue/metabric_imc /mnt/data/xdev-cache/elenchus-geo/tissue/basel_zurich_imc`
 
+## E39 — after the run
+
+Run once (8.3 minutes of processor time, far under the 40 estimated); log
+`results/tissue_topology_log.txt`. K1–K3 and K6 passed.
+- **K4 failed as declared before the run** (planted ring found in 0.670 of images; G1 0.693): P1 and
+  P1-CD8 print UNINFORMATIVE and the outcome was never set against the ring score. Whether the
+  shape of the T-cell arrangement tells anything about survival stays open; this design cannot
+  say. The control ring and the gate are not changed after the fact.
+- **P2:** breast-specific markers carry information beyond the generic ones (confirmed); the
+  generic tissue markers add nothing beyond the specific ones (refuted). This agrees with E40,
+  where the generic markers held for immunotherapy: what is generic depends on the question.
+
 ## E40 — before the run (iteration 66)
 
 Pre-registration `protocol/PREREG-E40-immunotherapy-phenotype.md` committed and pushed alone

@@ -1,0 +1,35 @@
+E39 — THE SHAPE OF THE T-CELL ARRANGEMENT IN BREAST TUMOURS AND DEATH FROM BREAST CANCER (METABRIC IMC discovery, coefficients frozen, Basel IMC replication read once ; associations in tissue, not a test for a person ; NOTHING HERE IS FOR DIAGNOSIS OR TREATMENT)
+  loaded in 0.1 min
+  K1 counts: METABRIC 1123466 cells, 794 images, 718 patients ; complete cases 581, 179 deaths from breast cancer within 15 years ; Basel 289 tumour cores, 281 patients ; complete cases 266, 55 deaths from breast cancer within 15 years -> PASS
+  K2 the outcome of cBioPortal against IMCClinical.csv (outcome against outcome): 581 shared patients, same event for 581, times within half a year for 581 (99 % needed) -> PASS
+  K3 alpha-complex H1 against the Euler characteristic recomputed by brute force, T cells of 4 real images, 6 radii -> PASS
+  geometry controls, ring score (largest H1 persistence in the window): real labels permuted in the image, flagged 0.067 of 194 images (at most 0.08) ; planted ring found 0.670 of 276 (at least 0.8) ; gradient x^2 flagged 0.077, x^4 0.067 of 300 (at most 0.08) -> FAIL
+  geometry controls, total H1 persistence in the window (the brief's statistic): real labels permuted in the image, flagged 0.057 of 194 images (at most 0.08) ; planted ring found 0.000 of 276 (at least 0.8) ; gradient x^2 flagged 0.070, x^4 0.080 of 300 (at most 0.08) -> FAIL
+  density: correlation of the ring score with log(cells of the type), labels permuted: -0.005 (|r| at most 0.10) ; of the raw largest persistence: +0.893 (a read-out: what the normalisation removes)
+  K4 failed (geometry controls of the ring score): P1 and P1-CD8 will read UNINFORMATIVE, their real outcome is not read ; P2 goes on
+  features: 718 METABRIC and 281 Basel patients, 3.2 min ; model tables 581 and 266 (every complete case has images: PASS) ; scored for T cells (at least 20 in an image): 330 and 238 ; for CD8: 272 ; PAM50 reference LumA, IntClust reference 4ER+
+  read-outs without outcome: correlation of the T ring score with T density -0.125 (METABRIC), -0.100 (Basel) ; with Ripley 30 um -0.084 ; mean ring score of scored patients -0.115 (METABRIC), -0.164 (Basel)
+  gate G1 (P1, T cells, discovery then replication): ring score log-HR 0.405 per SD planted on the real design, 400 worlds: CONFIRMED in 0.693 (discovery alone 0.998 ; Basel interval excludes 1 in 0.767, C gain at least 0.01 in 0.760 ; simulated METABRIC events 180) ; at 0.223: 0.120 ; at 0.693: 0.980 (read-outs) -> FAIL (at least 0.8)
+  gate G1c (P1-CD8, discovery only): 1.000 -> PASS
+  gates G2a / G2b (P2): CD8 density log-HR -0.25 per SD planted with the assumed clinical and subtype effects: generic block passes in 0.835 (PASS), specific block in 0.855 (PASS)
+  K6 calibration under H0 (no ring effect), 400 worlds: discovery holds in 0.045 (T) and 0.028 (CD8), P1 CONFIRMED in 0.000 (each at most 0.08) -> PASS
+  P1 (T cells: CD8, CD4, regulatory/exhausted in METABRIC ; metaclusters 3 and 5 in Basel):
+    a safeguard of the topology failed (K3, K4 or K6): the real outcome is not read for P1
+E39 P1: UNINFORMATIVE
+  P1-CD8 (the brief's cell type, METABRIC only):
+    a safeguard of the topology failed (K3, K4 or K6): the real outcome is not read for P1-CD8
+E39 P1-CD8: UNINFORMATIVE
+  P2 (METABRIC): each marker alone beyond age, size, nodes, grade (bar: 0.05 / 7, by its degrees of freedom) ; blocks beyond each other (bar 0.05):
+    generic  immune-cell fraction                 likelihood ratio    0.78 on  1 df (bar 7.24) -> no
+    generic  CD8 T-cell density                   likelihood ratio    1.85 on  1 df (bar 7.24) -> no
+    generic  Ki-67+ fraction of epithelial cells  likelihood ratio    0.02 on  1 df (bar 7.24) -> no
+    specific ER                                   likelihood ratio    9.64 on  1 df (bar 7.24) -> CARRIES INFORMATION
+    specific HER2                                 likelihood ratio    9.76 on  1 df (bar 7.24) -> CARRIES INFORMATION
+    specific PAM50 (with claudin-low)             likelihood ratio   43.66 on  5 df (bar 15.90) -> CARRIES INFORMATION
+    specific IntClust                             likelihood ratio   27.33 on 10 df (bar 24.18) -> CARRIES INFORMATION
+    generic block (immune fraction, CD8 density, Ki-67) beyond clinical + specific: 4.27 on 3 df (bar 7.81)
+    specific block (ER, HER2, PAM50, IntClust) beyond clinical + generic: 56.45 on 17 df (bar 27.59)
+    read-outs, Basel, frozen METABRIC weights (T-cell density in place of CD8 ; proliferative tumour cells in place of Ki-67): generic score HR 1.240 [0.995, 1.546] per SD ; ER/HER2 score HR 0.950 [0.737, 1.224] per SD (no verdict: about 55 events)
+E39 P2a (generic beyond specific): REFUTED
+E39 P2b (specific beyond generic): CONFIRMED
+  processor time of the run: 8.3 minutes

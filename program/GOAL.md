@@ -168,6 +168,7 @@ harness must first detect an injected effect in at least 50 % of replicates
 | E36 organic buying at equal fruit-and-vegetable proxy | A1, A2 CONFIRMED; A3 REFUTED (buyers' excess +25 % to +14 %, not reversed) |
 | E37 panel of 32 routine blood markers | P1, P2, P3 REFUTED (no new marker kept; liver group LR 8.04 < 11.07; red cell distribution width shared) |
 | E38 transplant and HIV SIRs as known answers for R-pop | A1 REFUTED; A2 CONFIRMED; V REFUTED; W UNINFORMATIVE; B1 REFUTED; B2 SURVIVES |
+| E39 tissue topology of T cells (METABRIC IMC, Basel) | K4 FAIL as foreseen; P1, P1-CD8 UNINFORMATIVE; P2a REFUTED; P2b CONFIRMED |
 | E40 immune phenotype and atezolizumab (IMvigor210) | KA1-KA4 RECOVERED; P1 REFUTED (order seen 20/25/31 %, trend OR 1.32, p 0.17); P2 UNINFORMATIVE |
 
 ## Out of scope
