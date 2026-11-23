@@ -8,7 +8,7 @@ relue par une personne. Aucune affirmation clinique.*
 Les transcripts complets de la session où les tests E37 à E46 ont été préparés, audités, enregistrés et
 lancés (22–23 novembre 2026) ont été copiés tels quels, **hors du dépôt**, sur le disque de données du
 propriétaire : transcript principal, transcripts des agents préparateurs et auditeurs, sorties des
-commandes en arrière-plan, avec un manifeste des empreintes (sha256, 525 fichiers). L'archive est
+commandes en arrière-plan, avec un manifeste des empreintes (sha256, 527 fichiers, dont deux de description). L'archive est
 **privée** : elle contient des adresses, des noms de famille, des chemins locaux et des chaînes qui
 ressemblent à des jetons d'accès (à révoquer avant tout partage). Elle n'est **pas** publiée ici.
 
