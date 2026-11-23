@@ -2010,3 +2010,32 @@ Run once; log `results/pfas_antibody_log.txt`; K0 (all sizes), the known answer 
 did not happen). Read-outs: rubella lower for each compound and larger at 12-19 (-13.1 %) than 20-49 (-6.3 %);
 anti-HBs no lower in any stratum or compound.
 
+## E46 — before the run (iteration 72)
+
+Pre-registration `protocol/PREREG-E46-mr-lymphocytes-cancer.md` committed and pushed alone (b3905de), after
+rule P0 and an independent audit (READY-AFTER-FIXES: 218 faults planted, 216 caught, 2 equivalent; the
+author's own 82-check self-test left 73 of the first 200 mutants alive; self-test PASS, 160 checks, run
+again from `sim/`). No outcome file was read before registration (the audit confirmed). Declared:
+
+- Two-sample Mendelian randomisation, CC0 GWAS Catalog summary statistics only: genetically higher
+  lymphocyte count (Loya 2025, UK Biobank, 410 instruments, mean F 87, R2 0.071) against cancers under
+  strong immune control (melanoma, malignant lymphoma) versus weak control (lung, colorectal, breast,
+  prostate); primary contrast D_all and D_lung, Holm over the two; single sites, CLL, DLBCL, FL are read-outs.
+- **Power is conditional**: 0.92 (D_all) and 0.84 (D_lung) only at the declared pleiotropy level tau 0.5,
+  chosen after seeing the 0.5/1/2 table (the gate uses the same tau and so passes by construction); at
+  tau 1.0 the IVW-test power is 0.77 and 0.67, and the actual CONFIRMED rule (IVW plus weighted-median and
+  Egger agreeing) has power 0.90, 0.75, 0.37 at tau 0.5, 1.0, 2.0. The test may well end NOT CONFIRMED or
+  UNINFORMATIVE; a null cannot exclude an effect smaller than about an odds ratio of 0.85 and does not
+  refute the tail hypothesis of E42 (genetic lifelong shifts within the normal range, not acquired
+  lymphopenia).
+- Not blind: lymphocyte-colorectal, lung and prostate MR estimates are already published; this is a
+  replication plus a new contrast. The anchor OR 0.84 is a multivariable-adjusted colorectal estimate.
+- Sample overlap with UK Biobank (melanoma about 86 %, Sakaue sets about half, CLL/DLBCL/FL partly; lung
+  none): bias estimated at about 0.001 to 0.006 toward D = 0 against an SD of D of about 0.05.
+- Distance pruning (1 Mb) without a linkage-disequilibrium panel; Sakaue colorectal, breast and prostate
+  files are East Asian-heavy while the instruments are European; lymphoma is a lymphocyte-lineage cancer
+  (a positive bias, making CONFIRMED less likely); the negative-control gates have low sensitivity.
+- Outcome files downloaded on the owner's approval, md5 equal to the Catalog (9 files, 4,582,027,214 bytes),
+  not read before the run. The run first checks headers only and exits 2, writing nothing, on a format problem.
+- Command, one run only: `TMPDIR=/mnt/data/xdev-cache/tmp PYTHONPATH=/mnt/data/xdev-cache/pylib-net python3 -P sim/mr_lymphocytes_cancer.py /mnt/data/xdev-cache/elenchus-geo/mr_e46`
+
