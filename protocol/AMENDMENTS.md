@@ -1927,3 +1927,24 @@ after rule P0 and an independent audit (READY-AFTER-FIXES: 31 planted faults, al
 - Risk declared: the null-loop safeguard K4 fails by chance in about 7.6 % of runs (then UNINFORMATIVE).
 - Command, one run only: `PYTHONPATH=/mnt/data/xdev-cache/pylib-net python3 -P sim/factors_immune_markers.py /mnt/data/xdev-cache/elenchus-geo/nhanes/pool /mnt/data/xdev-cache/elenchus-geo/nhanes/dnam/dnmepi.sas7bdat`
 
+## E42 — after the run
+
+Run once; log `results/lymphopenia_tail_log.txt`; K1-K7 passed; G1 0.91 and G2 0.86 passed, G3 0.59 failed
+as foreseen.
+- **P1 confirmed:** Warny's known answer is recovered in NHANES (1.59 [1.21, 2.10] against 1.67). Holm was
+  one-sided in Warny's direction (two-sided would also have passed the gates).
+- **P2 confirmed:** the excess sits in the low tail; the straight line on the count is flat (-0.026 per SD),
+  inside the interval R's tail link predicted. This is the first data in the programme that bear on R's
+  tail link other than through algebra.
+- **P3 uninformative** by its gate; read-out SHARED (other deaths 1.78): lymphopenia marks general ill
+  health as much as cancer. A hidden tumour does not explain it (first five years left out: 1.78).
+
+## E43 — after the run
+
+Run once; log `results/factors_immune_markers_log.txt`; K1-K5 and the known answers passed.
+- No factor lowers the lymphocyte count (six lines refuted; all go slightly the other way). CRP goes with
+  more lymphopenia. The methylation share changes (CRP, cadmium) vanish when converted to estimated cell
+  counts: they are compositional, as declared.
+- Link (b) of docs/IMMUNITE-FACTEURS.md is not seen for cell numbers; the R composition was therefore not
+  read. Immune function (e.g. antibody response) is not tested.
+

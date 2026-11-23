@@ -1,40 +1,51 @@
 {
   "_about": "Components of the network model R (res.py), each with its source, its test and its status. Only a component whose status is 'kept' or 'survives' is used in a prediction; the others are refused unless explicit=True is passed, for exploration. To let R evolve, add an entry here after a new pre-registered test, with the log as source; never change a status without a run. Tiers and verdicts: program/CLAIMS.psv.",
   "_statuses": "kept: confirmed by a pre-registered test | survives: not refuted, but the test could not have refuted it easily (see note) | refuted: rejected by a test | not_kept: tested and not shown with these data | untested: proposed, or the test was uninformative",
-
   "pop_gamma_generic_transplant": {
     "stage": "population",
     "label": "Immune margin Gamma, generic: transplant recipients, all-cancer SIR - 1, with E_d = 0",
-    "value": 1.097, "low": 1.058, "high": 1.137,
+    "value": 1.097,
+    "low": 1.058,
+    "high": 1.137,
     "status": "kept",
-    "test": "E38", "claim": "C-060",
+    "test": "E38",
+    "claim": "C-060",
     "source": "results/immune_known_answer_log.txt (Engels et al. 2011, transcribed; references in protocol/PREREG-E38-immunodeficiency-known-answer.md)",
     "note": "Kept through A2: the transplant table predicts the HIV table up to one generic factor (Spearman +0.464, p 0.0089). The strict one-lambda form (A1) is refuted, so this number is a generic margin, not a per-organ law. E_d = 0 is an assumption; with E_d = 0.5 Gamma doubles."
   },
   "pop_gamma_specific_transplant": {
     "stage": "population",
     "label": "Immune margin Gamma, specific: transplant site SIRs weighted by US cancer deaths, E_d = 0",
-    "value": 0.802, "low": 0.761, "high": 0.857,
+    "value": 0.802,
+    "low": 0.761,
+    "high": 0.857,
     "status": "kept",
-    "test": "E38", "claim": "C-060",
+    "test": "E38",
+    "claim": "C-060",
     "source": "results/immune_known_answer_log.txt (Engels et al. 2011; Ward et al. 2019, death weights)",
     "note": "Same standing as the generic margin. Deaths other than haematological: 0.536 [0.495, 0.591]."
   },
   "pop_gamma_specific_transplant_nonhaem": {
     "stage": "population",
     "label": "Immune margin Gamma, specific, deaths other than haematological, E_d = 0",
-    "value": 0.536, "low": 0.495, "high": 0.591,
+    "value": 0.536,
+    "low": 0.495,
+    "high": 0.591,
     "status": "kept",
-    "test": "E38", "claim": "C-060",
+    "test": "E38",
+    "claim": "C-060",
     "source": "results/immune_known_answer_log.txt",
     "note": "The margin to use against Warny's lymphopenia hazard ratio, which excludes haematological cancers."
   },
   "pop_gamma_generic_hiv": {
     "stage": "population",
     "label": "Immune margin Gamma, generic: people with HIV, all-cancer SIR - 1, E_d = 0 (read-out)",
-    "value": 0.690, "low": 0.668, "high": 0.713,
+    "value": 0.69,
+    "low": 0.668,
+    "high": 0.713,
     "status": "kept",
-    "test": "E38", "claim": "C-060",
+    "test": "E38",
+    "claim": "C-060",
     "source": "results/immune_known_answer_log.txt (Hernandez-Ramirez et al. 2017, transcribed)",
     "note": "A second, independent estimate; the gap with the transplant margin measures confounding by tobacco and viruses."
   },
@@ -42,7 +53,8 @@
     "stage": "population",
     "label": "Strict R-pop: SIR_HIV - 1 = lambda (SIR_transplant - 1) with one lambda for every virus-unrelated site",
     "status": "refuted",
-    "test": "E38 A1", "claim": "C-060",
+    "test": "E38 A1",
+    "claim": "C-060",
     "source": "results/immune_known_answer_log.txt",
     "note": "Deviance 1355.7 on 25 df. Organs do not share one immune sensitivity scale between the two deficits."
   },
@@ -50,7 +62,8 @@
     "stage": "population",
     "label": "Virus-driven cancers scale with a larger lambda than the others",
     "status": "refuted",
-    "test": "E38 V", "claim": "C-060",
+    "test": "E38 V",
+    "claim": "C-060",
     "source": "results/immune_known_answer_log.txt",
     "note": "1.735 against 1.536, interval [-44.2, +6.4]: not shown. Very wide interval; 'refuted' here is the registered wording."
   },
@@ -59,33 +72,38 @@
     "label": "Lymphocyte count maps linearly onto E, calibrated on Warny et al. 2020",
     "value": -0.287,
     "status": "refuted",
-    "test": "E38 B1", "claim": "C-060",
+    "test": "E38 B1",
+    "claim": "C-060",
     "source": "results/immune_known_answer_log.txt; results/biomarker_panel_log.txt (E37)",
     "note": "Predicts -0.29 (generic) or -0.34 (specific) per SD on death from cancer, below E37's interval [-0.101, +0.065]."
   },
   "link_lymphocytes_tail": {
     "stage": "population",
     "label": "Lymphocyte count acts on E only in its low tail (tail link), calibrated on Warny et al. 2020",
-    "value": -0.030, "low": -0.040, "high": -0.020,
-    "status": "survives",
-    "test": "E38 B2", "claim": "C-060",
+    "value": -0.03,
+    "low": -0.04,
+    "high": -0.02,
+    "status": "kept",
+    "test": "E38 B2, E42 P2",
+    "claim": "C-060, C-062",
     "source": "results/immune_known_answer_log.txt",
-    "note": "Per SD of lymphocyte count, on death from cancer. Inside E37's interval. The audit showed before the run that this line is fixed by the algebra and Warny's interval, not by the SIR table: it shows consistency, not support."
+    "note": "Per SD of lymphocyte count, on death from cancer. Inside E37's interval. The audit showed before the run that this line is fixed by the algebra and Warny's interval, not by the SIR table: it shows consistency, not support. E42 then confirmed the tail shape in NHANES: lymphopenia adds beside the straight line (1.49 [1.07, 2.07]), and the straight line alone (-0.026 per SD) lies inside the predicted interval. The lymphopenia effect is shared with other deaths (read-out), so it marks general ill health as much as immune control."
   },
   "pop_thymus_and_blood_counts": {
     "stage": "population",
     "label": "Thymic decline (Palmer), lymphocyte count, neutrophil-to-lymphocyte ratio as direct terms on M",
     "status": "not_kept",
-    "test": "E25, E37", "claim": "C-046, C-058",
+    "test": "E25, E37",
+    "claim": "C-046, C-058",
     "source": "results/ (logs of E25 and E37)",
     "note": "R explains why: an effect of the size R predicts is too small for these data."
   },
-
   "tissue_ring_score_T_cells": {
     "stage": "tissue",
     "label": "Ring score of T cells: largest H1 persistence of an alpha complex, 10-60 um, density-normalised (Betti 1)",
     "status": "untested",
-    "test": "E39 P1, P1-CD8", "claim": "C-061",
+    "test": "E39 P1, P1-CD8",
+    "claim": "C-061",
     "source": "results/tissue_topology_log.txt",
     "note": "UNINFORMATIVE: the positive control failed (planted ring found in 0.670 of images, 0.80 needed), so survival was never read against it. To test it again: a new design with more power, pre-registered."
   },
@@ -93,7 +111,8 @@
     "stage": "tissue",
     "label": "Breast-specific markers (ER, HER2, PAM50, IntClust) on death from breast cancer, beyond clinical and generic tissue markers",
     "status": "kept",
-    "test": "E39 P2b", "claim": "C-061",
+    "test": "E39 P2b",
+    "claim": "C-061",
     "source": "results/tissue_topology_log.txt (METABRIC IMC)",
     "note": "LR 56.45 on 17 df (bar 27.59). A block, no single coefficient is exported; METABRIC only, Basel read without verdict."
   },
@@ -101,17 +120,31 @@
     "stage": "tissue",
     "label": "Generic tissue markers (immune-cell fraction, CD8 density, Ki-67) beyond clinical and breast-specific ones",
     "status": "not_kept",
-    "test": "E39 P2a", "claim": "C-061",
+    "test": "E39 P2a",
+    "claim": "C-061",
     "source": "results/tissue_topology_log.txt",
     "note": "LR 4.27 on 3 df (bar 7.81); each alone under its bar."
   },
-
   "therapy_phenotype_order": {
     "stage": "therapy",
     "label": "Order of response to a checkpoint inhibitor by immune phenotype: inflamed > excluded > desert",
-    "shares": {"desert": [14, 69], "excluded": [28, 113], "inflamed": [19, 62]},
+    "shares": {
+      "desert": [
+        14,
+        69
+      ],
+      "excluded": [
+        28,
+        113
+      ],
+      "inflamed": [
+        19,
+        62
+      ]
+    },
     "status": "kept",
-    "test": "E40 P1 (order part)", "claim": "C-059",
+    "test": "E40 P1 (order part)",
+    "claim": "C-059",
     "source": "results/immunotherapy_phenotype_log.txt (IMvigor210, atezolizumab, urothelial cancer)",
     "note": "The three shares are strictly ordered (20.3, 24.8, 30.6 %). Only the order is kept: one single-arm trial."
   },
@@ -120,7 +153,8 @@
     "label": "Size of the phenotype effect on response: odds ratio 2.0 per step (Butner-type multiplier)",
     "value": 1.32,
     "status": "refuted",
-    "test": "E40 P1", "claim": "C-059",
+    "test": "E40 P1",
+    "claim": "C-059",
     "source": "results/immunotherapy_phenotype_log.txt",
     "note": "Observed odds ratio 1.32 per step, LR 1.86, p 0.17; power 0.89 at 2.0. The value stored is the observed one, for description only."
   },
@@ -128,8 +162,30 @@
     "stage": "therapy",
     "label": "Tumour mutational burden and neoantigens on response and survival under atezolizumab",
     "status": "kept",
-    "test": "E40 S4, S5, S14, S15", "claim": "C-059",
+    "test": "E40 S4, S5, S14, S15",
+    "claim": "C-059",
     "source": "results/immunotherapy_phenotype_log.txt",
     "note": "Hold after Holm over 16 lines. Response and prognosis cannot be told apart in a single-arm trial."
+  },
+  "pop_lymphopenia_nhanes": {
+    "stage": "population",
+    "label": "Lymphopenia (under 1.1 x 10^9/L) and later death from cancer, NHANES adults",
+    "value": 1.59,
+    "low": 1.21,
+    "high": 2.1,
+    "status": "kept",
+    "test": "E42 P1",
+    "claim": "C-062",
+    "source": "results/lymphopenia_tail_log.txt (known answer: Warny et al. 2020, doi:10.1503/cmaj.191024)",
+    "note": "Rate ratio, all cancer deaths (haematological included). Shared with other deaths (1.78, read-out of P3, under its gate)."
+  },
+  "factors_lower_lymphocyte_count": {
+    "stage": "population",
+    "label": "PFOS, PFOA, cadmium, lead, CRP or hepatitis C lower the lymphocyte count (route to a lower E)",
+    "status": "refuted",
+    "test": "E43",
+    "claim": "C-063",
+    "source": "results/factors_immune_markers_log.txt",
+    "note": "All six go with slightly more lymphocytes. CRP goes with more lymphopenia; share changes in methylation are compositional. Cell numbers only, not function."
   }
 }

@@ -296,6 +296,14 @@ Niveau C (calculé), relu par des agents, pas par une personne.
 | E39 (C-061) | R-tissu | topologie (P1, P1-CD8) non informative ; marqueurs spécifiques confirmés ; marqueurs génériques réfutés | Le contrôle positif de la topologie a échoué (anneau planté retrouvé dans 67 % des images, 80 % exigés), comme annoncé avant le lancement : la survie n'a jamais été lue contre le score d'anneau. La question des nombres de Betti reste ouverte. Pour le sein, ER, HER2, PAM50 et IntClust apportent de l'information ; fraction immunitaire, densité CD8 et Ki-67 n'ajoutent rien au-delà. |
 | E40 (C-059) | R-thérapie | réponses connues retrouvées ; P1 réfuté ; P2 non informatif | L'ordre prédit par R est vu (désert 20 %, exclu 25 %, inflammé 31 % de répondeurs) mais la pente est loin de la taille enregistrée (rapport de cotes 1,32 par étape, p = 0,17). Les marqueurs génériques (charge mutationnelle, néoantigènes) tiennent. |
 
+Tests suivants :
+
+| Test | Étage | Verdicts | En une phrase |
+|---|---|---|---|
+| E41 | thérapie (essai randomisé) | non enregistré | puissance 0,495 selon P0 ; données gardées vierges |
+| E42 (C-062) | population | réponse de Warny retrouvée ; queue basse confirmée ; spécificité non informative (lecture : partagée) | le lien « en queue » de R est appuyé par des données, mais la lymphopénie marque aussi l'état général |
+| E43 (C-063) | population (maillon b) | aucun facteur n'abaisse les lymphocytes | PFAS, cadmium, plomb, CRP et hépatite C ne passent pas par une baisse des cellules immunitaires |
+
 Ce qu'il en reste pour R :
 - **Le sens tient, les tailles non.** E38 (A2) et E40 vont dans le sens du modèle ; les formes
   strictes (un seul facteur, une pente de 2 par étape) sont réfutées.

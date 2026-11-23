@@ -170,6 +170,8 @@ harness must first detect an injected effect in at least 50 % of replicates
 | E38 transplant and HIV SIRs as known answers for R-pop | A1 REFUTED; A2 CONFIRMED; V REFUTED; W UNINFORMATIVE; B1 REFUTED; B2 SURVIVES |
 | E39 tissue topology of T cells (METABRIC IMC, Basel) | K4 FAIL as foreseen; P1, P1-CD8 UNINFORMATIVE; P2a REFUTED; P2b CONFIRMED |
 | E40 immune phenotype and atezolizumab (IMvigor210) | KA1-KA4 RECOVERED; P1 REFUTED (order seen 20/25/31 %, trend OR 1.32, p 0.17); P2 UNINFORMATIVE |
+| E42 lymphopenia and cancer death (NHANES) | P1 CONFIRMED (Warny recovered, 1.59); P2 CONFIRMED (tail, not line); P3 UNINFORMATIVE (read-out SHARED) |
+| E43 factors against immune markers (NHANES) | count: 6 REFUTED; lymphopenia: CRP CONFIRMED; methylation shares compositional |
 
 ## Out of scope
 

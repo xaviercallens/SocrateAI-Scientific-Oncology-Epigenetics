@@ -118,6 +118,36 @@ immunitaires disponibles ?
   immunitaires contre les facteurs. Les fenêtres où PFAS et méthylation sont mesurés ensemble sont
   petites : P0 dira si c'est faisable.
 
+## 5 bis. Résultats d'E42 et d'E43 (23 novembre 2026)
+
+Chaque test a suivi la règle P0, a été audité, pré-enregistré seul et lancé une fois.
+
+**E42, la lymphopénie (C-062).**
+- **Réponse connue retrouvée :** dans NHANES, les personnes sous 1,1 × 10⁹ lymphocytes/L meurent
+  plus d'un cancer : rapport 1,59 [1,21 ; 2,10], contre 1,67 chez Warny.
+- **L'excès est dans la queue basse (confirmé).** La droite sur la numération est plate (−0,026 par
+  écart-type), dans l'intervalle que le lien « en queue » de R avait prédit ([−0,040 ; −0,020]).
+  C'est la première donnée qui appuie ce lien autrement que par l'algèbre.
+- **Mais c'est partagé :** la lymphopénie va autant, et même un peu plus, avec les autres décès
+  (1,78). Elle marque l'état général autant que le contrôle immunitaire des tumeurs (lecture : la
+  porte de puissance de cette ligne n'était pas franchie). Une tumeur cachée ne l'explique pas : sans
+  les cinq premières années, 1,78.
+
+**E43, les facteurs contre les cellules immunitaires (C-063).**
+- **Aucun facteur n'abaisse les lymphocytes.** PFOS, PFOA, cadmium, plomb, CRP et hépatite C vont
+  tous avec un peu plus de lymphocytes (six lignes réfutées).
+- La CRP va avec un peu plus de lymphopénie (confirmé).
+- Les baisses de parts estimées par la méthylation (CRP, cadmium) disparaissent une fois converties
+  en nombres de cellules : elles viennent de la hausse des neutrophiles.
+- Le maillon (b) n'est donc pas vu pour les nombres de cellules. La fonction (réponse vaccinale sous
+  PFAS, par exemple) n'est pas testée.
+
+**Ce que cela change.** La chaîne « facteur → moins de lymphocytes → plus de cancers » n'est pas
+vue dans nos données : le premier maillon manque pour tous les facteurs testés, sauf la CRP vers
+la lymphopénie, et le dernier maillon (lymphopénie → cancer) est réel mais partagé avec les autres
+décès. Les associations des facteurs avec la mort par cancer passent donc surtout par d'autres
+voies, ce que la lecture de la section 4 annonçait.
+
 ## 6. Ce qu'il faudrait au-delà de nos données
 
 - Une cohorte qui mesure ensemble une exposition, un phénotype immunitaire fin (T naïfs, mémoire,

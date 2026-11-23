@@ -164,6 +164,33 @@ theorem E40_P1 : (0.05 : ℚ) < (0.17 : ℚ) := by norm_num
 /-- power of P2 under the gate: real result not computed. Verdict: UNINFORMATIVE. Log: results/immunotherapy_phenotype_log.txt -/
 theorem E40_P2 : (0.69 : ℚ) < (0.80 : ℚ) := by norm_num
 
+/-- power gate of P1 at or above the floor. Verdict: gate passes. Log: results/lymphopenia_tail_log.txt -/
+theorem E42_G1 : (0.80 : ℚ) ≤ (0.91 : ℚ) := by norm_num
+
+/-- power gate of P3 under the floor: P3 is a read-out. Verdict: UNINFORMATIVE. Log: results/lymphopenia_tail_log.txt -/
+theorem E42_G3 : (0.59 : ℚ) < (0.80 : ℚ) := by norm_num
+
+/-- the upper 95 % limit of the lymphopenia rate ratio reaches Warny's lower limit. Verdict: CONFIRMED. Log: results/lymphopenia_tail_log.txt -/
+theorem E42_P1_size : (1.42 : ℚ) ≤ (2.10 : ℚ) := by norm_num
+
+/-- lymphopenia on cancer death: p under 0.05. Verdict: CONFIRMED. Log: results/lymphopenia_tail_log.txt -/
+theorem E42_P1_p : (0.0021 : ℚ) < (0.05 : ℚ) := by norm_num
+
+/-- lymphopenia adds beside the straight line: p under 0.05. Verdict: CONFIRMED. Log: results/lymphopenia_tail_log.txt -/
+theorem E42_P2_p : (0.021 : ℚ) < (0.05 : ℚ) := by norm_num
+
+/-- null loops confirm P1 no more often than the limit. Verdict: safeguard passes. Log: results/lymphopenia_tail_log.txt -/
+theorem E42_K4 : (14 : ℚ) ≤ (18 : ℚ) := by norm_num
+
+/-- null loops of the B cell family at the limit. Verdict: safeguard passes. Log: results/factors_immune_markers_log.txt -/
+theorem E43_K4 : (18 : ℚ) ≤ (18 : ℚ) := by norm_num
+
+/-- the methylation lymphocyte share follows the counted percentage (lower limit positive). Verdict: known answer recovered. Log: results/factors_immune_markers_log.txt -/
+theorem E43_KA3 : (0.870 : ℚ) < (0.898 : ℚ) := by norm_num
+
+/-- CRP goes with more lymphopenia: one-sided p under 0.05. Verdict: CONFIRMED. Log: results/factors_immune_markers_log.txt -/
+theorem E43_CRP_lymph : (0.00635 : ℚ) < (0.05 : ℚ) := by norm_num
+
 end VerdictArithmetic
 
 #print axioms VerdictArithmetic.E24b_K2_low
@@ -217,3 +244,12 @@ end VerdictArithmetic
 #print axioms VerdictArithmetic.E39_P2b
 #print axioms VerdictArithmetic.E40_P1
 #print axioms VerdictArithmetic.E40_P2
+#print axioms VerdictArithmetic.E42_G1
+#print axioms VerdictArithmetic.E42_G3
+#print axioms VerdictArithmetic.E42_P1_size
+#print axioms VerdictArithmetic.E42_P1_p
+#print axioms VerdictArithmetic.E42_P2_p
+#print axioms VerdictArithmetic.E42_K4
+#print axioms VerdictArithmetic.E43_K4
+#print axioms VerdictArithmetic.E43_KA3
+#print axioms VerdictArithmetic.E43_CRP_lymph
