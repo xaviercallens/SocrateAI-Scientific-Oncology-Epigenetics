@@ -73,3 +73,16 @@ l'échec) ; il faut le rendre systématique et l'écrire dans `protocol/`.
    prédiction qui peut échouer de façon visible, avec des données déjà sur le disque.
 3. Lancer **E43** si l'on veut renforcer M plutôt que R.
 4. Garder E44, E45 et E46 pour plus tard, quand un E mesuré ou un meilleur plan existera.
+
+## 6. Suite donnée (23 novembre 2026)
+
+- **P0** est adoptée (`protocol/POWER-PREFLIGHT.md`). La vérification Lean des verdicts couvre
+  maintenant E33 à E40 (51 comparaisons, affirmation A-009).
+- **E41 (I-SPY2) n'est pas enregistré, sur décision du propriétaire.** L'étude de puissance P0 donne
+  0,495 pour l'interaction bras × signature T-effecteur (69 patientes sous pembrolizumab, 179
+  témoins, rapport des rapports de cotes de 2,0 par écart-type), et les huit lignes secondaires sont
+  aussi sous 0,80. Un lancement n'aurait vérifié que les réponses connues, et il aurait lu une fois
+  pour toutes la réponse contre la signature dans ces données. La pré-inscription et le script
+  restent prêts, hors du dépôt. Une cohorte randomisée plus grande rendrait la question testable
+  (puissance 0,80 vers un rapport de 3,0).
+- **E42 (lymphopénie)** passe P0 (P1 0,91 ; P2 0,86 ; P3 0,59, sous sa porte) et suit la procédure.
