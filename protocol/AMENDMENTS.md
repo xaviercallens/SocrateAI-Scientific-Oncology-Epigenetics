@@ -1884,3 +1884,46 @@ Run once (100 s); log `results/immunotherapy_phenotype_log.txt`. Known answers K
 - **P2** uninformative by its gate, as foreseen.
 - Read-outs under Holm: generic markers hold (mutational burden, neoantigens; PD-L1 IC and CD8 on
   survival); the bladder-specific block adds on survival only. No line of model R holds.
+
+## E42 — before the run (iteration 68)
+
+Pre-registration `protocol/PREREG-E42-lymphopenia-tail.md` committed and pushed alone (b425754), after
+rule P0 (power study before registration) and an independent audit (READY-AFTER-FIXES: 42 planted faults
+plus 7 in the added code, 49 of 49 caught; self-test PASS, 65 checks, run again from `sim/` before the
+run). Declared before the run:
+
+- Test of the population stage of model R: the only surviving link of E38 (the tail link), against the
+  known answer of Warny et al. 2020 (CMAJ, doi:10.1503/cmaj.191024; lymphopenia under 1.1 x 10^9/L,
+  hazard ratio 1.67 for death from a non-haematological cancer).
+- Design changes made after seeing power on simulated outcomes only, before registration: all waves
+  pooled (the split of E37 gave 0.35); one-sided Holm in Warny's direction (two-sided would also have
+  passed the gates, 0.887 and 0.853: to be named when P1 is reported); more gating worlds.
+- P3 (specific against shared) is under its gate (0.593) and is expected to print UNINFORMATIVE.
+- The public file gives no organ: haematological cancer deaths stay in the outcome.
+- A minor P0 infringement found by the audit: the preflight printed person-years by lymphopenia group,
+  which leaks a little all-cause mortality by group (10.2 against 12.1 years per person, mostly age). It
+  bears on no cancer-death comparison; declared in the pre-registration.
+- Safeguard K7 added by the audit (other deaths in 1999-2004 equal E27's 2,232).
+- Command, one run only: `ELENCHUS_ZERO_FIX=1 TMPDIR=/mnt/data/xdev-cache/tmp OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=/mnt/data/xdev-cache/pylib-net python3 -P sim/lymphopenia_tail.py /mnt/data/xdev-cache/elenchus-geo/nhanes/pool`
+
+## E43 — before the run (iteration 69)
+
+Pre-registration `protocol/PREREG-E43-factors-immune-markers.md` committed and pushed alone (e2d3fe0),
+after rule P0 and an independent audit (READY-AFTER-FIXES: 31 planted faults, all caught; self-test PASS,
+77 checks). Declared before the run:
+
+- Link (b) of docs/IMMUNITE-FACTEURS.md: do PFOS, PFOA, cadmium, lead, CRP and hepatitis C lower measured
+  immune markers (lymphocyte count, lymphopenia, methylation-estimated CD8T, CD4T, NK and B shares)? No
+  death is read: the cancer side comes from upper limits already printed in the logs of E9, E11, E20, E27.
+- R's tail mapping cannot refute R here (bound corrected by the audit; printed per line): read-outs.
+- The proportional mapping (loss of E = relative loss of the marker, scale k = 1) is a declared,
+  uncalibrated assumption: its lines test R and this mapping jointly; neither REFUTED nor SURVIVES says
+  anything about R alone. Confirmatory on the count only.
+- Methylation shares are shares of all white cells (a rise in neutrophils lowers them); estimated counts
+  are added as read-outs; verdicts on shares stay verdicts on shares.
+- CMV and depression dropped before registration (no overlap with the methylation ages; no logged
+  cancer-death bound). The cadmium bound of E27 is on another scale (declared). The hepatitis C bound is
+  derived from E20's likelihood ratio (approximate, declared).
+- Risk declared: the null-loop safeguard K4 fails by chance in about 7.6 % of runs (then UNINFORMATIVE).
+- Command, one run only: `PYTHONPATH=/mnt/data/xdev-cache/pylib-net python3 -P sim/factors_immune_markers.py /mnt/data/xdev-cache/elenchus-geo/nhanes/pool /mnt/data/xdev-cache/elenchus-geo/nhanes/dnam/dnmepi.sas7bdat`
+
