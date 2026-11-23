@@ -318,8 +318,8 @@ the reading of the disruptor tests weakened. The scripts, logs and books have no
 
 Unweighted: these describe the people examined, not a population. Deaths, not diagnoses. Nothing about
 children. Pre-registrations: `protocol/PREREG-E1` to `PREREG-E40` and `PREREG-E24b`; deviations and post-hoc checks, with
-their direction, in [`protocol/AMENDMENTS.md`](protocol/AMENDMENTS.md); ledger rows C-021 to C-057. A synthesis in French: [`docs/SYNTHESE-E1-E9.md`](docs/SYNTHESE-E1-E9.md). A second student book, in French and English, on what a personal risk model would need before being of use — a research proposal, not a health guide: [`paper/book2/`](paper/book2/README.md).
-Memos 21 to 47 to Dr Maurin (in French) in [`docs/MEMO-Dr-Maurin.md`](docs/MEMO-Dr-Maurin.md);
+their direction, in [`protocol/AMENDMENTS.md`](protocol/AMENDMENTS.md); ledger rows C-021 to C-061. A synthesis in French: [`docs/SYNTHESE-E1-E9.md`](docs/SYNTHESE-E1-E9.md). A second student book, in French and English, on what a personal risk model would need before being of use — a research proposal, not a health guide: [`paper/book2/`](paper/book2/README.md).
+Memos 21 to 48 to Dr Maurin (in French) in [`docs/MEMO-Dr-Maurin.md`](docs/MEMO-Dr-Maurin.md);
 course module 8 in [`cours/08-exposition-revenu-horloges.md`](cours/08-exposition-revenu-horloges.md).
 
 ## ⚠️ Open items
@@ -380,7 +380,7 @@ docs/                 the models explained (MODELE-DUAL.md, MODELE-RESEAU.md) an
 
 The four models fit as one chain: M → R → D → level adjustment, with S beside them as a check.
 R (the organ as a network of cells, with immune control) changes nothing for the immunocompetent
-reference; its components, each with its test and status, are in `callens_maurin/immunity.json`.
+reference; its components, each with its test and status, are in `callens_maurin/immunity.json`. Proposed improvements, and old tests worth reusing across the models (none run yet): [`docs/PROPOSITIONS-MODELES.md`](docs/PROPOSITIONS-MODELES.md).
 
 ## Reproducing
 
