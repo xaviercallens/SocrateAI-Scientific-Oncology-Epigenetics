@@ -89,6 +89,81 @@ theorem E32_H1_power : (0.8 : ℚ) ≤ (0.94 : ℚ) := by norm_num
 /-- share of null loops passing the fixed bars within the limit. Verdict: safeguard passes. Log: results/known_answer_trial_log.txt -/
 theorem E32_K3 : (1.7 : ℚ) ≤ (7 : ℚ) := by norm_num
 
+/-- power gate of T1 at or above the floor. Verdict: gate passes. Log: results/smoking_threshold_log.txt -/
+theorem E33_G1 : (80 : ℚ) ≤ (98.5 : ℚ) := by norm_num
+
+/-- power gate of T2 under the floor: T1 is read as uninformative. Verdict: UNINFORMATIVE. Log: results/smoking_threshold_log.txt -/
+theorem E33_G2 : (77.5 : ℚ) < (80 : ℚ) := by norm_num
+
+/-- positive control: the top class of cotinine is above the bottom class. Verdict: safeguard passes. Log: results/disruptor_dose_shape_log.txt -/
+theorem E34_K3 : (1 : ℚ) < (2.53 : ℚ) := by norm_num
+
+/-- bisphenol A: power at or above the floor. Verdict: gate passes. Log: results/disruptor_dose_shape_log.txt -/
+theorem E34_G_BPA : (0.80 : ℚ) ≤ (0.86 : ℚ) := by norm_num
+
+/-- DMTP: power under the floor, not fitted. Verdict: UNINFORMATIVE. Log: results/disruptor_dose_shape_log.txt -/
+theorem E34_G_DMTP : (0.62 : ℚ) < (0.80 : ℚ) := by norm_num
+
+/-- 95th percentile of the null loops within the allowed limit. Verdict: safeguard passes. Log: results/gamma_gt_log.txt -/
+theorem E35_K3 : (4.45 : ℚ) ≤ (5.50 : ℚ) := by norm_num
+
+/-- development clause: likelihood ratio of gamma-GT under the bar. Verdict: REFUTED. Log: results/gamma_gt_log.txt -/
+theorem E35_G1_dev : (1.94 : ℚ) < (4.45 : ℚ) := by norm_num
+
+/-- null loops say CONFIRMED no more often than the limit. Verdict: safeguard passes. Log: results/organic_equal_intake_log.txt -/
+theorem E36_K3 : (2 : ℚ) ≤ (18 : ℚ) := by norm_num
+
+/-- at equal proxy the organic coefficient on DMTP is still positive. Verdict: REFUTED. Log: results/organic_equal_intake_log.txt -/
+theorem E36_A3 : (0 : ℚ) < (0.134 : ℚ) := by norm_num
+
+/-- positive control: red cell distribution width above the development bar. Verdict: safeguard passes. Log: results/biomarker_panel_log.txt -/
+theorem E37_K3 : (10.00 : ℚ) < (18.90 : ℚ) := by norm_num
+
+/-- 95th percentile of the largest null likelihood ratio within the limit. Verdict: safeguard passes. Log: results/biomarker_panel_log.txt -/
+theorem E37_K4 : (8.88 : ℚ) ≤ (13.00 : ℚ) := by norm_num
+
+/-- the liver group adds less than the bar on development. Verdict: REFUTED. Log: results/biomarker_panel_log.txt -/
+theorem E37_P2 : (8.04 : ℚ) < (11.07 : ℚ) := by norm_num
+
+/-- power gate of A2 at or above the floor. Verdict: gate passes. Log: results/immune_known_answer_log.txt -/
+theorem E38_G1 : (0.80 : ℚ) ≤ (1.00 : ℚ) := by norm_num
+
+/-- null loops hold A2 no more often than the limit. Verdict: safeguard passes. Log: results/immune_known_answer_log.txt -/
+theorem E38_K4 : (11 : ℚ) ≤ (18 : ℚ) := by norm_num
+
+/-- the transplant table predicts the HIV table: permutation p under 0.05. Verdict: CONFIRMED. Log: results/immune_known_answer_log.txt -/
+theorem E38_A2 : (0.0089 : ℚ) < (0.05 : ℚ) := by norm_num
+
+/-- the specific deficit of E needed is above the ceiling of 1. Verdict: UNINFORMATIVE. Log: results/immune_known_answer_log.txt -/
+theorem E38_W : (1 : ℚ) < (1.250 : ℚ) := by norm_num
+
+/-- linear link, generic: the whole predicted interval lies below E37's interval. Verdict: REFUTED. Log: results/immune_known_answer_log.txt -/
+theorem E38_B1G : (-0.180 : ℚ) < (-0.101 : ℚ) := by norm_num
+
+/-- tail link, generic: the predicted interval starts inside E37's interval. Verdict: SURVIVES. Log: results/immune_known_answer_log.txt -/
+theorem E38_B2G_low : (-0.101 : ℚ) ≤ (-0.040 : ℚ) := by norm_num
+
+/-- tail link, generic: the predicted interval ends inside E37's interval. Verdict: SURVIVES. Log: results/immune_known_answer_log.txt -/
+theorem E38_B2G_high : (-0.020 : ℚ) ≤ (0.065 : ℚ) := by norm_num
+
+/-- planted ring found in fewer images than required: P1 and P1-CD8 not read. Verdict: UNINFORMATIVE. Log: results/tissue_topology_log.txt -/
+theorem E39_K4 : (0.670 : ℚ) < (0.8 : ℚ) := by norm_num
+
+/-- calibration under H0 within the limit. Verdict: safeguard passes. Log: results/tissue_topology_log.txt -/
+theorem E39_K6 : (0.000 : ℚ) ≤ (0.08 : ℚ) := by norm_num
+
+/-- generic tissue markers add less than the bar beyond the specific ones. Verdict: REFUTED. Log: results/tissue_topology_log.txt -/
+theorem E39_P2a : (4.27 : ℚ) < (7.81 : ℚ) := by norm_num
+
+/-- breast-specific markers add more than the bar beyond the generic ones. Verdict: CONFIRMED. Log: results/tissue_topology_log.txt -/
+theorem E39_P2b : (27.59 : ℚ) < (56.45 : ℚ) := by norm_num
+
+/-- the phenotype trend on response is not significant at 0.05. Verdict: REFUTED. Log: results/immunotherapy_phenotype_log.txt -/
+theorem E40_P1 : (0.05 : ℚ) < (0.17 : ℚ) := by norm_num
+
+/-- power of P2 under the gate: real result not computed. Verdict: UNINFORMATIVE. Log: results/immunotherapy_phenotype_log.txt -/
+theorem E40_P2 : (0.69 : ℚ) < (0.80 : ℚ) := by norm_num
+
 end VerdictArithmetic
 
 #print axioms VerdictArithmetic.E24b_K2_low
@@ -117,3 +192,28 @@ end VerdictArithmetic
 #print axioms VerdictArithmetic.E32_H2_power
 #print axioms VerdictArithmetic.E32_H1_power
 #print axioms VerdictArithmetic.E32_K3
+#print axioms VerdictArithmetic.E33_G1
+#print axioms VerdictArithmetic.E33_G2
+#print axioms VerdictArithmetic.E34_K3
+#print axioms VerdictArithmetic.E34_G_BPA
+#print axioms VerdictArithmetic.E34_G_DMTP
+#print axioms VerdictArithmetic.E35_K3
+#print axioms VerdictArithmetic.E35_G1_dev
+#print axioms VerdictArithmetic.E36_K3
+#print axioms VerdictArithmetic.E36_A3
+#print axioms VerdictArithmetic.E37_K3
+#print axioms VerdictArithmetic.E37_K4
+#print axioms VerdictArithmetic.E37_P2
+#print axioms VerdictArithmetic.E38_G1
+#print axioms VerdictArithmetic.E38_K4
+#print axioms VerdictArithmetic.E38_A2
+#print axioms VerdictArithmetic.E38_W
+#print axioms VerdictArithmetic.E38_B1G
+#print axioms VerdictArithmetic.E38_B2G_low
+#print axioms VerdictArithmetic.E38_B2G_high
+#print axioms VerdictArithmetic.E39_K4
+#print axioms VerdictArithmetic.E39_K6
+#print axioms VerdictArithmetic.E39_P2a
+#print axioms VerdictArithmetic.E39_P2b
+#print axioms VerdictArithmetic.E40_P1
+#print axioms VerdictArithmetic.E40_P2
