@@ -260,7 +260,7 @@ pre-registered bar of 90 %: verdict PARTIAL
 [primer](docs/INITIATION-Aurelia.md) · [biological dossier to verify](docs/ETUDE-BIOLOGIQUE-G1.md) ·
 [eight-module course in biology and genetics built on the project](cours/README.md).
 
-> **Published record (22 November 2026):** the four books and a snapshot of this repository are on Zenodo, DOI [10.5281/zenodo.24307467](https://doi.org/10.5281/zenodo.24307467). Not peer-reviewed; one co-author commented orally on summary memos only.
+> **Published record:** the four books and a snapshot of this repository are on Zenodo. Version 2 (23 November 2026; snapshot of commit `08708fc`, which includes tests E37 to E46): DOI [10.5281/zenodo.24478271](https://doi.org/10.5281/zenodo.24478271); version 1 (22 November 2026): DOI [10.5281/zenodo.24307467](https://doi.org/10.5281/zenodo.24307467); all versions: [10.5281/zenodo.24307466](https://doi.org/10.5281/zenodo.24307466). Not peer-reviewed; one co-author commented orally on summary memos only.
 
 ## VII. Exposure, income, epigenetic clocks and cancer — forty-five pre-registered tests run, two more registered on public data
 
