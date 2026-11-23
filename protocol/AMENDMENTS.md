@@ -1948,3 +1948,25 @@ Run once; log `results/factors_immune_markers_log.txt`; K1-K5 and the known answ
 - Link (b) of docs/IMMUNITE-FACTEURS.md is not seen for cell numbers; the R composition was therefore not
   read. Immune function (e.g. antibody response) is not tested.
 
+## E45 — before the run (iteration 71)
+
+Pre-registration `protocol/PREREG-E45-depression-lymphocytes.md` committed and pushed alone (7a43fbf), after
+rule P0 and an independent audit (READY-AFTER-FIXES: 87 planted faults, all caught; the original self-test
+caught only 39 of the first 80; self-test PASS, 69 checks, run again from `sim/` before the run). The
+analysis code had no defect; the defects were in the text and the self-test. Declared before the run:
+
+- Link (b) for the stress family: do depressive symptoms (PHQ-9 score per SD, and score of 10 or more) go
+  with a lower lymphocyte count or a higher neutrophil-to-lymphocyte ratio in NHANES 2005-2014 (19,466
+  adults)? Four confirmatory lines (power at least 0.96 at 0.05 SD, simulated outcomes); lymphopenia is a
+  read-out with no verdict (power 0.69 and 0.31). No death is read; no line on cancer death is registered
+  (about 2,600 events would be needed for 1.05; PSY-CA is null).
+- CONFIRMED means distinguishable from zero, not reaching the 0.05 or 0.10 SD bar; interval and EXCLUDED
+  flag are quoted beside each verdict. REFUTED means no linear weakening shown, not no association.
+- A linear term can miss a U-shaped link; the two Holm lines share a denominator; the score and the cut
+  are not corrected against each other (chance of any CONFIRMED line under the null about 0.05-0.09);
+  cotinine, BMI and income may be mediators.
+- The earlier text said the lymphopenia read-outs were "expected UNINFORMATIVE by its gate": the code
+  prints READ-OUT with no verdict; text fixed.
+- Run time: about 1 to 3 minutes (the earlier 10-20 minutes was wrong).
+- Command, one run only: `PYTHONPATH=/mnt/data/xdev-cache/pylib-net python3 -P sim/depression_lymphocytes.py /mnt/data/xdev-cache/elenchus-geo/nhanes/pool /mnt/data/xdev-cache/elenchus-geo/nhanes_e45`
+
