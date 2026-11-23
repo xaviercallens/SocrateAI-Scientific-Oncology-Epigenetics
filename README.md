@@ -372,8 +372,15 @@ protocol/             pre-registrations, amendments, AI declaration
 data/                 extraction rows, query sets
 sim/                  all simulation and analysis scripts, fixed seeds
 results/              raw output of every run
-lean/                 TopoStability.lean — NOT YET COMPILED
+lean/                 properties of formulas (DualModel, NetworkModel, ...); gate logs in results/lean_gate_*
+callens_maurin/       the package: cell model M (kal), network model R (res), statistical model S and dual layer D (xav), level adjustment (lia)
+cellmodel/            the engines and the parameter registry (tissues.json)
+docs/                 the models explained (MODELE-DUAL.md, MODELE-RESEAU.md) and the memos
 ```
+
+The four models fit as one chain: M → R → D → level adjustment, with S beside them as a check.
+R (the organ as a network of cells, with immune control) changes nothing for the immunocompetent
+reference; its components, each with its test and status, are in `callens_maurin/immunity.json`.
 
 ## Reproducing
 
