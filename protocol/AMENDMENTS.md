@@ -1978,3 +1978,27 @@ answers passed. All four confirmatory lines CONFIRMED in the direction of a weak
 weakening of 0.05 SD per SD of score is excluded. Lymphopenia read-outs: OR 1.20 and 1.55. First positive
 link (b) in the programme, small, with no cancer or function reading.
 
+## E44 — before the run (iteration 70)
+
+Pre-registration `protocol/PREREG-E44-pfas-vaccine-antibody.md` committed and pushed alone (57455f8), after rule P0
+and an independent audit (READY-AFTER-FIXES: 91 faults planted, 88 caught, the 3 others change no result; the
+draft self-test caught only 42 of the first 79; self-test PASS, 65 checks, run again from `sim/`; script sha256
+9f6ddbb20466f5a74fa55e6556c6412bb158bccf2b6d8374cba0979c47cc8486, same as the prereg). Declared before the run:
+
+- Immune FUNCTION, not counts: summed serum PFAS (PFOS, PFOA, PFHxS, PFNA; equal potency, as EFSA) against
+  rubella IgG titre among seropositive people (C1) and anti-HBs seropositivity (C2), ages 12 to 49, NHANES
+  1999-2012. Two confirmatory lines, Holm one-sided in the direction of a lower antibody (power 0.95 and
+  0.98 at the registered effects); age strata and single compounds are read-outs.
+- The first design had three split lines (powers 0.69, 0.56, 0.82); the strata were pooled before
+  registration on simulated outcomes only, effects not lowered (allowed by P0 rule 3).
+- C2's effect size (OR 0.90 per doubling) has no published source: it is a stated smallest effect worth
+  knowing. C1's is half of Stein 2016 (PFOS alone, 12-19, weighted).
+- **Residual confounding probably favours CONFIRMED on C2** (PFAS and anti-HBs both move with age and
+  birth cohort; the model has age, age squared and one birth-era step). Adjustment left unchanged to keep the
+  audited preflight valid. A CONFIRMED C2 is weak evidence; a REFUTED C2 would be the stronger statement.
+- The anti-HBs assay changed in 2007-08 (confounded with wave). Anti-HBs mixes vaccination, infection and
+  waning; unweighted.
+- The anti-HBs marginals by age band (55.6 % at 12-19, 25.5 % at 20-49) were seen before registration (an
+  outcome table without exposure; judged no leak by the audit); KA2 is a coding check already seen to pass.
+- Command, one run only: `TMPDIR=/mnt/data/xdev-cache/tmp PYTHONPATH=/mnt/data/xdev-cache/pylib-net python3 -P sim/pfas_antibody.py /mnt/data/xdev-cache/elenchus-geo/nhanes/pool /mnt/data/xdev-cache/elenchus-geo/nhanes_e44`
+
