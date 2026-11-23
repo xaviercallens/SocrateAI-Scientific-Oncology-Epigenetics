@@ -212,6 +212,18 @@ theorem E45_nlr_phq_lb : (0 : ℚ) < (0.0164 : ℚ) := by norm_num
 /-- upper limit of the effect per SD under the bar 0.05. Verdict: 0.05 SD weakening excluded. Log: results/depression_lymphocytes_log.txt -/
 theorem E45_lym_phq_ub : (0.0300 : ℚ) < (0.05 : ℚ) := by norm_num
 
+/-- power gate of the primary contrast D_all at the floor. Verdict: gate passes. Log: results/mr_lymphocytes_cancer_log.txt -/
+theorem E46_G1 : (0.8 : ℚ) ≤ (0.91 : ℚ) := by norm_num
+
+/-- power gate of D_lung at the floor. Verdict: gate passes. Log: results/mr_lymphocytes_cancer_log.txt -/
+theorem E46_G2 : (0.8 : ℚ) ≤ (0.83 : ℚ) := by norm_num
+
+/-- realised power at the anchored contrast OR ratio 0.84. Verdict: REFUTED is informative. Log: results/mr_lymphocytes_cancer_log.txt -/
+theorem E46_realised : (0.8 : ℚ) ≤ (0.89 : ℚ) := by norm_num
+
+/-- lower limit of lymphocytes to CLL odds ratio above 1 (sanity check). Verdict: known answer recovered. Log: results/mr_lymphocytes_cancer_log.txt -/
+theorem E46_KA2_lb : (1 : ℚ) < (1.100 : ℚ) := by norm_num
+
 end VerdictArithmetic
 
 #print axioms VerdictArithmetic.E24b_K2_low
@@ -281,3 +293,7 @@ end VerdictArithmetic
 #print axioms VerdictArithmetic.E45_lym_dep_ub
 #print axioms VerdictArithmetic.E45_nlr_phq_lb
 #print axioms VerdictArithmetic.E45_lym_phq_ub
+#print axioms VerdictArithmetic.E46_G1
+#print axioms VerdictArithmetic.E46_G2
+#print axioms VerdictArithmetic.E46_realised
+#print axioms VerdictArithmetic.E46_KA2_lb

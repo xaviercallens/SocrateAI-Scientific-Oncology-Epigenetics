@@ -174,6 +174,7 @@ harness must first detect an injected effect in at least 50 % of replicates
 | E43 factors against immune markers (NHANES) | count: 6 REFUTED; lymphopenia: CRP CONFIRMED; methylation shares compositional |
 | E45 depressive symptoms and lymphocytes (NHANES) | 4 lines CONFIRMED, small (0.015 to 0.107 SD); lymphopenia read-out |
 | E44 PFAS and vaccine antibody (NHANES) | C1 rubella CONFIRMED (-8.8 % per doubling); C2 hepatitis B REFUTED |
+| E46 Mendelian randomisation, lymphocytes against immune-controlled cancers | REFUTED: contrast +0.056 (SE 0.055); an effect of 0.84 excluded |
 
 ## Out of scope
 

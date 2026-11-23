@@ -2039,3 +2039,14 @@ again from `sim/`). No outcome file was read before registration (the audit conf
   not read before the run. The run first checks headers only and exits 2, writing nothing, on a format problem.
 - Command, one run only: `TMPDIR=/mnt/data/xdev-cache/tmp PYTHONPATH=/mnt/data/xdev-cache/pylib-net python3 -P sim/mr_lymphocytes_cancer.py /mnt/data/xdev-cache/elenchus-geo/mr_e46`
 
+## E46 — after the run
+
+Run once; log `results/mr_lymphocytes_cancer_log.txt`; the nine outcome files, K1, K2, the four power gates
+(0.91, 0.83, 1.00, 0.96) and the known answers KA1 to KA4 passed. Verdict **REFUTED**: the contrast D_all is
++0.056 (SE 0.055) and D_lung +0.022 (SE 0.066), neither negative; a contrast as large as the external
+anchor (odds ratio ratio 0.84) is excluded at one-sided 95 % with realised power 0.89. Read-outs: no lower
+risk at the strong-control sites; colorectal (OR 0.90) and breast (0.93) lower per SD, in the weak group.
+The haematopoietic-loci read-out (15 instruments removed) leaves D_all at +0.041. Heterogeneity is large.
+The result does not touch the low-tail hypothesis of E42 and cannot exclude an effect smaller than about
+an odds ratio ratio of 0.92.
+

@@ -164,6 +164,21 @@ pas (rapport de cotes 1,05 ; réfuté). Un anticorps baisse, l'autre non : le si
 partiel. Transversal ; un titre mêle réponse au vaccin, déclin dans le temps, infection et cohorte
 d'âge. Rien sur le cancer : aucun lien entre ce titre et un cancer n'est inscrit, donc R ne l'utilise pas.
 
+**E46, la randomisation mendélienne (C-066).** Premier test du lien causal « moins de lymphocytes → plus de
+cancers contrôlés par l'immunité », avec des données génétiques libres (catalogue GWAS, licence CC0).
+Une variation génétique durable du nombre de lymphocytes ne baisse pas le risque de mélanome et de
+lymphome plus que celui de cancers peu contrôlés (contraste +0,056, écart-type 0,055) ; un effet aussi
+grand que celui de la littérature (rapport 0,84) est exclu. En lecture seule : le côlon (0,90) et le sein
+(0,93) baissent un peu par écart-type, comme dans les publications. Limites : des écarts génétiques à vie
+dans la zone normale, pas une lymphopénie acquise : cela ne réfute pas l'excès de la queue basse (E42) ;
+la puissance reposait sur un niveau de pléiotropie choisi après avoir vu le tableau ; chevauchement
+partiel avec la UK Biobank.
+
+**Bilan de la série (E42 à E46).** L'immunité est un peu touchée par la dépression et par les PFAS, un
+lymphocyte bas va avec la mort par cancer mais autant avec les autres causes, et l'effet génétique à vie
+sur les cancers contrôlés par l'immunité n'est pas là. Aucun test n'établit que l'affaiblissement
+mesuré mène à plus de cancers.
+
 ## 6. Ce qu'il faudrait au-delà de nos données
 
 - Une cohorte qui mesure ensemble une exposition, un phénotype immunitaire fin (T naïfs, mémoire,
