@@ -12,8 +12,8 @@ Five levels, from five minutes to a day. Each says what it establishes and what 
 | 3 | the Lean gate | 2 min per file, with Mathlib built | the formal statements are kernel-checked on your machine |
 | 4 | fetch the public data, run an analysis again, compare logs | 2 min to 70 min per test | the committed log is what the committed script prints on the same files |
 
-What no level establishes: that the numbers mean what the text says. No person has read the
-scripts, the proofs or the books (one co-author commented orally on summary memos).
+What no level establishes: that the numbers mean what the text says. No independent person has read the
+scripts, the proofs or the books. The first author declares that he has read the documents and taken part in their elaboration, and reports that Dr Maurin did too (declarations by the authors, not review; no line-by-line check of scripts, proofs or logs is recorded: see `docs/CONTRIBUTION-HUMAINE.md`).
 
 ## Environment
 

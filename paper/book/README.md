@@ -123,3 +123,5 @@ was written. `ZENODO-DRAFT.json` now holds the state of the published record.
 2026-11-23, after tests E44 and E45 (PFAS and vaccine antibody; depressive symptoms and lymphocytes): files replaced again (49 and 98 pages; the second book 75 and 76 pages). Still unpublished.
 
 2026-11-23, after test E46 (Mendelian randomisation, lymphocytes and cancers by immune control): files replaced again (49 and 98 pages; the second book 75 and 76 pages). Still unpublished.
+
+2026-11-23, review status: the first author declares that he has read the documents and taken part in their elaboration, and reports that Dr Maurin did too; these are declarations by the authors, not independent review, and no line-by-line check of scripts, proofs or logs is recorded (`docs/CONTRIBUTION-HUMAINE.md`). The statement above that no person had read the books describes the record of 22 November 2026 as it was published.

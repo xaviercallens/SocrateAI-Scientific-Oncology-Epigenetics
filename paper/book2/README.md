@@ -3,7 +3,7 @@
 Draft of 22 November 2026, in two editions. Drafted by a language model
 (Claude, Anthropic) under the direction of X. Callens. **Not peer-reviewed.
 Dr Maurin commented orally on the memos of 21 November 2026 (a section of the
-book records it); no person has read the book itself.** Published on Zenodo on
+book records it). Since 23 November 2026 the first author declares that he has read the documents and taken part in their elaboration, and reports that Dr Maurin did too (declarations by the authors, not independent review: see `docs/CONTRIBUTION-HUMAINE.md`).** Published on Zenodo on
 22 November 2026 with the first book, by the owner's decision (see
 `paper/book/README.md`).
 

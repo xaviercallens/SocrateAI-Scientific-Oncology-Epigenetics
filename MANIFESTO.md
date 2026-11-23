@@ -1,7 +1,7 @@
 # Manifesto — checkable mathematics for cancer epigenetics
 
 **Drafted 2026-11-17** by a language model (Claude, Anthropic) at the direction
-of X. Callens. **No human has reviewed this text.** It states an intention and
+of X. Callens. **No human had reviewed this text when it was drafted** (see the note of 2026-11-23 below). It states an intention and
 a discipline. It reports no new result and makes no clinical or therapeutic
 claim. Goal: [`program/GOAL.md`](program/GOAL.md). Loop:
 [`program/LOOP.md`](program/LOOP.md). Sources: [`program/REFERENCES.md`](program/REFERENCES.md).
@@ -115,3 +115,5 @@ set in `program/GOAL.md`, it says so and stops that line.
 - Numerica is a plan, not a product; its enclosure engine does not exist yet.
 
 These are listed first in the goal because they come first.
+
+*Note of 2026-11-23.* The first author has since declared that he has read the documents of the project and taken part in their elaboration, and reports that Dr Maurin did too. These are declarations by the authors, not independent review; see [`docs/CONTRIBUTION-HUMAINE.md`](docs/CONTRIBUTION-HUMAINE.md).
