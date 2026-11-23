@@ -1,0 +1,134 @@
+# Stress, inflammation, virus et perturbateurs : passent-ils par le système immunitaire pour agir sur le cancer ?
+
+*23 novembre 2026. Synthèse, pas un résultat de test : aucun calcul nouveau sur des données n'est fait
+ici. Les nombres viennent de nos journaux (tests déjà faits) ou de la revue de littérature
+[LITTERATURE-FACTEURS-IMMUNITE.md](LITTERATURE-FACTEURS-IMMUNITE.md) (DOI vérifiés). Rédigé par un
+modèle de langage (Claude) à la demande de Xavier Callens ; non relu par une personne. Aucune
+affirmation clinique : rien ici ne concerne une personne.*
+
+## 1. L'idée à évaluer
+
+Le système immunitaire détruit une partie des cellules qui ont mal muté. Si un facteur l'affaiblit,
+davantage de clones passent, donc davantage de cancers. Quatre familles de facteurs sont
+soupçonnées : le stress, l'inflammation chronique, certains virus, et les perturbateurs
+endocriniens ou autres substances toxiques pour l'immunité.
+
+Dans nos modèles, c'est exactement la chaîne du modèle R :
+
+```
+facteur  →  baisse du contrôle immunitaire E  →  risque du modèle des cellules M × [1 + Γ (1 − E)]
+         (bloc B)                               (bloc A : Γ, mesuré par E38)
+```
+
+Pour que l'idée tienne, il faut **quatre maillons** :
+- (a) un mécanisme chez l'animal ou en culture ;
+- (b) chez l'humain, le facteur abaisse une mesure immunitaire ;
+- (c) chez l'humain, le facteur va avec plus de cancers ;
+- (d) chez l'humain, c'est bien **par l'immunité** que (c) passe.
+
+## 2. Ce que dit la littérature (résumé de la revue)
+
+| Famille | (a) mécanisme | (b) facteur → immunité (humain) | (c) facteur → cancer (humain) | (d) voie immunitaire montrée |
+|---|---|---|---|---|
+| Stress, dépression | fort (glucocorticoïdes et adrénaline épuisent les T CD8 dans les tumeurs, souris) | faible (petites études, activité NK) | **nul** dans la méta-analyse sur données individuelles (18 cohortes), sauf poumon, qui s'efface avec le tabac | **absente** |
+| Inflammation (CRP, IL-6) | oui, mais aussi pro-tumorale directe | indirecte | associations, mais **pas de dose-réponse** pour le côlon (1,002 par unité de ln CRP), limitée aux 10 premières années : signe d'une tumeur cachée qui élève la CRP | **absente** |
+| Virus oncogènes (HPV, hépatites, EBV, HHV-8) et VIH | fort | fort (VIH : CD4) | fort, pour les cancers **causés par ces virus** | **oui, mais étroite** : gradient de CD4 (ATHENA) ; même profil chez les greffés et avec le VIH |
+| CMV | — | **fort** (perte des T CD8 naïfs, comme 40 ans de vieillissement) | ne survit pas à l'ajustement (mortalité par cancer 1,21, intervalle 0,91–1,81) | jamais testée |
+| PFAS | oui | **le mieux mesuré** : −49 % d'anticorps vaccinaux par doublement chez l'enfant ; effet critique retenu par l'EFSA | mince (thyroïde nul) ; PFOA classé Groupe 1 par le CIRC, mais sur un mécanisme **non immunitaire**, pour testicule et rein | **absente** |
+| Organochlorés, dioxine | oui | partielle | lymphome non hodgkinien OR 1,40 ; dioxine (Seveso) tous cancers 1,80 par ×10 | indice seulement (le lymphome est un cancer sensible à l'immunité) |
+| Cadmium, plomb, bisphénol A, phtalates | partiel | fragmentaire | cadmium–sein 1,13, très hétérogène et confondu par le tabac ; BPA et phtalates : rien d'utilisable | **absente** |
+
+**La leçon principale.** L'immunité protège surtout contre les cancers **causés par des virus**. Chez
+les greffés et chez les personnes vivant avec le VIH, les cancers fréquents du sein, de la prostate
+et du côlon ne sont pas augmentés. Notre propre transcription d'E38 le montre aussi : SIR greffés /
+VIH sein 0,85 / 0,63, prostate 0,92 / 0,48, côlon-rectum 1,24 / 0,64. Le poumon est en revanche
+augmenté dans les deux groupes (1,83 / 1,97), sans doute en partie par le tabac. La revue propose
+d'imposer Γ ≈ 0 pour le poumon : nos données ne le permettent pas, la question reste ouverte.
+
+## 3. Ce que nos propres tests en disent déjà (réutilisation)
+
+Tous ces nombres sont **déjà imprimés** dans nos journaux, sur la mort par cancer dans NHANES.
+
+| Facteur | Test | Résultat sur la mort par cancer | Ce que le test a ajouté |
+|---|---|---|---|
+| Inflammation (CRP, log) | E9 (`pooled_risk_factors_b_log.txt`) | ×1,167 par écart-type [1,059 ; 1,287] | — |
+| Composite d'inflammation | E27 (`specificity_log.txt`) | +0,188 (cancer) contre +0,345 (autres décès) | **partagé** : va plus encore avec les autres décès, donc marque l'état général |
+| Obésité → CRP | E10 (`mediators_and_ml_b_log.txt`) | la CRP porte 43 % de l'effet de l'obésité | intervalles larges |
+| Hépatite C | E20 (`cell_leads_model_log.txt`) | ×1,48, rapport de vraisemblance 4,81 sous le seuil 7,24 | non gardée (36 décès seulement) |
+| Hépatite B, HPV 16/18 | E20 | ×0,94 ; ×0,73 | rien |
+| Perturbateurs (10 substances) | E11, E12, E34 | aucune ne passe ; phtalate 1,21 non répliqué (1,04) | puissance insuffisante pour 5 sur 9 (E34) |
+| Cadmium | E10 | porte 42 % de l'effet du tabac | marqueur de la quantité fumée autant que cancérogène |
+| Lymphocytes, rapport neutrophiles/lymphocytes, thymus | E25, E37 | nuls (−0,018 par écart-type) | R explique pourquoi : effet attendu trop petit |
+| Lymphopénie (queue basse) | **E42**, en cours | — | test direct du seul lien de R qui survit |
+| Stress, dépression | — | **jamais testé** | les données (PHQ-9, 2005–2014) ne sont pas encore téléchargées |
+
+## 4. Le modèle R comme filtre : quel affaiblissement immunitaire faudrait-il ?
+
+R permet une vérification simple, sans nouvelle donnée. Si un facteur agissait **seulement par
+l'immunité**, son rapport de risque HR exigerait une perte de contrôle immunitaire
+
+```
+ΔE = (HR − 1) / Γ
+```
+
+On prend Γ = 0,802, la marge spécifique mesurée dans E38 (greffés, pondérée par les décès). Avec
+cette convention, ΔE = 1 correspond à l'immunosuppression d'un greffé. Ce sont des lectures
+dérivées de nombres déjà imprimés, pas des tests.
+
+| Facteur (nos journaux) | HR | ΔE nécessaire | Lecture |
+|---|---|---|---|
+| CRP, par écart-type | 1,167 | 0,21 | un écart-type de CRP vaudrait le cinquième de l'immunosuppression d'un greffé : invraisemblable pour une prise de sang ordinaire |
+| Composite d'inflammation, par écart-type | 1,21 | 0,26 | idem ; de plus E27 le dit partagé avec les autres décès |
+| Phtalate (E11, non répliqué) | 1,21 | 0,26 | idem ; et la réplication donne 1,04, soit 0,05 |
+| Hépatite C | 1,48 | 0,60 | impossible par l'immunité seule : le virus cause directement le cancer du foie |
+| Lymphopénie, Warny (non hématologique, Γ = 0,536) | 1,67 | 1,25 | plus qu'un greffé : c'est le verdict W d'E38 (non informatif). La lymphopénie marque aussi l'état général (mortalité toutes causes 1,63 chez Warny). |
+
+**Conclusion de cette lecture.** Si les associations vues pour l'inflammation et les perturbateurs
+passaient par l'immunité, il faudrait des affaiblissements immunitaires d'une taille qu'on ne
+voit que chez les greffés. Or même les greffés n'ont pas plus de cancers du sein, de la prostate
+ou du côlon. Ces associations passent donc **surtout par d'autres voies** : effet direct, causalité
+inverse (une tumeur cachée qui élève la CRP), état général, ou confusion par le tabac. La voie
+immunitaire peut exister, mais elle serait petite pour l'ensemble des cancers, ce qui rejoint E25,
+E37 et E38.
+
+**Ce que cela n'exclut pas.** Un effet immunitaire réel sur les cancers **sensibles à l'immunité**
+(liés aux virus, lymphomes), qui sont une minorité des décès. Le fichier public de mortalité de
+NHANES ne donne pas l'organe du cancer, donc nos données ne peuvent pas isoler ces cancers.
+
+## 5. Ce qu'on peut encore tester avec nos données : proposition E43
+
+Le maillon (b), « le facteur abaisse-t-il une mesure immunitaire ? », **n'a jamais été mesuré**
+dans nos données. Il ne demande pas de lire les décès.
+
+**E43 (proposé, non enregistré).** Dans NHANES, les facteurs suivants abaissent-ils les mesures
+immunitaires disponibles ?
+- **Facteurs :** PFOS et PFOA (déjà sur le disque) ; cadmium et plomb (sur le disque) ; CRP (sur le
+  disque) ; hépatite C (sur le disque) ; CMV (sérologie 1999–2004, à télécharger) ; dépression,
+  PHQ-9 2005–2014 (à télécharger, données publiques des CDC).
+- **Mesures immunitaires :** numération des lymphocytes et lymphopénie (CBC) ; parts de lymphocytes
+  T CD8 et CD4, de cellules NK et de lymphocytes B estimées par la méthylation (1999–2002,
+  sous-échantillon).
+- **Réponses connues à retrouver d'abord :** le CMV abaisse les T CD8 naïfs (revue, DOI vérifié) ; le tabac
+  élève les globules blancs (connu, source à vérifier avant l'enregistrement).
+- **Puis la chaîne R :** pour chaque facteur qui abaisse une mesure immunitaire, R prédit un effet
+  sur la mort par cancer égal à Γ·ΔE. On le compare à l'effet déjà imprimé dans nos journaux
+  (section 3). R est **réfuté pour ce facteur** si l'effet prédit dépasse la borne haute observée.
+  Un effet prédit petit et compatible ne prouve rien de plus.
+- **Avant tout :** l'étude de puissance P0 sur les effectifs réels, sans lire les mesures
+  immunitaires contre les facteurs. Les fenêtres où PFAS et méthylation sont mesurés ensemble sont
+  petites : P0 dira si c'est faisable.
+
+## 6. Ce qu'il faudrait au-delà de nos données
+
+- Une cohorte qui mesure ensemble une exposition, un phénotype immunitaire fin (T naïfs, mémoire,
+  épuisés, NK, Treg) et les cancers **par organe**, avec un long suivi. La revue n'en a trouvé
+  aucune.
+- L'organe du cancer dans le suivi de mortalité (fichiers à accès restreint de NCHS), pour séparer
+  les cancers sensibles à l'immunité.
+
+## 7. En une phrase
+
+Le lien « facteur → immunité affaiblie → cancer » est solide pour les virus qui causent eux-mêmes
+des cancers. Il n'est pas montré chez l'humain pour le stress, l'inflammation ou les perturbateurs.
+Le modèle R, calibré sur les greffés, indique que s'il existe, il est trop petit pour expliquer les
+associations observées sur l'ensemble des cancers.

@@ -380,7 +380,7 @@ docs/                 the models explained (MODELE-DUAL.md, MODELE-RESEAU.md) an
 
 The four models fit as one chain: M → R → D → level adjustment, with S beside them as a check.
 R (the organ as a network of cells, with immune control) changes nothing for the immunocompetent
-reference; its components, each with its test and status, are in `callens_maurin/immunity.json`. Proposed improvements, and old tests worth reusing across the models (none run yet): [`docs/PROPOSITIONS-MODELES.md`](docs/PROPOSITIONS-MODELES.md).
+reference; its components, each with its test and status, are in `callens_maurin/immunity.json`. Proposed improvements, and old tests worth reusing across the models (none run yet): [`docs/PROPOSITIONS-MODELES.md`](docs/PROPOSITIONS-MODELES.md). Do stress, inflammation, viruses and disruptors act on cancer by weakening immunity? Literature and our earlier tests read through model R: [`docs/IMMUNITE-FACTEURS.md`](docs/IMMUNITE-FACTEURS.md) (in French).
 
 ## Reproducing
 
