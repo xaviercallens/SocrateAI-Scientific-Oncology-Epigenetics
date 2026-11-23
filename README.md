@@ -262,7 +262,7 @@ pre-registered bar of 90 %: verdict PARTIAL
 
 > **Published record (22 November 2026):** the four books and a snapshot of this repository are on Zenodo, DOI [10.5281/zenodo.24307467](https://doi.org/10.5281/zenodo.24307467). Not peer-reviewed; one co-author commented orally on summary memos only.
 
-## VII. Exposure, income, epigenetic clocks and cancer — forty-three pre-registered tests run, two more registered on public data
+## VII. Exposure, income, epigenetic clocks and cancer — forty-four pre-registered tests run, two more registered on public data
 
 Question from the owner (2026-11-21), after a discussion with the two co-authors: are cancers, in children
 too, becoming more frequent because of endocrine disruptors, through epigenetics; and does it depend on
@@ -317,12 +317,13 @@ the reading of the disruptor tests weakened. The scripts, logs and books have no
 | E42 | Lymphopenia and later death from cancer (NHANES); does the excess sit in the low tail, as R's surviving link predicts? | The published answer (Warny 2020, 1.67) is **recovered**: 1.59 [1.21, 2.10]. The excess sits in the **low tail** (**confirmed**); the straight line is flat (-0.026 per SD), as R's tail link predicted. Lymphopenia goes as much with other deaths (read-out): a sign of general ill health as much as of cancer ([log](results/lymphopenia_tail_log.txt)) |
 | E43 | Do PFAS, cadmium, lead, CRP or hepatitis C lower immune cells (NHANES; no death read)? | **No** for cell numbers: none lowers the lymphocyte count (all six **refuted**); CRP goes with more lymphopenia; changes in methylation shares vanish once converted to cell counts. Immune function is not tested ([log](results/factors_immune_markers_log.txt)) |
 | E45 | Do depressive symptoms (PHQ-9) go with fewer lymphocytes or a higher neutrophil-to-lymphocyte ratio (NHANES, no death read)? | **Yes, but small**: per SD of score, lymphocytes 0.015 SD lower and the ratio 0.031 SD higher (all four lines **confirmed**; a 0.05 SD weakening excluded); lymphopenia OR 1.20 as a read-out. Cell numbers only, no cancer reading ([log](results/depression_lymphocytes_log.txt)) |
+| E44 | Do serum PFAS lower vaccine antibody (immune FUNCTION; NHANES, ages 12-49)? | **Partly**: rubella antibody is 8.8 % lower per doubling of the summed PFAS (**confirmed**; the published -13 % in teenagers is recovered); hepatitis B antibody is not lower (**refuted**, OR 1.05). Cross-sectional, no cancer reading ([log](results/pfas_antibody_log.txt)) |
 
 **Reusable cell model.** The engine of E17–E18 is available as a standalone module, with examples and tests, for other work: [`cellmodel/`](cellmodel/README.md). Since 22 November 2026 it also handles several rare events before the clone, the clone itself (chance of dying out, size, number of visible clones at an age), exposures that change or fade, and a registry of parameter sets in which every number carries its source. It was extended from published work of other groups (the R package `msce`; Brouwer, Meza and Eisenberg; Dewanji, Venzon and Moolgavkar; Watson, Blundell and colleagues), and the same engine describes other subjects than cancer; none of those was tested here.
 
 Unweighted: these describe the people examined, not a population. Deaths, not diagnoses. Nothing about
 children. Pre-registrations: `protocol/PREREG-E1` to `PREREG-E43` and `PREREG-E24b`; deviations and post-hoc checks, with
-their direction, in [`protocol/AMENDMENTS.md`](protocol/AMENDMENTS.md); ledger rows C-021 to C-064. A synthesis in French: [`docs/SYNTHESE-E1-E9.md`](docs/SYNTHESE-E1-E9.md). A second student book, in French and English, on what a personal risk model would need before being of use — a research proposal, not a health guide: [`paper/book2/`](paper/book2/README.md).
+their direction, in [`protocol/AMENDMENTS.md`](protocol/AMENDMENTS.md); ledger rows C-021 to C-065. A synthesis in French: [`docs/SYNTHESE-E1-E9.md`](docs/SYNTHESE-E1-E9.md). A second student book, in French and English, on what a personal risk model would need before being of use — a research proposal, not a health guide: [`paper/book2/`](paper/book2/README.md).
 Memos 21 to 48 to Dr Maurin (in French) in [`docs/MEMO-Dr-Maurin.md`](docs/MEMO-Dr-Maurin.md);
 course module 8 in [`cours/08-exposition-revenu-horloges.md`](cours/08-exposition-revenu-horloges.md).
 

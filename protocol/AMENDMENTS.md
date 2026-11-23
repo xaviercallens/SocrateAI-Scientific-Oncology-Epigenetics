@@ -2002,3 +2002,11 @@ draft self-test caught only 42 of the first 79; self-test PASS, 65 checks, run a
   outcome table without exposure; judged no leak by the audit); KA2 is a coding check already seen to pass.
 - Command, one run only: `TMPDIR=/mnt/data/xdev-cache/tmp PYTHONPATH=/mnt/data/xdev-cache/pylib-net python3 -P sim/pfas_antibody.py /mnt/data/xdev-cache/elenchus-geo/nhanes/pool /mnt/data/xdev-cache/elenchus-geo/nhanes_e44`
 
+## E44 — after the run
+
+Run once; log `results/pfas_antibody_log.txt`; K0 (all sizes), the known answer KA1, KA2 and the null loops (3 of
+200, limit 18) passed. C1 CONFIRMED (rubella titre -8.8 % per doubling [-12.3, -5.1]); C2 REFUTED (anti-HBs OR
+1.051 [0.988, 1.119]; the residual-confounding risk flagged before the run would have favoured CONFIRMED, which
+did not happen). Read-outs: rubella lower for each compound and larger at 12-19 (-13.1 %) than 20-49 (-6.3 %);
+anti-HBs no lower in any stratum or compound.
+

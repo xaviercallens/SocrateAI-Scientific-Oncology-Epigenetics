@@ -173,6 +173,7 @@ harness must first detect an injected effect in at least 50 % of replicates
 | E42 lymphopenia and cancer death (NHANES) | P1 CONFIRMED (Warny recovered, 1.59); P2 CONFIRMED (tail, not line); P3 UNINFORMATIVE (read-out SHARED) |
 | E43 factors against immune markers (NHANES) | count: 6 REFUTED; lymphopenia: CRP CONFIRMED; methylation shares compositional |
 | E45 depressive symptoms and lymphocytes (NHANES) | 4 lines CONFIRMED, small (0.015 to 0.107 SD); lymphopenia read-out |
+| E44 PFAS and vaccine antibody (NHANES) | C1 rubella CONFIRMED (-8.8 % per doubling); C2 hepatitis B REFUTED |
 
 ## Out of scope
 

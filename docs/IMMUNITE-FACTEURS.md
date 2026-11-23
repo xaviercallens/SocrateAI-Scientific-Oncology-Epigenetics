@@ -156,6 +156,14 @@ le premier maillon (b) vu dans nos données, mais petit : un affaiblissement de 
 changement, ni qu'il passe par le contrôle immunitaire des tumeurs. La lymphopénie, en lecture seule :
 OR 1,20 par écart-type.
 
+**E44, les PFAS et la réponse aux vaccins (C-065).** Premier test sur la *fonction* immunitaire. Sur les
+12–49 ans de NHANES (1999–2012), la somme des quatre PFAS va avec un titre d'anticorps de la rubéole
+plus bas de 8,8 % à chaque doublement [−12,3 ; −5,1] (confirmé) ; chez les 12–19 ans, −13,1 %, ce qui
+retrouve le chiffre publié (Stein 2016, −13 % pour le PFOS). Mais l'anticorps de l'hépatite B ne baisse
+pas (rapport de cotes 1,05 ; réfuté). Un anticorps baisse, l'autre non : le signal est réel mais
+partiel. Transversal ; un titre mêle réponse au vaccin, déclin dans le temps, infection et cohorte
+d'âge. Rien sur le cancer : aucun lien entre ce titre et un cancer n'est inscrit, donc R ne l'utilise pas.
+
 ## 6. Ce qu'il faudrait au-delà de nos données
 
 - Une cohorte qui mesure ensemble une exposition, un phénotype immunitaire fin (T naïfs, mémoire,

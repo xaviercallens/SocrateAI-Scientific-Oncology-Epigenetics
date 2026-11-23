@@ -191,6 +191,27 @@ theorem E43_KA3 : (0.870 : ℚ) < (0.898 : ℚ) := by norm_num
 /-- CRP goes with more lymphopenia: one-sided p under 0.05. Verdict: CONFIRMED. Log: results/factors_immune_markers_log.txt -/
 theorem E43_CRP_lymph : (0.00635 : ℚ) < (0.05 : ℚ) := by norm_num
 
+/-- null loops confirm a line no more often than the limit. Verdict: safeguard passes. Log: results/pfas_antibody_log.txt -/
+theorem E44_K4 : (3 : ℚ) ≤ (18 : ℚ) := by norm_num
+
+/-- upper 95 % limit of the change in rubella titre per doubling is below zero. Verdict: CONFIRMED. Log: results/pfas_antibody_log.txt -/
+theorem E44_C1_ub : (-5.1 : ℚ) < (0 : ℚ) := by norm_num
+
+/-- anti-HBs on summed PFAS: one-sided p of a lower seropositivity is not under 0.05. Verdict: REFUTED. Log: results/pfas_antibody_log.txt -/
+theorem E44_C2_p : (0.05 : ℚ) < (0.9419 : ℚ) := by norm_num
+
+/-- null loops confirm a line no more often than the limit. Verdict: safeguard passes. Log: results/depression_lymphocytes_log.txt -/
+theorem E45_K4 : (10 : ℚ) ≤ (18 : ℚ) := by norm_num
+
+/-- upper limit of the lymphocyte count change with a score of 10 or more is below zero. Verdict: CONFIRMED. Log: results/depression_lymphocytes_log.txt -/
+theorem E45_lym_dep_ub : (-0.0346 : ℚ) < (0 : ℚ) := by norm_num
+
+/-- lower limit of the NLR change per SD of score is above zero. Verdict: CONFIRMED. Log: results/depression_lymphocytes_log.txt -/
+theorem E45_nlr_phq_lb : (0 : ℚ) < (0.0164 : ℚ) := by norm_num
+
+/-- upper limit of the effect per SD under the bar 0.05. Verdict: 0.05 SD weakening excluded. Log: results/depression_lymphocytes_log.txt -/
+theorem E45_lym_phq_ub : (0.0300 : ℚ) < (0.05 : ℚ) := by norm_num
+
 end VerdictArithmetic
 
 #print axioms VerdictArithmetic.E24b_K2_low
@@ -253,3 +274,10 @@ end VerdictArithmetic
 #print axioms VerdictArithmetic.E43_K4
 #print axioms VerdictArithmetic.E43_KA3
 #print axioms VerdictArithmetic.E43_CRP_lymph
+#print axioms VerdictArithmetic.E44_K4
+#print axioms VerdictArithmetic.E44_C1_ub
+#print axioms VerdictArithmetic.E44_C2_p
+#print axioms VerdictArithmetic.E45_K4
+#print axioms VerdictArithmetic.E45_lym_dep_ub
+#print axioms VerdictArithmetic.E45_nlr_phq_lb
+#print axioms VerdictArithmetic.E45_lym_phq_ub
