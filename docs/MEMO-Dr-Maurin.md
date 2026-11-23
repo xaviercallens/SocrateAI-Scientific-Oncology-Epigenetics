@@ -2331,3 +2331,60 @@ la publication, quand j'aurai un nouvel accès à Zenodo.
 
 Bien à toi,
 Xavier
+
+## Quarante-neuvième envoi — 23 novembre 2026
+
+Cher Henry,
+
+**1. Ce qui a été fait depuis le dernier mémo**
+- Tu m'avais dit que le stress, l'inflammation, les virus et les perturbateurs
+  pouvaient abîmer le système immunitaire qui détruit les cellules mal
+  mutées. J'ai cherché ce que dit la littérature (chaque référence est
+  vérifiée) et j'ai relu nos anciens tests avec cette idée.
+- Deux nouveaux tests, écrits à l'avance et lancés une seule fois.
+
+**2. Ce que cela établit, et ce que cela n'établit pas**
+- **Les virus.** C'est le seul cas où l'on tient toute la chaîne : le virus
+  cause lui-même le cancer, et l'immunité le contrôle. Chez les greffés et
+  les personnes vivant avec le VIH, les cancers dus à des virus augmentent ;
+  ceux du sein, de la prostate et du côlon n'augmentent pas.
+- **Le stress.** Chez la souris le mécanisme est solide. Chez l'humain,
+  l'étude la plus rigoureuse (18 groupes de personnes) ne trouve rien une fois
+  le tabac pris en compte.
+- **L'inflammation.** La protéine C-réactive va avec plus de décès par
+  cancer, mais elle va davantage encore avec les autres décès, et pour le
+  côlon l'effet n'augmente pas avec la dose. Une tumeur cachée peut elle-même
+  la faire monter.
+- **Les perturbateurs.** Pour les PFAS, la baisse de la réponse aux vaccins
+  est bien mesurée chez l'enfant, mais personne n'a montré que cette baisse
+  prédit un cancer.
+- **Notre test sur les lymphocytes.** Les personnes qui en ont peu (moins de
+  1,1 milliard par litre) meurent plus souvent d'un cancer : 1,59 fois, ce qui
+  retrouve le chiffre publié. L'excès est dans la queue basse. Mais elles
+  meurent autant des autres causes : c'est un signe d'état général.
+- **Notre test des facteurs.** Ni les PFAS, ni le cadmium, ni le plomb, ni
+  la protéine C-réactive, ni l'hépatite C n'abaissent le nombre de
+  lymphocytes dans cette enquête ; chacun va avec un peu plus. Cela ne dit rien
+  de leur **fonction**, que je n'ai pas pu tester.
+
+**3. Ce qui reste incertain, et pourquoi**
+- Le fichier public ne dit pas de quel organe est le cancer : je ne peux pas
+  isoler les cancers que l'immunité contrôle, où l'effet pourrait exister.
+- Je compte des cellules, pas ce qu'elles font.
+- Pour le stress, je n'ai pas de données où tester le lien avec les
+  lymphocytes ici.
+
+**4. Ma question pour toi**
+1. Une numération de lymphocytes basse chez un patient âgé : y vois-tu plutôt
+   un signe d'état général ou un signe de moindre défense contre les tumeurs ?
+2. Les infections virales chroniques (hépatites, HPV) : lesquelles te
+   semblent mériter qu'on les regarde en premier ?
+3. Pour l'immunité, quelles mesures de **fonction** disponibles dans une
+   étude de population te sembleraient les plus utiles ?
+
+**5. Prochaine étape**
+Mettre ces résultats dans les documents d'Aurélia, puis une version 2 de la
+publication, quand j'aurai un nouvel accès à Zenodo.
+
+Bien à toi,
+Xavier
