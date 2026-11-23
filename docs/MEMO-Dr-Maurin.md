@@ -2337,8 +2337,8 @@ Xavier
 Cher Henry,
 
 **1. Ce qui a été fait depuis le dernier mémo**
-- Tu m'avais dit que le stress, l'inflammation, les virus et les perturbateurs
-  pouvaient abîmer le système immunitaire qui détruit les cellules mal
+- J'ai voulu examiner l'idée que le stress, l'inflammation, les virus et les
+  perturbateurs abîment le système immunitaire qui détruit les cellules mal
   mutées. J'ai cherché ce que dit la littérature (chaque référence est
   vérifiée) et j'ai relu nos anciens tests avec cette idée.
 - Deux nouveaux tests, écrits à l'avance et lancés une seule fois.
