@@ -148,6 +148,14 @@ la lymphopénie, et le dernier maillon (lymphopénie → cancer) est réel mais 
 décès. Les associations des facteurs avec la mort par cancer passent donc surtout par d'autres
 voies, ce que la lecture de la section 4 annonçait.
 
+**E45, la dépression (C-064).** Sur 19 466 adultes (2005–2014), les symptômes dépressifs (questionnaire
+PHQ-9) vont avec un peu moins de lymphocytes et un rapport neutrophiles/lymphocytes un peu plus haut
+(par écart-type du score : −0,015 et +0,031 écart-type ; score de 10 ou plus : −0,086 et +0,107). C'est
+le premier maillon (b) vu dans nos données, mais petit : un affaiblissement de 0,05 écart-type par
+écart-type du score est exclu. Aucun décès n'a été lu ; rien ne dit que la dépression cause ce
+changement, ni qu'il passe par le contrôle immunitaire des tumeurs. La lymphopénie, en lecture seule :
+OR 1,20 par écart-type.
+
 ## 6. Ce qu'il faudrait au-delà de nos données
 
 - Une cohorte qui mesure ensemble une exposition, un phénotype immunitaire fin (T naïfs, mémoire,

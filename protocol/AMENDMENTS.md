@@ -1970,3 +1970,11 @@ analysis code had no defect; the defects were in the text and the self-test. Dec
 - Run time: about 1 to 3 minutes (the earlier 10-20 minutes was wrong).
 - Command, one run only: `PYTHONPATH=/mnt/data/xdev-cache/pylib-net python3 -P sim/depression_lymphocytes.py /mnt/data/xdev-cache/elenchus-geo/nhanes/pool /mnt/data/xdev-cache/elenchus-geo/nhanes_e45`
 
+## E45 — after the run
+
+Run once; log `results/depression_lymphocytes_log.txt`; K1, K2, K4, K5, the seven gates and the three known
+answers passed. All four confirmatory lines CONFIRMED in the direction of a weaker marker, with small sizes
+(per SD of score: lymphocytes -0.015 SD, NLR +0.031 SD; score of 10 or more: -0.086 and +0.107 SD). A
+weakening of 0.05 SD per SD of score is excluded. Lymphopenia read-outs: OR 1.20 and 1.55. First positive
+link (b) in the programme, small, with no cancer or function reading.
+

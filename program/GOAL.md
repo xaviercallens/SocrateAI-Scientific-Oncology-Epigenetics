@@ -172,6 +172,7 @@ harness must first detect an injected effect in at least 50 % of replicates
 | E40 immune phenotype and atezolizumab (IMvigor210) | KA1-KA4 RECOVERED; P1 REFUTED (order seen 20/25/31 %, trend OR 1.32, p 0.17); P2 UNINFORMATIVE |
 | E42 lymphopenia and cancer death (NHANES) | P1 CONFIRMED (Warny recovered, 1.59); P2 CONFIRMED (tail, not line); P3 UNINFORMATIVE (read-out SHARED) |
 | E43 factors against immune markers (NHANES) | count: 6 REFUTED; lymphopenia: CRP CONFIRMED; methylation shares compositional |
+| E45 depressive symptoms and lymphocytes (NHANES) | 4 lines CONFIRMED, small (0.015 to 0.107 SD); lymphopenia read-out |
 
 ## Out of scope
 

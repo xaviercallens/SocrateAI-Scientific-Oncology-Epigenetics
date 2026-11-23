@@ -1,0 +1,31 @@
+E45 - DEPRESSIVE SYMPTOM BURDEN (PHQ-9) AGAINST THE LYMPHOCYTE COUNT, LYMPHOPENIA AND THE NEUTROPHIL-TO-LYMPHOCYTE RATIO, NHANES 2005-2014 (loop iteration 71)
+  Written by a language model; not reviewed by a human. No death is read. A PHQ-9 score is a questionnaire score: nothing here is about a person.
+K5 (the five PHQ-9 files are the registered ones): PASS
+K1 (sample sizes within 1 % of the registered ones; adults 19466): PASS
+K2 (coding): PASS
+
+GATES (simulated markers on the real people, floor 0.80)
+  gate lym:phq  power 1.00 at 0.05 SD  PASS
+  gate nlr:phq  power 1.00 at 0.05 SD  PASS
+  gate lym:dep  power 0.96 at 0.10 SD  PASS
+  gate nlr:dep  power 0.94 at 0.10 SD  PASS
+  gate ka1  power 1.00  PASS
+  gate ka2  power 1.00  PASS
+  gate ka3  power 1.00  PASS
+
+KNOWN ANSWERS (the cigarette smoker, cotinine >= 10 ng/mL, as in E43 KA1/KA2; adjustment without cotinine)
+  KA1 smoker -> higher white-cell count (log): b +0.1434 se 0.0050 n 19428 one-sided p 1.2e-183  PASS
+  KA2 smoker -> higher lymphocyte count (log): b +0.1229 se 0.0058 n 19382 one-sided p 2.5e-100  PASS
+  KA3 smoker -> PHQ-9 score of 10 or more (log odds): b +0.6666 se 0.0609 n 19466 one-sided p 3.5e-28  PASS
+
+K4 null loops (200 exchanges of the score within wave, sex, ten-year age band): loops with a CONFIRMED line phq 9, dep 10 (limit 18): PASS
+
+LINES (one-sided, in the direction of a weaker immune marker; Holm across the confirmatory markers of each exposure)
+  lym:phq  log lymphocyte count on PHQ-9 total score (per SD): n 19382  -0.0153 SD [-0.0300, -0.0007]  one-sided p (weaker) 0.0199  p (opposite) 0.98  CONFIRMED (the score goes with a weaker marker)  weakening of 0.05 SD or more EXCLUDED (upper limit +0.0300)
+  low:phq  lymphopenia (count under 1.1) on PHQ-9 total score (per SD): n 19382  OR 1.203 [1.102, 1.313]  one-sided p (weaker) 1.68e-05  p (opposite) 1  READ-OUT
+  nlr:phq  log neutrophil-to-lymphocyte ratio on PHQ-9 total score (per SD): n 19382  +0.0312 SD [+0.0164, +0.0461]  one-sided p (weaker) 1.81e-05  p (opposite) 1  CONFIRMED (the score goes with a weaker marker)  weakening of 0.05 SD or more EXCLUDED (upper limit +0.0461)
+  lym:dep  log lymphocyte count on PHQ-9 score of 10 or more: n 19382  -0.0862 SD [-0.1377, -0.0346]  one-sided p (weaker) 0.000524  p (opposite) 0.999  CONFIRMED (the score goes with a weaker marker)  weakening of 0.10 SD or more not excluded (upper limit +0.1377)
+  low:dep  lymphopenia (count under 1.1) on PHQ-9 score of 10 or more: n 19382  OR 1.549 [1.126, 2.131]  one-sided p (weaker) 0.00359  p (opposite) 0.996  READ-OUT
+  nlr:dep  log neutrophil-to-lymphocyte ratio on PHQ-9 score of 10 or more: n 19382  +0.1066 SD [+0.0544, +0.1588]  one-sided p (weaker) 3.14e-05  p (opposite) 1  CONFIRMED (the score goes with a weaker marker)  weakening of 0.10 SD or more not excluded (upper limit +0.1588)
+
+E45: all printed lines above are the result (CONFIRMED lines go with a weaker marker in these participants; no cause, no person, no death read).
