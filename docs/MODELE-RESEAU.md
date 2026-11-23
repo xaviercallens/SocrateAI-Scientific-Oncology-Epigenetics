@@ -240,6 +240,36 @@ et l'immunothérapie (NeoTRIP) exige une demande d'accès et interdit la redistr
   l'extérieur (SIR), au lieu d'être ajustée.
 - **La couche duale D accueille R sans paramètre libre** à l'étage 1.
 
+## 6 bis. Intégration dans le paquet (23 novembre 2026)
+
+R est maintenant un module du paquet `callens_maurin`, à côté de M, S, D et de l'ajustement de
+niveau : `callens_maurin/res.py`, avec ses composants dans `callens_maurin/immunity.json`.
+
+```
+M (kal) → R (res) → D (xav, décalage M × R) → ajustement de niveau (lia)      S (xav) à côté, en témoin
+```
+
+- **À E = 1, R ne change rien** : M, ajusté sur la population générale, est déjà la référence
+  immunocompétente. Tous les résultats antérieurs de M et de D restent valables.
+- **Aucun nombre dans le code.** Chaque composant du registre porte sa source (un journal), son
+  test, son identifiant au registre des affirmations et son statut : gardé, survit, réfuté, non
+  gardé, non testé. `res.use()` refuse un composant réfuté, non gardé ou non testé, sauf demande
+  explicite pour explorer.
+- **Vérifié.** 10 tests Python (dont la chaîne M → R → D sur un monde simulé : D sur M seul
+  réclame le déficit planté, D sur M × R ne réclame rien) ; 8 théorèmes Lean sur les formules
+  (`lean/NetworkModel.lean`, porte stricte passée dans deux environnements, affirmation A-010).
+
+**Comment R peut évoluer.** Une nouvelle donnée ou une meilleure compréhension d'un mécanisme
+entre par un test pré-enregistré, lancé une fois ; son verdict devient une entrée du registre. Une
+fonction n'est ajoutée au code que pour un étage qui a un composant gardé. Pistes, aucune
+commencée :
+1. mesurer E lui-même (diversité des récepteurs des lymphocytes T, cellules immunitaires estimées
+   par la méthylation) plutôt que par la numération ;
+2. un E par organe, pour les sept organes d'E24-b ;
+3. un score de tissu assez puissant pour être testé sur la survie (nouveau plan, pas une retouche
+   d'E39) ;
+4. une réplication de l'ordre de réponse à l'immunothérapie dans une autre cohorte.
+
 ## 7. Trois tests possibles, dans l'ordre (proposés le 22 novembre ; enregistrés et lancés depuis, voir 7 bis)
 
 | Test | Données | Question | Pourquoi d'abord |

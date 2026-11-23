@@ -70,6 +70,7 @@ a runner outside this repository; on another machine, compile each file directly
 # in any Lake project that depends on Mathlib (toolchain v4.34.x)
 lake env lean /path/to/lean/DualModel.lean            # 26 theorems, then 26 "depends on axioms" lines
 lake env lean /path/to/lean/VerdictArithmetic.lean    # 26 comparisons
+lake env lean /path/to/lean/NetworkModel.lean         # 8 theorems of the network model R
 ```
 
 Success is: exit code 0, no `sorry`, and every `#print axioms` line listing only `propext`,

@@ -1,10 +1,13 @@
 """The Callens-Maurin dual model: a cell-level model of cancer onset, a statistical model beside it, and a rule to keep them honest.
 
-Three parts, each a small module:
+Four parts, each a small module:
 
     kal   Knudson-type Age Likelihood          the cell model M (initiation, clonal growth, conversion)
-    xav   eXpectation As offset, Verified      the statistical model S and the dual layer D, which starts from M's expectation
+    res   Reseau, Escape, Surveillance         the network model R: the immune system lets part of M's clones escape
+    xav   eXpectation As offset, Verified      the statistical model S and the dual layer D, which starts from M (x R)
     lia   Level In-the-large Adjustment        the shrunk recalibration of the level from observed and expected counts
+
+The chain: M -> R -> D -> level adjustment. R's numbers live in immunity.json, each with its test and status.
 
 Keep each claim tied to its test:
 A model that fits is not a model that is true;
@@ -24,8 +27,8 @@ Binuya et al. 2022 for the updating steps): see README.md. Written by a language
 """
 import cellmodel as _cellmodel  # noqa: F401  (puts the engine's folder on the path)
 
-from . import kal, lia, xav  # noqa: E402
+from . import kal, lia, res, xav  # noqa: E402
 from .demo import run as demo  # noqa: E402
 
-__version__ = "1.0.0"
-__all__ = ["kal", "xav", "lia", "demo", "__version__"]
+__version__ = "1.1.0"
+__all__ = ["kal", "res", "xav", "lia", "demo", "__version__"]

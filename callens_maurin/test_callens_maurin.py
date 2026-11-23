@@ -2,12 +2,12 @@
 import numpy as np
 
 import callens_maurin as cm
-from callens_maurin import kal, lia, xav
+from callens_maurin import kal, lia, res, xav
 
 
 def test_the_three_parts_are_there_and_documented():
-    assert [m.__name__.split(".")[-1] for m in (kal, lia, xav)] == ["kal", "lia", "xav"]
-    assert all(m.__doc__ for m in (cm, kal, lia, xav))
+    assert [m.__name__.split(".")[-1] for m in (kal, lia, res, xav)] == ["kal", "lia", "res", "xav"]
+    assert all(m.__doc__ for m in (cm, kal, lia, res, xav))
 
 
 def test_kal_expected_and_risk_agree_with_the_engine():

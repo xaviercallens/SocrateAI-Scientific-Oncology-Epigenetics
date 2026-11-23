@@ -1,8 +1,9 @@
 # callens_maurin — the Callens–Maurin dual model
 
-A cell-level model of how a cancer arises, a statistical model built beside it on the same
-information, a dual layer that learns only what the cell model misses, and a shrunk rule to
-reset the level over time. numpy only.
+A cell-level model of how a cancer arises, a network model of the immune control that lets part
+of its clones escape, a statistical model built beside them on the same information, a dual
+layer that learns only what the first two miss, and a shrunk rule to reset the level over time.
+numpy only.
 
 **Research tool.** Not validated for a patient. No diagnostic, screening or therapeutic use.
 Written by a language model (Claude, Anthropic) under the direction of X. Callens; one
@@ -25,11 +26,12 @@ python3 -m callens_maurin              # a simulated world: M, S and D side by s
 python3 -m pytest -q callens_maurin cellmodel
 ```
 
-## Three parts
+## Four parts
 
 | Module | What it is | Main functions |
 |---|---|---|
 | `kal` | the cell model **M**: initiation `r`, clonal growth `g` per year, conversion `rho`, a fixed `lag`; exposures as periods of life | `hazard`, `cumulative_hazard`, `survival`, `expected`, `risk`, `log_likelihood`, `simulate_onset`, `Period`, `reference` |
+| `res` | the network model **R**: the organ as a network of cells, the immune control E (1 for the immunocompetent reference); M's hazard times 1 + Γ(1 − E); its components in `immunity.json`, each with test and status | `modifier`, `site_modifier`, `sensitivity`, `sir`, `gamma`, `hazard`, `expected`, `offset`, `use`, `names`, `register`, `order`, `response_shares` |
 | `xav` | the statistical model **S** and the dual layer **D**, the same Poisson model with two different offsets | `fit_statistical`, `fit_dual`, `predict`, `likelihood_ratio`, `rcs`, `intervals` |
 | `lia` | the adjustment of the level, shrunk | `factor`, `weight`, `follow`, `observed_expected` |
 
@@ -46,7 +48,43 @@ X = np.column_stack([np.ones(len(age)), factor_1, factor_2])
 c, _ = xav.fit_dual(X, events, m)                       # exp(c[1:]) = the alterations asked of M
 lr, df = xav.likelihood_ratio(X, events, m)             # does the layer see something missing?
 lia.factor(observed=466, expected=497)                  # 0.943: the level would be lowered by 6 %
+
+from callens_maurin import res
+E = np.where(deficit, 0.4, 1.0)                         # an INVENTED immune control, 1 = reference
+c, _ = xav.fit_dual(X, events, res.offset(m, E))        # D now starts from M x R: it learns what both miss
+res.use("tissue_ring_score_T_cells")                    # refused: untested (E39 uninformative)
 ```
+
+## How the models fit together, and how R can grow
+
+```
+  M (kal)  cells: initiation, clonal growth, conversion          h_M(a)
+     |
+  R (res)  network: the immune control lets clones escape        h_M(a) x [1 + Γ(1 − E(a))]
+     |        population  Γ from published SIRs (no free parameter)
+     |        tissue      shape of the immune network (Betti numbers): untested
+     |        therapy     E -> E (1 + μ): only the order inflamed > excluded > desert is kept
+  D (xav)  dual layer: what M x R still misses                    x exp(c·x)
+     |
+  lia      the level, adjusted over time with shrinkage
+  S (xav)  beside them: the same data with no mechanism, as a check
+```
+
+At E = 1, R changes nothing, so every earlier result of M and D stands. R's numbers are not in
+the code: they are entries of `immunity.json`, each tied to a test, a log and a claim of the
+ledger. `res.use()` refuses an entry whose status is `refuted`, `not_kept` or `untested` unless
+`explicit=True` is given. To let R grow with more data or a better understanding of the
+mechanisms:
+
+1. write the new question as a pre-registered test (`protocol/PREREG-*.md`), run it once;
+2. add or update the entry in `immunity.json` with the log as source and the verdict as status;
+3. add a function to `res` only for a stage that now has a kept component (the tissue stage
+   has none yet); a test in `test_res.py` checks that every entry points to a log and a claim.
+
+Open directions, none started: measuring E itself (T-cell receptor diversity, immune cells
+estimated from methylation) rather than through the blood count; a per-organ E for the organs of
+E24-b; a tissue score with enough power to be tested on survival; a replication of the therapy
+order in another cohort.
 
 ## What was kept, and what was not
 
@@ -72,13 +110,25 @@ reviewed by a person). Sources and levels of evidence travel with the numbers in
 | Any alteration of M by the dual layer; any drift for the self-adjustment to correct | E26 |
 | A link between stem-cell divisions and risk by organ; one more stage before the clone (no answer) | E24-b |
 
+| Network model R (`immunity.json`) | Status | Test |
+|---|---|---|
+| Immune margin Γ from transplant SIRs: generic 1.097, specific 0.802 (0.536 without haematological deaths) | kept (the transplant table predicts the HIV table up to one factor) | E38 |
+| One immune scale shared by all organs between the two deficits; a larger scale for virus-driven cancers | refuted | E38 |
+| Lymphocyte count acting linearly on E | refuted | E38 |
+| Lymphocyte count acting only in its low tail (about −0.03 per SD, too small for E37) | survives, fixed mostly by the algebra | E38 |
+| Ring score of T cells in breast tumours (Betti 1) | untested (its positive control failed) | E39 |
+| Breast-specific markers beyond generic ones; generic tissue markers beyond specific ones | kept; not kept | E39 |
+| Response to atezolizumab ordered inflamed > excluded > desert; its registered size | order kept; size refuted | E40 |
+
 "Not kept" means not shown with these data. It is not a refutation in biology.
 
 ## What is checked, and how far
 
 - **Formulas** (`lean/DualModel.lean`, kernel-checked): the adjustment goes the right way and
   never overshoots; ages see only the product `r × rho`; the dual layer changes nothing when
-  its coefficients are zero. These are properties of formulas, not of data.
+  its coefficients are zero. `lean/NetworkModel.lean` adds R's factor: 1 at the reference, monotone
+  in E and Γ, the SIR-to-sensitivity inverse, and the margin form equal to the one-organ form.
+  These are properties of formulas, not of data.
 - **Verdict arithmetic** (`lean/VerdictArithmetic.lean`, generated from the logs and
   kernel-checked): each listed verdict follows from the logged numbers and the registered bar.
 - **Numbers** (tier C): computed once by scripts with a self-test on simulated data. Not
