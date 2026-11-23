@@ -2416,3 +2416,25 @@ soit à la surveillance des tumeurs.
 Bien à toi,
 Xavier
 
+### Second complément au mémo 49 — un test génétique (E46)
+
+**1. Ce qui a été fait.** Un test avec des données génétiques publiques et libres, écrit à l'avance et
+lancé une seule fois : les personnes dont les gènes élèvent durablement le nombre de lymphocytes
+ont-elles moins de cancers contrôlés par l'immunité (mélanome, lymphome) que de cancers peu contrôlés
+(poumon, sein, côlon, prostate) ?
+
+**2. Ce que cela établit, et ce que cela n'établit pas**
+- **Résultat : non.** Le contraste n'est pas négatif, et un effet aussi grand que celui de la
+  littérature (rapport 0,84) est exclu. Le côlon (0,90) et le sein (0,93) ont un risque un peu plus bas par
+  écart-type, comme dans d'autres études.
+- **Portée.** Il s'agit de différences génétiques à vie dans la zone normale, pas d'une lymphopénie
+  acquise : cela ne contredit pas l'excès de mortalité par cancer chez les lymphocytes bas (E42).
+- **Limite.** Un effet plus petit qu'un rapport d'environ 0,92 reste possible ; l'hypothèse sur les
+  variantes qui agissent ailleurs que sur les lymphocytes a été fixée après avoir vu les puissances.
+
+**3. Ma question pour toi.** Pour toi, un lymphocyte bas chez un patient âgé est-il plutôt la
+conséquence d'une maladie ou d'un traitement, ou une faiblesse constitutionnelle ?
+
+Bien à toi,
+Xavier
+
