@@ -119,3 +119,5 @@ was written. `ZENODO-DRAFT.json` now holds the state of the published record.
 2026-11-23, after tests E38 to E40 (the third model R, the organ as a network of cells): files replaced again (47 and 97 pages; the second book 75 and 74 pages, unchanged). Still unpublished.
 
 2026-11-23, after tests E42 and E43 (do stress, inflammation, viruses and chemicals weaken immunity?): files replaced again (48 and 98 pages; the second book 74 and 76 pages). Still unpublished.
+
+2026-11-23, after tests E44 and E45 (PFAS and vaccine antibody; depressive symptoms and lymphocytes): files replaced again (49 and 98 pages; the second book 75 and 76 pages). Still unpublished.

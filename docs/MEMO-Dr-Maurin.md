@@ -2388,3 +2388,31 @@ publication, quand j'aurai un nouvel accès à Zenodo.
 
 Bien à toi,
 Xavier
+
+### Complément au mémo 49 — deux tests de plus sur la fonction immunitaire
+
+**1. Ce qui a été fait.** Deux tests écrits à l'avance et lancés une seule fois, qui portent sur la
+fonction immunitaire et non sur le nombre de cellules.
+
+**2. Ce que cela établit, et ce que cela n'établit pas**
+- **Les PFAS et les vaccins.** Chez les 12 à 49 ans, l'anticorps contre la rubéole est plus bas de
+  8,8 % à chaque doublement de la somme des PFAS (13 % chez les adolescents, comme dans la
+  publication de référence). L'anticorps contre l'hépatite B n'est pas plus bas. Un anticorps baisse,
+  l'autre non.
+- **La dépression.** Un score plus élevé au questionnaire PHQ-9 va avec un peu moins de lymphocytes et
+  un rapport neutrophiles/lymphocytes un peu plus haut. L'effet est petit : aucun lien avec le cancer
+  n'est établi, aucun décès n'a été lu.
+
+**3. Ce qui reste incertain.** Un titre d'anticorps mêle réponse au vaccin, déclin dans le temps,
+infection passée et génération de naissance. Je ne sais pas si ces petits écarts changent quoi que ce
+soit à la surveillance des tumeurs.
+
+**4. Mes questions pour toi**
+1. Une baisse de 9 % du titre de la rubéole a-t-elle un sens clinique pour toi, ou est-ce dans la
+   variation normale ?
+2. Quel marqueur de la fonction immunitaire lierais-tu au cancer, parmi ceux qu'une enquête de
+   population peut mesurer ?
+
+Bien à toi,
+Xavier
+
