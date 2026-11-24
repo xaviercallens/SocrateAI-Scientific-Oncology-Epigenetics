@@ -32,7 +32,7 @@ Rien de ce qui suit n'a été vérifié indépendamment par une personne.
 4. **Environnement logiciel** : versions de numpy, scipy et pandas non toutes figées ; deux environnements
    Lean 4 de versions différentes sont nécessaires à la vérification stricte.
 5. **Ordre des pré-enregistrements** : établi par l'historique git, pas par un service d'horodatage
-   externe. L'enregistrement Zenodo 24307467 (version 1) est antérieur à E37–E46 ; ils figurent dans la version 2 (DOI 10.5281/zenodo.24478271, 23 novembre 2026), dont l'instantané du dépôt date du commit 08708fc.
+   externe. L'enregistrement Zenodo 24307467 (version 1) est antérieur à E37–E46 ; ils figurent dans la version 2 (DOI 10.5281/zenodo.24478271, 23 novembre 2026, commit 08708fc) et dans la version 3 (DOI 10.5281/zenodo.24491213, commit b55ae01), qui corrige le statut de relecture.
 6. **Audits** : faits par des agents de langage indépendants, sous le même compte, non par des relecteurs
    externes. Le nombre d'erreurs plantées mesure le test automatique, pas la science.
 7. **Citations** : vérifiées dans PubMed par des agents ; un DOI qui mène au bon article ne prouve pas que
