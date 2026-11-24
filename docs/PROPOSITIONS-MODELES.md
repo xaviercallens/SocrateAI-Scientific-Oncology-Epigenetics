@@ -138,3 +138,18 @@ Numérotation réelle des tests (celle des tableaux ci-dessus est ancienne et en
   puissance 14 mondes sur 14 (0,87 par approximation normale), mais l'erreur de type I à g = 0,069 n'est pas établie (2 mondes
   sur 11, rapport de vraisemblance moyen 1,9 au lieu de 1,0) et, avec un seuil relevé, la puissance tomberait vers 0,71.
   Un monde simulé prend 15 à 37 minutes. À décider par le propriétaire ; sinon, étudier d'abord le seuil par amorçage.
+
+## 9. Suite donnée (25 novembre 2026) : seuil d'E47 par amorçage
+
+Décision du propriétaire : étudier le seuil avant d'enregistrer E47. Étude P0, issues simulées seulement
+(`sim/e47_threshold_preflight.py`, journal `results/e47_threshold_preflight_log.txt`). Le script de la première étude
+a été perdu avec sa session ; celui-ci est une reconstruction.
+
+- **Mondes nuls (g vrai = 0,069) :** rapport de vraisemblance moyen 0,77 ; 1 monde sur 40 au-dessus de 3,84. Le
+  rapport gonflé de la première étude (1,9 ; 2 mondes sur 11) n'est pas retrouvé une fois les ajustements relancés
+  l'un depuis l'optimum de l'autre.
+- **Mondes alternatifs (g vrai = 0,088) :** 20 sur 20 au-dessus du seuil (intervalle 0,84 à 1,00) ; plus petit rapport 5,85.
+- **Conclusion : E47 est enregistrable** sur le plan regroupé 1999-2014. Seuil par la règle : 2,97 ; seuil conseillé
+  pour l'enregistrement : 3,84 (lecture défavorable, même puissance).
+- **Non fait :** E47 n'est pas enregistré. Son pré-enregistrement devra fixer le seuil, les réglages de l'optimiseur
+  et la règle de relance. Leçons : `LL.md`.

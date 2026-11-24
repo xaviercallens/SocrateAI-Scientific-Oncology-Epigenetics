@@ -2095,3 +2095,21 @@ are not expected to match the earlier 14 of 14 and 2 of 11 exactly.
   its optimum would move the ratio either way. The restricted fit is restarted from the free optimum and back, which
   keeps every ratio at or above zero.
 - Command, one run: `TMPDIR=/mnt/data/xdev-cache/tmp PYTHONPATH=/mnt/data/xdev-cache/pylib-net python3 -P sim/e47_threshold_preflight.py /mnt/data/xdev-cache/elenchus-geo/nhanes/pool`
+
+
+## E47 preflight — after the run (iteration 77)
+
+One run, 60 worlds, about 4.5 hours on 7 processes (23 to 44 minutes a world); log `results/e47_threshold_preflight_log.txt`,
+self-test PASS in `results/e47_threshold_preflight_selftest.txt`. No outcome was read.
+- Null worlds (true g = 0.069): mean likelihood ratio 0.772 (1 for a chi-square with one degree of freedom); 1 of 40
+  above 3.84 (0.025); 95th percentile 2.48 [bootstrap 1.67, 4.50]; mean x 3.84 = 2.97. Threshold by the fixed rule: T = 2.97.
+- Alternative worlds (true g = 0.088): 20 of 20 above T and above 3.84 (Wilson 0.84 to 1.00); smallest ratio 5.85; median
+  fitted g 0.085.
+- By the rule fixed before the run: **E47 is registrable on the pooled 1999-2014 plan.**
+- Reading rules. (1) The rule gives a threshold *below* 3.84; with 40 null worlds the percentile is coarse (its interval
+  reaches 4.50), so the unfavourable choice for a registration is the larger of 2.97 and 3.84, that is 3.84, at which
+  power is unchanged (20 of 20). (2) The inflated null ratio of the first preflight (mean 1.9, 2 of 11) is not reproduced
+  once each fit is restarted from the other's optimum; fits stopping short are the likely cause, not shown, since the
+  first script is lost. (3) Power is for a true g of 0.088 exactly and for worlds that follow model C2; the real data
+  need not. (4) The null world rescales r only; rho is kept at its fitted value. (5) This registers nothing: E47 needs
+  its own pre-registration, which must state the threshold, the optimiser settings and the restart rule (`LL.md`, LL-4).

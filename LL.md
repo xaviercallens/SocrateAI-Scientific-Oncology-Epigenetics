@@ -1,0 +1,59 @@
+# Lessons learnt
+
+*Started 24 November 2026. Written by a language model (Claude) at the owner's request, from the owner's review of
+the E47 preflight session; not reviewed by another person. Procedure only: no clinical claim. The matching working
+procedures are the skills in `.claude/skills/`.*
+
+## LL-1. Keep every preflight script in the repository
+
+**What happened.** The first P0 study of E47 was run from a session scratch folder. The session was lost, the
+script went with it, and only a paragraph in `docs/PROPOSITIONS-MODELES.md` §8 remained. The study had to be
+rebuilt from that paragraph, so its numbers cannot be compared line by line with the first ones.
+
+**Rule.** A preflight script is written in `sim/` from its first line. Script, self-test output and log are
+committed whatever the outcome, including when the test is not registered. `protocol/POWER-PREFLIGHT.md` point 4
+already says so; it now applies to unregistered tests too.
+
+## LL-2. Use cheaper fits for preflights
+
+**What happened.** One simulated world took 25 to 45 minutes, nearly all of it in Nelder-Mead and BFGS with
+finite-difference gradients: about 11 000 likelihood calls of 0.12 second each. Sixty worlds took about four and a half hours
+on seven processes, and 40 null worlds give only a coarse 95th percentile.
+
+**Rule.** Time one likelihood call and one fit before launching. Then, in order of preference: analytic gradients
+of the closed form; a profile over the tested parameter with the other parameters warm-started from the
+neighbouring point; BFGS started at the true values. The aim is several times more worlds for the same time.
+Not yet done for model M: it is the first task before any further preflight on `sim/cell_level_model.py`.
+
+## LL-3. Calibrate the threshold by simulation when parameters are weakly identified
+
+**What happened.** In model M, g, r and rho trade off against each other. The first preflight read a mean null
+likelihood ratio of 1.9 and 2 of 11 null worlds above 3.84, against 1.0 and 5 % for a chi-square with one degree
+of freedom. Whether that came from the statistic or from fits stopping short could not be told without null worlds. The rebuilt
+study, with each fit restarted from the other's optimum, found a mean of 0.77 and 1 of 40.
+
+**Rule.** For a parameter near a bound or weakly identified, a simulated null is standard. The threshold is the
+larger of the empirical 95th percentile and the mean null ratio times 3.84. The restricted fit is restarted from
+the free optimum and back, and a negative ratio is treated as a failed fit, not as a result.
+
+## LL-4. Put the threshold, the optimiser and the restart rule in the pre-registration
+
+**Rule.** If a test depends on a fit, its pre-registration states the calibrated threshold, the optimiser
+(methods, tolerances, maximum evaluations), the starting points and the restart rule. A fit that stops short then
+cannot move the verdict, and a reader can check that the run used what was registered. This applies to E47 if it
+is registered.
+
+## LL-5. Leave a trail a new session can follow
+
+**What happened.** After the loss, the state was recovered from the last commit, the tail of
+`protocol/AMENDMENTS.md` and `docs/PROPOSITIONS-MODELES.md`; the memory directory was empty.
+
+**Rule.** At each owner decision and before each run longer than an hour, write a memory note: what was decided,
+what is running, where the output goes, what to do when it ends. Procedure: skill `resume-lost-session`.
+
+## LL-6. Estimate the duration from a timed fit, then say it
+
+**What happened.** The run was announced at about three hours and took about four and a half: the estimate came from one
+likelihood call, not from a timed world under seven parallel processes.
+
+**Rule.** Time one whole world under the planned load before giving a duration.
