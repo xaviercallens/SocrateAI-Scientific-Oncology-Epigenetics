@@ -2050,3 +2050,20 @@ The haematopoietic-loci read-out (15 instruments removed) leaves D_all at +0.041
 The result does not touch the low-tail hypothesis of E42 and cannot exclude an effect smaller than about
 an odds ratio ratio of 0.92.
 
+
+
+## E50 — before the run (iteration 76)
+
+Pre-registration `protocol/PREREG-E50-topology-redesign.md` committed and pushed alone (24ce10f), after rule P0
+and an independent audit (READY-AFTER-FIXES: 59 planted faults, 57 caught, 2 equivalent; the defects were in the
+self-test, not the analysis; self-test PASS run again from `sim/` before the run). Declared before the run:
+
+- Redesign of E39's topology question: T cells, images scored from 10 T cells, patient score weighted by sqrt of
+  the T cells, both cohorts in one Cox model stratified by cohort (234 deaths from breast cancer). Primary line
+  D2: does topology add beyond density, Ripley, mixing and clinical columns (LR above 3.84 and |log-HR| per SD
+  of at least 0.140). Power 0.87 to 0.89 at a hazard ratio of 1.25 per SD, on an effect on the observed score
+  only (0.66 to 0.70 at 0.17 to 0.19). REFUTED means no effect of 1.25 per SD or more on the observed score.
+- Two declared design changes made on simulated outcomes: pooling instead of the E39 replication step, and a
+  known-answer ring of 48 cells instead of 36 (easier to pass than E39's safeguard; the verdict text must say so).
+- Predicted: REFUTED. A failed safeguard means UNINFORMATIVE, with no rerun and no outcome read.
+- Command, one run only: `TMPDIR=/mnt/data/xdev-cache/tmp PYTHONPATH=/mnt/data/xdev-cache/pylib-net python3 -P sim/topology_redesign.py /mnt/data/xdev-cache/elenchus-geo/tissue/metabric_imc /mnt/data/xdev-cache/elenchus-geo/tissue/basel_zurich_imc`

@@ -1,0 +1,67 @@
+E50 mutation audit (language model). 59 planted faults, each in a COPY of the script; the unmutated copy passes `--selftest`.
+Stage 1: `--selftest --quick` (unit checks, no whole-analysis worlds). Stage 2: full `--selftest` for the faults that survived stage 1.
+A fault is CAUGHT when the self-test prints FAILED or crashes (exit 1) instead of PASSED.
+
+m01 NMIN 10->20                                   stage1: CRASH (KeyError: 'z')                                                                      stage2: - -> CAUGHT
+m02 B_NULL 99->49                                 stage1: FAILED (1 checks; first: registered constants equal the pre-registration)                  stage2: - -> CAUGHT
+m03 CRIT 0.95->0.90                               stage1: FAILED (1 checks; first: registered constants equal the pre-registration)                  stage2: - -> CAUGHT
+m04 TOPO_LOGHR 1.25->1.20                         stage1: FAILED (1 checks; first: registered constants equal the pre-registration)                  stage2: - -> CAUGHT
+m05 MIN_B 1.15->1.10                              stage1: FAILED (1 checks; first: registered constants equal the pre-registration)                  stage2: - -> CAUGHT
+m06 DENS_POS -0.35->-0.30                         stage1: FAILED (1 checks; first: registered constants equal the pre-registration)                  stage2: - -> CAUGHT
+m07 DENS_NUIS -0.25->-0.20                        stage1: FAILED (1 checks; first: registered constants equal the pre-registration)                  stage2: - -> CAUGHT
+m08 POWER_MIN 0.80->0.75                          stage1: FAILED (3 checks; first: gate rule: all three gates needed)                                stage2: - -> CAUGHT
+m09 ALPHA_MAX 0.08->0.10                          stage1: FAILED (4 checks; first: gate rule: all three gates needed)                                stage2: - -> CAUGHT
+m10 POS_MIN 0.80->0.70                            stage1: FAILED (2 checks; first: registered constants equal the pre-registration)                  stage2: - -> CAUGHT
+m11 RING_CELLS 48->36                             stage1: FAILED (1 checks; first: registered constants equal the pre-registration)                  stage2: - -> CAUGHT
+m12 SEED 50->51                                   stage1: FAILED (2 checks; first: pooled test: null column does not hold (negative control))        stage2: - -> CAUGHT
+m13 EXPECT events 179->180                        stage1: FAILED (1 checks; first: expected counts (K1) equal E39 section 0)                         stage2: - -> CAUGHT
+m14 score seed ignores shuf flag                  stage1: PASSED                                                                                     stage2: PASSED -> EQUIVALENT (equivalent mutant: see prereg section 9)
+m15 image scored at > NMIN                        stage1: CRASH (KeyError: 'z')                                                                      stage2: - -> CAUGHT
+m16 shuffled image also gets Ripley               stage1: FAILED (1 checks; first: image record: 9 T cells not scored, 10 scored; counts kept; real  stage2: - -> CAUGHT
+m17 weights not sqrt                              stage1: FAILED (1 checks; first: patient table: sqrt-weighted mean of image scores, Ripley mean of stage2: - -> CAUGHT
+m18 T count sums images not cells                 stage1: FAILED (1 checks; first: patient table: sqrt-weighted mean of image scores, Ripley mean of stage2: - -> CAUGHT
+m19 immune pseudo-count 1                         stage1: FAILED (1 checks; first: patient table: sqrt-weighted mean of image scores, Ripley mean of stage2: - -> CAUGHT
+m20 low_t indicator flipped                       stage1: FAILED (1 checks; first: patient table: sqrt-weighted mean of image scores, Ripley mean of stage2: - -> CAUGHT
+m21 mixing ratio inverted                         stage1: FAILED (1 checks; first: patient table: sqrt-weighted mean of image scores, Ripley mean of stage2: - -> CAUGHT
+m22 Ripley max instead of mean                    stage1: FAILED (1 checks; first: patient table: sqrt-weighted mean of image scores, Ripley mean of stage2: - -> CAUGHT
+m23 Ki-67 denominator                             stage1: FAILED (1 checks; first: patient table: sqrt-weighted mean of image scores, Ripley mean of stage2: - -> CAUGHT
+m24 baseline drops low_t                          stage1: FAILED (1 checks; first: baseline columns)                                                 stage2: - -> CAUGHT
+m25 Breslow ties side left                        stage1: FAILED (2 checks; first: stratified Cox with one stratum = plain Cox)                      stage2: - -> CAUGHT
+m26 Hessian sign                                  stage1: FAILED (9 checks; first: stratified Cox with one stratum = plain Cox)                      stage2: - -> CAUGHT
+m27 holds uses LR>0                               stage1: FAILED (1 checks; first: pooled test: null column does not hold (negative control))        stage2: - -> CAUGHT
+m28 adds uses b not |b|                           stage1: FAILED (1 checks; first: adds)                                                             stage2: - -> CAUGHT
+m29 no cohort strata                              stage1: FAILED (1 checks; first: pooled test is stratified by cohort: the planted 0.4 is recovered stage2: - -> CAUGHT
+m30 column filter and->or                         stage1: FAILED (1 checks; first: pooled test: only columns that vary in BOTH cohorts stay in the b stage2: - -> CAUGHT
+m31 LR without factor 2                           stage1: FAILED (1 checks; first: pooled test: Wald z-squared and the likelihood ratio agree on the stage2: - -> CAUGHT
+m32 K2 threshold 0.99->0.90                       stage1: FAILED (1 checks; first: K2 rule: 99 % agreement passes, 98 % of events or of times fails, stage2: - -> CAUGHT
+m33 same_sign accepts zero                        stage1: FAILED (1 checks; first: same-sign read-out)                                               stage2: - -> CAUGHT
+m34 ki67 effect 0.20->0                           stage1: FAILED (1 checks; first: world effects: ring, density, immune, Ki-67 set; ring absent when stage2: - -> CAUGHT
+m35 shuffled column test uses real ring           stage1: PASSED                                                                                     stage2: FAILED (1 checks; first: power study wiring: columns tested (ring score x3 with the shuffl -> CAUGHT
+m36 density control uses nuisance size            stage1: PASSED                                                                                     stage2: FAILED (6 checks; first: world 1 (effect planted on the ring score, safeguards and gates p -> CAUGHT
+m37 density control tests ring                    stage1: PASSED                                                                                     stage2: FAILED (6 checks; first: world 1 (effect planted on the ring score, safeguards and gates p -> CAUGHT
+m38 K6 uses min                                   stage1: FAILED (2 checks; first: gate rule: all three gates needed)                                stage2: - -> CAUGHT
+m39 K6 ignores shuffled line                      stage1: FAILED (2 checks; first: gate rule: all three gates needed)                                stage2: - -> CAUGHT
+m40 calibration threshold >= NMIN -> >            stage1: FAILED (1 checks; first: controls: an image with exactly NMIN labelled cells is used for c stage2: - -> CAUGHT
+m41 ring control min extent                       stage1: FAILED (1 checks; first: controls: calibration, planted ring found, gradients and shuffled stage2: - -> CAUGHT
+m42 controls_ok n_ring 20->10                     stage1: FAILED (1 checks; first: controls boundaries: the limits pass, each one just beyond fails) stage2: - -> CAUGHT
+m43 controls_ok corr_shuf 0.10->0.30              stage1: FAILED (1 checks; first: controls boundaries: the limits pass, each one just beyond fails) stage2: - -> CAUGHT
+m44 controls_ok cal < not <=                      stage1: FAILED (1 checks; first: controls boundaries: the limits pass, each one just beyond fails) stage2: - -> CAUGHT
+m45 controls_ok drops g4                          stage1: FAILED (1 checks; first: controls boundaries: the limits pass, each one just beyond fails) stage2: - -> CAUGHT
+m46 shuffled score missing -> 1                   stage1: PASSED                                                                                     stage2: PASSED -> EQUIVALENT (equivalent mutant: see prereg section 9)
+m47 shuffled score not standardised               stage1: PASSED                                                                                     stage2: FAILED (1 checks; first: tables: ring, shuffled and density columns standardised within ea -> CAUGHT
+m48 safeguards k3 or k4                           stage1: PASSED                                                                                     stage2: FAILED (2 checks; first: K4 failure alone: UNINFORMATIVE, gates pass, real outcome not rea -> CAUGHT
+m49 gates any not all                             stage1: PASSED                                                                                     stage2: FAILED (1 checks; first: world 4 (gate cannot be met): UNINFORMATIVE and the real outcome  -> CAUGHT
+m50 safeguards ignored                            stage1: PASSED                                                                                     stage2: FAILED (2 checks; first: K4 failure alone: UNINFORMATIVE, gates pass, real outcome not rea -> CAUGHT
+m51 K1 any not all                                stage1: PASSED                                                                                     stage2: CRASH (KeyError: 'pid') -> CAUGHT
+m52 K3 images >= 30 -> 3000                       stage1: PASSED                                                                                     stage2: FAILED (5 checks; first: world 1 (effect planted on the ring score, safeguards and gates p -> CAUGHT
+m53 K3 not required to be non-empty               stage1: PASSED                                                                                     stage2: FAILED (1 checks; first: K3 cannot pass on an empty set of images) -> CAUGHT
+m54 preflight blocked by old log                  stage1: FAILED (1 checks; first: entry point: wrong number of arguments exits 2, an existing log e stage2: - -> CAUGHT
+m55 interval 1.96->1.64                           stage1: FAILED (1 checks; first: cohort read-out: interval = estimate +- 1.96 se around the plain  stage2: - -> CAUGHT
+m56 controls use 49 draws                         stage1: PASSED                                                                                     stage2: FAILED (1 checks; first: controls use the full number of null draws (99), whatever the per -> CAUGHT
+m57 readouts before pooled                        stage1: PASSED                                                                                     stage2: FAILED (1 checks; first: world 1: the real outcome is read only after the gates (order poo -> CAUGHT
+m58 verdict CONFIRMED when not adds               stage1: FAILED (1 checks; first: verdict rules)                                                    stage2: - -> CAUGHT
+m59 verdict UNINFORMATIVE only if gates           stage1: FAILED (1 checks; first: verdict rules)                                                    stage2: - -> CAUGHT
+
+planted 59 ; caught 57 ; equivalent 2 ; survived 0
+baseline (unmutated, final script): quick PASSED, full PASSED (selftest.txt).
+Note: stage 1 ran on the script before two later edits that only ADD checks (a K1 multi-count check, and re-ordering of the whole-analysis worlds back to the order of the first audited run); m51 was re-run after adding the K1 check.
