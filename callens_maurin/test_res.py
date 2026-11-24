@@ -95,3 +95,37 @@ def test_the_chain_M_R_D_absorbs_an_immune_deficit_that_M_alone_misses():
     bR, _ = xav.fit_dual(X, events, res.offset(m, E, 1.097))            # D on M x R: asks for nothing
     assert abs(np.exp(bM[1]) - (1 + 1.097 * 0.6)) < 0.2
     assert abs(np.exp(bR[1]) - 1.0) < 0.12
+
+
+def test_the_margin_interval_is_carried_to_the_predictions():
+    lo, mid, hi = res.interval("pop_gamma_generic_transplant")
+    assert lo < mid < hi
+    a, b, c = res.modifier_band([1.0, 0.5, 0.0])
+    assert np.allclose(b, res.modifier([1.0, 0.5, 0.0]))
+    assert np.allclose([a[0], b[0], c[0]], 1.0)                      # no deficit: no band
+    assert np.all(a[1:] < b[1:]) and np.all(b[1:] < c[1:])           # a lower E widens the band
+    ref = kal.reference()
+    elo, emid, ehi = res.expected_band(40, 70, ref.r, ref.g, ref.rho, E=0.5, lag=ref.lag)
+    assert elo < emid < ehi
+    assert abs(emid / kal.expected(40, 70, ref.r, ref.g, ref.rho, lag=ref.lag) - float(res.modifier(0.5))) < 1e-12
+
+
+def test_a_larger_assumed_deficit_doubles_the_margin_it_infers():
+    for S in (1.5, 2.10, 7.54):
+        assert abs(res.gamma([S], E_d=0.5) - 2 * res.gamma([S], E_d=0.0)) < 1e-12   # Gamma = sum w (SIR - 1)/(1 - E_d)
+    s0, s5 = float(res.sensitivity(2.10, 0.0)), float(res.sensitivity(2.10, 0.5))
+    assert s0 < s5 < 1                                                  # the same SIR with a milder deficit needs a more sensitive organ
+    assert abs(float(res.sir(s5, 0.5)) - 2.10) < 1e-12
+
+
+def test_registered_sites_give_the_sensitivity_that_returns_their_sir():
+    assert res.get("sites_virus_unrelated_sir").status == "untested"
+    with pytest.raises(ValueError):
+        res.use("sites_virus_unrelated_sir")                            # untested: refused unless explicit
+    sirs = res.site_sirs("sites_virus_unrelated_sir")
+    assert len(sirs) == 26 and sirs["lung"] == (1.83, 1.97) and len(res.site_sirs("sites_virus_driven_sir")) == 10
+    s = res.site_sensitivities("sites_virus_unrelated_sir")
+    for site, (sir_t, _) in sirs.items():
+        assert abs(float(res.sir(s[site], 0.0)) - sir_t) < 1e-12
+    assert s["prostate"] < 0 < s["lung"]                                # SIR under 1 gives a negative sensitivity
+

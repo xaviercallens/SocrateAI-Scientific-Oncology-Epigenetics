@@ -81,6 +81,16 @@ mechanisms:
 3. add a function to `res` only for a stage that now has a kept component (the tissue stage
    has none yet); a test in `test_res.py` checks that every entry points to a log and a claim.
 
+Added in 1.2.0 (no new data): `res.interval`, `res.modifier_band` and `res.expected_band` carry the
+95 % interval of the margin Γ to the predictions, so a prediction under M × R is a band, not a line;
+`res.site_sirs` and `res.site_sensitivities` give the 36 site SIRs of E38 (as printed in its log) and the
+sensitivity of each site, s = (SIR − 1)/(SIR − E_d); the entries are marked `untested`, because E38 refuted
+one factor for all sites and per-site values have not been tested as predictions. Assuming a deficit of
+E_d = 0.5 instead of 0 doubles the margin inferred from the same SIRs (Γ = Σ w (SIR − 1)/(1 − E_d)): the
+registered value assumes the larger deficit, E_d = 0, so it is the smallest margin compatible with the data.
+After E42 to E46 the registry also holds, as `not_kept` or `refuted`, the links from stress, PFAS and
+the genetic lymphocyte count; none of them enters R.
+
 Open directions, none started: measuring E itself (T-cell receptor diversity, immune cells
 estimated from methylation) rather than through the blood count; a per-organ E for the organs of
 E24-b; a tissue score with enough power to be tested on survival; a replication of the therapy

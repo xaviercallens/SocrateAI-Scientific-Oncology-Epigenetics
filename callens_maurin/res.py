@@ -33,7 +33,7 @@ STAGES = ("population", "tissue", "therapy")
 _FILE = pathlib.Path(__file__).with_name("immunity.json")
 
 __all__ = ["Component", "STATUSES", "USABLE", "STAGES", "register", "load", "get", "names", "use", "sensitivity",
-           "sir", "gamma", "modifier", "site_modifier", "hazard", "expected", "offset", "amplified", "response_shares",
+           "sir", "gamma", "interval", "modifier_band", "expected_band", "site_sirs", "site_sensitivities", "modifier", "site_modifier", "hazard", "expected", "offset", "amplified", "response_shares",
            "order"]
 
 
@@ -169,6 +169,43 @@ def offset(expected_by_M, E=1.0, margin="pop_gamma_generic_transplant"):
     """The quantity to give `xav.fit_dual` as offset when R is in the chain: M's expectation times R's factor.
     The dual layer then learns only what M and R together miss."""
     return np.asarray(expected_by_M, float) * modifier(E, margin)
+
+
+def interval(name):
+    """(low, value, high) of a registered margin: its 95 % interval as printed in the log of its test."""
+    c = use(name)
+    if c.value is None or c.low is None or c.high is None:
+        raise ValueError(f"{name} has no interval")
+    return c.low, c.value, c.high
+
+
+def modifier_band(E, g="pop_gamma_generic_transplant"):
+    """R's factor with the interval of the margin carried through: (low, central, high) arrays. The factor grows with
+    Gamma for E < 1 (and falls for E > 1), so 'low' and 'high' are the factors at the margin's two limits."""
+    lo, mid, hi = interval(g)
+    E = np.asarray(E, float)
+    f = lambda G: np.maximum(1.0 + G * (1.0 - E), 0.0)  # noqa: E731
+    a, b = f(lo), f(hi)
+    return np.minimum(a, b), f(mid), np.maximum(a, b)
+
+
+def expected_band(age_start, age_stop, r, g, rho, E=1.0, margin="pop_gamma_generic_transplant", periods=(), lag=0.0):
+    """Expected onsets under M x R with the margin's interval carried through: (low, central, high). E constant."""
+    base = kal.expected(age_start, age_stop, r, g, rho, periods, lag)
+    lo, mid, hi = modifier_band(E, margin)
+    return base * lo, base * mid, base * hi
+
+
+def site_sirs(name):
+    """Registered SIRs by site, as {site: (transplant, hiv)}. Data transcribed in E38; not tested as predictions."""
+    c = use(name, explicit=True)
+    return {k: tuple(v) for k, v in c.shares.items()}
+
+
+def site_sensitivities(name, E_d=0.0, column=0):
+    """Sensitivity s of each registered site, s = (SIR - 1)/(SIR - E_d), from the transplant (0) or HIV (1) SIR.
+    A SIR under 1 gives a negative s (the site is not controlled by the deficit); E_d = 0 is the registered assumption."""
+    return {k: float(sensitivity(v[column], E_d)) for k, v in site_sirs(name).items()}
 
 
 # ---- stage 3: therapy (only the order is kept) --------------------------------------------------------------------
