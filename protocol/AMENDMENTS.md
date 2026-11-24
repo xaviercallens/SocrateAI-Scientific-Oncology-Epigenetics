@@ -2078,3 +2078,20 @@ Basel alone -0.012 [-0.309, +0.284], same sign. Nothing was changed after the re
 1.25 per SD or more on the observed score beyond density and the baseline, not no effect; the known-answer ring is larger than E39's
 (48 against 36 cells), so E50's safeguard was easier to pass. Lean arithmetic: 76 comparisons, ESTABLISHED
 (`results/lean_gate_verdict_v6_log.txt`).
+
+
+## E47 preflight — threshold by parametric bootstrap, before the run (iteration 77)
+
+Owner's decision (24 November 2026): before registering E47, calibrate the threshold of its likelihood-ratio test on
+null worlds. This is a P0 preflight, not a test: it reads the pooled E17/E21 sample (31 275 adults, covariates, follow-up
+used as the censoring time), never the cancer-death indicator. The first preflight's script was not kept (session lost);
+`sim/e47_threshold_preflight.py` rebuilds it from its description in `docs/PROPOSITIONS-MODELES.md` §8, so its numbers
+are not expected to match the earlier 14 of 14 and 2 of 11 exactly.
+- Worlds: model C2 at the registered E21 numbers; alternative g = 0.088, null g = 0.069 with r scaled to the same
+  expected deaths (1 046.3 in both). 40 null worlds, 20 alternative worlds, seed 4747.
+- Threshold T = max(empirical 95th percentile of the null ratios, mean null ratio x 3.84): the reading unfavourable to E47.
+- Rule fixed now: E47 registrable on this plan only if power at T is 0.80 or more; otherwise not registered.
+- Direction: the fits use one or two starts per model instead of E17's two-to-three-stage restarts; a fit stuck short of
+  its optimum would move the ratio either way. The restricted fit is restarted from the free optimum and back, which
+  keeps every ratio at or above zero.
+- Command, one run: `TMPDIR=/mnt/data/xdev-cache/tmp PYTHONPATH=/mnt/data/xdev-cache/pylib-net python3 -P sim/e47_threshold_preflight.py /mnt/data/xdev-cache/elenchus-geo/nhanes/pool`
