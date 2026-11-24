@@ -67,7 +67,8 @@ def test_every_component_points_to_a_log_and_a_claim_of_the_ledger():
 
 
 def test_each_stage_has_its_registered_standing():
-    assert res.names(stage="tissue", status="untested") == ["tissue_ring_score_T_cells"]
+    assert res.names(stage="tissue", status="untested") == []          # E50 tested the only tissue entry
+    assert res.names(stage="tissue", status="refuted") == ["tissue_ring_score_T_cells"]
     assert "pop_one_lambda_per_site" in res.names(status="refuted")
     assert res.order() == ["desert", "excluded", "inflamed"]
     assert abs(res.response_shares()["inflamed"] - 19 / 62) < 1e-12

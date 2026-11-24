@@ -54,7 +54,7 @@ E = np.where(deficit, 0.4, 1.0)                         # an INVENTED immune con
 c, _ = xav.fit_dual(X, events, res.offset(m, E))        # D now starts from M x R: it learns what both miss
 b, _ = xav.fit_statistical(X, events, years, r_factor=res.modifier(E))   # S too can start from R (fixed offset, no M)
 xav.predict(X, b, xav.exposure(years, res.modifier(E)))  # S's expectation: exp(X.b) x time x R's factor
-res.use("tissue_ring_score_T_cells")                    # refused: untested (E39 uninformative)
+res.use("tissue_ring_score_T_cells")                    # refused: refuted (E50)
 ```
 
 ## How the models fit together, and how R can grow
@@ -64,7 +64,7 @@ res.use("tissue_ring_score_T_cells")                    # refused: untested (E39
      |
   R (res)  network: the immune control lets clones escape        h_M(a) x [1 + Γ(1 − E(a))]
      |        population  Γ from published SIRs (no free parameter)
-     |        tissue      shape of the immune network (Betti numbers): untested
+     |        tissue      shape of the immune network (Betti numbers): refuted at HR 1.25 per SD (E50)
      |        therapy     E -> E (1 + μ): only the order inflamed > excluded > desert is kept
   D (xav)  dual layer: what M x R still misses                    x exp(c·x)
      |
@@ -82,6 +82,8 @@ mechanisms:
 2. add or update the entry in `immunity.json` with the log as source and the verdict as status;
 3. add a function to `res` only for a stage that now has a kept component (the tissue stage
    has none yet); a test in `test_res.py` checks that every entry points to a log and a claim.
+
+Added in 1.3.1: the tissue entry of the registry is now `refuted` (E50), so every entry of `immunity.json` has been tested and none of the tissue stage enters R.
 
 Added in 1.3.0 (no new data): `kal` can carry the two parts of the published fit (E17 as corrected in E21) that are not
 cell biology. The entry effect g(tau) = 1 - b exp(-tau/s) (E15: cancer deaths missing in the first years after an
@@ -116,7 +118,7 @@ D and S the same R in any comparison. A factor of 0 (E far above 1) is refused.
 
 Open directions, none started: measuring E itself (T-cell receptor diversity, immune cells
 estimated from methylation) rather than through the blood count; a per-organ E for the organs of
-E24-b; a tissue score with enough power to be tested on survival; a replication of the therapy
+E24-b; a tissue score for effects smaller than 1.25 per SD (E50 had power 0.66 to 0.70 at 1.19 to 1.21); a replication of the therapy
 order in another cohort.
 
 ## What was kept, and what was not

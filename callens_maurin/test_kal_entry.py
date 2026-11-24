@@ -204,5 +204,5 @@ def test_version_is_the_same_everywhere():
     import callens_maurin
     root = pathlib.Path(callens_maurin.__file__).resolve().parent.parent
     m = re.search(r'^version = "([^"]+)"', (root / "pyproject.toml").read_text(), re.M)
-    assert m and m.group(1) == callens_maurin.__version__ == "1.3.0"
+    assert m and m.group(1) == callens_maurin.__version__ == "1.3.1"
     assert "1.3.0" in (root / "callens_maurin" / "README.md").read_text()

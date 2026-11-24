@@ -224,6 +224,21 @@ theorem E46_realised : (0.8 : ℚ) ≤ (0.89 : ℚ) := by norm_num
 /-- lower limit of lymphocytes to CLL odds ratio above 1 (sanity check). Verdict: known answer recovered. Log: results/mr_lymphocytes_cancer_log.txt -/
 theorem E46_KA2_lb : (1 : ℚ) < (1.100 : ℚ) := by norm_num
 
+/-- power gate of D2 at hazard ratio 1.25 per SD. Verdict: gate passes. Log: results/topology_redesign_log.txt -/
+theorem E50_G_D2 : (0.8 : ℚ) ≤ (0.885 : ℚ) := by norm_num
+
+/-- density known answer detected. Verdict: gate passes. Log: results/topology_redesign_log.txt -/
+theorem E50_G_dens : (0.8 : ℚ) ≤ (0.945 : ℚ) := by norm_num
+
+/-- false positives with the shuffled-coordinates column. Verdict: safeguard passes. Log: results/topology_redesign_log.txt -/
+theorem E50_K6_shuffled : (0.068 : ℚ) ≤ (0.08 : ℚ) := by norm_num
+
+/-- likelihood ratio of the ring score beyond the baseline. Verdict: DOES NOT ADD. Log: results/topology_redesign_log.txt -/
+theorem E50_LR : (0.04 : ℚ) < (3.84 : ℚ) := by norm_num
+
+/-- size of the log hazard ratio per SD against the bar. Verdict: DOES NOT ADD. Log: results/topology_redesign_log.txt -/
+theorem E50_effect : (0.014 : ℚ) < (0.140 : ℚ) := by norm_num
+
 end VerdictArithmetic
 
 #print axioms VerdictArithmetic.E24b_K2_low
@@ -297,3 +312,8 @@ end VerdictArithmetic
 #print axioms VerdictArithmetic.E46_G2
 #print axioms VerdictArithmetic.E46_realised
 #print axioms VerdictArithmetic.E46_KA2_lb
+#print axioms VerdictArithmetic.E50_G_D2
+#print axioms VerdictArithmetic.E50_G_dens
+#print axioms VerdictArithmetic.E50_K6_shuffled
+#print axioms VerdictArithmetic.E50_LR
+#print axioms VerdictArithmetic.E50_effect

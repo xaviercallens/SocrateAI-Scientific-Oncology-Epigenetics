@@ -175,6 +175,7 @@ harness must first detect an injected effect in at least 50 % of replicates
 | E45 depressive symptoms and lymphocytes (NHANES) | 4 lines CONFIRMED, small (0.015 to 0.107 SD); lymphopenia read-out |
 | E44 PFAS and vaccine antibody (NHANES) | C1 rubella CONFIRMED (-8.8 % per doubling); C2 hepatitis B REFUTED |
 | E46 Mendelian randomisation, lymphocytes against immune-controlled cancers | REFUTED: contrast +0.056 (SE 0.055); an effect of 0.84 excluded |
+| E50 topology of T cells beyond density (redesign of E39) | REFUTED for HR >= 1.25 per SD: 0.987 [0.870, 1.119]; safeguards passed |
 
 ## Out of scope
 

@@ -2067,3 +2067,14 @@ self-test, not the analysis; self-test PASS run again from `sim/` before the run
   known-answer ring of 48 cells instead of 36 (easier to pass than E39's safeguard; the verdict text must say so).
 - Predicted: REFUTED. A failed safeguard means UNINFORMATIVE, with no rerun and no outcome read.
 - Command, one run only: `TMPDIR=/mnt/data/xdev-cache/tmp PYTHONPATH=/mnt/data/xdev-cache/pylib-net python3 -P sim/topology_redesign.py /mnt/data/xdev-cache/elenchus-geo/tissue/metabric_imc /mnt/data/xdev-cache/elenchus-geo/tissue/basel_zurich_imc`
+
+
+## E50 — after the run (iteration 76)
+
+One run, 5.0 minutes of main-process time, log `results/topology_redesign_log.txt`. All safeguards and gates passed
+(K1 to K4, G_D2 0.885, G_dens 0.945, K6 at most 0.068). D2: log-HR per SD -0.014 (SE 0.064), HR 0.987 [0.870, 1.119],
+likelihood ratio 0.04 against the bar 3.84: REFUTED, as predicted. Read-outs: METABRIC alone -0.014 [-0.155, +0.128],
+Basel alone -0.012 [-0.309, +0.284], same sign. Nothing was changed after the result. Reading rules: REFUTED means no effect of
+1.25 per SD or more on the observed score beyond density and the baseline, not no effect; the known-answer ring is larger than E39's
+(48 against 36 cells), so E50's safeguard was easier to pass. Lean arithmetic: 76 comparisons, ESTABLISHED
+(`results/lean_gate_verdict_v6_log.txt`).

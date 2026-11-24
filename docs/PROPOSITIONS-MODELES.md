@@ -117,3 +117,24 @@ des résultats réels). Bilan :
     Fragilité signalée : la tolérance d'un test de récupération est d'environ 1,5 erreur standard.
     Vigilance de langage : certains textes disent encore « sans mécanisme » pour S.
 
+
+## 8. Suite donnée (24 novembre 2026, deuxième workflow)
+
+Numérotation réelle des tests (celle des tableaux ci-dessus est ancienne et entre en collision avec E43 à E46).
+
+- **E50, la topologie avec un plan assez puissant : enregistré, lancé une fois, RÉFUTÉ** (C-067). Plan : cellules T,
+  deux cohortes dans un seul modèle de Cox stratifié (234 décès). Rapport de risques par écart-type du score en anneau,
+  au-delà des densités : 0,987 [0,870 ; 1,119] ; rapport de vraisemblance 0,04 (seuil 3,84) ; mêmes signes dans les deux
+  cohortes ; toutes les sauvegardes passées. Limites : puissance 0,87 à 0,89 pour 1,25 par écart-type, 0,66 à 0,70 pour
+  des effets plus petits (1,19 à 1,21), et seulement pour un effet sur le score observé ; l'anneau planté de contrôle est
+  plus grand que celui d'E39 (48 cellules au lieu de 36), donc la sauvegarde était plus facile à passer. L'étage « tissu » de R
+  n'a plus de composante non testée : la seule est réfutée.
+- **E49, E mesuré par la méthylation : non enregistré.** Puissance de la ligne qui réfuterait R : 0,21 à un effet de −0,10 par
+  écart-type (environ 204 décès par cancer dans l'échantillon) ; la variante « toutes causes » a 0,50 mais teste le
+  mauvais critère pour R.
+- **E51, ajustement du niveau sur données réelles : non enregistré.** Avec 466 décès de contrôle, même un ajustement qui
+  connaîtrait le vrai niveau n'aurait que 0,20 de puissance pour un écart de 6 %. Impossible avec ces données.
+- **E47, M avec la croissance mesurée : enregistrable de justesse, non enregistré.** Plan regroupé 1999-2014 (1 035 décès) :
+  puissance 14 mondes sur 14 (0,87 par approximation normale), mais l'erreur de type I à g = 0,069 n'est pas établie (2 mondes
+  sur 11, rapport de vraisemblance moyen 1,9 au lieu de 1,0) et, avec un seuil relevé, la puissance tomberait vers 0,71.
+  Un monde simulé prend 15 à 37 minutes. À décider par le propriétaire ; sinon, étudier d'abord le seuil par amorçage.
