@@ -30,5 +30,5 @@ import cellmodel as _cellmodel  # noqa: F401  (puts the engine's folder on the p
 from . import kal, lia, res, xav  # noqa: E402
 from .demo import run as demo  # noqa: E402
 
-__version__ = "1.2.0"
+__version__ = "1.3.0"
 __all__ = ["kal", "res", "xav", "lia", "demo", "__version__"]

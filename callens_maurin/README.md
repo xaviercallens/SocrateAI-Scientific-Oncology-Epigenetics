@@ -30,9 +30,9 @@ python3 -m pytest -q callens_maurin cellmodel
 
 | Module | What it is | Main functions |
 |---|---|---|
-| `kal` | the cell model **M**: initiation `r`, clonal growth `g` per year, conversion `rho`, a fixed `lag`; exposures as periods of life | `hazard`, `cumulative_hazard`, `survival`, `expected`, `risk`, `log_likelihood`, `simulate_onset`, `Period`, `reference` |
+| `kal` | the cell model **M**: initiation `r`, clonal growth `g` per year, conversion `rho`, a fixed `lag`; exposures as periods of life | `hazard`, `cumulative_hazard`, `survival`, `expected`, `risk`, `log_likelihood`, `simulate_onset`, `Period`, `reference`; since 1.3.0 `entry_factor`, `frailty_log`, `reference_expected`, `reference_hazard`, and `entry=` / `frailty=` on `expected` and `risk` |
 | `res` | the network model **R**: the organ as a network of cells, the immune control E (1 for the immunocompetent reference); M's hazard times 1 + Γ(1 − E); its components in `immunity.json`, each with test and status | `modifier`, `site_modifier`, `sensitivity`, `sir`, `gamma`, `hazard`, `expected`, `offset`, `use`, `names`, `register`, `order`, `response_shares` |
-| `xav` | the statistical model **S** and the dual layer **D**, the same Poisson model with two different offsets | `fit_statistical`, `fit_dual`, `predict`, `likelihood_ratio`, `rcs`, `intervals` |
+| `xav` | the statistical model **S** and the dual layer **D**, the same Poisson model with two different offsets | `fit_statistical` (optional `r_factor`), `fit_dual`, `exposure`, `predict`, `likelihood_ratio`, `rcs`, `intervals` |
 | `lia` | the adjustment of the level, shrunk | `factor`, `weight`, `follow`, `observed_expected` |
 
 ```python
@@ -52,6 +52,8 @@ lia.factor(observed=466, expected=497)                  # 0.943: the level would
 from callens_maurin import res
 E = np.where(deficit, 0.4, 1.0)                         # an INVENTED immune control, 1 = reference
 c, _ = xav.fit_dual(X, events, res.offset(m, E))        # D now starts from M x R: it learns what both miss
+b, _ = xav.fit_statistical(X, events, years, r_factor=res.modifier(E))   # S too can start from R (fixed offset, no M)
+xav.predict(X, b, xav.exposure(years, res.modifier(E)))  # S's expectation: exp(X.b) x time x R's factor
 res.use("tissue_ring_score_T_cells")                    # refused: untested (E39 uninformative)
 ```
 
@@ -67,7 +69,7 @@ res.use("tissue_ring_score_T_cells")                    # refused: untested (E39
   D (xav)  dual layer: what M x R still misses                    x exp(c·x)
      |
   lia      the level, adjusted over time with shrinkage
-  S (xav)  beside them: the same data with no mechanism, as a check
+  S (xav)  beside them: the same data with no cell mechanism, as a check; R's factor can be its fixed offset
 ```
 
 At E = 1, R changes nothing, so every earlier result of M and D stands. R's numbers are not in
@@ -81,6 +83,18 @@ mechanisms:
 3. add a function to `res` only for a stage that now has a kept component (the tissue stage
    has none yet); a test in `test_res.py` checks that every entry points to a log and a claim.
 
+Added in 1.3.0 (no new data): `kal` can carry the two parts of the published fit (E17 as corrected in E21) that are not
+cell biology. The entry effect g(tau) = 1 - b exp(-tau/s) (E15: cancer deaths missing in the first years after an
+examination) is `kal.expected(..., entry=(b, s))`; the frailty term (sex ratio on r, cadmium term m, inflammation
+score p) is `frailty=kal.frailty_log(...)`. `kal.reference_expected()` and `kal.reference_hazard()` apply the
+registered ones (`kal.reference()` now also returns `sex_ratio`, `dose_effect`, `inflammation_effect`, `entry_b`,
+`entry_s`, `smoking_log_effect`; `None` for the other sets). Both parts are off by default: without them every number
+is that of 1.2.0, bit for bit. The registered numbers are the rounded ones printed in the E21 log: the model-output
+lines of that log (doubling times, rate ratios) are reproduced within its rounding by a g between 0.0883 and 0.0884 (inside
+the rounding of 0.088, but not by 0.088 itself: ln 2 / 0.088 is 7.88, printed 7.8), and the expected deaths of the
+2005-2014 back-test (497.3) are 488 with the printed numbers (see `tests` and the note in `tissues.json`); 497.3 needs g to more digits than 0.088.
+Not a tool for a person; an invented profile is not a forecast.
+
 Added in 1.2.0 (no new data): `res.interval`, `res.modifier_band` and `res.expected_band` carry the
 95 % interval of the margin Γ to the predictions, so a prediction under M × R is a band, not a line;
 `res.site_sirs` and `res.site_sensitivities` give the 36 site SIRs of E38 (as printed in its log) and the
@@ -90,6 +104,15 @@ E_d = 0.5 instead of 0 doubles the margin inferred from the same SIRs (Γ = Σ w
 registered value assumes the larger deficit, E_d = 0, so it is the smallest margin compatible with the data.
 After E42 to E46 the registry also holds, as `not_kept` or `refuted`, the links from stress, PFAS and
 the genetic lymphocyte count; none of them enters R.
+
+Added in 1.3.0 (S, no new data): `xav.fit_statistical(..., r_factor=res.modifier(E))` gives S the term of R as a
+fixed offset next to the time at risk, as `res.offset` does for D, so S and D start from the same immune information
+and differ only by M (the comparison of E26 stays fair when E is measured). `xav.exposure(time, r_factor)` returns the
+offset quantity to give `xav.predict`. Without `r_factor`, or with R's factor equal to 1 (E = 1), S is the same
+model to the last bit; the E26 numbers do not move. Three cautions: S's coefficients become deviations from R, no longer
+absolute effects; Γ must come from other data than those S is fitted on (the registered Γ comes from transplant tables);
+S then holds one piece of mechanism (R's), so call it "S without a cell model", not "S with no mechanism", and give
+D and S the same R in any comparison. A factor of 0 (E far above 1) is refused.
 
 Open directions, none started: measuring E itself (T-cell receptor diversity, immune cells
 estimated from methylation) rather than through the blood count; a per-organ E for the organs of

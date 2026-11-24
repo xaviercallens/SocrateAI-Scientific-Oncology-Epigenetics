@@ -86,3 +86,34 @@ l'échec) ; il faut le rendre systématique et l'écrire dans `protocol/`.
   restent prêts, hors du dépôt. Une cohorte randomisée plus grande rendrait la question testable
   (puissance 0,80 vers un rapport de 3,0).
 - **E42 (lymphopénie)** passe P0 (P1 0,91 ; P2 0,86 ; P3 0,59, sous sa porte) et suit la procédure.
+
+## 7. Suite donnée (24 novembre 2026)
+
+Un workflow à quatre pistes a préparé deux tests et deux améliorations du paquet (rien n'a été lancé sur
+des résultats réels). Bilan :
+
+- **E47, M avec la croissance mesurée : non enregistré, mais à titre provisoire.** Le préparateur n'a
+  **pas terminé** l'étude de puissance P0 : sa recommandation de ne pas enregistrer vient d'un
+  raisonnement, pas d'une simulation. Raisons avancées : la croissance mesurée sur les clones du sang
+  (0,069 et 0,040 par an dans E22) est une pente de ln(VAF) et non la croissance nette de M ; les autres
+  paramètres de M peuvent absorber un changement de g ; avec 466 décès sur la période de contrôle, un
+  écart de 2 à 3 % de observé/attendu ne se verrait pas. À refaire proprement avant de conclure.
+- **E48, la chaîne M → R → D sur données réelles : non enregistré, puissance insuffisante (P0).**
+  L'avantage de R sur M en vraisemblance, sur la période de contrôle, a une puissance de 0,33 à 0,40
+  (0,44 à 0,57 en regroupant toutes les vagues) : environ 26 décès de lymphopéniques attendus. Deux
+  limites de plus, vues sur des mondes simulés : D n'a pas de covariable lymphocytaire, donc R dans le
+  décalage ne change rien pour D ; R tel que défini augmente de 2 à 4 % le total attendu alors que le
+  niveau de M est déjà ajusté sur un échantillon qui inclut ces personnes, ce qui fausserait la lecture
+  de « calibration ». Une lecture sans verdict (observé/attendu des lymphopéniques sous M et sous M × R)
+  reste possible.
+- **Paquet 1.3.0, deux patchs appliqués après revue indépendante :**
+  - **moteur de M** (38 fautes plantées, 38 détectées) : effet d'entrée et fragilité d'E15 ; ne change
+    aucun résultat existant bit pour bit quand ils sont éteints. Le journal d'E21 est retrouvé, mais ses
+    sept nombres imprimés ne tiennent ensemble que pour g entre 0,0883 et 0,0884 (arrondi) ; la
+    re-exécution complète sur NHANES n'a pas été refaite par le relecteur, qui s'appuie sur la
+    sortie du préparateur ;
+  - **S avec le terme de R en décalage fixe** (20 fautes plantées, 20 détectées) : fonction
+    `xav.exposure` et argument optionnel `r_factor` ; avec E = 1 partout, résultats identiques.
+    Fragilité signalée : la tolérance d'un test de récupération est d'environ 1,5 erreur standard.
+    Vigilance de langage : certains textes disent encore « sans mécanisme » pour S.
+

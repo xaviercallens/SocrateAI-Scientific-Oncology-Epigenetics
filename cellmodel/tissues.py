@@ -29,6 +29,13 @@ class Tissue:
     rho: float | None = None
     lag: float = 0.0
     note: str = ""
+    # Optional parts of the published fit that are not the three numbers of the engine (all None when not known).
+    sex_ratio: float | None = None            # rate in men / rate in women (multiplies r)
+    dose_effect: float | None = None          # m: log-rate per unit of ln(1 + Cd/Cd0)  (frailty term)
+    inflammation_effect: float | None = None  # p: log-rate per unit of the inflammation score  (frailty term)
+    entry_b: float | None = None              # b of the entry effect g(tau) = 1 - b exp(-tau/s)
+    entry_s: float | None = None              # s (years) of the entry effect
+    smoking_log_effect: float | None = None   # log of the factor on g while smoking
 
     def __post_init__(self):
         if self.evidence not in EVIDENCE:
@@ -39,6 +46,14 @@ class Tissue:
     def complete(self):
         """True when r, g and rho are all given, so that a risk by age can be computed."""
         return None not in (self.r, self.g, self.rho)
+
+    def has_entry(self):
+        """True when the entry effect (b, s) is registered."""
+        return self.entry_b is not None and self.entry_s is not None
+
+    def has_frailty(self):
+        """True when sex ratio, dose effect and inflammation effect are all registered."""
+        return None not in (self.sex_ratio, self.dose_effect, self.inflammation_effect)
 
     def parameters(self):
         """(r, g, rho) for the engines; refuses a set that lacks one of them."""
