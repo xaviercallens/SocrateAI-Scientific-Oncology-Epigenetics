@@ -2113,3 +2113,22 @@ self-test PASS in `results/e47_threshold_preflight_selftest.txt`. No outcome was
   first script is lost. (3) Power is for a true g of 0.088 exactly and for worlds that follow model C2; the real data
   need not. (4) The null world rescales r only; rho is kept at its fitted value. (5) This registers nothing: E47 needs
   its own pre-registration, which must state the threshold, the optimiser settings and the restart rule (`LL.md`, LL-4).
+
+
+## E47 preflight 2 — cheaper fit and more worlds, before the run (iteration 78)
+
+Following `LL.md` (LL-2, LL-3). Still a P0 preflight: the outcome is never read.
+- **Cheaper fit, `sim/cell_fast_fit.py`.** Same likelihood as E17. The four linear numbers (level by sex, cadmium term,
+  inflammation term) are solved exactly by Newton for each value of the cell numbers, so the search covers five numbers
+  instead of nine. Self-test (`results/cell_fast_fit_selftest.txt`): split likelihood equal to E17's; same optimum as the
+  E17-style fit (3489.3578 both), same likelihood ratio (10.809 both), same optimum from a far start. A world costs about
+  2.5 minutes instead of 23 to 44. Optimiser: BFGS (gtol 1e-5, at most 200 iterations), then Nelder-Mead (at most 120
+  evaluations, xatol 1e-5, fatol 1e-6); Newton inside to 1e-10. Restart rule: restricted fit from the free optimum and from
+  the start, both moved to g = 0.069; free fit restarted from the restricted optimum if that one is better.
+- **Worlds, `sim/e47_preflight_v2.py`:** 300 at g = 0.069 (null), 150 at g = 0.088, 150 at g = 0.080; seed 4748; same
+  construction as the first study. Self-test PASS (`results/e47_preflight_v2_selftest.txt`).
+- **Rules fixed now:** threshold T = max(3.84, 95th percentile of the null ratios, mean null ratio x 3.84); type I error at
+  3.84 must be 0.08 or less; E47 stays registrable only if power at T for g = 0.088 is 0.80 or more. Power at 0.080 is a
+  read-out. Direction of the change from study 1: T can no longer fall below 3.84 (unfavourable to E47).
+- Command, one run: `MALLOC_MMAP_THRESHOLD_=4294967296 MALLOC_TRIM_THRESHOLD_=4294967296 TMPDIR=/mnt/data/xdev-cache/tmp PYTHONPATH=/mnt/data/xdev-cache/pylib-net python3 -P sim/e47_preflight_v2.py /mnt/data/xdev-cache/elenchus-geo/nhanes/pool`
+  (the two MALLOC settings only avoid system time on temporary arrays; they change no number).
