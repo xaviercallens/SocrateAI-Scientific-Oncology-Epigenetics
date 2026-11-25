@@ -2153,3 +2153,13 @@ numbers on each person's own age and follow-up.
   50.4 years) and is not part of any verdict. Any pre-registration must say so, and its marker contrast must be adjusted and
   registered with its threshold and direction fixed in advance.
 - Not registered: no pre-registration exists for this test.
+
+
+## E47 preflight 2 — result, after the run (iteration 80)
+
+`results/e47_preflight_v2_log.txt` (600 worlds, 10.7 h wall time, 7.5 min a world; no outcome read, every death simulated).
+- **Null (g = 0.069), 300 worlds:** fitted g mean 0.0693, SD 0.0048; mean ratio 0.961; above 3.84: 13 of 300 = 0.043
+  [Wilson 0.025, 0.073]; 95th percentile 3.68 [bootstrap 3.33, 3.96]; mean x 3.84 = 3.69. Threshold rule gives **T = 3.84**.
+- **Power at T:** g = 0.088: 143 of 150 = 0.953 [0.907, 0.977]; g = 0.080 (read-out): 98 of 150 = 0.653.
+- **Decision by the rules fixed before the run:** type I error 0.043 (limit 0.08), power 0.953 (floor 0.80): **E47 registrable, threshold 3.84.**
+- Not registered yet. The pre-registration follows, committed alone, and is shown to the owner before the real run.
