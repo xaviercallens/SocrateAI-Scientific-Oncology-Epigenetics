@@ -2163,3 +2163,17 @@ numbers on each person's own age and follow-up.
 - **Power at T:** g = 0.088: 143 of 150 = 0.953 [0.907, 0.977]; g = 0.080 (read-out): 98 of 150 = 0.653.
 - **Decision by the rules fixed before the run:** type I error 0.043 (limit 0.08), power 0.953 (floor 0.80): **E47 registrable, threshold 3.84.**
 - Not registered yet. The pre-registration follows, committed alone, and is shown to the owner before the real run.
+
+
+## E47 — pre-run amendment, before the single real run (iteration 80)
+
+Pre-registration `protocol/PREREG-E47-measured-growth.md` committed alone (d6b9dd7). Script `sim/measured_growth.py`: self-test PASS
+(`results/measured_growth_selftest.txt`, rerun after the changes below). Independent audit by a separate agent: **AUDIT: PASS**, no blocking defect.
+Changes made after the audit (none touches a registered number or the order of the run):
+- A real ratio that is not finite or below -1e-6 gives **UNINFORMATIVE** (before: it would have read NOT REFUTED). Two self-test cases added. Conservative; deviation from the verdict table, which did not cover this case.
+- The log is created in exclusive mode (`open(LOG, "x")`): a second launch cannot pass the one-run guard.
+- **Disclosed, unchanged:** the gates also require every simulated ratio >= -1e-6 (not written in the pre-registration; conservative, cannot turn REFUTED into NOT REFUTED).
+  Read-outs R1/R2 refit the restricted model from one start only (read-outs, no verdict). Seeds reach the workers by fork (Linux, Python 3.12, verified by the auditor).
+  K3 compares with a design recomputed now, and the design carries the all-cause follow-up time (inherited from the preflight; a stated limit).
+  A crash after the log exists blocks a rerun; deleting the log by hand is not allowed and would be disclosed.
+- Command, one run: `OMP_NUM_THREADS=1 TMPDIR=/mnt/data/xdev-cache/tmp PYTHONPATH=/mnt/data/xdev-cache/pylib-net python3 -P sim/measured_growth.py /mnt/data/xdev-cache/elenchus-geo/nhanes/pool`
