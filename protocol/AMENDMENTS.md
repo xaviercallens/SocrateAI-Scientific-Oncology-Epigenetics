@@ -2132,3 +2132,24 @@ Following `LL.md` (LL-2, LL-3). Still a P0 preflight: the outcome is never read.
   read-out. Direction of the change from study 1: T can no longer fall below 3.84 (unfavourable to E47).
 - Command, one run: `MALLOC_MMAP_THRESHOLD_=4294967296 MALLOC_TRIM_THRESHOLD_=4294967296 TMPDIR=/mnt/data/xdev-cache/tmp PYTHONPATH=/mnt/data/xdev-cache/pylib-net python3 -P sim/e47_preflight_v2.py /mnt/data/xdev-cache/elenchus-geo/nhanes/pool`
   (the two MALLOC settings only avoid system time on temporary arrays; they change no number).
+
+
+## Weight-loss preflight (intentional against unintentional loss) — result and one deviation (iteration 79)
+
+Owner's decision (25 November 2026): examine the alternative-treatment candidate ranked 1 in `docs/TRAITEMENTS-ALTERNATIFS.md`
+section 5. Rule P0 first: `sim/weightloss_preflight.py`, self-test PASS (`results/weightloss_preflight_selftest.txt`), log
+`results/weightloss_preflight_log.txt`. No death indicator was read; expected cancer deaths come from model C2 at the E21
+numbers on each person's own age and follow-up.
+- **Sizes** (WHQ060, 2001-2014, design complete): on purpose 3 278, not on purpose 1 979. Expected cancer deaths 94 and 68.
+- **Line M (markers):** power 0.94 for a difference of 0.10 SD, 0.42 for 0.05; smallest difference with power 0.80: 0.080 SD.
+  **Registrable** at the declared smallest effect, 0.10 SD (chosen as a size worth knowing; CALERIE moved CRP by about 0.4 SD).
+- **Line D (death from cancer):** hazard ratio 0.70 has power 0.61 (0.60: 0.89; smallest with power 0.80: 0.64), and expected
+  deaths are below the floor of 100 in the smaller group. **Not registrable.** If the test is registered, line D is not part of it.
+- **Deviation, disclosed.** The first run (`results/weightloss_preflight_log_first_run.txt`, kept) printed the mean inflammation
+  score of each group (+0.15 and +0.22), a crude read of line M's outcome, which P0 point 5 forbids. It was noticed on reading the
+  log, before any registration. The script no longer prints or summarises any marker (a self-test check enforces it) and was rerun;
+  the sizes, expected deaths and powers are identical. **Consequence stated plainly:** the crude difference of 0.07 SD, in the
+  direction expected for a loss on purpose, has been seen by the author; it is unadjusted (the groups differ in age, 47.2 and
+  50.4 years) and is not part of any verdict. Any pre-registration must say so, and its marker contrast must be adjusted and
+  registered with its threshold and direction fixed in advance.
+- Not registered: no pre-registration exists for this test.
