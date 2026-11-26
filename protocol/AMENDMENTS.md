@@ -2212,3 +2212,17 @@ C2 only; blood-clone growth need not apply to solid-tumour precursors. Ledger ro
 - **Reading:** the known-answer comparison against the published curve is decided by this arithmetic without NHANES; it is a statement about model structure
   (a g-only reading with a fixed lag), not a validation or a refutation by data. Whether NHANES years-since-quitting data can tell a relaxation-time alternative
   from the g-only reading is the open P0 question (power by simulated worlds on the real design, effect from the published curve), not yet done.
+
+
+## G-T2, preflight step 2: not registrable as designed (iteration 82)
+
+`sim/gt2_relax.py` (C2 with a relaxation of the smoking multiplier after stopping; limits checked: tau -> 0 equals C2, tau -> infinity equals smoking
+continued K = 40 years) and `sim/gt2_power_preflight.py` (self-test PASS; checkpointed, resumable per LL-7; `results/gt2_power_log.txt`).
+- **Finding:** switching the growth multiplier off at once (the strongest relaxation) leaves 79.8 % of the excess at 10 years after stopping (stop 50, lag 5), the same
+  as step 1: clones already initiated keep growing toward cancer after the stop. No relaxation time can reach the published 36.9 %, so the alternative "published decay"
+  does not exist inside the C2 family. **No worlds were run**; the power preflight stops by itself on this check.
+- **Decision (rule from the goal file's kill criterion):** G-T2 is **NOT REGISTRABLE** as designed. The structural result stands as the G-T2 outcome, with its limits:
+  C2 with growth-only action and a fixed 5-year lag cannot reproduce the published decay of the excess after stopping (about 37 % at 10 years); a reading in which stopping also
+  removes or arrests initiated clones (clearance, a lag shorter than 5 years, an effect on initiation or conversion) would be needed. This is a statement about the model,
+  not about any person, and not a data test.
+- Consequence for G-T3 and G-T4: a g multiplier stays a smoking-specific assumption; any drug "g lever" reading must report that the cessation yardstick fails.
