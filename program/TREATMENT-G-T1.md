@@ -56,3 +56,11 @@ authorised: the owner decides; proposed wording in the commit message).
 Done: table of retrieved sources, independence table, answer to G-T1.4. Not done: site-mix conversion (data not found), full-text checks.
 G-T1 is **closed with two "not found" items that do not block G-T2** (its target falls back to the pooled all-cancer bins) and **block** G-T4's use of ATBC/CARET until later follow-up is retrieved.
 Next: G-T2 preflight (rule P0), starting with the simulated years-since-quitting design.
+
+## 7. Status of the track after G-T2 and G-T3 (2026-11-26)
+
+- G-T2: **not registrable**; structural finding (C-069). G-T3: model-only prediction, refuting row met (C-070).
+- G-T4 (mapping validity: transfer of the smoking multiplier to another agent) and G-T5 (negative control) are **blocked**: G-T4 needs ATBC/CARET follow-up and exposure variables not
+  retrieved (G-T1), and both failed yardsticks say the g-lever mapping is already in doubt. They stay open in G-T6.
+- What the two results say together: growth-only action with a fixed lag does not reproduce either the decay after stopping (too slow) or the aspirin effect on death (too weak and late).
+  The missing piece is the same in both: a mechanism acting on initiated clones or on the time to death (clearance, arrest, shorter lag). A model extension, not a treatment recommendation.

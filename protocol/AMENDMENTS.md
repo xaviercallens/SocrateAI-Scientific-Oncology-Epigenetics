@@ -2226,3 +2226,20 @@ continued K = 40 years) and `sim/gt2_power_preflight.py` (self-test PASS; checkp
   removes or arrests initiated clones (clearance, a lag shorter than 5 years, an effect on initiation or conversion) would be needed. This is a statement about the model,
   not about any person, and not a data test.
 - Consequence for G-T3 and G-T4: a g multiplier stays a smoking-specific assumption; any drug "g lever" reading must report that the cessation yardstick fails.
+
+
+## G-T3 (treatment track), preflight step 1: aspirin as one multiplier on g, model-only prediction (iteration 83)
+
+`sim/gt3_aspirin_prediction.py` (self-test PASS), log `results/gt3_aspirin_prediction_log.txt`. Deterministic, no data. Ages 50-70, both sexes; multiplier on g from
+randomisation; calibrated ONLY on the incidence OR 0.76 from year 3 (PMID 22440946); incidence = C2 malignancy rate (lag 0), death = same with the fixed lag.
+- **Calibration needs a very large effect on g:** exp(-c) = 0.42 (window 8 years), 0.29 (window 6), 0.51 (window 10); for window 6 the lower end of the published incidence interval (0.66)
+  is not reachable by any multiplier (incidence ratio floors near 0.69 in 6 years).
+- **Predictions (window 8, lag 5):** cancer-death OR from year 5 = 0.925 (band from the incidence interval 0.889-0.964); overall 0.966 (0.950-0.984); onset of the death effect
+  (ratio under 0.95) in year 6.5. Published: 0.63 (0.49-0.82) from year 5, 0.85 (0.76-0.96) overall. With lag 3: 0.838 from year 5, onset 4.5; with lag 8 the death effect is
+  almost absent in 10 years. **Refuting row of the goal file (year-5 OR outside 0.49-0.82, or onset under 2 or over 8 years): MET** in the base case; and in every window x lag
+  shown the year-5 OR stays above 0.82. The model band (0.075 wide) is narrower than the published interval (0.33), so the comparison is informative.
+- **Reading, model structure only:** a single multiplier on growth, calibrated on incidence, cannot give the published size or timing of the effect on cancer death
+  (the effect is far weaker and later). The onset follows the fixed lag by construction (lag sweep). Cautions kept from the goal file: the year-5 OR is a post hoc analysis of
+  trials of mixed doses; incidence and death ORs share trials; ASPREE (HR above 1 at 70+) is outside what a one-multiplier model can produce and is reported as such.
+  No dose, no use, no statement for any person. The comparison is arithmetic against a published number; it is not a data test and not a pre-registered one.
+- Not done: smoker versus never-smoker split, metastasis contrast (no metastasis stage in C2).
