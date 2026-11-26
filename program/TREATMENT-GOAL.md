@@ -348,3 +348,29 @@ The figures "x2.05" and "x1.84" are readings of the docs, not re-run (see G-T1.4
 - ATBC and CARET trial papers: a PubMed search by study-group name returned zero hits. Not found; the repository
   figures (lung +18 %, RR 1.28) are docs-recorded only.
 - Site mix of cancer deaths for the lung-to-all-cancer conversion: not searched in this session; not found.
+
+## 9. Track G-T7 — a mechanism on initiated clones (opened 2026-11-26, owner's decision)
+
+**Why.** G-T2 and G-T3 (claims C-069, C-070) show that growth-only action with a fixed 5-year lag reproduces neither the decay of the smoking excess after stopping
+(model about 80 % at 10 years, published 36.9 %) nor the size and timing of the aspirin effect on cancer death (model OR 0.925 from year 5, published 0.63). Both gaps point
+to the same missing piece: something that acts on initiated clones or on the time to death after the exposure changes.
+
+**Goal G-T7.** Find the smallest extension of C2 (at most two extra free numbers) that reproduces both calibration targets and then predicts the held-out targets, and
+say which mechanism, if any, the published curves support. Candidate mechanisms (the workflow may add others, each with a one-line biological reading):
+M-a clearance of initiated clones after the exposure stops (clones decline at rate d; "regression"); M-b a fraction f of initiated clones is promotion-dependent and dies out
+without the promoter; M-c a distribution of lags (death time after the first malignant cell) instead of the fixed 5 years; M-d the exposure also acts on conversion rho, not only g.
+
+**Targets fixed now, before any mechanism is fitted (so none can be tuned after the fact).**
+- *Calibration (may be fitted):* share of the smoking excess remaining 1, 5, 10, 15 years after stopping: 81.4, 57.2, 36.9, 26.7 % (PMID 32603182); aspirin incidence OR 0.76 from
+  year 3 and cancer-death OR 0.85 overall (PMID 22440946).
+- *Held out (never fitted; read once per mechanism):* half-life of the excess by age at stopping, 6.98 years under 50 and 12.99 at 70 and over (PMID 23764305); aspirin cancer-death OR
+  from year 5, 0.63 (0.49-0.82) (PMID 22440946); NHANES former-smoker observed/expected by years since stopping in E17 S7 (0.91, 0.93, 1.04; already seen, so it counts only as a
+  consistency check, not as a test).
+- *Pass rule (a mechanism "survives"):* every calibration target inside its published interval, every held-out published target inside its interval, extra free numbers at most two,
+  identifiable (profile not flat), and not matched equally well by a 1-number null rival (a lag-only change). A mechanism that fits calibration and fails a held-out target is reported as
+  REFUTED as a description. A survivor is **not** a validated mechanism: it is a candidate that goes to rule P0 and, with the owner's decision, to pre-registration on data not yet seen.
+- No clinical claim, no recommendation; a surviving mechanism says what the models need, not what anyone should take.
+
+**Loop and workflow.** `program/LOOP-GT7.md`; workflow `.claude/workflows/gt7-mechanism-loop.js` (design, implementation, independent refutation, synthesis; rounds until a survivor,
+two dry rounds, or the round cap). Agents write `sim/gt7_<key>.py`, `results/gt7_<key>_log.txt` and a round report in `results/gt7_round<n>.md`; they never commit, push or edit
+earlier results. The main session reviews, runs the ledger check and commits.
