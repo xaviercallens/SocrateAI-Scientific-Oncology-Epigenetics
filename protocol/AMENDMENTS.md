@@ -2189,3 +2189,12 @@ Owner's decision (26 November 2026): keep the partial log and rerun once.
   script is not edited; the guard stays, and now passes only because the interrupted log has a different name.
 - The gates use the same seed (4749), so they should repeat; any difference from the interrupted log will be reported.
 - Same command as the pre-run amendment, one run.
+
+
+## E47 — after the run (iteration 81)
+
+`results/measured_growth_log.txt` (192 minutes). Controls K1-K3 and gates G1 (4 of 100 = 0.040) and G2 (59 of 60 = 0.983) passed, identical
+to the interrupted log (same seed). **M1: likelihood ratio 18.64 against 3.84: REFUTED.** Free g 0.0906; g not rejected 0.081 to 0.102.
+Read-outs (no verdict): each period alone 8.98 and 8.82; r x 3.99 when g is fixed; back-test with g = 0.069 observed/expected 0.938 [0.854, 1.018].
+The run is the single registered run, resumed once after a crash before any ratio was printed (amendment above). Limits as pre-registered:
+C2 only; blood-clone growth need not apply to solid-tumour precursors. Ledger rows E47_G1, E47_G2, E47_LR; claim C-068.

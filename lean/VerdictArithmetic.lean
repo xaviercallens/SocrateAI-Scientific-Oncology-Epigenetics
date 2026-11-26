@@ -239,6 +239,15 @@ theorem E50_LR : (0.04 : ℚ) < (3.84 : ℚ) := by norm_num
 /-- size of the log hazard ratio per SD against the bar. Verdict: DOES NOT ADD. Log: results/topology_redesign_log.txt -/
 theorem E50_effect : (0.014 : ℚ) < (0.140 : ℚ) := by norm_num
 
+/-- type I error on simulated null worlds at the real design. Verdict: gate passes. Log: results/measured_growth_log.txt -/
+theorem E47_G1 : (0.040 : ℚ) ≤ (0.1 : ℚ) := by norm_num
+
+/-- power gate at g = 0.088. Verdict: gate passes. Log: results/measured_growth_log.txt -/
+theorem E47_G2 : (0.8 : ℚ) ≤ (0.983 : ℚ) := by norm_num
+
+/-- likelihood ratio of g fixed at 0.069 against free g. Verdict: REFUTED. Log: results/measured_growth_log.txt -/
+theorem E47_LR : (3.84 : ℚ) < (18.64 : ℚ) := by norm_num
+
 end VerdictArithmetic
 
 #print axioms VerdictArithmetic.E24b_K2_low
@@ -317,3 +326,6 @@ end VerdictArithmetic
 #print axioms VerdictArithmetic.E50_K6_shuffled
 #print axioms VerdictArithmetic.E50_LR
 #print axioms VerdictArithmetic.E50_effect
+#print axioms VerdictArithmetic.E47_G1
+#print axioms VerdictArithmetic.E47_G2
+#print axioms VerdictArithmetic.E47_LR
