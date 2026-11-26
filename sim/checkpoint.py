@@ -22,6 +22,8 @@ class Checkpoint:
         self.path, self.meta, self.data = Path(path), meta or {}, {}
         self.path.parent.mkdir(parents=True, exist_ok=True)
         if self.path.exists():
+            if self.path.stat().st_size and not self.path.read_bytes().endswith(b"\n"):
+                with open(self.path, "a") as f: f.write("\n")      # close a torn last line so the next record is intact
             for n, line in enumerate(self.path.read_text().splitlines()):
                 try:
                     rec = json.loads(line)
