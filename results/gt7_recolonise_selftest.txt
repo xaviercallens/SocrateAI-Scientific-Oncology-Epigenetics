@@ -1,0 +1,15 @@
+selftest (a): psi = 0, fixed lag: max relative difference of the grid cumulative death hazard to C.Hcum (6 profiles, both modes, 6 ages) = 0.00e+00   (limit 1e-9)
+selftest (a2): share remaining at stop 50, psi = 0, fixed lag, against sim/gt2_prediction.py rr(): max difference 4.81e-02 percentage points (limit 1e-1: the grid central difference over +-0.05 y against C2's +-0.01 y; this fixed-lag rate path is a reference path only, the model uses the exact filter rate)
+selftest (a3): aspirin ratios, psi = 0, fixed lag, against sim/gt3_aspirin_prediction.py: max difference 7.77e-16; c 0.871245730 against gt3 0.871245730
+selftest (b): exponential lag, psi = 0: grid filter against nested quadrature of C2, 4 cases (smoker, former, never, treated): max relative difference 1.88e-06   (limit 1e-5)
+selftest (c): clearance, 6 cases (smoker and aspirin, psi 0.4 to 0.9, lambda 0.05 to 2 and infinity): grid against quadrature over tau: max relative difference 9.20e-07 (limit 1e-5); quadrature against the midpoint rule on 4000 exponential quantiles of tau: 4.33e-06 (limit 1e-4)
+selftest (c2): cumulative death hazard with clearance and exponential lag, smoking and aspirin paths, grid against nested quadrature: max relative difference 1.46e-06   (limit 1e-4)
+selftest (c3): grid 0.05 against 0.025 (psi 0.7, lambda 0.3): shares differ by at most 6.4e-04 points (limit 0.02); aspirin death OR from year 5 differs by 2.0e-07 (limit 2e-5)
+selftest (d): psi = 1, lambda = infinity: Hm(T) = NEW(T) + OLD(w), relative error 0.0e+00 (limit 1e-12); lambda = 1e-9 equals C2: 1.8e-08 (limit 1e-6)
+selftest (e): never smokers / controls / continuing smokers, psi 0.9 and lambda 0.2 against psi 0: max absolute difference 0.0e+00 (must be 0)
+selftest (e2): share at k = 0 100.000000 % (must be 100); share at 10 y: psi 0.2 47.2, psi 0.8 -34.2 (must fall with psi); lambda 0.1 26.5, lambda 1 -20.7 (must fall with lambda)
+selftest (e3): smallest share over 0 to 30 y (stop 50) and guard flag at (psi, lambda): (0.2, 0.3): 15.7 True, (0.2, 2.0): 15.6 True, (0.5, 0.5): -22.9 False, (0.9, 2.0): -74.3 False  (clone-level clearance also removes the baseline clones present at withdrawal, so large psi pushes the former below the never smoker; the guard must flag exactly those)
+selftest (f): c calibrated on the incidence OR 0.76 (year 3 to 8): psi 0.0 lambda 1.0: c 0.8712, psi 0.1 lambda 0.3: c 0.5211, psi 0.2 lambda 0.3: c 0.2413; incidence OR reproduced to 3.2e-14 (limit 1e-9); c falls as the clearance grows
+selftest (g): loss at psi 0.2, lambda 0.5 evaluated twice: 11.991633914 and 11.991633914
+selftest (h): planted faults (cleared part mis-weighted by 10 %: relative error 6.4e-02; lambda 10 % off: 1.5e-02) exceed the 1e-5 tolerance of check (c): True
+SELFTEST PASS

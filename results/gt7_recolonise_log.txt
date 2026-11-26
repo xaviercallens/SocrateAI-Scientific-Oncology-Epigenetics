@@ -1,0 +1,93 @@
+G-T7 mechanism recolonise: after the exposure stops, a fraction psi of the clones present can be cleared, at rate lambda (clone level, graded); exponential lag mean 5 y
+  deterministic model calculation (0.05 y grid, checked against independent quadrature in the self-test); no data and no outcome read; hypothesis generation only, no clinical claim
+  the reading that healthy epithelium can replace damaged clones after quitting is a reading to be sourced; no reference has been retrieved for it here and none is claimed
+  C2 numbers: g 0.088, smoking multiplier on g 1.245, latency mean 5 y (EXPONENTIAL lag here, not the fixed 5 y of C2; the other C2 numbers are not refitted); smoking from age 20; aspirin window 8 y, ages 50-70, both sexes
+  CALIBRATION targets (PMID 32603182 and 22440946): share of the excess remaining at 1, 5, 10, 15 y: 1: 81.4 (64.1-98.2), 5: 57.2 (45.7-67.3), 10: 36.9 (28.3-47.9), 15: 26.7 (20.2-34.3)
+                       aspirin incidence OR 0.76 from year 3 (0.66-0.88), met by c(psi, lambda), c >= 0; aspirin death OR overall 0.85 (0.76-0.96)
+  loss = sum of squared standardised deviations (sd = interval width / 3.92) on the 4 shares (stop age 50 only) and the aspirin death OR; guard: share not below 0
+  HELD-OUT (not computed until the fit is frozen): half-life by stop age 40 and 70; aspirin death OR from year 5
+
+REFERENCES (no extra number)
+  C2, fixed lag: share remaining at 1, 5, 10, 15 y: 100.0, 99.9, 79.8, 65.3
+  C2 with the exponential lag (psi = 0): shares 99.3, 89.4, 74.3, 62.1 ; aspirin multiplier exp(-c) 0.4184, death OR overall 0.907, from year 5 0.845 ; loss 192.209 (this loss line is a reference value of the loss function at psi = 0, outside the allowed range)
+
+FIT ON THE CALIBRATION TARGETS ONLY (grid 19 x 16, then Nelder-Mead from the 4 best grid points in (psi, ln lambda))
+FROZEN FIT: psi = 0.2347 ; lambda = 2.0000 per year ; aspirin multiplier on g exp(-c) = 0.9837 (c 0.0164) ; loss 1.559 (smoking 1.521, aspirin death 0.038)
+  share remaining at stop 50, k = 1, 5, 10, 15: 90.9, 54.4, 36.6, 27.6
+  aspirin incidence OR (year 3 to 8) 0.760 ; aspirin death OR overall (0 to 8) 0.860
+  inside the published interval: shares 1, 5, 10, 15: True, True, True, True ; incidence OR: True ; death OR overall: True
+  CALIBRATION REACHABLE: True ; guard (share not below 0 over 0 to 30 y): True ; lambda interior (more than 2 % from 0.02 and 2): False ; psi bounds 0.05-0.95: psi 0.2347
+  the fit above is now frozen; no held-out quantity has been computed before this line
+
+SAME FROZEN FIT AT THE OTHER STOP AGES (share remaining %, smoking from 20; not held-out quantities):
+  stop 40: 87.0, 39.9, 22.0, 15.2   inside the pooled intervals: [True, False, False, False]
+  stop 60: 92.6, 61.2, 43.3, 32.8   inside the pooled intervals: [True, True, True, True]
+
+HELD-OUT QUANTITIES, computed once from the frozen fit
+  half-life of the excess, stop age 40 (under-50 group): 3.68 years (published 6.98; declared +-30 % band 4.886-9.074, not a published interval) ; inside: False
+  half-life of the excess, stop age 70 (70-and-over group): 8.25 years (published 12.99; declared +-30 % band 9.093-16.887) ; inside: False
+  aspirin death OR from year 5 (5 to 8 years): 0.808 (published 0.63, 0.49-0.82) ; inside: True
+  half-life ratio 70 / 40: 2.24 (published 1.86)
+
+IDENTIFIABILITY: profile of the loss in each extra number (the other number and c re-optimised at every point; calibration targets only)
+  profile in psi (lambda re-optimised): psi, lambda*, loss - min
+     psi 0.050  lambda*  1.9999  loss - min      118.079
+     psi 0.097  lambda*  1.9999  loss - min       65.283
+     psi 0.145  lambda*  1.9999  loss - min       28.015
+     psi 0.192  lambda*  1.9999  loss - min        6.279
+     psi 0.239  lambda*  1.9999  loss - min        0.079
+     psi 0.287  lambda*  0.3445  loss - min        5.121
+     psi 0.334  lambda*  0.1330  loss - min       12.329
+     psi 0.382  lambda*  0.0728  loss - min       25.320
+     psi 0.429  lambda*  0.0541  loss - min       32.634
+     psi 0.476  lambda*  0.0438  loss - min       37.475
+     psi 0.524  lambda*  0.0370  loss - min       40.958
+     psi 0.571  lambda*  0.0321  loss - min       43.603
+     psi 0.618  lambda*  0.0284  loss - min       45.687
+     psi 0.666  lambda*  0.0255  loss - min       47.374
+     psi 0.713  lambda*  0.0232  loss - min       48.770
+     psi 0.761  lambda*  0.0212  loss - min       49.945
+     psi 0.808  lambda*  0.0633  loss - min   not feasible (aspirin incidence OR 0.76 needs c < 0, or a share below 0)
+     psi 0.855  lambda*  0.0591  loss - min   not feasible (aspirin incidence OR 0.76 needs c < 0, or a share below 0)
+     psi 0.903  lambda*  0.0554  loss - min   not feasible (aspirin incidence OR 0.76 needs c < 0, or a share below 0)
+     psi 0.950  lambda*  0.0522  loss - min   not feasible (aspirin incidence OR 0.76 needs c < 0, or a share below 0)
+  profile in lambda (psi re-optimised): lambda, psi*, loss - min
+     lambda  0.0200  psi* 0.795  loss - min       50.698
+     lambda  0.0255  psi* 0.666  loss - min       47.392
+     lambda  0.0325  psi* 0.567  loss - min       43.394
+     lambda  0.0414  psi* 0.491  loss - min       38.664
+     lambda  0.0527  psi* 0.434  loss - min       33.245
+     lambda  0.0672  psi* 0.392  loss - min       27.328
+     lambda  0.0856  psi* 0.363  loss - min       21.318
+     lambda  0.1091  psi* 0.344  loss - min       15.854
+     lambda  0.1390  psi* 0.333  loss - min       11.699
+     lambda  0.1772  psi* 0.316  loss - min        9.248
+     lambda  0.2258  psi* 0.293  loss - min        7.158
+     lambda  0.2877  psi* 0.276  loss - min        5.246
+     lambda  0.3666  psi* 0.264  loss - min        3.645
+     lambda  0.4671  psi* 0.255  loss - min        2.431
+     lambda  0.5953  psi* 0.249  loss - min        1.591
+     lambda  0.7585  psi* 0.244  loss - min        1.044
+     lambda  0.9666  psi* 0.240  loss - min        0.683
+     lambda  1.2317  psi* 0.238  loss - min        0.417
+     lambda  1.5695  psi* 0.236  loss - min        0.195
+     lambda  2.0000  psi* 0.235  loss - min        0.000
+  points within 3.84 of the minimum: psi [0.239, 0.239] (1 of 20) ; lambda [0.367, 2.000] (8 of 20)
+  rule: profile called flat in a number when at least half of its 20 grid points are within 3.84 of the minimum. flat in psi: False; flat in lambda: False
+
+RIVALS (one number each, same calibration loss, same exponential lag, aspirin c on the incidence OR as above)
+  instant (depfrac-lite: instant removal (lambda = infinity), psi only): psi 0.2299, lambda infinity; loss 0.917; shares 85.2, 53.2, 37.0, 28.2; aspirin multiplier exp(-c) 0.9708, incidence OR 0.760, death OR 0.849; inside intervals (4 shares, aspirin death OR): [True, True, True, True, True]
+       held-out values for comparison only (no choice is made from them): half-life stop 40 3.30, stop 70 8.23, aspirin death OR from year 5 0.802
+       loss difference rival minus recolonise -0.642 (bar 3.84)
+  psi1 (all clones clearable (psi = 1), lambda only (lambda in [0.02, 2])): INFEASIBLE at every lambda tried (best attempt psi 1.0000, lambda 0.0492: shares 97.8, 67.7, 27.5, -0.8, smallest share over 0 to 30 y -50.8; the guard 'share not below 0' or the aspirin incidence OR 0.76 with c >= 0 fails). It does not reach the calibration targets; margin counted as infinite.
+  RIVAL FITS EQUALLY WELL (any rival within 3.84 of recolonise, or better): True (margins rival minus recolonise: instant -0.642, psi1 inf)
+  lambda interior: False
+
+CHECK: does smoking alone want a larger psi than aspirin allows? (smoking shares only, same guard; aspirin dropped from the loss; no held-out quantity computed)
+  smoking alone: psi 0.2345, lambda 2.0000; loss 1.521; shares 90.9, 54.4, 36.6, 27.7; aspirin incidence OR with c = 0 at this (psi, lambda): 0.766 (target 0.76; below it means no c >= 0 can reach it)
+
+SUMMARY
+  fitted: psi 0.2347, lambda 2.0000; aspirin multiplier on g 0.9837; loss 1.559
+  calibration: shares 90.9, 54.4, 36.6, 27.6; incidence OR 0.760; death OR overall 0.860; reachable True
+  held-out: half-life stop 40 3.68; stop 70 8.25; aspirin death OR from year 5 0.808
+  profile flat: False; rival fits equally: True; lambda interior: False

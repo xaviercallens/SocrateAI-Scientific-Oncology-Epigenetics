@@ -2243,3 +2243,17 @@ randomisation; calibrated ONLY on the incidence OR 0.76 from year 3 (PMID 224409
   trials of mixed doses; incidence and death ORs share trials; ASPREE (HR above 1 at 70+) is outside what a one-multiplier model can produce and is reported as such.
   No dose, no use, no statement for any person. The comparison is arithmetic against a published number; it is not a data test and not a pre-registered one.
 - Not done: smoker versus never-smoker split, metastasis contrast (no metastasis stage in C2).
+
+
+## G-T7 (treatment track): two workflow rounds, no survivor (iteration 84)
+
+Targets, intervals and pass rule were committed before any fit (526632d). Workflow `.claude/workflows/gt7-mechanism-loop.js`, run wf_75f116e0-701: 18 agents, 2 rounds, 7 mechanisms,
+each with a script, self-test (all re-run by the main session: PASS), a fit on calibration targets only, one held-out read, and an independent critic. Reports `results/gt7_round1.md`, `results/gt7_round2.md`.
+- **Round 1:** lethal (lethality of arriving malignancies plus lag spread) and regrate (clone regression) UNREACHABLE (calibration not met); depfrac (promotion-dependent fraction) and convert (exposure acts on conversion) calibrate
+  (6 of 6) and fail held-out targets (halflife under 50; all three).
+- **Round 2:** lethclass, recolonise, memory calibrate 6 of 6 and each passes only 1 of 3 held-out targets (year-5 aspirin OR, or the under-50 half-life).
+- **Reading, limits stated:** fast removal of one pool of clones collapses to one number (about 23 % removed) and gives half-lives (3.3-3.7 y at 40, 8.2 y at 70) too short and an aspirin year-5 OR of 0.80-0.83 against 0.63;
+  the data seem to want a tail that grows with age at stopping and a deepening of the aspirin effect from 0.85 to 0.63, which none of the seven forms produces. A variant that removes only exposure-attributable clones is untried.
+  Held-out targets are few; two use a +-30 % tolerance declared by the workflow, not a published interval; aspirin calibration and held-out come from the same trials; E17 S7 already seen; mechanisms were designed after earlier
+  failures were known. A refuted description says only that these forms do not fit; it is neither support for nor evidence against a biological mechanism. No clinical claim.
+- Disclosed: `results/gt7_memory_err.txt` is a stray stderr file from a builder; kept unedited. Agents wrote only new files; the main session reviewed, re-ran the self-tests and committed.

@@ -1,0 +1,99 @@
+G-T7 mechanism depfrac: a fraction f of initiated clones is promotion-dependent (removed when the promoter is withdrawn) + a Gamma spread of lags (kappa)
+  deterministic closed-form model calculation; no data and no outcome read; hypothesis generation only, no clinical claim
+  C2 numbers: g 0.088, smoking multiplier on g 1.245, latency 5 y; smoking from age 20; aspirin window 8 y, ages 50-70, both sexes
+  CALIBRATION targets (published, PMID 32603182 and 22440946): share of the excess remaining at 1, 5, 10, 15 y after stopping: 1: 81.4 (64.1-98.2), 5: 57.2 (45.7-67.3), 10: 36.9 (28.3-47.9), 15: 26.7 (20.2-34.3)
+                       aspirin incidence OR 0.76 from year 3 (0.66-0.88), met by c(f); aspirin death OR overall 0.85 (0.76-0.96)
+  loss = sum of squared standardised deviations (sd = published interval width / 3.92), smoking stop age 50 only (40 and 60 are kept out of the fit: stop 40 is a held-out half-life)
+  HELD-OUT (not touched below until the fit is frozen): half-life by stop age 40 and 70; aspirin death OR from year 5
+
+REFERENCE C2 (f = 0, fixed lag): share remaining at 1, 5, 10, 15 y: 100.0, 100.0, 79.8, 65.3
+
+FIT ON THE CALIBRATION TARGETS ONLY (grid 40 x 24 then Nelder-Mead from the 4 best grid points; quantile levels 800 in the search, 3000 in the printed values)
+FROZEN FIT: f = 0.2484 ; kappa = 1.166 ; aspirin multiplier on g exp(-c) = 0.9807 (c 0.0194) ; loss (final quantile rule) 1.765 (smoking 1.764, aspirin death 0.001)
+  share remaining at stop 50, k = 1, 5, 10, 15: 86.8, 52.1, 36.2, 29.2
+  aspirin incidence OR (year 3 to 8) 0.760 ; aspirin death OR overall (0 to 8) 0.849
+  inside the published interval: shares 1, 5, 10, 15: True, True, True, True ; incidence OR: True ; death OR overall: True
+  CALIBRATION REACHABLE: True
+  the fit above is now frozen; no held-out quantity has been computed before this line
+
+SAME FROZEN FIT AT THE OTHER STOP AGES (share remaining %; smoking from 20; the half-lives below are the held-out quantities):
+  stop 40: 81.0, 36.1, 19.9, 14.4   inside the intervals: [True, False, False, False]
+  stop 60: 89.4, 60.1, 45.5, 38.7   inside the intervals: [True, True, True, False]
+
+HELD-OUT QUANTITIES, computed once from the frozen fit
+  half-life of the excess, stop age 40 (the under-50 group): 3.22 years  (published under 50: 6.98; no interval retrieved)
+  half-life of the excess, stop age 70 (the 70-and-over group): 10.22 years  (published 70 and over: 12.99; no interval retrieved)
+  aspirin death OR from year 5 (5 to 8 years): 0.800  (published 0.63, 0.49-0.82) ; inside: True
+  half-lives of C2 itself (f = 0, fixed lag), for reference only: stop 40 18.31 ; stop 70 26.04
+  ordering check (published: shorter half-life for earlier stop): half-life(40) < half-life(70): True
+
+IDENTIFIABILITY: profile of the loss in each extra number (the other number and c re-optimised at every point; calibration targets only)
+  profile in f (kappa re-optimised): f, kappa*, loss - min
+     f 0.000  kappa*   1.000  loss - min    190.446
+     f 0.050  kappa*   1.000  loss - min    121.742
+     f 0.100  kappa*   1.000  loss - min     67.983
+     f 0.150  kappa*   1.000  loss - min     29.542
+     f 0.200  kappa*   1.000  loss - min      6.802
+     f 0.250  kappa*   1.172  loss - min      0.007
+     f 0.300  kappa*   1.000  loss - min   not reachable (aspirin incidence OR 0.76 needs c < 0)
+     f 0.350  kappa*   1.000  loss - min   not reachable (aspirin incidence OR 0.76 needs c < 0)
+     f 0.400  kappa*   1.000  loss - min   not reachable (aspirin incidence OR 0.76 needs c < 0)
+     f 0.450  kappa*   1.000  loss - min   not reachable (aspirin incidence OR 0.76 needs c < 0)
+     f 0.500  kappa*   1.000  loss - min   not reachable (aspirin incidence OR 0.76 needs c < 0)
+     f 0.550  kappa*   1.000  loss - min   not reachable (aspirin incidence OR 0.76 needs c < 0)
+     f 0.600  kappa*   1.000  loss - min   not reachable (aspirin incidence OR 0.76 needs c < 0)
+     f 0.650  kappa*   1.000  loss - min   not reachable (aspirin incidence OR 0.76 needs c < 0)
+     f 0.700  kappa*   1.000  loss - min   not reachable (aspirin incidence OR 0.76 needs c < 0)
+     f 0.750  kappa*   1.000  loss - min   not reachable (aspirin incidence OR 0.76 needs c < 0)
+     f 0.800  kappa*   1.000  loss - min   not reachable (aspirin incidence OR 0.76 needs c < 0)
+     f 0.850  kappa*   1.000  loss - min   not reachable (aspirin incidence OR 0.76 needs c < 0)
+     f 0.900  kappa*   1.000  loss - min   not reachable (aspirin incidence OR 0.76 needs c < 0)
+     f 0.950  kappa*   1.000  loss - min   not reachable (aspirin incidence OR 0.76 needs c < 0)
+  profile in kappa (f re-optimised): kappa, f*, loss - min
+     kappa   1.000  f* 0.245  loss - min      0.089
+     kappa   1.214  f* 0.249  loss - min      0.017
+     kappa   1.474  f* 0.252  loss - min      0.230
+     kappa   1.790  f* 0.255  loss - min      0.667
+     kappa   2.174  f* 0.256  loss - min      1.249
+     kappa   2.640  f* 0.256  loss - min      1.883
+     kappa   3.206  f* 0.256  loss - min      2.506
+     kappa   3.893  f* 0.256  loss - min      3.061
+     kappa   4.727  f* 0.256  loss - min      3.527
+     kappa   5.739  f* 0.256  loss - min      3.959
+     kappa   6.969  f* 0.256  loss - min      4.344
+     kappa   8.463  f* 0.256  loss - min      4.734
+     kappa  10.276  f* 0.256  loss - min      5.088
+     kappa  12.478  f* 0.256  loss - min      5.442
+     kappa  15.152  f* 0.256  loss - min      5.788
+     kappa  18.399  f* 0.256  loss - min      6.128
+     kappa  22.341  f* 0.256  loss - min      6.449
+     kappa  27.128  f* 0.256  loss - min      6.758
+     kappa  32.941  f* 0.256  loss - min      7.053
+     kappa  40.000  f* 0.256  loss - min      7.333
+  points within 3.84 of the minimum (the repository's 1-degree-of-freedom bar): f in [0.250, 0.250] (1 of 20); kappa in [1.00, 4.73] (9 of 20)
+  rule: profile called flat in a number when at least half of its 20 grid points are within 3.84 of the minimum. flat in f: False; flat in kappa: False
+
+RIVAL lagdist (kappa only, f = 0; same calibration loss; aspirin c on the incidence OR as above)
+  rival best fit: kappa = 1.000 ; loss 192.208 (depfrac 1.765) ; shares 1, 5, 10, 15: 99.3, 89.4, 74.3, 62.1 ; aspirin multiplier exp(-c) 0.4184, incidence OR 0.760, death OR 0.907
+  rival inside the intervals: shares 1, 5, 10, 15 and aspirin death OR: False, False, False, False, True
+  loss difference rival minus depfrac 190.443 (bar 3.84 for the one extra number f); rival reaches all calibration targets: False
+  RIVAL FITS EQUALLY WELL (difference below 3.84): False
+  rival held-out values, for comparison only (no choice is made from them): half-life stop 40 16.76, stop 70 26.13, aspirin death OR from year 5 0.845
+  the second rival named in the design, lethal (kappa and a different second number), is not built in this script; whether depfrac and lethal are distinguishable on aspirin is not tested here
+
+CHECK (b): does one f serve smoking and aspirin?
+  smoking alone: best f 0.2480, kappa 1.137, loss 1.761
+  aspirin death OR overall = 0.85 at kappa   1.0: f = 0.226
+  aspirin death OR overall = 0.85 at kappa   2.0: f = no f in [0, 0.95] (or c not reachable)
+  aspirin death OR overall = 0.85 at kappa   3.0: f = no f in [0, 0.95] (or c not reachable)
+  aspirin death OR overall = 0.85 at kappa   5.0: f = no f in [0, 0.95] (or c not reachable)
+  aspirin death OR overall = 0.85 at kappa  10.0: f = no f in [0, 0.95] (or c not reachable)
+  aspirin death OR overall = 0.85 at kappa  20.0: f = no f in [0, 0.95] (or c not reachable)
+  aspirin death OR overall = 0.85 at kappa  40.0: f = no f in [0, 0.95] (or c not reachable)
+  f from smoking alone 0.248; f needed by aspirin at the nearest kappa 0.226; ratio 1.10 (a ratio above 2 means one f is unsupported)
+
+SUMMARY
+  fitted: f 0.2484, kappa 1.166; aspirin multiplier on g 0.9807
+  calibration: shares 86.8, 52.1, 36.2, 29.2; incidence OR 0.760; death OR overall 0.849; reachable True
+  held-out: half-life stop 40 3.22; stop 70 10.22; aspirin death OR from year 5 0.800
+  profile flat: False; rival (kappa only) fits equally: False

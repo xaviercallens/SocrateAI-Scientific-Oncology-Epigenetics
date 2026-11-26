@@ -1,0 +1,47 @@
+G-T7 MECHANISM regrate — REGRESSION OF INITIATED CLONES AFTER A FALL OF THE PROMOTER (M-a) + A GAMMA SPREAD OF LAGS (M-c)
+  deterministic model calculation; no data, no outcome; hypothesis generation only; no clinical claim, no advice
+  base: g 0.0880, smoking multiplier on g 1.2448, rho 4.38e-06, lag mean 5 y, smoking from 20, stop age 50 for the calibration shares
+  extra numbers: d in [0,1] (regression per year), kappa in [1,40] (Gamma shape of the lag); start d 0.15, kappa 3
+  loss = sum of squared misses on the 4 shares and the aspirin death OR (sigma = published half-width / 1.96); aspirin incidence OR 0.76 from year 3 is matched exactly by c
+  guard: a share below 0 (former below never smoker) at any stop age 40-70, 0-30 years after stopping makes the point infeasible
+
+CALIBRATION FIT (calibration targets only; the held-out quantities are not computed at this point)
+  C2 as it stands (d 0, fixed lag): shares at 1, 5, 10, 15 y [100.0, 100.0, 79.8, 65.3] (published 81.4, 57.2, 36.9, 26.7) ; aspirin multiplier exp(-c) 0.4184 (c 0.8712) ; incidence OR from year 3 0.7600 (0.76) ; death OR over 8 y 0.9665 (0.85, interval 0.76-0.96)
+  regrate (mode period, PRIMARY): d = 0.0586 per year, kappa = 1.000  [loss 62.965]
+    shares at 1, 5, 10, 15 y [98.8, 82.7, 59.3, 41.2] (published 81.4, 57.2, 36.9, 26.7) ; aspirin multiplier exp(-c) 0.6509 (c 0.4293) ; incidence OR from year 3 0.7600 (0.76) ; death OR over 8 y 0.9069 (0.85, interval 0.76-0.96)
+    inside the published interval: share 1 y False, 5 y False, 10 y False, 15 y False ; aspirin death OR True ; incidence OR (matched) True
+    guard: smallest share on the guard grid 0.00 % ; g_eff after stopping +0.0736 ; g_eff on aspirin +0.0368 (never smoker g 0.0880)
+  for the record, guard switched off: d = 0.1259, kappa = 1.000, loss 20.697, smallest share -26.50 % ; shares at 1, 5, 10, 15 y [98.3, 75.5, 43.9, 20.8] (published 81.4, 57.2, 36.9, 26.7) ; aspirin multiplier exp(-c) 0.7607 (c 0.2735) ; incidence OR from year 3 0.7600 (0.76) ; death OR over 8 y 0.9069 (0.85, interval 0.76-0.96)
+
+RIVALS (same loss, same calibration targets)
+  rival 1 lagdist (kappa only, d 0): kappa = 1.000 [loss 192.209] ; shares at 1, 5, 10, 15 y [99.3, 89.4, 74.3, 62.1] (published 81.4, 57.2, 36.9, 26.7) ; aspirin multiplier exp(-c) 0.4184 (c 0.8712) ; incidence OR from year 3 0.7600 (0.76) ; death OR over 8 y 0.9069 (0.85, interval 0.76-0.96)
+    inside intervals: [False, False, False, False, True] (aspirin incidence matched by c)
+  rival 2 post-stop growth drop, fixed lag (g_post = g0 - 0.0151, i.e. d 0.0618 in the d x 0.245 scaling): [loss 130.920] ; shares at 1, 5, 10, 15 y [100.0, 100.0, 66.8, 44.7] (published 81.4, 57.2, 36.9, 26.7) ; aspirin multiplier exp(-c) 0.6584 (c 0.4180) ; incidence OR from year 3 0.7600 (0.76) ; death OR over 8 y 0.9665 (0.85, interval 0.76-0.96)
+    inside intervals: [False, False, False, False, False]
+  rule: a rival matches equally if its loss is within 3.84 of regrate's loss (regrate has one number more) ; lagdist does NOT match (excess +129.24) ; post-stop drop does NOT match (excess +67.95)
+
+SENSITIVITY, calibration only (mode present: only clones present at the fall regress; its held-out numbers are not computed)
+  d = 0.0599, kappa = 1.000 [loss 61.458] ; shares at 1, 5, 10, 15 y [98.8, 82.6, 59.0, 40.8] (published 81.4, 57.2, 36.9, 26.7) ; aspirin multiplier exp(-c) 0.6538 (c 0.4250) ; incidence OR from year 3 0.7600 (0.76) ; death OR over 8 y 0.9069 (0.85, interval 0.76-0.96)
+    inside the published interval: [False, False, False, False, True, True] ; smallest share on the guard grid 0.00 %
+
+IDENTIFIABILITY (profile of the loss; flat = the set within +3.84 of the minimum covers at least half of the allowed range of that number)
+  profile in d: 0: 192.2 ; 0.05: 75.7 ; 0.1: infeasible ; 0.15: infeasible ; 0.2: infeasible ; 0.25: infeasible ; 0.3: infeasible ; 0.35: infeasible ; 0.4: infeasible ; 0.45: infeasible ; 0.5: infeasible ; 0.55: infeasible ; 0.6: infeasible ; 0.65: infeasible ; 0.7: infeasible ; 0.75: infeasible ; 0.8: infeasible ; 0.85: infeasible ; 0.9: infeasible ; 0.95: infeasible ; 1: infeasible
+    minimum 75.66; set within +3.84 spans 0.00 of the allowed range of d -> not flat
+  profile in kappa: 1: 63.0 ; 1.5: 74.4 ; 2: 82.1 ; 3: 91.9 ; 4: 97.9 ; 6: 105.0 ; 8: 109.1 ; 12: 113.7 ; 20: 118.2 ; 30: 120.9 ; 40: 122.4
+    minimum 62.97; set within +3.84 spans 0.00 of the allowed range of kappa -> not flat
+  aspirin: calibrated c against d (the incidence OR 0.76 held): d 0.00: c 0.871 ; d 0.05: c 0.463 ; d 0.10: c 0.318 ; d 0.15: c 0.242 ; d 0.20: c 0.196 ; d 0.30: c 0.141 ; d 0.50: c 0.091
+
+====================================================================================================
+FROZEN FIT (written before any held-out quantity is computed): d = 0.0586, kappa = 1.000, calibrated aspirin multiplier exp(-c) = 0.6509
+FROZEN CALIBRATION VALUES: share 1 y 98.8, 5 y 82.7, 10 y 59.3, 15 y 41.2 ; incidence OR 0.7600 ; death OR over 8 y 0.9069
+====================================================================================================
+
+HELD-OUT QUANTITIES (computed once, with the frozen fit)
+  half-life of the excess (time to 50 % of the excess, smoking from 20): stop age 40 (under 50 group) 9.77 y (published 6.98) ; stop age 70 (70 and over) 15.40 y (published 12.99)
+    (published half-life intervals for the two age groups: not found in this repository; a pass uses 'inside the published interval' where one exists, otherwise the model value is reported and the pass is UNDECIDED on that target)
+  aspirin cancer-death OR from year 5 over the 8-year window: 0.8453 (published 0.63, interval 0.49-0.82) -> OUTSIDE
+  ratio of the model half-lives o70 / u50: 1.58 (published 12.99 / 6.98 = 1.86)
+  half-life at the other stop ages, for the record: stop 50: 12.37 y ; stop 60: 14.48 y
+  guard on the frozen fit: smallest share 0.00 % (stop ages 40-70, 0-30 y) -> no failure of the biology
+
+READING (model structure only): the held-out comparison above is arithmetic against published numbers; the pass rule is applied by the judge, not here.

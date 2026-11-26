@@ -1,0 +1,120 @@
+G-T7 mechanism lethclass: two classes of initiated clones, promoter-dependent (fraction f, lethal 1) and autonomous (case-fatality eps), exponential death lag
+  deterministic closed-form model calculation; no data and no outcome read; hypothesis generation only, no clinical claim
+  C2 numbers: g 0.088, smoking multiplier on g 1.245 (e2 0.219 not refitted), latency 5 y (exponential lag, mean 5 y, shape fixed); smoking from age 20; aspirin window 8 y, ages 50-70, both sexes
+  two independent Poisson classes of C2 (initiation weights f and 1 - f); at withdrawal (stop age / randomisation age) every dependent clone present is removed at once (z = 0), later initiation is normal
+  incidence = f H_dep + (1 - f) H_aut ; death = [f H_dep + eps (1 - f) H_aut] convolved with the exponential lag ; the level factor f + eps (1 - f) cancels in every ratio
+  CALIBRATION targets (published, PMID 32603182 and 22440946): share of the excess remaining at 1, 5, 10, 15 y: 1: 81.4 (64.1-98.2); 5: 57.2 (45.7-67.3); 10: 36.9 (28.3-47.9); 15: 26.7 (20.2-34.3)
+                       aspirin incidence OR 0.76 from year 3 (0.66-0.88), met by c(f) (guard c >= 0); aspirin death OR overall 0.85 (0.76-0.96)
+  loss = sum of squared standardised deviations (sd = published interval width / 3.92), smoking stop age 50 only; 4 shares + aspirin death OR = 5 terms, 2 free numbers
+  HELD-OUT (not touched below until the fit is frozen): half-life by stop age 40 and 70; aspirin death OR from year 5
+
+REFERENCE C2 (f = 0, fixed lag): share remaining at 1, 5, 10, 15 y: 100.0, 100.0, 79.8, 65.3
+REFERENCE exponential lag without the mechanism (f = 0): 99.3, 89.4, 74.3, 62.1
+ASPIRIN WALL: the removal of the dependent class alone gives incidence OR 0.76 (year 3 to 8) at f = 0.24052; above it c < 0 would be needed: incidence OR unreachable (guard c >= 0)
+DISCLOSURE (C2 numbers are not refitted under the exponential lag): never-smoker rate with exponential lag over fixed lag at ages 30, 40, 50, 60, 70, 80, 90: 1.087, 1.080, 1.074, 1.066, 1.051, 1.029, 1.005
+
+FIT ON THE CALIBRATION TARGETS ONLY (grid 120 x 101 over f in [0.02, 0.2405], eps in [0, 1]; Nelder-Mead from the 4 best grid points; 3000 lag levels)
+FROZEN FIT: f = 0.2299 ; eps = 1.0000 ; w = f / (f + eps (1 - f)) = 0.2299 ; loss 0.917
+  share remaining at stop 50, k = 1, 5, 10, 15: 85.2, 53.2, 37.0, 28.2
+  aspirin: c 0.0297 (multiplier on g exp(-c) 0.9708); incidence OR (year 3 to 8) 0.760; death OR overall (0 to 8) 0.849
+  inside the published interval: shares 1, 5, 10, 15: True, True, True, True; incidence OR: True; death OR overall: True
+  loss 0.917 (smoking 0.917, aspirin death 0.000)
+  CALIBRATION REACHABLE: True
+  guard, smallest share and smallest (rate former / rate never - 1) over k = 1 to 40 y, smoking from 20:
+     stop 40: smallest share     0.5 % at k 40.0; former minus never +0.0052 (relative to never) at k 40.0; negative share: False
+     stop 50: smallest share    -0.2 % at k 40.0; former minus never -0.0017 (relative to never) at k 40.0; negative share: True
+     stop 60: smallest share   -11.9 % at k 40.0; former minus never -0.0694 (relative to never) at k 40.0; negative share: True
+     stop 70: smallest share   -32.9 % at k 40.0; former minus never -0.1353 (relative to never) at k 40.0; negative share: True
+  NEGATIVE SHARE FLAG: True
+  the fit above is now frozen; no held-out quantity has been computed before this line
+
+RIVAL 1, depfrac-lite: one number f, eps = 1 (same case-fatality), same instant removal, exponential lag (fit on the same loss)
+  best f = 0.2299 ; loss 0.917 ; lethclass loss 0.917 ; difference 0.000 (bar 3.84)
+  rival 1: share remaining at stop 50, k = 1, 5, 10, 15: 85.2, 53.2, 37.0, 28.2
+  rival 1: aspirin: c 0.0297 (multiplier on g exp(-c) 0.9708); incidence OR (year 3 to 8) 0.760; death OR overall (0 to 8) 0.849
+  rival 1: inside the published interval: shares 1, 5, 10, 15: True, True, True, True; incidence OR: True; death OR overall: True
+  rival 1: loss 0.917 (smoking 0.917, aspirin death 0.000)
+RIVAL 2, eps alone with f fixed at the smoking-share optimum (f of the smoking-only fit with eps = 1; eps then fitted on the full loss)
+  smoking-only optimum f = 0.2299 (smoking loss 0.917); eps alone = 1.0000 ; loss 0.917 ; difference to lethclass 0.000 (bar 3.84)
+  rival 2: share remaining at stop 50, k = 1, 5, 10, 15: 85.2, 53.2, 37.0, 28.2
+  rival 2: aspirin: c 0.0296 (multiplier on g exp(-c) 0.9708); incidence OR (year 3 to 8) 0.760; death OR overall (0 to 8) 0.849
+  rival 2: inside the published interval: shares 1, 5, 10, 15: True, True, True, True; incidence OR: True; death OR overall: True
+  rival 2: loss 0.917 (smoking 0.917, aspirin death 0.000)
+SENSITIVITY, guard-constrained fit (a negative share over k = 1 to 40 at stops 50 is penalised); held-out not computed for it
+  f = 0.2285 ; eps = 1.0000 ; loss 0.924
+  guarded: share remaining at stop 50, k = 1, 5, 10, 15: 85.3, 53.4, 37.2, 28.4
+  guarded: aspirin: c 0.0335 (multiplier on g exp(-c) 0.9671); incidence OR (year 3 to 8) 0.760; death OR overall (0 to 8) 0.850
+  guarded: inside the published interval: shares 1, 5, 10, 15: True, True, True, True; incidence OR: True; death OR overall: True
+  guarded: loss 0.924 (smoking 0.924, aspirin death 0.000)
+  all fits above are frozen; the held-out block follows
+
+SAME FROZEN FIT AT THE OTHER STOP AGES (share remaining %, k = 1, 5, 10, 15; smoking from 20; pooled intervals belong to stop 50 only):
+  stop 40: 79.0, 38.3, 22.5, 15.9
+  stop 60: 88.1, 60.0, 43.6, 33.4
+
+HELD-OUT QUANTITIES, computed once from the frozen fit
+  half-life of the excess, stop age 40 (the under-50 group): 3.30 years  (published under 50: 6.98; declared tolerance 4.886-9.074, not a published interval)
+  half-life of the excess, stop age 70 (the 70-and-over group): 8.23 years  (published 70 and over: 12.99; declared tolerance 9.093-16.887, not a published interval)
+  aspirin death OR from year 5 (5 to 8 years): 0.802  (published 0.63, 0.49-0.82) ; inside: True
+  ordering check (published: shorter half-life for earlier stop): half-life(40) < half-life(70): True
+  inside the declared tolerance: halflife_u50 False; halflife_o70 False
+  half-lives with the exponential lag and no mechanism (f = 0), reference only: stop 40 16.76; stop 70 26.13
+  held-out of rival 1 (depfrac-lite, f 0.2299): half-life 40 3.30; 70 8.23; aspirin death OR from year 5 0.802
+  held-out of rival 2 (f 0.2299, eps 1.0000): half-life 40 3.30; 70 8.23; aspirin death OR from year 5 0.802
+  sensitivity of the aspirin pair to the window, recalibrated c for the incidence OR at each window is NOT redone (base window 8 only)
+
+IDENTIFIABILITY: profile of the loss in each extra number (the other re-optimised at every point; calibration targets only; 20 grid points each, over the reachable range)
+  profile in f (eps re-optimised), f in [0.02, 0.2405]: f, eps*, loss - min
+     f 0.0200  eps* 0.0698  loss - min     1.511
+     f 0.0316  eps* 0.1115  loss - min     1.378
+     f 0.0432  eps* 0.1542  loss - min     1.249
+     f 0.0548  eps* 0.1978  loss - min     1.123
+     f 0.0664  eps* 0.2424  loss - min     1.002
+     f 0.0780  eps* 0.2881  loss - min     0.885
+     f 0.0896  eps* 0.3349  loss - min     0.773
+     f 0.1012  eps* 0.3827  loss - min     0.667
+     f 0.1129  eps* 0.4317  loss - min     0.566
+     f 0.1245  eps* 0.4819  loss - min     0.472
+     f 0.1361  eps* 0.5334  loss - min     0.384
+     f 0.1477  eps* 0.5861  loss - min     0.303
+     f 0.1593  eps* 0.6401  loss - min     0.231
+     f 0.1709  eps* 0.6955  loss - min     0.167
+     f 0.1825  eps* 0.7523  loss - min     0.112
+     f 0.1941  eps* 0.8105  loss - min     0.067
+     f 0.2057  eps* 0.8703  loss - min     0.033
+     f 0.2173  eps* 0.9317  loss - min     0.010
+     f 0.2289  eps* 0.9947  loss - min     0.000
+     f 0.2405  eps* 1.0000  loss - min     0.408
+  profile in eps (f re-optimised), eps in [0, 1]: eps, f*, loss - min
+     eps 0.0000  f* 0.2405  loss - min  2223.367
+     eps 0.0526  f* 0.0200  loss - min    11.984
+     eps 0.1053  f* 0.0299  loss - min     1.397
+     eps 0.1579  f* 0.0443  loss - min     1.237
+     eps 0.2105  f* 0.0583  loss - min     1.087
+     eps 0.2632  f* 0.0719  loss - min     0.947
+     eps 0.3158  f* 0.0852  loss - min     0.817
+     eps 0.3684  f* 0.0981  loss - min     0.696
+     eps 0.4211  f* 0.1107  loss - min     0.586
+     eps 0.4737  f* 0.1230  loss - min     0.485
+     eps 0.5263  f* 0.1349  loss - min     0.394
+     eps 0.5789  f* 0.1466  loss - min     0.312
+     eps 0.6316  f* 0.1579  loss - min     0.240
+     eps 0.6842  f* 0.1690  loss - min     0.178
+     eps 0.7368  f* 0.1798  loss - min     0.125
+     eps 0.7895  f* 0.1903  loss - min     0.081
+     eps 0.8421  f* 0.2006  loss - min     0.047
+     eps 0.8947  f* 0.2106  loss - min     0.022
+     eps 0.9474  f* 0.2204  loss - min     0.007
+     eps 1.0000  f* 0.2299  loss - min     0.000
+  points within 3.84 of the minimum: f 20 of 20; eps 18 of 20; rule: flat in a number when at least half of its 20 grid points are within 3.84. flat in f: True; flat in eps: True
+  grid cells (120 x 101) within 3.84 of the minimum: 1921; f range 0.020-0.241; eps range 0.07-1.00
+  w = f / (f + eps (1 - f)) over those cells: 0.197-0.262
+  PROFILE FLAT: True
+
+RIVALS: depfrac-lite loss - lethclass loss 0.000; eps-alone loss - lethclass loss 0.000; a rival fits equally well (a difference below 3.84): True
+  depfrac-lite reaches all calibration targets: True
+  depfrac-lite death OR from year 5 0.802; lethclass 0.802 (inside 0.49-0.82: True)
+
+==============================================================================
+SUMMARY: calibration reachable True; held-out inside (u50, o70 under the declared tolerance, y5): [False, False, True]; profile flat True; rival fits equally True; negative-share flag True
+MECHANICAL VERDICT: REFUTED AS A DESCRIPTION (calibrates, fails a held-out target)

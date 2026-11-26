@@ -1,0 +1,82 @@
+G-T7 MECHANISM LETHAL: exposure changes the lethality of a malignant cell when it arises; death after a Gamma-distributed lag (mean 5 years, shape kappa)
+  deterministic, no data, no outcome read; hypothesis generation only, no clinical claim; E21 numbers frozen (g 0.088, r, rho, M, s, latency 5), smoking from age 20
+
+CONTROLS AND FIXED QUANTITIES
+  current-smoker rate ratio at 60 (C2, lambda 0, fixed lag 5) = 1.9753  [the constraint target; gt2_prediction prints x1.98, the task text said about 2.05: the model's own value is used]
+  aspirin: incidence OR 0.76 from year 3 over 8 years gives c = 0.87125, multiplier on g exp(-c) = 0.418; lethality of arising cells multiplied by exp(-c)^lambda
+  C2 baseline (lambda 0, kappa infinity): shares at stop 50, k = 1, 5, 10, 15: 100.0, 100.0, 79.8, 65.3 % ; aspirin death OR overall 0.966, from year 5 0.925
+  published calibration: shares {1: 81.4, 5: 57.2, 10: 36.9, 15: 26.7} % ; aspirin death OR overall 0.85 (0.76, 0.96); held out: half-life under 50 6.98 y, 70 and over 12.99 y, aspirin death OR from year 5 0.63 (0.49, 0.82)
+
+STEP 2: FIT ON THE CALIBRATION TARGETS ONLY (stop age 50: shares at 1, 5, 10, 15 years; aspirin death OR overall 0.85); loss = sum of squared logs of model/published
+  MECHANISM lethal: lambda = 2.9185 ; kappa = 22.0944 ; re-solved e2 = 0.1156 (smoking multiplier on g 1.1226, against 1.2450 in C2) ; loss 0.22780
+  calibration fitted: shares at 1, 5, 10, 15 = 100.0, 64.7, 34.4, 30.4 % ; aspirin incidence OR from year 3 0.760 ; aspirin death OR overall 0.578
+  RIVAL lagdist (lambda 0, kappa only): kappa = 1.0000 ; re-solved e2 = 0.2134 ; loss 1.45807 ; shares 99.3, 89.5, 74.6, 62.3 % ; aspirin death OR overall 0.907
+  SENSITIVITY (declared beforehand): fit on stop ages 40, 50, 60 (12 share points + aspirin): lambda 2.7712, kappa 8.1524, loss 0.48759
+  every calibration target inside its published interval: NO  (k=1: 100.0 in (64.1, 98.2): OUT; k=5: 64.7 in (45.7, 67.3): in; k=10: 34.4 in (28.3, 47.9): in; k=15: 30.4 in (20.2, 34.3): in; aspirin overall 0.578 in (0.76, 0.96): OUT)
+
+FROZEN: lambda 2.9185, kappa 22.0944, e2 0.1156 ; rival kappa 1.0000.  Nothing below is used to change these numbers.
+
+STEP 3: HELD-OUT QUANTITIES (computed once, after the freeze)
+  half-life of the excess, stop at 40 (under 50 group): mechanism 5.43 y ; rival 16.89 y ; C2 18.31 y ; published 6.98 y
+  half-life of the excess, stop at 70 (70 and over):     mechanism 6.25 y ; rival 26.26 y ; C2 26.04 y ; published 12.99 y
+  aspirin death OR from year 5 (window 5 to 8):          mechanism 0.180 ; rival 0.845 ; C2 0.925 ; published 0.63 (0.49, 0.82)
+  half-life by age: mechanism ratio (70 / 40) = 1.15 against published 1.86; flat (difference under 1 year): YES
+  per-age shares of the mechanism at k = 1, 5, 10, 15 (stop 40, 50, 60, 70):
+    stop 40: 100.0, 60.1, 27.3, 24.0
+    stop 50: 100.0, 64.7, 34.4, 30.4
+    stop 60: 100.0, 67.7, 38.5, 33.6
+    stop 70: 100.0, 69.3, 39.3, 33.2
+  held-out rows (the half-life intervals by age are not in the source notes, so a +/-25 % band is used here and labelled as such): half-life under 50 within 25 % of 6.98: met; half-life 70 and over within 25 % of 12.99: NOT met; aspirin death OR from year 5 inside 0.49-0.82: NOT met
+
+STEP 4: IDENTIFIABILITY AND RIVAL
+  profile loss in lambda (kappa re-optimised): lambda, best kappa, loss
+     0.00    1.000  1.45808
+     0.50    1.000  0.88247
+     1.00    1.156  0.60931
+     1.50    7.780  0.42246
+     2.00   12.355  0.29956
+     2.50   17.131  0.24109
+     3.00   23.209  0.22825
+     3.50   31.561  0.24897
+     4.00   39.998  0.29526
+     4.50   39.999  0.36187
+     5.00   39.998  0.44467
+     5.50   39.998  0.54040
+     6.00   39.998  0.64649
+  profile loss in kappa (lambda re-optimised): kappa, best lambda, loss
+      1.000   1.803  0.49591
+      1.446   2.210  0.41660
+      2.091   2.510  0.34982
+      3.024   2.685  0.30145
+      4.373   2.778  0.26865
+      6.325   2.828  0.24776
+      9.146   2.861  0.23578
+     13.226   2.888  0.22994
+     19.127   2.911  0.22793
+     27.660   2.929  0.22805
+     40.000   2.942  0.22915
+  loss range across the box: lambda profile 0.22825 to 1.45808 ; kappa profile 0.22793 to 0.49591 (flat if the range above the minimum is under 0.05)
+  share of the profile grid within 0.05 of the minimum: lambda 23 % ; kappa 64 %
+  lambda profile flat: no ; kappa profile flat: no
+  optimum at a bound of the box: no
+  rival lagdist loss 1.45807 against mechanism 0.22780: difference +1.23027 (equal if under 0.05)
+  10- and 15-year points inside the published intervals: mechanism True, True ; rival False, False
+  held-out half-life by age: mechanism ratio 1.15 ; rival ratio 1.55 ; published 1.86
+  rival fits the calibration equally well: no
+
+DIAGNOSTIC (calibration targets only; does not change the frozen fit): why the calibration is or is not reached
+  log residuals at the frozen fit (shares k = 1, 5, 10, 15 ; aspirin overall): +0.206, +0.124, -0.069, +0.129, -0.386
+  best for shares only (4 points): lambda 3.056, kappa 1.285, loss 0.02993 ; shares 88.1, 51.1, 35.4, 29.4 % ; aspirin death OR overall 0.429
+  best for aspirin only (1 point): lambda 0.307, kappa 6.355, loss 0.00000 ; shares 100.0, 88.1, 69.8, 58.0 % ; aspirin death OR overall 0.850
+  aspirin death OR overall = 0.85 exactly at kappa 3: lambda 0.243 ; shares 99.6, 87.2, 70.7, 58.8 %
+  aspirin death OR overall = 0.85 exactly at kappa 22: lambda 0.358 ; shares 100.0, 89.6, 68.9, 57.3 %
+  reading: the smoking shares and the aspirin overall OR pull lambda to different values when they share one lambda (see the lines above)
+
+JUDGEMENT (pass rule of TREATMENT-GOAL.md section 9, applied mechanically)
+  calibration reachable (all calibration targets inside their published intervals at the optimum): False
+  held-out rows all met: False
+  identifiable (neither profile flat, optimum not at a bound): True
+  not matched equally well by the 1-number rival: True
+  VERDICT: UNREACHABLE (calibration not inside the published intervals)
+
+SUMMARY_FOR_RETURN {'lambda': 2.9185, 'kappa': 22.0944, 'e2': 0.1156, 'loss': 0.2278, 'rival_kappa': 1.0, 'rival_loss': 1.45807, 'shares': [100.0, 64.7, 34.4, 30.4], 'asp_inc3': 0.76, 'asp_death_all': 0.578, 'halflife_u50': 5.43, 'halflife_o70': 6.25, 'asp_death_y5': 0.18, 'profile_flat': False, 'rival_equal': False, 'reachable': False}

@@ -1,0 +1,63 @@
+G-T7 MECHANISM memory (conversion-competence state with gradual relaxation, rate xi) — deterministic model calculation; no data, no outcome; hypothesis generation only, no clinical claim
+  smoking: g x exp(0.219 (1-u)) while smoking; rho x exp(b_s M), M = 1 while smoking, exp(-xi (t - stop)) after; b_s solved so that the current-smoker rate ratio at 60 (smoking from 20) stays at the C2 value 1.9753
+  aspirin: G-T3 lever c0 = 0.8712 (g x 0.418 at u = 0); g x exp(-c0 (1-u)), rho x exp(-b_a M), M = 1 - exp(-xi t); b_a solved so that the incidence OR from year 3 (window 8 y) = 0.76
+  lag: exponential, mean 5 y, fixed. Extra free numbers: u in [0,1], xi in [0.03, 2.0] per year. Steps h = 0.25 y, piece-wise constant rho (middle-of-step M); convergence checked in the self-test (results/gt7_memory_selftest.txt)
+  loss = sum of squared standardised errors on shares at 1, 5, 10, 15 years (s.e. 8.70, 5.51, 5.00, 3.60 points) and ln death OR over 8 y (s.e. 0.0596) (the loss of gt7_convert)
+  rivals: (R1) convert with the fixed exponential lag: u only, xi = infinity (instant step) ; (R2) conversion alone: u = 1, xi only
+
+REFERENCE u = 0 (growth only, exponential lag): shares % (1y 99.3, 5y 89.4, 10y 74.3, 15y 62.1) ; aspirin incidence OR 0.7600 ; death OR over 8 y 0.9068 ; current-smoker RR at 60 2.0151 (C2 1.9753) ; loss 192.173
+REFERENCE C2 (growth only, fixed lag): shares % (1y 100.0, 5y 99.7, 10y 79.8, 15y 65.3) ; aspirin death OR overall 0.9665, from year 5 0.9253
+
+FIT ON THE CALIBRATION TARGETS ONLY (no held-out quantity has been computed yet)
+  coarse grid (21 u x 13 xi): best cell u 0.50, xi 0.700: loss 3.453
+FROZEN FIT mechanism memory: u = 0.4971 ; xi = 0.6319 per year (relaxation half-time ln2/xi = 1.10 y) ; b_s = 0.3884 (rho x 1.475) ; g x 1.116 ; aspirin: g x 0.645, rho x exp(-0.1179 M) (full state rho x 0.889)
+  calibration at the frozen fit: shares % (1y 94.4, 5y 55.6, 10y 34.7, 15y 28.1) ; aspirin incidence OR 0.7600 ; death OR over 8 y 0.8941 ; current-smoker RR at 60 1.9753 (C2 1.9753) ; loss 3.398
+  inside published interval: 1: yes ; 5: yes ; 10: yes ; 15: yes ; death: yes ; inc3: yes
+  xi interior of its box [0.03, 2.0] (not within a factor 1.05 of a bound): yes
+FROZEN FIT rival R1 convert (u only, instant step, exponential lag): u = 0.4552
+  calibration at the rival fit: shares % (1y 83.4, 5y 49.2, 10y 35.6, 15y 30.7) ; aspirin incidence OR 0.7600 ; death OR over 8 y 0.8829 ; current-smoker RR at 60 1.9753 (C2 1.9753) ; loss 3.900
+  inside published interval: 1: yes ; 5: yes ; 10: yes ; 15: yes ; death: yes ; inc3: yes
+FROZEN FIT rival R2 conversion alone (u = 1, xi only): xi = 0.1110
+  calibration at the rival fit: shares % (1y 98.0, 5y 72.4, 10y 40.5, 15y 20.2) ; aspirin incidence OR 0.7600 ; death OR over 8 y 0.8996 ; current-smoker RR at 60 1.9753 (C2 1.9753) ; loss 15.944
+  inside published interval: 1: yes ; 5: NO ; 10: yes ; 15: NO ; death: yes ; inc3: yes
+  loss: mechanism 3.398 ; R1 3.900 ; R2 15.944 ; u = 0 growth only (exponential lag) 192.173
+CALIBRATION REACHED (every calibration target inside its published interval): yes
+=== FIT FROZEN AND WRITTEN; the held-out quantities are computed below, once ===
+
+IDENTIFIABILITY (calibration loss only; 2-D grid u step 0.05 x 13 log-spaced xi; profile = minimum over the other number)
+  profile in u:  0.00:188.8 0.10:124.2 0.20:60.7 0.30:22.1 0.40:3.6 0.50:0.1 0.60:2.5 0.70:6.3 0.80:9.1 0.90:10.8 1.00:13.4
+  profile in xi: 0.030:188.8 0.043:119.3 0.060:56.6 0.086:20.2 0.122:10.8 0.173:6.3 0.245:3.1 0.348:1.0 0.493:0.2 0.700:0.1 0.993:0.5 1.409:0.6 2.000:0.5
+  range of the profile in u 188.77 ; values of u within 3.84 of the minimum: 0.40 to 0.60
+  range of the profile in xi 188.77 ; values of xi within 3.84 of the minimum: 0.245 to 2.000 (of 0.03 to 2.0)
+  flat (range below 3.84) in u: no ; in xi: no
+  cells of the grid within 3.84 of the minimum: 18 of 273 (a ridge shows as a connected strip of u and xi)
+  ridge (u, best xi, loss above the minimum): (0.40, 2.000, 3.56) ; (0.45, 2.000, 0.54) ; (0.50, 0.700, 0.05) ; (0.55, 0.493, 0.93) ; (0.60, 0.348, 2.48)
+RIVAL R1 (convert, exponential lag, one number): loss difference rival minus mechanism 0.501 (bar 3.84) ; rival reaches calibration: yes ; rival fits equally well: YES
+RIVAL R2 (conversion alone, one number): loss difference 12.546 ; reaches calibration: NO ; fits equally well: no
+  (the rival R1 loss of gt7_convert at kappa 1 was 3.88; the difference needed for memory to add something is more than 3.84 with xi interior)
+
+HELD-OUT QUANTITIES (computed once, from the frozen fit; never used to choose a value)
+  half-life of the excess, smoking from 20, stop age 40: 5.10 years (published under 50: 6.98; band +-30 %: 4.886 to 9.074)
+  half-life of the excess, smoking from 20, stop age 70: 6.69 years (published 70 and over: 12.99; band +-30 %: 9.093 to 16.887)
+  aspirin cancer-death OR from year 5 over the 8-year window: 0.8342 (published 0.63, 0.49-0.82; C2 growth-only 0.925)
+  inside the published interval: aspirin year-5 OR NO
+  half-life stop 40: ratio to published 0.73 ; inside the declared +-30 % band: yes
+  half-life stop 70: ratio to published 0.52 ; inside the declared +-30 % band: NO
+  order (shorter half-life for the earlier stop, as published): yes ; ratio 70/40 1.31 (published 1.86)
+  aspirin death OR by onset year (same fit): from year 3 0.8593 ; from year 5 0.8342 ; overall 0.8941
+  guard: smallest share on stops 40-70, 1-30 y after stopping 16.62 % -> no failure of the biology
+
+SCALE (not used for selection): same held-out quantities for the rivals
+  R1 convert: half-life 40 / 70 = 3.83 / 6.24 y ; aspirin OR from year 5 0.8276
+  R2 conversion alone: half-life 40 / 70 = 8.42 / 7.27 y ; aspirin OR from year 5 0.8383
+  growth only, exponential lag: half-life 40 / 70 = 16.76 / 26.13 y ; aspirin OR from year 5 0.8453
+  C2 (fixed lag): half-life 40 / 70 = 18.31 / 26.04 years (gt7_convert log) ; OR from year 5 0.9253
+
+CONVERGENCE OF THE STEPS AT THE FROZEN FIT (check only; the fit is not redone)
+  h = 0.125: shares 94.42, 55.60, 34.65, 28.11 (h = 0.25: 94.42, 55.60, 34.65, 28.11) ; death OR 0.89409 (h = 0.25: 0.89406) ; inc3 0.760001
+  fine ODE integration of H0 under the frozen schedule is in the self-test (3a, 3c)
+
+==============================================================================
+CALIBRATION reached ; HELD-OUT NOT all inside ; IDENTIFIABLE yes ; ADDS TO R1 (loss gain above 3.84 with xi interior) NO
+VERDICT (rule of section 9, applied mechanically): REFUTED AS A DESCRIPTION (fits calibration, fails a held-out target)
+RESULT JSON {'u': 0.49712096448303594, 'xi': 0.6318968839201063, 'loss': 3.3984618860858893, 'R1_loss': 3.899535377324553, 'R2_loss': 15.943971253161308, 'hl40': 5.102194889992297, 'hl70': 6.694376155728669, 'asp_or5': 0.8342143800116972, 'flat_u': False, 'flat_xi': False, 'reachable': True, 'equal_R1': True}
