@@ -2198,3 +2198,17 @@ to the interrupted log (same seed). **M1: likelihood ratio 18.64 against 3.84: R
 Read-outs (no verdict): each period alone 8.98 and 8.82; r x 3.99 when g is fixed; back-test with g = 0.069 observed/expected 0.938 [0.854, 1.018].
 The run is the single registered run, resumed once after a crash before any ratio was printed (amendment above). Limits as pre-registered:
 C2 only; blood-clone growth need not apply to solid-tumour precursors. Ledger rows E47_G1, E47_G2, E47_LR; claim C-068.
+
+
+## G-T2 (treatment track), preflight step 1: model-only prediction, before any years-since-quitting outcome is read (iteration 82)
+
+`sim/gt2_prediction.py` (self-test PASS), log `results/gt2_prediction_log.txt`. Deterministic: closed-form C2 hazard at the E21 fit
+(g 0.088, smoking x1.245 on g) and the pooled free fit (0.0906), lag 3, 5 and 8 years, smoking from age 20, stop ages 40, 50, 60. No data, no outcome.
+- **Result:** share of the smoking excess remaining 10 years after stopping: 74.5 %, 79.8 %, 82.4 % (stop 40, 50, 60; lag 5), against the published
+  36.9 % (28.3-47.9, PMID 32603182). No stop age and no lag gives a value inside the published interval (see the log for lags 3 and 8). The promotion-only reading
+  therefore decays far more slowly than the published curve; the structure also keeps 100 % of the excess at 1 year because of the fixed lag.
+- **Docs figures recomputed:** current smoker at 60 x1.98 (docs said x2.05); stopped at 50, age 60: x1.78 (docs x1.84). Same order, not equal; the docs lines
+  stay marked "not computed" in favour of this log.
+- **Reading:** the known-answer comparison against the published curve is decided by this arithmetic without NHANES; it is a statement about model structure
+  (a g-only reading with a fixed lag), not a validation or a refutation by data. Whether NHANES years-since-quitting data can tell a relaxation-time alternative
+  from the g-only reading is the open P0 question (power by simulated worlds on the real design, effect from the published curve), not yet done.
