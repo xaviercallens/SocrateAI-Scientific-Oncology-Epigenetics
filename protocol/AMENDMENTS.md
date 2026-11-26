@@ -2177,3 +2177,15 @@ Changes made after the audit (none touches a registered number or the order of t
   K3 compares with a design recomputed now, and the design carries the all-cause follow-up time (inherited from the preflight; a stated limit).
   A crash after the log exists blocks a rerun; deleting the log by hand is not allowed and would be disclosed.
 - Command, one run: `OMP_NUM_THREADS=1 TMPDIR=/mnt/data/xdev-cache/tmp PYTHONPATH=/mnt/data/xdev-cache/pylib-net python3 -P sim/measured_growth.py /mnt/data/xdev-cache/elenchus-geo/nhanes/pool`
+
+
+## E47 — the first real run was interrupted; disclosed rerun (iteration 81)
+
+Owner's decision (26 November 2026): keep the partial log and rerun once.
+- The run launched on 25 November (~19:00) died with its session at 22:14. `results/measured_growth_log_interrupted.txt` (kept, unedited,
+  moved not deleted) holds controls K1-K3 (PASS) and gates G1 (4 of 100 null worlds above 3.84) and G2 (59 of 60) (PASS), then the
+  header of M1 and **no ratio**: the M1 outcome was never printed or read by anyone.
+- Nothing registered changes: pre-registration, script, seeds, threshold 3.84 and the command are those of d6b9dd7 and da5645f. The
+  script is not edited; the guard stays, and now passes only because the interrupted log has a different name.
+- The gates use the same seed (4749), so they should repeat; any difference from the interrupted log will be reported.
+- Same command as the pre-run amendment, one run.
