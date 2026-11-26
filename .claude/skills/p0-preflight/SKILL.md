@@ -37,3 +37,6 @@ evaluations, starting points) and the restart rule, so that a fit stopping short
 
 `TMPDIR=/mnt/data/xdev-cache/tmp PYTHONPATH=/mnt/data/xdev-cache/pylib-net python3 -P sim/<script>.py ...`
 Eight cores: use 7 worker processes with `OMP_NUM_THREADS=1`. Save a memory note when a run lasts over an hour.
+
+
+Long preflights (over 30 minutes): checkpoint each world with `sim/checkpoint.py` and launch with `sim/run_resilient.sh` (LL-7).

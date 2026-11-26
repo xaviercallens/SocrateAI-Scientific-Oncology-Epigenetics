@@ -57,3 +57,15 @@ what is running, where the output goes, what to do when it ends. Procedure: skil
 likelihood call, not from a timed world under seven parallel processes.
 
 **Rule.** Time one whole world under the planned load before giving a duration.
+
+## LL-7. Checkpoint every long run; launch it detached
+
+**What happened.** The E47 real run died with its session after about three hours of gates; the exclusive-log guard
+then blocked a rerun, and a disclosed amendment was needed to repeat it. Nothing was saved in between.
+
+**Rule.** Any run over about 30 minutes (1) stores each finished unit (world, fit, draw) in a checkpoint with
+`sim/checkpoint.py` (deterministic seeds, one writer, fsync, torn last line ignored, meta must match), so a rerun
+resumes and is not "a second run"; (2) writes the verdict log only at the end, from the full set; (3) is launched
+with `sim/run_resilient.sh NAME MAX_RESTARTS -- cmd` (setsid, restarts, status and heartbeat files); (4) has a
+memory note before it starts. A pre-registration or pre-run amendment says that resuming from a checkpoint with the
+same seeds is part of the one run. Checkpoints hold raw per-unit results only; they never hold a verdict.

@@ -16,7 +16,7 @@ the commit order is the evidence.
    script does not audit it). Commit script, self-test and audit before the run.
 4. **Pre-run amendment** in `protocol/AMENDMENTS.md`: deviations with their direction, the prediction, the exact
    command, "one run only".
-5. **One run.** Log to `results/`. A failed safeguard means UNINFORMATIVE: no rerun, no outcome read.
+5. **One run.** For anything over 30 minutes use `sim/checkpoint.py` in the script and launch with `sim/run_resilient.sh` (LL-7); the pre-run amendment says that resuming from the checkpoint is part of the one run. Log to `results/`. A failed safeguard means UNINFORMATIVE: no rerun, no outcome read.
 6. **After the run.** Amendment "after the run"; rows in `program/VERDICTS.psv` and `program/CLAIMS.psv`;
    regenerate `lean/VerdictArithmetic.lean` (`sim/verdict_lean.py`); line in `program/GOAL.md` and `README.md`;
    `python3 sim/check_ledger.py` must print ACCEPTED. Refuted results rank equal with the rest.
