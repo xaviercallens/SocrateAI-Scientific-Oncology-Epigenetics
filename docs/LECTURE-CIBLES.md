@@ -64,3 +64,11 @@ Colonnes modèles : âge atteint 63 ans, rien n'est ajusté (`sim/pirie_agestop_
 - Les deux formes de relaxation sont proches des valeurs publiées et **ne se départagent pas** ; le taux constant fait au moins aussi bien que logage. La « signature » de logage (décroissance plus lente pour un arrêt tardif) n'est pas soutenue ici.
 - Les comptes changent si l'âge atteint passe de 58 à 68 ans : résultat fragile. Contrôle exploratoire (valeurs connues à la main quand la règle a été écrite), pas un test tenu à l'écart.
 - Limites : cancer du poumon chez des femmes, contre un modèle ajusté sur la mort par cancer tous sites ; pas de dose ; anciennes fumeuses en bonne santé à l'entrée.
+
+## 6. Lecture à l'aveugle de deux sources neuves (2026-11-27, revendication C-075)
+
+Règle et script déposés avant que les chiffres soient lus (`program/TARGETS-V2.md`, commits e6cf2be et cdaf573).
+- **Park 2024** (Corée, hommes, incidence ; [DOI](https://doi.org/10.1001/jamanetworkopen.2023.54958)) : part de l'excès restant 97,6 % avant 10 ans, 44,1 % entre 10 et 15 ans, 8,3 % après 15 ans.
+  Aucune des trois formes figées ne passe : C2 garde le plateau mais ne baisse pas assez ; logage et le taux constant baissent trop vite au début et trop lentement ensuite.
+- **Wakai 2001** (Japon, hommes, mortalité ; [DOI](https://doi.org/10.1111/j.1349-7006.2001.tb01167.x)) : ne correspond pas à la définition figée (tranches d'âge différentes entre deux tableaux) ; écartée. Une relecture exploratoire ne départage rien (trop peu de décès).
+- Piste, vue après coup donc non testée : un plateau suivi d'une chute rapide (délai puis décroissance).

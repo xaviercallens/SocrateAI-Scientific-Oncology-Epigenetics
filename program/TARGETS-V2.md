@@ -66,3 +66,8 @@ The main session has read no result of the two sources below. Excluded on purpos
 - Differences not corrected: incidence against a model of death (relaxation forms do not depend on the lag; C2 keeps its 5-year lag), adjustment for pack-years, quitters during follow-up.
 
 **Verdict rule.** For each form and source: inside / total eligible rows. A form "passes H1" if at least 70 % of eligible rows are inside at the central ages and the count does not fall below 50 % at the sensitivity values; same for H2. logage is preferred over the constant rate only if it passes where the constant rate fails, or if the secondary read shows the rise it predicts and the constant rate does not fit those rows. Otherwise: not separated. No clinical claim.
+
+## 6. Status after the read (2026-11-27, iteration 91)
+
+H2 (Park 2024) read once: no frozen form passes (claim C-075). H1 (Wakai 2001) dropped under section 3.4 (bands do not match). Both sources are now SEEN:
+they move to calibration or consistency for any later round, and new held-out slots need a new blind selection. Next blind candidates named by the selection agent: Ordóñez-Mena 2016 (CHANCES, PMID 27044418) and the unverified fallbacks.
