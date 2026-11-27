@@ -2265,3 +2265,14 @@ The workflow gained `startRound` and `prior` arguments (a round can start from e
 - freeze and durscale: 6 of 6 calibration, 2 of 3 held-out. logage: 6 of 6 and 3 of 3, but not a survivor under the pass rule (flat profile on theta, equal-fit rival, critic found a break).
 - Disclosed limits: logage's functional form was chosen after model-side half-lives from rounds 1-2 were known, so its half-life pass is not an independent test; its smoking leg does not use the C2 clone dynamics;
   the aspirin held-out depends on the window; the half-life tolerance (+-30 %) is the workflow's. Next honest step, if the owner wants it: pre-register a logage-type form with a stated window and onset on data not yet seen. No clinical claim.
+
+## Logage preflight (rule P0): decision rule fixed before the run (iteration 86)
+
+Owner's decision (2026-11-27): prepare a registered test of the logage form (claim C-072). Script `sim/logage_preflight.py` (self-test PASS, `results/logage_preflight_selftest.txt`).
+- **Read:** the design of the pooled NHANES 1999-2014 sample only; every death is simulated; the outcome column is not read.
+- **Worlds:** 100 null (C2, E21 numbers) and 100 alternative (former smokers follow h_n + (A/T)^beta (h_c - h_n), beta 5.3334 frozen in `results/gt7_logage_log.txt`; r scaled to equal expected deaths); seed 5301; 7 processes; checkpoint `results/checkpoints/logage_preflight.jsonl` (a resumed run is the same run).
+- **Test:** fit C2 by `sim/cell_fast_fit.py` (BFGS gtol 1e-5, 200 iterations, Nelder-Mead polish, start at the E21 numbers); S = (observed - expected)/sqrt(expected) among former smokers 10 or more years after stopping; one-sided.
+- **Rule:** threshold on -S = max(1.645, 95th percentile of -S in null worlds); type I error at most 0.08; power at least 0.80; otherwise NOT REGISTRABLE on this sample. S by age at stopping (before 50, 50 or later) is a read-out, not a gate.
+- **Disclosed before the run:** the sample is not virgin for this question. E17 S7 already showed observed/expected of 0.91, 0.93, 1.04 by time since stopping under C2 on 2005-2014, which makes a rejection of C2 unlikely;
+  the published curves are for lung cancer and NHANES gives all-cancer death (dilution); the logage family was chosen after earlier failures were seen. A registration on this sample would therefore be a test of a foreseeable outcome and must say so.
+- Command, one run: `OMP_NUM_THREADS=1 TMPDIR=/mnt/data/xdev-cache/tmp PYTHONPATH=/mnt/data/xdev-cache/pylib-net python3 -P sim/logage_preflight.py /mnt/data/xdev-cache/elenchus-geo/nhanes/pool > results/logage_preflight_log.txt`
