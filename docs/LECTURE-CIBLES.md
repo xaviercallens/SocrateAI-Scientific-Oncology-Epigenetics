@@ -72,3 +72,10 @@ Règle et script déposés avant que les chiffres soient lus (`program/TARGETS-V
   Aucune des trois formes figées ne passe : C2 garde le plateau mais ne baisse pas assez ; logage et le taux constant baissent trop vite au début et trop lentement ensuite.
 - **Wakai 2001** (Japon, hommes, mortalité ; [DOI](https://doi.org/10.1111/j.1349-7006.2001.tb01167.x)) : ne correspond pas à la définition figée (tranches d'âge différentes entre deux tableaux) ; écartée. Une relecture exploratoire ne départage rien (trop peu de décès).
 - Piste, vue après coup donc non testée : un plateau suivi d'une chute rapide (délai puis décroissance).
+
+## 7. Forme « délai puis chute », testée à l'aveugle sur CHANCES (revendication C-076)
+
+Plan des formes, règle et ajustement déposés avant de lire la source ([DOI](https://doi.org/10.1186/s12916-016-0607-5), 19 cohortes européennes et américaines).
+- Part de l'excès restant : 56,7 %, 27,5 %, 8,0 % (incidence) et 67,1 %, 34,3 %, 10,2 % (mortalité) à moins de 10 ans, 10 à 19 ans, 20 ans et plus.
+- « Délai puis chute » et le taux constant passent (5 lignes sur 6) ; la forme Weibull échoue (3 sur 6). Le taux constant, plus simple, n'est pas battu.
+- La forme de Park (plateau puis chute) ne se retrouve pas ici : elle vient peut-être de son plan d'étude.

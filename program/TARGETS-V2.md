@@ -79,3 +79,7 @@ they move to calibration or consistency for any later round, and new held-out sl
 - Share = (HR_k x HR_c - 1)/(HR_c - 1). Interval: from the HR_k interval with HR_c fixed (declared). Model t: 5, 15 and 25 years (25 declared for ">= 20"); 3 and 7 for the first bin, 22 and 30 for the last as sensitivity.
 - Disclosed: the years-since rows exclude some cohorts that the never/current rows include (stated by the selection agent); the HRs are pooled random-effects estimates; this is not corrected.
 - Verdict: a form passes H3 if at least 4 of the 6 rows (2 outcomes x 3 bins) are inside at the central t and at least 3 of 6 at each sensitivity choice. A 2-number form is preferred over the constant-rate rival only if it passes H3 where the rival fails. No clinical claim.
+
+## 8. Status after V2 round 1 (iteration 92)
+
+H3 (CHANCES) is now SEEN. Results: lag-then-decay and constant rate pass H3, weibull fails, no two-number form preferred (claim C-076). Any later round needs a new blind source.
