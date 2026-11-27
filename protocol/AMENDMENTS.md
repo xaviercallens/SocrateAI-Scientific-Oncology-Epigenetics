@@ -2388,3 +2388,14 @@ Plan, predictions and rule 55b66a7 before extraction; extraction by a separate a
   - The disagreement is between the calibration target and the held-out trials, before it is about any mechanism. A growth-slowing aspirin effect that is large within 10 years is not supported.
   - Not tested: a late effect, after 10 years and for colorectal cancer, which long follow-ups report.
   - Not corrected: populations, dose (WHS every other day), adherence. No clinical claim.
+
+## S3 round 3: late aspirin effect, design table, rule then read (iterations 103-104)
+
+Plan and rule b8d12cd before extraction; extraction by a separate agent (`results/s3_round3_extracted.json`, not checked by a person); one read `results/s3_round3_read_log.txt`.
+- **Design-only (no target):** in C2, no cell property acted on by aspirin gives a late-only effect.
+  - Initiation: under 0.5 % at any time.
+  - Conversion: immediate effect, with a rebound after stopping.
+  - Promotion: the effect starts during treatment and the late effect is tied to the early one. With 5 years of aspirin, early 0.95 gives late 0.927.
+- **WHS, post-trial (held out):** published total-cancer HR 0.93 (0.85-1.02). Calibrated on the trial period (1.00), C2 predicts 1.000 (band 0.90-1.10). It is inside, but so are the rival (late = early) and no effect: **NOT SEPARATED.**
+- **ASPREE extended follow-up:** the full text could not be opened, so the source is dropped under section 3.4. It was not replaced by the abstract, and its abstract was not read by the main session.
+- **Reading:** C2 is not contradicted by WHS's late period, but WHS cannot separate it from a constant effect or from no effect. With one usable source the tied form does not survive the V2 bar of two. The late, colorectal-specific effect that long follow-ups report cannot be checked here, because C2 is all-site. Not corrected: women only, every-other-day dose, opting in, post-trial aspirin use. No clinical claim.

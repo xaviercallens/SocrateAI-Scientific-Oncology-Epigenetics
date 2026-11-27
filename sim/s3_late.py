@@ -157,6 +157,8 @@ def read(path):
     js = json.loads(Path(path).read_text())
     print("S3 ROUND 3 HELD-OUT READ (once): late effect tied to the early effect by C2 (promotion slot), rival 'late = early' and reference 'late = 1'")
     for name, e in js["sources"].items():
+        if e.get("unavailable"):
+            print(f"\n{name}: full text unavailable -> dropped (recorded, not replaced by the abstract)"); continue
         des, out = tied_predict(e)
         E = e["early_incidence"]; Li = e.get("late_incidence"); Ld = e.get("late_death")
         print(f"\n{name}: ages {des['ages'][0]:.0f}-{des['ages'][-1]:.0f}, men {des['male']:.2f}, {des['ttreat']} y on aspirin; early (calibration, 0-{e['design']['early_end']} y) {E['value']} ({E['lo']}-{E['hi']})")

@@ -62,3 +62,7 @@ With SEER's time to death (mean 3.6 years), the year-5 death OR lands at the edg
 ## Addendum (2026-11-27): two more blind aspirin trials (C-081)
 
 ASCEND (1.01) and WHS (1.00) show no fall in new cancers over 7-10 years, where the model calibrated on Rothwell predicted 0.83 and 0.76. With JPPP (1.24), three of three blind trials contradict the calibration. A "detection" rescue needs an implausible 97 % of cancers found 2 years early and still fails WHS. The problem is the calibration target as a general property of aspirin, before any mechanism.
+
+## Addendum (2026-11-27): late aspirin effect (C-082)
+
+C2 cannot produce a late-only effect: whatever cell property aspirin acts on, a late effect comes with an early one. WHS's post-trial period (0.93, 0.85-1.02) agrees with the model's 1.00 but also with no effect. The aspirin track now needs site-specific (colorectal) modelling or data with more events; adding parameters to C2 is not supported by these reads.

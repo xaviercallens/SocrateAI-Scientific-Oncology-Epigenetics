@@ -91,3 +91,7 @@ SEER Table 2.9 (time to death, input not target) and JPPP (PMID 30046729, held-o
 ## 10. Status after S3 round 2 (iterations 101-102)
 
 ASCEND and WHS (trial period, new cancers) are now SEEN. F1 fails JPPP, ASCEND and WHS; the detection form D does not survive (C-081). The calibration target asp_inc3 (Rothwell, OR 0.76) disagrees with all three blind trials: a later rule should treat it as source-specific, not as a property of aspirin. Any later aspirin round needs a new blind source.
+
+## 11. Status after S3 round 3 (iterations 103-104)
+
+WHS post-trial (total cancer) is now SEEN; ASPREE extended follow-up was dropped (text not openable) and stays unread. C-082: C2 cannot give a late-only aspirin effect; WHS cannot separate the tied form from no effect.
