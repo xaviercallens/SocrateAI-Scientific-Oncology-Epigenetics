@@ -2376,3 +2376,15 @@ Source chosen blind: JPPP cancer sub-analysis, PMID 30046729, outside Rothwell's
   - Possible reasons were not tested: detection through bleeding in an open-label trial (not checked against the trial's discussion), an older population (mean age 70.6), a Japanese population, a short follow-up.
   - Not used, as it is not a target: cancer deaths after year 5 (5 against 16, "data not shown").
   - One source only; V2 needs two for a survivor. No clinical claim.
+
+## S3 round 2: ASCEND and WHS held out, detection form D (iterations 101-102)
+
+Plan, predictions and rule 55b66a7 before extraction; extraction by a separate agent (`results/s3_round2_extracted.json`, main texts only, not checked by a person); one read `results/s3_round2_read_log.txt`.
+- **Published (new cancers):** ASCEND rate ratio 1.01 (0.92-1.11), 897 against 887; WHS trial period HR 1.00 (0.93-1.07), 1568 against 1568. Cancer death is not in either open main text (supplement or appendix only): T2 is missing for both, recorded.
+- **F1 (one multiplier on g, calibrated on Rothwell's incidence OR 0.76):** predicted 0.829 and 0.759, outside both intervals at every follow-up. **F1 fails ASCEND and WHS, and JPPP (C-080): three of three placebo-era trials.**
+- **D (earlier diagnosis, delta calibrated on JPPP):** it needs delta 0.97 at L 2 years, which is implausible, and cannot reach JPPP at all at L 1. It is inside ASCEND (1.064) but FRAGILE (out at 6 years), and fails WHS (0.928; FRAGILE). It does not survive. By the letter of the rule it is "preferred over F1", but only on ASCEND, where the null ratio 1.0 is also inside: **not separated from no effect.** No support for a detection mechanism.
+- **Reading:**
+  - In three trials chosen blind (JPPP, ASCEND, WHS: 5 to 10 years, about 70,000 people), aspirin shows no fall in new cancers. The model calibrated on Rothwell's incidence OR 0.76 predicts a clear fall in all three.
+  - The disagreement is between the calibration target and the held-out trials, before it is about any mechanism. A growth-slowing aspirin effect that is large within 10 years is not supported.
+  - Not tested: a late effect, after 10 years and for colorectal cancer, which long follow-ups report.
+  - Not corrected: populations, dose (WHS every other day), adherence. No clinical claim.

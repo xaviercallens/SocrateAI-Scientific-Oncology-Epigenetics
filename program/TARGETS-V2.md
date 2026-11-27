@@ -87,3 +87,7 @@ H3 (CHANCES) is now SEEN. Results: lag-then-decay and constant rate pass H3, wei
 ## 9. Status after S3 (iterations 95-100)
 
 SEER Table 2.9 (time to death, input not target) and JPPP (PMID 30046729, held-out) are now SEEN. Results: C-079 (consistency, fragile at the edge), C-080 (F1 fails JPPP on new cancers: HR 1.24 published, 0.88 predicted). Any later aspirin round needs a new blind source.
+
+## 10. Status after S3 round 2 (iterations 101-102)
+
+ASCEND and WHS (trial period, new cancers) are now SEEN. F1 fails JPPP, ASCEND and WHS; the detection form D does not survive (C-081). The calibration target asp_inc3 (Rothwell, OR 0.76) disagrees with all three blind trials: a later rule should treat it as source-specific, not as a property of aspirin. Any later aspirin round needs a new blind source.

@@ -58,3 +58,7 @@ With the fixed 5-year lag replaced by an exponential time to death among fatal c
 ## Addendum (2026-11-27): external time to death and a held-out aspirin trial (C-079, C-080)
 
 With SEER's time to death (mean 3.6 years), the year-5 death OR lands at the edge of the published interval (0.79-0.83 against 0.49-0.82): fragile. On a trial chosen blind outside Rothwell's sets (JPPP, Japan, aged 60-85), the model predicted fewer new cancers with aspirin (0.88) while the trial reports more (HR 1.24, 1.06-1.46): the model fails. A growth-slowing effect cannot produce an excess, as with ASPREE.
+
+## Addendum (2026-11-27): two more blind aspirin trials (C-081)
+
+ASCEND (1.01) and WHS (1.00) show no fall in new cancers over 7-10 years, where the model calibrated on Rothwell predicted 0.83 and 0.76. With JPPP (1.24), three of three blind trials contradict the calibration. A "detection" rescue needs an implausible 97 % of cancers found 2 years early and still fails WHS. The problem is the calibration target as a general property of aspirin, before any mechanism.
