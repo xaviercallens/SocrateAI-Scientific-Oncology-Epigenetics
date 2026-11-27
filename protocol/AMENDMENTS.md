@@ -2407,3 +2407,9 @@ Owner chose "option 1" (colorectal aspirin model, blind source, P0 first) on 202
 - **P0 (`sim/s3c_p0_power.py`, self-test PASS, log `results/s3c_p0_power_log.txt`, claim C-083):** expected control cases 74-171 over 12 years against 355 needed for HR 0.80. Power at most 0.49 (HR 0.80), 0.10 (HR 0.93). **NOT REGISTRABLE on PHS.**
 - **Disclosed deviation:** script and decision rule were not committed before the run. The calculation reads no outcome.
 - **Reading:** a colorectal held-out test needs far more colorectal events than any one independent trial gives here. Options for the owner are pooled sources (Rothwell 2010 is seen), cohorts of 100,000 or more (NHS, CPS-II: observational, dose by self-report), or no held-out test and a consistency read only.
+
+## S3c: dedicated colorectal model, base fit fails its acceptance (iterations 106-107)
+
+Plan and rule 0a5dfe5, script and self-test (PASS) before any fit; round 1 fails rule 1 (0.247 men, 0.307 women, `results/s3c_colon_log.txt`); round 2 rule committed after a look at the residuals (50-54 left out: screening-onset jump in SEER), run `results/s3c_colon_round2_log.txt`: men 0.136 accepted, **women 0.195 rejected** (claim C-084). The rule says stop: the aspirin calibration and the consistency reads were **not run**, and no further rule change was made in this session.
+- **Reading:** a smooth constant-coefficient two-stage model does not follow the colorectal age curve (a young-age flattening, an excess at 45-54 from screening) within the declared tolerance. No aspirin number was involved.
+- **Options (owner):** (a) round 3 restricted to ages 55 and above, the range of the aspirin follow-ups, a second rule change after seeing data, to be disclosed as such; (b) add an age-dependent initiation rate (one more number per sex), declared before the run; (c) stop the colorectal model here.
