@@ -71,3 +71,11 @@ The main session has read no result of the two sources below. Excluded on purpos
 
 H2 (Park 2024) read once: no frozen form passes (claim C-075). H1 (Wakai 2001) dropped under section 3.4 (bands do not match). Both sources are now SEEN:
 they move to calibration or consistency for any later round, and new held-out slots need a new blind selection. Next blind candidates named by the selection agent: Ordóñez-Mena 2016 (CHANCES, PMID 27044418) and the unverified fallbacks.
+
+## 7. Held-out source for V2 round 1, frozen before its numbers are read
+
+**H3. Ordóñez-Mena et al. 2016, CHANCES consortium** (PMID 27044418, PMC4820956, doi 10.1186/s12916-016-0607-5). 19 cohorts in Europe and the USA, both sexes, older adults; lung cancer incidence and mortality separately. Chosen blind (section 5); no result of it has been read by the main session.
+- Rows: Table 2, lung cancer, incidence and mortality: hazard ratio of current against never smokers (HR_c), and hazard ratios against current smokers for years since cessation <= 9, 10-19, >= 20 (HR_k).
+- Share = (HR_k x HR_c - 1)/(HR_c - 1). Interval: from the HR_k interval with HR_c fixed (declared). Model t: 5, 15 and 25 years (25 declared for ">= 20"); 3 and 7 for the first bin, 22 and 30 for the last as sensitivity.
+- Disclosed: the years-since rows exclude some cohorts that the never/current rows include (stated by the selection agent); the HRs are pooled random-effects estimates; this is not corrected.
+- Verdict: a form passes H3 if at least 4 of the 6 rows (2 outcomes x 3 bins) are inside at the central t and at least 3 of 6 at each sensitivity choice. A 2-number form is preferred over the constant-rate rival only if it passes H3 where the rival fails. No clinical claim.
