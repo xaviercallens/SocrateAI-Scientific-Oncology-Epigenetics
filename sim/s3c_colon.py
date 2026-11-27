@@ -170,8 +170,8 @@ def run(full=True):
             keep = ages >= 55                              # variant a: only ages 55 and above
         p, err, res = fit_sex(ages[keep], rates[keep])
         base[sx] = p
-        full = np.log(np.interp(ages, SG, haz(cumhaz(p)))) - np.log(rates)
-        print(f"  {sx}: r {p[0]:.3e}, g {p[1]:.4f}, rho {p[2]:.3e}; max |log error| {err:.3f} on {keep.sum()} groups {'OK' if err < 0.15 else 'FAIL'}; left out: {dict(zip(ages[~keep].astype(int).tolist(), full[~keep].round(2).tolist()))}; params {len(p)}")
+        resid_all = np.log(np.interp(ages, SG, haz(cumhaz(p)))) - np.log(rates)
+        print(f"  {sx}: r {p[0]:.3e}, g {p[1]:.4f}, rho {p[2]:.3e}; max |log error| {err:.3f} on {keep.sum()} groups {'OK' if err < 0.15 else 'FAIL'}; left out: {dict(zip(ages[~keep].astype(int).tolist(), resid_all[~keep].round(2).tolist()))}; params {len(p)}")
         stop |= err >= 0.15
     if stop:
         print("BASE FIT NOT ACCEPTED: stop (recorded)."); return 1
