@@ -2413,3 +2413,11 @@ Owner chose "option 1" (colorectal aspirin model, blind source, P0 first) on 202
 Plan and rule 0a5dfe5, script and self-test (PASS) before any fit; round 1 fails rule 1 (0.247 men, 0.307 women, `results/s3c_colon_log.txt`); round 2 rule committed after a look at the residuals (50-54 left out: screening-onset jump in SEER), run `results/s3c_colon_round2_log.txt`: men 0.136 accepted, **women 0.195 rejected** (claim C-084). The rule says stop: the aspirin calibration and the consistency reads were **not run**, and no further rule change was made in this session.
 - **Reading:** a smooth constant-coefficient two-stage model does not follow the colorectal age curve (a young-age flattening, an excess at 45-54 from screening) within the declared tolerance. No aspirin number was involved.
 - **Options (owner):** (a) round 3 restricted to ages 55 and above, the range of the aspirin follow-ups, a second rule change after seeing data, to be disclosed as such; (b) add an age-dependent initiation rate (one more number per sex), declared before the run; (c) stop the colorectal model here.
+
+## S3c round 3: variants a and b, colorectal aspirin consistency read (iterations 108-109)
+
+Rules 780dcdc before the runs; a variable name clash crashed the first launch after the accepted base fits and was fixed (`sim/s3c_colon.py`) without a rule change; logs `results/s3c_colon_round3a_log.txt` and `..._round3b_log.txt`; claim C-085.
+- **Base fits accepted in both forms** (a: ages 55+, 0.037/0.050; b: age-dependent initiation, 0.053/0.071). Known misfit: in (a) the model overshoots under 50 (up to +0.83 at 30-34), in (b) it undershoots 50-54 (-0.22, -0.26, screening).
+- **Aspirin on clone growth passes both consistency reads in both forms, FRAGILE and NOT SEPARATED from a constant effect of 0.80.** Initiation cannot reach 0.80; conversion fails (a) or is unreachable (b).
+- **Reading:** the colorectal model removes the all-site obstacle of C-080 to C-082 but does not give the late-only pattern the published 0.58 suggests: the early ratio is 0.81-0.84. Both reads are on seen numbers.
+- **Not done:** the control-event count for a future test (plan item 7). Recommended next: that count from these design outputs, then P0 on a larger cohort source (owner decision).
