@@ -1,6 +1,7 @@
 ## 6. Leads for future work and adaptation (none is a result)
 
-1. **A model variant that removes only exposure-attributable clones** (G-T7 round 2 noted negative shares when removal acts on all clones): untried; targets and pass rule in `program/TREATMENT-GOAL.md` section 9 stay fixed, so a new mechanism is judged on the same held-out targets (and the
+1. **Pre-register a `logage`-type form** (round 3, C-072) with window and onset stated, on data not yet seen: see `docs/GT7-SYNTHESIS.md` section 5. (Also untried:
+   **a model variant that removes only exposure-attributable clones** (G-T7 round 2 noted negative shares when removal acts on all clones): untried; targets and pass rule in `program/TREATMENT-GOAL.md` section 9 stay fixed, so a new mechanism is judged on the same held-out targets (and the
    hold-out is no longer virgin: say so). Add the half-life by age as a function of stop age and a deepening aspirin effect as explicit targets.
 2. **Retrieve and read the full texts** behind the treatment track (abstract-level only so far): Thun 2013 (PMC3632080) for the lung share of cancer deaths in smokers (site-mix conversion), the later ATBC and CARET follow-ups (to unblock G-T4), prostate-specific death in PCPT, CTT statin rate ratios.
 3. **Sites.** NHANES linked mortality has the leading cause only. Data with the site (SEER-linked cohorts, UK Biobank under its own governance) would let C2 be fitted organ by organ without the dilution declared in G-T2.

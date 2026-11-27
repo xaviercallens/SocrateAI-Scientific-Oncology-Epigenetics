@@ -1,0 +1,46 @@
+# G-T7 synthesis: ten extensions of cell model C2 against published cessation and aspirin curves
+
+Drafted 2026-11-27 by a language model, not reviewed by a human. Hypothesis generation only. No clinical claim, no treatment advice. All numbers are deterministic model calculations; no outcome data were read.
+
+## 1. Question
+Cell model C2 (E17/E21: initiation r, clone growth g about 0.088, conversion rho, fixed 5-year lag; smoking multiplies g by 1.245) with the exposure acting on growth only fails two published curves (claims C-069, C-070): the smoking excess left 10 years after stopping (model about 80 %, published 36.9 %) and the aspirin cancer-death OR from year 5 (model 0.925, published 0.63). G-T7 asks for the smallest extension (at most 2 extra numbers) that reproduces the calibration targets and then the held-out ones.
+
+## 2. Targets (fixed before any fit, `program/TREATMENT-GOAL.md` section 9)
+| Role | Target | Value / interval | Source |
+|---|---|---|---|
+| Calibration | share of smoking excess left at 1, 5, 10, 15 y after stopping | 81.4, 57.2, 36.9, 26.7 % | PMID 32603182 |
+| Calibration | aspirin incidence OR from year 3 / cancer-death OR overall | 0.76 / 0.85 | PMID 22440946 |
+| Held out | half-life of the excess, stop under 50 / at 70 and over | 6.98 y / 12.99 y (+-30 % tolerance declared by the workflow) | PMID 23764305 |
+| Held out | aspirin cancer-death OR from year 5 | 0.63 (0.49-0.82) | PMID 22440946 |
+Pass rule: all calibration and held-out targets inside intervals, at most 2 extra numbers, identifiable, not matched by a one-number rival, critic finds no break.
+
+## 3. Results by mechanism
+| Round | Key | Idea | Calibration | Held-out | Verdict |
+|---|---|---|---|---|---|
+| 1 | lethal | lethality of arriving malignancies + lag spread | 4/6 | 1/3 | unreachable |
+| 1 | regrate | clone regression | 2/6 | 1/3 | unreachable |
+| 1 | depfrac | promotion-dependent fraction | 6/6 | 2/3 (u50 out) | refuted as description |
+| 1 | convert | exposure acts on conversion | 6/6 | 0/3 | refuted as description |
+| 2 | lethclass | two clone classes, different case-fatality | 6/6 | 1/3 | refuted as description |
+| 2 | recolonise | graded replacement of clones | 6/6 | 1/3 | refuted as description |
+| 2 | memory | conversion-competence memory | 6/6 | 1/3 | refuted as description |
+| 3 | freeze | growth frozen after stopping | 6/6 | 2/3 (o70 not reached) | refuted as description |
+| 3 | durscale | duration-scaled decay | 6/6 | 2/3 (u50 4.52 y) | refuted as description |
+| 3 | logage | decay rate falls with attained age | 6/6 | 3/3 | not a survivor (descriptive, contaminated, flat profile, rival) |
+
+## 4. Interpretation
+- Removing or reprogramming one pool of clones after exposure ends collapses to about 23 % removed and gives half-lives too short (3.3-3.7 y at 40, 8.2 y at 70).
+- The published half-lives grow with age at stopping (ratio 1.86). `logage` gets 5.55 and 9.72 y (ratio 1.75) and an aspirin year-5 OR of 0.666, but its smoking leg is a one-parameter curve (share equals weight w to 1e-14), the family was chosen after earlier half-lives were seen, theta is unidentified, a constant-rate rival fits calibration equally, and the aspirin held-out equals theta x 0.9253 so it depends on the window (6 y gives 0.25).
+- Reading: the curves point to a decay that slows with attained age and to an aspirin effect that deepens with time. This says what a model needs, not which biology is true, and nothing here is a clinical statement.
+
+## 5. For future work
+1. Pre-register a `logage`-type form on data not yet seen: state window (8 y), onset (5 y), tolerance and the rival before the run; run rule P0 first (`.claude/skills/p0-preflight`).
+2. Untried: remove only exposure-attributable clones; make half-life tolerance a published interval (retrieve full text of PMID 23764305).
+3. Unblock G-T4/G-T5: later ATBC/CARET follow-ups and exposure variables.
+4. Adaptation: `.claude/workflows/gt7-mechanism-loop.js` takes `{rounds, startRound, date, prior}`; targets are the `CAL` and `HOLD` constants at its top; swap them to apply the loop to another exposure.
+
+## 6. Reproduce (seconds each, no data)
+`python3 -P sim/gt7_<key>.py --selftest` then `python3 -P sim/gt7_<key>.py` for key in lethal regrate depfrac convert lethclass recolonise memory logage freeze durscale. Logs `results/gt7_<key>_log.txt`, self-tests `results/gt7_<key>_selftest.txt`, round reports `results/gt7_round1.md` to `gt7_round3.md`. Prerequisites: `sim/cell_level_model.py`, `sim/gt2_relax.py`, `sim/e47_threshold_preflight.py`. Ledger: C-069 to C-072 (`python3 sim/check_ledger.py`). Amendments: `protocol/AMENDMENTS.md` (G-T7 and round 3).
+
+## 7. References
+PMID 32603182 (smoking cessation, share of excess by years since stopping); PMID 23764305 (half-life of the excess by age at stopping); PMID 22440946 (aspirin trials, incidence and death OR). Abstract-level reading only for all three.

@@ -37,7 +37,7 @@ script with self-test, independent audit, one run, amendments in `protocol/AMEND
   Tissue topology of T cells adds nothing beyond density (E50, refuted for HR of 1.25 per SD or more).
 - **Many candidate factors fail.** Epigenetic measures, disruptor mixtures, gamma-GT, the 32-marker panel and several others did not pass their pre-registered bars (E11, E18, E34, E35, E37). Refuted means "no effect as large as the registered one", not "no effect".
 - **Treatment track (G-T1 to G-T7).** A growth-only reading with a fixed 5-year lag predicts that about 80 % of the smoking excess remains 10 years after stopping (published 36.9 %, C-069) and an aspirin cancer-death OR of 0.925 from year 5 (published 0.63, C-070).
-  Seven extensions with at most two extra numbers acting on initiated clones were fitted to six calibration targets and read once on three held-out targets: **none survives** (C-071). The published curves seem to want a longer tail that grows with age at stopping and a deepening of the aspirin
+  Ten extensions with at most two extra numbers (seven in rounds 1-2, three in round 3) were fitted to six calibration targets and read once on three held-out targets: **none survives** (C-071, C-072). One round-3 form (`logage`, decay rate falling with attained age) lands inside all three held-out targets but is a descriptive curve chosen after the earlier failures were known (see `docs/GT7-SYNTHESIS.md`). The published curves seem to want a longer tail that grows with age at stopping and a deepening of the aspirin
   effect over time, which none of these single-pool forms produces. This is a statement about model structure, not about any drug or person.
 - **Honesty limits.** Many logs were produced by scripts and critiqued by language-model agents only; held-out targets in G-T7 are few and partly declared after seeing earlier failures; E17's years-since-quitting readout was already seen; the NHANES outcome is cause-of-death group, with no cancer site and no treatment variable.
 
@@ -141,6 +141,7 @@ Tier: A kernel-checked, C computed once by a script and audited by language-mode
 | C-069 | C | G-T2 (treatment track, model-only, no data): model C2 with growth-only action of smoking and a fixed 5-year lag predicts that about 75-82 % of the smoking excess in cancer-death rate remains 10 years after stopping (stop at 40, ... | `results/gt2_prediction_log.txt` | `python3 -P sim/gt2_prediction.py` |
 | C-070 | C | G-T3 (treatment track, model-only, no data): aspirin read as one multiplier on clonal growth g and calibrated only on the published incidence odds ratio 0.76 (PMID 22440946) needs g x0.42 (8-year window) and predicts a ... | `results/gt3_aspirin_prediction_log.txt` | `python3 -P sim/gt3_aspirin_prediction.py` |
 | C-071 | C | G-T7 (treatment track, model-only, no data): seven extensions of cell model C2 with at most two extra numbers acting on initiated clones or on the lag (lethality of arriving malignancies, clone regression, promotion-dependent ... | `results/gt7_round2.md` | `workflow .claude/workflows/gt7-mechanism-loop.js ; python3 -P sim/gt7_KEY.py` |
+| C-072 | C | G-T7 round 3 (model-only, no data): three further forms with two extra numbers (logage: exposure-attributable excess relaxing with a clearance rate that falls with attained age; freeze: clone growth frozen after stopping; ... | `results/gt7_round3.md` | `workflow .claude/workflows/gt7-mechanism-loop.js ; python3 -P sim/gt7_KEY.py` |
 
 ## 5. Verdict table of the pre-registered tests (from `program/GOAL.md`)
 
@@ -200,7 +201,8 @@ Tier: A kernel-checked, C computed once by a script and audited by language-mode
 
 ## 6. Leads for future work and adaptation (none is a result)
 
-1. **A model variant that removes only exposure-attributable clones** (G-T7 round 2 noted negative shares when removal acts on all clones): untried; targets and pass rule in `program/TREATMENT-GOAL.md` section 9 stay fixed, so a new mechanism is judged on the same held-out targets (and the
+1. **Pre-register a `logage`-type form** (round 3, C-072) with window and onset stated, on data not yet seen: see `docs/GT7-SYNTHESIS.md` section 5. (Also untried:
+   **a model variant that removes only exposure-attributable clones** (G-T7 round 2 noted negative shares when removal acts on all clones): untried; targets and pass rule in `program/TREATMENT-GOAL.md` section 9 stay fixed, so a new mechanism is judged on the same held-out targets (and the
    hold-out is no longer virgin: say so). Add the half-life by age as a function of stop age and a deepening aspirin effect as explicit targets.
 2. **Retrieve and read the full texts** behind the treatment track (abstract-level only so far): Thun 2013 (PMC3632080) for the lung share of cancer deaths in smokers (site-mix conversion), the later ATBC and CARET follow-ups (to unblock G-T4), prostate-specific death in PCPT, CTT statin rate ratios.
 3. **Sites.** NHANES linked mortality has the leading cause only. Data with the site (SEER-linked cohorts, UK Biobank under its own governance) would let C2 be fitted organ by organ without the dilution declared in G-T2.
