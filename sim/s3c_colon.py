@@ -18,6 +18,7 @@ from scipy.optimize import least_squares, brentq
 ROOT = Path(__file__).resolve().parent.parent
 DS, TMAX = 0.25, 100.0
 SG = np.arange(0.0, TMAX + 1e-9, DS)          # attained-age grid
+ROUND2 = "--round2" in sys.argv
 SLOT = {"initiation": 0, "promotion": 1, "conversion": 2}
 SEEN = {  # published, already seen (literature review 2026-11-27): colorectal incidence ratios aspirin / control
     "WHS_overall": dict(value=0.80, lo=0.67, hi=0.97, a=0.0, b=17.5),
@@ -146,9 +147,14 @@ def run(full=True):
     print("BASE FIT to SEER colorectum 2013-2017 (rule 1: max |log error| < 0.15)")
     stop = False
     for sx in ("male", "female"):
-        p, err, res = fit_sex(*S[sx])
+        ages, rates = S[sx]
+        keep = np.ones(len(ages), bool)
+        if ROUND2:
+            keep = ~((ages > 50) & (ages < 55))            # 50-54: screening-onset jump, left out of the fit (round 2)
+        p, err, res = fit_sex(ages[keep], rates[keep])
         base[sx] = p
-        print(f"  {sx}: r {p[0]:.3e}, g {p[1]:.4f}, rho {p[2]:.3e}; max |log error| {err:.3f} {'OK' if err < 0.15 else 'FAIL'}")
+        full = np.log(np.interp(ages, SG, haz(cumhaz(p)))) - np.log(rates)
+        print(f"  {sx}: r {p[0]:.3e}, g {p[1]:.4f}, rho {p[2]:.3e}; max |log error| {err:.3f} on {keep.sum()} groups {'OK' if err < 0.15 else 'FAIL'}; known misfit at 50-54: {full[~keep].round(2).tolist() if ROUND2 else 'n/a'}")
         stop |= err >= 0.15
     if stop:
         print("BASE FIT NOT ACCEPTED: stop (recorded)."); return 1

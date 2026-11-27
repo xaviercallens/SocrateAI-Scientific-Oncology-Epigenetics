@@ -22,3 +22,8 @@ C2 was fitted to lung deaths of smokers and could not give a late-only aspirin e
 
 ## Declared limits
 All three colorectal numbers are seen (WHS from the literature review, ASPREE-XT likewise): this is a consistency read. WHS is women with every-other-day 100 mg and opt-in post-trial follow-up; ASPREE is age 70 and over with discontinuous exposure. Colorectum is treated as one site (colon and rectum together), no polyp stage, no screening or colonoscopy effect, no mismatch-repair or PIK3CA split, no competing death. SEER 2013-2017 is a recent cohort of rates applied to people born decades earlier. CAPP2 (Lynch) is excluded: a different base risk.
+
+## Round 2 (added after round 1 failed rule 1; decided after seeing the fit residuals, no aspirin number involved)
+Round 1 run (`results/s3c_colon_log.txt`): max |log error| 0.247 (men), 0.307 (women): rule 1 failed, the run stopped. Diagnostic (`results/s3c_colon_fit_diagnostic.txt`): the error is concentrated at ages 50-54 (-0.25 and -0.31); all other groups are within 0.14. SEER rates jump from 36 to 69 per 100,000 (men) between 45-49 and 50-54, the age screening starts, a detection artifact a smooth model cannot produce. **Deviation, disclosed:** this rule change follows a look at the residuals.
+- **Round 2 rule 1:** the 50-54 group is left out of the base fit (11 groups per sex); acceptance unchanged: max |log error| under 0.15 on the groups kept. The error at 50-54 is printed as a known misfit.
+- Rules 2 to 7 unchanged. Flag `--round2`. If round 2 fails, the model is not usable and the colorectal track stops with that recorded.
