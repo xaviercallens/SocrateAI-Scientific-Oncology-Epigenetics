@@ -69,6 +69,67 @@ def death_or(c, W, a, m, delta=None, k=1.0, kmode=None, pre=None):
     return deaths(s, it, a, W, m, delta, k, kmode) / deaths(s, ic, a, W, m, delta)
 
 
+def seer_m(R, horizon=20):
+    """Rule of results/s3_round1_plan.md section 'External m': R = {year: relative survival %} for years 1..horizon of one diagnosis period.
+    Excess deaths: F(t) = (1 - R(t)) / (1 - R(horizon)), R(0) = 100. m = mean time to death among excess deaths within the horizon (trapezoid);
+    also the median / ln 2 (exponential reading). Returns (m_mean, m_median_exp, F as {t: F})."""
+    r = {0: 100.0, **{int(k): float(v) for k, v in R.items() if int(k) <= horizon}}
+    ts = sorted(r)
+    if ts != list(range(horizon + 1)):
+        raise ValueError(f"years missing: need 0..{horizon}, got {ts}")
+    F = {t: (100 - r[t]) / (100 - r[horizon]) for t in ts}
+    m_mean = sum(1 - 0.5 * (F[t] + F[t + 1]) for t in ts[:-1])
+    t1 = next(t for t in ts if F[t] >= 0.5)
+    med = t1 - 1 + (0.5 - F[t1 - 1]) / (F[t1] - F[t1 - 1])
+    return m_mean, med / np.log(2), F
+
+
+def cdf_emp(F):
+    """Empirical CDF from {year: F}, linear between whole years, 1 beyond the horizon."""
+    ts = np.array(sorted(F)); fs = np.array([F[t] for t in ts])
+    return lambda x: np.interp(np.asarray(x, float), ts, fs, left=0.0, right=1.0)
+
+
+def death_or_emp(W, a, F, pre):
+    s, it, ic = pre
+    G_ = cdf_emp(F)
+    d = lambda inc: float((inc * (G_(W - s) - G_(a - s))).sum())
+    return d(it) / d(ic)
+
+
+def read_seer(path):
+    """Read once: results/s3_seer_survival.json -> m, then F1 at that m and the empirical form, windows 6, 8, 10."""
+    import json
+    js = json.loads(Path(path).read_text())
+    print("S3 EXTERNAL m — SEER Cancer Statistics Review 1975-2017, Table 2.9, all sites, relative survival (rule: results/s3_round1_plan.md)")
+    out = {}
+    for per in ("1990-1994", "1985-1989"):
+        m, mexp, F = seer_m(js["periods"][per])
+        out[per] = (m, mexp, F)
+        print(f"  period {per}: mean time to death among excess deaths within 20 y = {m:.2f} y ; median/ln2 = {mexp:.2f} y")
+    m, mexp, F = out["1990-1994"]
+    print("\nwindow ; multiplier ; F1 exp(mean m) year5 / overall ; F1 exp(median/ln2) ; empirical SEER F (secondary)")
+    verdict = {}
+    for W in (6, 8, 10):
+        c = G.calibrate(0.76, 5.0, W)
+        pre = incidence(c, float(W))
+        rows = {"exp_mean": (death_or(c, W, 5.0, m, pre=pre), death_or(c, W, 0.0, m, pre=pre)),
+                "exp_median": (death_or(c, W, 5.0, mexp, pre=pre), death_or(c, W, 0.0, mexp, pre=pre)),
+                "empirical": (death_or_emp(W, 5.0, F, pre), death_or_emp(W, 0.0, F, pre))}
+        for k, v in rows.items():
+            verdict[(W, k)] = inside(v[0], PUB5) and inside(v[1], PUBALL)
+        print(f"  {W:2d} ; {np.exp(-c):.3f} ; " + " ; ".join(f"{k} {v[0]:.3f}/{v[1]:.3f} {'BOTH IN' if verdict[(W, k)] else 'out'}" for k, v in rows.items()))
+    m2, mexp2, F2 = out["1985-1989"]
+    c = G.calibrate(0.76, 5.0, 8); pre = incidence(c, 8.0)
+    s = (death_or(c, 8, 5.0, m2, pre=pre), death_or(c, 8, 0.0, m2, pre=pre))
+    print(f"\n  sensitivity, period 1985-1989, window 8, exp(mean m {m2:.2f}): {s[0]:.3f}/{s[1]:.3f} {'BOTH IN' if inside(s[0], PUB5) and inside(s[1], PUBALL) else 'out'}")
+    prim = verdict[(8, "exp_mean")]
+    fragile = len({verdict[(W, 'exp_mean')] for W in (6, 8, 10)} | {verdict[(8, 'exp_median')], inside(s[0], PUB5) and inside(s[1], PUBALL)}) > 1
+    print(f"\nVERDICT: F1 at the external m (window 8, primary) {'CONSISTENT' if prim else 'NOT CONSISTENT'} with both published death ORs" + (" ; FRAGILE (changes across windows, m reading or period)" if fragile else " ; not fragile"))
+    print("Consistency only (aspirin numbers seen). Relative survival, all ages, US registry: not the trial populations. No clinical claim.")
+    return 0
+
+
 def selftest():
     ok = []
     c = G.calibrate(0.76, 5.0, 8)
@@ -92,6 +153,16 @@ def selftest():
     # (d) the check must fail if the delta is moved (planted fault on the lag)
     ok.append(abs(death_or(c, 8.0, 5.0, None, delta=3.0, pre=pre) - b5) > 3e-3)
     print(f"selftest (d) a point mass at 3 y does NOT reproduce lag 5: {ok[-1]}")
+    # (e) external-m rule on fake survival: R(t) = 50 + 50 exp(-t/2) must give m near 2 by both readings, and the empirical form near the exponential one
+    fake = {t: 50 + 50 * np.exp(-t / 2) for t in range(1, 31)}
+    mm, me, F = seer_m(fake)
+    ok.append(abs(mm - 2) < 0.1 and abs(me - 2) < 0.15)
+    ok.append(abs(death_or_emp(8.0, 5.0, F, pre) - death_or(c, 8.0, 5.0, 2.0, pre=pre)) < 0.01)
+    try:
+        seer_m({t: v for t, v in fake.items() if t != 7}); ok.append(False)       # a missing year must be refused
+    except ValueError:
+        ok.append(True)
+    print(f"selftest (e) external-m rule: m {mm:.3f}, median/ln2 {me:.3f} (both near 2); empirical = exponential; missing year refused: {all(ok[-3:])}")
     print("SELFTEST", "PASS" if all(ok) else "FAIL")
     return all(ok)
 
@@ -103,6 +174,8 @@ def inside(v, pub):
 def main():
     if "--selftest" in sys.argv:
         return 0 if selftest() else 1
+    if "--seer" in sys.argv:
+        return read_seer(sys.argv[sys.argv.index("--seer") + 1])
     print("S3 ROUND 1 — SURVIVAL MODULE IN PLACE OF THE FIXED LAG, ASPIRIN AS ONE MULTIPLIER ON g (deterministic; consistency read: all numbers seen)")
     print(f"  published (PMID 22440946): death OR from year 5 {PUB5}; overall {PUBALL}. k = {K} declared (PMID 22440947 abstract).")
     res = {}

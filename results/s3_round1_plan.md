@@ -39,3 +39,14 @@ Conventions are those of G-T3:
 
 - G-T3 had already given a year-5 OR of 0.838 at lag 3.
 - The self-test, run before this plan was committed, prints the m = 0 bound at window 8: **0.727**. The outcome of rule 1 was therefore known when this file was written: F1 is not excluded by the bound. The rule is kept anyway, so that the m threshold, F2 and the window sensitivity are read once from the full run.
+
+## External m, frozen before the numbers are read (step 1 of the next step)
+
+Source chosen blind by an agent that reported design facts only (it saw numbers and passed none on); the main session has read no value of it:
+**SEER Cancer Statistics Review 1975-2017, Table 2.9**, all cancer sites (invasive), relative survival (%) by year since diagnosis (1 to 30), SEER 9, all races, both sexes, all ages
+(https://seer.cancer.gov/archive/csr/1975_2017/results_single/sect_02_table.09.pdf). Other candidates (SEER*Explorer, NHS England) not used.
+- A separate agent copies the columns 1990-1994 (primary: the decade of the trials, long follow-up) and 1985-1989 (sensitivity), years 1 to 20, into `results/s3_seer_survival.json`, nothing else.
+- **m rule** (`seer_m` in the script): excess deaths F(t) = (1 - R(t))/(1 - R(20)); m = mean time to death among excess deaths within 20 years (trapezoid on whole years); the median/ln 2 as a second reading.
+- Read once (`--seer`): F1 at that m (exponential) at windows 6, 8, 10; the empirical SEER distribution as a secondary form; the 1985-1989 period as sensitivity.
+  **Verdict:** CONSISTENT if both death ORs are inside at window 8 with the mean m; FRAGILE if the verdict changes across windows, the median reading or the period.
+- Not corrected, declared: relative survival is not cause-specific; all ages, not 50-70; US registry, not the trial populations; deaths beyond 20 years ignored; the plateau R(20) is read as cure.
