@@ -83,3 +83,7 @@ they move to calibration or consistency for any later round, and new held-out sl
 ## 8. Status after V2 round 1 (iteration 92)
 
 H3 (CHANCES) is now SEEN. Results: lag-then-decay and constant rate pass H3, weibull fails, no two-number form preferred (claim C-076). Any later round needs a new blind source.
+
+## 9. Status after S3 (iterations 95-100)
+
+SEER Table 2.9 (time to death, input not target) and JPPP (PMID 30046729, held-out) are now SEEN. Results: C-079 (consistency, fragile at the edge), C-080 (F1 fails JPPP on new cancers: HR 1.24 published, 0.88 predicted). Any later aspirin round needs a new blind source.

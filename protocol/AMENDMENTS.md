@@ -2351,3 +2351,28 @@ Log `results/s3_survival_aspirin_log.txt`. Window 8, multiplier on g 0.418 (cali
 - **F1 (survival timing only, no extra aspirin effect):** from year 5 0.727, 0.744, 0.760, 0.790, 0.814, 0.845 and overall 0.811 to 0.907 for m 0, 0.5, 1, 2, 3, 5. Both inside for m up to 3 years; at m 2 inside at windows 6, 8 and 10 (not fragile); at m 3 the year-5 OR leaves the interval at window 6 (0.822).
 - **F2 (with the post-diagnosis factor 0.64):** year-5 OR inside for m 2 and above, but the overall death OR falls to 0.52-0.71, below 0.76, for every m: F2 overshoots in both variants.
 - **Reading:** the failure of G-T3 on cancer death (C-070) comes from the fixed 5-year lag, not from the single multiplier on g. With a realistic spread of time to death among fatal cases (mean 3 years or less), one multiplier calibrated on incidence alone gives death ORs inside both published intervals, though at the upper side of the year-5 one (0.79 against 0.63 at m 2). Adding the metastasis HR on top is too strong. Next step: read an external survival source to fix m (not fitted), then a blind aspirin source outside Rothwell's trial set for a held-out test. Consistency only, seen numbers, overlapping trials; no dose; no clinical claim.
+
+## S3: external time to death from SEER, rule then read (iterations 97-98)
+
+Source chosen blind (SEER Cancer Statistics Review 1975-2017, Table 2.9, all sites, relative survival); rule committed in 30c2139 before extraction; extraction by a separate agent (`results/s3_seer_survival.json`, pdftotext, not checked by a person); one read `results/s3_seer_read_log.txt`.
+- From the 1990-1994 column, the time to death among excess deaths within 20 years has a mean m of 3.59 years and a median/ln 2 of 1.87 years; the distribution is heavy-tailed.
+- **Primary verdict (exponential at the mean m, window 8): NOT CONSISTENT.** The year-5 death OR is 0.825, just above 0.82; overall 0.894 is inside.
+- **FRAGILE:**
+  - window 10 gives both inside;
+  - the median reading and the empirical SEER distribution give both inside at every window (0.787-0.801 from year 5);
+  - 1985-1989 gives 0.822, out.
+- Reading: with an external time to death, a single multiplier on g lands at the upper edge of the published year-5 interval. The fixed lag was most of the C-070 failure, but not all of the gap to 0.63 is closed. Consistency only, seen numbers.
+
+## S3: JPPP held-out test, rule then read (iterations 99-100)
+
+Source chosen blind: JPPP cancer sub-analysis, PMID 30046729, outside Rothwell's 2012 sets by date. Predictions and rule committed in 7b6f397, read script in 31828dd, both before the numbers were opened. Extraction by a separate agent (`results/s3_jppp_extracted.json`); one read: `results/s3_jppp_read_log.txt`.
+- **Published:**
+  - new cancers: HR 1.24 (1.06-1.46), 332 against 271;
+  - cancer-related death: HR 1.08 (0.85-1.38), 134 against 125.
+- **Predicted (frozen):** incidence 0.881 and death 0.901. T1 is outside, T2 inside. Over the sensitivity choices 0 or 1 of 2 are inside.
+- **Verdict: F1 FAILS JPPP (FRAGILE only between 0 and 1 of 2).** The null ratio 1.0 is outside the T1 interval, so the source is informative. Rival R0 also fails T2: it predicts no death within 5 years, and there were 259.
+- **Reading:**
+  - A multiplier on g of 1 or less cannot give more cancers in the aspirin arm. This is the same structural limit as ASPREE (C-070).
+  - Possible reasons were not tested: detection through bleeding in an open-label trial (not checked against the trial's discussion), an older population (mean age 70.6), a Japanese population, a short follow-up.
+  - Not used, as it is not a target: cancer deaths after year 5 (5 against 16, "data not shown").
+  - One source only; V2 needs two for a survivor. No clinical claim.
