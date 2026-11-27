@@ -146,6 +146,7 @@ Tier: A kernel-checked, C computed once by a script and audited by language-mode
 | C-074 | C | Exploratory check, model-only, nothing fitted: against lung cancer mortality by age at stopping in UK women (Pirie et al. 2013, PMID 23107252, full text read; stopped at mean ages 22, 29, 39, 49; share of the continuing smokers' ... | `results/pirie_agestop_log.txt` | `python3 -P sim/pirie_agestop_check.py` |
 | C-075 | C | V2 held-out read (rule and script committed before the numbers were read; nothing fitted): on lung cancer incidence by years since quitting in Korean men (Park et al. 2024, PMID 38319658; share of the continuing excess 97.6, ... | `results/v2_holdout_log.txt` | `python3 -P sim/v2_holdout_read.py results/targets_v2_holdout.json` |
 | C-076 | C | V2 round 1 (plan, held-out rule and fit committed in that order before the held-out numbers were read): three forms for the share of the smoking excess remaining after stopping (weibull and lag-then-decay, two numbers each; ... | `results/v2_round1_h3_log.txt` | `python3 -P sim/v2_round1.py fit ; python3 -P sim/v2_round1.py read results/targets_v2_h3.json` |
+| C-077 | C | Design-only screen (no death read): on the pooled NHANES 1999-2014 design, replacing the growth-only effect of stopping in cell model C2 by a constant-rate relaxation of the smoking excess (0.0837 per year, frozen on published ... | `results/constrelax_screen_log.txt` | `python3 -P sim/constrelax_screen.py POOL_DIR` |
 
 ## 5. Verdict table of the pre-registered tests (from `program/GOAL.md`)
 

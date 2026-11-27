@@ -2332,3 +2332,8 @@ Plan and H3 rule f36f7d2; fit frozen 136ee00 (the extraction file existed when t
 Owner's go-ahead (2026-11-27, "Continue" after the proposal). Before a 1.5-hour P0 preflight, a design-only screen (`sim/constrelax_screen.py`, self-test PASS; no death read):
 expected deaths among former smokers 10 or more years after stopping under C2 and under h_f = h_n + exp(-d (T - A)) (h_c - h_n), d 0.0837 (frozen, C-076), r scaled to equal total deaths.
 z = (E_C2 - E_alt)/sqrt(E_C2). **Rule:** if z for the constant rate is at most z for logage (which gave power 0.70, C-073), the full preflight is forecast NOT REGISTRABLE and is not run; otherwise it is run with the decision rule of iteration 86.
+
+## Constant-rate screen, after the run (iteration 94)
+
+Log `results/constrelax_screen_log.txt`. Expected deaths among former smokers 10 or more years after stopping: C2 276.2; constant rate 236.3 (z 2.40); logage check reproduced (234.7, z 2.50).
+**By the rule: z 2.40 <= 2.50, the full preflight is forecast NOT REGISTRABLE and is not run.** The pooled NHANES sample cannot tell C2 from a relaxation of the excess after stopping, whatever its form; a test of this question needs more deaths or a site-specific outcome (improvement S2) or a new cohort (S4). No clinical claim.
