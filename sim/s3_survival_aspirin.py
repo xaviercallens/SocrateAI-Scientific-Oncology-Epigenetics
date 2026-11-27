@@ -174,6 +174,61 @@ def jppp_table(seer_path):
     return 0
 
 
+def count_ratio_ci(a, b, na, nc):
+    """Ratio of counts adjusted by arm sizes, exact conditional binomial 95 % interval (Clopper-Pearson on a | a + b)."""
+    from scipy.stats import beta
+    n = a + b
+    plo = beta.ppf(0.025, a, n - a + 1) if a > 0 else 0.0
+    phi = beta.ppf(0.975, a + 1, n - a) if a < n else 1.0
+    f = lambda q: q / (1 - q) * nc / na if q < 1 else float("inf")
+    return (a / na) / (b / nc), f(plo), f(phi)
+
+
+def target(block, na, nc):
+    if block.get("hr") is not None and block.get("lo") is not None:
+        return float(block["hr"]), float(block["lo"]), float(block["hi"]), "published HR"
+    if block.get("events_aspirin") is not None and block.get("events_control") is not None:
+        r, lo, hi = count_ratio_ci(int(block["events_aspirin"]), int(block["events_control"]), na, nc)
+        return r, lo, hi, "count ratio, exact conditional interval (declared)"
+    return None
+
+
+def jppp_read(extracted, seer_path):
+    """One read of the JPPP held-out targets against the frozen predictions (results/s3_round1_plan.md, section JPPP)."""
+    import json
+    js = json.loads(Path(extracted).read_text())
+    na = js["n_analysed"]["aspirin"] or js["n_randomised"]["aspirin"]
+    nc = js["n_analysed"]["control"] or js["n_randomised"]["control"]
+    T = {"T1 new cancers": target(js["new_cancer"], na, nc), "T2 cancer death": target(js["cancer_death"], na, nc)}
+    print("S3 JPPP HELD-OUT READ (once; rule and predictions frozen in 7b6f397)")
+    for k, v in T.items():
+        print(f"  {k}: " + ("not reported" if v is None else f"{v[0]:.3f} ({v[1]:.3f}-{v[2]:.3f}) [{v[3]}]"))
+    if any(v is None for v in T.values()):
+        print("VERDICT: a target is missing: JPPP cannot test F1 (recorded, not redefined)")
+        return 0
+    sj = json.loads(Path(seer_path).read_text())
+    m, mexp, F = seer_m(sj["periods"]["1990-1994"])
+    forms = {"empirical": cdf_emp(F), "exp_mean": m, "exp_median": mexp}
+    counts = {}
+    for Wc in (8, 6, 10):
+        c = G.calibrate(0.76, 5.0, Wc)
+        for WJ in (5.0, 4.0, 6.5):
+            for name, mm in forms.items():
+                ir, dr = jppp_predict(c, mm, WJ)
+                counts[(Wc, WJ, name)] = int(T["T1 new cancers"][1] <= ir <= T["T1 new cancers"][2]) + int(T["T2 cancer death"][1] <= dr <= T["T2 cancer death"][2])
+    cen = counts[(8, 5.0, "empirical")]
+    allc = sorted(set(counts.values()))
+    print(f"  F1 central (empirical SEER, g x0.418, 5 y): {cen} of 2 inside ; counts over all sensitivity choices: {allc}")
+    null_in = all(v[1] <= 1.0 <= v[2] for v in T.values())
+    ev = js["cancer_death"].get("events_aspirin"), js["cancer_death"].get("events_control")
+    print(f"  rival R0 (fixed lag 5): predicts no cancer death within 5 y; JPPP cancer deaths per arm: {ev} -> " + ("R0 FAILS T2" if ev[0] or ev[1] else "R0 not contradicted"))
+    print(f"  null ratio 1.0 inside both intervals: {null_in}")
+    v = "PASSES" if cen == 2 else "FAILS"
+    print(f"\nVERDICT: F1 {v} JPPP" + (" ; FRAGILE" if len(allc) > 1 else " ; not fragile") + (" ; NOT SEPARATED FROM NO EFFECT" if null_in else ""))
+    print("Held-out test under rule V2 (one source; V2 asks two for a survivor). No clinical claim.")
+    return 0
+
+
 def selftest():
     ok = []
     c = G.calibrate(0.76, 5.0, 8)
@@ -212,6 +267,9 @@ def selftest():
     ok.append(abs(i0 - 1) < 1e-6 and abs(d0 - 1) < 1e-6)
     ok.append(np.isnan(jppp_predict(c, None, 5.0)[1]))
     ok.append(abs(jppp_predict(c, 2.0, 8.0, ages=G.AGES, wmale=0.5)[0] - G.ratio(c, 0.0, 0.0, 8.0)) < 1e-6)
+    r, lo, hi = count_ratio_ci(50, 50, 1000, 1000)
+    ok.append(abs(r - 1) < 1e-12 and lo < 1 < hi and abs(lo * hi - 1) < 0.02)
+    ok.append(target({"hr": 0.9, "lo": 0.8, "hi": 1.1}, 1, 1)[3] == "published HR" and target({"hr": None, "events_aspirin": None, "events_control": 3}, 1, 1) is None)
     print(f"selftest (f) JPPP engine: no effect -> 1; fixed lag over 5 y -> no death; matches G-T3 incidence on G-T3 design: {all(ok[-3:])}")
     print("SELFTEST", "PASS" if all(ok) else "FAIL")
     return all(ok)
@@ -224,6 +282,9 @@ def inside(v, pub):
 def main():
     if "--selftest" in sys.argv:
         return 0 if selftest() else 1
+    if "--jppp-read" in sys.argv:
+        i = sys.argv.index("--jppp-read")
+        return jppp_read(sys.argv[i + 1], sys.argv[i + 2])
     if "--jppp-predict" in sys.argv:
         return jppp_table(sys.argv[sys.argv.index("--jppp-predict") + 1])
     if "--seer" in sys.argv:
