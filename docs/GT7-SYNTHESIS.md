@@ -50,3 +50,7 @@ PMID 32603182 (smoking cessation, share of excess by years since stopping); PMID
 ## Addendum (2026-11-27): open target by age at stopping
 
 The three target articles are still unread in full. An open source with a defined age at stopping (Pirie et al. 2013, PMID 23107252, doi 10.1016/S0140-6736(12)61720-6) was read and checked without any fit (claim C-074, `results/pirie_agestop_log.txt`): C2 gives shares 3 to 5 times too high; logage and the constant-rate relaxation are both close and are not separated; the result moves with the attained age assumed. The logage "signature" is not supported by this source. Exploratory.
+
+## Addendum (2026-11-27): survival module for aspirin (S3 round 1, C-078)
+
+With the fixed 5-year lag replaced by an exponential time to death among fatal cases (mean m up to 3 years), one multiplier on g calibrated on incidence gives death ORs inside both published intervals (0.79 from year 5 and 0.87 overall at m 2). The G-T3 failure (C-070) was the lag. Adding the metastasis HR overshoots. This is a consistency read on seen numbers; m must still come from an external survival source.

@@ -2337,3 +2337,17 @@ z = (E_C2 - E_alt)/sqrt(E_C2). **Rule:** if z for the constant rate is at most z
 
 Log `results/constrelax_screen_log.txt`. Expected deaths among former smokers 10 or more years after stopping: C2 276.2; constant rate 236.3 (z 2.40); logage check reproduced (234.7, z 2.50).
 **By the rule: z 2.40 <= 2.50, the full preflight is forecast NOT REGISTRABLE and is not run.** The pooled NHANES sample cannot tell C2 from a relaxation of the excess after stopping, whatever its form; a test of this question needs more deaths or a site-specific outcome (improvement S2) or a new cohort (S4). No clinical claim.
+
+## S3 round 1: survival module in place of the fixed lag (aspirin), rule before the run (iteration 95)
+
+Owner's choice "3" (2026-11-27). Plan and rule `results/s3_round1_plan.md`, script `sim/s3_survival_aspirin.py` (self-test PASS), committed in 6ddb353 before the full run.
+Forms: R0 fixed lag 5 (rival, G-T3); F1 exponential time from diagnosis to death among fatal cases, mean m swept 0 to 5 years (not fitted); F2 = F1 with a factor 0.64 on the fatal fraction in the aspirin arm (distant-metastasis HR, PMID 22440947 abstract, used as input).
+Disclosed: the self-test printed the F1 bound (0.727 at m = 0, window 8) before the plan was committed. Consistency read only: every aspirin number is seen.
+
+## S3 round 1, after the run (iteration 96)
+
+Log `results/s3_survival_aspirin_log.txt`. Window 8, multiplier on g 0.418 (calibrated on the incidence OR 0.76 only).
+- R0 fixed lag 5: death OR from year 5 0.925, overall 0.966: both outside (as C-070).
+- **F1 (survival timing only, no extra aspirin effect):** from year 5 0.727, 0.744, 0.760, 0.790, 0.814, 0.845 and overall 0.811 to 0.907 for m 0, 0.5, 1, 2, 3, 5. Both inside for m up to 3 years; at m 2 inside at windows 6, 8 and 10 (not fragile); at m 3 the year-5 OR leaves the interval at window 6 (0.822).
+- **F2 (with the post-diagnosis factor 0.64):** year-5 OR inside for m 2 and above, but the overall death OR falls to 0.52-0.71, below 0.76, for every m: F2 overshoots in both variants.
+- **Reading:** the failure of G-T3 on cancer death (C-070) comes from the fixed 5-year lag, not from the single multiplier on g. With a realistic spread of time to death among fatal cases (mean 3 years or less), one multiplier calibrated on incidence alone gives death ORs inside both published intervals, though at the upper side of the year-5 one (0.79 against 0.63 at m 2). Adding the metastasis HR on top is too strong. Next step: read an external survival source to fix m (not fitted), then a blind aspirin source outside Rothwell's trial set for a held-out test. Consistency only, seen numbers, overlapping trials; no dose; no clinical claim.
