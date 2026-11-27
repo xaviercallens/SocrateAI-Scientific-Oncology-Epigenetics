@@ -50,3 +50,40 @@ Source chosen blind by an agent that reported design facts only (it saw numbers 
 - Read once (`--seer`): F1 at that m (exponential) at windows 6, 8, 10; the empirical SEER distribution as a secondary form; the 1985-1989 period as sensitivity.
   **Verdict:** CONSISTENT if both death ORs are inside at window 8 with the mean m; FRAGILE if the verdict changes across windows, the median reading or the period.
 - Not corrected, declared: relative survival is not cause-specific; all ages, not 50-70; US registry, not the trial populations; deaths beyond 20 years ignored; the plateau R(20) is read as cure.
+
+## After the SEER read (log `results/s3_seer_read_log.txt`)
+
+m 3.59 years (mean) and 1.87 (median/ln 2), from the 1990-1994 column.
+- **Primary verdict: NOT CONSISTENT.** At window 8, the year-5 death OR is 0.825, just above 0.82.
+- **FRAGILE.** The verdict changes with the window, the m reading and the period. Both the median reading and the empirical SEER distribution give both ORs inside.
+- The exponential with the mean m is the form that fails. SEER's time to death is heavy-tailed (mean 3.6, median 1.3 years).
+
+## JPPP held-out test, frozen before its numbers are read (V2 section 3)
+
+**Source.** Yokoyama et al. 2018, JPPP cancer sub-analysis (PMID 30046729, PMC6055501, doi 10.1002/rth2.12097), chosen blind by an agent that reported design facts only.
+- Not in Rothwell's 2012 trial sets: published 2018; this was checked by date, not against the appendix list.
+- Design: open-label; aspirin 100 mg daily against no aspirin; Japanese adults aged 60-85 with vascular risk factors (mean age 70.6, about 58 % women); 14,658 randomised; median follow-up 5.0 years.
+- The main session has read no result of it. It has general background knowledge of headline results of recent large aspirin trials, declared.
+
+**Targets (2).**
+- T1: new cancers, aspirin against no aspirin.
+- T2: cancer-related death; JPPP counts only cancers newly diagnosed after randomisation.
+- Value and interval: the published HR with its 95 % CI if given. Otherwise the ratio of counts, adjusted by the numbers analysed in each arm, with an exact conditional binomial 95 % interval (declared).
+
+**Model, all frozen.**
+- Ages: uniform grid 60-81 (mean 70.5); 42 % men.
+- Multiplier on g: x0.418, calibrated on the Rothwell incidence OR at window 8. Sensitivity: x0.289 and x0.508 (windows 6 and 10).
+- JPPP follow-up: 5 years. Sensitivity: 4 and 6.5 years.
+- Primary time-to-death form: the empirical SEER distribution. It was chosen after the SEER read, and before any JPPP number. Exponential at mean m and at median/ln 2 are printed as sensitivity.
+
+**Predictions (log `results/s3_jppp_predictions_log.txt`, written before extraction).**
+- Central: incidence ratio 0.881, death ratio 0.901.
+- Range over the sensitivity choices: incidence 0.820-0.918, death 0.845-0.939.
+- Rival R0 (fixed lag 5): no cancer death predicted within 5 years among cancers diagnosed after randomisation (0.954-0.968 at 6.5 years).
+
+**Verdict rule.**
+- F1 passes JPPP if both central predictions are inside their published intervals. It is FRAGILE if the count changes across the sensitivity choices (follow-up, multiplier, m form).
+- R0 fails T2 if JPPP reports any cancer death within 5 years.
+- **Informativeness:** if the null ratio 1.0 is also inside both intervals, the verdict is "NOT SEPARATED FROM NO EFFECT", whatever F1 gives.
+
+**Not corrected, declared:** Japanese population against a model calibrated on US NHANES; open-label design; vascular-risk population; C2 is all-site; 5 years of follow-up. No clinical claim.

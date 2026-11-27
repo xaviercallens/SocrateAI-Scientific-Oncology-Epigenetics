@@ -130,6 +130,50 @@ def read_seer(path):
     return 0
 
 
+JAGES = np.arange(60.0, 81.5, 1.0)     # JPPP: ages 60-85 at randomisation, mean 70.6 -> uniform 60-81 (mean 70.5), declared
+JMALE = 0.42                           # about 58 % women
+
+
+def jppp_predict(c, m, W, ages=JAGES, wmale=JMALE, dt=DT):
+    """JPPP design (results/s3_round1_plan.md, section JPPP): ratios aspirin / no aspirin over [0, W] years after randomisation of
+    (1) diagnoses of new cancers, (2) cancer deaths among cancers diagnosed AFTER randomisation (JPPP definition), time to death exponential mean m.
+    Returns (incidence ratio, death ratio); death ratio is nan when no death is predicted (fixed lag longer than W)."""
+    edges = np.arange(0.0, W + 1e-9, dt)
+    mid = 0.5 * (edges[1:] + edges[:-1])
+    inc = {}
+    for tr in (True, False):
+        cumv = np.zeros(len(edges))
+        for male, wt in ((1.0, wmale), (0.0, 1 - wmale)):
+            for i, t in enumerate(edges):
+                cumv[i] += wt * G.cum(c, male, ages, t, 0.0, tr).sum()
+        inc[tr] = np.diff(cumv)
+    ir = inc[True].sum() / inc[False].sum()
+    if callable(m):
+        p = m(W - mid)
+    else:
+        p = cdf(W - mid, m) if m is not None else (W - mid >= 5.0).astype(float)
+    dT, dC = (inc[True] * p).sum(), (inc[False] * p).sum()
+    return ir, (dT / dC if dC > 0 else float("nan"))
+
+
+def jppp_table(seer_path):
+    """Predictions for JPPP, printed BEFORE the JPPP numbers are extracted (frozen in results/s3_round1_plan.md, section JPPP)."""
+    import json
+    js = json.loads(Path(seer_path).read_text())
+    m, mexp, F = seer_m(js["periods"]["1990-1994"])
+    forms = {"empirical SEER (primary)": cdf_emp(F), f"exp mean {m:.2f}": m, f"exp median/ln2 {mexp:.2f}": mexp, "fixed lag 5 (rival R0)": None}
+    print("S3 JPPP PREDICTIONS (before extraction): ratios aspirin / no aspirin; incidence of new cancers; cancer deaths among cancers diagnosed after randomisation")
+    for Wc in (8, 6, 10):
+        c = G.calibrate(0.76, 5.0, Wc)
+        for WJ in (5.0, 4.0, 6.5):
+            parts = []
+            for name, mm in forms.items():
+                ir, dr = jppp_predict(c, mm, WJ)
+                parts.append(f"{name}: inc {ir:.3f} death {dr:.3f}")
+            print(f"  calibration window {Wc} (g x{np.exp(-c):.3f}) ; JPPP follow-up {WJ} y ; " + " ; ".join(parts))
+    return 0
+
+
 def selftest():
     ok = []
     c = G.calibrate(0.76, 5.0, 8)
@@ -163,6 +207,12 @@ def selftest():
     except ValueError:
         ok.append(True)
     print(f"selftest (e) external-m rule: m {mm:.3f}, median/ln2 {me:.3f} (both near 2); empirical = exponential; missing year refused: {all(ok[-3:])}")
+    # (f) JPPP engine: no effect -> 1, 1; fixed lag 5 over 5 years -> no death (nan); with the G-T3 ages and equal sexes the incidence ratio equals G-T3's
+    i0, d0 = jppp_predict(1e-9, 2.0, 5.0)
+    ok.append(abs(i0 - 1) < 1e-6 and abs(d0 - 1) < 1e-6)
+    ok.append(np.isnan(jppp_predict(c, None, 5.0)[1]))
+    ok.append(abs(jppp_predict(c, 2.0, 8.0, ages=G.AGES, wmale=0.5)[0] - G.ratio(c, 0.0, 0.0, 8.0)) < 1e-6)
+    print(f"selftest (f) JPPP engine: no effect -> 1; fixed lag over 5 y -> no death; matches G-T3 incidence on G-T3 design: {all(ok[-3:])}")
     print("SELFTEST", "PASS" if all(ok) else "FAIL")
     return all(ok)
 
@@ -174,6 +224,8 @@ def inside(v, pub):
 def main():
     if "--selftest" in sys.argv:
         return 0 if selftest() else 1
+    if "--jppp-predict" in sys.argv:
+        return jppp_table(sys.argv[sys.argv.index("--jppp-predict") + 1])
     if "--seer" in sys.argv:
         return read_seer(sys.argv[sys.argv.index("--seer") + 1])
     print("S3 ROUND 1 — SURVIVAL MODULE IN PLACE OF THE FIXED LAG, ASPIRIN AS ONE MULTIPLIER ON g (deterministic; consistency read: all numbers seen)")
