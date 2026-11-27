@@ -68,9 +68,10 @@ const judge = (b, r) => {
 }
 
 const results = []
-let failures = 'none yet (round 1)'
+const START = (args && args.startRound) || 1
+let failures = (args && args.prior) || 'none yet (round 1)'
 let dry = 0
-for (let round = 1; round <= ROUNDS && dry < 2; round++) {
+for (let round = START; round < START + ROUNDS && dry < 2; round++) {
   phase('Design')
   const design = await agent(`${CONTEXT}
 

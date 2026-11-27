@@ -2257,3 +2257,11 @@ each with a script, self-test (all re-run by the main session: PASS), a fit on c
   Held-out targets are few; two use a +-30 % tolerance declared by the workflow, not a published interval; aspirin calibration and held-out come from the same trials; E17 S7 already seen; mechanisms were designed after earlier
   failures were known. A refuted description says only that these forms do not fit; it is neither support for nor evidence against a biological mechanism. No clinical claim.
 - Disclosed: `results/gt7_memory_err.txt` is a stray stderr file from a builder; kept unedited. Agents wrote only new files; the main session reviewed, re-ran the self-tests and committed.
+
+## G-T7 round 3 (treatment track): one descriptive candidate, no survivor (iteration 85)
+
+The workflow gained `startRound` and `prior` arguments (a round can start from earlier failures); the targets, intervals and pass rule are unchanged. Run wf_ba5dd9ef-60b: 8 agents, 3 mechanisms
+(logage, freeze, durscale), self-tests re-run by the main session: PASS. Report `results/gt7_round3.md`, claim C-072.
+- freeze and durscale: 6 of 6 calibration, 2 of 3 held-out. logage: 6 of 6 and 3 of 3, but not a survivor under the pass rule (flat profile on theta, equal-fit rival, critic found a break).
+- Disclosed limits: logage's functional form was chosen after model-side half-lives from rounds 1-2 were known, so its half-life pass is not an independent test; its smoking leg does not use the C2 clone dynamics;
+  the aspirin held-out depends on the window; the half-life tolerance (+-30 %) is the workflow's. Next honest step, if the owner wants it: pre-register a logage-type form with a stated window and onset on data not yet seen. No clinical claim.

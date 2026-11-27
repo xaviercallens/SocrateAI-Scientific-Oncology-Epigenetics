@@ -1,0 +1,52 @@
+G-T7 MECHANISM freeze: ARRESTED PROGRESSION OF THE EXPOSURE-ATTRIBUTABLE EXCESS (epsilon) + aspirin module aspcf (c on incidence, theta on death overall)
+  deterministic model calculation; no data, no outcome; hypothesis generation only; no clinical claim, no advice
+  base: g 0.0880, smoking multiplier on g 1.2448, rho 4.38e-06, fixed lag 5 y, smoking from 20, stop age 50 for the calibration shares
+  h_f(T) = h_n(T) + [h_c(A) - h_n(A)] (h_n(T)/h_n(A))^epsilon ; share = (h_f - h_n)/(h_c - h_n) ; epsilon in [0, 1] (extra number 1 of 2); theta in (0, 1] (extra number 2 of 2)
+  loss = sum of squared misses on the 4 shares, sd = published interval width / 3.92 (as the other G-T7 scripts); the aspirin terms are zero by construction (c exact on the incidence OR, theta exact on the death OR)
+  guard: share >= 0 (never below never smokers) holds by construction for any epsilon (checked in the self-test)
+
+CALIBRATION FIT (calibration targets only; the held-out quantities are not computed at this point)
+  C2 as it stands (growth-only, fixed lag): shares at 1, 5, 10, 15 y [100.0, 100.0, 79.8, 65.3] (published 81.4, 57.2, 36.9, 26.7) ; loss 253.882
+  freeze: epsilon = 0.3218  [loss 1.427]
+    shares at 1, 5, 10, 15 y [89.9, 59.9, 37.7, 25.0] (published 81.4, 57.2, 36.9, 26.7)
+    aspirin (W = 8): c 0.8712, multiplier on g exp(-c) 0.4184, incidence OR from year 3 0.7600 (0.76) ; theta 0.7194 ; death OR over 8 y 0.8500 (0.85, interval 0.76-0.96)
+    inside the published interval: share 1 y True, 5 y True, 10 y True, 15 y True ; aspirin incidence OR True (matched) ; aspirin death OR True (matched)
+    theta in (0, 1]: True
+
+RIVALS (same calibration targets)
+  rival 1 pure freeze (epsilon = 0, no smoking number): shares at 1, 5, 10, 15 y [87.4, 52.1, 28.6, 16.7] ; loss 11.833 ; inside intervals [True, True, True, False]
+    aspirin identical (same module): c 0.8712, theta 0.7194
+    loss gain of epsilon over the pure freeze: 10.406 against the bar 3.84 -> the pure freeze does NOT match the calibration as well as epsilon
+  reference epsilon = 1 (relative excess constant): shares [95.3, 80.2, 67.1, 58.7] ; loss 135.918
+  rival 2 logage (same count, different age scaling): not built here (a different mechanism in this round); its own log is the place for that comparison
+
+IDENTIFIABILITY (profile of the loss; flat = the set within +3.84 of the minimum covers at least half of the allowed range of that number)
+  profile in epsilon: 0.00: 11.83 ; 0.05: 9.21 ; 0.10: 6.86 ; 0.15: 4.85 ; 0.20: 3.23 ; 0.25: 2.09 ; 0.30: 1.49 ; 0.35: 1.54 ; 0.40: 2.34 ; 0.45: 4.00 ; 0.50: 6.68 ; 0.55: 10.51 ; 0.60: 15.68 ; 0.65: 22.39 ; 0.70: 30.86 ; 0.75: 41.36 ; 0.80: 54.17 ; 0.85: 69.63 ; 0.90: 88.12 ; 0.95: 110.05 ; 1.00: 135.92
+    minimum 1.427; set within +3.84 spans 0.139 to 0.476 = 0.34 of the allowed range [0, 1] of epsilon -> not flat
+  profile in theta (aspirin death-OR term alone; the smoking shares do not depend on theta): set within +3.84 spans theta 0.479 to 0.960 = 0.48 of the allowed range (0, 1] -> not flat
+    theta is fixed by the one target 0.85 (OR 0.750 to 0.950 at the edges of that set)
+  aspirin window sensitivity (calibration only): W 6: c 1.2399, theta 0.2605 ; W 8: c 0.8712, theta 0.7194 ; W 10: c 0.6770, theta 0.8349
+
+====================================================================================================
+FROZEN FIT (written before any held-out quantity is computed): epsilon = 0.3218, theta = 0.7194 (W = 8), c = 0.8712
+FROZEN CALIBRATION VALUES: share 1 y 89.9, 5 y 59.9, 10 y 37.7, 15 y 25.0 ; incidence OR 0.7600 ; death OR over 8 y 0.8500
+====================================================================================================
+
+HELD-OUT QUANTITIES (computed once, with the frozen fit)
+  half-life of the excess, stop age 40 (under 50 group; proxy stop age): 5.44 y  (published 6.98; declared band 4.886-9.074) -> inside
+  half-life of the excess, stop age 70 (70 and over; proxy stop age): inf y  (published 12.99; declared band 9.093-16.887; inf = not reached within 60 y) -> OUTSIDE
+  ratio of half-lives, stop 70 over stop 40: inf (published 12.99 / 6.98 = 1.86)
+  aspirin death OR from year 5 (W = 8): 0.6656  (published 0.63; interval 0.49-0.82) -> inside
+    arithmetic note: year-5 OR = theta x n2/d2 with n2/d2 = 0.9253 (the gt3 growth-only value, theta = 1); the first 5 years of deaths are untouched by a fixed lag
+
+SENSITIVITY (descriptive; not used to choose anything)
+  aspirin window: W 6: theta 0.2605, death OR from year 5 0.2524 ; W 8: theta 0.7194, death OR from year 5 0.6656 ; W 10: theta 0.8349, death OR from year 5 0.7477
+  proxy stop ages (half-life, y), frozen epsilon: 35: 4.49 ; 40: 5.44 ; 45: 6.18 ; 50: 6.88 ; 60: 9.04 ; 70: inf ; 75: inf ; 80: inf
+  half-life by epsilon (scan, stop 40 / stop 70): 0.00: 4.38 / 10.66 ; 0.10: 4.66 / 12.97 ; 0.17: 4.88 / 16.77 ; 0.20: 4.98 / inf ; 0.30: 5.35 / inf ; 0.50: 6.30 / inf ; 1.00: 11.91 / inf
+  window in epsilon, calibration aside: the stop-40 half-life passes its lower edge (4.886) from epsilon 0.173 ; the stop-70 half-life passes its upper edge (16.887) from epsilon 0.172 (grid 0.001; an epsilon satisfying both needs the first number to be below the second; calibration needs epsilon in 0.139 to 0.476)
+
+MECHANICAL VERDICT (pass rule of section 9, applied as written)
+  calibration targets all inside: True ; held-out inside: u50 True, o70 False, aspirin year 5 True ; extra numbers 2 ; epsilon flat: False ; pure-freeze rival matches calibration: False
+  verdict: REFUTED AS A DESCRIPTION (calibrates, fails a held-out target)
+  limits: the half-life bands are the workflow's +-30 % tolerance (a point value is published, not an interval); proxy stop ages 40 and 70; the aspirin held-out number follows by arithmetic from theta;
+  the same trials supply the aspirin calibration and held-out targets; an excess-hazard law, not a clone model; no clinical claim.

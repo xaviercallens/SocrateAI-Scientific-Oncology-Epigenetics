@@ -1,0 +1,16 @@
+selftest (a): C2 growth-only path: hazard against C.hazard max relative difference 0.0e+00; share against sim/gt2_prediction.py rr() at stop 40/50/60, k = 1..20: max difference 2.1e-14 points (limit 1e-9 for both)
+selftest (b): eps = 1 (relative excess constant) against sim/gt2_prediction.py shares (stop 40/50/60, k = 1..20): max difference 28.47 points at stop 40, k = 5 (by k: 1: 7.1, 5: 28.5, 10: 19.8, 15: 14.1, 20: 23.3); stated tolerance 30 points (a loose bound: C2 keeps the share at 100 for the 5 y latency, eps = 1 does not); not equal to C2 by construction, so > 1e-06 is required
+selftest (eps0_constant_absolute_excess): ok: max relative deviation of h_f - h_n from the frozen excess 2.7e-15 (limit 1e-12)
+selftest (eps1_relative_excess_constant): ok: max difference of the eps = 1 share to (RRc(A) - 1)/(RRc(T) - 1): 8.5e-14 points (limit 1e-9)
+selftest (never_below_never_smokers): ok: over eps 0-1, stop 40-70, k 0-60: min share 0.931 (must be >= 0), |share(k=0) - 100| 0.0e+00; max share 438.1 (informational: above 100 only at ages where C2's current-smoker excess has fallen, past about 85)
+selftest (monotone_in_eps): ok: share at 10 y after stopping increases with eps at every stop age
+selftest (theta1_equals_gt3): ok: theta = 1: death OR overall differs from gt3 by 1.1e-16, from year 5 by 0.0e+00, c by 0.0e+00 (limit 1e-9)
+selftest (theta_hits_death_or): ok: theta 0.719390: death OR over 0..8 = 0.850000000 (target 0.85)
+selftest (i): half-life on the 0.05 y grid against an independent root-solve of the 50 % condition, eps 0 and 1, stop 40/50/70: max difference 5.2e-05 y (limit 0.01; the grid interpolates linearly)
+selftest (i2): a share that has not reached 50 % within the horizon gives inf (here eps = 1, stop 70, horizon 1 y): inf
+selftest (j): fit twice: eps 0.321789349 and 0.321789349, loss 1.427357179 and 1.427357179; loss recomputed from the shares agrees: True
+selftest (j3): planted eps 0.37 recovered as 0.3700000 (limit 1e-5)
+selftest (k): planted fault 'exponent inverted': failing checks ['eps1_relative_excess_constant', 'monotone_in_eps']
+selftest (k): planted fault 'excess taken at T': failing checks ['eps0_constant_absolute_excess', 'eps1_relative_excess_constant']
+selftest (k): planted fault 'aspirin parts swapped': failing checks ['theta1_equals_gt3', 'theta_hits_death_or']
+SELFTEST PASS

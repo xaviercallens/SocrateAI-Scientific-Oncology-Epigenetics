@@ -1,0 +1,112 @@
+G-T7 mechanism logage: exposure-attributable excess hazard relaxes with clearance rate beta / attained age; aspirin = case-fatality module aspcf
+  deterministic closed-form model calculation; no data and no outcome read; hypothesis generation only, no clinical claim, no treatment advice
+  C2 numbers: g 0.088, smoking multiplier on g 1.245 (e2 0.219, not refitted), latency 5 y fixed lag; smoking from age 20; aspirin window 8 y (6 and 10 sensitivity), ages 50-70, both sexes
+  h_f(T) = h_n(T) + w (h_c(T) - h_n(T)), w = (A/T)^beta ; exponent 1 on age fixed by assumption (a stated assumption, not a retrieved result); share remaining = w ; half-life = A (2^(1/beta) - 1)
+  aspcf: aspirin = multiplier exp(-c) on g (c from the incidence OR 0.76, year 3 to W, lag 0) and theta on the death hazard from malignancies arising after randomisation (T > randomisation + 5 y)
+  CALIBRATION targets (published, PMID 32603182 and 22440946): share of the excess remaining at 1, 5, 10, 15 y: 1: 81.4 (64.1-98.2); 5: 57.2 (45.7-67.3); 10: 36.9 (28.3-47.9); 15: 26.7 (20.2-34.3)
+                       aspirin incidence OR 0.76 (0.66-0.88) from year 3, met by c; aspirin death OR overall 0.85 (0.76-0.96), met by theta
+  loss = sum of squared standardised deviations (sd = published interval width / 3.92): 4 shares (smoking, stop age 50 only) + aspirin death OR; 2 free numbers (beta, theta)
+  HELD-OUT (not computed below until the fit is frozen): half-life by stop age 40 and 70; aspirin death OR from year 5
+  DISCLOSURE (design contamination): the family was chosen after a scratch calculation, not saved and not a result, that already showed model-side half-lives and an aspirin value;
+    the held-out step is therefore blind to the value of beta and theta, not to the choice of family. The half-life stop-age proxies (40, 70) and the +-30 % tolerance are the workflow's, not published.
+
+REFERENCE C2 (fixed lag 5 y, growth-only action; no extra number): share remaining at stop 50, k = 1, 5, 10, 15: 100.0, 100.0, 79.8, 65.3
+  never-smoker crossing guard of C2 itself is not an issue here; RR current - 1 at ages 51-65 smallest 0.687
+
+FIT ON THE CALIBRATION TARGETS ONLY (beta: 3000-point grid then bounded search over [0.5, 15.0]; theta: exact root of the death OR, range [0.05, 1.0])
+FROZEN FIT: beta = 5.3334 ; theta = 0.7194 ; c = 0.8712 (multiplier on g exp(-c) 0.4184) ; loss 1.609 (smoking 1.609, aspirin death 0.000)
+  share remaining at stop 50, k = 1, 5, 10, 15: 90.0, 60.2, 37.8, 24.7
+  inside the published interval: shares 1, 5, 10, 15: True, True, True, True
+  aspirin (window 8): incidence OR (year 3 to 8, lag 0) 0.760 (0.76); death OR overall (0 to 8) 0.8500 (0.85; interval 0.76-0.96)
+  beta at a bound (within 2 % of [0.5, 15.0]): False; theta inside [0.05, 1.0]: True
+  CALIBRATION REACHABLE: True (shares inside: True; aspirin inside: True); model share equals w to 1.4e-14 points
+  GUARD smallest (h_f / h_n - 1) over stops 40-70, k 0-60: +0.0044 (>= 0: no never-smoker crossing); NEGATIVE SHARE FLAG: False
+
+RIVAL constrelax: w = exp(-d t), one smoking number d, same aspcf (theta, c identical)
+  best d = 0.0959 per year (bounds 0.001-2.0); smoking loss 2.676; total loss with the same aspirin term 2.676; logage total 1.609; difference 1.067 (bar 3.84)
+  constrelax: share remaining at stop 50, k = 1, 5, 10, 15: 90.9, 61.9, 38.3, 23.7
+  constrelax: inside the published interval: shares 1, 5, 10, 15: True, True, True, True
+RIVAL C2 plus aspcf only (0 smoking numbers): fixed-lag growth-only C2
+  smoking loss 253.882; difference to logage 252.274 (bar 3.84)
+  C2 only: share remaining at stop 50, k = 1, 5, 10, 15: 100.0, 100.0, 79.8, 65.3
+  C2 only: inside the published interval: shares 1, 5, 10, 15: False, False, False, False
+  all fits above are frozen; the held-out block follows
+
+SAME FROZEN FIT AT THE OTHER STOP AGES (share remaining %, k = 1, 5, 10, 15; smoking from 20; the pooled intervals belong to stop 50 only):
+  stop 40: 87.7, 53.4, 30.4, 18.3
+  stop 60: 91.6, 65.3, 43.9, 30.4
+
+HELD-OUT QUANTITIES, computed once from the frozen fit
+  half-life of the excess, stop age 40 (the under-50 group): 5.55 years  (published under 50: 6.98; declared tolerance 4.886-9.074, not a published interval)
+  half-life of the excess, stop age 70 (the 70-and-over group): 9.72 years  (published 70 and over: 12.99; declared tolerance 9.093-16.887, not a published interval)
+  aspirin death OR from year 5 (5 to 8 years): 0.666  (published 0.63, 0.49-0.82) ; inside: True
+  ordering check (published: shorter half-life for earlier stop): half-life(40) < half-life(70): True; ratio 70/40 1.75 (published 12.99/6.98 = 1.86)
+  inside the declared tolerance: halflife_u50 True; halflife_o70 True; asp_death_y5 True
+  other stop ages (information): stop 35: 4.86 y; stop 45: 6.25 y; stop 75: 10.41 y; stop 80: 11.10 y
+  held-out of rival constrelax (d 0.0959): half-life 40 7.23; 70 7.23; aspirin death OR from year 5 0.666 (same aspcf); inside tolerance u50 True, o70 False
+  held-out of rival C2 only: half-life 40 18.31; 70 26.04; aspirin death OR from year 5 0.666 (same aspcf)
+  the aspirin year-5 OR is theta x the gt3 value (0.9253) and theta was fixed by the overall death OR, so it is not an independent test of the family; it shares trials with the calibration
+
+  SENSITIVITY of the aspirin leg to the window (c recalibrated on the incidence OR 0.76 and theta on the death OR 0.85 at each window; for information, not the base case)
+    W 6: c 1.2399; theta 0.2605; gt3 (theta 1) death OR overall 0.9938, from year 5 0.9691; with theta: from year 5 0.2524; inside 0.49-0.82: False
+    W 8: c 0.8712; theta 0.7194; gt3 (theta 1) death OR overall 0.9665, from year 5 0.9253; with theta: from year 5 0.6656; inside 0.49-0.82: True
+    W 10: c 0.6770; theta 0.8349; gt3 (theta 1) death OR overall 0.9379, from year 5 0.8955; with theta: from year 5 0.7477; inside 0.49-0.82: True
+
+IDENTIFIABILITY: profile of the loss in each extra number (calibration targets only; 20 grid points each; the two numbers are separable: beta is fixed by the four shares, theta by the death OR)
+  profile in beta, beta in [0.5, 15]: beta, loss - min
+     beta   0.500  loss - min    456.393
+     beta   1.263  loss - min    263.923
+     beta   2.026  loss - min    143.183
+     beta   2.789  loss - min     70.163
+     beta   3.553  loss - min     28.689
+     beta   4.316  loss - min      7.876
+     beta   5.079  loss - min      0.417
+     beta   5.842  loss - min      1.422
+     beta   6.605  loss - min      7.632
+     beta   7.368  loss - min     16.888
+     beta   8.132  loss - min     27.775
+     beta   8.895  loss - min     39.374
+     beta   9.658  loss - min     51.101
+     beta  10.421  loss - min     62.593
+     beta  11.184  loss - min     73.637
+     beta  11.947  loss - min     84.117
+     beta  12.711  loss - min     93.977
+     beta  13.474  loss - min    103.203
+     beta  14.237  loss - min    111.808
+     beta  15.000  loss - min    119.815
+  profile in theta, theta in [0.05, 1.0] (window 8): theta, loss - min
+     theta   0.050  loss - min     29.658
+     theta   0.100  loss - min     25.393
+     theta   0.150  loss - min     21.459
+     theta   0.200  loss - min     17.856
+     theta   0.250  loss - min     14.583
+     theta   0.300  loss - min     11.642
+     theta   0.350  loss - min      9.031
+     theta   0.400  loss - min      6.752
+     theta   0.450  loss - min      4.803
+     theta   0.500  loss - min      3.186
+     theta   0.550  loss - min      1.899
+     theta   0.600  loss - min      0.943
+     theta   0.650  loss - min      0.319
+     theta   0.700  loss - min      0.025
+     theta   0.750  loss - min      0.062
+     theta   0.800  loss - min      0.430
+     theta   0.850  loss - min      1.129
+     theta   0.900  loss - min      2.159
+     theta   0.950  loss - min      3.520
+     theta   1.000  loss - min      5.212
+  points within 3.84 of the minimum: beta 2 of 20; theta 10 of 20; rule: flat in a number when at least half of its 20 grid points are within 3.84. flat in beta: False; flat in theta: True
+  beta with loss within 3.84 of the minimum (fine grid, step 0.001): 4.601 to 6.200
+  theta with loss within 3.84 of the minimum (fine grid): 0.479 to 0.960 (the death OR overall interval 0.76-0.96 is the only constraint on theta)
+  propagation of the 3.84 bands to the held-out values (information, after the held-out read; not a new fit):
+     half-life stop 40: 4.73 to 6.50 y; stop 70: 8.28 to 11.38 y
+     year-5 OR: 0.443 to 0.888 (theta band times the gt3 value)
+  PROFILE FLAT: True
+
+RIVALS: constrelax loss - logage loss 1.067; C2-only loss - logage loss 252.274; a rival fits equally well (a difference below 3.84): True
+  constrelax reaches all four calibration intervals: True; C2 only: False
+  held-out comparison: logage inside the tolerance (u50, o70): True, True; constrelax: True, False; the age slope of the half-life is the only thing separating them (logage 70/40 ratio 1.75, constrelax 1.00)
+
+==============================================================================
+SUMMARY: calibration reachable True; held-out inside (u50, o70 under the declared tolerance, y5): [True, True, True]; profile flat True; rival fits equally True; negative-share flag False
+MECHANICAL VERDICT: UNIDENTIFIABLE (profile flat)

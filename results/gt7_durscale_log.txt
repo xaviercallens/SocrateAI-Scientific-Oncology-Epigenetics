@@ -1,0 +1,92 @@
+G-T7 mechanism durscale: the excess left after stopping relaxes on the scale of the years smoked, w = (D / (D + t))^beta, D = stop age - 20
+  deterministic closed-form model calculation; no data and no outcome read; hypothesis generation only, no clinical claim
+  C2 numbers (e47_threshold_preflight.truth(0.088), not refitted): g 0.088, smoking multiplier on g 1.245, latency 5 y (fixed lag); smoking from age 20; aspirin window 8 y, ages 50-70, both sexes
+  smoking: h_f(T) = h_n(T) + w (h_c(T) - h_n(T)); half-life D (2^(1/beta) - 1); this replaces C2's fixed-lag former-smoker hazard (not a member of the family: beta -> 0 gives h_c, beta -> infinity h_n)
+  aspirin (module aspcf, this file's reading, sim/gt7_logage.py not available): multiplier exp(-c) on g from randomisation plus a case-fatality factor theta on death (constant in time); theta = 1 is gt3; decoupled from the smoking leg
+  CALIBRATION targets (PMID 32603182, 22440946): share of the excess remaining at 1, 5, 10, 15 y (stop 50): 1: 81.4 (64.1-98.2); 5: 57.2 (45.7-67.3); 10: 36.9 (28.3-47.9); 15: 26.7 (20.2-34.3)
+                       aspirin incidence OR 0.76 from year 3 (0.66-0.88); cancer-death OR overall 0.85 (0.76-0.96)
+  loss = sum of squared standardised deviations (sd = published interval width / 3.92), smoking stop 50 only; 4 shares + aspirin death OR = 5 terms, 2 free numbers (beta, theta); bar 3.84
+  HELD-OUT (not computed before the freeze line): half-life by stop age 40 and 70; aspirin death OR from year 5
+
+REFERENCE C2 (fixed lag, no mechanism), share remaining at 1, 5, 10, 15 y (stop 50): 100.0, 100.0, 79.8, 65.3
+REFERENCE gt3 (theta = 1): c 0.8712 (multiplier on g 0.4184); death OR overall 0.9665; from year 5 0.9253
+
+FIT ON THE CALIBRATION TARGETS ONLY (beta: 300-point log grid over [0.5, 15] then bounded refinement; theta solved exactly on the death OR 0.85)
+FROZEN FIT: beta = 3.4020 ; theta = 0.8795 ; aspirin multiplier on g exp(-c) = 0.4184 (c 0.8712) ; loss 1.184 (smoking 1.184, aspirin death 0.000)
+  share remaining at stop 50, k = 1, 5, 10, 15: 89.4, 59.2, 37.6, 25.2
+  aspirin: incidence OR (year 3 to 8) 0.760; death OR overall (0 to 8) 0.8500
+  inside the published interval: shares 1, 5, 10, 15: [True, True, True, True]; incidence OR: True; death OR overall: True
+  beta at a box edge: False; theta <= 1 (lethality reduction): True
+  CALIBRATION REACHABLE: True
+  the fit above is now frozen; no held-out quantity has been computed before this line
+
+RIVALS (calibration fit only; the aspirin leg is shared, so its term is the same for all three)
+  logage-like (w = (A/(A+t))^beta, scale = stop age): beta 5.3334; smoking loss 1.609; shares 90.0, 60.2, 37.8, 24.7; loss - durscale +0.424 (bar 3.84)
+  constrelax (w = 2^(-t/H), flat half-life): H 7.230 y; smoking loss 2.676; shares 90.9, 61.9, 38.3, 23.7; loss - durscale +1.492 (bar 3.84)
+  a rival fits calibration as well as durscale (difference below 3.84): logage-like True; constrelax True
+  note: at stop age 50 (D = 30, A = 50) the duration scale and the age scale differ only by D + t against A + t, i.e. a 20-year offset; calibration at one stop age cannot separate them
+
+IDENTIFIABILITY: profile of the calibration loss in each extra number (the other re-optimised; calibration targets only)
+  profile in beta (theta re-optimised = exact solve, aspirin term 0): beta, loss - min
+     beta   0.5000  loss - min      376.048
+     beta   0.5980  loss - min      337.153
+     beta   0.7152  loss - min      295.043
+     beta   0.8555  loss - min      250.406
+     beta   1.0232  loss - min      204.315
+     beta   1.2237  loss - min      158.272
+     beta   1.4636  loss - min      114.193
+     beta   1.7505  loss - min       74.333
+     beta   2.0937  loss - min       41.087
+     beta   2.5041  loss - min       16.703
+     beta   2.9950  loss - min        2.896
+     beta   3.5822  loss - min        0.468
+     beta   4.2844  loss - min        9.022
+     beta   5.1243  loss - min       26.921
+     beta   6.1288  loss - min       51.552
+     beta   7.3302  loss - min       79.852
+     beta   8.7672  loss - min      108.926
+     beta  10.4859  loss - min      136.538
+     beta  12.5415  loss - min      161.311
+     beta  15.0000  loss - min      182.663
+  beta within the bar (loss - min < 3.84): [2.940, 3.948] of the box [0.5, 15.0]; 2 of 20 profile points; flat: False
+  profile in theta (beta re-optimised; the smoking term does not depend on theta): theta, loss - min
+     theta 0.500  loss - min    51.675
+     theta 0.550  loss - min    38.955
+     theta 0.600  loss - min    28.029
+     theta 0.650  loss - min    18.897
+     theta 0.700  loss - min    11.560
+     theta 0.750  loss - min     6.016
+     theta 0.800  loss - min     2.267
+     theta 0.850  loss - min     0.312
+     theta 0.900  loss - min     0.151
+     theta 0.950  loss - min     1.784
+     theta 1.000  loss - min     5.212
+  theta within the bar: [0.7761, 0.9829] (one target for one number: identified by the death OR overall alone, equivalent to the OR interval itself)
+  PROFILE FLAT (either number): False
+
+HELD-OUT QUANTITIES, computed once from the frozen fit
+  half-life of the excess, stop age 40 (D = 20; the under-50 group): 4.520 years (published under 50: 6.98; declared tolerance 4.886-9.074, not a published interval)
+  half-life of the excess, stop age 70 (D = 50; the 70-and-over group): 11.300 years (published 70 and over: 12.99; declared tolerance 9.093-16.887, not a published interval)
+  aspirin death OR from year 5 (5 to 8 years): 0.8138 (published 0.63, 0.49-0.82)
+  inside: half-life u50 False; half-life o70 True; aspirin death OR from year 5 True
+  ratio of half-lives, stop 70 over stop 40: 2.500 (published 1.861; the duration scale fixes it at 50/20 = 2.5)
+  distance of the stop-40 half-life to the lower edge: -0.366 y
+  ordering check (shorter half-life for the earlier stop): True
+
+SENSITIVITY (calibration intervals only, nothing re-fitted): range of beta with all four shares inside their published intervals, and the half-lives along it
+  beta with all four shares inside: [2.640, 3.944]; half-life at stop 40: 3.84 to 6.00 y; at stop 70: 9.61 to 15.01 y
+  stop-40 half-life reaches the lower edge 4.886 only for beta <= 3.171 (beta inside the calibration range up to 3.944)
+  aspirin window 6 y (recalibrated, c 1.2399, theta 0.8553): death OR from year 5 = 0.8289 (published 0.63, 0.49-0.82)
+  aspirin window 10 y (recalibrated, c 0.6770, theta 0.9063): death OR from year 5 = 0.8116 (published 0.63, 0.49-0.82)
+
+RIVAL HELD-OUT VALUES (comparison only; the rivals were fitted on calibration targets before this point)
+  logage-like: half-life stop 40 5.552 y (inside True); stop 70 9.715 y (inside True); ratio 1.750
+  constrelax: half-life stop 40 7.230 y (inside True); stop 70 7.230 y (inside False); ratio 1.000
+
+MECHANICAL VERDICT (pass rule of TREATMENT-GOAL.md section 9)
+  every calibration target inside: True; every held-out target inside (half-life tolerance as declared): False (2 of 3); extra numbers 2 (<= 2: True); identifiable (profile not flat): True; matched equally by a rival: True
+  VERDICT: REFUTED AS A DESCRIPTION (calibrates, fails a held-out target)
+  caveats: age and duration are collinear with a fixed start at 20, so a pass would not say which scale is right; the half-life tolerance is the workflow's, not published; the aspirin calibration and held-out targets come from the same trials; the aspirin leg is a constant lethality factor with no time pattern; the mechanism was designed after rounds 1 and 2 showed the half-life ordering failures
+
+SUMMARY (numbers as above)
+  beta 3.4020; theta 0.8795; shares 89.4, 59.2, 37.6, 25.2; incidence OR 0.760; death OR overall 0.8500; half-life u50 4.520; o70 11.300; aspirin death OR from year 5 0.8138
