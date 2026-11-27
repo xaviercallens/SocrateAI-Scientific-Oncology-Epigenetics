@@ -2399,3 +2399,11 @@ Plan and rule b8d12cd before extraction; extraction by a separate agent (`result
 - **WHS, post-trial (held out):** published total-cancer HR 0.93 (0.85-1.02). Calibrated on the trial period (1.00), C2 predicts 1.000 (band 0.90-1.10). It is inside, but so are the rival (late = early) and no effect: **NOT SEPARATED.**
 - **ASPREE extended follow-up:** the full text could not be opened, so the source is dropped under section 3.4. It was not replaced by the abstract, and its abstract was not read by the main session.
 - **Reading:** C2 is not contradicted by WHS's late period, but WHS cannot separate it from a constant effect or from no effect. With one usable source the tied form does not survive the V2 bar of two. The late, colorectal-specific effect that long follow-ups report cannot be checked here, because C2 is all-site. Not corrected: women only, every-other-day dose, opting in, post-trial aspirin use. No clinical claim.
+
+## S3c: colorectal aspirin, source screen and P0 preflight on PHS (iteration 105)
+
+Owner chose "option 1" (colorectal aspirin model, blind source, P0 first) on 2026-11-27. Inputs gathered by separate agents, no aspirin outcome passed: SEER colorectal age-specific incidence 2013-2017 (`results/s3c_seer_colon_incidence.json`) and a design-only candidate list (`results/s3c_candidate_sources.md`). The seen colorectal numbers (CAPP2, WHS, ASPREE-XT) are calibration only, not held out.
+- **Independent sources:** only the Physicians' Health Study (PMID 9556464) is patient-independent of the seen list and has a post-trial phase (open-label, self-selected after 1988). TPT, BDAT, SALT and UK-TIA sit inside Rothwell 2010.
+- **P0 (`sim/s3c_p0_power.py`, self-test PASS, log `results/s3c_p0_power_log.txt`, claim C-083):** expected control cases 74-171 over 12 years against 355 needed for HR 0.80. Power at most 0.49 (HR 0.80), 0.10 (HR 0.93). **NOT REGISTRABLE on PHS.**
+- **Disclosed deviation:** script and decision rule were not committed before the run. The calculation reads no outcome.
+- **Reading:** a colorectal held-out test needs far more colorectal events than any one independent trial gives here. Options for the owner are pooled sources (Rothwell 2010 is seen), cohorts of 100,000 or more (NHS, CPS-II: observational, dose by self-report), or no held-out test and a consistency read only.

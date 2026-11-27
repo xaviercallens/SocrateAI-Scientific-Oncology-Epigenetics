@@ -161,3 +161,10 @@ a été perdu avec sa session ; celui-ci est une reconstruction.
 - **Préflight logage (règle P0)** : 100 mondes nuls et 100 mondes « logage » simulés sur le plan NHANES regroupé, résultat jamais lu. Erreur de type I 0,03 ; **puissance 0,70, sous la barre de 0,80** (C-073).
 - **Décision par la règle fixée avant le calcul : pas d'enregistrement sur cet échantillon.** Aucun fichier de pré-enregistrement n'est écrit.
 - **Suite possible** : voir `docs/AMELIORATIONS-VUE-GLOBALE.md` (lecture des textes complets, données par site, module de survie, échantillon neuf). Aucune affirmation clinique.
+
+## 11. Suite donnée (27 novembre 2026) : aspirine colorectale, préflight S3c
+
+- Le propriétaire a choisi le modèle colorectal de l'aspirine. Entrées externes : incidence colorectale SEER 2013-2017 par âge ; liste de sources établie sur le design seul.
+- Seul le Physicians' Health Study est indépendant des sources déjà vues et a une phase post-essai. **Préflight P0 : 74 à 171 cas attendus dans le groupe témoin sur 12 ans, 355 nécessaires pour voir un HR de 0,80 ; puissance au plus 0,49. Non enregistrable** (C-083).
+- Écart déclaré : script et règle écrits et lancés dans la même étape, sans lecture de résultat.
+- **Décision du propriétaire à prendre :** (a) source groupée ou grande cohorte (NHS, CPS-II) avec lecture de cohérence seulement ; (b) arrêter ici la piste aspirine ; (c) modèle colorectal sans test tenu à l'écart, calibré sur les chiffres vus et déclaré comme tel.
