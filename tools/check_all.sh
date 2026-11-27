@@ -7,7 +7,7 @@ cd "$(dirname "$0")/.."
 fail=0
 run() { if out=$("$@" 2>&1); then printf 'ok    %s\n' "$*"; else printf 'FAIL  %s\n%s\n' "$*" "$(printf '%s' "$out" | tail -5)"; fail=1; fi; }
 selftest() { out=$(python3 -P "$1" --selftest 2>&1) || return 1; last=$(printf '%s\n' "$out" | grep -v '^[[:space:]]*$' | tail -1); case "$last" in *FAIL*) return 1;; *PASS*) return 0;; *) return 1;; esac; }
-for f in ${CHECK_FILES:-sim/targets.py sim/pirie_agestop_check.py sim/checkpoint.py sim/s3_survival_aspirin.py sim/gt7_*.py}; do
+for f in ${CHECK_FILES:-sim/targets.py sim/pirie_agestop_check.py sim/checkpoint.py sim/s3_survival_aspirin.py sim/s3_round2.py sim/gt7_*.py}; do
   run selftest "$f"
 done
 run node -e "const s=require('fs').readFileSync('.claude/workflows/gt7-mechanism-loop.js','utf8'); new Function('args','agent','pipeline','phase','log','return (async()=>{'+s.replace(/^export const meta/m,'const meta')+'})')"
