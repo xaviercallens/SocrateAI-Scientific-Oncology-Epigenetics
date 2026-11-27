@@ -2326,3 +2326,9 @@ Plan and H3 rule f36f7d2; fit frozen 136ee00 (the extraction file existed when t
 - **H3, CHANCES (Ordóñez-Mena 2016), read once:** published shares 56.7, 27.5, 8.0 % (incidence) and 67.1, 34.3, 10.2 % (mortality) for <= 9, 10-19, >= 20 years since stopping.
   Inside at the central t: weibull 3 of 6, lagexp 5, constant rate 5; at the sensitivity choices weibull 4 and 4, lagexp 4 and 4, constant 4 and 6. **Verdict: weibull fails; lagexp and the constant rate pass; no 2-number form is preferred over the rival.**
 - **Reading:** a large pooled source of 19 cohorts shows a smooth decay close to a constant rate (half-life about 8 years), like Reitsma, and not Park's plateau. The plateau-then-fall lead (C-075) is not supported: Park's shape may come from its design (quitting during follow-up, pack-year adjustment). The cell model C2 (growth-only, fixed lag) remains the part that fails (C-069, C-074, C-075). No clinical claim.
+
+## C2 with a constant-rate relaxation in former smokers: design-only screen, rule before the run (iteration 93)
+
+Owner's go-ahead (2026-11-27, "Continue" after the proposal). Before a 1.5-hour P0 preflight, a design-only screen (`sim/constrelax_screen.py`, self-test PASS; no death read):
+expected deaths among former smokers 10 or more years after stopping under C2 and under h_f = h_n + exp(-d (T - A)) (h_c - h_n), d 0.0837 (frozen, C-076), r scaled to equal total deaths.
+z = (E_C2 - E_alt)/sqrt(E_C2). **Rule:** if z for the constant rate is at most z for logage (which gave power 0.70, C-073), the full preflight is forecast NOT REGISTRABLE and is not run; otherwise it is run with the decision rule of iteration 86.
