@@ -2286,3 +2286,10 @@ One run, 1.53 hours, no restart, empty error file. Log `results/logage_preflight
 - Read-out: S by age at stopping is -1.39 (before 50) and -1.46 (50 or later): the sample cannot see the logage signature (slower decay for a later stop).
 - **By the rule fixed before the run: no registration on this sample; no pre-registration file is written; the outcome stays unread for this question.**
 - Exploratory, after the result, not a rule change: with the empirical null percentile alone (no 1.645 floor) power would be higher, but the floor was fixed beforehand and the null SD below 1 comes from the refit; a redesign (statistic with unit null variance, a site-specific outcome, or more deaths) would need its own preflight. No clinical claim.
+
+## Target articles re-read (improvement S1): full texts not accessible; one unverified assumption found (iteration 88)
+
+Record: `docs/LECTURE-CIBLES.md`. Full texts of PMID 32603182, 23764305 and 22440946 could not be read (subscriber-only or blocked; none in PubMed Central). From the abstracts, re-read:
+- The half-lives 6.98 and 12.99 years (PMID 23764305) are given "by age" without a definition; G-T7 read them as age at stopping. This is an unverified assumption that bears on claims C-071 and C-072 (held-out half-life targets) and on the logage signature. The claims stand as computed; their reading is weaker than stated.
+- A half-life with a published interval exists (9.93, 9.31-10.60) and a published share at 20 years (19.7 %, 13.3-26.4) was not used. Exploratory check after the fact: logage gives about 16.6 %, the constant-rate rival about 14.7 %; both inside.
+- The aspirin death OR (34 trials, all doses) and incidence OR (six primary-prevention low-dose trials) come from different sets of trials. `program/TREATMENT-GOAL.md` section 9 is not edited.

@@ -33,6 +33,8 @@ Pass rule: all calibration and held-out targets inside intervals, at most 2 extr
 - The published half-lives grow with age at stopping (ratio 1.86). `logage` gets 5.55 and 9.72 y (ratio 1.75) and an aspirin year-5 OR of 0.666, but its smoking leg is a one-parameter curve (share equals weight w to 1e-14), the family was chosen after earlier half-lives were seen, theta is unidentified, a constant-rate rival fits calibration equally, and the aspirin held-out equals theta x 0.9253 so it depends on the window (6 y gives 0.25).
 - Reading: the curves point to a decay that slows with attained age and to an aspirin effect that deepens with time. This says what a model needs, not which biology is true, and nothing here is a clinical statement.
 
+**Caveat added 2026-11-27 (`docs/LECTURE-CIBLES.md`):** the abstract of PMID 23764305 gives the half-lives "by age" without saying which age; reading it as age at stopping is an unverified assumption, so the half-life targets and the logage signature are less certain than the table suggests.
+
 ## 5. For future work
 1. (Done 2026-11-27: preflight on pooled NHANES 1999-2014 gives power 0.70, NOT REGISTRABLE there, claim C-073, `results/logage_preflight_log.txt`.) Pre-register a `logage`-type form on other data not yet seen: state window (8 y), onset (5 y), tolerance and the rival before the run; run rule P0 first (`.claude/skills/p0-preflight`).
 2. Untried: remove only exposure-attributable clones; make half-life tolerance a published interval (retrieve full text of PMID 23764305).
