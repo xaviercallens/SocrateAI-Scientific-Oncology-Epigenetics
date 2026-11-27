@@ -41,3 +41,26 @@ Aucun des trois n'est dans PubMed Central. Il faut un accès institutionnel ou u
 2. Ajouter la part à 20 ans comme cible, en déclarant qu'elle a déjà été vue.
 3. Pour l'aspirine, modéliser deux populations d'essais distinctes ou n'utiliser que des nombres venant des mêmes essais.
 4. Ces changements définiraient une **nouvelle règle** (piste suivante), sans modifier la section 9 de `program/TREATMENT-GOAL.md`, qui reste figée.
+
+## 5. Recherche des textes (suite, 2026-11-27) et cible ouverte de remplacement
+
+Le propriétaire n'a pas de copies. Recherche faite : Europe PMC, OpenAlex, PubMed Central, pages des éditeurs, site du premier auteur, chapitre de livre ouvert du même groupe.
+**Résultat : aucun des trois textes complets n'est lisible.** Le chapitre ouvert répète le résumé de Fry 2013 sans définir l'« âge ». L'hypothèse de la section 2, point 1, reste non vérifiée.
+Un article de 2015 du même groupe (DOI [10.1155/2015/487876](https://doi.org/10.1155/2015/487876), annoncé en accès libre) contient un tableau avec ces demi-vies ; l'accès automatique y est refusé. Un téléchargement à la main suffirait.
+
+**Cible ouverte, avec un âge à l'arrêt défini** (texte complet lu dans PubMed Central) : Pirie et al. 2013, Lancet 381:133, PMID 23107252, [DOI](https://doi.org/10.1016/S0140-6736(12)61720-6).
+Mortalité par cancer du poumon chez 1,2 million de femmes britanniques, risque relatif contre les jamais-fumeuses :
+
+| Âge moyen à l'arrêt | RR (IC 95 %) | Part de l'excès restant | C2 | logage | taux constant |
+|---|---|---|---|---|---|
+| 22 | 1,56 (1,03–2,37) | 2,4 % | 7,8 % | 0,4 % | 2,0 % |
+| 29 | 1,84 (1,45–2,34) | 3,7 % | 19,2 % | 1,6 % | 3,8 % |
+| 39 | 3,34 (2,76–4,03) | 10,2 % | 39,9 % | 7,8 % | 10,0 % |
+| 49 | 5,91 (5,01–6,97) | 21,4 % | 67,8 % | 26,2 % | 26,1 % |
+| fumeuses continues | 24,0 (21,3–27,1) | 100 % | | | |
+
+Colonnes modèles : âge atteint 63 ans, rien n'est ajusté (`sim/pirie_agestop_check.py`, `results/pirie_agestop_log.txt`, revendication C-074).
+- C2 donne des parts 3 à 5 fois trop fortes : même défaut que C-069, vu sur une source indépendante.
+- Les deux formes de relaxation sont proches des valeurs publiées et **ne se départagent pas** ; le taux constant fait au moins aussi bien que logage. La « signature » de logage (décroissance plus lente pour un arrêt tardif) n'est pas soutenue ici.
+- Les comptes changent si l'âge atteint passe de 58 à 68 ans : résultat fragile. Contrôle exploratoire (valeurs connues à la main quand la règle a été écrite), pas un test tenu à l'écart.
+- Limites : cancer du poumon chez des femmes, contre un modèle ajusté sur la mort par cancer tous sites ; pas de dose ; anciennes fumeuses en bonne santé à l'entrée.

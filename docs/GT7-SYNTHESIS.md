@@ -46,3 +46,7 @@ Pass rule: all calibration and held-out targets inside intervals, at most 2 extr
 
 ## 7. References
 PMID 32603182 (smoking cessation, share of excess by years since stopping); PMID 23764305 (half-life of the excess by age at stopping); PMID 22440946 (aspirin trials, incidence and death OR). Abstract-level reading only for all three.
+
+## Addendum (2026-11-27): open target by age at stopping
+
+The three target articles are still unread in full. An open source with a defined age at stopping (Pirie et al. 2013, PMID 23107252, doi 10.1016/S0140-6736(12)61720-6) was read and checked without any fit (claim C-074, `results/pirie_agestop_log.txt`): C2 gives shares 3 to 5 times too high; logage and the constant-rate relaxation are both close and are not separated; the result moves with the attained age assumed. The logage "signature" is not supported by this source. Exploratory.

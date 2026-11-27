@@ -143,6 +143,7 @@ Tier: A kernel-checked, C computed once by a script and audited by language-mode
 | C-071 | C | G-T7 (treatment track, model-only, no data): seven extensions of cell model C2 with at most two extra numbers acting on initiated clones or on the lag (lethality of arriving malignancies, clone regression, promotion-dependent ... | `results/gt7_round2.md` | `workflow .claude/workflows/gt7-mechanism-loop.js ; python3 -P sim/gt7_KEY.py` |
 | C-072 | C | G-T7 round 3 (model-only, no data): three further forms with two extra numbers (logage: exposure-attributable excess relaxing with a clearance rate that falls with attained age; freeze: clone growth frozen after stopping; ... | `results/gt7_round3.md` | `workflow .claude/workflows/gt7-mechanism-loop.js ; python3 -P sim/gt7_KEY.py` |
 | C-073 | C | Logage preflight (rule P0, every death simulated, outcome not read): on the design of the pooled NHANES 1999-2014 sample (31275 adults, 4235 former smokers 10 or more years after stopping), 100 null worlds (C2) and 100 worlds ... | `results/logage_preflight_log.txt` | `OMP_NUM_THREADS=1 python3 -P sim/logage_preflight.py POOL_DIR` |
+| C-074 | C | Exploratory check, model-only, nothing fitted: against lung cancer mortality by age at stopping in UK women (Pirie et al. 2013, PMID 23107252, full text read; stopped at mean ages 22, 29, 39, 49; share of the continuing smokers' ... | `results/pirie_agestop_log.txt` | `python3 -P sim/pirie_agestop_check.py` |
 
 ## 5. Verdict table of the pre-registered tests (from `program/GOAL.md`)
 
