@@ -2276,3 +2276,13 @@ Owner's decision (2026-11-27): prepare a registered test of the logage form (cla
 - **Disclosed before the run:** the sample is not virgin for this question. E17 S7 already showed observed/expected of 0.91, 0.93, 1.04 by time since stopping under C2 on 2005-2014, which makes a rejection of C2 unlikely;
   the published curves are for lung cancer and NHANES gives all-cancer death (dilution); the logage family was chosen after earlier failures were seen. A registration on this sample would therefore be a test of a foreseeable outcome and must say so.
 - Command, one run: `OMP_NUM_THREADS=1 TMPDIR=/mnt/data/xdev-cache/tmp PYTHONPATH=/mnt/data/xdev-cache/pylib-net python3 -P sim/logage_preflight.py /mnt/data/xdev-cache/elenchus-geo/nhanes/pool > results/logage_preflight_log.txt`
+
+## Logage preflight, after the run: NOT REGISTRABLE on the pooled NHANES sample (iteration 87)
+
+One run, 1.53 hours, no restart, empty error file. Log `results/logage_preflight_log.txt`, checkpoint `results/checkpoints/logage_preflight.jsonl`.
+- Design: 31275 adults, 6650 former smokers, 4235 stopped 10 or more years before examination (3381 before age 50, 854 at 50 or later). Expected deaths in that group: C2 276.2, logage 234.7 (ratio 0.850).
+- Null worlds: S mean +0.011, SD 0.736; threshold 1.645 (the 95th percentile of -S is lower, so the floor 1.645 applies); above it 3 of 100 (Wilson 0.010-0.085): type I error within 0.08.
+- Logage worlds: S mean -1.990, SD 0.782; power 70 of 100 = 0.700 (Wilson 0.604-0.781): **below 0.80**. The refit of C2 absorbs part of the difference (fitted smoking effect e2 falls from 0.213 to 0.186).
+- Read-out: S by age at stopping is -1.39 (before 50) and -1.46 (50 or later): the sample cannot see the logage signature (slower decay for a later stop).
+- **By the rule fixed before the run: no registration on this sample; no pre-registration file is written; the outcome stays unread for this question.**
+- Exploratory, after the result, not a rule change: with the empirical null percentile alone (no 1.645 floor) power would be higher, but the floor was fixed beforehand and the null SD below 1 comes from the refit; a redesign (statistic with unit null variance, a site-specific outcome, or more deaths) would need its own preflight. No clinical claim.

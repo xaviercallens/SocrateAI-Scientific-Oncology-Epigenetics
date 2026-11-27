@@ -34,7 +34,7 @@ Pass rule: all calibration and held-out targets inside intervals, at most 2 extr
 - Reading: the curves point to a decay that slows with attained age and to an aspirin effect that deepens with time. This says what a model needs, not which biology is true, and nothing here is a clinical statement.
 
 ## 5. For future work
-1. Pre-register a `logage`-type form on data not yet seen: state window (8 y), onset (5 y), tolerance and the rival before the run; run rule P0 first (`.claude/skills/p0-preflight`).
+1. (Done 2026-11-27: preflight on pooled NHANES 1999-2014 gives power 0.70, NOT REGISTRABLE there, claim C-073, `results/logage_preflight_log.txt`.) Pre-register a `logage`-type form on other data not yet seen: state window (8 y), onset (5 y), tolerance and the rival before the run; run rule P0 first (`.claude/skills/p0-preflight`).
 2. Untried: remove only exposure-attributable clones; make half-life tolerance a published interval (retrieve full text of PMID 23764305).
 3. Unblock G-T4/G-T5: later ATBC/CARET follow-ups and exposure variables.
 4. Adaptation: `.claude/workflows/gt7-mechanism-loop.js` takes `{rounds, startRound, date, prior}`; targets are the `CAL` and `HOLD` constants at its top; swap them to apply the loop to another exposure.

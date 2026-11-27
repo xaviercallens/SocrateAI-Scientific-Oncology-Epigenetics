@@ -153,3 +153,11 @@ a été perdu avec sa session ; celui-ci est une reconstruction.
   pour l'enregistrement : 3,84 (lecture défavorable, même puissance).
 - **Non fait :** E47 n'est pas enregistré. Son pré-enregistrement devra fixer le seuil, les réglages de l'optimiseur
   et la règle de relance. Leçons : `LL.md`.
+
+## 10. Suite donnée (27 novembre 2026) : piste traitements et préflight « logage »
+
+- **Piste traitements (G-T1 à G-T7)** : l'action sur la seule croissance des clones ne reproduit ni la décroissance du risque après l'arrêt du tabac ni l'effet de l'aspirine sur la mortalité (C-069, C-070). Dix extensions testées, aucune ne
+  passe la règle (C-071, C-072). Synthèse : `docs/GT7-SYNTHESIS.md`.
+- **Préflight logage (règle P0)** : 100 mondes nuls et 100 mondes « logage » simulés sur le plan NHANES regroupé, résultat jamais lu. Erreur de type I 0,03 ; **puissance 0,70, sous la barre de 0,80** (C-073).
+- **Décision par la règle fixée avant le calcul : pas d'enregistrement sur cet échantillon.** Aucun fichier de pré-enregistrement n'est écrit.
+- **Suite possible** : voir `docs/AMELIORATIONS-VUE-GLOBALE.md` (lecture des textes complets, données par site, module de survie, échantillon neuf). Aucune affirmation clinique.

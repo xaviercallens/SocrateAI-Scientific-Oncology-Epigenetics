@@ -142,6 +142,7 @@ Tier: A kernel-checked, C computed once by a script and audited by language-mode
 | C-070 | C | G-T3 (treatment track, model-only, no data): aspirin read as one multiplier on clonal growth g and calibrated only on the published incidence odds ratio 0.76 (PMID 22440946) needs g x0.42 (8-year window) and predicts a ... | `results/gt3_aspirin_prediction_log.txt` | `python3 -P sim/gt3_aspirin_prediction.py` |
 | C-071 | C | G-T7 (treatment track, model-only, no data): seven extensions of cell model C2 with at most two extra numbers acting on initiated clones or on the lag (lethality of arriving malignancies, clone regression, promotion-dependent ... | `results/gt7_round2.md` | `workflow .claude/workflows/gt7-mechanism-loop.js ; python3 -P sim/gt7_KEY.py` |
 | C-072 | C | G-T7 round 3 (model-only, no data): three further forms with two extra numbers (logage: exposure-attributable excess relaxing with a clearance rate that falls with attained age; freeze: clone growth frozen after stopping; ... | `results/gt7_round3.md` | `workflow .claude/workflows/gt7-mechanism-loop.js ; python3 -P sim/gt7_KEY.py` |
+| C-073 | C | Logage preflight (rule P0, every death simulated, outcome not read): on the design of the pooled NHANES 1999-2014 sample (31275 adults, 4235 former smokers 10 or more years after stopping), 100 null worlds (C2) and 100 worlds ... | `results/logage_preflight_log.txt` | `OMP_NUM_THREADS=1 python3 -P sim/logage_preflight.py POOL_DIR` |
 
 ## 5. Verdict table of the pre-registered tests (from `program/GOAL.md`)
 
