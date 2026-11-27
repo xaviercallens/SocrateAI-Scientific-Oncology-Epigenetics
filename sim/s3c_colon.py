@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DS, TMAX = 0.25, 100.0
 SG = np.arange(0.0, TMAX + 1e-9, DS)          # attained-age grid
 ROUND2 = "--round2" in sys.argv
+VAR = "a" if "--round3a" in sys.argv else ("b" if "--round3b" in sys.argv else None)
 SLOT = {"initiation": 0, "promotion": 1, "conversion": 2}
 SEEN = {  # published, already seen (literature review 2026-11-27): colorectal incidence ratios aspirin / control
     "WHS_overall": dict(value=0.80, lo=0.67, hi=0.97, a=0.0, b=17.5),
@@ -33,7 +34,6 @@ DESIGN = {  # from results/s3_round3_extracted.json (WHS: abstract and text as e
 
 def cumhaz(base, a0=None, ttreat=0.0, slot=None, c=0.0):
     """H on the grid SG for one person type; base = (r, g, rho). Aspirin on during [a0, a0+ttreat] on `slot`."""
-    r0, g0, rho0 = base
     on = (lambda s: (s >= a0) & (s < a0 + ttreat)) if (slot is not None and ttreat > 0) else (lambda s: np.zeros_like(s, bool))
     mult = np.exp(-c)
     n = len(SG)
@@ -57,7 +57,9 @@ def cumhaz(base, a0=None, ttreat=0.0, slot=None, c=0.0):
 
 
 def co_scalar(on, base, slot, mult, s):
-    r0, g0, rho0 = base
+    r0, g0, rho0 = base[:3]
+    if len(base) > 3:
+        r0 = r0 * np.exp(base[3] * (s - 50.0) / 10.0)     # variant b: age-dependent initiation
     m = bool(on(np.array(s)))
     r = r0 * (mult if (m and slot == "initiation") else 1.0)
     g = g0 * (mult if (m and slot == "promotion") else 1.0)
@@ -82,16 +84,19 @@ def seer():
 def fit_sex(ages, rates, starts=None):
     best = None
     rng = np.random.default_rng(2026)
-    starts = starts or [np.array([np.log(10 ** a), np.log(g), np.log(10 ** b)]) for a in (-4, -3) for g in (0.05, 0.2) for b in (-7, -5)]
+    four = VAR == "b" and starts is None
+    starts = starts or [np.array([np.log(10 ** a), np.log(g), np.log(10 ** b)] + ([k] if four else [])) for a in (-4, -3) for g in (0.05, 0.2) for b in (-7, -5) for k in ((0.0, 0.7) if four else (None,))]
+    lo, hi = ([-12, -6, -16, -1.0], [2, 1.5, 0, 3.0]) if (four or (starts and len(starts[0]) == 4)) else ([-12, -6, -16], [2, 1.5, 0])
+    tr = lambda x: (np.exp(x[0]), np.exp(x[1]), np.exp(x[2])) + ((x[3],) if len(x) > 3 else ())
     for x0 in starts:
-        fun = lambda x: np.log(np.interp(ages, SG, haz(cumhaz(tuple(np.exp(x)))) ) + 1e-30) - np.log(rates)
+        fun = lambda x: np.log(np.interp(ages, SG, haz(cumhaz(tr(x)))) + 1e-30) - np.log(rates)
         try:
-            res = least_squares(fun, x0, bounds=([-12, -6, -16], [2, 1.5, 0]), xtol=1e-10, ftol=1e-10)
+            res = least_squares(fun, x0, bounds=(lo, hi), xtol=1e-10, ftol=1e-10)
         except Exception:
             continue
         if best is None or res.cost < best.cost:
             best = res
-    return tuple(np.exp(best.x)), float(np.max(np.abs(best.fun))), best
+    return tr(best.x), float(np.max(np.abs(best.fun))), best
 
 
 def cohort_ratio(base_by_sex, des, slot, c, a, b, ttreat=None, amin=None):
@@ -137,6 +142,16 @@ def selftest():
     got, err, _ = fit_sex(ages, rates, starts=[np.log(np.array([3e-4, 0.3, 1e-6]))])
     ok.append(err < 1e-3)
     print(f"selftest (f) planted fit: max log error {err:.2e} (params {np.round(got, 8).tolist()}): {ok[-1]}")
+    # (g) variant b: k = 0 equals the 3-parameter engine; a planted 4-parameter set is recovered
+    ok.append(np.allclose(cumhaz((8e-4, 0.12, 4e-7, 0.0)), cumhaz((8e-4, 0.12, 4e-7))))
+    true4 = (5e-4, 0.12, 4e-7, 0.6)
+    rates4 = np.interp(ages, SG, haz(cumhaz(true4)))
+    global VAR
+    old, VAR = VAR, "b"
+    got4, err4, _ = fit_sex(ages, rates4, starts=[np.array([np.log(3e-4), np.log(0.3), np.log(1e-6), 0.3])])
+    VAR = old
+    ok.append(err4 < 1e-3)
+    print(f"selftest (g) k=0 equals 3-parameter engine; planted 4-parameter fit: max log error {err4:.2e} (k {got4[3]:.3f}): {all(ok[-2:])}")
     print("SELFTEST", "PASS" if all(ok) else "FAIL")
     return all(ok)
 
@@ -149,12 +164,14 @@ def run(full=True):
     for sx in ("male", "female"):
         ages, rates = S[sx]
         keep = np.ones(len(ages), bool)
-        if ROUND2:
-            keep = ~((ages > 50) & (ages < 55))            # 50-54: screening-onset jump, left out of the fit (round 2)
+        if ROUND2 or VAR == "b":
+            keep = ~((ages > 50) & (ages < 55))            # 50-54: screening-onset jump, left out of the fit (round 2, variant b)
+        if VAR == "a":
+            keep = ages >= 55                              # variant a: only ages 55 and above
         p, err, res = fit_sex(ages[keep], rates[keep])
         base[sx] = p
         full = np.log(np.interp(ages, SG, haz(cumhaz(p)))) - np.log(rates)
-        print(f"  {sx}: r {p[0]:.3e}, g {p[1]:.4f}, rho {p[2]:.3e}; max |log error| {err:.3f} on {keep.sum()} groups {'OK' if err < 0.15 else 'FAIL'}; known misfit at 50-54: {full[~keep].round(2).tolist() if ROUND2 else 'n/a'}")
+        print(f"  {sx}: r {p[0]:.3e}, g {p[1]:.4f}, rho {p[2]:.3e}; max |log error| {err:.3f} on {keep.sum()} groups {'OK' if err < 0.15 else 'FAIL'}; left out: {dict(zip(ages[~keep].astype(int).tolist(), full[~keep].round(2).tolist()))}; params {len(p)}")
         stop |= err >= 0.15
     if stop:
         print("BASE FIT NOT ACCEPTED: stop (recorded)."); return 1
