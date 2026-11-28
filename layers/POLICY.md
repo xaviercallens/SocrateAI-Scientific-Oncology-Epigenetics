@@ -1,0 +1,12 @@
+# Layers policy (binding for every file under layers/)
+
+Drafted 2026-11-28 by a language model, not reviewed by a human.
+
+1. **Hypothesis generation and research infrastructure only.** No file under `layers/` gives a diagnosis, a treatment, a dose, a risk figure for a person, or a lifestyle instruction to a person. Individual questions belong to a physician. The lint in `layers/core/validate.py` rejects advice phrasing.
+2. **Status ladder, never skipped.** EMPTY < DESIGNED < PRIOR < FITTED < VALIDATED_INTERNAL < VALIDATED_EXTERNAL. A slot may claim a status only with the evidence the ladder needs (section 3). An empty slot is a valid, honest state; a filled-looking slot with no evidence is a defect.
+3. **What each status requires.** DESIGNED: inputs, output and acceptance rule written. PRIOR: sources listed (PMID, DOI or repository path), each with its tier; abstract-only reading says so. FITTED: a ledger row (tier C) in `program/CLAIMS.psv` and the script that produced it. VALIDATED_INTERNAL: a held-out or cross-validated result, rule frozen before it was read, ledger row. VALIDATED_EXTERNAL: an independent cohort, dataset not used in the fit, ledger row, and a human reviewer other than the author recorded in the ledger (`human` column not `none`).
+4. **Layers 5 and 6 are stricter.** No output of layer 5 or 6 is presented as a risk or a recommendation for a person before VALIDATED_EXTERNAL on the target population, with calibration, discrimination, subgroup performance and a harm and overdiagnosis analysis. Before that they are specifications and population-level scenarios only.
+5. **Every number carries a tier** ([A] kernel-checked, [C] computed and audited, [L] cited, [X] unverified) as in `MANIFESTO.md`. Numbers read from abstracts are [L] at most when retrieved, [X] otherwise. Never invent a reference; a citation must have been retrieved.
+6. **Dependencies are honest.** A slot cannot be above PRIOR when a slot it depends on is EMPTY.
+7. **Data in.** New cohorts, assays and protocols enter through `layers/intake/` (request, then registration, then data). No data containing personal identifiers is ever committed; only aggregates and synthetic fixtures.
+8. **Autonomy limits.** Autonomous runs write only inside `layers/`, `results/layers_*`, and new `sim/layers_*` files; they never edit frozen rule files, never push, never contact outside services except literature search, and halt at every owner gate listed in `program/LAYERS-GOAL.md`.

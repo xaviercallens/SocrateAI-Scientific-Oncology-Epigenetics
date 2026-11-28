@@ -1,0 +1,258 @@
+{
+ "layer": "L3_treatments",
+ "title": "Treatment layer",
+ "version": "0.1.0",
+ "purpose": "Conventional, traditional and alternative treatments as levers on the models, with evidence and harms",
+ "slots": [
+  {
+   "id": "l3_lever_taxonomy",
+   "title": "Taxonomy of treatment levers on the model (initiation r, net growth g, conversion, immune clearance, resistance, microenvironment, harm channel) with the mapping rule from a published effect to a lever",
+   "kind": "taxonomy",
+   "status": "DESIGNED",
+   "tier": "na",
+   "depends_on": [
+    "l1_clonal_core"
+   ],
+   "inputs_needed": [
+    "published effect sizes with time pattern"
+   ],
+   "outputs": [
+    "lever-by-treatment table"
+   ],
+   "acceptance": "each entry names the lever, the evidence level and a refuting observation",
+   "evidence": [
+    "program/TREATMENT-GOAL.md",
+    "program/TREATMENT-G-T1.md"
+   ],
+   "next_data_request": ""
+  },
+  {
+   "id": "l3_conventional_surgery",
+   "title": "Conventional: surgery and local control",
+   "kind": "treatment family",
+   "status": "EMPTY",
+   "tier": "na",
+   "depends_on": [],
+   "inputs_needed": [],
+   "outputs": [],
+   "acceptance": "",
+   "evidence": [],
+   "next_data_request": ""
+  },
+  {
+   "id": "l3_conventional_radiotherapy",
+   "title": "Conventional: radiotherapy",
+   "kind": "treatment family",
+   "status": "EMPTY",
+   "tier": "na",
+   "depends_on": [],
+   "inputs_needed": [],
+   "outputs": [],
+   "acceptance": "",
+   "evidence": [],
+   "next_data_request": ""
+  },
+  {
+   "id": "l3_conventional_chemotherapy",
+   "title": "Conventional: cytotoxic chemotherapy",
+   "kind": "treatment family",
+   "status": "PRIOR",
+   "tier": "L",
+   "depends_on": [
+    "l3_lever_taxonomy"
+   ],
+   "inputs_needed": [
+    "trial outcomes by cancer"
+   ],
+   "outputs": [
+    "lever table"
+   ],
+   "acceptance": "table row per trial",
+   "evidence": [
+    "docs/litterature-par-cancer",
+    "docs/TRAITEMENTS-PAR-CANCER.md"
+   ],
+   "next_data_request": ""
+  },
+  {
+   "id": "l3_conventional_targeted_hormonal",
+   "title": "Conventional: targeted and hormonal therapy",
+   "kind": "treatment family",
+   "status": "PRIOR",
+   "tier": "L",
+   "depends_on": [
+    "l3_lever_taxonomy"
+   ],
+   "inputs_needed": [
+    "trial outcomes by biomarker"
+   ],
+   "outputs": [
+    "lever table"
+   ],
+   "acceptance": "table row per trial",
+   "evidence": [
+    "docs/TRAITEMENTS-PAR-CANCER.md"
+   ],
+   "next_data_request": ""
+  },
+  {
+   "id": "l3_conventional_immunotherapy",
+   "title": "Conventional: immunotherapy (checkpoint, cell therapy)",
+   "kind": "treatment family",
+   "status": "PRIOR",
+   "tier": "L",
+   "depends_on": [
+    "l3_lever_taxonomy",
+    "l1_immune_layer"
+   ],
+   "inputs_needed": [
+    "trial outcomes by biomarker"
+   ],
+   "outputs": [
+    "lever table"
+   ],
+   "acceptance": "table row per trial",
+   "evidence": [
+    "docs/TRAITEMENTS-PAR-CANCER.md"
+   ],
+   "next_data_request": ""
+  },
+  {
+   "id": "l3_traditional_plants_tcm",
+   "title": "Traditional: plants and traditional medicine systems (mechanism, evidence level, harms and interactions)",
+   "kind": "treatment family",
+   "status": "PRIOR",
+   "tier": "L",
+   "depends_on": [
+    "l3_lever_taxonomy"
+   ],
+   "inputs_needed": [
+    "trials"
+   ],
+   "outputs": [
+    "evidence table"
+   ],
+   "acceptance": "graded evidence, harms listed",
+   "evidence": [
+    "docs/TRAITEMENTS-ALTERNATIFS.md",
+    "docs/litterature-alternatifs"
+   ],
+   "next_data_request": ""
+  },
+  {
+   "id": "l3_alt_diet_fasting_energy",
+   "title": "Alternative: diets, fasting, energy restriction, metabolic approaches",
+   "kind": "treatment family",
+   "status": "PRIOR",
+   "tier": "L",
+   "depends_on": [
+    "l3_lever_taxonomy"
+   ],
+   "inputs_needed": [
+    "trials"
+   ],
+   "outputs": [
+    "evidence table"
+   ],
+   "acceptance": "graded evidence",
+   "evidence": [
+    "docs/TRAITEMENTS-ALTERNATIFS.md"
+   ],
+   "next_data_request": ""
+  },
+  {
+   "id": "l3_alt_exercise_mindbody",
+   "title": "Alternative and supportive: exercise, sophrology, mind-body, acupuncture",
+   "kind": "treatment family",
+   "status": "EMPTY",
+   "tier": "na",
+   "depends_on": [
+    "l3_lever_taxonomy"
+   ],
+   "inputs_needed": [],
+   "outputs": [],
+   "acceptance": "",
+   "evidence": [],
+   "next_data_request": "randomised trials with survival, recurrence or toxicity endpoints"
+  },
+  {
+   "id": "l3_repurposed_aspirin_nsaid",
+   "title": "Repurposed drugs: aspirin and NSAIDs on clonal growth (promotion reading)",
+   "kind": "treatment family",
+   "status": "FITTED",
+   "tier": "C",
+   "depends_on": [
+    "l3_lever_taxonomy",
+    "l2_colorectal"
+   ],
+   "inputs_needed": [
+    "trial ratios by time and age"
+   ],
+   "outputs": [
+    "multiplier with delay and age limit"
+   ],
+   "acceptance": "consistency read only, not a test (C-085)",
+   "evidence": [
+    "C-085",
+    "C-088",
+    "C-089",
+    "X-015"
+   ],
+   "next_data_request": "WHS Appendix Table 2 and ASPREE Figure 3 age strata"
+  },
+  {
+   "id": "l3_repurposed_other",
+   "title": "Repurposed drugs: metformin, statins, vitamin D, sirolimus (screens only)",
+   "kind": "treatment family",
+   "status": "PRIOR",
+   "tier": "L",
+   "depends_on": [
+    "l3_lever_taxonomy"
+   ],
+   "inputs_needed": [
+    "trials"
+   ],
+   "outputs": [
+    "screen"
+   ],
+   "acceptance": "design-only screen",
+   "evidence": [
+    "X-012",
+    "X-013",
+    "X-014",
+    "X-016"
+   ],
+   "next_data_request": ""
+  },
+  {
+   "id": "l3_combination_interaction",
+   "title": "Combinations, interactions and harm channel (drug-drug, herb-drug, toxicity, competing risks)",
+   "kind": "model",
+   "status": "EMPTY",
+   "tier": "na",
+   "depends_on": [
+    "l3_lever_taxonomy"
+   ],
+   "inputs_needed": [],
+   "outputs": [],
+   "acceptance": "",
+   "evidence": [],
+   "next_data_request": ""
+  },
+  {
+   "id": "l3_resistance_evolution",
+   "title": "Resistance and evolutionary therapy (sensitive and resistant clones)",
+   "kind": "mechanistic model",
+   "status": "EMPTY",
+   "tier": "na",
+   "depends_on": [
+    "l1_clonal_core"
+   ],
+   "inputs_needed": [],
+   "outputs": [],
+   "acceptance": "",
+   "evidence": [],
+   "next_data_request": ""
+  }
+ ]
+}

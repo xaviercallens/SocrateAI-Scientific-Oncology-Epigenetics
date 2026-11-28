@@ -1,0 +1,131 @@
+{
+ "layer": "L1_general_biology",
+ "title": "General biological model",
+ "version": "0.1.0",
+ "purpose": "Generic mechanistic scaffold of carcinogenesis shared by all cancers",
+ "slots": [
+  {
+   "id": "l1_clonal_core",
+   "title": "Two-stage clonal expansion core (initiation r, net growth g, conversion rho, lag)",
+   "kind": "mechanistic model",
+   "status": "FITTED",
+   "tier": "C",
+   "depends_on": [],
+   "inputs_needed": [
+    "age-incidence or age-death curves"
+   ],
+   "outputs": [
+    "r, g, rho, lag per population"
+   ],
+   "acceptance": "reproduces fitted curves within the registered tolerance (C-068)",
+   "evidence": [
+    "C-068",
+    "cellmodel/clonal_expansion.py",
+    "program/MODEL.md"
+   ],
+   "next_data_request": ""
+  },
+  {
+   "id": "l1_epigenetic_state",
+   "title": "Epigenetic state layer (methylation maintenance, PRC2 spreading, nucleosome feedback) coupled to clone dynamics",
+   "kind": "mechanistic model",
+   "status": "DESIGNED",
+   "tier": "na",
+   "depends_on": [
+    "l1_clonal_core"
+   ],
+   "inputs_needed": [
+    "epigenetic clock or methylation age data",
+    "tissue-specific methylation drift rates"
+   ],
+   "outputs": [
+    "state variable coupled to r and g"
+   ],
+   "acceptance": "improves a held-out target over l1_clonal_core by a pre-registered margin",
+   "evidence": [
+    "docs/MODELE-BIOLOGIQUE.md",
+    "docs/ETUDE-BIOLOGIQUE-G1.md"
+   ],
+   "next_data_request": "cohort with serial methylation arrays and later cancer outcome"
+  },
+  {
+   "id": "l1_immune_layer",
+   "title": "Immune surveillance and clearance of initiated clones",
+   "kind": "mechanistic model",
+   "status": "PRIOR",
+   "tier": "L",
+   "depends_on": [
+    "l1_clonal_core"
+   ],
+   "inputs_needed": [
+    "lymphocyte counts",
+    "clearance rates"
+   ],
+   "outputs": [
+    "clearance term on net growth"
+   ],
+   "acceptance": "net-growth reading only; not separable from growth slowing without new data",
+   "evidence": [
+    "docs/IMMUNITE-FACTEURS.md",
+    "docs/LITTERATURE-FACTEURS-IMMUNITE.md"
+   ],
+   "next_data_request": "longitudinal immune profiling before diagnosis"
+  },
+  {
+   "id": "l1_hallmarks_ontology",
+   "title": "Ontology of hallmarks, pathways and their mapping to model parameters (r, g, rho, clearance, lag)",
+   "kind": "ontology",
+   "status": "EMPTY",
+   "tier": "na",
+   "depends_on": [],
+   "inputs_needed": [],
+   "outputs": [],
+   "acceptance": "",
+   "evidence": [],
+   "next_data_request": ""
+  },
+  {
+   "id": "l1_microenvironment_ageing",
+   "title": "Tissue microenvironment, inflammation and ageing effects on initiation and growth",
+   "kind": "mechanistic model",
+   "status": "EMPTY",
+   "tier": "na",
+   "depends_on": [
+    "l1_clonal_core"
+   ],
+   "inputs_needed": [],
+   "outputs": [],
+   "acceptance": "",
+   "evidence": [],
+   "next_data_request": ""
+  },
+  {
+   "id": "l1_metastasis_progression",
+   "title": "Post-initiation progression: invasion, metastasis, stage transitions",
+   "kind": "mechanistic model",
+   "status": "EMPTY",
+   "tier": "na",
+   "depends_on": [
+    "l1_clonal_core"
+   ],
+   "inputs_needed": [],
+   "outputs": [],
+   "acceptance": "",
+   "evidence": [],
+   "next_data_request": ""
+  },
+  {
+   "id": "l1_ml_hybrid_scaffold",
+   "title": "Hybrid mechanistic and machine-learning scaffold (neural or universal differential equations, simulation-based inference) for components the mechanism does not fix",
+   "kind": "method",
+   "status": "EMPTY",
+   "tier": "na",
+   "depends_on": [],
+   "inputs_needed": [],
+   "outputs": [],
+   "acceptance": "",
+   "evidence": [],
+   "next_data_request": ""
+  }
+ ]
+}
