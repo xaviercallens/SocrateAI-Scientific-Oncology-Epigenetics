@@ -1,0 +1,66 @@
+[
+ {
+  "layer": "L5_risk_estimation",
+  "id": "l5_validation_framework",
+  "status": "PRIOR",
+  "tier": "L",
+  "inputs_needed": [
+   "model card",
+   "validation cohort description",
+   "pre-registered metric bands per cancer"
+  ],
+  "outputs": [
+   "validation card",
+   "release gate verdict G1 to G11"
+  ],
+  "acceptance": "no risk output is released without a passed card; gate rows G1 to G11 of VALIDATION.md all met on an independent cohort of the target population, rule frozen first, human reviewer in the ledger",
+  "evidence": [
+   "layers/POLICY.md",
+   "layers/L5_risk_estimation/VALIDATION.md",
+   "layers/L5_risk_estimation/VALIDATION_CARD_TEMPLATE.md",
+   "layers/L5_risk_estimation/MODEL_CARD_TEMPLATE.md",
+   "sim/layers_l5_calibration_sketch.py",
+   "PMID:38626948",
+   "PMID:40127903",
+   "PMID:31842878",
+   "PMID:17099194",
+   "PMID:34915593",
+   "PMID:28366442",
+   "PMID:23117178"
+  ],
+  "next_data_request": "an external cohort per cancer for a first validation card; reviewer for the gate rows"
+ },
+ {
+  "layer": "L5_risk_estimation",
+  "id": "l5_methods_stack",
+  "status": "PRIOR",
+  "tier": "L",
+  "inputs_needed": [
+   "problem type (prediction or causal)",
+   "data size and events",
+   "ancestry and site mix"
+  ],
+  "outputs": [
+   "method choice table with when to use, data needs, failure modes and validation per method"
+  ],
+  "acceptance": "each method has an identified failure mode and a validation requirement; any method named in a model card is a row of METHODS.md and beats the penalised Cox floor on identical splits",
+  "evidence": [
+   "layers/L5_risk_estimation/METHODS.md",
+   "layers/L5_risk_estimation/README.md",
+   "sim/layers_l5_calibration_sketch.py",
+   "PMID:17031868",
+   "PMID:9044528",
+   "PMID:20582150",
+   "PMID:29482517",
+   "PMID:33758770",
+   "PMID:26994063",
+   "PMID:34698778",
+   "PMID:34702754",
+   "PMID:28366442",
+   "PMID:34915593",
+   "PMID:38504018",
+   "PMID:33015372"
+  ],
+  "next_data_request": "retrieval pass for the tier X items (boosting, hierarchical Bayes, g-methods and TMLE, MR sensitivity methods, multi-cancer early detection)"
+ }
+]

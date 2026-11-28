@@ -1,0 +1,638 @@
+[
+ {
+  "layer": "L4_diagnostics_biomarkers",
+  "id": "l4_feature_dictionary",
+  "depends_on": [
+   "l4_ontology"
+  ],
+  "title": "Feature dictionary: marker, assay, unit, timing, missingness, leakage risk, shared by L4 entries and L5 model cards",
+  "kind": "interface",
+  "status": "DESIGNED",
+  "tier": "na",
+  "inputs_needed": [
+   "assay descriptions with units and versions from protocols",
+   "time-zero definition per cohort",
+   "missingness mechanism per assay in a real dataset"
+  ],
+  "outputs": [
+   "feature_dictionary.psv rows keyed by feature_id",
+   "rules for L5 cards on timing, missingness and score provenance"
+  ],
+  "acceptance": "every L5 model card input is a feature_id with unit, timing and missingness stated; no input is measured after time zero for an incidence or detection model",
+  "evidence": [
+   "layers/L4_diagnostics_biomarkers/FEATURE_DICTIONARY.md",
+   "layers/L4_diagnostics_biomarkers/feature_dictionary.psv"
+  ],
+  "next_data_request": "assay descriptions and harmonisation checks across two cohorts for the first 10 features"
+ },
+ {
+  "layer": "L4_diagnostics_biomarkers",
+  "id": "l4_mced_classifier",
+  "depends_on": [
+   "l4_liquid_biopsy_cfdna",
+   "l4_ppv_base_rate",
+   "l4_feature_dictionary"
+  ],
+  "title": "Multi-cancer early detection classifier: signal and tissue-of-origin, cross-cancer PPV",
+  "kind": "model",
+  "status": "PRIOR",
+  "tier": "L",
+  "inputs_needed": [
+   "prospective registry-linked cohort with stored plasma and at least 12 months follow-up",
+   "per-cancer per-stage sensitivity at screening stage mix",
+   "tissue-of-origin confusion matrix with intervals",
+   "specificity in benign disease and clonal haematopoiesis"
+  ],
+  "outputs": [
+   "cross-cancer signal PPV and site-specific PPV by class",
+   "work-ups per 100000 tested",
+   "tissue-of-origin confusion matrix"
+  ],
+  "acceptance": "signal and tissue-of-origin evaluated as separate entries; case-control and prospective estimates kept apart; PPV recomputed at stated class prevalences; no performance claim for any product",
+  "evidence": [
+   "layers/L4_diagnostics_biomarkers/MCED.md",
+   "sim/layers_l4_ppv_table.py",
+   "PMID:34176681",
+   "PMID:39948555",
+   "PMID:34298717"
+  ],
+  "next_data_request": "prospective cohorts with stored plasma, registry linkage and measured tissue-of-origin confusion matrices"
+ },
+ {
+  "layer": "L4_diagnostics_biomarkers",
+  "id": "l4_analysis_pipelines",
+  "depends_on": [
+   "l4_ontology"
+  ]
+ },
+ {
+  "layer": "L4_diagnostics_biomarkers",
+  "id": "l4_colorectal",
+  "depends_on": [
+   "l2_colorectal",
+   "l4_ontology"
+  ]
+ },
+ {
+  "layer": "L5_risk_estimation",
+  "id": "l5_risk_colorectal",
+  "depends_on": [
+   "l5_validation_framework",
+   "l5_population_baseline",
+   "l2_colorectal",
+   "l4_colorectal",
+   "l4_feature_dictionary"
+  ]
+ },
+ {
+  "layer": "L6_prevention_early_detection",
+  "id": "l6_colorectal",
+  "depends_on": [
+   "l6_evidence_grading",
+   "l5_risk_colorectal",
+   "l4_colorectal"
+  ]
+ },
+ {
+  "layer": "L4_diagnostics_biomarkers",
+  "id": "l4_lung",
+  "depends_on": [
+   "l2_lung",
+   "l4_ontology"
+  ]
+ },
+ {
+  "layer": "L5_risk_estimation",
+  "id": "l5_risk_lung",
+  "depends_on": [
+   "l5_validation_framework",
+   "l5_population_baseline",
+   "l2_lung",
+   "l4_lung",
+   "l4_feature_dictionary"
+  ]
+ },
+ {
+  "layer": "L6_prevention_early_detection",
+  "id": "l6_lung",
+  "depends_on": [
+   "l6_evidence_grading",
+   "l5_risk_lung",
+   "l4_lung"
+  ]
+ },
+ {
+  "layer": "L4_diagnostics_biomarkers",
+  "id": "l4_breast",
+  "depends_on": [
+   "l2_breast",
+   "l4_ontology"
+  ]
+ },
+ {
+  "layer": "L5_risk_estimation",
+  "id": "l5_risk_breast",
+  "depends_on": [
+   "l5_validation_framework",
+   "l5_population_baseline",
+   "l2_breast",
+   "l4_breast",
+   "l4_feature_dictionary"
+  ]
+ },
+ {
+  "layer": "L6_prevention_early_detection",
+  "id": "l6_breast",
+  "depends_on": [
+   "l6_evidence_grading",
+   "l5_risk_breast",
+   "l4_breast"
+  ]
+ },
+ {
+  "layer": "L4_diagnostics_biomarkers",
+  "id": "l4_prostate",
+  "depends_on": [
+   "l2_prostate",
+   "l4_ontology"
+  ]
+ },
+ {
+  "layer": "L5_risk_estimation",
+  "id": "l5_risk_prostate",
+  "depends_on": [
+   "l5_validation_framework",
+   "l5_population_baseline",
+   "l2_prostate",
+   "l4_prostate",
+   "l4_feature_dictionary"
+  ]
+ },
+ {
+  "layer": "L6_prevention_early_detection",
+  "id": "l6_prostate",
+  "depends_on": [
+   "l6_evidence_grading",
+   "l5_risk_prostate",
+   "l4_prostate"
+  ]
+ },
+ {
+  "layer": "L4_diagnostics_biomarkers",
+  "id": "l4_pancreas",
+  "depends_on": [
+   "l2_pancreas",
+   "l4_ontology"
+  ]
+ },
+ {
+  "layer": "L5_risk_estimation",
+  "id": "l5_risk_pancreas",
+  "depends_on": [
+   "l5_validation_framework",
+   "l5_population_baseline",
+   "l2_pancreas",
+   "l4_pancreas",
+   "l4_feature_dictionary"
+  ]
+ },
+ {
+  "layer": "L6_prevention_early_detection",
+  "id": "l6_pancreas",
+  "depends_on": [
+   "l6_evidence_grading",
+   "l5_risk_pancreas",
+   "l4_pancreas"
+  ]
+ },
+ {
+  "layer": "L4_diagnostics_biomarkers",
+  "id": "l4_liver",
+  "depends_on": [
+   "l2_liver",
+   "l4_ontology"
+  ]
+ },
+ {
+  "layer": "L5_risk_estimation",
+  "id": "l5_risk_liver",
+  "depends_on": [
+   "l5_validation_framework",
+   "l5_population_baseline",
+   "l2_liver",
+   "l4_liver",
+   "l4_feature_dictionary"
+  ]
+ },
+ {
+  "layer": "L6_prevention_early_detection",
+  "id": "l6_liver",
+  "depends_on": [
+   "l6_evidence_grading",
+   "l5_risk_liver",
+   "l4_liver"
+  ]
+ },
+ {
+  "layer": "L4_diagnostics_biomarkers",
+  "id": "l4_stomach",
+  "depends_on": [
+   "l2_stomach",
+   "l4_ontology"
+  ]
+ },
+ {
+  "layer": "L5_risk_estimation",
+  "id": "l5_risk_stomach",
+  "depends_on": [
+   "l5_validation_framework",
+   "l5_population_baseline",
+   "l2_stomach",
+   "l4_stomach",
+   "l4_feature_dictionary"
+  ]
+ },
+ {
+  "layer": "L6_prevention_early_detection",
+  "id": "l6_stomach",
+  "depends_on": [
+   "l6_evidence_grading",
+   "l5_risk_stomach",
+   "l4_stomach"
+  ]
+ },
+ {
+  "layer": "L4_diagnostics_biomarkers",
+  "id": "l4_oesophagus",
+  "depends_on": [
+   "l2_oesophagus",
+   "l4_ontology"
+  ]
+ },
+ {
+  "layer": "L5_risk_estimation",
+  "id": "l5_risk_oesophagus",
+  "depends_on": [
+   "l5_validation_framework",
+   "l5_population_baseline",
+   "l2_oesophagus",
+   "l4_oesophagus",
+   "l4_feature_dictionary"
+  ]
+ },
+ {
+  "layer": "L6_prevention_early_detection",
+  "id": "l6_oesophagus",
+  "depends_on": [
+   "l6_evidence_grading",
+   "l5_risk_oesophagus",
+   "l4_oesophagus"
+  ]
+ },
+ {
+  "layer": "L4_diagnostics_biomarkers",
+  "id": "l4_ovary",
+  "depends_on": [
+   "l2_ovary",
+   "l4_ontology"
+  ]
+ },
+ {
+  "layer": "L5_risk_estimation",
+  "id": "l5_risk_ovary",
+  "depends_on": [
+   "l5_validation_framework",
+   "l5_population_baseline",
+   "l2_ovary",
+   "l4_ovary",
+   "l4_feature_dictionary"
+  ]
+ },
+ {
+  "layer": "L6_prevention_early_detection",
+  "id": "l6_ovary",
+  "depends_on": [
+   "l6_evidence_grading",
+   "l5_risk_ovary",
+   "l4_ovary"
+  ]
+ },
+ {
+  "layer": "L4_diagnostics_biomarkers",
+  "id": "l4_endometrium",
+  "depends_on": [
+   "l2_endometrium",
+   "l4_ontology"
+  ]
+ },
+ {
+  "layer": "L5_risk_estimation",
+  "id": "l5_risk_endometrium",
+  "depends_on": [
+   "l5_validation_framework",
+   "l5_population_baseline",
+   "l2_endometrium",
+   "l4_endometrium",
+   "l4_feature_dictionary"
+  ]
+ },
+ {
+  "layer": "L6_prevention_early_detection",
+  "id": "l6_endometrium",
+  "depends_on": [
+   "l6_evidence_grading",
+   "l5_risk_endometrium",
+   "l4_endometrium"
+  ]
+ },
+ {
+  "layer": "L4_diagnostics_biomarkers",
+  "id": "l4_cervix",
+  "depends_on": [
+   "l2_cervix",
+   "l4_ontology"
+  ]
+ },
+ {
+  "layer": "L5_risk_estimation",
+  "id": "l5_risk_cervix",
+  "depends_on": [
+   "l5_validation_framework",
+   "l5_population_baseline",
+   "l2_cervix",
+   "l4_cervix",
+   "l4_feature_dictionary"
+  ]
+ },
+ {
+  "layer": "L6_prevention_early_detection",
+  "id": "l6_cervix",
+  "depends_on": [
+   "l6_evidence_grading",
+   "l5_risk_cervix",
+   "l4_cervix"
+  ]
+ },
+ {
+  "layer": "L4_diagnostics_biomarkers",
+  "id": "l4_bladder",
+  "depends_on": [
+   "l2_bladder",
+   "l4_ontology"
+  ]
+ },
+ {
+  "layer": "L5_risk_estimation",
+  "id": "l5_risk_bladder",
+  "depends_on": [
+   "l5_validation_framework",
+   "l5_population_baseline",
+   "l2_bladder",
+   "l4_bladder",
+   "l4_feature_dictionary"
+  ]
+ },
+ {
+  "layer": "L6_prevention_early_detection",
+  "id": "l6_bladder",
+  "depends_on": [
+   "l6_evidence_grading",
+   "l5_risk_bladder",
+   "l4_bladder"
+  ]
+ },
+ {
+  "layer": "L4_diagnostics_biomarkers",
+  "id": "l4_kidney",
+  "depends_on": [
+   "l2_kidney",
+   "l4_ontology"
+  ]
+ },
+ {
+  "layer": "L5_risk_estimation",
+  "id": "l5_risk_kidney",
+  "depends_on": [
+   "l5_validation_framework",
+   "l5_population_baseline",
+   "l2_kidney",
+   "l4_kidney",
+   "l4_feature_dictionary"
+  ]
+ },
+ {
+  "layer": "L6_prevention_early_detection",
+  "id": "l6_kidney",
+  "depends_on": [
+   "l6_evidence_grading",
+   "l5_risk_kidney",
+   "l4_kidney"
+  ]
+ },
+ {
+  "layer": "L4_diagnostics_biomarkers",
+  "id": "l4_thyroid",
+  "depends_on": [
+   "l2_thyroid",
+   "l4_ontology"
+  ]
+ },
+ {
+  "layer": "L5_risk_estimation",
+  "id": "l5_risk_thyroid",
+  "depends_on": [
+   "l5_validation_framework",
+   "l5_population_baseline",
+   "l2_thyroid",
+   "l4_thyroid",
+   "l4_feature_dictionary"
+  ]
+ },
+ {
+  "layer": "L6_prevention_early_detection",
+  "id": "l6_thyroid",
+  "depends_on": [
+   "l6_evidence_grading",
+   "l5_risk_thyroid",
+   "l4_thyroid"
+  ]
+ },
+ {
+  "layer": "L4_diagnostics_biomarkers",
+  "id": "l4_melanoma",
+  "depends_on": [
+   "l2_melanoma",
+   "l4_ontology"
+  ]
+ },
+ {
+  "layer": "L5_risk_estimation",
+  "id": "l5_risk_melanoma",
+  "depends_on": [
+   "l5_validation_framework",
+   "l5_population_baseline",
+   "l2_melanoma",
+   "l4_melanoma",
+   "l4_feature_dictionary"
+  ]
+ },
+ {
+  "layer": "L6_prevention_early_detection",
+  "id": "l6_melanoma",
+  "depends_on": [
+   "l6_evidence_grading",
+   "l5_risk_melanoma",
+   "l4_melanoma"
+  ]
+ },
+ {
+  "layer": "L4_diagnostics_biomarkers",
+  "id": "l4_head_neck",
+  "depends_on": [
+   "l2_head_neck",
+   "l4_ontology"
+  ]
+ },
+ {
+  "layer": "L5_risk_estimation",
+  "id": "l5_risk_head_neck",
+  "depends_on": [
+   "l5_validation_framework",
+   "l5_population_baseline",
+   "l2_head_neck",
+   "l4_head_neck",
+   "l4_feature_dictionary"
+  ]
+ },
+ {
+  "layer": "L6_prevention_early_detection",
+  "id": "l6_head_neck",
+  "depends_on": [
+   "l6_evidence_grading",
+   "l5_risk_head_neck",
+   "l4_head_neck"
+  ]
+ },
+ {
+  "layer": "L4_diagnostics_biomarkers",
+  "id": "l4_glioma",
+  "depends_on": [
+   "l2_glioma",
+   "l4_ontology"
+  ]
+ },
+ {
+  "layer": "L5_risk_estimation",
+  "id": "l5_risk_glioma",
+  "depends_on": [
+   "l5_validation_framework",
+   "l5_population_baseline",
+   "l2_glioma",
+   "l4_glioma",
+   "l4_feature_dictionary"
+  ]
+ },
+ {
+  "layer": "L6_prevention_early_detection",
+  "id": "l6_glioma",
+  "depends_on": [
+   "l6_evidence_grading",
+   "l5_risk_glioma",
+   "l4_glioma"
+  ]
+ },
+ {
+  "layer": "L4_diagnostics_biomarkers",
+  "id": "l4_leukaemia",
+  "depends_on": [
+   "l2_leukaemia",
+   "l4_ontology"
+  ]
+ },
+ {
+  "layer": "L5_risk_estimation",
+  "id": "l5_risk_leukaemia",
+  "depends_on": [
+   "l5_validation_framework",
+   "l5_population_baseline",
+   "l2_leukaemia",
+   "l4_leukaemia",
+   "l4_feature_dictionary"
+  ]
+ },
+ {
+  "layer": "L6_prevention_early_detection",
+  "id": "l6_leukaemia",
+  "depends_on": [
+   "l6_evidence_grading",
+   "l5_risk_leukaemia",
+   "l4_leukaemia"
+  ]
+ },
+ {
+  "layer": "L4_diagnostics_biomarkers",
+  "id": "l4_lymphoma",
+  "depends_on": [
+   "l2_lymphoma",
+   "l4_ontology"
+  ]
+ },
+ {
+  "layer": "L5_risk_estimation",
+  "id": "l5_risk_lymphoma",
+  "depends_on": [
+   "l5_validation_framework",
+   "l5_population_baseline",
+   "l2_lymphoma",
+   "l4_lymphoma",
+   "l4_feature_dictionary"
+  ]
+ },
+ {
+  "layer": "L6_prevention_early_detection",
+  "id": "l6_lymphoma",
+  "depends_on": [
+   "l6_evidence_grading",
+   "l5_risk_lymphoma",
+   "l4_lymphoma"
+  ]
+ },
+ {
+  "layer": "L4_diagnostics_biomarkers",
+  "id": "l4_myeloma",
+  "depends_on": [
+   "l2_myeloma",
+   "l4_ontology"
+  ]
+ },
+ {
+  "layer": "L5_risk_estimation",
+  "id": "l5_risk_myeloma",
+  "depends_on": [
+   "l5_validation_framework",
+   "l5_population_baseline",
+   "l2_myeloma",
+   "l4_myeloma",
+   "l4_feature_dictionary"
+  ]
+ },
+ {
+  "layer": "L6_prevention_early_detection",
+  "id": "l6_myeloma",
+  "depends_on": [
+   "l6_evidence_grading",
+   "l5_risk_myeloma",
+   "l4_myeloma"
+  ]
+ },
+ {
+  "layer": "L6_prevention_early_detection",
+  "id": "l6_screening_programmes",
+  "depends_on": [
+   "l6_evidence_grading",
+   "l4_screening_tests",
+   "l5_validation_framework",
+   "l4_mced_classifier"
+  ]
+ }
+]

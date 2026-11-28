@@ -1,0 +1,257 @@
+[
+ {
+  "layer": "L5_risk_estimation",
+  "id": "l5_risk_prostate",
+  "status": "PRIOR",
+  "tier": "L",
+  "evidence": [
+   "layers/L5_risk_estimation/cards/prostate.md",
+   "PMID:35801699",
+   "PMID:22417251",
+   "PMID:30185521",
+   "C-040",
+   "layers/L5_risk_estimation/BASELINES.md",
+   "PMID:40202133",
+   "PMID:33337340"
+  ],
+  "acceptance": "model card complete per layers/L5_risk_estimation methods; calibration, discrimination, subgroup, external and decision-curve results with harms at equal weight; ledger row with a human reviewer other than the author before any release; round 2: PRIOR rests on two retrieved validation studies of published calculators and Stockholm3 (abstract only); PCPT, ERSPC and PBCG are named only inside those abstracts and not retrieved as individual papers; an incidence baseline for unscreened men is still missing",
+  "next_data_request": "cohorts with PSA series, MRI, biopsy grade, family history, genetic data and incident and fatal disease; retrieve published prostate risk models (calculators) not yet found; retrieve the named calculators or models as individual papers and run them as baseline on identical splits"
+ },
+ {
+  "layer": "L5_risk_estimation",
+  "id": "l5_risk_ovary",
+  "status": "PRIOR",
+  "tier": "L",
+  "evidence": [
+   "layers/L5_risk_estimation/cards/ovary.md",
+   "PMID:19605513",
+   "PMID:38548868",
+   "PMID:37672283",
+   "PMID:37183782",
+   "layers/L5_risk_estimation/BASELINES.md",
+   "PMID:34844974",
+   "PMID:40676226"
+  ],
+  "acceptance": "card lists candidate inputs, named published models with their retrieved validation status, model class, validation requirements and the statement that no personal risk is produced before VALIDATED_EXTERNAL; round 2: PRIOR rests on a multifactorial tubo-ovarian model and the ethnicity-adapted BOADICEA (abstracts only); the model is European-ancestry and only partially validated",
+  "next_data_request": "cohort with exposures, family history, biomarkers and incident ovary for a model card, with an independent external validation cohort; retrieve the named calculators or models as individual papers and run them as baseline on identical splits"
+ },
+ {
+  "layer": "L5_risk_estimation",
+  "id": "l5_risk_oesophagus",
+  "status": "PRIOR",
+  "tier": "L",
+  "evidence": [
+   "layers/L5_risk_estimation/cards/oesophagus.md",
+   "PMID:40040340",
+   "PMID:31421077",
+   "PMID:33575855",
+   "PMID:30075763",
+   "layers/L5_risk_estimation/BASELINES.md",
+   "PMID:29628770",
+   "PMID:30950101"
+  ],
+  "acceptance": "no risk output is released without a passed validation card: calibration, discrimination, subgroup, external, temporal and decision-curve checks; round 2: PRIOR rests on two external validations of Barrett's oesophagus models (precursor presence and progression), not oesophageal cancer incidence; an incidence baseline is still missing",
+  "next_data_request": "cohort with exposures, family history, biomarkers and incident oesophagus for a model card; retrieve the named calculators or models as individual papers and run them as baseline on identical splits"
+ },
+ {
+  "layer": "L5_risk_estimation",
+  "id": "l5_risk_kidney",
+  "status": "PRIOR",
+  "tier": "L",
+  "evidence": [
+   "layers/L5_risk_estimation/cards/kidney.md",
+   "PMID:30243799",
+   "PMID:36100483",
+   "PMID:40750496",
+   "PMID:38341277",
+   "PMID:32572266",
+   "layers/L5_risk_estimation/BASELINES.md",
+   "PMID:34844922",
+   "PMID:38200428"
+  ],
+  "acceptance": "card lists inputs with sources, published models with retrieved validation status, a validation plan covering calibration, discrimination, subgroup, external and decision-curve analysis, and the statement that no personal risk is produced before VALIDATED_EXTERNAL; round 2: PRIOR is weak: one review of symptom-based models for prevalent disease and one Korean polygenic model; no population incidence model retrieved; owner may lower to DESIGNED",
+  "next_data_request": "cohort with exposures, family history, biomarkers and incident kidney (renal cell carcinoma) with subtype and stage, plus an independent validation cohort; retrieve the named calculators or models as individual papers and run them as baseline on identical splits"
+ },
+ {
+  "layer": "L5_risk_estimation",
+  "id": "l5_published_baselines",
+  "title": "Published model baselines per cancer, as retrieved, with scope and limits",
+  "kind": "framework",
+  "status": "PRIOR",
+  "tier": "L",
+  "depends_on": [
+   "l5_validation_framework",
+   "l5_methods_stack"
+  ],
+  "inputs_needed": [
+   "literature retrieval per cancer",
+   "identical split and outcome definition for comparison"
+  ],
+  "outputs": [
+   "baseline table per cancer with what each model is and is not"
+  ],
+  "acceptance": "each per-cancer card names a retrieved published baseline run on identical splits or states that none was retrieved; thyroid, lymphoma and bladder incidence baselines are gaps",
+  "evidence": [
+   "layers/L5_risk_estimation/BASELINES.md",
+   "PMID:40202133",
+   "PMID:33337340",
+   "PMID:34844974",
+   "PMID:40676226",
+   "PMID:35017181",
+   "PMID:29628770",
+   "PMID:30950101",
+   "PMID:34844922",
+   "PMID:38200428",
+   "PMID:39926367",
+   "PMID:40356086",
+   "PMID:41257634"
+  ],
+  "next_data_request": "individual papers for PCPT v2, ERSPC, PBCG, Gail, Tyrer-Cuzick, QCancer, PLCOm2012; incidence models for oesophagus, bladder, thyroid, lymphoma"
+ },
+ {
+  "layer": "L5_risk_estimation",
+  "id": "l5_competing_multistate",
+  "title": "Competing-risk and multistate integration across cancers and death from other causes",
+  "kind": "framework",
+  "status": "DESIGNED",
+  "tier": "na",
+  "depends_on": [
+   "l5_validation_framework",
+   "l5_methods_stack",
+   "l5_population_baseline"
+  ],
+  "inputs_needed": [
+   "registry-linked cohort with cause of death, several cancer outcomes, age at entry",
+   "cause-specific hazards from the per-cancer cards"
+  ],
+  "outputs": [
+   "cumulative incidence by cause at stated horizons",
+   "consistency check against registry all-cause mortality"
+  ],
+  "acceptance": "specification in CROSSCUT.md section 1 with estimators, failure modes and checks; sum of cause-specific incidences consistent with registry all-cause hazard before any use; no fit",
+  "evidence": [
+   "layers/L5_risk_estimation/CROSSCUT.md",
+   "PMID:38849421",
+   "PMID:32756116"
+  ],
+  "next_data_request": "registry-linked cohort with cause of death and several cancers; no source retrieved for a cancer multistate model"
+ },
+ {
+  "layer": "L5_risk_estimation",
+  "id": "l5_multicancer_joint",
+  "title": "Multi-cancer joint risk with shared exposures and shared latent factors",
+  "kind": "framework",
+  "status": "DESIGNED",
+  "tier": "na",
+  "depends_on": [
+   "l5_validation_framework",
+   "l5_methods_stack",
+   "l5_population_baseline",
+   "l5_competing_multistate"
+  ],
+  "inputs_needed": [
+   "cohort with several cancers recorded and enough events per site",
+   "shared exposure measures"
+  ],
+  "outputs": [
+   "joint model specification",
+   "per-cancer calibration against single-cancer models"
+  ],
+  "acceptance": "specification in CROSSCUT.md section 2; released only if every marginal cancer card has passed its gate and per-cancer calibration does not worsen; no retrieved source: honest DESIGNED",
+  "evidence": [
+   "layers/L5_risk_estimation/CROSSCUT.md"
+  ],
+  "next_data_request": "pooled multi-cancer cohort; a literature pass for multi-cancer joint prediction (two searches returned nothing)"
+ },
+ {
+  "layer": "L5_risk_estimation",
+  "id": "l5_fairness_ancestry_calibration",
+  "title": "Fairness and ancestry calibration, including low- and middle-income incidence baselines",
+  "kind": "framework",
+  "status": "PRIOR",
+  "tier": "L",
+  "depends_on": [
+   "l5_validation_framework",
+   "l5_methods_stack",
+   "l5_population_baseline"
+  ],
+  "inputs_needed": [
+   "registry incidence by ancestry group and country",
+   "risk-factor distributions by group",
+   "admixture-aware polygenic scores"
+  ],
+  "outputs": [
+   "group-wise calibration table",
+   "recalibrated baseline hazards",
+   "list of unvalidated groups"
+  ],
+  "acceptance": "specification in CROSSCUT.md section 3; group-wise slope, O/E, C statistic and net benefit with intervals; groups without enough events listed as unvalidated; PRIOR rests on retrieved ancestry-transfer sources but contains no LMIC source",
+  "evidence": [
+   "layers/L5_risk_estimation/CROSSCUT.md",
+   "PMID:40676226",
+   "PMID:41257634",
+   "PMID:38200428",
+   "PMID:28366442",
+   "layers/L5_risk_estimation/VALIDATION.md"
+  ],
+  "next_data_request": "registry incidence from low- and middle-income countries and diverse-ancestry cohorts with genotype data"
+ },
+ {
+  "layer": "L5_risk_estimation",
+  "id": "l5_risk_updating_landmark",
+  "title": "Risk updating over time: landmark and longitudinal models",
+  "kind": "framework",
+  "status": "DESIGNED",
+  "tier": "na",
+  "depends_on": [
+   "l5_validation_framework",
+   "l5_methods_stack",
+   "l5_population_baseline",
+   "l5_competing_multistate"
+  ],
+  "inputs_needed": [
+   "repeated timestamped measures",
+   "screening and diagnostic events with dates"
+  ],
+  "outputs": [
+   "landmark-wise time-dependent discrimination and calibration",
+   "drift monitor per period"
+  ],
+  "acceptance": "specification in CROSSCUT.md section 4; each landmark validated separately; every refit a new version with a new validation card; retrieved sources are non-cancer methods papers",
+  "evidence": [
+   "layers/L5_risk_estimation/CROSSCUT.md",
+   "PMID:29250207",
+   "PMID:38849421"
+  ],
+  "next_data_request": "cohort with repeated biomarkers and dated screening events"
+ },
+ {
+  "layer": "L5_risk_estimation",
+  "id": "l5_sex_specific_variants",
+  "title": "Sex-specific variants for sex-dependent cancers",
+  "kind": "framework",
+  "status": "DESIGNED",
+  "tier": "na",
+  "depends_on": [
+   "l5_validation_framework",
+   "l5_methods_stack",
+   "l5_population_baseline"
+  ],
+  "inputs_needed": [
+   "events and exposures by sex",
+   "sex-specific registry baselines"
+  ],
+  "outputs": [
+   "sex-stratified model variants and calibration tables",
+   "handling table per cancer"
+  ],
+  "acceptance": "table in CROSSCUT.md section 5; separate baseline by sex at minimum; sex-specific coefficients tested; sex-stratified gate rows",
+  "evidence": [
+   "layers/L5_risk_estimation/CROSSCUT.md",
+   "PMID:35276087",
+   "PMID:37940410",
+   "C-049"
+  ],
+  "next_data_request": "cohorts with sufficient events in both sexes; data on male breast cancer"
+ }
+]

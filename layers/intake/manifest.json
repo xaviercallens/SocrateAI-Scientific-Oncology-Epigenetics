@@ -15,10 +15,24 @@
     "cohort description"
    ],
    "outputs": [
-    "registered cohort entry in layers/intake/COHORTS.psv"
+    "registered cohort entry in layers/intake/COHORTS.psv",
+    "slots_it_could_fill named with real slot ids"
    ],
-   "acceptance": "every field filled and the slots it would fill named",
-   "evidence": [],
+   "acceptance": "every field of the 14-column header filled or marked unknown, each number tagged L (retrieved abstract) or X (recalled), access and governance stated as publicly documented with no permission claimed, and the slots it would fill named by existing slot ids",
+   "evidence": [
+    "layers/intake/README.md",
+    "layers/intake/COHORTS.psv",
+    "PMID:25826379",
+    "PMID:12639222",
+    "PMID:21714641",
+    "PMID:11189684",
+    "PMID:9492970",
+    "PMID:29111960",
+    "PMID:26767629",
+    "PMID:25078429",
+    "PMID:32412076",
+    "PMID:31412182"
+   ],
    "next_data_request": ""
   },
   {
@@ -32,10 +46,13 @@
     "target slot"
    ],
    "outputs": [
-    "protocol draft"
+    "protocol draft following layers/intake/PROTOCOL_TEMPLATE.md"
    ],
-   "acceptance": "estimand and power stated before collection",
-   "evidence": [],
+   "acceptance": "estimand, preflight power with simulated null, frozen threshold and refuting outcome stated before collection; governance checklist completed",
+   "evidence": [
+    "layers/intake/PROTOCOL_TEMPLATE.md",
+    "layers/intake/README.md"
+   ],
    "next_data_request": ""
   },
   {
@@ -49,39 +66,323 @@
     "question"
    ],
    "outputs": [
-    "analysis request"
+    "analysis request following layers/intake/ANALYSIS_REQUEST_TEMPLATE.md"
    ],
-   "acceptance": "rule and refuting row frozen before data are opened",
-   "evidence": [],
+   "acceptance": "rule and refuting row frozen, with date and hash, before data are opened; hold-out named and sealed",
+   "evidence": [
+    "layers/intake/ANALYSIS_REQUEST_TEMPLATE.md",
+    "layers/intake/README.md"
+   ],
    "next_data_request": ""
   },
   {
    "id": "intake_active_design",
    "title": "Value-of-information ranking of which new data would most reduce uncertainty across the layers (Bayesian experimental design, active learning)",
    "kind": "method",
-   "status": "EMPTY",
+   "status": "DESIGNED",
    "tier": "na",
    "depends_on": [
     "intake_cohort_template"
    ],
-   "inputs_needed": [],
-   "outputs": [],
-   "acceptance": "",
-   "evidence": [],
-   "next_data_request": ""
+   "inputs_needed": [
+    "layers/intake/DATA_REQUESTS.psv",
+    "slot dependency graph from the manifests",
+    "per-class effective sample and cost (placeholders until priors and cost estimates exist)"
+   ],
+   "outputs": [
+    "layers/intake/VOI_RANKING.md",
+    "expected-information-gain score per open request"
+   ],
+   "acceptance": "script sim/layers_intake_voi.py passes --selftest (Gaussian-conjugate identity, monotonicity, dependents count, budget) and regenerates the ranking; scores stay labelled heuristic until slot priors exist",
+   "evidence": [
+    "layers/intake/ACTIVE_DESIGN.md",
+    "layers/intake/VOI_RANKING.md",
+    "sim/layers_intake_voi.py"
+   ],
+   "next_data_request": "priors for slot parameters (registry incidence, published effect sizes) and per-request cost estimates from data holders"
   },
   {
    "id": "intake_privacy_federated",
    "title": "Privacy and governance: federated analysis, differential privacy, synthetic fixtures, data-use agreements",
    "kind": "framework",
-   "status": "EMPTY",
+   "status": "DESIGNED",
    "tier": "na",
    "depends_on": [],
-   "inputs_needed": [],
-   "outputs": [],
-   "acceptance": "",
-   "evidence": [],
-   "next_data_request": ""
+   "inputs_needed": [
+    "data-holder consent terms",
+    "site list and infrastructure for any federated run",
+    "privacy budget agreed with the data holder"
+   ],
+   "outputs": [
+    "layers/intake/GOVERNANCE.md checklist filled per incoming dataset",
+    "synthetic fixture per pipeline"
+   ],
+   "acceptance": "all 13 checklist items answered (none unknown) before a dataset passes step 3 of the intake order; a synthetic fixture passes the pipeline first; no identifiers in the repository",
+   "evidence": [
+    "layers/intake/GOVERNANCE.md",
+    "PMID:36995759",
+    "PMID:36566312"
+   ],
+   "next_data_request": "a second retrieved source on differential privacy accounting in health data would allow PRIOR"
+  },
+  {
+   "status": "DESIGNED",
+   "tier": "L",
+   "depends_on": [
+    "intake_cohort_template"
+   ],
+   "inputs_needed": [
+    "cohort publications",
+    "public access documentation"
+   ],
+   "outputs": [
+    "layers/intake/COHORTS.psv rows, status candidate"
+   ],
+   "acceptance": "each row has 14 fields, each cited number is tagged L with a retrieved PMID or X as recalled, and no row states or implies permission",
+   "evidence": [
+    "layers/intake/COHORTS.psv",
+    "layers/intake/COVERAGE.md",
+    "layers/intake/README.md",
+    "PMID:27459450",
+    "PMID:26441289",
+    "PMID:28171707",
+    "PMID:22158673",
+    "PMID:24071849",
+    "PMID:32025007",
+    "PMID:30611753",
+    "PMID:24585730",
+    "PMID:16556648",
+    "PMID:15936419",
+    "PMID:23265945",
+    "PMID:19339719",
+    "PMID:16236996",
+    "PMID:12934965",
+    "PMID:31932529",
+    "PMID:29276616",
+    "PMID:19540385",
+    "PMID:27794523"
+   ],
+   "next_data_request": "retrieved descriptions for the 11 rows still recalled only (French cohorts, SEER, NORDCAN, ECIS, CI5, GLOBOCAN, FRANCIM, Singapore Chinese Health Study, Qatar Biobank, ICMR registry programme, AFCRN) and cohorts with cancer outcomes plus stored specimens in Africa, Latin America and the Middle East",
+   "id": "intake_cohort_registry",
+   "title": "Registry of candidate cohorts with publicly documented information only (COHORTS.psv)",
+   "kind": "registry"
+  },
+  {
+   "status": "DESIGNED",
+   "tier": "na",
+   "depends_on": [
+    "intake_cohort_registry"
+   ],
+   "inputs_needed": [
+    "layers/STATUS.md open requests",
+    "cohort ids from COHORTS.psv"
+   ],
+   "outputs": [
+    "layers/intake/DATA_REQUESTS.psv"
+   ],
+   "acceptance": "sim/layers_intake_requests.py passes --selftest and regenerates one row per open request in STATUS.md with six fields",
+   "evidence": [
+    "layers/intake/DATA_REQUESTS.psv",
+    "sim/layers_intake_requests.py"
+   ],
+   "next_data_request": "",
+   "id": "intake_data_requests",
+   "title": "Generated list of open data requests with candidate sources and priority",
+   "kind": "registry"
+  },
+  {
+   "status": "DESIGNED",
+   "tier": "na",
+   "depends_on": [
+    "intake_protocol_template",
+    "intake_cohort_registry"
+   ],
+   "inputs_needed": [
+    "completed protocol template",
+    "target slot ids",
+    "data request ids from DATA_REQUESTS.psv"
+   ],
+   "outputs": [
+    "layers/intake/PROTOCOLS.psv rows",
+    "sim/layers_intake_validate.py report"
+   ],
+   "acceptance": "every row has 13 fields, existing slot, cohort and request ids, and a status from the allowed list; a registered or frozen row has governance_checked yes and a frozen_rule_ref; the checker passes --selftest and reports ACCEPTED",
+   "evidence": [
+    "layers/intake/PROTOCOLS.psv",
+    "layers/intake/PROTOCOL_TEMPLATE.md",
+    "sim/layers_intake_validate.py"
+   ],
+   "next_data_request": "a first real protocol proposal from a cohort PI or an owner-defined E-number test",
+   "id": "intake_protocol_registry",
+   "title": "Machine-readable registry of proposed protocols, assays and trials (PROTOCOLS.psv) with a form check",
+   "kind": "registry"
+  },
+  {
+   "status": "DESIGNED",
+   "tier": "na",
+   "depends_on": [
+    "intake_analysis_request",
+    "intake_cohort_registry"
+   ],
+   "inputs_needed": [
+    "completed analysis request template",
+    "target slot ids",
+    "cohort ids from COHORTS.psv"
+   ],
+   "outputs": [
+    "layers/intake/ANALYSES.psv rows",
+    "sim/layers_intake_validate.py report"
+   ],
+   "acceptance": "every row has 13 fields and existing slot, cohort and request ids; a frozen, run or concluded row has holdout_sealed yes, governance_checked yes and a frozen_rule_ref; the checker passes --selftest",
+   "evidence": [
+    "layers/intake/ANALYSES.psv",
+    "layers/intake/ANALYSIS_REQUEST_TEMPLATE.md",
+    "sim/layers_intake_validate.py"
+   ],
+   "next_data_request": "a first real analysis request on an accessible dataset",
+   "id": "intake_analysis_registry",
+   "title": "Machine-readable registry of analysis requests (ANALYSES.psv) with a form check",
+   "kind": "registry"
+  },
+  {
+   "status": "PRIOR",
+   "tier": "L",
+   "depends_on": [
+    "intake_cohort_template"
+   ],
+   "inputs_needed": [
+    "fields required by layer 1 to 6 slots",
+    "cohort and assay documentation of the submitter",
+    "review of the mapping columns by a person who works with the target schema"
+   ],
+   "outputs": [
+    "layers/intake/data_dictionary.psv",
+    "layers/intake/DATA_DICTIONARY.md",
+    "mapping table to OMOP and FHIR for each field"
+   ],
+   "acceptance": "every field has type, unit and allowed values or pattern; mappings to OMOP and FHIR or mCODE are present; a person who works with a target schema has reviewed the mapping columns; a real conversion of one cohort reaches at least 90 percent concept mapping",
+   "evidence": [
+    "layers/intake/data_dictionary.psv",
+    "layers/intake/DATA_DICTIONARY.md",
+    "PMID:38058679",
+    "PMID:33136433",
+    "PMID:26262116",
+    "PMID:35672974"
+   ],
+   "next_data_request": "review of the OMOP table and FHIR resource mapping by an informatics specialist, and one pilot conversion of a real cohort data dictionary",
+   "id": "intake_data_dictionary",
+   "title": "Common data dictionary and model mapping (OMOP, FHIR and mCODE, ICD-O-3, UCUM, LOINC) for incoming tables",
+   "kind": "schema"
+  },
+  {
+   "status": "DESIGNED",
+   "tier": "na",
+   "depends_on": [
+    "intake_data_dictionary"
+   ],
+   "inputs_needed": [
+    "submission table with a metadata first line",
+    "data_dictionary.psv",
+    "small-cell threshold from the data holder"
+   ],
+   "outputs": [
+    "results/layers_intake_validation.txt",
+    "fault list with file, line and column"
+   ],
+   "acceptance": "sim/layers_intake_validate.py passes --selftest (each fault class caught, synthetic fixture accepted), the six registries and the fixture give ACCEPTED, and an individual-level table is accepted only as kind=synthetic",
+   "evidence": [
+    "sim/layers_intake_validate.py",
+    "layers/intake/fixtures/synthetic_cohort_submission.psv",
+    "layers/intake/DATA_DICTIONARY.md"
+   ],
+   "next_data_request": "a real aggregate table from a data holder to test the form check outside the synthetic fixture",
+   "id": "intake_submission_validator",
+   "title": "Schema validator for intake registries and for a submission table against the dictionary",
+   "kind": "tool"
+  },
+  {
+   "status": "PRIOR",
+   "tier": "L",
+   "depends_on": [
+    "intake_cohort_registry"
+   ],
+   "inputs_needed": [
+    "resource documentation",
+    "published descriptions",
+    "owner-supplied procurement scope for assay vendors"
+   ],
+   "outputs": [
+    "layers/intake/RESOURCES.psv rows with status candidate"
+   ],
+   "acceptance": "each row has 10 fields, a PMID or DOI marked abstract only or the words recalled and tier X, and no statement implying permission or an endorsement; slots named exist",
+   "evidence": [
+    "layers/intake/RESOURCES.psv",
+    "layers/intake/COHORTS.psv",
+    "PMID:24071849",
+    "PMID:32025007",
+    "PMID:23193258",
+    "PMID:26111507",
+    "PMID:38058679",
+    "PMID:26262116",
+    "PMID:33136433"
+   ],
+   "next_data_request": "retrieved descriptions for dbGaP, GDC and cBioPortal, ArrayExpress and BioBank Japan; owner scope for assay vendors",
+   "id": "intake_resource_registry",
+   "title": "Registry of open datasets, controlled repositories, biobanks and assay platforms (RESOURCES.psv)",
+   "kind": "registry"
+  },
+  {
+   "status": "DESIGNED",
+   "tier": "na",
+   "depends_on": [
+    "intake_cohort_template",
+    "intake_protocol_registry",
+    "intake_analysis_registry"
+   ],
+   "inputs_needed": [
+    "feedback from a non-expert submitter",
+    "owner decision on contact route"
+   ],
+   "outputs": [
+    "layers/intake/QUICKSTART.md",
+    "README sections 7 and 8"
+   ],
+   "acceptance": "a person who has not read the policy completes the first door and the checker run from QUICKSTART.md alone; the guide holds no advice phrasing and no claim of agreement",
+   "evidence": [
+    "layers/intake/QUICKSTART.md",
+    "layers/intake/README.md",
+    "layers/intake/GOVERNANCE.md"
+   ],
+   "next_data_request": "one real trial of the page with a clinician or cohort PI, recorded as comments",
+   "id": "intake_submission_route",
+   "title": "One-page route from a submission to a slot update for a clinician, cohort PI or data holder",
+   "kind": "guide"
+  },
+  {
+   "status": "DESIGNED",
+   "tier": "na",
+   "depends_on": [
+    "intake_cohort_registry"
+   ],
+   "inputs_needed": [
+    "COHORTS.psv",
+    "region labels for each row",
+    "retrieved descriptions of cohorts in under-represented regions"
+   ],
+   "outputs": [
+    "layers/intake/COVERAGE.md table by region",
+    "entries sought per region"
+   ],
+   "acceptance": "every cohort id has a region row; counts by region and retrieved-abstract share are stated; each region with fewer than three rows has a named lead to look for entries; checker fails when a cohort id has no row",
+   "evidence": [
+    "layers/intake/COVERAGE.md",
+    "layers/intake/COHORTS.psv",
+    "sim/layers_intake_validate.py"
+   ],
+   "next_data_request": "cohorts in Africa, Latin America and the Middle East with cancer outcomes and stored specimens documented in a retrievable source",
+   "id": "intake_coverage_equity",
+   "title": "Coverage and equity audit of the cohort registry by region, evidence tier and cancer outcome",
+   "kind": "audit"
   }
  ]
 }

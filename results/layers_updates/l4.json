@@ -1,0 +1,182 @@
+[
+ {
+  "layer": "L4_diagnostics_biomarkers",
+  "id": "l4_screening_tests",
+  "status": "DESIGNED",
+  "inputs_needed": [
+   "per-test sensitivity and specificity by stage, age and risk stratum",
+   "screening-trial or consecutive-sample cohort",
+   "prevalence of the target population"
+  ],
+  "outputs": [
+   "ontology entry per test with intended use and evidence tier",
+   "PPV and NPV table at target prevalence"
+  ],
+  "acceptance": "each entry has the ontology fields filled or marked unknown, a single intended use, and predictive values recomputed at a stated prevalence",
+  "evidence": [
+   "layers/L4_diagnostics_biomarkers/CATALOGUE.md",
+   "layers/L4_diagnostics_biomarkers/README.md"
+  ],
+  "next_data_request": "test performance by age and risk stratum from screening trials"
+ },
+ {
+  "layer": "L4_diagnostics_biomarkers",
+  "id": "l4_blood_biomarkers",
+  "status": "DESIGNED",
+  "inputs_needed": [
+   "marker values with outcomes in a screening or symptomatic population",
+   "non-cancer causes of elevation",
+   "threshold used"
+  ],
+  "outputs": [
+   "entry per marker with intended use, threshold-specific Se and Sp, false-positive cost"
+  ],
+  "acceptance": "each entry states intended use, population and threshold; no entry is quoted without prevalence",
+  "evidence": [
+   "layers/L4_diagnostics_biomarkers/CATALOGUE.md",
+   "layers/L4_diagnostics_biomarkers/README.md"
+  ],
+  "next_data_request": "biomarker performance in screening populations"
+ },
+ {
+  "layer": "L4_diagnostics_biomarkers",
+  "id": "l4_liquid_biopsy_cfdna",
+  "status": "DESIGNED",
+  "inputs_needed": [
+   "plasma cfDNA assay data with stage and outcome",
+   "stored-sample prospective cohort",
+   "batch and site metadata"
+  ],
+  "outputs": [
+   "entry per assay class with sensitivity by stage, specificity, tissue-of-origin accuracy",
+   "screening-prevalence PPV table"
+  ],
+  "acceptance": "each entry separates analytic validity, clinical validity and clinical utility; case-control and prospective estimates are kept apart",
+  "evidence": [
+   "layers/L4_diagnostics_biomarkers/CATALOGUE.md",
+   "layers/L4_diagnostics_biomarkers/README.md"
+  ],
+  "next_data_request": "prospective cohorts with cfDNA samples and outcomes"
+ },
+ {
+  "layer": "L4_diagnostics_biomarkers",
+  "id": "l4_tissue_molecular",
+  "status": "DESIGNED",
+  "inputs_needed": [
+   "assay description with cut-offs and platform",
+   "concordance data across assays"
+  ],
+  "outputs": [
+   "entry per assay with intended use, threshold definition, analytic validity fields"
+  ],
+  "acceptance": "each entry states cut-off, platform and the drug or decision it is tied to, or marks the tie unknown",
+  "evidence": [
+   "layers/L4_diagnostics_biomarkers/CATALOGUE.md",
+   "layers/L4_diagnostics_biomarkers/README.md"
+  ],
+  "next_data_request": "paired-assay concordance data for MSI, HRD and TMB thresholds"
+ },
+ {
+  "layer": "L4_diagnostics_biomarkers",
+  "id": "l4_imaging_ai",
+  "status": "DESIGNED",
+  "inputs_needed": [
+   "images or slides with labels from several sites and scanners",
+   "reader study data"
+  ],
+  "outputs": [
+   "entry per model with external validation, calibration and shortcut checks"
+  ],
+  "acceptance": "each entry reports external-site performance and calibration, or is marked unvalidated",
+  "evidence": [
+   "layers/L4_diagnostics_biomarkers/CATALOGUE.md",
+   "layers/L4_diagnostics_biomarkers/README.md"
+  ],
+  "next_data_request": "multi-site image or slide set with labels and scanner metadata"
+ },
+ {
+  "layer": "L4_diagnostics_biomarkers",
+  "id": "l4_analysis_pipelines",
+  "status": "PRIOR",
+  "tier": "L",
+  "inputs_needed": [
+   "a dataset with a frozen analysis plan",
+   "batch and site metadata",
+   "outcome with time zero"
+  ],
+  "outputs": [
+   "QC report",
+   "batch diagnostics",
+   "leakage-free discovery result with permutation null",
+   "calibration and decision-curve report",
+   "reproducibility log"
+  ],
+  "acceptance": "pipeline recovers a planted effect and returns null on a shuffled fixture, with all data-dependent steps inside the resampling loop",
+  "evidence": [
+   "layers/L4_diagnostics_biomarkers/ANALYSES.md",
+   "PMID:20838408",
+   "PMID:17099194",
+   "PMID:25569120"
+  ],
+  "next_data_request": "a first dataset to exercise the pipeline"
+ },
+ {
+  "layer": "L4_diagnostics_biomarkers",
+  "id": "l4_biomarker_panel_design",
+  "evidence": [
+   "sim/biomarker_panel.py",
+   "layers/L4_diagnostics_biomarkers/PANEL_DESIGN.md",
+   "PMID:17099194",
+   "PMID:34176681"
+  ]
+ },
+ {
+  "layer": "L4_diagnostics_biomarkers",
+  "id": "l4_ppv_base_rate",
+  "title": "Predictive value versus prevalence, serial and parallel test arithmetic",
+  "kind": "method",
+  "status": "DESIGNED",
+  "tier": "C",
+  "depends_on": [
+   "l4_ontology"
+  ],
+  "inputs_needed": [
+   "sensitivity",
+   "specificity",
+   "prevalence"
+  ],
+  "outputs": [
+   "PPV, NPV, false positives per true positive, counts per 100000"
+  ],
+  "acceptance": "sim/layers_l4_ppv_table.py --selftest passes and reproduces hand-computed values",
+  "evidence": [
+   "sim/layers_l4_ppv_table.py",
+   "layers/L4_diagnostics_biomarkers/README.md"
+  ],
+  "next_data_request": ""
+ },
+ {
+  "layer": "L4_diagnostics_biomarkers",
+  "id": "l4_voi_data_requests",
+  "title": "Value-of-information ranking of open L4 data requests",
+  "kind": "method",
+  "status": "DESIGNED",
+  "tier": "X",
+  "depends_on": [
+   "l4_biomarker_panel_design"
+  ],
+  "inputs_needed": [
+   "open data requests",
+   "prior over test performance",
+   "cost per cohort"
+  ],
+  "outputs": [
+   "ranked list of requests by expected value of sample information"
+  ],
+  "acceptance": "ranking reproduces a toy case where the answer is known, with the prior and cost stated in advance",
+  "evidence": [
+   "layers/L4_diagnostics_biomarkers/PANEL_DESIGN.md"
+  ],
+  "next_data_request": ""
+ }
+]

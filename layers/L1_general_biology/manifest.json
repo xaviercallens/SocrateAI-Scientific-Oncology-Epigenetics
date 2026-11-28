@@ -17,11 +17,14 @@
    "outputs": [
     "r, g, rho, lag per population"
    ],
-   "acceptance": "reproduces fitted curves within the registered tolerance (C-068)",
+   "acceptance": "descriptive fit of age curves within the registered tolerance, g free (about 0.088 to 0.0906 per year, C-042, C-068); the reading that g equals the measured blood-clone growth is REFUTED (C-068, likelihood ratio 18.64 against a bar of 3.84), so the clone-growth interpretation of g is not supported and the fit stays descriptive; FITTED here is not a mechanism test; fit endpoint is death from cancer on NHANES survey data, so lag absorbs post-diagnosis survival; the free-fit g is reported inside C-068, a refutation row, and no separate row records the fit alone (see layers/L1_general_biology/README.md, endpoint table)",
    "evidence": [
     "C-068",
+    "C-042",
     "cellmodel/clonal_expansion.py",
-    "program/MODEL.md"
+    "program/MODEL.md",
+    "PMID:18936480",
+    "layers/L1_general_biology/README.md"
    ],
    "next_data_request": ""
   },
@@ -29,8 +32,8 @@
    "id": "l1_epigenetic_state",
    "title": "Epigenetic state layer (methylation maintenance, PRC2 spreading, nucleosome feedback) coupled to clone dynamics",
    "kind": "mechanistic model",
-   "status": "DESIGNED",
-   "tier": "na",
+   "status": "PRIOR",
+   "tier": "L",
    "depends_on": [
     "l1_clonal_core"
    ],
@@ -41,19 +44,26 @@
    "outputs": [
     "state variable coupled to r and g"
    ],
-   "acceptance": "improves a held-out target over l1_clonal_core by a pre-registered margin",
+   "acceptance": "improves a held-out target over l1_clonal_core by a pre-registered margin; PRIOR here means named and sourced as a concept: the retrieved clock, drift and clonal-haematopoiesis papers show associations only, none shows that drift or acceleration raises r or g",
    "evidence": [
     "docs/MODELE-BIOLOGIQUE.md",
-    "docs/ETUDE-BIOLOGIQUE-G1.md"
+    "docs/ETUDE-BIOLOGIQUE-G1.md",
+    "PMID:24138928",
+    "PMID:25426837",
+    "PMID:28803919",
+    "PMID:37830606",
+    "PMID:35022204",
+    "layers/L1_general_biology/EPIGENETICS.md",
+    "program/MODEL.md"
    ],
    "next_data_request": "cohort with serial methylation arrays and later cancer outcome"
   },
   {
    "id": "l1_immune_layer",
-   "title": "Immune surveillance and clearance of initiated clones",
+   "title": "Immune surveillance and clearance of initiated clones (lowered from PRIOR 2026-11-28 by the main session after the critics: evidence too thin)",
    "kind": "mechanistic model",
-   "status": "PRIOR",
-   "tier": "L",
+   "status": "DESIGNED",
+   "tier": "X",
    "depends_on": [
     "l1_clonal_core"
    ],
@@ -64,7 +74,7 @@
    "outputs": [
     "clearance term on net growth"
    ],
-   "acceptance": "net-growth reading only; not separable from growth slowing without new data",
+   "acceptance": "net-growth reading only; not separable from growth slowing without new data; PRIOR here is a seed status resting on two repository documents written by a language model, with no abstract retrieved in this run, so the tier is X until sources are retrieved; needs owner decision to lower; status disputed in repair round 2: PRIOR does not meet the two-retrieved-sources rule; needs owner decision to lower to DESIGNED (an update cannot lower a status)",
    "evidence": [
     "docs/IMMUNITE-FACTEURS.md",
     "docs/LITTERATURE-FACTEURS-IMMUNITE.md"
@@ -75,57 +85,348 @@
    "id": "l1_hallmarks_ontology",
    "title": "Ontology of hallmarks, pathways and their mapping to model parameters (r, g, rho, clearance, lag)",
    "kind": "ontology",
-   "status": "EMPTY",
-   "tier": "na",
+   "status": "PRIOR",
+   "tier": "L",
    "depends_on": [],
-   "inputs_needed": [],
-   "outputs": [],
-   "acceptance": "",
-   "evidence": [],
-   "next_data_request": ""
+   "inputs_needed": [
+    "hallmark and pathway lists",
+    "published parameter-site readings per tissue"
+   ],
+   "outputs": [
+    "table mapping each hallmark or pathway to r, g, rho, clearance or lag with direction and assumption flag"
+   ],
+   "acceptance": "every row has a site, a direction and a flag; rows with a source name the retrieved abstract; rows claiming a tested site cite a ledger id",
+   "evidence": [
+    "PMID:21376230",
+    "PMID:35022204",
+    "PMID:18936480",
+    "layers/L1_general_biology/ONTOLOGY.md",
+    "C-068",
+    "C-042"
+   ],
+   "next_data_request": "tissue-specific evidence on which site each hallmark acts on (perturbation data with age-incidence or clone growth)"
   },
   {
    "id": "l1_microenvironment_ageing",
    "title": "Tissue microenvironment, inflammation and ageing effects on initiation and growth",
    "kind": "mechanistic model",
-   "status": "EMPTY",
+   "status": "DESIGNED",
    "tier": "na",
    "depends_on": [
     "l1_clonal_core"
    ],
-   "inputs_needed": [],
-   "outputs": [],
-   "acceptance": "",
-   "evidence": [],
-   "next_data_request": ""
+   "inputs_needed": [
+    "tissue-level ageing markers (senescence, inflammation) by age",
+    "clone growth or incidence by tissue and age"
+   ],
+   "outputs": [
+    "state m(t) with tissue-specific multipliers on r and g"
+   ],
+   "acceptance": "improves a held-out age-incidence target over l1_clonal_core by a margin stated before reading, with the multiplier separable from g on the data offered",
+   "evidence": [
+    "layers/L1_general_biology/ONTOLOGY.md"
+   ],
+   "next_data_request": "cohort with tissue ageing markers and later cancer outcome, or serial clone-growth measurements in a solid tissue"
   },
   {
    "id": "l1_metastasis_progression",
    "title": "Post-initiation progression: invasion, metastasis, stage transitions",
    "kind": "mechanistic model",
-   "status": "EMPTY",
+   "status": "DESIGNED",
    "tier": "na",
    "depends_on": [
     "l1_clonal_core"
    ],
-   "inputs_needed": [],
-   "outputs": [],
-   "acceptance": "",
-   "evidence": [],
-   "next_data_request": ""
+   "inputs_needed": [
+    "stage-specific incidence by age",
+    "stage-transition times",
+    "survival by stage from registries"
+   ],
+   "outputs": [
+    "lag distribution and stage-transition rates attached to the first malignant cell"
+   ],
+   "acceptance": "reproduces the observed stage distribution at diagnosis on held-out registry data better than a fixed lag; the lag is not confounded with screening on the data used",
+   "evidence": [
+    "layers/L1_general_biology/ONTOLOGY.md"
+   ],
+   "next_data_request": "registry tables of stage at diagnosis by age and cancer, with screening history aggregates"
   },
   {
    "id": "l1_ml_hybrid_scaffold",
    "title": "Hybrid mechanistic and machine-learning scaffold (neural or universal differential equations, simulation-based inference) for components the mechanism does not fix",
    "kind": "method",
-   "status": "EMPTY",
+   "status": "DESIGNED",
    "tier": "na",
    "depends_on": [],
-   "inputs_needed": [],
-   "outputs": [],
-   "acceptance": "",
+   "inputs_needed": [
+    "age-incidence tables per tissue",
+    "a simulator with known truth for tests",
+    "priors from direct clone-growth measurements"
+   ],
+   "outputs": [
+    "posterior of r, g, rho with joint structure",
+    "coverage and misfit report",
+    "bounded residual terms with a null comparison"
+   ],
+   "acceptance": "planted parameters recovered in synthetic tests, a null test returns no effect, coverage checked with a misfit case, every hybrid compared with l1_clonal_core on held-out data with the rule frozen first",
+   "evidence": [
+    "layers/ML_METHODS.md",
+    "PMID:39847592",
+    "PMID:42204152",
+    "PMID:42642063",
+    "PMID:42983847",
+    "PMID:38532133",
+    "PMID:40518342",
+    "sim/layers_ml_toys.py",
+    "PMID:40406780",
+    "PMID:42905972"
+   ],
+   "next_data_request": "a first real age-incidence table per tissue from layer 2 to exercise the pipeline"
+  },
+  {
+   "status": "DESIGNED",
+   "tier": "X",
+   "depends_on": [
+    "l1_hallmarks_ontology"
+   ],
+   "inputs_needed": [
+    "deep sequencing or microdissection of normal tissue by age and site"
+   ],
+   "outputs": [
+    "clone size distributions and selection coefficients per tissue, as constraints on r and on initiated clone growth"
+   ],
+   "acceptance": "a stated mapping from observed normal-tissue clone counts to r, g and field size N(t), with a refutation rule and a held-out tissue",
    "evidence": [],
-   "next_data_request": ""
+   "next_data_request": "normal-tissue sequencing cohorts by age with later cancer outcome",
+   "id": "l1_normal_tissue_clonal_selection",
+   "title": "Somatic mutation and positive selection in normal tissue (clone counts and growth in healthy skin, oesophagus, endometrium and other tissues)",
+   "kind": "ontology"
+  },
+  {
+   "status": "DESIGNED",
+   "tier": "X",
+   "depends_on": [
+    "l1_hallmarks_ontology"
+   ],
+   "inputs_needed": [
+    "stem-cell division estimates per organ; lifetime incidence per organ; extrinsic exposure fractions"
+   ],
+   "outputs": [
+    "a table of what C2 (C-048) can and cannot say about intrinsic versus extrinsic contributions"
+   ],
+   "acceptance": "statement of which organ differences the model explains beyond division number, tested on an organ held out",
+   "evidence": [],
+   "next_data_request": "retrieval of the original argument and the main critiques, recalled and unretrieved here (tier X)",
+   "id": "l1_intrinsic_risk_debate",
+   "title": "Stem-cell division number and the intrinsic-risk argument for organ differences, with the critiques",
+   "kind": "ontology"
+  },
+  {
+   "status": "DESIGNED",
+   "tier": "X",
+   "depends_on": [
+    "l1_hallmarks_ontology"
+   ],
+   "inputs_needed": [
+    "signature exposure per tumour or normal-tissue sample with exposure history"
+   ],
+   "outputs": [
+    "map from signature to the site (r, g, rho) an exposure is read to act on, with flags"
+   ],
+   "acceptance": "a held-out exposure whose signature predicts the site chosen in a Period",
+   "evidence": [],
+   "next_data_request": "tumour and normal-tissue signature data with documented exposures",
+   "id": "l1_mutational_signatures",
+   "title": "Mutational signatures as a measured exposure record linked to r",
+   "kind": "ontology"
+  },
+  {
+   "status": "DESIGNED",
+   "tier": "X",
+   "depends_on": [
+    "l1_hallmarks_ontology"
+   ],
+   "inputs_needed": [
+    "multi-region or longitudinal sequencing; time from first malignant cell to metastasis"
+   ],
+   "outputs": [
+    "stated link from clone dynamics to stage transitions, kept outside C2 until tested"
+   ],
+   "acceptance": "a refutation rule using timing data not used to propose the link",
+   "evidence": [],
+   "next_data_request": "multi-region sequencing with clinical timing",
+   "id": "l1_tumour_evolution_models",
+   "title": "Tumour evolution and metastatic seeding models (punctuated and gradual, seeding timing)",
+   "kind": "ontology"
+  },
+  {
+   "status": "DESIGNED",
+   "tier": "X",
+   "depends_on": [
+    "l1_hallmarks_ontology"
+   ],
+   "inputs_needed": [
+    "single-cell and spatial profiles of tumour and adjacent normal tissue"
+   ],
+   "outputs": [
+    "clone geometry summaries and microenvironment states, with the identifiability limits of the summaries stated"
+   ],
+   "acceptance": "a pre-stated summary that adds information beyond cell densities on a held-out set (see C-061 and C-067 for the repository's own null on one such summary)",
+   "evidence": [],
+   "next_data_request": "spatial transcriptomic or imaging mass cytometry cohorts with outcome",
+   "id": "l1_spatial_single_cell",
+   "title": "Spatial and single-cell data as constraints on clone geometry and microenvironment",
+   "kind": "ontology"
+  },
+  {
+   "status": "PRIOR",
+   "tier": "L",
+   "depends_on": [
+    "l1_clonal_core"
+   ],
+   "inputs_needed": [
+    "carrier cohorts with age at cancer by gene and sex",
+    "matched non-carrier age-incidence"
+   ],
+   "outputs": [
+    "carrier-specific r, n0, rho multipliers with joint posterior",
+    "typed germline profile for layers 2 to 6"
+   ],
+   "acceptance": "carrier age-incidence is reproduced on a held-out carrier cohort better than the general-population curve scaled, with r and n0 reported jointly and not separated unless the data allow",
+   "evidence": [
+    "PMID:31337882",
+    "PMID:37181409",
+    "layers/L1_general_biology/README.md",
+    "results/layers_l1_germline_schema.json"
+   ],
+   "next_data_request": "aggregate age-at-cancer tables for carriers by gene and sex, with surveillance status",
+   "id": "l1_germline_susceptibility",
+   "title": "Germline susceptibility: hereditary syndromes as modifiers of r, initiated count n0 and rho",
+   "kind": "mechanistic model"
+  },
+  {
+   "status": "DESIGNED",
+   "tier": "na",
+   "depends_on": [
+    "l1_germline_susceptibility"
+   ],
+   "inputs_needed": [
+    "score definition and SNP list",
+    "ancestry-stratified aggregate incidence by score decile"
+   ],
+   "outputs": [
+    "score-to-r multiplier per ancestry group with calibration report"
+   ],
+   "acceptance": "calibration within each ancestry group on held-out aggregates; no pooled claim; score definition frozen before reading",
+   "evidence": [
+    "PMID:36649146",
+    "layers/L1_general_biology/README.md"
+   ],
+   "next_data_request": "aggregate incidence by score decile and ancestry group",
+   "id": "l1_polygenic_score_input",
+   "title": "Polygenic score as a measured covariate with ancestry and calibration limits",
+   "kind": "method"
+  },
+  {
+   "status": "PRIOR",
+   "tier": "L",
+   "depends_on": [
+    "l1_germline_susceptibility"
+   ],
+   "inputs_needed": [
+    "aggregate toxicity rates by pharmacogene class and drug class"
+   ],
+   "outputs": [
+    "toxicity covariate for treatment cards, population level only"
+   ],
+   "acceptance": "aggregate severe-toxicity rates by class reproduced on held-out aggregates; no dosing statement is produced; UGT1A1 stays tier X until retrieved",
+   "evidence": [
+    "PMID:31745289",
+    "PMID:40536615",
+    "layers/L1_general_biology/README.md"
+   ],
+   "next_data_request": "aggregate toxicity by pharmacogene class from trials or registries; retrieval for UGT1A1",
+   "id": "l1_pharmacogenomic_modifiers",
+   "title": "Pharmacogene classes (DPYD, UGT1A1) as toxicity modifiers read by layer 3",
+   "kind": "ontology"
+  },
+  {
+   "status": "DESIGNED",
+   "tier": "na",
+   "depends_on": [
+    "l1_clonal_core",
+    "l1_metastasis_progression"
+   ],
+   "inputs_needed": [
+    "linked registry records with first-cancer treatment class and time since treatment",
+    "surveillance intensity covariates",
+    "germline class where available"
+   ],
+   "outputs": [
+    "recurrence hazard by time since treatment",
+    "second-primary hazard with detection covariates",
+    "late-effect outputs passed to layers 3 and 6"
+   ],
+   "acceptance": "multi-state or landmark model reproduces second-primary and recurrence counts on held-out registry data better than the general-population hazard, with detection bias covariates in and the rule frozen first",
+   "evidence": [
+    "PMID:36345911",
+    "PMID:37750876",
+    "layers/L1_general_biology/README.md"
+   ],
+   "next_data_request": "registry linkage tables for adult survivors (the retrieved sources cover childhood cohorts only)",
+   "id": "l1_survivorship_recurrence_second_primary",
+   "title": "Survivorship: recurrence, second primary and late effects after a first cancer",
+   "kind": "mechanistic model"
+  },
+  {
+   "status": "PRIOR",
+   "tier": "L",
+   "depends_on": [
+    "l1_metastasis_progression"
+   ],
+   "inputs_needed": [
+    "serial weight and muscle measures with tumour burden and stage",
+    "inflammation markers"
+   ],
+   "outputs": [
+    "state c(t) feeding survival and treatment tolerance in layer 3"
+   ],
+   "acceptance": "predicts weight or muscle trajectory on held-out serial data with tumour burden stated; thresholds set before reading",
+   "evidence": [
+    "PMID:21296615",
+    "PMID:34445197",
+    "layers/L1_general_biology/README.md"
+   ],
+   "next_data_request": "serial body-composition cohort in advanced cancer",
+   "id": "l1_cachexia",
+   "title": "Cancer cachexia as a downstream state c(t) in advanced disease",
+   "kind": "mechanistic model"
+  },
+  {
+   "status": "PRIOR",
+   "tier": "L",
+   "depends_on": [
+    "l1_immune_layer",
+    "l1_microenvironment_ageing"
+   ],
+   "inputs_needed": [
+    "immune profiling by age before diagnosis",
+    "clone growth by age in one tissue"
+   ],
+   "outputs": [
+    "k(age) with the statement of separability from g"
+   ],
+   "acceptance": "k separable from g on the data offered, or the output is a net reading and says so; improvement over l1_clonal_core on held-out age-incidence by a margin stated first; PRIOR is a concept only (two review abstracts)",
+   "evidence": [
+    "PMID:40846970",
+    "PMID:40232041",
+    "layers/L1_general_biology/README.md",
+    "layers/L1_general_biology/EPIGENETICS.md"
+   ],
+   "next_data_request": "longitudinal immune profiling before diagnosis (as for l1_immune_layer)",
+   "id": "l1_ageing_immune_competence",
+   "title": "Ageing and immune competence: age-dependent clearance multiplier k(age) on c and net g",
+   "kind": "mechanistic model"
   }
  ]
 }

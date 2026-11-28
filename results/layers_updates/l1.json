@@ -1,0 +1,114 @@
+[
+ {
+  "layer": "L1_general_biology",
+  "id": "l1_hallmarks_ontology",
+  "status": "PRIOR",
+  "tier": "L",
+  "inputs_needed": [
+   "hallmark and pathway lists",
+   "published parameter-site readings per tissue"
+  ],
+  "outputs": [
+   "table mapping each hallmark or pathway to r, g, rho, clearance or lag with direction and assumption flag"
+  ],
+  "acceptance": "every row has a site, a direction and a flag; rows with a source name the retrieved abstract; rows claiming a tested site cite a ledger id",
+  "evidence": [
+   "PMID:21376230",
+   "PMID:35022204",
+   "PMID:18936480",
+   "layers/L1_general_biology/ONTOLOGY.md",
+   "C-068",
+   "C-042"
+  ],
+  "next_data_request": "tissue-specific evidence on which site each hallmark acts on (perturbation data with age-incidence or clone growth)"
+ },
+ {
+  "layer": "L1_general_biology",
+  "id": "l1_epigenetic_state",
+  "status": "PRIOR",
+  "tier": "L",
+  "evidence": [
+   "docs/MODELE-BIOLOGIQUE.md",
+   "docs/ETUDE-BIOLOGIQUE-G1.md",
+   "PMID:24138928",
+   "PMID:25426837",
+   "PMID:28803919",
+   "PMID:37830606",
+   "PMID:35022204",
+   "layers/L1_general_biology/EPIGENETICS.md",
+   "program/MODEL.md"
+  ]
+ },
+ {
+  "layer": "L1_general_biology",
+  "id": "l1_microenvironment_ageing",
+  "status": "DESIGNED",
+  "tier": "na",
+  "inputs_needed": [
+   "tissue-level ageing markers (senescence, inflammation) by age",
+   "clone growth or incidence by tissue and age"
+  ],
+  "outputs": [
+   "state m(t) with tissue-specific multipliers on r and g"
+  ],
+  "acceptance": "improves a held-out age-incidence target over l1_clonal_core by a margin stated before reading, with the multiplier separable from g on the data offered",
+  "evidence": [
+   "layers/L1_general_biology/ONTOLOGY.md"
+  ],
+  "next_data_request": "cohort with tissue ageing markers and later cancer outcome, or serial clone-growth measurements in a solid tissue"
+ },
+ {
+  "layer": "L1_general_biology",
+  "id": "l1_metastasis_progression",
+  "status": "DESIGNED",
+  "tier": "na",
+  "inputs_needed": [
+   "stage-specific incidence by age",
+   "stage-transition times",
+   "survival by stage from registries"
+  ],
+  "outputs": [
+   "lag distribution and stage-transition rates attached to the first malignant cell"
+  ],
+  "acceptance": "reproduces the observed stage distribution at diagnosis on held-out registry data better than a fixed lag; the lag is not confounded with screening on the data used",
+  "evidence": [
+   "layers/L1_general_biology/ONTOLOGY.md"
+  ],
+  "next_data_request": "registry tables of stage at diagnosis by age and cancer, with screening history aggregates"
+ },
+ {
+  "layer": "L1_general_biology",
+  "id": "l1_ml_hybrid_scaffold",
+  "status": "DESIGNED",
+  "tier": "na",
+  "inputs_needed": [
+   "age-incidence tables per tissue",
+   "a simulator with known truth for tests",
+   "priors from direct clone-growth measurements"
+  ],
+  "outputs": [
+   "posterior of r, g, rho with joint structure",
+   "coverage and misfit report",
+   "bounded residual terms with a null comparison"
+  ],
+  "acceptance": "planted parameters recovered in synthetic tests, a null test returns no effect, coverage checked with a misfit case, every hybrid compared with l1_clonal_core on held-out data with the rule frozen first",
+  "evidence": [
+   "layers/L1_general_biology/HYBRID_ML.md",
+   "sim/layers_l1_hybrid_sketch.py",
+   "cellmodel/clonal_expansion.py"
+  ],
+  "next_data_request": "a first real age-incidence table per tissue from layer 2 to exercise the pipeline"
+ },
+ {
+  "layer": "L1_general_biology",
+  "id": "l1_clonal_core",
+  "evidence": [
+   "C-068",
+   "C-042",
+   "cellmodel/clonal_expansion.py",
+   "program/MODEL.md",
+   "PMID:18936480",
+   "layers/L1_general_biology/README.md"
+  ]
+ }
+]

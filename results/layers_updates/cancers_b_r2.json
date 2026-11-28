@@ -1,0 +1,272 @@
+[
+ {
+  "layer": "L2_cancer_organ_models",
+  "id": "l2_lung_by_histology",
+  "status": "DESIGNED",
+  "tier": "na",
+  "title": "Lung split by histology (small-cell versus non-small-cell, adenocarcinoma in never smokers)",
+  "depends_on": [
+   "l2_template",
+   "l2_lung"
+  ],
+  "inputs_needed": [
+   "registry incidence by histology, single year of age, sex and period",
+   "smoking history strata (never, former, current; pack-years, years since cessation) from cohort data",
+   "stage at diagnosis by histology",
+   "driver-class prevalence by histology and smoking status",
+   "non-smoking exposures with histology-specific effects (radon, air pollution, occupational) as pooled-cohort aggregates"
+  ],
+  "outputs": [
+   "one parameter-mapping table per stratum (r, g, rho, clearance, lag) with sourced versus assumed flags",
+   "per-stratum age-incidence prior curves",
+   "list of strata that cannot be separated with available registry coding"
+  ],
+  "acceptance": "Held-out registry years: histology-specific incidence curves reproduced with calibration slope within a threshold frozen before reading; the split must beat the pooled l2_lung fit on a held-out likelihood; refuted if the histology-specific age curves are not distinguishable from the pooled curve or if the never-smoker adenocarcinoma stratum shares the smoking-driven hazard shape. Strata: adenocarcinoma, squamous cell carcinoma, small-cell carcinoma, large-cell and other non-small-cell, each split by smoking status (never, former, current) and by driver class (EGFR, ALK, KRAS and others).",
+  "evidence": [
+   "layers/L2_cancer_organ_models/cards/lung.md"
+  ],
+  "next_data_request": "stratified registry tables for: adenocarcinoma, squamous cell carcinoma, small-cell carcinoma, large-cell and other non-small-cell, each split by smoking status (never, former, current) and by driver class (EGFR, ALK, KRAS and others); no personal identifiers, aggregates only"
+ },
+ {
+  "layer": "L5_risk_estimation",
+  "id": "l5_risk_lung",
+  "depends_on": [
+   "l5_validation_framework",
+   "l5_population_baseline",
+   "l2_lung",
+   "l2_lung_by_histology"
+  ]
+ },
+ {
+  "layer": "L4_diagnostics_biomarkers",
+  "id": "l4_lung",
+  "depends_on": [
+   "l4_ontology",
+   "l2_lung_by_histology"
+  ]
+ },
+ {
+  "layer": "L6_prevention_early_detection",
+  "id": "l6_lung",
+  "depends_on": [
+   "l6_evidence_grading",
+   "l2_lung_by_histology"
+  ]
+ },
+ {
+  "layer": "L2_cancer_organ_models",
+  "id": "l2_breast_subtypes",
+  "status": "DESIGNED",
+  "tier": "na",
+  "title": "Breast split by receptor subtype (ER, HER2, triple negative)",
+  "depends_on": [
+   "l2_template",
+   "l2_breast"
+  ],
+  "inputs_needed": [
+   "registry incidence by receptor subtype, age and sex with subtype-missing rates stated",
+   "reproductive, hormonal, anthropometric and mammographic-density exposures by subtype from pooled cohorts (aggregates)",
+   "germline carrier prevalence and subtype distribution in carriers",
+   "stage and grade by subtype",
+   "screen-detected versus interval-detected proportions by subtype"
+  ],
+  "outputs": [
+   "one parameter-mapping table per stratum (r, g, rho, clearance, lag) with sourced versus assumed flags",
+   "per-stratum age-incidence prior curves",
+   "list of strata that cannot be separated with available registry coding"
+  ],
+  "acceptance": "Subtype-specific incidence and exposure associations reproduced on held-out cohorts; subtype-specific calibration slope and discrimination reported separately; refuted if ER-positive and triple-negative strata show no difference in age curve or exposure associations beyond the sampling interval. Strata: ER-positive HER2-negative, HER2-positive, triple-negative, and in situ disease, each by age band and menopausal status; carriers of high-penetrance variants as a separate stratum.",
+  "evidence": [
+   "layers/L2_cancer_organ_models/cards/breast.md"
+  ],
+  "next_data_request": "stratified registry tables for: ER-positive HER2-negative, HER2-positive, triple-negative, and in situ disease, each by age band and menopausal status; carriers of high-penetrance variants as a separate stratum; no personal identifiers, aggregates only"
+ },
+ {
+  "layer": "L5_risk_estimation",
+  "id": "l5_risk_breast",
+  "depends_on": [
+   "l5_validation_framework",
+   "l5_population_baseline",
+   "l2_breast",
+   "l2_breast_subtypes"
+  ]
+ },
+ {
+  "layer": "L4_diagnostics_biomarkers",
+  "id": "l4_breast",
+  "depends_on": [
+   "l4_ontology",
+   "l2_breast_subtypes"
+  ]
+ },
+ {
+  "layer": "L6_prevention_early_detection",
+  "id": "l6_breast",
+  "depends_on": [
+   "l6_evidence_grading",
+   "l2_breast_subtypes"
+  ]
+ },
+ {
+  "layer": "L2_cancer_organ_models",
+  "id": "l2_leukaemia_by_type",
+  "status": "DESIGNED",
+  "tier": "na",
+  "title": "Leukaemia split by entity (AML, ALL, CLL, CML): one fit would be invalid",
+  "depends_on": [
+   "l2_template",
+   "l2_leukaemia"
+  ],
+  "inputs_needed": [
+   "registry incidence by entity, single year of age and sex",
+   "precursor-state prevalence and progression rates (clonal haematopoiesis, monoclonal B-cell lymphocytosis) from cohorts",
+   "exposure aggregates by entity (smoking, benzene, ionising radiation, prior cytotoxic therapy)",
+   "cytogenetic and molecular entity definitions used by each registry and their period changes",
+   "paediatric versus adult age separation"
+  ],
+  "outputs": [
+   "one parameter-mapping table per stratum (r, g, rho, clearance, lag) with sourced versus assumed flags",
+   "per-stratum age-incidence prior curves",
+   "list of strata that cannot be separated with available registry coding"
+  ],
+  "acceptance": "Per-entity incidence curves reproduced on held-out registry years with a frozen calibration threshold; each entity states its precursor and conversion-rate source or marks it assumed; refuted if pooled and entity-level fits are not distinguishable on held-out likelihood. Strata: acute myeloid, acute lymphoblastic (childhood versus adult), chronic lymphocytic and chronic myeloid leukaemia, with clonal haematopoiesis and monoclonal B-cell lymphocytosis as precursor states.",
+  "evidence": [
+   "layers/L2_cancer_organ_models/cards/leukaemia.md"
+  ],
+  "next_data_request": "stratified registry tables for: acute myeloid, acute lymphoblastic (childhood versus adult), chronic lymphocytic and chronic myeloid leukaemia, with clonal haematopoiesis and monoclonal B-cell lymphocytosis as precursor states; no personal identifiers, aggregates only"
+ },
+ {
+  "layer": "L5_risk_estimation",
+  "id": "l5_risk_leukaemia",
+  "depends_on": [
+   "l5_validation_framework",
+   "l5_population_baseline",
+   "l2_leukaemia",
+   "l2_leukaemia_by_type"
+  ]
+ },
+ {
+  "layer": "L4_diagnostics_biomarkers",
+  "id": "l4_leukaemia",
+  "depends_on": [
+   "l4_ontology",
+   "l2_leukaemia_by_type"
+  ]
+ },
+ {
+  "layer": "L6_prevention_early_detection",
+  "id": "l6_leukaemia",
+  "depends_on": [
+   "l6_evidence_grading",
+   "l2_leukaemia_by_type"
+  ]
+ },
+ {
+  "layer": "L2_cancer_organ_models",
+  "id": "l2_lymphoma_by_type",
+  "status": "DESIGNED",
+  "tier": "na",
+  "title": "Lymphoma split by entity (Hodgkin, aggressive and indolent non-Hodgkin)",
+  "depends_on": [
+   "l2_template",
+   "l2_lymphoma"
+  ],
+  "inputs_needed": [
+   "registry incidence by WHO or ICC entity, age and sex with coding-change dates",
+   "infection and immune-status aggregates (HIV, EBV, hepatitis C, Helicobacter pylori for gastric marginal zone) by entity",
+   "autoimmune-disease and immunosuppression exposure by entity from pooled case-control or cohort data",
+   "stage by entity (Lugano) and indolent-to-aggressive transformation rates",
+   "bimodal age structure for Hodgkin lymphoma"
+  ],
+  "outputs": [
+   "one parameter-mapping table per stratum (r, g, rho, clearance, lag) with sourced versus assumed flags",
+   "per-stratum age-incidence prior curves",
+   "list of strata that cannot be separated with available registry coding"
+  ],
+  "acceptance": "Entity-specific incidence curves, including the bimodal Hodgkin age pattern, reproduced on held-out registry years; entity-specific exposure associations stated with sources; refuted if entity-level fits do not improve held-out likelihood over the pooled l2_lymphoma fit. Strata: Hodgkin lymphoma, diffuse large B-cell, follicular and other indolent B-cell, T-cell and extranodal marginal zone lymphoma.",
+  "evidence": [
+   "layers/L2_cancer_organ_models/cards/lymphoma.md"
+  ],
+  "next_data_request": "stratified registry tables for: Hodgkin lymphoma, diffuse large B-cell, follicular and other indolent B-cell, T-cell and extranodal marginal zone lymphoma; no personal identifiers, aggregates only"
+ },
+ {
+  "layer": "L5_risk_estimation",
+  "id": "l5_risk_lymphoma",
+  "depends_on": [
+   "l5_validation_framework",
+   "l5_population_baseline",
+   "l2_lymphoma",
+   "l2_lymphoma_by_type"
+  ]
+ },
+ {
+  "layer": "L4_diagnostics_biomarkers",
+  "id": "l4_lymphoma",
+  "depends_on": [
+   "l4_ontology",
+   "l2_lymphoma_by_type"
+  ]
+ },
+ {
+  "layer": "L6_prevention_early_detection",
+  "id": "l6_lymphoma",
+  "depends_on": [
+   "l6_evidence_grading",
+   "l2_lymphoma_by_type"
+  ]
+ },
+ {
+  "layer": "L2_cancer_organ_models",
+  "id": "l2_head_neck_by_site",
+  "status": "DESIGNED",
+  "tier": "na",
+  "title": "Head and neck split by aetiology (HPV-positive oropharynx versus tobacco and alcohol larynx and oral cavity)",
+  "depends_on": [
+   "l2_template",
+   "l2_head_neck"
+  ],
+  "inputs_needed": [
+   "registry incidence by subsite, HPV status where recorded, age, sex and period",
+   "tobacco and alcohol exposure aggregates by subsite, including betel quid where relevant",
+   "HPV prevalence and vaccination-cohort data by birth cohort",
+   "stage by subsite and HPV status",
+   "EBV serology aggregates for nasopharynx"
+  ],
+  "outputs": [
+   "one parameter-mapping table per stratum (r, g, rho, clearance, lag) with sourced versus assumed flags",
+   "per-stratum age-incidence prior curves",
+   "list of strata that cannot be separated with available registry coding"
+  ],
+  "acceptance": "Subsite-specific incidence trends reproduced on held-out periods, with HPV-positive oropharynx modelled on a birth-cohort axis and the tobacco-alcohol subsites on an exposure axis; refuted if the HPV-positive and HPV-negative curves share one age-period shape. Strata: oral cavity, HPV-positive oropharynx, HPV-negative oropharynx, hypopharynx, larynx, and nasopharynx as a separate aetiological entity (EBV, regional variation).",
+  "evidence": [
+   "layers/L2_cancer_organ_models/cards/head_neck.md"
+  ],
+  "next_data_request": "stratified registry tables for: oral cavity, HPV-positive oropharynx, HPV-negative oropharynx, hypopharynx, larynx, and nasopharynx as a separate aetiological entity (EBV, regional variation); no personal identifiers, aggregates only"
+ },
+ {
+  "layer": "L5_risk_estimation",
+  "id": "l5_risk_head_neck",
+  "depends_on": [
+   "l5_validation_framework",
+   "l5_population_baseline",
+   "l2_head_neck",
+   "l2_head_neck_by_site"
+  ]
+ },
+ {
+  "layer": "L4_diagnostics_biomarkers",
+  "id": "l4_head_neck",
+  "depends_on": [
+   "l4_ontology",
+   "l2_head_neck_by_site"
+  ]
+ },
+ {
+  "layer": "L6_prevention_early_detection",
+  "id": "l6_head_neck",
+  "depends_on": [
+   "l6_evidence_grading",
+   "l2_head_neck_by_site"
+  ]
+ }
+]

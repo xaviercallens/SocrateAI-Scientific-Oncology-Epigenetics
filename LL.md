@@ -80,3 +80,9 @@ reasons were spread over amendments and claims.
 inconclusive and not a refutation, and the reusable parts (script, input, design table); then list the angles not tried.
 `docs/ASPIRINE-NON-CONCLUANT.md` is the model. A frozen rule that blocks the next step is a result: record it, do not
 change the rule to pass.
+
+## LL-9. Give parallel fill units disjoint file names; merge in a stated order
+
+**What happened.** On 2026-11-28 two units (cancers_a_r2 and l6_r2) wrote the same L6 cards (sarcoma, biliary, anal, skin_non_melanoma) at the same time. The later write used `cat >` with no check, and the directory was untracked, so the first unit's text was lost. Its slot evidence kept PMIDs that no card records. Separately, several updates files rewrite the same `depends_on` and `evidence` lists in full, so the result depends on the merge order.
+
+**Rule.** (1) Each unit owns its file names; a unit never overwrites a file it did not create (test for existence, append a section instead). (2) The orchestrator states a merge order for updates files that replace lists. (3) Every PMID in a slot's evidence must appear in a file listed in that slot, and this is checked after the merge.

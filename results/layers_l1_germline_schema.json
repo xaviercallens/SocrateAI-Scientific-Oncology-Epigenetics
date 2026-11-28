@@ -1,0 +1,15 @@
+{
+ "note": "Drafted 2026-11-28 by a language model, not reviewed by a human. Schema for the L1 germline profile. Synthetic example only; no real data, no identifiers. Research infrastructure, not for individual use.",
+ "profile_fields": {
+  "gene_class": {"type": "string", "example_values": ["mismatch_repair", "brca", "tp53", "apc", "none_known"], "acts_on": ["r", "n0", "rho"], "tier": "X for the site, L for penetrance (PMID:31337882)"},
+  "prs_z": {"type": "number", "requires": ["score_definition", "ancestry_group"], "acts_on": ["r"], "tier": "L (PMID:36649146)"},
+  "pgx_class": {"type": "string", "example_values": ["dpyd_normal", "dpyd_reduced", "dpyd_absent", "ugt1a1_unknown"], "acts_on": ["layer3_toxicity_covariate"], "tier": "L for DPYD (PMID:31745289), X for UGT1A1"},
+  "ancestry_group": {"type": "string", "role": "calibration group"}
+ },
+ "state_fields": {
+  "survivorship": {"prior_cancer": "bool", "years_since_treatment": "number", "treatment_class": "string", "hazards": ["recurrence", "second_primary", "late_effect"]},
+  "cachexia_state": {"type": "string", "example_values": ["none", "pre", "established", "refractory"], "tier": "X for the staging labels"},
+  "immune_competence_k": {"type": "number", "meaning": "multiplier on clearance c as a function of age", "tier": "X"}
+ },
+ "synthetic_example": {"stratum": "synthetic_carrier_group_A", "gene_class": "mismatch_repair", "prs_z": 0.0, "ancestry_group": "synthetic", "pgx_class": "dpyd_normal", "n_in_stratum": 0}
+}

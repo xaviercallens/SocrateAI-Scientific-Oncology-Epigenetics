@@ -1,0 +1,545 @@
+[
+ {
+  "layer": "L3_treatments",
+  "id": "l3_conventional_surgery",
+  "depends_on": [
+   "l3_lever_taxonomy",
+   "l2_breast",
+   "l2_prostate"
+  ]
+ },
+ {
+  "layer": "L3_treatments",
+  "id": "l3_conventional_radiotherapy",
+  "depends_on": [
+   "l3_lever_taxonomy",
+   "l2_breast"
+  ]
+ },
+ {
+  "layer": "L3_treatments",
+  "id": "l3_conventional_chemotherapy",
+  "depends_on": [
+   "l3_lever_taxonomy",
+   "l2_breast",
+   "l2_colorectal"
+  ]
+ },
+ {
+  "layer": "L3_treatments",
+  "id": "l3_conventional_targeted_hormonal",
+  "depends_on": [
+   "l3_lever_taxonomy",
+   "l2_breast",
+   "l2_prostate",
+   "l2_leukaemia"
+  ]
+ },
+ {
+  "layer": "L3_treatments",
+  "id": "l3_conventional_immunotherapy",
+  "depends_on": [
+   "l3_lever_taxonomy",
+   "l1_immune_layer",
+   "l2_colorectal",
+   "l2_breast",
+   "l2_lymphoma"
+  ]
+ },
+ {
+  "layer": "L3_treatments",
+  "id": "l3_traditional_plants_tcm",
+  "depends_on": [
+   "l3_lever_taxonomy",
+   "l2_liver"
+  ]
+ },
+ {
+  "layer": "L3_treatments",
+  "id": "l3_alt_diet_fasting_energy",
+  "depends_on": [
+   "l3_lever_taxonomy",
+   "l2_breast"
+  ]
+ },
+ {
+  "layer": "L3_treatments",
+  "id": "l3_alt_exercise_mindbody",
+  "depends_on": [
+   "l3_lever_taxonomy",
+   "l2_colorectal"
+  ]
+ },
+ {
+  "layer": "L3_treatments",
+  "id": "l3_supportive_care",
+  "depends_on": [
+   "l3_lever_taxonomy",
+   "l2_lung"
+  ]
+ },
+ {
+  "layer": "L3_treatments",
+  "id": "l3_repurposed_other",
+  "depends_on": [
+   "l3_lever_taxonomy",
+   "l2_breast"
+  ]
+ },
+ {
+  "layer": "L3_treatments",
+  "id": "l3_chemotherapy_haematological_germ_cell",
+  "title": "Cytotoxic chemotherapy in haematological and germ-cell settings (ovarian and paediatric solid: no source retrieved, uncovered)",
+  "kind": "treatment family",
+  "status": "PRIOR",
+  "tier": "L",
+  "depends_on": [
+   "l3_lever_taxonomy",
+   "l2_leukaemia",
+   "l2_lymphoma",
+   "l2_testicular_germ_cell"
+  ],
+  "inputs_needed": [
+   "individual-patient curves with response depth and minimal residual disease",
+   "late-effect registries linked to cumulative dose",
+   "randomised germ-cell regimen data"
+  ],
+  "outputs": [
+   "lever row g_tumour down versus cure-fraction mixture, with a separate late-harm term in h"
+  ],
+  "acceptance": "each row names the lever, the competing reading (proportional kill versus cure fraction), the evidence level, a refuting observation and acute and late harms; ovarian and paediatric listed as uncovered; abstract-only reading stated",
+  "evidence": [
+   "layers/L3_treatments/families/chemotherapy_haem_germ_cell.md",
+   "layers/L3_treatments/MATRIX.md",
+   "PMID:33822655",
+   "PMID:34904799",
+   "PMID:35830649",
+   "PMID:33539742",
+   "PMID:32786187",
+   "PMID:29670654"
+  ],
+  "next_data_request": "randomised or registry data for ovarian, paediatric and germ-cell regimens with late-toxicity follow-up through layers/intake"
+ },
+ {
+  "layer": "L3_treatments",
+  "id": "l3_radiotherapy_non_breast",
+  "title": "Radiotherapy outside breast: prostate, rectal, glioma, cervix, lung, kidney, head and neck (other sites uncovered)",
+  "kind": "treatment family",
+  "status": "PRIOR",
+  "tier": "L",
+  "depends_on": [
+   "l3_lever_taxonomy",
+   "l2_prostate",
+   "l2_colorectal",
+   "l2_glioma",
+   "l2_cervix",
+   "l2_lung",
+   "l2_kidney",
+   "l2_head_neck"
+  ],
+  "inputs_needed": [
+   "recurrence and death by arm with long follow-up per site",
+   "dose-volume data for organs at risk per site"
+  ],
+  "outputs": [
+   "N and local-kill lever row per site with a site-specific late-harm term in h"
+  ],
+  "acceptance": "row per trial with benefit and harm time patterns side by side; breast pattern not assumed for other sites; uncovered sites listed in the matrix",
+  "evidence": [
+   "layers/L3_treatments/families/radiotherapy_non_breast.md",
+   "layers/L3_treatments/MATRIX.md",
+   "PMID:39413377",
+   "PMID:33301740",
+   "PMID:15758009",
+   "PMID:19001332",
+   "PMID:37478883",
+   "PMID:38423047",
+   "PMID:37164774"
+  ],
+  "next_data_request": "dose-volume histograms by organ at risk linked to cancer and non-cancer death; radiotherapy versus none in oesophagus, bladder, pancreas, lung, head and neck"
+ },
+ {
+  "layer": "L3_treatments",
+  "id": "l3_immunotherapy_long_term_tail",
+  "title": "Long-term survival tail after checkpoint inhibitors and cell therapy (melanoma and lymphoma; other cancers uncovered)",
+  "kind": "treatment family",
+  "status": "PRIOR",
+  "tier": "L",
+  "depends_on": [
+   "l3_lever_taxonomy",
+   "l1_immune_layer",
+   "l2_melanoma",
+   "l2_lymphoma",
+   "l2_colorectal"
+  ],
+  "inputs_needed": [
+   "pooled individual-patient survival curves with at least 5 years of follow-up",
+   "biomarker strata",
+   "late-toxicity registries"
+  ],
+  "outputs": [
+   "tail row with competing readings (c, cure fraction, non-proportional hazards, selection) and a separating observable"
+  ],
+  "acceptance": "each row states the plateau or its absence, the conditional-survival caveat, the competing readings and a refuting observation; no tail claimed for cancers without a retrieved source",
+  "evidence": [
+   "layers/L3_treatments/families/immunotherapy_long_term_tail.md",
+   "layers/L3_treatments/MATRIX.md",
+   "PMID:39282897",
+   "PMID:25667295",
+   "PMID:36821768",
+   "PMID:33264544"
+  ],
+  "next_data_request": "pooled curves with 5-year minimum follow-up by agent and biomarker; tail data for lung, kidney and bladder"
+ },
+ {
+  "layer": "L3_treatments",
+  "id": "l3_adc",
+  "title": "Antibody-drug conjugates (breast, Hodgkin lymphoma, DLBCL)",
+  "kind": "treatment family",
+  "status": "PRIOR",
+  "tier": "L",
+  "depends_on": [
+   "l3_lever_taxonomy",
+   "l2_breast",
+   "l2_lymphoma"
+  ],
+  "inputs_needed": [
+   "antigen expression by arm",
+   "trial-level outcome and harm tables"
+  ],
+  "outputs": [
+   "g_tumour lever row in an antigen-defined subgroup, with a class-specific harm column"
+  ],
+  "acceptance": "row per trial with antigen stratum, evidence level, class harm (pneumonitis, neutropenia) and a refuting observation (benefit in antigen-negative strata)",
+  "evidence": [
+   "layers/L3_treatments/families/novel_conventional_modalities.md",
+   "layers/L3_treatments/MATRIX.md",
+   "PMID:36495879",
+   "PMID:35830649",
+   "PMID:34904799"
+  ],
+  "next_data_request": "individual-patient data by antigen level; ADC trials in urothelial, lung, ovarian, cervical, gastric cancer"
+ },
+ {
+  "layer": "L3_treatments",
+  "id": "l3_cart_bispecific",
+  "title": "CAR T cells and bispecific T-cell engagers (lymphoma, myeloma)",
+  "kind": "treatment family",
+  "status": "PRIOR",
+  "tier": "L",
+  "depends_on": [
+   "l3_lever_taxonomy",
+   "l1_immune_layer",
+   "l2_lymphoma",
+   "l2_myeloma"
+  ],
+  "inputs_needed": [
+   "randomised comparisons with standard care",
+   "long-term infection and secondary-malignancy registries"
+  ],
+  "outputs": [
+   "c-up lever row with response timing, durability and class harms (cytokine release, infection)"
+  ],
+  "acceptance": "row per study stating design (single arm is flagged as no counterfactual), response timing, durability, harms and a refuting observation",
+  "evidence": [
+   "layers/L3_treatments/families/novel_conventional_modalities.md",
+   "layers/L3_treatments/MATRIX.md",
+   "PMID:36999993",
+   "PMID:36821768",
+   "PMID:36507690",
+   "PMID:34388396",
+   "PMID:39778168"
+  ],
+  "next_data_request": "randomised trials against standard care and long-term registries with infection and second-cancer endpoints"
+ },
+ {
+  "layer": "L3_treatments",
+  "id": "l3_radioligand",
+  "title": "Radioligand therapy (prostate, neuroendocrine)",
+  "kind": "treatment family",
+  "status": "PRIOR",
+  "tier": "L",
+  "depends_on": [
+   "l3_lever_taxonomy",
+   "l2_prostate",
+   "l2_neuroendocrine"
+  ],
+  "inputs_needed": [
+   "dosimetry and marrow dose with outcome",
+   "long-term marrow and kidney follow-up"
+  ],
+  "outputs": [
+   "local-kill lever row on receptor-positive lesions with a marrow term in h"
+  ],
+  "acceptance": "row per trial with uptake biomarker, survival and progression results reported separately, and marrow harm; no survival claim carried across tumour types",
+  "evidence": [
+   "layers/L3_treatments/families/novel_conventional_modalities.md",
+   "layers/L3_treatments/MATRIX.md",
+   "PMID:34161051",
+   "PMID:34793718"
+  ],
+  "next_data_request": "dosimetry-linked outcome tables; long-term marrow, kidney and salivary data"
+ },
+ {
+  "layer": "L3_treatments",
+  "id": "l3_proton_sbrt",
+  "title": "Proton therapy and stereotactic radiotherapy (SBRT, SABR)",
+  "kind": "treatment family",
+  "status": "PRIOR",
+  "tier": "L",
+  "depends_on": [
+   "l3_lever_taxonomy",
+   "l2_prostate",
+   "l2_lung",
+   "l2_kidney"
+  ],
+  "inputs_needed": [
+   "late-toxicity trials with pre-registered endpoints",
+   "dosimetry by arm"
+  ],
+  "outputs": [
+   "N and local-kill lever row with a modality-specific shift of h"
+  ],
+  "acceptance": "row per trial stating design (non-inferiority, phase 2, single arm), tumour control and late harm; no late-harm advantage claimed without decades of follow-up",
+  "evidence": [
+   "layers/L3_treatments/families/novel_conventional_modalities.md",
+   "layers/L3_treatments/MATRIX.md",
+   "PMID:39413377",
+   "PMID:37478883",
+   "PMID:38423047",
+   "PMID:35802849"
+  ],
+  "next_data_request": "proton versus photon late-toxicity trials; individual-patient SBRT toxicity data"
+ },
+ {
+  "layer": "L3_treatments",
+  "id": "l3_trad_tcm",
+  "title": "Traditional Chinese medicine (preparations and injections)",
+  "kind": "treatment family",
+  "status": "PRIOR",
+  "tier": "L",
+  "depends_on": [
+   "l3_lever_taxonomy",
+   "l2_liver"
+  ],
+  "inputs_needed": [
+   "assay-verified product batches linked to outcomes",
+   "placebo-controlled trials"
+  ],
+  "outputs": [
+   "lever row per preparation (m(t), c, g_tumour claimed), with contamination and interaction harms"
+  ],
+  "acceptance": "row per preparation with design, control, endpoint, harm and a refuting observation; no system-wide statement",
+  "evidence": [
+   "layers/L3_treatments/families/traditional_systems_detail.md",
+   "layers/L3_treatments/families/traditional_plants_systems.md",
+   "layers/L3_treatments/MATRIX.md",
+   "PMID:29802174",
+   "PMID:33498883",
+   "PMID:24817897"
+  ],
+  "next_data_request": "placebo-controlled replications and assay-verified batches"
+ },
+ {
+  "layer": "L3_treatments",
+  "id": "l3_trad_ayurveda",
+  "title": "Ayurveda (preparations; harm and preclinical sources only)",
+  "kind": "treatment family",
+  "status": "DESIGNED",
+  "tier": "na",
+  "depends_on": [
+   "l3_lever_taxonomy"
+  ],
+  "inputs_needed": [
+   "controlled human trials with assay-verified preparations",
+   "product contaminant assays"
+  ],
+  "outputs": [
+   "lever row per preparation once a human source exists; contamination harm column"
+  ],
+  "acceptance": "no efficacy claim until a controlled human trial is retrieved; contamination rows keep product-level scope",
+  "evidence": [
+   "layers/L3_treatments/families/traditional_systems_detail.md",
+   "layers/L3_treatments/MATRIX.md"
+  ],
+  "next_data_request": "controlled human trials with assay-verified products through layers/intake"
+ },
+ {
+  "layer": "L3_treatments",
+  "id": "l3_trad_unani",
+  "title": "Unani medicine (no human source retrieved)",
+  "kind": "treatment family",
+  "status": "DESIGNED",
+  "tier": "na",
+  "depends_on": [
+   "l3_lever_taxonomy"
+  ],
+  "inputs_needed": [
+   "any controlled human study",
+   "product assays"
+  ],
+  "outputs": [
+   "lever row per preparation once a source exists"
+  ],
+  "acceptance": "stays E0 until a human study is retrieved; absence recorded as a data request, not as a result",
+  "evidence": [
+   "layers/L3_treatments/families/traditional_systems_detail.md",
+   "layers/L3_treatments/MATRIX.md"
+  ],
+  "next_data_request": "any controlled human study or product assay through layers/intake"
+ },
+ {
+  "layer": "L3_treatments",
+  "id": "l3_trad_kampo",
+  "title": "Kampo (symptom and harm reduction examples; preclinical source only)",
+  "kind": "treatment family",
+  "status": "DESIGNED",
+  "tier": "na",
+  "depends_on": [
+   "l3_lever_taxonomy"
+  ],
+  "inputs_needed": [
+   "blinded replications of the neuropathy and mucositis preparations",
+   "interaction data with oral anticancer agents"
+  ],
+  "outputs": [
+   "symptom or h reduction lever row per preparation"
+  ],
+  "acceptance": "row per preparation with design, blinding, endpoint and harm; tumour lever not claimed",
+  "evidence": [
+   "layers/L3_treatments/families/traditional_systems_detail.md",
+   "layers/L3_treatments/MATRIX.md"
+  ],
+  "next_data_request": "blinded replications and interaction studies through layers/intake"
+ },
+ {
+  "layer": "L3_treatments",
+  "id": "l3_alt_homeopathy",
+  "title": "Homeopathy (no cancer-outcome source retrieved)",
+  "kind": "treatment family",
+  "status": "DESIGNED",
+  "tier": "na",
+  "depends_on": [
+   "l3_lever_taxonomy"
+  ],
+  "inputs_needed": [
+   "blinded trials with placebo remedy and pre-registered symptom endpoints"
+  ],
+  "outputs": [
+   "symptom lever row once a cancer-specific source exists"
+  ],
+  "acceptance": "stays E0 for tumour outcomes; substitution and delay harm recorded; no benefit claim",
+  "evidence": [
+   "layers/L3_treatments/families/traditional_systems_detail.md",
+   "layers/L3_treatments/MATRIX.md"
+  ],
+  "next_data_request": "blinded placebo-controlled symptom trials through layers/intake"
+ },
+ {
+  "layer": "L3_treatments",
+  "id": "l3_alt_mistletoe",
+  "title": "Mistletoe (Viscum album) for fatigue, quality of life and survival",
+  "kind": "treatment family",
+  "status": "PRIOR",
+  "tier": "L",
+  "depends_on": [
+   "l3_lever_taxonomy"
+  ],
+  "inputs_needed": [
+   "blinded placebo-controlled trials with fixed preparation and fatigue endpoint",
+   "survival endpoints by cancer"
+  ],
+  "outputs": [
+   "symptom lever row with harm column; survival effect left unresolved"
+  ],
+  "acceptance": "row per study with design, risk of bias, endpoint, heterogeneity, interests and harm; no survival claim",
+  "evidence": [
+   "layers/L3_treatments/families/traditional_systems_detail.md",
+   "layers/L3_treatments/MATRIX.md",
+   "PMID:19729932",
+   "PMID:35239008",
+   "PMID:24817897"
+  ],
+  "next_data_request": "placebo-controlled trials with a fixed preparation"
+ },
+ {
+  "layer": "L3_treatments",
+  "id": "l3_alt_hyperthermia",
+  "title": "Hyperthermia with radiotherapy or chemotherapy (sarcoma, cervix)",
+  "kind": "treatment family",
+  "status": "PRIOR",
+  "tier": "L",
+  "depends_on": [
+   "l3_lever_taxonomy",
+   "l2_cervix"
+  ],
+  "inputs_needed": [
+   "randomised replications with measured temperature",
+   "toxicity counts by arm"
+  ],
+  "outputs": [
+   "sensitisation lever row with temperature as modifier and toxicity column"
+  ],
+  "acceptance": "row per study with design, number of studies pooled, endpoint, toxicity and a refuting observation (benefit independent of temperature)",
+  "evidence": [
+   "layers/L3_treatments/families/traditional_systems_detail.md",
+   "layers/L3_treatments/MATRIX.md",
+   "PMID:27455134",
+   "PMID:34477028"
+  ],
+  "next_data_request": "randomised trials with thermometry in other sites"
+ },
+ {
+  "layer": "L3_treatments",
+  "id": "l3_alt_cannabinoids",
+  "title": "Cannabinoids (symptom evidence; tumour evidence absent in humans)",
+  "kind": "treatment family",
+  "status": "DESIGNED",
+  "tier": "na",
+  "depends_on": [
+   "l3_lever_taxonomy"
+  ],
+  "inputs_needed": [
+   "prospective cohorts adjusted for stage and performance status",
+   "randomised symptom trials"
+  ],
+  "outputs": [
+   "symptom lever row; harm row for combination with immunotherapy (observational)"
+  ],
+  "acceptance": "no tumour effect claimed; the immunotherapy harm direction stays tier X until retrieved",
+  "evidence": [
+   "layers/L3_treatments/families/traditional_systems_detail.md",
+   "layers/L3_treatments/MATRIX.md"
+  ],
+  "next_data_request": "prospective adjusted cohorts of cannabinoid use during checkpoint therapy"
+ },
+ {
+  "layer": "L3_treatments",
+  "id": "l3_alt_ketogenic",
+  "title": "Ketogenic diet (metabolic and animal evidence; no survival endpoint retrieved)",
+  "kind": "treatment family",
+  "status": "PRIOR",
+  "tier": "L",
+  "depends_on": [
+   "l3_lever_taxonomy",
+   "l2_glioma"
+  ],
+  "inputs_needed": [
+   "randomised trial with recurrence or survival endpoint and verified ketosis"
+  ],
+  "outputs": [
+   "m(t) lever row with metabolic markers and cachexia harm column"
+  ],
+  "acceptance": "row per study with design, endpoint, adherence and harm; PRIOR is the knowledge state, not an effect claim",
+  "evidence": [
+   "layers/L3_treatments/families/traditional_systems_detail.md",
+   "layers/L3_treatments/families/diet_fasting_energy.md",
+   "layers/L3_treatments/MATRIX.md",
+   "PMID:34487222",
+   "PMID:33261052",
+   "PMID:41005305",
+   "PMID:39639257"
+  ],
+  "next_data_request": "randomised trials with hard endpoints and verified ketosis"
+ }
+]

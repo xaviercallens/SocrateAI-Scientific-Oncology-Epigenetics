@@ -1,0 +1,164 @@
+[
+ {
+  "layer": "L2_cancer_organ_models",
+  "id": "l2_paediatric_solid",
+  "status": "PRIOR",
+  "tier": "L",
+  "title": "Paediatric solid tumours (neuroblastoma, Wilms, retinoblastoma): early-life onset, age-range design and germline strata",
+  "evidence": [
+   "layers/L2_cancer_organ_models/cards/paediatric_solid.md",
+   "PMID:22414599",
+   "PMID:19417665",
+   "PMID:34319759",
+   "PMID:23233862",
+   "PMID:19043380",
+   "PMID:39320341",
+   "PMID:29343557",
+   "PMID:26580448",
+   "PMID:31924557",
+   "PMID:30141312"
+  ],
+  "inputs_needed": [
+   "registry incidence by single year of age 0 to 19, tumour (ICCC-3) and sex",
+   "germline status for retinoblastoma, Wilms and neuroblastoma cases",
+   "MYCN and segmental aberration status, laterality, stage at diagnosis",
+   "income-level coverage of registration"
+  ],
+  "outputs": [
+   "age-range design 0 to 19 with a developmental-window initiation term",
+   "candidate r(age), g, rho, clearance (spontaneous regression) and lag by tumour and by hereditary or sporadic stratum once data exist"
+  ],
+  "acceptance": "parameter mapping is falsifiable: each parameter has a stated data source and a refutation criterion in the card; a fit counts only through a registered test and ledger row",
+  "next_data_request": "single-year-of-age incidence 0-19 by ICCC-3 group from IICC-3, SEER and CI5 with germline status where tested"
+ },
+ {
+  "layer": "L2_cancer_organ_models",
+  "id": "l2_paediatric_haem_cns",
+  "title": "Childhood leukaemia and CNS tumours: prenatal initiation, medulloblastoma subgroups, radiation term",
+  "kind": "cancer-type model",
+  "depends_on": [
+   "l2_template"
+  ],
+  "status": "PRIOR",
+  "tier": "L",
+  "evidence": [
+   "layers/L2_cancer_organ_models/cards/paediatric_leukaemia_cns.md",
+   "PMID:28299660",
+   "PMID:26336203",
+   "PMID:27040285",
+   "PMID:31076851",
+   "PMID:22681860",
+   "PMID:26030516",
+   "PMID:37686807",
+   "PMID:30141312"
+  ],
+  "inputs_needed": [
+   "registry incidence by single year 0 to 19 by ICCC-3 leukaemia and CNS group",
+   "neonatal blood spot or cord blood cohorts with fusion frequency",
+   "dose-linked imaging cohorts with follow-up",
+   "methylation class of CNS tumours by age"
+  ],
+  "outputs": [
+   "prenatal-initiation module with postnatal promotion step",
+   "linear dose term from the CT cohort",
+   "subgroup-specific age curves for medulloblastoma"
+  ],
+  "acceptance": "parameter mapping is falsifiable: each parameter has a stated data source and a refutation criterion in the card; a fit counts only through a registered test and ledger row",
+  "next_data_request": "neonatal blood-spot cohorts and single-year registry counts for childhood acute leukaemia and CNS tumours"
+ },
+ {
+  "layer": "L2_cancer_organ_models",
+  "id": "l2_aya_strata",
+  "title": "Adolescent and young adult strata (15-19, 20-29, 30-39): descriptive pattern, cohort effects, detection",
+  "kind": "cancer-type model",
+  "depends_on": [
+   "l2_template"
+  ],
+  "status": "DESIGNED",
+  "tier": "na",
+  "evidence": [
+   "layers/L2_cancer_organ_models/cards/aya_strata.md",
+   "PMID:32940362",
+   "PMID:35259660"
+  ],
+  "inputs_needed": [
+   "registry counts by single year 15 to 39, site, sex, stage and diagnosis year",
+   "germline status where tested",
+   "detection-intensity indicators for thyroid and kidney"
+  ],
+  "outputs": [
+   "AYA stratum definitions with tumour-specific r and a detection factor",
+   "birth-cohort effect test"
+  ],
+  "acceptance": "each tumour in the stratum has either a stated link to the paediatric or the adult card or a refutation criterion; two descriptive sources retrieved, no fit claimed",
+  "next_data_request": "SEER, NORDCAN and CI5 single-year counts 15 to 39 by site and stage"
+ },
+ {
+  "layer": "L5_risk_estimation",
+  "id": "l5_age_band_paediatric",
+  "title": "Paediatric and AYA age-band method card: piecewise baseline, carrier mixture, dose excess-risk module",
+  "kind": "model card",
+  "depends_on": [
+   "l5_validation_framework",
+   "l5_population_baseline",
+   "l2_paediatric_solid"
+  ],
+  "status": "DESIGNED",
+  "tier": "na",
+  "evidence": [
+   "layers/L5_risk_estimation/cards/paediatric_age_bands.md",
+   "PMID:26580448",
+   "PMID:22681860",
+   "PMID:34319759",
+   "PMID:32940362",
+   "PMID:31924557"
+  ],
+  "inputs_needed": [
+   "linked birth, imaging-dose and registry cohorts",
+   "unselected paediatric germline sequencing cohorts",
+   "single-year registry counts by ICCC-3 group",
+   "an independent registry for external validation"
+  ],
+  "outputs": [
+   "method specification: age bands, piecewise baseline, carrier mixture, dose module, conformal intervals",
+   "population-level cumulative incidence tables by band with intervals; no personal risk before VALIDATED_EXTERNAL"
+  ],
+  "acceptance": "validation card fixes band cut points before data are read; calibration per band and registry, discrimination against an age-sex baseline, carrier-stratum subgroup performance, external registry and decision curve with surveillance harms",
+  "next_data_request": "paediatric occurrence-risk models (none retrieved) and linked imaging-dose cohorts through layers/intake"
+ },
+ {
+  "layer": "L6_prevention_early_detection",
+  "id": "l6_paediatric_predisposition",
+  "title": "Paediatric prevention and predisposition surveillance: germline testing, syndrome surveillance, neuroblastoma screening, breastfeeding, imaging dose",
+  "kind": "cancer card",
+  "depends_on": [
+   "l6_evidence_grading"
+  ],
+  "status": "PRIOR",
+  "tier": "L",
+  "evidence": [
+   "layers/L6_prevention_early_detection/cards/paediatric_predisposition.md",
+   "PMID:26580448",
+   "PMID:27501770",
+   "PMID:33791839",
+   "PMID:29343557",
+   "PMID:39320341",
+   "PMID:9088758",
+   "PMID:34519853",
+   "PMID:26030516",
+   "PMID:37686807",
+   "PMID:22681860"
+  ],
+  "inputs_needed": [
+   "effect sizes with certainty for predisposition surveillance in children",
+   "harms including false positives, sedation and anxiety",
+   "absolute risk by syndrome and age band",
+   "uptake data"
+  ],
+  "outputs": [
+   "graded items per l6_evidence_grading with population studied, benefit, harm and limits; population-level wording only"
+  ],
+  "acceptance": "every item shows benefit and harm at equal weight, the population studied, the source with tier and abstract-only status; no wording addressed to a person or family",
+  "next_data_request": "paediatric subset of surveillance cohorts, psychological outcomes of paediatric germline testing, HBV vaccination and liver cancer in the young (recalled, unretrieved)"
+ }
+]

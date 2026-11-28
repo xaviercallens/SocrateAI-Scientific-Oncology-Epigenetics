@@ -8,47 +8,81 @@
    "id": "l5_validation_framework",
    "title": "Validation framework: calibration, discrimination, decision-curve, subgroup and fairness, external validation, temporal split, TRIPOD+AI reporting",
    "kind": "framework",
-   "status": "DESIGNED",
-   "tier": "na",
+   "status": "PRIOR",
+   "tier": "L",
    "depends_on": [],
    "inputs_needed": [
-    "model card"
+    "model card",
+    "validation cohort description",
+    "pre-registered metric bands per cancer"
    ],
    "outputs": [
-    "validation card"
+    "validation card",
+    "release gate verdict G1 to G11"
    ],
-   "acceptance": "no risk output is released without a passed card",
+   "acceptance": "no risk output is released without a passed card; gate rows G1 to G11 of VALIDATION.md all met on an independent cohort of the target population, rule frozen first, human reviewer in the ledger",
    "evidence": [
-    "layers/POLICY.md"
+    "layers/POLICY.md",
+    "layers/L5_risk_estimation/VALIDATION.md",
+    "layers/L5_risk_estimation/VALIDATION_CARD_TEMPLATE.md",
+    "layers/L5_risk_estimation/MODEL_CARD_TEMPLATE.md",
+    "sim/layers_l5_calibration_sketch.py",
+    "PMID:38626948",
+    "PMID:40127903",
+    "PMID:31842878",
+    "PMID:17099194",
+    "PMID:34915593",
+    "PMID:28366442",
+    "PMID:23117178"
    ],
-   "next_data_request": ""
+   "next_data_request": "an external cohort per cancer for a first validation card; reviewer for the gate rows"
   },
   {
    "id": "l5_methods_stack",
    "title": "Methods stack: multistate and competing-risk models, Bayesian hierarchical, penalised Cox, gradient boosting and deep survival, mechanistic-ML hybrids, conformal prediction, causal estimators",
    "kind": "framework",
-   "status": "DESIGNED",
-   "tier": "na",
+   "status": "PRIOR",
+   "tier": "L",
    "depends_on": [
     "l5_validation_framework"
    ],
    "inputs_needed": [
-    "problem type"
+    "problem type (prediction or causal)",
+    "data size and events",
+    "ancestry and site mix"
    ],
    "outputs": [
-    "method choice table with when to use and failure modes"
+    "method choice table with when to use, data needs, failure modes and validation per method"
    ],
-   "acceptance": "each method has an identified failure mode and a validation requirement",
-   "evidence": [],
-   "next_data_request": ""
+   "acceptance": "each method has an identified failure mode and a validation requirement; any method named in a model card is a row of METHODS.md and beats the penalised Cox floor on identical splits; toys in sim/layers_ml_toys.py show only that failure modes are detectable in worlds built to contain them, not that a method works on real data; title-level and snippet-level sources are tier X",
+   "evidence": [
+    "layers/ML_METHODS.md",
+    "PMID:40066074",
+    "PMID:35898853",
+    "PMID:40899949",
+    "PMID:40903028",
+    "PMID:41712213",
+    "PMID:41406283",
+    "PMID:38776130",
+    "PMID:42501879",
+    "PMID:37868336",
+    "PMID:37754955",
+    "PMID:41344199",
+    "PMID:42204152",
+    "sim/layers_ml_toys.py",
+    "PMID:42430882",
+    "PMID:40767615"
+   ],
+   "next_data_request": "retrieval pass for the tier X items (boosting, hierarchical Bayes, g-methods and TMLE, MR sensitivity methods, multi-cancer early detection)"
   },
   {
    "id": "l5_population_baseline",
-   "title": "Population baseline: age- and sex-specific incidence per cancer (registry level, no individual factors) (capped at PRIOR by policy rule 4)",
+   "title": "Population baseline: age- and sex-specific incidence per cancer (seed status: colorectal only, unsupported for other cancers) (lowered from PRIOR 2026-11-28 by the main session after the critics: evidence too thin)",
    "kind": "model",
-   "status": "PRIOR",
-   "tier": "C",
+   "status": "DESIGNED",
+   "tier": "X",
    "depends_on": [
+    "intake_cohort_registry",
     "l2_colorectal"
    ],
    "inputs_needed": [
@@ -57,9 +91,11 @@
    "outputs": [
     "baseline hazard per cancer"
    ],
-   "acceptance": "reproduces registry curves",
+   "acceptance": "reproduces registry age-sex curves per cancer; repair r1: the PRIOR status from the seed rests on one colorectal ledger row (C-085) and no registry table or retrieved source for any other cancer, so it is unsupported beyond colorectal; needs owner decision to lower to DESIGNED; repair round 2: evidence is one colorectal consistency read (C-085) and cannot support a baseline for any other cancer; cards must not cite it as a filled baseline; read as DESIGNED, needs owner decision to lower to DESIGNED (an update cannot lower a status)",
    "evidence": [
-    "C-085"
+    "C-085",
+    "C-087",
+    "C-090"
    ],
    "next_data_request": "registry tables per cancer type"
   },
@@ -67,341 +103,1197 @@
    "id": "l5_risk_colorectal",
    "title": "Risk model card: colorectal (inputs, model class, validation requirements, outputs with uncertainty)",
    "kind": "model card",
-   "status": "EMPTY",
-   "tier": "na",
+   "status": "PRIOR",
+   "tier": "L",
    "depends_on": [
     "l5_validation_framework",
     "l5_population_baseline",
-    "l2_colorectal"
+    "l2_colorectal",
+    "l4_colorectal",
+    "l4_feature_dictionary"
    ],
-   "inputs_needed": [],
-   "outputs": [],
-   "acceptance": "",
-   "evidence": [],
-   "next_data_request": "cohort with exposures, family history, biomarkers and incident colorectal for a model card"
+   "inputs_needed": [
+    "cohort with baseline exposures, family history, genetic data or biomarkers, screening history and incident cancer by subtype",
+    "registry incidence by age and sex",
+    "an independent external cohort"
+   ],
+   "outputs": [
+    "stratum-level absolute risk with prediction interval, calibration and subgroup tables; no personal risk before VALIDATED_EXTERNAL"
+   ],
+   "acceptance": "model card complete per layers/L5_risk_estimation methods; calibration, discrimination, subgroup, external and decision-curve results with harms at equal weight; ledger row with a human reviewer other than the author before any release; repair round 2 disclosure: the card text reads DESIGNED (weaker than the manifest PRIOR); owner to review, lower to DESIGNED if the independence bar is not met",
+   "evidence": [
+    "layers/L5_risk_estimation/cards/colorectal.md",
+    "PMID:26464100",
+    "PMID:31292139",
+    "PMID:37952858",
+    "C-085",
+    "C-087",
+    "C-090"
+   ],
+   "next_data_request": "cohort with exposures, family history, screening history and incident colorectal cancer by subsite, plus an external cohort in a different screening regime"
   },
   {
    "id": "l5_risk_lung",
    "title": "Risk model card: lung (inputs, model class, validation requirements, outputs with uncertainty)",
    "kind": "model card",
-   "status": "EMPTY",
-   "tier": "na",
+   "status": "PRIOR",
+   "tier": "L",
    "depends_on": [
     "l5_validation_framework",
     "l5_population_baseline",
-    "l2_lung"
+    "l2_lung",
+    "l4_lung",
+    "l4_feature_dictionary"
    ],
-   "inputs_needed": [],
-   "outputs": [],
-   "acceptance": "",
-   "evidence": [],
-   "next_data_request": "cohort with exposures, family history, biomarkers and incident lung for a model card"
+   "inputs_needed": [
+    "cohort with baseline exposures, family history, genetic data or biomarkers, screening history and incident cancer by subtype",
+    "registry incidence by age and sex",
+    "an independent external cohort"
+   ],
+   "outputs": [
+    "stratum-level absolute risk with prediction interval, calibration and subgroup tables; no personal risk before VALIDATED_EXTERNAL"
+   ],
+   "acceptance": "model card complete per layers/L5_risk_estimation methods; calibration, discrimination, subgroup, external and decision-curve results with harms at equal weight; ledger row with a human reviewer other than the author before any release; repair round 2 disclosure: the card text reads DESIGNED (weaker than the manifest PRIOR); owner to review, lower to DESIGNED if the independence bar is not met",
+   "evidence": [
+    "layers/L5_risk_estimation/cards/lung.md",
+    "PMID:23425165",
+    "PMID:26712102",
+    "PMID:40604281",
+    "PMID:38829053",
+    "C-071"
+   ],
+   "next_data_request": "cohort with smoking history, exposures, imaging and biomarkers and incident lung cancer by histology; never-smoker cohorts with exposure measures"
   },
   {
    "id": "l5_risk_breast",
    "title": "Risk model card: breast (inputs, model class, validation requirements, outputs with uncertainty)",
    "kind": "model card",
-   "status": "EMPTY",
-   "tier": "na",
+   "status": "PRIOR",
+   "tier": "L",
    "depends_on": [
     "l5_validation_framework",
     "l5_population_baseline",
-    "l2_breast"
+    "l2_breast",
+    "l4_breast",
+    "l4_feature_dictionary"
    ],
-   "inputs_needed": [],
-   "outputs": [],
-   "acceptance": "",
-   "evidence": [],
-   "next_data_request": "cohort with exposures, family history, biomarkers and incident breast for a model card"
+   "inputs_needed": [
+    "cohort with baseline exposures, family history, genetic data or biomarkers, screening history and incident cancer by subtype",
+    "registry incidence by age and sex",
+    "an independent external cohort"
+   ],
+   "outputs": [
+    "stratum-level absolute risk with prediction interval, calibration and subgroup tables; no personal risk before VALIDATED_EXTERNAL"
+   ],
+   "acceptance": "model card complete per layers/L5_risk_estimation methods; calibration, discrimination, subgroup, external and decision-curve results with harms at equal weight; ledger row with a human reviewer other than the author before any release; repair round 2 disclosure: the card text reads DESIGNED (weaker than the manifest PRIOR); owner to review, lower to DESIGNED if the independence bar is not met",
+   "evidence": [
+    "layers/L5_risk_estimation/cards/breast.md",
+    "PMID:38834293",
+    "PMID:40676226",
+    "PMID:30554720",
+    "PMID:40974665"
+   ],
+   "next_data_request": "prospective cohorts with reproductive, hormonal, lifestyle, density and genetic data and incident cancers by ER status, including non-European ancestries"
   },
   {
    "id": "l5_risk_prostate",
    "title": "Risk model card: prostate (inputs, model class, validation requirements, outputs with uncertainty)",
    "kind": "model card",
-   "status": "EMPTY",
-   "tier": "na",
+   "status": "PRIOR",
+   "tier": "L",
    "depends_on": [
     "l5_validation_framework",
     "l5_population_baseline",
-    "l2_prostate"
+    "l2_prostate",
+    "l4_prostate",
+    "l4_feature_dictionary"
    ],
-   "inputs_needed": [],
-   "outputs": [],
-   "acceptance": "",
-   "evidence": [],
-   "next_data_request": "cohort with exposures, family history, biomarkers and incident prostate for a model card"
+   "inputs_needed": [
+    "cohort with baseline exposures, family history, genetic data or biomarkers, screening history and incident cancer by subtype",
+    "registry incidence by age and sex",
+    "an independent external cohort"
+   ],
+   "outputs": [
+    "stratum-level absolute risk with prediction interval, calibration and subgroup tables; no personal risk before VALIDATED_EXTERNAL"
+   ],
+   "acceptance": "model card complete per layers/L5_risk_estimation methods; calibration, discrimination, subgroup, external and decision-curve results with harms at equal weight; ledger row with a human reviewer other than the author before any release; round 2: PRIOR rests on two retrieved validation studies of published calculators and Stockholm3 (abstract only); PCPT, ERSPC and PBCG are named only inside those abstracts and not retrieved as individual papers; an incidence baseline for unscreened men is still missing; repair round 2 disclosure: the card text reads DESIGNED (weaker than the manifest PRIOR); owner to review, lower to DESIGNED if the independence bar is not met",
+   "evidence": [
+    "layers/L5_risk_estimation/cards/prostate.md",
+    "PMID:35801699",
+    "PMID:22417251",
+    "PMID:30185521",
+    "C-040",
+    "layers/L5_risk_estimation/BASELINES.md",
+    "PMID:40202133",
+    "PMID:33337340"
+   ],
+   "next_data_request": "cohorts with PSA series, MRI, biopsy grade, family history, genetic data and incident and fatal disease; retrieve published prostate risk models (calculators) not yet found; retrieve the named calculators or models as individual papers and run them as baseline on identical splits"
   },
   {
    "id": "l5_risk_pancreas",
    "title": "Risk model card: pancreas (inputs, model class, validation requirements, outputs with uncertainty)",
    "kind": "model card",
-   "status": "EMPTY",
-   "tier": "na",
+   "status": "PRIOR",
+   "tier": "L",
    "depends_on": [
     "l5_validation_framework",
     "l5_population_baseline",
-    "l2_pancreas"
+    "l2_pancreas",
+    "l4_pancreas",
+    "l4_feature_dictionary"
    ],
-   "inputs_needed": [],
-   "outputs": [],
-   "acceptance": "",
-   "evidence": [],
+   "inputs_needed": [
+    "cohort with exposures, family history, biomarkers and incident cases",
+    "at least two independent cohorts for external validation",
+    "competing-risk follow-up"
+   ],
+   "outputs": [
+    "population-level absolute risk scenarios with intervals (no personal risk before VALIDATED_EXTERNAL)",
+    "validation card per TRIPOD+AI"
+   ],
+   "acceptance": "no risk output is released without a passed validation card: calibration, discrimination, subgroup, external, temporal and decision-curve checks",
+   "evidence": [
+    "layers/L5_risk_estimation/cards/pancreas.md",
+    "PMID:38007948",
+    "PMID:33278770",
+    "PMID:38752654",
+    "PMID:42508404",
+    "PMID:30347287",
+    "PMID:36969742",
+    "PMID:31672839"
+   ],
    "next_data_request": "cohort with exposures, family history, biomarkers and incident pancreas for a model card"
   },
   {
    "id": "l5_risk_liver",
    "title": "Risk model card: liver (inputs, model class, validation requirements, outputs with uncertainty)",
    "kind": "model card",
-   "status": "EMPTY",
-   "tier": "na",
+   "status": "PRIOR",
+   "tier": "L",
    "depends_on": [
     "l5_validation_framework",
     "l5_population_baseline",
-    "l2_liver"
+    "l2_liver",
+    "l4_liver",
+    "l4_feature_dictionary"
    ],
-   "inputs_needed": [],
-   "outputs": [],
-   "acceptance": "",
-   "evidence": [],
+   "inputs_needed": [
+    "cohort with exposures, family history, biomarkers and incident cases",
+    "at least two independent cohorts for external validation",
+    "competing-risk follow-up"
+   ],
+   "outputs": [
+    "population-level absolute risk scenarios with intervals (no personal risk before VALIDATED_EXTERNAL)",
+    "validation card per TRIPOD+AI"
+   ],
+   "acceptance": "no risk output is released without a passed validation card: calibration, discrimination, subgroup, external, temporal and decision-curve checks",
+   "evidence": [
+    "layers/L5_risk_estimation/cards/liver.md",
+    "PMID:31884726",
+    "PMID:27729738",
+    "PMID:39834076"
+   ],
    "next_data_request": "cohort with exposures, family history, biomarkers and incident liver for a model card"
   },
   {
    "id": "l5_risk_stomach",
    "title": "Risk model card: stomach (inputs, model class, validation requirements, outputs with uncertainty)",
    "kind": "model card",
-   "status": "EMPTY",
+   "status": "DESIGNED",
    "tier": "na",
    "depends_on": [
     "l5_validation_framework",
     "l5_population_baseline",
-    "l2_stomach"
+    "l2_stomach",
+    "l4_stomach",
+    "l4_feature_dictionary"
    ],
-   "inputs_needed": [],
-   "outputs": [],
-   "acceptance": "",
-   "evidence": [],
+   "inputs_needed": [
+    "cohort with exposures, family history, biomarkers and incident cases",
+    "at least two independent cohorts for external validation",
+    "competing-risk follow-up"
+   ],
+   "outputs": [
+    "population-level absolute risk scenarios with intervals (no personal risk before VALIDATED_EXTERNAL)",
+    "validation card per TRIPOD+AI"
+   ],
+   "acceptance": "no risk output is released without a passed validation card: calibration, discrimination, subgroup, external, temporal and decision-curve checks",
+   "evidence": [
+    "layers/L5_risk_estimation/cards/stomach.md",
+    "PMID:40944934",
+    "PMID:32499390",
+    "PMID:40072510",
+    "PMID:32205420",
+    "PMID:25079317"
+   ],
    "next_data_request": "cohort with exposures, family history, biomarkers and incident stomach for a model card"
   },
   {
    "id": "l5_risk_oesophagus",
    "title": "Risk model card: oesophagus (inputs, model class, validation requirements, outputs with uncertainty)",
    "kind": "model card",
-   "status": "EMPTY",
-   "tier": "na",
+   "status": "PRIOR",
+   "tier": "L",
    "depends_on": [
     "l5_validation_framework",
     "l5_population_baseline",
-    "l2_oesophagus"
+    "l2_oesophagus",
+    "l4_oesophagus",
+    "l4_feature_dictionary"
    ],
-   "inputs_needed": [],
-   "outputs": [],
-   "acceptance": "",
-   "evidence": [],
-   "next_data_request": "cohort with exposures, family history, biomarkers and incident oesophagus for a model card"
+   "inputs_needed": [
+    "cohort with exposures, family history, biomarkers and incident cases",
+    "at least two independent cohorts for external validation",
+    "competing-risk follow-up"
+   ],
+   "outputs": [
+    "population-level absolute risk scenarios with intervals (no personal risk before VALIDATED_EXTERNAL)",
+    "validation card per TRIPOD+AI"
+   ],
+   "acceptance": "no risk output is released without a passed validation card: calibration, discrimination, subgroup, external, temporal and decision-curve checks; round 2: PRIOR rests on two external validations of Barrett's oesophagus models (precursor presence and progression), not oesophageal cancer incidence; an incidence baseline is still missing",
+   "evidence": [
+    "layers/L5_risk_estimation/cards/oesophagus.md",
+    "PMID:40040340",
+    "PMID:31421077",
+    "PMID:33575855",
+    "PMID:30075763",
+    "layers/L5_risk_estimation/BASELINES.md",
+    "PMID:29628770",
+    "PMID:30950101"
+   ],
+   "next_data_request": "cohort with exposures, family history, biomarkers and incident oesophagus for a model card; retrieve the named calculators or models as individual papers and run them as baseline on identical splits"
   },
   {
    "id": "l5_risk_ovary",
    "title": "Risk model card: ovary (inputs, model class, validation requirements, outputs with uncertainty)",
    "kind": "model card",
-   "status": "EMPTY",
-   "tier": "na",
+   "status": "PRIOR",
+   "tier": "L",
    "depends_on": [
     "l5_validation_framework",
     "l5_population_baseline",
-    "l2_ovary"
+    "l2_ovary",
+    "l4_ovary",
+    "l4_feature_dictionary"
    ],
-   "inputs_needed": [],
-   "outputs": [],
-   "acceptance": "",
-   "evidence": [],
-   "next_data_request": "cohort with exposures, family history, biomarkers and incident ovary for a model card"
+   "inputs_needed": [
+    "cohort with exposures, family history, genetic and biomarker data and incident outcomes",
+    "registry baseline hazard",
+    "external validation cohort"
+   ],
+   "outputs": [
+    "model card specification: inputs, model class, validation plan, population-level outputs with uncertainty; no personal risk before VALIDATED_EXTERNAL"
+   ],
+   "acceptance": "card lists candidate inputs, named published models with their retrieved validation status, model class, validation requirements and the statement that no personal risk is produced before VALIDATED_EXTERNAL; round 2: PRIOR rests on a multifactorial tubo-ovarian model and the ethnicity-adapted BOADICEA (abstracts only); the model is European-ancestry and only partially validated",
+   "evidence": [
+    "layers/L5_risk_estimation/cards/ovary.md",
+    "PMID:19605513",
+    "PMID:38548868",
+    "PMID:37672283",
+    "PMID:37183782",
+    "layers/L5_risk_estimation/BASELINES.md",
+    "PMID:34844974",
+    "PMID:40676226"
+   ],
+   "next_data_request": "cohort with exposures, family history, biomarkers and incident ovary for a model card, with an independent external validation cohort; retrieve the named calculators or models as individual papers and run them as baseline on identical splits"
   },
   {
    "id": "l5_risk_endometrium",
    "title": "Risk model card: endometrium (inputs, model class, validation requirements, outputs with uncertainty)",
    "kind": "model card",
-   "status": "EMPTY",
-   "tier": "na",
+   "status": "PRIOR",
+   "tier": "L",
    "depends_on": [
     "l5_validation_framework",
     "l5_population_baseline",
-    "l2_endometrium"
+    "l2_endometrium",
+    "l4_endometrium",
+    "l4_feature_dictionary"
    ],
-   "inputs_needed": [],
-   "outputs": [],
-   "acceptance": "",
-   "evidence": [],
-   "next_data_request": "cohort with exposures, family history, biomarkers and incident endometrium for a model card"
+   "inputs_needed": [
+    "cohort with exposures, family history, genetic and biomarker data and incident outcomes",
+    "registry baseline hazard",
+    "external validation cohort"
+   ],
+   "outputs": [
+    "model card specification: inputs, model class, validation plan, population-level outputs with uncertainty; no personal risk before VALIDATED_EXTERNAL"
+   ],
+   "acceptance": "card lists candidate inputs, named published models with their retrieved validation status, model class, validation requirements and the statement that no personal risk is produced before VALIDATED_EXTERNAL",
+   "evidence": [
+    "layers/L5_risk_estimation/cards/endometrium.md",
+    "PMID:36688725",
+    "PMID:35992828",
+    "PMID:18280327",
+    "PMID:30387875"
+   ],
+   "next_data_request": "cohort with exposures, family history, biomarkers and incident endometrium for a model card, with an independent external validation cohort"
   },
   {
    "id": "l5_risk_cervix",
    "title": "Risk model card: cervix (inputs, model class, validation requirements, outputs with uncertainty)",
    "kind": "model card",
-   "status": "EMPTY",
+   "status": "DESIGNED",
    "tier": "na",
    "depends_on": [
     "l5_validation_framework",
     "l5_population_baseline",
-    "l2_cervix"
+    "l2_cervix",
+    "l4_cervix",
+    "l4_feature_dictionary"
    ],
-   "inputs_needed": [],
-   "outputs": [],
-   "acceptance": "",
-   "evidence": [],
-   "next_data_request": "cohort with exposures, family history, biomarkers and incident cervix for a model card"
+   "inputs_needed": [
+    "cohort with exposures, family history, genetic and biomarker data and incident outcomes",
+    "registry baseline hazard",
+    "external validation cohort"
+   ],
+   "outputs": [
+    "model card specification: inputs, model class, validation plan, population-level outputs with uncertainty; no personal risk before VALIDATED_EXTERNAL"
+   ],
+   "acceptance": "card lists candidate inputs, named published models with their retrieved validation status, model class, validation requirements and the statement that no personal risk is produced before VALIDATED_EXTERNAL",
+   "evidence": [
+    "layers/L5_risk_estimation/cards/cervix.md",
+    "PMID:32997908",
+    "PMID:32007141",
+    "PMID:35709810",
+    "PMID:28125861"
+   ],
+   "next_data_request": "cohort with exposures, family history, biomarkers and incident cervix for a model card, with an independent external validation cohort"
   },
   {
    "id": "l5_risk_bladder",
    "title": "Risk model card: bladder (inputs, model class, validation requirements, outputs with uncertainty)",
    "kind": "model card",
-   "status": "EMPTY",
+   "status": "DESIGNED",
    "tier": "na",
    "depends_on": [
     "l5_validation_framework",
     "l5_population_baseline",
-    "l2_bladder"
+    "l2_bladder",
+    "l4_bladder",
+    "l4_feature_dictionary"
    ],
-   "inputs_needed": [],
-   "outputs": [],
-   "acceptance": "",
-   "evidence": [],
-   "next_data_request": "cohort with exposures, family history, biomarkers and incident bladder for a model card"
+   "inputs_needed": [
+    "cohort with exposures, family history, genetic and biomarker data and incident outcomes",
+    "registry baseline hazard",
+    "external validation cohort"
+   ],
+   "outputs": [
+    "model card specification: inputs, model class, validation plan, population-level outputs with uncertainty; no personal risk before VALIDATED_EXTERNAL"
+   ],
+   "acceptance": "card lists candidate inputs, named published models with their retrieved validation status, model class, validation requirements and the statement that no personal risk is produced before VALIDATED_EXTERNAL",
+   "evidence": [
+    "layers/L5_risk_estimation/cards/bladder.md",
+    "PMID:15554606",
+    "PMID:20424618",
+    "PMID:38897871"
+   ],
+   "next_data_request": "cohort with exposures, family history, biomarkers and incident bladder for a model card, with an independent external validation cohort"
   },
   {
    "id": "l5_risk_kidney",
    "title": "Risk model card: kidney (inputs, model class, validation requirements, outputs with uncertainty)",
    "kind": "model card",
-   "status": "EMPTY",
-   "tier": "na",
+   "status": "PRIOR",
+   "tier": "L",
    "depends_on": [
     "l5_validation_framework",
     "l5_population_baseline",
-    "l2_kidney"
+    "l2_kidney",
+    "l4_kidney",
+    "l4_feature_dictionary"
    ],
-   "inputs_needed": [],
-   "outputs": [],
-   "acceptance": "",
-   "evidence": [],
-   "next_data_request": "cohort with exposures, family history, biomarkers and incident kidney for a model card"
+   "inputs_needed": [
+    "cohort with exposures, family history, genetic data where consented, biomarkers and registry-linked incident outcome with subtype and stage",
+    "registry baseline incidence"
+   ],
+   "outputs": [
+    "model card specification: candidate inputs, model class, validation plan, population-level outputs with intervals; no personal risk before VALIDATED_EXTERNAL"
+   ],
+   "acceptance": "card lists inputs with sources, published models with retrieved validation status, a validation plan covering calibration, discrimination, subgroup, external and decision-curve analysis, and the statement that no personal risk is produced before VALIDATED_EXTERNAL; round 2: PRIOR is weak: one review of symptom-based models for prevalent disease and one Korean polygenic model; no population incidence model retrieved; owner may lower to DESIGNED; repair round 2 disclosure: no incidence risk model retrieved; the two prediction sources in BASELINES.md are a symptom-based review and an ancestry-specific polygenic model; needs owner decision to lower to DESIGNED (an update cannot lower a status)",
+   "evidence": [
+    "layers/L5_risk_estimation/cards/kidney.md",
+    "PMID:30243799",
+    "PMID:36100483",
+    "PMID:40750496",
+    "PMID:38341277",
+    "PMID:32572266",
+    "layers/L5_risk_estimation/BASELINES.md",
+    "PMID:34844922",
+    "PMID:38200428"
+   ],
+   "next_data_request": "cohort with exposures, family history, biomarkers and incident kidney (renal cell carcinoma) with subtype and stage, plus an independent validation cohort; retrieve the named calculators or models as individual papers and run them as baseline on identical splits"
   },
   {
    "id": "l5_risk_thyroid",
    "title": "Risk model card: thyroid (inputs, model class, validation requirements, outputs with uncertainty)",
    "kind": "model card",
-   "status": "EMPTY",
+   "status": "DESIGNED",
    "tier": "na",
    "depends_on": [
     "l5_validation_framework",
     "l5_population_baseline",
-    "l2_thyroid"
+    "l2_thyroid",
+    "l4_thyroid",
+    "l4_feature_dictionary"
    ],
-   "inputs_needed": [],
-   "outputs": [],
-   "acceptance": "",
-   "evidence": [],
-   "next_data_request": "cohort with exposures, family history, biomarkers and incident thyroid for a model card"
+   "inputs_needed": [
+    "cohort with exposures, family history, genetic data where consented, biomarkers and registry-linked incident outcome with subtype and stage",
+    "registry baseline incidence"
+   ],
+   "outputs": [
+    "model card specification: candidate inputs, model class, validation plan, population-level outputs with intervals; no personal risk before VALIDATED_EXTERNAL"
+   ],
+   "acceptance": "card lists inputs with sources, published models with retrieved validation status, a validation plan covering calibration, discrimination, subgroup, external and decision-curve analysis, and the statement that no personal risk is produced before VALIDATED_EXTERNAL",
+   "evidence": [
+    "layers/L5_risk_estimation/cards/thyroid.md",
+    "PMID:27128740",
+    "PMID:28323979",
+    "PMID:27418023",
+    "PMID:40903496",
+    "PMID:41214809"
+   ],
+   "next_data_request": "cohort with exposures, family history, biomarkers and incident thyroid with subtype and stage, plus an independent validation cohort"
   },
   {
    "id": "l5_risk_melanoma",
    "title": "Risk model card: melanoma (inputs, model class, validation requirements, outputs with uncertainty)",
    "kind": "model card",
-   "status": "EMPTY",
-   "tier": "na",
+   "status": "PRIOR",
+   "tier": "L",
    "depends_on": [
     "l5_validation_framework",
     "l5_population_baseline",
-    "l2_melanoma"
+    "l2_melanoma",
+    "l4_melanoma",
+    "l4_feature_dictionary"
    ],
-   "inputs_needed": [],
-   "outputs": [],
-   "acceptance": "",
-   "evidence": [],
-   "next_data_request": "cohort with exposures, family history, biomarkers and incident melanoma for a model card"
+   "inputs_needed": [
+    "cohort with exposures, family history, genetic data where consented, biomarkers and registry-linked incident outcome with subtype and stage",
+    "registry baseline incidence"
+   ],
+   "outputs": [
+    "model card specification: candidate inputs, model class, validation plan, population-level outputs with intervals; no personal risk before VALIDATED_EXTERNAL"
+   ],
+   "acceptance": "card lists inputs with sources, published models with retrieved validation status, a validation plan covering calibration, discrimination, subgroup, external and decision-curve analysis, and the statement that no personal risk is produced before VALIDATED_EXTERNAL; repair round 2 disclosure: the card text reads DESIGNED (weaker than the manifest PRIOR); owner to review, lower to DESIGNED if the independence bar is not met",
+   "evidence": [
+    "layers/L5_risk_estimation/cards/melanoma.md",
+    "PMID:33126677",
+    "PMID:25181836",
+    "PMID:40421619",
+    "PMID:32346746",
+    "PMID:32346751",
+    "PMID:19609948"
+   ],
+   "next_data_request": "cohort with exposures, family history, biomarkers and incident melanoma with subtype and stage, plus an independent validation cohort"
   },
   {
    "id": "l5_risk_head_neck",
    "title": "Risk model card: head neck (inputs, model class, validation requirements, outputs with uncertainty)",
    "kind": "model card",
-   "status": "EMPTY",
-   "tier": "na",
+   "status": "PRIOR",
+   "tier": "L",
    "depends_on": [
     "l5_validation_framework",
     "l5_population_baseline",
-    "l2_head_neck"
+    "l2_head_neck",
+    "l4_head_neck",
+    "l4_feature_dictionary"
    ],
-   "inputs_needed": [],
-   "outputs": [],
-   "acceptance": "",
-   "evidence": [],
-   "next_data_request": "cohort with exposures, family history, biomarkers and incident head neck for a model card"
+   "inputs_needed": [
+    "cohort with exposures, family history, genetic data where consented, biomarkers and registry-linked incident outcome with subtype and stage",
+    "registry baseline incidence"
+   ],
+   "outputs": [
+    "model card specification: candidate inputs, model class, validation plan, population-level outputs with intervals; no personal risk before VALIDATED_EXTERNAL"
+   ],
+   "acceptance": "card lists inputs with sources, published models with retrieved validation status, a validation plan covering calibration, discrimination, subgroup, external and decision-curve analysis, and the statement that no personal risk is produced before VALIDATED_EXTERNAL; repair round 2 disclosure: the card text reads DESIGNED (weaker than the manifest PRIOR); owner to review, lower to DESIGNED if the independence bar is not met",
+   "evidence": [
+    "layers/L5_risk_estimation/cards/head_neck.md",
+    "PMID:38850089",
+    "PMID:37721548",
+    "PMID:33449824",
+    "PMID:39122405",
+    "PMID:27234641",
+    "PMID:34312276",
+    "PMID:38760499",
+    "PMID:38192630"
+   ],
+   "next_data_request": "cohort with exposures, family history, biomarkers and incident head and neck with subtype and stage, plus an independent validation cohort"
   },
   {
    "id": "l5_risk_glioma",
    "title": "Risk model card: glioma (inputs, model class, validation requirements, outputs with uncertainty)",
    "kind": "model card",
-   "status": "EMPTY",
-   "tier": "na",
+   "status": "PRIOR",
+   "tier": "L",
    "depends_on": [
     "l5_validation_framework",
     "l5_population_baseline",
-    "l2_glioma"
+    "l2_glioma",
+    "l4_glioma",
+    "l4_feature_dictionary"
    ],
-   "inputs_needed": [],
-   "outputs": [],
-   "acceptance": "",
-   "evidence": [],
-   "next_data_request": "cohort with exposures, family history, biomarkers and incident glioma for a model card"
+   "inputs_needed": [
+    "cohort with exposures, family history, genetic or clonal markers and incident cases by subtype",
+    "registry baseline rates",
+    "external cohort for validation"
+   ],
+   "outputs": [
+    "population stratum absolute risk with uncertainty interval by subtype; no individual output before VALIDATED_EXTERNAL"
+   ],
+   "acceptance": "validation card with calibration, discrimination, decision-curve, subgroup and external validation passed, with an independent human reviewer, before any risk output; repair round 2 disclosure: 1 source independent of layer 2, below the two-source bar; needs owner decision to lower to DESIGNED (an update cannot lower a status)",
+   "evidence": [
+    "layers/L5_risk_estimation/cards/glioma.md",
+    "PMID:38916140",
+    "PMID:38260701",
+    "PMID:39371035",
+    "PMID:35029050",
+    "PMID:28472042",
+    "PMID:39241333"
+   ],
+   "next_data_request": "cohort with exposures, family history, biomarkers and incident glioma by subtype for a model card, plus an independent external cohort"
   },
   {
    "id": "l5_risk_leukaemia",
    "title": "Risk model card: leukaemia (inputs, model class, validation requirements, outputs with uncertainty)",
    "kind": "model card",
-   "status": "EMPTY",
-   "tier": "na",
+   "status": "PRIOR",
+   "tier": "L",
    "depends_on": [
     "l5_validation_framework",
     "l5_population_baseline",
-    "l2_leukaemia"
+    "l2_leukaemia",
+    "l4_leukaemia",
+    "l4_feature_dictionary"
    ],
-   "inputs_needed": [],
-   "outputs": [],
-   "acceptance": "",
-   "evidence": [],
-   "next_data_request": "cohort with exposures, family history, biomarkers and incident leukaemia for a model card"
+   "inputs_needed": [
+    "cohort with exposures, family history, genetic or clonal markers and incident cases by subtype",
+    "registry baseline rates",
+    "external cohort for validation"
+   ],
+   "outputs": [
+    "population stratum absolute risk with uncertainty interval by subtype; no individual output before VALIDATED_EXTERNAL"
+   ],
+   "acceptance": "validation card with calibration, discrimination, decision-curve, subgroup and external validation passed, with an independent human reviewer, before any risk output; repair round 2 disclosure: 0 sources independent of layer 2 and no incidence-prediction model retrieved; needs owner decision to lower to DESIGNED (an update cannot lower a status)",
+   "evidence": [
+    "layers/L5_risk_estimation/cards/leukaemia.md",
+    "PMID:25426837",
+    "PMID:34298011",
+    "PMID:37931207",
+    "PMID:24753145",
+    "PMID:22729623",
+    "PMID:25174033",
+    "PMID:30268574",
+    "PMID:28299660"
+   ],
+   "next_data_request": "cohort with exposures, family history, biomarkers and incident leukaemia by subtype for a model card, plus an independent external cohort"
   },
   {
    "id": "l5_risk_lymphoma",
    "title": "Risk model card: lymphoma (inputs, model class, validation requirements, outputs with uncertainty)",
    "kind": "model card",
-   "status": "EMPTY",
+   "status": "DESIGNED",
    "tier": "na",
    "depends_on": [
     "l5_validation_framework",
     "l5_population_baseline",
-    "l2_lymphoma"
+    "l2_lymphoma",
+    "l4_lymphoma",
+    "l4_feature_dictionary"
    ],
-   "inputs_needed": [],
-   "outputs": [],
-   "acceptance": "",
-   "evidence": [],
-   "next_data_request": "cohort with exposures, family history, biomarkers and incident lymphoma for a model card"
+   "inputs_needed": [
+    "cohort with exposures, family history, genetic or clonal markers and incident cases by subtype",
+    "registry baseline rates",
+    "external cohort for validation"
+   ],
+   "outputs": [
+    "population stratum absolute risk with uncertainty interval by subtype; no individual output before VALIDATED_EXTERNAL"
+   ],
+   "acceptance": "validation card with calibration, discrimination, decision-curve, subgroup and external validation passed, with an independent human reviewer, before any risk output",
+   "evidence": [
+    "layers/L5_risk_estimation/cards/lymphoma.md",
+    "PMID:25174034",
+    "PMID:18097233",
+    "PMID:30523619",
+    "PMID:26340796",
+    "PMID:38477498",
+    "PMID:35880463",
+    "PMID:32232482",
+    "PMID:24264230"
+   ],
+   "next_data_request": "cohort with exposures, family history, biomarkers and incident lymphoma by subtype for a model card, plus an independent external cohort"
   },
   {
    "id": "l5_risk_myeloma",
    "title": "Risk model card: myeloma (inputs, model class, validation requirements, outputs with uncertainty)",
    "kind": "model card",
-   "status": "EMPTY",
+   "status": "PRIOR",
+   "tier": "L",
+   "depends_on": [
+    "l5_validation_framework",
+    "l5_population_baseline",
+    "l2_myeloma",
+    "l4_myeloma",
+    "l4_feature_dictionary"
+   ],
+   "inputs_needed": [
+    "cohort with exposures, family history, genetic or clonal markers and incident cases by subtype",
+    "registry baseline rates",
+    "external cohort for validation"
+   ],
+   "outputs": [
+    "population stratum absolute risk with uncertainty interval by subtype; no individual output before VALIDATED_EXTERNAL"
+   ],
+   "acceptance": "validation card with calibration, discrimination, decision-curve, subgroup and external validation passed, with an independent human reviewer, before any risk output; repair round 2 disclosure: the retrieved item is a 2025 review of MGUS and smouldering-myeloma stratification schemes and the named models are recalled, unretrieved (tier X); owner to review, lower to DESIGNED if the independence bar is read strictly",
+   "evidence": [
+    "layers/L5_risk_estimation/cards/myeloma.md",
+    "PMID:35843248",
+    "PMID:11856795",
+    "PMID:40440024",
+    "PMID:40702148",
+    "PMID:21354783",
+    "PMID:33409501",
+    "PMID:26240224",
+    "PMID:35605179",
+    "PMID:34001889"
+   ],
+   "next_data_request": "cohort with exposures, family history, biomarkers and incident myeloma by subtype for a model card, plus an independent external cohort"
+  },
+  {
+   "status": "DESIGNED",
    "tier": "na",
    "depends_on": [
     "l5_validation_framework",
     "l5_population_baseline",
-    "l2_myeloma"
+    "l2_sarcoma"
    ],
-   "inputs_needed": [],
-   "outputs": [],
-   "acceptance": "",
-   "evidence": [],
-   "next_data_request": "cohort with exposures, family history, biomarkers and incident myeloma for a model card"
+   "inputs_needed": [
+    "cohort with exposures, biomarkers and registry-linked incident outcome with subtype and stage",
+    "registry baseline incidence"
+   ],
+   "outputs": [
+    "model card specification: candidate inputs, model class, validation plan, population-level outputs with intervals; no personal risk before VALIDATED_EXTERNAL"
+   ],
+   "acceptance": "card lists inputs with sources, published models with retrieved validation status, a validation plan covering calibration, discrimination, subgroup, external and decision-curve analysis, and the statement that no personal risk is produced before VALIDATED_EXTERNAL",
+   "evidence": [
+    "layers/L5_risk_estimation/cards/sarcoma.md",
+    "PMID:33179614",
+    "PMID:30705286",
+    "PMID:35504064",
+    "PMID:31466590"
+   ],
+   "next_data_request": "Cohort linkage of HIV care records to cancer registry; pooled registry data by histology entity; genomic data where consented.",
+   "id": "l5_risk_sarcoma",
+   "title": "Risk model card: sarcoma, including Kaposi sarcoma (inputs, model class, validation requirements, outputs with uncertainty)",
+   "kind": "model card"
+  },
+  {
+   "status": "DESIGNED",
+   "tier": "na",
+   "depends_on": [
+    "l5_validation_framework",
+    "l5_population_baseline",
+    "l2_biliary"
+   ],
+   "inputs_needed": [
+    "cohort with exposures, biomarkers and registry-linked incident outcome with subtype and stage",
+    "registry baseline incidence"
+   ],
+   "outputs": [
+    "model card specification: candidate inputs, model class, validation plan, population-level outputs with intervals; no personal risk before VALIDATED_EXTERNAL"
+   ],
+   "acceptance": "card lists inputs with sources, published models with retrieved validation status, a validation plan covering calibration, discrimination, subgroup, external and decision-curve analysis, and the statement that no personal risk is produced before VALIDATED_EXTERNAL",
+   "evidence": [
+    "layers/L5_risk_estimation/cards/biliary.md",
+    "PMID:33516341",
+    "PMID:38902180",
+    "PMID:42522832",
+    "PMID:34070951",
+    "PMID:30445141"
+   ],
+   "next_data_request": "Registry-linked cohorts in endemic and non-endemic regions with exposure and imaging history.",
+   "id": "l5_risk_biliary",
+   "title": "Risk model card: biliary tract cancer (gallbladder and cholangiocarcinoma) (inputs, model class, validation requirements, outputs with uncertainty)",
+   "kind": "model card"
+  },
+  {
+   "status": "DESIGNED",
+   "tier": "na",
+   "depends_on": [
+    "l5_validation_framework",
+    "l5_population_baseline",
+    "l2_testicular_germ_cell"
+   ],
+   "inputs_needed": [
+    "cohort with exposures, biomarkers and registry-linked incident outcome with subtype and stage",
+    "registry baseline incidence"
+   ],
+   "outputs": [
+    "model card specification: candidate inputs, model class, validation plan, population-level outputs with intervals; no personal risk before VALIDATED_EXTERNAL"
+   ],
+   "acceptance": "card lists inputs with sources, published models with retrieved validation status, a validation plan covering calibration, discrimination, subgroup, external and decision-curve analysis, and the statement that no personal risk is produced before VALIDATED_EXTERNAL",
+   "evidence": [
+    "layers/L5_risk_estimation/cards/testicular_germ_cell.md",
+    "PMID:39899286",
+    "PMID:41188200",
+    "PMID:39576421"
+   ],
+   "next_data_request": "Cohorts or registry linkages with cryptorchidism, family history, genotype and incident GCT.",
+   "id": "l5_risk_testicular_germ_cell",
+   "title": "Risk model card: testicular germ cell tumour (inputs, model class, validation requirements, outputs with uncertainty)",
+   "kind": "model card"
+  },
+  {
+   "status": "DESIGNED",
+   "tier": "na",
+   "depends_on": [
+    "l5_validation_framework",
+    "l5_population_baseline",
+    "l2_anal"
+   ],
+   "inputs_needed": [
+    "cohort with exposures, biomarkers and registry-linked incident outcome with subtype and stage",
+    "registry baseline incidence"
+   ],
+   "outputs": [
+    "model card specification: candidate inputs, model class, validation plan, population-level outputs with intervals; no personal risk before VALIDATED_EXTERNAL"
+   ],
+   "acceptance": "card lists inputs with sources, published models with retrieved validation status, a validation plan covering calibration, discrimination, subgroup, external and decision-curve analysis, and the statement that no personal risk is produced before VALIDATED_EXTERNAL",
+   "evidence": [
+    "layers/L5_risk_estimation/cards/anal.md",
+    "PMID:38297406",
+    "PMID:35704479",
+    "PMID:39936264",
+    "PMID:38666757"
+   ],
+   "next_data_request": "Multicentre HIV and MSM cohorts with HRA outcomes and registry cancer linkage.",
+   "id": "l5_risk_anal",
+   "title": "Risk model card: anal cancer (inputs, model class, validation requirements, outputs with uncertainty)",
+   "kind": "model card"
+  },
+  {
+   "status": "DESIGNED",
+   "tier": "na",
+   "depends_on": [
+    "l5_validation_framework",
+    "l5_population_baseline",
+    "l2_mesothelioma"
+   ],
+   "inputs_needed": [
+    "cohort with exposures, biomarkers and registry-linked incident outcome with subtype and stage",
+    "registry baseline incidence"
+   ],
+   "outputs": [
+    "model card specification: candidate inputs, model class, validation plan, population-level outputs with intervals; no personal risk before VALIDATED_EXTERNAL"
+   ],
+   "acceptance": "card lists inputs with sources, published models with retrieved validation status, a validation plan covering calibration, discrimination, subgroup, external and decision-curve analysis, and the statement that no personal risk is produced before VALIDATED_EXTERNAL",
+   "evidence": [
+    "layers/L5_risk_estimation/cards/mesothelioma.md",
+    "PMID:40775245",
+    "PMID:37253383",
+    "PMID:34478240"
+   ],
+   "next_data_request": "Occupational and environmental cohorts with exposure histories and registry linkage.",
+   "id": "l5_risk_mesothelioma",
+   "title": "Risk model card: mesothelioma (inputs, model class, validation requirements, outputs with uncertainty)",
+   "kind": "model card"
+  },
+  {
+   "status": "DESIGNED",
+   "tier": "na",
+   "depends_on": [
+    "l5_validation_framework",
+    "l5_population_baseline",
+    "l2_skin_non_melanoma"
+   ],
+   "inputs_needed": [
+    "cohort with exposures, biomarkers and registry-linked incident outcome with subtype and stage",
+    "registry baseline incidence"
+   ],
+   "outputs": [
+    "model card specification: candidate inputs, model class, validation plan, population-level outputs with intervals; no personal risk before VALIDATED_EXTERNAL"
+   ],
+   "acceptance": "card lists inputs with sources, published models with retrieved validation status, a validation plan covering calibration, discrimination, subgroup, external and decision-curve analysis, and the statement that no personal risk is produced before VALIDATED_EXTERNAL",
+   "evidence": [
+    "layers/L5_risk_estimation/cards/skin_non_melanoma.md",
+    "PMID:37642678",
+    "PMID:26488693",
+    "PMID:36856616"
+   ],
+   "next_data_request": "Biobank or health-system cohorts with histology-verified counts, UV exposure estimates and genotype.",
+   "id": "l5_risk_skin_non_melanoma",
+   "title": "Risk model card: non-melanoma skin cancer (basal cell and squamous cell carcinoma) (inputs, model class, validation requirements, outputs with uncertainty)",
+   "kind": "model card"
+  },
+  {
+   "status": "DESIGNED",
+   "tier": "na",
+   "depends_on": [
+    "l5_validation_framework",
+    "l5_population_baseline",
+    "l2_neuroendocrine"
+   ],
+   "inputs_needed": [
+    "cohort with exposures, biomarkers and registry-linked incident outcome with subtype and stage",
+    "registry baseline incidence"
+   ],
+   "outputs": [
+    "model card specification: candidate inputs, model class, validation plan, population-level outputs with intervals; no personal risk before VALIDATED_EXTERNAL"
+   ],
+   "acceptance": "card lists inputs with sources, published models with retrieved validation status, a validation plan covering calibration, discrimination, subgroup, external and decision-curve analysis, and the statement that no personal risk is produced before VALIDATED_EXTERNAL",
+   "evidence": [
+    "layers/L5_risk_estimation/cards/neuroendocrine.md",
+    "PMID:33719003",
+    "PMID:31841822",
+    "PMID:36895178"
+   ],
+   "next_data_request": "Cohorts with syndromes, imaging use and registry-linked grade-specific incidence.",
+   "id": "l5_risk_neuroendocrine",
+   "title": "Risk model card: neuroendocrine neoplasms (gastroenteropancreatic focus) (inputs, model class, validation requirements, outputs with uncertainty)",
+   "kind": "model card"
+  },
+  {
+   "status": "DESIGNED",
+   "tier": "na",
+   "depends_on": [
+    "l5_validation_framework",
+    "l5_population_baseline",
+    "l2_mds_mpn"
+   ],
+   "inputs_needed": [
+    "cohort with exposures, biomarkers and registry-linked incident outcome with subtype and stage",
+    "registry baseline incidence"
+   ],
+   "outputs": [
+    "model card specification: candidate inputs, model class, validation plan, population-level outputs with intervals; no personal risk before VALIDATED_EXTERNAL"
+   ],
+   "acceptance": "card lists inputs with sources, published models with retrieved validation status, a validation plan covering calibration, discrimination, subgroup, external and decision-curve analysis, and the statement that no personal risk is produced before VALIDATED_EXTERNAL",
+   "evidence": [
+    "layers/L5_risk_estimation/cards/mds_mpn.md",
+    "PMID:39426937",
+    "PMID:38269572",
+    "PMID:36680511"
+   ],
+   "next_data_request": "Large biobank cohorts with deep blood sequencing and linkage to haematology registries.",
+   "id": "l5_risk_mds_mpn",
+   "title": "Risk model card: myelodysplastic syndromes and myeloproliferative neoplasms (inputs, model class, validation requirements, outputs with uncertainty)",
+   "kind": "model card"
+  },
+  {
+   "status": "DESIGNED",
+   "tier": "na",
+   "depends_on": [
+    "l5_validation_framework",
+    "l5_population_baseline",
+    "l2_nasopharynx"
+   ],
+   "inputs_needed": [
+    "cohort with exposures, biomarkers and registry-linked incident outcome with subtype and stage",
+    "registry baseline incidence"
+   ],
+   "outputs": [
+    "model card specification: candidate inputs, model class, validation plan, population-level outputs with intervals; no personal risk before VALIDATED_EXTERNAL"
+   ],
+   "acceptance": "card lists inputs with sources, published models with retrieved validation status, a validation plan covering calibration, discrimination, subgroup, external and decision-curve analysis, and the statement that no personal risk is produced before VALIDATED_EXTERNAL",
+   "evidence": [
+    "layers/L5_risk_estimation/cards/nasopharynx.md",
+    "PMID:31178151",
+    "PMID:38430391",
+    "PMID:37646678"
+   ],
+   "next_data_request": "Prospective cohorts in endemic and non-endemic regions with serology, DNA, exposures and registry linkage.",
+   "id": "l5_risk_nasopharynx",
+   "title": "Risk model card: nasopharyngeal carcinoma (inputs, model class, validation requirements, outputs with uncertainty)",
+   "kind": "model card"
+  },
+  {
+   "status": "DESIGNED",
+   "tier": "na",
+   "depends_on": [
+    "l5_validation_framework",
+    "l5_population_baseline",
+    "l2_brain_other"
+   ],
+   "inputs_needed": [
+    "cohort with exposures, biomarkers and registry-linked incident outcome with subtype and stage",
+    "registry baseline incidence"
+   ],
+   "outputs": [
+    "model card specification: candidate inputs, model class, validation plan, population-level outputs with intervals; no personal risk before VALIDATED_EXTERNAL"
+   ],
+   "acceptance": "card lists inputs with sources, published models with retrieved validation status, a validation plan covering calibration, discrimination, subgroup, external and decision-curve analysis, and the statement that no personal risk is produced before VALIDATED_EXTERNAL",
+   "evidence": [
+    "layers/L5_risk_estimation/cards/brain_other.md",
+    "PMID:30445141",
+    "PMID:40359201",
+    "PMID:38078513"
+   ],
+   "next_data_request": "Cohorts with BMI trajectories and registry-linked meningioma by grade.",
+   "id": "l5_risk_brain_other",
+   "title": "Risk model card: brain tumours beyond glioma (meningioma, medulloblastoma, ependymoma, CNS lymphoma) (inputs, model class, validation requirements, outputs with uncertainty)",
+   "kind": "model card"
+  },
+  {
+   "status": "DESIGNED",
+   "tier": "na",
+   "depends_on": [
+    "l5_validation_framework",
+    "l5_population_baseline",
+    "l2_vulvar_vaginal_penile"
+   ],
+   "inputs_needed": [
+    "cohort with exposures, biomarkers and registry-linked incident outcome with subtype and stage",
+    "registry baseline incidence"
+   ],
+   "outputs": [
+    "model card specification: candidate inputs, model class, validation plan, population-level outputs with intervals; no personal risk before VALIDATED_EXTERNAL"
+   ],
+   "acceptance": "card lists inputs with sources, published models with retrieved validation status, a validation plan covering calibration, discrimination, subgroup, external and decision-curve analysis, and the statement that no personal risk is produced before VALIDATED_EXTERNAL",
+   "evidence": [
+    "layers/L5_risk_estimation/cards/vulvar_vaginal_penile.md",
+    "PMID:40834239",
+    "PMID:33574340",
+    "PMID:38666757"
+   ],
+   "next_data_request": "Registries with HPV tumour status; cohorts of precursor lesions.",
+   "id": "l5_risk_vulvar_vaginal_penile",
+   "title": "Risk model card: vulvar, vaginal and penile cancer (inputs, model class, validation requirements, outputs with uncertainty)",
+   "kind": "model card"
+  },
+  {
+   "status": "DESIGNED",
+   "tier": "na",
+   "depends_on": [
+    "l5_validation_framework",
+    "l5_population_baseline",
+    "l2_cup"
+   ],
+   "inputs_needed": [
+    "cohort with exposures, biomarkers and registry-linked incident outcome with subtype and stage",
+    "registry baseline incidence"
+   ],
+   "outputs": [
+    "model card specification: candidate inputs, model class, validation plan, population-level outputs with intervals; no personal risk before VALIDATED_EXTERNAL"
+   ],
+   "acceptance": "card lists inputs with sources, published models with retrieved validation status, a validation plan covering calibration, discrimination, subgroup, external and decision-curve analysis, and the statement that no personal risk is produced before VALIDATED_EXTERNAL",
+   "evidence": [
+    "layers/L5_risk_estimation/cards/cup.md",
+    "PMID:33288500",
+    "PMID:38632274",
+    "PMID:33516660"
+   ],
+   "next_data_request": "Registries reporting CUP together with workup intensity.",
+   "id": "l5_risk_cup",
+   "title": "Risk model card: cancer of unknown primary (inputs, model class, validation requirements, outputs with uncertainty)",
+   "kind": "model card"
+  },
+  {
+   "status": "DESIGNED",
+   "tier": "na",
+   "depends_on": [
+    "l5_validation_framework",
+    "l5_population_baseline",
+    "l2_paediatric_solid"
+   ],
+   "inputs_needed": [
+    "linked birth, imaging-dose and registry cohorts",
+    "unselected paediatric germline sequencing cohorts",
+    "single-year registry counts by ICCC-3 group",
+    "an independent registry for external validation"
+   ],
+   "outputs": [
+    "method specification: age bands, piecewise baseline, carrier mixture, dose module, conformal intervals",
+    "population-level cumulative incidence tables by band with intervals; no personal risk before VALIDATED_EXTERNAL"
+   ],
+   "acceptance": "validation card fixes band cut points before data are read; calibration per band and registry, discrimination against an age-sex baseline, carrier-stratum subgroup performance, external registry and decision curve with surveillance harms",
+   "evidence": [
+    "layers/L5_risk_estimation/cards/paediatric_age_bands.md",
+    "PMID:26580448",
+    "PMID:22681860",
+    "PMID:34319759",
+    "PMID:32940362",
+    "PMID:31924557"
+   ],
+   "next_data_request": "paediatric occurrence-risk models (none retrieved) and linked imaging-dose cohorts through layers/intake",
+   "id": "l5_age_band_paediatric",
+   "title": "Paediatric and AYA age-band method card: piecewise baseline, carrier mixture, dose excess-risk module",
+   "kind": "model card"
+  },
+  {
+   "status": "PRIOR",
+   "tier": "L",
+   "depends_on": [
+    "l5_validation_framework",
+    "l5_methods_stack"
+   ],
+   "inputs_needed": [
+    "literature retrieval per cancer",
+    "identical split and outcome definition for comparison"
+   ],
+   "outputs": [
+    "baseline table per cancer with what each model is and is not"
+   ],
+   "acceptance": "each per-cancer card names a retrieved published baseline run on identical splits or states that none was retrieved; thyroid, lymphoma and bladder incidence baselines are gaps",
+   "evidence": [
+    "layers/L5_risk_estimation/BASELINES.md",
+    "PMID:40202133",
+    "PMID:33337340",
+    "PMID:34844974",
+    "PMID:40676226",
+    "PMID:35017181",
+    "PMID:29628770",
+    "PMID:30950101",
+    "PMID:34844922",
+    "PMID:38200428",
+    "PMID:39926367",
+    "PMID:40356086",
+    "PMID:41257634"
+   ],
+   "next_data_request": "individual papers for PCPT v2, ERSPC, PBCG, Gail, Tyrer-Cuzick, QCancer, PLCOm2012; incidence models for oesophagus, bladder, thyroid, lymphoma",
+   "id": "l5_published_baselines",
+   "title": "Published model baselines per cancer, as retrieved, with scope and limits",
+   "kind": "framework"
+  },
+  {
+   "status": "DESIGNED",
+   "tier": "na",
+   "depends_on": [
+    "l5_validation_framework",
+    "l5_methods_stack",
+    "l5_population_baseline"
+   ],
+   "inputs_needed": [
+    "registry-linked cohort with cause of death, several cancer outcomes, age at entry",
+    "cause-specific hazards from the per-cancer cards"
+   ],
+   "outputs": [
+    "cumulative incidence by cause at stated horizons",
+    "consistency check against registry all-cause mortality"
+   ],
+   "acceptance": "specification in CROSSCUT.md section 1 with estimators, failure modes and checks; sum of cause-specific incidences consistent with registry all-cause hazard before any use; no fit",
+   "evidence": [
+    "layers/L5_risk_estimation/CROSSCUT.md",
+    "PMID:38849421",
+    "PMID:32756116"
+   ],
+   "next_data_request": "registry-linked cohort with cause of death and several cancers; no source retrieved for a cancer multistate model",
+   "id": "l5_competing_multistate",
+   "title": "Competing-risk and multistate integration across cancers and death from other causes",
+   "kind": "framework"
+  },
+  {
+   "status": "DESIGNED",
+   "tier": "na",
+   "depends_on": [
+    "l5_validation_framework",
+    "l5_methods_stack",
+    "l5_population_baseline",
+    "l5_competing_multistate"
+   ],
+   "inputs_needed": [
+    "cohort with several cancers recorded and enough events per site",
+    "shared exposure measures"
+   ],
+   "outputs": [
+    "joint model specification",
+    "per-cancer calibration against single-cancer models"
+   ],
+   "acceptance": "specification in CROSSCUT.md section 2; released only if every marginal cancer card has passed its gate and per-cancer calibration does not worsen; no retrieved source: honest DESIGNED",
+   "evidence": [
+    "layers/L5_risk_estimation/CROSSCUT.md"
+   ],
+   "next_data_request": "pooled multi-cancer cohort; a literature pass for multi-cancer joint prediction (two searches returned nothing)",
+   "id": "l5_multicancer_joint",
+   "title": "Multi-cancer joint risk with shared exposures and shared latent factors",
+   "kind": "framework"
+  },
+  {
+   "status": "PRIOR",
+   "tier": "L",
+   "depends_on": [
+    "l5_validation_framework",
+    "l5_methods_stack",
+    "l5_population_baseline"
+   ],
+   "inputs_needed": [
+    "registry incidence by ancestry group and country",
+    "risk-factor distributions by group",
+    "admixture-aware polygenic scores"
+   ],
+   "outputs": [
+    "group-wise calibration table",
+    "recalibrated baseline hazards",
+    "list of unvalidated groups"
+   ],
+   "acceptance": "specification in CROSSCUT.md section 3; group-wise slope, O/E, C statistic and net benefit with intervals; groups without enough events listed as unvalidated; PRIOR rests on retrieved ancestry-transfer sources but contains no LMIC source",
+   "evidence": [
+    "layers/L5_risk_estimation/CROSSCUT.md",
+    "PMID:40676226",
+    "PMID:41257634",
+    "PMID:38200428",
+    "PMID:28366442",
+    "layers/L5_risk_estimation/VALIDATION.md"
+   ],
+   "next_data_request": "registry incidence from low- and middle-income countries and diverse-ancestry cohorts with genotype data",
+   "id": "l5_fairness_ancestry_calibration",
+   "title": "Fairness and ancestry calibration, including low- and middle-income incidence baselines",
+   "kind": "framework"
+  },
+  {
+   "status": "DESIGNED",
+   "tier": "na",
+   "depends_on": [
+    "l5_validation_framework",
+    "l5_methods_stack",
+    "l5_population_baseline",
+    "l5_competing_multistate"
+   ],
+   "inputs_needed": [
+    "repeated timestamped measures",
+    "screening and diagnostic events with dates"
+   ],
+   "outputs": [
+    "landmark-wise time-dependent discrimination and calibration",
+    "drift monitor per period"
+   ],
+   "acceptance": "specification in CROSSCUT.md section 4; each landmark validated separately; every refit a new version with a new validation card; retrieved sources are non-cancer methods papers",
+   "evidence": [
+    "layers/L5_risk_estimation/CROSSCUT.md",
+    "PMID:29250207",
+    "PMID:38849421"
+   ],
+   "next_data_request": "cohort with repeated biomarkers and dated screening events",
+   "id": "l5_risk_updating_landmark",
+   "title": "Risk updating over time: landmark and longitudinal models",
+   "kind": "framework"
+  },
+  {
+   "status": "DESIGNED",
+   "tier": "na",
+   "depends_on": [
+    "l5_validation_framework",
+    "l5_methods_stack",
+    "l5_population_baseline"
+   ],
+   "inputs_needed": [
+    "events and exposures by sex",
+    "sex-specific registry baselines"
+   ],
+   "outputs": [
+    "sex-stratified model variants and calibration tables",
+    "handling table per cancer"
+   ],
+   "acceptance": "table in CROSSCUT.md section 5; separate baseline by sex at minimum; sex-specific coefficients tested; sex-stratified gate rows",
+   "evidence": [
+    "layers/L5_risk_estimation/CROSSCUT.md",
+    "PMID:35276087",
+    "PMID:37940410",
+    "C-049"
+   ],
+   "next_data_request": "cohorts with sufficient events in both sexes; data on male breast cancer",
+   "id": "l5_sex_specific_variants",
+   "title": "Sex-specific variants for sex-dependent cancers",
+   "kind": "framework"
   }
  ]
 }

@@ -1,0 +1,158 @@
+[
+ {
+  "layer": "L1_general_biology",
+  "id": "l1_germline_susceptibility",
+  "title": "Germline susceptibility: hereditary syndromes as modifiers of r, initiated count n0 and rho",
+  "kind": "mechanistic model",
+  "status": "PRIOR",
+  "tier": "L",
+  "depends_on": [
+   "l1_clonal_core"
+  ],
+  "inputs_needed": [
+   "carrier cohorts with age at cancer by gene and sex",
+   "matched non-carrier age-incidence"
+  ],
+  "outputs": [
+   "carrier-specific r, n0, rho multipliers with joint posterior",
+   "typed germline profile for layers 2 to 6"
+  ],
+  "acceptance": "carrier age-incidence is reproduced on a held-out carrier cohort better than the general-population curve scaled, with r and n0 reported jointly and not separated unless the data allow",
+  "evidence": [
+   "PMID:31337882",
+   "PMID:37181409",
+   "layers/L1_general_biology/README.md",
+   "results/layers_l1_germline_schema.json"
+  ],
+  "next_data_request": "aggregate age-at-cancer tables for carriers by gene and sex, with surveillance status"
+ },
+ {
+  "layer": "L1_general_biology",
+  "id": "l1_polygenic_score_input",
+  "title": "Polygenic score as a measured covariate with ancestry and calibration limits",
+  "kind": "method",
+  "status": "DESIGNED",
+  "tier": "na",
+  "depends_on": [
+   "l1_germline_susceptibility"
+  ],
+  "inputs_needed": [
+   "score definition and SNP list",
+   "ancestry-stratified aggregate incidence by score decile"
+  ],
+  "outputs": [
+   "score-to-r multiplier per ancestry group with calibration report"
+  ],
+  "acceptance": "calibration within each ancestry group on held-out aggregates; no pooled claim; score definition frozen before reading",
+  "evidence": [
+   "PMID:36649146",
+   "layers/L1_general_biology/README.md"
+  ],
+  "next_data_request": "aggregate incidence by score decile and ancestry group"
+ },
+ {
+  "layer": "L1_general_biology",
+  "id": "l1_pharmacogenomic_modifiers",
+  "title": "Pharmacogene classes (DPYD, UGT1A1) as toxicity modifiers read by layer 3",
+  "kind": "ontology",
+  "status": "PRIOR",
+  "tier": "L",
+  "depends_on": [
+   "l1_germline_susceptibility"
+  ],
+  "inputs_needed": [
+   "aggregate toxicity rates by pharmacogene class and drug class"
+  ],
+  "outputs": [
+   "toxicity covariate for treatment cards, population level only"
+  ],
+  "acceptance": "aggregate severe-toxicity rates by class reproduced on held-out aggregates; no dosing statement is produced; UGT1A1 stays tier X until retrieved",
+  "evidence": [
+   "PMID:31745289",
+   "PMID:40536615",
+   "layers/L1_general_biology/README.md"
+  ],
+  "next_data_request": "aggregate toxicity by pharmacogene class from trials or registries; retrieval for UGT1A1"
+ },
+ {
+  "layer": "L1_general_biology",
+  "id": "l1_survivorship_recurrence_second_primary",
+  "title": "Survivorship: recurrence, second primary and late effects after a first cancer",
+  "kind": "mechanistic model",
+  "status": "DESIGNED",
+  "tier": "na",
+  "depends_on": [
+   "l1_clonal_core",
+   "l1_metastasis_progression"
+  ],
+  "inputs_needed": [
+   "linked registry records with first-cancer treatment class and time since treatment",
+   "surveillance intensity covariates",
+   "germline class where available"
+  ],
+  "outputs": [
+   "recurrence hazard by time since treatment",
+   "second-primary hazard with detection covariates",
+   "late-effect outputs passed to layers 3 and 6"
+  ],
+  "acceptance": "multi-state or landmark model reproduces second-primary and recurrence counts on held-out registry data better than the general-population hazard, with detection bias covariates in and the rule frozen first",
+  "evidence": [
+   "PMID:36345911",
+   "PMID:37750876",
+   "layers/L1_general_biology/README.md"
+  ],
+  "next_data_request": "registry linkage tables for adult survivors (the retrieved sources cover childhood cohorts only)"
+ },
+ {
+  "layer": "L1_general_biology",
+  "id": "l1_cachexia",
+  "title": "Cancer cachexia as a downstream state c(t) in advanced disease",
+  "kind": "mechanistic model",
+  "status": "PRIOR",
+  "tier": "L",
+  "depends_on": [
+   "l1_metastasis_progression"
+  ],
+  "inputs_needed": [
+   "serial weight and muscle measures with tumour burden and stage",
+   "inflammation markers"
+  ],
+  "outputs": [
+   "state c(t) feeding survival and treatment tolerance in layer 3"
+  ],
+  "acceptance": "predicts weight or muscle trajectory on held-out serial data with tumour burden stated; thresholds set before reading",
+  "evidence": [
+   "PMID:21296615",
+   "PMID:34445197",
+   "layers/L1_general_biology/README.md"
+  ],
+  "next_data_request": "serial body-composition cohort in advanced cancer"
+ },
+ {
+  "layer": "L1_general_biology",
+  "id": "l1_ageing_immune_competence",
+  "title": "Ageing and immune competence: age-dependent clearance multiplier k(age) on c and net g",
+  "kind": "mechanistic model",
+  "status": "PRIOR",
+  "tier": "L",
+  "depends_on": [
+   "l1_immune_layer",
+   "l1_microenvironment_ageing"
+  ],
+  "inputs_needed": [
+   "immune profiling by age before diagnosis",
+   "clone growth by age in one tissue"
+  ],
+  "outputs": [
+   "k(age) with the statement of separability from g"
+  ],
+  "acceptance": "k separable from g on the data offered, or the output is a net reading and says so; improvement over l1_clonal_core on held-out age-incidence by a margin stated first; PRIOR is a concept only (two review abstracts)",
+  "evidence": [
+   "PMID:40846970",
+   "PMID:40232041",
+   "layers/L1_general_biology/README.md",
+   "layers/L1_general_biology/EPIGENETICS.md"
+  ],
+  "next_data_request": "longitudinal immune profiling before diagnosis (as for l1_immune_layer)"
+ }
+]

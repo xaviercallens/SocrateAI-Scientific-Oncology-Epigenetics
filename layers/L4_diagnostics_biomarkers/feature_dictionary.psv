@@ -1,0 +1,25 @@
+# feature_id|marker|class|assay|matrix|unit|timing|missingness_pattern|intended_use|leakage_risk|cards|tier
+f_age|age at sampling|demographic|record|record|years|at sampling|rare, completeness check|baseline covariate|none|all|X
+f_sex|sex recorded|demographic|record|record|category|at sampling|rare|baseline covariate|none|all|X
+f_smoking_pack_years|cumulative tobacco exposure|exposure|questionnaire|record|pack-years|at sampling, update at follow-up|not at random, recall error|risk covariate|none|lung, bladder, head_neck, oesophagus|X
+f_germline_pathogenic|germline pathogenic variant in a named gene|germline|panel sequencing|blood or saliva|category per gene|once, lifetime|missing = not tested, not absent|risk covariate|tested because of family history|breast, ovary, colorectal, prostate, pancreas|X
+f_psa_total|total prostate-specific antigen|serum marker|immunoassay|serum|ng/mL|at sampling|tested on indication, not at random|screening or monitoring (one per entry)|verification bias, indication|prostate|X
+f_ca125|CA 125|serum marker|immunoassay|serum|U/mL|at sampling|indication-driven|monitoring or triage (one per entry)|indication|ovary|X
+f_cea|carcinoembryonic antigen|serum marker|immunoassay|serum|ng/mL|at sampling|indication-driven|monitoring|post-diagnosis timing|colorectal|X
+f_afp|alpha-fetoprotein|serum marker|immunoassay|serum|ng/mL|at sampling|surveillance-cohort only|surveillance|selection into surveillance|liver|X
+f_fit_hb|faecal haemoglobin|stool test|immunochemical|stool|ug Hb/g faeces|at screening round|non-participation, not at random|screening|prior positives excluded|colorectal|X
+f_hpv_status|HPV genotype result|infection test|nucleic acid test|cervical sample|category|at screening round|screening-round dependent|screening|vaccination status confounds|cervix|X
+f_ctdna_vaf|tumour-derived variant allele fraction|ctDNA|targeted sequencing|plasma|fraction|at sampling and serial|below limit of detection is censored, not zero|monitoring or detection (one per entry)|tumour-informed design uses tissue first|all|X
+f_cfdna_meth_score|methylation classifier score|cfDNA methylation|targeted bisulfite or enzymatic sequencing|plasma|score 0 to 1 with model version|at sampling|batch and lot dependent|detection|training-test overlap, model version|all|X
+f_cfdna_frag_score|fragment-size and end-motif score|fragmentomics|low-pass whole-genome sequencing|plasma|score with model version|at sampling|depth dependent|detection|batch|all|X
+f_too_label|predicted tissue of origin|MCED output|classifier|plasma|category plus probability vector|at sampling|only defined when signal positive|localisation|only evaluable among confirmed cancers|all|X
+f_msi_status|microsatellite instability|tissue molecular|PCR panel or NGS|tumour tissue|category|at diagnosis|only in resected or biopsied cases|prediction or lineage (one per entry)|exists only after diagnosis|colorectal, endometrium, stomach|X
+f_tmb|tumour mutational burden|tissue molecular|panel NGS|tumour tissue|mutations per megabase, panel named|at diagnosis|panel dependent|prediction|exists only after diagnosis|all|X
+f_hrd_score|homologous recombination deficiency score|tissue molecular|SNP array or NGS|tumour tissue|score, method named|at diagnosis|failed samples|prediction|exists only after diagnosis|ovary, breast|X
+f_ihc_marker|immunohistochemical marker (named)|histopathology|IHC|tissue section|percent of cells or score, clone named|at diagnosis|pre-analytic variation|diagnosis or prediction (one per entry)|exists only after diagnosis|all|X
+f_imaging_score|imaging read category|imaging|CT, MRI, mammography, ultrasound|image|ordinal category or model score, version named|at imaging round|reader and site dependent|screening or diagnosis|prior-image availability|lung, breast, prostate, liver|X
+f_radiomic_vector|radiomic feature vector|radiomics|feature extraction pipeline|image|feature units per software version|at imaging round|scanner dependent|research|scanner and protocol|lung, kidney, glioma|X
+f_path_slide_embedding|slide-level embedding|digital pathology|foundation-model encoder|whole-slide image|vector, encoder version named|at diagnosis|stain and scanner dependent|research|exists only after diagnosis|all|X
+f_breath_voc|breath volatile-compound profile|breath test|mass spectrometry or sensor array|breath|ion counts or sensor response|at sampling|device dependent|research (emerging)|device and meal timing|lung, oesophagus|X
+f_wearable_activity|activity and sleep summary|wearable|accelerometer|device|minutes per day|continuous, windowed|device wear gaps|risk covariate (emerging)|reverse causation near diagnosis|all|X
+f_time_since_sampling|years from sampling to diagnosis|derived|record|record|years|derived|only defined for cases|time-zero bookkeeping|using it as a feature leaks the outcome|all|X
