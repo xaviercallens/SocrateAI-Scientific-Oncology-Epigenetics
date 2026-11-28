@@ -15,10 +15,12 @@ Written 2026-11-28 by a language model, not reviewed by a human. Owner: record t
 | NSAID screen | X-012 | No trial near 100 control invasive cancers; adenoma endpoints only | Wrong endpoint for an incidence model | `results/s3d_nsaid_candidate_sources.md` |
 | Adenoma compartment | C-087 | Prevalence by age reproduced (variant a); 3-year recurrence predicted 1-5 % against 49-61 %; held-out read not run by the frozen rule | The compartment lacks subject-level risk and detection; the model fails where the test is, so aspirin is untested at this endpoint | `sim/s3d_adenoma.py`, prevalence table (Liang 2022), placebo recurrence values |
 | Sirolimus screen | X-013 | No candidate documents 100 control events; TUMORAPA control 56, CONVERT 275 (about 21 skin cancers in 2 years); comparator adds harm | Design screen only, abstracts, counts derived from percentages | `results/s3e_sirolimus_candidate_sources.md`; model inputs needed (transplant SCC incidence by time since transplant, prior SCC) |
+| Responder mixture | C-088 | f cannot be identified; late ratio stays 0.77-0.79 against 0.58; passes only as the f = 1 model does; not separated from a constant 0.80 | Seen numbers, one unidentified number added | `sim/s3g_mixture.py` |
+| Vitamin D screen | X-014 | Only VITAL and D-Health plausibly reach 100 cancer deaths; trials enrolled replete people | Design screen only, abstracts | `results/s3f_vitamin_d_screen.md` (balanced Part B) |
 
 ## Angles not yet tried (each would be a new model or source, rules frozen first)
 1. **Endpoint other than incidence:** metastasis, cancer death or recurrence (the platelet and dissemination route sits outside a clone-growth model; X-009 point 5). Needs a stage compartment.
-2. **Mixture of responders and non-responders** (PIK3CA, 15-PGDH, BRAF, PD-L1): a cohort ratio is an average; a two-class model could explain WHS late 0.58 against ASPREE-XT 1.01 without a constant effect.
+2. ~~Mixture of responders and non-responders~~ **tried (C-088): does not move the late ratio toward 0.58.** What remains: a mixture with a different base hazard per subtype (needs subtype-specific incidence, e.g. from tumour sequencing registries) or a waning effect.
 3. **Subject-level risk plus detection** in the adenoma model (frailty, missed lesions, surveillance intervals), then the held-out read on aspirin adenoma trials (AFPPS, UKCAP) that the C-087 rule blocked.
 4. **Age limit:** an age-dependent drug effect (benefit before about 70, none or harm after), tested against ASPREE and the earlier trials.
 5. **Target-trial emulation on a large cohort** with start-of-use windows (needs person-level data or full texts with exposure by period; NHS and CPS-II full texts first).
