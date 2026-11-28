@@ -32,3 +32,4 @@ Written 2026-11-28 by a language model, not reviewed by a human. Owner: record t
 - Do not run a P0 from remembered cohort facts (X-008).
 - Do not change a fitting rule after seeing residuals without listing it as a forking path (done four times on S3c).
 - PMIDs in the reviews are provisionally accepted by the owner; the human check is still open (ledger human = none).
+- **S3h, effet dépendant de l'âge (28 novembre 2026)** : tous les A0 testés (65 à 80) passent les deux lectures ; le rapport tardif de WHS reste à 0,77-0,80 contre 0,58 ; la fragilité d'ASPREE à la calibration 0,67 disparaît, mais le résultat ASPREE vaut 1,0 par construction pour A0 ≤ 70. Non séparé de l'effet constant (C-089). A0 non identifié ; un vrai test demande des résultats d'essais stratifiés par âge. Aucune affirmation clinique.
