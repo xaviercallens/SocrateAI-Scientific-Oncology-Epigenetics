@@ -2449,3 +2449,12 @@ Owner (2026-11-28): go ahead; PMIDs of the earlier reviews taken as OK for now, 
 - Six candidate trials, all adenoma or recurrence endpoints, about 3 years of treatment, no post-trial cancer follow-up, none independent of the abstract-level reading already done for APC and CALGB 80702.
 - **No P0 run, and the rule answer is "not registrable on these sources":** none reaches 100 control-arm invasive cancers, and the model predicts invasive incidence, not adenomas. Testing it would first need an adenoma stage in the model (an extra pre-malignant compartment), which is a model change, not a test.
 - **Options (owner):** (a) add an adenoma compartment to the colorectal model, then screen adenoma trials (APC, PreSAP, SECT) for a held-out read; (b) stop the NSAID line and keep the aspirin results with the design table; (c) open another drug from the shortlist (sirolimus, vitamin D).
+
+## S3d: adenoma compartment, base fit and control-arm check (iteration 114)
+
+Plan and rule eb6261e, script and self-test (PASS, after fixing a death-versus-birth term in the survival integral caught by test (a), before any fit) in the commit before the runs; logs `results/s3d_adenoma_round3a_log.txt` and `..._round3b_log.txt`; claim C-087. Inputs: Liang 2022 prevalence by age and sex (full text, by an agent), placebo-arm recurrence of APC and PreSAP (abstracts).
+- **Prevalence fit:** variant a accepted (0.051 men, 0.111 women); variant b fails for women (0.428). The prevalence curve flattens after 70 while variant b's rising initiation overshoots (0.71 vs 0.50 at 85+).
+- **Rule 3 (control-arm 3-year recurrence) fails in both variants:** predicted 1 to 5 % against 49 to 61 % observed.
+- **By the frozen rule the held-out aspirin read on adenoma trials (AFPPS, UKCAP) is not run, and no rule was changed after seeing the numbers.**
+- **Reading:** prevalence is reproduced, incidence of new lesions is not. The rate of new clones implied by the cancer curve is about ten times too low for surveillance populations, whose recurrence is mostly missed or persistent lesions and a higher-risk subgroup. An independent-Poisson compartment cannot carry that; a model with a subject-level risk (frailty) or detection process would be needed: a new model, not a test.
+- **Options (owner):** (a) add a subject-level risk (two groups: average and high-risk) and a detection probability, rules frozen first, then rerun rule 3; (b) stop the colorectal adenoma line and keep C-085 to C-087; (c) open sirolimus or vitamin D.
