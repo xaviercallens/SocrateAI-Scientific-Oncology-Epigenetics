@@ -2421,3 +2421,10 @@ Rules 780dcdc before the runs; a variable name clash crashed the first launch af
 - **Aspirin on clone growth passes both consistency reads in both forms, FRAGILE and NOT SEPARATED from a constant effect of 0.80.** Initiation cannot reach 0.80; conversion fails (a) or is unreachable (b).
 - **Reading:** the colorectal model removes the all-site obstacle of C-080 to C-082 but does not give the late-only pattern the published 0.58 suggests: the early ratio is 0.81-0.84. Both reads are on seen numbers.
 - **Not done:** the control-event count for a future test (plan item 7). Recommended next: that count from these design outputs, then P0 on a larger cohort source (owner decision).
+
+## S3c: control events needed, plan item 7 (iteration 110)
+
+`sim/s3c_events_needed.py` (asserts the 355 events of C-083 for HR 0.80) reads only the design ratios printed in the round-3 logs; output `results/s3c_events_needed_log.txt`; claim C-086. No outcome read, no rule change.
+- **Promotion slot, one 5-year period against no effect:** 192-704 control events with 5 years of aspirin, 233-2185 with 10 years, smallest at years 5-15 after the start. Initiation does not reach 0.80; conversion needs 21-24 events early but its late ratio is 1.1 and it failed the reads.
+- **Not done, owner decision:** P0 on NHS or CPS-II. Event counts are not the obstacle there; the obstacle is design: exposure is self-reported, not randomised, with no post-start window structure, so the model's period ratios cannot be read directly. I did not run a P0 from remembered cohort facts.
+- **Options:** (a) a P0 only after the full texts give person-years and exposure by period; (b) stop the aspirin track here, keeping C-085 and C-086 as consistency reads with the design output; (c) another cancer or treatment track.
