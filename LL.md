@@ -69,3 +69,14 @@ resumes and is not "a second run"; (2) writes the verdict log only at the end, f
 with `sim/run_resilient.sh NAME MAX_RESTARTS -- cmd` (setsid, restarts, status and heartbeat files); (4) has a
 memory note before it starts. A pre-registration or pre-run amendment says that resuming from a checkpoint with the
 same seeds is part of the one run. Checkpoints hold raw per-unit results only; they never hold a verdict.
+
+## LL-8. Write down the inconclusive tests with what they leave open
+
+**What happened.** The aspirin track (S3, S3c, S3d) ended with nine steps that were neither a confirmation nor a refutation:
+power too low, base fit rejected, endpoint wrong, compartment failing its control check. Each was committed, but the
+reasons were spread over amendments and claims.
+
+**Rule.** When a line stops without a verdict on the question, write one table of: the step, the result, why it is
+inconclusive and not a refutation, and the reusable parts (script, input, design table); then list the angles not tried.
+`docs/ASPIRINE-NON-CONCLUANT.md` is the model. A frozen rule that blocks the next step is a result: record it, do not
+change the rule to pass.
