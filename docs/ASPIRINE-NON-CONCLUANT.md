@@ -14,6 +14,7 @@ Written 2026-11-28 by a language model, not reviewed by a human. Owner: record t
 | Cohort P0 (NHS, CPS-II) | X-008 | Not run: no randomised arm, no start-of-use window; CPS-II paywalled | A design obstacle, not a result | NHS design facts (unverified) |
 | NSAID screen | X-012 | No trial near 100 control invasive cancers; adenoma endpoints only | Wrong endpoint for an incidence model | `results/s3d_nsaid_candidate_sources.md` |
 | Adenoma compartment | C-087 | Prevalence by age reproduced (variant a); 3-year recurrence predicted 1-5 % against 49-61 %; held-out read not run by the frozen rule | The compartment lacks subject-level risk and detection; the model fails where the test is, so aspirin is untested at this endpoint | `sim/s3d_adenoma.py`, prevalence table (Liang 2022), placebo recurrence values |
+| Sirolimus screen | X-013 | No candidate documents 100 control events; TUMORAPA control 56, CONVERT 275 (about 21 skin cancers in 2 years); comparator adds harm | Design screen only, abstracts, counts derived from percentages | `results/s3e_sirolimus_candidate_sources.md`; model inputs needed (transplant SCC incidence by time since transplant, prior SCC) |
 
 ## Angles not yet tried (each would be a new model or source, rules frozen first)
 1. **Endpoint other than incidence:** metastasis, cancer death or recurrence (the platelet and dissemination route sits outside a clone-growth model; X-009 point 5). Needs a stage compartment.

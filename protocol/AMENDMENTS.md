@@ -2458,3 +2458,10 @@ Plan and rule eb6261e, script and self-test (PASS, after fixing a death-versus-b
 - **By the frozen rule the held-out aspirin read on adenoma trials (AFPPS, UKCAP) is not run, and no rule was changed after seeing the numbers.**
 - **Reading:** prevalence is reproduced, incidence of new lesions is not. The rate of new clones implied by the cancer curve is about ten times too low for surveillance populations, whose recurrence is mostly missed or persistent lesions and a higher-risk subgroup. An independent-Poisson compartment cannot carry that; a model with a subject-level risk (frailty) or detection process would be needed: a new model, not a test.
 - **Options (owner):** (a) add a subject-level risk (two groups: average and high-risk) and a detection probability, rules frozen first, then rerun rule 3; (b) stop the colorectal adenoma line and keep C-085 to C-087; (c) open sirolimus or vitamin D.
+
+## S3e: sirolimus design-only source screen (iteration 115)
+
+Owner: continue as proposed, record inconclusive tests (2026-11-28). Screen by an agent, no effect size read (`results/s3e_sirolimus_candidate_sources.md`, X-013), abstracts only.
+- **No P0 run; not registrable on these sources:** none documents 100 control-arm events (TUMORAPA 56 control patients; CONVERT about 21 skin cancers in 2 years; others too small or too short). The comparator (calcineurin inhibitor) adds harm, so one multiplier cannot separate the drug effect from the removal of harm.
+- The two-stage model could represent transplant skin SCC (immunosuppression as raised initiation or clone survival) but needs age- and time-since-transplant incidence and prior-SCC counts from a registry (ANZDATA, SRTR), not yet gathered.
+- Recorded in `docs/ASPIRINE-NON-CONCLUANT.md`. Options (owner): (a) gather registry inputs and screen heart/liver trials and ORION/RESCUE (full texts); (b) vitamin D with a mortality endpoint; (c) pause the drug line and take one of the untried aspirin angles.
