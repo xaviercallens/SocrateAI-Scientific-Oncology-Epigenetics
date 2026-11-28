@@ -7,6 +7,7 @@ Stdlib only. Checks: required fields, status ladder, evidence required per statu
 layer 5/6 cap, advice-phrasing lint on layers/**/*.md.
 """
 import json, re, sys
+sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent))
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -61,8 +62,8 @@ def check_slot(layer, s, ledger, errs):
         return
     if r >= RANK["DESIGNED"] and not (s["inputs_needed"] and s["outputs"] and s["acceptance"]):
         errs.append(f"{sid}: DESIGNED or above needs inputs_needed, outputs and acceptance")
-    if r >= RANK["PRIOR"] and not ev:
-        errs.append(f"{sid}: PRIOR or above needs sources in evidence")
+    if r >= RANK["PRIOR"] and len(ev) < 2:
+        errs.append(f"{sid}: PRIOR or above needs at least two sources in evidence")
     claims = [e for e in ev if re.fullmatch(r"[ACLX]-\d+", e)]
     if r >= RANK["FITTED"]:
         if not any(ledger.get(c, {}).get("tier") in ("C", "A") for c in claims):
@@ -141,7 +142,7 @@ def write_status(slots):
     for layer in sorted(by):
         c = by[layer]
         rows.append(f"| {layer} | {len(c)} | " + " | ".join(str(c.count(x)) for x in LADDER) + " |")
-    rows += ["", "## Open data requests", ""]
+    rows += ["", "PRIOR means named and sourced (at least two sources listed), not a usable prior for a number. FITTED slots are descriptive fits with the caveats in their ledger rows (aspirin: not separable from a constant effect; l1_clonal_core: C-068 refutes the measured-growth reading; l2_colorectal: incidence under screening, adenoma line stopped). Nothing is validated.", "", "## Open data requests", ""]
     for sid, (layer, s) in sorted(slots.items()):
         if s["status"] in ("EMPTY", "DESIGNED") and s.get("next_data_request"):
             rows.append(f"- `{sid}` ({layer}, {s['status']}): {s['next_data_request']}")
@@ -149,6 +150,9 @@ def write_status(slots):
 
 
 def selftest():
+    import extra_lint as X
+    if not X.selftest():
+        return False
     led = {"C-001": {"tier": "C", "human": "none"}, "C-002": {"tier": "C", "human": "J. Doe 2026-01-01"}, "L-001": {"tier": "L", "human": "none"}}
     base = dict(id="x", title="t", kind="model", status="EMPTY", tier="na", depends_on=[], inputs_needed=[], outputs=[], acceptance="", evidence=[], next_data_request="")
     def run(**kw):
@@ -159,16 +163,16 @@ def selftest():
     ok.append(run() == [])
     ok.append(any("DESIGNED" in e for e in run(status="DESIGNED")))
     ok.append(any("PRIOR" in e for e in run(status="PRIOR", inputs_needed=["a"], outputs=["b"], acceptance="c")))
-    full = dict(inputs_needed=["a"], outputs=["b"], acceptance="c", evidence=["L-001"])
+    full = dict(inputs_needed=["a"], outputs=["b"], acceptance="c", evidence=["L-001", "PMID:1"])
     ok.append(run(status="PRIOR", **full) == [])
     ok.append(any("FITTED" in e for e in run(status="FITTED", **full)))
-    ok.append(run(status="FITTED", **{**full, "evidence": ["C-001"]}) == [])
-    ok.append(any("human" in e for e in run(status="VALIDATED_EXTERNAL", **{**full, "evidence": ["C-001"]})))
-    ok.append(any("ledger id" in e for e in run(status="PRIOR", **{**full, "evidence": ["C-999"]})))
+    ok.append(run(status="FITTED", **{**full, "evidence": ["C-001", "PMID:1"]}) == [])
+    ok.append(any("human" in e for e in run(status="VALIDATED_EXTERNAL", **{**full, "evidence": ["C-001", "PMID:1"]})))
+    ok.append(any("ledger id" in e for e in run(status="PRIOR", **{**full, "evidence": ["C-999", "PMID:1"]})))
     errs = []
-    check_slot("L5_risk_estimation", {**base, "status": "FITTED", **{**full, "evidence": ["C-001"]}}, led, errs)
+    check_slot("L5_risk_estimation", {**base, "status": "FITTED", **{**full, "evidence": ["C-001", "PMID:1"]}}, led, errs)
     ok.append(any("validation_card" in e for e in errs))
-    m = {"L2": {"layer": "L2", "title": "t", "version": "0", "purpose": "p", "slots": [{**base, "id": "a", "status": "FITTED", **{**full, "evidence": ["C-001"]}, "depends_on": ["b"]}, {**base, "id": "b"}]}}
+    m = {"L2": {"layer": "L2", "title": "t", "version": "0", "purpose": "p", "slots": [{**base, "id": "a", "status": "FITTED", **{**full, "evidence": ["C-001", "PMID:1"]}, "depends_on": ["b"]}, {**base, "id": "b"}]}}
     e, _ = check_all(m, led)
     ok.append(any("dependency b is EMPTY" in x for x in e))
     m = {"L2": {"layer": "L2", "title": "t", "version": "0", "purpose": "p", "slots": [{**base, "id": "a", "depends_on": ["b"]}, {**base, "id": "b", "depends_on": ["a"]}]}}
@@ -185,6 +189,8 @@ def main():
     manifests = load_manifests()
     errs, slots = check_all(manifests, ledger)
     errs += lint_md()
+    import extra_lint as X
+    X.check_advice(errs); X.check_tables(errs); X.check_headers(errs)
     write_status(slots)
     for e in errs:
         print("FAULT", e)
