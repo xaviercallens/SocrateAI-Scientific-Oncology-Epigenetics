@@ -2538,3 +2538,7 @@ Rule frozen in c1db83b. Verdict **NOT REPLICATED** (C-098): selected cohort MSK-
 ## U9b, C-reactive protein by age on NHANES 2005-2010: after the read (iteration 125)
 
 Rule frozen in 2a51ab4. Verdict **CONTRADICTED** (C-099): men rise 2.1-fold, women do not; between-person spread exceeds the age effect. Unit U9 set to FAIL. Consequence for layer 1: a future inflammation term must not be a function of age alone; sex and body weight are needed (design note, no equation changed).
+
+## Age-growth preflight: timing note during the run (iteration 122, no rule changed)
+
+Timing worlds (seeds outside the run, not counted): null 20.9 min alone, alternative 71.8 min; under 7 processes the first null worlds take 54 to 61 min. Expected wall time about 27 hours, not 8. The run continues unchanged (checkpointed, detached). Owner on 2026-11-29: "enregistre sur le modèle du cancer": a pre-registration will be written only if the preflight prints REGISTRABLE, with the calibrated threshold, optimiser settings and restart rule; otherwise the decision is recorded as NOT REGISTRABLE and the design is changed first.
