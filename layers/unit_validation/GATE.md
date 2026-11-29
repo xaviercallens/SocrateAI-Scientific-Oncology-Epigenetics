@@ -4,19 +4,19 @@ Each layer-1 mechanism, as tested on non-cancer biology. A cancer use case may c
 
 | layer-1 slot | gate | units |
 |---|---|---|
-| l1_ageing_immune_competence | UNTESTED | U5 SPECIFIED (immune system, form) |
+| l1_ageing_immune_competence | TESTED-FAIL | U5 FAIL (immune system, form): direction supported (naive CD8 to 0.40, naive CD4 to 0.78 of the youngest band) but naive CD4 percentages are not strictly monotone on five-year bands; one cohort, percentages not counts |
 | l1_cachexia | UNTESTED | none |
 | l1_clonal_core | TESTED-FAIL | U0 FAIL (blood, parameter): measured 0.069 per year cannot replace the fitted 0.088 (likelihood ratio 18.64, bar 3.84); U2 FAIL (blood, form): form holds, parameter differs: the clone equation reproduces the age pattern of clonal haematopoiesis only for growth 0.10 to 0.40 per year (best 0.14), not for the measured late-life 0.033 to 0.076; U2b PASS (blood, form): supported and separated from constant growth by the frozen rule, but fragile: passes at the edge at the primary switch age 50 (log error -0.687 against 0.69), clearly at 40, fails at 60; early growth not identified; hold-out values back-calculated and not human-checked. A candidate, not a validated mechanism; U7 INCONCLUSIVE (colon, parameter): borderline by the frozen rule: three of four fitted colorectal g values lie inside the measured fission range of mutant crypts (0.019 to 0.137 per year), one is just above; same order of magnitude, ten times the wild-type rate |
-| l1_epigenetic_state | UNTESTED | U4 SPECIFIED (several, form) |
+| l1_epigenetic_state | TESTED-FAIL | U4 FAIL (several, form): weak contradiction by the letter of the rule (no change in gonads, abstract only; loss at bivalent enhancers in children); 8 independent groups report a gain in adult somatic tissues |
 | l1_germline_susceptibility | UNTESTED | none |
 | l1_hallmarks_ontology | UNTESTED | none |
 | l1_immune_layer | UNTESTED | none |
-| l1_intrinsic_risk_debate | UNTESTED | U6 SPECIFIED (several, parameter) |
+| l1_intrinsic_risk_debate | TESTED-FAIL | U6 FAIL (several, parameter): blood stem-cell number in the table is about 1,350 times recent measurements (expected and declared); colon consistent (2.8); no independent division rates found |
 | l1_metastasis_progression | UNTESTED | none |
-| l1_microenvironment_ageing | UNTESTED | U9 SPECIFIED (systemic, form) |
+| l1_microenvironment_ageing | TESTED-INCONCLUSIVE | U9 INCONCLUSIVE (systemic, form): all series rise from youngest to oldest band, several fail the step condition; median CRP from one article only (strict reading: not assessable) |
 | l1_ml_hybrid_scaffold | UNTESTED | none |
 | l1_mutational_signatures | TESTED-FAIL | U1 FAIL (several, assumption): contradicted weakly: linear in 11 tissue groups, but two single-cell studies of differentiated cells (hepatocytes, B lymphocytes) fit an exponential rise; significance against a linear fit not documented |
-| l1_normal_tissue_clonal_selection | UNTESTED | U3 SPECIFIED (oesophagus, skin, endometrium, bladder, liver, form) |
+| l1_normal_tissue_clonal_selection | TESTED-INCONCLUSIVE | U3 INCONCLUSIVE (oesophagus, skin, endometrium, bladder, liver, form): endometrium only: growth form (s 0.018/yr) and neutral accumulation both describe four age bands; other tissues lack banded numbers |
 | l1_param_contract | UNTESTED | none |
 | l1_pharmacogenomic_modifiers | UNTESTED | none |
 | l1_polygenic_score_input | UNTESTED | none |

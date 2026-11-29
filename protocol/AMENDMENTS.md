@@ -2518,3 +2518,15 @@ Owner (2026-11-29): option b of iteration 121 (put age-dependent growth into the
 - **Decision:** threshold T = max(95th percentile of the null ratios, mean null ratio x 3.84). REGISTRABLE only if type I error at T is at most 0.08, power at least 0.80 and no negative ratio. Otherwise NOT REGISTRABLE on this sample, recorded, no pre-registration written.
 - **Run:** checkpointed per world (`results/checkpoints/agegrowth_preflight.jsonl`); resume with the same seeds is one run. Command: `OMP_NUM_THREADS=1 TMPDIR=/mnt/data/xdev-cache/tmp PYTHONPATH=/mnt/data/xdev-cache/pylib-net python3 -P sim/agegrowth_preflight.py /mnt/data/xdev-cache/elenchus-geo/nhanes/pool > results/agegrowth_preflight_log.txt`, launched with `sim/run_resilient.sh`. A timing of one null and one alternative world (`--time`, seeds outside the run, nothing kept) comes first.
 - Script `sim/agegrowth_preflight.py`, self-test PASS (`results/agegrowth_preflight_selftest.txt`), committed with this entry before the run.
+
+## Unit validations, round 3 (U3, U4, U5, U6, U9): after the read (iteration 123)
+
+Rules frozen in b02879b before retrieval (`results/unitval_round3_plan.md`); three retrieval agents, values in `results/unitval_r3_*.json`, facts in `results/unitval_r3_*_facts.md`; log `results/unitval_round3_log.txt`. Not blind, agent extraction, not human-checked.
+- **U3 INCONCLUSIVE** (C-094): endometrium only; growth form and neutral accumulation both fit four bands.
+- **U4 CONTRADICTED by the letter, weakly** (X-018): gain at Polycomb-target sites in adult somatic tissues in 8 independent groups; the contradiction is no change in gonads (abstract) and loss at bivalent enhancers in children. The rule is not relaxed after the fact.
+- **U5 CONTRADICTED on strict monotonicity** (C-095): both naive subsets fall overall; naive CD4 percentages have more than one upward step on five-year bands. The rule was written with decade bands of counts in mind; it is applied as written.
+- **U6 FAIL** (C-096): blood stem-cell number in the table about 1,350 times recent measurements (declared beforehand); colon consistent; no independent division rates.
+- **U9 INCONCLUSIVE** (C-097): named tables not obtained; strict reading NOT ASSESSABLE.
+- **Script defects found after the read, disclosed, verdicts unchanged:** in U9 series of one article with the same name overwrite each other and means and interleukin-6 series count as sources. U3 primary observable is drivers per gland, not a strict share.
+- **Gate:** no layer-1 mechanism is TESTED-PASS; 6 TESTED-FAIL, 2 TESTED-INCONCLUSIVE, the rest UNTESTED (`layers/unit_validation/GATE.md`).
+- **What would make these reads decisive:** per-donor oral-epithelium data with age (U3); counts of naive cells by decade in CMV-negative adults (U5); the NHANES high-sensitivity CRP files, public and not yet read here, with a rule frozen first (U9); the table's own reference list (U6).

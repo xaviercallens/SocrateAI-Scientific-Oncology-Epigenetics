@@ -20,3 +20,17 @@
 **Limites.** Données extraites par des agents, non relues ; chiffres connus dans leurs grandes lignes avant le test (lecture de cohérence, pas test à l'aveugle) ; la cohorte principale de U2 n'a pas de tranche avant 60 ans ; une seule classe de clones.
 
 **Suite.** Tests U3 à U9 spécifiés (épithéliums normaux, dérive épigénétique, vieillissement immunitaire, cellules souches par organe, inflammation) : sources recensées sans lire les valeurs (`results/unitval_design_screen.md`), règles à figer.
+
+## Série 3 (29 novembre 2026) : tests U3, U4, U5, U6, U9
+
+Règles figées avant la collecte (`results/unitval_round3_plan.md`). Lecture non aveugle, valeurs extraites par des agents, non vérifiées par une personne.
+
+| Test | Question | Résultat |
+|---|---|---|
+| U3 | La part de tissu muté croît-elle avec l'âge comme des clones en expansion plutôt que par simple accumulation ? | non tranché : seul l'endomètre a quatre tranches d'âge, et les deux formes décrivent les données |
+| U4 | La méthylation des cibles Polycomb augmente-t-elle avec l'âge dans les tissus sains ? | hausse rapportée par 8 groupes indépendants ; contredit à la lettre de la règle par deux cas marginaux (gonades, enfants) |
+| U5 | Le réservoir de lymphocytes T naïfs baisse-t-il de façon monotone avec l'âge ? | baisse d'ensemble confirmée (CD8 à 40 %, CD4 à 78 % de la valeur jeune), mais pas strictement monotone pour les CD4 : échec selon la règle |
+| U6 | Les nombres de cellules souches du tableau de risque intrinsèque concordent-ils avec des mesures indépendantes ? | côlon cohérent (facteur 2,8) ; sang en désaccord d'un facteur 1 350 environ : échec |
+| U9 | La protéine C-réactive augmente-t-elle avec l'âge chez les personnes en bonne santé ? | non tranché : les tableaux de référence n'ont pas pu être obtenus |
+
+**Bilan.** Aucun mécanisme de la couche 1 n'a le statut « testé et réussi ». Les formes et les directions sont le plus souvent retrouvées ; ce sont les valeurs numériques et les règles strictes qui échouent. Ce n'est pas un résultat sur le cancer et cela ne donne aucun conseil.
