@@ -6,7 +6,7 @@ Each layer-1 mechanism, as tested on non-cancer biology. A cancer use case may c
 |---|---|---|
 | l1_ageing_immune_competence | UNTESTED | U5 SPECIFIED (immune system, form) |
 | l1_cachexia | UNTESTED | none |
-| l1_clonal_core | TESTED-FAIL | U0 FAIL (blood, parameter): measured 0.069 per year cannot replace the fitted 0.088 (likelihood ratio 18.64, bar 3.84); U2 FROZEN (blood, form); U7 FROZEN (colon, parameter) |
+| l1_clonal_core | TESTED-FAIL | U0 FAIL (blood, parameter): measured 0.069 per year cannot replace the fitted 0.088 (likelihood ratio 18.64, bar 3.84); U2 FAIL (blood, form): form holds, parameter differs: the clone equation reproduces the age pattern of clonal haematopoiesis only for growth 0.10 to 0.40 per year (best 0.14), not for the measured late-life 0.033 to 0.076; U7 INCONCLUSIVE (colon, parameter): borderline by the frozen rule: three of four fitted colorectal g values lie inside the measured fission range of mutant crypts (0.019 to 0.137 per year), one is just above; same order of magnitude, ten times the wild-type rate |
 | l1_epigenetic_state | UNTESTED | U4 SPECIFIED (several, form) |
 | l1_germline_susceptibility | UNTESTED | none |
 | l1_hallmarks_ontology | UNTESTED | none |
@@ -15,7 +15,7 @@ Each layer-1 mechanism, as tested on non-cancer biology. A cancer use case may c
 | l1_metastasis_progression | UNTESTED | none |
 | l1_microenvironment_ageing | UNTESTED | U9 SPECIFIED (systemic, form) |
 | l1_ml_hybrid_scaffold | UNTESTED | none |
-| l1_mutational_signatures | UNTESTED | U1 FROZEN (several, assumption) |
+| l1_mutational_signatures | TESTED-FAIL | U1 FAIL (several, assumption): contradicted weakly: linear in 11 tissue groups, but two single-cell studies of differentiated cells (hepatocytes, B lymphocytes) fit an exponential rise; significance against a linear fit not documented |
 | l1_normal_tissue_clonal_selection | UNTESTED | U3 SPECIFIED (oesophagus, skin, endometrium, bladder, liver, form) |
 | l1_param_contract | UNTESTED | none |
 | l1_pharmacogenomic_modifiers | UNTESTED | none |

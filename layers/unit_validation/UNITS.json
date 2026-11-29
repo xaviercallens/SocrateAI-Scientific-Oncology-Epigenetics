@@ -1,15 +1,133 @@
 {
- "about": "Unit validations of layer-1 mechanisms on non-cancer biology. Plan and rules: results/unitval_plan.md. status: SPECIFIED (observable named, no rule), FROZEN (rule committed, not run), PASS, FAIL, NOT_ASSESSABLE, BLOCKED. A PASS or FAIL needs a ledger id in evidence.",
+ "about": "Unit validations of layer-1 mechanisms on non-cancer biology. Plan and rules: results/unitval_plan.md. status: SPECIFIED (observable named, no rule), FROZEN (rule committed, not run), PASS, FAIL, INCONCLUSIVE, NOT_ASSESSABLE, BLOCKED. A PASS or FAIL needs a ledger id in evidence.",
  "units": [
-  {"id": "U0", "slot": "l1_clonal_core", "organ": "blood", "mechanism": "net clonal growth g", "kind": "parameter", "observable": "growth per year of blood clones followed over years", "status": "FAIL", "verdict": "measured 0.069 per year cannot replace the fitted 0.088 (likelihood ratio 18.64, bar 3.84)", "evidence": ["C-042", "C-068"], "refuting_outcome": "the fit with g fixed at the measured value is rejected against the free fit"},
-  {"id": "U2", "slot": "l1_clonal_core", "organ": "blood", "mechanism": "birth-death clone growth and detection", "kind": "form", "observable": "prevalence of clonal haematopoiesis by age band", "status": "FROZEN", "verdict": "", "evidence": ["results/unitval_plan.md"], "refuting_outcome": "no growth value reproduces the age pattern within a factor 2 (form), or only values outside the measured interval do (parameter)"},
-  {"id": "U7", "slot": "l1_clonal_core", "organ": "colon", "mechanism": "net clonal growth g", "kind": "parameter", "observable": "fission rate per year of wild-type and mutant crypts in normal colon", "status": "FROZEN", "verdict": "", "evidence": ["results/unitval_plan.md", "C-085"], "refuting_outcome": "fitted g outside the measured mutant-crypt range by more than a factor 2"},
-  {"id": "U1", "slot": "l1_mutational_signatures", "organ": "several", "mechanism": "constant mutation rate per cell and year (behind initiation r)", "kind": "assumption", "observable": "mutation burden of normal cells against donor age", "status": "FROZEN", "verdict": "", "evidence": ["results/unitval_plan.md"], "refuting_outcome": "a healthy adult tissue with a significant departure from linearity"},
-  {"id": "U3", "slot": "l1_normal_tissue_clonal_selection", "organ": "oesophagus, skin, endometrium, bladder, liver", "mechanism": "positive selection of driver clones in normal epithelium", "kind": "form", "observable": "share of tissue or number of clones carrying driver mutations by age", "status": "SPECIFIED", "verdict": "", "evidence": [], "refuting_outcome": "to be written with the rule"},
-  {"id": "U4", "slot": "l1_epigenetic_state", "organ": "several", "mechanism": "epigenetic drift with age", "kind": "form", "observable": "methylation drift or clock rate per year in healthy tissue", "status": "SPECIFIED", "verdict": "", "evidence": [], "refuting_outcome": "to be written with the rule"},
-  {"id": "U5", "slot": "l1_ageing_immune_competence", "organ": "immune system", "mechanism": "age-dependent clearance multiplier k(age)", "kind": "form", "observable": "thymic output, naive T cells, lymphocyte counts by age", "status": "SPECIFIED", "verdict": "", "evidence": [], "refuting_outcome": "to be written with the rule"},
-  {"id": "U6", "slot": "l1_intrinsic_risk_debate", "organ": "several", "mechanism": "stem-cell number and division rate behind r", "kind": "parameter", "observable": "measured stem-cell numbers and division rates by organ", "status": "SPECIFIED", "verdict": "", "evidence": [], "refuting_outcome": "to be written with the rule"},
-  {"id": "U9", "slot": "l1_microenvironment_ageing", "organ": "systemic", "mechanism": "inflammation term on initiation and growth", "kind": "form", "observable": "inflammation markers by age in healthy people", "status": "SPECIFIED", "verdict": "", "evidence": [], "refuting_outcome": "to be written with the rule"}
+  {
+   "id": "U0",
+   "slot": "l1_clonal_core",
+   "organ": "blood",
+   "mechanism": "net clonal growth g",
+   "kind": "parameter",
+   "observable": "growth per year of blood clones followed over years",
+   "status": "FAIL",
+   "verdict": "measured 0.069 per year cannot replace the fitted 0.088 (likelihood ratio 18.64, bar 3.84)",
+   "evidence": [
+    "C-042",
+    "C-068"
+   ],
+   "refuting_outcome": "the fit with g fixed at the measured value is rejected against the free fit"
+  },
+  {
+   "id": "U2",
+   "slot": "l1_clonal_core",
+   "organ": "blood",
+   "mechanism": "birth-death clone growth and detection",
+   "kind": "form",
+   "observable": "prevalence of clonal haematopoiesis by age band",
+   "status": "FAIL",
+   "verdict": "form holds, parameter differs: the clone equation reproduces the age pattern of clonal haematopoiesis only for growth 0.10 to 0.40 per year (best 0.14), not for the measured late-life 0.033 to 0.076",
+   "evidence": [
+    "results/unitval_plan.md",
+    "C-091",
+    "results/unitval_chip_log.txt"
+   ],
+   "refuting_outcome": "no growth value reproduces the age pattern within a factor 2 (form), or only values outside the measured interval do (parameter)"
+  },
+  {
+   "id": "U7",
+   "slot": "l1_clonal_core",
+   "organ": "colon",
+   "mechanism": "net clonal growth g",
+   "kind": "parameter",
+   "observable": "fission rate per year of wild-type and mutant crypts in normal colon",
+   "status": "INCONCLUSIVE",
+   "verdict": "borderline by the frozen rule: three of four fitted colorectal g values lie inside the measured fission range of mutant crypts (0.019 to 0.137 per year), one is just above; same order of magnitude, ten times the wild-type rate",
+   "evidence": [
+    "results/unitval_plan.md",
+    "C-085",
+    "C-092",
+    "results/unitval_crypt_log.txt"
+   ],
+   "refuting_outcome": "fitted g outside the measured mutant-crypt range by more than a factor 2"
+  },
+  {
+   "id": "U1",
+   "slot": "l1_mutational_signatures",
+   "organ": "several",
+   "mechanism": "constant mutation rate per cell and year (behind initiation r)",
+   "kind": "assumption",
+   "observable": "mutation burden of normal cells against donor age",
+   "status": "FAIL",
+   "verdict": "contradicted weakly: linear in 11 tissue groups, but two single-cell studies of differentiated cells (hepatocytes, B lymphocytes) fit an exponential rise; significance against a linear fit not documented",
+   "evidence": [
+    "results/unitval_plan.md",
+    "X-017",
+    "results/unitval_mutation_log.txt"
+   ],
+   "refuting_outcome": "a healthy adult tissue with a significant departure from linearity"
+  },
+  {
+   "id": "U3",
+   "slot": "l1_normal_tissue_clonal_selection",
+   "organ": "oesophagus, skin, endometrium, bladder, liver",
+   "mechanism": "positive selection of driver clones in normal epithelium",
+   "kind": "form",
+   "observable": "share of tissue or number of clones carrying driver mutations by age",
+   "status": "SPECIFIED",
+   "verdict": "",
+   "evidence": [],
+   "refuting_outcome": "to be written with the rule"
+  },
+  {
+   "id": "U4",
+   "slot": "l1_epigenetic_state",
+   "organ": "several",
+   "mechanism": "epigenetic drift with age",
+   "kind": "form",
+   "observable": "methylation drift or clock rate per year in healthy tissue",
+   "status": "SPECIFIED",
+   "verdict": "",
+   "evidence": [],
+   "refuting_outcome": "to be written with the rule"
+  },
+  {
+   "id": "U5",
+   "slot": "l1_ageing_immune_competence",
+   "organ": "immune system",
+   "mechanism": "age-dependent clearance multiplier k(age)",
+   "kind": "form",
+   "observable": "thymic output, naive T cells, lymphocyte counts by age",
+   "status": "SPECIFIED",
+   "verdict": "",
+   "evidence": [],
+   "refuting_outcome": "to be written with the rule"
+  },
+  {
+   "id": "U6",
+   "slot": "l1_intrinsic_risk_debate",
+   "organ": "several",
+   "mechanism": "stem-cell number and division rate behind r",
+   "kind": "parameter",
+   "observable": "measured stem-cell numbers and division rates by organ",
+   "status": "SPECIFIED",
+   "verdict": "",
+   "evidence": [],
+   "refuting_outcome": "to be written with the rule"
+  },
+  {
+   "id": "U9",
+   "slot": "l1_microenvironment_ageing",
+   "organ": "systemic",
+   "mechanism": "inflammation term on initiation and growth",
+   "kind": "form",
+   "observable": "inflammation markers by age in healthy people",
+   "status": "SPECIFIED",
+   "verdict": "",
+   "evidence": [],
+   "refuting_outcome": "to be written with the rule"
+  }
  ],
- "untestable_outside_cancer": ["conversion rho", "lag"]
+ "untestable_outside_cancer": [
+  "conversion rho",
+  "lag"
+ ]
 }

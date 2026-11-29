@@ -1,0 +1,20 @@
+# Validations unitaires du modèle général sur la biologie normale (hors cancer)
+
+*Rédigé le 29 novembre 2026 par un modèle de langage, non relu par une personne. Aucune affirmation clinique.*
+
+**Idée.** Un modèle de cancer assemble des mécanismes (initiation, croissance d'un clone, élimination, dérive épigénétique, renouvellement du tissu). Avant de les assembler pour un cancer, chacun est testé sur un tissu sain où il est observable, comme un test unitaire : l'observable, les données, la prédiction, une règle et le résultat qui réfute, écrits avant de lire les données (`results/unitval_plan.md`). Le registre est `layers/unit_validation/UNITS.json` ; la porte d'intégration `layers/unit_validation/GATE.md` dit, pour chaque mécanisme : testé et passé, testé et en échec, non concluant, ou non testé.
+
+**Premier tour (29 novembre 2026).**
+
+| Test | Organe | Question | Résultat |
+|---|---|---|---|
+| U0 | sang | la croissance mesurée des clones du sang remplace-t-elle celle ajustée sur les décès par cancer ? | non (C-042, C-068) |
+| U2 | sang | l'équation de croissance d'un clone reproduit-elle la fréquence de l'hématopoïèse clonale selon l'âge ? | la forme oui, le paramètre non : il faut 0,10 à 0,40 par an, pas les 0,03 à 0,08 mesurés à un âge avancé (C-091) |
+| U7 | côlon | la croissance ajustée du modèle colorectal est-elle de l'ordre de la fission mesurée des cryptes mutées ? | limite : même ordre de grandeur (0,02 à 0,14 par an), dix fois la crypte normale (C-092) |
+| U1 | plusieurs | les mutations s'accumulent-elles à vitesse constante dans les cellules saines ? | linéaire dans 11 groupes de tissus ; deux études sur cellules différenciées ajustent une exponentielle : contredit, faiblement (X-017) |
+
+**Lecture.** La croissance d'un clone ne peut pas être une constante égale à la mesure faite à un âge avancé : elle semble plus rapide tôt et plus lente tard (les sources le disent elles-mêmes). C'est le premier mécanisme à réécrire avant un cas d'usage cancer. Conversion et délai n'ont pas d'observable en tissu sain : ils restent non testés hors cancer.
+
+**Limites.** Données extraites par des agents, non relues ; chiffres connus dans leurs grandes lignes avant le test (lecture de cohérence, pas test à l'aveugle) ; la cohorte principale de U2 n'a pas de tranche avant 60 ans ; une seule classe de clones.
+
+**Suite.** Tests U3 à U9 spécifiés (épithéliums normaux, dérive épigénétique, vieillissement immunitaire, cellules souches par organe, inflammation) : sources recensées sans lire les valeurs (`results/unitval_design_screen.md`), règles à figer.

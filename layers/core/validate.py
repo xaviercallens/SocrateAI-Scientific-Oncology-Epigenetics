@@ -159,7 +159,7 @@ def check_schemas():
     return [] if r.returncode == 0 else ["sim/layers_schema_check.py failed: " + (r.stdout.strip().splitlines() or ["no output"])[-1]]
 
 
-UNIT_STATUS = {"SPECIFIED", "FROZEN", "PASS", "FAIL", "NOT_ASSESSABLE", "BLOCKED"}
+UNIT_STATUS = {"SPECIFIED", "FROZEN", "PASS", "FAIL", "INCONCLUSIVE", "NOT_ASSESSABLE", "BLOCKED"}
 
 
 def check_units(slots, ledger, write=True):
@@ -190,7 +190,7 @@ def check_units(slots, ledger, write=True):
                     errs.append(f"unit {uid}: ledger id {e} not found")
             elif not (ROOT / e).exists():
                 errs.append(f"unit {uid}: evidence path {e} not found")
-        if u.get("status") in ("PASS", "FAIL", "NOT_ASSESSABLE"):
+        if u.get("status") in ("PASS", "FAIL", "INCONCLUSIVE", "NOT_ASSESSABLE"):
             if not any(re.fullmatch(r"[ACLX]-\d+", e) for e in ev) or not u.get("verdict"):
                 errs.append(f"unit {uid}: {u['status']} needs a ledger id in evidence and a verdict text")
         if u.get("status") in ("FROZEN", "PASS", "FAIL", "NOT_ASSESSABLE") and not u.get("refuting_outcome", "").strip():
@@ -207,7 +207,7 @@ def check_units(slots, ledger, write=True):
                 continue
             us = by.get(sid, [])
             st = [u["status"] for u in us]
-            gate = "TESTED-FAIL" if "FAIL" in st else ("TESTED-PASS" if "PASS" in st else "UNTESTED")
+            gate = "TESTED-FAIL" if "FAIL" in st else ("TESTED-INCONCLUSIVE" if "INCONCLUSIVE" in st else ("TESTED-PASS" if "PASS" in st else "UNTESTED"))
             rows.append(f"| {sid} | {gate} | " + ("; ".join(f"{u['id']} {u['status']} ({u['organ']}, {u['kind']})" + (": " + u["verdict"] if u["verdict"] else "") for u in us) or "none") + " |")
         rows += ["", "No healthy-tissue observable (untested outside cancer by construction): " + ", ".join(reg.get("untestable_outside_cancer", [])) + "."]
         (LAYERS / "unit_validation" / "GATE.md").write_text("\n".join(rows) + "\n")
