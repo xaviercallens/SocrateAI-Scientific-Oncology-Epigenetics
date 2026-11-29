@@ -13,7 +13,7 @@ Each layer-1 mechanism, as tested on non-cancer biology. A cancer use case may c
 | l1_immune_layer | UNTESTED | none |
 | l1_intrinsic_risk_debate | TESTED-FAIL | U6 FAIL (several, parameter): blood stem-cell number in the table is about 1,350 times recent measurements (expected and declared); colon consistent (2.8); no independent division rates found |
 | l1_metastasis_progression | UNTESTED | none |
-| l1_microenvironment_ageing | TESTED-INCONCLUSIVE | U9 INCONCLUSIVE (systemic, form): all series rise from youngest to oldest band, several fail the step condition; median CRP from one article only (strict reading: not assessable) |
+| l1_microenvironment_ageing | TESTED-FAIL | U9 FAIL (systemic, form): on NHANES 2005-2010 (U9b, C-099) median CRP rises 2.1-fold with age in men but not in women; the rise is smaller than the spread between people in every band. A monotone inflammation-by-age term for both sexes is contradicted; literature tables were not obtained (C-097) |
 | l1_ml_hybrid_scaffold | UNTESTED | none |
 | l1_mutational_signatures | TESTED-FAIL | U1 FAIL (several, assumption): contradicted weakly: linear in 11 tissue groups, but two single-cell studies of differentiated cells (hepatocytes, B lymphocytes) fit an exponential rise; significance against a linear fit not documented |
 | l1_normal_tissue_clonal_selection | TESTED-INCONCLUSIVE | U3 INCONCLUSIVE (oesophagus, skin, endometrium, bladder, liver, form): endometrium only: growth form (s 0.018/yr) and neutral accumulation both describe four age bands; other tissues lack banded numbers |

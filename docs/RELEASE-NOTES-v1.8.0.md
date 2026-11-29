@@ -1,0 +1,9 @@
+# v1.8.0 — unit validations of layer-1 mechanisms on non-cancer biology
+
+Not peer-reviewed. Prepared by a language model at the owner's request; values extracted by agents, not checked by a human. Research infrastructure only: no diagnosis, no treatment advice, no personal risk.
+
+- **What is new:** each general mechanism of layer 1 is tested as a unit on healthy-tissue data before a cancer use case may call it a tested component. Rules are frozen and committed before data are read. Register `layers/unit_validation/UNITS.json`, gate `layers/unit_validation/GATE.md`, summary in French `docs/VALIDATIONS-UNITAIRES.md`.
+- **Result: no mechanism is tested-pass.** Clone growth: the measured late-life value cannot reproduce clonal haematopoiesis by age (C-091); age-dependent growth passed one hold-out at the edge (C-093) and was not replicated on a second (C-098). Crypt fission borderline (C-092). Mutation rate constant in most tissues, weakly contradicted (X-017). Normal-epithelium clones and CRP literature inconclusive (C-094, C-097). Polycomb methylation gain reported by 8 groups, contradicted by the letter on marginal cases (X-018). Naive T cells fall but not strictly monotonically (C-095). Blood stem-cell number of the intrinsic-risk table about 1,350 times recent measurements (C-096). CRP on NHANES rises with age in men only (C-099).
+- **Reading:** directions and forms are mostly recovered; numeric values and strict rules fail. The cancer model's general parameters cannot be taken from healthy-tissue measurements as they stand.
+- **In progress, not in this release:** power preflight (rule P0) for age-dependent clone growth in cell model C2 (`sim/agegrowth_preflight.py`, rule in `protocol/AMENDMENTS.md`, iteration 122).
+- Ledger: A 10, C 99, L 5, X 18, `VERDICT: ACCEPTED`. Layers: 261 slots, statuses unchanged.

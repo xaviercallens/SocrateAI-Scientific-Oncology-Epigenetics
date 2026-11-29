@@ -38,3 +38,7 @@ Règles figées avant la collecte (`results/unitval_round3_plan.md`). Lecture no
 ## Réplication de U2b sur une deuxième cohorte (U2c, 29 novembre 2026)
 
 Règle figée avant la recherche. Aucune cohorte de population générale hors UK Biobank ne donne de chiffres par tranche d'âge des deux côtés de 60 ans ; la règle retient donc la plus grande cohorte de patients (24 146 patients atteints de cancers solides). **Résultat : non répliqué.** La croissance dépendante de l'âge prédit trop peu de clones avant 50 ans (et beaucoup trop peu avant 40 ans) ; la croissance constante fait pire. Six des sept autres cohortes lues à titre de sensibilité échouent dans le même sens. Le calcul inverse de la UK Biobank a été refait par la machine à partir du tableau source et concorde (ce n'est pas une vérification humaine). U2b passe donc de « réussi, fragile » à « non tranché ».
+
+## U9b : protéine C-réactive par âge dans NHANES 2005-2010 (29 novembre 2026)
+
+Règle figée avant la lecture des fichiers (13 886 adultes). **Résultat : contredit.** La médiane double avec l'âge chez les hommes (0,9 à 1,9 mg/L) mais ne monte pas chez les femmes (1,8 mg/L à 20-29 ans comme à 80 ans et plus). Dans chaque tranche, l'écart entre personnes (facteur 4,5 à 6) dépasse l'effet de l'âge. Un terme d'inflammation qui croîtrait simplement avec l'âge pour les deux sexes n'est donc pas soutenu ; le poids et les hormones pèsent davantage. Coupe transversale, sans exclusion des maladies chroniques.
