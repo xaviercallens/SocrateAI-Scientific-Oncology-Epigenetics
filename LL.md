@@ -92,3 +92,13 @@ change the rule to pass.
 **What happened.** On 2026-11-29 the owner decided that 24 slots stay DESIGNED. The next workflow's merge step replayed every earlier update file (the merger was documented as idempotent). The merger refused to lower a status but not to raise one, so 19 of the lowered slots went back to PRIOR and the validator still said ACCEPTED. The run's own record caught it.
 
 **Rule.** (1) After an ACCEPTED merge the main session moves the applied update files to `results/layers_updates/applied/`; a merge step applies only new files. (2) An owner decision on a status is written as `status_cap` in the manifest; `apply_updates.py` refuses to raise above it and `validate.py` rejects a status above its cap. (3) "Idempotent" is a property to test, not to state: the regression test is to replay all old files and count capped slots that moved (must be 0).
+
+## LL-11. Time a preflight world under the load of the real run, null and alternative, before fixing the number of worlds
+
+**What happened (2026-11-29).** The age-growth preflight was timed on one null world alone (21 min) and announced as 8 hours for 160 worlds. Under 7 processes a null world took about an hour and the alternative world 72 min: about 27 hours. The number of worlds was already fixed in the amendment, so the run could only continue.
+**Rule.** Before the amendment fixes the worlds: time one null and one alternative world while the other cores are busy (or multiply a solo timing by 3), and write the expected wall time in the amendment. If it exceeds a night, make the fit cheaper first (p0-preflight step 5) rather than launch.
+
+## LL-12. A strict monotonicity rule must be written for the band width of the data
+
+**What happened (2026-11-29).** Units U5 and U9 froze "at most one step against the trend, of at most 10 %" with decade bands in mind; the data came in five-year bands of percentages and the rule failed on noise while the direction was clear. The rule was applied as written.
+**Rule.** A frozen shape rule states the band width it applies to (re-banding rule included) or uses a trend statistic with its uncertainty, and names the sex or subgroup split beforehand.

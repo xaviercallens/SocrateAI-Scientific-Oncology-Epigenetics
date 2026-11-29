@@ -40,3 +40,5 @@ Eight cores: use 7 worker processes with `OMP_NUM_THREADS=1`. Save a memory note
 
 
 Long preflights (over 30 minutes): checkpoint each world with `sim/checkpoint.py` and launch with `sim/run_resilient.sh` (LL-7).
+
+Time one null and one alternative world **under the load of the real run** before fixing the number of worlds, and write the expected wall time in the amendment (LL-11: a solo timing was 3 times too optimistic).
