@@ -1,0 +1,261 @@
+{
+ "written": "2026-11-29 by a language model; not human-checked",
+ "scope": "Second retrieval pass for prevalence of clonal haematopoiesis by age band including bands under 60. Same schema as the 'cohorts' entries of results/unitval_chip_inputs.json. Only numbers read in this run. No figure was read. Companion: results/unitval_chip_young_facts.md.",
+ "cohorts": [
+  {
+   "name": "UK Biobank exomes, as analysed by Yu 2026 BMC Med (CHIP and psychiatric disorders); participants free of psychiatric disorder at baseline",
+   "pmid": "41709299",
+   "doi": "10.1186/s12916-026-04720-3",
+   "access": "full text (Europe PMC open-access XML, PMC13019851) + supplementary tables document (Additional file 2, .docx, from the Europe PMC supplementary bundle)",
+   "n_total": 360451,
+   "vaf_threshold": 0.02,
+   "vaf_threshold_note": "'Any CHIP, defined as a variant allele fraction (VAF) >= 2%'. Pipeline 'adapted from the robust framework established by Vlasschaert et al.', Mutect2 on exome CRAM files, 74 CHIP driver genes. Read filters are not restated in the text read (they are those of Vlasschaert 2023: see results/unitval_chip_inputs.json). Whole-exome depth, so the effective threshold is above the nominal 2% (general remark made by Bick 2020 and Jaiswal 2014, not by this paper).",
+   "method": "WES (UK Biobank, Regeneron), Mutect2, Vlasschaert-style curation, 74 genes",
+   "bands": [
+    {
+     "age_lo": 40,
+     "age_hi": 49,
+     "n": 83848,
+     "n_with_clone": 1180,
+     "prevalence": 0.0141,
+     "how": "computed from counts",
+     "note": "BACK-CALCULATED, not a direct table value. Supplementary Table 7 gives, per age group, the number of incident psychiatric disorders and its percentage by CHIP status: non-CHIP 10,135 (12.26%), any CHIP 161 (13.64%). Denominators = events / percentage: non-CHIP 82,667 (82,634 to 82,701 given rounding of the percentage), CHIP 1,180 (1,180 to 1,181). Prevalence 0.01408 (0.01407 to 0.01409)."
+    },
+    {
+     "age_lo": 50,
+     "age_hi": 59,
+     "n": 119544,
+     "n_with_clone": 3463,
+     "prevalence": 0.029,
+     "how": "computed from counts",
+     "note": "BACK-CALCULATED as above: non-CHIP 14,127 (12.17%), any CHIP 488 (14.09%). Denominators: non-CHIP 116,081 (116,033 to 116,128), CHIP 3,463 (3,462 to 3,465). Prevalence 0.02897 (0.02895 to 0.02899)."
+    },
+    {
+     "age_lo": 60,
+     "age_hi": 69,
+     "n": 157169,
+     "n_with_clone": 8960,
+     "prevalence": 0.057,
+     "how": "computed from counts",
+     "note": "BACK-CALCULATED as above: non-CHIP 23,491 (15.85%), any CHIP 1,672 (18.66%). Denominators: non-CHIP 148,208 (148,161 to 148,255), CHIP 8,960 (8,958 to 8,963). Prevalence 0.05701 (0.05698 to 0.05704). Supplementary Table 8 labels this group '60-70 years old'; UK Biobank recruited at 40 to 69 with a few participants just outside."
+    }
+   ],
+   "not_usable_as_bands": "Consistency check of the back-calculation: the three CHIP denominators sum to 13,604 (paper: 13,602 carriers, 3.6%); the three non-CHIP denominators sum to 346,956 with a rounding range of 346,828 to 347,084 (paper: 346,849). Selection: 96,757 participants with a psychiatric disorder at baseline, 22 with haematological malignancy and 45,181 without exome data were excluded, so this is not the whole UK Biobank. Table 1 of the main text gives age only as median [IQR] by CHIP status (58.0 [50.0, 63.0] non-CHIP, 62.0 [57.0, 66.0] CHIP)."
+  },
+  {
+   "name": "UK Biobank exomes, as analysed by Zhang 2025 BMC Med (CHIP and autoimmune thyroid disease); participants free of haematological malignancy and of autoimmune thyroid disease",
+   "pmid": "40264090",
+   "doi": "10.1186/s12916-025-04077-z",
+   "access": "full text (PMC12016128 XML through NCBI E-utilities), Table 1",
+   "n_total": 454168,
+   "vaf_threshold": 0.02,
+   "vaf_threshold_note": "'Variants were removed if: a total read depth of <= 20, minimum read depth for the alternate allele < 5, and VAF < 2%, or no evidence on both forward and reverse sequencing reads.' 'Any CHIP was identified as ... a VAF of 2% or greater'. With at least 5 alternate reads required, the effective VAF floor depends on depth (5 reads is 2% only at depth 250).",
+   "method": "WES (UK Biobank), Mutect2 (GATK 4.2.4.0) tumour-only mode, 74 myeloid genes, FilterMutectCalls",
+   "bands": [
+    {
+     "age_lo": 40,
+     "age_hi": 59,
+     "n": 249933,
+     "n_with_clone": 4508,
+     "prevalence": 0.018,
+     "how": "computed from counts",
+     "note": "Table 1 row 'Age < 60': with CHIP 4,508 (32.1%), without CHIP 245,425 (55.8%). 4,508 / 249,933 = 0.01804. Lower bound 40 is the stated recruitment range of UK Biobank ('aged 40-69'), not a table value; a few participants are under 40."
+    },
+    {
+     "age_lo": 60,
+     "age_hi": null,
+     "n": 204235,
+     "n_with_clone": 9551,
+     "prevalence": 0.0468,
+     "how": "computed from counts",
+     "note": "Table 1 row 'Age >= 60': with CHIP 9,551 (67.9%), without CHIP 194,684 (44.2%). 9,551 / 204,235 = 0.04676. In practice 60 to about 70 (UK Biobank recruitment range)."
+    }
+   ],
+   "not_usable_as_bands": "14,059 carriers of 454,168 (3.1% overall, computed). Same biobank as the Yu 2026 entry above (overlapping people, different exclusions and a slightly different pipeline): the two entries are NOT independent cohorts. The two-band split here is consistent with the three-band split there (under 60: 0.018 here; 40-49 and 50-59 pooled there = 4,643 / 203,392 = 0.0228, a difference that reflects the different exclusions and filters)."
+  },
+  {
+   "name": "Midic 2020 Leukemia (Jena; healthy individuals, DNMT3A only, deep sequencing)",
+   "pmid": "32457355",
+   "doi": "10.1038/s41375-020-0869-y",
+   "access": "full text (Europe PMC open-access XML, PMC7387320)",
+   "n_total": 210,
+   "vaf_threshold": 0.01,
+   "vaf_threshold_note": "'custom-designed highly sensitive DNMT3A-specific deep NGS assay (sensitivity 1%) covering the complete coding region of the DNMT3A gene' for the 160 people under 80; observed VAF 'median of 8.2% (range, 1.5-37.3%)'. The band 80 and over comes from a DIFFERENT assay: 30-gene panel on the 454 GS Junior 'at a sensitivity level of 5%' after whole-genome amplification. DNMT3A only, so a lower bound on all-driver clonal haematopoiesis. Small numbers.",
+   "method": "targeted deep NGS of DNMT3A exons 2-23 (under 80); 30-gene panel, 454 sequencing (80 and over)",
+   "bands": [
+    {
+     "age_lo": 0,
+     "age_hi": 19,
+     "n": 40,
+     "n_with_clone": 0,
+     "prevalence": 0.0,
+     "how": "computed from counts",
+     "note": "children and adolescents, not an adult band; 'No DNMT3A mutation was detected in 40 analyzed PB samples'"
+    },
+    {
+     "age_lo": 20,
+     "age_hi": 39,
+     "n": 40,
+     "n_with_clone": 2,
+     "prevalence": 0.05,
+     "how": "computed from counts",
+     "note": "text: 2/40 (5.0%)"
+    },
+    {
+     "age_lo": 40,
+     "age_hi": 59,
+     "n": 40,
+     "n_with_clone": 1,
+     "prevalence": 0.025,
+     "how": "computed from counts",
+     "note": "text: 1/40 (2.5%)"
+    },
+    {
+     "age_lo": 60,
+     "age_hi": 79,
+     "n": 40,
+     "n_with_clone": 3,
+     "prevalence": 0.075,
+     "how": "computed from counts",
+     "note": "text: 3/40 (7.5%)"
+    },
+    {
+     "age_lo": 80,
+     "age_hi": null,
+     "n": 50,
+     "n_with_clone": 7,
+     "prevalence": 0.14,
+     "how": "computed from counts",
+     "note": "text: 'mutation frequency of DNMT3A in healthy elderly persons (>=80 years) was with 14% (7/50)'; 5% sensitivity assay, not the 1% assay of the other bands. Cohort median age 84, range 80-90."
+    }
+   ],
+   "not_usable_as_bands": "All 30 genes in the 80-and-over cohort: 16 somatic mutations in 13 of 50 people (abstract; 5% sensitivity). 6 of 160 (3.8%) under 80 and 13 of 210 (6.2%) overall for DNMT3A."
+  },
+  {
+   "name": "Young 2016 Nat Commun (Nurses' Health Study, 20 healthy women, error-corrected sequencing)",
+   "pmid": "27546487",
+   "doi": "10.1038/ncomms12484",
+   "access": "full text (PMC4996934, PubMed tool), Table 1",
+   "n_total": 20,
+   "vaf_threshold": 0.0001,
+   "vaf_threshold_note": "Calling rule: binomial P < 0.05 after Bonferroni correction, at least five error-corrected consensus sequences, 'the VAF was >0.0001', seen in two replicates. Observed VAF 0.0003 to 0.1451, median 0.0024. 'The detection limit of ECS was ~1:10,000 cells.' 54 genes (Illumina TruSight Myeloid), positions with at least 1,000x consensus coverage.",
+   "method": "targeted error-corrected sequencing (unique molecular identifiers), 54 genes, two blood samples about 10 years apart",
+   "bands": [
+    {
+     "age_lo": 51,
+     "age_hi": 76,
+     "n": 20,
+     "n_with_clone": 19,
+     "prevalence": 0.95,
+     "how": "computed from counts",
+     "note": "'109 clonal single nucleotide variants (SNVs) in at least one time point <0.2 VAF in 95% (19/20) of individuals'. The band straddles 60 and CANNOT be split: the count is per person over two collections (ages 51.2 to 65.1 at the first, 63.0 to 76.2 at the second, Table 1; medians 56.6 and 68.1). The paper words it '50-70-year olds'. n = 20."
+    }
+   ],
+   "not_usable_as_bands": "Not a large cohort; kept because it is the only source read here with a threshold near 1e-4. The follow-up paper (Young 2019 Haematologica, PMID 31004019; NHS + HPFS, 35 AML cases and 70 matched controls, median age 61 at first collection) reports mutations 'in 97% of all participants' at VAF >= 0.0001, cases and controls together, with no age split and no control-only percentage in the text read: not entered."
+  },
+  {
+   "name": "Kamphuis 2023 HemaSphere (Lifelines, aged 60 and over): controls matched 1:1 by age and sex to people with thrombocytopenia",
+   "pmid": "36698617",
+   "doi": "10.1097/HS9.0000000000000821",
+   "access": "full text (PMC9829283, PubMed tool)",
+   "n_total": 613,
+   "vaf_threshold": 0.01,
+   "vaf_threshold_note": "'Single-molecule molecular inversion probes were used to call somatic variants with a variant allele frequency (VAF) of at least 1% and with at least 10 consensus reads.' 27 genes; mean 8,470 aligned consensus reads, coverage > 500x for 97.6% of targets.",
+   "method": "targeted error-corrected NGS (smMIPs), 27 driver genes",
+   "bands": [
+    {
+     "age_lo": 60,
+     "age_hi": null,
+     "n": 613,
+     "n_with_clone": null,
+     "prevalence": 0.393,
+     "how": "read from text",
+     "note": "'The prevalence of CH in cases with thrombocytopenia was comparable with their matched controls (37.9% vs 39.3%)'; n = 613 sequenced controls is from the legend of Figure 2A. Controls are matched to thrombocytopenia cases, so they are 78.6% male with median age 67 (range 60 to 88): NOT a random population sample of people over 60."
+    }
+   ],
+   "not_usable_as_bands": "Prevalence per age group within 60 and over is in Figure 2A only (not read). No participant under 60 was sequenced in this study. Same cohort and assay as van Zeventer 2021 (80 and over, 62%) in results/unitval_chip_inputs.json."
+  },
+  {
+   "name": "Kamphuis 2023 HemaSphere (Lifelines, aged 60 and over): controls matched 1:1 by age and sex to people with thrombocytosis",
+   "pmid": "36698617",
+   "doi": "10.1097/HS9.0000000000000821",
+   "access": "full text (PMC9829283, PubMed tool)",
+   "n_total": 175,
+   "vaf_threshold": 0.01,
+   "vaf_threshold_note": "Same assay as the entry above (VAF at least 1%, at least 10 consensus reads, 27 genes).",
+   "method": "targeted error-corrected NGS (smMIPs), 27 driver genes",
+   "bands": [
+    {
+     "age_lo": 60,
+     "age_hi": null,
+     "n": 175,
+     "n_with_clone": null,
+     "prevalence": 0.377,
+     "how": "read from text",
+     "note": "'individuals with thrombocytosis (55.8% vs 37.7%)'; n = 175 sequenced controls from the legend of Figure 2B. Matched controls: 24.7% male, median age 65 (range 60 to 87)."
+    }
+   ],
+   "not_usable_as_bands": "Per age group in Figure 2B only (not read)."
+  },
+  {
+   "name": "Niroula 2021 Nat Med: UK Biobank exomes (first 50k), myeloid CHIP",
+   "pmid": "34663986",
+   "doi": "10.1038/s41591-021-01521-4",
+   "access": "full text (PMC8621497, PubMed tool)",
+   "n_total": 46706,
+   "vaf_threshold": 0.02,
+   "vaf_threshold_note": "'Variants were excluded if the sequencing depth at variant site was <20, number of reads supporting variant allele was <3, variant allele fraction (VAF) was <0.02'. 56 myeloid genes (M-CHIP). Average depth 'exceeds 20x at 95.2% of the sites'.",
+   "method": "WES, Mutect2, panel of normals from the 100 youngest participants",
+   "bands": [],
+   "not_usable_as_bands": "Whole cohort only: 2,708 of 46,706 (5.8%) with myeloid CHIP, 597 (1.3%) with lymphoid CHIP, age 40 to 70 (median 58). Prevalence by age in Fig. 1a only (fitted spline, not read)."
+  },
+  {
+   "name": "Niroula 2021 Nat Med: Mass General Brigham Biobank exomes, myeloid CHIP",
+   "pmid": "34663986",
+   "doi": "10.1038/s41591-021-01521-4",
+   "access": "full text (PMC8621497, PubMed tool)",
+   "n_total": 8677,
+   "vaf_threshold": 0.02,
+   "vaf_threshold_note": "Same filters as the UK Biobank entry above; depth exceeds 20x at 85% of sites.",
+   "method": "WES, Mutect2, panel of normals from participants aged 21 or younger",
+   "bands": [],
+   "not_usable_as_bands": "Whole cohort only: 431 of 8,677 (5.0%) with myeloid CHIP, 128 (1.5%) lymphoid; age 18 to 92, median 48. Prevalence by age in Extended Data Fig. 4b only (not read). A hospital biobank, not a population sample."
+  },
+  {
+   "name": "Stacey 2023 Nat Genet (Iceland deCODE 45,510 + UK Biobank 130,709, WGS; 'barcode' clonal haematopoiesis, NOT driver-defined CHIP)",
+   "pmid": "37932435",
+   "doi": "10.1038/s41588-023-01555-z",
+   "access": "full text (Europe PMC open-access XML, PMC10703693)",
+   "n_total": 176219,
+   "vaf_threshold": 0.1,
+   "vaf_threshold_note": "Not a driver-VAF threshold. CH = at least 20 singleton 'indicator' somatic mutations with 0.10 <= VAF <= 0.25 genome-wide (threshold adjusted by sequencing centre). The threshold was SET 'Based on an expected fraction of CH of around 1% at age 40', so the prevalence near 40 is an input of the definition, not a measurement. 'the VAF of the indicator mutations is not a precise measurement of the VAF of the CH clone'.",
+   "method": "WGS (average depth 38 in Iceland), mutational barcode",
+   "bands": [],
+   "not_usable_as_bands": "Text only: 16,306 people with CH, 9.3% over the two cohorts; 'uncommon in under 45-year-olds ... approaching 50% by age 80'. Proportion by age in Extended Data Fig. 1b (Iceland) and 1c (UK Biobank) only (not read). n_total is the sum of the two stated cohort sizes."
+  },
+  {
+   "name": "Yang 2026 Fundam Res (China-PAR project, Chinese adults)",
+   "pmid": "42846414",
+   "doi": "10.1016/j.fmre.2025.09.012",
+   "access": "full text (Europe PMC open-access XML, PMC13644494)",
+   "n_total": 6113,
+   "vaf_threshold": null,
+   "vaf_threshold_note": "Threshold not read in this run (the text distinguishes carriers with VAF >= 2% from 'small-clone carriers' below 2%; the calling floor was not located).",
+   "method": "targeted sequencing (details not read)",
+   "bands": [],
+   "not_usable_as_bands": "Whole cohort only: 1,085 of 6,113 (17.7%) CHIP carriers, mean age 53.8. 'The prevalence of CHIP mutations increased with advancing age (Figure S2)': figure only, not read."
+  },
+  {
+   "name": "NOT gene-mutation CHIP: Terao 2020 Nature (BioBank Japan, autosomal MOSAIC CHROMOSOMAL ALTERATIONS from SNP arrays)",
+   "pmid": "32581364",
+   "doi": "10.1038/s41586-020-2426-2",
+   "access": "full text (PMC7489641 XML through NCBI E-utilities), searched for age statements only",
+   "n_total": 179417,
+   "vaf_threshold": null,
+   "vaf_threshold_note": "Mosaic chromosomal alterations (deletions, gains, copy-neutral loss of heterozygosity) detected from array intensities; detection is by cell fraction, not VAF, and the limit was not read in this run. Kept separate on purpose: this is a different kind of clone from driver-mutation CHIP.",
+   "method": "SNP-array, haplotype-based mCA calling",
+   "bands": [],
+   "not_usable_as_bands": "Only one age statement in the text read: mCAs 'in more than 35.0% (s.e. 1.4%) of individuals older than 90 years' (a lower bound in wording; no band under 90 as a number). Mean age at enrolment 62.8 (s.d. 14.5, range 0 to 113); 16.7% of participants had one of 13 cancers; the biobank is disease-ascertained."
+  }
+ ]
+}

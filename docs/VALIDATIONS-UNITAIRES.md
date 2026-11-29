@@ -13,6 +13,8 @@
 | U7 | côlon | la croissance ajustée du modèle colorectal est-elle de l'ordre de la fission mesurée des cryptes mutées ? | limite : même ordre de grandeur (0,02 à 0,14 par an), dix fois la crypte normale (C-092) |
 | U1 | plusieurs | les mutations s'accumulent-elles à vitesse constante dans les cellules saines ? | linéaire dans 11 groupes de tissus ; deux études sur cellules différenciées ajustent une exponentielle : contredit, faiblement (X-017) |
 
+| U2b | sang | une croissance rapide tôt puis lente tard prédit-elle les fréquences avant 60 ans d'une autre cohorte (UK Biobank, 360 000 personnes) ? | oui, et la croissance constante échoue ; mais résultat fragile : limite à l'âge de bascule 50, net à 40, échec à 60 (C-093) |
+
 **Lecture.** La croissance d'un clone ne peut pas être une constante égale à la mesure faite à un âge avancé : elle semble plus rapide tôt et plus lente tard (les sources le disent elles-mêmes). C'est le premier mécanisme à réécrire avant un cas d'usage cancer. Conversion et délai n'ont pas d'observable en tissu sain : ils restent non testés hors cancer.
 
 **Limites.** Données extraites par des agents, non relues ; chiffres connus dans leurs grandes lignes avant le test (lecture de cohérence, pas test à l'aveugle) ; la cohorte principale de U2 n'a pas de tranche avant 60 ans ; une seule classe de clones.
