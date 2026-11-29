@@ -51,6 +51,10 @@ def main(paths):
         (V.LAYERS / layer / "manifest.json").write_text(json.dumps(m, indent=1, ensure_ascii=False) + "\n")
     errs, slots = V.check_all(V.load_manifests(), V.ledger_ids())
     errs += V.lint_md()
+    import extra_lint as X
+    X.check_advice(errs); X.check_tables(errs); X.check_headers(errs)
+    cerrs, verified = V.check_citations(slots)
+    errs += cerrs + V.check_schemas()
     for n in notes:
         print("NOTE", n)
     if errs:
@@ -60,7 +64,7 @@ def main(paths):
             print("FAULT", e)
         print("VERDICT: REJECTED (manifests rolled back)")
         return 1
-    V.write_status(slots)
+    V.write_status(slots, verified)
     print("VERDICT: ACCEPTED", len(slots), "slots")
     return 0
 

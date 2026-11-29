@@ -4,11 +4,13 @@
 |---|---|---|---|---|---|---|---|
 | L1_general_biology | 19 | 0 | 12 | 6 | 1 | 0 | 0 |
 | L2_cancer_organ_models | 41 | 0 | 7 | 33 | 1 | 0 | 0 |
-| L3_treatments | 46 | 0 | 26 | 19 | 1 | 0 | 0 |
+| L3_treatments | 46 | 0 | 30 | 15 | 1 | 0 | 0 |
 | L4_diagnostics_biomarkers | 45 | 0 | 13 | 32 | 0 | 0 | 0 |
 | L5_risk_estimation | 44 | 0 | 35 | 9 | 0 | 0 | 0 |
 | L6_prevention_early_detection | 52 | 0 | 17 | 35 | 0 | 0 | 0 |
 | intake | 14 | 0 | 12 | 2 | 0 | 0 | 0 |
+
+Verified sources per slot (PMIDs found at PubMed and not retracted, plus ledger ids; existence only, not a reading of the abstract): L1_general_biology median 1, L2_cancer_organ_models median 4, L3_treatments median 4, L4_diagnostics_biomarkers median 3, L5_risk_estimation median 4, L6_prevention_early_detection median 5, intake median 0.
 
 PRIOR means named and sourced (at least two sources listed), not a usable prior for a number. FITTED slots are descriptive fits with the caveats in their ledger rows (aspirin: not separable from a constant effect; l1_clonal_core: C-068 refutes the measured-growth reading; l2_colorectal: incidence under screening, adenoma line stopped). Nothing is validated.
 
@@ -45,6 +47,8 @@ PRIOR means named and sourced (at least two sources listed), not a usable prior 
 - `l3_alt_cannabinoids` (L3_treatments, DESIGNED): prospective adjusted cohorts of cannabinoid use during checkpoint therapy
 - `l3_alt_homeopathy` (L3_treatments, DESIGNED): blinded placebo-controlled symptom trials through layers/intake
 - `l3_alt_ketogenic` (L3_treatments, DESIGNED): randomised trials with hard endpoints and verified ketosis
+- `l3_bladder` (L3_treatments, DESIGNED): per-arm harm and function tables for perioperative trials; curves beyond 3 years; biomarker-stratified antibody-drug conjugate results; randomised metformin, plant and diet data; supportive care trials, through layers/intake
+- `l3_cervix` (L3_treatments, DESIGNED): full-text reports for the pivotal trials to read absolute figures and subgroup splits; cancer-specific searches for exercise, diet and repurposed-drug cohorts with a hard endpoint
 - `l3_combination_interaction` (L3_treatments, DESIGNED): prospective exposure registry linking assayed herb and supplement use to drug levels and toxicity
 - `l3_conventional_chemotherapy` (L3_treatments, DESIGNED): per-arm grade 3 or more toxicity counts and proportional effect by baseline risk
 - `l3_conventional_immunotherapy` (L3_treatments, DESIGNED): pooled survival-curve tails and immune-related adverse event incidence by agent
@@ -57,6 +61,8 @@ PRIOR means named and sourced (at least two sources listed), not a usable prior 
 - `l3_lever_taxonomy` (L3_treatments, DESIGNED): trial-level effect tables with time pattern and harm counts, through layers/intake
 - `l3_local_ablation_hipec` (L3_treatments, DESIGNED): retrieval of ablation, embolisation and HIPEC trials (none retrieved)
 - `l3_lung_targeted_chemo` (L3_treatments, DESIGNED): retrieval of lung targeted and chemotherapy trials (no source retrieved in this repository)
+- `l3_pancreas` (L3_treatments, DESIGNED): per-arm harm tables for neoadjuvant trials; patient-level curves beyond 5 years; allele-level RAS response in randomised comparisons; replication of the ascorbate trial; randomised data on traditional preparations with product testing, through layers/intake
+- `l3_prostate` (L3_treatments, DESIGNED): full-text reading of the pivotal trials for harms and subgroup tables; replication evidence for exercise and aspirin (colorectal) or for any non-conventional family (prostate); herb-drug interaction data; through layers/intake
 - `l3_proton_sbrt` (L3_treatments, DESIGNED): proton versus photon late-toxicity trials; individual-patient SBRT toxicity data
 - `l3_resistance_evolution` (L3_treatments, DESIGNED): serial cfDNA and imaging with known treatment schedules
 - `l3_stem_cell_transplant` (L3_treatments, DESIGNED): trial-level and registry tables entered through layers/intake/
