@@ -34,3 +34,7 @@ Règles figées avant la collecte (`results/unitval_round3_plan.md`). Lecture no
 | U9 | La protéine C-réactive augmente-t-elle avec l'âge chez les personnes en bonne santé ? | non tranché : les tableaux de référence n'ont pas pu être obtenus |
 
 **Bilan.** Aucun mécanisme de la couche 1 n'a le statut « testé et réussi ». Les formes et les directions sont le plus souvent retrouvées ; ce sont les valeurs numériques et les règles strictes qui échouent. Ce n'est pas un résultat sur le cancer et cela ne donne aucun conseil.
+
+## Réplication de U2b sur une deuxième cohorte (U2c, 29 novembre 2026)
+
+Règle figée avant la recherche. Aucune cohorte de population générale hors UK Biobank ne donne de chiffres par tranche d'âge des deux côtés de 60 ans ; la règle retient donc la plus grande cohorte de patients (24 146 patients atteints de cancers solides). **Résultat : non répliqué.** La croissance dépendante de l'âge prédit trop peu de clones avant 50 ans (et beaucoup trop peu avant 40 ans) ; la croissance constante fait pire. Six des sept autres cohortes lues à titre de sensibilité échouent dans le même sens. Le calcul inverse de la UK Biobank a été refait par la machine à partir du tableau source et concorde (ce n'est pas une vérification humaine). U2b passe donc de « réussi, fragile » à « non tranché ».

@@ -2530,3 +2530,7 @@ Rules frozen in b02879b before retrieval (`results/unitval_round3_plan.md`); thr
 - **Script defects found after the read, disclosed, verdicts unchanged:** in U9 series of one article with the same name overwrite each other and means and interleukin-6 series count as sources. U3 primary observable is drivers per gland, not a strict share.
 - **Gate:** no layer-1 mechanism is TESTED-PASS; 6 TESTED-FAIL, 2 TESTED-INCONCLUSIVE, the rest UNTESTED (`layers/unit_validation/GATE.md`).
 - **What would make these reads decisive:** per-donor oral-epithelium data with age (U3); counts of naive cells by decade in CMV-negative adults (U5); the NHANES high-sensitivity CRP files, public and not yet read here, with a rule frozen first (U9); the table's own reference list (U6).
+
+## U2c, second held-out read of age-dependent clone growth: after the read (iteration 124)
+
+Rule frozen in c1db83b. Verdict **NOT REPLICATED** (C-098): selected cohort MSK-IMPACT (patients; no population cohort qualified), mechanism at A0 50 misses 40-50 by -0.82, rival by -1.17; A0 40 and 60 in the log. Unit U2b lowered from PASS (fragile) to INCONCLUSIVE: one hold-out passed at the edge, one failed. Loader change after retrieval (bands without a lower age limit dropped) disclosed. Consequence for the age-growth preflight already running (iteration 122): its effect size (kappa 2.029) comes from C-093 and is now weaker support; the preflight answers only whether the sample could detect such an effect, and nothing is registered.

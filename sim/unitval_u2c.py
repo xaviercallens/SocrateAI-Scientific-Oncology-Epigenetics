@@ -78,7 +78,10 @@ def main():
     for f in ("unitval_chip_inputs.json", "unitval_chip_inputs_young.json", "unitval_chip_inputs_indep.json"):
         p = ROOT / "results" / f
         if p.exists():
-            cohorts += json.loads(p.read_text())["cohorts"]
+            cs = json.loads(p.read_text())["cohorts"]
+            for c in cs:        # added after the retrieval (input format): bands printed without a lower age limit have no midpoint and are dropped
+                c["bands"] = [b for b in c["bands"] if b.get("age_lo") is not None]
+            cohorts += cs
     c = pick(cohorts)
     if c is None:
         print("VERDICT U2c: NOT ASSESSABLE (no eligible independent cohort)")
