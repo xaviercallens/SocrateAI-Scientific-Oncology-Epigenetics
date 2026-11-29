@@ -1,0 +1,57 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "layers/schemas/l6_gate.schema.json",
+ "title": "L6 gate record",
+ "description": "Drafted 2026-11-29 by a language model, not reviewed by a human. One graded layer 6 item with the gate that decides how it may be shown. The item names the L5 slot it depends on. When that slot is below VALIDATED_EXTERNAL the item carries a refusal and its release status is population wording only, scenario only or withheld; no output is addressed to a person (layers/POLICY.md rule 4). Benefit and harm have equal weight; an item with no harm entry is incomplete. Research infrastructure only.",
+ "type": "object",
+ "required": ["contract", "synthetic", "item", "l6_slot", "l5_slot", "l5_slot_status", "population_as_studied", "certainty", "effect", "harms", "release_status", "refusal"],
+ "additionalProperties": false,
+ "properties": {
+  "contract": {"const": "l6_gate"},
+  "synthetic": {"type": "boolean"},
+  "item": {"type": "string", "minLength": 8, "description": "The intervention or exposure, named as the source names it."},
+  "l6_slot": {"type": "string", "pattern": "^l6_[a-z][a-z0-9_]*$"},
+  "l5_slot": {"type": "string", "pattern": "^l5_[a-z][a-z0-9_]*$"},
+  "l5_slot_status": {"enum": ["EMPTY", "DESIGNED", "PRIOR", "FITTED", "VALIDATED_INTERNAL", "VALIDATED_EXTERNAL"]},
+  "population_as_studied": {"type": "string", "minLength": 10},
+  "certainty": {
+   "type": "object", "required": ["design", "statement"], "additionalProperties": false,
+   "properties": {
+    "design": {"enum": ["R", "R-surrogate", "O-strong", "O-weak", "M", "H"], "description": "Label of layers/L6_prevention_early_detection/GRADING.md."},
+    "statement": {"type": "string", "minLength": 6}
+   }
+  },
+  "effect": {
+   "type": "object", "required": ["summary", "tier"], "additionalProperties": false,
+   "properties": {
+    "summary": {"type": "string", "minLength": 8},
+    "measure": {"enum": ["hazard_ratio", "risk_ratio", "odds_ratio", "absolute_difference", "none"]},
+    "value": {"type": "number"},
+    "interval": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number"}},
+    "not_a_causal_effect": {"type": "boolean"},
+    "tier": {"enum": ["A", "C", "L", "X"]}
+   }
+  },
+  "harms": {
+   "type": "object", "required": ["items", "overdiagnosis"], "additionalProperties": false,
+   "properties": {
+    "items": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 4, "not": {"pattern": "^([Nn]one|[Nn]/[Aa]|[Nn]ot applicable|-)\\.?$"}}},
+    "overdiagnosis": {"enum": ["stated", "not_retrieved", "not_applicable_by_design"]}
+   }
+  },
+  "release_status": {"enum": ["population_wording_only", "scenario_only", "withheld", "released_owner_gate"]},
+  "refusal": {
+   "type": "object", "required": ["applies", "text"], "additionalProperties": false,
+   "properties": {"applies": {"type": "boolean"}, "text": {"type": "string"}}
+  }
+ },
+ "allOf": [
+  {"if": {"properties": {"l5_slot_status": {"const": "VALIDATED_EXTERNAL"}}, "required": ["l5_slot_status"]},
+   "else": {"properties": {"release_status": {"enum": ["population_wording_only", "scenario_only", "withheld"]},
+                           "refusal": {"properties": {"applies": {"const": true}, "text": {"minLength": 40}}}}}},
+  {"if": {"properties": {"certainty": {"properties": {"design": {"enum": ["O-strong", "O-weak", "M", "H"]}}, "required": ["design"]}}, "required": ["certainty"]},
+   "then": {"properties": {"effect": {"required": ["not_a_causal_effect"], "properties": {"not_a_causal_effect": {"const": true}}}}}},
+  {"if": {"properties": {"effect": {"properties": {"measure": {"enum": ["hazard_ratio", "risk_ratio", "odds_ratio", "absolute_difference"]}}, "required": ["measure"]}}, "required": ["effect"]},
+   "then": {"properties": {"effect": {"required": ["value", "interval"]}}}}
+ ]
+}

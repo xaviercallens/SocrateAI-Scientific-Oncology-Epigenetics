@@ -60,7 +60,7 @@
   },
   {
    "id": "l1_immune_layer",
-   "title": "Immune surveillance and clearance of initiated clones (lowered from PRIOR 2026-11-28 by the main session after the critics: evidence too thin)",
+   "title": "Immune surveillance and clearance of initiated clones (lowered from PRIOR 2026-11-29 on owner decision: evidence below the PRIOR rule)",
    "kind": "mechanistic model",
    "status": "DESIGNED",
    "tier": "X",
@@ -79,7 +79,8 @@
     "docs/IMMUNITE-FACTEURS.md",
     "docs/LITTERATURE-FACTEURS-IMMUNITE.md"
    ],
-   "next_data_request": "longitudinal immune profiling before diagnosis"
+   "next_data_request": "longitudinal immune profiling before diagnosis",
+   "status_cap": "DESIGNED"
   },
   {
    "id": "l1_hallmarks_ontology",
@@ -427,6 +428,33 @@
    "id": "l1_ageing_immune_competence",
    "title": "Ageing and immune competence: age-dependent clearance multiplier k(age) on c and net g",
    "kind": "mechanistic model"
+  },
+  {
+   "status": "DESIGNED",
+   "tier": "na",
+   "depends_on": [
+    "l1_clonal_core",
+    "l1_germline_susceptibility"
+   ],
+   "inputs_needed": [
+    "the state variables table of layers/L1_general_biology/README.md",
+    "the endpoint table of each fit (death, self-reported diagnosis, registry incidence)",
+    "per-cancer fits with ledger rows"
+   ],
+   "outputs": [
+    "JSON Schema l1_params.schema.json",
+    "synthetic fixtures, two valid and eight invalid, each invalid with a stated reason and stage"
+   ],
+   "acceptance": "every instance names r, g, rho, clearance, lag or n0 with its unit, carries ranges and priors as declared assumptions of tier X, states the endpoint of the fit, offers no death-endpoint value for incidence, and never fits clearance; sim/layers_schema_check.py --selftest passes",
+   "evidence": [
+    "layers/schemas/l1_params.schema.json",
+    "layers/schemas/README.md",
+    "layers/L1_general_biology/README.md"
+   ],
+   "next_data_request": "the first real per-cancer parameter file for a cancer with a ledger fit, to test the contract on data",
+   "id": "l1_param_contract",
+   "title": "Per-cancer parameter contract from layer 1 to layers 2 and 5: names, units, declared ranges and priors, source, tier, identifiability, fit endpoint",
+   "kind": "interface contract"
   }
  ]
 }

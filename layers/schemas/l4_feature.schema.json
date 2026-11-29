@@ -1,0 +1,23 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "layers/schemas/l4_feature.schema.json",
+ "title": "L4 feature dictionary row",
+ "description": "Drafted 2026-11-29 by a language model, not reviewed by a human. One row of layers/L4_diagnostics_biomarkers/feature_dictionary.psv as an object whose keys are the twelve header columns, in the same order: feature_id, marker, class, assay, matrix, unit, timing, missingness_pattern, intended_use, leakage_risk, cards, tier. Every cell is a string. The leakage_risk cell may say none; the missingness_pattern cell may not be empty, because missingness is informative in this layer. Research infrastructure only.",
+ "type": "object",
+ "required": ["feature_id", "marker", "class", "assay", "matrix", "unit", "timing", "missingness_pattern", "intended_use", "leakage_risk", "cards", "tier"],
+ "additionalProperties": false,
+ "properties": {
+  "feature_id": {"type": "string", "pattern": "^f_[a-z0-9]+(_[a-z0-9]+)*$"},
+  "marker": {"type": "string", "minLength": 2},
+  "class": {"type": "string", "minLength": 2},
+  "assay": {"type": "string", "minLength": 2},
+  "matrix": {"type": "string", "minLength": 2},
+  "unit": {"type": "string", "minLength": 2},
+  "timing": {"type": "string", "minLength": 2},
+  "missingness_pattern": {"type": "string", "minLength": 3},
+  "intended_use": {"type": "string", "minLength": 3},
+  "leakage_risk": {"type": "string", "minLength": 3},
+  "cards": {"type": "string", "minLength": 2},
+  "tier": {"enum": ["A", "C", "L", "X"]}
+ }
+}

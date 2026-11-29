@@ -1,0 +1,596 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "layers/schemas/l1_params.schema.json",
+ "title": "L1 per-cancer parameter contract (layer 1 to layers 2 and 5)",
+ "description": "Drafted 2026-11-29 by a language model, not reviewed by a human. One instance describes the layer 1 parameters for one cancer entity. Ranges and priors are declared assumptions (tier X), not measurements. A fitted g is a net rate for the endpoint it was fitted to; a death-endpoint g is not offered as an incidence parameter (layers/L1_general_biology/README.md, endpoint table). Research infrastructure only. The semantic stage also checks hard unit bounds per parameter name, that a prior lies inside the allowed range, and (for real instances) that a ledger row exists and does not name a different endpoint.",
+ "type": "object",
+ "required": [
+  "contract",
+  "schema_version",
+  "synthetic",
+  "drafted_note",
+  "cancer",
+  "l2_slot",
+  "parameters"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "contract": {
+   "const": "l1_params"
+  },
+  "schema_version": {
+   "type": "string",
+   "pattern": "^1\\.[0-9]+\\.[0-9]+$"
+  },
+  "synthetic": {
+   "type": "boolean"
+  },
+  "drafted_note": {
+   "type": "string",
+   "pattern": "^Drafted 2026-[0-9]{2}-[0-9]{2} by a language model, not reviewed by a human\\."
+  },
+  "cancer": {
+   "type": "string",
+   "pattern": "^[a-z][a-z0-9_]*$"
+  },
+  "l2_slot": {
+   "type": "string",
+   "pattern": "^l2_[a-z][a-z0-9_]*$"
+  },
+  "parameters": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "$ref": "#/$defs/parameter"
+   }
+  }
+ },
+ "$defs": {
+  "parameter": {
+   "type": "object",
+   "required": [
+    "name",
+    "unit",
+    "value",
+    "interval",
+    "allowed_range",
+    "prior",
+    "fit_status",
+    "source",
+    "tier",
+    "identifiability",
+    "endpoint",
+    "incidence_use"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "name": {
+     "enum": [
+      "r",
+      "g",
+      "rho",
+      "clearance",
+      "lag",
+      "n0"
+     ],
+     "description": "r initiation, g net growth of an initiated clone, rho conversion, clearance extra loss, lag years to the endpoint of the fit, n0 initiated cells at birth (germline carriers)."
+    },
+    "unit": {
+     "enum": [
+      "per year",
+      "years",
+      "count"
+     ]
+    },
+    "value": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "interval": {
+     "anyOf": [
+      {
+       "type": "null"
+      },
+      {
+       "type": "array",
+       "minItems": 2,
+       "maxItems": 2,
+       "items": {
+        "type": "number"
+       }
+      }
+     ]
+    },
+    "allowed_range": {
+     "type": "object",
+     "required": [
+      "min",
+      "max",
+      "declared_as",
+      "tier",
+      "basis"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "min": {
+       "type": "number"
+      },
+      "max": {
+       "type": "number"
+      },
+      "declared_as": {
+       "const": "assumption"
+      },
+      "tier": {
+       "const": "X"
+      },
+      "basis": {
+       "type": "string",
+       "minLength": 20,
+       "description": "Why this range: a sentence naming the unit reasoning (for example a rate per year above zero and below a stated maximum). The range stays an assumption, tier X."
+      }
+     }
+    },
+    "prior": {
+     "type": "object",
+     "required": [
+      "family",
+      "parameters",
+      "declared_as",
+      "tier"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "family": {
+       "enum": [
+        "none",
+        "uniform",
+        "loguniform",
+        "normal",
+        "lognormal"
+       ]
+      },
+      "parameters": {
+       "type": "object",
+       "additionalProperties": {
+        "type": "number"
+       }
+      },
+      "declared_as": {
+       "const": "assumption"
+      },
+      "tier": {
+       "const": "X"
+      }
+     },
+     "allOf": [
+      {
+       "if": {
+        "properties": {
+         "family": {
+          "enum": [
+           "uniform",
+           "loguniform"
+          ]
+         }
+        },
+        "required": [
+         "family"
+        ]
+       },
+       "then": {
+        "properties": {
+         "parameters": {
+          "required": [
+           "low",
+           "high"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "if": {
+        "properties": {
+         "family": {
+          "enum": [
+           "normal",
+           "lognormal"
+          ]
+         }
+        },
+        "required": [
+         "family"
+        ]
+       },
+       "then": {
+        "properties": {
+         "parameters": {
+          "required": [
+           "mu",
+           "sigma"
+          ]
+         }
+        }
+       }
+      }
+     ]
+    },
+    "fit_status": {
+     "enum": [
+      "unfitted",
+      "prior_only",
+      "fitted_descriptive"
+     ]
+    },
+    "source": {
+     "type": "object",
+     "required": [
+      "kind",
+      "ids"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "kind": {
+       "enum": [
+        "none",
+        "ledger",
+        "pmid",
+        "doi",
+        "repository_path"
+       ]
+      },
+      "ids": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "minLength": 3
+       }
+      }
+     }
+    },
+    "tier": {
+     "enum": [
+      "A",
+      "C",
+      "L",
+      "X"
+     ]
+    },
+    "identifiability": {
+     "type": "object",
+     "required": [
+      "identifiable",
+      "note"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "identifiable": {
+       "type": "boolean"
+      },
+      "note": {
+       "type": "string",
+       "minLength": 12
+      }
+     }
+    },
+    "endpoint": {
+     "enum": [
+      "none",
+      "incidence",
+      "registry_incidence",
+      "self_report_diagnosis",
+      "death"
+     ],
+     "description": "The endpoint the value was fitted to. none means no fit."
+    },
+    "incidence_use": {
+     "enum": [
+      "offered",
+      "not_offered"
+     ]
+    },
+    "net_rate_note": {
+     "type": "string",
+     "minLength": 30,
+     "pattern": "[Nn]et rate"
+    }
+   },
+   "allOf": [
+    {
+     "if": {
+      "properties": {
+       "name": {
+        "enum": [
+         "r",
+         "g",
+         "rho",
+         "clearance"
+        ]
+       }
+      },
+      "required": [
+       "name"
+      ]
+     },
+     "then": {
+      "properties": {
+       "unit": {
+        "const": "per year"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "name": {
+        "const": "lag"
+       }
+      },
+      "required": [
+       "name"
+      ]
+     },
+     "then": {
+      "properties": {
+       "unit": {
+        "const": "years"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "name": {
+        "const": "n0"
+       }
+      },
+      "required": [
+       "name"
+      ]
+     },
+     "then": {
+      "properties": {
+       "unit": {
+        "const": "count"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "name": {
+        "const": "clearance"
+       }
+      },
+      "required": [
+       "name"
+      ]
+     },
+     "then": {
+      "properties": {
+       "fit_status": {
+        "enum": [
+         "unfitted",
+         "prior_only"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "fit_status": {
+        "const": "unfitted"
+       }
+      },
+      "required": [
+       "fit_status"
+      ]
+     },
+     "then": {
+      "properties": {
+       "value": {
+        "type": "null"
+       },
+       "interval": {
+        "type": "null"
+       },
+       "endpoint": {
+        "const": "none"
+       },
+       "incidence_use": {
+        "const": "not_offered"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "fit_status": {
+        "const": "prior_only"
+       }
+      },
+      "required": [
+       "fit_status"
+      ]
+     },
+     "then": {
+      "properties": {
+       "value": {
+        "type": "null"
+       },
+       "interval": {
+        "type": "null"
+       },
+       "endpoint": {
+        "const": "none"
+       },
+       "incidence_use": {
+        "const": "not_offered"
+       },
+       "tier": {
+        "enum": [
+         "L",
+         "X"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "fit_status": {
+        "const": "fitted_descriptive"
+       }
+      },
+      "required": [
+       "fit_status"
+      ]
+     },
+     "then": {
+      "required": [
+       "net_rate_note"
+      ],
+      "properties": {
+       "value": {
+        "type": "number"
+       },
+       "interval": {
+        "type": "array"
+       },
+       "tier": {
+        "enum": [
+         "A",
+         "C"
+        ]
+       },
+       "endpoint": {
+        "enum": [
+         "incidence",
+         "registry_incidence",
+         "self_report_diagnosis",
+         "death"
+        ]
+       },
+       "source": {
+        "properties": {
+         "kind": {
+          "const": "ledger"
+         },
+         "ids": {
+          "minItems": 1,
+          "items": {
+           "pattern": "^[ACLX]-[0-9]+$"
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "endpoint": {
+        "const": "death"
+       }
+      },
+      "required": [
+       "endpoint"
+      ]
+     },
+     "then": {
+      "required": [
+       "net_rate_note"
+      ],
+      "properties": {
+       "incidence_use": {
+        "const": "not_offered"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "endpoint": {
+        "const": "self_report_diagnosis"
+       }
+      },
+      "required": [
+       "endpoint"
+      ]
+     },
+     "then": {
+      "properties": {
+       "incidence_use": {
+        "const": "not_offered"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "source": {
+        "properties": {
+         "kind": {
+          "const": "pmid"
+         }
+        },
+        "required": [
+         "kind"
+        ]
+       }
+      },
+      "required": [
+       "source"
+      ]
+     },
+     "then": {
+      "properties": {
+       "source": {
+        "properties": {
+         "ids": {
+          "minItems": 1,
+          "items": {
+           "pattern": "^PMID:[0-9]+$"
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "endpoint": {
+        "const": "death"
+       }
+      },
+      "required": [
+       "endpoint"
+      ]
+     },
+     "then": {
+      "properties": {
+       "net_rate_note": {
+        "pattern": "[Dd]eath"
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

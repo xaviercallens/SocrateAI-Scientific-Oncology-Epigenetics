@@ -86,3 +86,9 @@ change the rule to pass.
 **What happened.** On 2026-11-28 two units (cancers_a_r2 and l6_r2) wrote the same L6 cards (sarcoma, biliary, anal, skin_non_melanoma) at the same time. The later write used `cat >` with no check, and the directory was untracked, so the first unit's text was lost. Its slot evidence kept PMIDs that no card records. Separately, several updates files rewrite the same `depends_on` and `evidence` lists in full, so the result depends on the merge order.
 
 **Rule.** (1) Each unit owns its file names; a unit never overwrites a file it did not create (test for existence, append a section instead). (2) The orchestrator states a merge order for updates files that replace lists. (3) Every PMID in a slot's evidence must appear in a file listed in that slot, and this is checked after the merge.
+
+## LL-10. A merged update file must not be applied twice; an owner decision needs a lock
+
+**What happened.** On 2026-11-29 the owner decided that 24 slots stay DESIGNED. The next workflow's merge step replayed every earlier update file (the merger was documented as idempotent). The merger refused to lower a status but not to raise one, so 19 of the lowered slots went back to PRIOR and the validator still said ACCEPTED. The run's own record caught it.
+
+**Rule.** (1) After an ACCEPTED merge the main session moves the applied update files to `results/layers_updates/applied/`; a merge step applies only new files. (2) An owner decision on a status is written as `status_cap` in the manifest; `apply_updates.py` refuses to raise above it and `validate.py` rejects a status above its cap. (3) "Idempotent" is a property to test, not to state: the regression test is to replay all old files and count capped slots that moved (must be 0).

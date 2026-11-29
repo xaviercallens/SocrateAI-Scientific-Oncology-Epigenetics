@@ -80,6 +80,8 @@ def check_slot(layer, s, ledger, errs):
                 errs.append(f"{sid}: evidence path {e} not found")
     if layer in STRICT_LAYERS and r > RANK["PRIOR"] and not s.get("validation_card"):
         errs.append(f"{sid}: layer 5/6 above PRIOR needs a validation_card path")
+    if s.get("status_cap") and (s["status_cap"] not in RANK or r > RANK[s["status_cap"]]):
+        errs.append(f"{sid}: status {st} above owner cap {s.get('status_cap')}")
     if s.get("validation_card") and not (ROOT / s["validation_card"]).exists():
         errs.append(f"{sid}: validation_card {s['validation_card']} not found")
 
@@ -178,6 +180,8 @@ def selftest():
     m = {"L2": {"layer": "L2", "title": "t", "version": "0", "purpose": "p", "slots": [{**base, "id": "a", "depends_on": ["b"]}, {**base, "id": "b", "depends_on": ["a"]}]}}
     e, _ = check_all(m, led)
     ok.append(any("cycle" in x for x in e))
+    ok.append(bool(X.advice_hits("SBRT 36.25 Gy in 5 fractions")) and bool(X.advice_hits("given 75 mg/m2")) and not X.advice_hits("linear dose response below 0.1 Gy"))
+    ok.append(any("owner cap" in e for e in run(status="PRIOR", status_cap="DESIGNED", **full)))
     ok.append(any(re.search(p, "you should take aspirin", re.I) for p in ADVICE) and not NEG.search("you should take aspirin"))
     print("selftest:", ok)
     print("SELFTEST", "PASS" if all(ok) else "FAIL")

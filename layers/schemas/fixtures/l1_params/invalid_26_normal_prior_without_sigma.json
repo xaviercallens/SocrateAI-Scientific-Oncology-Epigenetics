@@ -1,0 +1,195 @@
+{
+ "fixture": {
+  "synthetic": true,
+  "label": "synthetic fixture; no real data, no person; Drafted 2026-11-29 by a language model, not reviewed by a human.",
+  "expect": "invalid",
+  "reason": "a normal prior needs mu and sigma",
+  "stage": "schema",
+  "error_contains": "required property 'sigma'"
+ },
+ "instance": {
+  "contract": "l1_params",
+  "schema_version": "1.0.0",
+  "synthetic": true,
+  "drafted_note": "Drafted 2026-11-29 by a language model, not reviewed by a human.",
+  "cancer": "colorectal",
+  "l2_slot": "l2_colorectal",
+  "parameters": [
+   {
+    "name": "r",
+    "unit": "per year",
+    "value": null,
+    "interval": null,
+    "allowed_range": {
+     "min": 0.0,
+     "max": 1.0,
+     "declared_as": "assumption",
+     "tier": "X",
+     "basis": "synthetic fixture: a rate per year above zero and below one per year, a loose bound for an initiation rate"
+    },
+    "prior": {
+     "family": "normal",
+     "parameters": {
+      "mu": 0.01
+     },
+     "declared_as": "assumption",
+     "tier": "X"
+    },
+    "fit_status": "unfitted",
+    "source": {
+     "kind": "none",
+     "ids": []
+    },
+    "tier": "X",
+    "identifiability": {
+     "identifiable": false,
+     "note": "no fit, identifiability not assessed"
+    },
+    "endpoint": "none",
+    "incidence_use": "not_offered"
+   },
+   {
+    "name": "g",
+    "unit": "per year",
+    "value": 0.05,
+    "interval": [
+     0.03,
+     0.08
+    ],
+    "allowed_range": {
+     "min": -1.0,
+     "max": 1.0,
+     "declared_as": "assumption",
+     "tier": "X",
+     "basis": "synthetic fixture: a net growth rate per year may be negative (net loss) or positive; bound of one per year is a loose limit"
+    },
+    "prior": {
+     "family": "uniform",
+     "parameters": {
+      "low": -0.2,
+      "high": 0.5
+     },
+     "declared_as": "assumption",
+     "tier": "X"
+    },
+    "fit_status": "fitted_descriptive",
+    "source": {
+     "kind": "ledger",
+     "ids": [
+      "C-999"
+     ]
+    },
+    "tier": "C",
+    "identifiability": {
+     "identifiable": false,
+     "note": "only a combination of r, g and rho is identifiable from age at death"
+    },
+    "endpoint": "death",
+    "incidence_use": "not_offered",
+    "net_rate_note": "synthetic: net rate for a death endpoint; lag absorbs survival after diagnosis"
+   },
+   {
+    "name": "rho",
+    "unit": "per year",
+    "value": null,
+    "interval": null,
+    "allowed_range": {
+     "min": 0.0,
+     "max": 1.0,
+     "declared_as": "assumption",
+     "tier": "X",
+     "basis": "synthetic fixture: a conversion rate per year above zero and below one per year"
+    },
+    "prior": {
+     "family": "loguniform",
+     "parameters": {
+      "low": 1e-09,
+      "high": 0.1
+     },
+     "declared_as": "assumption",
+     "tier": "X"
+    },
+    "fit_status": "unfitted",
+    "source": {
+     "kind": "none",
+     "ids": []
+    },
+    "tier": "X",
+    "identifiability": {
+     "identifiable": false,
+     "note": "no fit, identifiability not assessed"
+    },
+    "endpoint": "none",
+    "incidence_use": "not_offered"
+   },
+   {
+    "name": "clearance",
+    "unit": "per year",
+    "value": null,
+    "interval": null,
+    "allowed_range": {
+     "min": -1.0,
+     "max": 1.0,
+     "declared_as": "assumption",
+     "tier": "X",
+     "basis": "synthetic fixture: an extra loss rate per year; folded into g in the layer 1 README, so only a prior is declared"
+    },
+    "prior": {
+     "family": "uniform",
+     "parameters": {
+      "low": 0.0,
+      "high": 0.5
+     },
+     "declared_as": "assumption",
+     "tier": "X"
+    },
+    "fit_status": "unfitted",
+    "source": {
+     "kind": "none",
+     "ids": []
+    },
+    "tier": "X",
+    "identifiability": {
+     "identifiable": false,
+     "note": "no fit, identifiability not assessed"
+    },
+    "endpoint": "none",
+    "incidence_use": "not_offered"
+   },
+   {
+    "name": "lag",
+    "unit": "years",
+    "value": null,
+    "interval": null,
+    "allowed_range": {
+     "min": 0.0,
+     "max": 100.0,
+     "declared_as": "assumption",
+     "tier": "X",
+     "basis": "synthetic fixture: years from first malignant cell to the endpoint, between zero and a human lifetime"
+    },
+    "prior": {
+     "family": "uniform",
+     "parameters": {
+      "low": 0.0,
+      "high": 40.0
+     },
+     "declared_as": "assumption",
+     "tier": "X"
+    },
+    "fit_status": "unfitted",
+    "source": {
+     "kind": "none",
+     "ids": []
+    },
+    "tier": "X",
+    "identifiability": {
+     "identifiable": false,
+     "note": "no fit, identifiability not assessed"
+    },
+    "endpoint": "none",
+    "incidence_use": "not_offered"
+   }
+  ]
+ }
+}

@@ -4,7 +4,7 @@
     python3 -P layers/core/apply_updates.py results/layers_updates/*.json
 Each file: a JSON list of {"layer": "L2_cancer_organ_models", "id": "l2_lung", ...fields}. Existing slot: only the fields given are replaced
 (status, tier, evidence, title, inputs_needed, outputs, acceptance, next_data_request, validation_card, depends_on). Missing slot: created, needs all required
-fields. A status may never be lowered by an update and never raised above PRIOR here (FITTED and above only come from a ledger row written by the main session).
+fields. A slot with a status_cap (set by the owner through the main session) is never raised above it and keeps its title. Update files already merged live in results/layers_updates/applied/ and are not applied again. A status may never be lowered by an update and never raised above PRIOR here (FITTED and above only come from a ledger row written by the main session).
 """
 import json, sys, shutil
 from pathlib import Path
@@ -32,6 +32,10 @@ def main(paths):
             new_status = u.get("status")
             if new_status and V.RANK.get(new_status, 99) > V.RANK["PRIOR"]:
                 notes.append(f"{p}: {sid} status {new_status} refused (agents may set at most PRIOR)"); u = {k: v for k, v in u.items() if k != "status"}
+            if cur is not None and cur.get("status_cap") and u.get("status") and V.RANK.get(u["status"], 99) > V.RANK[cur["status_cap"]]:
+                notes.append(f"{p}: {sid} status {u['status']} refused (owner cap {cur['status_cap']})"); u = {k: v for k, v in u.items() if k != "status"}
+            if cur is not None and cur.get("status_cap"):
+                u = {k: v for k, v in u.items() if k != "title"}
             if cur is None:
                 base = dict(status="EMPTY", tier="na", depends_on=[], inputs_needed=[], outputs=[], acceptance="", evidence=[], next_data_request="")
                 base.update({k: v for k, v in u.items() if k in EDITABLE or k == "id"})

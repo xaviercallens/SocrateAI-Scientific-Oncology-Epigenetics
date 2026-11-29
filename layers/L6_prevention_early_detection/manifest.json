@@ -673,7 +673,8 @@
    "next_data_request": "trial or registry-linked evidence of effect and harm for prevention and early-detection items in thyroid",
    "id": "l6_thyroid",
    "title": "Prevention and early detection card: thyroid (lowered from PRIOR 2026-11-29 on owner decision: evidence below the PRIOR rule)",
-   "kind": "cancer card"
+   "kind": "cancer card",
+   "status_cap": "DESIGNED"
   },
   {
    "status": "DESIGNED",
@@ -708,7 +709,8 @@
    "next_data_request": "trial or registry-linked evidence of effect and harm for prevention and early-detection items in melanoma",
    "id": "l6_melanoma",
    "title": "Prevention and early detection card: melanoma (lowered from PRIOR 2026-11-29 on owner decision: evidence below the PRIOR rule)",
-   "kind": "cancer card"
+   "kind": "cancer card",
+   "status_cap": "DESIGNED"
   },
   {
    "status": "DESIGNED",
@@ -745,7 +747,8 @@
    "next_data_request": "trial or registry-linked evidence of effect and harm for prevention and early-detection items in head and neck",
    "id": "l6_head_neck",
    "title": "Prevention and early detection card: head and neck (lowered from PRIOR 2026-11-29 on owner decision: evidence below the PRIOR rule)",
-   "kind": "cancer card"
+   "kind": "cancer card",
+   "status_cap": "DESIGNED"
   },
   {
    "status": "PRIOR",
@@ -838,7 +841,8 @@
    "next_data_request": "attributable fractions and intervention-effect estimates on lymphoma incidence or mortality; trial or registry-linked evidence for any screening candidate",
    "id": "l6_lymphoma",
    "title": "Prevention and early detection card: lymphoma (evidence-graded items, benefits and harms at equal weight) (lowered from PRIOR 2026-11-29 on owner decision: evidence below the PRIOR rule)",
-   "kind": "cancer card"
+   "kind": "cancer card",
+   "status_cap": "DESIGNED"
   },
   {
    "status": "PRIOR",
@@ -1525,6 +1529,32 @@
    "id": "l6_behaviour_change",
    "title": "Behaviour change, implementation and cost-effectiveness for a stratum acting on a pathway",
    "kind": "programme"
+  },
+  {
+   "status": "DESIGNED",
+   "tier": "na",
+   "depends_on": [
+    "l6_evidence_grading",
+    "l5_io_contract"
+   ],
+   "inputs_needed": [
+    "grading scheme of layers/L6_prevention_early_detection/GRADING.md",
+    "status of the named layer 5 slot in its manifest"
+   ],
+   "outputs": [
+    "JSON Schema l6_gate.schema.json",
+    "synthetic fixtures, two valid and ten invalid"
+   ],
+   "acceptance": "every gate names an existing layer 5 slot and a layer 6 slot; below VALIDATED_EXTERNAL the refusal applies and release status is population wording only, scenario only or withheld; observational items carry not_a_causal_effect; a declared slot status above the manifest status is rejected; sim/layers_schema_check.py --selftest passes",
+   "evidence": [
+    "layers/schemas/l6_gate.schema.json",
+    "layers/schemas/README.md",
+    "layers/L6_prevention_early_detection/GRADING.md"
+   ],
+   "next_data_request": "one layer 6 card converted to gate records, to test that harms and populations survive the conversion",
+   "id": "l6_gate_contract",
+   "title": "Gate record contract: item, population as studied, certainty, harms, release status, and a refusal when the layer 5 slot is below VALIDATED_EXTERNAL",
+   "kind": "interface contract"
   }
  ]
 }

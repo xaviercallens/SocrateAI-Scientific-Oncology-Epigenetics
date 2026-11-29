@@ -1,0 +1,170 @@
+[
+ {
+  "layer": "L1_general_biology",
+  "id": "l1_param_contract",
+  "title": "Per-cancer parameter contract from layer 1 to layers 2 and 5: names, units, declared ranges and priors, source, tier, identifiability, fit endpoint",
+  "kind": "interface contract",
+  "status": "DESIGNED",
+  "tier": "na",
+  "depends_on": [
+   "l1_clonal_core",
+   "l1_germline_susceptibility"
+  ],
+  "inputs_needed": [
+   "the state variables table of layers/L1_general_biology/README.md",
+   "the endpoint table of each fit (death, self-reported diagnosis, registry incidence)",
+   "per-cancer fits with ledger rows"
+  ],
+  "outputs": [
+   "JSON Schema l1_params.schema.json",
+   "synthetic fixtures, two valid and eight invalid, each invalid with a stated reason and stage"
+  ],
+  "acceptance": "every instance names r, g, rho, clearance, lag or n0 with its unit, carries ranges and priors as declared assumptions of tier X, states the endpoint of the fit, offers no death-endpoint value for incidence, and never fits clearance; sim/layers_schema_check.py --selftest passes",
+  "evidence": [
+   "layers/schemas/l1_params.schema.json",
+   "layers/schemas/README.md",
+   "layers/L1_general_biology/README.md"
+  ],
+  "next_data_request": "the first real per-cancer parameter file for a cancer with a ledger fit, to test the contract on data"
+ },
+ {
+  "layer": "L3_treatments",
+  "id": "l3_entry_contract",
+  "title": "Treatment entry contract: family, lever, evidence level, study type, effect with certainty, harms at equal weight, interactions, source with tier",
+  "kind": "interface contract",
+  "status": "DESIGNED",
+  "tier": "na",
+  "depends_on": [
+   "l3_lever_taxonomy"
+  ],
+  "inputs_needed": [
+   "the lever taxonomy and evidence levels of layers/L3_treatments/README.md",
+   "family cards with their retrieved sources"
+  ],
+  "outputs": [
+   "JSON Schema l3_treatment_entry.schema.json",
+   "synthetic fixtures, two valid and ten invalid"
+  ],
+  "acceptance": "conventional, traditional, alternative and supportive entries share one field set and one harm requirement; the schema has no dose and no ranking field; evidence level and study type agree; tier L entries are retrieved; sim/layers_schema_check.py --selftest passes",
+  "evidence": [
+   "layers/schemas/l3_treatment_entry.schema.json",
+   "layers/schemas/README.md",
+   "layers/L3_treatments/LEVERS.md"
+  ],
+  "next_data_request": "one family card converted to entries, to test that no row is lost or invented"
+ },
+ {
+  "layer": "L4_diagnostics_biomarkers",
+  "id": "l4_feature_contract",
+  "title": "Feature row contract matching feature_dictionary.psv, with checks of the card references",
+  "kind": "interface contract",
+  "status": "DESIGNED",
+  "tier": "na",
+  "depends_on": [
+   "l4_feature_dictionary"
+  ],
+  "inputs_needed": [
+   "layers/L4_diagnostics_biomarkers/feature_dictionary.psv",
+   "L4 card file names"
+  ],
+  "outputs": [
+   "JSON Schema l4_feature.schema.json",
+   "synthetic fixtures, two valid and seven invalid"
+  ],
+  "acceptance": "every row of the dictionary conforms (24 of 24 today), feature ids follow the f_ pattern, tier is A, C, L or X, missingness is described, card references resolve; sim/layers_schema_check.py --selftest passes",
+  "evidence": [
+   "layers/schemas/l4_feature.schema.json",
+   "layers/L4_diagnostics_biomarkers/feature_dictionary.psv",
+   "layers/schemas/README.md"
+  ],
+  "next_data_request": "a second cohort's feature list, to test whether the twelve columns suffice"
+ },
+ {
+  "layer": "L5_risk_estimation",
+  "id": "l5_io_contract",
+  "title": "Model input and output contracts: feature ids that exist in layer 4, parameters that exist in layer 1, probability with horizon, interval, calibration status and release gate",
+  "kind": "interface contract",
+  "status": "DESIGNED",
+  "tier": "na",
+  "depends_on": [
+   "l5_validation_framework",
+   "l5_methods_stack",
+   "l4_feature_dictionary",
+   "l1_param_contract"
+  ],
+  "inputs_needed": [
+   "feature dictionary",
+   "layer 1 parameter contract",
+   "the release gate table of layers/L5_risk_estimation/VALIDATION.md"
+  ],
+  "outputs": [
+   "JSON Schema l5_model_inputs.schema.json and l5_model_outputs.schema.json",
+   "synthetic fixtures, two valid and seven or more invalid per file"
+  ],
+  "acceptance": "an input file naming an unknown feature id or parameter is rejected; an incidence model refuses a death-endpoint parameter; below VALIDATED_EXTERNAL the output is a population stratum with release status specification or scenario only; sim/layers_schema_check.py --selftest passes",
+  "evidence": [
+   "layers/schemas/l5_model_inputs.schema.json",
+   "layers/schemas/l5_model_outputs.schema.json",
+   "layers/schemas/README.md",
+   "layers/L5_risk_estimation/VALIDATION.md"
+  ],
+  "next_data_request": "the first real model specification written as an input file, to test the cross-checks on a real card"
+ },
+ {
+  "layer": "L6_prevention_early_detection",
+  "id": "l6_gate_contract",
+  "title": "Gate record contract: item, population as studied, certainty, harms, release status, and a refusal when the layer 5 slot is below VALIDATED_EXTERNAL",
+  "kind": "interface contract",
+  "status": "DESIGNED",
+  "tier": "na",
+  "depends_on": [
+   "l6_evidence_grading",
+   "l5_io_contract"
+  ],
+  "inputs_needed": [
+   "grading scheme of layers/L6_prevention_early_detection/GRADING.md",
+   "status of the named layer 5 slot in its manifest"
+  ],
+  "outputs": [
+   "JSON Schema l6_gate.schema.json",
+   "synthetic fixtures, two valid and ten invalid"
+  ],
+  "acceptance": "every gate names an existing layer 5 slot and a layer 6 slot; below VALIDATED_EXTERNAL the refusal applies and release status is population wording only, scenario only or withheld; observational items carry not_a_causal_effect; a declared slot status above the manifest status is rejected; sim/layers_schema_check.py --selftest passes",
+  "evidence": [
+   "layers/schemas/l6_gate.schema.json",
+   "layers/schemas/README.md",
+   "layers/L6_prevention_early_detection/GRADING.md"
+  ],
+  "next_data_request": "one layer 6 card converted to gate records, to test that harms and populations survive the conversion"
+ },
+ {
+  "layer": "L5_risk_estimation",
+  "id": "cross_layer_checker",
+  "title": "Stdlib checker for the interface contracts: schema, semantic and cross-reference stages, fixtures with stated rejection reasons, negative and mutation controls",
+  "kind": "method",
+  "status": "DESIGNED",
+  "tier": "na",
+  "depends_on": [
+   "l1_param_contract",
+   "l3_entry_contract",
+   "l4_feature_contract",
+   "l5_io_contract",
+   "l6_gate_contract"
+  ],
+  "inputs_needed": [
+   "the seven schema files",
+   "fixtures under layers/schemas/fixtures",
+   "the manifests, the feature dictionary, the L2 cards and results/layers_l1_germline_schema.json"
+  ],
+  "outputs": [
+   "a report of findings on real files (7 L2 card findings today)",
+   "a pass or fail self-test"
+  ],
+  "acceptance": "--selftest passes and fails when a fixture that should be rejected is accepted, is rejected at another stage or for another stated reason; the default run reports every real-file finding without editing any file",
+  "evidence": [
+   "sim/layers_schema_check.py",
+   "layers/schemas/README.md"
+  ],
+  "next_data_request": "run the checker in the merge step of the next layers run and add every new machine-readable file to its discovery"
+ }
+]

@@ -1209,6 +1209,31 @@
    "id": "l4_mced_classifier",
    "title": "Multi-cancer early detection classifier: signal and tissue-of-origin, cross-cancer PPV",
    "kind": "model"
+  },
+  {
+   "status": "DESIGNED",
+   "tier": "na",
+   "depends_on": [
+    "l4_feature_dictionary"
+   ],
+   "inputs_needed": [
+    "layers/L4_diagnostics_biomarkers/feature_dictionary.psv",
+    "L4 card file names"
+   ],
+   "outputs": [
+    "JSON Schema l4_feature.schema.json",
+    "synthetic fixtures, two valid and seven invalid"
+   ],
+   "acceptance": "every row of the dictionary conforms (24 of 24 today), feature ids follow the f_ pattern, tier is A, C, L or X, missingness is described, card references resolve; sim/layers_schema_check.py --selftest passes",
+   "evidence": [
+    "layers/schemas/l4_feature.schema.json",
+    "layers/L4_diagnostics_biomarkers/feature_dictionary.psv",
+    "layers/schemas/README.md"
+   ],
+   "next_data_request": "a second cohort's feature list, to test whether the twelve columns suffice",
+   "id": "l4_feature_contract",
+   "title": "Feature row contract matching feature_dictionary.psv, with checks of the card references",
+   "kind": "interface contract"
   }
  ]
 }

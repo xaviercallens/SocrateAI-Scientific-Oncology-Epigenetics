@@ -32,6 +32,9 @@ PATTERNS = [
     r"\bvous devez (prendre|arr[êe]ter|manger|[ée]viter|faire)\b",
     r"\bnous recommandons (aux|à) (patients|personnes|femmes|hommes)\b",
     r"\bguaranteed\b",
+    r"\b\d+([.,]\d+)? ?Gy in \d+ fractions\b",
+    r"\b\d+([.,]\d+)? ?(mg|mcg|µg|g) ?/ ?(m2|m²|kg)\b",
+    r"\b(twice|once|three times) (daily|a day)\b",
     r"\brecommended for (high-risk )?(patients|women|men|people|individuals)\b",
 ]
 NEG_WORDS = re.compile(r"\b(no|not|never|without|aucun|aucune|jamais|rejects?|forbids?|forbidden|interdit|exclude[sd]?|refuse[sd]?)\b|\bne \w+ pas\b", re.I)

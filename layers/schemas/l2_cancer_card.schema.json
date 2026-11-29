@@ -1,0 +1,29 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "layers/schemas/l2_cancer_card.schema.json",
+ "title": "L2 cancer card front matter",
+ "description": "Drafted 2026-11-29 by a language model, not reviewed by a human. Describes the front matter of a layer 2 card file after parsing (sim/layers_schema_check.py parse_l2_card): the Drafted line, the title, the status line, the section list and the parameter names of the table 'Mapping to layer-1 parameters'. The cards carry no YAML block today; the parser reads the same facts from the markdown. Parameter names must belong to the L1 contract (l1_params.schema.json). Research infrastructure only.",
+ "type": "object",
+ "required": ["contract", "synthetic", "file", "slot", "drafted_marker", "title", "status_kind", "status_target", "has_tier_legend", "sections", "mapping_params", "has_mapping_section", "has_refutation_section", "has_sources_section"],
+ "additionalProperties": false,
+ "properties": {
+  "contract": {"const": "l2_cancer_card"},
+  "synthetic": {"type": "boolean"},
+  "file": {"type": "string", "pattern": "^layers/L2_cancer_organ_models/cards/[a-z0-9_]+\\.md$"},
+  "slot": {"type": "string", "pattern": "^l2_[a-z][a-z0-9_]*$"},
+  "drafted_marker": {"const": true, "description": "The first line starts with: Drafted <date> by a language model, not reviewed by a human."},
+  "title": {"type": "string", "minLength": 5},
+  "status_kind": {"enum": ["status_target", "target_status", "status"], "description": "Which wording the card uses for its status line; all three occur in the existing cards."},
+  "status_target": {"enum": ["EMPTY", "DESIGNED", "PRIOR", "FITTED"], "description": "The card never claims VALIDATED_INTERNAL or VALIDATED_EXTERNAL."},
+  "has_tier_legend": {"const": true},
+  "sections": {"type": "array", "minItems": 5, "items": {"type": "string", "minLength": 3}},
+  "mapping_params": {
+   "type": "array", "minItems": 1,
+   "items": {"enum": ["r", "g", "rho", "clearance", "lag", "n0"]},
+   "allOf": [{"contains": {"const": "r"}}, {"contains": {"const": "g"}}, {"contains": {"const": "rho"}}, {"contains": {"const": "lag"}}]
+  },
+  "has_mapping_section": {"const": true},
+  "has_refutation_section": {"const": true},
+  "has_sources_section": {"const": true}
+ }
+}

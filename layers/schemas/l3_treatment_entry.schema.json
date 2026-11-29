@@ -1,0 +1,555 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "layers/schemas/l3_treatment_entry.schema.json",
+ "title": "L3 treatment entry",
+ "description": "Drafted 2026-11-29 by a language model, not reviewed by a human. One row of a layer 3 family or cancer card in machine-readable form. Conventional, traditional, alternative and supportive entries use the same required fields (equal rigour rule, layers/L3_treatments/README.md); the schema checks that the harm fields are present and not a bare none, it cannot check that harm evidence is as complete as benefit evidence (the card harm-gap block, sim/layers_gl3_harm_gap.py, lists that). There is deliberately no dose field and no ranking field, and the checker lints every text field for dose and advice phrasing. The lever is a mapping assumption: the mapping is not testable in C2 (no post-diagnosis state); treatment levers use g_tumour, never the fitted C2 g (E47, C-068).",
+ "type": "object",
+ "required": [
+  "contract",
+  "synthetic",
+  "entry_id",
+  "treatment",
+  "family",
+  "card",
+  "lever",
+  "lever_is_mapping_assumption",
+  "mapping_testable_in_c2",
+  "evidence_level",
+  "study_type",
+  "population_studied",
+  "effect",
+  "harms",
+  "interactions",
+  "source",
+  "cancer",
+  "setting",
+  "line",
+  "endpoint",
+  "comparator",
+  "biomarker_stratum",
+  "trial_id"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "contract": {
+   "const": "l3_treatment_entry"
+  },
+  "synthetic": {
+   "type": "boolean"
+  },
+  "entry_id": {
+   "type": "string",
+   "pattern": "^l3e_[a-z0-9_]+$"
+  },
+  "treatment": {
+   "type": "string",
+   "minLength": 3,
+   "description": "Agent or procedure class as named in the source. Never a regimen for a person."
+  },
+  "family": {
+   "enum": [
+    "conventional",
+    "traditional",
+    "alternative",
+    "supportive"
+   ]
+  },
+  "card": {
+   "type": "string",
+   "pattern": "^layers/L3_treatments/(families|cards)/[a-z0-9_]+\\.md$"
+  },
+  "lever": {
+   "enum": [
+    "r",
+    "g_tumour",
+    "kill",
+    "cure_fraction",
+    "rho",
+    "c",
+    "N",
+    "s",
+    "k",
+    "m(t)",
+    "h",
+    "b",
+    "lag",
+    "unmapped"
+   ],
+   "description": "Symbol of the L3 lever taxonomy (layers/L3_treatments/README.md and LEVERS.md); g_tumour is the on-treatment tumour growth term, never the fitted C2 g; kill and cure_fraction are the readings the cards use for cytotoxic and long-tail effects; unmapped when no lever is claimed."
+  },
+  "lever_is_mapping_assumption": {
+   "const": true
+  },
+  "mapping_testable_in_c2": {
+   "const": false
+  },
+  "evidence_level": {
+   "enum": [
+    "E0",
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5",
+    "H"
+   ]
+  },
+  "study_type": {
+   "enum": [
+    "randomised_trial",
+    "meta_analysis",
+    "cohort",
+    "case_control",
+    "single_arm",
+    "preclinical",
+    "model",
+    "review_unretrieved",
+    "none_retrieved"
+   ]
+  },
+  "population_studied": {
+   "type": "string",
+   "minLength": 8
+  },
+  "effect": {
+   "type": "object",
+   "required": [
+    "summary",
+    "measure",
+    "certainty",
+    "tier"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "summary": {
+     "type": "string",
+     "minLength": 8
+    },
+    "measure": {
+     "enum": [
+      "hazard_ratio",
+      "risk_ratio",
+      "odds_ratio",
+      "absolute_difference",
+      "response_rate",
+      "symptom_score",
+      "none"
+     ]
+    },
+    "value": {
+     "type": "number"
+    },
+    "interval": {
+     "type": "array",
+     "minItems": 2,
+     "maxItems": 2,
+     "items": {
+      "type": "number"
+     }
+    },
+    "certainty": {
+     "enum": [
+      "high",
+      "moderate",
+      "low",
+      "very_low",
+      "not_graded_by_source"
+     ]
+    },
+    "tier": {
+     "enum": [
+      "A",
+      "C",
+      "L",
+      "X"
+     ]
+    }
+   }
+  },
+  "harms": {
+   "type": "object",
+   "required": [
+    "weight",
+    "items",
+    "statement"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "weight": {
+     "const": "equal",
+     "description": "Harms carry the same space and the same rigour as benefit."
+    },
+    "items": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "object",
+      "required": [
+       "harm",
+       "quantified",
+       "tier"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "harm": {
+        "type": "string",
+        "minLength": 4,
+        "not": {
+         "pattern": "^([Nn]one|[Nn]/[Aa]|[Nn]ot applicable|[Nn]il|[Nn]o (known |reported )?harms?( reported| known| seen)?|-)\\.?$"
+        }
+       },
+       "quantified": {
+        "type": "boolean"
+       },
+       "tier": {
+        "enum": [
+         "A",
+         "C",
+         "L",
+         "X"
+        ]
+       }
+      }
+     }
+    },
+    "statement": {
+     "type": "string",
+     "minLength": 12,
+     "not": {
+      "pattern": "^([Nn]one|[Nn]/[Aa]|[Nn]ot applicable|[Nn]il|[Nn]o (known |reported )?harms?( reported| known| seen)?|-)\\.?$"
+     },
+     "description": "Words such as harms unquantified in the retrieved abstract are allowed; an empty harm list, the single word none and 'no harm reported' are not. The checker requires the statement to say so when every item is unquantified."
+    }
+   }
+  },
+  "interactions": {
+   "type": "object",
+   "required": [
+    "searched",
+    "items"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "searched": {
+     "type": "boolean"
+    },
+    "items": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "with",
+       "direction",
+       "tier"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "with": {
+        "type": "string",
+        "minLength": 3
+       },
+       "direction": {
+        "enum": [
+         "increases_exposure",
+         "decreases_exposure",
+         "additive_toxicity",
+         "antagonism",
+         "unknown"
+        ]
+       },
+       "tier": {
+        "enum": [
+         "A",
+         "C",
+         "L",
+         "X"
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "source": {
+   "type": "object",
+   "required": [
+    "ids",
+    "tier",
+    "retrieved_in_run",
+    "abstract_only"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "ids": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "string",
+      "pattern": "^(PMID:[0-9]+|DOI:10\\.[^ ]+|[ACLX]-[0-9]+|docs/[^ ]+|layers/[^ ]+)$"
+     }
+    },
+    "tier": {
+     "enum": [
+      "A",
+      "C",
+      "L",
+      "X"
+     ]
+    },
+    "retrieved_in_run": {
+     "type": "boolean"
+    },
+    "abstract_only": {
+     "type": "boolean"
+    }
+   },
+   "allOf": [
+    {
+     "if": {
+      "properties": {
+       "tier": {
+        "const": "L"
+       }
+      },
+      "required": [
+       "tier"
+      ]
+     },
+     "then": {
+      "properties": {
+       "retrieved_in_run": {
+        "const": true
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "tier": {
+        "const": "X"
+       }
+      },
+      "required": [
+       "tier"
+      ]
+     },
+     "then": {
+      "properties": {
+       "retrieved_in_run": {
+        "const": false
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "tier": {
+        "const": "L"
+       }
+      },
+      "required": [
+       "tier"
+      ]
+     },
+     "then": {
+      "properties": {
+       "ids": {
+        "contains": {
+         "type": "string",
+         "pattern": "^(PMID:[0-9]+|DOI:10\\.[^ ]+)$"
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  "substitution_note": {
+   "type": "string",
+   "minLength": 20
+  },
+  "cancer": {
+   "type": "string",
+   "pattern": "^l2_[a-z][a-z0-9_]*$",
+   "description": "The layer 2 slot of the cancer entity the effect was measured in."
+  },
+  "setting": {
+   "enum": [
+    "localised_curative",
+    "locally_advanced",
+    "metastatic",
+    "recurrent",
+    "any_stage",
+    "not_stated"
+   ]
+  },
+  "line": {
+   "enum": [
+    "neoadjuvant",
+    "adjuvant",
+    "perioperative",
+    "definitive",
+    "first_line",
+    "second_line_or_later",
+    "maintenance",
+    "supportive",
+    "not_applicable"
+   ]
+  },
+  "endpoint": {
+   "enum": [
+    "overall_survival",
+    "progression_free_survival",
+    "disease_or_event_free_survival",
+    "recurrence_free_survival",
+    "pathological_response",
+    "objective_response",
+    "local_control",
+    "symptom_or_quality_of_life",
+    "precursor_lesion_surrogate",
+    "safety_only",
+    "other_stated"
+   ],
+   "description": "The endpoint of the effect figure. A progression-free hazard ratio and an overall-survival hazard ratio are different objects."
+  },
+  "comparator": {
+   "type": "string",
+   "minLength": 3,
+   "description": "The comparison arm as studied, in words (no regimen for a person)."
+  },
+  "biomarker_stratum": {
+   "type": "string",
+   "minLength": 3,
+   "description": "Biomarker stratum the figure belongs to, or 'not stratified'."
+  },
+  "trial_id": {
+   "type": "string",
+   "minLength": 3,
+   "description": "Registry id or trial acronym; 'not_applicable' for pooled or observational sources. The checker refuses one trial id twice for the same cancer and endpoint in one entry set (double counting)."
+  }
+ },
+ "allOf": [
+  {
+   "if": {
+    "properties": {
+     "lever": {
+      "const": "b"
+     }
+    },
+    "required": [
+     "lever"
+    ]
+   },
+   "then": {
+    "required": [
+     "substitution_note"
+    ]
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "evidence_level": {
+      "enum": [
+       "E1",
+       "E2"
+      ]
+     }
+    },
+    "required": [
+     "evidence_level"
+    ]
+   },
+   "then": {
+    "properties": {
+     "study_type": {
+      "enum": [
+       "randomised_trial",
+       "meta_analysis"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "evidence_level": {
+      "const": "E0"
+     }
+    },
+    "required": [
+     "evidence_level"
+    ]
+   },
+   "then": {
+    "properties": {
+     "study_type": {
+      "enum": [
+       "none_retrieved",
+       "review_unretrieved"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "evidence_level": {
+      "const": "E5"
+     }
+    },
+    "required": [
+     "evidence_level"
+    ]
+   },
+   "then": {
+    "properties": {
+     "study_type": {
+      "enum": [
+       "preclinical",
+       "model"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "effect": {
+      "properties": {
+       "measure": {
+        "enum": [
+         "hazard_ratio",
+         "risk_ratio",
+         "odds_ratio",
+         "absolute_difference"
+        ]
+       }
+      },
+      "required": [
+       "measure"
+      ]
+     }
+    },
+    "required": [
+     "effect"
+    ]
+   },
+   "then": {
+    "properties": {
+     "effect": {
+      "required": [
+       "value",
+       "interval"
+      ]
+     }
+    }
+   }
+  }
+ ]
+}

@@ -78,7 +78,8 @@
     "PMID:23484825",
     "PMID:12393820"
    ],
-   "next_data_request": "dose-volume histograms linked to cancer and non-cancer death over decades"
+   "next_data_request": "dose-volume histograms linked to cancer and non-cancer death over decades",
+   "status_cap": "DESIGNED"
   },
   {
    "id": "l3_conventional_chemotherapy",
@@ -105,7 +106,8 @@
     "PMID:22152853",
     "PMID:26527776"
    ],
-   "next_data_request": "per-arm grade 3 or more toxicity counts and proportional effect by baseline risk"
+   "next_data_request": "per-arm grade 3 or more toxicity counts and proportional effect by baseline risk",
+   "status_cap": "DESIGNED"
   },
   {
    "id": "l3_conventional_targeted_hormonal",
@@ -134,7 +136,8 @@
     "PMID:21802721",
     "PMID:28273028"
    ],
-   "next_data_request": "biomarker-by-arm tables and serial cfDNA resistance timing"
+   "next_data_request": "biomarker-by-arm tables and serial cfDNA resistance timing",
+   "status_cap": "DESIGNED"
   },
   {
    "id": "l3_conventional_immunotherapy",
@@ -163,7 +166,8 @@
     "PMID:39207778",
     "PMID:36999993"
    ],
-   "next_data_request": "pooled survival-curve tails and immune-related adverse event incidence by agent"
+   "next_data_request": "pooled survival-curve tails and immune-related adverse event incidence by agent",
+   "status_cap": "DESIGNED"
   },
   {
    "id": "l3_traditional_plants_tcm",
@@ -195,7 +199,8 @@
     "PMID:15260917",
     "PMID:28922780"
    ],
-   "next_data_request": "assay-verified batches linked to outcomes; placebo-controlled trials; Ayurveda, Kampo, Unani and other systems have no retrieved efficacy study"
+   "next_data_request": "assay-verified batches linked to outcomes; placebo-controlled trials; Ayurveda, Kampo, Unani and other systems have no retrieved efficacy study",
+   "status_cap": "DESIGNED"
   },
   {
    "id": "l3_alt_diet_fasting_energy",
@@ -309,7 +314,8 @@
     "layers/L3_treatments/families/repurposed.md",
     "PMID:35608580"
    ],
-   "next_data_request": ""
+   "next_data_request": "",
+   "status_cap": "DESIGNED"
   },
   {
    "id": "l3_combination_interaction",
@@ -503,7 +509,8 @@
    "next_data_request": "individual-patient data by antigen level; ADC trials in urothelial, lung, ovarian, cervical, gastric cancer",
    "id": "l3_adc",
    "title": "Antibody-drug conjugates (breast, Hodgkin lymphoma, DLBCL) (lowered from PRIOR 2026-11-29 on owner decision: evidence below the PRIOR rule)",
-   "kind": "treatment family"
+   "kind": "treatment family",
+   "status_cap": "DESIGNED"
   },
   {
    "status": "PRIOR",
@@ -591,7 +598,8 @@
    "next_data_request": "proton versus photon late-toxicity trials; individual-patient SBRT toxicity data",
    "id": "l3_proton_sbrt",
    "title": "Proton therapy and stereotactic radiotherapy (SBRT, SABR) (lowered from PRIOR 2026-11-29 on owner decision: evidence below the PRIOR rule)",
-   "kind": "treatment family"
+   "kind": "treatment family",
+   "status_cap": "DESIGNED"
   },
   {
    "status": "DESIGNED",
@@ -619,7 +627,8 @@
    "next_data_request": "placebo-controlled replications and assay-verified batches",
    "id": "l3_trad_tcm",
    "title": "Traditional Chinese medicine (preparations and injections) (lowered from PRIOR 2026-11-29 on owner decision: evidence below the PRIOR rule)",
-   "kind": "treatment family"
+   "kind": "treatment family",
+   "status_cap": "DESIGNED"
   },
   {
    "status": "DESIGNED",
@@ -813,7 +822,8 @@
    "next_data_request": "randomised trials with hard endpoints and verified ketosis",
    "id": "l3_alt_ketogenic",
    "title": "Ketogenic diet (metabolic and animal evidence; no survival endpoint retrieved) (lowered from PRIOR 2026-11-29 on owner decision: evidence below the PRIOR rule)",
-   "kind": "treatment family"
+   "kind": "treatment family",
+   "status_cap": "DESIGNED"
   },
   {
    "status": "DESIGNED",
@@ -919,6 +929,526 @@
    "id": "l3_local_ablation_hipec",
    "title": "Local ablation, embolisation and hyperthermic intraperitoneal chemotherapy",
    "kind": "treatment family"
+  },
+  {
+   "status": "DESIGNED",
+   "tier": "na",
+   "depends_on": [
+    "l3_lever_taxonomy"
+   ],
+   "inputs_needed": [
+    "the lever taxonomy and evidence levels of layers/L3_treatments/README.md",
+    "family cards with their retrieved sources"
+   ],
+   "outputs": [
+    "JSON Schema l3_treatment_entry.schema.json",
+    "synthetic fixtures, two valid and ten invalid"
+   ],
+   "acceptance": "conventional, traditional, alternative and supportive entries share one field set and one harm requirement; the schema has no dose and no ranking field; evidence level and study type agree; tier L entries are retrieved; sim/layers_schema_check.py --selftest passes",
+   "evidence": [
+    "layers/schemas/l3_treatment_entry.schema.json",
+    "layers/schemas/README.md",
+    "layers/L3_treatments/LEVERS.md"
+   ],
+   "next_data_request": "one family card converted to entries, to test that no row is lost or invented",
+   "id": "l3_entry_contract",
+   "title": "Treatment entry contract: family, lever, evidence level, study type, effect with certainty, harms at equal weight, interactions, source with tier",
+   "kind": "interface contract"
+  },
+  {
+   "status": "PRIOR",
+   "tier": "L",
+   "depends_on": [
+    "l3_lever_taxonomy",
+    "l2_lung"
+   ],
+   "inputs_needed": [
+    "trial-level effect tables by biomarker stratum with counted harms (grade 3 or higher, late and second-cancer events)",
+    "full-text reads of the abstract-level rows",
+    "randomised data on traditional, dietary and mind-body approaches with survival or recurrence endpoints"
+   ],
+   "outputs": [
+    "cancer treatment card for lung: conventional, traditional, alternative, supportive and repurposed entries with lever mapping assumptions, refuting observations, evidence gaps and biomarker modifiers"
+   ],
+   "acceptance": "PRIOR rests on at least two independent retrieved randomised human sources on the benefit question, all in the conventional family (abstract only, tier L); traditional, alternative and repurposed rows are mostly tier X or null and are not counted as support; lever mappings are assumptions (G-T4 not passed, no C2 post-diagnosis state); the card gives population wording only; PMIDs listed are all recorded in the card; owner may lower to DESIGNED",
+   "evidence": [
+    "layers/L3_treatments/cards/lung.md",
+    "PMID:18506026",
+    "PMID:20818875",
+    "PMID:24477002",
+    "PMID:25981812",
+    "PMID:28586279",
+    "PMID:28922780",
+    "PMID:29658856",
+    "PMID:30001642",
+    "PMID:30670598",
+    "PMID:31590988",
+    "PMID:31751012",
+    "PMID:32266566",
+    "PMID:33278671",
+    "PMID:33872070",
+    "PMID:34555333",
+    "PMID:35108059",
+    "PMID:37272535",
+    "PMID:38371619",
+    "PMID:40454642",
+    "PMID:40659399",
+    "PMID:8127329",
+    "PMID:8602180"
+   ],
+   "next_data_request": "biomarker-by-arm survival and counted harm tables for lung through layers/intake; retrieval of the gaps named in section 5 of the card",
+   "id": "l3_lung",
+   "title": "Lung cancer treatment card: conventional, traditional, alternative, supportive and repurposed entries",
+   "kind": "cancer treatment card"
+  },
+  {
+   "status": "PRIOR",
+   "tier": "L",
+   "depends_on": [
+    "l3_lever_taxonomy",
+    "l2_breast"
+   ],
+   "inputs_needed": [
+    "trial-level effect tables by biomarker stratum with counted harms (grade 3 or higher, late and second-cancer events)",
+    "full-text reads of the abstract-level rows",
+    "randomised data on traditional, dietary and mind-body approaches with survival or recurrence endpoints"
+   ],
+   "outputs": [
+    "cancer treatment card for breast: conventional, traditional, alternative, supportive and repurposed entries with lever mapping assumptions, refuting observations, evidence gaps and biomarker modifiers"
+   ],
+   "acceptance": "PRIOR rests on at least two independent retrieved randomised human sources on the benefit question, all in the conventional family (abstract only, tier L); traditional, alternative and repurposed rows are mostly tier X or null and are not counted as support; lever mappings are assumptions (G-T4 not passed, no C2 post-diagnosis state); the card gives population wording only; PMIDs listed are all recorded in the card; owner may lower to DESIGNED",
+   "evidence": [
+    "layers/L3_treatments/cards/breast.md",
+    "PMID:21802721",
+    "PMID:22019144",
+    "PMID:22152853",
+    "PMID:25693012",
+    "PMID:27032109",
+    "PMID:28215665",
+    "PMID:28922780",
+    "PMID:29998338",
+    "PMID:30345905",
+    "PMID:30516102",
+    "PMID:31826360",
+    "PMID:31855498",
+    "PMID:32576828",
+    "PMID:34081848",
+    "PMID:35123662",
+    "PMID:36495879",
+    "PMID:36827900",
+    "PMID:37847493",
+    "PMID:38194616",
+    "PMID:38507751",
+    "PMID:38884900",
+    "PMID:39282906",
+    "PMID:40450658",
+    "PMID:41062831"
+   ],
+   "next_data_request": "biomarker-by-arm survival and counted harm tables for breast through layers/intake; retrieval of the gaps named in section 5 of the card",
+   "id": "l3_breast",
+   "title": "Breast cancer treatment card: conventional, traditional, alternative, supportive and repurposed entries",
+   "kind": "cancer treatment card"
+  },
+  {
+   "status": "PRIOR",
+   "tier": "L",
+   "depends_on": [
+    "l3_lever_taxonomy",
+    "l2_colorectal"
+   ],
+   "inputs_needed": [
+    "retrieved randomised trials, meta-analyses and guideline-forming phase 3 results by line and setting",
+    "harm counts and interaction reports per family",
+    "biomarker-stratified effect tables (L4 link)",
+    "L2 organ card for the same cancer"
+   ],
+   "outputs": [
+    "card with per-entry setting, study type, effect with certainty and tier, absolute against relative change, harms, lever mapping flagged as assumption, refuting observation",
+    "section on what the evidence does not show",
+    "biomarker section linked to the L4 card"
+   ],
+   "acceptance": "every entry carries setting, study type, effect with tier, harms at equal weight and a refuting observation; lever mappings stated as assumptions (G-T4 not passed); population wording only, no advice, dose or personal figure; every PMID in evidence appears in the card and was retrieved at abstract level in this run; tier X items marked; families without a retrieved source say so",
+   "evidence": [
+    "layers/L3_treatments/cards/colorectal.md",
+    "PMID:26527776",
+    "PMID:29590544",
+    "PMID:36657089",
+    "PMID:33301740",
+    "PMID:35427471",
+    "PMID:33264544",
+    "PMID:39602630",
+    "PMID:35660797",
+    "PMID:33503393",
+    "PMID:40444708",
+    "PMID:39863775",
+    "PMID:37870968",
+    "PMID:37331369",
+    "PMID:37133585",
+    "PMID:35657320",
+    "PMID:40055522",
+    "PMID:41115959",
+    "PMID:31926918",
+    "PMID:32232692",
+    "PMID:25983022",
+    "PMID:36445793",
+    "PMID:31132111",
+    "PMID:30964527",
+    "PMID:40450658",
+    "PMID:19137506",
+    "PMID:32533792",
+    "PMID:28922780",
+    "PMID:40961426",
+    "PMID:43013199"
+   ],
+   "next_data_request": "full-text reading of the pivotal trials for harms and subgroup tables; replication evidence for exercise and aspirin (colorectal) or for any non-conventional family (prostate); herb-drug interaction data; through layers/intake",
+   "id": "l3_colorectal",
+   "title": "Per-cancer treatment card: colorectal, conventional, traditional, alternative, supportive and repurposed approaches at equal rigour",
+   "kind": "cancer treatment card"
+  },
+  {
+   "status": "PRIOR",
+   "tier": "L",
+   "depends_on": [
+    "l3_lever_taxonomy",
+    "l2_prostate"
+   ],
+   "inputs_needed": [
+    "retrieved randomised trials, meta-analyses and guideline-forming phase 3 results by line and setting",
+    "harm counts and interaction reports per family",
+    "biomarker-stratified effect tables (L4 link)",
+    "L2 organ card for the same cancer"
+   ],
+   "outputs": [
+    "card with per-entry setting, study type, effect with certainty and tier, absolute against relative change, harms, lever mapping flagged as assumption, refuting observation",
+    "section on what the evidence does not show",
+    "biomarker section linked to the L4 card"
+   ],
+   "acceptance": "every entry carries setting, study type, effect with tier, harms at equal weight and a refuting observation; lever mappings stated as assumptions (G-T4 not passed); population wording only, no advice, dose or personal figure; every PMID in evidence appears in the card and was retrieved at abstract level in this run; tier X items marked; families without a retrieved source say so",
+   "evidence": [
+    "layers/L3_treatments/cards/prostate.md",
+    "PMID:36912538",
+    "PMID:27626365",
+    "PMID:41100113",
+    "PMID:30575473",
+    "PMID:28700844",
+    "PMID:36113498",
+    "PMID:28578639",
+    "PMID:31150574",
+    "PMID:35179323",
+    "PMID:35405085",
+    "PMID:39580202",
+    "PMID:32469184",
+    "PMID:37285865",
+    "PMID:32343890",
+    "PMID:34161051",
+    "PMID:39293462",
+    "PMID:40680993",
+    "PMID:23351025",
+    "PMID:12517310",
+    "PMID:33666378",
+    "PMID:25873370",
+    "PMID:23839751",
+    "PMID:21990298",
+    "PMID:32108029",
+    "PMID:41561488",
+    "PMID:40639383",
+    "PMID:28922780"
+   ],
+   "next_data_request": "full-text reading of the pivotal trials for harms and subgroup tables; replication evidence for exercise and aspirin (colorectal) or for any non-conventional family (prostate); herb-drug interaction data; through layers/intake",
+   "id": "l3_prostate",
+   "title": "Per-cancer treatment card: prostate, conventional, traditional, alternative, supportive and repurposed approaches at equal rigour",
+   "kind": "cancer treatment card"
+  },
+  {
+   "status": "PRIOR",
+   "tier": "L",
+   "depends_on": [
+    "l3_lever_taxonomy",
+    "l2_stomach"
+   ],
+   "inputs_needed": [
+    "trial-level survival and harm tables with PD-L1, MSI, HER2 and CLDN18.2 strata",
+    "individual-patient data on residual disease after surgery",
+    "blinded randomised data on any named plant product",
+    "gastric-specific aspirin, statin and metformin cohorts"
+   ],
+   "outputs": [
+    "per-cancer treatment card by family with effects, harms, lever mapping (assumption flagged) and refuting observations",
+    "list of gaps: what the evidence does not show"
+   ],
+   "acceptance": "card covers conventional, traditional, alternative, supportive and repurposed families with the same columns; every number carries a tier and abstract-only reading is stated; every lever mapping is marked as assumption with a refuting observation; harms at equal weight; population wording only; at least six retrieved sources; PRIOR only, FITTED needs a registered fit and G-T4",
+   "evidence": [
+    "layers/L3_treatments/cards/stomach.md",
+    "PMID:20442389",
+    "PMID:30982686",
+    "PMID:38134948",
+    "PMID:38906161",
+    "PMID:32758382",
+    "PMID:35101328",
+    "PMID:38981881",
+    "PMID:34102137",
+    "PMID:37875143",
+    "PMID:40207218",
+    "PMID:39541621",
+    "PMID:40351322",
+    "PMID:37068504",
+    "PMID:40454632",
+    "PMID:40460847",
+    "PMID:37906724",
+    "PMID:42419336",
+    "PMID:35966237",
+    "PMID:17106715",
+    "PMID:27501505",
+    "PMID:31511230",
+    "PMID:40253832",
+    "PMID:39978558",
+    "PMID:32205420",
+    "PMID:39824392"
+   ],
+   "next_data_request": "trial-level overall survival, progression-free survival and per-arm grade 3 or worse harm tables with biomarker strata (CPS, MSI, HER2, CLDN18.2); residual-disease measurement in adjuvant trials; through layers/intake",
+   "id": "l3_stomach",
+   "title": "Stomach: treatment landscape by family (conventional, traditional, alternative, supportive, repurposed) with harms, lever mapping assumptions and refutations",
+   "kind": "cancer treatment card"
+  },
+  {
+   "status": "PRIOR",
+   "tier": "L",
+   "depends_on": [
+    "l3_lever_taxonomy",
+    "l2_liver"
+   ],
+   "inputs_needed": [
+    "trial-level survival and harm tables with Child-Pugh class, aetiology and macrovascular invasion",
+    "long-term follow-up of checkpoint combinations",
+    "blinded replication of the Huaier signal with disclosed funding",
+    "randomised aspirin and statin data with incidence or recurrence endpoints"
+   ],
+   "outputs": [
+    "per-cancer treatment card by family with effects, harms, lever mapping (assumption flagged) and refuting observations",
+    "list of gaps: what the evidence does not show"
+   ],
+   "acceptance": "card covers conventional, traditional, alternative, supportive and repurposed families with the same columns; every number carries a tier and abstract-only reading is stated; every lever mapping is marked as assumption with a refuting observation; harms at equal weight; population wording only; at least six retrieved sources; PRIOR only, FITTED needs a registered fit and G-T4",
+   "evidence": [
+    "layers/L3_treatments/cards/liver.md",
+    "PMID:12049862",
+    "PMID:18650514",
+    "PMID:29433850",
+    "PMID:32402160",
+    "PMID:34902530",
+    "PMID:38319892",
+    "PMID:40349714",
+    "PMID:37871608",
+    "PMID:29802174",
+    "PMID:31041788",
+    "PMID:33246417",
+    "PMID:39693584",
+    "PMID:39699905",
+    "PMID:37597757",
+    "PMID:35921605",
+    "PMID:39798578",
+    "PMID:36529152",
+    "PMID:38291865",
+    "PMID:38583495",
+    "PMID:40495147",
+    "PMID:39834076",
+    "PMID:35316225",
+    "PMID:36625733",
+    "PMID:36321967",
+    "PMID:32871973"
+   ],
+   "next_data_request": "trial-level and individual-patient data with Child-Pugh, aetiology, macrovascular invasion and per-arm harm tables; long-term checkpoint follow-up to separate tail from cure fraction; through layers/intake",
+   "id": "l3_liver",
+   "title": "Liver (HCC): treatment landscape by family (conventional, locoregional, traditional, alternative, repurposed, antiviral) with harms, lever mapping assumptions and refutations",
+   "kind": "cancer treatment card"
+  },
+  {
+   "status": "PRIOR",
+   "tier": "L",
+   "depends_on": [
+    "l3_lever_taxonomy",
+    "l2_cervix"
+   ],
+   "inputs_needed": [
+    "trial-level hazard ratios with absolute risks by stage, histology and biomarker",
+    "harm tables with grade and timing",
+    "any cancer-specific randomised trial of a traditional, alternative or repurposed approach with a hard endpoint"
+   ],
+   "outputs": [
+    "per-family treatment landscape with study type, effect, certainty, tier, harms and lever mapping",
+    "section on what the evidence does not show",
+    "subtype and biomarker section linked to the L4 card and the L2 card",
+    "refutation list for each lever mapping"
+   ],
+   "acceptance": "every figure carries a tier and a retrieved identifier; every family has a harm entry at equal weight; all lever mappings labelled assumptions; no sentence directed to a person; validator lint passes",
+   "evidence": [
+    "layers/L3_treatments/cards/cervix.md",
+    "PMID:30380365",
+    "PMID:38810208",
+    "PMID:38416430",
+    "PMID:39353164",
+    "PMID:35994243",
+    "PMID:38521086",
+    "PMID:39288779",
+    "PMID:39419054",
+    "PMID:40139003",
+    "PMID:37080223",
+    "PMID:40460923",
+    "PMID:39629092",
+    "PMID:34534429",
+    "PMID:37910822",
+    "PMID:39798514",
+    "PMID:38959480",
+    "PMID:33845034",
+    "PMID:38334090",
+    "PMID:31691810",
+    "PMID:38790084",
+    "PMID:39557107",
+    "PMID:38970106",
+    "PMID:36099656",
+    "PMID:37397787"
+   ],
+   "next_data_request": "full-text reports for the pivotal trials to read absolute figures and subgroup splits; cancer-specific searches for exercise, diet and repurposed-drug cohorts with a hard endpoint",
+   "id": "l3_cervix",
+   "title": "Treatment card: Cervix",
+   "kind": "cancer treatment card"
+  },
+  {
+   "status": "PRIOR",
+   "tier": "L",
+   "depends_on": [
+    "l3_lever_taxonomy",
+    "l2_oesophagus"
+   ],
+   "inputs_needed": [
+    "trial-level hazard ratios with absolute risks by stage, histology and biomarker",
+    "harm tables with grade and timing",
+    "any cancer-specific randomised trial of a traditional, alternative or repurposed approach with a hard endpoint"
+   ],
+   "outputs": [
+    "per-family treatment landscape with study type, effect, certainty, tier, harms and lever mapping",
+    "section on what the evidence does not show",
+    "subtype and biomarker section linked to the L4 card and the L2 card",
+    "refutation list for each lever mapping"
+   ],
+   "acceptance": "every figure carries a tier and a retrieved identifier; every family has a harm entry at equal weight; all lever mappings labelled assumptions; no sentence directed to a person; validator lint passes",
+   "evidence": [
+    "layers/L3_treatments/cards/oesophagus.md",
+    "PMID:33891478",
+    "PMID:40632972",
+    "PMID:42107635",
+    "PMID:40112851",
+    "PMID:29409469",
+    "PMID:33789008",
+    "PMID:39550174",
+    "PMID:31492540",
+    "PMID:42628839",
+    "PMID:39164237",
+    "PMID:36262514",
+    "PMID:30551864",
+    "PMID:34454674",
+    "PMID:41259897",
+    "PMID:35108470",
+    "PMID:38716626",
+    "PMID:42575473",
+    "PMID:35245446",
+    "PMID:34519801",
+    "PMID:40075024",
+    "PMID:38800802",
+    "PMID:34825600",
+    "PMID:39001679",
+    "PMID:37882375",
+    "PMID:36602129",
+    "PMID:38935085",
+    "PMID:40178716",
+    "PMID:39864091",
+    "PMID:30057104",
+    "PMID:38607538"
+   ],
+   "next_data_request": "full-text reports for the pivotal trials to read absolute figures and subgroup splits; cancer-specific searches for exercise, diet and repurposed-drug cohorts with a hard endpoint",
+   "id": "l3_oesophagus",
+   "title": "Treatment card: Oesophagus",
+   "kind": "cancer treatment card"
+  },
+  {
+   "status": "PRIOR",
+   "tier": "L",
+   "depends_on": [
+    "l3_lever_taxonomy",
+    "l2_pancreas"
+   ],
+   "inputs_needed": [
+    "retrieved randomised and meta-analytic abstracts by family",
+    "repository reviews (tier X)",
+    "L2 and L4 pancreas cards"
+   ],
+   "outputs": [
+    "per-family table of effect, harm, lever (assumption) and refutation",
+    "what-the-evidence-does-not-show section"
+   ],
+   "acceptance": "each entry names setting, study type, effect with tier, absolute versus relative change where available, harms at equal weight, lever with mapping stated as an assumption, and a refuting observation | families conventional, traditional, alternative, supportive and repurposed treated with the same fields | at least six sources retrieved in this run, abstract-only reading stated | no statement directed to a person; mapping not testable in C2 (G-T4 not passed)",
+   "evidence": [
+    "layers/L3_treatments/cards/pancreas.md",
+    "PMID:37708904",
+    "PMID:35084987",
+    "PMID:40235447",
+    "PMID:30608598",
+    "PMID:36209981",
+    "PMID:38237621",
+    "PMID:39329454",
+    "PMID:35834777",
+    "PMID:42090791",
+    "PMID:39369582",
+    "PMID:38915151",
+    "PMID:42059487",
+    "PMID:40522817",
+    "PMID:38879700",
+    "PMID:39282907",
+    "PMID:31381149",
+    "PMID:29615394",
+    "PMID:35867141"
+   ],
+   "next_data_request": "per-arm harm tables for neoadjuvant trials; patient-level curves beyond 5 years; allele-level RAS response in randomised comparisons; replication of the ascorbate trial; randomised data on traditional preparations with product testing, through layers/intake",
+   "id": "l3_pancreas",
+   "title": "Treatment card: pancreas (ductal adenocarcinoma), all families at equal rigour",
+   "kind": "cancer treatment card"
+  },
+  {
+   "status": "PRIOR",
+   "tier": "L",
+   "depends_on": [
+    "l3_lever_taxonomy",
+    "l2_bladder"
+   ],
+   "inputs_needed": [
+    "retrieved randomised and observational abstracts by family",
+    "repository reviews (tier X)",
+    "L2 and L4 bladder cards"
+   ],
+   "outputs": [
+    "per-family table of effect, harm, lever (assumption) and refutation",
+    "what-the-evidence-does-not-show section"
+   ],
+   "acceptance": "each entry names setting, study type, effect with tier, absolute versus relative change where available, harms at equal weight, lever with mapping stated as an assumption, and a refuting observation | families conventional, traditional, alternative, supportive and repurposed treated with the same fields | at least six sources retrieved in this run, abstract-only reading stated | no statement directed to a person; mapping not testable in C2 (G-T4 not passed)",
+   "evidence": [
+    "layers/L3_treatments/cards/bladder.md",
+    "PMID:40450141",
+    "PMID:38740030",
+    "PMID:40782344",
+    "PMID:39282910",
+    "PMID:41707170",
+    "PMID:34008425",
+    "PMID:37187202",
+    "PMID:38446675",
+    "PMID:37870920",
+    "PMID:37871702",
+    "PMID:29615394",
+    "PMID:35867141",
+    "PMID:38993366"
+   ],
+   "next_data_request": "per-arm harm and function tables for perioperative trials; curves beyond 3 years; biomarker-stratified antibody-drug conjugate results; randomised metformin, plant and diet data; supportive care trials, through layers/intake",
+   "id": "l3_bladder",
+   "title": "Treatment card: bladder (urothelial carcinoma), all families at equal rigour",
+   "kind": "cancer treatment card"
   }
  ]
 }

@@ -2,18 +2,19 @@
 
 | layer | slots | EMPTY | DESIGNED | PRIOR | FITTED | VALIDATED_INTERNAL | VALIDATED_EXTERNAL |
 |---|---|---|---|---|---|---|---|
-| L1_general_biology | 18 | 0 | 11 | 6 | 1 | 0 | 0 |
+| L1_general_biology | 19 | 0 | 12 | 6 | 1 | 0 | 0 |
 | L2_cancer_organ_models | 41 | 0 | 7 | 33 | 1 | 0 | 0 |
-| L3_treatments | 35 | 0 | 25 | 9 | 1 | 0 | 0 |
-| L4_diagnostics_biomarkers | 44 | 0 | 12 | 32 | 0 | 0 | 0 |
-| L5_risk_estimation | 42 | 0 | 33 | 9 | 0 | 0 | 0 |
-| L6_prevention_early_detection | 51 | 0 | 16 | 35 | 0 | 0 | 0 |
+| L3_treatments | 46 | 0 | 26 | 19 | 1 | 0 | 0 |
+| L4_diagnostics_biomarkers | 45 | 0 | 13 | 32 | 0 | 0 | 0 |
+| L5_risk_estimation | 44 | 0 | 35 | 9 | 0 | 0 | 0 |
+| L6_prevention_early_detection | 52 | 0 | 17 | 35 | 0 | 0 | 0 |
 | intake | 14 | 0 | 12 | 2 | 0 | 0 | 0 |
 
 PRIOR means named and sourced (at least two sources listed), not a usable prior for a number. FITTED slots are descriptive fits with the caveats in their ledger rows (aspirin: not separable from a constant effect; l1_clonal_core: C-068 refutes the measured-growth reading; l2_colorectal: incidence under screening, adenoma line stopped). Nothing is validated.
 
 ## Open data requests
 
+- `cross_layer_checker` (L5_risk_estimation, DESIGNED): run the checker in the merge step of the next layers run and add every new machine-readable file to its discovery
 - `intake_active_design` (intake, DESIGNED): priors for slot parameters (registry incidence, published effect sizes) and per-request cost estimates from data holders
 - `intake_analysis_registry` (intake, DESIGNED): a first real analysis request on an accessible dataset
 - `intake_cohort_registry` (intake, DESIGNED): retrieved descriptions for the 11 rows still recalled only (French cohorts, SEER, NORDCAN, ECIS, CI5, GLOBOCAN, FRANCIM, Singapore Chinese Health Study, Qatar Biobank, ICMR registry programme, AFCRN) and cohorts with cancer outcomes plus stored specimens in Africa, Latin America and the Middle East
@@ -29,6 +30,7 @@ PRIOR means named and sourced (at least two sources listed), not a usable prior 
 - `l1_ml_hybrid_scaffold` (L1_general_biology, DESIGNED): a first real age-incidence table per tissue from layer 2 to exercise the pipeline
 - `l1_mutational_signatures` (L1_general_biology, DESIGNED): tumour and normal-tissue signature data with documented exposures
 - `l1_normal_tissue_clonal_selection` (L1_general_biology, DESIGNED): normal-tissue sequencing cohorts by age with later cancer outcome
+- `l1_param_contract` (L1_general_biology, DESIGNED): the first real per-cancer parameter file for a cancer with a ledger fit, to test the contract on data
 - `l1_polygenic_score_input` (L1_general_biology, DESIGNED): aggregate incidence by score decile and ancestry group
 - `l1_spatial_single_cell` (L1_general_biology, DESIGNED): spatial transcriptomic or imaging mass cytometry cohorts with outcome
 - `l1_survivorship_recurrence_second_primary` (L1_general_biology, DESIGNED): registry linkage tables for adult survivors (the retrieved sources cover childhood cohorts only)
@@ -50,6 +52,7 @@ PRIOR means named and sourced (at least two sources listed), not a usable prior 
 - `l3_conventional_surgery` (L3_treatments, DESIGNED): surgery versus surveillance trials with long follow-up and detection mode
 - `l3_conventional_targeted_hormonal` (L3_treatments, DESIGNED): biomarker-by-arm tables and serial cfDNA resistance timing
 - `l3_endocrine_deprivation_ai` (L3_treatments, DESIGNED): retrieval of androgen deprivation and aromatase inhibitor trials (not retrieved; the targeted-hormonal slot holds other drugs)
+- `l3_entry_contract` (L3_treatments, DESIGNED): one family card converted to entries, to test that no row is lost or invented
 - `l3_kidney_liver_systemic` (L3_treatments, DESIGNED): retrieval of kidney and liver systemic therapy trials (none retrieved)
 - `l3_lever_taxonomy` (L3_treatments, DESIGNED): trial-level effect tables with time pattern and harm counts, through layers/intake
 - `l3_local_ablation_hipec` (L3_treatments, DESIGNED): retrieval of ablation, embolisation and HIPEC trials (none retrieved)
@@ -65,6 +68,7 @@ PRIOR means named and sourced (at least two sources listed), not a usable prior 
 - `l3_traditional_plants_tcm` (L3_treatments, DESIGNED): assay-verified batches linked to outcomes; placebo-controlled trials; Ayurveda, Kampo, Unani and other systems have no retrieved efficacy study
 - `l4_blood_biomarkers` (L4_diagnostics_biomarkers, DESIGNED): biomarker performance in screening populations
 - `l4_brain_other` (L4_diagnostics_biomarkers, DESIGNED): Cohorts with MRI, CSF cytology, methylation class and outcome.
+- `l4_feature_contract` (L4_diagnostics_biomarkers, DESIGNED): a second cohort's feature list, to test whether the twelve columns suffice
 - `l4_feature_dictionary` (L4_diagnostics_biomarkers, DESIGNED): assay descriptions and harmonisation checks across two cohorts for the first 10 features
 - `l4_imaging_ai` (L4_diagnostics_biomarkers, DESIGNED): multi-site image or slide set with labels and scanner metadata
 - `l4_liquid_biopsy_cfdna` (L4_diagnostics_biomarkers, DESIGNED): prospective cohorts with cfDNA samples and outcomes
@@ -74,6 +78,7 @@ PRIOR means named and sourced (at least two sources listed), not a usable prior 
 - `l4_tissue_molecular` (L4_diagnostics_biomarkers, DESIGNED): paired-assay concordance data for MSI, HRD and TMB thresholds
 - `l5_age_band_paediatric` (L5_risk_estimation, DESIGNED): paediatric occurrence-risk models (none retrieved) and linked imaging-dose cohorts through layers/intake
 - `l5_competing_multistate` (L5_risk_estimation, DESIGNED): registry-linked cohort with cause of death and several cancers; no source retrieved for a cancer multistate model
+- `l5_io_contract` (L5_risk_estimation, DESIGNED): the first real model specification written as an input file, to test the cross-checks on a real card
 - `l5_multicancer_joint` (L5_risk_estimation, DESIGNED): pooled multi-cancer cohort; a literature pass for multi-cancer joint prediction (two searches returned nothing)
 - `l5_population_baseline` (L5_risk_estimation, DESIGNED): registry tables per cancer type
 - `l5_risk_anal` (L5_risk_estimation, DESIGNED): Multicentre HIV and MSM cohorts with HRA outcomes and registry cancer linkage.
@@ -110,6 +115,7 @@ PRIOR means named and sourced (at least two sources listed), not a usable prior 
 - `l6_brain_other` (L6_prevention_early_detection, DESIGNED): Effect of weight change; radiation exposure risk; screening evidence.
 - `l6_cup` (L6_prevention_early_detection, DESIGNED): All items; CUP prevention is not meaningfully separable from prevention of the underlying cancers.
 - `l6_evidence_grading` (L6_prevention_early_detection, DESIGNED): harm and overdiagnosis counts reported on the same denominator as benefit, for each screening and chemoprevention item
+- `l6_gate_contract` (L6_prevention_early_detection, DESIGNED): one layer 6 card converted to gate records, to test that harms and populations survive the conversion
 - `l6_head_neck` (L6_prevention_early_detection, DESIGNED): trial or registry-linked evidence of effect and harm for prevention and early-detection items in head and neck
 - `l6_lymphoma` (L6_prevention_early_detection, DESIGNED): attributable fractions and intervention-effect estimates on lymphoma incidence or mortality; trial or registry-linked evidence for any screening candidate
 - `l6_mds_mpn` (L6_prevention_early_detection, DESIGNED): All items.

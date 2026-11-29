@@ -1,0 +1,42 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "layers/schemas/l5_model_inputs.schema.json",
+ "title": "L5 model inputs",
+ "description": "Drafted 2026-11-29 by a language model, not reviewed by a human. The inputs a layer 5 model specification declares: feature ids that must exist in the L4 feature dictionary and parameter names that must exist in the L1 contract (l1_params.schema.json). The cross-check is done by sim/layers_schema_check.py, not by this schema. A model whose outcome is incidence does not accept a parameter fitted to a death endpoint. Research infrastructure only; a specification is not a risk output.",
+ "type": "object",
+ "required": ["contract", "synthetic", "model_slot", "cancer", "outcome", "population", "features", "parameters"],
+ "additionalProperties": false,
+ "properties": {
+  "contract": {"const": "l5_model_inputs"},
+  "synthetic": {"type": "boolean"},
+  "model_slot": {"type": "string", "pattern": "^l5_[a-z][a-z0-9_]*$"},
+  "cancer": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+  "outcome": {"enum": ["incidence", "mortality", "recurrence", "second_primary", "stage_at_diagnosis"]},
+  "population": {"type": "string", "minLength": 10, "description": "The population the specification targets, in words."},
+  "features": {
+   "type": "array", "minItems": 1,
+   "items": {
+    "type": "object", "required": ["feature_id", "role", "missing_handling"], "additionalProperties": false,
+    "properties": {
+     "feature_id": {"type": "string", "pattern": "^f_[a-z0-9]+(_[a-z0-9]+)*$"},
+     "role": {"enum": ["predictor", "stratifier", "offset", "outcome_adjudication"]},
+     "missing_handling": {"enum": ["indicator", "multiple_imputation", "complete_case_declared", "model_native"]}
+    }
+   }
+  },
+  "parameters": {
+   "type": "array",
+   "items": {
+    "type": "object", "required": ["name", "accepts_endpoints"], "additionalProperties": false,
+    "properties": {
+     "name": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+     "accepts_endpoints": {"type": "array", "minItems": 1, "items": {"enum": ["incidence", "registry_incidence", "self_report_diagnosis", "death"]}}
+    }
+   }
+  }
+ },
+ "allOf": [
+  {"if": {"properties": {"outcome": {"const": "incidence"}}, "required": ["outcome"]},
+   "then": {"properties": {"parameters": {"items": {"properties": {"accepts_endpoints": {"not": {"contains": {"const": "death"}}}}}}}}}
+ ]
+}

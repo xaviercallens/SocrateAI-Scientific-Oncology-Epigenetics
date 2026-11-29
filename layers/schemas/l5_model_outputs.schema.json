@@ -1,0 +1,424 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "layers/schemas/l5_model_outputs.schema.json",
+ "title": "L5 model outputs",
+ "description": "Drafted 2026-11-29 by a language model, not reviewed by a human. The shape of what a layer 5 model emits: a probability with a horizon, an interval, a calibration status and a release gate. Below VALIDATED_EXTERNAL the only allowed level is a population stratum, the release status is specification or scenario, and no person-level output exists (layers/POLICY.md rule 4). The value is null in a specification. Research infrastructure only. Bounds depend on the kind: an absolute_risk lies in 0 to 1, a ratio kind (relative_risk_ratio, hazard_ratio) is positive and may exceed 1.",
+ "type": "object",
+ "required": [
+  "contract",
+  "synthetic",
+  "model_slot",
+  "outcome",
+  "probability",
+  "horizon_years",
+  "interval",
+  "calibration",
+  "release_gate"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "contract": {
+   "const": "l5_model_outputs"
+  },
+  "synthetic": {
+   "type": "boolean"
+  },
+  "model_slot": {
+   "type": "string",
+   "pattern": "^l5_[a-z][a-z0-9_]*$"
+  },
+  "outcome": {
+   "enum": [
+    "incidence",
+    "mortality",
+    "recurrence",
+    "second_primary",
+    "stage_at_diagnosis"
+   ]
+  },
+  "probability": {
+   "type": "object",
+   "required": [
+    "kind",
+    "level",
+    "value"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "kind": {
+     "enum": [
+      "absolute_risk",
+      "relative_risk_ratio",
+      "hazard_ratio"
+     ]
+    },
+    "level": {
+     "enum": [
+      "population_stratum",
+      "person"
+     ]
+    },
+    "stratum": {
+     "type": "string",
+     "minLength": 5
+    },
+    "value": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": 0
+    }
+   }
+  },
+  "horizon_years": {
+   "type": "number",
+   "exclusiveMinimum": 0,
+   "maximum": 100
+  },
+  "interval": {
+   "anyOf": [
+    {
+     "type": "null"
+    },
+    {
+     "type": "object",
+     "required": [
+      "lower",
+      "upper",
+      "level",
+      "kind"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "lower": {
+       "type": "number",
+       "minimum": 0
+      },
+      "upper": {
+       "type": "number",
+       "minimum": 0
+      },
+      "level": {
+       "type": "number",
+       "exclusiveMinimum": 0,
+       "maximum": 1
+      },
+      "kind": {
+       "enum": [
+        "prediction",
+        "confidence",
+        "credible"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "calibration": {
+   "type": "object",
+   "required": [
+    "status"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "status": {
+     "enum": [
+      "none",
+      "internal",
+      "external"
+     ]
+    },
+    "slope": {
+     "type": "number"
+    },
+    "observed_over_expected": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "ledger_id": {
+     "type": "string",
+     "pattern": "^[AC]-[0-9]+$"
+    }
+   },
+   "allOf": [
+    {
+     "if": {
+      "properties": {
+       "status": {
+        "enum": [
+         "internal",
+         "external"
+        ]
+       }
+      },
+      "required": [
+       "status"
+      ]
+     },
+     "then": {
+      "required": [
+       "slope",
+       "observed_over_expected",
+       "ledger_id"
+      ]
+     }
+    }
+   ]
+  },
+  "release_gate": {
+   "type": "object",
+   "required": [
+    "slot_status",
+    "release_status",
+    "validation_card",
+    "human_reviewer_in_ledger"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "slot_status": {
+     "enum": [
+      "EMPTY",
+      "DESIGNED",
+      "PRIOR",
+      "FITTED",
+      "VALIDATED_INTERNAL",
+      "VALIDATED_EXTERNAL"
+     ]
+    },
+    "release_status": {
+     "enum": [
+      "specification",
+      "scenario_only",
+      "released_owner_gate"
+     ]
+    },
+    "validation_card": {
+     "anyOf": [
+      {
+       "type": "null"
+      },
+      {
+       "type": "string",
+       "pattern": "^layers/L5_risk_estimation/[A-Za-z0-9_./-]+\\.md$"
+      }
+     ]
+    },
+    "human_reviewer_in_ledger": {
+     "type": "boolean"
+    }
+   }
+  }
+ },
+ "allOf": [
+  {
+   "if": {
+    "properties": {
+     "release_gate": {
+      "properties": {
+       "slot_status": {
+        "const": "VALIDATED_EXTERNAL"
+       }
+      },
+      "required": [
+       "slot_status"
+      ]
+     }
+    },
+    "required": [
+     "release_gate"
+    ]
+   },
+   "then": {
+    "properties": {
+     "calibration": {
+      "properties": {
+       "status": {
+        "const": "external"
+       }
+      }
+     },
+     "release_gate": {
+      "properties": {
+       "validation_card": {
+        "type": "string"
+       },
+       "human_reviewer_in_ledger": {
+        "const": true
+       }
+      }
+     }
+    }
+   },
+   "else": {
+    "properties": {
+     "probability": {
+      "properties": {
+       "level": {
+        "const": "population_stratum"
+       }
+      },
+      "required": [
+       "stratum"
+      ]
+     },
+     "release_gate": {
+      "properties": {
+       "release_status": {
+        "enum": [
+         "specification",
+         "scenario_only"
+        ]
+       }
+      }
+     },
+     "calibration": {
+      "properties": {
+       "status": {
+        "enum": [
+         "none",
+         "internal"
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "probability": {
+      "properties": {
+       "value": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "value"
+      ]
+     }
+    },
+    "required": [
+     "probability"
+    ]
+   },
+   "then": {
+    "properties": {
+     "interval": {
+      "type": "object"
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "release_gate": {
+      "properties": {
+       "slot_status": {
+        "enum": [
+         "FITTED",
+         "VALIDATED_INTERNAL",
+         "VALIDATED_EXTERNAL"
+        ]
+       }
+      },
+      "required": [
+       "slot_status"
+      ]
+     }
+    },
+    "required": [
+     "release_gate"
+    ]
+   },
+   "then": {
+    "properties": {
+     "release_gate": {
+      "properties": {
+       "validation_card": {
+        "type": "string"
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "probability": {
+      "properties": {
+       "kind": {
+        "const": "absolute_risk"
+       }
+      },
+      "required": [
+       "kind"
+      ]
+     }
+    },
+    "required": [
+     "probability"
+    ]
+   },
+   "then": {
+    "properties": {
+     "probability": {
+      "properties": {
+       "value": {
+        "maximum": 1
+       }
+      }
+     },
+     "interval": {
+      "anyOf": [
+       {
+        "type": "null"
+       },
+       {
+        "properties": {
+         "lower": {
+          "maximum": 1
+         },
+         "upper": {
+          "maximum": 1
+         }
+        }
+       }
+      ]
+     }
+    }
+   },
+   "else": {
+    "properties": {
+     "probability": {
+      "properties": {
+       "value": {
+        "exclusiveMinimum": 0
+       }
+      }
+     },
+     "interval": {
+      "anyOf": [
+       {
+        "type": "null"
+       },
+       {
+        "properties": {
+         "lower": {
+          "exclusiveMinimum": 0
+         },
+         "upper": {
+          "exclusiveMinimum": 0
+         }
+        }
+       }
+      ]
+     }
+    }
+   }
+  }
+ ]
+}
