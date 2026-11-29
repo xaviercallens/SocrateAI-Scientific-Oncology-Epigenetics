@@ -4,10 +4,10 @@
 |---|---|---|---|---|---|---|---|
 | L1_general_biology | 18 | 0 | 11 | 6 | 1 | 0 | 0 |
 | L2_cancer_organ_models | 41 | 0 | 7 | 33 | 1 | 0 | 0 |
-| L3_treatments | 35 | 0 | 15 | 19 | 1 | 0 | 0 |
+| L3_treatments | 35 | 0 | 25 | 9 | 1 | 0 | 0 |
 | L4_diagnostics_biomarkers | 44 | 0 | 12 | 32 | 0 | 0 | 0 |
-| L5_risk_estimation | 42 | 0 | 23 | 19 | 0 | 0 | 0 |
-| L6_prevention_early_detection | 51 | 0 | 12 | 39 | 0 | 0 | 0 |
+| L5_risk_estimation | 42 | 0 | 33 | 9 | 0 | 0 | 0 |
+| L6_prevention_early_detection | 51 | 0 | 16 | 35 | 0 | 0 | 0 |
 | intake | 14 | 0 | 12 | 2 | 0 | 0 | 0 |
 
 PRIOR means named and sourced (at least two sources listed), not a usable prior for a number. FITTED slots are descriptive fits with the caveats in their ledger rows (aspirin: not separable from a constant effect; l1_clonal_core: C-068 refutes the measured-growth reading; l2_colorectal: incidence under screening, adenoma line stopped). Nothing is validated.
@@ -39,21 +39,30 @@ PRIOR means named and sourced (at least two sources listed), not a usable prior 
 - `l2_leukaemia_by_type` (L2_cancer_organ_models, DESIGNED): the existing l2_leukaemia slot pools entities with different age curves and biology; split in the next round
 - `l2_lung_by_histology` (L2_cancer_organ_models, DESIGNED): the existing l2_lung slot is one fit; histology and smoking status structure not in the slot structure
 - `l2_lymphoma_by_type` (L2_cancer_organ_models, DESIGNED): the existing l2_lymphoma slot pools entities; split in the next round
+- `l3_adc` (L3_treatments, DESIGNED): individual-patient data by antigen level; ADC trials in urothelial, lung, ovarian, cervical, gastric cancer
 - `l3_alt_cannabinoids` (L3_treatments, DESIGNED): prospective adjusted cohorts of cannabinoid use during checkpoint therapy
 - `l3_alt_homeopathy` (L3_treatments, DESIGNED): blinded placebo-controlled symptom trials through layers/intake
+- `l3_alt_ketogenic` (L3_treatments, DESIGNED): randomised trials with hard endpoints and verified ketosis
 - `l3_combination_interaction` (L3_treatments, DESIGNED): prospective exposure registry linking assayed herb and supplement use to drug levels and toxicity
+- `l3_conventional_chemotherapy` (L3_treatments, DESIGNED): per-arm grade 3 or more toxicity counts and proportional effect by baseline risk
+- `l3_conventional_immunotherapy` (L3_treatments, DESIGNED): pooled survival-curve tails and immune-related adverse event incidence by agent
+- `l3_conventional_radiotherapy` (L3_treatments, DESIGNED): dose-volume histograms linked to cancer and non-cancer death over decades
 - `l3_conventional_surgery` (L3_treatments, DESIGNED): surgery versus surveillance trials with long follow-up and detection mode
+- `l3_conventional_targeted_hormonal` (L3_treatments, DESIGNED): biomarker-by-arm tables and serial cfDNA resistance timing
 - `l3_endocrine_deprivation_ai` (L3_treatments, DESIGNED): retrieval of androgen deprivation and aromatase inhibitor trials (not retrieved; the targeted-hormonal slot holds other drugs)
 - `l3_kidney_liver_systemic` (L3_treatments, DESIGNED): retrieval of kidney and liver systemic therapy trials (none retrieved)
 - `l3_lever_taxonomy` (L3_treatments, DESIGNED): trial-level effect tables with time pattern and harm counts, through layers/intake
 - `l3_local_ablation_hipec` (L3_treatments, DESIGNED): retrieval of ablation, embolisation and HIPEC trials (none retrieved)
 - `l3_lung_targeted_chemo` (L3_treatments, DESIGNED): retrieval of lung targeted and chemotherapy trials (no source retrieved in this repository)
+- `l3_proton_sbrt` (L3_treatments, DESIGNED): proton versus photon late-toxicity trials; individual-patient SBRT toxicity data
 - `l3_resistance_evolution` (L3_treatments, DESIGNED): serial cfDNA and imaging with known treatment schedules
 - `l3_stem_cell_transplant` (L3_treatments, DESIGNED): trial-level and registry tables entered through layers/intake/
 - `l3_supportive_care` (L3_treatments, DESIGNED): replications of early palliative care and dose-intensity data
 - `l3_trad_ayurveda` (L3_treatments, DESIGNED): controlled human trials with assay-verified products through layers/intake
 - `l3_trad_kampo` (L3_treatments, DESIGNED): blinded replications and interaction studies through layers/intake
+- `l3_trad_tcm` (L3_treatments, DESIGNED): placebo-controlled replications and assay-verified batches
 - `l3_trad_unani` (L3_treatments, DESIGNED): any controlled human study or product assay through layers/intake
+- `l3_traditional_plants_tcm` (L3_treatments, DESIGNED): assay-verified batches linked to outcomes; placebo-controlled trials; Ayurveda, Kampo, Unani and other systems have no retrieved efficacy study
 - `l4_blood_biomarkers` (L4_diagnostics_biomarkers, DESIGNED): biomarker performance in screening populations
 - `l4_brain_other` (L4_diagnostics_biomarkers, DESIGNED): Cohorts with MRI, CSF cytology, methylation class and outcome.
 - `l4_feature_dictionary` (L4_diagnostics_biomarkers, DESIGNED): assay descriptions and harmonisation checks across two cohorts for the first 10 features
@@ -71,13 +80,23 @@ PRIOR means named and sourced (at least two sources listed), not a usable prior 
 - `l5_risk_biliary` (L5_risk_estimation, DESIGNED): Registry-linked cohorts in endemic and non-endemic regions with exposure and imaging history.
 - `l5_risk_bladder` (L5_risk_estimation, DESIGNED): cohort with exposures, family history, biomarkers and incident bladder for a model card, with an independent external validation cohort
 - `l5_risk_brain_other` (L5_risk_estimation, DESIGNED): Cohorts with BMI trajectories and registry-linked meningioma by grade.
+- `l5_risk_breast` (L5_risk_estimation, DESIGNED): prospective cohorts with reproductive, hormonal, lifestyle, density and genetic data and incident cancers by ER status, including non-European ancestries
 - `l5_risk_cervix` (L5_risk_estimation, DESIGNED): cohort with exposures, family history, biomarkers and incident cervix for a model card, with an independent external validation cohort
+- `l5_risk_colorectal` (L5_risk_estimation, DESIGNED): cohort with exposures, family history, screening history and incident colorectal cancer by subsite, plus an external cohort in a different screening regime
 - `l5_risk_cup` (L5_risk_estimation, DESIGNED): Registries reporting CUP together with workup intensity.
+- `l5_risk_glioma` (L5_risk_estimation, DESIGNED): cohort with exposures, family history, biomarkers and incident glioma by subtype for a model card, plus an independent external cohort
+- `l5_risk_head_neck` (L5_risk_estimation, DESIGNED): cohort with exposures, family history, biomarkers and incident head and neck with subtype and stage, plus an independent validation cohort
+- `l5_risk_kidney` (L5_risk_estimation, DESIGNED): cohort with exposures, family history, biomarkers and incident kidney (renal cell carcinoma) with subtype and stage, plus an independent validation cohort; retrieve the named calculators or models as individual papers and run them as baseline on identical splits
+- `l5_risk_leukaemia` (L5_risk_estimation, DESIGNED): cohort with exposures, family history, biomarkers and incident leukaemia by subtype for a model card, plus an independent external cohort
+- `l5_risk_lung` (L5_risk_estimation, DESIGNED): cohort with smoking history, exposures, imaging and biomarkers and incident lung cancer by histology; never-smoker cohorts with exposure measures
 - `l5_risk_lymphoma` (L5_risk_estimation, DESIGNED): cohort with exposures, family history, biomarkers and incident lymphoma by subtype for a model card, plus an independent external cohort
 - `l5_risk_mds_mpn` (L5_risk_estimation, DESIGNED): Large biobank cohorts with deep blood sequencing and linkage to haematology registries.
+- `l5_risk_melanoma` (L5_risk_estimation, DESIGNED): cohort with exposures, family history, biomarkers and incident melanoma with subtype and stage, plus an independent validation cohort
 - `l5_risk_mesothelioma` (L5_risk_estimation, DESIGNED): Occupational and environmental cohorts with exposure histories and registry linkage.
+- `l5_risk_myeloma` (L5_risk_estimation, DESIGNED): cohort with exposures, family history, biomarkers and incident myeloma by subtype for a model card, plus an independent external cohort
 - `l5_risk_nasopharynx` (L5_risk_estimation, DESIGNED): Prospective cohorts in endemic and non-endemic regions with serology, DNA, exposures and registry linkage.
 - `l5_risk_neuroendocrine` (L5_risk_estimation, DESIGNED): Cohorts with syndromes, imaging use and registry-linked grade-specific incidence.
+- `l5_risk_prostate` (L5_risk_estimation, DESIGNED): cohorts with PSA series, MRI, biopsy grade, family history, genetic data and incident and fatal disease; retrieve published prostate risk models (calculators) not yet found; retrieve the named calculators or models as individual papers and run them as baseline on identical splits
 - `l5_risk_sarcoma` (L5_risk_estimation, DESIGNED): Cohort linkage of HIV care records to cancer registry; pooled registry data by histology entity; genomic data where consented.
 - `l5_risk_skin_non_melanoma` (L5_risk_estimation, DESIGNED): Biobank or health-system cohorts with histology-verified counts, UV exposure estimates and genotype.
 - `l5_risk_stomach` (L5_risk_estimation, DESIGNED): cohort with exposures, family history, biomarkers and incident stomach for a model card
@@ -91,10 +110,14 @@ PRIOR means named and sourced (at least two sources listed), not a usable prior 
 - `l6_brain_other` (L6_prevention_early_detection, DESIGNED): Effect of weight change; radiation exposure risk; screening evidence.
 - `l6_cup` (L6_prevention_early_detection, DESIGNED): All items; CUP prevention is not meaningfully separable from prevention of the underlying cancers.
 - `l6_evidence_grading` (L6_prevention_early_detection, DESIGNED): harm and overdiagnosis counts reported on the same denominator as benefit, for each screening and chemoprevention item
+- `l6_head_neck` (L6_prevention_early_detection, DESIGNED): trial or registry-linked evidence of effect and harm for prevention and early-detection items in head and neck
+- `l6_lymphoma` (L6_prevention_early_detection, DESIGNED): attributable fractions and intervention-effect estimates on lymphoma incidence or mortality; trial or registry-linked evidence for any screening candidate
 - `l6_mds_mpn` (L6_prevention_early_detection, DESIGNED): All items.
+- `l6_melanoma` (L6_prevention_early_detection, DESIGNED): trial or registry-linked evidence of effect and harm for prevention and early-detection items in melanoma
 - `l6_mesothelioma` (L6_prevention_early_detection, DESIGNED): Effect of asbestos bans on later incidence; screening trials in exposed cohorts.
 - `l6_neuroendocrine` (L6_prevention_early_detection, DESIGNED): All items.
 - `l6_sleep_shift_stress` (L6_prevention_early_detection, DESIGNED): prospective cohorts with objective sleep and circadian measures and cancer registry linkage; pre-diagnosis stress measures
 - `l6_stratified_pathways` (L6_prevention_early_detection, DESIGNED): validated external layer 5 cohorts with calibration by subgroup; trials of risk-stratified against age-only screening
 - `l6_testicular_germ_cell` (L6_prevention_early_detection, DESIGNED): Screening trials do not exist in the retrieved set; cannabis findings need confirmation in prospective cohorts.
+- `l6_thyroid` (L6_prevention_early_detection, DESIGNED): trial or registry-linked evidence of effect and harm for prevention and early-detection items in thyroid
 - `l6_vulvar_vaginal_penile` (L6_prevention_early_detection, DESIGNED): Vaccine effect on non-cervical HPV cancers; lichen sclerosus treatment and cancer outcomes.
