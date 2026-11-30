@@ -2,7 +2,7 @@ Drafted 2026-11-29 by a language model, not reviewed by a human.
 
 # External Contribution P4: Ontology MCP Integration, Skills, and Provenance Validator
 
-Research infrastructure only. Binding policy: `layers/POLICY.md`. No diagnosis, no treatment advice, no dose, no personal risk figure, no instruction to a person.
+Research infrastructure only. Binding policy: `layers/POLICY.md`. No diagnosis, no treatment advice, no clinical regimen, no personal risk figure, no instruction to a person.
 
 ## Protocol Compliance Record (Parallel-Session Rigor Protocol)
 
