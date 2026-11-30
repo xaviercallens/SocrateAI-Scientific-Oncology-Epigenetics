@@ -2542,3 +2542,12 @@ Rule frozen in 2a51ab4. Verdict **CONTRADICTED** (C-099): men rise 2.1-fold, wom
 ## Age-growth preflight: timing note during the run (iteration 122, no rule changed)
 
 Timing worlds (seeds outside the run, not counted): null 20.9 min alone, alternative 71.8 min; under 7 processes the first null worlds take 54 to 61 min. Expected wall time about 27 hours, not 8. The run continues unchanged (checkpointed, detached). Owner on 2026-11-29: "enregistre sur le modèle du cancer": a pre-registration will be written only if the preflight prints REGISTRABLE, with the calibrated threshold, optimiser settings and restart rule; otherwise the decision is recorded as NOT REGISTRABLE and the design is changed first.
+
+## Age-growth preflight: after the run (iteration 126)
+
+Run finished 2026-11-30 11:51 (exit 0, 23.8 h wall, 100 null and 60 alternative worlds, seed 5501, rule unchanged since the pre-run amendment; log `results/agegrowth_preflight_log.txt`, checkpoint `results/checkpoints/agegrowth_preflight.jsonl`).
+- Null: mean LR 0.957, 95th percentile 4.191, threshold T 4.191, above T 5 of 100 = 0.050 (Wilson 0.022-0.112), fitted kappa median 0.994.
+- Alternative (kappa 2.029 before age 50): power 59 of 60 = 0.983 (Wilson 0.911-0.997); constant-g fit absorbs the effect with g median 0.2216; negative ratios 0.
+- **Decision by the rule frozen before the run: REGISTRABLE on the pooled NHANES sample (threshold 4.19).** No pre-registration is written in this entry.
+- External audit B3 (PR 11, not human-checked) found self-test gaps in the script (outcome-column leak into `design()`, seed/checkpoint key, `kappa` bounds not exercised; scalar-T NaN path not used in the run). The run is not invalidated per that audit; the gaps must be closed in the registered script (planted-fault self-test) before the one registered run.
+- Next: prereg alone, then script + self-test + independent audit, pre-run amendment, one run (skill registered-test).
