@@ -3,8 +3,8 @@ Package B1 (blind: yes) — Hand-back facts and provenance record for independen
 
 # Package B1 Hand-Back Facts: Blind UK Biobank CHIP Back-Calculation (Yu 2026)
 
-## Rule commit seen
-`b5f3c61932a133953b6396b734eaea081327118c` (output of `git rev-parse origin/main` at start of package B1).
+## Rule commit seen: `b5f3c61932a133953b6396b734eaea081327118c`
+Output of `git rev-parse origin/main` at start of package B1: `b5f3c61932a133953b6396b734eaea081327118c`.
 
 ## Files opened
 Listed in exact chronological order, strictly enforcing the blind protocol:
