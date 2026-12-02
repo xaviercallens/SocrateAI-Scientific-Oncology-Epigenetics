@@ -1,0 +1,971 @@
+{
+  "metadata": {
+    "package": "D14",
+    "title": "SocrateAI AlphaEvolve x CellGemma Strategic Roadmap, Autonomous Goals & Loops Specification, and Discovery Traceability Matrix",
+    "generator": "Antigravity (Gemini)",
+    "date": "2026-12-02",
+    "human_checked": false,
+    "rule_commit_seen": "22d4bb204a06f31ee8e859745a3f14d894b10b61",
+    "research_scope": "Hypothesis generation and research infrastructure only (layers/POLICY.md); zero clinical claims or personal guidance.",
+    "repo_baseline_snapshot": {
+      "rule_commit": "22d4bb204a06f31ee8e859745a3f14d894b10b61",
+      "claims_rows": 132,
+      "verdicts_rows": 78,
+      "verification_sheet_rows": 40,
+      "layers_total_slots": 261,
+      "layers_fitted_slots": 3,
+      "layers_validated_external": 0
+    },
+    "counts": {
+      "phases": 5,
+      "goals": 5,
+      "loops": 4,
+      "pruned_dead_ends": 5,
+      "wave1_to_wave3_branches": 10,
+      "wave4_placeholder_hooks": 2,
+      "epistemic_guardrails": 7,
+      "milestones": 15
+    }
+  },
+  "closed_loop_architecture": {
+    "stages": [
+      {
+        "stage_id": "S0",
+        "name": "Empirical Datasets & Institutional MCP Grounding",
+        "inputs": [
+          "gnomAD v4",
+          "PGS Catalog",
+          "cBioPortal MSK-MET",
+          "ENCODE",
+          "DisProt",
+          "Reactome v98",
+          "CIViC",
+          "NCBI PMC OA",
+          "IntAct MCP (25 tools)",
+          "OLS4 MCP (12 tools)",
+          "Open Targets MCP (5 tools)",
+          "AlphaFold DB v6",
+          "AlphaGenome Atlas"
+        ],
+        "outputs": [
+          "[V] empirical tables",
+          "exact_id PPI networks",
+          "DisProt-checked structural priors",
+          "ancestry-stratified benchmarks"
+        ],
+        "firewall_side": "Pre-Freeze (Phase I)"
+      },
+      {
+        "stage_id": "S1",
+        "name": "CellGemma Frozen Virtual-Cell Priors",
+        "inputs": [
+          "google/cellgemma-e4b (Apache 2.0, HF 6212145e)",
+          "13 ExpressionDecoders",
+          "kg_sentences.json (19,881 entries; 35/35 SocrateAI genes)",
+          "Mean-Shift Baseline rival"
+        ],
+        "outputs": [
+          "SHA-256-stamped PerturbationPriorSpec JSON",
+          "bounded log_effect_g in [-1.0, +1.0]",
+          "antigen_visibility_delta",
+          "epigenetic_program_delta"
+        ],
+        "firewall_side": "Pre-Freeze (Phase I)"
+      },
+      {
+        "stage_id": "S2",
+        "name": "AlphaEvolve E0-E4 / Lean 4 / Asimov P0 Sandbox",
+        "inputs": [
+          "cellmodel/clonal_expansion.py C2 core",
+          "Phase-I frozen priors",
+          "synthetic non-cancer unit fixtures (U1-U9)",
+          "6/6 planted-fault suite"
+        ],
+        "outputs": [
+          "MAP-Elites survivor archive",
+          "pinned-import Lean 4 Tier [A] certificates",
+          "Asimov P0 minimum-event power curves",
+          "Anti-Roadmap pruned dead-end proofs"
+        ],
+        "firewall_side": "Outcome-Blind Sandbox (Rule P0)"
+      },
+      {
+        "stage_id": "S3",
+        "name": "Pre-Registered External Validation & Governance",
+        "inputs": [
+          "protocol/PREREG-*.md committed before data read",
+          "locked held-out/external cohorts",
+          "layers/intake/ validator",
+          "independent human reviewers"
+        ],
+        "outputs": [
+          "program/CLAIMS.psv Tier [A]/[C] ledger rows",
+          "program/VERDICTS.psv Lean rational checks",
+          "GL4 FITTED / GL5 VALIDATED_EXTERNAL slot promotions",
+          "FR/EN transparent publication of confirmed + refuted verdicts"
+        ],
+        "firewall_side": "Post-Freeze Owner-Gated"
+      }
+    ],
+    "feedback_edges": [
+      {
+        "from": "S2",
+        "to": "S0",
+        "condition": "FIM collinearity or missing observable (e.g., F4_AgeOnly -> paired methylation; F2_v2 -> site-specific lung) triggers targeted VOI data retrieval."
+      },
+      {
+        "from": "S2",
+        "to": "S1",
+        "condition": "MAP-Elites residual gaps trigger bounded Phase-I CellGemma perturbation queries (before any new freeze)."
+      },
+      {
+        "from": "S3",
+        "to": "S0",
+        "condition": "REFUTED or UNINFORMATIVE registered verdicts update Anti-Roadmap and re-rank open intake data requests."
+      }
+    ]
+  },
+  "hardware_compute_profiles": {
+    "CPU_ONLY": {
+      "vram_gb": 0,
+      "used_by": [
+        "GOAL-P0",
+        "GOAL-P1",
+        "GOAL-P3",
+        "GOAL-P4 (aggregate reads)"
+      ],
+      "workloads": [
+        "MCP/REST/GraphQL retrieval",
+        "SciPy DOP853 ODE checks",
+        "Asimov FIM/LR power sweeps",
+        "Lean 4 verification",
+        "sim/ext_pr_check.py & planted-fault suites"
+      ]
+    },
+    "SHARED_T4_16GB_NF4": {
+      "vram_gb": 16,
+      "quantization": "4-bit NF4 (BitsAndBytes, double quant)",
+      "estimated_footprint_gb": "5.5-7.5 GB weights + 2-4 GB KV/decoder activations (headroom >= 4.5 GB)",
+      "used_by": [
+        "GOAL-P2 (LOOP-CELLGEMMA-P2 primary inference)"
+      ],
+      "mandatory_gate": "Must pass NF4-vs-BF16 parity gate (Pearson r >= 0.92, sign-flip <= 5%) on >=20 perturbations before emitting Phase-I priors."
+    },
+    "COLAB_HF_SPACE_L4_A10G_24GB": {
+      "vram_gb": 24,
+      "quantization": "BF16 native (15.60 GB storage) or 8-bit",
+      "used_by": [
+        "GOAL-P2 (BF16 reference parity benchmark & fallback if NF4 fails)"
+      ],
+      "mandatory_gate": "Used for reference ground-truth calibration and fallback if 4-bit NF4 parity fails."
+    },
+    "ON_PREMISE_ENCLAVE_GPU": {
+      "vram_gb": ">=16 (NF4) or >=24 (BF16)",
+      "used_by": [
+        "GOAL-P4 (privacy-preserving collaborator single-cell runs under layers/POLICY.md Rule 7)"
+      ],
+      "mandatory_gate": "Apache-2.0 local weights only; zero individual-level patient export; aggregate-only hand-back with DUA application ID."
+    }
+  },
+  "pruned_dead_ends": [
+    {
+      "dead_end_id": "DE-01",
+      "title": "Age-Only F4_AgeOnlyPolycomb in Unpaired Survival Cohorts (NHANES-style)",
+      "source_branches": [
+        "D3",
+        "D8"
+      ],
+      "numerical_proof": {
+        "d3_fim_cond": 324392.99,
+        "d8_fim_cond": 331274.41,
+        "profile_flat_frac": 1.0,
+        "asimov_lr_180": 0.011,
+        "asimov_power_180": 0.051,
+        "asimov_lr_3000": 0.181,
+        "asimov_power_3000": 0.071
+      },
+      "replacement_route": "F4_PairedMethPolycomb using individual-level paired epigenetic covariate (FIM cond=2097.94, Asimov LR=22.366 and power=0.997 at n=180)."
+    },
+    {
+      "dead_end_id": "DE-02",
+      "title": "Pooled All-Cancer NHANES for F2_v2 Washout & F5 Gene-Fitness Mixture Separation",
+      "source_branches": [
+        "D3",
+        "D8",
+        "D10"
+      ],
+      "numerical_proof": {
+        "f2_r1_neg_share_count": 1,
+        "f2_r1_min_hf_over_hn_minus_1": -0.193028,
+        "f2v2_pooled_fim_cond": 17190.42,
+        "f2v2_pooled_lr_vs_c2_180": 0.741,
+        "f2v2_pooled_power_180": 0.138,
+        "f2v2_pooled_flat_frac_3000": 0.692,
+        "f2v2_pooled_sep_vs_constrelax_3000": 0.213,
+        "f2v2_lung_sep_vs_constrelax_3000": 1.065,
+        "f5_fim_cond": 2963.81,
+        "f5_asimov_lr_180": 0.67,
+        "f5_min_events_p0_80": 3000
+      },
+      "replacement_route": "Site-specific high-HR cohorts (e.g., lung cancer, HR=8.43, n>=500 for F2_v2 vs C2 with LR=8.771, power=0.842) paired with longitudinal blood/epithelial sequencing (UKB/TOPMed/All of Us) for F5 and direct washout observables instead of mortality-only separation from ConstRelax."
+    },
+    {
+      "dead_end_id": "DE-03",
+      "title": "Unchecked AlphaFold pLDDT<50 Disorder Proxies & Broad Unfiltered IntAct Text Queries",
+      "source_branches": [
+        "D4",
+        "D6",
+        "D11"
+      ],
+      "numerical_proof": {
+        "disprot_matches_of_45": 18,
+        "vhl_afdb_vs_disprot_pct": [
+          13.1,
+          100.0
+        ],
+        "palb2_afdb_vs_disprot_pct": [
+          62.0,
+          16.4
+        ],
+        "dnmt3a_afdb_vs_disprot_pct": [
+          32.0,
+          3.8
+        ],
+        "kras_afdb_vs_disprot_pct": [
+          2.1,
+          18.0
+        ],
+        "afdb_v6_absent_genes": [
+          "BRCA2",
+          "ATM"
+        ],
+        "intact_max_broad_inflation": 2.06,
+        "intact_kras_broad_vs_exact": [
+          103,
+          50
+        ],
+        "intact_eed_broad_vs_exact": [
+          196,
+          146
+        ]
+      },
+      "replacement_route": "Mandatory DisProt experimental cross-check on all IDR annotations plus strict UniProt exact_id queries on embl-ebi-intact MCP."
+    },
+    {
+      "dead_end_id": "DE-04",
+      "title": "Single-Gene Metastasis-Driver Assumption & Unstratified European-Only PGS Extrapolation",
+      "source_branches": [
+        "D4",
+        "D9"
+      ],
+      "numerical_proof": {
+        "msk_met_fga_ratio": 1.904,
+        "msk_met_tmb_ratio": 1.0,
+        "msk_met_met_enriched_genes": [
+          "TP53 (OR=1.23)",
+          "ESR1 (OR=1.616)"
+        ],
+        "msk_met_prim_enriched_genes": [
+          "KRAS (0.831)",
+          "APC (0.871)",
+          "PIK3CA (0.746)",
+          "ARID1A (0.769)",
+          "IDH2 (0.568)"
+        ],
+        "civic_zero_evidence_drivers": [
+          "FAT1",
+          "SETD2"
+        ],
+        "pgs000004_eur_gwas_pct": 100,
+        "pgs000004_afr_auroc": 0.579,
+        "epigenetic_pli_ge_0_9": "11/12",
+        "germline_tsg_pli_ge_0_9": "0/12"
+      },
+      "replacement_route": "Model metastasis via chromosomal instability / FGA & organ-stratified TP53/ESR1 transitions; enforce multi-ancestry calibration & decay reporting on every L1/L5 polygenic slot."
+    },
+    {
+      "dead_end_id": "DE-05",
+      "title": "Uncalibrated Raw CellGemma Perturbation Scores Without Mean-Shift Rival & Generalization Floor",
+      "source_branches": [
+        "D5"
+      ],
+      "numerical_proof": {
+        "n_splits": 32,
+        "mean_pearson_delta": 0.4266,
+        "mean_shift_baseline": 0.2859,
+        "splits_1sd_overlap": 7,
+        "splits_pearson_lt_0_30": 10,
+        "min_gain_split": "L1000:Unseen Cell Line (0.15 vs 0.13, +0.02)",
+        "l1000_gene_coverage": "31/35",
+        "crispr_missing_antigen_genes": [
+          "B2M",
+          "HLA-A"
+        ]
+      },
+      "replacement_route": "Mandatory CellGemma Prior Bridge shrinkage: log_effect=0.0 unless |z|>=2.0 AND |delta LFC|>=0.15 above Mean-Shift Baseline, clamped to [-1.0, +1.0], flagged when split Pearson Delta < 0.30, and verified under 4-bit NF4 vs BF16 parity gate."
+    }
+  ],
+  "goals": [
+    {
+      "goal_id": "GOAL-P0",
+      "phase": "Phase 0",
+      "title": "Governance Hardening, Wave 1-3 Reconciliation & Verification Debt Paydown",
+      "owner_track": "Main Session (Claude Code) + Human Reviewers + Parallel Audit",
+      "gpu_requirement": "CPU-only (0 GB VRAM)",
+      "dependencies": [],
+      "measurable_objectives": [
+        "Review and merge/spot-check all 10 verified Wave 1-3 ext/* branches (B4, D3-D11) via sim/ext_pr_check.py with 0 failures.",
+        "Apply B4 hardening patches to sim/unitval_{u2b,u2c,round3,u9b}.py with 8/8 planted faults caught and 100% identical backward-compatible verdicts.",
+        "Pay down G0.1 human verification debt on data/VERIFICATION-SHEET.md (currently 0/40 human-verified rows; first 10 rows blind dual-checked per PREREG-G0.1).",
+        "Lock canonical MCP & genomics query contracts (IntAct exact_id, DisProt cross-check, ancestry metadata schema) in repository governance docs."
+      ],
+      "kill_criteria": [
+        "Any B4 patch alters a frozen historical verdict on existing unit-validation inputs -> REJECT patch immediately.",
+        "Any ext/* PR fails sim/ext_pr_check.py or contains unverified [M] numbers -> BLOCK merge until re-extracted from primary [V] source.",
+        "Human-vs-agent discrepancy rate on G0.1 rows 1-10 exceeds 20% -> HALT all downstream Study II clinical-determinacy extensions and re-audit all 40 rows."
+      ],
+      "empirical_anchors": {
+        "rule_commit": "22d4bb204a06f31ee8e859745a3f14d894b10b61",
+        "claims_rows": 132,
+        "verdicts_rows": 78,
+        "verification_sheet_rows": 40,
+        "b4_planted_faults": "8/8",
+        "wave1_to_wave3_branches": 10
+      },
+      "owner_gates": [
+        "Merge of any ext/* branch into main",
+        "Modification of protected sim/unitval_*.py files",
+        "Human sign-off on data/VERIFICATION-SHEET.md rows"
+      ],
+      "wave4_hooks": []
+    },
+    {
+      "goal_id": "GOAL-P1",
+      "phase": "Phase 1",
+      "title": "Empirical Biology & Institutional MCP Prior Completion (U1-U9, ENCODE MODEL-H, Multi-Ancestry L1)",
+      "owner_track": "Parallel Discovery Session (LOOP-D-EVOLVE)",
+      "gpu_requirement": "CPU-only (0 GB VRAM; HTTP/MCP APIs)",
+      "dependencies": [
+        "GOAL-P0"
+      ],
+      "measurable_objectives": [
+        "Close U1 normal-tissue clock linearity vs exponentiality using the 6 OA full-text studies from D7 plus targeted retrieval of Moore 2021 (PMID 34433962), Abascal 2021 (PMID 33911282), and Lee-Six 2019 (PMID 31645730).",
+        "Assemble ENCODE H3K36me3/H3K27me3/WGBS paired chromatin priors across the 8 D11 biosamples (prioritizing liver 12/12/9 and lung 8/7/7, flagging HCT116 WGBS=0 gap) for MODEL-H and F4_PairedMeth.",
+        "Unblock AlphaGenome AVI scoring upon owner provision of ALPHAGENOME_API_KEY (currently BLOCKED_ACCESS in D4) for the 9 verified GRCh38 hotspot/PGx variants.",
+        "Populate multi-ancestry calibration tables for L1 polygenic/germline/PGx slots (D4 30-gene & 5-PGS benchmarks) and MSK-MET FGA/TP53/ESR1 metastasis priors (D9) with IntAct exact_id & DisProt cross-checks."
+      ],
+      "kill_criteria": [
+        "If ALPHAGENOME_API_KEY remains unavailable after Phase 1 window -> keep AlphaGenome at BLOCKED_ACCESS with verified GRCh38 URLs only; never fabricate AVI scores.",
+        "If U1 non-OA primary tables remain behind paywall -> record NOT ASSESSABLE for linear-vs-exponential p-values and restrict U1 formal tests to the 6 verified OA datasets.",
+        "If any IntAct query uses broad text search instead of UniProt exact_id -> reject artifact automatically (D11 max inflation 2.06x)."
+      ],
+      "empirical_anchors": {
+        "d4_total_genes": 30,
+        "d4_epigenetic_pli_ge_0_9": "11/12",
+        "d6_disprot_matches": "18/45",
+        "d7_u1_oa_studies": "6/9",
+        "d9_msk_met_samples": 25775,
+        "d11_encode_biosamples": 8,
+        "d11_intact_max_inflation": 2.06
+      },
+      "owner_gates": [
+        "Provision of ALPHAGENOME_API_KEY (if desired)",
+        "Promotion of any L1 slot above PRIOR status"
+      ],
+      "wave4_hooks": []
+    },
+    {
+      "goal_id": "GOAL-P2",
+      "phase": "Phase 2",
+      "title": "CellGemma Virtual-Cell GPU Execution (4-bit NF4), Mean-Shift Rival Calibration & Frozen Phase-I Prior Emission",
+      "owner_track": "GPU Compute Track (LOOP-CELLGEMMA-P2)",
+      "gpu_requirement": "Shared 16 GB T4 GPU (4-bit NF4 BitsAndBytes, ~5.5-7.5 GB VRAM + decoder overhead) OR Colab/HF Space L4/A10G (24 GB BF16 reference parity check)",
+      "dependencies": [
+        "GOAL-P1"
+      ],
+      "measurable_objectives": [
+        "Verify 4-bit NF4 vs BF16 reference parity of google/cellgemma-e4b on a fixed panel of >=20 perturbations spanning high-generalization decoders (tahoe, emeraldbay, tisch, hepg2, rpe1).",
+        "Run Phase-I virtual-cell perturbation screens for SocrateAI epigenetic/clonal/immune targets (DNMT1/3A/3B, TET2, SETD2, EZH2, TP53, KRAS, B2M/HLA-A/GPNMB) strictly BEFORE any real outcome freeze.",
+        "Emit SHA-256-stamped PerturbationPriorSpec JSON bundles through the D5 Prior Bridge, applying Mean-Shift Baseline shrinkage (|z|>=2.0 AND |delta LFC|>=0.15, bounded log_effect in [-1.0, +1.0]).",
+        "Cross-link Wave 4 ext/D12 GPU pilot outputs and empirical NF4 fidelity diagnostics upon Wave 4 assembly."
+      ],
+      "kill_criteria": [
+        "4-bit NF4 vs BF16 Pearson correlation on top-200 DE genes < 0.92 OR sign-flip rate on significant genes > 5% -> ABORT 4-bit NF4 on 16 GB T4 and require >=24 GB BF16/8-bit GPU.",
+        "Zero perturbations clear the Mean-Shift Baseline rival gate (|z|>=2.0 & |delta LFC|>=0.15) on high-generalization decoders (Pearson Delta >= 0.40) -> shrink all virtual-cell priors to log_effect = 0.0 and mark CellGemma UNINFORMATIVE for that perturbation class.",
+        "Any perturbation uses a decoder split with official Pearson Delta < 0.30 (10/32 splits in D5) without an explicit LOW_DECODER_GENERALIZATION flag -> REJECT prior bundle."
+      ],
+      "empirical_anchors": {
+        "model_id": "google/cellgemma-e4b",
+        "hf_commit_sha": "6212145e0131d3744171739ea5232afc6aaa7c76",
+        "bf16_params": 7730531370,
+        "bf16_storage_gb": 15.6,
+        "mean_pearson_delta": 0.4266,
+        "mean_shift_baseline": 0.2859,
+        "kg_socrateai_coverage": "35/35"
+      },
+      "owner_gates": [
+        "Freeze of Phase-I CellGemma prior JSON before any pre-registration",
+        "GPU compute budget sign-off for BF16/A10G fallback if NF4 parity fails"
+      ],
+      "wave4_hooks": [
+        "ext/D12-cellgemma-phase2-k562-hepg2-panel (da91f7b)"
+      ]
+    },
+    {
+      "goal_id": "GOAL-P3",
+      "phase": "Phase 3",
+      "title": "AlphaEvolve Round 3 (F6/F7/U1 + Survivors F1/F3/F4_PairedMeth), Strict Lean 4 Proofs & Site-Specific P0 Design",
+      "owner_track": "Autonomous Evolution Sandbox (LOOP-R3-F6F7U1) + Formal Proof Track",
+      "gpu_requirement": "CPU-only (0 GB VRAM; multi-core SciPy DOP853 + Lean 4 toolchain)",
+      "dependencies": [
+        "GOAL-P1",
+        "GOAL-P2"
+      ],
+      "measurable_objectives": [
+        "Promote Wave 1-2 survivors (F1_LogisticNicheDecel, F3_SexInflammaging, F4_PairedMethPolycomb) from 24-line Lean 4 proof obligations to sorry-free, pinned-import Tier [A] certificates audited by #print axioms.",
+        "Design and screen Round 3 candidate families (F6 genomic-instability/FGA metastasis transition anchored in D9; F7 CellGemma-informed epigenetic/immune perturbation modifier; U1 linear-vs-exponential clock test) through E0-E4 + 6/6 planted faults.",
+        "Enforce site-specific P0 event-floor design (n>=180 for F1/F3/F4_PairedMeth; n>=500 lung-specific for F2_v2 vs C2; n>=3,000 longitudinal CHIP for F5) with mandatory 1-parameter rivals and Asimov separation LR >= 3.84.",
+        "Cross-link Wave 4 ext/D13 Round 3 evolution & formal verification results upon Wave 4 assembly."
+      ],
+      "kill_criteria": [
+        "Any candidate fails E0 (C2 reduction err > 1e-10, scalar/vec mismatch, parameter bloat > 2 extra params, forbidden outcome reference) or E1 (DOP853 rel_err > 1e-3) -> IMMEDIATE PRUNE.",
+        "Any candidate shows negative smoking share (former < never) in E2 or FIM cond > 1e5 or profile_flat_frac >= 0.60 at target cohort event count -> PRUNE or mandate paired individual covariate.",
+        "No sorry-free Lean 4 statement achieved within allotted sprint -> demote to Tier [C] with exact rational checker and explicit prose disclaimer (per program/GOAL.md G3 kill criterion).",
+        "Two consecutive evolution rounds yield zero new MAP-Elites survivors clearing rival separation -> HALT autonomous evolution and escalate to owner."
+      ],
+      "empirical_anchors": {
+        "d3_f1_fim_cond": 766.23,
+        "d3_f3_fim_cond": 157.8,
+        "d8_f4_paired_lr_180": 22.366,
+        "d10_lung_f2v2_lr_500": 8.771,
+        "d10_lung_f2v2_power_500": 0.842,
+        "d3_planted_faults": "6/6"
+      },
+      "owner_gates": [
+        "Pre-registration commit (protocol/PREREG-*.md) before any real cohort outcome is touched",
+        "Ledger row creation in program/CLAIMS.psv and program/VERDICTS.psv"
+      ],
+      "wave4_hooks": [
+        "ext/D13-alphaevolve-r3-f6-f7-u1ab (0f8a9ce)"
+      ]
+    },
+    {
+      "goal_id": "GOAL-P4",
+      "phase": "Phase 4",
+      "title": "Pre-Registered External Cohort Reads, GL4/GL5 Intake & Independent Human Validation (VALIDATED_EXTERNAL)",
+      "owner_track": "Main Session (Claude Code) + Owner + Independent External Reviewers",
+      "gpu_requirement": "CPU-only for aggregate reads; On-premise local GPU (Apache 2.0 CellGemma) inside approved cohort enclave for privacy-preserving federated runs",
+      "dependencies": [
+        "GOAL-P0",
+        "GOAL-P3"
+      ],
+      "measurable_objectives": [
+        "Execute single-shot pre-registered reads for Phase 3 survivors (F1, F3, F4_PairedMeth, site-specific lung/colon/prostate models) on locked held-out cohorts (NHANES locked control, SEER/NORDCAN, UKB/TOPMed/All of Us aggregate exports).",
+        "Achieve GL4 (first FITTED slot beyond colorectal via registered-test) and GL5 (first VALIDATED_EXTERNAL slot with independent human reviewer recorded in program/CLAIMS.psv).",
+        "Complete multi-ancestry calibration, subgroup discrimination, and harm/overdiagnosis audits required by layers/POLICY.md Rule 4 before any L5/L6 slot leaves specification status.",
+        "Publish all outcomes — including REFUTED and UNINFORMATIVE verdicts — in FR and EN at equal rank with full reproducible regeneration commands."
+      ],
+      "kill_criteria": [
+        "Pre-registered positive or negative control fails -> verdict is UNINFORMATIVE; main real outcome is NOT interpreted or promoted.",
+        "Held-out discrimination/calibration fails pre-registered rival bar -> record REFUTED in program/CLAIMS.psv and archive mechanism as negative knowledge.",
+        "Any L5/L6 slot lacks independent human review or multi-ancestry calibration -> HARD LOCK at specification/scenario-only status (layers/POLICY.md Rule 4)."
+      ],
+      "empirical_anchors": {
+        "current_fitted_slots": 3,
+        "current_validated_external": 0,
+        "total_layer_slots": 261,
+        "policy_rule_4": "L5/L6 strictly specification until VALIDATED_EXTERNAL + calibration + subgroup + harm/overdiagnosis"
+      },
+      "owner_gates": [
+        "Every status promotion above PRIOR (FITTED, VALIDATED_INTERNAL, VALIDATED_EXTERNAL)",
+        "Every external cohort contact, DUA/application export, and publication",
+        "Independent human reviewer assignment and sign-off"
+      ],
+      "wave4_hooks": [
+        "ext/D12-cellgemma-phase2-k562-hepg2-panel (da91f7b)",
+        "ext/D13-alphaevolve-r3-f6-f7-u1ab (0f8a9ce)"
+      ]
+    }
+  ],
+  "loops": [
+    {
+      "loop_id": "LOOP-D-EVOLVE",
+      "phase_scope": [
+        "Phase 0",
+        "Phase 1",
+        "Phase 3"
+      ],
+      "harmonized_with": [
+        "program/LOOP.md",
+        "program/LOOP-LAYERS.md",
+        "program/LOOP-GT7.md",
+        "program/PARALLEL-SESSION-PROTOCOL.md"
+      ],
+      "max_iterations": 2,
+      "entry_gate": "main HEAD commit recorded; target gap ranked by Value-of-Information from layers/STATUS.md & GATE.md; zero real cancer outcomes mounted.",
+      "hardware_profile": "CPU-only + Streamable-HTTP MCP servers (IntAct 25 tools, OLS4 12 tools, Open Targets 5 tools) + Public REST/GraphQL APIs",
+      "steps": [
+        "0 SURVEY: Inspect main HEAD, layers/STATUS.md, layers/unit_validation/GATE.md, and prior ext/* branches to rank top VOI gaps.",
+        "1 PROBE-MCP: Live HTTP 200 health + schema check on embl-ebi-intact, embl-ebi-ols4, opentargets-platform, and public REST/GraphQL endpoints.",
+        "2 RETRIEVE: Fetch primary [V] tables (strict UniProt exact_id for IntAct; DisProt cross-check; ancestry metadata for PGS); log every 404/403/BLOCKED honestly.",
+        "3 EVOLVE: Run outcome-blind synthetic mutations (E0-E4 + Asimov P0 sweep + mandatory 1-param rivals + planted faults).",
+        "4 RED-TEAM: Dedicated opposite-findings audit (cross-ancestry decay, non-identifiability, predicted-vs-experimental discordance).",
+        "5 GATE-CHECK: Run sim/ext_pr_check.check(), JSON/PSV parsers, advice-regex lint, and SHA-256 verification.",
+        "6 DELIVER: Write strictly disjoint results/ext_* files on branch ext/<pkg> (never commit to main).",
+        "7 HALT/LOOP: Stop immediately at any Owner Gate or after 2 waves per run."
+      ],
+      "repair_policy": "On any E0-E4 or ext_pr_check failure, emit root-cause diagnosis, perform at most 2 bounded mechanical repair passes (e.g., F2 -> F2_v2 excess-hazard refactor, F4_AgeOnly -> F4_PairedMeth), and prune permanently if failure persists.",
+      "stop_conditions": [
+        "All planned Wave artifacts pass sim/ext_pr_check.check() with 0 failures.",
+        "Two consecutive waves yield zero new empirical recoveries or MAP-Elites survivors.",
+        "Max iteration cap (2 waves per autonomous run) reached.",
+        "Any Owner Gate triggered (pre-registration, real NHANES/cohort outcome read, ledger row edit, status > PRIOR)."
+      ],
+      "owner_gates": [
+        "Merge of ext/* branch into main",
+        "Pre-registration of any surviving mechanism",
+        "Any status promotion above PRIOR"
+      ]
+    },
+    {
+      "loop_id": "LOOP-CELLGEMMA-P2",
+      "phase_scope": [
+        "Phase 2"
+      ],
+      "harmonized_with": [
+        "results/ext_d5_cellgemma_virtual_cell_integration.md",
+        "layers/POLICY.md"
+      ],
+      "max_iterations": 3,
+      "entry_gate": "Phase 1 gene/chromatin/perturbation target list frozen; GPU VRAM telemetry confirmed; Mean-Shift Baseline reference tensors loaded.",
+      "hardware_profile": "Shared 16 GB T4 (4-bit NF4 BitsAndBytes) with mandatory BF16/8-bit parity check on 24 GB Colab/HF Space L4/A10G",
+      "steps": [
+        "0 PIN-CHECKPOINT: Verify google/cellgemma-e4b HF commit SHA (6212145e0131d3744171739ea5232afc6aaa7c76), Apache-2.0 license, and decoder gene lists.",
+        "1 PARITY-GATE: Benchmark 4-bit NF4 vs BF16 reference on >=20 calibration perturbations (require Pearson r >= 0.92 and sign-flip <= 5%).",
+        "2 INFER-BATCH: Generate residual DE predictions across selected decoders (tahoe, emeraldbay, tisch, hepg2, rpe1) + Mean-Shift Baseline rival.",
+        "3 BRIDGE-SHRINK: Pass predictions through D5 Prior Bridge (|z|>=2.0 AND |delta LFC|>=0.15, clamp log_effect to [-1.0, +1.0], tag LOW_DECODER_GENERALIZATION if split Pearson Delta < 0.30).",
+        "4 SYNTHETIC-IMPACT: Evaluate bounded Period(site='g', log_effect=...) on invented synthetic cellmodel profiles (zero real patient outcomes).",
+        "5 AUDIT-PACKAGE: Stamp SHA-256 provenance, verify 0 advice-regex hits and sim/ext_pr_check.py FORM OK, and freeze Phase-I Prior Bundle."
+      ],
+      "repair_policy": "If 4-bit NF4 fails parity gate (r < 0.92 or sign-flip > 5%), escalate automatically to 8-bit/BF16 on >=24 GB L4/A10G; if decoder misses target genes (e.g., B2M/HLA-A in Nadig/Replogle CRISPR), route automatically to 35/35 decoders (tahoe/emeraldbay/parse/tisch).",
+      "stop_conditions": [
+        "Frozen SHA-256 Phase-I Prior Bundle passes parity gate, Mean-Shift rival filter, and ext_pr_check.py.",
+        "4-bit NF4 fails parity and no >=24 GB BF16 fallback GPU is provisioned -> HALT with BLOCKED_COMPUTE.",
+        "Max 3 calibration/inference iterations reached."
+      ],
+      "owner_gates": [
+        "Provision of >=24 GB GPU if T4 NF4 parity fails",
+        "Freeze sign-off of Phase-I priors prior to Phase 3 pre-registration"
+      ]
+    },
+    {
+      "loop_id": "LOOP-R3-F6F7U1",
+      "phase_scope": [
+        "Phase 3"
+      ],
+      "harmonized_with": [
+        "program/GOAL.md",
+        "program/LOOP-GT7.md",
+        "results/ext_d3_alphaevolve_f1_f5_results.md",
+        "results/ext_d8_autonomous_goal_loop_and_r2.md"
+      ],
+      "max_iterations": 3,
+      "entry_gate": "Phase 1 empirical anchors (D7 U1, D9 MSK-MET FGA/TP53, D11 ENCODE) and Phase 2 frozen CellGemma priors available; 0 real cancer outcomes mounted.",
+      "hardware_profile": "CPU-only (multi-core Python/SciPy DOP853 + Asimov Fisher/LR sweep + Lean 4 compiler)",
+      "steps": [
+        "0 PROPOSE: Instantiate candidate mechanisms (F6 FGA-metastasis transition, F7 CellGemma-anchored epigenetic/immune modifier, U1 clock linearity vs exponentiality) with explicit 1-param rivals and <=2 extra parameters.",
+        "1 GATE-E0-E1: Enforce AST outcome-blindness, C2 exact limit reduction (rel_err <= 1e-10), scalar/vector parity, and SciPy DOP853 verification (rel_err <= 1e-3).",
+        "2 GATE-E2-LEAN: Verify non-negative smoking shares (former >= never, former <= current), simplex bounds, and compile pinned-import Lean 4 theorems with #print axioms whitelist {propext, Classical.choice, Quot.sound}.",
+        "3 GATE-E3-P0: Run full-rank FIM (cond < 1e5), profile flatness (< 0.60), and Asimov P0 event-floor sweep (180/500/1200/3000) against C2 AND 1-param rival (require separation LR >= 3.84 at target cohort size).",
+        "4 GATE-E4-FAULTS: Validate against synthetic non-cancer healthy-tissue unit fixtures (U1/U2/U3/U4/U9b) and verify 6/6 planted faults caught.",
+        "5 ARCHIVE-OR-PRUNE: Insert verified survivors into MAP-Elites archive; log pruned failures in Anti-Roadmap with exact numerical proof."
+      ],
+      "repair_policy": "Max 2 structural mutations per candidate family (e.g., excess-hazard refactor or paired-covariate upgrade). If profile_flat_frac >= 0.60 or rival separation LR < 3.84 persists across 2 mutations, prune permanently into Anti-Roadmap.",
+      "stop_conditions": [
+        "At least one Round 3 candidate clears E0-E4 + Lean 4 strict gate + Asimov P0 separation and enters MAP-Elites archive.",
+        "Two consecutive rounds produce zero new survivors (program/LOOP-GT7.md dry-round stop rule).",
+        "Any planted fault escapes detection -> IMMEDIATE HALT and harness repair."
+      ],
+      "owner_gates": [
+        "Pre-registration of surviving candidate (protocol/PREREG-*.md)",
+        "Approval to execute single-shot read on real cohort data"
+      ]
+    },
+    {
+      "loop_id": "LOOP-INTAKE-GL5",
+      "phase_scope": [
+        "Phase 4"
+      ],
+      "harmonized_with": [
+        "program/LAYERS-GOAL.md",
+        "program/LOOP-LAYERS.md",
+        "layers/POLICY.md"
+      ],
+      "max_iterations": 2,
+      "entry_gate": "Pre-registered protocol committed on main BEFORE real data opened; G0.1 human verification active; cohort DUA/aggregate export approved by owner.",
+      "hardware_profile": "CPU-only for aggregate validation + Local On-Premise GPU inside approved enclave for privacy-preserving federated CellGemma/single-cell priors",
+      "steps": [
+        "0 INTAKE-VALIDATE: Run layers/intake/ submission validator on aggregate cohort tables (enforce minimum cell size, zero PII, multi-ancestry strata metadata).",
+        "1 CONTROLS-FIRST: Execute pre-registered positive and negative controls before computing primary endpoints; halt as UNINFORMATIVE on any control failure.",
+        "2 SINGLE-SHOT-READ: Compute pre-registered primary and rival endpoints exactly once on held-out/external cohort.",
+        "3 ELENCHUS-AUDIT: Independent second agent/reviewer re-derives arithmetic from raw logs without seeing producer reasoning; generate Lean rational verdict rows in program/VERDICTS.psv.",
+        "4 CALIBRATION-HARM: For any L5/L6 candidate, run multi-ancestry calibration, subgroup discrimination, and harm/overdiagnosis evaluation (layers/POLICY.md Rule 4).",
+        "5 HUMAN-SIGN-OFF: Record named independent human reviewer + date in program/CLAIMS.psv before promoting status to VALIDATED_EXTERNAL."
+      ],
+      "repair_policy": "No post-hoc tuning on read data. Any deviation requires a logged entry in protocol/AMENDMENTS.md marked exploratory and a fresh unseen cohort for confirmation.",
+      "stop_conditions": [
+        "Named independent human reviewer verifies external read -> slot promoted to VALIDATED_EXTERNAL (GL5 met).",
+        "Pre-registered control fails -> verdict locked as UNINFORMATIVE.",
+        "Primary endpoint fails rival bar -> verdict locked as REFUTED and published at equal rank."
+      ],
+      "owner_gates": [
+        "Every cohort contact and data-use agreement",
+        "Every status promotion to FITTED, VALIDATED_INTERNAL, or VALIDATED_EXTERNAL",
+        "Every public release or FR/EN publication"
+      ]
+    }
+  ],
+  "wave1_to_wave3_registry": [
+    {
+      "package": "B4",
+      "wave": "Wave 1",
+      "branch": "ext/B4-unitval-hardening-and-fault-harness",
+      "short_sha": "5b29dd4",
+      "full_sha": "5b29dd414f964cadb6be40478ef161591b37fd0e",
+      "scope": "Unit-validation script hardening and planted-fault harness",
+      "verified_metrics": {
+        "scripts_patched": 4,
+        "git_apply_exact_all": true,
+        "selftest_pass_count": 4,
+        "backward_compat_verdicts_identical": true,
+        "planted_faults_caught": "8/8"
+      }
+    },
+    {
+      "package": "D3",
+      "wave": "Wave 1",
+      "branch": "ext/D3-alphaevolve-f1-f5-sandbox-and-evaluation",
+      "short_sha": "be3e4d8",
+      "full_sha": "be3e4d80b029624a963d17a413a4545387da201d",
+      "scope": "AlphaEvolve Round 1 sandbox (F1-F5) with E0-E4 gates and MAP-Elites archive",
+      "verified_metrics": {
+        "families_tested": 5,
+        "map_elites_inserted": [
+          "F1_LogisticNicheDecel",
+          "F3_SexInflammaging"
+        ],
+        "f1_fim_cond": 766.23,
+        "f1_mean_lr_alt": 15.914,
+        "f1_rival_sep_lr": 3.557,
+        "f3_fim_cond": 157.8,
+        "f3_mean_lr_alt": 248.412,
+        "f3_rival_sep_lr": 4.886,
+        "f2_neg_share_count": 1,
+        "f4_fim_cond": 324392.99,
+        "f5_fim_cond": 2690.11,
+        "planted_faults_caught": "6/6",
+        "lean_stub_lines_per_family": 24
+      }
+    },
+    {
+      "package": "D4",
+      "wave": "Wave 1",
+      "branch": "ext/D4-deepmind-genetics-epigenetics-datasets",
+      "short_sha": "0b71333",
+      "full_sha": "0b713338380e85cb2d5c8eeef4bfe6fe11224038",
+      "scope": "DeepMind genetics/epigenetics datasets, gnomAD v4 constraint, AlphaFold v6, PGS Catalog",
+      "verified_metrics": {
+        "total_genes": 30,
+        "epigenetic_machinery_pli_ge_0_9": "11/12",
+        "germline_tsgs_pli_ge_0_9": "0/12",
+        "pharmacogenes_pli_ge_0_9": "0/6",
+        "afdb_v6_absent_genes": [
+          "BRCA2",
+          "ATM"
+        ],
+        "variants_verified": 9,
+        "pgs_benchmarks": 5,
+        "reactome_db_version": "98",
+        "alphagenome_api_status": "BLOCKED_ACCESS"
+      }
+    },
+    {
+      "package": "D5",
+      "wave": "Wave 1",
+      "branch": "ext/D5-cellgemma-virtual-cell-integration",
+      "short_sha": "c394cad",
+      "full_sha": "c394cadfd2da97801c46e1c38c58e371bf8bc70f",
+      "scope": "Google DeepMind CellGemma (google/cellgemma-e4b) audit and Phase-I Prior Bridge",
+      "verified_metrics": {
+        "model_id": "google/cellgemma-e4b",
+        "hf_commit_sha": "6212145e0131d3744171739ea5232afc6aaa7c76",
+        "total_bf16_parameters": 7730531370,
+        "used_storage_gb": 15.6,
+        "official_splits": 32,
+        "mean_cellgemma_pearson_delta": 0.4266,
+        "mean_baseline_pearson_delta": 0.2859,
+        "mean_gain_over_mean_shift": 0.1406,
+        "splits_with_1sd_overlap": 7,
+        "splits_pearson_delta_lt_0_30": 10,
+        "decoders_audited": 13,
+        "kg_total_entries": 19881,
+        "kg_socrateai_coverage": "35/35"
+      }
+    },
+    {
+      "package": "D6",
+      "wave": "Wave 2",
+      "branch": "ext/D6-mcp-disprot-intact-cbioportal-crossval",
+      "short_sha": "80bd196",
+      "full_sha": "80bd19667f374351cba8194888d39a572dd7a4a6",
+      "scope": "Live MCP cross-validation: DisProt vs AlphaFold, IntAct, OLS4, cBioPortal",
+      "verified_metrics": {
+        "intact_mcp_tools": 25,
+        "ols4_mcp_tools": 12,
+        "proteins_checked_disprot": 45,
+        "disprot_experimental_matches": 18,
+        "intact_hubs_queried": 18,
+        "feature_disorder_overlaps": 6,
+        "ols4_terms_grounded": 6,
+        "cbioportal_msk_met_samples": 25775
+      }
+    },
+    {
+      "package": "D7",
+      "wave": "Wave 2",
+      "branch": "ext/D7-u1-normal-tissue-mutational-clocks",
+      "short_sha": "77d479f",
+      "full_sha": "77d479ff93ceb2561419d3b0438437c36fc697b9",
+      "scope": "Unit U1 normal-tissue somatic mutational clocks (SBS1/SBS5) OA full-text audit",
+      "verified_metrics": {
+        "n_studies": 9,
+        "n_with_oa_full_text": 6,
+        "oa_study_pmids": [
+          "35418684",
+          "31645727",
+          "32064334",
+          "35650444",
+          "35948631",
+          "35650442"
+        ],
+        "non_oa_study_pmids": [
+          "34433962",
+          "33911282",
+          "31645730"
+        ]
+      }
+    },
+    {
+      "package": "D8",
+      "wave": "Wave 2",
+      "branch": "ext/D8-autonomous-goal-loop-and-alphaevolve-r2",
+      "short_sha": "7c0749f",
+      "full_sha": "7c0749fce3de701553009c252b72bd696cd4b301",
+      "scope": "Autonomous Goal/Loop v1 + AlphaEvolve Round 2 (F2_v2 repair, F4_PairedMeth, 6-family event-floor sweep)",
+      "verified_metrics": {
+        "f2v2_neg_share_count": 0,
+        "f2v2_fim_cond": 17190.42,
+        "f4_ageonly_fim_cond": 331274.41,
+        "f4_ageonly_asimov_lr_3000": 0.181,
+        "f4_paired_fim_cond": 2097.94,
+        "f4_paired_asimov_lr_180": 22.366,
+        "f4_paired_power_180": 0.997,
+        "f1_asimov_lr_180": 14.359,
+        "f3_asimov_lr_180": 247.646,
+        "f5_asimov_lr_3000": 11.17,
+        "min_events_for_p0_80_and_nonflat": {
+          "F1_LogisticNicheDecel": 180,
+          "F2v2_ExcessWashout": ">3000 (not reached)",
+          "F3_SexInflammaging": 180,
+          "F4_AgeOnlyPolycomb": ">3000 (not reached)",
+          "F4_PairedMethPolycomb": 180,
+          "F5_GeneFitnessMixture": 3000
+        }
+      }
+    },
+    {
+      "package": "D9",
+      "wave": "Wave 3",
+      "branch": "ext/D9-cbioportal-primary-vs-metastasis-and-civic",
+      "short_sha": "0d80446",
+      "full_sha": "0d80446eb07885e77103155f575f8bfba04b1776",
+      "scope": "MSK-MET 2021 Primary vs Metastasis genomic instability & driver ORs + CIViC GraphQL + Open Targets MCP",
+      "verified_metrics": {
+        "n_primary_samples": 15632,
+        "n_metastasis_samples": 10143,
+        "total_mutation_records": 42403,
+        "fga_primary_median": 0.1082,
+        "fga_metastasis_median": 0.206,
+        "fga_met_over_prim_ratio": 1.904,
+        "tmb_met_over_prim_ratio": 1.0,
+        "tp53_pan_cancer_or": 1.23,
+        "esr1_pan_cancer_or": 1.616,
+        "kras_pan_cancer_or": 0.831,
+        "prostate_tp53_or": 2.054,
+        "nsclc_tp53_or": 1.595,
+        "civic_genes_queried": 18,
+        "civic_zero_evidence_genes": [
+          "FAT1",
+          "SETD2"
+        ],
+        "opentargets_mcp_http": 200
+      }
+    },
+    {
+      "package": "D10",
+      "wave": "Wave 3",
+      "branch": "ext/D10-s1-targets-and-s2-site-specific-p0",
+      "short_sha": "493ef43",
+      "full_sha": "493ef436c28f47dc7bd075f7644557211b4f08d1",
+      "scope": "S1 GT7 external cessation targets + S2 Site-Specific Lung vs Pooled All-Cancer synthetic P0 power",
+      "verified_metrics": {
+        "s1_targets_audited": 5,
+        "s1_oa_full_text_count": 2,
+        "pooled_smoking_hr_age65": 2.21,
+        "pooled_fim_cond": 17190.42,
+        "pooled_lr_vs_c2_500": 2.059,
+        "pooled_sep_vs_constrelax_3000": 0.213,
+        "lung_smoking_hr_age65": 8.43,
+        "lung_fim_cond": 2926.12,
+        "lung_lr_vs_c2_500": 8.771,
+        "lung_power_vs_c2_500": 0.842,
+        "lung_sep_vs_constrelax_3000": 1.065
+      }
+    },
+    {
+      "package": "D11",
+      "wave": "Wave 3",
+      "branch": "ext/D11-encode-chromatin-and-intact-exact-mcp",
+      "short_sha": "2c704f7",
+      "full_sha": "2c704f7158f5629c1efbed72b3b0b2ef2208394a",
+      "scope": "ENCODE chromatin catalog (8 biosamples) + IntAct MCP broad vs exact_id audit (18 hubs)",
+      "verified_metrics": {
+        "encode_biosamples_audited": 8,
+        "intact_hubs_audited": 18,
+        "broad_vs_exact_max_inflation_ratio": 2.06,
+        "broad_vs_exact_median_inflation_ratio": 1.026,
+        "kras_broad_vs_exact": "103 vs 50 (2.06x)",
+        "eed_broad_vs_exact": "196 vs 146 (1.342x)",
+        "hct116_wgbs_released": 0,
+        "liver_assays": {
+          "H3K36me3_ChIP": 12,
+          "H3K27me3_ChIP": 12,
+          "WGBS": 9
+        },
+        "lung_assays": {
+          "H3K36me3_ChIP": 8,
+          "H3K27me3_ChIP": 7,
+          "WGBS": 7
+        }
+      }
+    }
+  ],
+  "wave4_placeholder_hooks": [
+    {
+      "hook_id": "ext/D12-cellgemma-phase2-k562-hepg2-panel (da91f7b)",
+      "planned_branch": "ext/D12-cellgemma-gpu-nf4-pilot",
+      "target_phase": "Phase 2",
+      "target_goal": "GOAL-P2",
+      "target_loop": "LOOP-CELLGEMMA-P2",
+      "status": "PENDING_WAVE4_ASSEMBLY",
+      "fields_to_populate_on_assembly": [
+        "short_sha",
+        "full_sha",
+        "gpu_device_and_vram_peak_gb",
+        "nf4_vs_bf16_pearson_r",
+        "nf4_sign_flip_rate",
+        "n_perturbations_screened",
+        "n_clearing_meanshift_rival",
+        "frozen_prior_bundle_sha256"
+      ]
+    },
+    {
+      "hook_id": "ext/D13-alphaevolve-r3-f6-f7-u1ab (0f8a9ce)",
+      "planned_branch": "ext/D13-alphaevolve-r3-f6-f7-u1",
+      "target_phase": "Phase 3",
+      "target_goal": "GOAL-P3",
+      "target_loop": "LOOP-R3-F6F7U1",
+      "status": "PENDING_WAVE4_ASSEMBLY",
+      "fields_to_populate_on_assembly": [
+        "short_sha",
+        "full_sha",
+        "r3_candidates_tested",
+        "r3_map_elites_survivors",
+        "r3_pruned_families_with_fim_and_asimov_lr",
+        "lean4_sorry_free_theorems_compiled",
+        "planted_faults_caught"
+      ]
+    }
+  ],
+  "epistemic_guardrails": [
+    {
+      "guardrail_id": "EG-01",
+      "name": "Zero-Outcome-Leakage Synthetic Discovery (Rule P0)",
+      "enforcement": "AlphaEvolve E0 AST filter + disjoint ext/* branches; zero NHANES/SEER/patient outcomes touched before pre-registration commit on main.",
+      "verified_evidence": "D3 PF1_OutcomeLeak caught at E0; 6/6 D3 and 8/8 B4 planted faults caught."
+    },
+    {
+      "guardrail_id": "EG-02",
+      "name": "Non-Clinical Research-Only & Zero Advice/Dosing Phrasing",
+      "enforcement": "sim/ext_pr_check.py regex lint + layers/core/validate.py + layers/POLICY.md Rules 1 and 4.",
+      "verified_evidence": "0 matches to advice/dosing regex across all Wave 1-3 and D14 artifacts; L5/L6 locked to specifications until VALIDATED_EXTERNAL."
+    },
+    {
+      "guardrail_id": "EG-03",
+      "name": "Multi-Ancestry Stratification & Portability Decay Disclosure",
+      "enforcement": "Mandatory ancestry GWAS distribution and cross-ancestry AUROC/OR reporting for every L1/L5 PGS/germline/PGx slot.",
+      "verified_evidence": "D4 PGS000004 (100% EUR GWAS; African American AUROC 0.579) and PGS000079 (100% EUR) documented."
+    },
+    {
+      "guardrail_id": "EG-04",
+      "name": "IntAct MCP Strict UniProt exact_id Query Mandate",
+      "enforcement": "All PPI hub queries on embl-ebi-intact MCP MUST pass exact UniProt accession (exact_id) with MI >= 0.45.",
+      "verified_evidence": "D11 proved broad text search inflates KRAS 2.06x (103 vs 50) and EED 1.342x (196 vs 146); median 1.026x across 18 hubs."
+    },
+    {
+      "guardrail_id": "EG-05",
+      "name": "Experimental DisProt Cross-Check on Structural Disorder",
+      "enforcement": "Never use AlphaFold pLDDT < 50 alone as disorder ground truth; cross-check against DisProt and log AFDB 404 absences.",
+      "verified_evidence": "D6 matched 18/45 proteins in DisProt (VHL diff -86.9%, PALB2 +45.6%, DNMT3A +28.2%); D4 flagged BRCA2 and ATM HTTP_404_ABSENT in AFDB v6."
+    },
+    {
+      "guardrail_id": "EG-06",
+      "name": "CellGemma Mean-Shift Rival Shrinkage & NF4 Parity Gate",
+      "enforcement": "Shrink CellGemma log_effect to 0.0 unless abs(z)>=2.0 AND abs(delta LFC)>=0.15 over Mean-Shift Baseline; clamp to [-1.0, +1.0]; require NF4-vs-BF16 Pearson r >= 0.92.",
+      "verified_evidence": "D5 audited 32 official splits: 7/32 overlap Mean-Shift within 1 SD and 10/32 have Pearson Delta < 0.30."
+    },
+    {
+      "guardrail_id": "EG-07",
+      "name": "Fail-Closed Provenance, Human Verification Honesty & Tier Cap",
+      "enforcement": "Every number carries [V]/[M] and Tier [A]/[C]/[L]/[X]; every ext_* .md carries 'not human-checked'; sim/ext_pr_check.py + sim/check_ledger.py must exit 0.",
+      "verified_evidence": "data/VERIFICATION-SHEET.md explicitly tracks 0/40 human-checked rows; layers/STATUS.md tracks 0/261 VALIDATED_EXTERNAL."
+    }
+  ],
+  "wave4_resolved_deliverables": {
+    "ext/D12-cellgemma-phase2-k562-hepg2-panel": {
+      "commit_short": "da91f7b",
+      "status": "DELIVERED_SELF_TESTED_FORM_OK",
+      "panel_perturbations": 45,
+      "immediately_runnable_native_controls_colab_t4": "23/45 (k562+tahoe); 22/45 require native pseudobulk controls via --controls-json",
+      "decoder_gap_discovered": "k562 & hepg2 lack 6/8 ANTIGEN_PRESENTATION_PANEL genes (B2M, HLA-A/B/C, TAP1/2) -> Axis 2B routed to parse+tisch with directional concordance gate",
+      "mock_selftest": "7/7 PASS (d5_bridge_exact_parity=True)",
+      "notebook_cells": 13,
+      "nf4_fidelity_kill_criterion": "Pearson r >= 0.95 vs BF16 reference"
+    },
+    "ext/D13-alphaevolve-r3-f6-f7-u1ab": {
+      "commit_short": "0f8a9ce",
+      "status": "DELIVERED_SELF_TESTED_FORM_OK",
+      "families_archived": [
+        "F6_WithinStratum (FIM 192.72, min_N=120 Asimov / 60 MC, LR@500=55.429 vs R6_ConstStageShift & 55.339 vs R6_TMB_Only)",
+        "F7b_PairedClonePanel (FIM 24438.89, |W+N+P-1|<=6.66e-16, min_N=30 donors, LR@180=6648.908 vs R7_NeutralIndependent)",
+        "U1ab_LinearPlusJumpClock (FIM 2026.69, min_N=20 MC / 40 Asimov, LR@120=47.027 vs PureLinear & 331.476 vs DivisionOnly)"
+      ],
+      "families_rejected_pruned_in_loop": [
+        "F6_PooledConfounded (Simpson trunk-driver OR=0.5667 vs true 1.000; -23.16% gamma_cin bias -> REJECT)",
+        "F7a_CrossSectionalOnly (FIM 78092.79, profile_flat_frac=0.727 >= 0.60 PROFILE_FLAT -> REJECT)"
+      ],
+      "planted_faults_caught": "7/7 (100%)",
+      "lean4_obligations_zero_sorry": 3
+    }
+  }
+}
