@@ -28,7 +28,7 @@ Zero existing repository files or protected paths were modified; zero NHANES fil
 | `Brunner_2019_Nature_Liver` | `PMID:31645727` | `10.1038/s41586-019-1670-9` | Nature (2019) | `PMC6837891` (OA body) |
 | `Brazhnik_2020_SciAdv_Hepatocytes` | `PMID:32064334` | `10.1126/sciadv.aax2659` | Science advances (2020) | `PMC6994209` (OA body) |
 | `LeeSix_2019_Nature_ColonCrypts` | `PMID:31645730` | `10.1038/s41586-019-1672-7` | Nature (2019) | `BLOCKED_ACCESS` (abstract only) |
-| `Mitchell_2022_Nature_HSC` | `PMID:35650444` | `10.1038/s41586-022-04785-z` | Nature (2022) | `PMC9177423` (OA body) |
+| `Fabre_2022_Nature_CH` | `PMID:35650444` | `10.1038/s41586-022-04785-z` | Nature (2022) | `PMC9177423` (OA body) |
 | `Machado_2022_Nature_Lymphocytes` | `PMID:35948631` | `10.1038/s41586-022-05072-7` | Nature (2022) | `PMC9402440` (OA body) |
 | `Mitchell_2022_Nature_HSC_Phylogeny` | `PMID:35650442` | `10.1038/s41586-022-04786-y` | Nature (2022) | `PMC9177428` (OA body) |
 
@@ -55,7 +55,7 @@ All studies were resolved live on `2026-12-02` via NCBI E-utilities (`esearch` -
 
 ## Opposite findings
 Counter-evidence directly challenging both naive linear-clock assumptions AND naive cell-division-only carcinogenesis models (`U1` & `U6`):
-1. **Post-mitotic mutagenesis refutes cell-division-only mutation accumulation (`Abascal 2021` `PMID:33911282`):** Non-dividing neurons and smooth muscle accumulate somatic mutations linearly throughout life at rates comparable to dividing tissues, and mature blood/colon cells match their stem cells despite extra divisions. Thus **cell division count alone (Tomasetti–Vogelstein `U6`) does NOT govern somatic mutation rate** — endogenous DNA damage/repair (`SBS5`) operates largely independently of mitosis.
+1. **Post-mitotic mutagenesis challenges cell-division-only mutation accumulation (`Abascal 2021` `PMID:33911282`):** Non-dividing neurons and smooth muscle accumulate somatic mutations linearly throughout life at rates comparable to dividing tissues, and mature blood/colon cells match their stem cells despite extra divisions. Thus **cell division count alone (Tomasetti–Vogelstein `U6`) does not appear to be the sole determinant of somatic mutation rate** — endogenous DNA damage/repair (`SBS5`) operates largely independently of mitosis.
 2. **Differentiated cells & diseased microenvironments break single-rate linear clocks (`Brazhnik 2020`, `Brunner 2019`, `Machado 2022`):**
    - Single differentiated hepatocytes (`PMC6994209`) exhibit an exponential age fit (`R=0.892`) with extreme outliers (`20,557–37,897` SNVs/cell) and much higher mutation burden than liver stem cells;
    - Cirrhosis (`PMC6837891`) injects `+1,251` age-independent substitutions and up to 10-fold nodule-to-nodule exogenous variation;
@@ -67,3 +67,7 @@ Not requested, exploratory (cannot change any frozen rule):
 - **Concrete proposal for revising Unit `U1` (`l1_mutational_signatures`):** Rather than testing a single pooled "all tissues linear" hypothesis (which conflates `SBS1`/`SBS5` clocks with AID differentiation jumps and cirrhotic/oxidative bursts), split `U1` into:
   - **`U1a` (Endogenous Clock Linearity in Stem/Clonal Units):** Test linear age accumulation of `SBS1`/`SBS5` specifically in stem-cell colonies / clonal crypts (`Mitchell 2022`, `Machado 2022` HSPCs/naive, `Cagan 2022` human crypts), with explicit recognition that `SBS5` is time-dependent rather than strictly division-dependent (`Abascal 2021`).
   - **`U1b` (Differentiation & Exposure Step-Jump / Non-Linearity):** Explicitly model AID (`SBS9` `+1,034` SNVs in memory B cells), oxidative/metabolic stress in differentiated hepatocytes, and colibactin/cirrhosis bursts as discrete exposure `Period` / step terms on initiation `r` in `cellmodel/exposures.py` rather than inflating the background linear slope.
+
+## Corrections after review (2026-12-02)
+- PMID `35650444` was labelled `Mitchell_2022_Nature_HSC`; it is Fabre 2022 (*Nature*, longitudinal clonal haematopoiesis). Mitchell 2022 is PMID `35650442` (already listed separately). Label fixed in this file and in the JSON (the original search query string is kept as run).
+- 'refutes' / 'does NOT govern' reworded to 'challenges' / 'does not appear to be the sole determinant': these are interpretations, not findings of the retrieval.
