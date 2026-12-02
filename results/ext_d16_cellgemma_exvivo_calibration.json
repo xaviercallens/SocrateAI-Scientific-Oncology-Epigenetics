@@ -1,0 +1,5620 @@
+{
+  "metadata": {
+    "stream": "GOAL-D16 / LOOP-D16",
+    "title": "CellGemma Ex-Vivo CRISPR Fitness Calibration via Live Open Targets DepMap + Native Pseudobulk Control Provenance",
+    "generator": "Antigravity (Gemini)",
+    "date": "2026-12-02",
+    "timestamp_utc": "2026-12-02T16:55:39Z",
+    "human_checked": false,
+    "rule_commit_seen": "22d4bb204a06f31ee8e859745a3f14d894b10b61",
+    "research_only_policy": "Hypothesis generation and virtual-cell calibration infrastructure only (layers/POLICY.md). Zero clinical guidance, zero regimen advice, zero NHANES or real cancer mortality fitting.",
+    "d12_panel_sha256": "91552a6e2b65bea4",
+    "d12_total_perturbations": 45,
+    "bundled_perturbations_count": 23,
+    "external_native_controls_perturbations_count": 22,
+    "validator_script_sha256": "60b7934b9552ce03",
+    "fetcher_script_sha256": "32bcbaa330374ffa"
+  },
+  "opentargets_graphql_introspection": {
+    "meta": {
+      "name": "Open Targets GraphQL & REST API Beta",
+      "apiVersion": {
+        "x": "26",
+        "y": "9",
+        "z": "0"
+      },
+      "dataVersion": {
+        "year": "26",
+        "month": "09",
+        "iteration": null
+      }
+    },
+    "target_relevant_fields": [
+      "depMapEssentiality",
+      "hallmarks",
+      "isEssential",
+      "pathways",
+      "safetyLiabilities",
+      "tractability"
+    ],
+    "depMapEssentiality_fields": [
+      "tissueId",
+      "screens",
+      "tissueName"
+    ],
+    "geneEssentialityScreen_fields": [
+      "diseaseFromSource",
+      "diseaseCellLineId",
+      "mutation",
+      "depmapId",
+      "geneEffect",
+      "cellLineName",
+      "expression"
+    ]
+  },
+  "depmap_essentiality_summary": {
+    "n_d12_unique_genetic_targets": 29,
+    "n_d12_negative_control_genes": 2,
+    "n_ot_is_essential_true": 4,
+    "n_ot_is_essential_false": 25,
+    "n_ot_is_essential_null": 0,
+    "n_with_k562_exact_screen": 28,
+    "n_with_hepg2_exact_screen": 28,
+    "flag_counts": {
+      "CONTEXT_SELECTIVE_DEPENDENCY": 6,
+      "NON_ESSENTIAL_CLEAN_ANCHOR": 19,
+      "PAN_ESSENTIAL_CONFOUNDER": 4
+    },
+    "pan_essential_confounders": [
+      "DNMT1",
+      "GAPDH",
+      "MYC",
+      "UHRF1"
+    ],
+    "context_selective_dependencies": [
+      "ARID1A",
+      "CREBBP",
+      "EED",
+      "KMT2D",
+      "SETD2",
+      "SUZ12"
+    ],
+    "non_essential_clean_anchors": [
+      "ASXL1",
+      "B2M",
+      "CD274",
+      "DNMT3A",
+      "DNMT3B",
+      "EZH2",
+      "GPNMB",
+      "HLA-A",
+      "IFNG",
+      "JAK1",
+      "JAK2",
+      "NOTCH1",
+      "OR1A1",
+      "PTGS1",
+      "PTGS2",
+      "RB1",
+      "STAT1",
+      "TET2",
+      "TP53"
+    ],
+    "no_depmap_data_genes": [],
+    "chronos_thresholds": {
+      "depletion_threshold": -0.5,
+      "strong_essential_threshold": -1.0
+    }
+  },
+  "calibration_slope_alpha_guard_spec": {
+    "parameter_calibrated": "calibration_slope_alpha (maps CellGemma residual_delta_prolif -> bounded cellmodel Period log_effect_g)",
+    "default_pre_gpu_alpha": 0.25,
+    "max_abs_log_effect_g": 1.0,
+    "freeze_wall_compliant": true,
+    "excluded_pan_essential_confounders": [
+      "DNMT1",
+      "GAPDH",
+      "MYC",
+      "UHRF1"
+    ],
+    "context_selective_viability_caveat_genes": [
+      {
+        "gene": "EED",
+        "affected_decoder": "k562",
+        "d12_perturbation_id": "P2A_09",
+        "exact_context_chronos": -0.6435,
+        "action": "Flag viability covariate in K562 alpha sensitivity check; not pan-essential (OT isEssential=False)."
+      },
+      {
+        "gene": "KMT2D",
+        "affected_decoder": "hepg2",
+        "d12_perturbation_id": "P2A_15",
+        "exact_context_chronos": -0.7186,
+        "action": "Flag viability covariate in HepG2 alpha sensitivity check; not pan-essential (OT isEssential=False)."
+      },
+      {
+        "gene": "SUZ12",
+        "affected_decoder": "hepg2",
+        "d12_perturbation_id": "P2A_08 (k562 only in D12)",
+        "exact_context_chronos": -0.54,
+        "action": "HepG2 Chronos=-0.5400 vs K562=-0.1370; clean in K562 P2A_08, flag if extended to HepG2."
+      },
+      {
+        "gene": "SETD2",
+        "affected_decoder": "k562,hepg2",
+        "d12_perturbation_id": "P2A_02,P2A_12",
+        "exact_context_chronos": -0.4522,
+        "action": "Borderline sub-essential (K562=-0.4522, HepG2=-0.4412, median=-0.4034; OT isEssential=False); include sensitivity leave-one-out check."
+      }
+    ],
+    "clean_normal_tissue_and_exvivo_calibration_anchors": {
+      "longitudinal_normal_blood_chip_anchor": "Fabre et al. 2022 Nature (PMID:35650444, PMC9177423): 697 CHIP clones / 385 individuals / median 13 yr; DNMT3A & TP53 ~5%/yr, TET2/ASXL1 intermediate, SRSF2 P95H >50%/yr; zero cancer-mortality fitting.",
+      "clean_d12_chip_and_control_genes": [
+        "DNMT3A",
+        "TET2",
+        "ASXL1",
+        "TP53",
+        "NOTCH1",
+        "OR1A1",
+        "DNMT3B",
+        "EZH2"
+      ],
+      "tp53_cell_line_vs_normal_tissue_caveat": "In wild-type TP53 Hep G2 cells, TP53 CRISPR KO shows strong positive Chronos (+1.0942) vs +0.2229 in TP53-mutant K562; calibrate TP53 strictly by tissue/p53-status stratum."
+    }
+  },
+  "depmap_essentiality_panel": [
+    {
+      "ensembl_id": "ENSG00000117713",
+      "approved_symbol": "ARID1A",
+      "approved_name": "AT-rich interaction domain 1A",
+      "biotype": "protein_coding",
+      "ot_is_essential": false,
+      "depmap_summary": {
+        "n_tissues": 29,
+        "n_screens": 1258,
+        "median_gene_effect": -0.202,
+        "mean_gene_effect": -0.2318,
+        "min_gene_effect": -1.6313,
+        "max_gene_effect": 0.6821,
+        "pct_screens_le_neg0_5": 17.17,
+        "pct_screens_le_neg1_0": 1.91,
+        "k562_exact_gene_effect": 0.1106,
+        "k562_screen_detail": {
+          "cellLineName": "K-562",
+          "depmapId": "ACH-000551",
+          "tissueName": "hematopoietic tissue",
+          "geneEffect": 0.1106,
+          "expression": 5.6909,
+          "diseaseFromSource": "Myeloproliferative Neoplasms"
+        },
+        "myeloid_hematopoietic_n_screens": 147,
+        "myeloid_hematopoietic_median_gene_effect": -0.413,
+        "hepg2_exact_gene_effect": 0.0808,
+        "hepg2_screen_detail": {
+          "cellLineName": "Hep G2",
+          "depmapId": "ACH-000739",
+          "tissueName": "liver",
+          "geneEffect": 0.0808,
+          "expression": 5.0005,
+          "diseaseFromSource": "Hepatoblastoma"
+        },
+        "liver_n_screens": 30,
+        "liver_median_gene_effect": -0.1167,
+        "top_3_most_depleted_tissues": [
+          {
+            "tissue_id": "CL_0000057",
+            "tissue_name": "fibroblast",
+            "n_screens": 1,
+            "median_gene_effect": -0.8227,
+            "min_gene_effect": -0.8227
+          },
+          {
+            "tissue_id": "UBERON_0000997",
+            "tissue_name": "mammalian vulva",
+            "n_screens": 2,
+            "median_gene_effect": -0.5291,
+            "min_gene_effect": -0.8302
+          },
+          {
+            "tissue_id": "UBERON_0001744",
+            "tissue_name": "lymphoid tissue",
+            "n_screens": 97,
+            "median_gene_effect": -0.4817,
+            "min_gene_effect": -1.6313
+          }
+        ]
+      },
+      "pan_essential_confounder_flag": "CONTEXT_SELECTIVE_DEPENDENCY",
+      "hallmarks_count": 10,
+      "hallmark_labels": [
+        "cell replicative immortality",
+        "escaping programmed cell death",
+        "genome instability and mutations",
+        "invasion and metastasis",
+        "suppression of growth"
+      ],
+      "hallmark_impacts_sample": [
+        {
+          "label": "suppression of growth",
+          "impact": "promotes",
+          "pmid": 22808142
+        },
+        {
+          "label": "cell replicative immortality",
+          "impact": "promotes",
+          "pmid": 18448678
+        },
+        {
+          "label": "suppression of growth",
+          "impact": "promotes",
+          "pmid": 21892209
+        },
+        {
+          "label": "invasion and metastasis",
+          "impact": "suppresses",
+          "pmid": 28716731
+        },
+        {
+          "label": "escaping programmed cell death",
+          "impact": "suppresses",
+          "pmid": 24833095
+        },
+        {
+          "label": "suppression of growth",
+          "impact": "promotes",
+          "pmid": 21900401
+        }
+      ],
+      "reactome_pathway_count": 9,
+      "reactome_top_level_terms": [
+        "Cell-Cell communication",
+        "Chromatin organization",
+        "Developmental Biology",
+        "Gene expression (Transcription)",
+        "Immune System"
+      ],
+      "positive_tractability_count": 2,
+      "positive_tractability_buckets": [
+        {
+          "modality": "PR",
+          "label": "Database Ubiquitination"
+        },
+        {
+          "modality": "PR",
+          "label": "Half-life Data"
+        }
+      ],
+      "d12_axes": [
+        "Axis_2A_Epigenetic_Machinery"
+      ],
+      "d12_primary_axis": "Axis_2A_Epigenetic_Machinery",
+      "d12_perturbation_ids": [
+        "P2A_14"
+      ],
+      "d12_decoders": [
+        "hepg2"
+      ],
+      "d12_perturbation_kinds": [
+        "crispr_kd"
+      ],
+      "is_d12_negative_control": false
+    },
+    {
+      "ensembl_id": "ENSG00000171456",
+      "approved_symbol": "ASXL1",
+      "approved_name": "ASXL transcriptional regulator 1",
+      "biotype": "protein_coding",
+      "ot_is_essential": false,
+      "depmap_summary": {
+        "n_tissues": 29,
+        "n_screens": 1257,
+        "median_gene_effect": -0.0026,
+        "mean_gene_effect": -0.0097,
+        "min_gene_effect": -1.1358,
+        "max_gene_effect": 0.6082,
+        "pct_screens_le_neg0_5": 0.56,
+        "pct_screens_le_neg1_0": 0.08,
+        "k562_exact_gene_effect": -0.084,
+        "k562_screen_detail": {
+          "cellLineName": "K-562",
+          "depmapId": "ACH-000551",
+          "tissueName": "hematopoietic tissue",
+          "geneEffect": -0.084,
+          "expression": 5.205,
+          "diseaseFromSource": "Myeloproliferative Neoplasms"
+        },
+        "myeloid_hematopoietic_n_screens": 146,
+        "myeloid_hematopoietic_median_gene_effect": -0.033,
+        "hepg2_exact_gene_effect": -0.244,
+        "hepg2_screen_detail": {
+          "cellLineName": "Hep G2",
+          "depmapId": "ACH-000739",
+          "tissueName": "liver",
+          "geneEffect": -0.244,
+          "expression": 5.4725,
+          "diseaseFromSource": "Hepatoblastoma"
+        },
+        "liver_n_screens": 30,
+        "liver_median_gene_effect": 0.0551,
+        "top_3_most_depleted_tissues": [
+          {
+            "tissue_id": "CL_0000057",
+            "tissue_name": "fibroblast",
+            "n_screens": 1,
+            "median_gene_effect": -0.1837,
+            "min_gene_effect": -0.1837
+          },
+          {
+            "tissue_id": "UBERON_0000997",
+            "tissue_name": "mammalian vulva",
+            "n_screens": 2,
+            "median_gene_effect": -0.1632,
+            "min_gene_effect": -0.2818
+          },
+          {
+            "tissue_id": "UBERON_0002367",
+            "tissue_name": "prostate gland",
+            "n_screens": 10,
+            "median_gene_effect": -0.1275,
+            "min_gene_effect": -0.5623
+          }
+        ]
+      },
+      "pan_essential_confounder_flag": "NON_ESSENTIAL_CLEAN_ANCHOR",
+      "hallmarks_count": 0,
+      "hallmark_labels": [],
+      "hallmark_impacts_sample": [],
+      "reactome_pathway_count": 1,
+      "reactome_top_level_terms": [
+        "Metabolism of proteins"
+      ],
+      "positive_tractability_count": 2,
+      "positive_tractability_buckets": [
+        {
+          "modality": "PR",
+          "label": "UniProt Ubiquitination"
+        },
+        {
+          "modality": "PR",
+          "label": "Database Ubiquitination"
+        }
+      ],
+      "d12_axes": [
+        "Axis_2A_Epigenetic_Machinery"
+      ],
+      "d12_primary_axis": "Axis_2A_Epigenetic_Machinery",
+      "d12_perturbation_ids": [
+        "P2A_10"
+      ],
+      "d12_decoders": [
+        "k562"
+      ],
+      "d12_perturbation_kinds": [
+        "crispr_kd"
+      ],
+      "is_d12_negative_control": false
+    },
+    {
+      "ensembl_id": "ENSG00000166710",
+      "approved_symbol": "B2M",
+      "approved_name": "beta-2-microglobulin",
+      "biotype": "protein_coding",
+      "ot_is_essential": false,
+      "depmap_summary": {
+        "n_tissues": 29,
+        "n_screens": 1257,
+        "median_gene_effect": 0.0344,
+        "mean_gene_effect": 0.0324,
+        "min_gene_effect": -0.4571,
+        "max_gene_effect": 0.4103,
+        "pct_screens_le_neg0_5": 0.0,
+        "pct_screens_le_neg1_0": 0.0,
+        "k562_exact_gene_effect": 0.2259,
+        "k562_screen_detail": {
+          "cellLineName": "K-562",
+          "depmapId": "ACH-000551",
+          "tissueName": "hematopoietic tissue",
+          "geneEffect": 0.2259,
+          "expression": 10.2832,
+          "diseaseFromSource": "Myeloproliferative Neoplasms"
+        },
+        "myeloid_hematopoietic_n_screens": 147,
+        "myeloid_hematopoietic_median_gene_effect": 0.025,
+        "hepg2_exact_gene_effect": 0.0517,
+        "hepg2_screen_detail": {
+          "cellLineName": "Hep G2",
+          "depmapId": "ACH-000739",
+          "tissueName": "liver",
+          "geneEffect": 0.0517,
+          "expression": 9.4452,
+          "diseaseFromSource": "Hepatoblastoma"
+        },
+        "liver_n_screens": 30,
+        "liver_median_gene_effect": 0.024,
+        "top_3_most_depleted_tissues": [
+          {
+            "tissue_id": "UBERON_0002369",
+            "tissue_name": "adrenal gland",
+            "n_screens": 1,
+            "median_gene_effect": -0.1544,
+            "min_gene_effect": -0.1544
+          },
+          {
+            "tissue_id": "UBERON_0001264",
+            "tissue_name": "pancreas",
+            "n_screens": 50,
+            "median_gene_effect": -0.0072,
+            "min_gene_effect": -0.3105
+          },
+          {
+            "tissue_id": "UBERON_0002097",
+            "tissue_name": "skin of body",
+            "n_screens": 78,
+            "median_gene_effect": 0.0061,
+            "min_gene_effect": -0.2629
+          }
+        ]
+      },
+      "pan_essential_confounder_flag": "NON_ESSENTIAL_CLEAN_ANCHOR",
+      "hallmarks_count": 1,
+      "hallmark_labels": [
+        "escaping immune response to cancer"
+      ],
+      "hallmark_impacts_sample": [
+        {
+          "label": "escaping immune response to cancer",
+          "impact": "suppresses",
+          "pmid": 1898655
+        }
+      ],
+      "reactome_pathway_count": 12,
+      "reactome_top_level_terms": [
+        "Disease",
+        "Immune System",
+        "Metabolism of proteins"
+      ],
+      "positive_tractability_count": 8,
+      "positive_tractability_buckets": [
+        {
+          "modality": "SM",
+          "label": "Structure with Ligand"
+        },
+        {
+          "modality": "SM",
+          "label": "High-Quality Pocket"
+        },
+        {
+          "modality": "AB",
+          "label": "UniProt loc high conf"
+        },
+        {
+          "modality": "AB",
+          "label": "GO CC high conf"
+        },
+        {
+          "modality": "AB",
+          "label": "UniProt SigP or TMHMM"
+        },
+        {
+          "modality": "AB",
+          "label": "Human Protein Atlas loc"
+        },
+        {
+          "modality": "PR",
+          "label": "Database Ubiquitination"
+        },
+        {
+          "modality": "PR",
+          "label": "Half-life Data"
+        }
+      ],
+      "d12_axes": [
+        "Axis_2B_Immune_Visibility"
+      ],
+      "d12_primary_axis": "Axis_2B_Immune_Visibility",
+      "d12_perturbation_ids": [
+        "P2B_03",
+        "P2B_04"
+      ],
+      "d12_decoders": [
+        "parse",
+        "tisch"
+      ],
+      "d12_perturbation_kinds": [
+        "cytokine",
+        "tme_axis"
+      ],
+      "is_d12_negative_control": false
+    },
+    {
+      "ensembl_id": "ENSG00000120217",
+      "approved_symbol": "CD274",
+      "approved_name": "CD274 molecule",
+      "biotype": "protein_coding",
+      "ot_is_essential": false,
+      "depmap_summary": {
+        "n_tissues": 29,
+        "n_screens": 1257,
+        "median_gene_effect": 0.1838,
+        "mean_gene_effect": 0.18,
+        "min_gene_effect": -0.3929,
+        "max_gene_effect": 0.6444,
+        "pct_screens_le_neg0_5": 0.0,
+        "pct_screens_le_neg1_0": 0.0,
+        "k562_exact_gene_effect": 0.1519,
+        "k562_screen_detail": {
+          "cellLineName": "K-562",
+          "depmapId": "ACH-000551",
+          "tissueName": "hematopoietic tissue",
+          "geneEffect": 0.1519,
+          "expression": 0.1517,
+          "diseaseFromSource": "Myeloproliferative Neoplasms"
+        },
+        "myeloid_hematopoietic_n_screens": 147,
+        "myeloid_hematopoietic_median_gene_effect": 0.1787,
+        "hepg2_exact_gene_effect": 0.0887,
+        "hepg2_screen_detail": {
+          "cellLineName": "Hep G2",
+          "depmapId": "ACH-000739",
+          "tissueName": "liver",
+          "geneEffect": 0.0887,
+          "expression": 0.0658,
+          "diseaseFromSource": "Hepatoblastoma"
+        },
+        "liver_n_screens": 30,
+        "liver_median_gene_effect": 0.1729,
+        "top_3_most_depleted_tissues": [
+          {
+            "tissue_id": "UBERON_0000970",
+            "tissue_name": "eye",
+            "n_screens": 16,
+            "median_gene_effect": 0.1255,
+            "min_gene_effect": -0.0364
+          },
+          {
+            "tissue_id": "UBERON_0002046",
+            "tissue_name": "thyroid gland",
+            "n_screens": 11,
+            "median_gene_effect": 0.1358,
+            "min_gene_effect": 0.0118
+          },
+          {
+            "tissue_id": "UBERON_0000995",
+            "tissue_name": "uterus",
+            "n_screens": 35,
+            "median_gene_effect": 0.1451,
+            "min_gene_effect": -0.1301
+          }
+        ]
+      },
+      "pan_essential_confounder_flag": "NON_ESSENTIAL_CLEAN_ANCHOR",
+      "hallmarks_count": 0,
+      "hallmark_labels": [],
+      "hallmark_impacts_sample": [],
+      "reactome_pathway_count": 8,
+      "reactome_top_level_terms": [
+        "Immune System",
+        "Signal Transduction"
+      ],
+      "positive_tractability_count": 11,
+      "positive_tractability_buckets": [
+        {
+          "modality": "SM",
+          "label": "Structure with Ligand"
+        },
+        {
+          "modality": "SM",
+          "label": "High-Quality Ligand"
+        },
+        {
+          "modality": "SM",
+          "label": "Med-Quality Pocket"
+        },
+        {
+          "modality": "AB",
+          "label": "Approved Drug"
+        },
+        {
+          "modality": "AB",
+          "label": "UniProt loc high conf"
+        },
+        {
+          "modality": "AB",
+          "label": "GO CC high conf"
+        },
+        {
+          "modality": "AB",
+          "label": "UniProt SigP or TMHMM"
+        },
+        {
+          "modality": "PR",
+          "label": "Literature"
+        },
+        {
+          "modality": "PR",
+          "label": "UniProt Ubiquitination"
+        },
+        {
+          "modality": "PR",
+          "label": "Small Molecule Binder"
+        }
+      ],
+      "d12_axes": [
+        "Axis_2B_Immune_Visibility"
+      ],
+      "d12_primary_axis": "Axis_2B_Immune_Visibility",
+      "d12_perturbation_ids": [
+        "P2B_12"
+      ],
+      "d12_decoders": [
+        "tisch"
+      ],
+      "d12_perturbation_kinds": [
+        "tme_axis"
+      ],
+      "is_d12_negative_control": false
+    },
+    {
+      "ensembl_id": "ENSG00000005339",
+      "approved_symbol": "CREBBP",
+      "approved_name": "CREB binding lysine acetyltransferase ",
+      "biotype": "protein_coding",
+      "ot_is_essential": false,
+      "depmap_summary": {
+        "n_tissues": 29,
+        "n_screens": 1258,
+        "median_gene_effect": -0.0488,
+        "mean_gene_effect": -0.0905,
+        "min_gene_effect": -2.1036,
+        "max_gene_effect": 1.3141,
+        "pct_screens_le_neg0_5": 10.81,
+        "pct_screens_le_neg1_0": 3.18,
+        "k562_exact_gene_effect": -0.0604,
+        "k562_screen_detail": {
+          "cellLineName": "K-562",
+          "depmapId": "ACH-000551",
+          "tissueName": "hematopoietic tissue",
+          "geneEffect": -0.0604,
+          "expression": 3.6126,
+          "diseaseFromSource": "Myeloproliferative Neoplasms"
+        },
+        "myeloid_hematopoietic_n_screens": 147,
+        "myeloid_hematopoietic_median_gene_effect": -0.1666,
+        "hepg2_exact_gene_effect": 0.1467,
+        "hepg2_screen_detail": {
+          "cellLineName": "Hep G2",
+          "depmapId": "ACH-000739",
+          "tissueName": "liver",
+          "geneEffect": 0.1467,
+          "expression": 3.7907,
+          "diseaseFromSource": "Hepatoblastoma"
+        },
+        "liver_n_screens": 30,
+        "liver_median_gene_effect": -0.0952,
+        "top_3_most_depleted_tissues": [
+          {
+            "tissue_id": "UBERON_0000473",
+            "tissue_name": "testis",
+            "n_screens": 5,
+            "median_gene_effect": -0.3123,
+            "min_gene_effect": -0.4776
+          },
+          {
+            "tissue_id": "UBERON_0000160",
+            "tissue_name": "intestine",
+            "n_screens": 64,
+            "median_gene_effect": -0.226,
+            "min_gene_effect": -1.7383
+          },
+          {
+            "tissue_id": "UBERON_0001744",
+            "tissue_name": "lymphoid tissue",
+            "n_screens": 97,
+            "median_gene_effect": -0.1924,
+            "min_gene_effect": -1.6286
+          }
+        ]
+      },
+      "pan_essential_confounder_flag": "CONTEXT_SELECTIVE_DEPENDENCY",
+      "hallmarks_count": 6,
+      "hallmark_labels": [
+        "escaping programmed cell death",
+        "genome instability and mutations",
+        "invasion and metastasis",
+        "proliferative signalling"
+      ],
+      "hallmark_impacts_sample": [
+        {
+          "label": "invasion and metastasis",
+          "impact": "promotes",
+          "pmid": 26315281
+        },
+        {
+          "label": "escaping programmed cell death",
+          "impact": "suppresses",
+          "pmid": 24419059
+        },
+        {
+          "label": "invasion and metastasis",
+          "impact": "promotes",
+          "pmid": 26628108
+        },
+        {
+          "label": "proliferative signalling",
+          "impact": "promotes",
+          "pmid": 25082960
+        },
+        {
+          "label": "genome instability and mutations",
+          "impact": "suppresses",
+          "pmid": 23285190
+        },
+        {
+          "label": "escaping programmed cell death",
+          "impact": "promotes",
+          "pmid": 26628108
+        }
+      ],
+      "reactome_pathway_count": 57,
+      "reactome_top_level_terms": [
+        "Cellular responses to stimuli",
+        "Chromatin organization",
+        "Circadian clock",
+        "Developmental Biology",
+        "Disease",
+        "Gene expression (Transcription)",
+        "Immune System",
+        "Metabolism",
+        "Metabolism of proteins",
+        "Organelle biogenesis and maintenance",
+        "Signal Transduction"
+      ],
+      "positive_tractability_count": 9,
+      "positive_tractability_buckets": [
+        {
+          "modality": "SM",
+          "label": "Structure with Ligand"
+        },
+        {
+          "modality": "SM",
+          "label": "High-Quality Ligand"
+        },
+        {
+          "modality": "SM",
+          "label": "Med-Quality Pocket"
+        },
+        {
+          "modality": "SM",
+          "label": "Druggable Family"
+        },
+        {
+          "modality": "PR",
+          "label": "UniProt Ubiquitination"
+        },
+        {
+          "modality": "PR",
+          "label": "Database Ubiquitination"
+        },
+        {
+          "modality": "PR",
+          "label": "Half-life Data"
+        },
+        {
+          "modality": "PR",
+          "label": "Small Molecule Binder"
+        },
+        {
+          "modality": "OC",
+          "label": "Advanced Clinical"
+        }
+      ],
+      "d12_axes": [
+        "Axis_2A_Epigenetic_Machinery"
+      ],
+      "d12_primary_axis": "Axis_2A_Epigenetic_Machinery",
+      "d12_perturbation_ids": [
+        "P2A_16"
+      ],
+      "d12_decoders": [
+        "hepg2"
+      ],
+      "d12_perturbation_kinds": [
+        "crispr_kd"
+      ],
+      "is_d12_negative_control": false
+    },
+    {
+      "ensembl_id": "ENSG00000130816",
+      "approved_symbol": "DNMT1",
+      "approved_name": "DNA methyltransferase 1",
+      "biotype": "protein_coding",
+      "ot_is_essential": true,
+      "depmap_summary": {
+        "n_tissues": 29,
+        "n_screens": 1258,
+        "median_gene_effect": -0.5942,
+        "mean_gene_effect": -0.5958,
+        "min_gene_effect": -1.8054,
+        "max_gene_effect": 0.4549,
+        "pct_screens_le_neg0_5": 70.99,
+        "pct_screens_le_neg1_0": 3.66,
+        "k562_exact_gene_effect": -0.2513,
+        "k562_screen_detail": {
+          "cellLineName": "K-562",
+          "depmapId": "ACH-000551",
+          "tissueName": "hematopoietic tissue",
+          "geneEffect": -0.2513,
+          "expression": 6.589,
+          "diseaseFromSource": "Myeloproliferative Neoplasms"
+        },
+        "myeloid_hematopoietic_n_screens": 147,
+        "myeloid_hematopoietic_median_gene_effect": -0.6169,
+        "hepg2_exact_gene_effect": -0.5617,
+        "hepg2_screen_detail": {
+          "cellLineName": "Hep G2",
+          "depmapId": "ACH-000739",
+          "tissueName": "liver",
+          "geneEffect": -0.5617,
+          "expression": 5.5261,
+          "diseaseFromSource": "Hepatoblastoma"
+        },
+        "liver_n_screens": 30,
+        "liver_median_gene_effect": -0.567,
+        "top_3_most_depleted_tissues": [
+          {
+            "tissue_id": "UBERON_0000997",
+            "tissue_name": "mammalian vulva",
+            "n_screens": 2,
+            "median_gene_effect": -0.8093,
+            "min_gene_effect": -0.846
+          },
+          {
+            "tissue_id": "CL_0000057",
+            "tissue_name": "fibroblast",
+            "n_screens": 1,
+            "median_gene_effect": -0.6943,
+            "min_gene_effect": -0.6943
+          },
+          {
+            "tissue_id": "UBERON_0002481",
+            "tissue_name": "bone tissue",
+            "n_screens": 59,
+            "median_gene_effect": -0.6468,
+            "min_gene_effect": -0.9694
+          }
+        ]
+      },
+      "pan_essential_confounder_flag": "PAN_ESSENTIAL_CONFOUNDER",
+      "hallmarks_count": 0,
+      "hallmark_labels": [],
+      "hallmark_impacts_sample": [],
+      "reactome_pathway_count": 7,
+      "reactome_top_level_terms": [
+        "Disease",
+        "Gene expression (Transcription)",
+        "Metabolism of proteins",
+        "Signal Transduction"
+      ],
+      "positive_tractability_count": 9,
+      "positive_tractability_buckets": [
+        {
+          "modality": "SM",
+          "label": "Approved Drug"
+        },
+        {
+          "modality": "SM",
+          "label": "Structure with Ligand"
+        },
+        {
+          "modality": "SM",
+          "label": "High-Quality Ligand"
+        },
+        {
+          "modality": "SM",
+          "label": "High-Quality Pocket"
+        },
+        {
+          "modality": "SM",
+          "label": "Druggable Family"
+        },
+        {
+          "modality": "PR",
+          "label": "UniProt Ubiquitination"
+        },
+        {
+          "modality": "PR",
+          "label": "Database Ubiquitination"
+        },
+        {
+          "modality": "PR",
+          "label": "Half-life Data"
+        },
+        {
+          "modality": "PR",
+          "label": "Small Molecule Binder"
+        }
+      ],
+      "d12_axes": [
+        "Axis_2A_Epigenetic_Machinery"
+      ],
+      "d12_primary_axis": "Axis_2A_Epigenetic_Machinery",
+      "d12_perturbation_ids": [
+        "P2A_06"
+      ],
+      "d12_decoders": [
+        "k562"
+      ],
+      "d12_perturbation_kinds": [
+        "crispr_kd"
+      ],
+      "is_d12_negative_control": false
+    },
+    {
+      "ensembl_id": "ENSG00000119772",
+      "approved_symbol": "DNMT3A",
+      "approved_name": "DNA methyltransferase 3 alpha",
+      "biotype": "protein_coding",
+      "ot_is_essential": false,
+      "depmap_summary": {
+        "n_tissues": 29,
+        "n_screens": 1258,
+        "median_gene_effect": 0.1696,
+        "mean_gene_effect": 0.1709,
+        "min_gene_effect": -0.3087,
+        "max_gene_effect": 0.6979,
+        "pct_screens_le_neg0_5": 0.0,
+        "pct_screens_le_neg1_0": 0.0,
+        "k562_exact_gene_effect": -0.0193,
+        "k562_screen_detail": {
+          "cellLineName": "K-562",
+          "depmapId": "ACH-000551",
+          "tissueName": "hematopoietic tissue",
+          "geneEffect": -0.0193,
+          "expression": 3.2066,
+          "diseaseFromSource": "Myeloproliferative Neoplasms"
+        },
+        "myeloid_hematopoietic_n_screens": 147,
+        "myeloid_hematopoietic_median_gene_effect": 0.1461,
+        "hepg2_exact_gene_effect": 0.2089,
+        "hepg2_screen_detail": {
+          "cellLineName": "Hep G2",
+          "depmapId": "ACH-000739",
+          "tissueName": "liver",
+          "geneEffect": 0.2089,
+          "expression": 4.7121,
+          "diseaseFromSource": "Hepatoblastoma"
+        },
+        "liver_n_screens": 30,
+        "liver_median_gene_effect": 0.1705,
+        "top_3_most_depleted_tissues": [
+          {
+            "tissue_id": "UBERON_0002369",
+            "tissue_name": "adrenal gland",
+            "n_screens": 1,
+            "median_gene_effect": -0.0319,
+            "min_gene_effect": -0.0319
+          },
+          {
+            "tissue_id": "UBERON_0003975",
+            "tissue_name": "internal female genitalia",
+            "n_screens": 59,
+            "median_gene_effect": 0.1155,
+            "min_gene_effect": -0.167
+          },
+          {
+            "tissue_id": "UBERON_0000473",
+            "tissue_name": "testis",
+            "n_screens": 5,
+            "median_gene_effect": 0.1356,
+            "min_gene_effect": -0.1078
+          }
+        ]
+      },
+      "pan_essential_confounder_flag": "NON_ESSENTIAL_CLEAN_ANCHOR",
+      "hallmarks_count": 10,
+      "hallmark_labels": [
+        "angiogenesis",
+        "change of cellular energetics",
+        "escaping immune response to cancer",
+        "escaping programmed cell death",
+        "invasion and metastasis",
+        "proliferative signalling"
+      ],
+      "hallmark_impacts_sample": [
+        {
+          "label": "escaping programmed cell death",
+          "impact": "promotes",
+          "pmid": 26191165
+        },
+        {
+          "label": "change of cellular energetics",
+          "impact": "promotes",
+          "pmid": 29993160
+        },
+        {
+          "label": "proliferative signalling",
+          "impact": "promotes",
+          "pmid": 30245403
+        },
+        {
+          "label": "escaping programmed cell death",
+          "impact": "suppresses",
+          "pmid": 30245403
+        },
+        {
+          "label": "escaping immune response to cancer",
+          "impact": "promotes",
+          "pmid": 28978469
+        },
+        {
+          "label": "invasion and metastasis",
+          "impact": "promotes",
+          "pmid": 29724530
+        }
+      ],
+      "reactome_pathway_count": 6,
+      "reactome_top_level_terms": [
+        "Chromatin organization",
+        "Disease",
+        "Gene expression (Transcription)",
+        "Metabolism of proteins"
+      ],
+      "positive_tractability_count": 8,
+      "positive_tractability_buckets": [
+        {
+          "modality": "SM",
+          "label": "Approved Drug"
+        },
+        {
+          "modality": "SM",
+          "label": "Structure with Ligand"
+        },
+        {
+          "modality": "SM",
+          "label": "High-Quality Ligand"
+        },
+        {
+          "modality": "SM",
+          "label": "Druggable Family"
+        },
+        {
+          "modality": "PR",
+          "label": "UniProt Ubiquitination"
+        },
+        {
+          "modality": "PR",
+          "label": "Database Ubiquitination"
+        },
+        {
+          "modality": "PR",
+          "label": "Half-life Data"
+        },
+        {
+          "modality": "PR",
+          "label": "Small Molecule Binder"
+        }
+      ],
+      "d12_axes": [
+        "Axis_2A_Epigenetic_Machinery"
+      ],
+      "d12_primary_axis": "Axis_2A_Epigenetic_Machinery",
+      "d12_perturbation_ids": [
+        "P2A_05"
+      ],
+      "d12_decoders": [
+        "k562"
+      ],
+      "d12_perturbation_kinds": [
+        "crispr_kd"
+      ],
+      "is_d12_negative_control": false
+    },
+    {
+      "ensembl_id": "ENSG00000088305",
+      "approved_symbol": "DNMT3B",
+      "approved_name": "DNA methyltransferase 3 beta",
+      "biotype": "protein_coding",
+      "ot_is_essential": false,
+      "depmap_summary": {
+        "n_tissues": 29,
+        "n_screens": 1258,
+        "median_gene_effect": -0.0014,
+        "mean_gene_effect": 0.0014,
+        "min_gene_effect": -0.7313,
+        "max_gene_effect": 0.4868,
+        "pct_screens_le_neg0_5": 0.16,
+        "pct_screens_le_neg1_0": 0.0,
+        "k562_exact_gene_effect": -0.0696,
+        "k562_screen_detail": {
+          "cellLineName": "K-562",
+          "depmapId": "ACH-000551",
+          "tissueName": "hematopoietic tissue",
+          "geneEffect": -0.0696,
+          "expression": 4.7141,
+          "diseaseFromSource": "Myeloproliferative Neoplasms"
+        },
+        "myeloid_hematopoietic_n_screens": 147,
+        "myeloid_hematopoietic_median_gene_effect": -0.0391,
+        "hepg2_exact_gene_effect": 0.0814,
+        "hepg2_screen_detail": {
+          "cellLineName": "Hep G2",
+          "depmapId": "ACH-000739",
+          "tissueName": "liver",
+          "geneEffect": 0.0814,
+          "expression": 2.4863,
+          "diseaseFromSource": "Hepatoblastoma"
+        },
+        "liver_n_screens": 30,
+        "liver_median_gene_effect": 0.0316,
+        "top_3_most_depleted_tissues": [
+          {
+            "tissue_id": "UBERON_0002369",
+            "tissue_name": "adrenal gland",
+            "n_screens": 1,
+            "median_gene_effect": -0.1917,
+            "min_gene_effect": -0.1917
+          },
+          {
+            "tissue_id": "UBERON_0000977",
+            "tissue_name": "pleura",
+            "n_screens": 21,
+            "median_gene_effect": -0.0645,
+            "min_gene_effect": -0.338
+          },
+          {
+            "tissue_id": "UBERON_0012429",
+            "tissue_name": "hematopoietic tissue",
+            "n_screens": 50,
+            "median_gene_effect": -0.0492,
+            "min_gene_effect": -0.4751
+          }
+        ]
+      },
+      "pan_essential_confounder_flag": "NON_ESSENTIAL_CLEAN_ANCHOR",
+      "hallmarks_count": 0,
+      "hallmark_labels": [],
+      "hallmark_impacts_sample": [],
+      "reactome_pathway_count": 5,
+      "reactome_top_level_terms": [
+        "Disease",
+        "Gene expression (Transcription)",
+        "Metabolism of proteins"
+      ],
+      "positive_tractability_count": 6,
+      "positive_tractability_buckets": [
+        {
+          "modality": "SM",
+          "label": "Structure with Ligand"
+        },
+        {
+          "modality": "SM",
+          "label": "High-Quality Ligand"
+        },
+        {
+          "modality": "SM",
+          "label": "Druggable Family"
+        },
+        {
+          "modality": "PR",
+          "label": "UniProt Ubiquitination"
+        },
+        {
+          "modality": "PR",
+          "label": "Database Ubiquitination"
+        },
+        {
+          "modality": "PR",
+          "label": "Small Molecule Binder"
+        }
+      ],
+      "d12_axes": [
+        "Axis_2A_Epigenetic_Machinery"
+      ],
+      "d12_primary_axis": "Axis_2A_Epigenetic_Machinery",
+      "d12_perturbation_ids": [
+        "P2A_01",
+        "P2A_11"
+      ],
+      "d12_decoders": [
+        "k562",
+        "hepg2"
+      ],
+      "d12_perturbation_kinds": [
+        "crispr_kd"
+      ],
+      "is_d12_negative_control": false
+    },
+    {
+      "ensembl_id": "ENSG00000074266",
+      "approved_symbol": "EED",
+      "approved_name": "embryonic ectoderm development",
+      "biotype": "protein_coding",
+      "ot_is_essential": false,
+      "depmap_summary": {
+        "n_tissues": 29,
+        "n_screens": 1258,
+        "median_gene_effect": -0.2492,
+        "mean_gene_effect": -0.2767,
+        "min_gene_effect": -1.9829,
+        "max_gene_effect": 0.9472,
+        "pct_screens_le_neg0_5": 23.29,
+        "pct_screens_le_neg1_0": 2.46,
+        "k562_exact_gene_effect": -0.6435,
+        "k562_screen_detail": {
+          "cellLineName": "K-562",
+          "depmapId": "ACH-000551",
+          "tissueName": "hematopoietic tissue",
+          "geneEffect": -0.6435,
+          "expression": 5.3352,
+          "diseaseFromSource": "Myeloproliferative Neoplasms"
+        },
+        "myeloid_hematopoietic_n_screens": 147,
+        "myeloid_hematopoietic_median_gene_effect": -0.5175,
+        "hepg2_exact_gene_effect": -0.4144,
+        "hepg2_screen_detail": {
+          "cellLineName": "Hep G2",
+          "depmapId": "ACH-000739",
+          "tissueName": "liver",
+          "geneEffect": -0.4144,
+          "expression": 3.9807,
+          "diseaseFromSource": "Hepatoblastoma"
+        },
+        "liver_n_screens": 30,
+        "liver_median_gene_effect": -0.1231,
+        "top_3_most_depleted_tissues": [
+          {
+            "tissue_id": "UBERON_0001744",
+            "tissue_name": "lymphoid tissue",
+            "n_screens": 97,
+            "median_gene_effect": -0.5719,
+            "min_gene_effect": -1.9829
+          },
+          {
+            "tissue_id": "UBERON_0000010",
+            "tissue_name": "Peripheral Nervous System",
+            "n_screens": 48,
+            "median_gene_effect": -0.4818,
+            "min_gene_effect": -1.2018
+          },
+          {
+            "tissue_id": "UBERON_0002369",
+            "tissue_name": "adrenal gland",
+            "n_screens": 1,
+            "median_gene_effect": -0.3906,
+            "min_gene_effect": -0.3906
+          }
+        ]
+      },
+      "pan_essential_confounder_flag": "CONTEXT_SELECTIVE_DEPENDENCY",
+      "hallmarks_count": 0,
+      "hallmark_labels": [],
+      "hallmark_impacts_sample": [],
+      "reactome_pathway_count": 10,
+      "reactome_top_level_terms": [
+        "Cell-Cell communication",
+        "Cellular responses to stimuli",
+        "Chromatin organization",
+        "Developmental Biology",
+        "Disease",
+        "Gene expression (Transcription)",
+        "Immune System",
+        "Signal Transduction"
+      ],
+      "positive_tractability_count": 7,
+      "positive_tractability_buckets": [
+        {
+          "modality": "SM",
+          "label": "Structure with Ligand"
+        },
+        {
+          "modality": "SM",
+          "label": "High-Quality Ligand"
+        },
+        {
+          "modality": "SM",
+          "label": "Med-Quality Pocket"
+        },
+        {
+          "modality": "PR",
+          "label": "Literature"
+        },
+        {
+          "modality": "PR",
+          "label": "Database Ubiquitination"
+        },
+        {
+          "modality": "PR",
+          "label": "Half-life Data"
+        },
+        {
+          "modality": "PR",
+          "label": "Small Molecule Binder"
+        }
+      ],
+      "d12_axes": [
+        "Axis_2A_Epigenetic_Machinery"
+      ],
+      "d12_primary_axis": "Axis_2A_Epigenetic_Machinery",
+      "d12_perturbation_ids": [
+        "P2A_09"
+      ],
+      "d12_decoders": [
+        "k562"
+      ],
+      "d12_perturbation_kinds": [
+        "crispr_kd"
+      ],
+      "is_d12_negative_control": false
+    },
+    {
+      "ensembl_id": "ENSG00000106462",
+      "approved_symbol": "EZH2",
+      "approved_name": "enhancer of zeste 2 polycomb repressive complex 2 subunit",
+      "biotype": "protein_coding",
+      "ot_is_essential": false,
+      "depmap_summary": {
+        "n_tissues": 29,
+        "n_screens": 1258,
+        "median_gene_effect": -0.0124,
+        "mean_gene_effect": -0.0478,
+        "min_gene_effect": -1.6064,
+        "max_gene_effect": 0.6161,
+        "pct_screens_le_neg0_5": 6.6,
+        "pct_screens_le_neg1_0": 0.48,
+        "k562_exact_gene_effect": -0.0245,
+        "k562_screen_detail": {
+          "cellLineName": "K-562",
+          "depmapId": "ACH-000551",
+          "tissueName": "hematopoietic tissue",
+          "geneEffect": -0.0245,
+          "expression": 6.872,
+          "diseaseFromSource": "Myeloproliferative Neoplasms"
+        },
+        "myeloid_hematopoietic_n_screens": 147,
+        "myeloid_hematopoietic_median_gene_effect": -0.2145,
+        "hepg2_exact_gene_effect": -0.1575,
+        "hepg2_screen_detail": {
+          "cellLineName": "Hep G2",
+          "depmapId": "ACH-000739",
+          "tissueName": "liver",
+          "geneEffect": -0.1575,
+          "expression": 4.4892,
+          "diseaseFromSource": "Hepatoblastoma"
+        },
+        "liver_n_screens": 30,
+        "liver_median_gene_effect": 0.0261,
+        "top_3_most_depleted_tissues": [
+          {
+            "tissue_id": "UBERON_0001744",
+            "tissue_name": "lymphoid tissue",
+            "n_screens": 97,
+            "median_gene_effect": -0.331,
+            "min_gene_effect": -1.6064
+          },
+          {
+            "tissue_id": "UBERON_0000010",
+            "tissue_name": "Peripheral Nervous System",
+            "n_screens": 48,
+            "median_gene_effect": -0.1443,
+            "min_gene_effect": -1.0184
+          },
+          {
+            "tissue_id": "UBERON_0000310",
+            "tissue_name": "breast",
+            "n_screens": 54,
+            "median_gene_effect": -0.0682,
+            "min_gene_effect": -0.6638
+          }
+        ]
+      },
+      "pan_essential_confounder_flag": "NON_ESSENTIAL_CLEAN_ANCHOR",
+      "hallmarks_count": 21,
+      "hallmark_labels": [
+        "angiogenesis",
+        "change of cellular energetics",
+        "escaping immune response to cancer",
+        "escaping programmed cell death",
+        "genome instability and mutations",
+        "invasion and metastasis",
+        "proliferative signalling",
+        "suppression of growth",
+        "tumour promoting inflammation"
+      ],
+      "hallmark_impacts_sample": [
+        {
+          "label": "escaping programmed cell death",
+          "impact": "promotes",
+          "pmid": 29248547
+        },
+        {
+          "label": "proliferative signalling",
+          "impact": "promotes",
+          "pmid": 25671303
+        },
+        {
+          "label": "tumour promoting inflammation",
+          "impact": "suppresses",
+          "pmid": 28539837
+        },
+        {
+          "label": "invasion and metastasis",
+          "impact": "promotes",
+          "pmid": 31968251
+        },
+        {
+          "label": "proliferative signalling",
+          "impact": "promotes",
+          "pmid": 30420287
+        },
+        {
+          "label": "escaping programmed cell death",
+          "impact": "promotes",
+          "pmid": 26378043
+        }
+      ],
+      "reactome_pathway_count": 10,
+      "reactome_top_level_terms": [
+        "Cell-Cell communication",
+        "Cellular responses to stimuli",
+        "Chromatin organization",
+        "Developmental Biology",
+        "Disease",
+        "Gene expression (Transcription)",
+        "Immune System",
+        "Signal Transduction"
+      ],
+      "positive_tractability_count": 7,
+      "positive_tractability_buckets": [
+        {
+          "modality": "SM",
+          "label": "Approved Drug"
+        },
+        {
+          "modality": "SM",
+          "label": "Structure with Ligand"
+        },
+        {
+          "modality": "SM",
+          "label": "High-Quality Ligand"
+        },
+        {
+          "modality": "PR",
+          "label": "Literature"
+        },
+        {
+          "modality": "PR",
+          "label": "UniProt Ubiquitination"
+        },
+        {
+          "modality": "PR",
+          "label": "Database Ubiquitination"
+        },
+        {
+          "modality": "PR",
+          "label": "Small Molecule Binder"
+        }
+      ],
+      "d12_axes": [
+        "Axis_2A_Epigenetic_Machinery"
+      ],
+      "d12_primary_axis": "Axis_2A_Epigenetic_Machinery",
+      "d12_perturbation_ids": [
+        "P2A_03",
+        "P2A_13"
+      ],
+      "d12_decoders": [
+        "k562",
+        "hepg2"
+      ],
+      "d12_perturbation_kinds": [
+        "crispr_kd"
+      ],
+      "is_d12_negative_control": false
+    },
+    {
+      "ensembl_id": "ENSG00000111640",
+      "approved_symbol": "GAPDH",
+      "approved_name": "glyceraldehyde-3-phosphate dehydrogenase",
+      "biotype": "protein_coding",
+      "ot_is_essential": true,
+      "depmap_summary": {
+        "n_tissues": 29,
+        "n_screens": 1258,
+        "median_gene_effect": -1.5174,
+        "mean_gene_effect": -1.5416,
+        "min_gene_effect": -3.3829,
+        "max_gene_effect": -0.2459,
+        "pct_screens_le_neg0_5": 99.21,
+        "pct_screens_le_neg1_0": 89.67,
+        "k562_exact_gene_effect": -1.9746,
+        "k562_screen_detail": {
+          "cellLineName": "K-562",
+          "depmapId": "ACH-000551",
+          "tissueName": "hematopoietic tissue",
+          "geneEffect": -1.9746,
+          "expression": 10.9129,
+          "diseaseFromSource": "Myeloproliferative Neoplasms"
+        },
+        "myeloid_hematopoietic_n_screens": 147,
+        "myeloid_hematopoietic_median_gene_effect": -1.7499,
+        "hepg2_exact_gene_effect": -0.7694,
+        "hepg2_screen_detail": {
+          "cellLineName": "Hep G2",
+          "depmapId": "ACH-000739",
+          "tissueName": "liver",
+          "geneEffect": -0.7694,
+          "expression": 11.1097,
+          "diseaseFromSource": "Hepatoblastoma"
+        },
+        "liver_n_screens": 30,
+        "liver_median_gene_effect": -1.3876,
+        "top_3_most_depleted_tissues": [
+          {
+            "tissue_id": "UBERON_0001744",
+            "tissue_name": "lymphoid tissue",
+            "n_screens": 97,
+            "median_gene_effect": -1.7751,
+            "min_gene_effect": -3.3303
+          },
+          {
+            "tissue_id": "UBERON_0002481",
+            "tissue_name": "bone tissue",
+            "n_screens": 59,
+            "median_gene_effect": -1.7614,
+            "min_gene_effect": -2.8443
+          },
+          {
+            "tissue_id": "UBERON_0000473",
+            "tissue_name": "testis",
+            "n_screens": 5,
+            "median_gene_effect": -1.7379,
+            "min_gene_effect": -2.0441
+          }
+        ]
+      },
+      "pan_essential_confounder_flag": "PAN_ESSENTIAL_CONFOUNDER",
+      "hallmarks_count": 0,
+      "hallmark_labels": [],
+      "hallmark_impacts_sample": [],
+      "reactome_pathway_count": 2,
+      "reactome_top_level_terms": [
+        "Metabolism"
+      ],
+      "positive_tractability_count": 10,
+      "positive_tractability_buckets": [
+        {
+          "modality": "SM",
+          "label": "Structure with Ligand"
+        },
+        {
+          "modality": "SM",
+          "label": "High-Quality Ligand"
+        },
+        {
+          "modality": "SM",
+          "label": "High-Quality Pocket"
+        },
+        {
+          "modality": "SM",
+          "label": "Druggable Family"
+        },
+        {
+          "modality": "AB",
+          "label": "GO CC high conf"
+        },
+        {
+          "modality": "AB",
+          "label": "Human Protein Atlas loc"
+        },
+        {
+          "modality": "PR",
+          "label": "UniProt Ubiquitination"
+        },
+        {
+          "modality": "PR",
+          "label": "Database Ubiquitination"
+        },
+        {
+          "modality": "PR",
+          "label": "Half-life Data"
+        },
+        {
+          "modality": "PR",
+          "label": "Small Molecule Binder"
+        }
+      ],
+      "d12_axes": [
+        "Negative_Controls_MeanShift_Anchors"
+      ],
+      "d12_primary_axis": "Negative_Controls_MeanShift_Anchors",
+      "d12_perturbation_ids": [
+        "P2N_03"
+      ],
+      "d12_decoders": [
+        "k562"
+      ],
+      "d12_perturbation_kinds": [
+        "negative_control"
+      ],
+      "is_d12_negative_control": true
+    },
+    {
+      "ensembl_id": "ENSG00000136235",
+      "approved_symbol": "GPNMB",
+      "approved_name": "glycoprotein nmb",
+      "biotype": "protein_coding",
+      "ot_is_essential": false,
+      "depmap_summary": {
+        "n_tissues": 29,
+        "n_screens": 1258,
+        "median_gene_effect": 0.0214,
+        "mean_gene_effect": 0.0209,
+        "min_gene_effect": -0.3888,
+        "max_gene_effect": 0.43,
+        "pct_screens_le_neg0_5": 0.0,
+        "pct_screens_le_neg1_0": 0.0,
+        "k562_exact_gene_effect": 0.1134,
+        "k562_screen_detail": {
+          "cellLineName": "K-562",
+          "depmapId": "ACH-000551",
+          "tissueName": "hematopoietic tissue",
+          "geneEffect": 0.1134,
+          "expression": 0.995,
+          "diseaseFromSource": "Myeloproliferative Neoplasms"
+        },
+        "myeloid_hematopoietic_n_screens": 147,
+        "myeloid_hematopoietic_median_gene_effect": 0.0369,
+        "hepg2_exact_gene_effect": 0.0528,
+        "hepg2_screen_detail": {
+          "cellLineName": "Hep G2",
+          "depmapId": "ACH-000739",
+          "tissueName": "liver",
+          "geneEffect": 0.0528,
+          "expression": 1.7969,
+          "diseaseFromSource": "Hepatoblastoma"
+        },
+        "liver_n_screens": 30,
+        "liver_median_gene_effect": 0.0251,
+        "top_3_most_depleted_tissues": [
+          {
+            "tissue_id": "UBERON_0002369",
+            "tissue_name": "adrenal gland",
+            "n_screens": 1,
+            "median_gene_effect": -0.2262,
+            "min_gene_effect": -0.2262
+          },
+          {
+            "tissue_id": "UBERON_0000473",
+            "tissue_name": "testis",
+            "n_screens": 5,
+            "median_gene_effect": -0.06,
+            "min_gene_effect": -0.0936
+          },
+          {
+            "tissue_id": "UBERON_0002394",
+            "tissue_name": "bile duct",
+            "n_screens": 37,
+            "median_gene_effect": -0.0124,
+            "min_gene_effect": -0.1101
+          }
+        ]
+      },
+      "pan_essential_confounder_flag": "NON_ESSENTIAL_CLEAN_ANCHOR",
+      "hallmarks_count": 0,
+      "hallmark_labels": [],
+      "hallmark_impacts_sample": [],
+      "reactome_pathway_count": 1,
+      "reactome_top_level_terms": [
+        "Signal Transduction"
+      ],
+      "positive_tractability_count": 7,
+      "positive_tractability_buckets": [
+        {
+          "modality": "AB",
+          "label": "Advanced Clinical"
+        },
+        {
+          "modality": "AB",
+          "label": "GO CC high conf"
+        },
+        {
+          "modality": "AB",
+          "label": "UniProt loc med conf"
+        },
+        {
+          "modality": "AB",
+          "label": "UniProt SigP or TMHMM"
+        },
+        {
+          "modality": "PR",
+          "label": "Database Ubiquitination"
+        },
+        {
+          "modality": "PR",
+          "label": "Half-life Data"
+        },
+        {
+          "modality": "OC",
+          "label": "Advanced Clinical"
+        }
+      ],
+      "d12_axes": [
+        "Axis_2B_Immune_Visibility"
+      ],
+      "d12_primary_axis": "Axis_2B_Immune_Visibility",
+      "d12_perturbation_ids": [
+        "P2B_07",
+        "P2B_08"
+      ],
+      "d12_decoders": [
+        "tisch",
+        "parse"
+      ],
+      "d12_perturbation_kinds": [
+        "tme_axis",
+        "cytokine"
+      ],
+      "is_d12_negative_control": false
+    },
+    {
+      "ensembl_id": "ENSG00000206503",
+      "approved_symbol": "HLA-A",
+      "approved_name": "major histocompatibility complex, class I, A",
+      "biotype": "protein_coding",
+      "ot_is_essential": false,
+      "depmap_summary": {
+        "n_tissues": 29,
+        "n_screens": 1258,
+        "median_gene_effect": -0.1703,
+        "mean_gene_effect": -0.1712,
+        "min_gene_effect": -0.772,
+        "max_gene_effect": 0.2714,
+        "pct_screens_le_neg0_5": 2.31,
+        "pct_screens_le_neg1_0": 0.0,
+        "k562_exact_gene_effect": -0.3864,
+        "k562_screen_detail": {
+          "cellLineName": "K-562",
+          "depmapId": "ACH-000551",
+          "tissueName": "hematopoietic tissue",
+          "geneEffect": -0.3864,
+          "expression": 0.4211,
+          "diseaseFromSource": "Myeloproliferative Neoplasms"
+        },
+        "myeloid_hematopoietic_n_screens": 147,
+        "myeloid_hematopoietic_median_gene_effect": -0.2092,
+        "hepg2_exact_gene_effect": -0.3216,
+        "hepg2_screen_detail": {
+          "cellLineName": "Hep G2",
+          "depmapId": "ACH-000739",
+          "tissueName": "liver",
+          "geneEffect": -0.3216,
+          "expression": 5.2423,
+          "diseaseFromSource": "Hepatoblastoma"
+        },
+        "liver_n_screens": 30,
+        "liver_median_gene_effect": -0.18,
+        "top_3_most_depleted_tissues": [
+          {
+            "tissue_id": "UBERON_0012429",
+            "tissue_name": "hematopoietic tissue",
+            "n_screens": 50,
+            "median_gene_effect": -0.2412,
+            "min_gene_effect": -0.5119
+          },
+          {
+            "tissue_id": "CL_0000057",
+            "tissue_name": "fibroblast",
+            "n_screens": 1,
+            "median_gene_effect": -0.2275,
+            "min_gene_effect": -0.2275
+          },
+          {
+            "tissue_id": "UBERON_0003975",
+            "tissue_name": "internal female genitalia",
+            "n_screens": 59,
+            "median_gene_effect": -0.2212,
+            "min_gene_effect": -0.5906
+          }
+        ]
+      },
+      "pan_essential_confounder_flag": "NON_ESSENTIAL_CLEAN_ANCHOR",
+      "hallmarks_count": 0,
+      "hallmark_labels": [],
+      "hallmark_impacts_sample": [],
+      "reactome_pathway_count": 9,
+      "reactome_top_level_terms": [
+        "Disease",
+        "Immune System",
+        "Metabolism of proteins"
+      ],
+      "positive_tractability_count": 10,
+      "positive_tractability_buckets": [
+        {
+          "modality": "SM",
+          "label": "Structure with Ligand"
+        },
+        {
+          "modality": "SM",
+          "label": "High-Quality Ligand"
+        },
+        {
+          "modality": "SM",
+          "label": "Druggable Family"
+        },
+        {
+          "modality": "AB",
+          "label": "UniProt loc high conf"
+        },
+        {
+          "modality": "AB",
+          "label": "GO CC high conf"
+        },
+        {
+          "modality": "AB",
+          "label": "UniProt SigP or TMHMM"
+        },
+        {
+          "modality": "AB",
+          "label": "Human Protein Atlas loc"
+        },
+        {
+          "modality": "PR",
+          "label": "UniProt Ubiquitination"
+        },
+        {
+          "modality": "PR",
+          "label": "Database Ubiquitination"
+        },
+        {
+          "modality": "PR",
+          "label": "Small Molecule Binder"
+        }
+      ],
+      "d12_axes": [
+        "Axis_2B_Immune_Visibility"
+      ],
+      "d12_primary_axis": "Axis_2B_Immune_Visibility",
+      "d12_perturbation_ids": [
+        "P2B_05",
+        "P2B_06"
+      ],
+      "d12_decoders": [
+        "parse",
+        "tisch"
+      ],
+      "d12_perturbation_kinds": [
+        "cytokine",
+        "tme_axis"
+      ],
+      "is_d12_negative_control": false
+    },
+    {
+      "ensembl_id": "ENSG00000111537",
+      "approved_symbol": "IFNG",
+      "approved_name": "interferon gamma",
+      "biotype": "protein_coding",
+      "ot_is_essential": false,
+      "depmap_summary": {
+        "n_tissues": 29,
+        "n_screens": 1215,
+        "median_gene_effect": 0.114,
+        "mean_gene_effect": 0.115,
+        "min_gene_effect": -0.5047,
+        "max_gene_effect": 0.8577,
+        "pct_screens_le_neg0_5": 0.08,
+        "pct_screens_le_neg1_0": 0.0,
+        "k562_exact_gene_effect": 0.1883,
+        "k562_screen_detail": {
+          "cellLineName": "K-562",
+          "depmapId": "ACH-000551",
+          "tissueName": "hematopoietic tissue",
+          "geneEffect": 0.1883,
+          "expression": 0.0,
+          "diseaseFromSource": "Myeloproliferative Neoplasms"
+        },
+        "myeloid_hematopoietic_n_screens": 142,
+        "myeloid_hematopoietic_median_gene_effect": 0.1243,
+        "hepg2_exact_gene_effect": 0.1891,
+        "hepg2_screen_detail": {
+          "cellLineName": "Hep G2",
+          "depmapId": "ACH-000739",
+          "tissueName": "liver",
+          "geneEffect": 0.1891,
+          "expression": 0.0,
+          "diseaseFromSource": "Hepatoblastoma"
+        },
+        "liver_n_screens": 30,
+        "liver_median_gene_effect": 0.087,
+        "top_3_most_depleted_tissues": [
+          {
+            "tissue_id": "UBERON_0002369",
+            "tissue_name": "adrenal gland",
+            "n_screens": 1,
+            "median_gene_effect": 0.0238,
+            "min_gene_effect": 0.0238
+          },
+          {
+            "tissue_id": "UBERON_0000997",
+            "tissue_name": "mammalian vulva",
+            "n_screens": 2,
+            "median_gene_effect": 0.0653,
+            "min_gene_effect": -0.0275
+          },
+          {
+            "tissue_id": "UBERON_0004913",
+            "tissue_name": "hepatopancreatic ampulla",
+            "n_screens": 5,
+            "median_gene_effect": 0.0827,
+            "min_gene_effect": 0.0465
+          }
+        ]
+      },
+      "pan_essential_confounder_flag": "NON_ESSENTIAL_CLEAN_ANCHOR",
+      "hallmarks_count": 0,
+      "hallmark_labels": [],
+      "hallmark_impacts_sample": [],
+      "reactome_pathway_count": 7,
+      "reactome_top_level_terms": [
+        "Developmental Biology",
+        "Gene expression (Transcription)",
+        "Immune System"
+      ],
+      "positive_tractability_count": 7,
+      "positive_tractability_buckets": [
+        {
+          "modality": "SM",
+          "label": "Structure with Ligand"
+        },
+        {
+          "modality": "SM",
+          "label": "Med-Quality Pocket"
+        },
+        {
+          "modality": "AB",
+          "label": "Approved Drug"
+        },
+        {
+          "modality": "AB",
+          "label": "GO CC high conf"
+        },
+        {
+          "modality": "AB",
+          "label": "UniProt loc med conf"
+        },
+        {
+          "modality": "AB",
+          "label": "UniProt SigP or TMHMM"
+        },
+        {
+          "modality": "PR",
+          "label": "Small Molecule Binder"
+        }
+      ],
+      "d12_axes": [
+        "Axis_2B_Immune_Visibility"
+      ],
+      "d12_primary_axis": "Axis_2B_Immune_Visibility",
+      "d12_perturbation_ids": [
+        "P2B_01",
+        "P2B_02"
+      ],
+      "d12_decoders": [
+        "parse",
+        "tisch"
+      ],
+      "d12_perturbation_kinds": [
+        "cytokine",
+        "tme_axis"
+      ],
+      "is_d12_negative_control": false
+    },
+    {
+      "ensembl_id": "ENSG00000162434",
+      "approved_symbol": "JAK1",
+      "approved_name": "Janus kinase 1",
+      "biotype": "protein_coding",
+      "ot_is_essential": false,
+      "depmap_summary": {
+        "n_tissues": 29,
+        "n_screens": 1258,
+        "median_gene_effect": -0.0595,
+        "mean_gene_effect": -0.07,
+        "min_gene_effect": -1.5629,
+        "max_gene_effect": 1.4474,
+        "pct_screens_le_neg0_5": 2.7,
+        "pct_screens_le_neg1_0": 0.24,
+        "k562_exact_gene_effect": 0.1102,
+        "k562_screen_detail": {
+          "cellLineName": "K-562",
+          "depmapId": "ACH-000551",
+          "tissueName": "hematopoietic tissue",
+          "geneEffect": 0.1102,
+          "expression": 5.2515,
+          "diseaseFromSource": "Myeloproliferative Neoplasms"
+        },
+        "myeloid_hematopoietic_n_screens": 147,
+        "myeloid_hematopoietic_median_gene_effect": -0.0742,
+        "hepg2_exact_gene_effect": -0.0101,
+        "hepg2_screen_detail": {
+          "cellLineName": "Hep G2",
+          "depmapId": "ACH-000739",
+          "tissueName": "liver",
+          "geneEffect": -0.0101,
+          "expression": 4.3833,
+          "diseaseFromSource": "Hepatoblastoma"
+        },
+        "liver_n_screens": 30,
+        "liver_median_gene_effect": -0.0841,
+        "top_3_most_depleted_tissues": [
+          {
+            "tissue_id": "UBERON_0002369",
+            "tissue_name": "adrenal gland",
+            "n_screens": 1,
+            "median_gene_effect": -0.3032,
+            "min_gene_effect": -0.3032
+          },
+          {
+            "tissue_id": "UBERON_0000002",
+            "tissue_name": "uterine cervix",
+            "n_screens": 19,
+            "median_gene_effect": -0.1707,
+            "min_gene_effect": -0.5514
+          },
+          {
+            "tissue_id": "UBERON_0004921",
+            "tissue_name": "subdivision of digestive tract",
+            "n_screens": 77,
+            "median_gene_effect": -0.1571,
+            "min_gene_effect": -0.7963
+          }
+        ]
+      },
+      "pan_essential_confounder_flag": "NON_ESSENTIAL_CLEAN_ANCHOR",
+      "hallmarks_count": 4,
+      "hallmark_labels": [
+        "escaping immune response to cancer",
+        "escaping programmed cell death",
+        "proliferative signalling"
+      ],
+      "hallmark_impacts_sample": [
+        {
+          "label": "proliferative signalling",
+          "impact": "promotes",
+          "pmid": 21216930
+        },
+        {
+          "label": "proliferative signalling",
+          "impact": "promotes",
+          "pmid": 12576323
+        },
+        {
+          "label": "escaping immune response to cancer",
+          "impact": "suppresses",
+          "pmid": 24154688
+        },
+        {
+          "label": "escaping programmed cell death",
+          "impact": "suppresses",
+          "pmid": 12576323
+        }
+      ],
+      "reactome_pathway_count": 31,
+      "reactome_top_level_terms": [
+        "Cell-Cell communication",
+        "Disease",
+        "Immune System",
+        "Signal Transduction"
+      ],
+      "positive_tractability_count": 11,
+      "positive_tractability_buckets": [
+        {
+          "modality": "SM",
+          "label": "Approved Drug"
+        },
+        {
+          "modality": "SM",
+          "label": "Structure with Ligand"
+        },
+        {
+          "modality": "SM",
+          "label": "High-Quality Ligand"
+        },
+        {
+          "modality": "SM",
+          "label": "Druggable Family"
+        },
+        {
+          "modality": "AB",
+          "label": "GO CC high conf"
+        },
+        {
+          "modality": "AB",
+          "label": "UniProt loc med conf"
+        },
+        {
+          "modality": "PR",
+          "label": "Literature"
+        },
+        {
+          "modality": "PR",
+          "label": "UniProt Ubiquitination"
+        },
+        {
+          "modality": "PR",
+          "label": "Database Ubiquitination"
+        },
+        {
+          "modality": "PR",
+          "label": "Half-life Data"
+        }
+      ],
+      "d12_axes": [
+        "Axis_2B_Immune_Visibility"
+      ],
+      "d12_primary_axis": "Axis_2B_Immune_Visibility",
+      "d12_perturbation_ids": [
+        "P2B_09"
+      ],
+      "d12_decoders": [
+        "k562"
+      ],
+      "d12_perturbation_kinds": [
+        "crispr_kd"
+      ],
+      "is_d12_negative_control": false
+    },
+    {
+      "ensembl_id": "ENSG00000096968",
+      "approved_symbol": "JAK2",
+      "approved_name": "Janus kinase 2",
+      "biotype": "protein_coding",
+      "ot_is_essential": false,
+      "depmap_summary": {
+        "n_tissues": 29,
+        "n_screens": 1258,
+        "median_gene_effect": 0.1368,
+        "mean_gene_effect": 0.1272,
+        "min_gene_effect": -1.5662,
+        "max_gene_effect": 0.7912,
+        "pct_screens_le_neg0_5": 0.72,
+        "pct_screens_le_neg1_0": 0.32,
+        "k562_exact_gene_effect": 0.1769,
+        "k562_screen_detail": {
+          "cellLineName": "K-562",
+          "depmapId": "ACH-000551",
+          "tissueName": "hematopoietic tissue",
+          "geneEffect": 0.1769,
+          "expression": 3.9974,
+          "diseaseFromSource": "Myeloproliferative Neoplasms"
+        },
+        "myeloid_hematopoietic_n_screens": 147,
+        "myeloid_hematopoietic_median_gene_effect": 0.0999,
+        "hepg2_exact_gene_effect": 0.1466,
+        "hepg2_screen_detail": {
+          "cellLineName": "Hep G2",
+          "depmapId": "ACH-000739",
+          "tissueName": "liver",
+          "geneEffect": 0.1466,
+          "expression": 1.2158,
+          "diseaseFromSource": "Hepatoblastoma"
+        },
+        "liver_n_screens": 30,
+        "liver_median_gene_effect": 0.1568,
+        "top_3_most_depleted_tissues": [
+          {
+            "tissue_id": "UBERON_0000970",
+            "tissue_name": "eye",
+            "n_screens": 16,
+            "median_gene_effect": 0.0785,
+            "min_gene_effect": -0.2104
+          },
+          {
+            "tissue_id": "UBERON_0002046",
+            "tissue_name": "thyroid gland",
+            "n_screens": 11,
+            "median_gene_effect": 0.0795,
+            "min_gene_effect": -0.0862
+          },
+          {
+            "tissue_id": "CL_0000057",
+            "tissue_name": "fibroblast",
+            "n_screens": 1,
+            "median_gene_effect": 0.0811,
+            "min_gene_effect": 0.0811
+          }
+        ]
+      },
+      "pan_essential_confounder_flag": "NON_ESSENTIAL_CLEAN_ANCHOR",
+      "hallmarks_count": 10,
+      "hallmark_labels": [
+        "change of cellular energetics",
+        "escaping programmed cell death",
+        "proliferative signalling",
+        "tumour promoting inflammation"
+      ],
+      "hallmark_impacts_sample": [
+        {
+          "label": "escaping programmed cell death",
+          "impact": "promotes",
+          "pmid": 25619393
+        },
+        {
+          "label": "escaping programmed cell death",
+          "impact": "promotes",
+          "pmid": 11390502
+        },
+        {
+          "label": "proliferative signalling",
+          "impact": "promotes",
+          "pmid": 27473563
+        },
+        {
+          "label": "proliferative signalling",
+          "impact": "promotes",
+          "pmid": 27788478
+        },
+        {
+          "label": "change of cellular energetics",
+          "impact": "promotes",
+          "pmid": 27788478
+        },
+        {
+          "label": "escaping programmed cell death",
+          "impact": "promotes",
+          "pmid": 27788478
+        }
+      ],
+      "reactome_pathway_count": 39,
+      "reactome_top_level_terms": [
+        "Cell Cycle",
+        "Cell-Cell communication",
+        "Chromatin organization",
+        "Disease",
+        "Hemostasis",
+        "Immune System",
+        "Signal Transduction"
+      ],
+      "positive_tractability_count": 12,
+      "positive_tractability_buckets": [
+        {
+          "modality": "SM",
+          "label": "Approved Drug"
+        },
+        {
+          "modality": "SM",
+          "label": "Structure with Ligand"
+        },
+        {
+          "modality": "SM",
+          "label": "High-Quality Ligand"
+        },
+        {
+          "modality": "SM",
+          "label": "High-Quality Pocket"
+        },
+        {
+          "modality": "SM",
+          "label": "Druggable Family"
+        },
+        {
+          "modality": "AB",
+          "label": "GO CC high conf"
+        },
+        {
+          "modality": "AB",
+          "label": "UniProt loc med conf"
+        },
+        {
+          "modality": "PR",
+          "label": "Literature"
+        },
+        {
+          "modality": "PR",
+          "label": "UniProt Ubiquitination"
+        },
+        {
+          "modality": "PR",
+          "label": "Database Ubiquitination"
+        }
+      ],
+      "d12_axes": [
+        "Axis_2B_Immune_Visibility"
+      ],
+      "d12_primary_axis": "Axis_2B_Immune_Visibility",
+      "d12_perturbation_ids": [
+        "P2B_10"
+      ],
+      "d12_decoders": [
+        "k562"
+      ],
+      "d12_perturbation_kinds": [
+        "crispr_kd"
+      ],
+      "is_d12_negative_control": false
+    },
+    {
+      "ensembl_id": "ENSG00000167548",
+      "approved_symbol": "KMT2D",
+      "approved_name": "lysine methyltransferase 2D",
+      "biotype": "protein_coding",
+      "ot_is_essential": false,
+      "depmap_summary": {
+        "n_tissues": 29,
+        "n_screens": 1258,
+        "median_gene_effect": -0.3538,
+        "mean_gene_effect": -0.3892,
+        "min_gene_effect": -1.9773,
+        "max_gene_effect": 0.6649,
+        "pct_screens_le_neg0_5": 31.24,
+        "pct_screens_le_neg1_0": 4.93,
+        "k562_exact_gene_effect": -0.1147,
+        "k562_screen_detail": {
+          "cellLineName": "K-562",
+          "depmapId": "ACH-000551",
+          "tissueName": "hematopoietic tissue",
+          "geneEffect": -0.1147,
+          "expression": 5.1238,
+          "diseaseFromSource": "Myeloproliferative Neoplasms"
+        },
+        "myeloid_hematopoietic_n_screens": 147,
+        "myeloid_hematopoietic_median_gene_effect": -0.4068,
+        "hepg2_exact_gene_effect": -0.7186,
+        "hepg2_screen_detail": {
+          "cellLineName": "Hep G2",
+          "depmapId": "ACH-000739",
+          "tissueName": "liver",
+          "geneEffect": -0.7186,
+          "expression": 4.442,
+          "diseaseFromSource": "Hepatoblastoma"
+        },
+        "liver_n_screens": 30,
+        "liver_median_gene_effect": -0.416,
+        "top_3_most_depleted_tissues": [
+          {
+            "tissue_id": "UBERON_0002367",
+            "tissue_name": "prostate gland",
+            "n_screens": 10,
+            "median_gene_effect": -0.7588,
+            "min_gene_effect": -1.9259
+          },
+          {
+            "tissue_id": "UBERON_0002113",
+            "tissue_name": "kidney",
+            "n_screens": 35,
+            "median_gene_effect": -0.5719,
+            "min_gene_effect": -1.4224
+          },
+          {
+            "tissue_id": "UBERON_0003975",
+            "tissue_name": "internal female genitalia",
+            "n_screens": 59,
+            "median_gene_effect": -0.5687,
+            "min_gene_effect": -1.2524
+          }
+        ]
+      },
+      "pan_essential_confounder_flag": "CONTEXT_SELECTIVE_DEPENDENCY",
+      "hallmarks_count": 5,
+      "hallmark_labels": [
+        "cell replicative immortality",
+        "change of cellular energetics",
+        "invasion and metastasis",
+        "proliferative signalling"
+      ],
+      "hallmark_impacts_sample": [
+        {
+          "label": "cell replicative immortality",
+          "impact": "promotes",
+          "pmid": 27387124
+        },
+        {
+          "label": "invasion and metastasis",
+          "impact": "promotes",
+          "pmid": 29532228
+        },
+        {
+          "label": "proliferative signalling",
+          "impact": "promotes",
+          "pmid": 29532228
+        },
+        {
+          "label": "change of cellular energetics",
+          "impact": "promotes",
+          "pmid": 30337373
+        },
+        {
+          "label": "invasion and metastasis",
+          "impact": "promotes",
+          "pmid": 24240169
+        }
+      ],
+      "reactome_pathway_count": 8,
+      "reactome_top_level_terms": [
+        "Chromatin organization",
+        "Developmental Biology",
+        "Disease",
+        "Gene expression (Transcription)",
+        "Immune System"
+      ],
+      "positive_tractability_count": 5,
+      "positive_tractability_buckets": [
+        {
+          "modality": "SM",
+          "label": "Structure with Ligand"
+        },
+        {
+          "modality": "AB",
+          "label": "Human Protein Atlas loc"
+        },
+        {
+          "modality": "PR",
+          "label": "UniProt Ubiquitination"
+        },
+        {
+          "modality": "PR",
+          "label": "Database Ubiquitination"
+        },
+        {
+          "modality": "PR",
+          "label": "Half-life Data"
+        }
+      ],
+      "d12_axes": [
+        "Axis_2A_Epigenetic_Machinery"
+      ],
+      "d12_primary_axis": "Axis_2A_Epigenetic_Machinery",
+      "d12_perturbation_ids": [
+        "P2A_15"
+      ],
+      "d12_decoders": [
+        "hepg2"
+      ],
+      "d12_perturbation_kinds": [
+        "crispr_kd"
+      ],
+      "is_d12_negative_control": false
+    },
+    {
+      "ensembl_id": "ENSG00000136997",
+      "approved_symbol": "MYC",
+      "approved_name": "MYC proto-oncogene, bHLH transcription factor",
+      "biotype": "protein_coding",
+      "ot_is_essential": true,
+      "depmap_summary": {
+        "n_tissues": 29,
+        "n_screens": 1258,
+        "median_gene_effect": -2.0709,
+        "mean_gene_effect": -1.9892,
+        "min_gene_effect": -4.0106,
+        "max_gene_effect": 0.4957,
+        "pct_screens_le_neg0_5": 95.15,
+        "pct_screens_le_neg1_0": 90.54,
+        "k562_exact_gene_effect": -1.6553,
+        "k562_screen_detail": {
+          "cellLineName": "K-562",
+          "depmapId": "ACH-000551",
+          "tissueName": "hematopoietic tissue",
+          "geneEffect": -1.6553,
+          "expression": 6.5675,
+          "diseaseFromSource": "Myeloproliferative Neoplasms"
+        },
+        "myeloid_hematopoietic_n_screens": 147,
+        "myeloid_hematopoietic_median_gene_effect": -2.3836,
+        "hepg2_exact_gene_effect": -2.3022,
+        "hepg2_screen_detail": {
+          "cellLineName": "Hep G2",
+          "depmapId": "ACH-000739",
+          "tissueName": "liver",
+          "geneEffect": -2.3022,
+          "expression": 6.6605,
+          "diseaseFromSource": "Hepatoblastoma"
+        },
+        "liver_n_screens": 30,
+        "liver_median_gene_effect": -1.8326,
+        "top_3_most_depleted_tissues": [
+          {
+            "tissue_id": "UBERON_0001264",
+            "tissue_name": "pancreas",
+            "n_screens": 50,
+            "median_gene_effect": -2.5691,
+            "min_gene_effect": -3.6688
+          },
+          {
+            "tissue_id": "UBERON_0001744",
+            "tissue_name": "lymphoid tissue",
+            "n_screens": 97,
+            "median_gene_effect": -2.3836,
+            "min_gene_effect": -3.4034
+          },
+          {
+            "tissue_id": "UBERON_0012429",
+            "tissue_name": "hematopoietic tissue",
+            "n_screens": 50,
+            "median_gene_effect": -2.3797,
+            "min_gene_effect": -3.3897
+          }
+        ]
+      },
+      "pan_essential_confounder_flag": "PAN_ESSENTIAL_CONFOUNDER",
+      "hallmarks_count": 16,
+      "hallmark_labels": [
+        "angiogenesis",
+        "cell replicative immortality",
+        "change of cellular energetics",
+        "escaping immune response to cancer",
+        "escaping programmed cell death",
+        "genome instability and mutations",
+        "invasion and metastasis",
+        "proliferative signalling"
+      ],
+      "hallmark_impacts_sample": [
+        {
+          "label": "proliferative signalling",
+          "impact": "promotes",
+          "pmid": 9190899
+        },
+        {
+          "label": "proliferative signalling",
+          "impact": "promotes",
+          "pmid": 19183865
+        },
+        {
+          "label": "genome instability and mutations",
+          "impact": "promotes",
+          "pmid": 10409725
+        },
+        {
+          "label": "genome instability and mutations",
+          "impact": "promotes",
+          "pmid": 15983382
+        },
+        {
+          "label": "angiogenesis",
+          "impact": "promotes",
+          "pmid": 12368264
+        },
+        {
+          "label": "cell replicative immortality",
+          "impact": "suppresses",
+          "pmid": 15545632
+        }
+      ],
+      "reactome_pathway_count": 22,
+      "reactome_top_level_terms": [
+        "Cell Cycle",
+        "Cell-Cell communication",
+        "Cellular responses to stimuli",
+        "Developmental Biology",
+        "Disease",
+        "Gene expression (Transcription)",
+        "Immune System",
+        "Metabolism of proteins",
+        "Signal Transduction"
+      ],
+      "positive_tractability_count": 5,
+      "positive_tractability_buckets": [
+        {
+          "modality": "SM",
+          "label": "Structure with Ligand"
+        },
+        {
+          "modality": "SM",
+          "label": "High-Quality Ligand"
+        },
+        {
+          "modality": "PR",
+          "label": "UniProt Ubiquitination"
+        },
+        {
+          "modality": "PR",
+          "label": "Database Ubiquitination"
+        },
+        {
+          "modality": "PR",
+          "label": "Small Molecule Binder"
+        }
+      ],
+      "d12_axes": [
+        "Axis_2C_Aspirin_Metastasis_Inflammatory"
+      ],
+      "d12_primary_axis": "Axis_2C_Aspirin_Metastasis_Inflammatory",
+      "d12_perturbation_ids": [
+        "P2C_05"
+      ],
+      "d12_decoders": [
+        "k562"
+      ],
+      "d12_perturbation_kinds": [
+        "crispr_kd"
+      ],
+      "is_d12_negative_control": false
+    },
+    {
+      "ensembl_id": "ENSG00000148400",
+      "approved_symbol": "NOTCH1",
+      "approved_name": "notch receptor 1",
+      "biotype": "protein_coding",
+      "ot_is_essential": false,
+      "depmap_summary": {
+        "n_tissues": 29,
+        "n_screens": 1258,
+        "median_gene_effect": 0.0073,
+        "mean_gene_effect": -0.0036,
+        "min_gene_effect": -1.2974,
+        "max_gene_effect": 0.7592,
+        "pct_screens_le_neg0_5": 0.48,
+        "pct_screens_le_neg1_0": 0.08,
+        "k562_exact_gene_effect": -0.113,
+        "k562_screen_detail": {
+          "cellLineName": "K-562",
+          "depmapId": "ACH-000551",
+          "tissueName": "hematopoietic tissue",
+          "geneEffect": -0.113,
+          "expression": 2.9085,
+          "diseaseFromSource": "Myeloproliferative Neoplasms"
+        },
+        "myeloid_hematopoietic_n_screens": 147,
+        "myeloid_hematopoietic_median_gene_effect": -0.0043,
+        "hepg2_exact_gene_effect": 0.0255,
+        "hepg2_screen_detail": {
+          "cellLineName": "Hep G2",
+          "depmapId": "ACH-000739",
+          "tissueName": "liver",
+          "geneEffect": 0.0255,
+          "expression": 0.6045,
+          "diseaseFromSource": "Hepatoblastoma"
+        },
+        "liver_n_screens": 30,
+        "liver_median_gene_effect": -0.0076,
+        "top_3_most_depleted_tissues": [
+          {
+            "tissue_id": "UBERON_0002369",
+            "tissue_name": "adrenal gland",
+            "n_screens": 1,
+            "median_gene_effect": -0.3261,
+            "min_gene_effect": -0.3261
+          },
+          {
+            "tissue_id": "UBERON_0007811",
+            "tissue_name": "craniocervical region",
+            "n_screens": 79,
+            "median_gene_effect": -0.0428,
+            "min_gene_effect": -0.3229
+          },
+          {
+            "tissue_id": "UBERON_0000010",
+            "tissue_name": "Peripheral Nervous System",
+            "n_screens": 48,
+            "median_gene_effect": -0.0366,
+            "min_gene_effect": -0.5007
+          }
+        ]
+      },
+      "pan_essential_confounder_flag": "NON_ESSENTIAL_CLEAN_ANCHOR",
+      "hallmarks_count": 7,
+      "hallmark_labels": [
+        "angiogenesis",
+        "cell replicative immortality",
+        "change of cellular energetics",
+        "escaping programmed cell death",
+        "proliferative signalling"
+      ],
+      "hallmark_impacts_sample": [
+        {
+          "label": "proliferative signalling",
+          "impact": "promotes",
+          "pmid": 17114293
+        },
+        {
+          "label": "escaping programmed cell death",
+          "impact": "promotes",
+          "pmid": 22249262
+        },
+        {
+          "label": "change of cellular energetics",
+          "impact": "promotes",
+          "pmid": 26390244
+        },
+        {
+          "label": "escaping programmed cell death",
+          "impact": "promotes",
+          "pmid": 14583609
+        },
+        {
+          "label": "angiogenesis",
+          "impact": "promotes",
+          "pmid": 18559519
+        },
+        {
+          "label": "cell replicative immortality",
+          "impact": "promotes",
+          "pmid": 11895769
+        }
+      ],
+      "reactome_pathway_count": 24,
+      "reactome_top_level_terms": [
+        "Cellular responses to stimuli",
+        "Developmental Biology",
+        "Disease",
+        "Gene expression (Transcription)",
+        "Organelle biogenesis and maintenance",
+        "Signal Transduction"
+      ],
+      "positive_tractability_count": 12,
+      "positive_tractability_buckets": [
+        {
+          "modality": "SM",
+          "label": "Structure with Ligand"
+        },
+        {
+          "modality": "SM",
+          "label": "High-Quality Ligand"
+        },
+        {
+          "modality": "SM",
+          "label": "Med-Quality Pocket"
+        },
+        {
+          "modality": "SM",
+          "label": "Druggable Family"
+        },
+        {
+          "modality": "AB",
+          "label": "Advanced Clinical"
+        },
+        {
+          "modality": "AB",
+          "label": "GO CC high conf"
+        },
+        {
+          "modality": "AB",
+          "label": "UniProt loc med conf"
+        },
+        {
+          "modality": "AB",
+          "label": "UniProt SigP or TMHMM"
+        },
+        {
+          "modality": "PR",
+          "label": "UniProt Ubiquitination"
+        },
+        {
+          "modality": "PR",
+          "label": "Database Ubiquitination"
+        }
+      ],
+      "d12_axes": [
+        "Axis_2C_Aspirin_Metastasis_Inflammatory"
+      ],
+      "d12_primary_axis": "Axis_2C_Aspirin_Metastasis_Inflammatory",
+      "d12_perturbation_ids": [
+        "P2C_04"
+      ],
+      "d12_decoders": [
+        "k562"
+      ],
+      "d12_perturbation_kinds": [
+        "crispr_kd"
+      ],
+      "is_d12_negative_control": false
+    },
+    {
+      "ensembl_id": "ENSG00000172146",
+      "approved_symbol": "OR1A1",
+      "approved_name": "olfactory receptor family 1 subfamily A member 1",
+      "biotype": "protein_coding",
+      "ot_is_essential": false,
+      "depmap_summary": {
+        "n_tissues": 29,
+        "n_screens": 1091,
+        "median_gene_effect": -0.0212,
+        "mean_gene_effect": -0.0218,
+        "min_gene_effect": -0.3903,
+        "max_gene_effect": 0.3144,
+        "pct_screens_le_neg0_5": 0.0,
+        "pct_screens_le_neg1_0": 0.0,
+        "k562_exact_gene_effect": -0.0768,
+        "k562_screen_detail": {
+          "cellLineName": "K-562",
+          "depmapId": "ACH-000551",
+          "tissueName": "hematopoietic tissue",
+          "geneEffect": -0.0768,
+          "expression": 0.0,
+          "diseaseFromSource": "Myeloproliferative Neoplasms"
+        },
+        "myeloid_hematopoietic_n_screens": 134,
+        "myeloid_hematopoietic_median_gene_effect": -0.0204,
+        "hepg2_exact_gene_effect": -0.1638,
+        "hepg2_screen_detail": {
+          "cellLineName": "Hep G2",
+          "depmapId": "ACH-000739",
+          "tissueName": "liver",
+          "geneEffect": -0.1638,
+          "expression": 0.0,
+          "diseaseFromSource": "Hepatoblastoma"
+        },
+        "liver_n_screens": 30,
+        "liver_median_gene_effect": -0.0499,
+        "top_3_most_depleted_tissues": [
+          {
+            "tissue_id": "UBERON_0002367",
+            "tissue_name": "prostate gland",
+            "n_screens": 8,
+            "median_gene_effect": -0.1055,
+            "min_gene_effect": -0.187
+          },
+          {
+            "tissue_id": "UBERON_0002107",
+            "tissue_name": "liver",
+            "n_screens": 25,
+            "median_gene_effect": -0.0671,
+            "min_gene_effect": -0.2007
+          },
+          {
+            "tissue_id": "UBERON_0000473",
+            "tissue_name": "testis",
+            "n_screens": 5,
+            "median_gene_effect": -0.0542,
+            "min_gene_effect": -0.1712
+          }
+        ]
+      },
+      "pan_essential_confounder_flag": "NON_ESSENTIAL_CLEAN_ANCHOR",
+      "hallmarks_count": 0,
+      "hallmark_labels": [],
+      "hallmark_impacts_sample": [],
+      "reactome_pathway_count": 2,
+      "reactome_top_level_terms": [
+        "Sensory Perception"
+      ],
+      "positive_tractability_count": 4,
+      "positive_tractability_buckets": [
+        {
+          "modality": "SM",
+          "label": "Druggable Family"
+        },
+        {
+          "modality": "AB",
+          "label": "GO CC high conf"
+        },
+        {
+          "modality": "AB",
+          "label": "UniProt loc med conf"
+        },
+        {
+          "modality": "AB",
+          "label": "UniProt SigP or TMHMM"
+        }
+      ],
+      "d12_axes": [
+        "Negative_Controls_MeanShift_Anchors"
+      ],
+      "d12_primary_axis": "Negative_Controls_MeanShift_Anchors",
+      "d12_perturbation_ids": [
+        "P2N_01",
+        "P2N_02"
+      ],
+      "d12_decoders": [
+        "k562",
+        "hepg2"
+      ],
+      "d12_perturbation_kinds": [
+        "negative_control"
+      ],
+      "is_d12_negative_control": true
+    },
+    {
+      "ensembl_id": "ENSG00000095303",
+      "approved_symbol": "PTGS1",
+      "approved_name": "prostaglandin-endoperoxide synthase 1",
+      "biotype": "protein_coding",
+      "ot_is_essential": false,
+      "depmap_summary": {
+        "n_tissues": 29,
+        "n_screens": 1258,
+        "median_gene_effect": 0.0813,
+        "mean_gene_effect": 0.0799,
+        "min_gene_effect": -0.293,
+        "max_gene_effect": 0.4832,
+        "pct_screens_le_neg0_5": 0.0,
+        "pct_screens_le_neg1_0": 0.0,
+        "k562_exact_gene_effect": 0.2004,
+        "k562_screen_detail": {
+          "cellLineName": "K-562",
+          "depmapId": "ACH-000551",
+          "tissueName": "hematopoietic tissue",
+          "geneEffect": 0.2004,
+          "expression": 2.9018,
+          "diseaseFromSource": "Myeloproliferative Neoplasms"
+        },
+        "myeloid_hematopoietic_n_screens": 147,
+        "myeloid_hematopoietic_median_gene_effect": 0.0669,
+        "hepg2_exact_gene_effect": 0.0467,
+        "hepg2_screen_detail": {
+          "cellLineName": "Hep G2",
+          "depmapId": "ACH-000739",
+          "tissueName": "liver",
+          "geneEffect": 0.0467,
+          "expression": 0.0171,
+          "diseaseFromSource": "Hepatoblastoma"
+        },
+        "liver_n_screens": 30,
+        "liver_median_gene_effect": 0.0403,
+        "top_3_most_depleted_tissues": [
+          {
+            "tissue_id": "UBERON_0002369",
+            "tissue_name": "adrenal gland",
+            "n_screens": 1,
+            "median_gene_effect": -0.2056,
+            "min_gene_effect": -0.2056
+          },
+          {
+            "tissue_id": "UBERON_0002107",
+            "tissue_name": "liver",
+            "n_screens": 25,
+            "median_gene_effect": 0.0331,
+            "min_gene_effect": -0.134
+          },
+          {
+            "tissue_id": "UBERON_0001264",
+            "tissue_name": "pancreas",
+            "n_screens": 50,
+            "median_gene_effect": 0.0518,
+            "min_gene_effect": -0.1122
+          }
+        ]
+      },
+      "pan_essential_confounder_flag": "NON_ESSENTIAL_CLEAN_ANCHOR",
+      "hallmarks_count": 0,
+      "hallmark_labels": [],
+      "hallmark_impacts_sample": [],
+      "reactome_pathway_count": 2,
+      "reactome_top_level_terms": [
+        "Metabolism"
+      ],
+      "positive_tractability_count": 8,
+      "positive_tractability_buckets": [
+        {
+          "modality": "SM",
+          "label": "Approved Drug"
+        },
+        {
+          "modality": "SM",
+          "label": "High-Quality Ligand"
+        },
+        {
+          "modality": "SM",
+          "label": "Druggable Family"
+        },
+        {
+          "modality": "AB",
+          "label": "UniProt loc med conf"
+        },
+        {
+          "modality": "AB",
+          "label": "UniProt SigP or TMHMM"
+        },
+        {
+          "modality": "PR",
+          "label": "Half-life Data"
+        },
+        {
+          "modality": "PR",
+          "label": "Small Molecule Binder"
+        },
+        {
+          "modality": "OC",
+          "label": "Approved Drug"
+        }
+      ],
+      "d12_axes": [
+        "Axis_2C_Aspirin_Metastasis_Inflammatory"
+      ],
+      "d12_primary_axis": "Axis_2C_Aspirin_Metastasis_Inflammatory",
+      "d12_perturbation_ids": [
+        "P2C_01"
+      ],
+      "d12_decoders": [
+        "k562"
+      ],
+      "d12_perturbation_kinds": [
+        "crispr_kd"
+      ],
+      "is_d12_negative_control": false
+    },
+    {
+      "ensembl_id": "ENSG00000073756",
+      "approved_symbol": "PTGS2",
+      "approved_name": "prostaglandin-endoperoxide synthase 2",
+      "biotype": "protein_coding",
+      "ot_is_essential": false,
+      "depmap_summary": {
+        "n_tissues": 29,
+        "n_screens": 1254,
+        "median_gene_effect": 0.0784,
+        "mean_gene_effect": 0.0807,
+        "min_gene_effect": -0.3417,
+        "max_gene_effect": 0.5652,
+        "pct_screens_le_neg0_5": 0.0,
+        "pct_screens_le_neg1_0": 0.0,
+        "k562_exact_gene_effect": 0.1892,
+        "k562_screen_detail": {
+          "cellLineName": "K-562",
+          "depmapId": "ACH-000551",
+          "tissueName": "hematopoietic tissue",
+          "geneEffect": 0.1892,
+          "expression": 0.0212,
+          "diseaseFromSource": "Myeloproliferative Neoplasms"
+        },
+        "myeloid_hematopoietic_n_screens": 147,
+        "myeloid_hematopoietic_median_gene_effect": 0.0606,
+        "hepg2_exact_gene_effect": 0.0805,
+        "hepg2_screen_detail": {
+          "cellLineName": "Hep G2",
+          "depmapId": "ACH-000739",
+          "tissueName": "liver",
+          "geneEffect": 0.0805,
+          "expression": 0.0,
+          "diseaseFromSource": "Hepatoblastoma"
+        },
+        "liver_n_screens": 30,
+        "liver_median_gene_effect": 0.0838,
+        "top_3_most_depleted_tissues": [
+          {
+            "tissue_id": "UBERON_0002369",
+            "tissue_name": "adrenal gland",
+            "n_screens": 1,
+            "median_gene_effect": 0.0151,
+            "min_gene_effect": 0.0151
+          },
+          {
+            "tissue_id": "UBERON_0012429",
+            "tissue_name": "hematopoietic tissue",
+            "n_screens": 50,
+            "median_gene_effect": 0.0481,
+            "min_gene_effect": -0.1432
+          },
+          {
+            "tissue_id": "UBERON_0000997",
+            "tissue_name": "mammalian vulva",
+            "n_screens": 2,
+            "median_gene_effect": 0.0489,
+            "min_gene_effect": 0.0005
+          }
+        ]
+      },
+      "pan_essential_confounder_flag": "NON_ESSENTIAL_CLEAN_ANCHOR",
+      "hallmarks_count": 0,
+      "hallmark_labels": [],
+      "hallmark_impacts_sample": [],
+      "reactome_pathway_count": 8,
+      "reactome_top_level_terms": [
+        "Immune System",
+        "Metabolism"
+      ],
+      "positive_tractability_count": 9,
+      "positive_tractability_buckets": [
+        {
+          "modality": "SM",
+          "label": "Approved Drug"
+        },
+        {
+          "modality": "SM",
+          "label": "Structure with Ligand"
+        },
+        {
+          "modality": "SM",
+          "label": "High-Quality Ligand"
+        },
+        {
+          "modality": "SM",
+          "label": "Druggable Family"
+        },
+        {
+          "modality": "AB",
+          "label": "UniProt loc med conf"
+        },
+        {
+          "modality": "AB",
+          "label": "UniProt SigP or TMHMM"
+        },
+        {
+          "modality": "PR",
+          "label": "Database Ubiquitination"
+        },
+        {
+          "modality": "PR",
+          "label": "Small Molecule Binder"
+        },
+        {
+          "modality": "OC",
+          "label": "Approved Drug"
+        }
+      ],
+      "d12_axes": [
+        "Axis_2C_Aspirin_Metastasis_Inflammatory"
+      ],
+      "d12_primary_axis": "Axis_2C_Aspirin_Metastasis_Inflammatory",
+      "d12_perturbation_ids": [
+        "P2C_02"
+      ],
+      "d12_decoders": [
+        "hepg2"
+      ],
+      "d12_perturbation_kinds": [
+        "crispr_kd"
+      ],
+      "is_d12_negative_control": false
+    },
+    {
+      "ensembl_id": "ENSG00000139687",
+      "approved_symbol": "RB1",
+      "approved_name": "RB transcriptional corepressor 1",
+      "biotype": "protein_coding",
+      "ot_is_essential": false,
+      "depmap_summary": {
+        "n_tissues": 29,
+        "n_screens": 1258,
+        "median_gene_effect": 0.1632,
+        "mean_gene_effect": 0.1801,
+        "min_gene_effect": -0.6519,
+        "max_gene_effect": 2.9647,
+        "pct_screens_le_neg0_5": 0.16,
+        "pct_screens_le_neg1_0": 0.0,
+        "k562_exact_gene_effect": 0.1564,
+        "k562_screen_detail": {
+          "cellLineName": "K-562",
+          "depmapId": "ACH-000551",
+          "tissueName": "hematopoietic tissue",
+          "geneEffect": 0.1564,
+          "expression": 4.2444,
+          "diseaseFromSource": "Myeloproliferative Neoplasms"
+        },
+        "myeloid_hematopoietic_n_screens": 147,
+        "myeloid_hematopoietic_median_gene_effect": 0.1148,
+        "hepg2_exact_gene_effect": 0.1911,
+        "hepg2_screen_detail": {
+          "cellLineName": "Hep G2",
+          "depmapId": "ACH-000739",
+          "tissueName": "liver",
+          "geneEffect": 0.1911,
+          "expression": 3.7842,
+          "diseaseFromSource": "Hepatoblastoma"
+        },
+        "liver_n_screens": 30,
+        "liver_median_gene_effect": 0.1897,
+        "top_3_most_depleted_tissues": [
+          {
+            "tissue_id": "CL_0000057",
+            "tissue_name": "fibroblast",
+            "n_screens": 1,
+            "median_gene_effect": -0.0655,
+            "min_gene_effect": -0.0655
+          },
+          {
+            "tissue_id": "UBERON_0004913",
+            "tissue_name": "hepatopancreatic ampulla",
+            "n_screens": 5,
+            "median_gene_effect": 0.0743,
+            "min_gene_effect": -0.0045
+          },
+          {
+            "tissue_id": "UBERON_0000997",
+            "tissue_name": "mammalian vulva",
+            "n_screens": 2,
+            "median_gene_effect": 0.0933,
+            "min_gene_effect": 0.0504
+          }
+        ]
+      },
+      "pan_essential_confounder_flag": "NON_ESSENTIAL_CLEAN_ANCHOR",
+      "hallmarks_count": 10,
+      "hallmark_labels": [
+        "change of cellular energetics",
+        "escaping immune response to cancer",
+        "escaping programmed cell death",
+        "genome instability and mutations",
+        "invasion and metastasis",
+        "suppression of growth"
+      ],
+      "hallmark_impacts_sample": [
+        {
+          "label": "escaping programmed cell death",
+          "impact": "promotes",
+          "pmid": 15716273
+        },
+        {
+          "label": "escaping programmed cell death",
+          "impact": "promotes",
+          "pmid": 12563312
+        },
+        {
+          "label": "suppression of growth",
+          "impact": "promotes",
+          "pmid": 23359405
+        },
+        {
+          "label": "genome instability and mutations",
+          "impact": "suppresses",
+          "pmid": 20551164
+        },
+        {
+          "label": "suppression of growth",
+          "impact": "promotes",
+          "pmid": 27922689
+        },
+        {
+          "label": "invasion and metastasis",
+          "impact": "suppresses",
+          "pmid": 27922689
+        }
+      ],
+      "reactome_pathway_count": 18,
+      "reactome_top_level_terms": [
+        "Cell Cycle",
+        "Cell-Cell communication",
+        "Cellular responses to stimuli",
+        "Disease",
+        "Gene expression (Transcription)"
+      ],
+      "positive_tractability_count": 6,
+      "positive_tractability_buckets": [
+        {
+          "modality": "SM",
+          "label": "High-Quality Ligand"
+        },
+        {
+          "modality": "SM",
+          "label": "Med-Quality Pocket"
+        },
+        {
+          "modality": "SM",
+          "label": "Druggable Family"
+        },
+        {
+          "modality": "PR",
+          "label": "Database Ubiquitination"
+        },
+        {
+          "modality": "PR",
+          "label": "Half-life Data"
+        },
+        {
+          "modality": "PR",
+          "label": "Small Molecule Binder"
+        }
+      ],
+      "d12_axes": [
+        "Axis_2C_Aspirin_Metastasis_Inflammatory"
+      ],
+      "d12_primary_axis": "Axis_2C_Aspirin_Metastasis_Inflammatory",
+      "d12_perturbation_ids": [
+        "P2C_06"
+      ],
+      "d12_decoders": [
+        "hepg2"
+      ],
+      "d12_perturbation_kinds": [
+        "crispr_kd"
+      ],
+      "is_d12_negative_control": false
+    },
+    {
+      "ensembl_id": "ENSG00000181555",
+      "approved_symbol": "SETD2",
+      "approved_name": "SET domain containing 2, histone lysine methyltransferase",
+      "biotype": "protein_coding",
+      "ot_is_essential": false,
+      "depmap_summary": {
+        "n_tissues": 29,
+        "n_screens": 1258,
+        "median_gene_effect": -0.4034,
+        "mean_gene_effect": -0.4102,
+        "min_gene_effect": -1.3577,
+        "max_gene_effect": 0.8044,
+        "pct_screens_le_neg0_5": 33.39,
+        "pct_screens_le_neg1_0": 1.27,
+        "k562_exact_gene_effect": -0.4522,
+        "k562_screen_detail": {
+          "cellLineName": "K-562",
+          "depmapId": "ACH-000551",
+          "tissueName": "hematopoietic tissue",
+          "geneEffect": -0.4522,
+          "expression": 4.7221,
+          "diseaseFromSource": "Myeloproliferative Neoplasms"
+        },
+        "myeloid_hematopoietic_n_screens": 147,
+        "myeloid_hematopoietic_median_gene_effect": -0.4732,
+        "hepg2_exact_gene_effect": -0.4412,
+        "hepg2_screen_detail": {
+          "cellLineName": "Hep G2",
+          "depmapId": "ACH-000739",
+          "tissueName": "liver",
+          "geneEffect": -0.4412,
+          "expression": 3.9729,
+          "diseaseFromSource": "Hepatoblastoma"
+        },
+        "liver_n_screens": 30,
+        "liver_median_gene_effect": -0.4383,
+        "top_3_most_depleted_tissues": [
+          {
+            "tissue_id": "UBERON_0000473",
+            "tissue_name": "testis",
+            "n_screens": 5,
+            "median_gene_effect": -0.5882,
+            "min_gene_effect": -0.8174
+          },
+          {
+            "tissue_id": "UBERON_0004913",
+            "tissue_name": "hepatopancreatic ampulla",
+            "n_screens": 5,
+            "median_gene_effect": -0.5863,
+            "min_gene_effect": -0.9247
+          },
+          {
+            "tissue_id": "UBERON_0012429",
+            "tissue_name": "hematopoietic tissue",
+            "n_screens": 50,
+            "median_gene_effect": -0.5163,
+            "min_gene_effect": -1.0663
+          }
+        ]
+      },
+      "pan_essential_confounder_flag": "CONTEXT_SELECTIVE_DEPENDENCY",
+      "hallmarks_count": 18,
+      "hallmark_labels": [
+        "angiogenesis",
+        "change of cellular energetics",
+        "escaping immune response to cancer",
+        "escaping programmed cell death",
+        "genome instability and mutations",
+        "invasion and metastasis",
+        "proliferative signalling",
+        "suppression of growth",
+        "tumour promoting inflammation"
+      ],
+      "hallmark_impacts_sample": [
+        {
+          "label": "invasion and metastasis",
+          "impact": "suppresses",
+          "pmid": 35115713
+        },
+        {
+          "label": "genome instability and mutations",
+          "impact": "suppresses",
+          "pmid": 29777171
+        },
+        {
+          "label": "change of cellular energetics",
+          "impact": null,
+          "pmid": 30406665
+        },
+        {
+          "label": "angiogenesis",
+          "impact": "promotes",
+          "pmid": 20133265
+        },
+        {
+          "label": "change of cellular energetics",
+          "impact": null,
+          "pmid": 31988284
+        },
+        {
+          "label": "invasion and metastasis",
+          "impact": "suppresses",
+          "pmid": 32619406
+        }
+      ],
+      "reactome_pathway_count": 1,
+      "reactome_top_level_terms": [
+        "Chromatin organization"
+      ],
+      "positive_tractability_count": 6,
+      "positive_tractability_buckets": [
+        {
+          "modality": "SM",
+          "label": "Structure with Ligand"
+        },
+        {
+          "modality": "SM",
+          "label": "High-Quality Ligand"
+        },
+        {
+          "modality": "PR",
+          "label": "UniProt Ubiquitination"
+        },
+        {
+          "modality": "PR",
+          "label": "Database Ubiquitination"
+        },
+        {
+          "modality": "PR",
+          "label": "Half-life Data"
+        },
+        {
+          "modality": "PR",
+          "label": "Small Molecule Binder"
+        }
+      ],
+      "d12_axes": [
+        "Axis_2A_Epigenetic_Machinery"
+      ],
+      "d12_primary_axis": "Axis_2A_Epigenetic_Machinery",
+      "d12_perturbation_ids": [
+        "P2A_02",
+        "P2A_12"
+      ],
+      "d12_decoders": [
+        "k562",
+        "hepg2"
+      ],
+      "d12_perturbation_kinds": [
+        "crispr_kd"
+      ],
+      "is_d12_negative_control": false
+    },
+    {
+      "ensembl_id": "ENSG00000115415",
+      "approved_symbol": "STAT1",
+      "approved_name": "signal transducer and activator of transcription 1",
+      "biotype": "protein_coding",
+      "ot_is_essential": false,
+      "depmap_summary": {
+        "n_tissues": 29,
+        "n_screens": 1258,
+        "median_gene_effect": 0.0342,
+        "mean_gene_effect": 0.0385,
+        "min_gene_effect": -0.4102,
+        "max_gene_effect": 0.6108,
+        "pct_screens_le_neg0_5": 0.0,
+        "pct_screens_le_neg1_0": 0.0,
+        "k562_exact_gene_effect": 0.1984,
+        "k562_screen_detail": {
+          "cellLineName": "K-562",
+          "depmapId": "ACH-000551",
+          "tissueName": "hematopoietic tissue",
+          "geneEffect": 0.1984,
+          "expression": 4.934,
+          "diseaseFromSource": "Myeloproliferative Neoplasms"
+        },
+        "myeloid_hematopoietic_n_screens": 147,
+        "myeloid_hematopoietic_median_gene_effect": 0.0361,
+        "hepg2_exact_gene_effect": 0.0084,
+        "hepg2_screen_detail": {
+          "cellLineName": "Hep G2",
+          "depmapId": "ACH-000739",
+          "tissueName": "liver",
+          "geneEffect": 0.0084,
+          "expression": 4.9553,
+          "diseaseFromSource": "Hepatoblastoma"
+        },
+        "liver_n_screens": 30,
+        "liver_median_gene_effect": 0.034,
+        "top_3_most_depleted_tissues": [
+          {
+            "tissue_id": "UBERON_0000473",
+            "tissue_name": "testis",
+            "n_screens": 5,
+            "median_gene_effect": -0.0082,
+            "min_gene_effect": -0.0598
+          },
+          {
+            "tissue_id": "UBERON_0000997",
+            "tissue_name": "mammalian vulva",
+            "n_screens": 2,
+            "median_gene_effect": -0.0037,
+            "min_gene_effect": -0.0877
+          },
+          {
+            "tissue_id": "UBERON_0000002",
+            "tissue_name": "uterine cervix",
+            "n_screens": 19,
+            "median_gene_effect": 0.0046,
+            "min_gene_effect": -0.1419
+          }
+        ]
+      },
+      "pan_essential_confounder_flag": "NON_ESSENTIAL_CLEAN_ANCHOR",
+      "hallmarks_count": 0,
+      "hallmark_labels": [],
+      "hallmark_impacts_sample": [],
+      "reactome_pathway_count": 31,
+      "reactome_top_level_terms": [
+        "Cellular responses to stimuli",
+        "Developmental Biology",
+        "Disease",
+        "Gene expression (Transcription)",
+        "Immune System",
+        "Signal Transduction"
+      ],
+      "positive_tractability_count": 6,
+      "positive_tractability_buckets": [
+        {
+          "modality": "SM",
+          "label": "High-Quality Ligand"
+        },
+        {
+          "modality": "SM",
+          "label": "Druggable Family"
+        },
+        {
+          "modality": "PR",
+          "label": "UniProt Ubiquitination"
+        },
+        {
+          "modality": "PR",
+          "label": "Database Ubiquitination"
+        },
+        {
+          "modality": "PR",
+          "label": "Half-life Data"
+        },
+        {
+          "modality": "PR",
+          "label": "Small Molecule Binder"
+        }
+      ],
+      "d12_axes": [
+        "Axis_2B_Immune_Visibility"
+      ],
+      "d12_primary_axis": "Axis_2B_Immune_Visibility",
+      "d12_perturbation_ids": [
+        "P2B_11"
+      ],
+      "d12_decoders": [
+        "parse"
+      ],
+      "d12_perturbation_kinds": [
+        "cytokine"
+      ],
+      "is_d12_negative_control": false
+    },
+    {
+      "ensembl_id": "ENSG00000178691",
+      "approved_symbol": "SUZ12",
+      "approved_name": "SUZ12 polycomb repressive complex 2 subunit",
+      "biotype": "protein_coding",
+      "ot_is_essential": false,
+      "depmap_summary": {
+        "n_tissues": 29,
+        "n_screens": 1258,
+        "median_gene_effect": -0.3937,
+        "mean_gene_effect": -0.4041,
+        "min_gene_effect": -1.7955,
+        "max_gene_effect": 0.7075,
+        "pct_screens_le_neg0_5": 35.37,
+        "pct_screens_le_neg1_0": 3.66,
+        "k562_exact_gene_effect": -0.137,
+        "k562_screen_detail": {
+          "cellLineName": "K-562",
+          "depmapId": "ACH-000551",
+          "tissueName": "hematopoietic tissue",
+          "geneEffect": -0.137,
+          "expression": 5.5284,
+          "diseaseFromSource": "Myeloproliferative Neoplasms"
+        },
+        "myeloid_hematopoietic_n_screens": 147,
+        "myeloid_hematopoietic_median_gene_effect": -0.5897,
+        "hepg2_exact_gene_effect": -0.54,
+        "hepg2_screen_detail": {
+          "cellLineName": "Hep G2",
+          "depmapId": "ACH-000739",
+          "tissueName": "liver",
+          "geneEffect": -0.54,
+          "expression": 4.2657,
+          "diseaseFromSource": "Hepatoblastoma"
+        },
+        "liver_n_screens": 30,
+        "liver_median_gene_effect": -0.3516,
+        "top_3_most_depleted_tissues": [
+          {
+            "tissue_id": "UBERON_0001744",
+            "tissue_name": "lymphoid tissue",
+            "n_screens": 97,
+            "median_gene_effect": -0.6784,
+            "min_gene_effect": -1.4743
+          },
+          {
+            "tissue_id": "UBERON_0002369",
+            "tissue_name": "adrenal gland",
+            "n_screens": 1,
+            "median_gene_effect": -0.6187,
+            "min_gene_effect": -0.6187
+          },
+          {
+            "tissue_id": "UBERON_0002367",
+            "tissue_name": "prostate gland",
+            "n_screens": 10,
+            "median_gene_effect": -0.5323,
+            "min_gene_effect": -1.1795
+          }
+        ]
+      },
+      "pan_essential_confounder_flag": "CONTEXT_SELECTIVE_DEPENDENCY",
+      "hallmarks_count": 5,
+      "hallmark_labels": [
+        "invasion and metastasis",
+        "proliferative signalling"
+      ],
+      "hallmark_impacts_sample": [
+        {
+          "label": "invasion and metastasis",
+          "impact": "promotes",
+          "pmid": 26176059
+        },
+        {
+          "label": "proliferative signalling",
+          "impact": "promotes",
+          "pmid": 25672609
+        },
+        {
+          "label": "invasion and metastasis",
+          "impact": "promotes",
+          "pmid": 25672609
+        },
+        {
+          "label": "proliferative signalling",
+          "impact": "promotes",
+          "pmid": 24633887
+        },
+        {
+          "label": "invasion and metastasis",
+          "impact": "promotes",
+          "pmid": 24633887
+        }
+      ],
+      "reactome_pathway_count": 11,
+      "reactome_top_level_terms": [
+        "Cell-Cell communication",
+        "Cellular responses to stimuli",
+        "Chromatin organization",
+        "Developmental Biology",
+        "Disease",
+        "Gene expression (Transcription)",
+        "Immune System",
+        "Metabolism of proteins",
+        "Signal Transduction"
+      ],
+      "positive_tractability_count": 7,
+      "positive_tractability_buckets": [
+        {
+          "modality": "SM",
+          "label": "Structure with Ligand"
+        },
+        {
+          "modality": "SM",
+          "label": "High-Quality Ligand"
+        },
+        {
+          "modality": "PR",
+          "label": "Literature"
+        },
+        {
+          "modality": "PR",
+          "label": "UniProt Ubiquitination"
+        },
+        {
+          "modality": "PR",
+          "label": "Database Ubiquitination"
+        },
+        {
+          "modality": "PR",
+          "label": "Half-life Data"
+        },
+        {
+          "modality": "PR",
+          "label": "Small Molecule Binder"
+        }
+      ],
+      "d12_axes": [
+        "Axis_2A_Epigenetic_Machinery"
+      ],
+      "d12_primary_axis": "Axis_2A_Epigenetic_Machinery",
+      "d12_perturbation_ids": [
+        "P2A_08"
+      ],
+      "d12_decoders": [
+        "k562"
+      ],
+      "d12_perturbation_kinds": [
+        "crispr_kd"
+      ],
+      "is_d12_negative_control": false
+    },
+    {
+      "ensembl_id": "ENSG00000168769",
+      "approved_symbol": "TET2",
+      "approved_name": "tet methylcytosine dioxygenase 2",
+      "biotype": "protein_coding",
+      "ot_is_essential": false,
+      "depmap_summary": {
+        "n_tissues": 29,
+        "n_screens": 1258,
+        "median_gene_effect": 0.1125,
+        "mean_gene_effect": 0.1108,
+        "min_gene_effect": -0.3646,
+        "max_gene_effect": 0.5991,
+        "pct_screens_le_neg0_5": 0.0,
+        "pct_screens_le_neg1_0": 0.0,
+        "k562_exact_gene_effect": 0.0077,
+        "k562_screen_detail": {
+          "cellLineName": "K-562",
+          "depmapId": "ACH-000551",
+          "tissueName": "hematopoietic tissue",
+          "geneEffect": 0.0077,
+          "expression": 2.1714,
+          "diseaseFromSource": "Myeloproliferative Neoplasms"
+        },
+        "myeloid_hematopoietic_n_screens": 147,
+        "myeloid_hematopoietic_median_gene_effect": 0.1074,
+        "hepg2_exact_gene_effect": 0.0408,
+        "hepg2_screen_detail": {
+          "cellLineName": "Hep G2",
+          "depmapId": "ACH-000739",
+          "tissueName": "liver",
+          "geneEffect": 0.0408,
+          "expression": 1.3005,
+          "diseaseFromSource": "Hepatoblastoma"
+        },
+        "liver_n_screens": 30,
+        "liver_median_gene_effect": 0.1149,
+        "top_3_most_depleted_tissues": [
+          {
+            "tissue_id": "UBERON_0002369",
+            "tissue_name": "adrenal gland",
+            "n_screens": 1,
+            "median_gene_effect": -0.0051,
+            "min_gene_effect": -0.0051
+          },
+          {
+            "tissue_id": "UBERON_0001264",
+            "tissue_name": "pancreas",
+            "n_screens": 50,
+            "median_gene_effect": 0.0676,
+            "min_gene_effect": -0.2707
+          },
+          {
+            "tissue_id": "UBERON_0000310",
+            "tissue_name": "breast",
+            "n_screens": 54,
+            "median_gene_effect": 0.0752,
+            "min_gene_effect": -0.3646
+          }
+        ]
+      },
+      "pan_essential_confounder_flag": "NON_ESSENTIAL_CLEAN_ANCHOR",
+      "hallmarks_count": 12,
+      "hallmark_labels": [
+        "change of cellular energetics",
+        "genome instability and mutations",
+        "invasion and metastasis",
+        "proliferative signalling",
+        "suppression of growth"
+      ],
+      "hallmark_impacts_sample": [
+        {
+          "label": "invasion and metastasis",
+          "impact": "suppresses",
+          "pmid": 28642344
+        },
+        {
+          "label": "invasion and metastasis",
+          "impact": "promotes",
+          "pmid": 29331390
+        },
+        {
+          "label": "change of cellular energetics",
+          "impact": "promotes",
+          "pmid": 29515232
+        },
+        {
+          "label": "invasion and metastasis",
+          "impact": "suppresses",
+          "pmid": 27852070
+        },
+        {
+          "label": "genome instability and mutations",
+          "impact": "suppresses",
+          "pmid": 28440315
+        },
+        {
+          "label": "invasion and metastasis",
+          "impact": "promotes",
+          "pmid": 29515232
+        }
+      ],
+      "reactome_pathway_count": 2,
+      "reactome_top_level_terms": [
+        "Gene expression (Transcription)",
+        "Reproduction"
+      ],
+      "positive_tractability_count": 5,
+      "positive_tractability_buckets": [
+        {
+          "modality": "SM",
+          "label": "Structure with Ligand"
+        },
+        {
+          "modality": "SM",
+          "label": "High-Quality Ligand"
+        },
+        {
+          "modality": "PR",
+          "label": "UniProt Ubiquitination"
+        },
+        {
+          "modality": "PR",
+          "label": "Database Ubiquitination"
+        },
+        {
+          "modality": "PR",
+          "label": "Small Molecule Binder"
+        }
+      ],
+      "d12_axes": [
+        "Axis_2A_Epigenetic_Machinery"
+      ],
+      "d12_primary_axis": "Axis_2A_Epigenetic_Machinery",
+      "d12_perturbation_ids": [
+        "P2A_04"
+      ],
+      "d12_decoders": [
+        "k562"
+      ],
+      "d12_perturbation_kinds": [
+        "crispr_kd"
+      ],
+      "is_d12_negative_control": false
+    },
+    {
+      "ensembl_id": "ENSG00000141510",
+      "approved_symbol": "TP53",
+      "approved_name": "tumor protein p53",
+      "biotype": "protein_coding",
+      "ot_is_essential": false,
+      "depmap_summary": {
+        "n_tissues": 29,
+        "n_screens": 1258,
+        "median_gene_effect": 0.2364,
+        "mean_gene_effect": 0.4216,
+        "min_gene_effect": -0.9244,
+        "max_gene_effect": 5.7692,
+        "pct_screens_le_neg0_5": 0.4,
+        "pct_screens_le_neg1_0": 0.0,
+        "k562_exact_gene_effect": 0.2229,
+        "k562_screen_detail": {
+          "cellLineName": "K-562",
+          "depmapId": "ACH-000551",
+          "tissueName": "hematopoietic tissue",
+          "geneEffect": 0.2229,
+          "expression": 3.8553,
+          "diseaseFromSource": "Myeloproliferative Neoplasms"
+        },
+        "myeloid_hematopoietic_n_screens": 147,
+        "myeloid_hematopoietic_median_gene_effect": 0.2582,
+        "hepg2_exact_gene_effect": 1.0942,
+        "hepg2_screen_detail": {
+          "cellLineName": "Hep G2",
+          "depmapId": "ACH-000739",
+          "tissueName": "liver",
+          "geneEffect": 1.0942,
+          "expression": 5.2501,
+          "diseaseFromSource": "Hepatoblastoma"
+        },
+        "liver_n_screens": 30,
+        "liver_median_gene_effect": 0.2431,
+        "top_3_most_depleted_tissues": [
+          {
+            "tissue_id": "UBERON_0002369",
+            "tissue_name": "adrenal gland",
+            "n_screens": 1,
+            "median_gene_effect": -0.0758,
+            "min_gene_effect": -0.0758
+          },
+          {
+            "tissue_id": "UBERON_0007811",
+            "tissue_name": "craniocervical region",
+            "n_screens": 79,
+            "median_gene_effect": 0.1238,
+            "min_gene_effect": -0.9244
+          },
+          {
+            "tissue_id": "UBERON_0004921",
+            "tissue_name": "subdivision of digestive tract",
+            "n_screens": 77,
+            "median_gene_effect": 0.1611,
+            "min_gene_effect": -0.289
+          }
+        ]
+      },
+      "pan_essential_confounder_flag": "NON_ESSENTIAL_CLEAN_ANCHOR",
+      "hallmarks_count": 22,
+      "hallmark_labels": [
+        "angiogenesis",
+        "cell replicative immortality",
+        "change of cellular energetics",
+        "escaping immune response to cancer",
+        "escaping programmed cell death",
+        "genome instability and mutations",
+        "invasion and metastasis",
+        "suppression of growth",
+        "tumour promoting inflammation"
+      ],
+      "hallmark_impacts_sample": [
+        {
+          "label": "cell replicative immortality",
+          "impact": "suppresses",
+          "pmid": 15619621
+        },
+        {
+          "label": "angiogenesis",
+          "impact": "suppresses",
+          "pmid": 10742136
+        },
+        {
+          "label": "invasion and metastasis",
+          "impact": "suppresses",
+          "pmid": 19448627
+        },
+        {
+          "label": "genome instability and mutations",
+          "impact": "suppresses",
+          "pmid": 12242345
+        },
+        {
+          "label": "escaping immune response to cancer",
+          "impact": "suppresses",
+          "pmid": 23787049
+        },
+        {
+          "label": "change of cellular energetics",
+          "impact": "promotes",
+          "pmid": 16814724
+        }
+      ],
+      "reactome_pathway_count": 47,
+      "reactome_top_level_terms": [
+        "Cell Cycle",
+        "Cellular responses to stimuli",
+        "DNA Repair",
+        "Developmental Biology",
+        "Disease",
+        "Gene expression (Transcription)",
+        "Hemostasis",
+        "Immune System",
+        "Metabolism",
+        "Metabolism of proteins",
+        "Programmed Cell Death",
+        "Signal Transduction"
+      ],
+      "positive_tractability_count": 9,
+      "positive_tractability_buckets": [
+        {
+          "modality": "SM",
+          "label": "Advanced Clinical"
+        },
+        {
+          "modality": "SM",
+          "label": "Structure with Ligand"
+        },
+        {
+          "modality": "SM",
+          "label": "High-Quality Ligand"
+        },
+        {
+          "modality": "SM",
+          "label": "Med-Quality Pocket"
+        },
+        {
+          "modality": "SM",
+          "label": "Druggable Family"
+        },
+        {
+          "modality": "PR",
+          "label": "UniProt Ubiquitination"
+        },
+        {
+          "modality": "PR",
+          "label": "Database Ubiquitination"
+        },
+        {
+          "modality": "PR",
+          "label": "Small Molecule Binder"
+        },
+        {
+          "modality": "OC",
+          "label": "Advanced Clinical"
+        }
+      ],
+      "d12_axes": [
+        "Axis_2C_Aspirin_Metastasis_Inflammatory"
+      ],
+      "d12_primary_axis": "Axis_2C_Aspirin_Metastasis_Inflammatory",
+      "d12_perturbation_ids": [
+        "P2C_03"
+      ],
+      "d12_decoders": [
+        "k562"
+      ],
+      "d12_perturbation_kinds": [
+        "crispr_kd"
+      ],
+      "is_d12_negative_control": false
+    },
+    {
+      "ensembl_id": "ENSG00000276043",
+      "approved_symbol": "UHRF1",
+      "approved_name": "ubiquitin like with PHD and ring finger domains 1",
+      "biotype": "protein_coding",
+      "ot_is_essential": true,
+      "depmap_summary": {
+        "n_tissues": 17,
+        "n_screens": 77,
+        "median_gene_effect": -0.4474,
+        "mean_gene_effect": -0.4656,
+        "min_gene_effect": -1.6212,
+        "max_gene_effect": 0.918,
+        "pct_screens_le_neg0_5": 33.77,
+        "pct_screens_le_neg1_0": 3.9,
+        "k562_exact_gene_effect": null,
+        "k562_screen_detail": null,
+        "myeloid_hematopoietic_n_screens": 15,
+        "myeloid_hematopoietic_median_gene_effect": -0.4474,
+        "hepg2_exact_gene_effect": null,
+        "hepg2_screen_detail": null,
+        "liver_n_screens": 1,
+        "liver_median_gene_effect": -0.6939,
+        "top_3_most_depleted_tissues": [
+          {
+            "tissue_id": "UBERON_0003975",
+            "tissue_name": "internal female genitalia",
+            "n_screens": 2,
+            "median_gene_effect": -0.9206,
+            "min_gene_effect": -1.598
+          },
+          {
+            "tissue_id": "UBERON_0002107",
+            "tissue_name": "liver",
+            "n_screens": 1,
+            "median_gene_effect": -0.6939,
+            "min_gene_effect": -0.6939
+          },
+          {
+            "tissue_id": "UBERON_0000160",
+            "tissue_name": "intestine",
+            "n_screens": 3,
+            "median_gene_effect": -0.6711,
+            "min_gene_effect": -1.6212
+          }
+        ]
+      },
+      "pan_essential_confounder_flag": "PAN_ESSENTIAL_CONFOUNDER",
+      "hallmarks_count": 0,
+      "hallmark_labels": [],
+      "hallmark_impacts_sample": [],
+      "reactome_pathway_count": 2,
+      "reactome_top_level_terms": [
+        "Developmental Biology",
+        "Gene expression (Transcription)"
+      ],
+      "positive_tractability_count": 7,
+      "positive_tractability_buckets": [
+        {
+          "modality": "SM",
+          "label": "Structure with Ligand"
+        },
+        {
+          "modality": "SM",
+          "label": "High-Quality Ligand"
+        },
+        {
+          "modality": "SM",
+          "label": "High-Quality Pocket"
+        },
+        {
+          "modality": "PR",
+          "label": "UniProt Ubiquitination"
+        },
+        {
+          "modality": "PR",
+          "label": "Database Ubiquitination"
+        },
+        {
+          "modality": "PR",
+          "label": "Half-life Data"
+        },
+        {
+          "modality": "PR",
+          "label": "Small Molecule Binder"
+        }
+      ],
+      "d12_axes": [
+        "Axis_2A_Epigenetic_Machinery"
+      ],
+      "d12_primary_axis": "Axis_2A_Epigenetic_Machinery",
+      "d12_perturbation_ids": [
+        "P2A_07"
+      ],
+      "d12_decoders": [
+        "k562"
+      ],
+      "d12_perturbation_kinds": [
+        "crispr_kd"
+      ],
+      "is_d12_negative_control": false
+    }
+  ],
+  "pubmed_calibration_anchors": [
+    {
+      "anchor_id": "REPLOGLE_2022_CELL_PERTURBSEQ",
+      "role": "Genome-scale Perturb-seq in K562 & RPE1 (CellGemma k562/rpe1 decoder source & CRISPR viability reference)",
+      "pubmed_query": "Replogle[AU] AND Perturb-seq[TIAB] AND Cell[TA] AND 2022[DP]",
+      "pubmed_hit_count": 1,
+      "pmids_returned": [
+        "35688146"
+      ],
+      "top_record": {
+        "pmid": "35688146",
+        "pmcid": "PMC9380471",
+        "doi": "10.1016/j.cell.2022.05.013",
+        "first_author": "Replogle JM",
+        "n_authors": 17,
+        "journal": "Cell",
+        "year": "2022",
+        "title": "Mapping information-rich genotype-phenotype landscapes with genome-scale Perturb-seq.",
+        "abstract_excerpt": "A central goal of genetics is to define the relationships between genotypes and phenotypes. High-content phenotypic screens such as Perturb-seq (CRISPR-based screens with single-cell RNA-sequencing readouts) enable massively parallel functional genomic mapping but, to date, have been used at limited scales. Here, we perform genome-scale Perturb-seq targeting all expressed genes with CRISPR interference (CRISPRi) across >2.5 million human cells. We use transcriptional phenotypes to predict the function of poorly characterized genes, uncovering new regulators of ribosome biogenesis (including CCDC86, ZNF236, and SPATA5L1), transcription (C7orf26), and mitochondrial respiration (TMEM242). In addition to assigning gene function, single-cell transcriptional phenotypes allow for in-depth dissection of complex cellular phenomena-from RNA processing to differentiation. We leverage this ability t"
+      }
+    },
+    {
+      "anchor_id": "NADIG_2025_NATGENET_HEPG2_JURKAT",
+      "role": "Transcriptome-wide Perturb-seq in HepG2 & Jurkat (CellGemma hepg2/jurkat decoder native control source; GEO GSE264667)",
+      "pubmed_query": "Nadig[AU] AND perturbation atlases[TI] AND Nat Genet[TA]",
+      "pubmed_hit_count": 1,
+      "pmids_returned": [
+        "40259084"
+      ],
+      "top_record": {
+        "pmid": "40259084",
+        "pmcid": "PMC13063516",
+        "doi": "10.1038/s41588-025-02169-3",
+        "first_author": "Nadig A",
+        "n_authors": 8,
+        "journal": "Nature genetics",
+        "year": "2025",
+        "title": "Transcriptome-wide analysis of differential expression in perturbation atlases.",
+        "abstract_excerpt": "Single-cell CRISPR screens such as Perturb-seq enable transcriptomic profiling of genetic perturbations at scale. However, the data produced by these screens are noisy, and many effects may go undetected. Here we introduce transcriptome-wide analysis of differential expression (TRADE)-a statistical model for the distribution of true differential expression effects that accounts for estimation error appropriately. TRADE estimates the 'transcriptome-wide impact', which quantifies the total effect of a perturbation across the transcriptome. Analyzing several large Perturb-seq datasets, we show that many transcriptional effects remain undetected in standard analyses but emerge in aggregate using TRADE. A typical gene perturbation affects an estimated 45 genes, whereas a typical essential gene affects over 500. We find moderate consistency of perturbation effects across cell types, identify p"
+      }
+    },
+    {
+      "anchor_id": "NADIG_2024_BIORXIV_PREPRINT",
+      "role": "Companion preprint for HepG2/Jurkat genome-wide Perturb-seq atlas (GEO GSE264667)",
+      "pubmed_query": "Nadig[AU] AND Transcriptome-wide[TI] AND genetic perturbations[TI]",
+      "pubmed_hit_count": 1,
+      "pmids_returned": [
+        "39005298"
+      ],
+      "top_record": {
+        "pmid": "39005298",
+        "pmcid": "PMC11244993",
+        "doi": "10.1101/2024.07.03.601903",
+        "first_author": "Nadig A",
+        "n_authors": 7,
+        "journal": "bioRxiv : the preprint server for biology",
+        "year": "2024",
+        "title": "Transcriptome-wide characterization of genetic perturbations.",
+        "abstract_excerpt": "Single cell CRISPR screens such as Perturb-seq enable transcriptomic profiling of genetic perturbations at scale. However, the data produced by these screens are often noisy due to cost and technical constraints, limiting power to detect true effects with conventional differential expression analyses. Here, we introduce TRanscriptome-wide Analysis of Differential Expression (TRADE), a statistical framework which estimates the transcriptome-wide distribution of true differential expression effects from noisy gene-level measurements. Within TRADE, we derive multiple novel, interpretable statistical metrics, including the \"transcriptome-wide impact\", an estimator of the overall transcriptional effect of a perturbation which is stable across sampling depths. We analyze new and published large-scale Perturb-seq datasets to show that many true transcriptional effects are not statistically sign"
+      }
+    },
+    {
+      "anchor_id": "FABRE_2022_NATURE_CHIP_GROWTH",
+      "role": "Longitudinal normal-blood CHIP clonal growth rates g (DNMT3A, TET2, ASXL1, TP53, SRSF2, SF3B1) without cancer mortality fitting",
+      "pubmed_query": "Fabre[AU] AND clonal haematopoiesis[TI] AND Nature[TA] AND 2022[DP]",
+      "pubmed_hit_count": 1,
+      "pmids_returned": [
+        "35650444"
+      ],
+      "top_record": {
+        "pmid": "35650444",
+        "pmcid": "PMC9177423",
+        "doi": "10.1038/s41586-022-04785-z",
+        "first_author": "Fabre MA",
+        "n_authors": 21,
+        "journal": "Nature",
+        "year": "2022",
+        "title": "The longitudinal dynamics and natural history of clonal haematopoiesis.",
+        "abstract_excerpt": "Clonal expansions driven by somatic mutations become pervasive across human tissues with age, including in the haematopoietic system, where the phenomenon is termed clonal haematopoiesis1-4. The understanding of how and when clonal haematopoiesis develops, the factors that govern its behaviour, how it interacts with ageing and how these variables relate to malignant progression remains limited5,6. Here we track 697 clonal haematopoiesis clones from 385 individuals 55 years of age or older over a median of 13 years. We find that 92.4% of clones expanded at a stable exponential rate over the study period, with different mutations driving substantially different growth rates, ranging from 5% (DNMT3A and TP53) to more than 50% per year (SRSF2P95H). Growth rates of clones with the same mutation differed by approximately \u00b15% per year, proportionately affecting slow drivers more substantially. "
+      }
+    },
+    {
+      "anchor_id": "SRIVATSAN_2020_SCIENCE_SCIPLEX3",
+      "role": "Sci-Plex3 single-cell chemical perturbation screen in A549, K562, MCF7 (CellGemma sciplex decoder native control source; GEO GSE139944)",
+      "pubmed_query": "Srivatsan[AU] AND massively multiplex chemical transcriptomics[TI] AND Science[TA]",
+      "pubmed_hit_count": 1,
+      "pmids_returned": [
+        "31806696"
+      ],
+      "top_record": {
+        "pmid": "31806696",
+        "pmcid": "PMC7289078",
+        "doi": "10.1126/science.aax6234",
+        "first_author": "Srivatsan SR",
+        "n_authors": 14,
+        "journal": "Science (New York, N.Y.)",
+        "year": "2020",
+        "title": "Massively multiplex chemical transcriptomics at single-cell resolution.",
+        "abstract_excerpt": "High-throughput chemical screens typically use coarse assays such as cell survival, limiting what can be learned about mechanisms of action, off-target effects, and heterogeneous responses. Here, we introduce \"sci-Plex,\" which uses \"nuclear hashing\" to quantify global transcriptional responses to thousands of independent perturbations at single-cell resolution. As a proof of concept, we applied sci-Plex to screen three cancer cell lines exposed to 188 compounds. In total, we profiled ~650,000 single-cell transcriptomes across ~5000 independent samples in one experiment. Our results reveal substantial intercellular heterogeneity in response to specific compounds, commonalities in response to families of compounds, and insight into differential properties within families. In particular, our results with histone deacetylase inhibitors support the view that chromatin acts as an important res"
+      }
+    },
+    {
+      "anchor_id": "OESINGHAUS_2025_PARSE_10M_PBMC",
+      "role": "Parse Biosciences 10M human PBMC cytokine dictionary (CellGemma parse decoder source; 12 donors x 90 cytokines)",
+      "pubmed_query": "Parse Biosciences[ALL] AND PBMC[TIAB] AND cytokine[TIAB]",
+      "pubmed_hit_count": 2,
+      "pmids_returned": [
+        "41510257",
+        "41446101"
+      ],
+      "top_record": {
+        "pmid": "41510257",
+        "pmcid": "PMC12776526",
+        "doi": "10.21203/rs.3.rs-8337240/v1",
+        "first_author": "Oesinghaus L",
+        "n_authors": 28,
+        "journal": "Research square",
+        "year": "2025",
+        "title": "A single-cell cytokine dictionary of human peripheral blood.",
+        "abstract_excerpt": "Cytokines orchestrate immune responses, yet we still lack a comprehensive understanding of their specific effects across human immune cells due to their pleiotropy, context dependence and extensive functional redundancy. Here, we present a Human Cytokine Dictionary, created from high-resolution single-cell transcriptomes of 9,697,974 human peripheral blood mononuclear cells (PBMC) from 12 donors stimulated in vitro with 90 different cytokines. We describe donor-specific response variation and uncover robust consensus cytokine signatures across individuals. We then delineate similarities between cytokine response profiles, and derive cytokine-induced immune programs that organize responsive genes into data-driven, biologically interpretable functional modules. By integrating cell type-specific responses with expression of cytokines, we infer higher-order cell-to-cell and cytokine-to-cytok"
+      }
+    },
+    {
+      "anchor_id": "HAN_2023_NAR_TISCH2",
+      "role": "TISCH2 Tumor Immune Single-Cell Hub 2 (CellGemma tisch decoder TME clinical cohort source)",
+      "pubmed_query": "TISCH2[TI] AND tumor microenvironment[TI]",
+      "pubmed_hit_count": 1,
+      "pmids_returned": [
+        "36321662"
+      ],
+      "top_record": {
+        "pmid": "36321662",
+        "pmcid": "PMC9825603",
+        "doi": "10.1093/nar/gkac959",
+        "first_author": "Han Y",
+        "n_authors": 9,
+        "journal": "Nucleic acids research",
+        "year": "2023",
+        "title": "TISCH2: expanded datasets and new tools for single-cell transcriptome analyses of the tumor microenvironment.",
+        "abstract_excerpt": "The Tumor Immune Single Cell Hub 2 (TISCH2) is a resource of single-cell RNA-seq (scRNA-seq) data from human and mouse tumors, which enables comprehensive characterization of gene expression in the tumor microenvironment (TME) across multiple cancer types. As an increasing number of datasets are generated in the public domain, in this update, TISCH2 has included 190 tumor scRNA-seq datasets covering 6 million cells in 50 cancer types, with 110 newly collected datasets and almost tripling the number of cells compared with the previous release. Furthermore, TISCH2 includes several new functions that allow users to better utilize the large-scale scRNA-seq datasets. First, in the Dataset module, TISCH2 provides the cell-cell communication results in each dataset, facilitating the analyses of interacted cell types and the discovery of significant ligand-receptor pairs between cell types. TISC"
+      }
+    },
+    {
+      "anchor_id": "SUN_2021_NAR_TISCH1",
+      "role": "TISCH Tumor Immune Single-Cell Hub original resource (companion TME baseline reference)",
+      "pubmed_query": "TISCH[TI] AND tumor microenvironment[TI] AND Nucleic Acids Res[TA]",
+      "pubmed_hit_count": 1,
+      "pmids_returned": [
+        "33179754"
+      ],
+      "top_record": {
+        "pmid": "33179754",
+        "pmcid": "PMC7778907",
+        "doi": "10.1093/nar/gkaa1020",
+        "first_author": "Sun D",
+        "n_authors": 16,
+        "journal": "Nucleic acids research",
+        "year": "2021",
+        "title": "TISCH: a comprehensive web resource enabling interactive single-cell transcriptome visualization of tumor microenvironment.",
+        "abstract_excerpt": "Cancer immunotherapy targeting co-inhibitory pathways by checkpoint blockade shows remarkable efficacy in a variety of cancer types. However, only a minority of patients respond to treatment due to the stochastic heterogeneity of tumor microenvironment (TME). Recent advances in single-cell RNA-seq technologies enabled comprehensive characterization of the immune system heterogeneity in tumors but posed computational challenges on integrating and utilizing the massive published datasets to inform immunotherapy. Here, we present Tumor Immune Single Cell Hub (TISCH, http://tisch.comp-genomics.org), a large-scale curated database that integrates single-cell transcriptomic profiles of nearly 2 million cells from 76 high-quality tumor datasets across 27 cancer types. All the data were uniformly processed with a standardized workflow, including quality control, batch effect removal, clustering,"
+      }
+    },
+    {
+      "anchor_id": "EMERALDBAY_PUBMED_SEARCH",
+      "role": "EmeraldBay single-cell cancer pharmacology screen (CellGemma emeraldbay decoder source; check PubMed indexing)",
+      "pubmed_query": "\"EmeraldBay\"[TIAB] OR (\"Emerald Bay\"[TIAB] AND \"single-cell\"[TIAB])",
+      "pubmed_hit_count": 0,
+      "pmids_returned": [],
+      "top_record": null,
+      "status": "NOT_INDEXED_IN_PUBMED"
+    }
+  ],
+  "d7_fabre_2022_crosscheck": {
+    "pmid": "35650444",
+    "pmcid": "PMC9177423",
+    "doi": "10.1038/s41586-022-04785-z",
+    "title": "The longitudinal dynamics and natural history of clonal haematopoiesis.",
+    "note_d7_label_check": "d7 stored label='Mitchell_2022_Nature_HSC' for PMID 35650444; live PubMed confirms PMID 35650444 is Fabre et al. 2022 Nature (longitudinal CHIP clonal growth rates: DNMT3A/TP53 ~5%/yr, SRSF2 P95H >50%/yr; 697 clones / 385 individuals / median 13 yr)."
+  },
+  "native_controls_catalog_7_decoders": [
+    {
+      "decoder": "k562",
+      "n_d12_perts": 18,
+      "bundled_in_controls_sample": true,
+      "bundled_n_cells": 100,
+      "expected_n_genes": 18238,
+      "vocab_sorted_sha256": "663a8c2327e6a73a",
+      "public_control_source": "HF google/cellgemma-e4b controls_sample.json (100 K562 cells) + Replogle 2022 Cell Perturb-seq",
+      "verified_accession_or_pmid": "HF:google/cellgemma-e4b@6212145e; PMID:35688146; PMCID:PMC9380471; GEO:NOT_DEPOSITED_IN_GEO_BY_PMID",
+      "status": "READY_BUNDLED_VERIFIED_LIVE",
+      "notes": "Bundled controls_sample.json passes strict validator (18,238 genes, 100 cells, log1p range [0.0, 6.6560])."
+    },
+    {
+      "decoder": "tahoe",
+      "n_d12_perts": 5,
+      "bundled_in_controls_sample": true,
+      "bundled_n_cells": 100,
+      "expected_n_genes": 19720,
+      "vocab_sorted_sha256": "3bc36786e5106489",
+      "public_control_source": "HF google/cellgemma-e4b controls_sample.json (100 cells) + HF Dataset tahoebio/Tahoe-100M (ungated)",
+      "verified_accession_or_pmid": "HF:google/cellgemma-e4b@6212145e; HF:tahoebio/Tahoe-100M@349e2a55; GEO:NOT_INDEXED_IN_GEO",
+      "status": "READY_BUNDLED_VERIFIED_LIVE",
+      "notes": "Bundled controls_sample.json passes strict validator (19,720 genes, 100 cells, log1p range [0.0, 3.3398])."
+    },
+    {
+      "decoder": "hepg2",
+      "n_d12_perts": 9,
+      "bundled_in_controls_sample": false,
+      "bundled_n_cells": 0,
+      "expected_n_genes": 18238,
+      "vocab_sorted_sha256": "663a8c2327e6a73a",
+      "public_control_source": "Nadig et al. 2025 Nat Genet HepG2/Jurkat Perturb-seq non-targeting controls (NCBI GEO)",
+      "verified_accession_or_pmid": "GEO:GSE264667 (n_samples=224, pdat=2024/05/05); PMID:40259084; PMCID:PMC13063516; Preprint_PMID:39005298",
+      "status": "EXTERNAL_CONTROLS_VERIFIED_GEO",
+      "notes": "Shares identical 18,238-gene vocab (sha256=663a8c2327e6a73a) with k562; requires lineage-marker guard (ALB/FGB/FGA/HNF4A/AFP) to block k562 leakage."
+    },
+    {
+      "decoder": "sciplex",
+      "n_d12_perts": 2,
+      "bundled_in_controls_sample": false,
+      "bundled_n_cells": 0,
+      "expected_n_genes": 18947,
+      "vocab_sorted_sha256": "bce971b9eb52ba5c",
+      "public_control_source": "Srivatsan et al. 2020 Science Sci-Plex3 vehicle (DMSO) controls in A549/K562/MCF7 (NCBI GEO)",
+      "verified_accession_or_pmid": "GEO:GSE139944 (n_samples=4, pdat=2019/12/05); PMID:31806696; PMCID:PMC7289078",
+      "status": "EXTERNAL_CONTROLS_VERIFIED_GEO",
+      "notes": "Exact GEO accession GSE139944 verified live via NCBI E-utilities db=gds."
+    },
+    {
+      "decoder": "parse",
+      "n_d12_perts": 5,
+      "bundled_in_controls_sample": false,
+      "bundled_n_cells": 0,
+      "expected_n_genes": 18330,
+      "vocab_sorted_sha256": "3b5fe0a5d1568c26",
+      "public_control_source": "Parse Biosciences 10M Human PBMC Cytokine Dictionary PBS/unstimulated donor controls (Oesinghaus 2025 + HF SLAF mirror)",
+      "verified_accession_or_pmid": "PMID:41510257; PMCID:PMC12776526; bioRxiv_PMID:41446101; HF:slaf-project/Parse-10M@93001c6a; GEO:NOT_INDEXED_IN_GEO",
+      "status": "EXTERNAL_CONTROLS_VERIFIED_HF_PUBMED",
+      "notes": "Parse-10M PBMC cytokine dictionary is not indexed in NCBI GEO; live-verified via PubMed/PMC (Oesinghaus 2025) and ungated HF dataset slaf-project/Parse-10M."
+    },
+    {
+      "decoder": "tisch",
+      "n_d12_perts": 5,
+      "bundled_in_controls_sample": false,
+      "bundled_n_cells": 0,
+      "expected_n_genes": 18542,
+      "vocab_sorted_sha256": "4276cc91a5799018",
+      "public_control_source": "TISCH2 Clinical TME Resource (Han 2023 NAR; Sun 2021 NAR) baseline pre-treatment ICI cohorts (NCBI GEO)",
+      "verified_accession_or_pmid": "PMID:36321662; PMCID:PMC9825603; PMID:33179754; GEO:GSE120575 (n_samples=48, pdat=2018/10/05); GEO:GSE145281 (n_samples=18, pdat=2020/02/14)",
+      "status": "EXTERNAL_CONTROLS_VERIFIED_GEO_WITH_CONCORDANCE_GATE",
+      "notes": "TISCH:Cross-Study Pearson_delta=0.28 (<0.30); requires multi-decoder directional concordance against parse partner per D12 gate."
+    },
+    {
+      "decoder": "emeraldbay",
+      "n_d12_perts": 1,
+      "bundled_in_controls_sample": false,
+      "bundled_n_cells": 0,
+      "expected_n_genes": 19860,
+      "vocab_sorted_sha256": "67cb5295187648cf",
+      "public_control_source": "Tahoe/DeepMind EmeraldBay single-cell cancer pharmacology screen vehicle controls (HF Dataset tahoebio/EmeraldBay)",
+      "verified_accession_or_pmid": "HF:tahoebio/EmeraldBay@752eb8f0; GEO:NOT_INDEXED_IN_GEO; PUBMED:NOT_INDEXED_IN_PUBMED",
+      "status": "EXTERNAL_CONTROLS_VERIFIED_HF",
+      "notes": "Verified ungated live on Hugging Face Datasets API (tahoebio/EmeraldBay); not indexed in NCBI GEO or PubMed as of 2026-12-02."
+    }
+  ],
+  "geo_native_control_raw_provenance": {
+    "k562": {
+      "queries": [
+        {
+          "query": "GSE146194[ACCN]",
+          "count": 13,
+          "uids": [
+            "200146194",
+            "100024676",
+            "304367989",
+            "304367988",
+            "304367987"
+          ]
+        },
+        {
+          "query": "\"Replogle\"[All Fields] AND \"Perturb-seq\"[All Fields] AND \"K562\"[All Fields] AND \"gse\"[Filter]",
+          "count": 3,
+          "uids": [
+            "200205310",
+            "200146194",
+            "200133344"
+          ]
+        }
+      ],
+      "verified_gse_records": [
+        {
+          "gds_uid": "200146194",
+          "accession": "GSE146194",
+          "entry_type": "GSE",
+          "title": "Combinatorial single-cell CRISPR screens by direct guide RNA capture and targeted sequencing",
+          "summary": "Single-cell CRISPR screens allow for the exploration of mammalian gene function and genetic regulatory networks, but their utility has been limited in part by their reliance on indirect sgRNA indexing. Here, we present direct capture Perturb-seq, a versatile screening approach in which expressed sgRNAs are sequenced alongside single-cell transcriptomes. Direct capture Perturb-seq enables the detec",
+          "taxon": "Homo sapiens",
+          "n_samples": 11,
+          "pdat": "2020/03/03",
+          "pubmed_ids": [
+            "32231336"
+          ],
+          "ftp_link": "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE146nnn/GSE146194/"
+        },
+        {
+          "gds_uid": "200205310",
+          "accession": "GSE205310",
+          "entry_type": "GSE",
+          "title": "Comparison of dual sgRNA library versus Dolcetto by Perturb-seq",
+          "summary": "CRISPR interference (CRISPRi) genetic screens use programmable repression of gene expression to systematically explore questions in cell biology and genetics. However, wider adoption of CRISPRi screening has been constrained by the large size of single guide RNA (sgRNA) libraries and lack of consensus on the choice of CRISPRi effector proteins. Here, we address these challenges to present next-gen",
+          "taxon": "Homo sapiens",
+          "n_samples": 2,
+          "pdat": "2022/06/04",
+          "pubmed_ids": [
+            "36576240"
+          ],
+          "ftp_link": "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE205nnn/GSE205310/"
+        },
+        {
+          "gds_uid": "200133344",
+          "accession": "GSE133344",
+          "entry_type": "GSE",
+          "title": "Exploring genetic interaction manifolds constructed from rich phenotypes",
+          "summary": "Rich phenotyping using single-cell RNA sequencing reveals principles and mechanisms of genetic interactions.",
+          "taxon": "Homo sapiens",
+          "n_samples": 16,
+          "pdat": "2019/08/08",
+          "pubmed_ids": [
+            "31395745"
+          ],
+          "ftp_link": "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE133nnn/GSE133344/"
+        }
+      ]
+    },
+    "hepg2": {
+      "queries": [
+        {
+          "query": "\"Nadig\"[All Fields] AND \"HepG2\"[All Fields] AND \"Perturb-seq\"[All Fields] AND \"gse\"[Filter]",
+          "count": 1,
+          "uids": [
+            "200264667"
+          ]
+        },
+        {
+          "query": "\"HepG2\"[All Fields] AND \"Perturb-seq\"[All Fields] AND \"gse\"[Filter]",
+          "count": 1,
+          "uids": [
+            "200264667"
+          ]
+        },
+        {
+          "query": "GSE264667[ACCN]",
+          "count": 226,
+          "uids": [
+            "200264667",
+            "100024676",
+            "308225243",
+            "308225242",
+            "308225241"
+          ]
+        }
+      ],
+      "verified_gse_records": [
+        {
+          "gds_uid": "200264667",
+          "accession": "GSE264667",
+          "entry_type": "GSE",
+          "title": "Transcriptome-wide characterization of genetic perturbations",
+          "summary": "Single cell CRISPR screens such as Perturb-seq enable transcriptomic profiling of cellular perturbations at scale. However, the data produced by these screens are inherently noisy, limiting power to detect true effects with conventional differential expression analyses. Here, we introduce TRanscriptome-wide Analysis of Differential Expression (TRADE), a statistical framework which estimates the tr",
+          "taxon": "Homo sapiens",
+          "n_samples": 224,
+          "pdat": "2024/05/05",
+          "pubmed_ids": [
+            "40259084"
+          ],
+          "ftp_link": "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE264nnn/GSE264667/"
+        }
+      ]
+    },
+    "sciplex": {
+      "queries": [
+        {
+          "query": "GSE139944[ACCN]",
+          "count": 8,
+          "uids": [
+            "200139944",
+            "100024676",
+            "100024625",
+            "100021697",
+            "304150379"
+          ]
+        }
+      ],
+      "verified_gse_records": [
+        {
+          "gds_uid": "200139944",
+          "accession": "GSE139944",
+          "entry_type": "GSE",
+          "title": "Massively multiplex chemical transcriptomics at single cell resolution",
+          "summary": "Single-cell RNA-seq libraries were generated using two and three level single-cell combinatorial indexing RNA sequencing (sci-RNA-seq) of untreated or small molecule inhibitor exposed HEK293T, NIH3T3, A549, MCF7 and K562 cells. Different cells and different treatment were hashed and pooled prior to sci-RNA-seq using a nuclear barcoding strategy. This nuclear barcoding strategy relies on fixation o",
+          "taxon": "Homo sapiens; Mus musculus",
+          "n_samples": 4,
+          "pdat": "2019/12/05",
+          "pubmed_ids": [
+            "31806696"
+          ],
+          "ftp_link": "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE139nnn/GSE139944/"
+        }
+      ]
+    },
+    "parse": {
+      "queries": [
+        {
+          "query": "\"Parse Biosciences\"[All Fields] AND \"PBMC\"[All Fields] AND \"cytokine\"[All Fields] AND \"gse\"[Filter]",
+          "count": 1,
+          "uids": [
+            "200320507"
+          ]
+        },
+        {
+          "query": "\"Parse\"[All Fields] AND \"10M\"[All Fields] AND \"PBMC\"[All Fields] AND \"gse\"[Filter]",
+          "count": 0,
+          "uids": []
+        },
+        {
+          "query": "\"Evercode\"[All Fields] AND \"PBMC\"[All Fields] AND \"cytokine\"[All Fields] AND \"gse\"[Filter]",
+          "count": 1,
+          "uids": [
+            "200320507"
+          ]
+        }
+      ],
+      "verified_gse_records": [
+        {
+          "gds_uid": "200320507",
+          "accession": "GSE320507",
+          "entry_type": "GSE",
+          "title": "Dysregulated NK-cell gene expression defines the enduring symptoms of long COVID-19",
+          "summary": "Long-term COVID-19 syndrome (LTCS) or \u201clong COVID\u201d is a debilitating post-viral condition affecting approximately 2%\u20138% of individuals after SARS-CoV-2 infection. It manifests typically \u22653 months post-infection with symptoms persisting for at least 2 months, including fatigue, pulmonary dysfunction, and cognitive impairment, in the absence of alternative diagnoses. The biological mechanisms underl",
+          "taxon": "Homo sapiens",
+          "n_samples": 9,
+          "pdat": "2026/03/05",
+          "pubmed_ids": [
+            "41878441"
+          ],
+          "ftp_link": "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE320nnn/GSE320507/"
+        }
+      ]
+    },
+    "tisch": {
+      "queries": [
+        {
+          "query": "\"TISCH\"[All Fields] AND \"single-cell\"[All Fields] AND \"tumor microenvironment\"[All Fields] AND \"gse\"[Filter]",
+          "count": 0,
+          "uids": []
+        },
+        {
+          "query": "GSE120575[ACCN]",
+          "count": 50,
+          "uids": [
+            "200120575",
+            "100018573",
+            "303403601",
+            "303403600",
+            "303403599"
+          ]
+        },
+        {
+          "query": "GSE145281[ACCN]",
+          "count": 20,
+          "uids": [
+            "200145281",
+            "100020301",
+            "304317770",
+            "304317769",
+            "304317768"
+          ]
+        }
+      ],
+      "verified_gse_records": [
+        {
+          "gds_uid": "200120575",
+          "accession": "GSE120575",
+          "entry_type": "GSE",
+          "title": "Defining T cell states associated with response to checkpoint immunotherapy in melanoma",
+          "summary": "we profiled 16,291 immune cells from 48 tumor samples of melanoma patients treated with checkpoint inhibitors, using single-cell transcriptomics.",
+          "taxon": "Homo sapiens",
+          "n_samples": 48,
+          "pdat": "2018/10/05",
+          "pubmed_ids": [
+            "30388456"
+          ],
+          "ftp_link": "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE120nnn/GSE120575/"
+        },
+        {
+          "gds_uid": "200145281",
+          "accession": "GSE145281",
+          "entry_type": "GSE",
+          "title": "High gene expression of IL8 in peripheral blood mononuclear cells from bladder cancer patients is associated with nonresponders to atezolizumab",
+          "summary": "Elevated plasma interleukin-8 (IL8) has been associated with poor outcome to immune checkpoint blockade. Here we performed single cell RNAseq with peripheral blood mononuclear cells (PBMCs) of patients treated with atezolizumab (anti-PD-L1 mAb) from bladder cancer from a Phase II trial IMvigor210. We found that high IL8 gene expression is enriched in nonresponders to atezolizumab",
+          "taxon": "Homo sapiens",
+          "n_samples": 18,
+          "pdat": "2020/02/14",
+          "pubmed_ids": [
+            "32405063"
+          ],
+          "ftp_link": "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE145nnn/GSE145281/"
+        }
+      ]
+    },
+    "tahoe": {
+      "queries": [
+        {
+          "query": "\"Tahoe-100M\"[All Fields] AND \"gse\"[Filter]",
+          "count": 0,
+          "uids": []
+        },
+        {
+          "query": "\"Tahoe\"[All Fields] AND \"single-cell\"[All Fields] AND \"perturbation\"[All Fields] AND \"gse\"[Filter]",
+          "count": 0,
+          "uids": []
+        }
+      ],
+      "verified_gse_records": []
+    },
+    "emeraldbay": {
+      "queries": [
+        {
+          "query": "\"EmeraldBay\"[All Fields] AND \"gse\"[Filter]",
+          "count": 0,
+          "uids": []
+        },
+        {
+          "query": "\"Emerald Bay\"[All Fields] AND \"single-cell\"[All Fields] AND \"gse\"[Filter]",
+          "count": 0,
+          "uids": []
+        }
+      ],
+      "verified_gse_records": []
+    }
+  },
+  "huggingface_public_datasets_probe": {
+    "tahoe_hf": {
+      "url": "https://huggingface.co/api/datasets/tahoebio/Tahoe-100M",
+      "status": "VERIFIED_LIVE",
+      "id": "tahoebio/Tahoe-100M",
+      "sha": "349e2a55f5538a3e73b32a06c6bdd8e9e87011e8",
+      "gated": false,
+      "lastModified": "2026-10-14T03:02:02.000Z",
+      "downloads": 112111
+    },
+    "emeraldbay_hf": {
+      "url": "https://huggingface.co/api/datasets/tahoebio/EmeraldBay",
+      "status": "VERIFIED_LIVE",
+      "id": "tahoebio/EmeraldBay",
+      "sha": "752eb8f0d68765fe554194b6c003dfb782ad661d",
+      "gated": false,
+      "lastModified": "2026-10-28T19:46:40.000Z",
+      "downloads": 3884
+    },
+    "parse_hf": {
+      "url": "https://huggingface.co/api/datasets/slaf-project/Parse-10M",
+      "status": "VERIFIED_LIVE",
+      "id": "slaf-project/Parse-10M",
+      "sha": "93001c6a5b9db71ebe4237025c2a5c540e1d3674",
+      "gated": false,
+      "lastModified": "2026-01-30T17:22:19.000Z",
+      "downloads": 675
+    },
+    "cellgemma_hf": {
+      "url": "https://huggingface.co/api/models/google/cellgemma-e4b",
+      "status": "VERIFIED_LIVE",
+      "id": "google/cellgemma-e4b",
+      "sha": "6212145e0131d3744171739ea5232afc6aaa7c76",
+      "gated": false,
+      "lastModified": "2026-12-01T13:21:17.000Z",
+      "downloads": 1544
+    }
+  },
+  "decoder_gene_vocab_manifest": {
+    "emeraldbay": {
+      "n_genes": 19860,
+      "n_unique_upper": 19860,
+      "genes_sorted_sha256": "67cb5295187648cf",
+      "sample_first_5": [
+        "TSPAN6",
+        "TNMD",
+        "DPM1",
+        "SCYL3",
+        "FIRRM"
+      ],
+      "has_b2m": true,
+      "has_hla_a": true
+    },
+    "hepg2": {
+      "n_genes": 18238,
+      "n_unique_upper": 18238,
+      "genes_sorted_sha256": "663a8c2327e6a73a",
+      "sample_first_5": [
+        "OR4F5",
+        "OR4F29",
+        "OR4F16",
+        "SAMD11",
+        "NOC2L"
+      ],
+      "has_b2m": false,
+      "has_hla_a": false
+    },
+    "k562": {
+      "n_genes": 18238,
+      "n_unique_upper": 18238,
+      "genes_sorted_sha256": "663a8c2327e6a73a",
+      "sample_first_5": [
+        "OR4F5",
+        "OR4F29",
+        "OR4F16",
+        "SAMD11",
+        "NOC2L"
+      ],
+      "has_b2m": false,
+      "has_hla_a": false
+    },
+    "parse": {
+      "n_genes": 18330,
+      "n_unique_upper": 18330,
+      "genes_sorted_sha256": "3b5fe0a5d1568c26",
+      "sample_first_5": [
+        "TSPAN6",
+        "TNMD",
+        "DPM1",
+        "SCYL3",
+        "FGR"
+      ],
+      "has_b2m": true,
+      "has_hla_a": true
+    },
+    "sciplex": {
+      "n_genes": 18947,
+      "n_unique_upper": 18947,
+      "genes_sorted_sha256": "bce971b9eb52ba5c",
+      "sample_first_5": [
+        "TSPAN6",
+        "TNMD",
+        "DPM1",
+        "SCYL3",
+        "FGR"
+      ],
+      "has_b2m": true,
+      "has_hla_a": true
+    },
+    "tahoe": {
+      "n_genes": 19720,
+      "n_unique_upper": 19720,
+      "genes_sorted_sha256": "3bc36786e5106489",
+      "sample_first_5": [
+        "TSPAN6",
+        "TNMD",
+        "DPM1",
+        "SCYL3",
+        "FGR"
+      ],
+      "has_b2m": true,
+      "has_hla_a": true
+    },
+    "tisch": {
+      "n_genes": 18542,
+      "n_unique_upper": 18542,
+      "genes_sorted_sha256": "4276cc91a5799018",
+      "sample_first_5": [
+        "A1BG",
+        "A1CF",
+        "A2M",
+        "A2ML1",
+        "A3GALT2"
+      ],
+      "has_b2m": true,
+      "has_hla_a": true
+    }
+  },
+  "kg_sentences_semantic_priors": {
+    "kg_file": "cellgemma_kg_sentences.json",
+    "kg_total_entries": 19881,
+    "d12_targets_queried": 29,
+    "d12_targets_present": 29,
+    "entries": {
+      "ARID1A": {
+        "present": true,
+        "length_chars": 4150,
+        "n_lines": 167,
+        "n_triples": 166,
+        "relation_type_counts": {
+          "functional": 166
+        },
+        "top_10_partners": [
+          "DPF2",
+          "SMARCC1",
+          "SMARCD3",
+          "ARID1B",
+          "ACTL6A",
+          "SMARCD1",
+          "SMARCA4",
+          "SMARCE1",
+          "SMARCB1",
+          "SMARCC2"
+        ],
+        "sha256_16": "2b85b6a6ccd8079c"
+      },
+      "ASXL1": {
+        "present": true,
+        "length_chars": 2862,
+        "n_lines": 131,
+        "n_triples": 130,
+        "relation_type_counts": {
+          "functional": 130
+        },
+        "top_10_partners": [
+          "BAP1",
+          "EZH2",
+          "SUZ12",
+          "FOXK1",
+          "OGT",
+          "TET2",
+          "RBBP4",
+          "HCFC1",
+          "RNF2",
+          "BMI1"
+        ],
+        "sha256_16": "0c0906fff966c588"
+      },
+      "B2M": {
+        "present": true,
+        "length_chars": 2120,
+        "n_lines": 96,
+        "n_triples": 95,
+        "relation_type_counts": {
+          "functional": 95
+        },
+        "top_10_partners": [
+          "HLA-F",
+          "CD1A",
+          "PDIA3",
+          "LILRB1",
+          "CALR",
+          "CD1B",
+          "CD1C",
+          "HLA-C",
+          "HLA-E",
+          "HLA-G"
+        ],
+        "sha256_16": "a054cd63c66e63c9"
+      },
+      "CD274": {
+        "present": true,
+        "length_chars": 3327,
+        "n_lines": 149,
+        "n_triples": 148,
+        "relation_type_counts": {
+          "functional": 148
+        },
+        "top_10_partners": [
+          "CD80",
+          "PDCD1",
+          "CTLA4",
+          "HAVCR2",
+          "CD28",
+          "PDCD1LG2",
+          "ICOS",
+          "STAT3",
+          "LAG3",
+          "TIGIT"
+        ],
+        "sha256_16": "7232db03fd5c9206"
+      },
+      "CREBBP": {
+        "present": true,
+        "length_chars": 2263,
+        "n_lines": 100,
+        "n_triples": 99,
+        "relation_type_counts": {
+          "functional": 99
+        },
+        "top_10_partners": [
+          "MYB",
+          "CTNNB1",
+          "IRF3",
+          "NCOA3",
+          "KAT2B",
+          "STAT1",
+          "NCOA1",
+          "HIF1A",
+          "CREB1",
+          "RELA"
+        ],
+        "sha256_16": "ab8061d94c441902"
+      },
+      "DNMT1": {
+        "present": true,
+        "length_chars": 3397,
+        "n_lines": 149,
+        "n_triples": 148,
+        "relation_type_counts": {
+          "functional": 148
+        },
+        "top_10_partners": [
+          "DNMT3A",
+          "EZH2",
+          "DNMT3B",
+          "USP7",
+          "HDAC2",
+          "UHRF1",
+          "HDAC1",
+          "H3C13",
+          "SUV39H1",
+          "H3C12"
+        ],
+        "sha256_16": "edf1491a643820d4"
+      },
+      "DNMT3A": {
+        "present": true,
+        "length_chars": 3813,
+        "n_lines": 167,
+        "n_triples": 166,
+        "relation_type_counts": {
+          "functional": 166
+        },
+        "top_10_partners": [
+          "H3-3B",
+          "EZH2",
+          "H3C12",
+          "H3C13",
+          "DNMT1",
+          "DNMT3L",
+          "H3-4",
+          "H3-7",
+          "H3-5",
+          "DNMT3B"
+        ],
+        "sha256_16": "951a650382786c58"
+      },
+      "DNMT3B": {
+        "present": true,
+        "length_chars": 3637,
+        "n_lines": 155,
+        "n_triples": 154,
+        "relation_type_counts": {
+          "functional": 154
+        },
+        "top_10_partners": [
+          "DNMT3L",
+          "EZH2",
+          "DNMT1",
+          "HDAC1",
+          "DNMT3A",
+          "H3C12",
+          "H3C13",
+          "HDAC2",
+          "H3-7",
+          "H3-4"
+        ],
+        "sha256_16": "bf64ff5d8f49e484"
+      },
+      "EED": {
+        "present": true,
+        "length_chars": 3638,
+        "n_lines": 167,
+        "n_triples": 166,
+        "relation_type_counts": {
+          "functional": 166
+        },
+        "top_10_partners": [
+          "SUZ12",
+          "EZH2",
+          "EZH1",
+          "JARID2",
+          "AEBP2",
+          "RBBP4",
+          "RBBP7",
+          "RNF2",
+          "BMI1",
+          "PHC1"
+        ],
+        "sha256_16": "9981321c6f1f5f93"
+      },
+      "EZH2": {
+        "present": true,
+        "length_chars": 3456,
+        "n_lines": 156,
+        "n_triples": 155,
+        "relation_type_counts": {
+          "functional": 155
+        },
+        "top_10_partners": [
+          "DNMT3A",
+          "SUZ12",
+          "RBBP7",
+          "RBBP4",
+          "EED",
+          "DNMT1",
+          "HDAC1",
+          "BMI1",
+          "DNMT3B",
+          "HDAC2"
+        ],
+        "sha256_16": "eaf3155f2209fbfb"
+      },
+      "GAPDH": {
+        "present": true,
+        "length_chars": 1903,
+        "n_lines": 88,
+        "n_triples": 87,
+        "relation_type_counts": {
+          "functional": 87
+        },
+        "top_10_partners": [
+          "TPI1",
+          "PGK2",
+          "EPRS1",
+          "SYNCRIP",
+          "PGK1",
+          "RPL13A",
+          "ALDOA",
+          "ENO1",
+          "SIAH1",
+          "GPI"
+        ],
+        "sha256_16": "798b4a4752ac591a"
+      },
+      "GPNMB": {
+        "present": true,
+        "length_chars": 382,
+        "n_lines": 18,
+        "n_triples": 17,
+        "relation_type_counts": {
+          "functional": 17
+        },
+        "top_10_partners": [
+          "EGFR",
+          "PTK6",
+          "TMSB10",
+          "TYRP1",
+          "LRRK2",
+          "ANXA5",
+          "CD44",
+          "SDC4",
+          "HBEGF",
+          "PTK6"
+        ],
+        "sha256_16": "3c11336cd0c4dc07"
+      },
+      "HLA-A": {
+        "present": true,
+        "length_chars": 3039,
+        "n_lines": 129,
+        "n_triples": 128,
+        "relation_type_counts": {
+          "functional": 128
+        },
+        "top_10_partners": [
+          "LILRB1",
+          "KIR3DL2",
+          "KIR3DL1",
+          "HLA-B",
+          "B2M",
+          "CD8A",
+          "HLA-C",
+          "TAPBP",
+          "CALR",
+          "HLA-F"
+        ],
+        "sha256_16": "db647a35efe9f96f"
+      },
+      "IFNG": {
+        "present": true,
+        "length_chars": 3532,
+        "n_lines": 167,
+        "n_triples": 166,
+        "relation_type_counts": {
+          "functional": 166
+        },
+        "top_10_partners": [
+          "IFNGR1",
+          "IFNGR2",
+          "JAK2",
+          "IL1B",
+          "IL10",
+          "JAK1",
+          "CD4",
+          "TNF",
+          "IL2",
+          "CD8A"
+        ],
+        "sha256_16": "537ec089b38eba52"
+      },
+      "JAK1": {
+        "present": true,
+        "length_chars": 3357,
+        "n_lines": 146,
+        "n_triples": 145,
+        "relation_type_counts": {
+          "functional": 145
+        },
+        "top_10_partners": [
+          "IL10RA",
+          "STAT3",
+          "IFNAR1",
+          "STAT5B",
+          "IFNLR1",
+          "SOCS3",
+          "STAT5A",
+          "IFNAR2",
+          "STAT1",
+          "IFNGR1"
+        ],
+        "sha256_16": "027ef6bb4ae0c930"
+      },
+      "JAK2": {
+        "present": true,
+        "length_chars": 3393,
+        "n_lines": 151,
+        "n_triples": 150,
+        "relation_type_counts": {
+          "functional": 150
+        },
+        "top_10_partners": [
+          "EPOR",
+          "STAT3",
+          "STAT5B",
+          "SOCS3",
+          "LEPR",
+          "STAT5A",
+          "STAT1",
+          "IFNGR1",
+          "IFNGR2",
+          "GHR"
+        ],
+        "sha256_16": "2fa5e6e8867bae15"
+      },
+      "KMT2D": {
+        "present": true,
+        "length_chars": 2976,
+        "n_lines": 130,
+        "n_triples": 129,
+        "relation_type_counts": {
+          "functional": 129
+        },
+        "top_10_partners": [
+          "WDR5",
+          "KDM6A",
+          "KMT2C",
+          "ASH2L",
+          "RBBP5",
+          "KMT2A",
+          "PAXIP1",
+          "PAGR1",
+          "DPY30",
+          "NCOA6"
+        ],
+        "sha256_16": "b29dc83f2e76fa02"
+      },
+      "MYC": {
+        "present": true,
+        "length_chars": 1781,
+        "n_lines": 81,
+        "n_triples": 80,
+        "relation_type_counts": {
+          "functional": 80
+        },
+        "top_10_partners": [
+          "EP300",
+          "BIN1",
+          "MAX",
+          "TRRAP",
+          "ZBTB17",
+          "BRCA1",
+          "FBXW7",
+          "CDKN2A",
+          "TP53",
+          "KAT2A"
+        ],
+        "sha256_16": "55581f7238d35df6"
+      },
+      "NOTCH1": {
+        "present": true,
+        "length_chars": 1674,
+        "n_lines": 75,
+        "n_triples": 74,
+        "relation_type_counts": {
+          "functional": 74
+        },
+        "top_10_partners": [
+          "DLL4",
+          "JAG1",
+          "MAML1",
+          "JAG2",
+          "RBPJ",
+          "DLL1",
+          "MAML3",
+          "MAML2",
+          "DLL3",
+          "PSEN1"
+        ],
+        "sha256_16": "88a715695627493b"
+      },
+      "OR1A1": {
+        "present": true,
+        "length_chars": 3856,
+        "n_lines": 167,
+        "n_triples": 166,
+        "relation_type_counts": {
+          "functional": 166
+        },
+        "top_10_partners": [
+          "GNAL",
+          "PRKACG",
+          "PRKACA",
+          "PRKACB",
+          "GNG13",
+          "GRK2",
+          "GRK3",
+          "GNB1",
+          "GNG7",
+          "ARRB2"
+        ],
+        "sha256_16": "8300d83b5af57ed2"
+      },
+      "PTGS1": {
+        "present": true,
+        "length_chars": 3282,
+        "n_lines": 133,
+        "n_triples": 132,
+        "relation_type_counts": {
+          "functional": 132
+        },
+        "top_10_partners": [
+          "PTGIS",
+          "PTGES",
+          "ALOX5",
+          "PTGES2",
+          "ALOX12",
+          "ALOX15",
+          "PTGES3",
+          "PTGDS",
+          "HPGDS",
+          "PTGS2"
+        ],
+        "sha256_16": "df37069eac0a67c1"
+      },
+      "PTGS2": {
+        "present": true,
+        "length_chars": 2219,
+        "n_lines": 94,
+        "n_triples": 93,
+        "relation_type_counts": {
+          "functional": 93
+        },
+        "top_10_partners": [
+          "PTGIS",
+          "PTGES",
+          "CXCL8",
+          "IL1B",
+          "TP53",
+          "ALOX5",
+          "ALOX15",
+          "PTGES2",
+          "PLA2G4A",
+          "IL6"
+        ],
+        "sha256_16": "5f2149f6fb3b21d8"
+      },
+      "RB1": {
+        "present": true,
+        "length_chars": 3232,
+        "n_lines": 150,
+        "n_triples": 149,
+        "relation_type_counts": {
+          "functional": 149
+        },
+        "top_10_partners": [
+          "CDK4",
+          "MDM2",
+          "CDK2",
+          "E2F1",
+          "E2F2",
+          "E2F4",
+          "TFDP1",
+          "HDAC1",
+          "CCND1",
+          "E2F3"
+        ],
+        "sha256_16": "2f67a4ef5bc2eac7"
+      },
+      "SETD2": {
+        "present": true,
+        "length_chars": 3655,
+        "n_lines": 167,
+        "n_triples": 166,
+        "relation_type_counts": {
+          "functional": 166
+        },
+        "top_10_partners": [
+          "POLR2A",
+          "H3C13",
+          "H3C12",
+          "WDR5",
+          "H3-4",
+          "H3-3B",
+          "H3-7",
+          "HTT",
+          "H3-3A",
+          "H3C6"
+        ],
+        "sha256_16": "247003d24bd08e00"
+      },
+      "STAT1": {
+        "present": true,
+        "length_chars": 2711,
+        "n_lines": 121,
+        "n_triples": 120,
+        "relation_type_counts": {
+          "functional": 120
+        },
+        "top_10_partners": [
+          "IRF1",
+          "CREBBP",
+          "STAT3",
+          "STAT2",
+          "KPNA1",
+          "IFNGR1",
+          "PIAS1",
+          "JAK1",
+          "JAK2",
+          "IRF9"
+        ],
+        "sha256_16": "70b1bcb03769290d"
+      },
+      "SUZ12": {
+        "present": true,
+        "length_chars": 3644,
+        "n_lines": 167,
+        "n_triples": 166,
+        "relation_type_counts": {
+          "functional": 166
+        },
+        "top_10_partners": [
+          "EED",
+          "RNF2",
+          "RBBP7",
+          "RBBP4",
+          "EZH2",
+          "MTF2",
+          "AEBP2",
+          "EZH1",
+          "JARID2",
+          "PHF19"
+        ],
+        "sha256_16": "b8bf4afa912591e4"
+      },
+      "TET2": {
+        "present": true,
+        "length_chars": 1708,
+        "n_lines": 78,
+        "n_triples": 77,
+        "relation_type_counts": {
+          "functional": 77
+        },
+        "top_10_partners": [
+          "HDAC2",
+          "OGT",
+          "EBF1",
+          "ASXL1",
+          "TET3",
+          "NANOG",
+          "DNMT3A",
+          "CXXC5",
+          "CXXC4",
+          "SPI1"
+        ],
+        "sha256_16": "2d8af9ce887e704f"
+      },
+      "TP53": {
+        "present": true,
+        "length_chars": 2161,
+        "n_lines": 96,
+        "n_triples": 95,
+        "relation_type_counts": {
+          "functional": 95
+        },
+        "top_10_partners": [
+          "SIRT1",
+          "RPA1",
+          "MDM2",
+          "CREBBP",
+          "EP300",
+          "DAXX",
+          "SFN",
+          "HIF1A",
+          "HDAC1",
+          "HSP90AA1"
+        ],
+        "sha256_16": "e859f50c88f89192"
+      },
+      "UHRF1": {
+        "present": true,
+        "length_chars": 3474,
+        "n_lines": 155,
+        "n_triples": 154,
+        "relation_type_counts": {
+          "functional": 154
+        },
+        "top_10_partners": [
+          "DNMT1",
+          "USP7",
+          "H3-4",
+          "EHMT2",
+          "H3C13",
+          "HDAC1",
+          "H3-3B",
+          "H3C12",
+          "H3-5",
+          "LIG1"
+        ],
+        "sha256_16": "7cae16e9a2056e79"
+      }
+    }
+  },
+  "native_controls_validator_selftest": {
+    "metadata": {
+      "stream": "GOAL-D16 / LOOP-D16",
+      "timestamp_utc": "2026-12-02T16:52:51Z",
+      "human_checked": false
+    },
+    "summary": {
+      "clean_hepg2_controls_valid": true,
+      "clean_alpha_panel_valid": true,
+      "bundled_hf_controls_valid": true,
+      "planted_faults_caught": 5,
+      "planted_faults_total": 5,
+      "verdict": "PASS"
+    },
+    "clean_controls_check": {
+      "status": "VALID",
+      "decoder": "hepg2",
+      "n_genes_provided": 18238,
+      "n_genes_expected": 18238,
+      "gene_overlap_pct": 100.0,
+      "n_cells": 60,
+      "valid_expression_rows": 60,
+      "expression_min": 0.0,
+      "expression_max": 5.1908,
+      "declared_cell_line": "Hep G2",
+      "lineage_marker_check": {
+        "expected_lineage": "hepatic",
+        "positive_marker_mean": 4.3553,
+        "forbidden_marker_mean": 0.0
+      },
+      "errors": [],
+      "warnings": []
+    },
+    "clean_alpha_panel_check": {
+      "status": "VALID",
+      "n_submitted": 7,
+      "n_accepted_for_alpha_fit": 5,
+      "accepted_genes": [
+        "DNMT3A",
+        "TET2",
+        "ASXL1",
+        "TP53",
+        "OR1A1"
+      ],
+      "properly_excluded_confounders": [
+        "GAPDH",
+        "DNMT1"
+      ],
+      "errors": [],
+      "warnings": []
+    },
+    "bundled_hf_controls_live_check": {
+      "k562": {
+        "status": "VALID",
+        "decoder": "k562",
+        "n_genes_provided": 18238,
+        "n_genes_expected": 18238,
+        "gene_overlap_pct": 100.0,
+        "n_cells": 100,
+        "valid_expression_rows": 100,
+        "expression_min": 0.0,
+        "expression_max": 6.656024,
+        "declared_cell_line": "K562",
+        "lineage_marker_check": {
+          "expected_lineage": "myeloid_erythroid",
+          "positive_marker_mean": 0.8627,
+          "forbidden_marker_mean": 0.0047
+        },
+        "errors": [],
+        "warnings": []
+      },
+      "tahoe": {
+        "status": "VALID",
+        "decoder": "tahoe",
+        "n_genes_provided": 19720,
+        "n_genes_expected": 19720,
+        "gene_overlap_pct": 100.0,
+        "n_cells": 100,
+        "valid_expression_rows": 100,
+        "expression_min": 0.0,
+        "expression_max": 3.339763,
+        "declared_cell_line": "A549",
+        "lineage_marker_check": {},
+        "errors": [],
+        "warnings": []
+      }
+    },
+    "planted_faults": [
+      {
+        "fault_id": "F1_WRONG_GENE_COUNT",
+        "description": "Truncated hepg2 control gene list (18,200 vs required 18,238; 99.79% overlap < 100%)",
+        "caught": true,
+        "error_codes": [
+          "GENE_OVERLAP_MISMATCH"
+        ],
+        "observed_overlap_pct": 99.7916
+      },
+      {
+        "fault_id": "F2_CROSS_CONTEXT_MISMATCH_K562_TO_HEPG2",
+        "description": "Feeding K562 controls (identical 18,238 gene vocab) into HepG2 decoder (tested both raw & metadata-spoofed)",
+        "caught": true,
+        "error_codes": [
+          "CROSS_CONTEXT_MISMATCH"
+        ],
+        "raw_check_layers": [
+          "metadata_source_decoder",
+          "expression_lineage_markers"
+        ],
+        "spoofed_metadata_check_layers": [
+          "expression_lineage_markers"
+        ],
+        "spoofed_lineage_summary": {
+          "expected_lineage": "hepatic",
+          "positive_marker_mean": 0.0,
+          "forbidden_marker_mean": 4.3728
+        }
+      },
+      {
+        "fault_id": "F3_PAN_ESSENTIAL_UNFLAGGED_IN_ALPHA",
+        "description": "Pan-essential GAPDH (K562=-1.9746) and DNMT1 (median=-0.5942) included unflagged in alpha regression",
+        "caught": true,
+        "error_codes": [
+          "PAN_ESSENTIAL_UNFLAGGED_IN_ALPHA_REGRESSION"
+        ],
+        "flagged_pan_essential_genes": [
+          "DNMT1",
+          "GAPDH"
+        ]
+      },
+      {
+        "fault_id": "F4_NAN_INF_CONTROL_VALUES",
+        "description": "Injected NaN and Inf into HepG2 control expression vectors",
+        "caught": true,
+        "error_codes": [
+          "NON_FINITE_OR_NEGATIVE_EXPRESSION"
+        ]
+      },
+      {
+        "fault_id": "F5_INSUFFICIENT_CONTROL_CELLS",
+        "description": "Supplied 32 HepG2 control cells (< 50 cell-count floor)",
+        "caught": true,
+        "error_codes": [
+          "INSUFFICIENT_CONTROL_CELLS"
+        ],
+        "observed_n_cells": 32
+      }
+    ]
+  }
+}
