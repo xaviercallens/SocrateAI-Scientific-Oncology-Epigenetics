@@ -28,26 +28,26 @@ Zero existing repository files or protected paths were modified; zero NHANES fil
 
 ### Table 2 — Pan-Cancer Primary (`15,632`) vs Metastasis (`10,143`) Somatic Mutation Enrichment (`18` Genes)
 
-| Gene | Primary % (n) | Metastasis % (n) | Met vs Prim OR | Fisher p | Direction |
-|---|---:|---:|---:|---:|---|
-| `TP53` | 46.27% (7,233) | 51.43% (5,217) | **1.230** | `5.38e-16` | `MET_ENRICHED` |
-| `KRAS` | 22.33% (3,490) | 19.28% (1,956) | **0.831** | `4.68e-09` | `PRIM_ENRICHED` |
-| `APC` | 14.78% (2,311) | 13.13% (1,332) | **0.871** | `2.03e-04` | `PRIM_ENRICHED` |
-| `PIK3CA` | 15.24% (2,382) | 11.82% (1,199) | **0.746** | `5.97e-15` | `PRIM_ENRICHED` |
-| `ARID1A` | 10.71% (1,674) | 8.44% (856) | **0.769** | `1.68e-09` | `PRIM_ENRICHED` |
-| `NOTCH1` | 3.97% (620) | 3.98% (404) | **1.004** | `9.48e-01` | `EQUIVALENT` |
-| `FAT1` | 5.64% (881) | 5.91% (599) | **1.051** | `3.66e-01` | `EQUIVALENT` |
-| `SETD2` | 4.03% (630) | 4.07% (413) | **1.011** | `8.72e-01` | `EQUIVALENT` |
-| `EZH2` | 0.96% (150) | 1.04% (105) | **1.080** | `5.62e-01` | `EQUIVALENT` |
-| `DNMT3A` | 1.92% (300) | 1.55% (157) | **0.803** | `2.96e-02` | `EQUIVALENT` |
-| `TET2` | 2.42% (379) | 2.60% (264) | **1.075** | `3.69e-01` | `EQUIVALENT` |
-| `ASXL1` | 2.44% (381) | 2.56% (260) | **1.053** | `5.39e-01` | `EQUIVALENT` |
-| `IDH1` | 1.29% (201) | 1.14% (116) | **0.888** | `3.26e-01` | `EQUIVALENT` |
-| `IDH2` | 0.71% (111) | 0.40% (41) | **0.568** | `1.51e-03` | `PRIM_ENRICHED` |
-| `BRCA1` | 2.15% (336) | 2.62% (266) | **1.226** | `1.61e-02` | `EQUIVALENT` |
-| `BRCA2` | 3.99% (623) | 3.99% (405) | **1.002** | `9.74e-01` | `EQUIVALENT` |
-| `ESR1` | 1.68% (263) | 2.69% (273) | **1.616** | `4.44e-08` | `MET_ENRICHED` |
-| `AR` | 2.62% (409) | 2.79% (283) | **1.068** | `4.08e-01` | `EQUIVALENT` |
+| Gene | Primary % (n) | Metastasis % (n) | Met vs Prim OR | Fisher p |
+|---|---:|---:|---:|---:|
+| `TP53` | 46.27% (7,233) | 51.43% (5,217) | **1.230** | `5.38e-16` |
+| `KRAS` | 22.33% (3,490) | 19.28% (1,956) | **0.831** | `4.68e-09` |
+| `APC` | 14.78% (2,311) | 13.13% (1,332) | **0.871** | `2.03e-04` |
+| `PIK3CA` | 15.24% (2,382) | 11.82% (1,199) | **0.746** | `5.97e-15` |
+| `ARID1A` | 10.71% (1,674) | 8.44% (856) | **0.769** | `1.68e-09` |
+| `NOTCH1` | 3.97% (620) | 3.98% (404) | **1.004** | `9.48e-01` |
+| `FAT1` | 5.64% (881) | 5.91% (599) | **1.051** | `3.66e-01` |
+| `SETD2` | 4.03% (630) | 4.07% (413) | **1.011** | `8.72e-01` |
+| `EZH2` | 0.96% (150) | 1.04% (105) | **1.080** | `5.62e-01` |
+| `DNMT3A` | 1.92% (300) | 1.55% (157) | **0.803** | `2.96e-02` |
+| `TET2` | 2.42% (379) | 2.60% (264) | **1.075** | `3.69e-01` |
+| `ASXL1` | 2.44% (381) | 2.56% (260) | **1.053** | `5.39e-01` |
+| `IDH1` | 1.29% (201) | 1.14% (116) | **0.888** | `3.26e-01` |
+| `IDH2` | 0.71% (111) | 0.40% (41) | **0.568** | `1.51e-03` |
+| `BRCA1` | 2.15% (336) | 2.62% (266) | **1.226** | `1.61e-02` |
+| `BRCA2` | 3.99% (623) | 3.99% (405) | **1.002** | `9.74e-01` |
+| `ESR1` | 1.68% (263) | 2.69% (273) | **1.616** | `4.44e-08` |
+| `AR` | 2.62% (409) | 2.79% (283) | **1.068** | `4.08e-01` |
 
 ### Table 3 — Within-Cancer-Type Primary vs Metastasis (`FGA` & `TP53`) Across Top 5 Solid Tumors
 
@@ -88,7 +88,7 @@ Zero existing repository files or protected paths were modified; zero NHANES fil
 |---|---|---|---|---|
 | cBioPortal `msk_met_2021` (`PMID:35120664`) | `cbioportal.org/api/studies/msk_met_2021/clinical-data` & `molecular-profiles/msk_met_2021_mutations/mutations/fetch` | `25,775` samples (`15,632` Primary, `10,143` Met); `FGA` Met/Prim `1.904x`, `TMB` `1.000x`; 18-gene exact ORs & top-5 cancer strata | Python `urllib` + `scipy.stats` (`HTTP 200`) | `[V]` from_figure=no |
 | CIViC GraphQL API | `https://civicdb.org/api/graphql` (`genes`, `evidenceItems`) | Curated accepted evidence counts by type (`PREDICTIVE`, `PROGNOSTIC`, `ONCOGENIC`, `PREDISPOSING`, `DIAGNOSTIC`) and tier (`A`, `B`) for 18 genes | Python `urllib` POST GraphQL (`HTTP 200`) | `[V]` from_figure=no |
-| Open Targets Platform MCP | `https://mcp.platform.opentargets.org/mcp` (`initialize` + `tools/call: search_entities`) | Live HTTP 200 SSE verification for `ESR1`, `AR`, `SETD2`, `EZH2` | Streamable-HTTP JSON-RPC 2.0 MCP | `[V]` from_figure=no |
+| Open Targets Platform MCP | `https://mcp.platform.opentargets.org/mcp` (`initialize` + `tools/call: search_entities`) | Writer reports live HTTP 200 SSE for `search_entities` on `ESR1`, `AR`, `SETD2`, `EZH2` on `2026-12-02` (endpoint, tool name and date recorded here; tool list and response bodies are not stored in this branch) | Streamable-HTTP JSON-RPC 2.0 MCP | `[V]` from_figure=no |
 
 ## Search record
 All live queries ran on `2026-12-02` with explicit `User-Agent` and zero authentication bypasses:
@@ -105,3 +105,7 @@ Empirical counter-evidence and confounding caveats essential for `l1_metastasis_
 ## Exploratory
 Not requested, exploratory (cannot change any frozen rule):
 - **Design implication for `l1_metastasis_progression` (C4 Slot 2):** Any future pre-registered unit test of metastatic evolution must stratify strictly **within cancer type and treatment exposure** (never pooled pan-cancer) and track **copy-number / chromosomal instability (`FGA`)** alongside point mutations, since point-mutation `TMB` alone fails to separate primary from metastatic state.
+
+## Corrections after review (2026-12-02)
+- Removed the 'Direction' column (`MET_ENRICHED` / `PRIM_ENRICHED` / `EQUIVALENT`) from Table 2 and the `direction` key from the JSON (18 entries): classifying direction is a judgement. The counts, odds ratios and Fisher p-values remain as descriptive statistics from the retrieved counts; they are not a verdict.
+- Open Targets MCP: a reviewer confirmed that `https://mcp.platform.opentargets.org/mcp` answers (HTTP 405/406 to a plain GET, as expected for a JSON-RPC MCP endpoint). The `search_entities` result itself was not re-run by the reviewer, so it stays writer-reported. Tool count: not recorded by the writer.
