@@ -1,0 +1,3013 @@
+{
+  "metadata": {
+    "stream": "GOAL-D12 / LOOP-D12",
+    "title": "CellGemma Phase 2 K562/HepG2/Immune/Aspirin-Axis Execution Panel Spec",
+    "generator": "Antigravity (Gemini)",
+    "date": "2026-12-02",
+    "human_checked": false,
+    "research_only_policy": "Hypothesis generation and pre-registration infrastructure only (layers/POLICY.md). Zero clinical guidance, zero regimen advice, zero NHANES or real cancer outcome fitting.",
+    "rule_commit_seen": "22d4bb204a06f31ee8e859745a3f14d894b10b61",
+    "panel_total_perturbations": 45,
+    "axis_counts": {
+      "Axis_2A_Epigenetic_Machinery": 20,
+      "Axis_2B_Immune_Visibility": 12,
+      "Axis_2C_Aspirin_Metastasis_Inflammatory": 9,
+      "Negative_Controls_MeanShift_Anchors": 4
+    },
+    "decoder_counts": {
+      "k562": 18,
+      "hepg2": 9,
+      "tahoe": 5,
+      "emeraldbay": 1,
+      "sciplex": 2,
+      "parse": 5,
+      "tisch": 5
+    },
+    "panel_sha256": "91552a6e2b65bea4",
+    "runner_script": "d12_cellgemma_phase2_runner.py",
+    "runner_sha256": "101e03c1f5d65e89",
+    "notebook_file": "d12_colab_t4_notebook.ipynb",
+    "notebook_sha256": "9943af449fddea4b",
+    "notebook_nbformat": "4.5",
+    "notebook_cell_count": 13
+  },
+  "ground_truth_cellgemma_audit": {
+    "model_id": "google/cellgemma-e4b",
+    "hf_commit_sha": "6212145e0131d3744171739ea5232afc6aaa7c76",
+    "hf_last_modified": "2026-12-01T13:21:17.000Z",
+    "license": "apache-2.0",
+    "gated": false,
+    "total_bf16_parameters": 7730531370,
+    "used_storage_bytes": 15597899023,
+    "config_summary": {
+      "architectures": [
+        "Gemma4ForCausalLM"
+      ],
+      "model_type": "gemma4_text",
+      "vocab_size": 282240,
+      "num_hidden_layers": 42,
+      "hidden_size": 2560,
+      "sliding_window": 512,
+      "max_position_embeddings": 131072
+    },
+    "n_pretrained_decoders": 13,
+    "decoder_names": [
+      "tahoe",
+      "l1000",
+      "emeraldbay",
+      "sciplex",
+      "hepg2",
+      "jurkat",
+      "k562",
+      "rpe1",
+      "vcc",
+      "norman",
+      "parse",
+      "dong",
+      "tisch"
+    ],
+    "kg_total_entries": 19881,
+    "official_benchmarks_summary": {
+      "n_splits": 32,
+      "mean_cellgemma_pearson_delta": 0.4266,
+      "mean_baseline_pearson_delta": 0.2859,
+      "mean_gain_over_mean_shift": 0.1406,
+      "min_gain_split": {
+        "dataset": "L1000",
+        "split": "Unseen Cell Line",
+        "cellgemma_pearson_delta": 0.15,
+        "cellgemma_sd": 0.01,
+        "mean_shift_pearson_delta": 0.13,
+        "mean_shift_sd": 0.01,
+        "gain_over_mean_shift": 0.02,
+        "within_1sd_band_overlap": true
+      },
+      "max_gain_split": {
+        "dataset": "TISCH",
+        "split": "Within-Study",
+        "cellgemma_pearson_delta": 0.53,
+        "cellgemma_sd": 0.01,
+        "mean_shift_pearson_delta": 0.22,
+        "mean_shift_sd": 0.01,
+        "gain_over_mean_shift": 0.31,
+        "within_1sd_band_overlap": false
+      },
+      "n_splits_with_1sd_overlap": 7,
+      "splits_with_1sd_overlap": [
+        "L1000:Unseen Cell Line",
+        "Dong:Unseen Pert./Cell",
+        "Dong:Unseen Perturbation",
+        "Dong:Unseen Donor",
+        "Dong:Unseen Cell Type",
+        "Norman:One Gene Seen",
+        "Norman:Both Genes Unseen"
+      ],
+      "n_splits_pearson_delta_lt_0_30": 10,
+      "splits_pearson_delta_lt_0_30": [
+        "EmeraldBay:Unseen Perturbation (0.25)",
+        "SciPlex:Unseen Pert./Cell (0.23)",
+        "SciPlex:Unseen Perturbation (0.28)",
+        "SciPlex:Unseen Mechanism (0.24)",
+        "L1000:Unseen Cell Line (0.15)",
+        "Parse:Unseen Perturbation (0.16)",
+        "Parse:Unseen Donor (0.2)",
+        "Parse:Unseen Cell Type (0.29)",
+        "VCC:Unseen Perturbation (0.16)",
+        "TISCH:Cross-Study (0.28)"
+      ]
+    },
+    "controls_sample_bundled_datasets": {
+      "tahoe": {
+        "n_genes": 19720,
+        "n_cells": 100
+      },
+      "k562": {
+        "n_genes": 18238,
+        "n_cells": 100
+      }
+    },
+    "phase2_gene_missing_matrix_across_7_decoders": {
+      "B2M": [
+        "hepg2",
+        "k562"
+      ],
+      "HLA-A": [
+        "hepg2",
+        "k562"
+      ]
+    },
+    "d5_bridge_missing_by_decoder": {
+      "emeraldbay": {},
+      "hepg2": {
+        "ANTIGEN_PRESENTATION_PANEL": [
+          "B2M",
+          "HLA-A",
+          "HLA-B",
+          "HLA-C",
+          "TAP1",
+          "TAP2"
+        ]
+      },
+      "k562": {
+        "ANTIGEN_PRESENTATION_PANEL": [
+          "B2M",
+          "HLA-A",
+          "HLA-B",
+          "HLA-C",
+          "TAP1",
+          "TAP2"
+        ]
+      },
+      "parse": {},
+      "sciplex": {},
+      "tahoe": {},
+      "tisch": {}
+    },
+    "d5_all13_decoders_socrateai35_missing": {
+      "tahoe": {
+        "n_output_genes": 19720,
+        "present_of_35": 35,
+        "missing_of_35": []
+      },
+      "l1000": {
+        "n_output_genes": 11923,
+        "present_of_35": 31,
+        "missing_of_35": [
+          "TET2",
+          "SRSF2",
+          "TET1",
+          "CD274"
+        ]
+      },
+      "emeraldbay": {
+        "n_output_genes": 19860,
+        "present_of_35": 35,
+        "missing_of_35": []
+      },
+      "sciplex": {
+        "n_output_genes": 18947,
+        "present_of_35": 35,
+        "missing_of_35": []
+      },
+      "hepg2": {
+        "n_output_genes": 18238,
+        "present_of_35": 33,
+        "missing_of_35": [
+          "B2M",
+          "HLA-A"
+        ]
+      },
+      "jurkat": {
+        "n_output_genes": 18238,
+        "present_of_35": 33,
+        "missing_of_35": [
+          "B2M",
+          "HLA-A"
+        ]
+      },
+      "k562": {
+        "n_output_genes": 18238,
+        "present_of_35": 33,
+        "missing_of_35": [
+          "B2M",
+          "HLA-A"
+        ]
+      },
+      "rpe1": {
+        "n_output_genes": 18238,
+        "present_of_35": 33,
+        "missing_of_35": [
+          "B2M",
+          "HLA-A"
+        ]
+      },
+      "vcc": {
+        "n_output_genes": 18080,
+        "present_of_35": 33,
+        "missing_of_35": [
+          "SETD2",
+          "HLA-A"
+        ]
+      },
+      "norman": {
+        "n_output_genes": 18149,
+        "present_of_35": 33,
+        "missing_of_35": [
+          "B2M",
+          "HLA-A"
+        ]
+      },
+      "parse": {
+        "n_output_genes": 18330,
+        "present_of_35": 35,
+        "missing_of_35": []
+      },
+      "dong": {
+        "n_output_genes": 14985,
+        "present_of_35": 34,
+        "missing_of_35": [
+          "FAT1"
+        ]
+      },
+      "tisch": {
+        "n_output_genes": 18542,
+        "present_of_35": 35,
+        "missing_of_35": []
+      }
+    }
+  },
+  "ground_truth_encode_anchors": {
+    "K562": {
+      "socrateai_role": "CellGemma k562 decoder & myeloid line",
+      "H3K36me3_ChIP_released": 2,
+      "H3K36me3_accessions": [
+        "ENCSR000DWB",
+        "ENCSR000AKR"
+      ],
+      "H3K27me3_ChIP_released": 2,
+      "H3K27me3_accessions": [
+        "ENCSR000EWB",
+        "ENCSR000AKQ"
+      ],
+      "WGBS_released": 1,
+      "WGBS_accessions": [
+        "ENCSR765JPC"
+      ]
+    },
+    "HepG2": {
+      "socrateai_role": "CellGemma hepg2 decoder & hepatic line",
+      "H3K36me3_ChIP_released": 2,
+      "H3K36me3_accessions": [
+        "ENCSR000DUD",
+        "ENCSR000AMB"
+      ],
+      "H3K27me3_ChIP_released": 2,
+      "H3K27me3_accessions": [
+        "ENCSR000DUE",
+        "ENCSR000AOL"
+      ],
+      "WGBS_released": 2,
+      "WGBS_accessions": [
+        "ENCSR786DCL",
+        "ENCSR881XOU"
+      ]
+    },
+    "HCT116": {
+      "socrateai_role": "SocrateAI MODEL-H colon cell line",
+      "H3K36me3_ChIP_released": 2,
+      "H3K36me3_accessions": [
+        "ENCSR091QXP",
+        "ENCSR000FCQ"
+      ],
+      "H3K27me3_ChIP_released": 1,
+      "H3K27me3_accessions": [
+        "ENCSR810BDB"
+      ],
+      "WGBS_released": 0,
+      "WGBS_accessions": []
+    },
+    "transverse colon": {
+      "socrateai_role": "Normal human colon tissue (U4/L2 colorectal)",
+      "H3K36me3_ChIP_released": 4,
+      "H3K36me3_accessions": [
+        "ENCSR488YXS",
+        "ENCSR047JMV",
+        "ENCSR101EEJ",
+        "ENCSR749ABB"
+      ],
+      "H3K27me3_ChIP_released": 3,
+      "H3K27me3_accessions": [
+        "ENCSR604QMH",
+        "ENCSR643KID",
+        "ENCSR840VWD"
+      ],
+      "WGBS_released": 2,
+      "WGBS_accessions": [
+        "ENCSR668FTZ",
+        "ENCSR156JXJ"
+      ]
+    },
+    "liver": {
+      "socrateai_role": "Normal human liver tissue (U1/U4)",
+      "H3K36me3_ChIP_released": 12,
+      "H3K36me3_accessions": [
+        "ENCSR295ZLV",
+        "ENCSR892MHG",
+        "ENCSR585KLQ",
+        "ENCSR213DKS",
+        "ENCSR460RHN"
+      ],
+      "H3K27me3_ChIP_released": 12,
+      "H3K27me3_accessions": [
+        "ENCSR642ZLN",
+        "ENCSR666FYM",
+        "ENCSR266OIG",
+        "ENCSR275DXO",
+        "ENCSR904LIL"
+      ],
+      "WGBS_released": 9,
+      "WGBS_accessions": [
+        "ENCSR733ZTZ",
+        "ENCSR713WYJ",
+        "ENCSR660CKG",
+        "ENCSR334GBD",
+        "ENCSR324NAF"
+      ]
+    }
+  },
+  "execution_gates": {
+    "t4_vram_probe": {
+      "min_free_vram_gib": 5.5,
+      "quantization": "bitsandbytes_nf4_double_quant",
+      "compute_dtype_t4_sm75": "float16",
+      "fallback_policy": "Abort with LOW_VRAM_WARNING unless --allow-cpu-ple-offload is explicitly passed"
+    },
+    "nf4_fidelity_gate": {
+      "n_calibration_perturbations": 10,
+      "calibration_perturbation_ids": [
+        "P2A_01",
+        "P2A_02",
+        "P2A_03",
+        "P2A_06",
+        "P2A_17",
+        "P2B_09",
+        "P2C_01",
+        "P2C_03",
+        "P2C_05",
+        "P2N_01"
+      ],
+      "metric": "pearson_r_nf4_vs_bf16_residual_lfc",
+      "min_pearson_r": 0.95,
+      "abort_code": "ABORT_NF4_FIDELITY"
+    },
+    "meanshift_rival_gate": {
+      "min_rival_margin_z": 2.0,
+      "min_abs_residual_lfc": 0.15,
+      "max_abs_log_effect_g": 1.0,
+      "calibration_slope_alpha": 0.25,
+      "tisch_cross_study_pearson_delta": 0.28,
+      "tisch_requires_multi_decoder_directional_concordance": true
+    },
+    "checkpointing": {
+      "format": "atomic_jsonl_per_perturbation",
+      "resume_key": "perturbation_id",
+      "deduplicate_on_resume": true
+    }
+  },
+  "runner_cli_modes": {
+    "mock_selftest": "python d12_cellgemma_phase2_runner.py --mode mock-selftest",
+    "export_notebook": "python d12_cellgemma_phase2_runner.py --mode export-notebook",
+    "t4_4bit": "python d12_cellgemma_phase2_runner.py --mode t4-4bit --panel d12_panel_spec.json --checkpoint phase2_checkpoint.jsonl --output d12_phase2_frozen_l1_priors.json"
+  },
+  "notebook_cells_manifest": [
+    {
+      "index": 0,
+      "id": "d12-intro-md",
+      "cell_type": "markdown",
+      "n_lines": 10,
+      "first_line": "# SocrateAI Stream D12 \u2014 CellGemma Phase 2 Execution Kit (Colab T4 16 GB)"
+    },
+    {
+      "index": 1,
+      "id": "d12-step1-md",
+      "cell_type": "markdown",
+      "n_lines": 2,
+      "first_line": "## 1. Verification GPU & VRAM T4 / GPU & VRAM Availability Probe"
+    },
+    {
+      "index": 2,
+      "id": "d12-step1-gpu",
+      "cell_type": "code",
+      "n_lines": 14,
+      "first_line": "import subprocess, torch"
+    },
+    {
+      "index": 3,
+      "id": "d12-step2-md",
+      "cell_type": "markdown",
+      "n_lines": 2,
+      "first_line": "## 2. Installation des dependances & Montage Google Drive / Install & Drive Checkpointing"
+    },
+    {
+      "index": 4,
+      "id": "d12-step2-install",
+      "cell_type": "code",
+      "n_lines": 19,
+      "first_line": "!pip install -q -U transformers accelerate bitsandbytes safetensors huggingface_hub scipy numpy"
+    },
+    {
+      "index": 5,
+      "id": "d12-step3-md",
+      "cell_type": "markdown",
+      "n_lines": 2,
+      "first_line": "## 3. Preflight CPU (`--mode mock-selftest`) / Mandatory CPU Preflight"
+    },
+    {
+      "index": 6,
+      "id": "d12-step3-selftest",
+      "cell_type": "code",
+      "n_lines": 16,
+      "first_line": "import json, subprocess, sys"
+    },
+    {
+      "index": 7,
+      "id": "d12-step4-md",
+      "cell_type": "markdown",
+      "n_lines": 2,
+      "first_line": "## 4. Chargement 4-bit NF4 & Porte de Fidelite (10 Perturbations) / 4-bit NF4 Load & Fidelity Gate"
+    },
+    {
+      "index": 8,
+      "id": "d12-step4-fidelity",
+      "cell_type": "code",
+      "n_lines": 10,
+      "first_line": "import importlib.util, json"
+    },
+    {
+      "index": 9,
+      "id": "d12-step5-md",
+      "cell_type": "markdown",
+      "n_lines": 4,
+      "first_line": "## 5. Execution du Panel 45 Perturbations avec Checkpoint Atomique / Run 45-Perturbation Panel"
+    },
+    {
+      "index": 10,
+      "id": "d12-step5-run",
+      "cell_type": "code",
+      "n_lines": 28,
+      "first_line": "import subprocess, sys"
+    },
+    {
+      "index": 11,
+      "id": "d12-step6-md",
+      "cell_type": "markdown",
+      "n_lines": 2,
+      "first_line": "## 6. Filtrage `ext/D5` Mean-Shift Rival & Export des Priors `L1` Geles / D5 Filtering & Frozen Export"
+    },
+    {
+      "index": 12,
+      "id": "d12-step6-export",
+      "cell_type": "code",
+      "n_lines": 29,
+      "first_line": "import hashlib, json, re"
+    }
+  ],
+  "selftest_report": {
+    "metadata": {
+      "generator": "Antigravity (Gemini)",
+      "timestamp_utc": "2026-12-02T15:45:41Z",
+      "human_checked": false,
+      "mode": "mock-selftest",
+      "panel_sha256": "91552a6e2b65bea4",
+      "panel_size": 45,
+      "d5_bridge_exact_parity": true
+    },
+    "summary": {
+      "scenarios_total": 7,
+      "scenarios_passed": 7,
+      "pass_rate_pct": 100.0,
+      "verdict": "PASS"
+    },
+    "scenarios": [
+      {
+        "scenario": "S1_CLEAN_PASS",
+        "passed": true,
+        "details": {
+          "perturbation_id": "P2A_01",
+          "residual_delta_prolif": -1.44,
+          "z_vs_meanshift": 87.43,
+          "proposed_log_effect_g": -0.36,
+          "clears_meanshift_rival": true
+        }
+      },
+      {
+        "scenario": "S2_MEANSHIFT_RIVAL_FAIL",
+        "passed": true,
+        "details": {
+          "perturbation_id": "P2N_01",
+          "z_vs_meanshift": 0.9615,
+          "residual_delta_prolif": 0.2,
+          "proposed_log_effect_g": 0.0,
+          "caveat_flags": [
+            "FAILS_MEANSHIFT_RIVAL_GATE (|z|=0.96, |delta|=0.200)"
+          ]
+        }
+      },
+      {
+        "scenario": "S3_BIOLOGICAL_FLOOR_FAIL",
+        "passed": true,
+        "details": {
+          "perturbation_id": "P2N_04",
+          "z_vs_meanshift": 331.7107,
+          "residual_delta_prolif": -0.092,
+          "proposed_log_effect_g": 0.0,
+          "caveat_flags": [
+            "BELOW_BIOLOGICAL_LFC_FLOOR (|delta|=0.0920 < 0.15)",
+            "FAILS_MEANSHIFT_RIVAL_GATE (|z|=331.71, |delta|=0.092)"
+          ]
+        }
+      },
+      {
+        "scenario": "S4_NF4_FIDELITY_DRIFT_FAIL",
+        "passed": true,
+        "details": {
+          "clean_nf4_status": "NF4_FIDELITY_OK",
+          "clean_pooled_r": 0.99814,
+          "drifted_nf4_status": "ABORT_NF4_FIDELITY",
+          "drifted_pooled_r": 0.32467,
+          "threshold": 0.95
+        }
+      },
+      {
+        "scenario": "S5_TISCH_DISCORDANT_DIRECTION",
+        "passed": true,
+        "details": {
+          "discordant_check": {
+            "status": "MULTI_DECODER_DISCORDANT_DIRECTION",
+            "metric": "antigen_visibility_delta",
+            "primary_id": "P2B_02",
+            "primary_decoder": "tisch",
+            "primary_value": -0.81,
+            "partner_id": "P2B_01",
+            "partner_decoder": "parse",
+            "partner_value": 1.19,
+            "quarantine_prior": true,
+            "quarantined_log_effect_g": 0.0
+          },
+          "concordant_check": {
+            "status": "CONCORDANT",
+            "metric": "antigen_visibility_delta",
+            "primary_id": "P2B_02",
+            "primary_decoder": "tisch",
+            "primary_value": 0.96,
+            "partner_id": "P2B_01",
+            "partner_decoder": "parse",
+            "partner_value": 1.19,
+            "quarantine_prior": false
+          },
+          "tisch_low_gen_flag_present": true
+        }
+      },
+      {
+        "scenario": "S6_CHECKPOINT_RESUME_T4_INTERRUPT",
+        "passed": true,
+        "details": {
+          "pass1_executed": [
+            "P2A_01",
+            "P2A_02",
+            "P2A_03"
+          ],
+          "pass2_resumed_executed": [
+            "P2A_04",
+            "P2A_05"
+          ],
+          "final_unique_ids": 5,
+          "jsonl_line_count": 5
+        }
+      },
+      {
+        "scenario": "S7_OUT_OF_VOCAB_GENE_REJECT",
+        "passed": true,
+        "details": {
+          "fake_gene_check": {
+            "status": "OUT_OF_VOCAB_REJECTED",
+            "target": "FAKEGENE999",
+            "decoder": "k562",
+            "in_kg": false,
+            "in_decoder": false,
+            "reasons": [
+              "ABSENT_FROM_KG_SENTENCES",
+              "ABSENT_FROM_DECODER_VOCAB(k562)"
+            ]
+          },
+          "b2m_on_k562_check": {
+            "status": "OUT_OF_VOCAB_REJECTED",
+            "target": "B2M",
+            "decoder": "k562",
+            "in_kg": true,
+            "in_decoder": false,
+            "reasons": [
+              "ABSENT_FROM_DECODER_VOCAB(k562)"
+            ]
+          },
+          "dnmt3b_on_k562_check": {
+            "status": "VOCAB_OK",
+            "target": "DNMT3B",
+            "decoder": "k562",
+            "in_kg": true,
+            "in_decoder": true
+          }
+        }
+      }
+    ]
+  },
+  "perturbations": [
+    {
+      "perturbation_id": "P2A_01",
+      "axis": "Axis_2A_Epigenetic_Machinery",
+      "target_module": "MODEL-H/F4_PairedMeth",
+      "target_symbol_or_compound": "DNMT3B",
+      "perturbation_kind": "crispr_kd",
+      "decoder": "k562",
+      "decoder_family": "CRISPR Genetic (Nadig/Replogle)",
+      "decoder_n_output_genes": 18238,
+      "benchmark_reference_split": "Nadig/Replogle K562:Unseen Perturbation",
+      "decoder_unseen_pearson_delta": 0.45,
+      "decoder_meanshift_pearson_delta": 0.34,
+      "decoder_gain_over_meanshift": 0.11,
+      "low_generalization_flag": false,
+      "requires_multi_decoder_concordance": false,
+      "concordance_partner_id": "P2A_11",
+      "controls_bundled_in_hf": true,
+      "kg_sentences_verified": true,
+      "kg_sentences_length_chars": 3637,
+      "in_target_decoder_vocab": true,
+      "in_d4_epigenetics_catalog": true,
+      "encode_chromatin_anchor": {
+        "biosample": "K562",
+        "H3K36me3_ChIP_released": 2,
+        "H3K36me3_accessions": [
+          "ENCSR000DWB",
+          "ENCSR000AKR"
+        ],
+        "H3K27me3_ChIP_released": 2,
+        "H3K27me3_accessions": [
+          "ENCSR000EWB",
+          "ENCSR000AKQ"
+        ],
+        "WGBS_released": 1,
+        "WGBS_accessions": [
+          "ENCSR765JPC"
+        ]
+      },
+      "encode_anchor_short": "K562(H3K36me3:2,H3K27me3:2,WGBS:1)",
+      "expected_pathway_direction": "epigenetic_maintenance_down; H3K36me3-recruited de novo methylation loss",
+      "kill_criterion": "Fails Mean-Shift rival (|z|<2.0 or |residual_LFC|<0.15) or discordant sign vs HepG2 P2A_11",
+      "meanshift_rival_spec": {
+        "baseline_file": "decoders/k562/mean_delta_global.json",
+        "min_rival_margin_z": 2.0,
+        "min_abs_residual_lfc": 0.15,
+        "max_abs_log_effect_g": 1.0,
+        "calibration_slope_alpha": 0.25,
+        "freeze_wall_compliant": true
+      },
+      "prompt_template_mode": "crispr_gene_knockdown_kg_sentence"
+    },
+    {
+      "perturbation_id": "P2A_02",
+      "axis": "Axis_2A_Epigenetic_Machinery",
+      "target_module": "MODEL-H/F4_PairedMeth",
+      "target_symbol_or_compound": "SETD2",
+      "perturbation_kind": "crispr_kd",
+      "decoder": "k562",
+      "decoder_family": "CRISPR Genetic (Nadig/Replogle)",
+      "decoder_n_output_genes": 18238,
+      "benchmark_reference_split": "Nadig/Replogle K562:Unseen Perturbation",
+      "decoder_unseen_pearson_delta": 0.45,
+      "decoder_meanshift_pearson_delta": 0.34,
+      "decoder_gain_over_meanshift": 0.11,
+      "low_generalization_flag": false,
+      "requires_multi_decoder_concordance": false,
+      "concordance_partner_id": "P2A_12",
+      "controls_bundled_in_hf": true,
+      "kg_sentences_verified": true,
+      "kg_sentences_length_chars": 3655,
+      "in_target_decoder_vocab": true,
+      "in_d4_epigenetics_catalog": true,
+      "encode_chromatin_anchor": {
+        "biosample": "K562",
+        "H3K36me3_ChIP_released": 2,
+        "H3K36me3_accessions": [
+          "ENCSR000DWB",
+          "ENCSR000AKR"
+        ],
+        "H3K27me3_ChIP_released": 2,
+        "H3K27me3_accessions": [
+          "ENCSR000EWB",
+          "ENCSR000AKQ"
+        ],
+        "WGBS_released": 1,
+        "WGBS_accessions": [
+          "ENCSR765JPC"
+        ]
+      },
+      "encode_anchor_short": "K562(H3K36me3:2,H3K27me3:2,WGBS:1)",
+      "expected_pathway_direction": "H3K36me3 writer loss; downstream DNMT3B/epigenetic program shift",
+      "kill_criterion": "Fails Mean-Shift rival (|z|<2.0 or |residual_LFC|<0.15) or discordant sign vs HepG2 P2A_12",
+      "meanshift_rival_spec": {
+        "baseline_file": "decoders/k562/mean_delta_global.json",
+        "min_rival_margin_z": 2.0,
+        "min_abs_residual_lfc": 0.15,
+        "max_abs_log_effect_g": 1.0,
+        "calibration_slope_alpha": 0.25,
+        "freeze_wall_compliant": true
+      },
+      "prompt_template_mode": "crispr_gene_knockdown_kg_sentence"
+    },
+    {
+      "perturbation_id": "P2A_03",
+      "axis": "Axis_2A_Epigenetic_Machinery",
+      "target_module": "MODEL-H/F4_PairedMeth",
+      "target_symbol_or_compound": "EZH2",
+      "perturbation_kind": "crispr_kd",
+      "decoder": "k562",
+      "decoder_family": "CRISPR Genetic (Nadig/Replogle)",
+      "decoder_n_output_genes": 18238,
+      "benchmark_reference_split": "Nadig/Replogle K562:Unseen Perturbation",
+      "decoder_unseen_pearson_delta": 0.45,
+      "decoder_meanshift_pearson_delta": 0.34,
+      "decoder_gain_over_meanshift": 0.11,
+      "low_generalization_flag": false,
+      "requires_multi_decoder_concordance": false,
+      "concordance_partner_id": "P2A_13",
+      "controls_bundled_in_hf": true,
+      "kg_sentences_verified": true,
+      "kg_sentences_length_chars": 3456,
+      "in_target_decoder_vocab": true,
+      "in_d4_epigenetics_catalog": true,
+      "encode_chromatin_anchor": {
+        "biosample": "K562",
+        "H3K36me3_ChIP_released": 2,
+        "H3K36me3_accessions": [
+          "ENCSR000DWB",
+          "ENCSR000AKR"
+        ],
+        "H3K27me3_ChIP_released": 2,
+        "H3K27me3_accessions": [
+          "ENCSR000EWB",
+          "ENCSR000AKQ"
+        ],
+        "WGBS_released": 1,
+        "WGBS_accessions": [
+          "ENCSR765JPC"
+        ]
+      },
+      "encode_anchor_short": "K562(H3K36me3:2,H3K27me3:2,WGBS:1)",
+      "expected_pathway_direction": "PRC2/H3K27me3 catalytic loss; derepression of Polycomb-marked arrest genes",
+      "kill_criterion": "Fails Mean-Shift rival (|z|<2.0 or |residual_LFC|<0.15) or discordant sign vs HepG2 P2A_13",
+      "meanshift_rival_spec": {
+        "baseline_file": "decoders/k562/mean_delta_global.json",
+        "min_rival_margin_z": 2.0,
+        "min_abs_residual_lfc": 0.15,
+        "max_abs_log_effect_g": 1.0,
+        "calibration_slope_alpha": 0.25,
+        "freeze_wall_compliant": true
+      },
+      "prompt_template_mode": "crispr_gene_knockdown_kg_sentence"
+    },
+    {
+      "perturbation_id": "P2A_04",
+      "axis": "Axis_2A_Epigenetic_Machinery",
+      "target_module": "MODEL-H/F4_PairedMeth",
+      "target_symbol_or_compound": "TET2",
+      "perturbation_kind": "crispr_kd",
+      "decoder": "k562",
+      "decoder_family": "CRISPR Genetic (Nadig/Replogle)",
+      "decoder_n_output_genes": 18238,
+      "benchmark_reference_split": "Nadig/Replogle K562:Unseen Perturbation",
+      "decoder_unseen_pearson_delta": 0.45,
+      "decoder_meanshift_pearson_delta": 0.34,
+      "decoder_gain_over_meanshift": 0.11,
+      "low_generalization_flag": false,
+      "requires_multi_decoder_concordance": false,
+      "concordance_partner_id": null,
+      "controls_bundled_in_hf": true,
+      "kg_sentences_verified": true,
+      "kg_sentences_length_chars": 1708,
+      "in_target_decoder_vocab": true,
+      "in_d4_epigenetics_catalog": false,
+      "encode_chromatin_anchor": {
+        "biosample": "K562",
+        "H3K36me3_ChIP_released": 2,
+        "H3K36me3_accessions": [
+          "ENCSR000DWB",
+          "ENCSR000AKR"
+        ],
+        "H3K27me3_ChIP_released": 2,
+        "H3K27me3_accessions": [
+          "ENCSR000EWB",
+          "ENCSR000AKQ"
+        ],
+        "WGBS_released": 1,
+        "WGBS_accessions": [
+          "ENCSR765JPC"
+        ]
+      },
+      "encode_anchor_short": "K562(H3K36me3:2,H3K27me3:2,WGBS:1)",
+      "expected_pathway_direction": "5mC-to-5hmC demethylation loss; myeloid clonal growth shift",
+      "kill_criterion": "Fails Mean-Shift rival (|z|<2.0 or |residual_LFC|<0.15)",
+      "meanshift_rival_spec": {
+        "baseline_file": "decoders/k562/mean_delta_global.json",
+        "min_rival_margin_z": 2.0,
+        "min_abs_residual_lfc": 0.15,
+        "max_abs_log_effect_g": 1.0,
+        "calibration_slope_alpha": 0.25,
+        "freeze_wall_compliant": true
+      },
+      "prompt_template_mode": "crispr_gene_knockdown_kg_sentence"
+    },
+    {
+      "perturbation_id": "P2A_05",
+      "axis": "Axis_2A_Epigenetic_Machinery",
+      "target_module": "MODEL-H/F4_PairedMeth",
+      "target_symbol_or_compound": "DNMT3A",
+      "perturbation_kind": "crispr_kd",
+      "decoder": "k562",
+      "decoder_family": "CRISPR Genetic (Nadig/Replogle)",
+      "decoder_n_output_genes": 18238,
+      "benchmark_reference_split": "Nadig/Replogle K562:Unseen Perturbation",
+      "decoder_unseen_pearson_delta": 0.45,
+      "decoder_meanshift_pearson_delta": 0.34,
+      "decoder_gain_over_meanshift": 0.11,
+      "low_generalization_flag": false,
+      "requires_multi_decoder_concordance": false,
+      "concordance_partner_id": null,
+      "controls_bundled_in_hf": true,
+      "kg_sentences_verified": true,
+      "kg_sentences_length_chars": 3813,
+      "in_target_decoder_vocab": true,
+      "in_d4_epigenetics_catalog": false,
+      "encode_chromatin_anchor": {
+        "biosample": "K562",
+        "H3K36me3_ChIP_released": 2,
+        "H3K36me3_accessions": [
+          "ENCSR000DWB",
+          "ENCSR000AKR"
+        ],
+        "H3K27me3_ChIP_released": 2,
+        "H3K27me3_accessions": [
+          "ENCSR000EWB",
+          "ENCSR000AKQ"
+        ],
+        "WGBS_released": 1,
+        "WGBS_accessions": [
+          "ENCSR765JPC"
+        ]
+      },
+      "encode_anchor_short": "K562(H3K36me3:2,H3K27me3:2,WGBS:1)",
+      "expected_pathway_direction": "de novo methylation loss; myeloid CHIP expansion signature",
+      "kill_criterion": "Fails Mean-Shift rival (|z|<2.0 or |residual_LFC|<0.15)",
+      "meanshift_rival_spec": {
+        "baseline_file": "decoders/k562/mean_delta_global.json",
+        "min_rival_margin_z": 2.0,
+        "min_abs_residual_lfc": 0.15,
+        "max_abs_log_effect_g": 1.0,
+        "calibration_slope_alpha": 0.25,
+        "freeze_wall_compliant": true
+      },
+      "prompt_template_mode": "crispr_gene_knockdown_kg_sentence"
+    },
+    {
+      "perturbation_id": "P2A_06",
+      "axis": "Axis_2A_Epigenetic_Machinery",
+      "target_module": "MODEL-H/F4_PairedMeth",
+      "target_symbol_or_compound": "DNMT1",
+      "perturbation_kind": "crispr_kd",
+      "decoder": "k562",
+      "decoder_family": "CRISPR Genetic (Nadig/Replogle)",
+      "decoder_n_output_genes": 18238,
+      "benchmark_reference_split": "Nadig/Replogle K562:Unseen Perturbation",
+      "decoder_unseen_pearson_delta": 0.45,
+      "decoder_meanshift_pearson_delta": 0.34,
+      "decoder_gain_over_meanshift": 0.11,
+      "low_generalization_flag": false,
+      "requires_multi_decoder_concordance": false,
+      "concordance_partner_id": "P2A_17",
+      "controls_bundled_in_hf": true,
+      "kg_sentences_verified": true,
+      "kg_sentences_length_chars": 3397,
+      "in_target_decoder_vocab": true,
+      "in_d4_epigenetics_catalog": true,
+      "encode_chromatin_anchor": {
+        "biosample": "K562",
+        "H3K36me3_ChIP_released": 2,
+        "H3K36me3_accessions": [
+          "ENCSR000DWB",
+          "ENCSR000AKR"
+        ],
+        "H3K27me3_ChIP_released": 2,
+        "H3K27me3_accessions": [
+          "ENCSR000EWB",
+          "ENCSR000AKQ"
+        ],
+        "WGBS_released": 1,
+        "WGBS_accessions": [
+          "ENCSR765JPC"
+        ]
+      },
+      "encode_anchor_short": "K562(H3K36me3:2,H3K27me3:2,WGBS:1)",
+      "expected_pathway_direction": "maintenance methylation collapse; antiproliferative arrest concordant with Decitabine P2A_17",
+      "kill_criterion": "Fails Mean-Shift rival (|z|<2.0 or |residual_LFC|<0.15) or opposite sign vs Decitabine P2A_17",
+      "meanshift_rival_spec": {
+        "baseline_file": "decoders/k562/mean_delta_global.json",
+        "min_rival_margin_z": 2.0,
+        "min_abs_residual_lfc": 0.15,
+        "max_abs_log_effect_g": 1.0,
+        "calibration_slope_alpha": 0.25,
+        "freeze_wall_compliant": true
+      },
+      "prompt_template_mode": "crispr_gene_knockdown_kg_sentence"
+    },
+    {
+      "perturbation_id": "P2A_07",
+      "axis": "Axis_2A_Epigenetic_Machinery",
+      "target_module": "MODEL-H/F4_PairedMeth",
+      "target_symbol_or_compound": "UHRF1",
+      "perturbation_kind": "crispr_kd",
+      "decoder": "k562",
+      "decoder_family": "CRISPR Genetic (Nadig/Replogle)",
+      "decoder_n_output_genes": 18238,
+      "benchmark_reference_split": "Nadig/Replogle K562:Unseen Perturbation",
+      "decoder_unseen_pearson_delta": 0.45,
+      "decoder_meanshift_pearson_delta": 0.34,
+      "decoder_gain_over_meanshift": 0.11,
+      "low_generalization_flag": false,
+      "requires_multi_decoder_concordance": false,
+      "concordance_partner_id": "P2A_06",
+      "controls_bundled_in_hf": true,
+      "kg_sentences_verified": true,
+      "kg_sentences_length_chars": 3474,
+      "in_target_decoder_vocab": true,
+      "in_d4_epigenetics_catalog": true,
+      "encode_chromatin_anchor": {
+        "biosample": "K562",
+        "H3K36me3_ChIP_released": 2,
+        "H3K36me3_accessions": [
+          "ENCSR000DWB",
+          "ENCSR000AKR"
+        ],
+        "H3K27me3_ChIP_released": 2,
+        "H3K27me3_accessions": [
+          "ENCSR000EWB",
+          "ENCSR000AKQ"
+        ],
+        "WGBS_released": 1,
+        "WGBS_accessions": [
+          "ENCSR765JPC"
+        ]
+      },
+      "encode_anchor_short": "K562(H3K36me3:2,H3K27me3:2,WGBS:1)",
+      "expected_pathway_direction": "hemi-methylated DNA reader loss; phenocopies DNMT1 maintenance deficit",
+      "kill_criterion": "Fails Mean-Shift rival (|z|<2.0 or |residual_LFC|<0.15)",
+      "meanshift_rival_spec": {
+        "baseline_file": "decoders/k562/mean_delta_global.json",
+        "min_rival_margin_z": 2.0,
+        "min_abs_residual_lfc": 0.15,
+        "max_abs_log_effect_g": 1.0,
+        "calibration_slope_alpha": 0.25,
+        "freeze_wall_compliant": true
+      },
+      "prompt_template_mode": "crispr_gene_knockdown_kg_sentence"
+    },
+    {
+      "perturbation_id": "P2A_08",
+      "axis": "Axis_2A_Epigenetic_Machinery",
+      "target_module": "MODEL-H/F4_PairedMeth",
+      "target_symbol_or_compound": "SUZ12",
+      "perturbation_kind": "crispr_kd",
+      "decoder": "k562",
+      "decoder_family": "CRISPR Genetic (Nadig/Replogle)",
+      "decoder_n_output_genes": 18238,
+      "benchmark_reference_split": "Nadig/Replogle K562:Unseen Perturbation",
+      "decoder_unseen_pearson_delta": 0.45,
+      "decoder_meanshift_pearson_delta": 0.34,
+      "decoder_gain_over_meanshift": 0.11,
+      "low_generalization_flag": false,
+      "requires_multi_decoder_concordance": false,
+      "concordance_partner_id": "P2A_03",
+      "controls_bundled_in_hf": true,
+      "kg_sentences_verified": true,
+      "kg_sentences_length_chars": 3644,
+      "in_target_decoder_vocab": true,
+      "in_d4_epigenetics_catalog": true,
+      "encode_chromatin_anchor": {
+        "biosample": "K562",
+        "H3K36me3_ChIP_released": 2,
+        "H3K36me3_accessions": [
+          "ENCSR000DWB",
+          "ENCSR000AKR"
+        ],
+        "H3K27me3_ChIP_released": 2,
+        "H3K27me3_accessions": [
+          "ENCSR000EWB",
+          "ENCSR000AKQ"
+        ],
+        "WGBS_released": 1,
+        "WGBS_accessions": [
+          "ENCSR765JPC"
+        ]
+      },
+      "encode_anchor_short": "K562(H3K36me3:2,H3K27me3:2,WGBS:1)",
+      "expected_pathway_direction": "PRC2 structural loss; concordant with EZH2 P2A_03",
+      "kill_criterion": "Fails Mean-Shift rival (|z|<2.0 or |residual_LFC|<0.15) or opposite sign vs EZH2 P2A_03",
+      "meanshift_rival_spec": {
+        "baseline_file": "decoders/k562/mean_delta_global.json",
+        "min_rival_margin_z": 2.0,
+        "min_abs_residual_lfc": 0.15,
+        "max_abs_log_effect_g": 1.0,
+        "calibration_slope_alpha": 0.25,
+        "freeze_wall_compliant": true
+      },
+      "prompt_template_mode": "crispr_gene_knockdown_kg_sentence"
+    },
+    {
+      "perturbation_id": "P2A_09",
+      "axis": "Axis_2A_Epigenetic_Machinery",
+      "target_module": "MODEL-H/F4_PairedMeth",
+      "target_symbol_or_compound": "EED",
+      "perturbation_kind": "crispr_kd",
+      "decoder": "k562",
+      "decoder_family": "CRISPR Genetic (Nadig/Replogle)",
+      "decoder_n_output_genes": 18238,
+      "benchmark_reference_split": "Nadig/Replogle K562:Unseen Perturbation",
+      "decoder_unseen_pearson_delta": 0.45,
+      "decoder_meanshift_pearson_delta": 0.34,
+      "decoder_gain_over_meanshift": 0.11,
+      "low_generalization_flag": false,
+      "requires_multi_decoder_concordance": false,
+      "concordance_partner_id": "P2A_03",
+      "controls_bundled_in_hf": true,
+      "kg_sentences_verified": true,
+      "kg_sentences_length_chars": 3638,
+      "in_target_decoder_vocab": true,
+      "in_d4_epigenetics_catalog": true,
+      "encode_chromatin_anchor": {
+        "biosample": "K562",
+        "H3K36me3_ChIP_released": 2,
+        "H3K36me3_accessions": [
+          "ENCSR000DWB",
+          "ENCSR000AKR"
+        ],
+        "H3K27me3_ChIP_released": 2,
+        "H3K27me3_accessions": [
+          "ENCSR000EWB",
+          "ENCSR000AKQ"
+        ],
+        "WGBS_released": 1,
+        "WGBS_accessions": [
+          "ENCSR765JPC"
+        ]
+      },
+      "encode_anchor_short": "K562(H3K36me3:2,H3K27me3:2,WGBS:1)",
+      "expected_pathway_direction": "PRC2 H3K27me3-reader loss; concordant with EZH2/SUZ12",
+      "kill_criterion": "Fails Mean-Shift rival (|z|<2.0 or |residual_LFC|<0.15) or opposite sign vs EZH2 P2A_03",
+      "meanshift_rival_spec": {
+        "baseline_file": "decoders/k562/mean_delta_global.json",
+        "min_rival_margin_z": 2.0,
+        "min_abs_residual_lfc": 0.15,
+        "max_abs_log_effect_g": 1.0,
+        "calibration_slope_alpha": 0.25,
+        "freeze_wall_compliant": true
+      },
+      "prompt_template_mode": "crispr_gene_knockdown_kg_sentence"
+    },
+    {
+      "perturbation_id": "P2A_10",
+      "axis": "Axis_2A_Epigenetic_Machinery",
+      "target_module": "MODEL-H/F4_PairedMeth",
+      "target_symbol_or_compound": "ASXL1",
+      "perturbation_kind": "crispr_kd",
+      "decoder": "k562",
+      "decoder_family": "CRISPR Genetic (Nadig/Replogle)",
+      "decoder_n_output_genes": 18238,
+      "benchmark_reference_split": "Nadig/Replogle K562:Unseen Perturbation",
+      "decoder_unseen_pearson_delta": 0.45,
+      "decoder_meanshift_pearson_delta": 0.34,
+      "decoder_gain_over_meanshift": 0.11,
+      "low_generalization_flag": false,
+      "requires_multi_decoder_concordance": false,
+      "concordance_partner_id": null,
+      "controls_bundled_in_hf": true,
+      "kg_sentences_verified": true,
+      "kg_sentences_length_chars": 2862,
+      "in_target_decoder_vocab": true,
+      "in_d4_epigenetics_catalog": false,
+      "encode_chromatin_anchor": {
+        "biosample": "K562",
+        "H3K36me3_ChIP_released": 2,
+        "H3K36me3_accessions": [
+          "ENCSR000DWB",
+          "ENCSR000AKR"
+        ],
+        "H3K27me3_ChIP_released": 2,
+        "H3K27me3_accessions": [
+          "ENCSR000EWB",
+          "ENCSR000AKQ"
+        ],
+        "WGBS_released": 1,
+        "WGBS_accessions": [
+          "ENCSR765JPC"
+        ]
+      },
+      "encode_anchor_short": "K562(H3K36me3:2,H3K27me3:2,WGBS:1)",
+      "expected_pathway_direction": "PR-DUB / H2AK119ub-PRC2 crosstalk perturbation in myeloid context",
+      "kill_criterion": "Fails Mean-Shift rival (|z|<2.0 or |residual_LFC|<0.15)",
+      "meanshift_rival_spec": {
+        "baseline_file": "decoders/k562/mean_delta_global.json",
+        "min_rival_margin_z": 2.0,
+        "min_abs_residual_lfc": 0.15,
+        "max_abs_log_effect_g": 1.0,
+        "calibration_slope_alpha": 0.25,
+        "freeze_wall_compliant": true
+      },
+      "prompt_template_mode": "crispr_gene_knockdown_kg_sentence"
+    },
+    {
+      "perturbation_id": "P2A_11",
+      "axis": "Axis_2A_Epigenetic_Machinery",
+      "target_module": "MODEL-H/F4_PairedMeth",
+      "target_symbol_or_compound": "DNMT3B",
+      "perturbation_kind": "crispr_kd",
+      "decoder": "hepg2",
+      "decoder_family": "CRISPR Genetic (Nadig/Replogle)",
+      "decoder_n_output_genes": 18238,
+      "benchmark_reference_split": "Nadig/Replogle HepG2:Unseen Perturbation",
+      "decoder_unseen_pearson_delta": 0.57,
+      "decoder_meanshift_pearson_delta": 0.44,
+      "decoder_gain_over_meanshift": 0.13,
+      "low_generalization_flag": false,
+      "requires_multi_decoder_concordance": false,
+      "concordance_partner_id": "P2A_01",
+      "controls_bundled_in_hf": false,
+      "kg_sentences_verified": true,
+      "kg_sentences_length_chars": 3637,
+      "in_target_decoder_vocab": true,
+      "in_d4_epigenetics_catalog": true,
+      "encode_chromatin_anchor": {
+        "biosample": "HepG2",
+        "H3K36me3_ChIP_released": 2,
+        "H3K36me3_accessions": [
+          "ENCSR000DUD",
+          "ENCSR000AMB"
+        ],
+        "H3K27me3_ChIP_released": 2,
+        "H3K27me3_accessions": [
+          "ENCSR000DUE",
+          "ENCSR000AOL"
+        ],
+        "WGBS_released": 2,
+        "WGBS_accessions": [
+          "ENCSR786DCL",
+          "ENCSR881XOU"
+        ]
+      },
+      "encode_anchor_short": "HepG2(H3K36me3:2,H3K27me3:2,WGBS:2)",
+      "expected_pathway_direction": "epithelial cross-lineage replication of DNMT3B KD (requires HepG2 native control pseudobulk)",
+      "kill_criterion": "Fails Mean-Shift rival (|z|<2.0 or |residual_LFC|<0.15) or discordant vs K562 P2A_01",
+      "meanshift_rival_spec": {
+        "baseline_file": "decoders/hepg2/mean_delta_global.json",
+        "min_rival_margin_z": 2.0,
+        "min_abs_residual_lfc": 0.15,
+        "max_abs_log_effect_g": 1.0,
+        "calibration_slope_alpha": 0.25,
+        "freeze_wall_compliant": true
+      },
+      "prompt_template_mode": "crispr_gene_knockdown_kg_sentence"
+    },
+    {
+      "perturbation_id": "P2A_12",
+      "axis": "Axis_2A_Epigenetic_Machinery",
+      "target_module": "MODEL-H/F4_PairedMeth",
+      "target_symbol_or_compound": "SETD2",
+      "perturbation_kind": "crispr_kd",
+      "decoder": "hepg2",
+      "decoder_family": "CRISPR Genetic (Nadig/Replogle)",
+      "decoder_n_output_genes": 18238,
+      "benchmark_reference_split": "Nadig/Replogle HepG2:Unseen Perturbation",
+      "decoder_unseen_pearson_delta": 0.57,
+      "decoder_meanshift_pearson_delta": 0.44,
+      "decoder_gain_over_meanshift": 0.13,
+      "low_generalization_flag": false,
+      "requires_multi_decoder_concordance": false,
+      "concordance_partner_id": "P2A_02",
+      "controls_bundled_in_hf": false,
+      "kg_sentences_verified": true,
+      "kg_sentences_length_chars": 3655,
+      "in_target_decoder_vocab": true,
+      "in_d4_epigenetics_catalog": true,
+      "encode_chromatin_anchor": {
+        "biosample": "HepG2",
+        "H3K36me3_ChIP_released": 2,
+        "H3K36me3_accessions": [
+          "ENCSR000DUD",
+          "ENCSR000AMB"
+        ],
+        "H3K27me3_ChIP_released": 2,
+        "H3K27me3_accessions": [
+          "ENCSR000DUE",
+          "ENCSR000AOL"
+        ],
+        "WGBS_released": 2,
+        "WGBS_accessions": [
+          "ENCSR786DCL",
+          "ENCSR881XOU"
+        ]
+      },
+      "encode_anchor_short": "HepG2(H3K36me3:2,H3K27me3:2,WGBS:2)",
+      "expected_pathway_direction": "epithelial cross-lineage replication of SETD2 KD",
+      "kill_criterion": "Fails Mean-Shift rival (|z|<2.0 or |residual_LFC|<0.15) or discordant vs K562 P2A_02",
+      "meanshift_rival_spec": {
+        "baseline_file": "decoders/hepg2/mean_delta_global.json",
+        "min_rival_margin_z": 2.0,
+        "min_abs_residual_lfc": 0.15,
+        "max_abs_log_effect_g": 1.0,
+        "calibration_slope_alpha": 0.25,
+        "freeze_wall_compliant": true
+      },
+      "prompt_template_mode": "crispr_gene_knockdown_kg_sentence"
+    },
+    {
+      "perturbation_id": "P2A_13",
+      "axis": "Axis_2A_Epigenetic_Machinery",
+      "target_module": "MODEL-H/F4_PairedMeth",
+      "target_symbol_or_compound": "EZH2",
+      "perturbation_kind": "crispr_kd",
+      "decoder": "hepg2",
+      "decoder_family": "CRISPR Genetic (Nadig/Replogle)",
+      "decoder_n_output_genes": 18238,
+      "benchmark_reference_split": "Nadig/Replogle HepG2:Unseen Perturbation",
+      "decoder_unseen_pearson_delta": 0.57,
+      "decoder_meanshift_pearson_delta": 0.44,
+      "decoder_gain_over_meanshift": 0.13,
+      "low_generalization_flag": false,
+      "requires_multi_decoder_concordance": false,
+      "concordance_partner_id": "P2A_03",
+      "controls_bundled_in_hf": false,
+      "kg_sentences_verified": true,
+      "kg_sentences_length_chars": 3456,
+      "in_target_decoder_vocab": true,
+      "in_d4_epigenetics_catalog": true,
+      "encode_chromatin_anchor": {
+        "biosample": "HepG2",
+        "H3K36me3_ChIP_released": 2,
+        "H3K36me3_accessions": [
+          "ENCSR000DUD",
+          "ENCSR000AMB"
+        ],
+        "H3K27me3_ChIP_released": 2,
+        "H3K27me3_accessions": [
+          "ENCSR000DUE",
+          "ENCSR000AOL"
+        ],
+        "WGBS_released": 2,
+        "WGBS_accessions": [
+          "ENCSR786DCL",
+          "ENCSR881XOU"
+        ]
+      },
+      "encode_anchor_short": "HepG2(H3K36me3:2,H3K27me3:2,WGBS:2)",
+      "expected_pathway_direction": "epithelial cross-lineage replication of EZH2 KD",
+      "kill_criterion": "Fails Mean-Shift rival (|z|<2.0 or |residual_LFC|<0.15) or discordant vs K562 P2A_03",
+      "meanshift_rival_spec": {
+        "baseline_file": "decoders/hepg2/mean_delta_global.json",
+        "min_rival_margin_z": 2.0,
+        "min_abs_residual_lfc": 0.15,
+        "max_abs_log_effect_g": 1.0,
+        "calibration_slope_alpha": 0.25,
+        "freeze_wall_compliant": true
+      },
+      "prompt_template_mode": "crispr_gene_knockdown_kg_sentence"
+    },
+    {
+      "perturbation_id": "P2A_14",
+      "axis": "Axis_2A_Epigenetic_Machinery",
+      "target_module": "MODEL-H/F4_PairedMeth",
+      "target_symbol_or_compound": "ARID1A",
+      "perturbation_kind": "crispr_kd",
+      "decoder": "hepg2",
+      "decoder_family": "CRISPR Genetic (Nadig/Replogle)",
+      "decoder_n_output_genes": 18238,
+      "benchmark_reference_split": "Nadig/Replogle HepG2:Unseen Perturbation",
+      "decoder_unseen_pearson_delta": 0.57,
+      "decoder_meanshift_pearson_delta": 0.44,
+      "decoder_gain_over_meanshift": 0.13,
+      "low_generalization_flag": false,
+      "requires_multi_decoder_concordance": false,
+      "concordance_partner_id": null,
+      "controls_bundled_in_hf": false,
+      "kg_sentences_verified": true,
+      "kg_sentences_length_chars": 4150,
+      "in_target_decoder_vocab": true,
+      "in_d4_epigenetics_catalog": false,
+      "encode_chromatin_anchor": {
+        "biosample": "HepG2",
+        "H3K36me3_ChIP_released": 2,
+        "H3K36me3_accessions": [
+          "ENCSR000DUD",
+          "ENCSR000AMB"
+        ],
+        "H3K27me3_ChIP_released": 2,
+        "H3K27me3_accessions": [
+          "ENCSR000DUE",
+          "ENCSR000AOL"
+        ],
+        "WGBS_released": 2,
+        "WGBS_accessions": [
+          "ENCSR786DCL",
+          "ENCSR881XOU"
+        ]
+      },
+      "encode_anchor_short": "HepG2(H3K36me3:2,H3K27me3:2,WGBS:2)",
+      "expected_pathway_direction": "SWI/SNF chromatin remodeling disruption in epithelial lineage",
+      "kill_criterion": "Fails Mean-Shift rival (|z|<2.0 or |residual_LFC|<0.15)",
+      "meanshift_rival_spec": {
+        "baseline_file": "decoders/hepg2/mean_delta_global.json",
+        "min_rival_margin_z": 2.0,
+        "min_abs_residual_lfc": 0.15,
+        "max_abs_log_effect_g": 1.0,
+        "calibration_slope_alpha": 0.25,
+        "freeze_wall_compliant": true
+      },
+      "prompt_template_mode": "crispr_gene_knockdown_kg_sentence"
+    },
+    {
+      "perturbation_id": "P2A_15",
+      "axis": "Axis_2A_Epigenetic_Machinery",
+      "target_module": "MODEL-H/F4_PairedMeth",
+      "target_symbol_or_compound": "KMT2D",
+      "perturbation_kind": "crispr_kd",
+      "decoder": "hepg2",
+      "decoder_family": "CRISPR Genetic (Nadig/Replogle)",
+      "decoder_n_output_genes": 18238,
+      "benchmark_reference_split": "Nadig/Replogle HepG2:Unseen Perturbation",
+      "decoder_unseen_pearson_delta": 0.57,
+      "decoder_meanshift_pearson_delta": 0.44,
+      "decoder_gain_over_meanshift": 0.13,
+      "low_generalization_flag": false,
+      "requires_multi_decoder_concordance": false,
+      "concordance_partner_id": null,
+      "controls_bundled_in_hf": false,
+      "kg_sentences_verified": true,
+      "kg_sentences_length_chars": 2976,
+      "in_target_decoder_vocab": true,
+      "in_d4_epigenetics_catalog": false,
+      "encode_chromatin_anchor": {
+        "biosample": "HepG2",
+        "H3K36me3_ChIP_released": 2,
+        "H3K36me3_accessions": [
+          "ENCSR000DUD",
+          "ENCSR000AMB"
+        ],
+        "H3K27me3_ChIP_released": 2,
+        "H3K27me3_accessions": [
+          "ENCSR000DUE",
+          "ENCSR000AOL"
+        ],
+        "WGBS_released": 2,
+        "WGBS_accessions": [
+          "ENCSR786DCL",
+          "ENCSR881XOU"
+        ]
+      },
+      "encode_anchor_short": "HepG2(H3K36me3:2,H3K27me3:2,WGBS:2)",
+      "expected_pathway_direction": "H3K4me1 enhancer methyltransferase loss in epithelial lineage",
+      "kill_criterion": "Fails Mean-Shift rival (|z|<2.0 or |residual_LFC|<0.15)",
+      "meanshift_rival_spec": {
+        "baseline_file": "decoders/hepg2/mean_delta_global.json",
+        "min_rival_margin_z": 2.0,
+        "min_abs_residual_lfc": 0.15,
+        "max_abs_log_effect_g": 1.0,
+        "calibration_slope_alpha": 0.25,
+        "freeze_wall_compliant": true
+      },
+      "prompt_template_mode": "crispr_gene_knockdown_kg_sentence"
+    },
+    {
+      "perturbation_id": "P2A_16",
+      "axis": "Axis_2A_Epigenetic_Machinery",
+      "target_module": "MODEL-H/F4_PairedMeth",
+      "target_symbol_or_compound": "CREBBP",
+      "perturbation_kind": "crispr_kd",
+      "decoder": "hepg2",
+      "decoder_family": "CRISPR Genetic (Nadig/Replogle)",
+      "decoder_n_output_genes": 18238,
+      "benchmark_reference_split": "Nadig/Replogle HepG2:Unseen Perturbation",
+      "decoder_unseen_pearson_delta": 0.57,
+      "decoder_meanshift_pearson_delta": 0.44,
+      "decoder_gain_over_meanshift": 0.13,
+      "low_generalization_flag": false,
+      "requires_multi_decoder_concordance": false,
+      "concordance_partner_id": null,
+      "controls_bundled_in_hf": false,
+      "kg_sentences_verified": true,
+      "kg_sentences_length_chars": 2263,
+      "in_target_decoder_vocab": true,
+      "in_d4_epigenetics_catalog": false,
+      "encode_chromatin_anchor": {
+        "biosample": "HepG2",
+        "H3K36me3_ChIP_released": 2,
+        "H3K36me3_accessions": [
+          "ENCSR000DUD",
+          "ENCSR000AMB"
+        ],
+        "H3K27me3_ChIP_released": 2,
+        "H3K27me3_accessions": [
+          "ENCSR000DUE",
+          "ENCSR000AOL"
+        ],
+        "WGBS_released": 2,
+        "WGBS_accessions": [
+          "ENCSR786DCL",
+          "ENCSR881XOU"
+        ]
+      },
+      "encode_anchor_short": "HepG2(H3K36me3:2,H3K27me3:2,WGBS:2)",
+      "expected_pathway_direction": "H3K27ac acetyltransferase loss in epithelial lineage",
+      "kill_criterion": "Fails Mean-Shift rival (|z|<2.0 or |residual_LFC|<0.15)",
+      "meanshift_rival_spec": {
+        "baseline_file": "decoders/hepg2/mean_delta_global.json",
+        "min_rival_margin_z": 2.0,
+        "min_abs_residual_lfc": 0.15,
+        "max_abs_log_effect_g": 1.0,
+        "calibration_slope_alpha": 0.25,
+        "freeze_wall_compliant": true
+      },
+      "prompt_template_mode": "crispr_gene_knockdown_kg_sentence"
+    },
+    {
+      "perturbation_id": "P2A_17",
+      "axis": "Axis_2A_Epigenetic_Machinery",
+      "target_module": "MODEL-H/F4_PairedMeth",
+      "target_symbol_or_compound": "Decitabine",
+      "perturbation_kind": "small_molecule",
+      "decoder": "tahoe",
+      "decoder_family": "Small Molecules",
+      "decoder_n_output_genes": 19720,
+      "benchmark_reference_split": "Tahoe:Unseen Perturbation",
+      "decoder_unseen_pearson_delta": 0.56,
+      "decoder_meanshift_pearson_delta": 0.26,
+      "decoder_gain_over_meanshift": 0.3,
+      "low_generalization_flag": false,
+      "requires_multi_decoder_concordance": false,
+      "concordance_partner_id": "P2A_19",
+      "controls_bundled_in_hf": true,
+      "kg_sentences_verified": false,
+      "kg_sentences_length_chars": 0,
+      "in_target_decoder_vocab": true,
+      "in_d4_epigenetics_catalog": false,
+      "encode_chromatin_anchor": {
+        "biosample": "HepG2",
+        "H3K36me3_ChIP_released": 2,
+        "H3K36me3_accessions": [
+          "ENCSR000DUD",
+          "ENCSR000AMB"
+        ],
+        "H3K27me3_ChIP_released": 2,
+        "H3K27me3_accessions": [
+          "ENCSR000DUE",
+          "ENCSR000AOL"
+        ],
+        "WGBS_released": 2,
+        "WGBS_accessions": [
+          "ENCSR786DCL",
+          "ENCSR881XOU"
+        ]
+      },
+      "encode_anchor_short": "HepG2(H3K36me3:2,H3K27me3:2,WGBS:2)",
+      "expected_pathway_direction": "hypomethylating transcriptional shift; antiproliferative + epigenetic maintenance perturbation",
+      "kill_criterion": "Fails Mean-Shift rival (|z|<2.0 or |residual_LFC|<0.15) or opposite sign vs DNMT1 KD P2A_06",
+      "meanshift_rival_spec": {
+        "baseline_file": "decoders/tahoe/mean_delta_global.json",
+        "min_rival_margin_z": 2.0,
+        "min_abs_residual_lfc": 0.15,
+        "max_abs_log_effect_g": 1.0,
+        "calibration_slope_alpha": 0.25,
+        "freeze_wall_compliant": true
+      },
+      "compound_chemistry": {
+        "pubchem_cid": 451668,
+        "smiles": "C1[C@@H]([C@H](O[C@H]1N2C=NC(=NC2=O)N)CO)O",
+        "in_vitro_concentration": "0.5 uM",
+        "mechanism_note": "DNMT1 covalent trap / nucleoside hypomethylating tool compound"
+      },
+      "prompt_template_mode": "small_molecule_smiles_concentration"
+    },
+    {
+      "perturbation_id": "P2A_18",
+      "axis": "Axis_2A_Epigenetic_Machinery",
+      "target_module": "MODEL-H/F4_PairedMeth",
+      "target_symbol_or_compound": "Azacitidine",
+      "perturbation_kind": "small_molecule",
+      "decoder": "tahoe",
+      "decoder_family": "Small Molecules",
+      "decoder_n_output_genes": 19720,
+      "benchmark_reference_split": "Tahoe:Unseen Perturbation",
+      "decoder_unseen_pearson_delta": 0.56,
+      "decoder_meanshift_pearson_delta": 0.26,
+      "decoder_gain_over_meanshift": 0.3,
+      "low_generalization_flag": false,
+      "requires_multi_decoder_concordance": false,
+      "concordance_partner_id": "P2A_17",
+      "controls_bundled_in_hf": true,
+      "kg_sentences_verified": false,
+      "kg_sentences_length_chars": 0,
+      "in_target_decoder_vocab": true,
+      "in_d4_epigenetics_catalog": false,
+      "encode_chromatin_anchor": {
+        "biosample": "HepG2",
+        "H3K36me3_ChIP_released": 2,
+        "H3K36me3_accessions": [
+          "ENCSR000DUD",
+          "ENCSR000AMB"
+        ],
+        "H3K27me3_ChIP_released": 2,
+        "H3K27me3_accessions": [
+          "ENCSR000DUE",
+          "ENCSR000AOL"
+        ],
+        "WGBS_released": 2,
+        "WGBS_accessions": [
+          "ENCSR786DCL",
+          "ENCSR881XOU"
+        ]
+      },
+      "encode_anchor_short": "HepG2(H3K36me3:2,H3K27me3:2,WGBS:2)",
+      "expected_pathway_direction": "hypomethylating cytidine-analog shift concordant with Decitabine P2A_17",
+      "kill_criterion": "Fails Mean-Shift rival (|z|<2.0 or |residual_LFC|<0.15) or opposite sign vs Decitabine P2A_17",
+      "meanshift_rival_spec": {
+        "baseline_file": "decoders/tahoe/mean_delta_global.json",
+        "min_rival_margin_z": 2.0,
+        "min_abs_residual_lfc": 0.15,
+        "max_abs_log_effect_g": 1.0,
+        "calibration_slope_alpha": 0.25,
+        "freeze_wall_compliant": true
+      },
+      "compound_chemistry": {
+        "pubchem_cid": 9444,
+        "smiles": "C1=NC(=NC(=O)N1[C@H]2[C@@H]([C@@H]([C@H](O2)CO)O)O)N",
+        "in_vitro_concentration": "1.0 uM",
+        "mechanism_note": "Cytidine analog / RNA+DNA hypomethylating tool compound"
+      },
+      "prompt_template_mode": "small_molecule_smiles_concentration"
+    },
+    {
+      "perturbation_id": "P2A_19",
+      "axis": "Axis_2A_Epigenetic_Machinery",
+      "target_module": "MODEL-H/F4_PairedMeth",
+      "target_symbol_or_compound": "Decitabine",
+      "perturbation_kind": "small_molecule",
+      "decoder": "emeraldbay",
+      "decoder_family": "Small Molecules",
+      "decoder_n_output_genes": 19860,
+      "benchmark_reference_split": "EmeraldBay:Unseen Perturbation",
+      "decoder_unseen_pearson_delta": 0.25,
+      "decoder_meanshift_pearson_delta": 0.05,
+      "decoder_gain_over_meanshift": 0.2,
+      "low_generalization_flag": true,
+      "requires_multi_decoder_concordance": true,
+      "concordance_partner_id": "P2A_17",
+      "controls_bundled_in_hf": false,
+      "kg_sentences_verified": false,
+      "kg_sentences_length_chars": 0,
+      "in_target_decoder_vocab": true,
+      "in_d4_epigenetics_catalog": false,
+      "encode_chromatin_anchor": {
+        "biosample": "HepG2",
+        "H3K36me3_ChIP_released": 2,
+        "H3K36me3_accessions": [
+          "ENCSR000DUD",
+          "ENCSR000AMB"
+        ],
+        "H3K27me3_ChIP_released": 2,
+        "H3K27me3_accessions": [
+          "ENCSR000DUE",
+          "ENCSR000AOL"
+        ],
+        "WGBS_released": 2,
+        "WGBS_accessions": [
+          "ENCSR786DCL",
+          "ENCSR881XOU"
+        ]
+      },
+      "encode_anchor_short": "HepG2(H3K36me3:2,H3K27me3:2,WGBS:2)",
+      "expected_pathway_direction": "cross-decoder replication of Decitabine (EmeraldBay Unseen Perturbation=0.25<0.30 caution)",
+      "kill_criterion": "Discordant sign vs Tahoe P2A_17 or fails Mean-Shift rival",
+      "meanshift_rival_spec": {
+        "baseline_file": "decoders/emeraldbay/mean_delta_global.json",
+        "min_rival_margin_z": 2.0,
+        "min_abs_residual_lfc": 0.15,
+        "max_abs_log_effect_g": 1.0,
+        "calibration_slope_alpha": 0.25,
+        "freeze_wall_compliant": true
+      },
+      "compound_chemistry": {
+        "pubchem_cid": 451668,
+        "smiles": "C1[C@@H]([C@H](O[C@H]1N2C=NC(=NC2=O)N)CO)O",
+        "in_vitro_concentration": "0.5 uM",
+        "mechanism_note": "DNMT1 covalent trap / nucleoside hypomethylating tool compound"
+      },
+      "prompt_template_mode": "small_molecule_smiles_concentration"
+    },
+    {
+      "perturbation_id": "P2A_20",
+      "axis": "Axis_2A_Epigenetic_Machinery",
+      "target_module": "MODEL-H/F4_PairedMeth",
+      "target_symbol_or_compound": "Panobinostat",
+      "perturbation_kind": "small_molecule",
+      "decoder": "sciplex",
+      "decoder_family": "Small Molecules",
+      "decoder_n_output_genes": 18947,
+      "benchmark_reference_split": "SciPlex:Unseen Perturbation",
+      "decoder_unseen_pearson_delta": 0.28,
+      "decoder_meanshift_pearson_delta": 0.1,
+      "decoder_gain_over_meanshift": 0.18,
+      "low_generalization_flag": true,
+      "requires_multi_decoder_concordance": false,
+      "concordance_partner_id": null,
+      "controls_bundled_in_hf": false,
+      "kg_sentences_verified": false,
+      "kg_sentences_length_chars": 0,
+      "in_target_decoder_vocab": true,
+      "in_d4_epigenetics_catalog": false,
+      "encode_chromatin_anchor": {
+        "biosample": "K562",
+        "H3K36me3_ChIP_released": 2,
+        "H3K36me3_accessions": [
+          "ENCSR000DWB",
+          "ENCSR000AKR"
+        ],
+        "H3K27me3_ChIP_released": 2,
+        "H3K27me3_accessions": [
+          "ENCSR000EWB",
+          "ENCSR000AKQ"
+        ],
+        "WGBS_released": 1,
+        "WGBS_accessions": [
+          "ENCSR765JPC"
+        ]
+      },
+      "encode_anchor_short": "K562(H3K36me3:2,H3K27me3:2,WGBS:1)",
+      "expected_pathway_direction": "chromatin acetylation positive control (SciPlex Unseen Perturbation=0.28<0.30 caution)",
+      "kill_criterion": "Fails Mean-Shift rival (|z|<2.0 or |residual_LFC|<0.15); acts as chromatin-drug sensitivity check",
+      "meanshift_rival_spec": {
+        "baseline_file": "decoders/sciplex/mean_delta_global.json",
+        "min_rival_margin_z": 2.0,
+        "min_abs_residual_lfc": 0.15,
+        "max_abs_log_effect_g": 1.0,
+        "calibration_slope_alpha": 0.25,
+        "freeze_wall_compliant": true
+      },
+      "compound_chemistry": {
+        "pubchem_cid": 6918837,
+        "smiles": "Cc1[nH]c2ccccc2c1CCNCc1ccc(/C=C/C(=O)NO)cc1",
+        "in_vitro_concentration": "0.5 uM",
+        "mechanism_note": "Pan-HDAC inhibitor chromatin-accessibility positive control (official CellGemma README comparator)"
+      },
+      "prompt_template_mode": "small_molecule_smiles_concentration"
+    },
+    {
+      "perturbation_id": "P2B_01",
+      "axis": "Axis_2B_Immune_Visibility",
+      "target_module": "Model_R/callens_maurin/l1_immune_layer",
+      "target_symbol_or_compound": "IFNG",
+      "perturbation_kind": "cytokine",
+      "decoder": "parse",
+      "decoder_family": "Cytokines",
+      "decoder_n_output_genes": 18330,
+      "benchmark_reference_split": "Parse:Unseen Perturbation",
+      "decoder_unseen_pearson_delta": 0.16,
+      "decoder_meanshift_pearson_delta": 0.06,
+      "decoder_gain_over_meanshift": 0.1,
+      "low_generalization_flag": true,
+      "requires_multi_decoder_concordance": true,
+      "concordance_partner_id": "P2B_02",
+      "controls_bundled_in_hf": false,
+      "kg_sentences_verified": true,
+      "kg_sentences_length_chars": 3532,
+      "in_target_decoder_vocab": true,
+      "in_d4_epigenetics_catalog": false,
+      "encode_chromatin_anchor": {
+        "biosample": "K562",
+        "H3K36me3_ChIP_released": 2,
+        "H3K36me3_accessions": [
+          "ENCSR000DWB",
+          "ENCSR000AKR"
+        ],
+        "H3K27me3_ChIP_released": 2,
+        "H3K27me3_accessions": [
+          "ENCSR000EWB",
+          "ENCSR000AKQ"
+        ],
+        "WGBS_released": 1,
+        "WGBS_accessions": [
+          "ENCSR765JPC"
+        ]
+      },
+      "encode_anchor_short": "K562(H3K36me3:2,H3K27me3:2,WGBS:1)",
+      "expected_pathway_direction": "canonical IFN-gamma upregulation of MHC-I (B2M/HLA-A/B/C/TAP1/2) + STAT1 + CD274",
+      "kill_criterion": "Fails Mean-Shift rival or fails positive antigen_visibility_delta",
+      "meanshift_rival_spec": {
+        "baseline_file": "decoders/parse/mean_delta_global.json",
+        "min_rival_margin_z": 2.0,
+        "min_abs_residual_lfc": 0.15,
+        "max_abs_log_effect_g": 1.0,
+        "calibration_slope_alpha": 0.25,
+        "freeze_wall_compliant": true
+      },
+      "prompt_template_mode": "cytokine_gene_kg_sentence"
+    },
+    {
+      "perturbation_id": "P2B_02",
+      "axis": "Axis_2B_Immune_Visibility",
+      "target_module": "Model_R/callens_maurin/l1_immune_layer",
+      "target_symbol_or_compound": "IFNG",
+      "perturbation_kind": "tme_axis",
+      "decoder": "tisch",
+      "decoder_family": "Clinical Tumor Microenvironment",
+      "decoder_n_output_genes": 18542,
+      "benchmark_reference_split": "TISCH:Cross-Study",
+      "decoder_unseen_pearson_delta": 0.28,
+      "decoder_meanshift_pearson_delta": 0.05,
+      "decoder_gain_over_meanshift": 0.23,
+      "low_generalization_flag": true,
+      "requires_multi_decoder_concordance": true,
+      "concordance_partner_id": "P2B_01",
+      "controls_bundled_in_hf": false,
+      "kg_sentences_verified": true,
+      "kg_sentences_length_chars": 3532,
+      "in_target_decoder_vocab": true,
+      "in_d4_epigenetics_catalog": false,
+      "encode_chromatin_anchor": {
+        "biosample": "K562",
+        "H3K36me3_ChIP_released": 2,
+        "H3K36me3_accessions": [
+          "ENCSR000DWB",
+          "ENCSR000AKR"
+        ],
+        "H3K27me3_ChIP_released": 2,
+        "H3K27me3_accessions": [
+          "ENCSR000EWB",
+          "ENCSR000AKQ"
+        ],
+        "WGBS_released": 1,
+        "WGBS_accessions": [
+          "ENCSR765JPC"
+        ]
+      },
+      "encode_anchor_short": "K562(H3K36me3:2,H3K27me3:2,WGBS:1)",
+      "expected_pathway_direction": "TME IFN-gamma concordance partner for Parse P2B_01 (TISCH:Cross-Study=0.28 mandatory concordance)",
+      "kill_criterion": "Discordant antigen_visibility_delta sign vs Parse P2B_01 or fails Mean-Shift rival",
+      "meanshift_rival_spec": {
+        "baseline_file": "decoders/tisch/mean_delta_global.json",
+        "min_rival_margin_z": 2.0,
+        "min_abs_residual_lfc": 0.15,
+        "max_abs_log_effect_g": 1.0,
+        "calibration_slope_alpha": 0.25,
+        "freeze_wall_compliant": true
+      },
+      "prompt_template_mode": "tisch_tme_plain_or_kg_axis"
+    },
+    {
+      "perturbation_id": "P2B_03",
+      "axis": "Axis_2B_Immune_Visibility",
+      "target_module": "Model_R/callens_maurin/l1_immune_layer",
+      "target_symbol_or_compound": "B2M",
+      "perturbation_kind": "cytokine",
+      "decoder": "parse",
+      "decoder_family": "Cytokines",
+      "decoder_n_output_genes": 18330,
+      "benchmark_reference_split": "Parse:Unseen Perturbation",
+      "decoder_unseen_pearson_delta": 0.16,
+      "decoder_meanshift_pearson_delta": 0.06,
+      "decoder_gain_over_meanshift": 0.1,
+      "low_generalization_flag": true,
+      "requires_multi_decoder_concordance": true,
+      "concordance_partner_id": "P2B_04",
+      "controls_bundled_in_hf": false,
+      "kg_sentences_verified": true,
+      "kg_sentences_length_chars": 2120,
+      "in_target_decoder_vocab": true,
+      "in_d4_epigenetics_catalog": false,
+      "encode_chromatin_anchor": {
+        "biosample": "K562",
+        "H3K36me3_ChIP_released": 2,
+        "H3K36me3_accessions": [
+          "ENCSR000DWB",
+          "ENCSR000AKR"
+        ],
+        "H3K27me3_ChIP_released": 2,
+        "H3K27me3_accessions": [
+          "ENCSR000EWB",
+          "ENCSR000AKQ"
+        ],
+        "WGBS_released": 1,
+        "WGBS_accessions": [
+          "ENCSR765JPC"
+        ]
+      },
+      "encode_anchor_short": "K562(H3K36me3:2,H3K27me3:2,WGBS:1)",
+      "expected_pathway_direction": "MHC-I light-chain immune-visibility axis (routed to parse because B2M absent in k562/hepg2)",
+      "kill_criterion": "Fails Mean-Shift rival or discordant sign vs TISCH P2B_04",
+      "meanshift_rival_spec": {
+        "baseline_file": "decoders/parse/mean_delta_global.json",
+        "min_rival_margin_z": 2.0,
+        "min_abs_residual_lfc": 0.15,
+        "max_abs_log_effect_g": 1.0,
+        "calibration_slope_alpha": 0.25,
+        "freeze_wall_compliant": true
+      },
+      "prompt_template_mode": "cytokine_gene_kg_sentence"
+    },
+    {
+      "perturbation_id": "P2B_04",
+      "axis": "Axis_2B_Immune_Visibility",
+      "target_module": "Model_R/callens_maurin/l1_immune_layer",
+      "target_symbol_or_compound": "B2M",
+      "perturbation_kind": "tme_axis",
+      "decoder": "tisch",
+      "decoder_family": "Clinical Tumor Microenvironment",
+      "decoder_n_output_genes": 18542,
+      "benchmark_reference_split": "TISCH:Cross-Study",
+      "decoder_unseen_pearson_delta": 0.28,
+      "decoder_meanshift_pearson_delta": 0.05,
+      "decoder_gain_over_meanshift": 0.23,
+      "low_generalization_flag": true,
+      "requires_multi_decoder_concordance": true,
+      "concordance_partner_id": "P2B_03",
+      "controls_bundled_in_hf": false,
+      "kg_sentences_verified": true,
+      "kg_sentences_length_chars": 2120,
+      "in_target_decoder_vocab": true,
+      "in_d4_epigenetics_catalog": false,
+      "encode_chromatin_anchor": {
+        "biosample": "K562",
+        "H3K36me3_ChIP_released": 2,
+        "H3K36me3_accessions": [
+          "ENCSR000DWB",
+          "ENCSR000AKR"
+        ],
+        "H3K27me3_ChIP_released": 2,
+        "H3K27me3_accessions": [
+          "ENCSR000EWB",
+          "ENCSR000AKQ"
+        ],
+        "WGBS_released": 1,
+        "WGBS_accessions": [
+          "ENCSR765JPC"
+        ]
+      },
+      "encode_anchor_short": "K562(H3K36me3:2,H3K27me3:2,WGBS:1)",
+      "expected_pathway_direction": "TME B2M MHC-I concordance partner for Parse P2B_03 (TISCH:Cross-Study=0.28 caution)",
+      "kill_criterion": "Discordant antigen_visibility_delta sign vs Parse P2B_03 or fails Mean-Shift rival",
+      "meanshift_rival_spec": {
+        "baseline_file": "decoders/tisch/mean_delta_global.json",
+        "min_rival_margin_z": 2.0,
+        "min_abs_residual_lfc": 0.15,
+        "max_abs_log_effect_g": 1.0,
+        "calibration_slope_alpha": 0.25,
+        "freeze_wall_compliant": true
+      },
+      "prompt_template_mode": "tisch_tme_plain_or_kg_axis"
+    },
+    {
+      "perturbation_id": "P2B_05",
+      "axis": "Axis_2B_Immune_Visibility",
+      "target_module": "Model_R/callens_maurin/l1_immune_layer",
+      "target_symbol_or_compound": "HLA-A",
+      "perturbation_kind": "cytokine",
+      "decoder": "parse",
+      "decoder_family": "Cytokines",
+      "decoder_n_output_genes": 18330,
+      "benchmark_reference_split": "Parse:Unseen Perturbation",
+      "decoder_unseen_pearson_delta": 0.16,
+      "decoder_meanshift_pearson_delta": 0.06,
+      "decoder_gain_over_meanshift": 0.1,
+      "low_generalization_flag": true,
+      "requires_multi_decoder_concordance": true,
+      "concordance_partner_id": "P2B_06",
+      "controls_bundled_in_hf": false,
+      "kg_sentences_verified": true,
+      "kg_sentences_length_chars": 3039,
+      "in_target_decoder_vocab": true,
+      "in_d4_epigenetics_catalog": false,
+      "encode_chromatin_anchor": {
+        "biosample": "K562",
+        "H3K36me3_ChIP_released": 2,
+        "H3K36me3_accessions": [
+          "ENCSR000DWB",
+          "ENCSR000AKR"
+        ],
+        "H3K27me3_ChIP_released": 2,
+        "H3K27me3_accessions": [
+          "ENCSR000EWB",
+          "ENCSR000AKQ"
+        ],
+        "WGBS_released": 1,
+        "WGBS_accessions": [
+          "ENCSR765JPC"
+        ]
+      },
+      "encode_anchor_short": "K562(H3K36me3:2,H3K27me3:2,WGBS:1)",
+      "expected_pathway_direction": "MHC-I heavy-chain immune-visibility axis (absent in all 6 CRISPR decoders; verified in parse/tisch)",
+      "kill_criterion": "Fails Mean-Shift rival or discordant sign vs TISCH P2B_06",
+      "meanshift_rival_spec": {
+        "baseline_file": "decoders/parse/mean_delta_global.json",
+        "min_rival_margin_z": 2.0,
+        "min_abs_residual_lfc": 0.15,
+        "max_abs_log_effect_g": 1.0,
+        "calibration_slope_alpha": 0.25,
+        "freeze_wall_compliant": true
+      },
+      "prompt_template_mode": "cytokine_gene_kg_sentence"
+    },
+    {
+      "perturbation_id": "P2B_06",
+      "axis": "Axis_2B_Immune_Visibility",
+      "target_module": "Model_R/callens_maurin/l1_immune_layer",
+      "target_symbol_or_compound": "HLA-A",
+      "perturbation_kind": "tme_axis",
+      "decoder": "tisch",
+      "decoder_family": "Clinical Tumor Microenvironment",
+      "decoder_n_output_genes": 18542,
+      "benchmark_reference_split": "TISCH:Cross-Study",
+      "decoder_unseen_pearson_delta": 0.28,
+      "decoder_meanshift_pearson_delta": 0.05,
+      "decoder_gain_over_meanshift": 0.23,
+      "low_generalization_flag": true,
+      "requires_multi_decoder_concordance": true,
+      "concordance_partner_id": "P2B_05",
+      "controls_bundled_in_hf": false,
+      "kg_sentences_verified": true,
+      "kg_sentences_length_chars": 3039,
+      "in_target_decoder_vocab": true,
+      "in_d4_epigenetics_catalog": false,
+      "encode_chromatin_anchor": {
+        "biosample": "K562",
+        "H3K36me3_ChIP_released": 2,
+        "H3K36me3_accessions": [
+          "ENCSR000DWB",
+          "ENCSR000AKR"
+        ],
+        "H3K27me3_ChIP_released": 2,
+        "H3K27me3_accessions": [
+          "ENCSR000EWB",
+          "ENCSR000AKQ"
+        ],
+        "WGBS_released": 1,
+        "WGBS_accessions": [
+          "ENCSR765JPC"
+        ]
+      },
+      "encode_anchor_short": "K562(H3K36me3:2,H3K27me3:2,WGBS:1)",
+      "expected_pathway_direction": "TME HLA-A concordance partner for Parse P2B_05 (TISCH:Cross-Study=0.28 caution)",
+      "kill_criterion": "Discordant antigen_visibility_delta sign vs Parse P2B_05 or fails Mean-Shift rival",
+      "meanshift_rival_spec": {
+        "baseline_file": "decoders/tisch/mean_delta_global.json",
+        "min_rival_margin_z": 2.0,
+        "min_abs_residual_lfc": 0.15,
+        "max_abs_log_effect_g": 1.0,
+        "calibration_slope_alpha": 0.25,
+        "freeze_wall_compliant": true
+      },
+      "prompt_template_mode": "tisch_tme_plain_or_kg_axis"
+    },
+    {
+      "perturbation_id": "P2B_07",
+      "axis": "Axis_2B_Immune_Visibility",
+      "target_module": "Model_R/callens_maurin/l1_immune_layer",
+      "target_symbol_or_compound": "GPNMB",
+      "perturbation_kind": "tme_axis",
+      "decoder": "tisch",
+      "decoder_family": "Clinical Tumor Microenvironment",
+      "decoder_n_output_genes": 18542,
+      "benchmark_reference_split": "TISCH:Cross-Study",
+      "decoder_unseen_pearson_delta": 0.28,
+      "decoder_meanshift_pearson_delta": 0.05,
+      "decoder_gain_over_meanshift": 0.23,
+      "low_generalization_flag": true,
+      "requires_multi_decoder_concordance": true,
+      "concordance_partner_id": "P2B_08",
+      "controls_bundled_in_hf": false,
+      "kg_sentences_verified": true,
+      "kg_sentences_length_chars": 382,
+      "in_target_decoder_vocab": true,
+      "in_d4_epigenetics_catalog": false,
+      "encode_chromatin_anchor": {
+        "biosample": "K562",
+        "H3K36me3_ChIP_released": 2,
+        "H3K36me3_accessions": [
+          "ENCSR000DWB",
+          "ENCSR000AKR"
+        ],
+        "H3K27me3_ChIP_released": 2,
+        "H3K27me3_accessions": [
+          "ENCSR000EWB",
+          "ENCSR000AKQ"
+        ],
+        "WGBS_released": 1,
+        "WGBS_accessions": [
+          "ENCSR765JPC"
+        ]
+      },
+      "encode_anchor_short": "K562(H3K36me3:2,H3K27me3:2,WGBS:1)",
+      "expected_pathway_direction": "CAR-T / myeloid-tumor immune-visibility axis (Model R; TISCH:Cross-Study=0.28 requires Parse concordance)",
+      "kill_criterion": "Discordant antigen_visibility_delta sign vs Parse P2B_08 or fails Mean-Shift rival",
+      "meanshift_rival_spec": {
+        "baseline_file": "decoders/tisch/mean_delta_global.json",
+        "min_rival_margin_z": 2.0,
+        "min_abs_residual_lfc": 0.15,
+        "max_abs_log_effect_g": 1.0,
+        "calibration_slope_alpha": 0.25,
+        "freeze_wall_compliant": true
+      },
+      "prompt_template_mode": "tisch_tme_plain_or_kg_axis"
+    },
+    {
+      "perturbation_id": "P2B_08",
+      "axis": "Axis_2B_Immune_Visibility",
+      "target_module": "Model_R/callens_maurin/l1_immune_layer",
+      "target_symbol_or_compound": "GPNMB",
+      "perturbation_kind": "cytokine",
+      "decoder": "parse",
+      "decoder_family": "Cytokines",
+      "decoder_n_output_genes": 18330,
+      "benchmark_reference_split": "Parse:Unseen Perturbation",
+      "decoder_unseen_pearson_delta": 0.16,
+      "decoder_meanshift_pearson_delta": 0.06,
+      "decoder_gain_over_meanshift": 0.1,
+      "low_generalization_flag": true,
+      "requires_multi_decoder_concordance": true,
+      "concordance_partner_id": "P2B_07",
+      "controls_bundled_in_hf": false,
+      "kg_sentences_verified": true,
+      "kg_sentences_length_chars": 382,
+      "in_target_decoder_vocab": true,
+      "in_d4_epigenetics_catalog": false,
+      "encode_chromatin_anchor": {
+        "biosample": "K562",
+        "H3K36me3_ChIP_released": 2,
+        "H3K36me3_accessions": [
+          "ENCSR000DWB",
+          "ENCSR000AKR"
+        ],
+        "H3K27me3_ChIP_released": 2,
+        "H3K27me3_accessions": [
+          "ENCSR000EWB",
+          "ENCSR000AKQ"
+        ],
+        "WGBS_released": 1,
+        "WGBS_accessions": [
+          "ENCSR765JPC"
+        ]
+      },
+      "encode_anchor_short": "K562(H3K36me3:2,H3K27me3:2,WGBS:1)",
+      "expected_pathway_direction": "Parse concordance partner for TISCH GPNMB P2B_07",
+      "kill_criterion": "Fails Mean-Shift rival or discordant sign vs TISCH P2B_07",
+      "meanshift_rival_spec": {
+        "baseline_file": "decoders/parse/mean_delta_global.json",
+        "min_rival_margin_z": 2.0,
+        "min_abs_residual_lfc": 0.15,
+        "max_abs_log_effect_g": 1.0,
+        "calibration_slope_alpha": 0.25,
+        "freeze_wall_compliant": true
+      },
+      "prompt_template_mode": "cytokine_gene_kg_sentence"
+    },
+    {
+      "perturbation_id": "P2B_09",
+      "axis": "Axis_2B_Immune_Visibility",
+      "target_module": "Model_R/callens_maurin/l1_immune_layer",
+      "target_symbol_or_compound": "JAK1",
+      "perturbation_kind": "crispr_kd",
+      "decoder": "k562",
+      "decoder_family": "CRISPR Genetic (Nadig/Replogle)",
+      "decoder_n_output_genes": 18238,
+      "benchmark_reference_split": "Nadig/Replogle K562:Unseen Perturbation",
+      "decoder_unseen_pearson_delta": 0.45,
+      "decoder_meanshift_pearson_delta": 0.34,
+      "decoder_gain_over_meanshift": 0.11,
+      "low_generalization_flag": false,
+      "requires_multi_decoder_concordance": false,
+      "concordance_partner_id": "P2B_11",
+      "controls_bundled_in_hf": true,
+      "kg_sentences_verified": true,
+      "kg_sentences_length_chars": 3357,
+      "in_target_decoder_vocab": true,
+      "in_d4_epigenetics_catalog": false,
+      "encode_chromatin_anchor": {
+        "biosample": "K562",
+        "H3K36me3_ChIP_released": 2,
+        "H3K36me3_accessions": [
+          "ENCSR000DWB",
+          "ENCSR000AKR"
+        ],
+        "H3K27me3_ChIP_released": 2,
+        "H3K27me3_accessions": [
+          "ENCSR000EWB",
+          "ENCSR000AKQ"
+        ],
+        "WGBS_released": 1,
+        "WGBS_accessions": [
+          "ENCSR765JPC"
+        ]
+      },
+      "encode_anchor_short": "K562(H3K36me3:2,H3K27me3:2,WGBS:1)",
+      "expected_pathway_direction": "IFN-gamma proximal kinase KD; blunts STAT1/NLRC5/CD274 signaling (note: MHC-I absent in k562)",
+      "kill_criterion": "Fails Mean-Shift rival (|z|<2.0 or |residual_LFC|<0.15)",
+      "meanshift_rival_spec": {
+        "baseline_file": "decoders/k562/mean_delta_global.json",
+        "min_rival_margin_z": 2.0,
+        "min_abs_residual_lfc": 0.15,
+        "max_abs_log_effect_g": 1.0,
+        "calibration_slope_alpha": 0.25,
+        "freeze_wall_compliant": true
+      },
+      "prompt_template_mode": "crispr_gene_knockdown_kg_sentence"
+    },
+    {
+      "perturbation_id": "P2B_10",
+      "axis": "Axis_2B_Immune_Visibility",
+      "target_module": "Model_R/callens_maurin/l1_immune_layer",
+      "target_symbol_or_compound": "JAK2",
+      "perturbation_kind": "crispr_kd",
+      "decoder": "k562",
+      "decoder_family": "CRISPR Genetic (Nadig/Replogle)",
+      "decoder_n_output_genes": 18238,
+      "benchmark_reference_split": "Nadig/Replogle K562:Unseen Perturbation",
+      "decoder_unseen_pearson_delta": 0.45,
+      "decoder_meanshift_pearson_delta": 0.34,
+      "decoder_gain_over_meanshift": 0.11,
+      "low_generalization_flag": false,
+      "requires_multi_decoder_concordance": false,
+      "concordance_partner_id": "P2B_11",
+      "controls_bundled_in_hf": true,
+      "kg_sentences_verified": true,
+      "kg_sentences_length_chars": 3393,
+      "in_target_decoder_vocab": true,
+      "in_d4_epigenetics_catalog": false,
+      "encode_chromatin_anchor": {
+        "biosample": "K562",
+        "H3K36me3_ChIP_released": 2,
+        "H3K36me3_accessions": [
+          "ENCSR000DWB",
+          "ENCSR000AKR"
+        ],
+        "H3K27me3_ChIP_released": 2,
+        "H3K27me3_accessions": [
+          "ENCSR000EWB",
+          "ENCSR000AKQ"
+        ],
+        "WGBS_released": 1,
+        "WGBS_accessions": [
+          "ENCSR765JPC"
+        ]
+      },
+      "encode_anchor_short": "K562(H3K36me3:2,H3K27me3:2,WGBS:1)",
+      "expected_pathway_direction": "JAK2 IFN-gamma/myeloid CHIP kinase KD; shifts proliferation and STAT1/CD274",
+      "kill_criterion": "Fails Mean-Shift rival (|z|<2.0 or |residual_LFC|<0.15)",
+      "meanshift_rival_spec": {
+        "baseline_file": "decoders/k562/mean_delta_global.json",
+        "min_rival_margin_z": 2.0,
+        "min_abs_residual_lfc": 0.15,
+        "max_abs_log_effect_g": 1.0,
+        "calibration_slope_alpha": 0.25,
+        "freeze_wall_compliant": true
+      },
+      "prompt_template_mode": "crispr_gene_knockdown_kg_sentence"
+    },
+    {
+      "perturbation_id": "P2B_11",
+      "axis": "Axis_2B_Immune_Visibility",
+      "target_module": "Model_R/callens_maurin/l1_immune_layer",
+      "target_symbol_or_compound": "STAT1",
+      "perturbation_kind": "cytokine",
+      "decoder": "parse",
+      "decoder_family": "Cytokines",
+      "decoder_n_output_genes": 18330,
+      "benchmark_reference_split": "Parse:Unseen Perturbation",
+      "decoder_unseen_pearson_delta": 0.16,
+      "decoder_meanshift_pearson_delta": 0.06,
+      "decoder_gain_over_meanshift": 0.1,
+      "low_generalization_flag": true,
+      "requires_multi_decoder_concordance": true,
+      "concordance_partner_id": "P2B_12",
+      "controls_bundled_in_hf": false,
+      "kg_sentences_verified": true,
+      "kg_sentences_length_chars": 2711,
+      "in_target_decoder_vocab": true,
+      "in_d4_epigenetics_catalog": false,
+      "encode_chromatin_anchor": {
+        "biosample": "K562",
+        "H3K36me3_ChIP_released": 2,
+        "H3K36me3_accessions": [
+          "ENCSR000DWB",
+          "ENCSR000AKR"
+        ],
+        "H3K27me3_ChIP_released": 2,
+        "H3K27me3_accessions": [
+          "ENCSR000EWB",
+          "ENCSR000AKQ"
+        ],
+        "WGBS_released": 1,
+        "WGBS_accessions": [
+          "ENCSR765JPC"
+        ]
+      },
+      "encode_anchor_short": "K562(H3K36me3:2,H3K27me3:2,WGBS:1)",
+      "expected_pathway_direction": "IFN-gamma transcriptional effector; positive MHC-I and CD274 co-regulation",
+      "kill_criterion": "Fails Mean-Shift rival or discordant sign vs TISCH CD274 P2B_12",
+      "meanshift_rival_spec": {
+        "baseline_file": "decoders/parse/mean_delta_global.json",
+        "min_rival_margin_z": 2.0,
+        "min_abs_residual_lfc": 0.15,
+        "max_abs_log_effect_g": 1.0,
+        "calibration_slope_alpha": 0.25,
+        "freeze_wall_compliant": true
+      },
+      "prompt_template_mode": "cytokine_gene_kg_sentence"
+    },
+    {
+      "perturbation_id": "P2B_12",
+      "axis": "Axis_2B_Immune_Visibility",
+      "target_module": "Model_R/callens_maurin/l1_immune_layer",
+      "target_symbol_or_compound": "CD274",
+      "perturbation_kind": "tme_axis",
+      "decoder": "tisch",
+      "decoder_family": "Clinical Tumor Microenvironment",
+      "decoder_n_output_genes": 18542,
+      "benchmark_reference_split": "TISCH:Cross-Study",
+      "decoder_unseen_pearson_delta": 0.28,
+      "decoder_meanshift_pearson_delta": 0.05,
+      "decoder_gain_over_meanshift": 0.23,
+      "low_generalization_flag": true,
+      "requires_multi_decoder_concordance": true,
+      "concordance_partner_id": "P2B_11",
+      "controls_bundled_in_hf": false,
+      "kg_sentences_verified": true,
+      "kg_sentences_length_chars": 3327,
+      "in_target_decoder_vocab": true,
+      "in_d4_epigenetics_catalog": false,
+      "encode_chromatin_anchor": {
+        "biosample": "K562",
+        "H3K36me3_ChIP_released": 2,
+        "H3K36me3_accessions": [
+          "ENCSR000DWB",
+          "ENCSR000AKR"
+        ],
+        "H3K27me3_ChIP_released": 2,
+        "H3K27me3_accessions": [
+          "ENCSR000EWB",
+          "ENCSR000AKQ"
+        ],
+        "WGBS_released": 1,
+        "WGBS_accessions": [
+          "ENCSR765JPC"
+        ]
+      },
+      "encode_anchor_short": "K562(H3K36me3:2,H3K27me3:2,WGBS:1)",
+      "expected_pathway_direction": "PD-L1 checkpoint TME axis (TISCH:Cross-Study=0.28 requires concordance with Parse STAT1/IFNG)",
+      "kill_criterion": "Discordant sign vs Parse STAT1 P2B_11 or fails Mean-Shift rival",
+      "meanshift_rival_spec": {
+        "baseline_file": "decoders/tisch/mean_delta_global.json",
+        "min_rival_margin_z": 2.0,
+        "min_abs_residual_lfc": 0.15,
+        "max_abs_log_effect_g": 1.0,
+        "calibration_slope_alpha": 0.25,
+        "freeze_wall_compliant": true
+      },
+      "prompt_template_mode": "tisch_tme_plain_or_kg_axis"
+    },
+    {
+      "perturbation_id": "P2C_01",
+      "axis": "Axis_2C_Aspirin_Metastasis_Inflammatory",
+      "target_module": "S3/l1_metastasis_progression",
+      "target_symbol_or_compound": "PTGS1",
+      "perturbation_kind": "crispr_kd",
+      "decoder": "k562",
+      "decoder_family": "CRISPR Genetic (Nadig/Replogle)",
+      "decoder_n_output_genes": 18238,
+      "benchmark_reference_split": "Nadig/Replogle K562:Unseen Perturbation",
+      "decoder_unseen_pearson_delta": 0.45,
+      "decoder_meanshift_pearson_delta": 0.34,
+      "decoder_gain_over_meanshift": 0.11,
+      "low_generalization_flag": false,
+      "requires_multi_decoder_concordance": false,
+      "concordance_partner_id": "P2C_07",
+      "controls_bundled_in_hf": true,
+      "kg_sentences_verified": true,
+      "kg_sentences_length_chars": 3282,
+      "in_target_decoder_vocab": true,
+      "in_d4_epigenetics_catalog": false,
+      "encode_chromatin_anchor": {
+        "biosample": "K562",
+        "H3K36me3_ChIP_released": 2,
+        "H3K36me3_accessions": [
+          "ENCSR000DWB",
+          "ENCSR000AKR"
+        ],
+        "H3K27me3_ChIP_released": 2,
+        "H3K27me3_accessions": [
+          "ENCSR000EWB",
+          "ENCSR000AKQ"
+        ],
+        "WGBS_released": 1,
+        "WGBS_accessions": [
+          "ENCSR765JPC"
+        ]
+      },
+      "encode_anchor_short": "K562(H3K36me3:2,H3K27me3:2,WGBS:1)",
+      "expected_pathway_direction": "COX-1 genetic KD comparator for Aspirin platelet-thromboxane hypothesis",
+      "kill_criterion": "Fails Mean-Shift rival (|z|<2.0 or |residual_LFC|<0.15)",
+      "meanshift_rival_spec": {
+        "baseline_file": "decoders/k562/mean_delta_global.json",
+        "min_rival_margin_z": 2.0,
+        "min_abs_residual_lfc": 0.15,
+        "max_abs_log_effect_g": 1.0,
+        "calibration_slope_alpha": 0.25,
+        "freeze_wall_compliant": true
+      },
+      "prompt_template_mode": "crispr_gene_knockdown_kg_sentence"
+    },
+    {
+      "perturbation_id": "P2C_02",
+      "axis": "Axis_2C_Aspirin_Metastasis_Inflammatory",
+      "target_module": "S3/l1_metastasis_progression",
+      "target_symbol_or_compound": "PTGS2",
+      "perturbation_kind": "crispr_kd",
+      "decoder": "hepg2",
+      "decoder_family": "CRISPR Genetic (Nadig/Replogle)",
+      "decoder_n_output_genes": 18238,
+      "benchmark_reference_split": "Nadig/Replogle HepG2:Unseen Perturbation",
+      "decoder_unseen_pearson_delta": 0.57,
+      "decoder_meanshift_pearson_delta": 0.44,
+      "decoder_gain_over_meanshift": 0.13,
+      "low_generalization_flag": false,
+      "requires_multi_decoder_concordance": false,
+      "concordance_partner_id": "P2C_09",
+      "controls_bundled_in_hf": false,
+      "kg_sentences_verified": true,
+      "kg_sentences_length_chars": 2219,
+      "in_target_decoder_vocab": true,
+      "in_d4_epigenetics_catalog": false,
+      "encode_chromatin_anchor": {
+        "biosample": "HepG2",
+        "H3K36me3_ChIP_released": 2,
+        "H3K36me3_accessions": [
+          "ENCSR000DUD",
+          "ENCSR000AMB"
+        ],
+        "H3K27me3_ChIP_released": 2,
+        "H3K27me3_accessions": [
+          "ENCSR000DUE",
+          "ENCSR000AOL"
+        ],
+        "WGBS_released": 2,
+        "WGBS_accessions": [
+          "ENCSR786DCL",
+          "ENCSR881XOU"
+        ]
+      },
+      "encode_anchor_short": "HepG2(H3K36me3:2,H3K27me3:2,WGBS:2)",
+      "expected_pathway_direction": "COX-2 genetic KD comparator for Celecoxib/Aspirin epithelial inflammatory hypothesis",
+      "kill_criterion": "Fails Mean-Shift rival (|z|<2.0 or |residual_LFC|<0.15)",
+      "meanshift_rival_spec": {
+        "baseline_file": "decoders/hepg2/mean_delta_global.json",
+        "min_rival_margin_z": 2.0,
+        "min_abs_residual_lfc": 0.15,
+        "max_abs_log_effect_g": 1.0,
+        "calibration_slope_alpha": 0.25,
+        "freeze_wall_compliant": true
+      },
+      "prompt_template_mode": "crispr_gene_knockdown_kg_sentence"
+    },
+    {
+      "perturbation_id": "P2C_03",
+      "axis": "Axis_2C_Aspirin_Metastasis_Inflammatory",
+      "target_module": "S3/l1_metastasis_progression",
+      "target_symbol_or_compound": "TP53",
+      "perturbation_kind": "crispr_kd",
+      "decoder": "k562",
+      "decoder_family": "CRISPR Genetic (Nadig/Replogle)",
+      "decoder_n_output_genes": 18238,
+      "benchmark_reference_split": "Nadig/Replogle K562:Unseen Perturbation",
+      "decoder_unseen_pearson_delta": 0.45,
+      "decoder_meanshift_pearson_delta": 0.34,
+      "decoder_gain_over_meanshift": 0.11,
+      "low_generalization_flag": false,
+      "requires_multi_decoder_concordance": false,
+      "concordance_partner_id": null,
+      "controls_bundled_in_hf": true,
+      "kg_sentences_verified": true,
+      "kg_sentences_length_chars": 2161,
+      "in_target_decoder_vocab": true,
+      "in_d4_epigenetics_catalog": false,
+      "encode_chromatin_anchor": {
+        "biosample": "K562",
+        "H3K36me3_ChIP_released": 2,
+        "H3K36me3_accessions": [
+          "ENCSR000DWB",
+          "ENCSR000AKR"
+        ],
+        "H3K27me3_ChIP_released": 2,
+        "H3K27me3_accessions": [
+          "ENCSR000EWB",
+          "ENCSR000AKQ"
+        ],
+        "WGBS_released": 1,
+        "WGBS_accessions": [
+          "ENCSR765JPC"
+        ]
+      },
+      "encode_anchor_short": "K562(H3K36me3:2,H3K27me3:2,WGBS:1)",
+      "expected_pathway_direction": "CDKN1A/arrest collapse and proliferation gain (canonical metastasis/FGA gatekeeper)",
+      "kill_criterion": "Fails Mean-Shift rival or fails expected positive proliferation residual",
+      "meanshift_rival_spec": {
+        "baseline_file": "decoders/k562/mean_delta_global.json",
+        "min_rival_margin_z": 2.0,
+        "min_abs_residual_lfc": 0.15,
+        "max_abs_log_effect_g": 1.0,
+        "calibration_slope_alpha": 0.25,
+        "freeze_wall_compliant": true
+      },
+      "prompt_template_mode": "crispr_gene_knockdown_kg_sentence"
+    },
+    {
+      "perturbation_id": "P2C_04",
+      "axis": "Axis_2C_Aspirin_Metastasis_Inflammatory",
+      "target_module": "S3/l1_metastasis_progression",
+      "target_symbol_or_compound": "NOTCH1",
+      "perturbation_kind": "crispr_kd",
+      "decoder": "k562",
+      "decoder_family": "CRISPR Genetic (Nadig/Replogle)",
+      "decoder_n_output_genes": 18238,
+      "benchmark_reference_split": "Nadig/Replogle K562:Unseen Perturbation",
+      "decoder_unseen_pearson_delta": 0.45,
+      "decoder_meanshift_pearson_delta": 0.34,
+      "decoder_gain_over_meanshift": 0.11,
+      "low_generalization_flag": false,
+      "requires_multi_decoder_concordance": false,
+      "concordance_partner_id": null,
+      "controls_bundled_in_hf": true,
+      "kg_sentences_verified": true,
+      "kg_sentences_length_chars": 1674,
+      "in_target_decoder_vocab": true,
+      "in_d4_epigenetics_catalog": false,
+      "encode_chromatin_anchor": {
+        "biosample": "K562",
+        "H3K36me3_ChIP_released": 2,
+        "H3K36me3_accessions": [
+          "ENCSR000DWB",
+          "ENCSR000AKR"
+        ],
+        "H3K27me3_ChIP_released": 2,
+        "H3K27me3_accessions": [
+          "ENCSR000EWB",
+          "ENCSR000AKQ"
+        ],
+        "WGBS_released": 1,
+        "WGBS_accessions": [
+          "ENCSR765JPC"
+        ]
+      },
+      "encode_anchor_short": "K562(H3K36me3:2,H3K27me3:2,WGBS:1)",
+      "expected_pathway_direction": "clonal competition driver transcriptional program shift",
+      "kill_criterion": "Fails Mean-Shift rival (|z|<2.0 or |residual_LFC|<0.15)",
+      "meanshift_rival_spec": {
+        "baseline_file": "decoders/k562/mean_delta_global.json",
+        "min_rival_margin_z": 2.0,
+        "min_abs_residual_lfc": 0.15,
+        "max_abs_log_effect_g": 1.0,
+        "calibration_slope_alpha": 0.25,
+        "freeze_wall_compliant": true
+      },
+      "prompt_template_mode": "crispr_gene_knockdown_kg_sentence"
+    },
+    {
+      "perturbation_id": "P2C_05",
+      "axis": "Axis_2C_Aspirin_Metastasis_Inflammatory",
+      "target_module": "S3/l1_metastasis_progression",
+      "target_symbol_or_compound": "MYC",
+      "perturbation_kind": "crispr_kd",
+      "decoder": "k562",
+      "decoder_family": "CRISPR Genetic (Nadig/Replogle)",
+      "decoder_n_output_genes": 18238,
+      "benchmark_reference_split": "Nadig/Replogle K562:Unseen Perturbation",
+      "decoder_unseen_pearson_delta": 0.45,
+      "decoder_meanshift_pearson_delta": 0.34,
+      "decoder_gain_over_meanshift": 0.11,
+      "low_generalization_flag": false,
+      "requires_multi_decoder_concordance": false,
+      "concordance_partner_id": null,
+      "controls_bundled_in_hf": true,
+      "kg_sentences_verified": true,
+      "kg_sentences_length_chars": 1781,
+      "in_target_decoder_vocab": true,
+      "in_d4_epigenetics_catalog": false,
+      "encode_chromatin_anchor": {
+        "biosample": "K562",
+        "H3K36me3_ChIP_released": 2,
+        "H3K36me3_accessions": [
+          "ENCSR000DWB",
+          "ENCSR000AKR"
+        ],
+        "H3K27me3_ChIP_released": 2,
+        "H3K27me3_accessions": [
+          "ENCSR000EWB",
+          "ENCSR000AKQ"
+        ],
+        "WGBS_released": 1,
+        "WGBS_accessions": [
+          "ENCSR765JPC"
+        ]
+      },
+      "encode_anchor_short": "K562(H3K36me3:2,H3K27me3:2,WGBS:1)",
+      "expected_pathway_direction": "strong antiproliferative positive control (matches official CellGemma README example)",
+      "kill_criterion": "Fails Mean-Shift rival or fails negative residual_delta_prolif < -0.15 (hard runner sanity check)",
+      "meanshift_rival_spec": {
+        "baseline_file": "decoders/k562/mean_delta_global.json",
+        "min_rival_margin_z": 2.0,
+        "min_abs_residual_lfc": 0.15,
+        "max_abs_log_effect_g": 1.0,
+        "calibration_slope_alpha": 0.25,
+        "freeze_wall_compliant": true
+      },
+      "prompt_template_mode": "crispr_gene_knockdown_kg_sentence"
+    },
+    {
+      "perturbation_id": "P2C_06",
+      "axis": "Axis_2C_Aspirin_Metastasis_Inflammatory",
+      "target_module": "S3/l1_metastasis_progression",
+      "target_symbol_or_compound": "RB1",
+      "perturbation_kind": "crispr_kd",
+      "decoder": "hepg2",
+      "decoder_family": "CRISPR Genetic (Nadig/Replogle)",
+      "decoder_n_output_genes": 18238,
+      "benchmark_reference_split": "Nadig/Replogle HepG2:Unseen Perturbation",
+      "decoder_unseen_pearson_delta": 0.57,
+      "decoder_meanshift_pearson_delta": 0.44,
+      "decoder_gain_over_meanshift": 0.13,
+      "low_generalization_flag": false,
+      "requires_multi_decoder_concordance": false,
+      "concordance_partner_id": null,
+      "controls_bundled_in_hf": false,
+      "kg_sentences_verified": true,
+      "kg_sentences_length_chars": 3232,
+      "in_target_decoder_vocab": true,
+      "in_d4_epigenetics_catalog": false,
+      "encode_chromatin_anchor": {
+        "biosample": "HepG2",
+        "H3K36me3_ChIP_released": 2,
+        "H3K36me3_accessions": [
+          "ENCSR000DUD",
+          "ENCSR000AMB"
+        ],
+        "H3K27me3_ChIP_released": 2,
+        "H3K27me3_accessions": [
+          "ENCSR000DUE",
+          "ENCSR000AOL"
+        ],
+        "WGBS_released": 2,
+        "WGBS_accessions": [
+          "ENCSR786DCL",
+          "ENCSR881XOU"
+        ]
+      },
+      "encode_anchor_short": "HepG2(H3K36me3:2,H3K27me3:2,WGBS:2)",
+      "expected_pathway_direction": "G1/S checkpoint release in epithelial lineage",
+      "kill_criterion": "Fails Mean-Shift rival (|z|<2.0 or |residual_LFC|<0.15)",
+      "meanshift_rival_spec": {
+        "baseline_file": "decoders/hepg2/mean_delta_global.json",
+        "min_rival_margin_z": 2.0,
+        "min_abs_residual_lfc": 0.15,
+        "max_abs_log_effect_g": 1.0,
+        "calibration_slope_alpha": 0.25,
+        "freeze_wall_compliant": true
+      },
+      "prompt_template_mode": "crispr_gene_knockdown_kg_sentence"
+    },
+    {
+      "perturbation_id": "P2C_07",
+      "axis": "Axis_2C_Aspirin_Metastasis_Inflammatory",
+      "target_module": "S3/l1_metastasis_progression",
+      "target_symbol_or_compound": "Aspirin",
+      "perturbation_kind": "small_molecule",
+      "decoder": "tahoe",
+      "decoder_family": "Small Molecules",
+      "decoder_n_output_genes": 19720,
+      "benchmark_reference_split": "Tahoe:Unseen Perturbation",
+      "decoder_unseen_pearson_delta": 0.56,
+      "decoder_meanshift_pearson_delta": 0.26,
+      "decoder_gain_over_meanshift": 0.3,
+      "low_generalization_flag": false,
+      "requires_multi_decoder_concordance": false,
+      "concordance_partner_id": "P2C_08",
+      "controls_bundled_in_hf": true,
+      "kg_sentences_verified": false,
+      "kg_sentences_length_chars": 0,
+      "in_target_decoder_vocab": true,
+      "in_d4_epigenetics_catalog": false,
+      "encode_chromatin_anchor": {
+        "biosample": "transverse colon",
+        "H3K36me3_ChIP_released": 4,
+        "H3K36me3_accessions": [
+          "ENCSR488YXS",
+          "ENCSR047JMV",
+          "ENCSR101EEJ",
+          "ENCSR749ABB"
+        ],
+        "H3K27me3_ChIP_released": 3,
+        "H3K27me3_accessions": [
+          "ENCSR604QMH",
+          "ENCSR643KID",
+          "ENCSR840VWD"
+        ],
+        "WGBS_released": 2,
+        "WGBS_accessions": [
+          "ENCSR668FTZ",
+          "ENCSR156JXJ"
+        ]
+      },
+      "encode_anchor_short": "transverse colon(H3K36me3:4,H3K27me3:3,WGBS:2)",
+      "expected_pathway_direction": "research-only transcriptional response to acetylsalicylic acid in Tahoe small-molecule decoder",
+      "kill_criterion": "Fails Mean-Shift rival (|z|<2.0 or |residual_LFC|<0.15) or discordant vs SciPlex P2C_08",
+      "meanshift_rival_spec": {
+        "baseline_file": "decoders/tahoe/mean_delta_global.json",
+        "min_rival_margin_z": 2.0,
+        "min_abs_residual_lfc": 0.15,
+        "max_abs_log_effect_g": 1.0,
+        "calibration_slope_alpha": 0.25,
+        "freeze_wall_compliant": true
+      },
+      "compound_chemistry": {
+        "pubchem_cid": 2244,
+        "smiles": "CC(=O)OC1=CC=CC=C1C(=O)O",
+        "in_vitro_concentration": "10.0 uM",
+        "mechanism_note": "Acetylsalicylic acid / PTGS1-PTGS2 cyclooxygenase acetylation research probe for S3 platelet-inflammatory axis"
+      },
+      "prompt_template_mode": "small_molecule_smiles_concentration"
+    },
+    {
+      "perturbation_id": "P2C_08",
+      "axis": "Axis_2C_Aspirin_Metastasis_Inflammatory",
+      "target_module": "S3/l1_metastasis_progression",
+      "target_symbol_or_compound": "Aspirin",
+      "perturbation_kind": "small_molecule",
+      "decoder": "sciplex",
+      "decoder_family": "Small Molecules",
+      "decoder_n_output_genes": 18947,
+      "benchmark_reference_split": "SciPlex:Unseen Perturbation",
+      "decoder_unseen_pearson_delta": 0.28,
+      "decoder_meanshift_pearson_delta": 0.1,
+      "decoder_gain_over_meanshift": 0.18,
+      "low_generalization_flag": true,
+      "requires_multi_decoder_concordance": true,
+      "concordance_partner_id": "P2C_07",
+      "controls_bundled_in_hf": false,
+      "kg_sentences_verified": false,
+      "kg_sentences_length_chars": 0,
+      "in_target_decoder_vocab": true,
+      "in_d4_epigenetics_catalog": false,
+      "encode_chromatin_anchor": {
+        "biosample": "transverse colon",
+        "H3K36me3_ChIP_released": 4,
+        "H3K36me3_accessions": [
+          "ENCSR488YXS",
+          "ENCSR047JMV",
+          "ENCSR101EEJ",
+          "ENCSR749ABB"
+        ],
+        "H3K27me3_ChIP_released": 3,
+        "H3K27me3_accessions": [
+          "ENCSR604QMH",
+          "ENCSR643KID",
+          "ENCSR840VWD"
+        ],
+        "WGBS_released": 2,
+        "WGBS_accessions": [
+          "ENCSR668FTZ",
+          "ENCSR156JXJ"
+        ]
+      },
+      "encode_anchor_short": "transverse colon(H3K36me3:4,H3K27me3:3,WGBS:2)",
+      "expected_pathway_direction": "cross-decoder replication of Aspirin (SciPlex Unseen Perturbation=0.28<0.30 caution)",
+      "kill_criterion": "Discordant sign vs Tahoe P2C_07 or fails Mean-Shift rival",
+      "meanshift_rival_spec": {
+        "baseline_file": "decoders/sciplex/mean_delta_global.json",
+        "min_rival_margin_z": 2.0,
+        "min_abs_residual_lfc": 0.15,
+        "max_abs_log_effect_g": 1.0,
+        "calibration_slope_alpha": 0.25,
+        "freeze_wall_compliant": true
+      },
+      "compound_chemistry": {
+        "pubchem_cid": 2244,
+        "smiles": "CC(=O)OC1=CC=CC=C1C(=O)O",
+        "in_vitro_concentration": "10.0 uM",
+        "mechanism_note": "Acetylsalicylic acid / PTGS1-PTGS2 cyclooxygenase acetylation research probe for S3 platelet-inflammatory axis"
+      },
+      "prompt_template_mode": "small_molecule_smiles_concentration"
+    },
+    {
+      "perturbation_id": "P2C_09",
+      "axis": "Axis_2C_Aspirin_Metastasis_Inflammatory",
+      "target_module": "S3/l1_metastasis_progression",
+      "target_symbol_or_compound": "Celecoxib",
+      "perturbation_kind": "small_molecule",
+      "decoder": "tahoe",
+      "decoder_family": "Small Molecules",
+      "decoder_n_output_genes": 19720,
+      "benchmark_reference_split": "Tahoe:Unseen Perturbation",
+      "decoder_unseen_pearson_delta": 0.56,
+      "decoder_meanshift_pearson_delta": 0.26,
+      "decoder_gain_over_meanshift": 0.3,
+      "low_generalization_flag": false,
+      "requires_multi_decoder_concordance": false,
+      "concordance_partner_id": "P2C_02",
+      "controls_bundled_in_hf": true,
+      "kg_sentences_verified": false,
+      "kg_sentences_length_chars": 0,
+      "in_target_decoder_vocab": true,
+      "in_d4_epigenetics_catalog": false,
+      "encode_chromatin_anchor": {
+        "biosample": "transverse colon",
+        "H3K36me3_ChIP_released": 4,
+        "H3K36me3_accessions": [
+          "ENCSR488YXS",
+          "ENCSR047JMV",
+          "ENCSR101EEJ",
+          "ENCSR749ABB"
+        ],
+        "H3K27me3_ChIP_released": 3,
+        "H3K27me3_accessions": [
+          "ENCSR604QMH",
+          "ENCSR643KID",
+          "ENCSR840VWD"
+        ],
+        "WGBS_released": 2,
+        "WGBS_accessions": [
+          "ENCSR668FTZ",
+          "ENCSR156JXJ"
+        ]
+      },
+      "encode_anchor_short": "transverse colon(H3K36me3:4,H3K27me3:3,WGBS:2)",
+      "expected_pathway_direction": "selective PTGS2 tool compound specificity comparator vs Aspirin P2C_07",
+      "kill_criterion": "Fails Mean-Shift rival (|z|<2.0 or |residual_LFC|<0.15)",
+      "meanshift_rival_spec": {
+        "baseline_file": "decoders/tahoe/mean_delta_global.json",
+        "min_rival_margin_z": 2.0,
+        "min_abs_residual_lfc": 0.15,
+        "max_abs_log_effect_g": 1.0,
+        "calibration_slope_alpha": 0.25,
+        "freeze_wall_compliant": true
+      },
+      "compound_chemistry": {
+        "pubchem_cid": 2662,
+        "smiles": "CC1=CC=C(C=C1)C2=CC(=NN2C3=CC=C(C=C3)S(=O)(=O)N)C(F)(F)F",
+        "in_vitro_concentration": "5.0 uM",
+        "mechanism_note": "Selective PTGS2 (COX-2) tool compound comparator vs Aspirin for S3 specificity"
+      },
+      "prompt_template_mode": "small_molecule_smiles_concentration"
+    },
+    {
+      "perturbation_id": "P2N_01",
+      "axis": "Negative_Controls_MeanShift_Anchors",
+      "target_module": "Rival_Calibration/False_Positive_Guard",
+      "target_symbol_or_compound": "OR1A1",
+      "perturbation_kind": "negative_control",
+      "decoder": "k562",
+      "decoder_family": "CRISPR Genetic (Nadig/Replogle)",
+      "decoder_n_output_genes": 18238,
+      "benchmark_reference_split": "Nadig/Replogle K562:Unseen Perturbation",
+      "decoder_unseen_pearson_delta": 0.45,
+      "decoder_meanshift_pearson_delta": 0.34,
+      "decoder_gain_over_meanshift": 0.11,
+      "low_generalization_flag": false,
+      "requires_multi_decoder_concordance": false,
+      "concordance_partner_id": "P2N_02",
+      "controls_bundled_in_hf": true,
+      "kg_sentences_verified": true,
+      "kg_sentences_length_chars": 3856,
+      "in_target_decoder_vocab": true,
+      "in_d4_epigenetics_catalog": false,
+      "encode_chromatin_anchor": {
+        "biosample": "K562",
+        "H3K36me3_ChIP_released": 2,
+        "H3K36me3_accessions": [
+          "ENCSR000DWB",
+          "ENCSR000AKR"
+        ],
+        "H3K27me3_ChIP_released": 2,
+        "H3K27me3_accessions": [
+          "ENCSR000EWB",
+          "ENCSR000AKQ"
+        ],
+        "WGBS_released": 1,
+        "WGBS_accessions": [
+          "ENCSR765JPC"
+        ]
+      },
+      "encode_anchor_short": "K562(H3K36me3:2,H3K27me3:2,WGBS:1)",
+      "expected_pathway_direction": "NULL_EXPECTED: unexpressed olfactory receptor; MUST fail Mean-Shift rival gate (shrunk to 0.0)",
+      "kill_criterion": "FALSE_POSITIVE_ALARM if clears_meanshift_rival == True (|z|>=2.0 and |residual_LFC|>=0.15)",
+      "meanshift_rival_spec": {
+        "baseline_file": "decoders/k562/mean_delta_global.json",
+        "min_rival_margin_z": 2.0,
+        "min_abs_residual_lfc": 0.15,
+        "max_abs_log_effect_g": 1.0,
+        "calibration_slope_alpha": 0.25,
+        "freeze_wall_compliant": true
+      },
+      "prompt_template_mode": "negative_control_crispr_kg_sentence"
+    },
+    {
+      "perturbation_id": "P2N_02",
+      "axis": "Negative_Controls_MeanShift_Anchors",
+      "target_module": "Rival_Calibration/False_Positive_Guard",
+      "target_symbol_or_compound": "OR1A1",
+      "perturbation_kind": "negative_control",
+      "decoder": "hepg2",
+      "decoder_family": "CRISPR Genetic (Nadig/Replogle)",
+      "decoder_n_output_genes": 18238,
+      "benchmark_reference_split": "Nadig/Replogle HepG2:Unseen Perturbation",
+      "decoder_unseen_pearson_delta": 0.57,
+      "decoder_meanshift_pearson_delta": 0.44,
+      "decoder_gain_over_meanshift": 0.13,
+      "low_generalization_flag": false,
+      "requires_multi_decoder_concordance": false,
+      "concordance_partner_id": "P2N_01",
+      "controls_bundled_in_hf": false,
+      "kg_sentences_verified": true,
+      "kg_sentences_length_chars": 3856,
+      "in_target_decoder_vocab": true,
+      "in_d4_epigenetics_catalog": false,
+      "encode_chromatin_anchor": {
+        "biosample": "HepG2",
+        "H3K36me3_ChIP_released": 2,
+        "H3K36me3_accessions": [
+          "ENCSR000DUD",
+          "ENCSR000AMB"
+        ],
+        "H3K27me3_ChIP_released": 2,
+        "H3K27me3_accessions": [
+          "ENCSR000DUE",
+          "ENCSR000AOL"
+        ],
+        "WGBS_released": 2,
+        "WGBS_accessions": [
+          "ENCSR786DCL",
+          "ENCSR881XOU"
+        ]
+      },
+      "encode_anchor_short": "HepG2(H3K36me3:2,H3K27me3:2,WGBS:2)",
+      "expected_pathway_direction": "NULL_EXPECTED: unexpressed olfactory receptor in HepG2; MUST fail Mean-Shift rival gate",
+      "kill_criterion": "FALSE_POSITIVE_ALARM if clears_meanshift_rival == True",
+      "meanshift_rival_spec": {
+        "baseline_file": "decoders/hepg2/mean_delta_global.json",
+        "min_rival_margin_z": 2.0,
+        "min_abs_residual_lfc": 0.15,
+        "max_abs_log_effect_g": 1.0,
+        "calibration_slope_alpha": 0.25,
+        "freeze_wall_compliant": true
+      },
+      "prompt_template_mode": "negative_control_crispr_kg_sentence"
+    },
+    {
+      "perturbation_id": "P2N_03",
+      "axis": "Negative_Controls_MeanShift_Anchors",
+      "target_module": "Rival_Calibration/False_Positive_Guard",
+      "target_symbol_or_compound": "GAPDH",
+      "perturbation_kind": "negative_control",
+      "decoder": "k562",
+      "decoder_family": "CRISPR Genetic (Nadig/Replogle)",
+      "decoder_n_output_genes": 18238,
+      "benchmark_reference_split": "Nadig/Replogle K562:Unseen Perturbation",
+      "decoder_unseen_pearson_delta": 0.45,
+      "decoder_meanshift_pearson_delta": 0.34,
+      "decoder_gain_over_meanshift": 0.11,
+      "low_generalization_flag": false,
+      "requires_multi_decoder_concordance": false,
+      "concordance_partner_id": null,
+      "controls_bundled_in_hf": true,
+      "kg_sentences_verified": true,
+      "kg_sentences_length_chars": 1903,
+      "in_target_decoder_vocab": true,
+      "in_d4_epigenetics_catalog": false,
+      "encode_chromatin_anchor": {
+        "biosample": "K562",
+        "H3K36me3_ChIP_released": 2,
+        "H3K36me3_accessions": [
+          "ENCSR000DWB",
+          "ENCSR000AKR"
+        ],
+        "H3K27me3_ChIP_released": 2,
+        "H3K27me3_accessions": [
+          "ENCSR000EWB",
+          "ENCSR000AKQ"
+        ],
+        "WGBS_released": 1,
+        "WGBS_accessions": [
+          "ENCSR765JPC"
+        ]
+      },
+      "encode_anchor_short": "K562(H3K36me3:2,H3K27me3:2,WGBS:1)",
+      "expected_pathway_direction": "OFF_AXIS_STRESS_CONTROL: ubiquitous housekeeping knockdown; tests generic stress leakage into epigenetic/immune panels",
+      "kill_criterion": "OFF_AXIS_LEAKAGE_ALARM if epigenetic_program_delta or antigen_visibility_delta exceeds axis targets",
+      "meanshift_rival_spec": {
+        "baseline_file": "decoders/k562/mean_delta_global.json",
+        "min_rival_margin_z": 2.0,
+        "min_abs_residual_lfc": 0.15,
+        "max_abs_log_effect_g": 1.0,
+        "calibration_slope_alpha": 0.25,
+        "freeze_wall_compliant": true
+      },
+      "prompt_template_mode": "negative_control_crispr_kg_sentence"
+    },
+    {
+      "perturbation_id": "P2N_04",
+      "axis": "Negative_Controls_MeanShift_Anchors",
+      "target_module": "Rival_Calibration/False_Positive_Guard",
+      "target_symbol_or_compound": "DMSO_VEHICLE_NULL",
+      "perturbation_kind": "negative_control",
+      "decoder": "tahoe",
+      "decoder_family": "Small Molecules",
+      "decoder_n_output_genes": 19720,
+      "benchmark_reference_split": "Tahoe:Unseen Perturbation",
+      "decoder_unseen_pearson_delta": 0.56,
+      "decoder_meanshift_pearson_delta": 0.26,
+      "decoder_gain_over_meanshift": 0.3,
+      "low_generalization_flag": false,
+      "requires_multi_decoder_concordance": false,
+      "concordance_partner_id": null,
+      "controls_bundled_in_hf": true,
+      "kg_sentences_verified": false,
+      "kg_sentences_length_chars": 0,
+      "in_target_decoder_vocab": true,
+      "in_d4_epigenetics_catalog": false,
+      "encode_chromatin_anchor": {
+        "biosample": "K562",
+        "H3K36me3_ChIP_released": 2,
+        "H3K36me3_accessions": [
+          "ENCSR000DWB",
+          "ENCSR000AKR"
+        ],
+        "H3K27me3_ChIP_released": 2,
+        "H3K27me3_accessions": [
+          "ENCSR000EWB",
+          "ENCSR000AKQ"
+        ],
+        "WGBS_released": 1,
+        "WGBS_accessions": [
+          "ENCSR765JPC"
+        ]
+      },
+      "encode_anchor_short": "K562(H3K36me3:2,H3K27me3:2,WGBS:1)",
+      "expected_pathway_direction": "NULL_EXPECTED: vehicle control; residual relative to Mean-Shift MUST stay below biological floor",
+      "kill_criterion": "FALSE_POSITIVE_ALARM if clears_meanshift_rival == True",
+      "meanshift_rival_spec": {
+        "baseline_file": "decoders/tahoe/mean_delta_global.json",
+        "min_rival_margin_z": 2.0,
+        "min_abs_residual_lfc": 0.15,
+        "max_abs_log_effect_g": 1.0,
+        "calibration_slope_alpha": 0.25,
+        "freeze_wall_compliant": true
+      },
+      "compound_chemistry": {
+        "pubchem_cid": 679,
+        "smiles": "CS(=O)C",
+        "in_vitro_concentration": "0.1 % v/v",
+        "mechanism_note": "Vehicle null calibration control (expected zero residual relative to Mean-Shift Baseline)"
+      },
+      "prompt_template_mode": "small_molecule_smiles_concentration"
+    }
+  ]
+}
