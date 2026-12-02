@@ -28,8 +28,8 @@ Zero existing repository files or protected paths were modified; zero NHANES fil
 | `HepG2` | CellGemma hepg2 decoder & hepatic line | **2** (`ENCSR000DUD, ENCSR000AMB`) | **2** (`ENCSR000DUE, ENCSR000AOL`) | **2** (`ENCSR786DCL, ENCSR881XOU`) |
 | `transverse colon` | Normal human colon tissue (U4/L2 colorectal) | **4** (`ENCSR488YXS, ENCSR047JMV`) | **3** (`ENCSR604QMH, ENCSR643KID`) | **2** (`ENCSR668FTZ, ENCSR156JXJ`) |
 | `sigmoid colon` | Normal human colon tissue (U4/L2 colorectal) | **6** (`ENCSR043RXI, ENCSR343NWC`) | **5** (`ENCSR104CCB, ENCSR734ZTQ`) | **2** (`ENCSR331PWE, ENCSR987GWQ`) |
-| `lung` | Normal human lung tissue (S2/U4) | **8** (`ENCSR671NXL, ENCSR429MNF`) | **7** (`ENCSR204NFO, ENCSR111KKC`) | **7** (`ENCSR728AGC, ENCSR556KEJ`) |
-| `liver` | Normal human liver tissue (U1/U4) | **12** (`ENCSR295ZLV, ENCSR892MHG`) | **12** (`ENCSR642ZLN, ENCSR666FYM`) | **9** (`ENCSR733ZTZ, ENCSR713WYJ`) |
+| `lung` (human only) | Human lung tissue, mixed life stages for H3K36me3: 1 child, 1 adult, 2 embryonic (S2/U4) | **4** (`ENCSR429MNF, ENCSR671NXL, ENCSR240ZWZ, ENCSR100YTJ`) | **3** (`ENCSR111KKC, ENCSR727VOB, ENCSR204NFO`) | **2** (`ENCSR797TEV, ENCSR556KEJ`) |
+| `liver` (human only) | Human liver tissue, 4 adult for H3K36me3 (one donor has nonobstructive coronary artery disease) (U1/U4) | **4** (`ENCSR585KLQ, ENCSR460RHN, ENCSR213DKS, ENCSR892MHG`) | **4** (`ENCSR666FYM, ENCSR266OIG, ENCSR275DXO, ENCSR904LIL`) | **1** (`ENCSR713WYJ`) |
 | `prostate gland` | Normal human prostate tissue (E19/U4) | **2** (`ENCSR768PFZ, ENCSR499FXI`) | **1** (`ENCSR690CSD`) | **1** (`ENCSR779PPR`) |
 
 ### Table 2 — EMBL-EBI IntAct/DisProt MCP Methodological Audit (`match="broad"` vs `match="exact_id"`, `min_miscore = 0.45`)
@@ -68,9 +68,13 @@ All 24 ENCODE REST queries and 54 EMBL-EBI IntAct/DisProt MCP tool calls ran liv
 ## Opposite findings
 Methodological pitfalls and coverage gaps surfaced by the live audit:
 1. **Default IntAct MCP `match="broad"` inflates PPI counts up to `2.06x` (`KRAS` `103` vs `50`) and `1.34x` (`EED` `196` vs `146`):** Because `broad` matches UniProt isoform suffixes (e.g., `KRAS4A` `P01116-1` and `KRAS4B` `P01116-2`) and free-text fields, comparing default `broad` counts across genes mixes isoform-spliced hubs with single-isoform proteins (`DNMT3A`, `SETD2`, `SUZ12`, `BRCA2`, `ATM` = `1.000x`). Automated SocrateAI MCP queries must explicitly declare `match="exact_id"` (or report both).
-2. **ENCODE `WGBS` is absent (`0` released experiments) for `HCT116`:** Although `HCT116` has released `H3K36me3` (`2`: `ENCSR091QXP`, `ENCSR000FCQ`) and `H3K27me3` (`1`) ChIP-seq maps—and `K562`/`HepG2` plus normal colon/lung/liver/prostate all have triple-matched `H3K36me3 + H3K27me3 + WGBS`—`HCT116` lacks released ENCODE WGBS, confirming why SocrateAI's `MODEL-H` relied on external GEO methylation array time courses.
+2. **ENCODE `WGBS` is absent (`0` released experiments) for `HCT116`:** `HCT116` has released `H3K36me3` (`2`: `ENCSR091QXP`, `ENCSR000FCQ`) and `H3K27me3` (`1`) ChIP-seq maps but no released ENCODE WGBS. `K562`, `HepG2` and normal human colon have all three assays released; human `lung` and `liver` have fewer experiments than first reported and `liver` WGBS is a single child sample (see Table 1). 'All three assays released' is matched by biosample name only, not by donor or sample.
 3. **ENCODE audit flags on released experiments:** Several released ENCODE primary-tissue experiments carry `WARNING` or `NOT_COMPLIANT` audit flags (recorded verbatim in `audit_flags` per experiment inside JSON), so automated chromatin pipelines must filter on ENCODE `audit` status rather than trusting `status=released` alone.
 
 ## Exploratory
 Not requested, exploratory (cannot change any frozen rule):
-- **Triple-matched `K562` & `HepG2` bridge (`ENCODE` × `CellGemma` × `MODEL-H`):** Both `K562` and `HepG2` have **both** triple-matched ENCODE `H3K36me3 + H3K27me3 + WGBS` maps AND pretrained CellGemma CRISPR `ExpressionDecoder`s (`decoders/k562`, `decoders/hepg2`), making them ideal reference cell contexts for a future pre-registered `MODEL-H` + virtual-cell perturbation study.
+- **Triple-matched `K562` & `HepG2` bridge (`ENCODE` × `CellGemma` × `MODEL-H`):** Both `K562` and `HepG2` have released ENCODE `H3K36me3`, `H3K27me3` and `WGBS` experiments (matched by biosample name, not by donor or sample) AND pretrained CellGemma CRISPR `ExpressionDecoder`s (`decoders/k562`, `decoders/hepg2`), making them ideal reference cell contexts for a future pre-registered `MODEL-H` + virtual-cell perturbation study.
+
+## Corrections after review (2026-12-02)
+- Lung and liver rows in Table 1 and the JSON were wrong: they counted mouse experiments (for example `ENCSR295ZLV`, `ENCSR776RJR`) as 'normal human tissue'. Re-queried ENCODE with donor organism = Homo sapiens (`status=released`, `assay_title` Histone ChIP-seq with target `H3K36me3` or `H3K27me3`, or `WGBS`): lung `4/3/2`, liver `4/4/1` (H3K36me3 / H3K27me3 / WGBS). Life stages are listed in the table; lung includes embryonic and child samples, so it is not adult-only.
+- Removed the causal sentence about why `MODEL-H` used GEO methylation data (no evidence given). 'Triple-matched' replaced by 'all three assays released, matched by biosample name only'.
