@@ -62,7 +62,7 @@ Zero existing repository files or protected paths were modified; zero NHANES fil
 - **Negative Controls & Mean-Shift Rival Anchors**: **4** perturbations (`OR1A1` in `k562` & `hepg2`, `GAPDH` off-axis stress control in `k562`, `DMSO_VEHICLE_NULL` in `tahoe`).
 - **Decoder distribution**: `k562=18`, `hepg2=9`, `tahoe=5`, `parse=5`, `tisch=5`, `sciplex=2`, `emeraldbay=1`.
 
-### 4. CPU Mock Self-Test Verification (`7/7` PASS, `d5_bridge_exact_parity=True`)
+### 4. CPU Mock Self-Test (writer-reported `7/7` PASS; the script is not in this branch, so it cannot be reproduced from here)
 
 | Planted Scenario | Verdict | Key Observed Metrics |
 |---|---|---|
@@ -74,7 +74,9 @@ Zero existing repository files or protected paths were modified; zero NHANES fil
 | `S6_CHECKPOINT_RESUME_T4_INTERRUPT` | **PASS** | `{"pass1_executed": ["P2A_01", "P2A_02", "P2A_03"], "pass2_resumed_executed": ["P2A_04", "P2A_05"], "final_unique_ids": 5, "jsonl_line_count"` |
 | `S7_OUT_OF_VOCAB_GENE_REJECT` | **PASS** | `{"fake_gene_check": {"status": "OUT_OF_VOCAB_REJECTED", "target": "FAKEGENE999", "decoder": "k562", "in_kg": false, "in_decoder": false, "re` |
 
-## Copy-Pasteable Colab / T4 Launch Instructions
+## Colab / T4 launch plan (NOT RUNNABLE FROM THIS BRANCH)
+
+> The runner `d12_cellgemma_phase2_runner.py`, `d12_panel_spec.json` and the notebook named below are **not included in this branch** (they are in the writer's local staging). The commands are kept only as a description of the intended plan. Do not run them until those files are delivered, audited and the owner approves the run.
 
 ```bash
 # 1. Install dependencies on Colab T4 (16 GB VRAM)
@@ -97,7 +99,7 @@ python d12_cellgemma_phase2_runner.py --mode t4-4bit \
   --decoders k562,tahoe
 ```
 
-## Runner Architecture Summary (`d12_cellgemma_phase2_runner.py`)
+## Runner Architecture Summary (`d12_cellgemma_phase2_runner.py`, described only; the file is not in this branch)
 - **Pinned HF Revision**: Loads `google/cellgemma-e4b` at exact commit `6212145e0131d3744171739ea5232afc6aaa7c76` with `BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_use_double_quant=True, bnb_4bit_compute_dtype=torch.float16)` on Turing SM 7.5 (T4).
 - **VRAM Guard**: `probe_cuda_vram(min_free_gib=5.5)` inspects `torch.cuda.mem_get_info()` and halts with `LOW_VRAM_WARNING` unless `--allow-cpu-ple-offload` is explicitly passed.
 - **NF4 Fidelity Gate**: `evaluate_nf4_fidelity_gate()` checks 10 calibration perturbations against a BF16 reference (`Pearson r >= 0.95`, else exits code `4` with `ABORT_NF4_FIDELITY`).
@@ -112,14 +114,14 @@ python d12_cellgemma_phase2_runner.py --mode t4-4bit \
 | CellGemma KG (`kg_sentences.json`) | `scratch/cellgemma_kg_sentences.json` | `19,881` entries; 100% of genetic/cytokine/TME targets verified present | Local disk JSON read | `[V]` from_figure=no |
 | ENCODE Chromatin Audit (Stream D11) | `scratch/d11_encode_intact_exact.json` | `K562` (`2/2/1`), `HepG2` (`2/2/2`), `HCT116` (`2/1/0`), `transverse colon` (`4/3/2`) for `H3K36me3/H3K27me3/WGBS` | Local disk JSON read | `[V]` from_figure=no |
 | PubChem PUG-REST | `pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/*/property/CanonicalSMILES,IsomericSMILES/JSON` | Verified CIDs & Isomeric SMILES for Decitabine (`451668`), Azacitidine (`9444`), Panobinostat (`6918837`), Aspirin (`2244`), Celecoxib (`2662`), DMSO (`679`) | Python `urllib` (`HTTP 200`) | `[V]` from_figure=no |
-| D12 CPU Mock Self-Test | `d12_cellgemma_phase2_runner.py --mode mock-selftest` | `7/7` PASS, `d5_bridge_exact_parity=True` | Local `.venv/bin/python` execution | `[V]` from_figure=no |
+| D12 CPU Mock Self-Test | `d12_cellgemma_phase2_runner.py --mode mock-selftest` | `7/7` PASS, `d5_bridge_exact_parity=True` (writer-reported) | Local execution by the writer; script not delivered | `[M]` not reproducible from this branch |
 
 ## Search record
 All verification reads ran on `2026-12-02` with explicit `User-Agent` and zero credential bypasses:
 1. Audited local `d5_cellgemma_audit.json`, `d5_cellgemma_bridge.py`, `d11_encode_intact_exact.json`, `d4_genetics_epigenetics.json`, and `cellgemma_kg_sentences.json`.
 2. Queried `google/cellgemma-e4b` `README.md`, `controls_sample.json`, and `decoders/{k562,hepg2,tahoe,emeraldbay,sciplex,parse,tisch}/mean_delta_global.json` live to verify exact prompt syntax, `ExpressionDecoder` architecture, bundled baseline controls, and per-decoder gene membership for all 45 panel targets + all 30 D5 bridge genes.
 3. Queried PubChem PUG-REST for canonical/isomeric SMILES and CIDs of the 6 small-molecule/vehicle entries.
-4. Executed `--mode mock-selftest` (fixed deterministic dispersion vector in `S2` on iteration 2 to isolate `|z| < 2.0` from the `0.15` biological floor -> `7/7` PASS) and `--mode export-notebook`.
+4. Executed `--mode mock-selftest` (the `S2` mock scenario was adjusted on iteration 2, using a fixed deterministic dispersion vector, until it isolated `|z| < 2.0` from the `0.15` biological floor and passed `7/7`; this checks the plumbing and is not independent evidence) and `--mode export-notebook`.
 
 ## Opposite findings
 Critical empirical caveats and failure modes uncovered during Ground-Truth Audit (MUST govern Phase 2 interpretation):
@@ -131,3 +133,8 @@ Critical empirical caveats and failure modes uncovered during Ground-Truth Audit
 ## Exploratory
 Not requested, exploratory (cannot change any frozen rule):
 - **Immediate T4 zero-dependency subset (`23/45` perturbations):** Because `controls_sample.json` natively bundles `k562` (`18` panel perturbations) and `tahoe` (`5` panel perturbations), a Colab T4 user can execute all 23 native-control perturbations immediately (`--decoders k562,tahoe`), including all 10 K562 epigenetic machinery knockdowns, `Decitabine`/`Azacitidine`, `Aspirin`/`Celecoxib`, `MYC`/`TP53`/`PTGS1`, and `OR1A1`/`GAPDH`/`DMSO` controls, before supplying external `HepG2`/`Parse`/`TISCH` pseudobulk control files for the remaining 22 perturbations.
+
+## Corrections after review (2026-12-02)
+- Added column `perturbation_type_matches_decoder` to `ext_d12_cellgemma_phase2_panel.psv` and the same key in the JSON. The flag `in_target_decoder_vocab` only tests whether the output gene is in the decoder's gene list. The model card says `parse`, `dong` and `tisch` are the cytokine and clinical-study decoders, and that cytokine prompts use the cytokine's gene name. So `B2M`, `HLA-A`, `GPNMB` (rows P2B_03 to P2B_08) and `STAT1` (P2B_11) are gene perturbations that do not match those decoders: flagged `False`. `CD274` on `tisch` (P2B_12) is `UNVERIFIED`. `IFNG` rows are `True`.
+- Axis 2B therefore has 4 usable rows (`IFNG` on `parse` and `tisch`, `JAK1` and `JAK2` in `k562`) and 1 unverified row (`CD274`), not 12. Do not run `False` rows on those decoders; the antigen-presentation question needs a different design (a decoder that supports gene perturbation and contains `B2M`/`HLA-A`).
+- Launch commands, runner description and the 7/7 self-test are relabelled as plan or writer-reported, because the files are not in this branch. The tuned `S2` mock is now stated as such.
