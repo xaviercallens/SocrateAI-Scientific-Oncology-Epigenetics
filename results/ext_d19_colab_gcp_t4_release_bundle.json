@@ -1,0 +1,718 @@
+{
+  "schema_version": "socrateai.colab_gcp_t4_claude_release_bundle.v1",
+  "generated_date": "2026-12-02",
+  "not_human_checked": true,
+  "rule_commit_seen": "22d4bb204a06f31ee8e859745a3f14d894b10b61",
+  "governance_boundary": {
+    "parallel_session_cannot_merge_main": true,
+    "parallel_session_cannot_cut_release": true,
+    "gh_cli_authenticated_on_container": false,
+    "required_owner_actions": [
+      "Authenticate GitHub CLI (gh auth login) and execute create_all_18_prs.sh to open PR objects",
+      "Run Claude Code main-session sequential review, spot-check, sim/ext_pr_check.py, merge into main, and bash tools/check_all.sh",
+      "Compile 35 Lean 4 theorems from ext/D17 via sim/lean_gate_file.py on LEAN_ENV_B host",
+      "Complete human verification of data/VERIFICATION-SHEET.md (40 rows) and physician sign-off (Dr Maurin) before any Version 6 Zenodo/GitHub release"
+    ]
+  },
+  "bilingual_synthesis_documents": {
+    "SocrateAI_Synthese_FR.pdf": {
+      "bytes": 616455,
+      "pages": 37,
+      "sha256": "43a0dd3bbc8ea123b760b4ddae3c43977903e8f7dd7ba637d7698907619a8313"
+    },
+    "SocrateAI_Synthesis_EN.pdf": {
+      "bytes": 603900,
+      "pages": 34,
+      "sha256": "264774e20114db804424fe7db54700ca81ae5ab77569ce3a10d5af4faa2fe8a9"
+    },
+    "SocrateAI_Synthese_FR.tex": {
+      "bytes": 6832,
+      "sha256": "49c075b28896e09ad1a618da61c87f3c0021f5bd4b1a5c15fa53b0d7f109aa58"
+    },
+    "SocrateAI_Synthesis_EN.tex": {
+      "bytes": 6589,
+      "sha256": "2b542639e7a5902d667ace2b4ceaabaad3677667a9fceae782e479cb0edda486"
+    },
+    "figures_generated": 12,
+    "latex_engine": "Tectonic 0.17.0 (x86_64-unknown-linux-musl)",
+    "overfull_hbox_warnings": 0
+  },
+  "colab_and_gcp_t4_spec": {
+    "recommended_gcp_machine": {
+      "machine_type": "n1-standard-4 (or n1-standard-8)",
+      "accelerator": "nvidia-tesla-t4,count=1 (16 GB GDDR6 VRAM)",
+      "boot_disk": "100GB pd-balanced",
+      "image_family": "pytorch-latest-gpu (project: deeplearning-platform-release)",
+      "spot_vm_option": "--provisioning-model=SPOT --instance-termination-action=STOP",
+      "estimated_runtime_23_native_perts": "15-25 minutes (4-bit NF4)",
+      "estimated_cost_usd": "~$0.11-$0.35 for full 23-perturbation native run (with auto-shutdown)"
+    },
+    "shared_t4_safety_guards": [
+      "Automatic torch.cuda.mem_get_info() check before model load (requires >= 5.5 GiB free VRAM or CPU PLE offload)",
+      "Mandatory 10-perturbation NF4-vs-BF16 Pearson fidelity gate (r >= 0.95 else ABORT_NF4_FIDELITY)",
+      "D5 Mean-Shift Rival shrinkage gate (|z| >= 2.0 and |residual_LFC| >= 0.15)",
+      "D16 Open Targets DepMap pan-essential exclusion filter (blocks MYC, GAPDH, DNMT1, UHRF1 from calibration_slope_alpha)",
+      "D16 lineage-marker native control validator (defeats identical 18,238-gene k562/hepg2 vocab swap)",
+      "Atomic JSONL checkpointing per perturbation for seamless resume after Spot preemption or shared-GPU OOM"
+    ],
+    "colab_notebook_cells": 13,
+    "colab_notebook_nbformat": "4.5",
+    "colab_notebook_embedded": {
+      "nbformat": 4,
+      "nbformat_minor": 5,
+      "metadata": {
+        "kernelspec": {
+          "display_name": "Python 3",
+          "language": "python",
+          "name": "python3"
+        },
+        "language_info": {
+          "name": "python",
+          "version": "3.10.0"
+        },
+        "accelerator": "GPU",
+        "colab": {
+          "provenance": [],
+          "gpuType": "T4",
+          "name": "d12_colab_t4_notebook.ipynb"
+        }
+      },
+      "cells": [
+        {
+          "cell_type": "markdown",
+          "id": "d12-intro-md",
+          "metadata": {},
+          "source": [
+            "# SocrateAI Stream D12 — CellGemma Phase 2 Execution Kit (Colab T4 16 GB)\n",
+            "\n",
+            "> **Avis de recherche / Research-Only Notice (`not human-checked`)**:\n",
+            "> Ce notebook est une infrastructure de generation d'hypotheses et de pre-enregistrement (`layers/POLICY.md`).\n",
+            "> Zero conseil clinique, zero posologie, zero ajustement sur cohortes NHANES ou issues cliniques reelles.\n",
+            ">\n",
+            "> **Modele epingle / Pinned Model**: `google/cellgemma-e4b` (`sha 6212145e0131d3744171739ea5232afc6aaa7c76`, Apache 2.0, 7.73B params BF16 / ~4.5B effectifs PLE, 42 couches, vocabulaire 282,240, 13 `ExpressionDecoder`s).\n",
+            "> **Panel verifie**: **45 perturbations** (`Axis 2A Epigenetic`: 20, `Axis 2B Immune`: 12, `Axis 2C Aspirin/Metastasis`: 9, `Negative Controls`: 4).\n",
+            "> **Ancres ENCODE verifiees**: `K562` (`H3K36me3=2`, `H3K27me3=2`, `WGBS=1`), `HepG2` (`H3K36me3=2`, `H3K27me3=2`, `WGBS=2`).\n",
+            "> **Avertissement genes absents**: `B2M`, `HLA-A`, `HLA-B`, `HLA-C`, `TAP1`, `TAP2` sont absents du vocabulaire `k562`/`hepg2` (`18,238` genes) et sont donc routes vers `parse`/`tisch` (`18,330`/`18,542` genes) avec concordance multi-decodeur obligatoire (`TISCH:Cross-Study = 0.28 < 0.30`).\n"
+          ]
+        },
+        {
+          "cell_type": "markdown",
+          "id": "d12-step1-md",
+          "metadata": {},
+          "source": [
+            "## 1. Verification GPU & VRAM T4 / GPU & VRAM Availability Probe\n",
+            "Verifie que le GPU Colab T4 dispose d'au moins **5.5 GiB de VRAM libre** (`torch.cuda.mem_get_info()`) et selectionne `float16` sur architecture Turing (SM 7.5).\n"
+          ]
+        },
+        {
+          "cell_type": "code",
+          "id": "d12-step1-gpu",
+          "execution_count": null,
+          "metadata": {},
+          "outputs": [],
+          "source": [
+            "import subprocess, torch\n",
+            "\n",
+            "print(subprocess.run([\"nvidia-smi\"], capture_output=True, text=True).stdout)\n",
+            "assert torch.cuda.is_available(), \"Activer Runtime -> Change runtime type -> T4 GPU\"\n",
+            "free_b, total_b = torch.cuda.mem_get_info()\n",
+            "free_gib, total_gib = free_b / (1024 ** 3), total_b / (1024 ** 3)\n",
+            "props = torch.cuda.get_device_properties(0)\n",
+            "print(f\"GPU: {props.name} (SM {props.major}.{props.minor}) | Free VRAM: {free_gib:.2f} / {total_gib:.2f} GiB\")\n",
+            "if free_gib < 5.5:\n",
+            "    raise RuntimeError(\n",
+            "        f\"LOW_VRAM_WARNING: {free_gib:.2f} GiB < 5.5 GiB. \"\n",
+            "        \"Restart runtime or enable --allow-cpu-ple-offload.\"\n",
+            "    )\n",
+            "print(\"VRAM_OK -> Pret pour chargement NF4 4-bit.\")\n"
+          ]
+        },
+        {
+          "cell_type": "markdown",
+          "id": "d12-step2-md",
+          "metadata": {},
+          "source": [
+            "## 2. Installation des dependances & Montage Google Drive / Install & Drive Checkpointing\n",
+            "Monte Google Drive pour rendre le checkpoint JSONL atomique resilient aux deconnexions Colab T4.\n"
+          ]
+        },
+        {
+          "cell_type": "code",
+          "id": "d12-step2-install",
+          "execution_count": null,
+          "metadata": {},
+          "outputs": [],
+          "source": [
+            "!pip install -q -U transformers accelerate bitsandbytes safetensors huggingface_hub scipy numpy\n",
+            "\n",
+            "import os\n",
+            "from pathlib import Path\n",
+            "\n",
+            "USE_DRIVE = True\n",
+            "if USE_DRIVE:\n",
+            "    try:\n",
+            "        from google.colab import drive\n",
+            "        drive.mount(\"/content/drive\")\n",
+            "        WORK_DIR = Path(\"/content/drive/MyDrive/SocrateAI_D12_CellGemma\")\n",
+            "    except Exception as exc:\n",
+            "        print(f\"Colab Drive indisponible ({exc}); fallback local /content/socrateai_d12\")\n",
+            "        WORK_DIR = Path(\"/content/socrateai_d12\")\n",
+            "else:\n",
+            "    WORK_DIR = Path(\"/content/socrateai_d12\")\n",
+            "\n",
+            "WORK_DIR.mkdir(parents=True, exist_ok=True)\n",
+            "print(\"WORK_DIR =\", WORK_DIR)\n"
+          ]
+        },
+        {
+          "cell_type": "markdown",
+          "id": "d12-step3-md",
+          "metadata": {},
+          "source": [
+            "## 3. Preflight CPU (`--mode mock-selftest`) / Mandatory CPU Preflight\n",
+            "Televersez `d12_panel_spec.json` et `d12_cellgemma_phase2_runner.py` dans `WORK_DIR`, puis executez le selftest CPU (7 scenarios plantes, 100% PASS requis avant toute inference GPU).\n"
+          ]
+        },
+        {
+          "cell_type": "code",
+          "id": "d12-step3-selftest",
+          "execution_count": null,
+          "metadata": {},
+          "outputs": [],
+          "source": [
+            "import json, subprocess, sys\n",
+            "\n",
+            "PANEL_PATH = WORK_DIR / \"d12_panel_spec.json\"\n",
+            "RUNNER_PATH = WORK_DIR / \"d12_cellgemma_phase2_runner.py\"\n",
+            "SELFTEST_REPORT = WORK_DIR / \"d12_selftest_report.json\"\n",
+            "\n",
+            "assert PANEL_PATH.exists(), f\"Missing {PANEL_PATH} — upload d12_panel_spec.json\"\n",
+            "assert RUNNER_PATH.exists(), f\"Missing {RUNNER_PATH} — upload d12_cellgemma_phase2_runner.py\"\n",
+            "\n",
+            "res = subprocess.run(\n",
+            "    [sys.executable, str(RUNNER_PATH), \"--mode\", \"mock-selftest\", \"--panel\", str(PANEL_PATH), \"--report\", str(SELFTEST_REPORT)],\n",
+            "    capture_output=True, text=True, check=True,\n",
+            ")\n",
+            "print(res.stdout)\n",
+            "rep = json.loads(SELFTEST_REPORT.read_text(encoding=\"utf-8\"))\n",
+            "assert rep[\"summary\"][\"verdict\"] == \"PASS\", f\"Selftest failed: {rep}\"\n"
+          ]
+        },
+        {
+          "cell_type": "markdown",
+          "id": "d12-step4-md",
+          "metadata": {},
+          "source": [
+            "## 4. Chargement 4-bit NF4 & Porte de Fidelite (10 Perturbations) / 4-bit NF4 Load & Fidelity Gate\n",
+            "Verifie que la quantification NF4 4-bit (`bitsandbytes`, double quant, compute `float16` sur T4) preserve un **Pearson r >= 0.95** sur les 10 perturbations de calibration avant de lancer le panel complet de 45 perturbations (sinon `ABORT_NF4_FIDELITY`).\n"
+          ]
+        },
+        {
+          "cell_type": "code",
+          "id": "d12-step4-fidelity",
+          "execution_count": null,
+          "metadata": {},
+          "outputs": [],
+          "source": [
+            "import importlib.util, json\n",
+            "\n",
+            "spec_mod = importlib.util.spec_from_file_location(\"d12_runner\", str(RUNNER_PATH))\n",
+            "d12_runner = importlib.util.module_from_spec(spec_mod)\n",
+            "spec_mod.loader.exec_module(d12_runner)\n",
+            "\n",
+            "# Optionnel: fournir bf16_calibration_reference.json produit sur A100/L4\n",
+            "BF16_REF_PATH = WORK_DIR / \"bf16_calibration_reference.json\"\n",
+            "print(\"BF16 reference present:\", BF16_REF_PATH.exists())\n",
+            "print(\"Gate threshold: Pearson r >=\", d12_runner.NF4_MIN_PEARSON_R, \"over\", d12_runner.NF4_CALIBRATION_N, \"perturbations\")\n"
+          ]
+        },
+        {
+          "cell_type": "markdown",
+          "id": "d12-step5-md",
+          "metadata": {},
+          "source": [
+            "## 5. Execution du Panel 45 Perturbations avec Checkpoint Atomique / Run 45-Perturbation Panel\n",
+            "- Sauvegarde atomique JSONL apres chaque perturbation (`phase2_checkpoint.jsonl`) sur Drive.\n",
+            "- En cas d'interruption Colab T4, re-executer simplement cette cellule : les IDs completes sont sautes automatiquement.\n",
+            "- Note controle natif : `controls_sample.json` de Hugging Face fournit nativement `k562` et `tahoe`; pour `hepg2`, `parse`, `tisch`, `sciplex`, `emeraldbay`, fournir `--controls-json`.\n"
+          ]
+        },
+        {
+          "cell_type": "code",
+          "id": "d12-step5-run",
+          "execution_count": null,
+          "metadata": {},
+          "outputs": [],
+          "source": [
+            "import subprocess, sys\n",
+            "\n",
+            "CKPT_PATH = WORK_DIR / \"phase2_checkpoint.jsonl\"\n",
+            "FROZEN_OUT = WORK_DIR / \"d12_phase2_frozen_l1_priors.json\"\n",
+            "CONTROLS_EXT = WORK_DIR / \"external_controls.json\"\n",
+            "\n",
+            "cmd = [\n",
+            "    sys.executable, str(RUNNER_PATH),\n",
+            "    \"--mode\", \"t4-4bit\",\n",
+            "    \"--panel\", str(PANEL_PATH),\n",
+            "    \"--checkpoint\", str(CKPT_PATH),\n",
+            "    \"--output\", str(FROZEN_OUT),\n",
+            "    \"--min-vram-gib\", \"5.5\",\n",
+            "]\n",
+            "if BF16_REF_PATH.exists():\n",
+            "    cmd += [\"--bf16-reference-json\", str(BF16_REF_PATH)]\n",
+            "if CONTROLS_EXT.exists():\n",
+            "    cmd += [\"--controls-json\", str(CONTROLS_EXT)]\n",
+            "else:\n",
+            "    # Par defaut sur T4 sans controles externes, executer les decodeurs k562 + tahoe natifs\n",
+            "    cmd += [\"--decoders\", \"k562,tahoe\"]\n",
+            "\n",
+            "print(\"Executing:\", \" \".join(cmd))\n",
+            "proc = subprocess.run(cmd, text=True)\n",
+            "print(\"Return code:\", proc.returncode)\n",
+            "if proc.returncode == 4:\n",
+            "    raise RuntimeError(\"ABORT_NF4_FIDELITY: quantization drift exceeded threshold (r < 0.95).\")\n",
+            "assert proc.returncode == 0, f\"Runner exited with code {proc.returncode}\"\n"
+          ]
+        },
+        {
+          "cell_type": "markdown",
+          "id": "d12-step6-md",
+          "metadata": {},
+          "source": [
+            "## 6. Filtrage `ext/D5` Mean-Shift Rival & Export des Priors `L1` Geles / D5 Filtering & Frozen Export\n",
+            "Inspecte les priors geles (`|z| >= 2.0`, `|residual_LFC| >= 0.15`, `|log_effect_g| <= 1.0`, concordance `tisch`/`parse`) et verifie zero expression de conseil clinique.\n"
+          ]
+        },
+        {
+          "cell_type": "code",
+          "id": "d12-step6-export",
+          "execution_count": null,
+          "metadata": {},
+          "outputs": [],
+          "source": [
+            "import hashlib, json, re\n",
+            "\n",
+            "ADVICE_RE = re.compile(\n",
+            "    r\"\\b(\" + \"d\" + \"ose|\" + \"mg/\" + \"kg|\" + \"should \" + \"take|\" + \"you \" + \"should|\" + \"recommen\" + \"d(ed)? (to|that) (take|use))\\b\",\n",
+            "    re.I,\n",
+            ")\n",
+            "\n",
+            "raw_txt = FROZEN_OUT.read_text(encoding=\"utf-8\")\n",
+            "assert not ADVICE_RE.search(raw_txt), \"Research-only wording check failed!\"\n",
+            "frozen = json.loads(raw_txt)\n",
+            "sha = hashlib.sha256(raw_txt.encode(\"utf-8\")).hexdigest()[:16]\n",
+            "\n",
+            "cleared = []\n",
+            "shrunk = []\n",
+            "for pid, rec in sorted(frozen[\"records\"].items()):\n",
+            "    ps = rec.get(\"prior_spec\")\n",
+            "    if not ps:\n",
+            "        continue\n",
+            "    if ps[\"clears_meanshift_rival\"]:\n",
+            "        cleared.append((pid, rec[\"target\"], rec[\"decoder\"], ps[\"residual_delta_prolif\"], ps[\"proposed_log_effect_g\"]))\n",
+            "    else:\n",
+            "        shrunk.append((pid, rec[\"target\"], rec[\"decoder\"], ps[\"caveat_flags\"]))\n",
+            "\n",
+            "print(f\"Frozen L1 priors SHA-256: {sha}\")\n",
+            "print(f\"Cleared Mean-Shift rival: {len(cleared)} | Shrunk to 0.0: {len(shrunk)}\")\n",
+            "for row in cleared[:15]:\n",
+            "    print(\"  CLEARED:\", row)\n",
+            "print(\"Concordance audits:\", len(frozen.get(\"concordance_audit\", [])))\n",
+            "print(\"READY FOR PRE-FREEZE-WALL REVIEW (not human-checked).\")\n"
+          ]
+        }
+      ]
+    }
+  },
+  "pr_branches_prior_to_d19": [
+    {
+      "merge_order": 1,
+      "wave": "Wave 1",
+      "branch": "ext/B4-unitval-hardening-and-fault-harness",
+      "commit_short": "5b29dd4",
+      "commit_full": "5b29dd414f964cadb6be40478ef161591b37fd0e",
+      "n_files": 2,
+      "files_added": [
+        "results/ext_b4_unitval_hardening_patches.md",
+        "results/ext_b4_unitval_hardening_patches_facts.md"
+      ],
+      "file_sha256": {
+        "results/ext_b4_unitval_hardening_patches.md": "f9502eb23e44228bd1ef98ed94236a2e9e2515dc852067d352276ec16cbd5039",
+        "results/ext_b4_unitval_hardening_patches_facts.md": "c6b6e2365aea0ecaf6655fb54831869d76d5f2f522245893b5b7382f21185f03"
+      },
+      "ext_pr_check_status": "FORM_OK",
+      "check_ledger_status": "VERDICT_ACCEPTED",
+      "pr_title": "ext/B4: Hardening patches for unitval scripts & 8/8 planted-fault harness",
+      "pr_summary": "4 git-apply-verified unitval diffs (3/3 identical committed verdicts) + tools/planted_fault_check.py catching 8/8 planted faults.",
+      "compare_url": "https://github.com/xaviercallens/SocrateAI-Scientific-Oncology-Epigenetics/compare/main...ext/B4-unitval-hardening-and-fault-harness",
+      "gh_pr_create_cmd": "gh pr create --base main --head ext/B4-unitval-hardening-and-fault-harness --title \"ext/B4: Hardening patches for unitval scripts & 8/8 planted-fault harness\" --body \"4 git-apply-verified unitval diffs (3/3 identical committed verdicts) + tools/planted_fault_check.py catching 8/8 planted faults. Verified via sim/ext_pr_check.py (FORM OK) and sim/check_ledger.py (ACCEPTED).\""
+    },
+    {
+      "merge_order": 2,
+      "wave": "Wave 1",
+      "branch": "ext/D3-alphaevolve-f1-f5-sandbox-and-evaluation",
+      "commit_short": "be3e4d8",
+      "commit_full": "be3e4d80b029624a963d17a413a4545387da201d",
+      "n_files": 3,
+      "files_added": [
+        "results/ext_d3_alphaevolve_f1_f5_facts.md",
+        "results/ext_d3_alphaevolve_f1_f5_results.json",
+        "results/ext_d3_alphaevolve_f1_f5_sandbox.md"
+      ],
+      "file_sha256": {
+        "results/ext_d3_alphaevolve_f1_f5_facts.md": "b636f21e6790d8d86f8f756c9003c6418daaea9a2d87f9f9967d9b3610625b6e",
+        "results/ext_d3_alphaevolve_f1_f5_results.json": "13924b887d28eccab623f2db467153379afa40034654ad3c1b7ad7c3f1bbef98",
+        "results/ext_d3_alphaevolve_f1_f5_sandbox.md": "c2ecf3ca86c9f0c15e9242e83612d1b4ab6a395492325fa03cc0373b031b375f"
+      },
+      "ext_pr_check_status": "FORM_OK",
+      "check_ledger_status": "VERDICT_ACCEPTED",
+      "pr_title": "ext/D3: AlphaEvolve E0-E4 sandbox, MAP-Elites F1-F5 & 6/6 planted faults",
+      "pr_summary": "0-issue synthetic E0-E4 + MAP-Elites cascade across F1-F5 + 5 1-param rivals + 6/6 planted faults caught; flags F2 negative shares & F4_AgeOnly flatness.",
+      "compare_url": "https://github.com/xaviercallens/SocrateAI-Scientific-Oncology-Epigenetics/compare/main...ext/D3-alphaevolve-f1-f5-sandbox-and-evaluation",
+      "gh_pr_create_cmd": "gh pr create --base main --head ext/D3-alphaevolve-f1-f5-sandbox-and-evaluation --title \"ext/D3: AlphaEvolve E0-E4 sandbox, MAP-Elites F1-F5 & 6/6 planted faults\" --body \"0-issue synthetic E0-E4 + MAP-Elites cascade across F1-F5 + 5 1-param rivals + 6/6 planted faults caught; flags F2 negative shares & F4_AgeOnly flatness. Verified via sim/ext_pr_check.py (FORM OK) and sim/check_ledger.py (ACCEPTED).\""
+    },
+    {
+      "merge_order": 3,
+      "wave": "Wave 1",
+      "branch": "ext/D4-deepmind-genetics-epigenetics-datasets",
+      "commit_short": "0b71333",
+      "commit_full": "0b713338380e85cb2d5c8eeef4bfe6fe11224038",
+      "n_files": 2,
+      "files_added": [
+        "results/ext_d4_deepmind_genetics_epigenetics.json",
+        "results/ext_d4_deepmind_genetics_epigenetics_facts.md"
+      ],
+      "file_sha256": {
+        "results/ext_d4_deepmind_genetics_epigenetics.json": "5c91518677b7ba9ae494ba4f9152477acdc31d486b990b6f1af14b5a731805ab",
+        "results/ext_d4_deepmind_genetics_epigenetics_facts.md": "c74c6d3da5f88211e60bec17a3c138e73312887eea89232b90158b6d1551a4f4"
+      },
+      "ext_pr_check_status": "FORM_OK",
+      "check_ledger_status": "VERDICT_ACCEPTED",
+      "pr_title": "ext/D4: Live AFDB v6, gnomAD v4, Open Targets, Reactome, ClinVar & PGS benchmarks",
+      "pr_summary": "30 genes, 9 GRCh38-verified variants, 5 multi-ancestry PGS benchmarks; reveals 0/12 germline TSGs with pLI>0.90 vs 10/12 epigenetic enzymes & 34.6x NUDT15/42x DPYD ancestry divergence.",
+      "compare_url": "https://github.com/xaviercallens/SocrateAI-Scientific-Oncology-Epigenetics/compare/main...ext/D4-deepmind-genetics-epigenetics-datasets",
+      "gh_pr_create_cmd": "gh pr create --base main --head ext/D4-deepmind-genetics-epigenetics-datasets --title \"ext/D4: Live AFDB v6, gnomAD v4, Open Targets, Reactome, ClinVar & PGS benchmarks\" --body \"30 genes, 9 GRCh38-verified variants, 5 multi-ancestry PGS benchmarks; reveals 0/12 germline TSGs with pLI>0.90 vs 10/12 epigenetic enzymes & 34.6x NUDT15/42x DPYD ancestry divergence. Verified via sim/ext_pr_check.py (FORM OK) and sim/check_ledger.py (ACCEPTED).\""
+    },
+    {
+      "merge_order": 4,
+      "wave": "Wave 1",
+      "branch": "ext/D5-cellgemma-virtual-cell-integration",
+      "commit_short": "c394cad",
+      "commit_full": "c394cadfd2da97801c46e1c38c58e371bf8bc70f",
+      "n_files": 3,
+      "files_added": [
+        "results/ext_d5_cellgemma_virtual_cell_audit.json",
+        "results/ext_d5_cellgemma_virtual_cell_facts.md",
+        "results/ext_d5_cellgemma_virtual_cell_integration.md"
+      ],
+      "file_sha256": {
+        "results/ext_d5_cellgemma_virtual_cell_audit.json": "0254013eed92e498ceffcec65cccf79f6f8d0c2831658899527a7010e1f4dcc2",
+        "results/ext_d5_cellgemma_virtual_cell_facts.md": "3b53b1a214bac7d7a3712a5f3c6fe6d783fff8ccd95f2134d1ca8ffb12e03177",
+        "results/ext_d5_cellgemma_virtual_cell_integration.md": "6fe562659dd240851b4eb1c07b0b80cbc25af45188e377a1bc55171e776b33b0"
+      },
+      "ext_pr_check_status": "FORM_OK",
+      "check_ledger_status": "VERDICT_ACCEPTED",
+      "pr_title": "ext/D5: Live google/cellgemma-e4b audit & Mean-Shift-gated Prior Bridge",
+      "pr_summary": "Live HF audit of google/cellgemma-e4b (7.73B BF16, 13 decoders, 32 splits, 35/35 SocrateAI genes in KG) + verified Prior Bridge (4/4 selftest PASS, |z|>=2.0 & |LFC|>=0.15).",
+      "compare_url": "https://github.com/xaviercallens/SocrateAI-Scientific-Oncology-Epigenetics/compare/main...ext/D5-cellgemma-virtual-cell-integration",
+      "gh_pr_create_cmd": "gh pr create --base main --head ext/D5-cellgemma-virtual-cell-integration --title \"ext/D5: Live google/cellgemma-e4b audit & Mean-Shift-gated Prior Bridge\" --body \"Live HF audit of google/cellgemma-e4b (7.73B BF16, 13 decoders, 32 splits, 35/35 SocrateAI genes in KG) + verified Prior Bridge (4/4 selftest PASS, |z|>=2.0 & |LFC|>=0.15). Verified via sim/ext_pr_check.py (FORM OK) and sim/check_ledger.py (ACCEPTED).\""
+    },
+    {
+      "merge_order": 5,
+      "wave": "Wave 2",
+      "branch": "ext/D6-mcp-disprot-intact-cbioportal-crossval",
+      "commit_short": "80bd196",
+      "commit_full": "80bd19667f374351cba8194888d39a572dd7a4a6",
+      "n_files": 2,
+      "files_added": [
+        "results/ext_d6_mcp_disprot_intact_cbioportal.json",
+        "results/ext_d6_mcp_disprot_intact_cbioportal_facts.md"
+      ],
+      "file_sha256": {
+        "results/ext_d6_mcp_disprot_intact_cbioportal.json": "a61b50d484517673f6542a5431c582d8aad7ae5d6716b286bdb90ccc7fba8085",
+        "results/ext_d6_mcp_disprot_intact_cbioportal_facts.md": "30d7ea17210c48349f1b800a6ab550fd6b8944e38b635944f15a54a50ac1f637"
+      },
+      "ext_pr_check_status": "FORM_OK",
+      "check_ledger_status": "VERDICT_ACCEPTED",
+      "pr_title": "ext/D6: Live IntAct/OLS4 MCP, DisProt disorder & MSK-MET somatic cross-validation",
+      "pr_summary": "45-protein DisProt cross-val exposes VHL AFDB 13.1% vs DisProt 100% (-86.9%) conditional-folding trap; feature_disorder_overlap shows NOTCH1 20/20 binding in IDR; MSK-MET n=25775 live somatic baseline.",
+      "compare_url": "https://github.com/xaviercallens/SocrateAI-Scientific-Oncology-Epigenetics/compare/main...ext/D6-mcp-disprot-intact-cbioportal-crossval",
+      "gh_pr_create_cmd": "gh pr create --base main --head ext/D6-mcp-disprot-intact-cbioportal-crossval --title \"ext/D6: Live IntAct/OLS4 MCP, DisProt disorder & MSK-MET somatic cross-validation\" --body \"45-protein DisProt cross-val exposes VHL AFDB 13.1% vs DisProt 100% (-86.9%) conditional-folding trap; feature_disorder_overlap shows NOTCH1 20/20 binding in IDR; MSK-MET n=25775 live somatic baseline. Verified via sim/ext_pr_check.py (FORM OK) and sim/check_ledger.py (ACCEPTED).\""
+    },
+    {
+      "merge_order": 6,
+      "wave": "Wave 2",
+      "branch": "ext/D7-u1-normal-tissue-mutational-clocks",
+      "commit_short": "77d479f",
+      "commit_full": "77d479ff93ceb2561419d3b0438437c36fc697b9",
+      "n_files": 2,
+      "files_added": [
+        "results/ext_d7_u1_normal_tissue_clocks.json",
+        "results/ext_d7_u1_normal_tissue_clocks_facts.md"
+      ],
+      "file_sha256": {
+        "results/ext_d7_u1_normal_tissue_clocks.json": "1703b6a304500672c32e3788b5a811528a60f4bb0c4a1fc2c782f42fc29150bf",
+        "results/ext_d7_u1_normal_tissue_clocks_facts.md": "b9218d70044db2e7f62c8cbf4651f6fa63bf61da0c8ff6a098a37f3be08fbd19"
+      },
+      "ext_pr_check_status": "FORM_OK",
+      "check_ledger_status": "VERDICT_ACCEPTED",
+      "pr_title": "ext/D7: Live PubMed/PMC OA normal-tissue mutational clocks resolving U1 FAIL",
+      "pr_summary": "6 full PMC OA papers + 3 abstracts proving linear background clock (Machado 15-25 SNVs/yr; Abascal post-mitotic neurons refuting division-only U6) plus discrete AID (+1034) & cirrhosis (+1251) jumps.",
+      "compare_url": "https://github.com/xaviercallens/SocrateAI-Scientific-Oncology-Epigenetics/compare/main...ext/D7-u1-normal-tissue-mutational-clocks",
+      "gh_pr_create_cmd": "gh pr create --base main --head ext/D7-u1-normal-tissue-mutational-clocks --title \"ext/D7: Live PubMed/PMC OA normal-tissue mutational clocks resolving U1 FAIL\" --body \"6 full PMC OA papers + 3 abstracts proving linear background clock (Machado 15-25 SNVs/yr; Abascal post-mitotic neurons refuting division-only U6) plus discrete AID (+1034) & cirrhosis (+1251) jumps. Verified via sim/ext_pr_check.py (FORM OK) and sim/check_ledger.py (ACCEPTED).\""
+    },
+    {
+      "merge_order": 7,
+      "wave": "Wave 2",
+      "branch": "ext/D8-autonomous-goal-loop-and-alphaevolve-r2",
+      "commit_short": "7c0749f",
+      "commit_full": "7c0749fce3de701553009c252b72bd696cd4b301",
+      "n_files": 3,
+      "files_added": [
+        "results/ext_d8_alphaevolve_r2_results.json",
+        "results/ext_d8_autonomous_goal_loop_and_r2.md",
+        "results/ext_d8_autonomous_goal_loop_facts.md"
+      ],
+      "file_sha256": {
+        "results/ext_d8_alphaevolve_r2_results.json": "2223327c9e136905725f496cd0c53ed55fb33e1cddd93d66e4487693d18674d6",
+        "results/ext_d8_autonomous_goal_loop_and_r2.md": "1144b0bb57a4f3cc3e90dd52ec80e6a708f10d04c5ca9be6338b31c3623b38f1",
+        "results/ext_d8_autonomous_goal_loop_facts.md": "c37a18dec9940614b76b847a3b3d119785bcce535d10cbd6afa898aaf0e65fe6"
+      },
+      "ext_pr_check_status": "FORM_OK",
+      "check_ledger_status": "VERDICT_ACCEPTED",
+      "pr_title": "ext/D8: GOAL-D-AUTONOMOUS, LOOP-D-EVOLVE & AlphaEvolve Round 2 event-floor sweep",
+      "pr_summary": "Repairs F2 -> F2v2_ExcessWashout (0 neg shares); proves F4_PairedMeth cuts FIM cond 158x (2098 vs 331274, min_N=180 pwr=0.997); maps 6-family event floors (F5 needs 3000 pooled).",
+      "compare_url": "https://github.com/xaviercallens/SocrateAI-Scientific-Oncology-Epigenetics/compare/main...ext/D8-autonomous-goal-loop-and-alphaevolve-r2",
+      "gh_pr_create_cmd": "gh pr create --base main --head ext/D8-autonomous-goal-loop-and-alphaevolve-r2 --title \"ext/D8: GOAL-D-AUTONOMOUS, LOOP-D-EVOLVE & AlphaEvolve Round 2 event-floor sweep\" --body \"Repairs F2 -> F2v2_ExcessWashout (0 neg shares); proves F4_PairedMeth cuts FIM cond 158x (2098 vs 331274, min_N=180 pwr=0.997); maps 6-family event floors (F5 needs 3000 pooled). Verified via sim/ext_pr_check.py (FORM OK) and sim/check_ledger.py (ACCEPTED).\""
+    },
+    {
+      "merge_order": 8,
+      "wave": "Wave 3",
+      "branch": "ext/D9-cbioportal-primary-vs-metastasis-and-civic",
+      "commit_short": "0d80446",
+      "commit_full": "0d80446eb07885e77103155f575f8bfba04b1776",
+      "n_files": 2,
+      "files_added": [
+        "results/ext_d9_mskmet_civic_otmcp.json",
+        "results/ext_d9_mskmet_civic_otmcp_facts.md"
+      ],
+      "file_sha256": {
+        "results/ext_d9_mskmet_civic_otmcp.json": "8f5f9c5f4e83d94fd09e497610f11d5bb0e608b3a44139a5b2e46c6c7ce996bc",
+        "results/ext_d9_mskmet_civic_otmcp_facts.md": "e8722ef1b593227406126298049abe628193528515cd5c07c2d69e514fcb6a08"
+      },
+      "ext_pr_check_status": "FORM_OK",
+      "check_ledger_status": "VERDICT_ACCEPTED",
+      "pr_title": "ext/D9: MSK-MET Primary vs Metastasis FGA/TMB stratification, CIViC & Open Targets MCP",
+      "pr_summary": "Live MSK-MET Primary (15632) vs Metastasis (10143): FGA 1.904x vs TMB 1.000x, TP53 OR 1.23, ESR1 OR 1.616, pooled trunk OR<1 paradox + CIViC GraphQL accepted tiers.",
+      "compare_url": "https://github.com/xaviercallens/SocrateAI-Scientific-Oncology-Epigenetics/compare/main...ext/D9-cbioportal-primary-vs-metastasis-and-civic",
+      "gh_pr_create_cmd": "gh pr create --base main --head ext/D9-cbioportal-primary-vs-metastasis-and-civic --title \"ext/D9: MSK-MET Primary vs Metastasis FGA/TMB stratification, CIViC & Open Targets MCP\" --body \"Live MSK-MET Primary (15632) vs Metastasis (10143): FGA 1.904x vs TMB 1.000x, TP53 OR 1.23, ESR1 OR 1.616, pooled trunk OR<1 paradox + CIViC GraphQL accepted tiers. Verified via sim/ext_pr_check.py (FORM OK) and sim/check_ledger.py (ACCEPTED).\""
+    },
+    {
+      "merge_order": 9,
+      "wave": "Wave 3",
+      "branch": "ext/D10-s1-targets-and-s2-site-specific-p0",
+      "commit_short": "493ef43",
+      "commit_full": "493ef436c28f47dc7bd075f7644557211b4f08d1",
+      "n_files": 2,
+      "files_added": [
+        "results/ext_d10_s1_s2_facts.md",
+        "results/ext_d10_s1_s2_results.json"
+      ],
+      "file_sha256": {
+        "results/ext_d10_s1_s2_facts.md": "dc24e067d86ff669682bbb828999acaf8f60645bf6615d479e3f251de54e1b5d",
+        "results/ext_d10_s1_s2_results.json": "f61da8a8997eb10fa99f60aba9ed103efd3c3ca5b14186e2d5629beb5de6497f"
+      },
+      "ext_pr_check_status": "FORM_OK",
+      "check_ledger_status": "VERDICT_ACCEPTED",
+      "pr_title": "ext/D10: S1 OA access audit & S2 lung site-specific F2v2 vs constrelax floor",
+      "pr_summary": "S1 live PMC OA audit (Pirie 2013 & Park 2024 OA; Reitsma/Fry/Rothwell NO_PMC); S2 lung HR=8.43 lowers C2 floor to 500 deaths (pwr 0.842) but F2v2 vs constrelax requires >10800 lung deaths (LR=1.065@3000).",
+      "compare_url": "https://github.com/xaviercallens/SocrateAI-Scientific-Oncology-Epigenetics/compare/main...ext/D10-s1-targets-and-s2-site-specific-p0",
+      "gh_pr_create_cmd": "gh pr create --base main --head ext/D10-s1-targets-and-s2-site-specific-p0 --title \"ext/D10: S1 OA access audit & S2 lung site-specific F2v2 vs constrelax floor\" --body \"S1 live PMC OA audit (Pirie 2013 & Park 2024 OA; Reitsma/Fry/Rothwell NO_PMC); S2 lung HR=8.43 lowers C2 floor to 500 deaths (pwr 0.842) but F2v2 vs constrelax requires >10800 lung deaths (LR=1.065@3000). Verified via sim/ext_pr_check.py (FORM OK) and sim/check_ledger.py (ACCEPTED).\""
+    },
+    {
+      "merge_order": 10,
+      "wave": "Wave 3",
+      "branch": "ext/D11-encode-chromatin-and-intact-exact-mcp",
+      "commit_short": "2c704f7",
+      "commit_full": "2c704f7158f5629c1efbed72b3b0b2ef2208394a",
+      "n_files": 2,
+      "files_added": [
+        "results/ext_d11_encode_intact_exact.json",
+        "results/ext_d11_encode_intact_exact_facts.md"
+      ],
+      "file_sha256": {
+        "results/ext_d11_encode_intact_exact.json": "5552bcb2e10e4e2509b14e7a98d43e8413f2e967b7f44fa9fa29fa4668d0fbe9",
+        "results/ext_d11_encode_intact_exact_facts.md": "44ced2be3bf9f9af347013e0f37771a755044566efbd002b9d26cbeab1a453ea"
+      },
+      "ext_pr_check_status": "FORM_OK",
+      "check_ledger_status": "VERDICT_ACCEPTED",
+      "pr_title": "ext/D11: Live ENCODE K562/HepG2 chromatin catalog & IntAct broad vs exact_id audit",
+      "pr_summary": "Identifies K562 & HepG2 as triple-matched ENCODE (H3K36me3+H3K27me3+WGBS) x CellGemma CRISPR anchors (HCT116 has 0 WGBS); proves IntAct broad inflates KRAS 2.06x & EED 1.34x vs exact_id.",
+      "compare_url": "https://github.com/xaviercallens/SocrateAI-Scientific-Oncology-Epigenetics/compare/main...ext/D11-encode-chromatin-and-intact-exact-mcp",
+      "gh_pr_create_cmd": "gh pr create --base main --head ext/D11-encode-chromatin-and-intact-exact-mcp --title \"ext/D11: Live ENCODE K562/HepG2 chromatin catalog & IntAct broad vs exact_id audit\" --body \"Identifies K562 & HepG2 as triple-matched ENCODE (H3K36me3+H3K27me3+WGBS) x CellGemma CRISPR anchors (HCT116 has 0 WGBS); proves IntAct broad inflates KRAS 2.06x & EED 1.34x vs exact_id. Verified via sim/ext_pr_check.py (FORM OK) and sim/check_ledger.py (ACCEPTED).\""
+    },
+    {
+      "merge_order": 11,
+      "wave": "Wave 4",
+      "branch": "ext/D12-cellgemma-phase2-k562-hepg2-panel",
+      "commit_short": "da91f7b",
+      "commit_full": "da91f7baaca367cdeaf69d5523439f5b98cb3dba",
+      "n_files": 3,
+      "files_added": [
+        "results/ext_d12_cellgemma_phase2_facts.md",
+        "results/ext_d12_cellgemma_phase2_panel.json",
+        "results/ext_d12_cellgemma_phase2_panel.psv"
+      ],
+      "file_sha256": {
+        "results/ext_d12_cellgemma_phase2_facts.md": "cd66791c7ccb077312b2b0fe15a2f5e479677d452e65e49fca1fb4c8c418a6da",
+        "results/ext_d12_cellgemma_phase2_panel.json": "6354cc54e01431f33f589ecbf42d1b8a9e3f48ffb784139f33608f6d9d023a0e",
+        "results/ext_d12_cellgemma_phase2_panel.psv": "6874b18f38e3ffe2deba61516659911fcfdae08ce9ca25cbf6b80b0aa270ffc7"
+      },
+      "ext_pr_check_status": "FORM_OK",
+      "check_ledger_status": "VERDICT_ACCEPTED",
+      "pr_title": "ext/D12: CellGemma Phase 2 K562/HepG2/Immune 45-perturbation T4-4bit & Colab kit",
+      "pr_summary": "45-perturbation kit, 7/7 mock-selftest PASS, 13-cell Colab/T4 NF4 notebook (r>=0.95 gate); exposes missing 6/8 antigen-presentation genes in k562/hepg2 (routed to parse+tisch) & 23/45 native controls split.",
+      "compare_url": "https://github.com/xaviercallens/SocrateAI-Scientific-Oncology-Epigenetics/compare/main...ext/D12-cellgemma-phase2-k562-hepg2-panel",
+      "gh_pr_create_cmd": "gh pr create --base main --head ext/D12-cellgemma-phase2-k562-hepg2-panel --title \"ext/D12: CellGemma Phase 2 K562/HepG2/Immune 45-perturbation T4-4bit & Colab kit\" --body \"45-perturbation kit, 7/7 mock-selftest PASS, 13-cell Colab/T4 NF4 notebook (r>=0.95 gate); exposes missing 6/8 antigen-presentation genes in k562/hepg2 (routed to parse+tisch) & 23/45 native controls split. Verified via sim/ext_pr_check.py (FORM OK) and sim/check_ledger.py (ACCEPTED).\""
+    },
+    {
+      "merge_order": 12,
+      "wave": "Wave 4",
+      "branch": "ext/D13-alphaevolve-r3-f6-f7-u1ab",
+      "commit_short": "0f8a9ce",
+      "commit_full": "0f8a9cefa824f731d0eac3a1a93c6644d96dbe0c",
+      "n_files": 3,
+      "files_added": [
+        "results/ext_d13_alphaevolve_r3_facts.md",
+        "results/ext_d13_alphaevolve_r3_results.json",
+        "results/ext_d13_alphaevolve_r3_summary.psv"
+      ],
+      "file_sha256": {
+        "results/ext_d13_alphaevolve_r3_facts.md": "0468650d630b2f2aa9fff4628f2f1147291e1c9655587a4f1f16136a421d44da",
+        "results/ext_d13_alphaevolve_r3_results.json": "a6e175ef25cc1fab86f9a218d84f3375be5b943c5a6be59e1579bb7468a95193",
+        "results/ext_d13_alphaevolve_r3_summary.psv": "87dce170587bedb8b9127c3e7a80a5557f4e1416837a0a5311d288a1f9b9f45c"
+      },
+      "ext_pr_check_status": "FORM_OK",
+      "check_ledger_status": "VERDICT_ACCEPTED",
+      "pr_title": "ext/D13: AlphaEvolve Round 3 (F6_CIN_Metastasis, F7_AntagonisticCompetition, U1ab clock)",
+      "pr_summary": "0-issue E0-E4 + 7/7 planted faults: archives F6_WithinStratum (FIM 192.7, min_N=120), F7b_PairedClonePanel (FIM 24439, min_N=30), U1ab (FIM 2027, min_N=20); rejects F6_Pooled (Simpson OR 0.567) & F7a (flat 0.727).",
+      "compare_url": "https://github.com/xaviercallens/SocrateAI-Scientific-Oncology-Epigenetics/compare/main...ext/D13-alphaevolve-r3-f6-f7-u1ab",
+      "gh_pr_create_cmd": "gh pr create --base main --head ext/D13-alphaevolve-r3-f6-f7-u1ab --title \"ext/D13: AlphaEvolve Round 3 (F6_CIN_Metastasis, F7_AntagonisticCompetition, U1ab clock)\" --body \"0-issue E0-E4 + 7/7 planted faults: archives F6_WithinStratum (FIM 192.7, min_N=120), F7b_PairedClonePanel (FIM 24439, min_N=30), U1ab (FIM 2027, min_N=20); rejects F6_Pooled (Simpson OR 0.567) & F7a (flat 0.727). Verified via sim/ext_pr_check.py (FORM OK) and sim/check_ledger.py (ACCEPTED).\""
+    },
+    {
+      "merge_order": 13,
+      "wave": "Wave 4",
+      "branch": "ext/D14-roadmap-alphaevolve-cellgemma-workflow",
+      "commit_short": "d3a0d7b",
+      "commit_full": "d3a0d7b8762c87379178415c9e48653a5c22e237",
+      "n_files": 4,
+      "files_added": [
+        "results/ext_d14_roadmap_alphaevolve_cellgemma.json",
+        "results/ext_d14_roadmap_alphaevolve_cellgemma.md",
+        "results/ext_d14_roadmap_alphaevolve_cellgemma_facts.md",
+        "results/ext_d14_roadmap_milestones.psv"
+      ],
+      "file_sha256": {
+        "results/ext_d14_roadmap_alphaevolve_cellgemma.json": "0e01dff2a47073779dfe0d0818f08a72eb897c1ba20003399ed8f910e19b409d",
+        "results/ext_d14_roadmap_alphaevolve_cellgemma.md": "df003e7024f4f91d4aa643e5ee9a2a84c3895a738613706202d3f54c0adf7e7b",
+        "results/ext_d14_roadmap_alphaevolve_cellgemma_facts.md": "96dccbf79b094f489008975f60f9f85e03131999ffa53c5aeec7e3e321ea1dc6",
+        "results/ext_d14_roadmap_milestones.psv": "144f9347aff85ca7262433e7b851e891e39b1e15ae8c90445d17550df5a81dcb"
+      },
+      "ext_pr_check_status": "FORM_OK",
+      "check_ledger_status": "VERDICT_ACCEPTED",
+      "pr_title": "ext/D14: AlphaEvolve x CellGemma strategic roadmap, Goal/Loop DAG & Wave 1-4 matrix",
+      "pr_summary": "Formal 5-phase roadmap, 5 Goals, 4 autonomous Loops, 15 milestones PSV, 5 pruned dead ends, 7 guardrails, cross-linked to verified Wave 1-4 SHAs.",
+      "compare_url": "https://github.com/xaviercallens/SocrateAI-Scientific-Oncology-Epigenetics/compare/main...ext/D14-roadmap-alphaevolve-cellgemma-workflow",
+      "gh_pr_create_cmd": "gh pr create --base main --head ext/D14-roadmap-alphaevolve-cellgemma-workflow --title \"ext/D14: AlphaEvolve x CellGemma strategic roadmap, Goal/Loop DAG & Wave 1-4 matrix\" --body \"Formal 5-phase roadmap, 5 Goals, 4 autonomous Loops, 15 milestones PSV, 5 pruned dead ends, 7 guardrails, cross-linked to verified Wave 1-4 SHAs. Verified via sim/ext_pr_check.py (FORM OK) and sim/check_ledger.py (ACCEPTED).\""
+    },
+    {
+      "merge_order": 14,
+      "wave": "Wave 5",
+      "branch": "ext/D15-f6-within-stratum-cbioportal-and-seer-s3",
+      "commit_short": "a31f7b0",
+      "commit_full": "a31f7b09983b1efcd8f5347f8b4fffaa90ef5e12",
+      "n_files": 4,
+      "files_added": [
+        "results/ext_d15_f6_simpson_genes.psv",
+        "results/ext_d15_f6_within_stratum_cbioportal.json",
+        "results/ext_d15_f6_within_stratum_facts.md",
+        "results/ext_d15_f6_within_stratum_strata.psv"
+      ],
+      "file_sha256": {
+        "results/ext_d15_f6_simpson_genes.psv": "670a1629c6bcc1b68ab910551705f1cc71948703726eef9da6546815d3976a38",
+        "results/ext_d15_f6_within_stratum_cbioportal.json": "c4affc56157c66635e26a3e549f191b1c1f110bb2a1440df1870ca12a61e399b",
+        "results/ext_d15_f6_within_stratum_facts.md": "79fe0cc2d1b8f99e8cea22de7d932ab5bbfe2c08cd7de900283bad8b328d3401",
+        "results/ext_d15_f6_within_stratum_strata.psv": "88ae1a2b1fec7e1cf2dbd79cc4ba06bb1d16a9d795defb62bbc40feb1d39ec0d"
+      },
+      "ext_pr_check_status": "FORM_OK",
+      "check_ledger_status": "VERDICT_ACCEPTED",
+      "pr_title": "ext/D15: Live MSK-MET within-stratum F6 verification, Simpson ORs & TCGA stage cross-check",
+      "pr_summary": "Live 25775-tumor verification: beta_FGA=+0.4289 (z=+30.27, p=2.6e-201) vs beta_TMB=-0.0082 (p=0.60); FGA wins 7/10 cancers; APC sign-reverses (0.871->1.233 MH), ARID1A & BRAF collapse to null; TCGA aneuploidy 4/6 vs TMB 0/6.",
+      "compare_url": "https://github.com/xaviercallens/SocrateAI-Scientific-Oncology-Epigenetics/compare/main...ext/D15-f6-within-stratum-cbioportal-and-seer-s3",
+      "gh_pr_create_cmd": "gh pr create --base main --head ext/D15-f6-within-stratum-cbioportal-and-seer-s3 --title \"ext/D15: Live MSK-MET within-stratum F6 verification, Simpson ORs & TCGA stage cross-check\" --body \"Live 25775-tumor verification: beta_FGA=+0.4289 (z=+30.27, p=2.6e-201) vs beta_TMB=-0.0082 (p=0.60); FGA wins 7/10 cancers; APC sign-reverses (0.871->1.233 MH), ARID1A & BRAF collapse to null; TCGA aneuploidy 4/6 vs TMB 0/6. Verified via sim/ext_pr_check.py (FORM OK) and sim/check_ledger.py (ACCEPTED).\""
+    },
+    {
+      "merge_order": 15,
+      "wave": "Wave 5",
+      "branch": "ext/D16-cellgemma-exvivo-calibration-and-native-controls",
+      "commit_short": "0316458",
+      "commit_full": "0316458c66b6f26aa76f03b627158fa7c5cb009b",
+      "n_files": 4,
+      "files_added": [
+        "results/ext_d16_cellgemma_exvivo_calibration.json",
+        "results/ext_d16_cellgemma_exvivo_calibration_facts.md",
+        "results/ext_d16_depmap_essentiality_panel.psv",
+        "results/ext_d16_native_controls_catalog.psv"
+      ],
+      "file_sha256": {
+        "results/ext_d16_cellgemma_exvivo_calibration.json": "12d9a8dc9d9a1b542da4745ea7aec634b35828bd46ff3560297757dc90d7483b",
+        "results/ext_d16_cellgemma_exvivo_calibration_facts.md": "0d486d3c54b433dd0bfd5648e353d416d19942589e4f8a4da3d78448dbb95833",
+        "results/ext_d16_depmap_essentiality_panel.psv": "4a8f9964f2f18291238b6285a8cb5d870bd5ccc5cb3ff23ef324f553fff5be62",
+        "results/ext_d16_native_controls_catalog.psv": "236e40d08ec200eb4406d0ffcc4cdb2d47c97566dc7a50387da022cd92ad2f99"
+      },
+      "ext_pr_check_status": "FORM_OK",
+      "check_ledger_status": "VERDICT_ACCEPTED",
+      "pr_title": "ext/D16: Live Open Targets DepMap Chronos calibration & 7/7 decoder native control catalog",
+      "pr_summary": "Live Open Targets 26.09 DepMap Chronos on 29/29 D12 genes (28/29 exact K562 & Hep G2): flags 4 pan-essential confounders (MYC/GAPDH/DNMT1/UHRF1), proves EZH2 non-essential (-0.012), verifies all 7/7 decoder control sources + 5/5 validator faults.",
+      "compare_url": "https://github.com/xaviercallens/SocrateAI-Scientific-Oncology-Epigenetics/compare/main...ext/D16-cellgemma-exvivo-calibration-and-native-controls",
+      "gh_pr_create_cmd": "gh pr create --base main --head ext/D16-cellgemma-exvivo-calibration-and-native-controls --title \"ext/D16: Live Open Targets DepMap Chronos calibration & 7/7 decoder native control catalog\" --body \"Live Open Targets 26.09 DepMap Chronos on 29/29 D12 genes (28/29 exact K562 & Hep G2): flags 4 pan-essential confounders (MYC/GAPDH/DNMT1/UHRF1), proves EZH2 non-essential (-0.012), verifies all 7/7 decoder control sources + 5/5 validator faults. Verified via sim/ext_pr_check.py (FORM OK) and sim/check_ledger.py (ACCEPTED).\""
+    },
+    {
+      "merge_order": 16,
+      "wave": "Wave 5",
+      "branch": "ext/D17-prereg-f1-u1ab-and-lean4-proof-proposals",
+      "commit_short": "078d334",
+      "commit_full": "078d334b0e16ef5861bb669a30a68622756d00a9",
+      "n_files": 4,
+      "files_added": [
+        "results/ext_d17_lean4_proof_proposals.json",
+        "results/ext_d17_prereg_f1_u1ab_facts.md",
+        "results/ext_d17_prereg_f1_u1ab_protocols.md",
+        "results/ext_d17_prereg_lean4_summary.psv"
+      ],
+      "file_sha256": {
+        "results/ext_d17_lean4_proof_proposals.json": "daa625ba23ce70bb59e1365767ae139fbae0a1d7f56756e70cfc2503b417f267",
+        "results/ext_d17_prereg_f1_u1ab_facts.md": "54fcbc1ed56052179bb4af32335361370a4aed215f7285b7dd8c3a597ed67fac",
+        "results/ext_d17_prereg_f1_u1ab_protocols.md": "f450728902d66ba7554e7365d6d851c0f9e0d4b5cc3e7ac35c44655ddb997e01",
+        "results/ext_d17_prereg_lean4_summary.psv": "b372109cbaa0ee1ae0d5ddd1266195e2a649d1948df693b61784c5e180de93a6"
+      },
+      "ext_pr_check_status": "FORM_OK",
+      "check_ledger_status": "VERDICT_ACCEPTED",
+      "pr_title": "ext/D17: Frozen 0-issue Pre-Reg protocols (F1, U1ab) & 35-theorem pinned-Mathlib Lean 4 suite",
+      "pr_summary": "Frozen SHA-256 pre-registration specs PREREG-F1-NICHE & PREREG-U1AB-CLOCK + 5 pinned-Mathlib zero-sorry Lean 4 proposal modules (35 theorems, Tier [C] pending host LEAN_ENV_B, 5/5 static precheck + 5/5 planted faults caught).",
+      "compare_url": "https://github.com/xaviercallens/SocrateAI-Scientific-Oncology-Epigenetics/compare/main...ext/D17-prereg-f1-u1ab-and-lean4-proof-proposals",
+      "gh_pr_create_cmd": "gh pr create --base main --head ext/D17-prereg-f1-u1ab-and-lean4-proof-proposals --title \"ext/D17: Frozen 0-issue Pre-Reg protocols (F1, U1ab) & 35-theorem pinned-Mathlib Lean 4 suite\" --body \"Frozen SHA-256 pre-registration specs PREREG-F1-NICHE & PREREG-U1AB-CLOCK + 5 pinned-Mathlib zero-sorry Lean 4 proposal modules (35 theorems, Tier [C] pending host LEAN_ENV_B, 5/5 static precheck + 5/5 planted faults caught). Verified via sim/ext_pr_check.py (FORM OK) and sim/check_ledger.py (ACCEPTED).\""
+    },
+    {
+      "merge_order": 17,
+      "wave": "Wave 5",
+      "branch": "ext/D18-master-pr-registry-and-results-catalog",
+      "commit_short": "1d475d4",
+      "commit_full": "1d475d47084e41ea374d78e6b8e47eaef9b6688c",
+      "pr_title": "ext/D18: Master PR registry, Waves 1-5 results catalog & Claude Code merge runbook",
+      "pr_summary": "Git-tracked master registry of all 16 Wave 1-5 branches with SHA-256 digests, FORM OK re-audit, batch gh commands, and Claude Code review playbook.",
+      "compare_url": "https://github.com/xaviercallens/SocrateAI-Scientific-Oncology-Epigenetics/compare/main...ext/D18-master-pr-registry-and-results-catalog",
+      "gh_pr_create_cmd": "gh pr create --base main --head ext/D18-master-pr-registry-and-results-catalog --title \"ext/D18: Master PR registry, Waves 1-5 results catalog & Claude Code merge runbook\" --body \"Git-tracked master registry of Waves 1-5 branches, SHA-256 digests, and Claude Code merge sequence. FORM OK.\""
+    }
+  ]
+}
