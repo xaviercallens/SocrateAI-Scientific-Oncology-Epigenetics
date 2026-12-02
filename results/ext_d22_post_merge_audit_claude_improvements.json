@@ -1,0 +1,243 @@
+{
+  "schema_version": "socrateai.post_merge_claude_feedback.v1",
+  "generated_date": "2026-12-02",
+  "not_human_checked": true,
+  "rule_commit_seen": "07ab535d4836b58a503e0c8769bbe47d49e686ec",
+  "claude_code_merged_prs_audited": [
+    {
+      "pr": "#15",
+      "merge_commit": "dad0428",
+      "topic": "Pinned Biomed MCP Plugin (.agents/plugins/socrateai-biomed-mcp/)"
+    },
+    {
+      "pr": "#16",
+      "merge_commit": "e29b51c",
+      "topic": "3 MIT K-Dense Skills (pacsomatic, scikit-survival, statistical-power)"
+    },
+    {
+      "pr": "#18",
+      "merge_commit": "944ea63",
+      "topic": "Hardened sim/agegrowth_preflight.py (checks g-j, scalar-T fix, clamp counter)"
+    },
+    {
+      "pr": "#27",
+      "merge_commit": "8444cc3",
+      "topic": "ext/B4 unitval hardening patches & 8/8 planted-fault harness"
+    },
+    {
+      "pr": "#28",
+      "merge_commit": "839f35a",
+      "topic": "ext/D3 AlphaEvolve F1-F5 sandbox"
+    },
+    {
+      "pr": "#29",
+      "merge_commit": "5c75f4b",
+      "topic": "ext/D6 IntAct/OLS4 MCP, DisProt & MSK-MET cross-validation"
+    },
+    {
+      "pr": "#30",
+      "merge_commit": "450b583",
+      "topic": "ext/D8 GOAL-D-AUTONOMOUS, LOOP-D-EVOLVE & Round 2"
+    },
+    {
+      "pr": "#31",
+      "merge_commit": "07ab535",
+      "topic": "ext/D16 Open Targets DepMap Chronos calibration & 7/7 native controls"
+    }
+  ],
+  "verified_owner_patches": {
+    "patch_01_skills_json": {
+      "target": ".agents/skills.json",
+      "git_apply_check_on_07ab535": true,
+      "sha256": "a2379130e6303695f9e23b83c714599b6810ba6fcae05f02e8e0c4fa1c9671a6",
+      "unified_diff": "diff --git a/.agents/skills.json b/.agents/skills.json\nindex 2abf670..53d7847 100644\n--- a/.agents/skills.json\n+++ b/.agents/skills.json\n@@ -28,6 +28,24 @@\n       \"path\": \".claude/skills/resume-lost-session/SKILL.md\",\n       \"status\": \"active_on_main\",\n       \"description\": \"Repository state recovery runbook after an interrupted session.\"\n+    },\n+    {\n+      \"name\": \"pacsomatic\",\n+      \"path\": \".claude/skills/pacsomatic/SKILL.md\",\n+      \"status\": \"active_on_main\",\n+      \"description\": \"MIT K-Dense skill (PR #16): nf-core/pacsomatic matched tumor-normal PacBio HiFi workflow retaining native MM/ML 5mC methylation tags.\"\n+    },\n+    {\n+      \"name\": \"scikit-survival\",\n+      \"path\": \".claude/skills/scikit-survival/SKILL.md\",\n+      \"status\": \"active_on_main\",\n+      \"description\": \"MIT K-Dense skill (PR #16): leakage-safe right-censored & nonparametric competing-risk survival modeling (no Fine-Gray overclaim).\"\n+    },\n+    {\n+      \"name\": \"statistical-power\",\n+      \"path\": \".claude/skills/statistical-power/SKILL.md\",\n+      \"status\": \"active_on_main\",\n+      \"description\": \"MIT K-Dense skill (PR #16): a priori analytical & Monte Carlo power analysis (subordinate to local p0-preflight under Rule P0).\"\n     }\n   ],\n   \"optional_skills\": [\n@@ -36,12 +54,6 @@\n       \"expected_path\": \".claude/skills/ontology-grounding/SKILL.md\",\n       \"status\": \"pending_pr_1\",\n       \"note\": \"Proposed in PR #1 (ext/p4-ontology-mcp-skills); automatically discovered under .claude/skills once merged.\"\n-    },\n-    {\n-      \"name\": \"complementary-mit-scientific-skills\",\n-      \"expected_path\": \".claude/skills/\",\n-      \"status\": \"separate_owner_review_pr\",\n-      \"note\": \"Optional MIT-licensed scientific skills are isolated in a separate Owner-Review PR and automatically discovered if merged into .claude/skills.\"\n     }\n   ]\n }\n"
+    },
+    "patch_02_biomed_mcp_agents_md": {
+      "target": ".agents/plugins/socrateai-biomed-mcp/rules/AGENTS.md",
+      "git_apply_check_on_07ab535": true,
+      "sha256": "a706c0de8df3391faa1751003323e12cbb247e7f142400a9ed8b590114568305",
+      "unified_diff": "diff --git a/.agents/plugins/socrateai-biomed-mcp/rules/AGENTS.md b/.agents/plugins/socrateai-biomed-mcp/rules/AGENTS.md\nindex 7e9a36c..f5cd74f 100644\n--- a/.agents/plugins/socrateai-biomed-mcp/rules/AGENTS.md\n+++ b/.agents/plugins/socrateai-biomed-mcp/rules/AGENTS.md\n@@ -11,3 +11,7 @@ Binding repository policy: `layers/POLICY.md` and `program/PARALLEL-SESSION-PROT\n 5. **No paywall, login, or anti-bot bypass (`program/PARALLEL-SESSION-PROTOCOL.md` §2.6):** Query only documented public institutional endpoints under polite rate limits and upstream Terms of Use. If any external source or supplement is paywalled, login-gated, or protected by an anti-bot challenge, stop and log it transparently as `BLOCKED_ACCESS`.\n 6. **Strict NHANES P0 barrier (`program/PARALLEL-SESSION-PROTOCOL.md` §2.5):** Never access NHANES individual-level files (`/mnt/data/...`), never disturb running `sim/agegrowth_preflight.py` processes, and never tabulate NHANES mortality or cancer outcomes against any exposure prior to owner-approved registration.\n 7. **Strict parallel-session and owner-gate boundaries (`program/PARALLEL-SESSION-PROTOCOL.md` §1, §5):** Sessions using this plugin never commit to `main`, never edit protected paths (`program/`, `layers/`, `lean/`, `protocol/`, `LL.md`, `sim/check_ledger.py`), never issue scientific verdicts or ledger rows, and never execute unpinned third-party local executables. Tier 2 local execution (`biomcp-cli==0.9.3`) requires explicit owner opt-in and SHA-256 verification against `CHECKSUMS.sha256` (never install the unrelated PyPI package named `biomcp`).\n+8. **Empirically verified MCP query & confounder guardrails (merged PR #29 `D6`, PR #31 `D16`; open PR #32 `D4`, PR #36 `D11`):**\n+   - **`embl-ebi-intact` exact-ID mandate:** Always pass `match=\"exact_id\"` when querying canonical UniProt accessions; default `broad` matching inflates interaction counts via isoform bleed (e.g., `KRAS` `2.06x`, `103` vs `50`; `EED` `1.34x`, `196` vs `146`).\n+   - **DisProt disorder cross-check:** Never treat monomer-only AlphaFold DB `pLDDT < 50` as ground truth for obligate complex proteins; cross-check against `DisProt` and `feature_disorder_overlap` (e.g., `VHL` AFDB `13.1%` vs DisProt `100.0%`).\n+   - **Open Targets DepMap & germline `pLI` boundaries:** Exclude `depMapEssentiality` pan-essential viability confounders (`MYC`, `GAPDH`, `DNMT1`, `UHRF1`) from clonal-growth slope regressions, and never filter adult hereditary cancer TSGs by `gnomAD` `pLI > 0.90` (`0/12` sensitivity due to post-reproductive selection shadow).\n"
+    }
+  },
+  "lean4_v4_36_0_main_compatibility": {
+    "NetworkModel.lean": {
+      "status": "COMPAT_PASS",
+      "warnings": 0
+    },
+    "DualModel.lean": {
+      "status": "COMPAT_PASS",
+      "warnings": 6
+    },
+    "MethylationNecessity.lean": {
+      "status": "COMPAT_PASS",
+      "warnings": 0
+    },
+    "VerdictArithmetic.lean": {
+      "status": "COMPAT_PASS",
+      "warnings": 0
+    },
+    "ToySwitch.lean": {
+      "status": "COMPAT_PASS",
+      "warnings": 2
+    },
+    "summary": "5/5 core main lean/*.lean files compile cleanly on Lean 4 v4.36.0 alongside all 10/10 new modules (79/79 theorems) in ext/D21."
+  },
+  "pr34_d7_spotcheck_alert": {
+    "pr": "#34",
+    "branch": "ext/D7-u1-normal-tissue-mutational-clocks",
+    "file": "results/ext_d7_u1_normal_tissue_clocks.json",
+    "finding": "studies[6] has real PMID:35650444 / PMC9177423 / DOI 10.1038/s41586-022-04785-z (Fabre et al. 2022 Nature, 'The longitudinal dynamics and natural history of clonal haematopoiesis'), but its string label field says 'Mitchell_2022_Nature_HSC' instead of 'Fabre_2022_Nature_CHIP'. Meanwhile studies[8] is the actual Mitchell 2022 Nature (PMID:35650442 / PMC9177428). All numeric facts and full-text extracts are valid; recommend fixing the label on merge or follow-up."
+  },
+  "open_and_unopened_triage_vs_07ab535": [
+    {
+      "pr_status": "PR #32 (OPEN)",
+      "branch": "ext/D4-deepmind-genetics-epigenetics-datasets",
+      "commit_short": "0b71333",
+      "n_files": 2,
+      "ext_pr_check_vs_07ab535": "FORM_OK",
+      "merge_clean_vs_07ab535": true,
+      "review_note": "READY_CLEAN",
+      "compare_url": "https://github.com/xaviercallens/SocrateAI-Scientific-Oncology-Epigenetics/compare/main...ext/D4-deepmind-genetics-epigenetics-datasets"
+    },
+    {
+      "pr_status": "PR #33 (OPEN)",
+      "branch": "ext/D5-cellgemma-virtual-cell-integration",
+      "commit_short": "c394cad",
+      "n_files": 3,
+      "ext_pr_check_vs_07ab535": "FORM_OK",
+      "merge_clean_vs_07ab535": true,
+      "review_note": "READY_CLEAN",
+      "compare_url": "https://github.com/xaviercallens/SocrateAI-Scientific-Oncology-Epigenetics/compare/main...ext/D5-cellgemma-virtual-cell-integration"
+    },
+    {
+      "pr_status": "PR #34 (OPEN)",
+      "branch": "ext/D7-u1-normal-tissue-mutational-clocks",
+      "commit_short": "77d479f",
+      "n_files": 2,
+      "ext_pr_check_vs_07ab535": "FORM_OK",
+      "merge_clean_vs_07ab535": true,
+      "review_note": "NOTE_LABEL_SWAP_STUDIES_6_FABRE_2022",
+      "compare_url": "https://github.com/xaviercallens/SocrateAI-Scientific-Oncology-Epigenetics/compare/main...ext/D7-u1-normal-tissue-mutational-clocks"
+    },
+    {
+      "pr_status": "PR #35 (OPEN)",
+      "branch": "ext/D9-cbioportal-primary-vs-metastasis-and-civic",
+      "commit_short": "0d80446",
+      "n_files": 2,
+      "ext_pr_check_vs_07ab535": "FORM_OK",
+      "merge_clean_vs_07ab535": true,
+      "review_note": "READY_CLEAN",
+      "compare_url": "https://github.com/xaviercallens/SocrateAI-Scientific-Oncology-Epigenetics/compare/main...ext/D9-cbioportal-primary-vs-metastasis-and-civic"
+    },
+    {
+      "pr_status": "PR #36 (OPEN)",
+      "branch": "ext/D11-encode-chromatin-and-intact-exact-mcp",
+      "commit_short": "2c704f7",
+      "n_files": 2,
+      "ext_pr_check_vs_07ab535": "FORM_OK",
+      "merge_clean_vs_07ab535": true,
+      "review_note": "READY_CLEAN",
+      "compare_url": "https://github.com/xaviercallens/SocrateAI-Scientific-Oncology-Epigenetics/compare/main...ext/D11-encode-chromatin-and-intact-exact-mcp"
+    },
+    {
+      "pr_status": "PR #37 (OPEN)",
+      "branch": "ext/D12-cellgemma-phase2-k562-hepg2-panel",
+      "commit_short": "da91f7b",
+      "n_files": 3,
+      "ext_pr_check_vs_07ab535": "FORM_OK",
+      "merge_clean_vs_07ab535": true,
+      "review_note": "READY_CLEAN",
+      "compare_url": "https://github.com/xaviercallens/SocrateAI-Scientific-Oncology-Epigenetics/compare/main...ext/D12-cellgemma-phase2-k562-hepg2-panel"
+    },
+    {
+      "pr_status": "UNOPENED_PR",
+      "branch": "ext/D10-s1-targets-and-s2-site-specific-p0",
+      "commit_short": "493ef43",
+      "n_files": 2,
+      "ext_pr_check_vs_07ab535": "FORM_OK",
+      "merge_clean_vs_07ab535": true,
+      "review_note": "READY_CLEAN",
+      "compare_url": "https://github.com/xaviercallens/SocrateAI-Scientific-Oncology-Epigenetics/compare/main...ext/D10-s1-targets-and-s2-site-specific-p0"
+    },
+    {
+      "pr_status": "UNOPENED_PR",
+      "branch": "ext/D13-alphaevolve-r3-f6-f7-u1ab",
+      "commit_short": "0f8a9ce",
+      "n_files": 3,
+      "ext_pr_check_vs_07ab535": "FORM_OK",
+      "merge_clean_vs_07ab535": true,
+      "review_note": "READY_CLEAN",
+      "compare_url": "https://github.com/xaviercallens/SocrateAI-Scientific-Oncology-Epigenetics/compare/main...ext/D13-alphaevolve-r3-f6-f7-u1ab"
+    },
+    {
+      "pr_status": "UNOPENED_PR",
+      "branch": "ext/D14-roadmap-alphaevolve-cellgemma-workflow",
+      "commit_short": "d3a0d7b",
+      "n_files": 4,
+      "ext_pr_check_vs_07ab535": "FORM_OK",
+      "merge_clean_vs_07ab535": true,
+      "review_note": "READY_CLEAN",
+      "compare_url": "https://github.com/xaviercallens/SocrateAI-Scientific-Oncology-Epigenetics/compare/main...ext/D14-roadmap-alphaevolve-cellgemma-workflow"
+    },
+    {
+      "pr_status": "UNOPENED_PR",
+      "branch": "ext/D15-f6-within-stratum-cbioportal-and-seer-s3",
+      "commit_short": "a31f7b0",
+      "n_files": 4,
+      "ext_pr_check_vs_07ab535": "FORM_OK",
+      "merge_clean_vs_07ab535": true,
+      "review_note": "READY_CLEAN",
+      "compare_url": "https://github.com/xaviercallens/SocrateAI-Scientific-Oncology-Epigenetics/compare/main...ext/D15-f6-within-stratum-cbioportal-and-seer-s3"
+    },
+    {
+      "pr_status": "UNOPENED_PR",
+      "branch": "ext/D17-prereg-f1-u1ab-and-lean4-proof-proposals",
+      "commit_short": "078d334",
+      "n_files": 4,
+      "ext_pr_check_vs_07ab535": "FORM_OK",
+      "merge_clean_vs_07ab535": true,
+      "review_note": "SUPERSEDED_BY_D21_KERNEL_VERIFIED_OR_MERGE_BOTH",
+      "compare_url": "https://github.com/xaviercallens/SocrateAI-Scientific-Oncology-Epigenetics/compare/main...ext/D17-prereg-f1-u1ab-and-lean4-proof-proposals"
+    },
+    {
+      "pr_status": "UNOPENED_PR",
+      "branch": "ext/D18-master-pr-registry-and-results-catalog",
+      "commit_short": "1d475d4",
+      "n_files": 4,
+      "ext_pr_check_vs_07ab535": "FORM_OK",
+      "merge_clean_vs_07ab535": true,
+      "review_note": "READY_CLEAN",
+      "compare_url": "https://github.com/xaviercallens/SocrateAI-Scientific-Oncology-Epigenetics/compare/main...ext/D18-master-pr-registry-and-results-catalog"
+    },
+    {
+      "pr_status": "UNOPENED_PR",
+      "branch": "ext/D19-synthesis-docs-colab-gcp-t4-release-bundle",
+      "commit_short": "56e0fb5",
+      "n_files": 5,
+      "ext_pr_check_vs_07ab535": "FORM_OK",
+      "merge_clean_vs_07ab535": true,
+      "review_note": "READY_CLEAN",
+      "compare_url": "https://github.com/xaviercallens/SocrateAI-Scientific-Oncology-Epigenetics/compare/main...ext/D19-synthesis-docs-colab-gcp-t4-release-bundle"
+    },
+    {
+      "pr_status": "UNOPENED_PR",
+      "branch": "ext/D20-neurosymbolic-z3-cegis-identifiability",
+      "commit_short": "9a13f7c",
+      "n_files": 3,
+      "ext_pr_check_vs_07ab535": "FORM_OK",
+      "merge_clean_vs_07ab535": true,
+      "review_note": "READY_CLEAN",
+      "compare_url": "https://github.com/xaviercallens/SocrateAI-Scientific-Oncology-Epigenetics/compare/main...ext/D20-neurosymbolic-z3-cegis-identifiability"
+    },
+    {
+      "pr_status": "UNOPENED_PR",
+      "branch": "ext/D21-lean4-kernel-verified-suite-and-ns-study",
+      "commit_short": "bf55571",
+      "n_files": 4,
+      "ext_pr_check_vs_07ab535": "FORM_OK",
+      "merge_clean_vs_07ab535": true,
+      "review_note": "READY_CLEAN_79_THEOREMS_KERNEL_VERIFIED",
+      "compare_url": "https://github.com/xaviercallens/SocrateAI-Scientific-Oncology-Epigenetics/compare/main...ext/D21-lean4-kernel-verified-suite-and-ns-study"
+    }
+  ]
+}
