@@ -1,12 +1,13 @@
 Written 2026-12-03 by Track D29 formal-methods & translational oncology architecture pipeline; not human-checked.
 Rule commit seen: 07ab535d4836b58a503e0c8769bbe47d49e686ec
+> **Proposals only:** every upgrade, replace or record step below is a proposal for the owner. No file under `layers/`, `program/`, `lean/` or `protocol/` is changed by this branch.
 > **Research-Only Notice (`layers/POLICY.md`):** This document defines research hypotheses, mathematical invariants, and data-intake specifications only. It provides zero personal risk figures, zero diagnostic interpretations, zero therapeutic regimens, and zero lifestyle instructions.
 
 # Track D29 — `GOAL-ORGAGEMMA-EXPERIMENTAL`, `LOOP-ORGAGEMMA-BENCH`, `L1`–`L6` Per-Organ Improvement Proposals & 15-Module (`139`-Theorem) Lean 4 Kernel Certification
 
 ## 1. Formal Goal Specification: `GOAL-ORGAGEMMA-EXPERIMENTAL`
 
-- **Mission:** Establish a rigorous, falsifiable, policy-compliant experimental-medicine verification pipeline connecting SocrateAI's mechanistic layers (`L1`–`L6`), `OrgaGemma` multi-organ spatial graphs (`D26`–`D27`), `Known-Answer Benchmarks` (`KA-01`..`KA-12`), and real-kernel-compiled `Lean 4 v4.36.0` proofs before any external cohort data are ingested.
+- **Mission:** Establish a rigorous, falsifiable, policy-compliant experimental-medicine verification pipeline connecting SocrateAI's mechanistic layers (`L1`–`L6`), `OrgaGemma` multi-organ spatial graphs (`D26`–`D27`), `Known-Answer Benchmarks` (`KA-01`..`KA-12`), and compiled `Lean 4 v4.36.0` proofs before any external cohort data are ingested.
 - **Binding Governance (`layers/POLICY.md`):**
   1. Strict status ladder (never skipped): `EMPTY < DESIGNED < PRIOR < FITTED < VALIDATED_INTERNAL < VALIDATED_EXTERNAL`.
   2. Honest dependency propagation: no downstream slot may exceed `PRIOR` when an upstream dependency is `EMPTY` or `DESIGNED`.
@@ -127,7 +128,7 @@ Every primary `target_slot_id` and coupled slot ID below is verified verbatim ag
 - **Prior 14 Modules (`D17` + `D21` + `D25` + `D26`, `123` theorems):** **14/14 byte-identical by SHA-256** against `d26_payload/lean4_14module_kernel_audit.json`
 - **New D29 Module (`KnownAnswerBenchmarks.lean`):** **`16/16` theorems**, **`0` warnings**, **`2.649s`**, SHA-256 `0a7a3ea64b2b655d520992e08d7ddf0257c6ac70b2dacc8d19f4405ef5740a97`
 - **Real Kernel Controls:** **4/4 PASS** (`PC_positive_rfl` PASS, `N1_sorry` CAUGHT_SORRY, `N2_custom_axiom` CAUGHT_AXIOM, `N3_false_rfl` REJECTED_KERNEL)
-- **Grand Total:** **`15/15` modules | `139/139` theorems KERNEL VERIFIED** (`36.585s` cumulative compile time; single-env `v4.36.0` candidate awaiting host `ENV_A`/`ENV_B` dual-gate promotion to `Tier [A]`).
+- **Grand Total:** **`15/15` modules | `139/139` theorems WRITER-REPORTED COMPILED** (`36.585s` cumulative compile time; single-env `v4.36.0` candidate awaiting host `ENV_A`/`ENV_B` dual-gate promotion to `Tier [A]`).
 
 | Module | Wave | Theorems (`#print axioms`/Decl) | Warnings | Compile Time | SHA-256 Prefix | Status |
 |---|---|---|---|---|---|---|
