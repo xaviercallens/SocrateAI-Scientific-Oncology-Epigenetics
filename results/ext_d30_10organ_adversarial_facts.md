@@ -6,13 +6,13 @@ Rule commit seen: 59a592d621508387fb3db392946582599edb206c
 Pure research-only mechanistic modeling and empirical falsification audit. Contains zero NHANES outcomes and zero clinical or therapeutic guidance.
 
 ## Files opened
-- `/home/kalxav/SocrateAI-Scientific-Oncology-Epigenetics/sim/ext_pr_check.py` (read-only mechanical gate verification)
-- `/home/kalxav/.gemini/antigravity-cli/brain/f4fdd8ed-ef87-4a98-8c5b-5e7270753039/scratch/run_d28_known_answer_loop.py`
-- `/home/kalxav/.gemini/antigravity-cli/brain/f4fdd8ed-ef87-4a98-8c5b-5e7270753039/scratch/run_d27_orgagemma_multi_organ_atlas.py`
-- `/home/kalxav/.gemini/antigravity-cli/brain/f4fdd8ed-ef87-4a98-8c5b-5e7270753039/scratch/d27_payload/d27_orgagemma_multi_organ_atlas_raw.json`
-- `/home/kalxav/.gemini/antigravity-cli/brain/f4fdd8ed-ef87-4a98-8c5b-5e7270753039/scratch/d15_payload/pr_files/ext_d15_f6_within_stratum_cbioportal.json`
-- `/home/kalxav/.gemini/antigravity-cli/brain/f4fdd8ed-ef87-4a98-8c5b-5e7270753039/scratch/d4_genetics_epigenetics.json`
-- `/home/kalxav/.gemini/antigravity-cli/brain/f4fdd8ed-ef87-4a98-8c5b-5e7270753039/scratch/d30_payload/d30_live_organotropism_and_pubmed.json`
+- `<home>/SocrateAI-Scientific-Oncology-Epigenetics/sim/ext_pr_check.py` (read-only mechanical gate verification)
+- `<writer-scratch>/scratch/run_d28_known_answer_loop.py`
+- `<writer-scratch>/scratch/run_d27_orgagemma_multi_organ_atlas.py`
+- `<writer-scratch>/scratch/d27_payload/d27_orgagemma_multi_organ_atlas_raw.json`
+- `<writer-scratch>/scratch/d15_payload/pr_files/ext_d15_f6_within_stratum_cbioportal.json`
+- `<writer-scratch>/scratch/d4_genetics_epigenetics.json`
+- `<writer-scratch>/scratch/d30_payload/d30_live_organotropism_and_pubmed.json`
 
 ## Search record
 1. **Live cBioPortal REST API (`msk_met_2021`)**: Fetched `8` sample clinical attributes (`SAMPLE_TYPE`, `CANCER_TYPE`, `METASTATIC_SITE`, `ORGAN_SYSTEM`, `MET_SITE_COUNT`, `PRIMARY_SITE`, `FRACTION_GENOME_ALTERED`, `TMB_NONSYNONYMOUS`) across all **`n = 25775`** samples (`Primary = 15632`, `Metastasis = 10143`) in `9.96s`. Cross-check against local `D15` JSON: `10/10` strata exact parity = `True`.
@@ -27,7 +27,7 @@ Pure research-only mechanistic modeling and empirical falsification audit. Conta
 
 ## Summary of 10-Organ Expansion & CT-01..CT-10 Verification
 - **10 Human Organ Benchmarks (`11` dedicated `N=225` tissue graphs under `OrgaGemma v1.1`)**:
-  - Organs 1–6 (validated `v1.1` baseline): Esophagus, Colon, Lung, Liver, Pancreas, Blood/Marrow.
+  - Organs 1–6 (`v1.1` baseline): Esophagus, Colon, Lung, Liver, Pancreas, Blood/Marrow.
   - Organ 7 (`l2_breast`, ductal-lobular tree, `Q=0.8502`): TNBC inflamed `Delta_E_ckp = +0.5301` vs HR+ Luminal excluded `+0.0042`; `ESR1` therapy-selection confounder (`OR=7.98, p=1.34e-34`); `PGS000004` EUR->AFR decay (`0.630 -> 0.550`).
   - Organ 8 (`l2_prostate`, fibromuscular glandular acini, `Q=0.8046`): cold desert futility `Delta_E_ckp = +0.0012`; `FGA 3.158x` (`r=+0.5229`, `p=1.29e-94`); `AR` therapy-selection (`OR=8.62, p=4.27e-19`, hidden in pooled pan-cancer `OR=1.068, p=0.408`); `PGS000662` EUR->AFR decay (`0.833 -> 0.579`).
   - Organ 9 (`l2_melanoma`, UV epidermal hex sheet): explicit `TMB > FGA` counter-organ (`TMB 2.647x, r=+0.2704` vs `FGA 1.261x, r=+0.1147`), `INFLAMED` checkpoint responder `Delta_E_ckp = +0.6635`, `BRAF` Simpson collapse (`1.406 -> 1.004`).
@@ -57,7 +57,7 @@ Pure research-only mechanistic modeling and empirical falsification audit. Conta
 
 - **D27 `G_body` vs Live `MSK-MET` Spearman Correlation**:
   - vs ALL `10,143` metastases (composite Peritoneum): **`rho = 0.8857` (`p = 0.01885`)**
-  - vs ALL `10,143` metastases (strict `Intra-Abdominal` only): **`rho = 0.9429` (`p = 0.0048`)**
+  - vs ALL `10,143` metastases (strict `Intra-Abdominal` only mapping, chosen after seeing the data; the composite Peritoneum mapping gives `rho = 0.8857`, `p = 0.0188`): **`rho = 0.9429` (`p = 0.0048`)**
   - vs D27's exact `5` solid organs: **`rho = 0.9429` (`p = 0.0048`)**
 - **Other Adversarial Stress Tests**:
   - `CT-04` Placebo 200-permutation label-shuffle null: empirical Type I FPR at `alpha=0.05` = **`0.04`** (`8/200`, KS vs Uniform `p = 0.2424`), true-label `p = 6.7956e-08` (zero leakage).
@@ -70,7 +70,7 @@ Pure research-only mechanistic modeling and empirical falsification audit. Conta
 This track was explicitly designed to falsify pan-cancer over-generalizations and expose every empirical mismatch in `OrgaGemma` / `G_body`:
 1. **Ovarian `FGA`-Ceiling Falsification (`CT-01`)**: `F6` (metastatic FGA elevation) **fails to hold** in Ovarian HGSOC (`FGA 0.3497 -> 0.3627`, `1.0372x`, `p = 0.7236` NULL) because primary HGSOC is already CIN-saturated above the metastatic median FGA of every other top-10 solid tumor (`max other = 0.2562` in Breast).
 2. **Melanoma `TMB > FGA` Reversal (`CT-02`)**: Melanoma **reverses** the pan-cancer `FGA > TMB` metastasis ordering (`TMB 2.647x, r=+0.2704` dominates `FGA 1.261x, r=+0.1147`), and `BRAF` exhibits a classic Simpson trap (`OR_pooled=1.406` collapses to `OR_MH=1.004, p=0.950`).
-3. **Hepatobiliary `FGA` Reversal (`KA-08` parity)**: Confirmed live in `MSK-MET` Hepatobiliary (`n=902`): `FGA` trends *downward* (`0.7087x`, `r=-0.0738`, `p=0.0809` NULL).
+3. **Hepatobiliary `FGA` Reversal (`KA-08` parity)**: Reproduced live in `MSK-MET` Hepatobiliary (`n=902`): `FGA` trends *downward* (`0.7087x`, `r=-0.0738`, `p=0.0809` NULL).
 4. **Breast `ESR1` & Prostate `AR` Therapy-Selection Confounding (`CT-03`)**: Neither `ESR1` (`Breast OR=7.98, BD p=2.22e-17`) nor `AR` (`Prostate OR=8.62, CRC OR=0.50, BD p=9.17e-14`) is a pan-cancer metastatic initiation driver; pooling `AR` erases its prostate signal (`OR_pooled=1.068, p=0.408`), while pooling `ESR1` falsely projects a breast endocrine-resistance mechanism onto 9 null solid cancers.
 5. **Honest `G_body` vs Live `MSK-MET` Mismatches (`CT-07`)**:
 - **MM-01 (Global All-10,143 Sink #1 vs #2 Swap):** D27 predicted *Liver_Met #1 (4.733) > Lymph_Node_Met #2 (3.018)*; live MSK-MET shows *Lymph_Node_Met #1 (2,349; 23.16%) > Liver_Met #2 (2,322; 22.89%) — virtually tied, swapped by 27 samples*. Root cause: D27 omitted high-lymph-node primaries (Prostate 37.1% LN, Melanoma 36.6% LN, Bladder 34.6% LN).
@@ -83,3 +83,11 @@ This track was explicitly designed to falsify pan-cancer over-generalizations an
 - Upgrading `G_body` from hand-coded ESCC/HCC proxies to a live empirical `MSK-MET` 10-organ row-stochastic transition matrix eliminates proxy bias (especially for Esophagogastric adenocarcinoma and Hepatobiliary peritoneal spread) while explicitly retaining an `Other_Met + Unspecified_Met` residual channel (`19.80%` globally) for exact probability conservation.
 - Sequenced-biopsy organotropism (`METASTATIC_SITE` in `msk_met_2021`) under-represents difficult-to-biopsy osseous lesions relative to clinical imaging (`DMETS_DX_BONE`); future Track D31 work can jointly model biopsy ascertainment bias alongside `DMETS_DX_*` patient-level flags.
 - Extending multi-resolution spatial testing (`CT-05`) from regular hex lattices (`11x11..21x21`) to real Visium/Xenium segmented spatial-transcriptomics tissue graphs remains an open exploratory next step.
+
+## Corrections after review (2026-12-03)
+
+An independent read-only reviewer re-checked this branch at source. Changes made by the main session; the writer's numbers not listed here were not re-verified.
+- Live cBioPortal (study `msk_met_2021`, GET only) matches: 25,775 samples (15,632 primary, 10,143 metastasis); Lymph node 2,349, Liver 2,322, Lung 1,363, Peritoneum 953 (composite), Bone 726, Brain 421; ovary FGA ratio 1.0372 (p 0.7236); melanoma TMB 2.6472x and FGA 1.261x.
+- Spearman: the all-10,143 result with the composite Peritoneum mapping is rho = 0.8857 (p = 0.0188, the PSV leads with it); 0.9429 holds only for the strict Intra-Abdominal-only mapping or the 5-solid subset. The mapping was chosen after seeing the data and n = 6.
+- Every PASS (10/10 counter-tests, 10/10 faults caught) uses thresholds set by the writer (for example the CT-04 band, CT-07 rho >= 0.80); the planted-fault suite is detected by the writer's own CT tests; the 200-permutation null (8/200 = 0.04) is a simulation inside the writer's model with a self-chosen band [0.01, 0.10]. No independent grader.
+- 'validated' and 'Confirmed live' reworded. Absolute host paths replaced.
