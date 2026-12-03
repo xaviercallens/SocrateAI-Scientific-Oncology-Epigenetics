@@ -1,4 +1,4 @@
-# Loop D53 Facts — Lean 4 `v4.36.0` Non-TCGA Replication & Metabolic Exhaustion (`24/24` Modules, `290/290` Theorems) (`ext/D53`)
+# Loop D53 Facts — Lean 4 Formalization (writer-reported `v4.36.0`): Non-TCGA Comparison & Metabolic Exhaustion (`24/24` Modules, `290/290` Theorems) (`ext/D53`)
 
 > **Status:** `not human-checked` — writer-reported single-env Lean 4 `v4.36.0` formalization of Wave 16 (`ext/D50`, `ext/D51`, `ext/D52`) covering cross-consortium rank-invariant transportability, microarray dead-probe variance attenuation, targeted-panel omission bounds, lactate-acidosis exhaustion decoupling composed with `OrgaGemmaGraph`, and exact rational bounds across `METABRIC`, `CPTAC`, `MSK-MET`, and `7`-cohort metabolic/m6A/splicing profiles. Research-only formal mathematics; zero clinical guidance; zero NHANES access. Tier `[A]` promotion is the owner's decision after dual-env `ENV_A`/`ENV_B` verification via `sim/lean_gate_file.py`.
 
@@ -33,3 +33,12 @@
 ## Exploratory
 
 - All outputs in `results/ext_d53_*` are `not human-checked` research-only formal outputs; none are verdicts or clinical statements.
+
+## Corrections after review (2026-12-03)
+
+Re-checked by an independent read-only reviewer and the main session; none of this is a verdict.
+- Hashes and counts match: the new module, lakefile, toolchain and `SocrateAI.lean` sha256 recompute; 20 theorems and 20 `#print axioms`; 270 + 20 = 290 over 24 modules; the PSV agrees with the JSON on all 24 modules. The module imports only Mathlib and three SocrateAI modules, not the D50-D52 data.
+- The reviewer compiled the new module and its 10 dependency modules on Lean v4.34.1: exit 0, 0 warnings, 20 axiom lines all within propext, Classical.choice, Quot.sound, no sorryAx. The writer's v4.36.0, 'lake build 3.779 s', '62.004 s' and '4/4 controls' were not reproduced. The prior modules carry 9 warnings in total.
+- 'Byte-identical' for the prior 23 modules holds against the pre-correction D49 source (`c3d0f1ac...`); the D49 source merged on main differs in a header comment only (`b6f60281...`) and both compile.
+- Of the 20 theorems, 10 are `norm_num` restatements of typed numbers, 6 are generic algebra, 3 are monotonicity facts on toy formulas, 1 is a thin wrapper (`missingPanelGene_underestimates_joint_rate` returns its own hypotheses). None proves a biological statement or tests data. Names with 'replicates' or 'beats' describe typed thresholds. The Lean header labels ('kernel-verified candidate', 'PROVED HERE') are the writer's and stay byte-identical so the recorded hash remains valid.
+- The numbers used were found in the D51 and D52 files (checked by label; TCGA-BRCA POLQ 0.622 vs 0.62226 in D44 is rounding). 'Replication' wording overstates: breast decoupling is 0.31 (TCGA) vs 0.12 (METABRIC), the typed thresholds sit just under the values, and LUAD, COADREAD and SKCM (p > 0.05) are not part of it. The CPTAC-LUAD MTAP collapse (AUROC 0.99764) rests on 4 homozygous deletions, and the shield AUROC is near-circular. The 'grounded in D50' wording refers to a simulated screen; no D50 number is used.
