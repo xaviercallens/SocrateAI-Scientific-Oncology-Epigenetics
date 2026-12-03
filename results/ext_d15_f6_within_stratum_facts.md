@@ -104,7 +104,7 @@ Cohort and descriptive observations that do not fit a uniform increase (all from
 7. The earlier draft also described the regression-based coefficient comparison and a `+2.33%` / `+6.10%` pooling difference on `beta_FGA`; those numbers came from the removed model fit and are not reported.
 
 ## Exploratory
-Not requested, exploratory (cannot change any frozen rule):
+Not requested, exploratory (cannot change any registered rule):
 - The `d9` file queried `18` genes (`TP53`, `KRAS`, `APC`, `PIK3CA`, `ARID1A`, `NOTCH1`, `FAT1`, `SETD2`, `EZH2`, `DNMT3A`, `TET2`, `ASXL1`, `IDH1`, `IDH2`, `BRCA1`, `BRCA2`, `ESR1`, `AR`); these are in `ext_d15_f6_simpson_genes.psv`. Six more drivers (`PTEN`, `RB1`, `CDKN2A`, `EGFR`, `BRAF`, `ATM`) are in the JSON under `extended_6_solid_drivers`.
 - Hypotheses for later work: stratifying by `CANCER_TYPE_DETAILED` and `MSI_TYPE == "Stable"` might separate MSI-related from other differences in colorectal, endometrial, ovarian and hepatobiliary cancers; `METASTATIC_SITE` (`10,143` annotations) could be tabulated within strata.
 
