@@ -1,0 +1,935 @@
+{
+  "metadata": {
+    "generator": "Antigravity (Gemini)",
+    "date": "2026-12-02",
+    "human_checked": false,
+    "stream": "D13_AlphaEvolve_Round3",
+    "data_scope": "100% synthetic cohorts and synthetic normal-tissue/tumour fixtures; zero NHANES, SEER, or clinical outcome data",
+    "elapsed_seconds": 129.85
+  },
+  "empirical_anchors_readonly": {
+    "d6_notch1_mskmet_pct": 3.97,
+    "d6_tp53_mskmet_pct": 48.3,
+    "d9_mskmet_n_total": 25775,
+    "d9_fga_met_over_prim_ratio": 1.904,
+    "d9_tmb_met_over_prim_ratio": 1.0,
+    "d9_kras_pancancer_or": 0.831,
+    "d9_apc_pancancer_or": 0.871,
+    "d9_top5_strata": [
+      {
+        "cancer_type": "Non-Small Cell Lung Cancer",
+        "n_primary": 2923,
+        "n_metastasis": 1787,
+        "fga_primary_median": 0.0666,
+        "fga_metastasis_median": 0.211,
+        "tp53_primary_pct": 47.93,
+        "tp53_metastasis_pct": 59.49,
+        "tp53_met_vs_prim_or": 1.595,
+        "tp53_fisher_p": 1.312e-14
+      },
+      {
+        "cancer_type": "Colorectal Cancer",
+        "n_primary": 2401,
+        "n_metastasis": 1147,
+        "fga_primary_median": 0.1444,
+        "fga_metastasis_median": 0.2141,
+        "tp53_primary_pct": 71.85,
+        "tp53_metastasis_pct": 78.9,
+        "tp53_met_vs_prim_or": 1.466,
+        "tp53_fisher_p": 6.391e-06
+      },
+      {
+        "cancer_type": "Breast Cancer",
+        "n_primary": 1561,
+        "n_metastasis": 1048,
+        "fga_primary_median": 0.1771,
+        "fga_metastasis_median": 0.2562,
+        "tp53_primary_pct": 35.23,
+        "tp53_metastasis_pct": 42.84,
+        "tp53_met_vs_prim_or": 1.378,
+        "tp53_fisher_p": 9.502e-05
+      },
+      {
+        "cancer_type": "Prostate Cancer",
+        "n_primary": 1312,
+        "n_metastasis": 860,
+        "fga_primary_median": 0.067,
+        "fga_metastasis_median": 0.2114,
+        "tp53_primary_pct": 21.19,
+        "tp53_metastasis_pct": 35.58,
+        "tp53_met_vs_prim_or": 2.054,
+        "tp53_fisher_p": 2.723e-13
+      },
+      {
+        "cancer_type": "Pancreatic Cancer",
+        "n_primary": 1170,
+        "n_metastasis": 820,
+        "fga_primary_median": 0.0246,
+        "fga_metastasis_median": 0.138,
+        "tp53_primary_pct": 67.86,
+        "tp53_metastasis_pct": 68.78,
+        "tp53_met_vs_prim_or": 1.043,
+        "tp53_fisher_p": 0.6956
+      }
+    ],
+    "d7_n_studies": 9,
+    "d7_machado_aid_jump_snvs": 1034,
+    "d7_machado_hspc_rate": 16.0,
+    "d7_machado_mem_b_sd": 820.0,
+    "d7_machado_hspc_sd": 70.0,
+    "d7_brunner_cirrhosis_jump_snvs": 1251,
+    "d7_brunner_liver_rate": 33.0,
+    "d7_abascal_neuron_rate": 17.0,
+    "d7_cagan_human_colon_rate": 47.12,
+    "d7_cagan_colibactin_pct": 21.0,
+    "review_note_2026_12_03": "machado 1034/SD 70->820, brunner 1251, cagan 47.12 and 21% re-checked in PMC open-access text; hspc SD in facts text was 120, source says 70"
+  },
+  "loop_d13_trace": [
+    {
+      "iteration": 1,
+      "action": "Initial candidate evaluation across F6_PooledConfounded, F7a_CrossSectionalOnly, U1ab_LinearPlusJumpClock",
+      "outcomes": {
+        "F6_PooledConfounded": "FAIL (E2/E3: Simpson confounding on trunk driver OR & biased gamma_cin)",
+        "F7a_CrossSectionalOnly": "FAIL (E3: sloppy/flat FIM without paired protective clone measurement N_i)",
+        "U1ab_LinearPlusJumpClock": "PASS (E0-E4 all clean; well-conditioned FIM, strong separation vs R_U1_PureLinear & R_U6_DivisionOnly)"
+      }
+    },
+    {
+      "iteration": 2,
+      "action": "Targeted structural/observability repair of failing Wave-4 variants",
+      "repairs": {
+        "F6_PooledConfounded -> F6_WithinStratum": "Stratified baseline progression rates lam0_c and FGA centering within cancer type; eliminates Simpson bias and recovers unbiased gamma_cin",
+        "F7a_CrossSectionalOnly -> F7b_PairedClonePanel": "Jointly measures protective NOTCH1 (N_i) and precancerous TP53 (P_i) areas in paired donor biopsies; breaks age-collinearity between s_P and alpha_ant"
+      },
+      "outcomes": {
+        "F6_WithinStratum": "PASS (E0-E4 clean; archived in MAP-Elites)",
+        "F7b_PairedClonePanel": "PASS (E0-E4 clean; archived in MAP-Elites)"
+      }
+    },
+    {
+      "iteration": 3,
+      "action": "Full sample/event floor sweeps, Lean 4 policy audit, and 7-case planted-fault negative-control verification",
+      "planted_fault_score": "7/7",
+      "archive_size": 3
+    }
+  ],
+  "variants": {
+    "F6_PooledConfounded": {
+      "family": "F6",
+      "slot": "l1_metastasis_progression",
+      "extra_params": 1,
+      "code_sha256": "cd36b59d03fb5490",
+      "inserted_in_archive": false,
+      "rivals": [
+        "R6_ConstStageShift",
+        "R6_TMB_Only"
+      ],
+      "E0": {
+        "passed": true,
+        "reasons": [],
+        "metrics": {
+          "null_reduction_err": 0.0
+        }
+      },
+      "E1": {
+        "passed": true,
+        "reasons": [],
+        "metrics": {
+          "max_ode_rel_err": 0.0
+        }
+      },
+      "E2": {
+        "passed": false,
+        "reasons": [
+          "SIMPSON_CONFOUNDING_FLAG: pooled trunk-driver OR=0.567 (true within-stratum=1.000)",
+          "POOLED_CIN_BIAS_FLAG: gamma_cin distorted by -23.2% (3.227 vs true 4.200)"
+        ],
+        "metrics": {
+          "pooled_trunk_or": 0.5667,
+          "gamma_hat_pooled": 3.2273,
+          "gamma_bias_pct": -23.16
+        }
+      },
+      "E3": {
+        "passed": false,
+        "reasons": [
+          "Biased estimand under pan-cancer pooling (gamma_hat=3.227 vs true 4.200, -23.2%)"
+        ],
+        "metrics": {
+          "fim_rank": "2/2",
+          "fim_cond": 127.26,
+          "gamma_hat_pooled": 3.2273
+        }
+      },
+      "E4": {
+        "passed": true,
+        "reasons": [],
+        "metrics": {
+          "e4_unit": "S3_synthetic_mskmet_fga_vs_tmb",
+          "anchor_d9_fga_ratio": 1.904,
+          "synthetic_fga_met_over_prim_ratio": 1.779,
+          "anchor_d9_tmb_ratio": 1.0,
+          "synthetic_tmb_met_over_prim_ratio": 1.033
+        }
+      },
+      "diagnostics": {
+        "pooled_trunk_driver_or": 0.5667,
+        "true_within_stratum_trunk_or": 1.0,
+        "gamma_true": 4.2,
+        "gamma_hat_pooled": 3.2273,
+        "gamma_bias_pct": -23.16
+      }
+    },
+    "F6_WithinStratum": {
+      "family": "F6",
+      "slot": "l1_metastasis_progression",
+      "extra_params": 1,
+      "code_sha256": "301b7793b4ba94a6",
+      "inserted_in_archive": true,
+      "rivals": [
+        "R6_ConstStageShift",
+        "R6_TMB_Only"
+      ],
+      "E0": {
+        "passed": true,
+        "reasons": [],
+        "metrics": {
+          "null_reduction_err": 0.0
+        }
+      },
+      "E1": {
+        "passed": true,
+        "reasons": [],
+        "metrics": {
+          "max_ode_rel_err": 0.0
+        }
+      },
+      "E2": {
+        "passed": true,
+        "reasons": [],
+        "metrics": {
+          "min_h": 0.05672,
+          "max_h": 0.44321,
+          "within_stratum_trunk_or": 0.9793,
+          "gamma_bias_pct": 0.0,
+          "lean_lines": 39
+        }
+      },
+      "E3": {
+        "passed": true,
+        "reasons": [],
+        "metrics": {
+          "fim_rank": "6/6",
+          "fim_cond": 192.72,
+          "min_n_asimov_p80": 120,
+          "min_n_mc_p80": 60,
+          "asimov_lr_ref": 55.538,
+          "min_rival_sep_lr": 55.339,
+          "ref_n": 500
+        }
+      },
+      "E4": {
+        "passed": true,
+        "reasons": [],
+        "metrics": {
+          "e4_unit": "S3_synthetic_mskmet_fga_vs_tmb",
+          "anchor_d9_fga_ratio": 1.904,
+          "synthetic_fga_met_over_prim_ratio": 1.779,
+          "anchor_d9_tmb_ratio": 1.0,
+          "synthetic_tmb_met_over_prim_ratio": 1.033
+        }
+      },
+      "sweep": [
+        {
+          "n_events": 60,
+          "fim_cond": 192.72,
+          "asimov_lr_vs_null": 6.665,
+          "asimov_power": 0.733,
+          "mc_power_80w": 0.8,
+          "mc_mean_lr": 8.354,
+          "asimov_sep_vs_R6_ConstStageShift": 6.652,
+          "asimov_sep_vs_R6_TMB_Only": 6.641
+        },
+        {
+          "n_events": 120,
+          "fim_cond": 192.72,
+          "asimov_lr_vs_null": 13.329,
+          "asimov_power": 0.955,
+          "mc_power_80w": 0.95,
+          "mc_mean_lr": 15.328,
+          "asimov_sep_vs_R6_ConstStageShift": 13.303,
+          "asimov_sep_vs_R6_TMB_Only": 13.281
+        },
+        {
+          "n_events": 180,
+          "fim_cond": 192.72,
+          "asimov_lr_vs_null": 19.994,
+          "asimov_power": 0.994,
+          "mc_power_80w": 1.0,
+          "mc_mean_lr": 20.513,
+          "asimov_sep_vs_R6_ConstStageShift": 19.955,
+          "asimov_sep_vs_R6_TMB_Only": 19.922
+        },
+        {
+          "n_events": 300,
+          "fim_cond": 192.72,
+          "asimov_lr_vs_null": 33.323,
+          "asimov_power": 1.0,
+          "mc_power_80w": 1.0,
+          "mc_mean_lr": 34.935,
+          "asimov_sep_vs_R6_ConstStageShift": 33.258,
+          "asimov_sep_vs_R6_TMB_Only": 33.204
+        },
+        {
+          "n_events": 500,
+          "fim_cond": 192.72,
+          "asimov_lr_vs_null": 55.538,
+          "asimov_power": 1.0,
+          "mc_power_80w": 1.0,
+          "mc_mean_lr": 54.975,
+          "asimov_sep_vs_R6_ConstStageShift": 55.429,
+          "asimov_sep_vs_R6_TMB_Only": 55.339
+        },
+        {
+          "n_events": 1000,
+          "fim_cond": 192.72,
+          "asimov_lr_vs_null": 111.076,
+          "asimov_power": 1.0,
+          "mc_power_80w": 1.0,
+          "mc_mean_lr": 114.269,
+          "asimov_sep_vs_R6_ConstStageShift": 110.858,
+          "asimov_sep_vs_R6_TMB_Only": 110.679
+        },
+        {
+          "n_events": 3000,
+          "fim_cond": 192.72,
+          "asimov_lr_vs_null": 333.229,
+          "asimov_power": 1.0,
+          "mc_power_80w": 1.0,
+          "mc_mean_lr": 337.165,
+          "asimov_sep_vs_R6_ConstStageShift": 332.575,
+          "asimov_sep_vs_R6_TMB_Only": 332.036
+        }
+      ],
+      "diagnostics": {
+        "within_stratum_mh_trunk_or": 0.9793,
+        "gamma_true": 4.2,
+        "gamma_hat_within": 4.2,
+        "gamma_bias_pct": 0.0
+      }
+    },
+    "F7a_CrossSectionalOnly": {
+      "family": "F7",
+      "slot": "l1_normal_tissue_clonal_selection",
+      "extra_params": 1,
+      "code_sha256": "3dd74f56304a7a7f",
+      "inserted_in_archive": false,
+      "rivals": [
+        "R7_NeutralIndependent"
+      ],
+      "E0": {
+        "passed": true,
+        "reasons": [],
+        "metrics": {
+          "t0_sum_err": 0.0
+        }
+      },
+      "E1": {
+        "passed": true,
+        "reasons": [],
+        "metrics": {
+          "max_ode_abs_err": 1.6003e-07
+        }
+      },
+      "E2": {
+        "passed": true,
+        "reasons": [],
+        "metrics": {
+          "max_area_sum_err": 6.661338147750939e-16,
+          "min_area_share": 0.0,
+          "notch1_area_age70": 0.7549,
+          "tp53_area_age70_antagonistic": 0.0372,
+          "tp53_area_age70_no_antag": 0.1836,
+          "suppression_ratio_age70": 0.2025,
+          "lean_lines": 51
+        }
+      },
+      "E3": {
+        "passed": false,
+        "reasons": [
+          "PROFILE_FLAT at N=180 in F7a_CrossSectionalOnly: flat_frac=0.73 >= 0.60"
+        ],
+        "metrics": {
+          "fim_rank": "3/3",
+          "fim_cond": 78092.79,
+          "profile_flat_frac_180": 0.727,
+          "min_n_asimov_p80": 500,
+          "asimov_lr_ref": 2.979,
+          "min_rival_sep_lr": 14.281,
+          "ref_n": 180
+        }
+      },
+      "E4": {
+        "passed": true,
+        "reasons": [],
+        "metrics": {
+          "e4_unit": "U3_synthetic_notch1_vs_tp53_esophagus",
+          "anchor_d6_notch1_cancer_pct": 3.97,
+          "anchor_d6_tp53_cancer_pct": 48.3,
+          "synthetic_notch1_normal_area_age70": 0.7549,
+          "synthetic_tp53_normal_area_age70": 0.0372,
+          "suppression_vs_neutral_age70": 0.2025
+        }
+      },
+      "sweep": [
+        {
+          "n_donors": 30,
+          "fim_cond": 78092.79,
+          "asimov_lr_vs_null": 0.496,
+          "asimov_power": 0.109,
+          "mc_power_40w": 0.275,
+          "asimov_sep_vs_R7_NeutralIndependent": 2.38
+        },
+        {
+          "n_donors": 60,
+          "fim_cond": 78092.79,
+          "asimov_lr_vs_null": 0.993,
+          "asimov_power": 0.169,
+          "mc_power_40w": 0.275,
+          "asimov_sep_vs_R7_NeutralIndependent": 4.76
+        },
+        {
+          "n_donors": 120,
+          "fim_cond": 78092.79,
+          "asimov_lr_vs_null": 1.986,
+          "asimov_power": 0.291,
+          "mc_power_40w": 0.3,
+          "asimov_sep_vs_R7_NeutralIndependent": 9.521
+        },
+        {
+          "n_donors": 180,
+          "fim_cond": 78092.79,
+          "asimov_lr_vs_null": 2.979,
+          "asimov_power": 0.408,
+          "mc_power_40w": 0.475,
+          "asimov_sep_vs_R7_NeutralIndependent": 14.281
+        },
+        {
+          "n_donors": 300,
+          "fim_cond": 78092.79,
+          "asimov_lr_vs_null": 4.964,
+          "asimov_power": 0.606,
+          "mc_power_40w": 0.7,
+          "asimov_sep_vs_R7_NeutralIndependent": 23.802
+        },
+        {
+          "n_donors": 500,
+          "fim_cond": 78092.79,
+          "asimov_lr_vs_null": 8.274,
+          "asimov_power": 0.82,
+          "mc_power_40w": 0.825,
+          "asimov_sep_vs_R7_NeutralIndependent": 39.67
+        },
+        {
+          "n_donors": 1000,
+          "fim_cond": 78092.79,
+          "asimov_lr_vs_null": 16.548,
+          "asimov_power": 0.982,
+          "mc_power_40w": 0.95,
+          "asimov_sep_vs_R7_NeutralIndependent": 79.339
+        }
+      ]
+    },
+    "F7b_PairedClonePanel": {
+      "family": "F7",
+      "slot": "l1_normal_tissue_clonal_selection",
+      "extra_params": 1,
+      "code_sha256": "3dd74f56304a7a7f",
+      "inserted_in_archive": true,
+      "rivals": [
+        "R7_NeutralIndependent"
+      ],
+      "E0": {
+        "passed": true,
+        "reasons": [],
+        "metrics": {
+          "t0_sum_err": 0.0
+        }
+      },
+      "E1": {
+        "passed": true,
+        "reasons": [],
+        "metrics": {
+          "max_ode_abs_err": 1.6003e-07
+        }
+      },
+      "E2": {
+        "passed": true,
+        "reasons": [],
+        "metrics": {
+          "max_area_sum_err": 6.661338147750939e-16,
+          "min_area_share": 0.0,
+          "notch1_area_age70": 0.7549,
+          "tp53_area_age70_antagonistic": 0.0372,
+          "tp53_area_age70_no_antag": 0.1836,
+          "suppression_ratio_age70": 0.2025,
+          "lean_lines": 51
+        }
+      },
+      "E3": {
+        "passed": true,
+        "reasons": [],
+        "metrics": {
+          "fim_rank": "3/3",
+          "fim_cond": 24438.89,
+          "profile_flat_frac_180": 0.091,
+          "min_n_asimov_p80": 30,
+          "min_n_mc_p80": 30,
+          "asimov_lr_ref": 943.547,
+          "min_rival_sep_lr": 6648.908,
+          "fim_cond_improvement_factor": 3.2,
+          "ref_n": 180
+        }
+      },
+      "E4": {
+        "passed": true,
+        "reasons": [],
+        "metrics": {
+          "e4_unit": "U3_synthetic_notch1_vs_tp53_esophagus",
+          "anchor_d6_notch1_cancer_pct": 3.97,
+          "anchor_d6_tp53_cancer_pct": 48.3,
+          "synthetic_notch1_normal_area_age70": 0.7549,
+          "synthetic_tp53_normal_area_age70": 0.0372,
+          "suppression_vs_neutral_age70": 0.2025
+        }
+      },
+      "sweep": [
+        {
+          "n_donors": 30,
+          "fim_cond": 24438.89,
+          "asimov_lr_vs_null": 157.258,
+          "asimov_power": 1.0,
+          "mc_power_40w": 1.0,
+          "asimov_sep_vs_R7_NeutralIndependent": 1108.151
+        },
+        {
+          "n_donors": 60,
+          "fim_cond": 24438.89,
+          "asimov_lr_vs_null": 314.516,
+          "asimov_power": 1.0,
+          "mc_power_40w": 1.0,
+          "asimov_sep_vs_R7_NeutralIndependent": 2216.303
+        },
+        {
+          "n_donors": 120,
+          "fim_cond": 24438.89,
+          "asimov_lr_vs_null": 629.031,
+          "asimov_power": 1.0,
+          "mc_power_40w": 1.0,
+          "asimov_sep_vs_R7_NeutralIndependent": 4432.605
+        },
+        {
+          "n_donors": 180,
+          "fim_cond": 24438.89,
+          "asimov_lr_vs_null": 943.547,
+          "asimov_power": 1.0,
+          "mc_power_40w": 1.0,
+          "asimov_sep_vs_R7_NeutralIndependent": 6648.908
+        },
+        {
+          "n_donors": 300,
+          "fim_cond": 24438.89,
+          "asimov_lr_vs_null": 1572.578,
+          "asimov_power": 1.0,
+          "mc_power_40w": 1.0,
+          "asimov_sep_vs_R7_NeutralIndependent": 11081.513
+        },
+        {
+          "n_donors": 500,
+          "fim_cond": 24438.89,
+          "asimov_lr_vs_null": 2620.963,
+          "asimov_power": 1.0,
+          "mc_power_40w": 1.0,
+          "asimov_sep_vs_R7_NeutralIndependent": 18469.189
+        },
+        {
+          "n_donors": 1000,
+          "fim_cond": 24438.89,
+          "asimov_lr_vs_null": 5241.926,
+          "asimov_power": 1.0,
+          "mc_power_40w": 1.0,
+          "asimov_sep_vs_R7_NeutralIndependent": 36938.378
+        }
+      ]
+    },
+    "U1ab_LinearPlusJumpClock": {
+      "family": "U1ab",
+      "slot": "l1_somatic_mutation_clock",
+      "extra_params": 2,
+      "code_sha256": "11379d8ef53e72c5",
+      "inserted_in_archive": true,
+      "rivals": [
+        "R_U1_PureLinear",
+        "R_U6_DivisionOnly"
+      ],
+      "E0": {
+        "passed": true,
+        "reasons": [],
+        "metrics": {
+          "birth_err": 0.0
+        }
+      },
+      "E1": {
+        "passed": true,
+        "reasons": [],
+        "metrics": {
+          "max_ode_rel_err": 0.0
+        }
+      },
+      "E2": {
+        "passed": true,
+        "reasons": [],
+        "metrics": {
+          "neuron_burden_age80": 1415.0,
+          "mem_b_jump_snvs": 1034.0,
+          "lean_lines": 39
+        }
+      },
+      "E3": {
+        "passed": true,
+        "reasons": [],
+        "metrics": {
+          "fim_rank": "4/4",
+          "fim_cond": 2026.69,
+          "min_n_unified_vs_PureLinear": 20,
+          "min_n_unified_vs_DivisionOnly": 20,
+          "min_n_aid_jump_p80": 20,
+          "min_n_cirrhosis_jump_p80": 20,
+          "min_n_neuron_vs_colon_p80": 20,
+          "min_rival_sep_lr": 47.027,
+          "ref_n": 120,
+          "asimov_lr_sum_of_two_rival_lrs_not_an_lr": 378.503
+        }
+      },
+      "E4": {
+        "passed": true,
+        "reasons": [],
+        "metrics": {
+          "e4_unit": "U1ab_U6_synthetic_normal_tissue_clocks",
+          "predicted_neuron_snvs_per_yr": 17.0,
+          "predicted_colon_snvs_per_yr": 47.0,
+          "anchor_machado_aid_jump": 1034,
+          "anchor_brunner_cirrhosis_jump": 1251,
+          "anchor_cagan_colibactin_pct": 21.0
+        }
+      },
+      "arms": {
+        "unified_4class": {
+          "arm": "Unified_4Class_MultiTissue",
+          "fim_rank": "4/4",
+          "fim_cond_n120": 2026.69,
+          "sweep": [
+            {
+              "n_cells": 20,
+              "fim_cond": 1928.51,
+              "asimov_lr_vs_R_U1_PureLinear": 7.831,
+              "asimov_power_vs_PureLinear": 0.799,
+              "mc_power_200w_vs_PureLinear": 0.85,
+              "asimov_lr_vs_R_U6_DivisionOnly": 56.909,
+              "asimov_power_vs_DivisionOnly": 1.0,
+              "mc_power_200w_vs_DivisionOnly": 1.0
+            },
+            {
+              "n_cells": 40,
+              "fim_cond": 1988.4,
+              "asimov_lr_vs_R_U1_PureLinear": 15.672,
+              "asimov_power_vs_PureLinear": 0.977,
+              "mc_power_200w_vs_PureLinear": 0.965,
+              "asimov_lr_vs_R_U6_DivisionOnly": 112.38,
+              "asimov_power_vs_DivisionOnly": 1.0,
+              "mc_power_200w_vs_DivisionOnly": 1.0
+            },
+            {
+              "n_cells": 60,
+              "fim_cond": 2007.7,
+              "asimov_lr_vs_R_U1_PureLinear": 23.511,
+              "asimov_power_vs_PureLinear": 0.998,
+              "mc_power_200w_vs_PureLinear": 1.0,
+              "asimov_lr_vs_R_U6_DivisionOnly": 167.286,
+              "asimov_power_vs_DivisionOnly": 1.0,
+              "mc_power_200w_vs_DivisionOnly": 1.0
+            },
+            {
+              "n_cells": 120,
+              "fim_cond": 2026.69,
+              "asimov_lr_vs_R_U1_PureLinear": 47.027,
+              "asimov_power_vs_PureLinear": 1.0,
+              "mc_power_200w_vs_PureLinear": 1.0,
+              "asimov_lr_vs_R_U6_DivisionOnly": 331.476,
+              "asimov_power_vs_DivisionOnly": 1.0,
+              "mc_power_200w_vs_DivisionOnly": 1.0
+            },
+            {
+              "n_cells": 180,
+              "fim_cond": 2032.95,
+              "asimov_lr_vs_R_U1_PureLinear": 70.542,
+              "asimov_power_vs_PureLinear": 1.0,
+              "mc_power_200w_vs_PureLinear": 1.0,
+              "asimov_lr_vs_R_U6_DivisionOnly": 495.495,
+              "asimov_power_vs_DivisionOnly": 1.0,
+              "mc_power_200w_vs_DivisionOnly": 1.0
+            },
+            {
+              "n_cells": 300,
+              "fim_cond": 2037.93,
+              "asimov_lr_vs_R_U1_PureLinear": 117.571,
+              "asimov_power_vs_PureLinear": 1.0,
+              "mc_power_200w_vs_PureLinear": 1.0,
+              "asimov_lr_vs_R_U6_DivisionOnly": 823.433,
+              "asimov_power_vs_DivisionOnly": 1.0,
+              "mc_power_200w_vs_DivisionOnly": 1.0
+            }
+          ]
+        },
+        "lymphoid_aid_machado2022": {
+          "arm": "Lymphoid_AID_Jump_Machado2022",
+          "fim_rank": "3/3",
+          "fim_cond_n120": 1304.27,
+          "sweep": [
+            {
+              "n_cells": 20,
+              "fim_cond": 1255.32,
+              "asimov_lr_vs_R_U1_PureLinear": 15.558,
+              "asimov_power_vs_PureLinear": 0.976,
+              "mc_power_200w_vs_PureLinear": 0.97
+            },
+            {
+              "n_cells": 40,
+              "fim_cond": 1285.04,
+              "asimov_lr_vs_R_U1_PureLinear": 31.13,
+              "asimov_power_vs_PureLinear": 1.0,
+              "mc_power_200w_vs_PureLinear": 1.0
+            },
+            {
+              "n_cells": 60,
+              "fim_cond": 1294.71,
+              "asimov_lr_vs_R_U1_PureLinear": 46.698,
+              "asimov_power_vs_PureLinear": 1.0,
+              "mc_power_200w_vs_PureLinear": 1.0
+            },
+            {
+              "n_cells": 120,
+              "fim_cond": 1304.27,
+              "asimov_lr_vs_R_U1_PureLinear": 93.402,
+              "asimov_power_vs_PureLinear": 1.0,
+              "mc_power_200w_vs_PureLinear": 1.0
+            },
+            {
+              "n_cells": 180,
+              "fim_cond": 1307.43,
+              "asimov_lr_vs_R_U1_PureLinear": 140.104,
+              "asimov_power_vs_PureLinear": 1.0,
+              "mc_power_200w_vs_PureLinear": 1.0
+            },
+            {
+              "n_cells": 300,
+              "fim_cond": 1309.95,
+              "asimov_lr_vs_R_U1_PureLinear": 233.508,
+              "asimov_power_vs_PureLinear": 1.0,
+              "mc_power_200w_vs_PureLinear": 1.0
+            }
+          ]
+        },
+        "liver_cirrhosis_brunner2019": {
+          "arm": "Liver_Cirrhosis_Jump_Brunner2019",
+          "fim_rank": "3/3",
+          "fim_cond_n120": 252.22,
+          "sweep": [
+            {
+              "n_cells": 20,
+              "fim_cond": 235.9,
+              "asimov_lr_vs_R_U1_PureLinear": 16.725,
+              "asimov_power_vs_PureLinear": 0.983,
+              "mc_power_200w_vs_PureLinear": 0.995
+            },
+            {
+              "n_cells": 40,
+              "fim_cond": 244.61,
+              "asimov_lr_vs_R_U1_PureLinear": 33.537,
+              "asimov_power_vs_PureLinear": 1.0,
+              "mc_power_200w_vs_PureLinear": 1.0
+            },
+            {
+              "n_cells": 60,
+              "fim_cond": 248.21,
+              "asimov_lr_vs_R_U1_PureLinear": 50.329,
+              "asimov_power_vs_PureLinear": 1.0,
+              "mc_power_200w_vs_PureLinear": 1.0
+            },
+            {
+              "n_cells": 120,
+              "fim_cond": 252.22,
+              "asimov_lr_vs_R_U1_PureLinear": 100.688,
+              "asimov_power_vs_PureLinear": 1.0,
+              "mc_power_200w_vs_PureLinear": 1.0
+            },
+            {
+              "n_cells": 180,
+              "fim_cond": 253.65,
+              "asimov_lr_vs_R_U1_PureLinear": 151.039,
+              "asimov_power_vs_PureLinear": 1.0,
+              "mc_power_200w_vs_PureLinear": 1.0
+            },
+            {
+              "n_cells": 300,
+              "fim_cond": 254.82,
+              "asimov_lr_vs_R_U1_PureLinear": 251.739,
+              "asimov_power_vs_PureLinear": 1.0,
+              "mc_power_200w_vs_PureLinear": 1.0
+            }
+          ]
+        },
+        "postmitotic_neuron_vs_colon": {
+          "arm": "PostMitotic_Neuron_vs_Colon_Abascal2021_Cagan2022",
+          "fim_rank": "3/3",
+          "fim_cond_n120": 211.96,
+          "sweep": [
+            {
+              "n_cells": 20,
+              "fim_cond": 190.61,
+              "asimov_lr_vs_R_U6_DivisionOnly": 41.015,
+              "asimov_power_vs_DivisionOnly": 1.0,
+              "mc_power_200w_vs_DivisionOnly": 1.0
+            },
+            {
+              "n_cells": 40,
+              "fim_cond": 203.03,
+              "asimov_lr_vs_R_U6_DivisionOnly": 79.449,
+              "asimov_power_vs_DivisionOnly": 1.0,
+              "mc_power_200w_vs_DivisionOnly": 1.0
+            },
+            {
+              "n_cells": 60,
+              "fim_cond": 207.43,
+              "asimov_lr_vs_R_U6_DivisionOnly": 117.821,
+              "asimov_power_vs_DivisionOnly": 1.0,
+              "mc_power_200w_vs_DivisionOnly": 1.0
+            },
+            {
+              "n_cells": 120,
+              "fim_cond": 211.96,
+              "asimov_lr_vs_R_U6_DivisionOnly": 232.876,
+              "asimov_power_vs_DivisionOnly": 1.0,
+              "mc_power_200w_vs_DivisionOnly": 1.0
+            },
+            {
+              "n_cells": 180,
+              "fim_cond": 213.51,
+              "asimov_lr_vs_R_U6_DivisionOnly": 347.912,
+              "asimov_power_vs_DivisionOnly": 1.0,
+              "mc_power_200w_vs_DivisionOnly": 1.0
+            },
+            {
+              "n_cells": 300,
+              "fim_cond": 214.75,
+              "asimov_lr_vs_R_U6_DivisionOnly": 577.973,
+              "asimov_power_vs_DivisionOnly": 1.0,
+              "mc_power_200w_vs_DivisionOnly": 1.0
+            }
+          ]
+        }
+      }
+    }
+  },
+  "map_elites_archive": {
+    "l1_metastasis_progression|k=1|well_conditioned": {
+      "candidate_id": "F6_WithinStratum",
+      "family": "F6",
+      "score": 80.6363,
+      "code_sha256": "301b7793b4ba94a6",
+      "fim_cond": 192.72,
+      "asimov_lr_ref": 55.538,
+      "min_rival_sep_lr": 55.339,
+      "score_note": "writer-reported; formula in a script not in this branch; not reproducible; not comparable between cells"
+    },
+    "l1_normal_tissue_clonal_selection|k=1|moderate": {
+      "candidate_id": "F7b_PairedClonePanel",
+      "family": "F7",
+      "score": 4264.904,
+      "code_sha256": "3dd74f56304a7a7f",
+      "fim_cond": 24438.89,
+      "asimov_lr_ref": 943.547,
+      "min_rival_sep_lr": 6648.908,
+      "score_note": "writer-reported; formula in a script not in this branch; not reproducible; not comparable between cells"
+    },
+    "l1_somatic_mutation_clock|k=2|moderate": {
+      "candidate_id": "U1ab_LinearPlusJumpClock",
+      "family": "U1ab",
+      "score": 397.1898,
+      "code_sha256": "11379d8ef53e72c5",
+      "fim_cond": 2026.69,
+      "min_rival_sep_lr": 47.027,
+      "score_note": "writer-reported; formula in a script not in this branch; not reproducible; not comparable between cells; built on a sum of LRs against two different rivals (47.027 + 331.476)",
+      "asimov_lr_sum_of_two_rival_lrs_not_an_lr": 378.503
+    }
+  },
+  "planted_faults": {
+    "caught": 7,
+    "total": 7,
+    "all_caught": true,
+    "cases": {
+      "PF1_F6_NegativeHazard": {
+        "caught": true,
+        "gate": "E0/E2",
+        "detail": "Corrupted F6 returned negative cumulative hazard H=-0.20825 < 0"
+      },
+      "PF2_F7_BrokenAreaConservation": {
+        "caught": true,
+        "gate": "E2",
+        "detail": "Corrupted F7 violated area conservation: |W+N+P-1|=2.96395e-03 > 1e-6"
+      },
+      "PF3_F7_InvertedCompetitionSign": {
+        "caught": true,
+        "gate": "E1/E2/E4",
+        "detail": "Inverted F7 competition raised TP53 ratio to 2.556 (> 0.80 suppression bar)"
+      },
+      "PF4_U1ab_MissingJump": {
+        "caught": true,
+        "gate": "E1/E4",
+        "detail": "Missing U1b jump produced ODE mismatch rel_err=0.4512 (pred=1257.5 vs ref=2291.5)"
+      },
+      "PF5_Lean_SorryViolation": {
+        "caught": true,
+        "gate": "E2_Lean",
+        "detail": "Lean obligation contains forbidden 'sorry' or 'admit'"
+      },
+      "PF6_RankDeficientFIM": {
+        "caught": true,
+        "gate": "E3",
+        "detail": "Collinear parameter detected: eff_rank=2/3, cond=3.20e+33"
+      },
+      "PF7_AST_OutcomeLeak": {
+        "caught": true,
+        "gate": "E0",
+        "detail": "Forbidden import: os; Forbidden outcome/data reference string: 'mortstat'"
+      }
+    }
+  },
+  "lean_obligations": {
+    "F6_CIN_Metastasis": {
+      "lines": 39,
+      "zero_sorry": true,
+      "source": "-- Auto-generated Lean 4 formal obligation by SocrateAI Stream D13 (not human-checked)\n-- Target gate: sim/lean_gate_file.py (targeted imports only; zero sorry/admit)\nimport Mathlib.Analysis.SpecialFunctions.ExpDeriv\n\nnamespace SocrateAI.F6_CIN_Metastasis\n\n/-- Strict positivity of within-stratum CIN metastatic transition rate. -/\ntheorem lam_met_pos (lam0 gamma f : Real) (hlam : 0 < lam0) :\n    0 < lam0 * Real.exp (gamma * f) :=\n  mul_pos hlam (Real.exp_pos (gamma * f))\n\n/-- Exact reduction to baseline stratum progression rate when gamma_cin = 0. -/\ntheorem reduces_to_baseline_at_zero (lam0 f : Real) :\n    lam0 * Real.exp ((0 : Real) * f) = lam0 := by\n  simp [Real.exp_zero]\n\n/-- Monotonicity of metastatic transition rate in CIN burden f when gamma >= 0. -/\ntheorem lam_met_mono_in_cin (lam0 gamma f1 f2 : Real)\n    (hlam : 0 <= lam0) (hgam : 0 <= gamma) (hf : f1 <= f2) :\n    lam0 * Real.exp (gamma * f1) <= lam0 * Real.exp (gamma * f2) := by\n  apply mul_le_mul_of_nonneg_left _ hlam\n  exact Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left hf hgam)\n\n/-- Stage-transition instantaneous hazard h = (mu_loc*S1 + mu_met*S2)/(S1 + S2) stays bracketed in [mu_loc, mu_met]. -/\ntheorem stage_hazard_bracket (mu_loc mu_met S1 S2 : Real)\n    (hmu : mu_loc <= mu_met) (hS1 : 0 <= S1) (hS2 : 0 <= S2) (hpos : 0 < S1 + S2) :\n    mu_loc <= (mu_loc * S1 + mu_met * S2) / (S1 + S2) ∧\n    (mu_loc * S1 + mu_met * S2) / (S1 + S2) <= mu_met := by\n  constructor\n  · rw [le_div_iff₀ hpos]\n    nlinarith\n  · rw [div_le_iff₀ hpos]\n    nlinarith\n\n#print axioms lam_met_pos\n#print axioms reduces_to_baseline_at_zero\n#print axioms lam_met_mono_in_cin\n#print axioms stage_hazard_bracket\nend SocrateAI.F6_CIN_Metastasis\n"
+    },
+    "F7_AntagonisticCompetition": {
+      "lines": 51,
+      "zero_sorry": true,
+      "source": "-- Auto-generated Lean 4 formal obligation by SocrateAI Stream D13 (not human-checked)\n-- Target gate: sim/lean_gate_file.py (targeted imports only; zero sorry/admit)\nimport Mathlib.Tactic.Ring\nimport Mathlib.Tactic.Linarith\n\nnamespace SocrateAI.F7_AntagonisticCompetition\n\n/-- Exact area conservation of the 3-compartment replicator vector field on the simplex W + N + P = 1. -/\ntheorem area_conservation_vector_field\n    (W N P sN sP alpha muN muP : Real) (hsum : W + N + P = 1) :\n    let fP := sP - alpha * N\n    let fbar := N * sN + P * fP\n    let dW := -W * fbar - (muN + muP) * W\n    let dN := N * (sN - fbar) + muN * W\n    let dP := P * (fP - fbar) + muP * W\n    dW + dN + dP = 0 := by\n  dsimp only\n  have h1 : (-W * (N * sN + P * (sP - alpha * N)) - (muN + muP) * W) +\n      (N * (sN - (N * sN + P * (sP - alpha * N))) + muN * W) +\n      (P * (sP - alpha * N - (N * sN + P * (sP - alpha * N))) + muP * W) =\n      (1 - (W + N + P)) * (N * sN + P * (sP - alpha * N)) := by ring\n  rw [h1, hsum]\n  ring\n\n/-- Boundary inwardness: protective clone N cannot cross below 0 when W >= 0 and muN >= 0. -/\ntheorem boundary_inward_N (W sN sP alpha muN P : Real)\n    (hW : 0 <= W) (hmu : 0 <= muN) :\n    let fbar := (0 : Real) * sN + P * (sP - alpha * 0)\n    (0 : Real) * (sN - fbar) + muN * W >= 0 := by\n  dsimp only\n  nlinarith\n\n/-- Boundary inwardness: precancerous clone P cannot cross below 0 when W >= 0 and muP >= 0. -/\ntheorem boundary_inward_P (W sN sP alpha muP N : Real)\n    (hW : 0 <= W) (hmu : 0 <= muP) :\n    let fbar := N * sN + (0 : Real) * (sP - alpha * N)\n    (0 : Real) * (sP - alpha * N - fbar) + muP * W >= 0 := by\n  dsimp only\n  nlinarith\n\n/-- Antagonistic suppression: increasing protective competition alpha >= 0 reduces precancerous fitness fP(N). -/\ntheorem antagonistic_suppression_mono (sP N alpha1 alpha2 : Real)\n    (hN : 0 <= N) (ha : alpha1 <= alpha2) :\n    sP - alpha2 * N <= sP - alpha1 * N := by\n  nlinarith\n\n#print axioms area_conservation_vector_field\n#print axioms boundary_inward_N\n#print axioms boundary_inward_P\n#print axioms antagonistic_suppression_mono\nend SocrateAI.F7_AntagonisticCompetition\n"
+    },
+    "U1ab_LinearPlusJumpClock": {
+      "lines": 39,
+      "zero_sorry": true,
+      "source": "-- Auto-generated Lean 4 formal obligation by SocrateAI Stream D13 (not human-checked)\n-- Target gate: sim/lean_gate_file.py (targeted imports only; zero sorry/admit)\nimport Mathlib.Tactic.Linarith\n\nnamespace SocrateAI.U1ab_LinearPlusJumpClock\n\n/-- Non-negativity of somatic SNV burden M(a, d, s) = m0 + (r_const + r_div*d)*a + delta*I. -/\ntheorem burden_nonneg (m0 r_const r_div delta a d ij : Real)\n    (hm : 0 <= m0) (hrc : 0 <= r_const) (hrd : 0 <= r_div) (hdel : 0 <= delta)\n    (ha : 0 <= a) (hd : 0 <= d) (hij : 0 <= ij) :\n    0 <= m0 + (r_const + r_div * d) * a + delta * ij := by\n  have h1 : 0 <= r_div * d := mul_nonneg hrd hd\n  have h2 : 0 <= (r_const + r_div * d) * a := mul_nonneg (by linarith) ha\n  have h3 : 0 <= delta * ij := mul_nonneg hdel hij\n  linarith\n\n/-- Strict age-monotonicity of continuous background clock U1a even in post-mitotic cells (d = 0). -/\ntheorem post_mitotic_strict_clock (m0 r_const r_div delta a1 a2 ij : Real)\n    (hrc : 0 < r_const) (ha : a1 < a2) :\n    m0 + (r_const + r_div * 0) * a1 + delta * ij <\n    m0 + (r_const + r_div * 0) * a2 + delta * ij := by\n  nlinarith\n\n/-- Exact reduction to pure linear clock R_U1_PureLinear when delta = 0. -/\ntheorem reduces_to_pure_linear (m0 r_const r_div a d ij : Real) :\n    m0 + (r_const + r_div * d) * a + (0 : Real) * ij =\n    m0 + (r_const + r_div * d) * a := by\n  linarith\n\n/-- Exact reduction to division-only rival R_U6_DivisionOnly when r_const = 0 (predicts zero post-mitotic slope). -/\ntheorem division_only_zero_postmitotic (m0 r_div a : Real) :\n    m0 + ((0 : Real) + r_div * 0) * a = m0 := by\n  linarith\n\n#print axioms burden_nonneg\n#print axioms post_mitotic_strict_clock\n#print axioms reduces_to_pure_linear\n#print axioms division_only_zero_postmitotic\nend SocrateAI.U1ab_LinearPlusJumpClock\n"
+    }
+  }
+}
