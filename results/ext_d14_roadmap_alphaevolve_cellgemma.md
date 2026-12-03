@@ -1,13 +1,13 @@
 Written 2026-12-02 by Antigravity (Gemini); not human-checked.
-Stream D14: Formal SocrateAI AlphaEvolve x CellGemma Strategic Roadmap, Autonomous Goals & Loops Specification (Phases 0-4), Anti-Roadmap of Empirically Pruned Dead Ends, and Discovery Traceability Matrix.
+Stream D14: Formal SocrateAI AlphaEvolve x CellGemma Strategic Roadmap, Autonomous Goals & Loops Specification (Phases 0-4), Candidate Dead Ends Proposed for Deprioritisation (DRAFT), and Discovery Traceability Matrix.
 Research infrastructure and hypothesis generation only (layers/POLICY.md). Zero clinical claims, zero personal risk advice, zero NHANES or patient outcome data touched.
 
 # SocrateAI AlphaEvolve x CellGemma Strategic Roadmap & Autonomous Discovery Specification (GOAL-D14 / LOOP-D14)
 
 - **Rule commit seen:** `22d4bb204a06f31ee8e859745a3f14d894b10b61` (`main` HEAD)
-- **Repository baseline (`[V]` from disk):** `132` rows in `program/CLAIMS.psv`, `78` rows in `program/VERDICTS.psv`, `40` rows in `data/VERIFICATION-SHEET.md` (`0/40` human-checked), `261` layer slots (`3` `FITTED`, `0` `VALIDATED_EXTERNAL`).
+- **Repository baseline (`[V]` from disk):** `132` data rows (header excluded) in `program/CLAIMS.psv`, `79` data rows in `program/VERDICTS.psv`, `40` rows in `data/VERIFICATION-SHEET.md` (`0/40` human-checked), `261` layer slots (`3` `FITTED`, `0` `VALIDATED_EXTERNAL`).
 - **Machine-readable companion files:** `results/ext_d14_roadmap_alphaevolve_cellgemma.json` (DAG JSON), `results/ext_d14_roadmap_milestones.psv` (15-milestone traceability table), `results/ext_d14_roadmap_alphaevolve_cellgemma_facts.md` (provenance hand-back).
-- **Wave 4 Integration Hooks:** Explicit placeholders ``ext/D12-cellgemma-phase2-k562-hepg2-panel` (`da91f7b`)` (CellGemma GPU 4-bit NF4 pilot) and ``ext/D13-alphaevolve-r3-f6-f7-u1ab` (`0f8a9ce`)` (AlphaEvolve Round 3 `F6`/`F7`/`U1`) are embedded for zero-drift cross-linking upon Wave 4 assembly.
+- **Wave 4 Integration Hooks:** Cross-link records (placeholders were resolved by the writer; see Corrections after review) ``ext/D12-cellgemma-phase2-k562-hepg2-panel` (`da91f7b`)` (CellGemma GPU 4-bit NF4 pilot) and ``ext/D13-alphaevolve-r3-f6-f7-u1ab` (`0f8a9ce`)` (AlphaEvolve Round 3 `F6`/`F7`/`U1`) are embedded for zero-drift cross-linking upon Wave 4 assembly.
 
 > **Synthèse exécutive (FR) — Feuille de route SocrateAI AlphaEvolve × CellGemma (non vérifiée par un humain)**
 >
@@ -28,9 +28,9 @@ SocrateAI strictly separates **Phase-I Prior Grounding & Outcome-Blind Mechanism
 └───────────────────────────────────────────┬──────────────────────────────────────────────┘
                                             ▼
 ┌──────────────────────────────────────────────────────────────────────────────────────────┐
-│ STAGE S1: CELLGEMMA FROZEN VIRTUAL-CELL PRIORS (16 GB T4 4-BIT NF4 / 24 GB BF16 PARITY)  │
+│ STAGE S1: CELLGEMMA DRAFT VIRTUAL-CELL PRIORS (16 GB T4 4-BIT NF4 / 24 GB BF16 PARITY)  │
 │  • google/cellgemma-e4b (7.73B params, 15.60 GB BF16, Apache 2.0, 13 decoders, 35/35 KG) │
-│  • Mandatory NF4 vs BF16 parity gate (r >= 0.92, sign-flip <= 5%)                        │
+│  • Mandatory NF4 vs BF16 parity gate (r >= 0.95, sign-flip <= 5%)                        │
 │  • D5 Prior Bridge: shrink log_effect -> 0.0 unless |z|>=2.0 & |dLFC|>=0.15 > Mean-Shift │
 │  • Emits SHA-256-stamped PerturbationPriorSpec JSON (bounded [-1.0, +1.0])               │
 └───────────────────────────────────────────┬──────────────────────────────────────────────┘
@@ -71,24 +71,24 @@ SocrateAI strictly separates **Phase-I Prior Grounding & Outcome-Blind Mechanism
 
 ---
 
-## 3. Anti-Roadmap — Five Empirically & Synthetically Proven Dead Ends (Pruned Permanently)
+## 3. Candidate Dead Ends Proposed for Deprioritisation (DRAFT proposal, not decided, owner decides; evidence is simulated, provenance partly unverifiable)
 
-Every item below is **explicitly excluded from compute allocation** based on verified Wave 1–3 evidence:
+Every item below is a **proposal to deprioritise**, not a decision. The evidence is simulated Fisher information and Asimov results (synthetic, no real outcomes) and public-database audits taken from writer-reported scratch JSONs (`scratch/*.json`) that are NOT in the repository; branches ext/D3, D8, D10 numbers cannot be re-checked from main alone (D3, D8 are merged as PRs #28 and #30; D10 has no PR). Treat every number as writer-reported/unverified until the owner or main session re-checks it. Owner decides what is pruned:
 
 1. **`DE-01` — Age-Only `F4_AgeOnlyPolycomb` in Unpaired Survival Cohorts (`D3`, `D8`):**
-   - *Proof:* `FIM cond = 324392.99` (`D3`) / `331274.41` (`D8`), `profile_flat_frac = 1.0`, Asimov `LR = 0.011` (`power = 0.051`) at `n = 180` and still only `LR = 0.181` (`power = 0.071`) at `n = 3,000` — structurally collinear with baseline C2 age hazard.
+   - *Writer-reported evidence (unverified, simulated where stated):* `FIM cond = 324392.99` (`D3`) / `331274.41` (`D8`), `profile_flat_frac = 1.0`, Asimov `LR = 0.011` (`power = 0.051`) at `n = 180` and still only `LR = 0.181` (`power = 0.071`) at `n = 3,000` — structurally collinear with baseline C2 age hazard.
    - *Replacement:* **`F4_PairedMethPolycomb`** using an individual-level paired epigenetic covariate (`FIM cond = 2097.94`, Asimov `LR = 22.366`, `power = 0.997` at `n = 180`).
 2. **`DE-02` — Pooled All-Cancer NHANES for `F2_v2` Quiescent Washout & `F5` Gene-Fitness Mixture Separation (`D3`, `D8`, `D10`):**
-   - *Proof:* Round 1 `F2_QuiescentWashout` failed Gate E2 (`neg_share_count = 1`, `min_hf_over_hn_minus_1 = -0.193028`). Even after Round 2 repair `F2v2_ExcessWashout` (`0` negative shares), pooled all-cancer (`smoking_hr_age65 = 2.21`) yields `FIM cond = 17190.42`, Asimov `LR = 0.741` (`power = 0.138`) at `n = 180`, `profile_flat_frac = 0.692` at `n = 3,000` (`min_events = >3000`), and `ConstRelax` (`d = 0.0303`) separation `LR = 0.213` (pooled) / `1.065` (site-specific lung, `n = 3,000`). Meanwhile `F5_GeneFitnessMixture` (`FIM cond = 2963.81`) yields `LR = 0.67` at `n = 180` and requires `n >= 3,000` (`LR = 11.17`, `power = 0.917`).
+   - *Writer-reported evidence (unverified, simulated where stated):* Round 1 `F2_QuiescentWashout` failed Gate E2 (`neg_share_count = 1`, `min_hf_over_hn_minus_1 = -0.193028`). Even after Round 2 repair `F2v2_ExcessWashout` (`0` negative shares), pooled all-cancer (`smoking_hr_age65 = 2.21`) yields `FIM cond = 17190.42`, Asimov `LR = 0.741` (`power = 0.138`) at `n = 180`, `profile_flat_frac = 0.692` at `n = 3,000` (`min_events = >3000`), and `ConstRelax` (`d = 0.0303`) separation `LR = 0.213` (pooled) / `1.065` (site-specific lung, `n = 3,000`). Meanwhile `F5_GeneFitnessMixture` (`FIM cond = 2963.81`) yields `LR = 0.67` at `n = 180` and requires `n >= 3,000` (`LR = 11.17`, `power = 0.917`).
    - *Replacement:* Route `F2_v2` vs C2 exclusively to site-specific high-HR cohorts (e.g., lung cancer `HR = 8.43`, `LR = 8.771`, `power = 0.842` at `n = 500`) and pair with direct longitudinal epithelial/blood observables for `F5` and `ConstRelax` discrimination.
 3. **`DE-03` — Unchecked AlphaFold `pLDDT < 50` Disorder Proxies & Broad Unfiltered IntAct Text Searches (`D4`, `D6`, `D11`):**
-   - *Proof:* Across `45` proteins checked in DisProt (`18` experimental matches), AlphaFold `pLDDT < 50` diverges sharply in both directions: `VHL` (`13.1%` AFDB vs `100.0%` DisProt, diff `-86.9%`), `PALB2` (`62.0%` vs `16.4%`, `+45.6%`), `DNMT3A` (`32.0%` vs `3.8%`, `+28.2%`), `KRAS` (`2.1%` vs `18.0%`, `-15.9%`), while `BRCA2` and `ATM` return `HTTP_404_ABSENT` in AFDB v6. On IntAct MCP (`18` hubs, `MI >= 0.45`), broad text search inflates interaction counts up to `2.06x` (`KRAS`: `103` vs `50`; `EED`: `196` vs `146`, `1.342x`; median `1.026x`).
+   - *Writer-reported evidence (unverified, simulated where stated):* Across `45` proteins checked in DisProt (`18` experimental matches), AlphaFold `pLDDT < 50` diverges sharply in both directions: `VHL` (`13.1%` AFDB vs `100.0%` DisProt, diff `-86.9%`), `PALB2` (`62.0%` vs `16.4%`, `+45.6%`), `DNMT3A` (`32.0%` vs `3.8%`, `+28.2%`), `KRAS` (`2.1%` vs `18.0%`, `-15.9%`), while `BRCA2` and `ATM` return `HTTP_404_ABSENT` in AFDB v6. On IntAct MCP (`18` hubs, `MI >= 0.45`), broad text search inflates interaction counts up to `2.06x` (`KRAS`: `103` vs `50`; `EED`: `196` vs `146`, `1.342x`; median `1.026x`).
    - *Replacement:* Mandatory DisProt cross-check + strict UniProt `exact_id` IntAct queries on every structural/PPI pipeline.
 4. **`DE-04` — Single-Gene Metastasis-Driver Assumption & Unstratified European-Only PGS Extrapolation (`D4`, `D9`):**
-   - *Proof:* In MSK-MET (`15,632` primary vs `10,143` metastasis), chromosomal instability (`FGA` median `0.206` vs `0.1082`, ratio `1.904x`, `p = 8.026e-235`; `TMB` ratio `1.0x`) dominates metastasis, while `11/18` drivers are equivalent and `5/18` (`KRAS`, `APC`, `PIK3CA`, `ARID1A`, `IDH2`) are primary-enriched; only `TP53` (`OR = 1.23`, Prostate `2.054`, NSCLC `1.595`) and `ESR1` (`OR = 1.616`) are pan-cancer met-enriched, and `FAT1`/`SETD2` have `0` accepted CIViC clinical evidence items. In D4, `PGS000004` (`100% EUR` GWAS, `77/113` EUR evals) drops to `AUROC = 0.579` in African American validation, and `11/12` epigenetic-machinery genes carry `pLI >= 0.9` versus `0/12` germline TSGs and `0/6` pharmacogenes.
+   - *Writer-reported evidence (unverified, simulated where stated):* In MSK-MET (`15,632` primary vs `10,143` metastasis), chromosomal instability (`FGA` median `0.206` vs `0.1082`, ratio `1.904x`, `p = 8.026e-235`; `TMB` ratio `1.0x`) dominates metastasis, while `11/18` drivers are equivalent and `5/18` (`KRAS`, `APC`, `PIK3CA`, `ARID1A`, `IDH2`) are primary-enriched; only `TP53` (`OR = 1.23`, Prostate `2.054`, NSCLC `1.595`) and `ESR1` (`OR = 1.616`) are pan-cancer met-enriched, and `FAT1`/`SETD2` have `0` accepted CIViC clinical evidence items. In D4, `PGS000004` (`100% EUR` GWAS, `77/113` EUR evals) drops to `AUROC = 0.579` in African American validation, and `11/12` epigenetic-machinery genes carry `pLI >= 0.9` versus `0/12` germline TSGs and `0/6` pharmacogenes.
    - *Replacement:* Model metastasis via `FGA` chromosomal instability + organ-specific `TP53`/`ESR1` transitions (`F6`); enforce multi-ancestry calibration on all `L1`/`L5` polygenic slots.
 5. **`DE-05` — Uncalibrated Raw CellGemma Predictions Without Mean-Shift Rival or Generalization Floor (`D5`):**
-   - *Proof:* Across `32` official benchmarks (`mean Pearson Delta = 0.4266` vs Mean-Shift `0.2859`), `7/32` splits overlap the Mean-Shift Baseline within `1 SD` (`L1000:Unseen Cell Line` `0.15` vs `0.13`, `+0.02`; all `4` `Dong` splits; `Norman` unseen/one-seen splits), and `10/32` splits score `< 0.30` (`Parse:Unseen Perturbation = 0.16`, `VCC = 0.16`, `TISCH:Cross-Study = 0.28`). Additionally, `l1000` covers only `31/35` SocrateAI genes (`TET2, SRSF2, TET1, CD274` absent) and Nadig/Replogle CRISPR decoders omit `B2M` and `HLA-A`.
+   - *Writer-reported evidence (unverified, simulated where stated):* Across `32` official benchmarks (`mean Pearson Delta = 0.4266` vs Mean-Shift `0.2859`), `7/32` splits overlap the Mean-Shift Baseline within `1 SD` (`L1000:Unseen Cell Line` `0.15` vs `0.13`, `+0.02`; all `4` `Dong` splits; `Norman` unseen/one-seen splits), and `10/32` splits score `< 0.30` (`Parse:Unseen Perturbation = 0.16`, `VCC = 0.16`, `TISCH:Cross-Study = 0.28`). Additionally, `l1000` covers only `31/35` SocrateAI genes (`TET2, SRSF2, TET1, CD274` absent) and Nadig/Replogle CRISPR decoders omit `B2M` and `HLA-A`.
    - *Replacement:* Mandatory D5 Prior Bridge shrinkage (`log_effect = 0.0` unless `|z| >= 2.0` AND `|delta LFC| >= 0.15`, bounded `[-1.0, +1.0]`, explicit `LOW_DECODER_GENERALIZATION` flag below `0.30`, and 4-bit NF4 vs BF16 parity verification).
 
 ---
@@ -100,7 +100,7 @@ Every item below is **explicitly excluded from compute allocation** based on ver
 | Profile | VRAM | Precision / Runtime | Assigned Goals & Loops | Mandatory Parity / Governance Gate |
 |---|---:|---|---|---|
 | `CPU_ONLY` | `0 GB` | Python/SciPy `DOP853`, Lean 4, HTTP/MCP | `GOAL-P0`, `GOAL-P1`, `GOAL-P3`, `GOAL-P4` (aggregate) | `sim/ext_pr_check.py` + `sim/check_ledger.py` + `6/6` & `8/8` planted faults |
-| `SHARED_T4_16GB_NF4` | `16 GB` | 4-bit NF4 BitsAndBytes (`~5.5–7.5 GB` weights + `2–4 GB` KV/decoders) | `GOAL-P2` (`LOOP-CELLGEMMA-P2` primary screens) | NF4 vs BF16 Pearson `r >= 0.92` and sign-flip `<= 5%` on `>=20` perturbations |
+| `SHARED_T4_16GB_NF4` | `16 GB` | 4-bit NF4 BitsAndBytes (`~5.5–7.5 GB` weights + `2–4 GB` KV/decoders) | `GOAL-P2` (`LOOP-CELLGEMMA-P2` primary screens) | NF4 vs BF16 Pearson `r >= 0.95` and sign-flip `<= 5%` on `>=20` perturbations |
 | `COLAB_HF_SPACE_L4_A10G_24GB` | `24 GB` | Native BF16 (`15.60 GB` storage) or 8-bit | `GOAL-P2` (reference parity & fallback if NF4 fails) | Exact HF commit SHA `6212145e0131d3744171739ea5232afc6aaa7c76` pinned |
 | `ON_PREMISE_ENCLAVE_GPU` | `>=16 GB` | Local Apache-2.0 weights inside approved DUA enclave | `GOAL-P4` (`LOOP-INTAKE-GL5` federated single-cell runs) | Zero PII export; minimum cell size & DUA application ID (`layers/POLICY.md` Rule 7) |
 
@@ -115,7 +115,7 @@ Every item below is **explicitly excluded from compute allocation** based on ver
   - Pay down G0.1 human verification debt on data/VERIFICATION-SHEET.md (currently 0/40 human-verified rows; first 10 rows blind dual-checked per PREREG-G0.1).
   - Lock canonical MCP & genomics query contracts (IntAct exact_id, DisProt cross-check, ancestry metadata schema) in repository governance docs.
 - **Hard Kill-Criteria:**
-  - Any B4 patch alters a frozen historical verdict on existing unit-validation inputs -> REJECT patch immediately.
+  - Any B4 patch alters an existing historical verdict on existing unit-validation inputs -> REJECT patch immediately.
   - Any ext/* PR fails sim/ext_pr_check.py or contains unverified [M] numbers -> BLOCK merge until re-extracted from primary [V] source.
   - Human-vs-agent discrepancy rate on G0.1 rows 1-10 exceeds 20% -> HALT all downstream Study II clinical-determinacy extensions and re-audit all 40 rows.
 - **Owner Gates (Mandatory Halt):** Merge of any ext/* branch into main; Modification of protected sim/unitval_*.py files; Human sign-off on data/VERIFICATION-SHEET.md rows
@@ -136,7 +136,7 @@ Every item below is **explicitly excluded from compute allocation** based on ver
   - If any IntAct query uses broad text search instead of UniProt exact_id -> reject artifact automatically (D11 max inflation 2.06x).
 - **Owner Gates (Mandatory Halt):** Provision of ALPHAGENOME_API_KEY (if desired); Promotion of any L1 slot above PRIOR status
 
-### Phase 2 — `GOAL-P2`: CellGemma Virtual-Cell GPU Execution (4-bit NF4), Mean-Shift Rival Calibration & Frozen Phase-I Prior Emission
+### Phase 2 — `GOAL-P2`: CellGemma Virtual-Cell GPU Execution (4-bit NF4), Mean-Shift Rival Calibration & Draft Phase-I Prior Emission (owner decides)
 - **Owner Track:** GPU Compute Track (LOOP-CELLGEMMA-P2)
 - **Compute / GPU Requirement:** Shared 16 GB T4 GPU (4-bit NF4 BitsAndBytes, ~5.5-7.5 GB VRAM + decoder overhead) OR Colab/HF Space L4/A10G (24 GB BF16 reference parity check)
 - **Dependencies:** GOAL-P1
@@ -147,7 +147,7 @@ Every item below is **explicitly excluded from compute allocation** based on ver
   - Emit SHA-256-stamped PerturbationPriorSpec JSON bundles through the D5 Prior Bridge, applying Mean-Shift Baseline shrinkage (|z|>=2.0 AND |delta LFC|>=0.15, bounded log_effect in [-1.0, +1.0]).
   - Cross-link Wave 4 ext/D12 GPU pilot outputs and empirical NF4 fidelity diagnostics upon Wave 4 assembly.
 - **Hard Kill-Criteria:**
-  - 4-bit NF4 vs BF16 Pearson correlation on top-200 DE genes < 0.92 OR sign-flip rate on significant genes > 5% -> ABORT 4-bit NF4 on 16 GB T4 and require >=24 GB BF16/8-bit GPU.
+  - 4-bit NF4 vs BF16 Pearson correlation on top-200 DE genes < 0.95 OR sign-flip rate on significant genes > 5% -> ABORT 4-bit NF4 on 16 GB T4 and require >=24 GB BF16/8-bit GPU.
   - Zero perturbations clear the Mean-Shift Baseline rival gate (|z|>=2.0 & |delta LFC|>=0.15) on high-generalization decoders (Pearson Delta >= 0.40) -> shrink all virtual-cell priors to log_effect = 0.0 and mark CellGemma UNINFORMATIVE for that perturbation class.
   - Any perturbation uses a decoder split with official Pearson Delta < 0.30 (10/32 splits in D5) without an explicit LOW_DECODER_GENERALIZATION flag -> REJECT prior bundle.
 - **Owner Gates (Mandatory Halt):** Freeze of Phase-I CellGemma prior JSON before any pre-registration; GPU compute budget sign-off for BF16/A10G fallback if NF4 parity fails
@@ -175,7 +175,7 @@ Every item below is **explicitly excluded from compute allocation** based on ver
 - **Dependencies:** GOAL-P0, GOAL-P3
 - **Wave 4 Hooks:** `ext/D12-cellgemma-phase2-k562-hepg2-panel` (`da91f7b`), `ext/D13-alphaevolve-r3-f6-f7-u1ab` (`0f8a9ce`)
 - **Measurable Objectives:**
-  - Execute single-shot pre-registered reads for Phase 3 survivors (F1, F3, F4_PairedMeth, site-specific lung/colon/prostate models) on locked held-out cohorts (NHANES locked control, SEER/NORDCAN, UKB/TOPMed/All of Us aggregate exports).
+  - OWNER-GATED PLAN only, no command and no read is authorised by this document: any single-shot read (after the owner registers a test) for Phase 3 survivors (F1, F3, F4_PairedMeth, site-specific lung/colon/prostate models) on locked held-out cohorts (NHANES locked control, SEER/NORDCAN, UKB/TOPMed/All of Us aggregate exports).
   - Achieve GL4 (first FITTED slot beyond colorectal via registered-test) and GL5 (first VALIDATED_EXTERNAL slot with independent human reviewer recorded in program/CLAIMS.psv).
   - Complete multi-ancestry calibration, subgroup discrimination, and harm/overdiagnosis audits required by layers/POLICY.md Rule 4 before any L5/L6 slot leaves specification status.
   - Publish all outcomes — including REFUTED and UNINFORMATIVE verdicts — in FR and EN at equal rank with full reproducible regeneration commands.
@@ -192,8 +192,8 @@ Every item below is **explicitly excluded from compute allocation** based on ver
 | Loop ID | Phase Scope | Max Iter | Hardware Profile | Entry Gate | Primary Stop / Halt Conditions |
 |---|---|---:|---|---|---|
 | `LOOP-D-EVOLVE` | Phase 0, Phase 1, Phase 3 | `2` | CPU-only + Streamable-HTTP MCP servers (IntAct 25 tools, OLS4 12 tools, Open Targets 5 tools) + Public REST/GraphQL APIs | main HEAD commit recorded; target gap ranked by Value-of-Information from layers/STATUS.md & GATE.md; zero real cancer outcomes mounted. | All planned Wave artifacts pass sim/ext_pr_check.check() with 0 failures.; Two consecutive waves yield zero new empirical recoveries or MAP-Elites survivors. |
-| `LOOP-CELLGEMMA-P2` | Phase 2 | `3` | Shared 16 GB T4 (4-bit NF4 BitsAndBytes) with mandatory BF16/8-bit parity check on 24 GB Colab/HF Space L4/A10G | Phase 1 gene/chromatin/perturbation target list frozen; GPU VRAM telemetry confirmed; Mean-Shift Baseline reference tensors loaded. | Frozen SHA-256 Phase-I Prior Bundle passes parity gate, Mean-Shift rival filter, and ext_pr_check.py.; 4-bit NF4 fails parity and no >=24 GB BF16 fallback GPU is provisioned -> HALT with BLOCKED_COMPUTE. |
-| `LOOP-R3-F6F7U1` | Phase 3 | `3` | CPU-only (multi-core Python/SciPy DOP853 + Asimov Fisher/LR sweep + Lean 4 compiler) | Phase 1 empirical anchors (D7 U1, D9 MSK-MET FGA/TP53, D11 ENCODE) and Phase 2 frozen CellGemma priors available; 0 real cancer outcomes mounted. | At least one Round 3 candidate clears E0-E4 + Lean 4 strict gate + Asimov P0 separation and enters MAP-Elites archive.; Two consecutive rounds produce zero new survivors (program/LOOP-GT7.md dry-round stop rule). |
+| `LOOP-CELLGEMMA-P2` | Phase 2 | `3` | Shared 16 GB T4 (4-bit NF4 BitsAndBytes) with mandatory BF16/8-bit parity check on 24 GB Colab/HF Space L4/A10G | Phase 1 gene/chromatin/perturbation target list proposed; GPU VRAM telemetry confirmed; Mean-Shift Baseline reference tensors loaded. | Proposed Phase-I Prior Bundle (SHA-256 of the draft only, not a registration) passes parity gate, Mean-Shift rival filter, and ext_pr_check.py.; 4-bit NF4 fails parity and no >=24 GB BF16 fallback GPU is provisioned -> HALT with BLOCKED_COMPUTE. |
+| `LOOP-R3-F6F7U1` | Phase 3 | `3` | CPU-only (multi-core Python/SciPy DOP853 + Asimov Fisher/LR sweep + Lean 4 compiler) | Phase 1 empirical anchors (D7 U1, D9 MSK-MET FGA/TP53, D11 ENCODE) and Phase 2 draft CellGemma priors available; 0 real cancer outcomes mounted. | At least one Round 3 candidate clears E0-E4 + Lean 4 strict gate + Asimov P0 separation and enters MAP-Elites archive.; Two consecutive rounds produce zero new survivors (program/LOOP-GT7.md dry-round stop rule). |
 | `LOOP-INTAKE-GL5` | Phase 4 | `2` | CPU-only for aggregate validation + Local On-Premise GPU inside approved enclave for privacy-preserving federated CellGemma/single-cell priors | Pre-registered protocol committed on main BEFORE real data opened; G0.1 human verification active; cohort DUA/aggregate export approved by owner. | Named independent human reviewer verifies external read -> slot promoted to VALIDATED_EXTERNAL (GL5 met).; Pre-registered control fails -> verdict locked as UNINFORMATIVE. |
 
 ### `LOOP-D-EVOLVE` (`max_iterations = 2`)
@@ -214,21 +214,21 @@ Every item below is **explicitly excluded from compute allocation** based on ver
 
 ### `LOOP-CELLGEMMA-P2` (`max_iterations = 3`)
 - **Harmonized Governance:** `results/ext_d5_cellgemma_virtual_cell_integration.md`, `layers/POLICY.md`
-- **Entry Gate:** Phase 1 gene/chromatin/perturbation target list frozen; GPU VRAM telemetry confirmed; Mean-Shift Baseline reference tensors loaded.
+- **Entry Gate:** Phase 1 gene/chromatin/perturbation target list proposed; GPU VRAM telemetry confirmed; Mean-Shift Baseline reference tensors loaded.
 - **Execution Steps:**
   1. 0 PIN-CHECKPOINT: Verify google/cellgemma-e4b HF commit SHA (6212145e0131d3744171739ea5232afc6aaa7c76), Apache-2.0 license, and decoder gene lists.
-  1. 1 PARITY-GATE: Benchmark 4-bit NF4 vs BF16 reference on >=20 calibration perturbations (require Pearson r >= 0.92 and sign-flip <= 5%).
+  1. 1 PARITY-GATE: Benchmark 4-bit NF4 vs BF16 reference on >=20 calibration perturbations (require Pearson r >= 0.95 and sign-flip <= 5%).
   1. 2 INFER-BATCH: Generate residual DE predictions across selected decoders (tahoe, emeraldbay, tisch, hepg2, rpe1) + Mean-Shift Baseline rival.
   1. 3 BRIDGE-SHRINK: Pass predictions through D5 Prior Bridge (|z|>=2.0 AND |delta LFC|>=0.15, clamp log_effect to [-1.0, +1.0], tag LOW_DECODER_GENERALIZATION if split Pearson Delta < 0.30).
   1. 4 SYNTHETIC-IMPACT: Evaluate bounded Period(site='g', log_effect=...) on invented synthetic cellmodel profiles (zero real patient outcomes).
-  1. 5 AUDIT-PACKAGE: Stamp SHA-256 provenance, verify 0 advice-regex hits and sim/ext_pr_check.py FORM OK, and freeze Phase-I Prior Bundle.
-- **Repair Policy:** If 4-bit NF4 fails parity gate (r < 0.92 or sign-flip > 5%), escalate automatically to 8-bit/BF16 on >=24 GB L4/A10G; if decoder misses target genes (e.g., B2M/HLA-A in Nadig/Replogle CRISPR), route automatically to 35/35 decoders (tahoe/emeraldbay/parse/tisch).
-- **Stop Conditions:** Frozen SHA-256 Phase-I Prior Bundle passes parity gate, Mean-Shift rival filter, and ext_pr_check.py. | 4-bit NF4 fails parity and no >=24 GB BF16 fallback GPU is provisioned -> HALT with BLOCKED_COMPUTE. | Max 3 calibration/inference iterations reached.
-- **Owner Gates:** Provision of >=24 GB GPU if T4 NF4 parity fails | Freeze sign-off of Phase-I priors prior to Phase 3 pre-registration
+  1. 5 AUDIT-PACKAGE: Stamp SHA-256 provenance, verify 0 advice-regex hits and sim/ext_pr_check.py FORM OK, and propose Phase-I Prior Bundle (owner decides).
+- **Repair Policy:** If 4-bit NF4 fails parity gate (r < 0.95 or sign-flip > 5%), escalate automatically to 8-bit/BF16 on >=24 GB L4/A10G; if decoder misses target genes (e.g., B2M/HLA-A in Nadig/Replogle CRISPR), route automatically to 35/35 decoders (tahoe/emeraldbay/parse/tisch).
+- **Stop Conditions:** Proposed Phase-I Prior Bundle (SHA-256 of the draft only, not a registration) passes parity gate, Mean-Shift rival filter, and ext_pr_check.py. | 4-bit NF4 fails parity and no >=24 GB BF16 fallback GPU is provisioned -> HALT with BLOCKED_COMPUTE. | Max 3 calibration/inference iterations reached.
+- **Owner Gates:** Provision of >=24 GB GPU if T4 NF4 parity fails | Owner decision on Phase-I priors prior to Phase 3 pre-registration
 
 ### `LOOP-R3-F6F7U1` (`max_iterations = 3`)
 - **Harmonized Governance:** `program/GOAL.md`, `program/LOOP-GT7.md`, `results/ext_d3_alphaevolve_f1_f5_results.md`, `results/ext_d8_autonomous_goal_loop_and_r2.md`
-- **Entry Gate:** Phase 1 empirical anchors (D7 U1, D9 MSK-MET FGA/TP53, D11 ENCODE) and Phase 2 frozen CellGemma priors available; 0 real cancer outcomes mounted.
+- **Entry Gate:** Phase 1 empirical anchors (D7 U1, D9 MSK-MET FGA/TP53, D11 ENCODE) and Phase 2 draft CellGemma priors available; 0 real cancer outcomes mounted.
 - **Execution Steps:**
   1. 0 PROPOSE: Instantiate candidate mechanisms (F6 FGA-metastasis transition, F7 CellGemma-anchored epigenetic/immune modifier, U1 clock linearity vs exponentiality) with explicit 1-param rivals and <=2 extra parameters.
   1. 1 GATE-E0-E1: Enforce AST outcome-blindness, C2 exact limit reduction (rel_err <= 1e-10), scalar/vector parity, and SciPy DOP853 verification (rel_err <= 1e-3).
@@ -256,16 +256,16 @@ Every item below is **explicitly excluded from compute allocation** based on ver
 
 ---
 
-## 6. Wave 4 Cross-Linking Hooks (Orchestrator Assembly Placeholders)
+## 6. Wave 4 Cross-Linking Records (hooks resolved at the time of writing; see Corrections)
 
 To guarantee zero drift when Wave 4 finishes, the following two hooks are explicitly reserved in both the DAG JSON and Milestone PSV:
 
-- **``ext/D12-cellgemma-phase2-k562-hepg2-panel` (`da91f7b`)` -> `GOAL-P2` / `LOOP-CELLGEMMA-P2` (`M2.1`–`M2.3`, `M4.3`):** Populate exact `ext/D12` commit SHA, GPU VRAM peak, 4-bit NF4 vs BF16 Pearson `r` & sign-flip rate, number of perturbations screened, count clearing Mean-Shift rival, and frozen Phase-I prior bundle SHA-256.
+- **``ext/D12-cellgemma-phase2-k562-hepg2-panel` (`da91f7b`)` -> `GOAL-P2` / `LOOP-CELLGEMMA-P2` (`M2.1`–`M2.3`, `M4.3`):** Populate exact `ext/D12` commit SHA, GPU VRAM peak, 4-bit NF4 vs BF16 Pearson `r` & sign-flip rate, number of perturbations screened, count clearing Mean-Shift rival, and draft Phase-I prior bundle SHA-256 (not a registration).
 - **``ext/D13-alphaevolve-r3-f6-f7-u1ab` (`0f8a9ce`)` -> `GOAL-P3` / `LOOP-R3-F6F7U1` (`M3.1`–`M3.3`, `M4.3`):** Populate exact `ext/D13` commit SHA, Round 3 candidates tested (`F6`, `F7`, `U1`), MAP-Elites survivors vs pruned dead ends (with FIM cond & Asimov LR), sorry-free Lean 4 theorems compiled, and planted-fault check result.
 
 ---
 
-## 7. Binding Epistemic Guardrails (`EG-01` – `EG-07`)
+## 7. Proposed Epistemic Guardrails (DRAFT, not adopted; owner decides) (`EG-01` – `EG-07`)
 
 | ID | Guardrail | Enforcement Mechanism | Verified Wave 1–3 Proof |
 |---|---|---|---|
@@ -274,7 +274,7 @@ To guarantee zero drift when Wave 4 finishes, the following two hooks are explic
 | `EG-03` | Multi-Ancestry Stratification & Portability Decay Disclosure | Mandatory ancestry GWAS distribution and cross-ancestry AUROC/OR reporting for every L1/L5 PGS/germline/PGx slot. | D4 PGS000004 (100% EUR GWAS; African American AUROC 0.579) and PGS000079 (100% EUR) documented. |
 | `EG-04` | IntAct MCP Strict UniProt exact_id Query Mandate | All PPI hub queries on embl-ebi-intact MCP MUST pass exact UniProt accession (exact_id) with MI >= 0.45. | D11 proved broad text search inflates KRAS 2.06x (103 vs 50) and EED 1.342x (196 vs 146); median 1.026x across 18 hubs. |
 | `EG-05` | Experimental DisProt Cross-Check on Structural Disorder | Never use AlphaFold pLDDT < 50 alone as disorder ground truth; cross-check against DisProt and log AFDB 404 absences. | D6 matched 18/45 proteins in DisProt (VHL diff -86.9%, PALB2 +45.6%, DNMT3A +28.2%); D4 flagged BRCA2 and ATM HTTP_404_ABSENT in AFDB v6. |
-| `EG-06` | CellGemma Mean-Shift Rival Shrinkage & NF4 Parity Gate | Shrink CellGemma log_effect to 0.0 unless abs(z)>=2.0 AND abs(delta LFC)>=0.15 over Mean-Shift Baseline; clamp to [-1.0, +1.0]; require NF4-vs-BF16 Pearson r >= 0.92. | D5 audited 32 official splits: 7/32 overlap Mean-Shift within 1 SD and 10/32 have Pearson Delta < 0.30. |
+| `EG-06` | CellGemma Mean-Shift Rival Shrinkage & NF4 Parity Gate | Shrink CellGemma log_effect to 0.0 unless abs(z)>=2.0 AND abs(delta LFC)>=0.15 over Mean-Shift Baseline; clamp to [-1.0, +1.0]; require NF4-vs-BF16 Pearson r >= 0.95. | D5 audited 32 official splits: 7/32 overlap Mean-Shift within 1 SD and 10/32 have Pearson Delta < 0.30. |
 | `EG-07` | Fail-Closed Provenance, Human Verification Honesty & Tier Cap | Every number carries [V]/[M] and Tier [A]/[C]/[L]/[X]; every ext_* .md carries 'not human-checked'; sim/ext_pr_check.py + sim/check_ledger.py must exit 0. | data/VERIFICATION-SHEET.md explicitly tracks 0/40 human-checked rows; layers/STATUS.md tracks 0/261 VALIDATED_EXTERNAL. |
 
 ---

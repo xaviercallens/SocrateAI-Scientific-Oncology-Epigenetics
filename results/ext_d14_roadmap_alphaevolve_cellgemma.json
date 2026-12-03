@@ -10,7 +10,7 @@
     "repo_baseline_snapshot": {
       "rule_commit": "22d4bb204a06f31ee8e859745a3f14d894b10b61",
       "claims_rows": 132,
-      "verdicts_rows": 78,
+      "verdicts_rows": 79,
       "verification_sheet_rows": 40,
       "layers_total_slots": 261,
       "layers_fitted_slots": 3,
@@ -57,7 +57,7 @@
       },
       {
         "stage_id": "S1",
-        "name": "CellGemma Frozen Virtual-Cell Priors",
+        "name": "CellGemma Draft Virtual-Cell Priors",
         "inputs": [
           "google/cellgemma-e4b (Apache 2.0, HF 6212145e)",
           "13 ExpressionDecoders",
@@ -77,7 +77,7 @@
         "name": "AlphaEvolve E0-E4 / Lean 4 / Asimov P0 Sandbox",
         "inputs": [
           "cellmodel/clonal_expansion.py C2 core",
-          "Phase-I frozen priors",
+          "Phase-I draft priors",
           "synthetic non-cancer unit fixtures (U1-U9)",
           "6/6 planted-fault suite"
         ],
@@ -149,7 +149,7 @@
       "used_by": [
         "GOAL-P2 (LOOP-CELLGEMMA-P2 primary inference)"
       ],
-      "mandatory_gate": "Must pass NF4-vs-BF16 parity gate (Pearson r >= 0.92, sign-flip <= 5%) on >=20 perturbations before emitting Phase-I priors."
+      "mandatory_gate": "Must pass NF4-vs-BF16 parity gate (Pearson r >= 0.95, sign-flip <= 5%) on >=20 perturbations before emitting Phase-I priors."
     },
     "COLAB_HF_SPACE_L4_A10G_24GB": {
       "vram_gb": 24,
@@ -320,14 +320,14 @@
         "Lock canonical MCP & genomics query contracts (IntAct exact_id, DisProt cross-check, ancestry metadata schema) in repository governance docs."
       ],
       "kill_criteria": [
-        "Any B4 patch alters a frozen historical verdict on existing unit-validation inputs -> REJECT patch immediately.",
+        "Any B4 patch alters a existing historical verdict on existing unit-validation inputs -> REJECT patch immediately.",
         "Any ext/* PR fails sim/ext_pr_check.py or contains unverified [M] numbers -> BLOCK merge until re-extracted from primary [V] source.",
         "Human-vs-agent discrepancy rate on G0.1 rows 1-10 exceeds 20% -> HALT all downstream Study II clinical-determinacy extensions and re-audit all 40 rows."
       ],
       "empirical_anchors": {
         "rule_commit": "22d4bb204a06f31ee8e859745a3f14d894b10b61",
         "claims_rows": 132,
-        "verdicts_rows": 78,
+        "verdicts_rows": 79,
         "verification_sheet_rows": 40,
         "b4_planted_faults": "8/8",
         "wave1_to_wave3_branches": 10
@@ -377,7 +377,7 @@
     {
       "goal_id": "GOAL-P2",
       "phase": "Phase 2",
-      "title": "CellGemma Virtual-Cell GPU Execution (4-bit NF4), Mean-Shift Rival Calibration & Frozen Phase-I Prior Emission",
+      "title": "CellGemma Virtual-Cell GPU Execution (4-bit NF4), Mean-Shift Rival Calibration & Draft Phase-I Prior Emission (owner decides)",
       "owner_track": "GPU Compute Track (LOOP-CELLGEMMA-P2)",
       "gpu_requirement": "Shared 16 GB T4 GPU (4-bit NF4 BitsAndBytes, ~5.5-7.5 GB VRAM + decoder overhead) OR Colab/HF Space L4/A10G (24 GB BF16 reference parity check)",
       "dependencies": [
@@ -390,7 +390,7 @@
         "Cross-link Wave 4 ext/D12 GPU pilot outputs and empirical NF4 fidelity diagnostics upon Wave 4 assembly."
       ],
       "kill_criteria": [
-        "4-bit NF4 vs BF16 Pearson correlation on top-200 DE genes < 0.92 OR sign-flip rate on significant genes > 5% -> ABORT 4-bit NF4 on 16 GB T4 and require >=24 GB BF16/8-bit GPU.",
+        "4-bit NF4 vs BF16 Pearson correlation on top-200 DE genes < 0.95 OR sign-flip rate on significant genes > 5% -> ABORT 4-bit NF4 on 16 GB T4 and require >=24 GB BF16/8-bit GPU.",
         "Zero perturbations clear the Mean-Shift Baseline rival gate (|z|>=2.0 & |delta LFC|>=0.15) on high-generalization decoders (Pearson Delta >= 0.40) -> shrink all virtual-cell priors to log_effect = 0.0 and mark CellGemma UNINFORMATIVE for that perturbation class.",
         "Any perturbation uses a decoder split with official Pearson Delta < 0.30 (10/32 splits in D5) without an explicit LOW_DECODER_GENERALIZATION flag -> REJECT prior bundle."
       ],
@@ -537,19 +537,19 @@
         "layers/POLICY.md"
       ],
       "max_iterations": 3,
-      "entry_gate": "Phase 1 gene/chromatin/perturbation target list frozen; GPU VRAM telemetry confirmed; Mean-Shift Baseline reference tensors loaded.",
+      "entry_gate": "Phase 1 gene/chromatin/perturbation target list proposed; GPU VRAM telemetry confirmed; Mean-Shift Baseline reference tensors loaded.",
       "hardware_profile": "Shared 16 GB T4 (4-bit NF4 BitsAndBytes) with mandatory BF16/8-bit parity check on 24 GB Colab/HF Space L4/A10G",
       "steps": [
         "0 PIN-CHECKPOINT: Verify google/cellgemma-e4b HF commit SHA (6212145e0131d3744171739ea5232afc6aaa7c76), Apache-2.0 license, and decoder gene lists.",
-        "1 PARITY-GATE: Benchmark 4-bit NF4 vs BF16 reference on >=20 calibration perturbations (require Pearson r >= 0.92 and sign-flip <= 5%).",
+        "1 PARITY-GATE: Benchmark 4-bit NF4 vs BF16 reference on >=20 calibration perturbations (require Pearson r >= 0.95 and sign-flip <= 5%).",
         "2 INFER-BATCH: Generate residual DE predictions across selected decoders (tahoe, emeraldbay, tisch, hepg2, rpe1) + Mean-Shift Baseline rival.",
         "3 BRIDGE-SHRINK: Pass predictions through D5 Prior Bridge (|z|>=2.0 AND |delta LFC|>=0.15, clamp log_effect to [-1.0, +1.0], tag LOW_DECODER_GENERALIZATION if split Pearson Delta < 0.30).",
         "4 SYNTHETIC-IMPACT: Evaluate bounded Period(site='g', log_effect=...) on invented synthetic cellmodel profiles (zero real patient outcomes).",
-        "5 AUDIT-PACKAGE: Stamp SHA-256 provenance, verify 0 advice-regex hits and sim/ext_pr_check.py FORM OK, and freeze Phase-I Prior Bundle."
+        "5 AUDIT-PACKAGE: Stamp SHA-256 provenance, verify 0 advice-regex hits and sim/ext_pr_check.py FORM OK, and propose Phase-I Prior Bundle (owner decides)."
       ],
-      "repair_policy": "If 4-bit NF4 fails parity gate (r < 0.92 or sign-flip > 5%), escalate automatically to 8-bit/BF16 on >=24 GB L4/A10G; if decoder misses target genes (e.g., B2M/HLA-A in Nadig/Replogle CRISPR), route automatically to 35/35 decoders (tahoe/emeraldbay/parse/tisch).",
+      "repair_policy": "If 4-bit NF4 fails parity gate (r < 0.95 or sign-flip > 5%), escalate automatically to 8-bit/BF16 on >=24 GB L4/A10G; if decoder misses target genes (e.g., B2M/HLA-A in Nadig/Replogle CRISPR), route automatically to 35/35 decoders (tahoe/emeraldbay/parse/tisch).",
       "stop_conditions": [
-        "Frozen SHA-256 Phase-I Prior Bundle passes parity gate, Mean-Shift rival filter, and ext_pr_check.py.",
+        "Proposed Phase-I Prior Bundle (draft hash only) passes parity gate, Mean-Shift rival filter, and ext_pr_check.py.",
         "4-bit NF4 fails parity and no >=24 GB BF16 fallback GPU is provisioned -> HALT with BLOCKED_COMPUTE.",
         "Max 3 calibration/inference iterations reached."
       ],
@@ -570,7 +570,7 @@
         "results/ext_d8_autonomous_goal_loop_and_r2.md"
       ],
       "max_iterations": 3,
-      "entry_gate": "Phase 1 empirical anchors (D7 U1, D9 MSK-MET FGA/TP53, D11 ENCODE) and Phase 2 frozen CellGemma priors available; 0 real cancer outcomes mounted.",
+      "entry_gate": "Phase 1 empirical anchors (D7 U1, D9 MSK-MET FGA/TP53, D11 ENCODE) and Phase 2 draft CellGemma priors available; 0 real cancer outcomes mounted.",
       "hardware_profile": "CPU-only (multi-core Python/SciPy DOP853 + Asimov Fisher/LR sweep + Lean 4 compiler)",
       "steps": [
         "0 PROPOSE: Instantiate candidate mechanisms (F6 FGA-metastasis transition, F7 CellGemma-anchored epigenetic/immune modifier, U1 clock linearity vs exponentiality) with explicit 1-param rivals and <=2 extra parameters.",
@@ -876,7 +876,7 @@
         "nf4_sign_flip_rate",
         "n_perturbations_screened",
         "n_clearing_meanshift_rival",
-        "frozen_prior_bundle_sha256"
+        "draft_prior_bundle_sha256"
       ]
     },
     {
@@ -931,7 +931,7 @@
     {
       "guardrail_id": "EG-06",
       "name": "CellGemma Mean-Shift Rival Shrinkage & NF4 Parity Gate",
-      "enforcement": "Shrink CellGemma log_effect to 0.0 unless abs(z)>=2.0 AND abs(delta LFC)>=0.15 over Mean-Shift Baseline; clamp to [-1.0, +1.0]; require NF4-vs-BF16 Pearson r >= 0.92.",
+      "enforcement": "Shrink CellGemma log_effect to 0.0 unless abs(z)>=2.0 AND abs(delta LFC)>=0.15 over Mean-Shift Baseline; clamp to [-1.0, +1.0]; require NF4-vs-BF16 Pearson r >= 0.95.",
       "verified_evidence": "D5 audited 32 official splits: 7/32 overlap Mean-Shift within 1 SD and 10/32 have Pearson Delta < 0.30."
     },
     {
