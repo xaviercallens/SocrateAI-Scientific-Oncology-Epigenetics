@@ -9,7 +9,7 @@
 ## Files opened
 
 - Live public cBioPortal REST API (`https://www.cbioportal.org/api`): `luad`, `paad`, `brca`, `coadread`, `prad`, `skcm` PanCanAtlas 2018 + `brca_metabric`
-- `results/ext_d54_autoresearch_wave5_circadian_simpson.json` (Wave-5 screening candidates `C12`–`C22`, `C34`–`C44`)
+- `results/ext_d54_autoresearch_wave5_circadian_simpson.json (not on main when reviewed; not opened by the script)` (Wave-5 screening candidates `C12`–`C22`, `C34`–`C44`)
 - `sim/ext_pr_check.py` and `sim/check_ledger.py`
 
 ## Search record
@@ -33,3 +33,11 @@
 ## Exploratory
 
 - All outputs in `results/ext_d56_*` are `not human-checked` pure descriptive retrieval outputs; none are verdicts or clinical statements.
+
+## Corrections after review (2026-12-03)
+
+Re-checked by an independent read-only reviewer and the main session; none of this is a verdict.
+- All 49 PSV values recompute (7 cohorts x 7 columns), cohort sizes sum to 5277, script sha256 recomputes. The cohorts are separate studies (two breast; patient-level overlap not checked), not independent replicates.
+- The script also computes clock vs CD8A, EZH2 vs CD8A and EZH2 vs TBP, not tabulated: clock vs CD8A -0.106 (LUAD), +0.361 (PRAD), -0.219 (METABRIC); EZH2 vs TBP up to +0.36 (LUAD). TBP is not a null control (clock vs TBP -0.24 LUAD, -0.22 PAAD, -0.24 COADREAD).
+- The clock composite is dominated by CRY2 (rho -0.57 to -0.62 vs MKI67 in LUAD, PAAD, BRCA); NR1D1 is about 0 or positive; COADREAD and SKCM are about 0. Correlations with PCNA and TOP2A are similar, consistent with a general proliferation axis. A composite vs co-regulated genes is not an independent finding. No purity adjustment was applied (partial correlation on PTPRC and CD8A left LUAD at -0.359 vs -0.391).
+- 77 Spearman p-values, no multiplicity correction. 'Zero model fitting' holds apart from a log2(x+1) rescale of RSEM values.
