@@ -32,3 +32,10 @@
 ## Exploratory
 
 - All outputs in `results/ext_d73_*` are `not human-checked` research-only formal outputs; none are verdicts or clinical statements.
+
+## Corrections after review (2026-12-03)
+
+Re-checked by an independent read-only reviewer (a language model) and the main session; not human-checked; none of this is a verdict. Where the body above and this section differ, this section holds.
+- Independent check: the embedded sha256 values recompute; the new module `SocrateAI/ProdrugSelectivityAndPartialCorr.lean` contains no dangerous construct and no typed data constant, and compiles standalone on Lean v4.34.1 with `env -i`: exit 0, 0 errors, 0 warnings, 20 of 20 `#print axioms` within the three standard axioms. `prior_28_modules_byte_identical`, the writer's v4.36.0 build time and the 4 kernel controls were not reproduced.
+- All 20 are generic lemmas over arbitrary reals and finite sets: 14 are ratio and monotonicity identities of positive reals given prodrug names (the Michaelis-Menten 'substrate invariance' holds by construction, since the rate is E times a constant factor), and 6 are finite-sample least-squares residualisation lemmas, the mathematical basis of partial correlation. None refers to the D70-D72 data or constrains an empirical claim, and none says anything about a drug's use.
+- The 29-module root imports D69's module, so D73 is merged after D69.
