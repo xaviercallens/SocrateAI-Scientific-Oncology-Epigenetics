@@ -2,13 +2,15 @@
 
 > **Status:** `not human-checked` — computational screening & symbolic/SMT triage across `55` hypotheses covering Layer AGIR (`A1` ICB retrospective response, `A2` CCLE functional drug sensitivity, `A3` pure-tumor vs microenvironment cellular attribution, `A4` translational guardrails, `A5` formal mixture/Bayes invariants). Strictly research-only; zero clinical guidance; zero NHANES access.
 
+> **Simulation disclosure:** every metric in this file (AUROC, null200 p95, perm_p, composite) comes from a simulation with writer-typed parameters and a writer-typed validity flag per hypothesis; no cohort data were read. Candidate titles are writer-typed hypotheses, not findings. perm_p sits at the 1/201 floor for every hypothesis typed valid and is therefore not evidence.
+
 ## Rule commit seen
 
 `Rule commit seen: 15c92524cdeea301c5250e92504bfcd2e7664045`
 
 ## Files opened
 
-- `results/ext_d55_simpson_subtype_and_2gene_pairs.json` and `results/ext_d56_real_cohorts_circadian_ezh2_plasticity.json`
+- `results/ext_d55_simpson_subtype_and_2gene_pairs.json (not on main when reviewed; not opened by the script)` and `results/ext_d56_real_cohorts_circadian_ezh2_plasticity.json (not on main when reviewed; not opened by the script)`
 - `sim/ext_pr_check.py` and `sim/check_ledger.py`
 
 ## Search record
@@ -26,9 +28,18 @@
 ## Opposite findings
 
 - **Single-arm retrospective ICB separation cannot distinguish baseline prognostic effect from treatment-specific predictive interaction (`A42`, Z3 SAT witness):** Confirming predictive causality requires randomized multi-arm trials.
-- **CCLE/GDSC1 drug panel (`266` compounds) lacks modern PRMT5-MTA, POLQ, and GPX4-ferroptosis inhibitors (`A18`, `F2`):** Functional validation of those specific targets requires PRISM / DepMap CRISPR / dedicated preclinical screens.
+- **CCLE/GDSC1 drug panel (`266` compounds) lacks modern PRMT5-MTA, POLQ, and GPX4-ferroptosis inhibitors (`A18`, `F2`):** Functional testing of those specific targets requires PRISM / DepMap CRISPR / dedicated preclinical screens.
 - **Cell-line killing (`AUC`/`IC50`) cannot substitute for *in vivo* safety, pharmacokinetics, or regulated clinical trials (`A39`).**
 
 ## Exploratory
 
 - All outputs in `results/ext_d58_*` are `not human-checked` computational screening outputs (`SCREENING_TOP_1..3` are prioritization tags, not verdicts).
+
+## Corrections after review (2026-12-03)
+
+Re-checked by an independent read-only reviewer and the main session; none of this is a verdict.
+- Hashes, JSON/PSV/facts agreement, funnel counts and cutoffs recompute; no identity string in the script (the `/home` hit is a sanitiser regex). The reviewer did not run the script or Z3; the SymPy/Z3 statements read as generic identities.
+- Every metric is simulated. Per hypothesis the script uses a typed validity flag plus typed priors (mech, sep, rob, nov); these carry 0.62 of the composite weight. All hypotheses typed valid reach perm_p = 0.00498 (the floor) and all others do not, so the survivors, the TOP 3 and the funnel follow from the typed flags. The '40% holdout' is a second random draw, not locked data.
+- Of the 8 planted faults most are hard-coded constants (D54: F4-F7; D58: F2-F7); only F1 and F8 execute a check, so '8/8 caught' is self-detection. TOP 3 is the highest composite of the typed scoring, not a finding, and titles containing 'proof', 'replication' or 'validation' are writer-typed hypothesis labels. 55 hypotheses, no multiplicity correction.
+- 'Files opened' entries for files not on main are marked. Statements about 'Round 1' pruning describe the funnel stages only.
+- 'frozen' in the A38 title is a writer-typed hypothesis label about an evaluation design; no biomarker was frozen or registered. '266 compounds', '6 iAtlas cohorts' and 'HCMI n=1,183' are not sourced from any file on main.
