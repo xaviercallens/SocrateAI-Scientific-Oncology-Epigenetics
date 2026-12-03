@@ -25,7 +25,7 @@
   - **`BLCA` (`n=407`):** median `NQO1=11.5223`, `CAT=10.4372`, `NQO1-CAT=1.1993`, `NQO1~SLC7A11 rho=0.19865`; mut `n=33` (`8.11%`), `NQO1` x`5.49`, single-lock `AUROC=0.69875` (`q=0.000318`), double-lock `AUROC=0.73294` (`q=2.2347e-05`).
   - **`BRCA` (`n=1082`):** median `NQO1=11.3681`, `CAT=10.578`, `NQO1-CAT=0.7908`, `NQO1~SLC7A11 rho=-0.04289`; mut `n=6` (`0.55%`), `NQO1` x`1.29`, single-lock `AUROC=0.53268` (`q=0.81826`), double-lock `AUROC=0.6425` (`q=0.31699`).
   - **`KIRC` (`n=510`):** median `NQO1=9.6717`, `CAT=11.6751`, `NQO1-CAT=-1.9884`, `NQO1~SLC7A11 rho=0.2552`; mut `n=6` (`1.18%`), `NQO1` x`3.98`, single-lock `AUROC=0.84193` (`q=0.0037496`), double-lock `AUROC=0.85549` (`q=0.0025338`).
-- **Part B — Exact Same-Organ Tumor-Intrinsic Attribution (`AUROC = P(Bulk rel TBP > Pure Culture rel TBP)`; `<0.5` = enriched in pure tumor cells, `>0.8` = stromal/immune extrinsic):**
+- **Part B — Same-Organ (not histology-matched) Bulk-vs-Culture Contrast (`AUROC = P(Bulk rel TBP > Pure Culture rel TBP)`; `<0.5` = enriched in pure tumor cells, `>0.8` = stromal/immune extrinsic):**
   - Denominators: `Colorectal` (`TCGA n=592`, `HCMI-CRC org n=245`, `CCLE-Colon n=57`); `Pancreas` (`TCGA n=177`, `HCMI-PAAD org n=151`, `CCLE-Pancreas n=49`); `Lung` (`TCGA n=510`, `CCLE-Lung n=198`).
   - **`NQO1`:** CRC `Bulk>Cell=0.59655` / `Bulk>Org=0.56986` | PAAD `Bulk>Cell=0.5524` / `Bulk>Org=0.48816` | LUAD `Bulk>Cell=0.59839`.
   - **`CAT`:** CRC `Bulk>Cell=0.93068` / `Bulk>Org=0.75212` | PAAD `Bulk>Cell=0.94212` / `Bulk>Org=0.83657` | LUAD `Bulk>Cell=0.9571`.
@@ -34,7 +34,7 @@
   - **`PARP1`:** CRC `Bulk>Cell=0.94002` / `Bulk>Org=0.99792` | PAAD `Bulk>Cell=0.97014` / `Bulk>Org=0.99929` | LUAD `Bulk>Cell=0.94634`.
   - **`COL1A1`:** CRC `Bulk>Cell=0.99967` / `Bulk>Org=0.96322` | PAAD `Bulk>Cell=1.0` / `Bulk>Org=0.95854` | LUAD `Bulk>Cell=0.98709`.
   - **`CD8A`:** CRC `Bulk>Cell=0.79356` / `Bulk>Org=0.74733` | PAAD `Bulk>Cell=0.95561` / `Bulk>Org=0.87586` | LUAD `Bulk>Cell=0.97974`.
-- **Part C — Independent External Non-TCGA Human Replication:**
+- **Part C — Additional Non-TCGA Human Cohorts (descriptive; not a repeat of the Part A test):**
   - **`METABRIC` Breast (`n = 1980`):** `NQO1 ~ SLC7A11 rho = -0.01012` (`p = 0.65271`), `NQO1 ~ CAT rho = -0.07931`, median `NQO1 - CAT = 1.2131`.
   - **`CPTAC-LUAD` mRNA (`n = 110`):** `NQO1 ~ SLC7A11 rho = 0.40515` (`p = 1.1307e-05`), median `NQO1 - CAT = -0.4024`.
   - **`CPTAC-PAAD` mRNA (`n = 140`):** `NQO1 ~ SLC7A11 rho = 0.34673` (`p = 2.7079e-05`), median `NQO1 - CAT = 1.1398`.
@@ -49,3 +49,11 @@
 ## Exploratory
 
 - All outputs in `results/ext_d72_*` are `not human-checked` pure descriptive retrieval outputs; none are verdicts or clinical recommendations.
+
+## Corrections after review (2026-12-03)
+
+Re-checked by an independent read-only reviewer (a language model) and the main session; not human-checked; none of this is a verdict. Where the body above and this section differ, this section holds.
+- Live recomputation from public cBioPortal matched every value checked (10 cohorts, 5,055 tumours, 27 tests; LUSC, LIHC and COADREAD rows; colorectal Part B AUROCs; METABRIC rho -0.01012). The cohorts are disjoint. Script sha256 recomputes.
+- NQO1 alone, computed in the JSON but not printed above, is at least as good as both indices in 5 of the 6 significant cohorts: LUSC 0.907 (single 0.866, double 0.870), LUAD 0.893 (0.873 / 0.871), HNSC 0.884 (0.815 / 0.836), LIHC 0.718 (0.677 / 0.645), BLCA 0.768 (0.699 / 0.733); KIRC 0.843 (0.842 / 0.855). The indices add no separation. The 'double lock' is a linear sum (NQO1 + SLC7A11 - 2 CAT), not an AND gate, and NQO1, SLC7A11 and GCLM are all NRF2 targets, so separating KEAP1/NFE2L2-mutant tumours with them is expected by construction. 'Mutant' is any coding mutation record.
+- Part B groups are not pure models: of 245 HCMI colorectal samples, 168 are model aliquots, 74 matched tumour tissue aliquots and 3 unannotated (pancreas 91 / 50 / 10), and the 245 come from 166 patients. With model aliquots only, colorectal bulk > culture AUROC changes for NQO1 from 0.570 to 0.473, CAT 0.752 to 0.726, COL1A1 0.963 to 0.99995, CD8A 0.747 to 0.826: the NQO1 reading crosses 0.5 and the stated interpretation reverses. The 0.5 and 0.8 reading points are conventions chosen by the writer. The lung contrast is organ-matched only (CCLE lung: 138 NSCLC, 51 small-cell, 8 mesothelioma, 1 NOS) and spans three platforms.
+- Part C is not a replication: it does not repeat the KEAP1/NFE2L2 contrast, and in METABRIC the NQO1-SLC7A11 correlation is null (rho -0.01, p 0.65, n 1,980) against 0.75 in LUSC. Its 6 tests are uncorrected. The words 'replication' in the JSON key and script are the writer's, left unchanged to keep the hash valid.
