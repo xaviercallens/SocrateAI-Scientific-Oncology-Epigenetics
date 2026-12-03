@@ -43,3 +43,13 @@
 ## Exploratory
 
 - All outputs in `results/ext_d71_*` are `not human-checked` pure descriptive retrieval outputs; none are verdicts or medical guidance.
+
+## Corrections after review (2026-12-03)
+
+Re-checked by an independent read-only reviewer (a language model) and the main session; not human-checked; none of this is a verdict. Where the body above and this section differ, this section holds.
+- Live recomputation from public cBioPortal matched every value checked (scan hit counts 54/266 mRNA and 3/266 protein; Tanespimycin -0.39428 and -0.37702; Mitomycin-C -0.21726; TBP 5/266 and 0/265; the partial correlations -0.30854, -0.07134, -0.03358; mRNA-protein rho 0.71075; CPTAC-LUAD NQO1 protein AUROC 0.94133). Script sha256 recomputes.
+- Multiplicity: BH is applied separately within each of the 8 drug scans (2,128 tests), with no correction across scans; Part C partial correlations and Part D AUROCs are uncorrected. Mitomycin-C (q 0.038) is the weakest protein hit and would not survive correction over all scans.
+- No NQO1-directed prodrug is in the source: of the 266 drug entries, the only NQO1-relevant quinones are Tanespimycin and Mitomycin-C; beta-lapachone, deoxynyboquinone, streptonigrin and menadione are absent. The 'prodrug axis' rests on these two compounds, and nothing here bears on the use of any drug.
+- The 'partial correlation' is OLS residualisation of lineage-demeaned values on the named genes, then Spearman on residuals (a hybrid, not a rank partial correlation). Purity, proliferation, doubling time and mutational burden are not adjusted for.
+- The protein-versus-mRNA reading is selective: for Mitomycin-C protein survives adjustment and mRNA does not, but for Tanespimycin, the top drug, both survive (protein given mRNA -0.19196, p 0.0033; mRNA given protein -0.15787, p 0.016, n 232). The data do not show protein to be the proximal determinant. The discordant-versus-concordant AUROC 0.867 is the one statistic computed without lineage demeaning (10 vs 118 lines, 7 lineages).
+- NQO1 is a direct NRF2 target, so NQO1 protein separating KEAP1/NFE2L2-mutant LUAD (0.941) is expected, and the NQO1 - CAT index (0.932) does not improve on NQO1 alone. 'Mutant' is any coding mutation record (10 missense, 1 in-frame deletion, 2 frameshift, 1 nonsense across 12 patients). The germline NQO1*2 (P187S) genotype is not available; none of the 11 somatic CCLE variants is at codon 187.
