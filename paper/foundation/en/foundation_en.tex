@@ -1,0 +1,507 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathpazo}
+\usepackage[expansion=false]{microtype}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\captionsetup{font=small,labelfont=bf}
+\setlist{itemsep=1pt,topsep=3pt,parsep=0pt}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{0.8em}{}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\tabcolsep}{3.5pt}
+\setlength{\LTleft}{0pt}\setlength{\LTright}{0pt}
+\emergencystretch=2em
+
+\title{\textbf{A layered, falsifiable foundation for computational cancer research}\\[4pt]
+\large Method, six model layers, and the complete record of results\\
+including the negative ones}
+\author{SocrateAI Scientific Oncology and Epigenetics programme\\
+\small Direction: X.~Callens. Text, code and literature reading: a language model (Claude, Anthropic).}
+\date{Draft of 3 December 2026 \quad (repository state \code{cd32a4c}, after tag \code{v1.8.1})}
+
+\begin{document}
+\maketitle
+
+\noindent\fbox{\parbox{0.97\linewidth}{\small
+\textbf{Status of this document.} Drafted by a language model at the owner's request. \textbf{Not reviewed by a human.}
+It is a methods and infrastructure paper. It gives no diagnosis, no treatment, no dose, no risk figure for a person and
+no lifestyle instruction. No statement here has been validated on an independent cohort with a human reviewer: of 261
+model slots, 0 are validated; of 132 ledger rows, the human-review column is \code{none} in all 132. Every number is
+copied from a file of the repository, named beside it. Not peer-reviewed.}}
+
+\begin{abstract}
+\noindent We describe a research programme that tries to add statements about cancer that stay true, and we report
+everything it has produced so far. The programme has four parts. (1) A \emph{method}: every claim carries a tier
+(kernel-checked, computed, cited, unverified); every test is pre-registered with a verdict table that contains a row
+proving us wrong; every test is preceded by a power study that never reads the outcome; failures are published.
+(2) A \emph{ledger} of 132 claims and about fifty registered tests, most of them negative or uninformative.
+(3) A \emph{layered registry} of 261 slots in six layers (general biology, cancer and organ models, treatments,
+diagnostics, risk estimation, prevention) plus a data-intake layer; 126 slots are designed, 132 carry sources, 3 are
+fitted, none is validated. (4) A \emph{parallel exploratory track} of 61 packages written by a second AI system and
+re-checked value by value: real public cohorts were re-queried and the numbers matched, but the review found
+recurring defects of interpretation (circular composites, controls that are not nulls, uncorrected multiple tests,
+double-counted cohorts, simulated screens presented as evidence, formal proofs that restate typed numbers).
+From those defects we derive version~2 of the method: twelve additional rules and a stronger mechanical gate.
+The main results are negative: persistent homology did not beat a topology-free baseline; 29 of 40 published surrogate
+gradings are not determined by their own interval; an epigenetic clock's link to cancer death disappeared after
+adjustment for smoking dose; the cell model's growth parameter is not the measured clone growth; ten proposed
+mechanisms failed; all ten unit validations of the general-biology layer failed or were inconclusive. We state what
+would have to happen for any slot to become usable, and what no part of this work establishes.
+\end{abstract}
+
+\tableofcontents
+
+\section{Aim and scope}
+
+The goal, in the programme's own words (\code{program/GOAL.md}), is to ``produce machine-checkable mathematical
+statements about epigenetic regulation that bear on cancer, each computed with certified numerics, proved in Lean~4
+where a proof is claimed, and connected to clinical evidence only through pre-registered, falsifiable tests''.
+The manifesto adds: ``Nothing here `solves cancer', and no sentence in this repository may say or imply that it does.''
+The deliverable is a ledger of claims, not a product.
+
+The reason for the discipline is in our own record (\code{MANIFESTO.md}): our autoresearch loop ``improved'' its metric
+from 1.37 to 1.98 while null loops crossed the significance line in 38\,\% of runs; a numerical solver reported ``within
+tolerance'' while the true error on a trace species was up to 169 times its tolerance; a file described as formally
+verified contained \code{sorry}. A claim is cheap, a verification is expensive, so claims accumulate.
+
+\textbf{What this paper is not.} It is not a clinical paper. The data used by the registered tests are public survey
+and trial data; NHANES has no treatment variable, so no treatment effect is estimated from our data
+(\code{program/TREATMENT-GOAL.md}). Layers 5 and 6 are specifications until validated externally
+(\code{layers/POLICY.md}, rule~4).
+
+\textbf{Who did what.} All text, code and literature reading were produced by language models under one owner's
+direction. For the surrogate-endpoint study, ``no human read any of the 119 abstracts''
+(\code{protocol/AI-INVOLVEMENT.md}). The authors' reading of the project documents is a declaration, not an
+independent review (\code{docs/CONTRIBUTION-HUMAINE.md}). The physician co-author has not signed the texts.
+The 40-value human verification sheet stands at 0 of 40 (\code{data/VERIFICATION-SHEET.md}).
+
+\section{Method, version 1: the rules already in force}
+
+\subsection{Tiers}
+Every claim in \code{program/CLAIMS.psv} carries one tier. \textbf{A}: checked by the Lean kernel, with axioms limited
+to \code{propext}, \code{Classical.choice}, \code{Quot.sound}; ``formally verified'' is reserved for this tier.
+\textbf{C}: computed by a script kept in the repository, with the regenerating command. \textbf{L}: cited from a
+retrieved source. \textbf{X}: unverified or assumed, which includes a physician's oral remarks. The tier of a claim is
+the lowest tier of anything it depends on: a computation on unverified inputs is tier C for the arithmetic only
+(\code{program/LOOP.md}).
+
+\subsection{The loop}
+SELECT, SCREEN (prior art first; withdraw what exists), REGISTER (the pre-registration is committed alone, with a
+refuting row, a positive and a negative control, the number of null loops, a budget and a kill criterion), PRODUCE,
+CONTROL (if a control fails the verdict is \emph{uninformative} whatever the main result shows), EXAMINE (refutation
+attempt by a party other than the producer), LEDGER, PUBLISH, HALT. The commit is the timestamp. Each registered test
+is run once.
+
+\subsection{Rule P0: power before registration}
+Adopted on 23 November 2026 after six tests stopped on a power gate or a failed control. Before registration the
+planned analysis is simulated on the real design; the outcome is never read; the primary line is confirmatory only if
+its power reaches 0.80; the script and its output are kept whatever the result (\code{protocol/POWER-PREFLIGHT.md}).
+When a parameter is weakly identified the threshold is calibrated on simulated nulls: the larger of the empirical
+95th percentile and the mean null ratio times 3.84 (lesson LL-3).
+
+\subsection{Mechanical gates}
+\code{sim/check\_ledger.py} enforces seven form rules on the ledger (tier vocabulary, unique identifiers, existing
+evidence files, regenerating commands, no \code{sorry} behind a tier-A row, the human-review field, no ``formally
+verified'' below tier A). It does not check that a number is right. \code{sim/verdict\_lean.py} turns each verdict
+comparison into a Lean theorem over the rationals: the kernel checks the comparison, the numbers stay at tier C.
+\code{layers/core/validate.py} enforces the status ladder of the layers (Section~\ref{sec:layers}).
+
+\subsection{Twelve lessons}
+\code{LL.md} records twelve lessons, among them: keep every preflight script (LL-1); time a whole simulated world
+under real load before announcing a duration (LL-6, LL-11); checkpoint long runs (LL-7); write down inconclusive
+results with what they leave open (LL-8); an owner decision must be locked against replay (LL-10); a strict
+monotonicity rule must state the band width of the data (LL-12).
+
+\section{The ledger: what the registered work found}
+
+The ledger holds 132 rows: 10 tier A, 99 tier C, 5 tier L, 18 tier X (\code{sim/check\_ledger.py}, verdict ACCEPTED).
+\code{program/VERDICTS.psv} holds 79 verdict comparisons; by label, 17 are REFUTED, 12 CONFIRMED, 10 UNINFORMATIVE,
+the others are safeguards and gates. \code{protocol/} holds 80 pre-registration files and an amendment log of 2553 lines.
+
+\subsection{Tier A: ten kernel-checked statements, all about formulas}
+
+\begin{longtable}{L{1.1cm}L{9.6cm}L{4.6cm}}
+\toprule ID & Statement & Limit stated in the ledger\\ \midrule \endhead
+A-001 & Input stability of the Vietoris-Rips filtration (21 theorems) & the original file failed to compile (X-002)\\
+A-002 & Toy switch $f=a\,m^2(1-m)-b\,m$: steady states and the condition $a>4b$ & known elementary result\\
+A-003 & Methylation model: three steady states at one rational parameter point & one point, not a region\\
+A-004 & Symmetric sub-family bistable exactly when $k_1<b$ and $4k_1k_2b<a(b-k_1)^2$ & slice of measure zero\\
+A-005 & More than one steady state requires collaboration ($ab>0$ or $cd>0$) & necessary, not sufficient\\
+A-006 & For writer-rate scale $0<\theta\le 2/3$ at most one steady state & does not reach the computed threshold 0.957\\
+A-007 & Model H: for histone input $\sigma\ge 500$ the steady state is unique & nothing proved between 487.63 and 500\\
+A-008 & Dual-model formulas: $r$ and $\rho$ enter only through their product (26 theorems) & about formulas, not data\\
+A-009 & Each listed verdict comparison is arithmetically true & numbers stay tier C\\
+A-010 & Formulas of the immune network model R (8 theorems) & nothing about immune function\\
+\bottomrule
+\end{longtable}
+
+The same AI agent produced and gated these proofs; no human has read them. The methylation model is our mean-field
+reduction of a published three-state model (Bonsu et al.\ 2026); the transcription of that model has not been checked
+by a human and the model is not fitted to data (\code{program/MODEL.md}).
+
+\subsection{Studies I to VI}
+
+\begin{longtable}{L{3.6cm}L{8.2cm}L{3.5cm}}
+\toprule Study & Headline & Status\\ \midrule \endhead
+I. Persistent homology in oncogenomics & Topology does not beat a topology-free baseline: module strength 0.07 to 0.27
+against 0.88 & negative; simulation only; an earlier ``decisive advantage'' retracted as an artefact\\
+II. Surrogate-endpoint determinacy & 29 of 40 published gradings (72\,\%) are not determined by the interval printed
+beside them; 16 are compatible with both weak and strong & machine-extracted, no human check; atlas withdrawn, reversal
+finding retracted\\
+III. Epigenetics watch note & four pages from abstracts and congress reports & non-systematic\\
+IV. Machine-learning personalisation & feature selection outside cross-validation gives AUC 0.98 to 1.00 on noise &
+not reviewed by a physician\\
+V. Small samples & at $n=60$ cross-validated AUC spans 0.39 to 0.78; null loops exceed 1.96 in 38\,\% & personalisation
+not found on this dataset\\
+VI. Prostate positive control & planted interaction detected in 36\,\% of runs (bar 50\,\%) & uninformative; it makes
+the ``not found'' of study V weightless\\
+\bottomrule
+\end{longtable}
+
+\subsection{Data anchors of the methylation switch (G4)}
+Bimodality: 89.8\,\% against a bar of 90\,\% (partial). Memory after decitabine in HCT116: 34.6\,\% of sites at most
+half recovered at day 68 (confirmed), plateau refuted. Which sites stay: AUC 0.776 in the same line, median 0.48 in six
+other lines (refuted outside HCT116). H3K36me3: odds ratio 293 (114 to 700), with the decisive cross-over prediction
+refuted. SETD2 knockout: the control failed, and the weaker follow-up went against model H.
+
+\subsection{The E-series: exposure, income, clocks and cancer death}
+The owner's question was whether cancers are becoming more frequent because of endocrine disruptors acting through
+epigenetics, and whether this depends on work or income. The answer recorded in the README: ``public data found do not
+show it. The hypothesis is neither proven nor excluded.'' Table~\ref{tab:e} lists the tests that carry the answer.
+
+\begin{longtable}{L{1.4cm}L{7.6cm}L{6.3cm}}
+\caption{Selected registered tests. Full list: README section VII and \code{program/GOAL.md}.\label{tab:e}}\\
+\toprule Test & Question & Result\\ \midrule \endhead
+E1 & Do three disruptors move methylation in cultured cells? & refuted, $p=0.42$, low power\\
+E5, E6 & GrimAge2 and cancer death & HR 1.482 [1.316, 1.668]; after pack-years 1.068 [0.847, 1.345]: E6 corrects E5\\
+E9-b & Pooled waves, 37\,763 adults, 1\,230 cancer deaths & current smoking 2.88 [2.38, 3.49]; no diet nutrient\\
+E11, E12 & Ten chemicals; phthalate replication & MnBP 1.207 [1.035, 1.408], not replicated: 1.041 [0.906, 1.195]\\
+E13--E16 & Multistage event-count model, back-test & O/E 0.908 [0.832, 0.984]; a free model does as well\\
+E17 & Cell-level two-stage model (C2) & promotion by smoking $\times 1.25$, LR 33.45; no gain in prediction\\
+E22, E47 & Is fitted growth $g$ the measured blood-clone growth? & measured 0.069/yr, fitted 0.088; replacement refuted, LR 18.64 (bar 3.84)\\
+E23, E39, E50 & Topology of co-mutation and of T-cell tissue & gates not cleared; E50 HR 0.987 [0.870, 1.119]\\
+E25 & Six couplings from below & none kept\\
+E32 & Known-answer trial I-SPY2 & known answer recovered (LR 19.07); new hypothesis refuted\\
+E38--E46 & Immune network model R & strict one-factor form refuted; low-lymphocyte tail confirmed (1.59 [1.21, 2.10]); Mendelian randomisation refuted\\
+E24, E28, E29, E33, E34 & organs, clone competition, switchable sites, dose shapes & uninformative: power or control gate\\
+E30, E31 & registered & not run (stop rule)\\
+E41, E48, E49 & & not registered: preflight power below 0.80\\
+E51 & Age-dependent clone growth in C2 & registered 30 Nov 2026 (threshold 4.191, preflight power 59/60); \textbf{not run}\\
+\bottomrule
+\end{longtable}
+
+\subsection{The cell model and why it is not a mechanism}
+C2 is a two-stage clonal expansion model: initiation $r$, net clonal growth $g$, conversion $\rho$, death five years
+after the first malignant cell. It was fitted on NHANES cancer deaths ($g=0.088$ per year, 0.0906 pooled). Nothing was
+measured in cells. What failed on it: no gain in prediction over the event-count model; the measured clone growth
+cannot replace $g$ (E47); a growth-only action reproduces neither the decay of smoking risk after stopping (model 75 to
+82\,\% excess at ten years against a published 36.9\,\%) nor the aspirin effect; ten proposed mechanisms, no survivor;
+the aspirin reading fails three held-out trials (JPPP, ASCEND, WHS). A proof (A-008) shows that ages alone cannot
+separate $r$ from $\rho$.
+
+\section{The six layers}\label{sec:layers}
+
+\subsection{Design}
+The layers answer an owner request to ``build layers that can be filled in the future, even without data or
+certainty''. They are ``a typed, validated registry of slots, each with an honest status'', ``not a risk calculator,
+not a treatment guide, not a prevention plan for a person'' (\code{program/LAYERS-GOAL.md}).
+
+A \emph{slot} has an identifier, a kind, a status, a tier, dependencies, the inputs it needs, its outputs, an acceptance
+rule, evidence and the next data request. The status ladder is never skipped:
+
+\begin{center}\small
+EMPTY $<$ DESIGNED $<$ PRIOR $<$ FITTED $<$ VALIDATED\_INTERNAL $<$ VALIDATED\_EXTERNAL
+\end{center}
+
+DESIGNED means inputs, output and acceptance rule are written. PRIOR means at least two sources retrieved and listed
+(not a usable numerical prior). FITTED needs a tier-C ledger row and its script. VALIDATED\_INTERNAL needs a held-out
+result with a rule frozen before it was read. VALIDATED\_EXTERNAL needs an independent cohort and a named human
+reviewer other than the author. ``An empty slot is a valid, honest state; a filled-looking slot with no evidence is a
+defect'' (\code{layers/POLICY.md}). An owner decision to keep a slot low is locked by a \code{status\_cap} that neither
+the validator nor the merge tool will exceed; 30 slots carry one.
+
+\subsection{State on 3 December 2026}
+
+\begin{table}[h]\centering\small
+\begin{tabular}{lrrrrrr}
+\toprule Layer & Slots & DESIGNED & PRIOR & FITTED & Validated & Capped\\ \midrule
+L1 General biology & 19 & 12 & 6 & 1 & 0 & 1\\
+L2 Cancer and organ models & 41 & 7 & 33 & 1 & 0 & 0\\
+L3 Treatments & 46 & 30 & 15 & 1 & 0 & 14\\
+L4 Diagnostics and biomarkers & 45 & 13 & 32 & 0 & 0 & 0\\
+L5 Risk estimation & 44 & 35 & 9 & 0 & 0 & 11\\
+L6 Prevention and early detection & 52 & 17 & 35 & 0 & 0 & 4\\
+Intake & 14 & 12 & 2 & 0 & 0 & 0\\ \midrule
+Total & 261 & 126 & 132 & 3 & 0 & 30\\
+\bottomrule
+\end{tabular}
+\caption{Counted from the seven manifests; identical to \code{layers/STATUS.md}.}
+\end{table}
+
+The three fitted slots are the clonal core of L1, the colorectal model of L2 and the aspirin slot of L3. All three are
+described in their own files as descriptive fits, not mechanism tests.
+
+\subsection{Layer by layer}
+
+\textbf{L1, general biology.} State variables: initiation $r$, clone growth $g$, conversion $\rho$, lag, a period
+multiplier, clearance, and two planned states (epigenetic $e(t)$, microenvironment $m(t)$). ``Only $r$, $g$, $\rho$ and
+lag are fitted anywhere today. The rest are named places, not estimates.'' Five slots have no evidence at all.
+
+\textbf{L2, cancer and organ models.} Forty cancer-type cards plus a template. Colorectal is the only fitted organ
+(a descriptive SEER fit under screening; the adenoma compartment line was stopped). The 33 PRIOR cards are narrative
+cards built from abstracts. Several pooled entities (leukaemia, lymphoma, head and neck, breast subtypes, lung
+histology) are marked for splitting.
+
+\textbf{L3, treatments.} Conventional, traditional and alternative treatments are entered under one rule: same table,
+same evidence ladder, same harm column. Levers ($r$, $g$, $\rho$, clearance, burden removal, resistance,
+microenvironment, detection, harm, access) ``are labels for a mapping assumption, not the fitted parameters of cell
+model C2''; the mapping-validity gate has not been passed. Ten per-cancer treatment cards exist (lung, breast,
+colorectal, stomach, liver, oesophagus at PRIOR; prostate, cervix, pancreas, bladder capped at DESIGNED because
+reference regimens were not retrieved). Harm columns are incomplete: for example 12 of 16 conventional breast entries
+and 11 of 12 non-conventional cervix entries lack a harm figure. The interface schema has no dose field and no rank
+field, on purpose.
+
+\textbf{L4, diagnostics and biomarkers.} One intended use per entry; predictive values are never quoted without the
+prevalence they were computed at. 29 of 32 cancer cards are at PRIOR; the cross-cutting catalogues are only designed.
+
+\textbf{L5, risk estimation.} ``This layer holds specifications and validation rules [\ldots]. It does not hold a risk
+calculator. Nothing is fitted here.'' Its strongest content is the validation framework (eleven gate rows). 35 of 44
+slots are only designed; no registry incidence table has been read.
+
+\textbf{L6, prevention and early detection.} Evidence-graded domains (tobacco and alcohol, diet and activity,
+infection and vaccination, screening programmes, chemoprevention with benefit and bleeding at equal weight, and
+others) and 33 cancer cards. All reading is abstract-only. Stratified pathways are blocked until L5 is validated.
+
+\textbf{Intake.} The order for any new data is fixed: request, registration, data-governance check, preflight power,
+frozen rule, data, ledger. An autonomous run stops after the first step. The protocol and analysis registries open
+empty on purpose.
+
+\subsection{Interfaces}
+Seven JSON-Schema contracts connect the layers (L1 parameters; L2 card; L3 treatment entry; L4 feature; L5 inputs and
+outputs; L6 gate), with 118 synthetic fixtures. A mutation test deletes each of 672 schema constraints; none survives
+undetected. The contracts carry policy: a parameter fitted on deaths cannot be offered for incidence; below external
+validation an L5 output is a population stratum or a scenario only; an L6 gate whose L5 slot is not validated carries a
+refusal and cannot be released. Limits: no real per-cancer parameter file exists, and only three real treatment entries
+(lung) have met the contract.
+
+\subsection{Citations}
+The layers cite 802 PubMed identifiers; all exist; one is retracted and is named as such. ``Verified'' here means
+existence only. Whether an abstract supports the sentence that cites it has been checked by sample only, and no human
+has read any card.
+
+\subsection{Unit validation of layer 1: ten units, none passes}
+Each L1 mechanism with an observable in healthy tissue received a unit: an observable, a prediction, a rule and a
+refuting outcome written before the data were read. They are consistency reads with frozen rules, not blind tests.
+
+\begin{longtable}{L{1.5cm}L{4.2cm}L{1.9cm}L{7.4cm}}
+\toprule Unit & Mechanism & Result & Reading\\ \midrule \endhead
+U0 & clone growth parameter & FAIL & measured 0.069/yr cannot replace fitted 0.088 (LR 18.64)\\
+U2 & clone equation vs CHIP prevalence & FAIL & form holds, parameter differs (best 0.14 vs measured 0.033--0.076)\\
+U2b, U2c & age-dependent growth & INCONCL. & passed one hold-out at the edge, not replicated on a second\\
+U7 & colon crypt fission & INCONCL. & three of four fitted values inside the measured range\\
+U1 & constant mutation rate & FAIL & linear in 11 tissue groups, exponential in two single-cell studies\\
+U3 & normal-tissue selection & INCONCL. & growth and neutral forms both fit\\
+U4 & Polycomb-target methylation & FAIL & by the letter of the rule\\
+U5 & immune ageing & FAIL & direction supported, CD4 not strictly monotone\\
+U6 & stem-cell numbers & FAIL & blood value about 1\,350 times recent measurements\\
+U9, U9b & inflammation with age & FAIL & CRP rises 2.1-fold in men, not in women\\
+\bottomrule
+\end{longtable}
+
+Of the 19 L1 slots, 6 are tested-fail, 1 tested-inconclusive, 12 untested, 0 tested-pass. Under the gate, no cancer use
+case may today call an L1 mechanism a tested component.
+
+\section{The parallel exploratory track}
+
+\subsection{Protocol}
+A second session, run by a different AI system, was allowed to work beside the main one under nine rules
+(\code{program/PARALLEL-SESSION-PROTOCOL.md}): it ``retrieves, checks and audits. It judges nothing.'' It may add only
+new files under \code{results/ext\_*} on its own branch; it may not fit a model on retrieved values, write a ledger row,
+change a status, register a test or read a pooled NHANES outcome. Each hand-back states the rule commit seen, the files
+opened, the search record, the opposite findings and the exploratory notes, and opens with ``not human-checked''.
+A mechanical gate checks the form. Then the main session re-checks values at the source before any merge.
+
+Eighty-four packages were delivered: literature retrievals and blind re-extractions (series A, B, C), script audits
+with planted faults, and 61 packages D1 to D61. For D4 onwards (55 files) an independent read-only reviewer recomputed
+the values from the public sources with its own code, compiled the formal modules, and a section ``Corrections after
+review'' was appended. Where the body and that section disagree, the section is the reviewed statement.
+The reviewers were also language models.
+
+\subsection{What was retrieved and matched}
+Table~\ref{tab:real} lists observations on real public cohorts whose numbers the reviewer reproduced live. They are
+\emph{descriptive, exploratory and uncorrected}; none is a registered test and none enters the ledger.
+
+\begin{longtable}{L{4.1cm}L{5.6cm}L{5.6cm}}
+\caption{Real-cohort observations reproduced at the source, with the caveat attached by the review.\label{tab:real}}\\
+\toprule Observation & Numbers & Caveat\\ \midrule \endhead
+MSK-MET primary vs metastasis (25\,775 tumours) & fraction of genome altered 1.904 times higher in metastases; APC odds
+ratio 0.8714 pooled, 1.2334 within cancer type & unmatched samples; composition and therapy selection\\
+KEAP1/NFE2L2 mutation and a three-gene antioxidant score & AUROC 0.904 (TCGA-LUAD), 0.896 (LUSC), 0.985 (CPTAC-LUAD,
+12 vs 98) & near-circular: the genes are NRF2 targets; no KRAS interaction shown (0.879 without KRAS)\\
+MTAP expression under 9p21 deletion & AUROC 0.918 to 0.970 (TCGA), 0.922 (METABRIC) & a gene against its own deletion: a
+positive control\\
+CXCL9 minus SPP1 and response to checkpoint therapy, six cohorts & AUROC 0.573 to 0.765 & CXCL9 alone does as well;
+correlated 0.57 to 0.88 with CD8A; after Bonferroni only IMvigor210 and Gide remain; single-arm; never registered\\
+Tumour mutational burden, 1\,661 treated patients & 12-month survival 0.685 vs 0.510 in the top quartile & pooled across
+cancer types and drugs\\
+METABRIC survival by CXCL9--SPP1 quartile & crude gap $-1.1$ points ($p=0.70$); ER-negative $+15.6$ ($p=0.015$) &
+post-hoc subgroup; about 47 uncorrected tests; no reversal with a median split\\
+Cell-line drug controls (CCLE) & TP53 wild-type and Nutlin-3a 0.821; RB1 and Palbociclib 0.790 & known associations;
+other correlations vanish after lineage adjustment (0.413 to 0.078)\\
+Clock-gene composite vs proliferation, 7 cohorts & $\rho=-0.41$ (breast) & dominated by one gene (CRY2); a general
+proliferation axis; 77 uncorrected tests\\
+\bottomrule
+\end{longtable}
+
+\textbf{Nulls worth keeping.} The top-ranked candidate of a simulated screen did not appear in real colorectal cohorts
+($\rho=0.09$; opposite sign in CPTAC). 9p21 deletion showed no association with an immune score (all $p\ge 0.14$).
+None of the mutation markers examined (STK11, KEAP1/NFE2L2, CDKN2A, B2M/JAK) separated responders to checkpoint
+therapy. Spliceosome mutations and m6A enzyme expression gave values near chance.
+
+\subsection{Simulated screens}
+Seven packages ran ``tournaments'' of 55 to 81 hypotheses down to three. The review found that every metric was a
+random draw from parameters typed by the writer, with a typed validity flag per hypothesis: the hypotheses flagged
+invalid were exactly the ones pruned, every other one reached the minimum possible permutation $p$-value
+($1/201$), and the composite score correlated about 0.98 with the typed priors. ``The ranking is bookkeeping, not
+evidence.'' These packages are kept as records of a design idea, with a disclosure at the top of each file.
+
+\subsection{The formal library}
+The track produced a Lean library that grew from 5 modules and 35 theorems to 26 modules and 330 theorems.
+The reviewer compiled the full library at three points (10, 13 and 18 modules) and each later module with its import
+chain, on Lean v4.34.1: no error, no \code{sorry}, axioms within the allowed three. The writer's own environment
+(v4.36.0), its build timings and its four kernel controls were never reproduced, and a second environment fails on
+three modules. No dual-environment gate was run, so \textbf{none of these 330 theorems is tier A}.
+
+More important is what the theorems say. In the modules classified by the review, between 5 and 11 of each 20
+theorems are arithmetic restatements of numbers typed in by the writer (for example ``$0.9035 > 0.89$''); the others
+are generic algebra on invented toy formulas or wrappers of earlier lemmas. One statement appears under three names.
+The review's wording: ``None proves a biological or clinical statement and none tests the data.''
+
+\subsection{Defects that recurred}
+
+\begin{longtable}{L{6.0cm}L{9.3cm}}
+\toprule Defect & Example\\ \midrule \endhead
+Simulated data presented as screening evidence & seven tournaments; validity flags typed by the writer\\
+A null that cannot fail & permutation $p$ at the floor $1/(B+1)$ for every ``valid'' hypothesis\\
+Self-detected planted faults & ``8/8 caught'' where six of the eight are hard-coded; independent audits of our own
+scripts caught 5 of 10 and 3 of 14\\
+Circular composites & a mutation against the expression of its own pathway targets; a gene against its own deletion\\
+A control that is not a null & the housekeeping gene TBP correlating $-0.34$ with the tested score\\
+Confounding left unadjusted & tumour purity in bulk expression; lineage in cell lines\\
+Multiplicity not stated & 23 to about 100 uncorrected tests per package\\
+Wrong unit of analysis & 6\,403 ``tumours'' summing the same studies up to four times; 211 of 240 patients shared by two
+cohorts; 941 samples from 864 patients\\
+Thresholds set from the data & a bar of 0.57 below an observed minimum of 0.57264\\
+Model fitting by a session not allowed to fit & regressions on retrieved values, removed or relabelled\\
+Inputs not available & files cited as opened that are not on the main branch; scripts left in scratch\\
+Words ahead of the evidence & ``frozen'', ``validated'', ``replication'', ``proved'', ``breakthrough''\\
+Identity and operations leaks & user-derived strings and runnable release commands inside deliverables\\
+\bottomrule
+\end{longtable}
+
+The form gate caught none of the scientific defects in this table. They were found only by recomputing at the source.
+That is the main methodological result of the track.
+
+\section{Method, version 2: twelve added rules}
+
+These rules are \emph{proposed}. They are derived from the defects above and from the audits of our own scripts.
+Adoption, like any change to the protocol files, is the owner's decision.
+
+\begin{enumerate}[label=\textbf{M\arabic*.},leftmargin=2.6em]
+\item \textbf{Say first what kind of data it is.} The first lines of any result file state REAL (with study
+identifiers and access date), SIMULATED (with who chose the parameters) or FORMAL. A simulated result never carries a
+word that suggests observation.
+\item \textbf{A null must be able to fail.} Report where the statistic sits in the null distribution, never only a
+$p$-value at the resolution floor. A screen in which every candidate passes the null guard is reported as having no
+null guard.
+\item \textbf{The party that plants a fault does not grade its detection.} Planted-fault suites are written and scored
+by a session that did not write the script, and each fault must execute the checked code path.
+\item \textbf{Declare the construction of every composite, and test it for circularity.} If the score contains targets
+of the tested gene, or the outcome contains a term of the predictor, the result is labelled a positive control.
+Always report the single best component beside the composite.
+\item \textbf{Calibrate the negative control.} A control gene or variable is accepted as a null only if its own
+association with both sides is reported and small; otherwise it is reported as a covariate, not a control.
+\item \textbf{Adjust, or say unadjusted in the headline.} Bulk-tissue associations are given with and without a purity
+or composition proxy; cell-line associations with and without lineage means.
+\item \textbf{Count the tests.} Every file states the number of statistics computed, including those not reported, and
+which results survive a stated correction.
+\item \textbf{One unit of analysis.} Sample sizes are given in patients; cohorts are checked for shared identifiers
+before they are counted as independent; a sum over analyses is never called a number of patients.
+\item \textbf{Thresholds have a date.} A threshold is admissible only if it is committed before the value is retrieved;
+otherwise the value is reported without a pass or fail.
+\item \textbf{Formal statements are classified.} Each theorem is tagged \emph{arithmetic restatement},
+\emph{generic lemma}, or \emph{model property}; only model properties count toward a tier-A claim, and only after the
+dual-environment gate. Names must not assert biology.
+\item \textbf{Everything opened must exist.} A file listed as input exists on the main branch or in the same change;
+every script that produced a number is in the change, with its hash.
+\item \textbf{Exploratory observations get their own grade.} We propose five levels for the parallel track, below the
+ledger tiers: E0 writer-reported; E1 form gate passed; E2 values reproduced at the source by another session;
+E3 reproduced and stress-tested (M4 to M8 applied); E4 handed to the registered-test procedure.
+Nothing below a registered test changes a slot status.
+\end{enumerate}
+
+\textbf{A stronger gate.} The mechanical gate was extended accordingly (change pending the owner's review):
+it now refuses identity-derived strings in any file, a ``rule commit seen'' that is not a commit, and an opened file
+that does not exist; and it raises non-blocking warnings for missing simulation disclosure, for the vocabulary of
+unearned claims, for statistics without a multiplicity statement and for an AUROC without a control. Replayed on three
+merged packages it produced no false rejection.
+
+\textbf{The bridge from exploration to the layers.} An observation of grade E3 may be proposed as a data request in the
+intake layer. From there the fixed order applies: registration, governance check, preflight power, frozen rule, data,
+ledger. Under this bridge the candidates of Table~\ref{tab:real} are requests, not results. The one with the cleanest
+record is the association between CXCL9 expression and response to checkpoint therapy, and the honest formulation of
+the question is whether CXCL9 adds anything to CD8A, in a cohort with a control arm.
+
+\section{What is established, and what is not}
+
+\textbf{Established within its stated limits.} Ten formal statements about model formulas. A set of negative results
+obtained under pre-registration: the topology gate was not cleared in three different settings; the clock association
+did not survive adjustment; the phthalate signal did not replicate; the measured clone growth is not the model's
+parameter; none of ten mechanisms survived. An infrastructure: 261 typed slots, seven interface contracts with a
+mutation-tested checker, a ledger gate, a preflight rule and a parallel-session protocol with its review record.
+
+\textbf{Not established.} That any number extracted from the literature is right: 0 of 40 values have been checked by a
+human. That any layer-2 to layer-6 card is correct: no human has read one. That any exploratory association of
+Section~5 is real beyond the cohort where it was read. That the cell model describes a mechanism. That the 330 theorems
+of the parallel track say anything about biology: they do not. Any clinical use whatsoever.
+
+\textbf{Reproduction limits.} One machine, no container; each registered test was run once; the people of the
+2005--2014 survey waves have been read by several tests, so ``held out'' means held out for one variable. Several
+documents of the repository are stale against the ledger (for example the reproduction guide still prints an older
+row count).
+
+\section{Next steps}
+In order of what adds knowledge rather than text:
+(1) the human check of the 40 extracted values and of the model transcription;
+(2) running E51, which is registered and powered, once its script has passed an independent audit;
+(3) a first real data step for the layer-5 baseline (registry incidence tables) through the registered-test procedure;
+(4) an external reviewer for one slot, to reach the first VALIDATED\_EXTERNAL;
+(5) adoption or rejection of rules M1 to M12 by the owner;
+(6) a dual-environment gate on the subset of formal modules that state model properties.
+
+\section*{Availability}
+Repository: SocrateAI-Scientific-Oncology-Epigenetics, state \code{cd32a4c}. Ledger: \code{program/CLAIMS.psv},
+\code{program/VERDICTS.psv}. Pre-registrations and amendments: \code{protocol/}. Layers: \code{layers/}. Parallel
+track: \code{results/ext\_*}. Earlier releases are archived on Zenodo (concept DOI 10.5281/zenodo.24307466), marked
+pre-release and not peer-reviewed. Manuscripts CC BY 4.0; code and Lean files MIT.
+
+\section*{Use of AI}
+All text, code, literature screening, extraction and review passes were performed by language models (Claude,
+Anthropic, for the main session and the reviews; a second vendor's system for the parallel packages). Two instances of
+one model family are not two independent raters. The model is not an author.
+
+\end{document}
