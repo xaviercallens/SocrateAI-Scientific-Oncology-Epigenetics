@@ -466,6 +466,59 @@ ledger. Under this bridge the candidates of Table~\ref{tab:real} are requests, n
 record is the association between CXCL9 expression and response to checkpoint therapy, and the honest formulation of
 the question is whether CXCL9 adds anything to CD8A, in a cohort with a control arm.
 
+\section{Five levels of modelling and a first GPU run, prepared and not run}
+
+\subsection{Five levels, six layers}
+The programme names five levels of description and the instrument available at each. Table~\ref{tab:levels} gives
+their honest status.
+
+\begin{longtable}{L{2.4cm}L{6.2cm}L{6.7cm}}
+\caption{Levels of modelling, with their status.\label{tab:levels}}\\
+\toprule Level & Instrument today & Status\\ \midrule \endhead
+Molecular & methylation switch (tier A at one point and on a symmetric slice); predictions of a virtual-cell
+language model (planned) & model not fitted to data; predictions never run\\
+Cell and clone & two-stage model C2; test E51 registered & fitted, not a mechanism; 0 of 10 unit validations pass\\
+Tissue network & a synthetic lattice model of cell neighbourhoods by organ (``OrgaGemma'') & simulated; one benchmark
+threshold was used to change the model after it failed, so that benchmark is fit data\\
+Organ & 40 cancer cards (L2); colorectal fitted & 33 cards from abstracts, unread by a human\\
+Population & registered tests on public surveys and trials; exploratory cohort reads & mostly negative; exploratory
+reads uncorrected\\
+\bottomrule
+\end{longtable}
+
+The four aims of the owner map to the layers, and each has a gate that is not yet passed.
+\emph{Understand} (L1, L2): a mechanism counts as tested only after a unit validation passes; none has.
+\emph{Detect} (L4): one intended use per test, predictive values only with their prevalence; the catalogues are
+designed, not filled. \emph{Prevent} (L6): specification only until layer 5 is validated on an independent cohort with
+a human reviewer. \emph{Act} (L3): our survey data hold no treatment variable, entries carry no dose and no rank, and
+the mapping from a treatment to a model lever has not passed its validity gate.
+
+Formal proofs serve one purpose across the levels: to check properties of a model's formulas (steady states,
+monotonicity, identifiability). A theorem that restates a retrieved number checks arithmetic only.
+
+\subsection{Preparing a run on a 16 GB GPU}
+A virtual-cell language model (\code{google/cellgemma-e4b}, audited on 2 December 2026: licence apache-2.0,
+7\,730\,531\,370 parameters stored in 16 bits, 13 expression decoders) could supply predictions at the molecular
+level. Nothing has been run. The preparation (\code{docs/T4-EXECUTION-PLAN.md}, checker
+\code{sim/t4\_readiness\_check.py}) established four facts.
+
+\begin{enumerate}
+\item Of the 45 perturbations of the planned panel, 36 are runnable, 7 must not be sent (a gene perturbation addressed
+to a cytokine or clinical decoder) and 2 are unverified; 4 of the runnable rows are negative controls.
+\item The 16-bit weights occupy 14.4~GiB and do not fit a 16~GB card with headroom; the 4-bit weights do (3.6~GiB at
+least). The planned check of 4-bit against 16-bit fidelity therefore needs a reference computed elsewhere.
+\item No runner script exists in the repository; an earlier one stayed in a writer's scratch folder. We did not write
+one from memory: the calling interface was not verified in this session.
+\item Run time and cost quoted earlier were unmeasured estimates.
+\end{enumerate}
+
+The run plan applies method v2: the gate thresholds are committed alone before the first call; the negative controls
+and scrambled targets are run first, and the run stops as uninformative if the gates accept one of them; a list of
+perturbations with a published measured response, fixed by a session that does not see the outputs first, serves as
+positive control; every output opens with the words MODEL PREDICTION and stays at grade E0 until another session
+reproduces it from the manifest. Such a run can add predictions at the molecular level. It cannot by itself move any
+of the four gates above.
+
 \section{What is established, and what is not}
 
 \textbf{Established within its stated limits.} Ten formal statements about model formulas. A set of negative results
@@ -491,7 +544,8 @@ In order of what adds knowledge rather than text:
 (3) a first real data step for the layer-5 baseline (registry incidence tables) through the registered-test procedure;
 (4) an external reviewer for one slot, to reach the first VALIDATED\_EXTERNAL;
 (5) adoption or rejection of rules M1 to M12 by the owner;
-(6) a dual-environment gate on the subset of formal modules that state model properties.
+(6) a dual-environment gate on the subset of formal modules that state model properties;
+(7) the GPU run of Section~7, after the owner commits its gate file.
 
 \section*{Availability}
 Repository: SocrateAI-Scientific-Oncology-Epigenetics, state \code{cd32a4c}. Ledger: \code{program/CLAIMS.psv},
