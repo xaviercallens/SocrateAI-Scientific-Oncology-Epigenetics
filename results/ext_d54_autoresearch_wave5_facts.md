@@ -2,6 +2,8 @@
 
 > **Status:** `not human-checked` — computational screening & symbolic/SMT triage across `55` new oncology hypotheses spanning `5` frontiers (`C1` Subtype Simpson Unmasking, `C2` Circadian Clock Disruption, `C3` Combinatorial 2-Gene Co-Vulnerabilities, `C4` EZH2/EMT Lineage Plasticity, `C5` Structural Formal Identifiability). Strictly research-only; zero clinical guidance; zero NHANES access.
 
+> **Simulation disclosure:** every metric in this file (AUROC, null200 p95, perm_p, composite) comes from a simulation with writer-typed parameters and a writer-typed validity flag per hypothesis; no cohort data were read. Candidate titles are writer-typed hypotheses, not findings. perm_p sits at the 1/201 floor for every hypothesis typed valid and is therefore not evidence.
+
 ## Rule commit seen
 
 `Rule commit seen: 15c92524cdeea301c5250e92504bfcd2e7664045`
@@ -28,10 +30,18 @@
 
 ## Opposite findings
 
-- **Synthetic screening scores are prioritization heuristics, not empirical proof:** Real-cohort subtype stratification (`D55`) and multi-organ circadian/EZH2 retrieval (`D56`) must independently test whether Simpson's reversal or 2-gene interactions actually materialize in human cohorts.
+- **Synthetic screening scores are prioritization heuristics, not evidence:** Real-cohort subtype stratification (`D55`) and multi-organ circadian/EZH2 retrieval (`D56`) must independently test whether Simpson's reversal or 2-gene interactions actually materialize in human cohorts.
 - **Un-timestamped bulk tumor RNA cannot measure 24-hour circadian phase (`C17`, `F7`):** Without surgical collection timestamps, bulk `PER1/PER2/PER3/CRY2/NR1D1` levels reflect steady-state transcriptional amplitude / co-regulation rather than circadian oscillation phase.
 - **Overlapping cohort counts cannot be summed as distinct patients (`C50`, `F3`) and toy-formula monotonicity proofs do not establish biological causality (`C51`):** Both failure modes were explicitly planted and pruned in Round 1.
 
 ## Exploratory
 
 - All outputs in `results/ext_d54_*` are `not human-checked` computational screening outputs (`SCREENING_TOP_1..3` are prioritization tags, not verdicts).
+
+## Corrections after review (2026-12-03)
+
+Re-checked by an independent read-only reviewer and the main session; none of this is a verdict.
+- Hashes, JSON/PSV/facts agreement, funnel counts and cutoffs recompute; no identity string in the script (the `/home` hit is a sanitiser regex). The reviewer did not run the script or Z3; the SymPy/Z3 statements read as generic identities.
+- Every metric is simulated. Per hypothesis the script uses a typed validity flag plus typed priors (mech, sep, rob, nov); these carry 0.62 of the composite weight. All hypotheses typed valid reach perm_p = 0.00498 (the floor) and all others do not, so the survivors, the TOP 3 and the funnel follow from the typed flags. The '40% holdout' is a second random draw, not locked data.
+- Of the 8 planted faults most are hard-coded constants (D54: F4-F7; D58: F2-F7); only F1 and F8 execute a check, so '8/8 caught' is self-detection. TOP 3 is the highest composite of the typed scoring, not a finding, and titles containing 'proof', 'replication' or 'validation' are writer-typed hypothesis labels. 55 hypotheses, no multiplicity correction.
+- 'Files opened' entries for files not on main are marked. Statements about 'Round 1' pruning describe the funnel stages only.
