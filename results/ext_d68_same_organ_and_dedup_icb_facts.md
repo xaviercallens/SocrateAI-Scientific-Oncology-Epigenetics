@@ -45,9 +45,18 @@
 ## Opposite findings
 
 - **Under strict patient deduplication and global multiple-testing correction (`81` tests), only a small core survives Bonferroni (`6` tests, led by `IMvigor210` & `Gide` `CXCL9`/`CD8A`/`CXCL9:SPP1`), while `CXCL9:SPP1` (`0.62448`) does not meaningfully outperform `CXCL9` (`0.61889`) or `CD8A` (`0.61233`) alone.**
-- **Senescence/SASP (`CDKN1A+IL6+SERPINE1`) shows modest inverse meta-AUROC (`0.45805`), while `EZH2` (`0.54094`) and `YTHDF1` (`0.46755`) are near null across patient-deduplicated ICB cohorts.**
-- **Even with exact same-organ matching, bulk-vs-culture comparisons cannot separate macrophage vs CAF vs T-cell sub-compartments within the microenvironment:** That still requires scRNA-seq or spatial transcriptomics, and platform normalization (`RSEM` vs `TPM`) still contributes residual scale offset beyond `TBP`.
+- **Senescence/SASP (`CDKN1A+IL6+SERPINE1`) shows meta-AUROC `0.45805` (0.485 with pre-treatment, ICI-only samples), while `EZH2` (`0.54094`) and `YTHDF1` (`0.46755`) are near null across patient-deduplicated ICB cohorts.**
+- **With organ matching, bulk-vs-culture comparisons cannot separate macrophage vs CAF vs T-cell sub-compartments within the microenvironment:** That still requires scRNA-seq or spatial transcriptomics, and platform normalization (`RSEM` vs `TPM`) still contributes residual scale offset beyond `TBP`.
 
 ## Exploratory
 
 - All outputs in `results/ext_d68_*` are `not human-checked` pure descriptive post-audit retrieval outputs; none are verdicts or clinical recommendations.
+
+## Corrections after review (2026-12-03)
+
+Re-checked by an independent read-only reviewer (a language model) and the main session; not human-checked; none of this is a verdict. Where the body above and this section differ, this section holds.
+- Live recomputation from public cBioPortal matched: 1043 samples, 966 patients, 81 tests; all nine meta-AUROCs (CXCL9-SPP1 0.62448, CXCL9 0.61889, CD8A 0.61233, TBP 0.52296); the 6 BH and 6 Bonferroni survivors; the Part A denominators and the AUROCs checked. Prins GBM has no responders, so 9 of 10 cohorts are evaluable (938 patients). Script sha256 recomputes.
+- Deduplication keeps the alphabetically lowest sampleId, not the pre-treatment sample (the script comment says otherwise): the kept sample is on-treatment for 49 of 56 Riaz, 18 of 75 Gide, 18 of 66 Prince and 1 of 27 Hugo patients. Non-ICI arms are included: 82 IMmotion150 sunitinib patients and 22 Prince patients without checkpoint therapy.
+- Restricted by the reviewer to pre-treatment samples of ICI-treated patients (834 patients; 820 evaluable): meta-AUROC CXCL9-SPP1 0.627, CXCL9 0.640, CD8A 0.622, stroma 0.467, lactate 0.497, SASP 0.485, EZH2 0.566, YTHDF1 0.474, TBP 0.520; 7 of 81 survive BH and Bonferroni (the 6 above plus IMmotion150 CD8A 0.689). CXCL9 alone is as good as the ratio. 18 patient IDs shared by Hugo and Riaz belong to different studies and are correctly not merged.
+- Part A is organ-matched, not 'exact same-organ' and not pure: HCMI samples were selected by cancer type and include matched tumour tissue aliquots (74 of 245 colorectal, 50 of 151 pancreas). With model aliquots only, bulk > organoid AUROC is CXCL9 0.977 / 0.979, CD8A 0.826 / 0.982, COL1A1 0.99995 / 1.000, MTHFD2 0.941 / 0.858 (colorectal / pancreas). HCMI tumour aliquots vs TCGA give MTHFD2 0.998 / 0.982: a platform offset that TBP normalisation does not remove, so bulk-vs-organoid differences mix cell type and platform. CCLE lung lines are organ-matched only: 79 of 198 are adenocarcinoma (51 small-cell, 26 squamous, 8 mesothelioma). 'None' for HAVCR2 and EZH2 means the gene is absent from the HCMI profile.
+- Part A has about 63 tests with no correction, although the docstring claims BH across all tests. 'Gold standard' in the docstring is the writer's word.
