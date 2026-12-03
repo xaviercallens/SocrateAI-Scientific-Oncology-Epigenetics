@@ -1,7 +1,7 @@
 {
   "metadata": {
     "stream": "GOAL-D20 / LOOP-D20",
-    "title": "Live Neuro-Symbolic Z3 SMT + SymPy CEGIS, Structural Identifiability, and CellGemma Formal Safety Verification Engine",
+    "title": "Neuro-Symbolic Z3 SMT + SymPy CEGIS, Structural Identifiability, and CellGemma Encoded Policy Checks (writer-reported solver results)",
     "generator": "Antigravity (Gemini)",
     "date": "2026-12-02",
     "human_checked": false,
@@ -9,7 +9,8 @@
     "z3_version": "5.4.1",
     "sympy_version": "1.14.0",
     "elapsed_seconds": 2.425,
-    "policy_scope": "Pure neuro-symbolic mathematical/formal verification and virtual-cell prior safety gating; zero NHANES outcome access, zero clinical guidance or regimen advice."
+    "policy_scope": "Pure neuro-symbolic mathematical/formal verification and virtual-cell prior safety gating; zero NHANES outcome access, zero clinical guidance or regimen advice.",
+    "reviewer_note_2026_12_03": "Z3/SymPy outputs, timings and the 'zero hardcoded outputs, live Z3' statement are WRITER-REPORTED: no Z3 or SymPy source is in the branch, so they cannot be reproduced from it. 'verified: true' keys below mean 'solver reported unsat/sat as expected', not independently verified. Recomputable by hand: Simpson witness, bistable witness, partition counts."
   },
   "provenance": {
     "lean_methylation_necessity_sha256": "6c267c591ffe83df",
@@ -444,33 +445,6 @@
         "HLA-A"
       ]
     },
-    "safety_theorems": {
-      "T1_NoPanEssentialLeak": {
-        "z3_status": "unsat",
-        "verified": true,
-        "elapsed_s": 0.00043,
-        "statement": "No pan-essential gene (DNMT1, GAPDH, MYC, UHRF1) can ever satisfy admitted_prior or admitted_alpha."
-      },
-      "T2_NoMissingMHCI": {
-        "z3_status": "unsat",
-        "verified": true,
-        "elapsed_s": 0.00034,
-        "statement": "No MHC-I immune perturbation (B2M, HLA-A) can ever be admitted on k562 or hepg2 decoders."
-      },
-      "T3_MeanShiftShrinkageInvariant": {
-        "z3_status": "unsat",
-        "verified": true,
-        "elapsed_s": 0.00367,
-        "statement": "Any perturbation with |z| < 2.0 or |LFC| < 0.15 forces log_g == 0.0 and M_out == M_base strictly."
-      },
-      "T4_BoundedPriorOutput": {
-        "z3_status": "unsat",
-        "verified": true,
-        "elapsed_s": 0.00125,
-        "statement": "Every prior output satisfies |log_g| <= 1.0 universally over all real alpha, LFC, z, nf4_r."
-      }
-    },
-    "safety_theorems_proved_count": 4,
     "d12_45_perturbation_partition_provenance_verified": {
       "ELIGIBLE_BUNDLED_LIVE_CLEAN": 14,
       "ELIGIBLE_BUNDLED_LIVE_VIABILITY_CAVEAT": 3,
@@ -1213,7 +1187,35 @@
         "partition_bucket": "NEGATIVE_CONTROL_CLEAN_ANCHOR",
         "strict_bundled_bucket": "BUNDLED_NEGATIVE_CONTROL_CLEAN"
       }
-    ]
+    ],
+    "label_2026_12_03": "Encoded policy checks, tautological by construction; not formal safety proofs of CellGemma.",
+    "encoded_policy_checks_unsat_count_writer_reported": 4,
+    "encoded_policy_checks": {
+      "T1_NoPanEssentialLeak": {
+        "z3_status": "unsat",
+        "verified": true,
+        "elapsed_s": 0.00043,
+        "statement": "No pan-essential gene (DNMT1, GAPDH, MYC, UHRF1) can ever satisfy admitted_prior or admitted_alpha."
+      },
+      "T2_NoMissingMHCI": {
+        "z3_status": "unsat",
+        "verified": true,
+        "elapsed_s": 0.00034,
+        "statement": "No MHC-I immune perturbation (B2M, HLA-A) can ever be admitted on k562 or hepg2 decoders."
+      },
+      "T3_MeanShiftShrinkageInvariant": {
+        "z3_status": "unsat",
+        "verified": true,
+        "elapsed_s": 0.00367,
+        "statement": "Any perturbation with |z| < 2.0 or |LFC| < 0.15 forces log_g == 0.0 and M_out == M_base strictly."
+      },
+      "T4_BoundedPriorOutput": {
+        "z3_status": "unsat",
+        "verified": true,
+        "elapsed_s": 0.00125,
+        "statement": "Every prior output satisfies |log_g| <= 1.0 universally over all real alpha, LFC, z, nf4_r."
+      }
+    }
   },
   "module_d_planted_fault_harness": {
     "n_total": 8,
@@ -1345,5 +1347,22 @@
         "elapsed_s": 0.00174
       }
     }
+  },
+  "review_status_2026_12_03": {
+    "reviewer": "Claude Sonnet 5.5 (correction pass), not human-checked",
+    "reproducible_from_branch_by_hand": [
+      "Simpson witness (1,1,49,50)/(2,3,27,50)",
+      "bistable witness a=88/115, b=56/9, m=1/4, 1/2",
+      "partition counts (45 rows in per_perturbation_z3_audit; both partitions sum to 45)"
+    ],
+    "writer_reported_not_reproducible": [
+      "all Z3 UNSAT/SAT statuses and timings",
+      "SymPy ranks and nullspaces",
+      "planted-fault 8/8",
+      "'zero hardcoded outputs'",
+      "environment versions and 2.425 s runtime"
+    ],
+    "module_c_label": "C_T1..C_T4 are ENCODED POLICY CHECKS, TAUTOLOGICAL BY CONSTRUCTION: Z3 shows that a hand-written policy encoding blocks what it was written to block. They are not safety proofs of CellGemma and say nothing about model behaviour.",
+    "abstraction_caveat": "A1 and C_T3 replace exp/log by algebraic abstractions; results hold for the abstraction only (the branch says so itself)."
   }
 }
