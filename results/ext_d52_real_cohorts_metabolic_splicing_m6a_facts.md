@@ -9,7 +9,7 @@
 ## Files opened
 
 - Live public cBioPortal REST API (`https://www.cbioportal.org/api`): `luad`, `paad`, `brca`, `coadread`, `prad`, `skcm`, `laml` PanCanAtlas 2018 + `brca_metabric`
-- `results/ext_d50_autoresearch_wave4_metabolic.json` (Wave-4 screening hypotheses `M01`–`M44`)
+- `results/ext_d50_autoresearch_wave4_metabolic.json` (on `ext/D50`, not on main at the time of review; the script does not read it)
 - `sim/ext_pr_check.py` and `sim/check_ledger.py`
 
 ## Search record
@@ -47,11 +47,20 @@
 
 ## Opposite findings
 
-- **Bulk `m6A` transcript abundance (`METTL3 / FTO / YTHDF1`) shows modest magnitudes and a sign flip for `FTO`:** While `YTHDF1` vs `CD8A` (`-0.372` in `PAAD`, `-0.276` in `COADREAD`, negative in `7/7` cohorts) and `METTL3` vs `IFIH1/ISG15` (negative in `7/7` cohorts, strongest `-0.175` in `PAAD` and `-0.173` in `METABRIC`) are directionally consistent across all `7` cohorts, effect sizes are tiny (`|rho| < 0.08`) in several organs and `FTO` vs `LDHA` flips sign between `PAAD` (`-0.157`) and `METABRIC` (`+0.057`), confirming that bulk mRNA abundance of `m6A` enzymes only weakly proxies epitranscriptomic modification stoichiometry.
-- **Melanoma (`SKCM`) breaks the epithelial `MTHFD2-LDHA` coupling (`rho = -0.012`, `p = 0.804`):** Whereas `MTHFD2` tracks `LDHA` in `6/7` cohorts (`+0.206` to `+0.441`), `SKCM` switches completely to `MTHFD2-GLS` coupling (`rho = +0.413`), demonstrating an organ-specific metabolic wiring boundary.
-- **Spliceosome mutations (`SF3B1/U2AF1/SRSF2`) show weak or null bulk `IFIH1/ISG15` and `CD8A` separation:** Across `TCGA-BRCA`, `METABRIC`, `TCGA-LUAD`, and `TCGA-LAML`, `AUROC` values for bulk `IFIH1/ISG15` and `CD8A` between spliceosome-mutant and wild-type tumors sit near `0.50` (comparable to `TBP` controls), showing that exon-level junction quantification rather than gene-level bulk mRNA is required to detect splicing neoantigen dynamics.
+- **Bulk `m6A` transcript abundance (`METTL3 / FTO / YTHDF1`) shows modest magnitudes and a sign flip for `FTO`:** While `YTHDF1` vs `CD8A` (`-0.372` in `PAAD`, `-0.276` in `COADREAD`, negative in `7/7` cohorts) and `METTL3` vs `IFIH1/ISG15` (negative in `7/7` cohorts, strongest `-0.175` in `PAAD` and `-0.173` in `METABRIC`) are directionally consistent across all `7` cohorts, effect sizes are tiny (`|rho| < 0.08`) in several organs and `FTO` vs `LDHA` flips sign between `PAAD` (`-0.157`) and `METABRIC` (`+0.057`), not tested, but consistent with the possibility that bulk mRNA abundance of `m6A` enzymes only weakly proxies epitranscriptomic modification stoichiometry.
+- **Melanoma (`SKCM`) breaks the epithelial `MTHFD2-LDHA` coupling (`rho = -0.012`, `p = 0.804`):** Whereas `MTHFD2` tracks `LDHA` in `6/7` cohorts (`+0.206` to `+0.441`), `SKCM` switches completely to `MTHFD2-GLS` coupling (`rho = +0.413`), suggesting, untested, an organ-specific metabolic wiring boundary.
+- **Spliceosome mutations (`SF3B1/U2AF1/SRSF2`) show weak or null bulk `IFIH1/ISG15` and `CD8A` separation:** Across `TCGA-BRCA`, `METABRIC`, `TCGA-LUAD`, and `TCGA-LAML`, `AUROC` values for bulk `IFIH1/ISG15` and `CD8A` between spliceosome-mutant and wild-type tumors sit near `0.50` (comparable to `TBP` controls), not testing whether exon-level junction quantification rather than gene-level bulk mRNA is required to detect splicing neoantigen dynamics.
 - **Bulk lactate-export vs `Exhaustion` correlation reflects mixed myeloid/T-cell/tumor composition:** `HAVCR2` (`TIM3`) and `SLC16A3` (`MCT4`) are co-expressed by both myeloid cells and tumor cells in bulk RNA-seq; in `PAAD`, raw Lactate vs Exhaustion is negative (`-0.255`) while `(Exh - CD8A)` decoupling jumps to `+0.391`, whereas in `PRAD` raw Lactate vs Exhaustion is `+0.522` while `(Exh - CD8A)` is flat (`-0.016`), underscoring that single-cell spatial data remain necessary for cellular attribution.
 
 ## Exploratory
 
 - All outputs in `results/ext_d52_*` are `not human-checked` pure descriptive retrieval outputs; none are verdicts or clinical statements.
+
+## Corrections after review (2026-12-03)
+
+Re-checked by an independent read-only reviewer and the main session; none of this is a verdict.
+- Live recomputation matched the headline values checked: all seven cohort sizes and lactate-exhaustion rhos, PAAD and PRAD decoupling, lactate-TBP, MTHFD2-LDHA for all cohorts, FTO-LDHA, YTHDF1-CD8A, and the LUAD and METABRIC spliceosome AUROCs. Not rechecked: BRCA and LAML splicing, METTL3/YTHDF1 vs IFN, p-values. The embedded script's sha256 recomputes.
+- The 4-gene exhaustion composite largely tracks CD8 infiltration (Spearman with CD8A: LUAD 0.81, PAAD 0.83, BRCA 0.85, COADREAD 0.65, PRAD 0.78, SKCM 0.96, METABRIC 0.71). LDHA and SLC16A3 are hypoxia/proliferation genes, and HAVCR2/SLC16A3 are also myeloid. '(Exh - CD8A)' is arithmetically coupled to CD8A: in PAAD lactate vs CD8A is -0.383, so the +0.391 decoupling comes mostly from the subtraction.
+- TBP is not a null: PAAD lactate-TBP -0.342, TBP-LDHA -0.352; MTHFD2-TBP 0.30 (LUAD), 0.19 (BRCA), 0.20 (METABRIC). This weakens every PAAD reading. Nothing is adjusted for purity or composition.
+- About 100 uncorrected tests. TCGA-BRCA and METABRIC are two of the seven cohorts, so '7/7' counts are not seven independent organs. Spliceosome calls are any non-silent call with n_mut 2 to 21 per gene: underpowered.
+- The statements about m6A enzyme mRNA as a proxy, an organ-specific wiring boundary and exon-level quantification are interpretations the script does not test; they are reworded as untested. The D50 file was not on main at review time.
