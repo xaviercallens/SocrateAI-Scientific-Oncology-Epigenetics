@@ -9,7 +9,7 @@
 ## Files opened
 
 - Live public cBioPortal REST API (`https://www.cbioportal.org/api`): `ccle_broad_2019` (drug AUC, mRNA, mutations, CNA), `pancan_hcmi_2025` (organoid TPM, mutations, CNA), `luad_tcga_pan_can_atlas_2018`
-- `results/ext_d58_autoresearch_wave6_agir.json` (`A12`–`A33`)
+- `results/ext_d58_autoresearch_wave6_agir.json (not on main when reviewed; not opened by the script)` (`A12`–`A33`)
 - `sim/ext_pr_check.py` and `sim/check_ledger.py`
 
 ## Search record
@@ -51,3 +51,12 @@
 ## Exploratory
 
 - All outputs in `results/ext_d60_*` are `not human-checked` pure descriptive functional & cellular-attribution outputs; none are clinical statements or verdicts.
+
+## Corrections after review (2026-12-03)
+
+Re-checked by an independent read-only reviewer and the main session; none of this is a verdict.
+- Live recomputation matched all values checked (Nutlin-3a TP53 0.82094, BRAF Dabrafenib/Trametinib, RB1 Palbociclib, shield vs Cisplatin/Vorinostat, MTHFD2 vs Methotrexate/5-FU/Gemcitabine, CD8A, LOXL2 and MTHFD2 bulk-vs-culture contrasts); the shield correlations match only after the script's log2(x+1) rule. Sources are public cBioPortal endpoints only; no GDSC, DepMap or PRISM data are used. Script sha256 recomputes.
+- Section headings 'Causal Positive Benchmarks' and 'Tumor-Intrinsic Replication' are the writer's: the first are known-association positive controls in pan-cancer lines (not lineage-adjusted), the second are expression axes, not replications.
+- Pan-cancer CCLE associations are not lineage-adjusted: after subtracting lineage means (39 lineages with n >= 3) shield vs Vorinostat falls from 0.413 to 0.078 and MTHFD2 vs Methotrexate from -0.256 to -0.060. Most reported correlations are lineage effects.
+- Bulk is lung-only TCGA-LUAD (n = 510) while CCLE has 55 lineages and HCMI is mostly colorectal, esophagogastric, pancreatic and glioma, so lineage is confounded with tumour-versus-culture. The origin classes (e.g. MICROENVIRONMENT_DOMINANT_EXTRINSIC) come from writer-typed thresholds; LOXL2 is classed 'preserved' with bulk 2.5 log2 above cell lines (AUROC 0.6966, just under the 0.70 cut), and the organoid column for MTHFD2 (2.1 log2 below bulk) is ignored. They are descriptive labels, not cell-type attribution: there is no deconvolution or single-cell data.
+- MTAP expression in MTAP-deleted lines (AUROC 0.909) is a gene vs its own deletion, a positive control. The TBP 'control' for MTHFD2 vs Methotrexate (-0.19) is not null. The 'None' HCMI values for EZH2 pairs mean EZH2 was not in the retrieved HCMI set. About 30 uncorrected tests; mutation calls are any non-silent type.
