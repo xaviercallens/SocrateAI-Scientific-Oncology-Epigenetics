@@ -50,3 +50,12 @@
 ## Exploratory
 
 - All outputs in `results/ext_d55_*` are `not human-checked` pure descriptive retrieval outputs; none are verdicts or clinical statements.
+
+## Corrections after review (2026-12-03)
+
+Re-checked by an independent read-only reviewer and the main session; none of this is a verdict.
+- All headline values recompute (METABRIC crude and ER-stratified quartile gaps, Mantel-Haenszel ORs, TCGA-BRCA rows, TCGA-LUAD shield and immune AUROCs, CPTAC-LUAD, MSK-MET odds ratios, 14,354 MSK-MET patients). Script sha256 recomputes.
+- The analysis is post-hoc subgroup stratification, not a demonstrated Simpson reversal ('unmasking' is the writer's word): the crude gap is -1.1 pp, ER-negative +15.6 pp (p 0.015), ER-positive +0.6 pp, and no heterogeneity or interaction test between strata was run. The weight shift is real (ER-negative 37.6% of the top polarity quartile vs 15.4% of the bottom).
+- About 47 uncorrected p-values. The 12 METABRIC subtype-split tests would need p < 0.004 after Bonferroni; ER-negative (0.015) and Basal (0.017) do not meet it. Patients censored before 60 months are excluded from the 5-year rate; the outcome is all-cause OS.
+- Omitted TCGA-BRCA rows: Basal median split 30.159 pp (p 0.0109); LumB quartile 39.496 pp (p 0.0309, 14 vs 6 events); crude median split 3.69 pp (p 0.477). The TCGA Basal quartile gap (p 0.289) does not reach nominal significance.
+- The shield score is the mean of NRF2-target genes (SLC7A11, NQO1, GCLC), so a KEAP1/NFE2L2-mutant difference is expected by construction. KRAS-wild-type KEAP1-mutant vs triple-wild-type gives AUROC 0.879 (recomputed), so no KRAS-by-KEAP1 interaction is shown; wording that KEAP1/NFE2L2 co-mutation 'drives' the shield is not supported. 'KRAS+KEAP1' means KRAS plus KEAP1 or NFE2L2, any non-silent call (includes STK11 triple, n = 35). MSK-MET odds ratios are co-occurrence in a panel cohort, not mechanism.
