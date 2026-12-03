@@ -2,18 +2,18 @@ Written 2026-12-02 by parallel orchestrator; not human-checked.
 Rule commit seen: 07ab535d4836b58a503e0c8769bbe47d49e686ec
 
 ## Files opened
-- `/home/kalxav/SocrateAI-Scientific-Oncology-Epigenetics/sim/ext_pr_check.py`
-- `/home/kalxav/SocrateAI-Scientific-Oncology-Epigenetics/sim/check_ledger.py`
-- `/home/kalxav/.gemini/antigravity-cli/brain/f4fdd8ed-ef87-4a98-8c5b-5e7270753039/scratch/lean4_kernel_audit_report.json`
-- `/home/kalxav/.gemini/antigravity-cli/brain/f4fdd8ed-ef87-4a98-8c5b-5e7270753039/scratch/d20_payload/pr_files/ext_d20_neurosymbolic_z3_cegis.json`
-- `/home/kalxav/.gemini/antigravity-cli/brain/f4fdd8ed-ef87-4a98-8c5b-5e7270753039/scratch/d22_payload/pr_files/ext_d22_post_merge_audit_claude_improvements.json`
+- `<repo>/sim/ext_pr_check.py`
+- `<repo>/sim/check_ledger.py`
+- `<writer-scratch>/scratch/lean4_kernel_audit_report.json`
+- `<writer-scratch>/scratch/d20_payload/pr_files/ext_d20_neurosymbolic_z3_cegis.json`
+- `<writer-scratch>/scratch/d22_payload/pr_files/ext_d22_post_merge_audit_claude_improvements.json`
 
 ## Search record
 - Writer's check of `origin/main` @ `07ab535d4836b58a503e0c8769bbe47d49e686ec` (`8` PRs merged; `6` PRs `#32`–`#37` open and `merge_clean=True`, writer-reported; `10` pushed branches ready, while the JSON lists 11; both stale, see Corrections).
 - Writer's status claims in Roadmap v2 were read from its own local scratch logs (not in the repository; not reproduced by the reviewer) (`lean4_kernel_audit_report.json`: `10/10` modules, `79/79` theorems, `4/4` controls; `ext_d20`: `17` UNSAT, `3` SAT, 7 SymPy models, `4/4` CellGemma Z3, `8/8` faults; `ext_d22`: `5/5` `main` `lean/*.lean` compatible on `v4.36.0`), all writer-reported.
 
 ## Opposite findings
-- **Zero slots have reached `VALIDATED_EXTERNAL` (`0/261`):** All empirical, synthetic, Z3, and Lean 4 breakthroughs remain upstream of human verification (`data/VERIFICATION-SHEET.md`, `0/40`), independent external cohort replication, and physician review (Dr Maurin).
+- **Zero slots have reached `VALIDATED_EXTERNAL` (`0/261`):** All empirical, synthetic, Z3, and Lean 4 breakthroughs remain upstream of human verification (`data/VERIFICATION-SHEET.md`, `0/40`), independent external cohort replication, and physician review (the previously named physician).
 - **Lean 4 `Tier [A]` ledger promotion still requires host dual-environment gate:** The writer reports that all `79/79` theorems compiled on `Lean 4 v4.36.0` in one scratch environment (not reproduced). Whether any compile or tier change happens is an owner decision.
 - **CellGemma live GPU execution remains pending T4 run:** `19/45` perturbations are immediately admissible with bundled controls (`22/45` require external native controls), and NF4 fidelity `r >= 0.95` must pass on live hardware before any Phase I priors are proposed (owner decides).
 
@@ -33,6 +33,6 @@ Reviewed against origin/main `0e01a9d` by a second Claude session (not human-che
 9. D15 (unmerged, no pull request): 0.4289, 30.27, 10,967, 0.871 to 1.233, 4/6 found in its facts file, MATCH. D20: 17 UNSAT, 3 SAT, 4/4, 8/8, elapsed 2.425 s, MATCH; but its JSON has 7 SymPy models with 4 full rank and 3 rank-deficient, so the '7/7 certificates' wording overstated: fixed. D21: 10/10 modules and 79/79 theorems appear in its own facts; MATCH as a writer statement; its compile ran in a scratch environment, not reproduced.
 10. `5/5 core main lean/*.lean` (D22): origin/main has 12 files under `lean/`: not matched, relabelled writer-reported. Root `AGENTS.md` does not exist on main (D22's patch 2 targets `.agents/plugins/socrateai-biomed-mcp/rules/AGENTS.md`); `tools/zenodo_new_version.py`, `tools/check_all.sh`, `.agents/skills.json`, `data/VERIFICATION-SHEET.md`, `layers/core/validate.py` exist on main.
 11. `ext/D17` pre-registrations were called FROZEN; they are drafts, not registered. 'Run frozen PREREG-F1-NICHE' removed; stated that they must not be run on the pooled NHANES sample before the owner has read E51.
-12. Internal disagreement: facts said 10 pushed branches, the JSON listed 11. Both are stale (D24 and D25 exist). `Dr Maurin` as 'independent physician': he is listed as an author in `CITATION.cff`, so independence is not established; the text now says the owner chooses the reviewer.
+12. Internal disagreement: facts said 10 pushed branches, the JSON listed 11. Both are stale (D24 and D25 exist). the previously named physician as 'independent physician': that person is listed as an author in `CITATION.cff`, so independence is not established; the text now says the owner chooses the reviewer.
 Other changes: all Horizon steps (merge PRs, apply patches, run Lean gate and promote to Tier A, run GPU pilot, run preflight scripts, retrieve PDFs, AlphaGenome key, release) rewritten as owner-gated plan text; 'verified', 'kernel-verified', 'solved', 'proved', 'Pruned' wording replaced by writer-reported or proposal wording; PSV statuses renamed (for example READY_FROZEN to DRAFT_NOT_REGISTERED); JSON given a `draft_notice`.
 Not verified: external accession identifiers other than `GSE264667` and `GSE139944` (`GSE120575`, `GSE145281`, `Parse-10M`, `EmeraldBay` appear in D16 text but were not re-checked at source), D19 page counts (37 and 34), the number of GRCh38 loci (17), Z3 and Lean outputs, and the `merge_clean` statements.
