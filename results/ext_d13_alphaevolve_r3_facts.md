@@ -123,8 +123,8 @@ Honest negative results, rejected variants, and structural ceilings discovered i
 4. **Synthetic Asimov and WLS floors are optimistic lower bounds:** Real `MSK-MET` survival models have therapy-line confounding (`ESR1` in treated breast cancer per `D9`), real `F7` biopsies have spatial patch-size sampling error and multi-gene competition (`FAT1`, `TP53`, `NOTCH1`), and real `U1ab` single-cell sequencing carries donor-level random effects (nested colonies within donors) that inflate effective sample-size floors above independent-cell `N = 20`.
 
 ## Exploratory
-Not requested, exploratory (cannot change any frozen rule; all are hypotheses about synthetic results):
-- Hypothesis: a within-cancer-type `S3` stage-mortality design with measured `FGA` might be considered once an independent cohort with `>= 120–180` events per stratum exists. This is a design idea only, not a recommendation about any frozen test.
+Not requested, exploratory (cannot change any registered rule; all are hypotheses about synthetic results):
+- Hypothesis: a within-cancer-type `S3` stage-mortality design with measured `FGA` might be considered once an independent cohort with `>= 120–180` events per stratum exists. This is a design idea only, not a recommendation about any registered test.
 - Hypothesis: paired protective plus precancerous clone-area sequencing (`NOTCH1` + `TP53`) might make normal-tissue competition (`U3`) testable at donor counts near `N = 30`; this holds only inside the synthetic model.
 - Hypothesis: splitting continuous division-independent change (`U1a`) from episodic jumps (`U1b`, `+1,034` / `+1,251`) might reconcile the `U1` and `U6` tensions; `>= 20–40` single-cell genomes per state gave `>= 80%` synthetic power. The `12x variance inflation` figure is writer-reported and unverified.
 
