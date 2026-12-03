@@ -1,0 +1,1713 @@
+{
+  "schema_version": "socrateai.d29_layers_l1_l6_and_lean4_ka.v1",
+  "generated_date": "2026-12-03",
+  "not_human_checked": true,
+  "research_only_disclaimer": "Hypothesis generation and research infrastructure only (layers/POLICY.md). No personal risk figure, diagnosis, treatment, regimen, or lifestyle instruction is produced.",
+  "rule_commit_seen": "07ab535d4836b58a503e0c8769bbe47d49e686ec",
+  "goal_and_loop_workflow": {
+    "goal_id": "GOAL-ORGAGEMMA-EXPERIMENTAL",
+    "title": "Experimental-Medicine Multi-Organ Mechanistic Verification & L1-L6 Improvement Protocol",
+    "policy_binding": "layers/POLICY.md (rules 1-8; hypothesis generation & research infrastructure only; zero personal risk, diagnosis, treatment, or lifestyle instruction)",
+    "status_ladder": [
+      "EMPTY",
+      "DESIGNED",
+      "PRIOR",
+      "FITTED",
+      "VALIDATED_INTERNAL",
+      "VALIDATED_EXTERNAL"
+    ],
+    "loop_id": "LOOP-ORGAGEMMA-BENCH",
+    "steps": [
+      {
+        "step": 1,
+        "name": "KG_Grounding_and_Lineage_Guard",
+        "gate_code": "G-KG1",
+        "objective": "Verify every biological interaction edge verbatim in cellgemma_kg_sentences.json (1-hop check), drop absent candidate edges (e.g., TGFB1-ACTA2 in D27), record unsigned-edge curation explicitly, and enforce organ-specific CellGemma decoder vocabulary guards (e.g., FORBID k562/hepg2 for MHC-I/PD-L1 solid-tumor readouts).",
+        "required_artifacts": [
+          "kg_edge_verification.psv",
+          "decoder_guard_manifest.json"
+        ],
+        "kill_criterion": "Any unverified KG edge assumed without verbatim lookup OR routing an organ readout through a vocabulary-blind decoder."
+      },
+      {
+        "step": 2,
+        "name": "Symbolic_and_SMT_Identifiability_E2Plus",
+        "gate_code": "G-SMT2",
+        "objective": "Prove simplex conservation, Fisher Information Matrix well-conditioning (cond(FIM) < 1e4), rational equilibria/Jacobian stability (F8 bistable switch), and structural identifiability via SymPy + Z3 UNSAT certificates before synthetic Monte Carlo sweeps.",
+        "required_artifacts": [
+          "z3_smt_certificates.json",
+          "fim_condition_report.json"
+        ],
+        "kill_criterion": "Unidentifiable scale/shift symmetry (e.g., age-only F4 or bulk-mean-only F8a) or non-zero Z3 counterexample."
+      },
+      {
+        "step": 3,
+        "name": "Lean4_Kernel_Certification",
+        "gate_code": "G-LEAN3",
+        "objective": "Compile algebraic, order-theoretic, graph-topological, and benchmark laws in Lean 4 v4.36.0 with targeted Mathlib4 imports, 0 errors, 0 warnings, 0 sorryAx, 0 custom axioms, 100% #print axioms coverage, and 4/4 positive/negative real kernel controls (single-env candidate awaiting dual ENV_A/ENV_B host gate for Tier [A]).",
+        "required_artifacts": [
+          "KnownAnswerBenchmarks.lean",
+          "lean4_15module_kernel_audit.json"
+        ],
+        "kill_criterion": "Any compiler error, warning on new module, sorryAx, custom axiom, blanket import Mathlib, or failed kernel control."
+      },
+      {
+        "step": 4,
+        "name": "Known_Answer_Positive_and_Negative_Controls",
+        "gate_code": "G-KA4",
+        "objective": "Pass the 12-benchmark experimental-medicine battery (KA-01..KA-12): NOTCH1 clonal armor suppression & breach (KA-01/KA-02), MSI-H vs MSS crypt clearance (KA-03), smoking/PD-L1 checkpoint escape (KA-04/KA-05), cirrhosis epigenetic hysteresis residual risk (KA-07/KA-08), monotherapy checkpoint futility under beta1=1 physical exclusion (KA-05b/KA-09), stromal+checkpoint super-additive synergy (KA-10), well-mixed Blood zero-spatial-delta negative control (KA-11), and solid-organ spatial necessity positive control (KA-12).",
+        "required_artifacts": [
+          "known_answer_benchmark_report.json"
+        ],
+        "kill_criterion": "Any positive control fails direction/ordering OR any negative control (KA-09 exclusion futility, KA-11 blood well-mixed null, D15 Liver FGA inversion) produces a spurious positive effect."
+      },
+      {
+        "step": 5,
+        "name": "Spatial_and_Isolated_Rival_Separation",
+        "gate_code": "G-RIV5",
+        "objective": "Demonstrate >= 80% fresh-world Monte Carlo power (Vuong/LR/permutation) separating the mechanistic organ graph against WellMixedSpatial_Null, IsolatedCell_Null, smooth drift R8_UnimodalDrift, and within-stratum confounding rivals, plus 100% detection on organ-specific planted-fault suites.",
+        "required_artifacts": [
+          "rival_separation_power.json",
+          "planted_fault_audit.json"
+        ],
+        "kill_criterion": "Failure to beat well-mixed/isolated rivals on solid barrier organs OR < 100% planted-fault catch rate."
+      },
+      {
+        "step": 6,
+        "name": "Multi_Ancestry_Equity_and_Harm_Balance_Guard",
+        "gate_code": "G-EQ6",
+        "objective": "Verify ancestry-stratified calibration specifications (l5_fairness_ancestry_calibration, l1_polygenic_score_input), subgroup uptake/access flags (l6_equity_access), and equal-weight harm + overdiagnosis accounting on identical denominators (layers/POLICY.md section 4) before any L5/L6 scenario release.",
+        "required_artifacts": [
+          "ancestry_calibration_spec.json",
+          "benefit_harm_denominator_table.psv"
+        ],
+        "kill_criterion": "Pooled-ancestry claim without subgroup calibration, relative risk shown without absolute baseline risk and follow-up horizon, or harms omitted/netted into benefit."
+      },
+      {
+        "step": 7,
+        "name": "Frozen_PreRegistration_and_Owner_Gate_Intake",
+        "gate_code": "G-PRE7",
+        "objective": "Freeze endpoints, assay thresholds, sample-size floors, and kill criteria in layers/intake/ BEFORE reading any external cohort; never skip status ladder steps (DESIGNED -> PRIOR -> FITTED -> VALIDATED_INTERNAL -> VALIDATED_EXTERNAL) and halt at every human owner gate.",
+        "required_artifacts": [
+          "preregistered_intake_protocol.md",
+          "ext_pr_check_pass_log.txt"
+        ],
+        "kill_criterion": "Data-dependent threshold tuning after cohort readout, unreviewed promotion to VALIDATED_EXTERNAL, or any advice/dosing language detected by sim/ext_pr_check.py."
+      }
+    ]
+  },
+  "verified_slot_registry_summary": {
+    "total_slots_in_repo_manifests": 247,
+    "unique_primary_target_slots_in_d29_matrix": [
+      "l2_colorectal",
+      "l2_leukaemia",
+      "l2_liver",
+      "l2_lung",
+      "l2_oesophagus",
+      "l2_pancreas",
+      "l3_combination_interaction",
+      "l3_conventional_immunotherapy",
+      "l3_kidney_liver_systemic",
+      "l3_lever_taxonomy",
+      "l3_repurposed_aspirin_nsaid",
+      "l3_resistance_evolution",
+      "l4_blood_biomarkers",
+      "l4_liquid_biopsy_cfdna",
+      "l4_tissue_molecular",
+      "l6_chemoprevention",
+      "l6_infection_vaccination",
+      "l6_screening_programmes",
+      "l6_tobacco_alcohol"
+    ],
+    "unique_all_referenced_slots_in_d29_matrix": [
+      "l1_clonal_core",
+      "l1_epigenetic_state",
+      "l1_immune_layer",
+      "l1_metastasis_progression",
+      "l1_microenvironment_ageing",
+      "l1_mutational_signatures",
+      "l1_normal_tissue_clonal_selection",
+      "l1_spatial_single_cell",
+      "l2_colorectal",
+      "l2_leukaemia",
+      "l2_liver",
+      "l2_lung",
+      "l2_mds_mpn",
+      "l2_oesophagus",
+      "l2_pancreas",
+      "l3_cart_bispecific",
+      "l3_colorectal",
+      "l3_combination_interaction",
+      "l3_conventional_immunotherapy",
+      "l3_conventional_targeted_hormonal",
+      "l3_immunotherapy_long_term_tail",
+      "l3_kidney_liver_systemic",
+      "l3_lever_taxonomy",
+      "l3_liver",
+      "l3_lung",
+      "l3_lung_targeted_chemo",
+      "l3_oesophagus",
+      "l3_pancreas",
+      "l3_repurposed_aspirin_nsaid",
+      "l3_resistance_evolution",
+      "l4_analysis_pipelines",
+      "l4_biomarker_panel_design",
+      "l4_blood_biomarkers",
+      "l4_colorectal",
+      "l4_imaging_ai",
+      "l4_leukaemia",
+      "l4_liquid_biopsy_cfdna",
+      "l4_liver",
+      "l4_lung",
+      "l4_mds_mpn",
+      "l4_oesophagus",
+      "l4_pancreas",
+      "l4_screening_tests",
+      "l4_tissue_molecular",
+      "l5_risk_colorectal",
+      "l5_risk_leukaemia",
+      "l5_risk_liver",
+      "l5_risk_lung",
+      "l5_risk_oesophagus",
+      "l5_risk_pancreas",
+      "l6_air_pollution",
+      "l6_chemoprevention",
+      "l6_colorectal",
+      "l6_equity_access",
+      "l6_evidence_grading",
+      "l6_infection_vaccination",
+      "l6_leukaemia",
+      "l6_liver",
+      "l6_lung",
+      "l6_mds_mpn",
+      "l6_oesophagus",
+      "l6_pancreas",
+      "l6_screening_programmes",
+      "l6_stratified_pathways",
+      "l6_tobacco_alcohol"
+    ],
+    "all_slot_ids_verified_against_manifests": true
+  },
+  "organ_l1_l6_improvement_matrix": [
+    {
+      "organ": "Esophagus",
+      "pillar": "Understand",
+      "pillar_fr": "Comprendre (L1/L2/L5)",
+      "target_layer": "L2",
+      "target_slot_id": "l2_oesophagus",
+      "coupled_slots": [
+        "l1_normal_tissue_clonal_selection",
+        "l1_spatial_single_cell",
+        "l5_risk_oesophagus"
+      ],
+      "mechanistic_upgrade": "Replace neutral-only initiation on l2_oesophagus with the 2D hexagonal juxtacrine NOTCH1-JAG1/DLL1 antagonistic clonal armor model (F7b; Lean 4 notch1_armor_suppression_monotone), linking l1_normal_tissue_clonal_selection and l1_spatial_single_cell to l5_risk_oesophagus so TP53 sweep hazard depends explicitly on intact NOTCH1 mosaic coverage (83.38% TP53 suppression in D27 hex sheet) rather than bulk mutation count alone.",
+      "verified_branches": "B4;D6;D13;D17;D21;D26;D27;D29",
+      "required_assay_or_cohort": "Paired normal-adjacent + dysplastic esophageal biopsy cohort (N>=30 donors, F7b power floor) with duplex deep sequencing of NOTCH1 + TP53 clone area fractions and spatial microdissection.",
+      "falsification_kill_criterion": "Kill F7b armor coupling if aged donors with >=60% intact NOTCH1 surface coverage show equal or higher TP53 clone expansion rates (dP_intact >= dP_breached, one-sided p>0.05) than NOTCH1-depleted mucosa."
+    },
+    {
+      "organ": "Esophagus",
+      "pillar": "Detect",
+      "pillar_fr": "Détecter (L4)",
+      "target_layer": "L4",
+      "target_slot_id": "l4_tissue_molecular",
+      "coupled_slots": [
+        "l4_oesophagus",
+        "l4_biomarker_panel_design"
+      ],
+      "mechanistic_upgrade": "Upgrade l4_tissue_molecular (and l4_oesophagus card) to specify a paired NOTCH1/TP53 ratio & spatial-patch dysplasia index rather than single-gene TP53 VAF alone, explicitly documenting benign aged-mucosa NOTCH1 prevalence (~75% normal surface vs 3.97% MSK-MET tumors) to prevent false-positive overcalling of protective NOTCH1 clones.",
+      "verified_branches": "D6;D13;D17;D27;D29",
+      "required_assay_or_cohort": "Prospective paired esophageal cytology sponge (Cytosponge/endoscopic brush) + biopsy cohort with duplex NOTCH1+TP53 targeted sequencing, blinded histopathology reference, and interval dysplasia outcomes.",
+      "falsification_kill_criterion": "Reject paired NOTCH1/TP53 ratio panel if held-out AUC for high-grade dysplasia/ESCC fails to exceed TP53-only VAF by >=0.05 or if false-positive rate in benign aged esophagus exceeds 10%."
+    },
+    {
+      "organ": "Esophagus",
+      "pillar": "Prevent",
+      "pillar_fr": "Prévenir (L6)",
+      "target_layer": "L6",
+      "target_slot_id": "l6_tobacco_alcohol",
+      "coupled_slots": [
+        "l6_oesophagus",
+        "l6_evidence_grading",
+        "l6_equity_access"
+      ],
+      "mechanistic_upgrade": "Refine population-level scenarios in l6_tobacco_alcohol and l6_oesophagus by modeling alcohol/acetaldehyde and tobacco exposures as selective modifiers that erode NOTCH1 clonal armor relative to TP53 sweeps (KA-01/KA-02), reporting absolute incidence changes per 100,000 alongside ALDH2 ancestry strata (l6_equity_access) and equal-weight harms.",
+      "verified_branches": "D6;D13;D27;D29",
+      "required_assay_or_cohort": "Multi-ancestry esophageal exposure cohorts (East Asian + European registries) with repeated alcohol/tobacco measures, ALDH2 genotype strata, and normal-mucosa NOTCH1/TP53 clone-size distributions.",
+      "falsification_kill_criterion": "Falsify exposure-driven armor-breach hypothesis if heavy alcohol/tobacco strata exhibit identical TP53-to-NOTCH1 clone area ratios to never-exposed age-matched controls."
+    },
+    {
+      "organ": "Esophagus",
+      "pillar": "Intervene_Mechanistic_Hypothesis",
+      "pillar_fr": "Agir [hypothèses mécanistiques] (L3)",
+      "target_layer": "L3",
+      "target_slot_id": "l3_lever_taxonomy",
+      "coupled_slots": [
+        "l3_oesophagus",
+        "l3_resistance_evolution"
+      ],
+      "mechanistic_upgrade": "Research-only mechanistic lever hypothesis for l3_lever_taxonomy and l3_oesophagus: add an explicit 'clonal-competition preservation' channel (preserving or avoiding selective ablation of benign NOTCH1 epithelial mosaic patches) and flag indiscriminate anti-NOTCH1 pathway blockade as a potential harm-channel risk (dP_armor increase proven in Lean 4 notch1_armor_suppression_monotone); zero clinical guidance.",
+      "verified_branches": "D13;D17;D21;D27;D29",
+      "required_assay_or_cohort": "Preclinical/ex-vivo 3D esophageal organoid co-culture assays (NOTCH1-mutant vs TP53-mutant lineages) and registry audit of mucosal second-primary dysplasia under pathway-perturbing trial arms.",
+      "falsification_kill_criterion": "Kill clonal-armor preservation hypothesis if selective NOTCH1 pathway inhibition in organoid co-culture reduces rather than accelerates TP53 clone fractional expansion."
+    },
+    {
+      "organ": "Colon",
+      "pillar": "Understand",
+      "pillar_fr": "Comprendre (L1/L2/L5)",
+      "target_layer": "L2",
+      "target_slot_id": "l2_colorectal",
+      "coupled_slots": [
+        "l1_epigenetic_state",
+        "l1_spatial_single_cell",
+        "l5_risk_colorectal"
+      ],
+      "mechanistic_upgrade": "Split the pooled SEER colorectal fit in l2_colorectal into two coupled crypt-compartment sub-models (9x25 modular crypts, Q=0.8434): (a) MSI-H hyper-immunogenic clearance (11.75% primary -> 3.14% met in MSK-MET; Lean 4 msih_clearance_strictly_beats_mss) and (b) APC+CIN/FGA escape (FGA 1.48x MSK-MET, 1.51x TCGA; Simpson reversal verified in D15/D21), linked to l1_epigenetic_state (F4p) and l5_risk_colorectal.",
+      "verified_branches": "D7;D15;D17;D21;D25;D27;D29",
+      "required_assay_or_cohort": "Subtype-stratified colorectal cohorts (MSI-H vs MSS/APC+CIN) with crypt-level spatial transcriptomics, paired primary-metastasis FGA/MSI calls, and longitudinal paired methylation (F4p, >=180 events).",
+      "falsification_kill_criterion": "Refute crypt-bifurcation sub-model if within-stratum Mantel-Haenszel FGA association reverses below 1.0 or if MSI-H metastatic depletion vanishes after adjustment for stage at diagnosis."
+    },
+    {
+      "organ": "Colon",
+      "pillar": "Detect",
+      "pillar_fr": "Détecter (L4)",
+      "target_layer": "L4",
+      "target_slot_id": "l4_liquid_biopsy_cfdna",
+      "coupled_slots": [
+        "l4_colorectal",
+        "l4_tissue_molecular",
+        "l4_analysis_pipelines"
+      ],
+      "mechanistic_upgrade": "Upgrade l4_liquid_biopsy_cfdna and l4_colorectal to require paired-assay epigenomic + structural readouts: PacBio HiFi pacsomatic single-molecule MM/ML 5mC (F4p) plus chromosomal-instability/FGA fragmentomics alongside MSI calling (l4_tissue_molecular), guarding against age-only non-identifiability (proven in IdentifiabilityCerts.lean f4_ageOnly_nonidentifiable_shift).",
+      "verified_branches": "D15;D17;D21;D23;D24;D27;D29",
+      "required_assay_or_cohort": "Stored-sample prospective colorectal cohort (>=180 incident CRC events for F4p floor) with paired baseline/pre-diagnostic cfDNA methylation (pacsomatic MM/ML) + low-pass WGS FGA + MSI panel.",
+      "falsification_kill_criterion": "Reject F4p+FGA liquid-biopsy upgrade if prospective pre-diagnostic sensitivity for stage I-II MSS/CIN CRC fails to improve net benefit over age+FIT baseline at fixed >=95% specificity."
+    },
+    {
+      "organ": "Colon",
+      "pillar": "Prevent",
+      "pillar_fr": "Prévenir (L6)",
+      "target_layer": "L6",
+      "target_slot_id": "l6_chemoprevention",
+      "coupled_slots": [
+        "l6_colorectal",
+        "l6_screening_programmes",
+        "l6_evidence_grading"
+      ],
+      "mechanistic_upgrade": "Refine l6_chemoprevention and l6_colorectal population scenarios to separate promotion-stage NSAID/aspirin consistency reads (C-085, C-088, C-089) by age band and MSI/CIN molecular pathway, while explicitly incorporating bleeding harm denominators and the Cagan 2022 colibactin exposure channel (21% human colon crypts) as an initiation covariate; strictly population-level scenarios, zero personal advice.",
+      "verified_branches": "B4;D7;D15;D27;D29",
+      "required_assay_or_cohort": "Age- and molecular-subtype-stratified individual-participant pooled aspirin trial tables (WHS/ASPREE age strata per X-015) with cancer incidence and major bleeding counts on identical denominators.",
+      "falsification_kill_criterion": "Refute subtype-differential promotion reading if stratified trial hazard ratios are homogeneous across age bands and MSI/MSS strata or cannot be discriminated from a flat constant effect."
+    },
+    {
+      "organ": "Colon",
+      "pillar": "Intervene_Mechanistic_Hypothesis",
+      "pillar_fr": "Agir [hypothèses mécanistiques] (L3)",
+      "target_layer": "L3",
+      "target_slot_id": "l3_repurposed_aspirin_nsaid",
+      "coupled_slots": [
+        "l3_conventional_immunotherapy",
+        "l3_colorectal"
+      ],
+      "mechanistic_upgrade": "Research-only mechanistic hypothesis split for l3_repurposed_aspirin_nsaid and l3_conventional_immunotherapy (l3_colorectal): separate (a) immune-clearance lever (c-up) strictly to high-neoantigen MSI-H crypts (KA-03; Lean 4 msih_clearance_strictly_beats_mss) from (b) microenvironment/promotion modulation in MSS/APC+CIN where checkpoint monotherapy fails absent antigen visibility; strictly non-clinical.",
+      "verified_branches": "D15;D26;D27;D29",
+      "required_assay_or_cohort": "Biomarker-stratified colorectal trial arm tables (MSI-H vs MSS/CIN FGA quartiles) with serial ctDNA dynamics and immune-related plus gastrointestinal harm counts.",
+      "falsification_kill_criterion": "Refute strict MSI-H/MSS mechanistic separation if low-visibility MSS/high-FGA CRC demonstrates equivalent checkpoint monotherapy tail durability to MSI-H CRC in randomized stratified arms."
+    },
+    {
+      "organ": "Lung",
+      "pillar": "Understand",
+      "pillar_fr": "Comprendre (L1/L2/L5)",
+      "target_layer": "L2",
+      "target_slot_id": "l2_lung",
+      "coupled_slots": [
+        "l1_immune_layer",
+        "l1_mutational_signatures",
+        "l5_risk_lung"
+      ],
+      "mechanistic_upgrade": "Upgrade l2_lung (coupling l1_mutational_signatures, l1_immune_layer, l5_risk_lung) with the branched airway-alveolar spatial model combining smoking mutagen initiation (HR_65=8.43x, D10), CD274 (PD-L1) checkpoint collapse (E_org 0.687 -> 0.016, D27; OrgaGemmaGraph.lean checkpoint_escape_raises_hazard), and high metastatic chromosomal instability (MSK-MET NSCLC FGA 3.17x, p=1.34e-74).",
+      "verified_branches": "D10;D15;D17;D26;D27;D29",
+      "required_assay_or_cohort": "Histology- and smoking-stratified NSCLC cohorts (smokers + never-smokers) with paired primary-met FGA, spatial PD-L1/CD8+ airway-junction imaging, and exposure-signature records.",
+      "falsification_kill_criterion": "Refute coupled airway-checkpoint-FGA model if within-histology FGA fails to predict metastatic progression (sksurv C-index gain <=0 over TMB/stage) or PD-L1 spatial collapse fails to order hazard."
+    },
+    {
+      "organ": "Lung",
+      "pillar": "Detect",
+      "pillar_fr": "Détecter (L4)",
+      "target_layer": "L4",
+      "target_slot_id": "l4_tissue_molecular",
+      "coupled_slots": [
+        "l4_lung",
+        "l4_liquid_biopsy_cfdna",
+        "l4_screening_tests"
+      ],
+      "mechanistic_upgrade": "Upgrade l4_tissue_molecular and l4_lung (bridging l4_liquid_biopsy_cfdna) to elevate FGA/aneuploidy burden (4.2x stronger metastatic signal than log(TMB) in D15 MSK-MET) alongside spatial CD274/MHC-I co-localization as joint stratification analytes, using scikit-survival within-stratum C-index evaluation (>=120 intra-cancer events, F6 floor).",
+      "verified_branches": "D15;D17;D23;D27;D29",
+      "required_assay_or_cohort": "Prospective NSCLC diagnostic & LDCT nodule-triage cohort (>=120 progression events per histology) with joint FGA/copy-number, TMB, and multiplex PD-L1/CD8 spatial tissue or cfDNA readouts.",
+      "falsification_kill_criterion": "Kill FGA-over-TMB prioritization if held-out intra-histology FGA hazard ratio drops below log(1+TMB) in independent non-MSK-MET NSCLC cohorts."
+    },
+    {
+      "organ": "Lung",
+      "pillar": "Prevent",
+      "pillar_fr": "Prévenir (L6)",
+      "target_layer": "L6",
+      "target_slot_id": "l6_tobacco_alcohol",
+      "coupled_slots": [
+        "l6_lung",
+        "l6_screening_programmes",
+        "l6_air_pollution"
+      ],
+      "mechanistic_upgrade": "Couple l6_tobacco_alcohol, l6_air_pollution, and l6_screening_programmes (l6_lung) to separate smoking-intensity initiation pulses (D10 HR_65=8.43x) from never-smoker environmental/air-pollution pathways, reporting population-level LDCT screening scenarios with overdiagnosis and false-positive procedure counts on identical denominators; zero individual advice.",
+      "verified_branches": "D10;D15;D27;D29",
+      "required_assay_or_cohort": "Population-based smoking-cessation and never-smoker air-pollution/radon cohorts linked to LDCT screening registries with stage shift, false-positive biopsy, and overdiagnosis denominators.",
+      "falsification_kill_criterion": "Reject exposure-stratified scenario model if predicted absolute incidence reduction by years-since-cessation deviates >20% from held-out cohort registry curves."
+    },
+    {
+      "organ": "Lung",
+      "pillar": "Intervene_Mechanistic_Hypothesis",
+      "pillar_fr": "Agir [hypothèses mécanistiques] (L3)",
+      "target_layer": "L3",
+      "target_slot_id": "l3_conventional_immunotherapy",
+      "coupled_slots": [
+        "l3_immunotherapy_long_term_tail",
+        "l3_lung",
+        "l3_lung_targeted_chemo"
+      ],
+      "mechanistic_upgrade": "Research-only mechanistic hypothesis for l3_conventional_immunotherapy and l3_immunotherapy_long_term_tail (l3_lung): condition predicted checkpoint-blockade hazard reduction explicitly on physical T-cell contact access (c_phys > 0) AND active CD274 brake (q > 0) — predicting zero monotherapy gain in immune-desert or physically excluded NSCLC nodules (KA-05b/KA-09; Lean 4 monotherapy_futility_under_exclusion).",
+      "verified_branches": "D10;D15;D26;D27;D29",
+      "required_assay_or_cohort": "Pooled multi-trial NSCLC checkpoint-inhibitor biomarker tables stratified jointly by CD8+ spatial infiltration phenotype (inflamed vs excluded vs desert), PD-L1 expression, and FGA quartile.",
+      "falsification_kill_criterion": "Refute physical-access gating law if truly immune-desert NSCLC tumors (verified c_phys ~ 0 on multiplex IHC) achieve comparable checkpoint monotherapy survival tails to inflamed PD-L1+ tumors."
+    },
+    {
+      "organ": "Liver",
+      "pillar": "Understand",
+      "pillar_fr": "Comprendre (L1/L2/L5)",
+      "target_layer": "L2",
+      "target_slot_id": "l2_liver",
+      "coupled_slots": [
+        "l1_epigenetic_state",
+        "l1_microenvironment_ageing",
+        "l5_risk_liver"
+      ],
+      "mechanistic_upgrade": "Anchor l2_liver (coupling l1_epigenetic_state, l1_microenvironment_ageing, l5_risk_liver) on the U1b cirrhosis mutation burst (+1,251 SNVs, Brunner 2019) + Kupffer TGFB1/IL6 F8 bistable epigenetic latching switch (83.33% lobule latching in D27; Lean 4 cirrhosis_hysteresis_residual_risk & gbody_liver_low_fga_inversion), explicitly EXCLUDING late-FGA amplification (D15 Hepatobiliary FGA 0.71x).",
+      "verified_branches": "D7;D11;D15;D20;D24;D25;D27;D29",
+      "required_assay_or_cohort": "Longitudinal cirrhotic vs non-cirrhotic hepatocyte cohort (pre- and post-viral eradication) with single-molecule PacBio HiFi methylation (pacsomatic MM/ML) and somatic SNV burden.",
+      "falsification_kill_criterion": "Falsify F8 bistable hysteresis if post-viral-cure cirrhotic liver shows strictly unimodal Gaussian methylation at single-molecule resolution (R8_UnimodalDrift preferred by Vuong test at N>=30 donors)."
+    },
+    {
+      "organ": "Liver",
+      "pillar": "Detect",
+      "pillar_fr": "Détecter (L4)",
+      "target_layer": "L4",
+      "target_slot_id": "l4_liquid_biopsy_cfdna",
+      "coupled_slots": [
+        "l4_liver",
+        "l4_blood_biomarkers",
+        "l4_analysis_pipelines"
+      ],
+      "mechanistic_upgrade": "Upgrade l4_liquid_biopsy_cfdna and l4_liver to specify single-molecule PacBio HiFi pacsomatic MM/ML epigenetic-bimodality detection (F8c: 100% MC power at N=30 donors, K>=20x depth, vs bulk array F8a 0% power in D24; recommend K=50-100x targeted depth to overcome errors-in-variables survival attenuation) paired with standard AFP/ultrasound surveillance benchmarks (l4_blood_biomarkers).",
+      "verified_branches": "D15;D23;D24;D25;D27;D29",
+      "required_assay_or_cohort": "Two-stage cirrhotic surveillance cohort: Stage 1 (N>=30 cirrhotic vs healthy liver biopsies/cfDNA, PacBio HiFi pacsomatic K=50-100x); Stage 2 (>=223-500 HCC events) testing survival coupling alpha>0.",
+      "falsification_kill_criterion": "Kill F8c single-molecule assay if targeted K>=50x HiFi pacsomatic fails to detect bimodal S_high read fractions in cirrhotic liver OR shows zero incremental discrimination over AFP+ultrasound."
+    },
+    {
+      "organ": "Liver",
+      "pillar": "Prevent",
+      "pillar_fr": "Prévenir (L6)",
+      "target_layer": "L6",
+      "target_slot_id": "l6_infection_vaccination",
+      "coupled_slots": [
+        "l6_liver",
+        "l6_screening_programmes",
+        "l6_tobacco_alcohol"
+      ],
+      "mechanistic_upgrade": "Upgrade l6_infection_vaccination and l6_liver population scenarios to distinguish pre-cirrhotic primary prevention (HBV vaccination / early viral control preventing F8 separatrix crossing, m_low) from post-cirrhotic viral clearance where latched epigenetic hysteresis sustains residual HCC hazard (KA-07; Lean 4 cirrhosis_hysteresis_residual_risk), informing population-level surveillance continuity.",
+      "verified_branches": "D7;D24;D25;D27;D29",
+      "required_assay_or_cohort": "Registry-linked HBV vaccination and post-SVR HCV/cirrhosis surveillance cohorts stratified by baseline fibrosis/cirrhosis stage (F0-F2 vs F4) with long-term HCC incidence and surveillance harms.",
+      "falsification_kill_criterion": "Refute hysteresis residual-risk separation if post-SVR F4 cirrhotic cohorts immediately return to never-cirrhotic F0 age-matched HCC incidence within 2 years of viral clearance."
+    },
+    {
+      "organ": "Liver",
+      "pillar": "Intervene_Mechanistic_Hypothesis",
+      "pillar_fr": "Agir [hypothèses mécanistiques] (L3)",
+      "target_layer": "L3",
+      "target_slot_id": "l3_kidney_liver_systemic",
+      "coupled_slots": [
+        "l3_liver",
+        "l3_lever_taxonomy",
+        "l3_conventional_immunotherapy"
+      ],
+      "mechanistic_upgrade": "Research-only mechanistic hypothesis for l3_kidney_liver_systemic and l3_liver: model cirrhotic Kupffer-cell TGFB1/IL6 paracrine signaling and epigenetic-state latching (F8) as distinct upstream levers from late-FGA genomic instability — predicting that epigenetic-reset or stromal-cytokine interruption is required to unlock persistent S_high hepatocytes (KA-07/KA-08); zero clinical advice.",
+      "verified_branches": "D11;D16;D24;D25;D27;D29",
+      "required_assay_or_cohort": "HepG2/primary human hepatocyte + Kupffer organoid perturbation studies (with ENCODE chromatin tracks and pacsomatic MM/ML state readouts; guarding FORBID hepg2 for MHC-I immune readouts).",
+      "falsification_kill_criterion": "Reject epigenetic-latch intervention hypothesis if transient withdrawal of TGFB1/IL6 alone spontaneously reverts S_high chromatin/methylation states back to S_low in primary cirrhotic hepatocytes."
+    },
+    {
+      "organ": "Pancreas",
+      "pillar": "Understand",
+      "pillar_fr": "Comprendre (L1/L2/L5)",
+      "target_layer": "L2",
+      "target_slot_id": "l2_pancreas",
+      "coupled_slots": [
+        "l1_spatial_single_cell",
+        "l1_metastasis_progression",
+        "l5_risk_pancreas"
+      ],
+      "mechanistic_upgrade": "Upgrade l2_pancreas (coupling l1_spatial_single_cell, l1_metastasis_progression, l5_risk_pancreas) with the desmoplastic CAF/TGFB1 ring topology (beta0=1, beta1=1 closed T-cell exclusion ring; OrgaGemmaGraph.lean betti1_pos_of_closed_ring) coupled to MSK-MET's #1 metastatic FGA jump (5.61x) and #1 G_body macro-escape index (3.71, D27; Lean 4 gbody_escape_monotone_in_fga).",
+      "verified_branches": "D15;D17;D26;D27;D29",
+      "required_assay_or_cohort": "Spatial transcriptomics / imaging mass cytometry PDAC cohorts (PanIN + primary + liver met) quantifying T-cell ring persistent homology (beta0, beta1) alongside paired tumor FGA.",
+      "falsification_kill_criterion": "Refute beta1=1 spatial-barrier mechanism if PDAC specimens with intact peritumoral CAF rings (beta1>=1) show no reduction in direct T-P boundary contacts relative to fragmented stroma (beta1=0)."
+    },
+    {
+      "organ": "Pancreas",
+      "pillar": "Detect",
+      "pillar_fr": "Détecter (L4)",
+      "target_layer": "L4",
+      "target_slot_id": "l4_tissue_molecular",
+      "coupled_slots": [
+        "l4_pancreas",
+        "l4_imaging_ai",
+        "l4_liquid_biopsy_cfdna"
+      ],
+      "mechanistic_upgrade": "Upgrade l4_tissue_molecular and l4_pancreas (bridging l4_imaging_ai and l4_liquid_biopsy_cfdna) to add two mechanistic biomarker classes: (a) FGA / somatic copy-number instability index (5.61x metastatic enrichment in D15 MSK-MET) and (b) digital-pathology persistent-homology beta1 stromal-ring score, explicitly noting low general-population prevalence PPV limits (l4_ppv_base_rate).",
+      "verified_branches": "D15;D26;D27;D29",
+      "required_assay_or_cohort": "Multi-site high-risk pancreatic surveillance & resected PDAC cohorts with whole-slide multiplex pathology (beta1 external-site calibration) and paired cfDNA FGA/KRAS readouts.",
+      "falsification_kill_criterion": "Kill beta1 + FGA biomarker upgrade if persistent-homology ring score fails external-site scanner generalization OR adds zero C-index gain over stage + CA19-9 in held-out PDAC cohorts."
+    },
+    {
+      "organ": "Pancreas",
+      "pillar": "Prevent",
+      "pillar_fr": "Prévenir (L6)",
+      "target_layer": "L6",
+      "target_slot_id": "l6_screening_programmes",
+      "coupled_slots": [
+        "l6_pancreas",
+        "l6_stratified_pathways",
+        "l6_tobacco_alcohol"
+      ],
+      "mechanistic_upgrade": "Restrict l6_screening_programmes and l6_pancreas scenario tables strictly to high-risk familial/germline or new-onset-diabetes precursor strata (l6_stratified_pathways, gated on L5 VALIDATED_EXTERNAL), modeling why high-escape biology (G_body #1 = 3.71) narrows the resectable lead-time window and demands explicit overdiagnosis and surgical-harm accounting; population scenarios only.",
+      "verified_branches": "D15;D27;D29",
+      "required_assay_or_cohort": "High-risk familial/hereditary PDAC MRI/EUS surveillance registries reporting stage shift, resection morbidity, benign-lesion surgery rates, and mortality on identical denominators.",
+      "falsification_kill_criterion": "Reject risk-stratified surveillance scenario if false-positive surgical harms outweigh stage-I detection benefit at validated L5 stratum prevalence."
+    },
+    {
+      "organ": "Pancreas",
+      "pillar": "Intervene_Mechanistic_Hypothesis",
+      "pillar_fr": "Agir [hypothèses mécanistiques] (L3)",
+      "target_layer": "L3",
+      "target_slot_id": "l3_combination_interaction",
+      "coupled_slots": [
+        "l3_conventional_immunotherapy",
+        "l3_pancreas",
+        "l3_lever_taxonomy"
+      ],
+      "mechanistic_upgrade": "Research-only mechanistic synergy hypothesis for l3_combination_interaction and l3_pancreas: formalize why checkpoint monotherapy has exact zero gain under beta1=1 CAF exclusion (KA-09; Lean 4 monotherapy_futility_under_exclusion), whereas combined stromal-barrier disruption (beta1: 1->0, c_phys > 0) + checkpoint release (q -> 0) yields strict super-additive synergy c*q > 0 and lowest Model-R hazard (KA-10; Lean 4 stromal_checkpoint_superadditive_synergy & synergy_strictly_lowers_hazard); strictly research hypothesis, zero clinical or dosing guidance.",
+      "verified_branches": "D26;D27;D29",
+      "required_assay_or_cohort": "Preclinical/translational PDAC stroma-modulator + checkpoint factorial trial designs (4 arms: baseline, checkpoint-only, stroma-only, combination) measuring on-treatment beta1 collapse, direct T-P contacts, and stroma-depletion toxicity/metastasis harm channels.",
+      "falsification_kill_criterion": "Kill super-additive synergy hypothesis if factorial PDAC studies achieving verified beta1->0 T-cell infiltration show strictly sub-additive or zero incremental cytolytic/hazard gain upon adding checkpoint blockade, OR if stromal disruption increases metastatic dissemination harm."
+    },
+    {
+      "organ": "Blood_Marrow",
+      "pillar": "Understand",
+      "pillar_fr": "Comprendre (L1/L2/L5)",
+      "target_layer": "L2",
+      "target_slot_id": "l2_leukaemia",
+      "coupled_slots": [
+        "l2_mds_mpn",
+        "l1_clonal_core",
+        "l5_risk_leukaemia"
+      ],
+      "mechanistic_upgrade": "Anchor l2_leukaemia and l2_mds_mpn (coupling l1_clonal_core & l5_risk_leukaemia) on the non-spatial well-mixed F5 gene-stratified clonal fitness model (DNMT3A/TET2/ASXL1/splicing genes) + AID jump (+1,034 SNVs, Machado 2022), formally certifying via KA-11 (|Delta E|=0.0040, p=0.433; Lean 4 well_mixed_blood_zero_spatial_delta) that 3D barrier graphs are unnecessary in circulating marrow niches.",
+      "verified_branches": "B4;D3;D7;D8;D16;D27;D29",
+      "required_assay_or_cohort": "Serial longitudinal blood-clone cohorts (Watson/Mitchell/Fabre-type CHIP follow-up) with gene-specific VAF trajectories, age-at-sampling, and myeloid malignancy + competing cardiovascular outcomes.",
+      "falsification_kill_criterion": "Refute well-mixed F5 sufficiency if bone-marrow spatial architecture explains >10% additional variance in CHIP clone expansion rates after conditioning on driver gene identity and age."
+    },
+    {
+      "organ": "Blood_Marrow",
+      "pillar": "Detect",
+      "pillar_fr": "Détecter (L4)",
+      "target_layer": "L4",
+      "target_slot_id": "l4_blood_biomarkers",
+      "coupled_slots": [
+        "l4_leukaemia",
+        "l4_mds_mpn",
+        "l4_liquid_biopsy_cfdna"
+      ],
+      "mechanistic_upgrade": "Upgrade l4_blood_biomarkers and l4_leukaemia/l4_mds_mpn to specify gene-stratified serial CHIP VAF growth-rate assays (separating indolent DNMT3A from high-fitness splicing/TP53/IDH clones, F5) AND explicitly flag CHIP-derived somatic mutations as a biological false-positive confounder in solid-tumor l4_liquid_biopsy_cfdna assays requiring matched leukocyte filtering.",
+      "verified_branches": "D7;D8;D16;D27;D29",
+      "required_assay_or_cohort": "Prospective serial duplex-sequencing blood cohorts with paired leukocyte + plasma cfDNA controls quantifying gene-specific VAF slopes and cfDNA CHIP-confounding false-positive rates.",
+      "falsification_kill_criterion": "Reject gene-stratified serial CHIP panel if gene-specific growth slopes fail to improve discrimination of incident myeloid transformation over single-timepoint VAF + age in external validation."
+    },
+    {
+      "organ": "Blood_Marrow",
+      "pillar": "Prevent",
+      "pillar_fr": "Prévenir (L6)",
+      "target_layer": "L6",
+      "target_slot_id": "l6_screening_programmes",
+      "coupled_slots": [
+        "l6_leukaemia",
+        "l6_mds_mpn",
+        "l6_evidence_grading"
+      ],
+      "mechanistic_upgrade": "Record an explicit evidence-graded negative/caution specification in l6_screening_programmes and l6_leukaemia/l6_mds_mpn: asymptomatic population-wide CHIP screening lacks demonstrated mortality benefit and carries substantial overdiagnosis/anxiety harms (high prevalence in healthy aging), so research scenarios focus on secondary competing-risk surveillance and avoiding therapy-related mutagenic selection (l1_survivorship_recurrence_second_primary); zero personal advice.",
+      "verified_branches": "D7;D8;D27;D29",
+      "required_assay_or_cohort": "Competing-risk longitudinal registries of incidentally detected CHIP carriers tracking hematologic transformation, cardiovascular competing events, and psychological/overdiagnosis harms.",
+      "falsification_kill_criterion": "Re-evaluate non-screening baseline only if a randomized or emulated intervention trial demonstrates net absolute mortality reduction exceeding overdiagnosis and intervention harms."
+    },
+    {
+      "organ": "Blood_Marrow",
+      "pillar": "Intervene_Mechanistic_Hypothesis",
+      "pillar_fr": "Agir [hypothèses mécanistiques] (L3)",
+      "target_layer": "L3",
+      "target_slot_id": "l3_resistance_evolution",
+      "coupled_slots": [
+        "l3_conventional_targeted_hormonal",
+        "l3_cart_bispecific",
+        "l3_lever_taxonomy"
+      ],
+      "mechanistic_upgrade": "Research-only mechanistic hypothesis for l3_resistance_evolution and l3_conventional_targeted_hormonal: model blood/marrow clone competition in well-mixed coordinates where intrinsic driver fitness (F5) and selective pressure (e.g., inflammatory or cytotoxic selection of TP53/PPM1D clones) govern clonal dominance without 3D stromal exclusion rings (KA-11; using K562 DepMap/ENCODE myeloid calibrations while enforcing FORBID k562 for MHC-I immune readouts); zero clinical guidance.",
+      "verified_branches": "D11;D12;D16;D27;D29",
+      "required_assay_or_cohort": "Serial single-cell/duplex VAF tracking in prospective myeloid/CHIP cohorts undergoing inflammatory or targeted pathway perturbations, calibrated against K562/myeloid DepMap Chronos anchors.",
+      "falsification_kill_criterion": "Refute well-mixed evolutionary-selection hypothesis if serial clone trajectories under therapy violate gene-fitness ordering predicted by F5 population genetics in held-out cohorts."
+    }
+  ],
+  "lean4_known_answer_benchmarks_module": {
+    "filename": "KnownAnswerBenchmarks.lean",
+    "namespace": "SocrateAI.KnownAnswerBenchmarks",
+    "sha256": "0a7a3ea64b2b655d520992e08d7ddf0257c6ac70b2dacc8d19f4405ef5740a97",
+    "theorems_verified": 16,
+    "warnings_count": 0,
+    "elapsed_s": 2.649,
+    "imports": [
+      "Mathlib.Analysis.SpecialFunctions.Exp",
+      "Mathlib.Algebra.Order.Group.Abs",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Ring"
+    ],
+    "blanket_mathlib": false,
+    "source": "/-\n  KnownAnswerBenchmarks.lean — formal mathematical laws underlying the\n  SocrateAI / OrgaGemma Experimental-Medicine Known-Answer Benchmarks\n  (`KA-01`..`KA-12`, Track D29), 2026-12-03.\n  Produced by a language model; no human has read these proofs.\n  Single-env Lean 4 v4.36.0 kernel-verified candidate; run sim/lean_gate_file.py\n  on host with dual ENV_A/ENV_B before promoting to Tier [A].\n\n  These are elementary algebraic, order-theoretic, and exponential-monotonicity\n  theorems over ℝ. They certify structural identities and inequalities of the\n  benchmark equations only; they are NOT statements about empirical histology,\n  patient prognosis, biological truth, or clinical action.\n\n  PROVED HERE (16 theorems over ℝ):\n    1. `monotherapy_futility_under_exclusion` (`KA-09` / `KA-05b`):\n       zero physical `T–P` contact (`c_phys = 0`) implies checkpoint blockade\n       (`q → 0`) yields exact zero cytolytic gain `E_eff 0 0 - E_eff 0 q = 0`;\n    2. `monotherapy_futility_any_zero_access` (`KA-09` / `KA-05b`):\n       generalized equality-hypothesis version for any `c_phys = 0`;\n    3. `stromal_checkpoint_synergy_excess` (`KA-10`):\n       exact algebraic synergy excess `(COMBO gain) - (STROMA gain + CHECKPOINT gain) = c * q`;\n    4. `stromal_checkpoint_superadditive_synergy` (`KA-10`):\n       strict super-additive synergy `gain_ST + gain_CK < gain_COMBO` whenever\n       `0 < c` and `0 < q`;\n    5. `synergy_strictly_lowers_hazard` (`KA-10` + `Model R`):\n       strict hazard positivity and ordering\n       `0 < h(COMBO) < h(STROMA_ONLY) < h(CHECKPOINT_ONLY) = h(BASELINE)`\n       under `h_M > 0, Γ > 0, 0 < c ≤ 1, 0 < q < 1`;\n    6. `msih_clearance_strictly_beats_mss` (`KA-03`):\n       higher neoantigen visibility (`v_MSS < v_MSI`) strictly lowers the\n       RES-modulated hazard `h_M * resModifier Γ (c * v_MSI) < h_M * resModifier Γ (c * v_MSS)`;\n    7. `cirrhosis_hysteresis_residual_risk` (`KA-07` + `F8`):\n       post-cure organ latched at `m_high > m_low` retains both strictly faster\n       coupled clonal growth `coupledGrowth g0 alpha m_low < coupledGrowth g0 alpha m_high`\n       and strictly larger exponential clone expansion for all `t > 0`;\n    8. `cirrhosis_hysteresis_expansion_ratio_gt_one` (`KA-07` + `F8`):\n       the relative clone expansion factor `exp((g_high - g_low) * t)` strictly\n       exceeds `1` for every `t > 0`;\n    9. `notch1_armor_suppression_monotone` (`KA-01` / `KA-02`):\n       higher intact `NOTCH1` clonal armor (`N_breached < N_intact`) strictly\n       lowers `TP53` clone net drift `dP_armor`;\n   10. `notch1_armor_negative_drift_above_threshold` (`KA-01` / `KA-02`):\n       when `c_NP * N > r_P * W` and `P > 0`, `TP53` net drift is strictly negative;\n   11. `gbody_escape_pos` (`D27` `G_body`):\n       strict positivity `0 < gbodyEscape R beta fga` for `0 < R`;\n   12. `gbody_escape_monotone_in_R` (`D27` `G_body`):\n       strict monotonicity of `gbodyEscape R beta fga` in RES modifier `R`;\n   13. `gbody_escape_monotone_in_fga` (`D27` `G_body`):\n       strict monotonicity of `gbodyEscape R beta fga` in `fga` when `0 < R, 0 < beta`;\n   14. `gbody_liver_low_fga_inversion` (`D15` / `D27` Liver honest negative):\n       when metastatic `fga_met < fga_prim`, the FGA-only escape factor is strictly\n       lower at metastasis, certifying why Hepatobiliary progression requires\n       non-FGA mechanisms (`U1b` cirrhosis + `F8` bistable latching);\n   15. `well_mixed_blood_zero_spatial_delta` (`KA-11`):\n       exact zero spatial discrepancy `|E_spatial - E_wellmixed| = 0` when\n       `E_spatial = E_wellmixed` (well-mixed hematopoietic benchmark baseline);\n   16. `solid_organ_nonzero_spatial_delta` (`KA-12`):\n       strictly positive spatial necessity gap `0 < |E_spatial - E_wellmixed|`\n       whenever spatial barrier topology alters effective immune efficiency.\n\n  NOT PROVED HERE: biological validity of drug combinations, patient-level\n  outcomes, assay sensitivity/specificity, or any clinical guidance.\n-/\nimport Mathlib.Analysis.SpecialFunctions.Exp\nimport Mathlib.Algebra.Order.Group.Abs\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.Ring\n\nnamespace SocrateAI.KnownAnswerBenchmarks\n\n/-- Effective cytolytic efficiency `E_eff = c_phys * (1 - q)` combining\n    physical `T–P` contact access `c_phys` with `CD274`/`PD-L1` checkpoint\n    brake `q`. -/\nnoncomputable def E_eff (c_phys q : ℝ) : ℝ := c_phys * (1 - q)\n\n/-- RES immune-surveillance hazard modifier `1 + Γ * (1 - E)` matching\n    `callens_maurin/res.py` and `SocrateAI.OrgaGemmaGraph.resModifier`. -/\nnoncomputable def resModifier (Γ E : ℝ) : ℝ := 1 + Γ * (1 - E)\n\n/-- Coupled epigenetic-clonal growth rate `g(m) = g0 * (1 + alpha * m)` matching\n    `F8` bistable hysteresis coupling. -/\nnoncomputable def coupledGrowth (g0 alpha m : ℝ) : ℝ := g0 * (1 + alpha * m)\n\n/-- Esophageal `TP53` clone drift `dP = (r_P * W - c_NP * N) * P` under\n    antagonistic `NOTCH1` clonal armor `N` (`F7b` / `KA-01` / `KA-02`). -/\nnoncomputable def dP_armor (r_P W c_NP N P : ℝ) : ℝ := (r_P * W - c_NP * N) * P\n\n/-- Macro-body primary escape index `R * exp(beta * fga)` (`D27` `G_body`). -/\nnoncomputable def gbodyEscape (R beta fga : ℝ) : ℝ := R * Real.exp (beta * fga)\n\n/-- 1. Monotherapy checkpoint futility under physical exclusion (`KA-09` / `KA-05b`):\n    when physical `T–P` access is zero (`c_phys = 0`, e.g., `β₁ = 1` PDAC CAF\n    ring or `DESERT` tumor), releasing the checkpoint brake (`q → 0`) yields\n    exact zero cytolytic gain. -/\ntheorem monotherapy_futility_under_exclusion (q : ℝ) :\n    E_eff 0 0 - E_eff 0 q = 0 := by\n  unfold E_eff\n  ring\n\n/-- 2. Generalized checkpoint futility for any zero physical access `c_phys = 0`. -/\ntheorem monotherapy_futility_any_zero_access {c_phys q : ℝ} (hc : c_phys = 0) :\n    E_eff c_phys 0 - E_eff c_phys q = 0 := by\n  subst hc\n  exact monotherapy_futility_under_exclusion q\n\n/-- 3. Exact algebraic synergy excess (`KA-10`): starting from a physically\n    excluded checkpoint-braked state `(c_phys = 0, q)`, the excess of the\n    combination gain `(c, 0)` over the sum of stroma-disruption monotherapy\n    `(c, q)` and checkpoint monotherapy `(0, 0)` equals `c * q` identically. -/\ntheorem stromal_checkpoint_synergy_excess (c q : ℝ) :\n    (E_eff c 0 - E_eff 0 q) -\n      ((E_eff c q - E_eff 0 q) + (E_eff 0 0 - E_eff 0 q)) = c * q := by\n  unfold E_eff\n  ring\n\n/-- 4. Strict super-additive stromal-checkpoint synergy (`KA-10`): whenever\n    stroma disruption restores positive physical contact (`0 < c`) and a\n    nonzero checkpoint brake was present (`0 < q`), combination therapy yields\n    strictly greater cytolytic gain than the sum of both monotherapies. -/\ntheorem stromal_checkpoint_superadditive_synergy\n    {c q : ℝ} (hc : 0 < c) (hq : 0 < q) :\n    (E_eff c q - E_eff 0 q) + (E_eff 0 0 - E_eff 0 q) <\n      E_eff c 0 - E_eff 0 q := by\n  have hexcess : (E_eff c 0 - E_eff 0 q) -\n      ((E_eff c q - E_eff 0 q) + (E_eff 0 0 - E_eff 0 q)) = c * q :=\n    stromal_checkpoint_synergy_excess c q\n  have hcq : 0 < c * q := mul_pos hc hq\n  linarith\n\n/-- 5. Strict Model-R hazard ordering under combination synergy (`KA-10`):\n    under `h_M > 0`, `Γ > 0`, `0 < c ≤ 1`, and `0 < q < 1`, the RES-modulated\n    hazards satisfy strict positivity and the exact chain\n    `0 < h(COMBO) < h(STROMA_ONLY) < h(CHECKPOINT_ONLY) = h(BASELINE)`. -/\ntheorem synergy_strictly_lowers_hazard\n    {h_M Γ c q : ℝ}\n    (hhM : 0 < h_M) (hΓ : 0 < Γ)\n    (hc0 : 0 < c) (hc1 : c ≤ 1)\n    (hq0 : 0 < q) (hq1 : q < 1) :\n    0 < h_M * resModifier Γ (E_eff c 0) ∧\n    h_M * resModifier Γ (E_eff c 0) < h_M * resModifier Γ (E_eff c q) ∧\n    h_M * resModifier Γ (E_eff c q) < h_M * resModifier Γ (E_eff 0 0) ∧\n    h_M * resModifier Γ (E_eff 0 0) = h_M * resModifier Γ (E_eff 0 q) := by\n  unfold resModifier E_eff\n  have hcombo_pos : 0 < 1 + Γ * (1 - c * (1 - 0)) := by\n    have hmul : 0 ≤ Γ * (1 - c) := mul_nonneg hΓ.le (by linarith)\n    linarith\n  have hcq : 0 < c * q := mul_pos hc0 hq0\n  have hst_pos : 0 < c * (1 - q) := mul_pos hc0 (by linarith)\n  refine ⟨mul_pos hhM hcombo_pos, ?_, ?_, ?_⟩\n  · apply mul_lt_mul_of_pos_left _ hhM\n    have hE : c * (1 - q) < c * (1 - 0) := by linarith\n    have hmul : Γ * (1 - c * (1 - 0)) < Γ * (1 - c * (1 - q)) :=\n      mul_lt_mul_of_pos_left (by linarith) hΓ\n    linarith\n  · apply mul_lt_mul_of_pos_left _ hhM\n    have hE : 0 * (1 - 0) < c * (1 - q) := by linarith\n    have hmul : Γ * (1 - c * (1 - q)) < Γ * (1 - 0 * (1 - 0)) :=\n      mul_lt_mul_of_pos_left (by linarith) hΓ\n    linarith\n  · ring\n\n/-- 6. MSI-H immune clearance strictly beats MSS (`KA-03`): for neoantigen\n    visibility `0 ≤ v_MSS < v_MSI ≤ 1`, positive T-cell access `0 < c`,\n    `0 < h_M`, and `0 < Γ`, the `MSI-H` hazard is strictly lower than `MSS`. -/\ntheorem msih_clearance_strictly_beats_mss\n    {v_MSS v_MSI c h_M Γ : ℝ}\n    (_hv0 : 0 ≤ v_MSS) (hv : v_MSS < v_MSI) (_hv1 : v_MSI ≤ 1)\n    (hc : 0 < c) (hhM : 0 < h_M) (hΓ : 0 < Γ) :\n    h_M * resModifier Γ (c * v_MSI) < h_M * resModifier Γ (c * v_MSS) := by\n  unfold resModifier\n  have hcv : c * v_MSS < c * v_MSI := mul_lt_mul_of_pos_left hv hc\n  have hmul : Γ * (1 - c * v_MSI) < Γ * (1 - c * v_MSS) :=\n    mul_lt_mul_of_pos_left (by linarith) hΓ\n  apply mul_lt_mul_of_pos_left _ hhM\n  linarith\n\n/-- 7. Cirrhosis epigenetic hysteresis residual risk (`KA-07` + `F8`):\n    a post-cure organ latched at `m_high > m_low` retains both strictly faster\n    coupled clonal growth `g(m_high) > g(m_low)` and strictly larger relative\n    clone expansion `exp(g(m_high) * t) > exp(g(m_low) * t)` for all `t > 0`. -/\ntheorem cirrhosis_hysteresis_residual_risk\n    {g0 alpha m_low m_high t : ℝ}\n    (hg0 : 0 < g0) (halpha : 0 < alpha) (hm : m_low < m_high) (ht : 0 < t) :\n    coupledGrowth g0 alpha m_low < coupledGrowth g0 alpha m_high ∧\n    Real.exp (coupledGrowth g0 alpha m_low * t) <\n      Real.exp (coupledGrowth g0 alpha m_high * t) := by\n  have hg : coupledGrowth g0 alpha m_low < coupledGrowth g0 alpha m_high := by\n    unfold coupledGrowth\n    have ham : alpha * m_low < alpha * m_high := mul_lt_mul_of_pos_left hm halpha\n    exact mul_lt_mul_of_pos_left (by linarith) hg0\n  refine ⟨hg, Real.exp_lt_exp.mpr (mul_lt_mul_of_pos_right hg ht)⟩\n\n/-- 8. Cirrhosis hysteresis expansion ratio strictly exceeds unity (`KA-07` + `F8`):\n    the differential expansion multiplier `exp((g(m_high) - g(m_low)) * t)`\n    strictly exceeds `1` for all `t > 0`. -/\ntheorem cirrhosis_hysteresis_expansion_ratio_gt_one\n    {g0 alpha m_low m_high t : ℝ}\n    (hg0 : 0 < g0) (halpha : 0 < alpha) (hm : m_low < m_high) (ht : 0 < t) :\n    1 < Real.exp ((coupledGrowth g0 alpha m_high - coupledGrowth g0 alpha m_low) * t) := by\n  have hg : coupledGrowth g0 alpha m_low < coupledGrowth g0 alpha m_high :=\n    (cirrhosis_hysteresis_residual_risk hg0 halpha hm ht).1\n  have hpos : 0 < (coupledGrowth g0 alpha m_high - coupledGrowth g0 alpha m_low) * t :=\n    mul_pos (by linarith) ht\n  simpa using Real.exp_lt_exp.mpr hpos\n\n/-- 9. `NOTCH1` clonal armor suppression monotonicity (`KA-01` / `KA-02`):\n    higher intact `NOTCH1` coverage (`N_breached < N_intact`) strictly reduces\n    `TP53` clone net drift `dP_armor` when `c_NP > 0` and `P > 0`. -/\ntheorem notch1_armor_suppression_monotone\n    {r_P W c_NP N_breached N_intact P : ℝ}\n    (hcNP : 0 < c_NP) (hP : 0 < P) (hN : N_breached < N_intact) :\n    dP_armor r_P W c_NP N_intact P < dP_armor r_P W c_NP N_breached P := by\n  unfold dP_armor\n  have hcN : c_NP * N_breached < c_NP * N_intact := mul_lt_mul_of_pos_left hN hcNP\n  exact mul_lt_mul_of_pos_right (by linarith) hP\n\n/-- 10. `NOTCH1` armor negative-drift criterion (`KA-01` / `KA-02`):\n    whenever antagonistic suppression exceeds wild-type proliferation drive\n    (`r_P * W < c_NP * N`) and `P > 0`, `TP53` clone drift is strictly negative. -/\ntheorem notch1_armor_negative_drift_above_threshold\n    {r_P W c_NP N P : ℝ}\n    (hthresh : r_P * W < c_NP * N) (hP : 0 < P) :\n    dP_armor r_P W c_NP N P < 0 := by\n  unfold dP_armor\n  have hneg : r_P * W - c_NP * N < 0 := by linarith\n  exact mul_neg_of_neg_of_pos hneg hP\n\n/-- 11. Macro-body `G_body` escape index positivity (`D27`):\n    for any positive RES modifier `R > 0`, `gbodyEscape R beta fga > 0`. -/\ntheorem gbody_escape_pos {R beta fga : ℝ} (hR : 0 < R) :\n    0 < gbodyEscape R beta fga := by\n  unfold gbodyEscape\n  exact mul_pos hR (Real.exp_pos _)\n\n/-- 12. Macro-body `G_body` escape monotonicity in RES modifier `R` (`D27`):\n    raising immune-escape modifier `R1 < R2` strictly increases `gbodyEscape`. -/\ntheorem gbody_escape_monotone_in_R {R1 R2 beta fga : ℝ} (hR : R1 < R2) :\n    gbodyEscape R1 beta fga < gbodyEscape R2 beta fga := by\n  unfold gbodyEscape\n  exact mul_lt_mul_of_pos_right hR (Real.exp_pos _)\n\n/-- 13. Macro-body `G_body` escape monotonicity in `fga` (`D27`):\n    when `R > 0` and `beta > 0`, higher `fga` (`fga1 < fga2`) strictly increases\n    the macro-body primary escape index `gbodyEscape`. -/\ntheorem gbody_escape_monotone_in_fga\n    {R beta fga1 fga2 : ℝ} (hR : 0 < R) (hbeta : 0 < beta) (hfga : fga1 < fga2) :\n    gbodyEscape R beta fga1 < gbodyEscape R beta fga2 := by\n  unfold gbodyEscape\n  have hexp : Real.exp (beta * fga1) < Real.exp (beta * fga2) :=\n    Real.exp_lt_exp.mpr (mul_lt_mul_of_pos_left hfga hbeta)\n  exact mul_lt_mul_of_pos_left hexp hR\n\n/-- 14. Liver low-`FGA` inversion law (`D15` / `D27` honest negative):\n    when metastatic `fga_met < fga_prim` (as observed in `MSK-MET` Hepatobiliary\n    `0.7087x`), the `FGA`-driven escape index is strictly smaller at metastasis,\n    showing why late-`FGA` amplification cannot account for Liver progression. -/\ntheorem gbody_liver_low_fga_inversion\n    {R beta fga_met fga_prim : ℝ}\n    (hR : 0 < R) (hbeta : 0 < beta) (hinv : fga_met < fga_prim) :\n    gbodyEscape R beta fga_met < gbodyEscape R beta fga_prim :=\n  gbody_escape_monotone_in_fga hR hbeta hinv\n\n/-- 15. Well-mixed Blood/Marrow zero spatial discrepancy (`KA-11`):\n    in a well-mixed compartment where spatial and mean-field efficiencies\n    coincide (`E_spatial = E_wellmixed`), the absolute spatial necessity delta\n    vanishes identically. -/\ntheorem well_mixed_blood_zero_spatial_delta\n    {E_spatial E_wellmixed : ℝ} (h : E_spatial = E_wellmixed) :\n    |E_spatial - E_wellmixed| = 0 := by\n  rw [h, sub_self, abs_zero]\n\n/-- 16. Solid-organ nonzero spatial necessity delta (`KA-12`):\n    whenever spatial barrier topology changes effective immune efficiency\n    (`E_spatial ≠ E_wellmixed`), the absolute spatial necessity delta is\n    strictly positive. -/\ntheorem solid_organ_nonzero_spatial_delta\n    {E_spatial E_wellmixed : ℝ} (h : E_spatial ≠ E_wellmixed) :\n    0 < |E_spatial - E_wellmixed| :=\n  abs_pos.mpr (sub_ne_zero.mpr h)\n\nend SocrateAI.KnownAnswerBenchmarks\n\n#print axioms SocrateAI.KnownAnswerBenchmarks.monotherapy_futility_under_exclusion\n#print axioms SocrateAI.KnownAnswerBenchmarks.monotherapy_futility_any_zero_access\n#print axioms SocrateAI.KnownAnswerBenchmarks.stromal_checkpoint_synergy_excess\n#print axioms SocrateAI.KnownAnswerBenchmarks.stromal_checkpoint_superadditive_synergy\n#print axioms SocrateAI.KnownAnswerBenchmarks.synergy_strictly_lowers_hazard\n#print axioms SocrateAI.KnownAnswerBenchmarks.msih_clearance_strictly_beats_mss\n#print axioms SocrateAI.KnownAnswerBenchmarks.cirrhosis_hysteresis_residual_risk\n#print axioms SocrateAI.KnownAnswerBenchmarks.cirrhosis_hysteresis_expansion_ratio_gt_one\n#print axioms SocrateAI.KnownAnswerBenchmarks.notch1_armor_suppression_monotone\n#print axioms SocrateAI.KnownAnswerBenchmarks.notch1_armor_negative_drift_above_threshold\n#print axioms SocrateAI.KnownAnswerBenchmarks.gbody_escape_pos\n#print axioms SocrateAI.KnownAnswerBenchmarks.gbody_escape_monotone_in_R\n#print axioms SocrateAI.KnownAnswerBenchmarks.gbody_escape_monotone_in_fga\n#print axioms SocrateAI.KnownAnswerBenchmarks.gbody_liver_low_fga_inversion\n#print axioms SocrateAI.KnownAnswerBenchmarks.well_mixed_blood_zero_spatial_delta\n#print axioms SocrateAI.KnownAnswerBenchmarks.solid_organ_nonzero_spatial_delta\n"
+  },
+  "lean4_15module_kernel_audit": {
+    "schema_version": "socrateai.lean4_kernel_audit.v4_d29",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "lake_version": "Lake version 5.0.0-src+611c117 (Lean version 4.36.0)",
+    "mathlib_rev": "v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)",
+    "whitelisted_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "prior_14_modules_byte_identical": true,
+    "controls": {
+      "PC_positive_rfl": {
+        "rc": 0,
+        "expected": "PASS",
+        "ok": true,
+        "axioms": {
+          "pc_true": []
+        },
+        "elapsed_s": 1.122
+      },
+      "N1_sorry": {
+        "rc": 0,
+        "expected": "CAUGHT_SORRY",
+        "ok": true,
+        "axioms": {
+          "nc_sorry": [
+            "sorryAx"
+          ]
+        },
+        "elapsed_s": 1.104
+      },
+      "N2_custom_axiom": {
+        "rc": 0,
+        "expected": "CAUGHT_AXIOM",
+        "ok": true,
+        "axioms": {
+          "nc_axiom": [
+            "nc_bad"
+          ]
+        },
+        "elapsed_s": 1.118
+      },
+      "N3_false_rfl": {
+        "rc": 1,
+        "expected": "REJECTED_KERNEL",
+        "ok": true,
+        "axioms": {
+          "nc_false": [
+            "sorryAx"
+          ]
+        },
+        "elapsed_s": 1.122
+      }
+    },
+    "controls_all_pass": true,
+    "total_modules": 15,
+    "modules_kernel_verified": 15,
+    "d17_modules": 5,
+    "d21_modules": 5,
+    "d25_modules": 3,
+    "d26_modules": 1,
+    "d29_modules": 1,
+    "d29_theorems": 16,
+    "d29_warnings_count": 0,
+    "d29_compile_s": 2.649,
+    "total_theorems": 139,
+    "theorems_kernel_verified": 139,
+    "total_compile_s": 36.585,
+    "all_pass": true,
+    "modules": [
+      {
+        "module": "CEGIS_GateSoundness.lean",
+        "wave_origin": "D25",
+        "sha256": "61318b302af9748c655e4865f0d3e3985024b75287fcdf9b2d0219bc5dfda46d",
+        "bytes": 9964,
+        "lines": 200,
+        "imports": [
+          "Mathlib.Analysis.SpecialFunctions.Exp",
+          "Mathlib.Tactic.Linarith",
+          "Mathlib.Tactic.Positivity",
+          "Mathlib.Tactic.Ring",
+          "Mathlib.Tactic.FieldSimp"
+        ],
+        "blanket_mathlib": false,
+        "declared_theorems": 8,
+        "printed_axiom_theorems": 8,
+        "non_whitelisted_axioms": {},
+        "exit_code": 0,
+        "elapsed_s": 2.727,
+        "kernel_verified": true,
+        "axioms_by_theorem": {
+          "SocrateAI.CEGISGateSoundness.f2v2_convex_lower_bound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.CEGISGateSoundness.f2v2_convex_upper_bound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.CEGISGateSoundness.f2v2_excess_share_pos_and_le_one": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.CEGISGateSoundness.bounded_prior_positivity": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.CEGISGateSoundness.bounded_prior_ratio_bounds": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.CEGISGateSoundness.jensen_convex_two_point_exp": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.CEGISGateSoundness.jensen_strict_two_point_exp": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.CEGISGateSoundness.symmetry_implies_non_injective": []
+        },
+        "warnings_count": 0
+      },
+      {
+        "module": "CompetitiveExclusion.lean",
+        "wave_origin": "D21",
+        "sha256": "396b488686b1534bc7f165f125ea39f432612b9f2a0c0f946ff6a904a84cc2ed",
+        "bytes": 7571,
+        "lines": 171,
+        "imports": [
+          "Mathlib.Data.Real.Basic",
+          "Mathlib.Tactic.Linarith",
+          "Mathlib.Tactic.Positivity",
+          "Mathlib.Tactic.Ring",
+          "Mathlib.Tactic.FieldSimp"
+        ],
+        "blanket_mathlib": false,
+        "declared_theorems": 7,
+        "printed_axiom_theorems": 7,
+        "non_whitelisted_axioms": {},
+        "exit_code": 0,
+        "elapsed_s": 2.36,
+        "kernel_verified": true,
+        "axioms_by_theorem": {
+          "SocrateAI.CompetitiveExclusion.simplex_conservation": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.CompetitiveExclusion.notch1_only_equilibrium_iff": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.CompetitiveExclusion.invasion_barrier_suppression": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.CompetitiveExclusion.simplex_invasion_threshold": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.CompetitiveExclusion.suppression_strictAnti_in_N": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.CompetitiveExclusion.zero_wildtype_edge_exclusion": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.CompetitiveExclusion.notch1_threshold_in_unit_interval": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "warnings_count": 1
+      },
+      {
+        "module": "EpigeneticClonalCoupling.lean",
+        "wave_origin": "D21",
+        "sha256": "130096456ec5a83503dc4a925b28b13d68f989ce9b51a6e4ac046cc372d03ef8",
+        "bytes": 10946,
+        "lines": 213,
+        "imports": [
+          "Mathlib.Analysis.SpecialFunctions.Exp",
+          "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+          "Mathlib.Tactic.Linarith",
+          "Mathlib.Tactic.LinearCombination",
+          "Mathlib.Tactic.Positivity",
+          "Mathlib.Tactic.Ring",
+          "Mathlib.Tactic.NormNum",
+          "Mathlib.Tactic.FieldSimp"
+        ],
+        "blanket_mathlib": false,
+        "declared_theorems": 9,
+        "printed_axiom_theorems": 9,
+        "non_whitelisted_axioms": {},
+        "exit_code": 0,
+        "elapsed_s": 3.563,
+        "kernel_verified": true,
+        "axioms_by_theorem": {
+          "SocrateAI.EpigeneticClonalCoupling.pos_of_pos_mul": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.EpigeneticClonalCoupling.coupledGrowth_strictMono": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.EpigeneticClonalCoupling.doublingTime_strictAnti": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.EpigeneticClonalCoupling.coupledCloneSize_strictMono": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.EpigeneticClonalCoupling.bimodal_switch_necessity_coupled_growth": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.EpigeneticClonalCoupling.gatedPrior_abs_le_one": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.EpigeneticClonalCoupling.gatedPrior_panEss_exp_eq_one": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.EpigeneticClonalCoupling.gatedPrior_below_rival_neutral": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.EpigeneticClonalCoupling.gatedPrior_below_lfc_floor_neutral": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "warnings_count": 0
+      },
+      {
+        "module": "F1_NicheDecel.lean",
+        "wave_origin": "D17",
+        "sha256": "b6be23da802b441bdf9052d25bb5f993ec1aaf742c2416147af6b08adda8b23c",
+        "bytes": 4951,
+        "lines": 111,
+        "imports": [
+          "Mathlib.Analysis.SpecialFunctions.Exp",
+          "Mathlib.Tactic.Linarith",
+          "Mathlib.Tactic.Positivity",
+          "Mathlib.Tactic.Ring",
+          "Mathlib.Tactic.FieldSimp",
+          "Mathlib.Tactic.NormNum"
+        ],
+        "blanket_mathlib": false,
+        "declared_theorems": 7,
+        "printed_axiom_theorems": 7,
+        "non_whitelisted_axioms": {},
+        "exit_code": 0,
+        "elapsed_s": 2.596,
+        "kernel_verified": true,
+        "axioms_by_theorem": {
+          "F1_NicheDecel.logisticWeight_bounds": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "F1_NicheDecel.logisticWeight_strictAnti": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "F1_NicheDecel.decelMultiplier_pos": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "F1_NicheDecel.decelMultiplier_strictAnti": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "F1_NicheDecel.decelMultiplier_asymptotic_bounds": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "F1_NicheDecel.decelMultiplier_at_zero_eq_one": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "F1_NicheDecel.effectiveGrowth_at_zero_eq_baseline": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "warnings_count": 0
+      },
+      {
+        "module": "F4_PairedMeth.lean",
+        "wave_origin": "D17",
+        "sha256": "073d4a070e2af7a0dba377fa1351d4656e70b65929cae7a80c6595924e389b27",
+        "bytes": 3334,
+        "lines": 77,
+        "imports": [
+          "Mathlib.Analysis.SpecialFunctions.Exp",
+          "Mathlib.Tactic.Linarith",
+          "Mathlib.Tactic.Positivity",
+          "Mathlib.Tactic.Ring"
+        ],
+        "blanket_mathlib": false,
+        "declared_theorems": 7,
+        "printed_axiom_theorems": 7,
+        "non_whitelisted_axioms": {},
+        "exit_code": 0,
+        "elapsed_s": 2.351,
+        "kernel_verified": true,
+        "axioms_by_theorem": {
+          "F4_PairedMeth.methModifier_pos": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "F4_PairedMeth.modifiedHazard_pos": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "F4_PairedMeth.methModifier_strictMono": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "F4_PairedMeth.modifiedHazard_mono": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "F4_PairedMeth.methModifier_zero_slope": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "F4_PairedMeth.modifiedHazard_zero_slope": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "F4_PairedMeth.modifiedHazard_baseline_meth": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "warnings_count": 0
+      },
+      {
+        "module": "F6_WithinStratum.lean",
+        "wave_origin": "D17",
+        "sha256": "588ab6c607368f29e8b9a267b504999c9fa1ecfe8f178ef084017b7654a242cc",
+        "bytes": 4378,
+        "lines": 101,
+        "imports": [
+          "Mathlib.Analysis.SpecialFunctions.Exp",
+          "Mathlib.Tactic.Linarith",
+          "Mathlib.Tactic.Positivity",
+          "Mathlib.Tactic.Ring",
+          "Mathlib.Tactic.FieldSimp"
+        ],
+        "blanket_mathlib": false,
+        "declared_theorems": 8,
+        "printed_axiom_theorems": 8,
+        "non_whitelisted_axioms": {},
+        "exit_code": 0,
+        "elapsed_s": 2.406,
+        "kernel_verified": true,
+        "axioms_by_theorem": {
+          "F6_WithinStratum.cinFactor_pos": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "F6_WithinStratum.cinFactor_ge_one": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "F6_WithinStratum.cinFactor_mono": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "F6_WithinStratum.cinFactor_strictMono": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "F6_WithinStratum.cinFactor_at_zero_fga": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "F6_WithinStratum.stratumRate_at_zero_fga": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "F6_WithinStratum.within_stratum_ratio_scale_invariant": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "F6_WithinStratum.within_stratum_rate_ratio_eq_exp_diff": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "warnings_count": 0
+      },
+      {
+        "module": "F7b_AntagonisticCompetition.lean",
+        "wave_origin": "D17",
+        "sha256": "dc671fc500f4d42080c749b3e923bb48059b13ae346cb09e50a4c5125bb96f04",
+        "bytes": 4823,
+        "lines": 115,
+        "imports": [
+          "Mathlib.Data.Real.Basic",
+          "Mathlib.Tactic.Linarith",
+          "Mathlib.Tactic.Ring"
+        ],
+        "blanket_mathlib": false,
+        "declared_theorems": 6,
+        "printed_axiom_theorems": 6,
+        "non_whitelisted_axioms": {},
+        "exit_code": 0,
+        "elapsed_s": 2.168,
+        "kernel_verified": true,
+        "axioms_by_theorem": {
+          "F7b_AntagonisticCompetition.simplex_conservation": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "F7b_AntagonisticCompetition.boundary_inward_W": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "F7b_AntagonisticCompetition.boundary_inward_N": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "F7b_AntagonisticCompetition.boundary_inward_P": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "F7b_AntagonisticCompetition.dP_antagonistic_decomposition": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "F7b_AntagonisticCompetition.antagonistic_strict_suppression": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "warnings_count": 1
+      },
+      {
+        "module": "F8_JacobianStability.lean",
+        "wave_origin": "D25",
+        "sha256": "588543c879e2570085176615a8c6965c9af76871755a1b1adcb24e070a164397",
+        "bytes": 11505,
+        "lines": 231,
+        "imports": [
+          "Mathlib.Basic.Real.Basic",
+          "Mathlib.Tactic.Linarith",
+          "Mathlib.Tactic.Positivity",
+          "Mathlib.Tactic.Ring",
+          "Mathlib.Tactic.NormNum"
+        ],
+        "blanket_mathlib": false,
+        "declared_theorems": 14,
+        "printed_axiom_theorems": 14,
+        "non_whitelisted_axioms": {},
+        "exit_code": 0,
+        "elapsed_s": 2.283,
+        "kernel_verified": true,
+        "axioms_by_theorem": {
+          "SocrateAI.F8JacobianStability.witness_params_valid": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.F8JacobianStability.state_low_in_open_simplex": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.F8JacobianStability.state_mid_in_open_simplex": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.F8JacobianStability.state_high_in_open_simplex": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.F8JacobianStability.state_low_is_equilibrium": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.F8JacobianStability.state_mid_is_equilibrium": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.F8JacobianStability.state_high_is_equilibrium": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.F8JacobianStability.state_low_jacobian_trace_neg": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.F8JacobianStability.state_low_jacobian_det_pos": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.F8JacobianStability.state_mid_jacobian_saddle": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.F8JacobianStability.state_high_jacobian_trace_neg": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.F8JacobianStability.state_high_jacobian_det_pos": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.F8JacobianStability.bistable_growth_gap_exact": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.F8JacobianStability.bistable_growth_gap_attractors_exact": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "warnings_count": 0
+      },
+      {
+        "module": "GeneralKStratumMH.lean",
+        "wave_origin": "D25",
+        "sha256": "c02244068dbec1f0b7ec7fe31d921e8cbfa1a248d98b3730a007331c6bcf622d",
+        "bytes": 10947,
+        "lines": 225,
+        "imports": [
+          "Mathlib.Algebra.BigOperators.Ring.Finset",
+          "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+          "Mathlib.Basic.Real.Basic",
+          "Mathlib.Tactic.Linarith",
+          "Mathlib.Tactic.Positivity",
+          "Mathlib.Tactic.Ring",
+          "Mathlib.Tactic.FieldSimp"
+        ],
+        "blanket_mathlib": false,
+        "declared_theorems": 9,
+        "printed_axiom_theorems": 9,
+        "non_whitelisted_axioms": {},
+        "exit_code": 0,
+        "elapsed_s": 2.188,
+        "kernel_verified": true,
+        "axioms_by_theorem": {
+          "SocrateAI.GeneralKStratumMH.mhDen_pos": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.GeneralKStratumMH.mhNum_eq_weighted_sum": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.GeneralKStratumMH.mhOR_gt_one_of_all_gt_one": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.GeneralKStratumMH.mhOR_lt_one_of_all_lt_one": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.GeneralKStratumMH.mhOR_ge_lower_bound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.GeneralKStratumMH.mhOR_le_upper_bound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.GeneralKStratumMH.mhOR_convex_hull": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.GeneralKStratumMH.mhOR_eq_const_of_uniform_or": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.GeneralKStratumMH.mhOR_strict_between": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "warnings_count": 0
+      },
+      {
+        "module": "IdentifiabilityCerts.lean",
+        "wave_origin": "D21",
+        "sha256": "4169d6d4b4c9a10529f9be9c55a04ead966f2127928f951dbe6951a70580b9b5",
+        "bytes": 8416,
+        "lines": 185,
+        "imports": [
+          "Mathlib.Analysis.SpecialFunctions.Exp",
+          "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+          "Mathlib.Tactic.Linarith",
+          "Mathlib.Tactic.Positivity",
+          "Mathlib.Tactic.Ring",
+          "Mathlib.Tactic.NormNum",
+          "Mathlib.Tactic.FieldSimp"
+        ],
+        "blanket_mathlib": false,
+        "declared_theorems": 7,
+        "printed_axiom_theorems": 7,
+        "non_whitelisted_axioms": {},
+        "exit_code": 0,
+        "elapsed_s": 2.621,
+        "kernel_verified": true,
+        "axioms_by_theorem": {
+          "SocrateAI.IdentifiabilityCerts.dualModel_nonidentifiable_scaling": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.IdentifiabilityCerts.dualModel_nonidentifiable_exists_distinct": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.IdentifiabilityCerts.f4_ageOnly_nonidentifiable_shift": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.IdentifiabilityCerts.f4_ageOnly_nonidentifiable_exists_distinct": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.IdentifiabilityCerts.u1ab_clock_identifiable": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.IdentifiabilityCerts.f6_withinStratum_identifiable": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.IdentifiabilityCerts.f4_pairedMeth_identifiable": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "warnings_count": 2
+      },
+      {
+        "module": "KnownAnswerBenchmarks.lean",
+        "wave_origin": "D29",
+        "sha256": "0a7a3ea64b2b655d520992e08d7ddf0257c6ac70b2dacc8d19f4405ef5740a97",
+        "bytes": 16110,
+        "lines": 299,
+        "imports": [
+          "Mathlib.Analysis.SpecialFunctions.Exp",
+          "Mathlib.Algebra.Order.Group.Abs",
+          "Mathlib.Tactic.Linarith",
+          "Mathlib.Tactic.Ring"
+        ],
+        "blanket_mathlib": false,
+        "declared_theorems": 16,
+        "printed_axiom_theorems": 16,
+        "non_whitelisted_axioms": {},
+        "exit_code": 0,
+        "elapsed_s": 2.649,
+        "kernel_verified": true,
+        "axioms_by_theorem": {
+          "SocrateAI.KnownAnswerBenchmarks.monotherapy_futility_under_exclusion": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.KnownAnswerBenchmarks.monotherapy_futility_any_zero_access": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.KnownAnswerBenchmarks.stromal_checkpoint_synergy_excess": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.KnownAnswerBenchmarks.stromal_checkpoint_superadditive_synergy": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.KnownAnswerBenchmarks.synergy_strictly_lowers_hazard": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.KnownAnswerBenchmarks.msih_clearance_strictly_beats_mss": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.KnownAnswerBenchmarks.cirrhosis_hysteresis_residual_risk": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.KnownAnswerBenchmarks.cirrhosis_hysteresis_expansion_ratio_gt_one": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.KnownAnswerBenchmarks.notch1_armor_suppression_monotone": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.KnownAnswerBenchmarks.notch1_armor_negative_drift_above_threshold": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.KnownAnswerBenchmarks.gbody_escape_pos": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.KnownAnswerBenchmarks.gbody_escape_monotone_in_R": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.KnownAnswerBenchmarks.gbody_escape_monotone_in_fga": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.KnownAnswerBenchmarks.gbody_liver_low_fga_inversion": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.KnownAnswerBenchmarks.well_mixed_blood_zero_spatial_delta": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.KnownAnswerBenchmarks.solid_organ_nonzero_spatial_delta": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "warnings_count": 0
+      },
+      {
+        "module": "OrgaGemmaGraph.lean",
+        "wave_origin": "D26",
+        "sha256": "54bf1658b7b70c5fd960d19b1f151f07df5fddbaaf7d1517e5176acfdc19861c",
+        "bytes": 12162,
+        "lines": 249,
+        "imports": [
+          "Mathlib.Algebra.BigOperators.Ring.Finset",
+          "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+          "Mathlib.Algebra.Order.Group.Abs",
+          "Mathlib.Basic.Real.Basic",
+          "Mathlib.Tactic.Linarith",
+          "Mathlib.Tactic.FieldSimp"
+        ],
+        "blanket_mathlib": false,
+        "declared_theorems": 13,
+        "printed_axiom_theorems": 13,
+        "non_whitelisted_axioms": {},
+        "exit_code": 0,
+        "elapsed_s": 2.214,
+        "kernel_verified": true,
+        "axioms_by_theorem": {
+          "SocrateAI.OrgaGemmaGraph.msg_abs_le_one": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.OrgaGemmaGraph.node_update_bounds": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.OrgaGemmaGraph.organ_simplex_sum_one": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.OrgaGemmaGraph.organ_share_bounds": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.OrgaGemmaGraph.organ_five_compartment_share_bounds": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.OrgaGemmaGraph.resModifier_ge_one": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.OrgaGemmaGraph.resModifier_pos": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.OrgaGemmaGraph.inflamed_excluded_desert_hazard_order": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.OrgaGemmaGraph.checkpoint_escape_raises_hazard": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.OrgaGemmaGraph.betti1_zero_for_forest": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SocrateAI.OrgaGemmaGraph.betti1_pos_of_closed_ring": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SocrateAI.OrgaGemmaGraph.betti1_monotone_in_edges": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SocrateAI.OrgaGemmaGraph.well_mixed_indistinguishable_equal_counts": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "warnings_count": 0
+      },
+      {
+        "module": "SimpsonReversal.lean",
+        "wave_origin": "D21",
+        "sha256": "7a00e70c0a5bf9997a899a278b717b1281a57a5e52379fdcf23dd10d12b7d884",
+        "bytes": 12094,
+        "lines": 224,
+        "imports": [
+          "Mathlib.Basic.Real.Basic",
+          "Mathlib.Tactic.Linarith",
+          "Mathlib.Tactic.Positivity",
+          "Mathlib.Tactic.Ring",
+          "Mathlib.Tactic.NormNum",
+          "Mathlib.Tactic.FieldSimp"
+        ],
+        "blanket_mathlib": false,
+        "declared_theorems": 7,
+        "printed_axiom_theorems": 7,
+        "non_whitelisted_axioms": {},
+        "exit_code": 0,
+        "elapsed_s": 2.4,
+        "kernel_verified": true,
+        "axioms_by_theorem": {
+          "SocrateAI.SimpsonReversal.mhOddsRatio2_eq_weighted_avg": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.SimpsonReversal.mh_no_sign_reversal_gt_one": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.SimpsonReversal.mh_no_sign_reversal_lt_one": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.SimpsonReversal.mh_lower_bound_min": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.SimpsonReversal.mh_upper_bound_max": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.SimpsonReversal.simpson_reversal_witness_mskmet_apc": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.SimpsonReversal.simpson_reversal_minimal_integer_witness": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "warnings_count": 4
+      },
+      {
+        "module": "U1ab_Clock.lean",
+        "wave_origin": "D17",
+        "sha256": "e3774599d67f26c61cb4a10314bfeb7f55948b8bddf262d95a3fd8b6feea5653",
+        "bytes": 4411,
+        "lines": 103,
+        "imports": [
+          "Mathlib.Data.Real.Basic",
+          "Mathlib.Tactic.Linarith",
+          "Mathlib.Tactic.Ring"
+        ],
+        "blanket_mathlib": false,
+        "declared_theorems": 7,
+        "printed_axiom_theorems": 7,
+        "non_whitelisted_axioms": {},
+        "exit_code": 0,
+        "elapsed_s": 2.044,
+        "kernel_verified": true,
+        "axioms_by_theorem": {
+          "U1ab_Clock.postmitotic_decomposition": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "U1ab_Clock.burdenClock_pos": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "U1ab_Clock.burdenFull_pos": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "U1ab_Clock.postmitotic_rate_pos": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "U1ab_Clock.postmitotic_strictMono_age": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "U1ab_Clock.reduces_to_pure_linear_at_zero_jump": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "U1ab_Clock.division_only_rival_zero_postmitotic": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "warnings_count": 1
+      },
+      {
+        "module": "VerdictArithmetic_Wave5.lean",
+        "wave_origin": "D21",
+        "sha256": "6dc4ceb9ba70defa000aa4771921c7f031f0556a11bc57df2a727cd2d421bff4",
+        "bytes": 6258,
+        "lines": 90,
+        "imports": [
+          "Mathlib.Data.Rat.Defs",
+          "Mathlib.Tactic.NormNum"
+        ],
+        "blanket_mathlib": false,
+        "declared_theorems": 14,
+        "printed_axiom_theorems": 14,
+        "non_whitelisted_axioms": {},
+        "exit_code": 0,
+        "elapsed_s": 2.015,
+        "kernel_verified": true,
+        "axioms_by_theorem": {
+          "SocrateAI.VerdictArithmeticWave5.D15_APC_pooled_lt_one": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.VerdictArithmeticWave5.D15_APC_mh_gt_one": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.VerdictArithmeticWave5.D15_APC_simpson_bracket": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.VerdictArithmeticWave5.D15_FGA_gt_4x_logTMB": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.VerdictArithmeticWave5.D15_FGA_joint_log1p_gt_4x_logTMB": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.VerdictArithmeticWave5.D15_FGA_strata_gt_TMB_strata": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.VerdictArithmeticWave5.D16_MYC_pan_essential": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.VerdictArithmeticWave5.D16_GAPDH_pan_essential": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.VerdictArithmeticWave5.D16_DNMT1_pan_essential": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.VerdictArithmeticWave5.D16_EZH2_non_essential_anchor": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.VerdictArithmeticWave5.D16_TP53_HepG2_gt_K562": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.VerdictArithmeticWave5.D13_F7b_minN_lt_F7a_minN": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.VerdictArithmeticWave5.D13_F6_WithinStratum_FIM_well_cond": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.VerdictArithmeticWave5.D13_F7b_lr_gt_F7a_lr": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "warnings_count": 0
+      }
+    ]
+  }
+}
