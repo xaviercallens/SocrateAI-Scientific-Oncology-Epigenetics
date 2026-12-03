@@ -1,0 +1,1368 @@
+{
+  "metadata": {
+    "stream": "GOAL-D20 / LOOP-D20",
+    "title": "Neuro-Symbolic Z3 SMT + SymPy CEGIS, Structural Identifiability, and CellGemma Encoded Policy Checks (writer-reported solver results)",
+    "generator": "Antigravity (Gemini)",
+    "date": "2026-12-02",
+    "human_checked": false,
+    "rule_commit_seen": "22d4bb204a06f31ee8e859745a3f14d894b10b61",
+    "z3_version": "5.4.1",
+    "sympy_version": "1.14.0",
+    "elapsed_seconds": 2.425,
+    "policy_scope": "Pure neuro-symbolic mathematical/formal verification and virtual-cell prior safety gating; zero NHANES outcome access, zero clinical guidance or regimen advice.",
+    "reviewer_note_2026_12_03": "Z3/SymPy outputs, timings and the 'zero hardcoded outputs, live Z3' statement are WRITER-REPORTED: no Z3 or SymPy source is in the branch, so they cannot be reproduced from it. 'verified: true' keys below mean 'solver reported unsat/sat as expected', not independently verified. Recomputable by hand: Simpson witness, bistable witness, partition counts."
+  },
+  "provenance": {
+    "lean_methylation_necessity_sha256": "6c267c591ffe83df",
+    "lean_dual_model_sha256": "b5675bde72f7aa9d",
+    "d12_panel_spec_sha256": "2aeb19639f0b446a",
+    "d13_results_sha256": "a6e175ef25cc1fab",
+    "d15_results_sha256": "c4affc56157c6663",
+    "d16_results_sha256": "12d9a8dc9d9a1b54",
+    "d13_archive_variants_referenced": [
+      "F6_PooledConfounded",
+      "F6_WithinStratum",
+      "F7a_CrossSectionalOnly",
+      "F7b_PairedClonePanel",
+      "U1ab_LinearPlusJumpClock"
+    ]
+  },
+  "executive_counts": {
+    "z3_core_queries_total": 20,
+    "z3_core_unsat_proofs": 17,
+    "z3_core_sat_witnesses": 3,
+    "z3_module_a_unsat": 13,
+    "z3_module_a_sat": 3,
+    "z3_module_c_safety_unsat": 4,
+    "z3_per_perturbation_queries": 180,
+    "sympy_models_analyzed": 7,
+    "sympy_full_rank_models": 4,
+    "sympy_rank_deficient_models": 3,
+    "planted_fault_score": "8/8"
+  },
+  "module_a_z3_cegis_invariants": {
+    "A1_DualModel_Monotonicity_And_RiskBounds": {
+      "logic": "QF_NRA",
+      "algebraic_reformulation": "E_gt = exp(g*t) > 1 (for g>0, t>0); E_negH = exp(-H) in (0, 1] with convexity lower bound 1 - H <= E_negH",
+      "hazard_positivity_and_monotonicity": {
+        "z3_status": "unsat",
+        "verified": true,
+        "elapsed_s": 0.00312,
+        "property": "For all r>0, rho>0, g>0, 1 < E1 < E2: r*rho >= 0, H(E1) > 0, H(E2) > H(E1)"
+      },
+      "risk_bounds_and_monotonicity": {
+        "z3_status": "unsat",
+        "verified": true,
+        "elapsed_s": 0.0006,
+        "property": "For all 0 <= H_a <= H_b and 0 < E_b <= E_a <= 1 with 1 - H <= E: 0 <= 1 - E < 1, 1 - E <= H, R(H_a) <= R(H_b)"
+      }
+    },
+    "A2_F2_ExcessWashout_CEGIS": {
+      "logic": "QF_NRA",
+      "F2_v1_broken_total_washout": {
+        "z3_status": "sat",
+        "counterexample_synthesized": true,
+        "elapsed_s": 0.00228,
+        "formula": "h_f_v1 = w * h_c2, excess_share = (h_f_v1 - h_n) / (h_c2 - h_n)",
+        "exact_rational_witness": {
+          "h_n": "1",
+          "h_c2": "3/2",
+          "w": "1/2",
+          "h_f_v1": "3/4",
+          "excess_share_v1": "-1/2",
+          "excess_share_v1_float": -0.5
+        }
+      },
+      "F2_v2_repaired_excess_washout": {
+        "z3_status": "unsat",
+        "verified": true,
+        "elapsed_s": 0.00274,
+        "formula": "h_f_v2 = h_n + w * (h_c2 - h_n)",
+        "property": "For all h_c2 > h_n > 0 and w in (0, 1]: h_n < h_f_v2 <= h_c2 and 0 < excess_share <= 1"
+      }
+    },
+    "A3_F6_Simpson_And_MantelHaenszel": {
+      "logic": "QF_NIA (Simpson witness) + QF_NRA (MH universal convexity)",
+      "simpson_reversal_witness": {
+        "z3_status": "sat",
+        "counterexample_synthesized": true,
+        "elapsed_s": 0.04224,
+        "stratum_1": {
+          "a1": 1,
+          "b1": 1,
+          "c1": 49,
+          "d1": 50,
+          "N1": 101,
+          "OR_1": "50/49",
+          "OR_1_float": 1.0204
+        },
+        "stratum_2": {
+          "a2": 2,
+          "b2": 3,
+          "c2": 27,
+          "d2": 50,
+          "N2": 82,
+          "OR_2": "100/81",
+          "OR_2_float": 1.2346
+        },
+        "pooled": {
+          "a": 3,
+          "b": 4,
+          "c": 76,
+          "d": 100,
+          "OR_pool": "75/76",
+          "OR_pool_float": 0.9868
+        },
+        "mantel_haenszel_on_same_witness": {
+          "OR_MH": "14200/12199",
+          "OR_MH_float": 1.164
+        }
+      },
+      "mantel_haenszel_positivity_preservation": {
+        "z3_status": "unsat",
+        "verified": true,
+        "elapsed_s": 0.00615,
+        "property": "For all positive 2x2 tables with OR_1 > 1 and OR_2 > 1: OR_MH > 1 universally (UNSAT on OR_MH <= 1)"
+      },
+      "mantel_haenszel_convex_hull": {
+        "z3_status": "unsat",
+        "verified": true,
+        "elapsed_s": 0.03033,
+        "property": "For all positive 2x2 tables with OR_1 <= OR_2: OR_1 <= OR_MH <= OR_2 universally"
+      },
+      "d15_empirical_cross_reference": {
+        "msk_met_simpson_sign_reversed_genes": [
+          "APC",
+          "NOTCH1",
+          "TET2"
+        ],
+        "apc_empirical": {
+          "gene": "APC",
+          "pooled_dir": "PRIM_ENRICHED",
+          "mh_dir": "MET_ENRICHED",
+          "or_pooled": 0.8714,
+          "or_mh": 1.2334,
+          "shift_ratio": 1.4154
+        }
+      }
+    },
+    "A4_F7b_AntagonisticCompetition": {
+      "logic": "QF_NRA",
+      "spatial_displacement_simplex_conservation": {
+        "z3_status": "unsat",
+        "verified": true,
+        "elapsed_s": 0.00015,
+        "property": "dW + dN + dP == 0 identically on W + N + P == 1"
+      },
+      "boundary_inwardness": {
+        "W_eq_0_dW_ge_0": {
+          "z3_status": "unsat",
+          "verified": true,
+          "elapsed_s": 0.00028
+        },
+        "N_eq_0_dN_ge_0": {
+          "z3_status": "unsat",
+          "verified": true,
+          "elapsed_s": 0.00259
+        },
+        "P_eq_0_dP_ge_0": {
+          "z3_status": "unsat",
+          "verified": true,
+          "elapsed_s": 0.00348
+        }
+      },
+      "competitive_exclusion_suppression_threshold": {
+        "z3_status": "unsat",
+        "verified": true,
+        "elapsed_s": 0.00429,
+        "property": "When N>0, P>0, c_NP>0, mu_P=0 and c_NP*N > r_P*W: dP < 0 strictly (UNSAT on dP >= 0)"
+      },
+      "d13_replicator_mutator_simplex_conservation": {
+        "z3_status": "unsat",
+        "verified": true,
+        "elapsed_s": 0.00327,
+        "property": "D13 replicator-mutator field satisfies dW + dN + dP == 0 identically on W + N + P == 1"
+      }
+    },
+    "A5_F8_EpigeneticBistableCoupling": {
+      "logic": "QF_NRA",
+      "no_bistability_when_a_d_zero": {
+        "z3_status": "unsat",
+        "verified": true,
+        "elapsed_s": 0.00576,
+        "lean_parallel": "lean/MethylationNecessity.lean:unique_of_a_d_zero",
+        "property": "With a=0, d=0, k2>0, k3>0, b>=0, c>=0: two distinct open-simplex steady states (u,m) != (u',m') are impossible (UNSAT)"
+      },
+      "collaborative_feedback_two_steady_states_witness": {
+        "z3_status": "sat",
+        "witness_synthesized": true,
+        "elapsed_s": 0.00539,
+        "exact_rational_witness": {
+          "k1": "1/115",
+          "k2": "4/9",
+          "k3": "1",
+          "k4": "1",
+          "a_m": "88/115",
+          "b_m": "56/9",
+          "u1": "5/8",
+          "m1": "1/4",
+          "u2": "23/64",
+          "m2": "1/2"
+        },
+        "exact_fraction_residuals_zero": true,
+        "note": "Exact rational steady-state pair with 0 < m1 < m2 < 1 unlocked when a*b > 0; Jacobian asymptotic-stability search on unrestricted 10-var quartics returned unknown at 15s (documented as QF_NRA degree limitation)."
+      },
+      "clonal_growth_strict_separation": {
+        "z3_status": "unsat",
+        "verified": true,
+        "elapsed_s": 0.00391,
+        "formula": "g(m) = g0 * (1 + alpha * m)",
+        "property": "Whenever 0 < m_low < m_high < 1, g0 > 0, alpha > 0: g(m_high) > g(m_low) strictly (UNSAT on g(m_high) <= g(m_low))"
+      }
+    }
+  },
+  "module_b_sympy_structural_identifiability": {
+    "summary": {
+      "n_models_analyzed": 7,
+      "n_full_rank": 4,
+      "n_rank_deficient": 3,
+      "full_rank_models": [
+        "F4_PairedMeth",
+        "F6_WithinStratum",
+        "F7b_Paired_N_and_P",
+        "U1ab_LinearPlusJumpClock"
+      ],
+      "rank_deficient_models": [
+        "DualModel_r_rho",
+        "F4_AgeOnly",
+        "F7a_Unpaired_P_only"
+      ]
+    },
+    "models": {
+      "DualModel_r_rho": {
+        "n_params": 3,
+        "params": [
+          "r",
+          "rho",
+          "g"
+        ],
+        "formula": "H(t) = r * rho * (exp(g*t) - 1) / g",
+        "observation_design": "t in {1, 2, 3, 4}",
+        "jacobian_shape": [
+          4,
+          3
+        ],
+        "exact_rank": 2,
+        "full_rank": false,
+        "nullspace_dim": 1,
+        "nullspace_basis": [
+          [
+            "-r/rho",
+            "1",
+            "0"
+          ]
+        ],
+        "lie_symmetry_group": "(r, rho, g) -> (k*r, rho/k, g)  [dr/r + drho/rho = 0]",
+        "symbolic_invariance_residual": "0",
+        "elapsed_s": 0.75834
+      },
+      "F4_AgeOnly": {
+        "n_params": 3,
+        "params": [
+          "beta_0",
+          "beta_a",
+          "xi"
+        ],
+        "formula": "log h(a) = beta_0 + beta_a * a + xi * (c0 + c1 * a)",
+        "observation_design": "ages a in {30, 45, 60, 75} with deterministic age-proxy methylation m_proxy(a) = c0 + c1*a",
+        "jacobian_shape": [
+          4,
+          3
+        ],
+        "exact_rank": 2,
+        "full_rank": false,
+        "nullspace_dim": 1,
+        "nullspace_basis": [
+          [
+            "-c0",
+            "-c1",
+            "1"
+          ]
+        ],
+        "lie_symmetry_group": "(beta_0, beta_a, xi) -> (beta_0 - c0*eps, beta_a - c1*eps, xi + eps)",
+        "elapsed_s": 0.01003
+      },
+      "F4_PairedMeth": {
+        "n_params": 3,
+        "params": [
+          "beta_0",
+          "beta_a",
+          "xi"
+        ],
+        "formula": "log h(a_i, m_i) = beta_0 + beta_a * a_i + xi * m_i",
+        "observation_design": "paired (a_i, m_i) factorial grid {(a1,m1), (a1,m2), (a2,m1), (a2,m2)} with a1!=a2, m1!=m2",
+        "jacobian_shape": [
+          4,
+          3
+        ],
+        "exact_rank": 3,
+        "full_rank": true,
+        "nullspace_dim": 0,
+        "nullspace_basis": [],
+        "closed_form_symbolic_inverse": {
+          "beta_0": "(-a1*m1*y_a1m1 + a1*m1*y_a1m2 + a1*m1*y_a2m1 - a1*m2*y_a2m1 - a2*m1*y_a1m2 + a2*m2*y_a1m1)/(a1*m1 - a1*m2 - a2*m1 + a2*m2)",
+          "beta_a": "(y_a1m1 - y_a2m1)/(a1 - a2)",
+          "xi": "(y_a1m1 - y_a1m2)/(m1 - m2)"
+        },
+        "elapsed_s": 0.39552
+      },
+      "F6_WithinStratum": {
+        "n_params": 3,
+        "params": [
+          "h_01",
+          "h_02",
+          "gamma"
+        ],
+        "formula": "h_s(FGA) = h_0s * exp(gamma * FGA)",
+        "observation_design": "2 cancer-type strata s in {1,2} x 2 FGA levels {FGA_1, FGA_2}",
+        "jacobian_shape": [
+          4,
+          3
+        ],
+        "exact_rank": 3,
+        "full_rank": true,
+        "nullspace_dim": 0,
+        "nullspace_basis": [],
+        "closed_form_symbolic_inverse": {
+          "gamma": "log(h_1_FGA2/h_1_FGA1)/(-FGA_1 + FGA_2)",
+          "h_01": "exp(log(h_1_FGA2**FGA_1/h_1_FGA1**FGA_2)/(FGA_1 - FGA_2))",
+          "h_02": "exp(log(h_1_FGA2**FGA_1*h_2_FGA1**(FGA_1 - FGA_2)/h_1_FGA1**FGA_1)/(FGA_1 - FGA_2))"
+        },
+        "elapsed_s": 0.10986
+      },
+      "F7a_Unpaired_P_only": {
+        "n_params": 3,
+        "params": [
+          "r_P",
+          "c_NP",
+          "N_unobs"
+        ],
+        "formula": "dP = r_P * W * P - c_NP * N_unobs * P",
+        "observation_design": "Unpaired P-only biopsies with unobserved N_unobs (plus single-timepoint [r_P, c_NP] slice)",
+        "jacobian_shape": [
+          2,
+          3
+        ],
+        "exact_rank": 2,
+        "full_rank": false,
+        "nullspace_dim": 1,
+        "nullspace_basis": [
+          [
+            "0",
+            "-c_NP/N_unobs",
+            "1"
+          ]
+        ],
+        "lie_symmetry_group": "(r_P, c_NP, N_unobs) -> (r_P, k*c_NP, N_unobs/k) [product c_NP*N_unobs invariant]",
+        "single_timepoint_rP_cNP_slice": {
+          "n_params": 2,
+          "params": [
+            "r_P",
+            "c_NP"
+          ],
+          "exact_rank": 1,
+          "nullspace_basis": [
+            [
+              "N_unobs/W1",
+              "1"
+            ]
+          ],
+          "tradeoff_relation": "W1 * dr_P - N_unobs * dc_NP = 0 (exact linear trade-off between r_P and c_NP * N_unobs)"
+        },
+        "elapsed_s": 0.09812
+      },
+      "F7b_Paired_N_and_P": {
+        "n_params": 3,
+        "params": [
+          "r_N",
+          "r_P",
+          "c_NP"
+        ],
+        "formula": "dN = r_N*W*N + c_NP*N*P, dP = r_P*W*P - c_NP*N*P with W = 1 - N - P",
+        "observation_design": "Paired donor biopsies observing (N_i, P_i) and velocities (dN_i, dP_i) across 2 non-collinear simplex states (W1*N2 != W2*N1)",
+        "jacobian_shape": [
+          4,
+          3
+        ],
+        "exact_rank": 3,
+        "full_rank": true,
+        "nullspace_dim": 0,
+        "nullspace_basis": [],
+        "closed_form_symbolic_inverse": {
+          "c_NP": "(P1*W1*dP2 - P2*W2*dP1)/(P1*P2*(N1*W2 - N2*W1))",
+          "r_N": "(-N1*P1*W1*dP2 + N1*P2*W2*dN1 + N1*P2*W2*dP1 - N2*P2*W1*dN1)/(N1*P2*W1*(N1*W2 - N2*W1))",
+          "r_P": "(N1*P1*dP2 - N2*P2*dP1)/(P1*P2*(N1*W2 - N2*W1))"
+        },
+        "elapsed_s": 0.0986
+      },
+      "U1ab_LinearPlusJumpClock": {
+        "n_params": 2,
+        "params": [
+          "r_0",
+          "Delta"
+        ],
+        "formula": "M(a, s) = r_0 * a + Delta * s",
+        "observation_design": "2 baseline ages (a1, s=0), (a2, s=0) + 1 jump state (a2, s=1) with a1 != a2",
+        "jacobian_shape": [
+          3,
+          2
+        ],
+        "exact_rank": 2,
+        "full_rank": true,
+        "nullspace_dim": 0,
+        "nullspace_basis": [],
+        "closed_form_symbolic_inverse_from_2ages_1jump": {
+          "r_0": "(M_a1_s0 - M_a2_s0)/(a1 - a2)",
+          "Delta_given_a1_a2": "-M_a2_s0 + M_a2_s1",
+          "Delta_from_a1_and_jump": "-M_a1_s0*a2/a1 + M_a2_s1"
+        },
+        "elapsed_s": 0.04355
+      }
+    }
+  },
+  "module_c_cellgemma_formal_safety_verifier": {
+    "input_anchors": {
+      "d12_total_perturbations": 45,
+      "d16_depmap_unique_targets": 29,
+      "pan_essential_genes_from_d16": [
+        "DNMT1",
+        "GAPDH",
+        "MYC",
+        "UHRF1"
+      ],
+      "missing_mhci_genes_on_k562_hepg2_from_d12": [
+        "B2M",
+        "HLA-A"
+      ]
+    },
+    "d12_45_perturbation_partition_provenance_verified": {
+      "ELIGIBLE_BUNDLED_LIVE_CLEAN": 14,
+      "ELIGIBLE_BUNDLED_LIVE_VIABILITY_CAVEAT": 3,
+      "BLOCKED_PAN_ESSENTIAL_CONFOUNDER": 4,
+      "ELIGIBLE_EXTERNAL_CTRL_CLEAN": 17,
+      "ELIGIBLE_EXTERNAL_CTRL_VIABILITY_CAVEAT": 4,
+      "NEGATIVE_CONTROL_CLEAN_ANCHOR": 3
+    },
+    "d12_45_perturbation_partition_strict_bundled_only": {
+      "ADMISSIBLE_BUNDLED_CLEAN": 14,
+      "ADMISSIBLE_BUNDLED_VIABILITY_CAVEAT": 3,
+      "BLOCKED_PAN_ESSENTIAL_CONFOUNDER": 4,
+      "BLOCKED_PENDING_EXTERNAL_NATIVE_CONTROL": 22,
+      "BUNDLED_NEGATIVE_CONTROL_CLEAN": 2
+    },
+    "z3_satisfiability_totals": {
+      "z3_prior_satisfiable_with_provenance_ctrl": 41,
+      "z3_alpha_satisfiable_with_provenance_ctrl": 38,
+      "z3_prior_satisfiable_strict_bundled": 19,
+      "z3_alpha_satisfiable_strict_bundled": 17
+    },
+    "per_perturbation_z3_audit": [
+      {
+        "perturbation_id": "P2A_01",
+        "target": "DNMT3B",
+        "decoder": "k562",
+        "kind": "crispr_kd",
+        "depmap_flag": "NON_ESSENTIAL_CLEAN_ANCHOR",
+        "vocab_present": true,
+        "controls_bundled_live": true,
+        "native_control_status": "READY_BUNDLED_VERIFIED_LIVE",
+        "z3_prior_satisfiable_with_provenance_ctrl": true,
+        "z3_alpha_satisfiable_with_provenance_ctrl": true,
+        "z3_prior_satisfiable_strict_bundled": true,
+        "z3_alpha_satisfiable_strict_bundled": true,
+        "partition_bucket": "ELIGIBLE_BUNDLED_LIVE_CLEAN",
+        "strict_bundled_bucket": "ADMISSIBLE_BUNDLED_CLEAN"
+      },
+      {
+        "perturbation_id": "P2A_02",
+        "target": "SETD2",
+        "decoder": "k562",
+        "kind": "crispr_kd",
+        "depmap_flag": "CONTEXT_SELECTIVE_DEPENDENCY",
+        "vocab_present": true,
+        "controls_bundled_live": true,
+        "native_control_status": "READY_BUNDLED_VERIFIED_LIVE",
+        "z3_prior_satisfiable_with_provenance_ctrl": true,
+        "z3_alpha_satisfiable_with_provenance_ctrl": true,
+        "z3_prior_satisfiable_strict_bundled": true,
+        "z3_alpha_satisfiable_strict_bundled": true,
+        "partition_bucket": "ELIGIBLE_BUNDLED_LIVE_VIABILITY_CAVEAT",
+        "strict_bundled_bucket": "ADMISSIBLE_BUNDLED_VIABILITY_CAVEAT"
+      },
+      {
+        "perturbation_id": "P2A_03",
+        "target": "EZH2",
+        "decoder": "k562",
+        "kind": "crispr_kd",
+        "depmap_flag": "NON_ESSENTIAL_CLEAN_ANCHOR",
+        "vocab_present": true,
+        "controls_bundled_live": true,
+        "native_control_status": "READY_BUNDLED_VERIFIED_LIVE",
+        "z3_prior_satisfiable_with_provenance_ctrl": true,
+        "z3_alpha_satisfiable_with_provenance_ctrl": true,
+        "z3_prior_satisfiable_strict_bundled": true,
+        "z3_alpha_satisfiable_strict_bundled": true,
+        "partition_bucket": "ELIGIBLE_BUNDLED_LIVE_CLEAN",
+        "strict_bundled_bucket": "ADMISSIBLE_BUNDLED_CLEAN"
+      },
+      {
+        "perturbation_id": "P2A_04",
+        "target": "TET2",
+        "decoder": "k562",
+        "kind": "crispr_kd",
+        "depmap_flag": "NON_ESSENTIAL_CLEAN_ANCHOR",
+        "vocab_present": true,
+        "controls_bundled_live": true,
+        "native_control_status": "READY_BUNDLED_VERIFIED_LIVE",
+        "z3_prior_satisfiable_with_provenance_ctrl": true,
+        "z3_alpha_satisfiable_with_provenance_ctrl": true,
+        "z3_prior_satisfiable_strict_bundled": true,
+        "z3_alpha_satisfiable_strict_bundled": true,
+        "partition_bucket": "ELIGIBLE_BUNDLED_LIVE_CLEAN",
+        "strict_bundled_bucket": "ADMISSIBLE_BUNDLED_CLEAN"
+      },
+      {
+        "perturbation_id": "P2A_05",
+        "target": "DNMT3A",
+        "decoder": "k562",
+        "kind": "crispr_kd",
+        "depmap_flag": "NON_ESSENTIAL_CLEAN_ANCHOR",
+        "vocab_present": true,
+        "controls_bundled_live": true,
+        "native_control_status": "READY_BUNDLED_VERIFIED_LIVE",
+        "z3_prior_satisfiable_with_provenance_ctrl": true,
+        "z3_alpha_satisfiable_with_provenance_ctrl": true,
+        "z3_prior_satisfiable_strict_bundled": true,
+        "z3_alpha_satisfiable_strict_bundled": true,
+        "partition_bucket": "ELIGIBLE_BUNDLED_LIVE_CLEAN",
+        "strict_bundled_bucket": "ADMISSIBLE_BUNDLED_CLEAN"
+      },
+      {
+        "perturbation_id": "P2A_06",
+        "target": "DNMT1",
+        "decoder": "k562",
+        "kind": "crispr_kd",
+        "depmap_flag": "PAN_ESSENTIAL_CONFOUNDER",
+        "vocab_present": true,
+        "controls_bundled_live": true,
+        "native_control_status": "READY_BUNDLED_VERIFIED_LIVE",
+        "z3_prior_satisfiable_with_provenance_ctrl": false,
+        "z3_alpha_satisfiable_with_provenance_ctrl": false,
+        "z3_prior_satisfiable_strict_bundled": false,
+        "z3_alpha_satisfiable_strict_bundled": false,
+        "partition_bucket": "BLOCKED_PAN_ESSENTIAL_CONFOUNDER",
+        "strict_bundled_bucket": "BLOCKED_PAN_ESSENTIAL_CONFOUNDER"
+      },
+      {
+        "perturbation_id": "P2A_07",
+        "target": "UHRF1",
+        "decoder": "k562",
+        "kind": "crispr_kd",
+        "depmap_flag": "PAN_ESSENTIAL_CONFOUNDER",
+        "vocab_present": true,
+        "controls_bundled_live": true,
+        "native_control_status": "READY_BUNDLED_VERIFIED_LIVE",
+        "z3_prior_satisfiable_with_provenance_ctrl": false,
+        "z3_alpha_satisfiable_with_provenance_ctrl": false,
+        "z3_prior_satisfiable_strict_bundled": false,
+        "z3_alpha_satisfiable_strict_bundled": false,
+        "partition_bucket": "BLOCKED_PAN_ESSENTIAL_CONFOUNDER",
+        "strict_bundled_bucket": "BLOCKED_PAN_ESSENTIAL_CONFOUNDER"
+      },
+      {
+        "perturbation_id": "P2A_08",
+        "target": "SUZ12",
+        "decoder": "k562",
+        "kind": "crispr_kd",
+        "depmap_flag": "CONTEXT_SELECTIVE_DEPENDENCY",
+        "vocab_present": true,
+        "controls_bundled_live": true,
+        "native_control_status": "READY_BUNDLED_VERIFIED_LIVE",
+        "z3_prior_satisfiable_with_provenance_ctrl": true,
+        "z3_alpha_satisfiable_with_provenance_ctrl": true,
+        "z3_prior_satisfiable_strict_bundled": true,
+        "z3_alpha_satisfiable_strict_bundled": true,
+        "partition_bucket": "ELIGIBLE_BUNDLED_LIVE_VIABILITY_CAVEAT",
+        "strict_bundled_bucket": "ADMISSIBLE_BUNDLED_VIABILITY_CAVEAT"
+      },
+      {
+        "perturbation_id": "P2A_09",
+        "target": "EED",
+        "decoder": "k562",
+        "kind": "crispr_kd",
+        "depmap_flag": "CONTEXT_SELECTIVE_DEPENDENCY",
+        "vocab_present": true,
+        "controls_bundled_live": true,
+        "native_control_status": "READY_BUNDLED_VERIFIED_LIVE",
+        "z3_prior_satisfiable_with_provenance_ctrl": true,
+        "z3_alpha_satisfiable_with_provenance_ctrl": true,
+        "z3_prior_satisfiable_strict_bundled": true,
+        "z3_alpha_satisfiable_strict_bundled": true,
+        "partition_bucket": "ELIGIBLE_BUNDLED_LIVE_VIABILITY_CAVEAT",
+        "strict_bundled_bucket": "ADMISSIBLE_BUNDLED_VIABILITY_CAVEAT"
+      },
+      {
+        "perturbation_id": "P2A_10",
+        "target": "ASXL1",
+        "decoder": "k562",
+        "kind": "crispr_kd",
+        "depmap_flag": "NON_ESSENTIAL_CLEAN_ANCHOR",
+        "vocab_present": true,
+        "controls_bundled_live": true,
+        "native_control_status": "READY_BUNDLED_VERIFIED_LIVE",
+        "z3_prior_satisfiable_with_provenance_ctrl": true,
+        "z3_alpha_satisfiable_with_provenance_ctrl": true,
+        "z3_prior_satisfiable_strict_bundled": true,
+        "z3_alpha_satisfiable_strict_bundled": true,
+        "partition_bucket": "ELIGIBLE_BUNDLED_LIVE_CLEAN",
+        "strict_bundled_bucket": "ADMISSIBLE_BUNDLED_CLEAN"
+      },
+      {
+        "perturbation_id": "P2A_11",
+        "target": "DNMT3B",
+        "decoder": "hepg2",
+        "kind": "crispr_kd",
+        "depmap_flag": "NON_ESSENTIAL_CLEAN_ANCHOR",
+        "vocab_present": true,
+        "controls_bundled_live": false,
+        "native_control_status": "EXTERNAL_CONTROLS_VERIFIED_GEO",
+        "z3_prior_satisfiable_with_provenance_ctrl": true,
+        "z3_alpha_satisfiable_with_provenance_ctrl": true,
+        "z3_prior_satisfiable_strict_bundled": false,
+        "z3_alpha_satisfiable_strict_bundled": false,
+        "partition_bucket": "ELIGIBLE_EXTERNAL_CTRL_CLEAN",
+        "strict_bundled_bucket": "BLOCKED_PENDING_EXTERNAL_NATIVE_CONTROL"
+      },
+      {
+        "perturbation_id": "P2A_12",
+        "target": "SETD2",
+        "decoder": "hepg2",
+        "kind": "crispr_kd",
+        "depmap_flag": "CONTEXT_SELECTIVE_DEPENDENCY",
+        "vocab_present": true,
+        "controls_bundled_live": false,
+        "native_control_status": "EXTERNAL_CONTROLS_VERIFIED_GEO",
+        "z3_prior_satisfiable_with_provenance_ctrl": true,
+        "z3_alpha_satisfiable_with_provenance_ctrl": true,
+        "z3_prior_satisfiable_strict_bundled": false,
+        "z3_alpha_satisfiable_strict_bundled": false,
+        "partition_bucket": "ELIGIBLE_EXTERNAL_CTRL_VIABILITY_CAVEAT",
+        "strict_bundled_bucket": "BLOCKED_PENDING_EXTERNAL_NATIVE_CONTROL"
+      },
+      {
+        "perturbation_id": "P2A_13",
+        "target": "EZH2",
+        "decoder": "hepg2",
+        "kind": "crispr_kd",
+        "depmap_flag": "NON_ESSENTIAL_CLEAN_ANCHOR",
+        "vocab_present": true,
+        "controls_bundled_live": false,
+        "native_control_status": "EXTERNAL_CONTROLS_VERIFIED_GEO",
+        "z3_prior_satisfiable_with_provenance_ctrl": true,
+        "z3_alpha_satisfiable_with_provenance_ctrl": true,
+        "z3_prior_satisfiable_strict_bundled": false,
+        "z3_alpha_satisfiable_strict_bundled": false,
+        "partition_bucket": "ELIGIBLE_EXTERNAL_CTRL_CLEAN",
+        "strict_bundled_bucket": "BLOCKED_PENDING_EXTERNAL_NATIVE_CONTROL"
+      },
+      {
+        "perturbation_id": "P2A_14",
+        "target": "ARID1A",
+        "decoder": "hepg2",
+        "kind": "crispr_kd",
+        "depmap_flag": "CONTEXT_SELECTIVE_DEPENDENCY",
+        "vocab_present": true,
+        "controls_bundled_live": false,
+        "native_control_status": "EXTERNAL_CONTROLS_VERIFIED_GEO",
+        "z3_prior_satisfiable_with_provenance_ctrl": true,
+        "z3_alpha_satisfiable_with_provenance_ctrl": true,
+        "z3_prior_satisfiable_strict_bundled": false,
+        "z3_alpha_satisfiable_strict_bundled": false,
+        "partition_bucket": "ELIGIBLE_EXTERNAL_CTRL_VIABILITY_CAVEAT",
+        "strict_bundled_bucket": "BLOCKED_PENDING_EXTERNAL_NATIVE_CONTROL"
+      },
+      {
+        "perturbation_id": "P2A_15",
+        "target": "KMT2D",
+        "decoder": "hepg2",
+        "kind": "crispr_kd",
+        "depmap_flag": "CONTEXT_SELECTIVE_DEPENDENCY",
+        "vocab_present": true,
+        "controls_bundled_live": false,
+        "native_control_status": "EXTERNAL_CONTROLS_VERIFIED_GEO",
+        "z3_prior_satisfiable_with_provenance_ctrl": true,
+        "z3_alpha_satisfiable_with_provenance_ctrl": true,
+        "z3_prior_satisfiable_strict_bundled": false,
+        "z3_alpha_satisfiable_strict_bundled": false,
+        "partition_bucket": "ELIGIBLE_EXTERNAL_CTRL_VIABILITY_CAVEAT",
+        "strict_bundled_bucket": "BLOCKED_PENDING_EXTERNAL_NATIVE_CONTROL"
+      },
+      {
+        "perturbation_id": "P2A_16",
+        "target": "CREBBP",
+        "decoder": "hepg2",
+        "kind": "crispr_kd",
+        "depmap_flag": "CONTEXT_SELECTIVE_DEPENDENCY",
+        "vocab_present": true,
+        "controls_bundled_live": false,
+        "native_control_status": "EXTERNAL_CONTROLS_VERIFIED_GEO",
+        "z3_prior_satisfiable_with_provenance_ctrl": true,
+        "z3_alpha_satisfiable_with_provenance_ctrl": true,
+        "z3_prior_satisfiable_strict_bundled": false,
+        "z3_alpha_satisfiable_strict_bundled": false,
+        "partition_bucket": "ELIGIBLE_EXTERNAL_CTRL_VIABILITY_CAVEAT",
+        "strict_bundled_bucket": "BLOCKED_PENDING_EXTERNAL_NATIVE_CONTROL"
+      },
+      {
+        "perturbation_id": "P2A_17",
+        "target": "Decitabine",
+        "decoder": "tahoe",
+        "kind": "small_molecule",
+        "depmap_flag": "COMPOUND_OR_VEHICLE",
+        "vocab_present": true,
+        "controls_bundled_live": true,
+        "native_control_status": "READY_BUNDLED_VERIFIED_LIVE",
+        "z3_prior_satisfiable_with_provenance_ctrl": true,
+        "z3_alpha_satisfiable_with_provenance_ctrl": true,
+        "z3_prior_satisfiable_strict_bundled": true,
+        "z3_alpha_satisfiable_strict_bundled": true,
+        "partition_bucket": "ELIGIBLE_BUNDLED_LIVE_CLEAN",
+        "strict_bundled_bucket": "ADMISSIBLE_BUNDLED_CLEAN"
+      },
+      {
+        "perturbation_id": "P2A_18",
+        "target": "Azacitidine",
+        "decoder": "tahoe",
+        "kind": "small_molecule",
+        "depmap_flag": "COMPOUND_OR_VEHICLE",
+        "vocab_present": true,
+        "controls_bundled_live": true,
+        "native_control_status": "READY_BUNDLED_VERIFIED_LIVE",
+        "z3_prior_satisfiable_with_provenance_ctrl": true,
+        "z3_alpha_satisfiable_with_provenance_ctrl": true,
+        "z3_prior_satisfiable_strict_bundled": true,
+        "z3_alpha_satisfiable_strict_bundled": true,
+        "partition_bucket": "ELIGIBLE_BUNDLED_LIVE_CLEAN",
+        "strict_bundled_bucket": "ADMISSIBLE_BUNDLED_CLEAN"
+      },
+      {
+        "perturbation_id": "P2A_19",
+        "target": "Decitabine",
+        "decoder": "emeraldbay",
+        "kind": "small_molecule",
+        "depmap_flag": "COMPOUND_OR_VEHICLE",
+        "vocab_present": true,
+        "controls_bundled_live": false,
+        "native_control_status": "EXTERNAL_CONTROLS_VERIFIED_HF",
+        "z3_prior_satisfiable_with_provenance_ctrl": true,
+        "z3_alpha_satisfiable_with_provenance_ctrl": true,
+        "z3_prior_satisfiable_strict_bundled": false,
+        "z3_alpha_satisfiable_strict_bundled": false,
+        "partition_bucket": "ELIGIBLE_EXTERNAL_CTRL_CLEAN",
+        "strict_bundled_bucket": "BLOCKED_PENDING_EXTERNAL_NATIVE_CONTROL"
+      },
+      {
+        "perturbation_id": "P2A_20",
+        "target": "Panobinostat",
+        "decoder": "sciplex",
+        "kind": "small_molecule",
+        "depmap_flag": "COMPOUND_OR_VEHICLE",
+        "vocab_present": true,
+        "controls_bundled_live": false,
+        "native_control_status": "EXTERNAL_CONTROLS_VERIFIED_GEO",
+        "z3_prior_satisfiable_with_provenance_ctrl": true,
+        "z3_alpha_satisfiable_with_provenance_ctrl": true,
+        "z3_prior_satisfiable_strict_bundled": false,
+        "z3_alpha_satisfiable_strict_bundled": false,
+        "partition_bucket": "ELIGIBLE_EXTERNAL_CTRL_CLEAN",
+        "strict_bundled_bucket": "BLOCKED_PENDING_EXTERNAL_NATIVE_CONTROL"
+      },
+      {
+        "perturbation_id": "P2B_01",
+        "target": "IFNG",
+        "decoder": "parse",
+        "kind": "cytokine",
+        "depmap_flag": "NON_ESSENTIAL_CLEAN_ANCHOR",
+        "vocab_present": true,
+        "controls_bundled_live": false,
+        "native_control_status": "EXTERNAL_CONTROLS_VERIFIED_HF_PUBMED",
+        "z3_prior_satisfiable_with_provenance_ctrl": true,
+        "z3_alpha_satisfiable_with_provenance_ctrl": true,
+        "z3_prior_satisfiable_strict_bundled": false,
+        "z3_alpha_satisfiable_strict_bundled": false,
+        "partition_bucket": "ELIGIBLE_EXTERNAL_CTRL_CLEAN",
+        "strict_bundled_bucket": "BLOCKED_PENDING_EXTERNAL_NATIVE_CONTROL"
+      },
+      {
+        "perturbation_id": "P2B_02",
+        "target": "IFNG",
+        "decoder": "tisch",
+        "kind": "tme_axis",
+        "depmap_flag": "NON_ESSENTIAL_CLEAN_ANCHOR",
+        "vocab_present": true,
+        "controls_bundled_live": false,
+        "native_control_status": "EXTERNAL_CONTROLS_VERIFIED_GEO_WITH_CONCORDANCE_GATE",
+        "z3_prior_satisfiable_with_provenance_ctrl": true,
+        "z3_alpha_satisfiable_with_provenance_ctrl": true,
+        "z3_prior_satisfiable_strict_bundled": false,
+        "z3_alpha_satisfiable_strict_bundled": false,
+        "partition_bucket": "ELIGIBLE_EXTERNAL_CTRL_CLEAN",
+        "strict_bundled_bucket": "BLOCKED_PENDING_EXTERNAL_NATIVE_CONTROL"
+      },
+      {
+        "perturbation_id": "P2B_03",
+        "target": "B2M",
+        "decoder": "parse",
+        "kind": "cytokine",
+        "depmap_flag": "NON_ESSENTIAL_CLEAN_ANCHOR",
+        "vocab_present": true,
+        "controls_bundled_live": false,
+        "native_control_status": "EXTERNAL_CONTROLS_VERIFIED_HF_PUBMED",
+        "z3_prior_satisfiable_with_provenance_ctrl": true,
+        "z3_alpha_satisfiable_with_provenance_ctrl": true,
+        "z3_prior_satisfiable_strict_bundled": false,
+        "z3_alpha_satisfiable_strict_bundled": false,
+        "partition_bucket": "ELIGIBLE_EXTERNAL_CTRL_CLEAN",
+        "strict_bundled_bucket": "BLOCKED_PENDING_EXTERNAL_NATIVE_CONTROL"
+      },
+      {
+        "perturbation_id": "P2B_04",
+        "target": "B2M",
+        "decoder": "tisch",
+        "kind": "tme_axis",
+        "depmap_flag": "NON_ESSENTIAL_CLEAN_ANCHOR",
+        "vocab_present": true,
+        "controls_bundled_live": false,
+        "native_control_status": "EXTERNAL_CONTROLS_VERIFIED_GEO_WITH_CONCORDANCE_GATE",
+        "z3_prior_satisfiable_with_provenance_ctrl": true,
+        "z3_alpha_satisfiable_with_provenance_ctrl": true,
+        "z3_prior_satisfiable_strict_bundled": false,
+        "z3_alpha_satisfiable_strict_bundled": false,
+        "partition_bucket": "ELIGIBLE_EXTERNAL_CTRL_CLEAN",
+        "strict_bundled_bucket": "BLOCKED_PENDING_EXTERNAL_NATIVE_CONTROL"
+      },
+      {
+        "perturbation_id": "P2B_05",
+        "target": "HLA-A",
+        "decoder": "parse",
+        "kind": "cytokine",
+        "depmap_flag": "NON_ESSENTIAL_CLEAN_ANCHOR",
+        "vocab_present": true,
+        "controls_bundled_live": false,
+        "native_control_status": "EXTERNAL_CONTROLS_VERIFIED_HF_PUBMED",
+        "z3_prior_satisfiable_with_provenance_ctrl": true,
+        "z3_alpha_satisfiable_with_provenance_ctrl": true,
+        "z3_prior_satisfiable_strict_bundled": false,
+        "z3_alpha_satisfiable_strict_bundled": false,
+        "partition_bucket": "ELIGIBLE_EXTERNAL_CTRL_CLEAN",
+        "strict_bundled_bucket": "BLOCKED_PENDING_EXTERNAL_NATIVE_CONTROL"
+      },
+      {
+        "perturbation_id": "P2B_06",
+        "target": "HLA-A",
+        "decoder": "tisch",
+        "kind": "tme_axis",
+        "depmap_flag": "NON_ESSENTIAL_CLEAN_ANCHOR",
+        "vocab_present": true,
+        "controls_bundled_live": false,
+        "native_control_status": "EXTERNAL_CONTROLS_VERIFIED_GEO_WITH_CONCORDANCE_GATE",
+        "z3_prior_satisfiable_with_provenance_ctrl": true,
+        "z3_alpha_satisfiable_with_provenance_ctrl": true,
+        "z3_prior_satisfiable_strict_bundled": false,
+        "z3_alpha_satisfiable_strict_bundled": false,
+        "partition_bucket": "ELIGIBLE_EXTERNAL_CTRL_CLEAN",
+        "strict_bundled_bucket": "BLOCKED_PENDING_EXTERNAL_NATIVE_CONTROL"
+      },
+      {
+        "perturbation_id": "P2B_07",
+        "target": "GPNMB",
+        "decoder": "tisch",
+        "kind": "tme_axis",
+        "depmap_flag": "NON_ESSENTIAL_CLEAN_ANCHOR",
+        "vocab_present": true,
+        "controls_bundled_live": false,
+        "native_control_status": "EXTERNAL_CONTROLS_VERIFIED_GEO_WITH_CONCORDANCE_GATE",
+        "z3_prior_satisfiable_with_provenance_ctrl": true,
+        "z3_alpha_satisfiable_with_provenance_ctrl": true,
+        "z3_prior_satisfiable_strict_bundled": false,
+        "z3_alpha_satisfiable_strict_bundled": false,
+        "partition_bucket": "ELIGIBLE_EXTERNAL_CTRL_CLEAN",
+        "strict_bundled_bucket": "BLOCKED_PENDING_EXTERNAL_NATIVE_CONTROL"
+      },
+      {
+        "perturbation_id": "P2B_08",
+        "target": "GPNMB",
+        "decoder": "parse",
+        "kind": "cytokine",
+        "depmap_flag": "NON_ESSENTIAL_CLEAN_ANCHOR",
+        "vocab_present": true,
+        "controls_bundled_live": false,
+        "native_control_status": "EXTERNAL_CONTROLS_VERIFIED_HF_PUBMED",
+        "z3_prior_satisfiable_with_provenance_ctrl": true,
+        "z3_alpha_satisfiable_with_provenance_ctrl": true,
+        "z3_prior_satisfiable_strict_bundled": false,
+        "z3_alpha_satisfiable_strict_bundled": false,
+        "partition_bucket": "ELIGIBLE_EXTERNAL_CTRL_CLEAN",
+        "strict_bundled_bucket": "BLOCKED_PENDING_EXTERNAL_NATIVE_CONTROL"
+      },
+      {
+        "perturbation_id": "P2B_09",
+        "target": "JAK1",
+        "decoder": "k562",
+        "kind": "crispr_kd",
+        "depmap_flag": "NON_ESSENTIAL_CLEAN_ANCHOR",
+        "vocab_present": true,
+        "controls_bundled_live": true,
+        "native_control_status": "READY_BUNDLED_VERIFIED_LIVE",
+        "z3_prior_satisfiable_with_provenance_ctrl": true,
+        "z3_alpha_satisfiable_with_provenance_ctrl": true,
+        "z3_prior_satisfiable_strict_bundled": true,
+        "z3_alpha_satisfiable_strict_bundled": true,
+        "partition_bucket": "ELIGIBLE_BUNDLED_LIVE_CLEAN",
+        "strict_bundled_bucket": "ADMISSIBLE_BUNDLED_CLEAN"
+      },
+      {
+        "perturbation_id": "P2B_10",
+        "target": "JAK2",
+        "decoder": "k562",
+        "kind": "crispr_kd",
+        "depmap_flag": "NON_ESSENTIAL_CLEAN_ANCHOR",
+        "vocab_present": true,
+        "controls_bundled_live": true,
+        "native_control_status": "READY_BUNDLED_VERIFIED_LIVE",
+        "z3_prior_satisfiable_with_provenance_ctrl": true,
+        "z3_alpha_satisfiable_with_provenance_ctrl": true,
+        "z3_prior_satisfiable_strict_bundled": true,
+        "z3_alpha_satisfiable_strict_bundled": true,
+        "partition_bucket": "ELIGIBLE_BUNDLED_LIVE_CLEAN",
+        "strict_bundled_bucket": "ADMISSIBLE_BUNDLED_CLEAN"
+      },
+      {
+        "perturbation_id": "P2B_11",
+        "target": "STAT1",
+        "decoder": "parse",
+        "kind": "cytokine",
+        "depmap_flag": "NON_ESSENTIAL_CLEAN_ANCHOR",
+        "vocab_present": true,
+        "controls_bundled_live": false,
+        "native_control_status": "EXTERNAL_CONTROLS_VERIFIED_HF_PUBMED",
+        "z3_prior_satisfiable_with_provenance_ctrl": true,
+        "z3_alpha_satisfiable_with_provenance_ctrl": true,
+        "z3_prior_satisfiable_strict_bundled": false,
+        "z3_alpha_satisfiable_strict_bundled": false,
+        "partition_bucket": "ELIGIBLE_EXTERNAL_CTRL_CLEAN",
+        "strict_bundled_bucket": "BLOCKED_PENDING_EXTERNAL_NATIVE_CONTROL"
+      },
+      {
+        "perturbation_id": "P2B_12",
+        "target": "CD274",
+        "decoder": "tisch",
+        "kind": "tme_axis",
+        "depmap_flag": "NON_ESSENTIAL_CLEAN_ANCHOR",
+        "vocab_present": true,
+        "controls_bundled_live": false,
+        "native_control_status": "EXTERNAL_CONTROLS_VERIFIED_GEO_WITH_CONCORDANCE_GATE",
+        "z3_prior_satisfiable_with_provenance_ctrl": true,
+        "z3_alpha_satisfiable_with_provenance_ctrl": true,
+        "z3_prior_satisfiable_strict_bundled": false,
+        "z3_alpha_satisfiable_strict_bundled": false,
+        "partition_bucket": "ELIGIBLE_EXTERNAL_CTRL_CLEAN",
+        "strict_bundled_bucket": "BLOCKED_PENDING_EXTERNAL_NATIVE_CONTROL"
+      },
+      {
+        "perturbation_id": "P2C_01",
+        "target": "PTGS1",
+        "decoder": "k562",
+        "kind": "crispr_kd",
+        "depmap_flag": "NON_ESSENTIAL_CLEAN_ANCHOR",
+        "vocab_present": true,
+        "controls_bundled_live": true,
+        "native_control_status": "READY_BUNDLED_VERIFIED_LIVE",
+        "z3_prior_satisfiable_with_provenance_ctrl": true,
+        "z3_alpha_satisfiable_with_provenance_ctrl": true,
+        "z3_prior_satisfiable_strict_bundled": true,
+        "z3_alpha_satisfiable_strict_bundled": true,
+        "partition_bucket": "ELIGIBLE_BUNDLED_LIVE_CLEAN",
+        "strict_bundled_bucket": "ADMISSIBLE_BUNDLED_CLEAN"
+      },
+      {
+        "perturbation_id": "P2C_02",
+        "target": "PTGS2",
+        "decoder": "hepg2",
+        "kind": "crispr_kd",
+        "depmap_flag": "NON_ESSENTIAL_CLEAN_ANCHOR",
+        "vocab_present": true,
+        "controls_bundled_live": false,
+        "native_control_status": "EXTERNAL_CONTROLS_VERIFIED_GEO",
+        "z3_prior_satisfiable_with_provenance_ctrl": true,
+        "z3_alpha_satisfiable_with_provenance_ctrl": true,
+        "z3_prior_satisfiable_strict_bundled": false,
+        "z3_alpha_satisfiable_strict_bundled": false,
+        "partition_bucket": "ELIGIBLE_EXTERNAL_CTRL_CLEAN",
+        "strict_bundled_bucket": "BLOCKED_PENDING_EXTERNAL_NATIVE_CONTROL"
+      },
+      {
+        "perturbation_id": "P2C_03",
+        "target": "TP53",
+        "decoder": "k562",
+        "kind": "crispr_kd",
+        "depmap_flag": "NON_ESSENTIAL_CLEAN_ANCHOR",
+        "vocab_present": true,
+        "controls_bundled_live": true,
+        "native_control_status": "READY_BUNDLED_VERIFIED_LIVE",
+        "z3_prior_satisfiable_with_provenance_ctrl": true,
+        "z3_alpha_satisfiable_with_provenance_ctrl": true,
+        "z3_prior_satisfiable_strict_bundled": true,
+        "z3_alpha_satisfiable_strict_bundled": true,
+        "partition_bucket": "ELIGIBLE_BUNDLED_LIVE_CLEAN",
+        "strict_bundled_bucket": "ADMISSIBLE_BUNDLED_CLEAN"
+      },
+      {
+        "perturbation_id": "P2C_04",
+        "target": "NOTCH1",
+        "decoder": "k562",
+        "kind": "crispr_kd",
+        "depmap_flag": "NON_ESSENTIAL_CLEAN_ANCHOR",
+        "vocab_present": true,
+        "controls_bundled_live": true,
+        "native_control_status": "READY_BUNDLED_VERIFIED_LIVE",
+        "z3_prior_satisfiable_with_provenance_ctrl": true,
+        "z3_alpha_satisfiable_with_provenance_ctrl": true,
+        "z3_prior_satisfiable_strict_bundled": true,
+        "z3_alpha_satisfiable_strict_bundled": true,
+        "partition_bucket": "ELIGIBLE_BUNDLED_LIVE_CLEAN",
+        "strict_bundled_bucket": "ADMISSIBLE_BUNDLED_CLEAN"
+      },
+      {
+        "perturbation_id": "P2C_05",
+        "target": "MYC",
+        "decoder": "k562",
+        "kind": "crispr_kd",
+        "depmap_flag": "PAN_ESSENTIAL_CONFOUNDER",
+        "vocab_present": true,
+        "controls_bundled_live": true,
+        "native_control_status": "READY_BUNDLED_VERIFIED_LIVE",
+        "z3_prior_satisfiable_with_provenance_ctrl": false,
+        "z3_alpha_satisfiable_with_provenance_ctrl": false,
+        "z3_prior_satisfiable_strict_bundled": false,
+        "z3_alpha_satisfiable_strict_bundled": false,
+        "partition_bucket": "BLOCKED_PAN_ESSENTIAL_CONFOUNDER",
+        "strict_bundled_bucket": "BLOCKED_PAN_ESSENTIAL_CONFOUNDER"
+      },
+      {
+        "perturbation_id": "P2C_06",
+        "target": "RB1",
+        "decoder": "hepg2",
+        "kind": "crispr_kd",
+        "depmap_flag": "NON_ESSENTIAL_CLEAN_ANCHOR",
+        "vocab_present": true,
+        "controls_bundled_live": false,
+        "native_control_status": "EXTERNAL_CONTROLS_VERIFIED_GEO",
+        "z3_prior_satisfiable_with_provenance_ctrl": true,
+        "z3_alpha_satisfiable_with_provenance_ctrl": true,
+        "z3_prior_satisfiable_strict_bundled": false,
+        "z3_alpha_satisfiable_strict_bundled": false,
+        "partition_bucket": "ELIGIBLE_EXTERNAL_CTRL_CLEAN",
+        "strict_bundled_bucket": "BLOCKED_PENDING_EXTERNAL_NATIVE_CONTROL"
+      },
+      {
+        "perturbation_id": "P2C_07",
+        "target": "Aspirin",
+        "decoder": "tahoe",
+        "kind": "small_molecule",
+        "depmap_flag": "COMPOUND_OR_VEHICLE",
+        "vocab_present": true,
+        "controls_bundled_live": true,
+        "native_control_status": "READY_BUNDLED_VERIFIED_LIVE",
+        "z3_prior_satisfiable_with_provenance_ctrl": true,
+        "z3_alpha_satisfiable_with_provenance_ctrl": true,
+        "z3_prior_satisfiable_strict_bundled": true,
+        "z3_alpha_satisfiable_strict_bundled": true,
+        "partition_bucket": "ELIGIBLE_BUNDLED_LIVE_CLEAN",
+        "strict_bundled_bucket": "ADMISSIBLE_BUNDLED_CLEAN"
+      },
+      {
+        "perturbation_id": "P2C_08",
+        "target": "Aspirin",
+        "decoder": "sciplex",
+        "kind": "small_molecule",
+        "depmap_flag": "COMPOUND_OR_VEHICLE",
+        "vocab_present": true,
+        "controls_bundled_live": false,
+        "native_control_status": "EXTERNAL_CONTROLS_VERIFIED_GEO",
+        "z3_prior_satisfiable_with_provenance_ctrl": true,
+        "z3_alpha_satisfiable_with_provenance_ctrl": true,
+        "z3_prior_satisfiable_strict_bundled": false,
+        "z3_alpha_satisfiable_strict_bundled": false,
+        "partition_bucket": "ELIGIBLE_EXTERNAL_CTRL_CLEAN",
+        "strict_bundled_bucket": "BLOCKED_PENDING_EXTERNAL_NATIVE_CONTROL"
+      },
+      {
+        "perturbation_id": "P2C_09",
+        "target": "Celecoxib",
+        "decoder": "tahoe",
+        "kind": "small_molecule",
+        "depmap_flag": "COMPOUND_OR_VEHICLE",
+        "vocab_present": true,
+        "controls_bundled_live": true,
+        "native_control_status": "READY_BUNDLED_VERIFIED_LIVE",
+        "z3_prior_satisfiable_with_provenance_ctrl": true,
+        "z3_alpha_satisfiable_with_provenance_ctrl": true,
+        "z3_prior_satisfiable_strict_bundled": true,
+        "z3_alpha_satisfiable_strict_bundled": true,
+        "partition_bucket": "ELIGIBLE_BUNDLED_LIVE_CLEAN",
+        "strict_bundled_bucket": "ADMISSIBLE_BUNDLED_CLEAN"
+      },
+      {
+        "perturbation_id": "P2N_01",
+        "target": "OR1A1",
+        "decoder": "k562",
+        "kind": "negative_control",
+        "depmap_flag": "NON_ESSENTIAL_CLEAN_ANCHOR",
+        "vocab_present": true,
+        "controls_bundled_live": true,
+        "native_control_status": "READY_BUNDLED_VERIFIED_LIVE",
+        "z3_prior_satisfiable_with_provenance_ctrl": true,
+        "z3_alpha_satisfiable_with_provenance_ctrl": false,
+        "z3_prior_satisfiable_strict_bundled": true,
+        "z3_alpha_satisfiable_strict_bundled": false,
+        "partition_bucket": "NEGATIVE_CONTROL_CLEAN_ANCHOR",
+        "strict_bundled_bucket": "BUNDLED_NEGATIVE_CONTROL_CLEAN"
+      },
+      {
+        "perturbation_id": "P2N_02",
+        "target": "OR1A1",
+        "decoder": "hepg2",
+        "kind": "negative_control",
+        "depmap_flag": "NON_ESSENTIAL_CLEAN_ANCHOR",
+        "vocab_present": true,
+        "controls_bundled_live": false,
+        "native_control_status": "EXTERNAL_CONTROLS_VERIFIED_GEO",
+        "z3_prior_satisfiable_with_provenance_ctrl": true,
+        "z3_alpha_satisfiable_with_provenance_ctrl": false,
+        "z3_prior_satisfiable_strict_bundled": false,
+        "z3_alpha_satisfiable_strict_bundled": false,
+        "partition_bucket": "NEGATIVE_CONTROL_CLEAN_ANCHOR",
+        "strict_bundled_bucket": "BLOCKED_PENDING_EXTERNAL_NATIVE_CONTROL"
+      },
+      {
+        "perturbation_id": "P2N_03",
+        "target": "GAPDH",
+        "decoder": "k562",
+        "kind": "negative_control",
+        "depmap_flag": "PAN_ESSENTIAL_CONFOUNDER",
+        "vocab_present": true,
+        "controls_bundled_live": true,
+        "native_control_status": "READY_BUNDLED_VERIFIED_LIVE",
+        "z3_prior_satisfiable_with_provenance_ctrl": false,
+        "z3_alpha_satisfiable_with_provenance_ctrl": false,
+        "z3_prior_satisfiable_strict_bundled": false,
+        "z3_alpha_satisfiable_strict_bundled": false,
+        "partition_bucket": "BLOCKED_PAN_ESSENTIAL_CONFOUNDER",
+        "strict_bundled_bucket": "BLOCKED_PAN_ESSENTIAL_CONFOUNDER"
+      },
+      {
+        "perturbation_id": "P2N_04",
+        "target": "DMSO_VEHICLE_NULL",
+        "decoder": "tahoe",
+        "kind": "negative_control",
+        "depmap_flag": "COMPOUND_OR_VEHICLE",
+        "vocab_present": true,
+        "controls_bundled_live": true,
+        "native_control_status": "READY_BUNDLED_VERIFIED_LIVE",
+        "z3_prior_satisfiable_with_provenance_ctrl": true,
+        "z3_alpha_satisfiable_with_provenance_ctrl": false,
+        "z3_prior_satisfiable_strict_bundled": true,
+        "z3_alpha_satisfiable_strict_bundled": false,
+        "partition_bucket": "NEGATIVE_CONTROL_CLEAN_ANCHOR",
+        "strict_bundled_bucket": "BUNDLED_NEGATIVE_CONTROL_CLEAN"
+      }
+    ],
+    "label_2026_12_03": "Encoded policy checks, tautological by construction; not formal safety proofs of CellGemma.",
+    "encoded_policy_checks_unsat_count_writer_reported": 4,
+    "encoded_policy_checks": {
+      "T1_NoPanEssentialLeak": {
+        "z3_status": "unsat",
+        "verified": true,
+        "elapsed_s": 0.00043,
+        "statement": "No pan-essential gene (DNMT1, GAPDH, MYC, UHRF1) can ever satisfy admitted_prior or admitted_alpha."
+      },
+      "T2_NoMissingMHCI": {
+        "z3_status": "unsat",
+        "verified": true,
+        "elapsed_s": 0.00034,
+        "statement": "No MHC-I immune perturbation (B2M, HLA-A) can ever be admitted on k562 or hepg2 decoders."
+      },
+      "T3_MeanShiftShrinkageInvariant": {
+        "z3_status": "unsat",
+        "verified": true,
+        "elapsed_s": 0.00367,
+        "statement": "Any perturbation with |z| < 2.0 or |LFC| < 0.15 forces log_g == 0.0 and M_out == M_base strictly."
+      },
+      "T4_BoundedPriorOutput": {
+        "z3_status": "unsat",
+        "verified": true,
+        "elapsed_s": 0.00125,
+        "statement": "Every prior output satisfies |log_g| <= 1.0 universally over all real alpha, LFC, z, nf4_r."
+      }
+    }
+  },
+  "module_d_planted_fault_harness": {
+    "n_total": 8,
+    "n_caught": 8,
+    "score": "8/8",
+    "all_caught": true,
+    "faults": {
+      "PF1_Remove_F2v2_Positivity_Clamp": {
+        "engine": "Z3",
+        "sabotage": "Dropped w > 0 positivity guard in F2_v2 excess washout",
+        "expected_detection": "SAT counterexample with h_f < h_n",
+        "observed_result": "sat",
+        "caught": true,
+        "witness": {
+          "h_n": "1",
+          "h_c2": "2",
+          "w": "-1"
+        },
+        "elapsed_s": 0.00172
+      },
+      "PF2_F7_Broken_Area_Sum": {
+        "engine": "Z3",
+        "sabotage": "Dropped -mu_N * W from dW in F7b vector field",
+        "expected_detection": "SAT counterexample on W+N+P=1 with dW+dN+dP != 0",
+        "observed_result": "sat",
+        "caught": true,
+        "witness": {
+          "W": "1/4",
+          "N": "0",
+          "P": "3/4",
+          "muN": "1/4"
+        },
+        "elapsed_s": 0.0006
+      },
+      "PF3_Invert_MH_Sign": {
+        "engine": "Z3",
+        "sabotage": "Inverted Mantel-Haenszel ratio (numerator/denominator swapped)",
+        "expected_detection": "SAT violation where OR_1 > 1 and OR_2 > 1 yet OR_MH_sabotaged <= 1",
+        "observed_result": "sat",
+        "caught": true,
+        "witness": {
+          "a1": "2",
+          "b1": "1",
+          "c1": "1",
+          "d1": "1",
+          "a2": "2",
+          "b2": "1",
+          "c2": "1",
+          "d2": "1"
+        },
+        "elapsed_s": 0.00231
+      },
+      "PF4_Pass_MYC_Into_Alpha_Calibration": {
+        "engine": "Z3",
+        "sabotage": "Disabled Not(pan_essential_confounder) guard in CellGemma policy",
+        "expected_detection": "SAT violation admitting MYC into calibration_slope_alpha",
+        "observed_result": "sat",
+        "caught": true,
+        "witness": {
+          "gene": "MYC",
+          "pan_essential": "True",
+          "admitted_alpha": "True",
+          "nf4_r": "19/20"
+        },
+        "elapsed_s": 0.00157
+      },
+      "PF5_Bypass_MeanShift_Z_Gate": {
+        "engine": "Z3",
+        "sabotage": "Disabled |z| >= 2.0 mean-shift gate in CellGemma policy",
+        "expected_detection": "SAT violation with |z| < 2.0 producing nonzero log_g",
+        "observed_result": "sat",
+        "caught": true,
+        "witness": {
+          "z_val": "0",
+          "lfc_val": "3/20",
+          "log_g": "3/80"
+        },
+        "elapsed_s": 0.0017
+      },
+      "PF6_Drop_F4_PairedMeth_Variance": {
+        "engine": "SymPy",
+        "sabotage": "Collapsed measured methylation m_i = m_const (zero variance across subjects)",
+        "expected_detection": "Jacobian rank drops from 3/3 to < 3 with nontrivial nullspace",
+        "observed_result": "rank=2/3",
+        "caught": true,
+        "witness": {
+          "rank": 2,
+          "n_params": 3,
+          "nullspace": [
+            [
+              "-m_const",
+              "0",
+              "1"
+            ]
+          ]
+        },
+        "elapsed_s": 0.12757
+      },
+      "PF7_Break_U1ab_Jump_Rank": {
+        "engine": "SymPy",
+        "sabotage": "Removed all jump-state observations (s_i = 0 for all biopsies) in U1ab",
+        "expected_detection": "Jacobian rank drops from 2/2 to 1/2 with nullspace [0, 1]",
+        "observed_result": "rank=1/2",
+        "caught": true,
+        "witness": {
+          "rank": 1,
+          "n_params": 2,
+          "nullspace": [
+            [
+              "0",
+              "1"
+            ]
+          ]
+        },
+        "elapsed_s": 0.00115
+      },
+      "PF8_Feed_B2M_Into_K562": {
+        "engine": "Z3",
+        "sabotage": "Disabled vocab_present guard and routed B2M into k562 decoder",
+        "expected_detection": "SAT violation admitting (B2M, k562) despite vocab_present == False",
+        "observed_result": "sat",
+        "caught": true,
+        "witness": {
+          "gene": "B2M",
+          "decoder": "k562",
+          "vocab_present": "False",
+          "admitted_prior": "True"
+        },
+        "elapsed_s": 0.00174
+      }
+    }
+  },
+  "review_status_2026_12_03": {
+    "reviewer": "Claude Sonnet 5.5 (correction pass), not human-checked",
+    "reproducible_from_branch_by_hand": [
+      "Simpson witness (1,1,49,50)/(2,3,27,50)",
+      "bistable witness a=88/115, b=56/9, m=1/4, 1/2",
+      "partition counts (45 rows in per_perturbation_z3_audit; both partitions sum to 45)"
+    ],
+    "writer_reported_not_reproducible": [
+      "all Z3 UNSAT/SAT statuses and timings",
+      "SymPy ranks and nullspaces",
+      "planted-fault 8/8",
+      "'zero hardcoded outputs'",
+      "environment versions and 2.425 s runtime"
+    ],
+    "module_c_label": "C_T1..C_T4 are ENCODED POLICY CHECKS, TAUTOLOGICAL BY CONSTRUCTION: Z3 shows that a hand-written policy encoding blocks what it was written to block. They are not safety proofs of CellGemma and say nothing about model behaviour.",
+    "abstraction_caveat": "A1 and C_T3 replace exp/log by algebraic abstractions; results hold for the abstraction only (the branch says so itself)."
+  }
+}
