@@ -14,7 +14,7 @@
 
 ## Search record
 
-- **Lineage-Demeaned Positive Controls (confirming true causal drug mechanisms survive full `24`-lineage mean subtraction!):**
+- **Lineage-Demeaned Positive Controls (known associations used as positive controls, after subtracting 24 lineage means):**
   - `TP53-WT -> Nutlin-3a-`: demeaned sensitivity `AUROC = 0.78202` (`p = 5.3939e-40`).
   - `BRAF-mut -> Dabrafenib`: demeaned sensitivity `AUROC = 0.70152` (`p = 3.6571e-12`).
   - `RB1-WT -> Palbociclib`: demeaned sensitivity `AUROC = 0.70685` (`p = 6.2143e-11`).
@@ -39,3 +39,13 @@
 ## Exploratory
 
 - All outputs in `results/ext_d67_*` are `not human-checked` pure descriptive lineage-demeaned pharmacogenomic outputs; none are clinical statements or verdicts.
+
+## Corrections after review (2026-12-03)
+
+Re-checked by an independent read-only reviewer (a language model) and the main session; not human-checked; none of this is a verdict. Where the body above and this section differ, this section holds.
+- Live recomputation from public cBioPortal matched every value checked: positive controls Nutlin-3a 0.78202, Dabrafenib 0.70152, Palbociclib (RB1 wild-type) 0.70685; Vorinostat vs shield 0.15647; Methotrexate vs MTHFD2 -0.11165 and vs TBP -0.03188; all six hit counts (KEAP1/NFE2L2 4, shield 65, MTAP 6, MTHFD2 17, EZH2 91, TBP 31 at q < 0.05). Script sha256 recomputes.
+- Method as run: lineage is the CCLE sample-name suffix; each drug's AUC is demeaned within lineages with at least 5 lines for that drug (24 of 32 lineages kept, 12 lines in 8 small lineages dropped). '39 lineages' and 'n = 1,056' in the script docstring and JSON title are wrong (24 and 1065). The D60 review used 39 lineages with n >= 3 and found 0.078 / -0.060: same direction, different size.
+- FDR scope: Benjamini-Hochberg is applied within each biomarker's 266 tests; the scan ran 6 x 266 = 1596 tests. Pooled over all of them, q < 0.05 counts are KEAP1/NFE2L2 10, shield 53, MTAP 10, MTHFD2 23, EZH2 61, TBP 31; Bonferroni survivors 1, 20, 1, 0, 15, 7. 17 entries end in '-2' (at least 16 re-screens), so the 266 tests are not 266 distinct compounds.
+- TBP is not a null control here: it has 31 hits, more than KEAP1/NFE2L2, MTAP or MTHFD2. The script compares no marker with TBP, so no hit is shown to exceed that baseline or to be lineage-independent. With 500 to 1000 lines, |rho| near 0.15 reaches q < 0.05.
+- MTAP deletion coincides with CDKN2A deletion in 216 of 217 lines, and CDKN2A deletion vs Palbociclib gives AUROC 0.652: the MTAP hit reflects 9p21/CDKN2A loss, a known CDK4/6 association. KEAP1/NFE2L2 'mutant' counts any non-silent call (68 KEAP1 and 40 NFE2L2 missense).
+- The pre-demeaning values 0.413 and -0.256 are typed in from D60, not computed by this script. 'Causal', 'unbiased' and 'matching the reviewer' overstate: these are lineage-adjusted associations across cell lines, uncorrected across biomarkers.
