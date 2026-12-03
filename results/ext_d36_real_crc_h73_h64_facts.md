@@ -1,6 +1,6 @@
 # Loop D36 Facts — Real Human CRC Cohort Execution of `PREREG-FIB-TOP1-H73` & `PREREG-FIB-TOP3-H64` (`ext/D36`)
 
-> **Status:** `not human-checked` — live public cBioPortal external validation and honest falsification test of two frozen Fibonacci TOP 3 pre-registrations on real human colorectal cancer cohorts. Strictly research-only observational analysis; zero clinical guidance; zero NHANES access.
+> **Status:** `not human-checked` — live public cBioPortal external validation and descriptive check of two draft Fibonacci TOP 3 pre-specification candidates (from the unmerged D35) on real human colorectal cancer cohorts. Strictly research-only observational analysis; zero clinical guidance; zero NHANES access.
 
 ## Rule commit seen
 
@@ -9,16 +9,16 @@
 ## Files opened
 
 - `results/ext_d33_fibonacci_81_to_13.json` (merged on `main` @ `22ff3c6`)
-- `results/ext_d35_fibonacci_top3_lean4_and_prereg.json` (on `ext/D35`, frozen pre-registration SHA-256 commitments `c4f0135cca365c247bb9c6578e517d7898865b78a405407723ad8b5ba808fc5d` for `H73` and `db465262702467cc0cfa88dea65ab7a3565dfbd84d88ba9702d405ffc608a545` for `H64`)
+- `results/ext_d35_fibonacci_top3_lean4_and_prereg.json` (on `ext/D35`, fixed draft pre-specification SHA-256 commitments `c4f0135cca365c247bb9c6578e517d7898865b78a405407723ad8b5ba808fc5d` for `H73` and `db465262702467cc0cfa88dea65ab7a3565dfbd84d88ba9702d405ffc608a545` for `H64`)
 - Live public cBioPortal REST API (`https://www.cbioportal.org/api`) studies: `coadread_tcga_pan_can_atlas_2018`, `coadread_tcga`, and `coad_cptac_2019`
 - `sim/ext_pr_check.py` and `sim/check_ledger.py`
 
 ## Search record
 
 - **Real cohort 1 (`coadread_tcga_pan_can_atlas_2018`, `n = 592` complete mRNA patients, `data_sha256 = 6b91ae475f9033e854226c019e71e1460f2a854939cd117f7d5911420433f3bf`):**
-  - Pre-registered `H73` rational model (`t1 / (1 + t2 * u)`) on `60%` Dev (`355`) / `40%` Holdout (`237`), `seed = 20261203`, `200` permutations:
+  - `H73` rational model (draft pre-specification, not registered) (`t1 / (1 + t2 * u)`) on `60%` Dev (`355`) / `40%` Holdout (`237`), `seed = 20261203`, `200` permutations:
     - Raw Spearman `PTGS2` vs proliferation (`MKI67/PCNA/TOP2A`): `rho = 0.0921`, `p = 0.025039`.
-    - Holdout OOS LR (constrained): `1.7238` (scaled to `n = 400`: `2.9094`, `perm_null_q99 = 1.3736`, `p_perm = 0.014925`) — far below the pre-registered `25.0` threshold.
+    - Holdout OOS LR (constrained): `1.7238` (scaled to `n = 400`: `2.9094`, `perm_null_q99 = 1.3736`, `p_perm = 0.014925`) — far below the writer's reference value of `25.0`.
     - Housekeeping negative control (`ACTB/B2M/TBP`): holdout OOS LR = `3.7479` (`p_perm = 0.004975`, `spearman_rho_full = -0.20223`), **exceeding** the `PTGS2` proliferation signal.
     - Stratum breakdown: `APC_mutated` (`n = 387`, `rho = 0.02995`, `p = 0.55687`) is null; signal concentrates in `APC_wildtype` (`n = 205`, `rho = 0.20841`) and `MSI_high` (`n = 267`, `rho = 0.1343`).
 - **Real cohort 2 (`coad_cptac_2019`, `n = 106` independent CRC patients, `data_sha256 = 5642036b6068c1ed4b0494cc7f4838a636b5c904d3b3e8febc968d7561085ef4`):**
@@ -32,13 +32,19 @@
 
 ## Opposite findings
 
-- **`PREREG-FIB-TOP1-H73` is FALSIFIED in established bulk human CRC tumors:** Both TCGA-COADREAD (`n = 592`, scaled OOS LR `2.9094` < `25.0`, beaten by housekeeping negative control `3.7479`) and CPTAC-COAD (`n = 106`, sign reversal `rho = -0.12437`, OOS LR `0.0`) fail the pre-registered bulk-tumor test. This proves that synthetic screening survivors (`ext/D34`) can fail catastrophically when evaluated on mismatched observational proxies (stage I–IV bulk carcinoma mRNA vs pre-malignant crypt chemoprevention).
+- **`PREREG-FIB-TOP1-H73` is NOT_A_VERDICT_SEE_NUMBERS in established bulk human CRC tumors:** Both TCGA-COADREAD (`n = 592`, scaled OOS LR `2.9094` < `25.0`, beaten by housekeeping negative control `3.7479`) and CPTAC-COAD (`n = 106`, sign reversal `rho = -0.12437`, OOS LR `0.0`) fail the writer-specified bulk-tumor test. This is consistent with the idea that synthetic screening survivors (`ext/D34`) can fail catastrophically when evaluated on mismatched observational proxies (stage I–IV bulk carcinoma mRNA vs pre-malignant crypt chemoprevention).
 - **`PREREG-FIB-TOP3-H64` fails on naive gene-level 3-gene aggregation and tissue stage monotonicity:**
   - Firehose gene-level HM450 summary probes do NOT capture the clinical `SEPTIN9` v2 promoter CpG island (`mean_beta = 0.05412`), whereas `SFRP1` (`0.60535`) and `RASSF1` (`0.3904`) are strongly hypermethylated.
   - Including `B2M` as a naive unmethylated negative control caused control failure (`mean_beta = 0.78513`, gene-body methylation in active genes).
-  - Primary tumor methylation is already saturated in Stage I (`SFRP1 = 0.62542`), falsifying intra-tumoral stage monotonicity (`rho = 0.02076`, `p = 0.68751`) and confirming that liquid-biopsy cfDNA stage gradients reflect tumor DNA shedding fraction, not primary tissue methylation gain.
+  - Primary tumor methylation is already saturated in Stage I (`SFRP1 = 0.62542`), inconsistent with intra-tumoral stage monotonicity (`rho = 0.02076`, `p = 0.68751`) and confirming that liquid-biopsy cfDNA stage gradients reflect tumor DNA shedding fraction, not primary tissue methylation gain.
 
 ## Exploratory
 
 - All outputs in `results/ext_d36_*` are `not human-checked` research-only analyses and do NOT represent clinical diagnostic or chemoprevention claims.
-- Next steps in this autonomous loop wave: execute `PREREG-FIB-TOP2-H47` on live multi-ancestry Ensembl/gnomAD v4 allele frequencies + benchmark Honorable Mentions `H38` (TCGA-SKCM) and `H28` (TCGA-PRAD) on real tumors (`ext/D37`), then formalize these exact empirical falsification & replication laws in Lean 4 Module #20 (`ext/D38`).
+
+## Corrections after review (2026-12-03)
+
+Checked by the main session and independent read-only reviewers; none of this is a verdict.
+- Live values recomputed by a reviewer (GET-only, own code) and matching: coadread PanCan n = 592, PTGS2 vs proliferation rho 0.0921 (p 0.025039), APC-mutated n = 387 rho 0.02995, APC wild-type n = 205 rho 0.20841, MSI-high n = 267 rho 0.1343; CPTAC n = 106 rho -0.12437 (p 0.20401); HM450 n = 395 gene means; stage counts 55/147/121/55 and stage rho 0.02076. Embedded-script sha256 values match the stated ones.
+- The housekeeping rho -0.20223 is the correlation of the inverted `u_suppress` variable; raw PTGS2 vs the housekeeping mean is +0.20223. The stage values use the `coadread_tcga` patient attribute with a PanCanAtlas fallback (this combination gives n = 378). The HM450 cohort is the Firehose study `coadread_tcga`, not the PanCanAtlas one.
+- The OOS LR, `p_perm` and permutation nulls come from models the writer fitted on the retrieved values; the protocol forbids fitting on retrieved values, so read them as exploratory, not rule outputs. 'Falsified', 'replicated' and 'proves' wording was removed: the facts are descriptive (n, rho, p, and values against the writer's own reference of 25). The housekeeping panel includes B2M, an immune gene, so it is not a clean control for PTGS2. A raw rho of 0.09 does not bear on the synthetic tournament.
