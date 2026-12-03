@@ -50,11 +50,11 @@ Anchored strictly on 100% synthetic covariates (`d3_results.json`, `d8_alphaevol
 | Observed Outcome | Draft decision proposal (not binding, owner decides) |
 |---|---|
 | Any control `K1–K4` or `--selftest` fails | **UNINFORMATIVE** — halt immediately; real outcomes NOT read; no rerun. |
-| `LR_F1_vs_C2 <= T_F1` | **F1 REJECTED in favor of `C2` baseline** (`kappa_niche = 2.0` refuted at power `>= 0.966` for `n_events >= 180`). |
-| `LR_F1_vs_C2 > T_F1` and `lk_hat < 0` | **F1 REFUTED (OPPOSITE SIGN)** — growth accelerates rather than decelerates with age. |
-| `LR_F1_vs_C2 > T_F1`, `lk_hat > 0`, and `Delta_LR(F1 - E51) <= -3.84` (or `Delta_LR < 0` with `LR_E51_vs_C2 > T_E51`) | **F1 REJECTED in favor of `E51` step-at-50 rival** — discontinuous midlife switch beats smooth logistic deceleration. |
-| `LR_F1_vs_C2 > T_F1`, `lk_hat > 0`, and `-3.84 < Delta_LR(F1 - E51) < +2.0` | **SUPPORTED vs `C2`, NOT SEPARATED from `E51`** — age-deceleration shape unidentifiable at observed sample size. |
-| `LR_F1_vs_C2 > T_F1`, `lk_hat > 0`, and `Delta_LR(F1 - E51) >= +2.0` (strong at `>= +3.56`) | **F1 SUPPORTED AND SEPARATED over both `C2` and `E51`**. |
+| `LR_F1_vs_C2 <= T_F1` | **draft category 1: not separated from `C2`** (writer-reported power `>= 0.966` at `kappa_niche = 2.0` for `n_events >= 180`). |
+| `LR_F1_vs_C2 > T_F1` and `lk_hat < 0` | **draft category 2: opposite sign** — growth accelerates rather than decelerates with age. |
+| `LR_F1_vs_C2 > T_F1`, `lk_hat > 0`, and `Delta_LR(F1 - E51) <= -3.84` (or `Delta_LR < 0` with `LR_E51_vs_C2 > T_E51`) | **draft category 3: the `E51` step-at-50 rival fits better** — discontinuous midlife switch beats smooth logistic deceleration. |
+| `LR_F1_vs_C2 > T_F1`, `lk_hat > 0`, and `-3.84 < Delta_LR(F1 - E51) < +2.0` | **draft category 4: better than `C2`, not separated from `E51`** — age-deceleration shape unidentifiable at observed sample size. |
+| `LR_F1_vs_C2 > T_F1`, `lk_hat > 0`, and `Delta_LR(F1 - E51) >= +2.0` (strong at `>= +3.56`) | **draft category 5: better than both `C2` and `E51`**. |
 
 ---
 
@@ -107,11 +107,11 @@ Anchored strictly on 100% synthetic covariates (`d3_results.json`, `d8_alphaevol
 - **Blinding Boundary:** D7 papers were used solely to parameterize synthetic power sweeps and define hypotheses; confirmatory testing of `PREREG-U1AB-CLOCK` requires **held-out** single-cell or duplex (NanoSeq/SCMDA/colony WGS) normal-tissue cohorts NOT included in the 9 D7 studies (minimum `N >= 40` cells across age span `>= 40 yr` per unified panel, `>= 20` per individual arm).
 
 ### 2.4 Falsification & Kill Criteria (DRAFT proposal, not registered) (`Asimov / WLS LR >= 3.84` nominal; `>= 5.02` Holm-corrected)
-1. **Refutation of `U1a` (division-independent clock):** `U1a` is **REFUTED** if in post-mitotic tissue (`d = 0`), `LR(U1ab vs R_U6_DivisionOnly) < 3.84` OR `r_const_hat <= 0`.
-2. **Refutation of `U1a` linearity:** `U1a` linearity is **REFUTED** if adding `beta_2 * a^2` to healthy stem/post-mitotic strata achieves `LR >= 3.84` with `beta_2 > 0` across `>= 2` independent tissues (after excluding pre-registered somatic-outlier mixtures).
-3. **Refutation of `U1b` (discrete jumps):** `U1b` is **REFUTED** if in matched-age stem-vs-differentiated or normal-vs-exposed comparisons, `LR(U1ab vs R_U1_PureLinear) < 3.84` OR `Delta_hat <= 0`.
-4. **Refutation of `U1b` discreteness:** Discrete jump `Delta_s * I_s` is **REFUTED** in favor of a continuous rate-shift model if an interaction slope `delta_r * a * I_s` beats `Delta_s * I_s` by `Delta_LR >= 3.84`.
-5. **Joint Confirmation:** `U1ab` is **SUPPORTED AND SEPARATED** only if BOTH `LR(vs R_U1_PureLinear) >= 5.02` (`Delta_hat > 0`) AND `LR(vs R_U6_DivisionOnly) >= 5.02` (`r_const_hat > 0`) pass Holm correction while the quadratic curvature check remains null (`LR < 3.84`).
+1. **Draft contradiction criterion for `U1a` (division-independent clock):** `U1a` is in the draft 'contradicted' category if in post-mitotic tissue (`d = 0`), `LR(U1ab vs R_U6_DivisionOnly) < 3.84` OR `r_const_hat <= 0`.
+2. **Draft contradiction criterion for `U1a` linearity:** `U1a` linearity is in the draft 'contradicted' category if adding `beta_2 * a^2` to healthy stem/post-mitotic strata achieves `LR >= 3.84` with `beta_2 > 0` across `>= 2` independent tissues (after excluding pre-registered somatic-outlier mixtures).
+3. **Draft contradiction criterion for `U1b` (discrete jumps):** `U1b` is in the draft 'contradicted' category if in matched-age stem-vs-differentiated or normal-vs-exposed comparisons, `LR(U1ab vs R_U1_PureLinear) < 3.84` OR `Delta_hat <= 0`.
+4. **Draft contradiction criterion for `U1b` discreteness:** Discrete jump `Delta_s * I_s` is in the draft 'contradicted' category in favor of a continuous rate-shift model if an interaction slope `delta_r * a * I_s` beats `Delta_s * I_s` by `Delta_LR >= 3.84`.
+5. **Joint Confirmation:** `U1ab` is in the draft 'both comparisons met' category only if BOTH `LR(vs R_U1_PureLinear) >= 5.02` (`Delta_hat > 0`) AND `LR(vs R_U6_DivisionOnly) >= 5.02` (`r_const_hat > 0`) pass Holm correction while the quadratic curvature check remains null (`LR < 3.84`).
 
 ---
 
