@@ -33,3 +33,11 @@
 ## Exploratory
 
 - All outputs in `results/ext_d41_*` are `not human-checked` research-only formal outputs; none are verdicts or clinical statements.
+
+## Corrections after review (2026-12-03)
+
+Re-checked by independent read-only reviewers (own recomputation from the public sources, GET-only) and the main session. None of this is a verdict.
+- The module imports `SocrateAI.EmpiricalFalsificationBridge` (D38, unused by any theorem) and the root aggregator needs D38: D41 can only be built after D38 is merged.
+- Theorem 17 (`2801 + 3297 > 6000`) adds the D39 (HM450) and D40 (mRNA) cohort sizes; these are the same TCGA cohorts and largely the same patients, so it is not an independent count. Of 18 theorems, 9 are `norm_num` restatements of D39/D40 numbers and the rest are generic algebra (9 composes with `OrgaGemmaGraph.resModifier`). The 19 values from D39/D40 checked exist in those branches.
+- Compile check: a reviewer compiled this branch's new module plus its dependencies (recovered from earlier merged JSONs) on Lean v4.34.1: exit 0, no errors or warnings, `#print axioms` lines all within propext, Classical.choice, Quot.sound, no sorryAx. The writer's v4.36.0 build, `lake build`, the 4 controls and compile times were not reproduced; 15 other prior modules in the audit were not recompiled.
+- The writer's header labels inside the embedded Lean source ('kernel-verified candidate', 'PROVED HERE', 'pre-registered', 'crush') are left byte-identical so the recorded sha256 stays valid; read them as 'compiled candidate', 'writer's reference value' and 'compared with'.
