@@ -1,0 +1,981 @@
+{
+  "metadata": {
+    "stream": "D17_PreReg_and_Lean4_Proof_Proposals",
+    "date": "2026-12-02",
+    "generator": "Antigravity (Gemini)",
+    "human_checked": false,
+    "rule_commit_seen": "22d4bb204a06f31ee8e859745a3f14d894b10b61",
+    "tier_status": "NEVER COMPILED (no Lean kernel check). Tier [C] label only: STATICALLY PRE-CHECKED, UNCOMPILED LOCALLY (lean absent on container); run sim/lean_gate_file.py on host with LEAN_ENV_B ; any tier change is an owner decision",
+    "local_lean_binary_present": false,
+    "total_lean_modules": 5,
+    "total_theorems": 35,
+    "precheck_pass_score": "5/5",
+    "planted_fault_score": "5/5"
+  },
+  "preregistration_protocols": {
+    "PREREG-F1-NICHE": {
+      "protocol_id": "PREREG-F1-NICHE",
+      "version": "1.0-draft-proposal",
+      "date": "2026-12-02",
+      "human_checked": false,
+      "status": "draft_proposal_not_registered_owner_decides",
+      "rule_commit_seen": "22d4bb204a06f31ee8e859745a3f14d894b10b61",
+      "target_family": "F1_LogisticNicheDecel",
+      "target_slot": "l1_clonal_core",
+      "secondary_slots": [
+        "l1_normal_tissue_clonal_selection"
+      ],
+      "intake_mapping": {
+        "protocol_registry_id": "P-F1-NICHE",
+        "intake_registry_file": "layers/intake/PROTOCOLS.psv",
+        "data_request_ids": [
+          "req_l1_normal_tissue_clonal_selection"
+        ],
+        "unitval_scripts": [
+          "sim/unitval_chip.py",
+          "sim/unitval_u2b.py",
+          "sim/unitval_u2c.py"
+        ],
+        "claims_addressed": [
+          "C-091 (U2 FAIL)",
+          "C-093 (U2b fragile)",
+          "C-098 (U2c NOT REPLICATED)",
+          "C-068 (E47)"
+        ]
+      },
+      "mathematical_specification": {
+        "baseline_model": "C2 (Two-Stage Clonal Expansion Riccati ODE, 5.0 yr lag, 11 base parameters theta[0..10])",
+        "extended_model": "F1_LogisticNicheDecel: g_eff(s) = g0 * exp(lk * w_age(s) + theta[9] * I_smk(s)), where w_age(s) = 1 / (1 + exp((s - A0) / tau))",
+        "fixed_structural_constants": {
+          "A0_yr": 50.0,
+          "tau_yr": 10.0,
+          "lag_yr": 5.0,
+          "step_yr": 2.0
+        },
+        "extra_parameters": [
+          {
+            "name": "lk",
+            "symbol": "ln(kappa_niche)",
+            "index": 11,
+            "bounds": [
+              -2.0,
+              2.0
+            ],
+            "multiplier_bounds": [
+              0.135335,
+              7.389056
+            ],
+            "null_value": 0.0,
+            "reference_alt_value": 0.6931471805599453,
+            "biological_anchor": "kappa_niche = 2.0 (blood-clone early/late ratio ~2.03 from C-093 U2b; no NHANES outcome read)"
+          }
+        ],
+        "rivals": [
+          {
+            "id": "C2",
+            "description": "Constant clonal net growth baseline (lk = 0; 0 extra parameters; exact reduction rel_err = 0.0)",
+            "extra_params": 0
+          },
+          {
+            "id": "E51_StepAt50",
+            "description": "Piecewise discontinuous step switch at A0 = 50 yr (g_eff = kappa * g0 for s < 50, g0 for s >= 50; 1 extra parameter; protocol/PREREG-E51-age-dependent-growth.md)",
+            "extra_params": 1
+          }
+        ]
+      },
+      "blinding_boundary": {
+        "outcome_exposure_prior_to_draft": "ZERO (100% synthetic covariates and synthetic U2_synthetic_chip fixtures only; zero NHANES mortstat/ucod, zero SEER, zero clinical outcome reads)",
+        "mandatory_host_preflight_rule_P0": ">= 100 simulated C2 null worlds + >= 60 F1 alternative worlds on target covariate design with fixed seed before reading real outcomes",
+        "one_run_enforcement": "Execution script must verify controls K1-K4 and planted-fault self-test before loading real outcomes; refuses second run"
+      },
+      "identifiability_and_power_preflight_anchors": {
+        "d3_sandbox": {
+          "fim_rank": "3/3",
+          "fim_cond": 766.23,
+          "profile_flat_frac": 0.467,
+          "mean_lr_null": 0.91,
+          "mean_lr_alt": 15.914,
+          "rival_sep_lr_vs_E51": 3.557,
+          "neg_lr": 0,
+          "max_ode_rel_err": 0.00028813301970894177,
+          "neg_share_count": 0,
+          "e4_unit_max_young_log_err": 0.0,
+          "e4_rival_young_log_err": 20.2137
+        },
+        "d8_event_floor_sweep": {
+          "min_events_required": 180,
+          "at_180_events": {
+            "n_events": 180,
+            "fim_cond": 520.64,
+            "profile_flat_frac": 0.385,
+            "asimov_lr": 14.359,
+            "approx_p0_power": 0.966
+          },
+          "full_sweep": [
+            {
+              "n_events": 180,
+              "fim_cond": 520.64,
+              "profile_flat_frac": 0.385,
+              "asimov_lr": 14.359,
+              "approx_p0_power": 0.966
+            },
+            {
+              "n_events": 500,
+              "fim_cond": 520.64,
+              "profile_flat_frac": 0.231,
+              "asimov_lr": 39.885,
+              "approx_p0_power": 1.0
+            },
+            {
+              "n_events": 1200,
+              "fim_cond": 520.64,
+              "profile_flat_frac": 0.154,
+              "asimov_lr": 95.724,
+              "approx_p0_power": 1.0
+            },
+            {
+              "n_events": 3000,
+              "fim_cond": 520.64,
+              "profile_flat_frac": 0.077,
+              "asimov_lr": 239.31,
+              "approx_p0_power": 1.0
+            }
+          ]
+        }
+      },
+      "endpoints_and_decision_rules": {
+        "primary_endpoint_P1": "LR_F1_vs_C2 = 2 * (ll_F1 - ll_C2) against preflight-calibrated 95th-percentile null threshold T_F1 (nominal chi2_1 bar = 3.84)",
+        "primary_rival_endpoint_P2": "Equal-DOF non-nested log-likelihood difference Delta_LR(F1 - E51) = 2 * (ll_F1 - ll_E51)",
+        "secondary_readouts": [
+          "R1: 1D profile likelihood of lk on [-2.0, 2.0] and 95% profile CI",
+          "R2: Sensitivity over fixed A0 in {40, 50, 60} and tau in {5, 10, 15} (verdict fixed at A0=50, tau=10)",
+          "R3: Sex-stratified and temporal-split consistency checks (no verdict)",
+          "R4: Restart-rule clamp counter and former-smoker excess share bracket check (h_n <= h_f <= h_c)"
+        ],
+        "draft_readout_table": [
+          {
+            "condition": "Any control K1-K4, gate E0-E2, or planted-fault self-test fails",
+            "draft_category": "UNINFORMATIVE (halt; real outcomes not read)"
+          },
+          {
+            "condition": "LR_F1_vs_C2 <= T_F1",
+            "draft_category": "draft category 1: not separated from C2 (writer-reported power >= 0.966 at kappa_niche = 2.0 for events >= 180)"
+          },
+          {
+            "condition": "LR_F1_vs_C2 > T_F1 and lk_hat < 0",
+            "draft_category": "draft category 2: opposite sign (growth accelerating with age)"
+          },
+          {
+            "condition": "LR_F1_vs_C2 > T_F1 and lk_hat > 0 and (Delta_LR(F1 - E51) <= -3.84 or (Delta_LR(F1 - E51) < 0 and LR_E51_vs_C2 > T_E51))",
+            "draft_category": "draft category 3: the E51 step-at-50 rival fits better"
+          },
+          {
+            "condition": "LR_F1_vs_C2 > T_F1 and lk_hat > 0 and -3.84 < Delta_LR(F1 - E51) < 2.0",
+            "draft_category": "draft category 4: better than C2, not separated from E51"
+          },
+          {
+            "condition": "LR_F1_vs_C2 > T_F1 and lk_hat > 0 and Delta_LR(F1 - E51) >= 2.0 (strong at >= 3.56)",
+            "draft_category": "draft category 5: better than both C2 and E51"
+          }
+        ]
+      },
+      "companion_lean_module": "F1_NicheDecel.lean",
+      "draft_text_sha256_not_a_registration": "ef5c36bb61bd54c654dc1e831bdcbaac5b5ce944c0e754eb13481be897689009",
+      "status_note": "DRAFT proposal, not registered, owner decides"
+    },
+    "PREREG-U1AB-CLOCK": {
+      "protocol_id": "PREREG-U1AB-CLOCK",
+      "version": "1.0-draft-proposal",
+      "date": "2026-12-02",
+      "human_checked": false,
+      "status": "draft_proposal_not_registered_owner_decides",
+      "rule_commit_seen": "22d4bb204a06f31ee8e859745a3f14d894b10b61",
+      "target_family": "U1ab_LinearPlusJumpClock",
+      "target_slot": "l1_somatic_mutation_clock",
+      "secondary_slots": [
+        "l1_mutational_signatures",
+        "l1_intrinsic_risk_debate",
+        "l1_normal_tissue_clonal_selection"
+      ],
+      "intake_mapping": {
+        "protocol_registry_id": "P-U1AB-CLOCK",
+        "intake_registry_file": "layers/intake/PROTOCOLS.psv",
+        "data_request_ids": [
+          "req_l1_mutational_signatures",
+          "req_l1_intrinsic_risk_debate"
+        ],
+        "unitval_scripts": [
+          "sim/unitval_mutation.py",
+          "sim/unitval_round3.py"
+        ],
+        "claims_resolution_map": {
+          "X-017_U1_CONTRADICTED": "Decomposes monolithic U1 into U1a (continuous linear age clock r_const + r_div*d) + U1b (discrete state/exposure jump Delta_s*I_s with heteroscedastic variance sigma_s^2), reconciling stem-cell linearity with differentiated B-cell and hepatocyte/cirrhosis jumps",
+          "C-096_U6_FAIL": "Replaces division-only stem-cell counting (1,350-fold blood stem-cell discrepancy and unmeasured human divisions/yr) with explicit non-zero division-independent rate r_const > 0 tested directly against R_U6_DivisionOnly (r_const = 0) in post-mitotic vs mitotic tissues"
+        }
+      },
+      "d7_literature_grounding": {
+        "n_studies_total": 9,
+        "n_pmc_oa_full_texts": 6,
+        "n_abstract_only": 3,
+        "studies": [
+          {
+            "label": "Moore_2021_Nature_29Tissues",
+            "pmid": "34433962",
+            "pmcid": null,
+            "doi": "10.1038/s41586-021-03822-7",
+            "year": "2021",
+            "has_oa_body": false,
+            "author_note": "Moore_2021_Nature_29Tissues"
+          },
+          {
+            "label": "Abascal_2021_Nature_NanoSeq",
+            "pmid": "33911282",
+            "pmcid": null,
+            "doi": "10.1038/s41586-021-03477-4",
+            "year": "2021",
+            "has_oa_body": false,
+            "author_note": "Abascal_2021_Nature_NanoSeq"
+          },
+          {
+            "label": "Cagan_2022_Nature_16Mammals",
+            "pmid": "35418684",
+            "pmcid": "PMC9021023",
+            "doi": "10.1038/s41586-022-04618-z",
+            "year": "2022",
+            "has_oa_body": true,
+            "author_note": "Cagan_2022_Nature_16Mammals"
+          },
+          {
+            "label": "Brunner_2019_Nature_Liver",
+            "pmid": "31645727",
+            "pmcid": "PMC6837891",
+            "doi": "10.1038/s41586-019-1670-9",
+            "year": "2019",
+            "has_oa_body": true,
+            "author_note": "Brunner_2019_Nature_Liver"
+          },
+          {
+            "label": "Brazhnik_2020_SciAdv_Hepatocytes",
+            "pmid": "32064334",
+            "pmcid": "PMC6994209",
+            "doi": "10.1126/sciadv.aax2659",
+            "year": "2020",
+            "has_oa_body": true,
+            "author_note": "Brazhnik_2020_SciAdv_Hepatocytes"
+          },
+          {
+            "label": "LeeSix_2019_Nature_ColonCrypts",
+            "pmid": "31645730",
+            "pmcid": null,
+            "doi": "10.1038/s41586-019-1672-7",
+            "year": "2019",
+            "has_oa_body": false,
+            "author_note": "LeeSix_2019_Nature_ColonCrypts"
+          },
+          {
+            "label": "Mitchell_2022_Nature_HSC",
+            "pmid": "35650444",
+            "pmcid": "PMC9177423",
+            "doi": "10.1038/s41586-022-04785-z",
+            "year": "2022",
+            "has_oa_body": true,
+            "author_note": "Fabre et al. 2022 (indexed under key Mitchell_2022_Nature_HSC in d7_u1_normal_tissue_clocks.json)"
+          },
+          {
+            "label": "Machado_2022_Nature_Lymphocytes",
+            "pmid": "35948631",
+            "pmcid": "PMC9402440",
+            "doi": "10.1038/s41586-022-05072-7",
+            "year": "2022",
+            "has_oa_body": true,
+            "author_note": "Machado_2022_Nature_Lymphocytes"
+          },
+          {
+            "label": "Mitchell_2022_Nature_HSC_Phylogeny",
+            "pmid": "35650442",
+            "pmcid": "PMC9177428",
+            "doi": "10.1038/s41586-022-04786-y",
+            "year": "2022",
+            "has_oa_body": true,
+            "author_note": "Mitchell et al. 2022 (indexed under key Mitchell_2022_Nature_HSC_Phylogeny in d7_u1_normal_tissue_clocks.json)"
+          }
+        ],
+        "empirical_parameter_anchors": {
+          "birth_intercept_m0_snvs": 55.0,
+          "postmitotic_r_const_snvs_per_yr": 17.0,
+          "mitotic_r_div_snvs_per_div": 1.0,
+          "machado2022_aid_jump_snvs": 1034.0,
+          "machado2022_hspc_sd": 70.0,
+          "machado2022_mem_b_sd": 820.0,
+          "brunner2019_cirrhosis_jump_snvs": 1251.0,
+          "brunner2019_liver_rate_snvs_per_yr": 33.0,
+          "cagan2022_human_colon_rate_snvs_per_yr": 47.12,
+          "cagan2022_colibactin_crypt_pct": 21.0
+        }
+      },
+      "mathematical_specification": {
+        "unified_model": "M(a, d, I_s) = m0 + (r_const + r_div * d) * a + Delta_s * I_s",
+        "postmitotic_special_case": "M(a, 0, I_s) = m0 + r_const * a + Delta_s * I_s (zero-intercept core: r0 * a + Delta * I)",
+        "parameters": [
+          {
+            "name": "m0",
+            "role": "birth/developmental intercept (SNVs)",
+            "bounds": [
+              0.0,
+              500.0
+            ]
+          },
+          {
+            "name": "r_const",
+            "role": "U1a division-independent linear age-clock slope (SNVs/yr)",
+            "bounds": [
+              0.0,
+              100.0
+            ]
+          },
+          {
+            "name": "r_div",
+            "role": "mitosis-coupled incremental slope (SNVs/division)",
+            "bounds": [
+              0.0,
+              20.0
+            ]
+          },
+          {
+            "name": "Delta_s",
+            "role": "U1b discrete differentiation/exposure jump offset (SNVs)",
+            "bounds": [
+              0.0,
+              10000.0
+            ]
+          }
+        ],
+        "rivals": [
+          {
+            "id": "R_U1_PureLinear",
+            "restriction": "Delta_s = 0",
+            "df_contrast": 1,
+            "tests": "Necessity of U1b discrete jump"
+          },
+          {
+            "id": "R_U6_DivisionOnly",
+            "restriction": "r_const = 0",
+            "df_contrast": 1,
+            "tests": "Necessity of U1a division-independent post-mitotic clock"
+          },
+          {
+            "id": "R_Quad_NonlinearAge",
+            "restriction": "Adds beta_2 * a^2 in post-mitotic/stem strata",
+            "df_contrast": 1,
+            "tests": "Falsification check against Brazhnik 2020 exponential-aging alternative"
+          }
+        ]
+      },
+      "wls_heteroscedastic_test_design": {
+        "estimator": "Exact heteroscedastic Gaussian MLE / Weighted Least Squares (WLS) with stratum weights w_i = 1 / sigma_{c(i)}^2",
+        "nll_formula": "NLL(beta) = 0.5 * sum_i [ ((y_i - X_i beta) / sigma_i)^2 + 2*ln(sigma_i) + ln(2*pi) ]",
+        "design_matrix_columns": [
+          "1 (intercept)",
+          "age / 10",
+          "(div / 30) * (age / 10)",
+          "I_s (discrete state/exposure indicator)"
+        ],
+        "stratum_sd_anchors_snvs": {
+          "postmitotic_neuron": 180.0,
+          "hspc_naive_b": 120.0,
+          "memory_b_aid": 820.0,
+          "colonic_crypt": 350.0,
+          "normal_liver": 350.0,
+          "cirrhotic_liver": 900.0
+        },
+        "unified_fim_rank": "4/4",
+        "unified_fim_cond_n120": 2026.69,
+        "min_n_cells_mc_p80": 20,
+        "min_n_cells_asimov_p80_all_arms": 40,
+        "rival_lr_threshold_nominal_1df": 3.84,
+        "rival_lr_threshold_holm_2tests": 5.02,
+        "d13_arm_summaries": {
+          "unified_4class": {
+            "fim_cond_n120": 2026.69,
+            "at_n20": {
+              "n_cells": 20,
+              "fim_cond": 1928.51,
+              "asimov_lr_vs_R_U1_PureLinear": 7.831,
+              "asimov_power_vs_PureLinear": 0.799,
+              "mc_power_200w_vs_PureLinear": 0.85,
+              "asimov_lr_vs_R_U6_DivisionOnly": 56.909,
+              "asimov_power_vs_DivisionOnly": 1.0,
+              "mc_power_200w_vs_DivisionOnly": 1.0
+            },
+            "at_n40": {
+              "n_cells": 40,
+              "fim_cond": 1988.4,
+              "asimov_lr_vs_R_U1_PureLinear": 15.672,
+              "asimov_power_vs_PureLinear": 0.977,
+              "mc_power_200w_vs_PureLinear": 0.965,
+              "asimov_lr_vs_R_U6_DivisionOnly": 112.38,
+              "asimov_power_vs_DivisionOnly": 1.0,
+              "mc_power_200w_vs_DivisionOnly": 1.0
+            },
+            "at_n120": {
+              "n_cells": 120,
+              "fim_cond": 2026.69,
+              "asimov_lr_vs_R_U1_PureLinear": 47.027,
+              "asimov_power_vs_PureLinear": 1.0,
+              "mc_power_200w_vs_PureLinear": 1.0,
+              "asimov_lr_vs_R_U6_DivisionOnly": 331.476,
+              "asimov_power_vs_DivisionOnly": 1.0,
+              "mc_power_200w_vs_DivisionOnly": 1.0
+            }
+          },
+          "lymphoid_aid_machado2022": {
+            "fim_cond_n120": 1304.27,
+            "at_n20": {
+              "n_cells": 20,
+              "fim_cond": 1255.32,
+              "asimov_lr_vs_R_U1_PureLinear": 15.558,
+              "asimov_power_vs_PureLinear": 0.976,
+              "mc_power_200w_vs_PureLinear": 0.97
+            }
+          },
+          "liver_cirrhosis_brunner2019": {
+            "fim_cond_n120": 252.22,
+            "at_n20": {
+              "n_cells": 20,
+              "fim_cond": 235.9,
+              "asimov_lr_vs_R_U1_PureLinear": 16.725,
+              "asimov_power_vs_PureLinear": 0.983,
+              "mc_power_200w_vs_PureLinear": 0.995
+            }
+          },
+          "postmitotic_neuron_vs_colon": {
+            "fim_cond_n120": 211.96,
+            "at_n20": {
+              "n_cells": 20,
+              "fim_cond": 190.61,
+              "asimov_lr_vs_R_U6_DivisionOnly": 41.015,
+              "asimov_power_vs_DivisionOnly": 1.0,
+              "mc_power_200w_vs_DivisionOnly": 1.0
+            }
+          }
+        }
+      },
+      "draft_contradiction_criteria": [
+        {
+          "target": "U1a (post-mitotic linear clock)",
+          "condition": "LR(U1ab vs R_U6_DivisionOnly) < 3.84 OR r_const_hat <= 0 in post-mitotic tissue (d = 0)",
+          "draft_category": "draft category: contradicted (no division-independent clock in the comparison)"
+        },
+        {
+          "target": "U1a linearity",
+          "condition": "Quadratic age term beta_2 * a^2 beats linear U1a with LR >= 3.84 and beta_2 > 0 in >= 2 independent healthy stem/post-mitotic tissues (excluding outlier-contaminated differentiated mixtures)",
+          "draft_category": "draft category: linearity contradicted (non-linear acceleration in the comparison)"
+        },
+        {
+          "target": "U1b (discrete state/exposure jump)",
+          "condition": "LR(U1ab vs R_U1_PureLinear) < 3.84 OR Delta_hat <= 0 in matched-age stem-vs-differentiated or normal-vs-exposed arms",
+          "draft_category": "draft category: contradicted (pure linear clock sufficient in the comparison)"
+        },
+        {
+          "target": "U1b discreteness",
+          "condition": "Continuous interaction slope delta_r * a * I_s beats constant offset Delta_s * I_s by Delta_LR >= 3.84",
+          "draft_category": "draft category: discrete jump contradicted in favour of a continuous rate-shift model"
+        },
+        {
+          "target": "Joint U1ab",
+          "condition": "Both LR(vs R_U1_PureLinear) >= 5.02 (Holm) with Delta_hat > 0 AND LR(vs R_U6_DivisionOnly) >= 5.02 with r_const_hat > 0, and quadratic check null",
+          "draft_category": "draft category: both comparisons met (R_U1_PureLinear and R_U6_DivisionOnly)"
+        }
+      ],
+      "companion_lean_module": "U1ab_Clock.lean",
+      "draft_text_sha256_not_a_registration": "306d7738ea63c5ec02a8057657cb325f389e03300d4b11bd6ad386bf97e7014d",
+      "status_note": "DRAFT proposal, not registered, owner decides"
+    }
+  },
+  "lean4_proof_proposals": [
+    {
+      "artifact_id": "LEAN-F1-NICHE",
+      "family": "F1_LogisticNicheDecel",
+      "filename": "F1_NicheDecel.lean",
+      "target_repo_path": "lean/F1_NicheDecel.lean",
+      "namespace": "F1_NicheDecel",
+      "tier_status": "NEVER COMPILED (no Lean kernel check). Tier [C] label only: STATICALLY PRE-CHECKED, UNCOMPILED LOCALLY (lean absent on container); run sim/lean_gate_file.py on host with LEAN_ENV_B ; any tier change is an owner decision",
+      "sha256": "b6be23da802b441bdf9052d25bb5f993ec1aaf742c2416147af6b08adda8b23c",
+      "lines": 110,
+      "n_theorems": 7,
+      "required_theorems": [
+        "logisticWeight_bounds",
+        "logisticWeight_strictAnti",
+        "decelMultiplier_pos",
+        "decelMultiplier_strictAnti",
+        "decelMultiplier_asymptotic_bounds",
+        "decelMultiplier_at_zero_eq_one",
+        "effectiveGrowth_at_zero_eq_baseline"
+      ],
+      "declared_theorems": [
+        "logisticWeight_bounds",
+        "logisticWeight_strictAnti",
+        "decelMultiplier_pos",
+        "decelMultiplier_strictAnti",
+        "decelMultiplier_asymptotic_bounds",
+        "decelMultiplier_at_zero_eq_one",
+        "effectiveGrowth_at_zero_eq_baseline"
+      ],
+      "printed_axioms": [
+        "F1_NicheDecel.logisticWeight_bounds",
+        "F1_NicheDecel.logisticWeight_strictAnti",
+        "F1_NicheDecel.decelMultiplier_pos",
+        "F1_NicheDecel.decelMultiplier_strictAnti",
+        "F1_NicheDecel.decelMultiplier_asymptotic_bounds",
+        "F1_NicheDecel.decelMultiplier_at_zero_eq_one",
+        "F1_NicheDecel.effectiveGrowth_at_zero_eq_baseline"
+      ],
+      "pinned_imports": [
+        "Mathlib.Analysis.SpecialFunctions.Exp",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.NormNum"
+      ],
+      "blanket_import_mathlib": false,
+      "zero_sorry": true,
+      "zero_custom_axiom": true,
+      "precheck_passed": true,
+      "min_n_required": "180 events",
+      "host_gate_command": "LEAN_ENV_B=/mnt/data/home/xavkal/lake_packages python3 sim/lean_gate_file.py lean/F1_NicheDecel.lean logisticWeight_bounds logisticWeight_strictAnti decelMultiplier_pos decelMultiplier_strictAnti decelMultiplier_asymptotic_bounds decelMultiplier_at_zero_eq_one effectiveGrowth_at_zero_eq_baseline",
+      "source": "/-\n  F1_NicheDecel.lean \u2014 elementary properties of the logistic niche-deceleration\n  clonal-growth multiplier F1_LogisticNicheDecel (PREREG-F1-NICHE), 2026-12-02.\n  Produced by a language model; no human has read these proofs.\n  Tier [C] \u2014 STATICALLY PRE-CHECKED, UNCOMPILED LOCALLY (lean absent on container);\n  run sim/lean_gate_file.py on host with LEAN_ENV_B to promote to Tier [A].\n\n  These are properties of real-valued formulas, NOT statements about data,\n  cohorts, patients, or biological mechanisms.\n\n  PROVED HERE (real numbers, elementary):\n    1. the logistic weight w(a) = 1 / (1 + exp((a - a0) / tau)) lies strictly in\n       (0, 1) for every real age a, midpoint a0, and width tau;\n    2. w(a) is strictly decreasing in age a whenever tau > 0;\n    3. the deceleration multiplier exp(lk * w(a)) is strictly positive everywhere;\n    4. exp(lk * w(a)) is strictly decreasing in age a whenever lk > 0 and tau > 0;\n    5. exact asymptotic bounds: for lk > 0, 1 < exp(lk * w(a)) < exp(lk) at every\n       age a (bounded below by the late-life baseline 1 and above by the early-life\n       limit exp(lk));\n    6. exact reduction to constant baseline C2: at lk = 0, the deceleration\n       multiplier equals 1 and the effective clonal growth equals g0.\n  NOT PROVED HERE: that any real tissue follows logistic niche deceleration,\n  that A0 = 50 or tau = 10 is biologically exact, properties of the Riccati ODE\n  integration, or any clinical claim.\n-/\nimport Mathlib.Analysis.SpecialFunctions.Exp\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.Positivity\nimport Mathlib.Tactic.Ring\nimport Mathlib.Tactic.FieldSimp\nimport Mathlib.Tactic.NormNum\n\nnamespace F1_NicheDecel\n\n/-- Smooth logistic early-life weight w(a) = 1 / (1 + exp((a - a0) / tau)). -/\nnoncomputable def logisticWeight (a a0 tau : \u211d) : \u211d :=\n  1 / (1 + Real.exp ((a - a0) / tau))\n\n/-- Deceleration multiplier exp(lk * w(a)) on baseline clonal growth g0. -/\nnoncomputable def decelMultiplier (lk a a0 tau : \u211d) : \u211d :=\n  Real.exp (lk * logisticWeight a a0 tau)\n\n/-- Effective clonal net growth rate g_eff(a) = g0 * exp(lk * w(a)). -/\nnoncomputable def effectiveGrowth (g0 lk a a0 tau : \u211d) : \u211d :=\n  g0 * decelMultiplier lk a a0 tau\n\ntheorem logisticWeight_bounds (a a0 tau : \u211d) :\n    0 < logisticWeight a a0 tau \u2227 logisticWeight a a0 tau < 1 := by\n  unfold logisticWeight\n  have he : 0 < Real.exp ((a - a0) / tau) := Real.exp_pos _\n  have hd : 0 < 1 + Real.exp ((a - a0) / tau) := by linarith\n  exact \u27e8div_pos (by norm_num) hd, (div_lt_one hd).mpr (by linarith)\u27e9\n\ntheorem logisticWeight_strictAnti {a1 a2 a0 tau : \u211d} (htau : 0 < tau) (ha : a1 < a2) :\n    logisticWeight a2 a0 tau < logisticWeight a1 a0 tau := by\n  unfold logisticWeight\n  have harg : (a1 - a0) / tau < (a2 - a0) / tau := by\n    rw [div_lt_div_iff\u2080 htau htau]\n    nlinarith\n  have hexp : Real.exp ((a1 - a0) / tau) < Real.exp ((a2 - a0) / tau) :=\n    Real.exp_lt_exp.mpr harg\n  have hd1 : 0 < 1 + Real.exp ((a1 - a0) / tau) := by\n    linarith [Real.exp_pos ((a1 - a0) / tau)]\n  have hd2 : 0 < 1 + Real.exp ((a2 - a0) / tau) := by\n    linarith [Real.exp_pos ((a2 - a0) / tau)]\n  rw [div_lt_div_iff\u2080 hd2 hd1]\n  linarith\n\ntheorem decelMultiplier_pos (lk a a0 tau : \u211d) :\n    0 < decelMultiplier lk a a0 tau := by\n  unfold decelMultiplier\n  exact Real.exp_pos _\n\ntheorem decelMultiplier_strictAnti {lk a1 a2 a0 tau : \u211d}\n    (hlk : 0 < lk) (htau : 0 < tau) (ha : a1 < a2) :\n    decelMultiplier lk a2 a0 tau < decelMultiplier lk a1 a0 tau := by\n  unfold decelMultiplier\n  have hw : logisticWeight a2 a0 tau < logisticWeight a1 a0 tau :=\n    logisticWeight_strictAnti htau ha\n  exact Real.exp_lt_exp.mpr (mul_lt_mul_of_pos_left hw hlk)\n\ntheorem decelMultiplier_asymptotic_bounds {lk : \u211d} (a a0 tau : \u211d) (hlk : 0 < lk) :\n    1 < decelMultiplier lk a a0 tau \u2227 decelMultiplier lk a a0 tau < Real.exp lk := by\n  obtain \u27e8hw0, hw1\u27e9 := logisticWeight_bounds a a0 tau\n  unfold decelMultiplier\n  have hlo : 0 < lk * logisticWeight a a0 tau := mul_pos hlk hw0\n  have hhi : lk * logisticWeight a a0 tau < lk := by\n    have := mul_lt_mul_of_pos_left hw1 hlk\n    linarith\n  exact \u27e8Real.one_lt_exp_iff.mpr hlo, Real.exp_lt_exp.mpr hhi\u27e9\n\ntheorem decelMultiplier_at_zero_eq_one (a a0 tau : \u211d) :\n    decelMultiplier 0 a a0 tau = 1 := by\n  unfold decelMultiplier\n  rw [zero_mul, Real.exp_zero]\n\ntheorem effectiveGrowth_at_zero_eq_baseline (g0 a a0 tau : \u211d) :\n    effectiveGrowth g0 0 a a0 tau = g0 := by\n  unfold effectiveGrowth\n  rw [decelMultiplier_at_zero_eq_one, mul_one]\n\nend F1_NicheDecel\n\n#print axioms F1_NicheDecel.logisticWeight_bounds\n#print axioms F1_NicheDecel.logisticWeight_strictAnti\n#print axioms F1_NicheDecel.decelMultiplier_pos\n#print axioms F1_NicheDecel.decelMultiplier_strictAnti\n#print axioms F1_NicheDecel.decelMultiplier_asymptotic_bounds\n#print axioms F1_NicheDecel.decelMultiplier_at_zero_eq_one\n#print axioms F1_NicheDecel.effectiveGrowth_at_zero_eq_baseline\n"
+    },
+    {
+      "artifact_id": "LEAN-F4P-METH",
+      "family": "F4_PairedMethPolycomb",
+      "filename": "F4_PairedMeth.lean",
+      "target_repo_path": "lean/F4_PairedMeth.lean",
+      "namespace": "F4_PairedMeth",
+      "tier_status": "NEVER COMPILED (no Lean kernel check). Tier [C] label only: STATICALLY PRE-CHECKED, UNCOMPILED LOCALLY (lean absent on container); run sim/lean_gate_file.py on host with LEAN_ENV_B ; any tier change is an owner decision",
+      "sha256": "073d4a070e2af7a0dba377fa1351d4656e70b65929cae7a80c6595924e389b27",
+      "lines": 76,
+      "n_theorems": 7,
+      "required_theorems": [
+        "methModifier_pos",
+        "modifiedHazard_pos",
+        "methModifier_strictMono",
+        "modifiedHazard_mono",
+        "methModifier_zero_slope",
+        "modifiedHazard_zero_slope",
+        "modifiedHazard_baseline_meth"
+      ],
+      "declared_theorems": [
+        "methModifier_pos",
+        "modifiedHazard_pos",
+        "methModifier_strictMono",
+        "modifiedHazard_mono",
+        "methModifier_zero_slope",
+        "modifiedHazard_zero_slope",
+        "modifiedHazard_baseline_meth"
+      ],
+      "printed_axioms": [
+        "F4_PairedMeth.methModifier_pos",
+        "F4_PairedMeth.modifiedHazard_pos",
+        "F4_PairedMeth.methModifier_strictMono",
+        "F4_PairedMeth.modifiedHazard_mono",
+        "F4_PairedMeth.methModifier_zero_slope",
+        "F4_PairedMeth.modifiedHazard_zero_slope",
+        "F4_PairedMeth.modifiedHazard_baseline_meth"
+      ],
+      "pinned_imports": [
+        "Mathlib.Analysis.SpecialFunctions.Exp",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Ring"
+      ],
+      "blanket_import_mathlib": false,
+      "zero_sorry": true,
+      "zero_custom_axiom": true,
+      "precheck_passed": true,
+      "min_n_required": "180 events (paired meth)",
+      "host_gate_command": "LEAN_ENV_B=/mnt/data/home/xavkal/lake_packages python3 sim/lean_gate_file.py lean/F4_PairedMeth.lean methModifier_pos modifiedHazard_pos methModifier_strictMono modifiedHazard_mono methModifier_zero_slope modifiedHazard_zero_slope modifiedHazard_baseline_meth",
+      "source": "/-\n  F4_PairedMeth.lean \u2014 elementary properties of the paired Polycomb methylation\n  hazard modifier F4_PairedMethPolycomb (Stream D8 / D17), 2026-12-02.\n  Produced by a language model; no human has read these proofs.\n  Tier [C] \u2014 STATICALLY PRE-CHECKED, UNCOMPILED LOCALLY (lean absent on container);\n  run sim/lean_gate_file.py on host with LEAN_ENV_B to promote to Tier [A].\n\n  These are properties of real-valued formulas, NOT statements about arrays,\n  methylation clocks, patients, or biological causality.\n\n  PROVED HERE (real numbers, elementary):\n    1. strict positivity of the methylation modifier exp(xi * e) and of the\n       modified cumulative hazard H0 * exp(xi * e) for H0 > 0;\n    2. strict monotonicity of exp(xi * e) in the paired methylation lock e when\n       xi > 0, and weak monotonicity of H0 * exp(xi * e) when H0 >= 0, xi >= 0;\n    3. exact zero-slope invariance: at xi = 0 the modifier equals 1 and the\n       modified hazard equals H0 identically for every e;\n    4. exact baseline-methylation invariance: at e = 0 the modified hazard equals\n       H0 identically for every slope xi.\n  NOT PROVED HERE: that Polycomb methylation causally alters cancer hazard,\n  identifiability in any real cohort, or any clinical claim.\n-/\nimport Mathlib.Analysis.SpecialFunctions.Exp\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.Positivity\nimport Mathlib.Tactic.Ring\n\nnamespace F4_PairedMeth\n\n/-- Multiplicative Polycomb methylation hazard factor exp(xi * e). -/\nnoncomputable def methModifier (xi e : \u211d) : \u211d := Real.exp (xi * e)\n\n/-- Modified cumulative hazard H0 * exp(xi * e) for paired methylation lock e. -/\nnoncomputable def modifiedHazard (H0 xi e : \u211d) : \u211d := H0 * methModifier xi e\n\ntheorem methModifier_pos (xi e : \u211d) : 0 < methModifier xi e := by\n  unfold methModifier\n  exact Real.exp_pos _\n\ntheorem modifiedHazard_pos {H0 : \u211d} (xi e : \u211d) (hH : 0 < H0) :\n    0 < modifiedHazard H0 xi e := by\n  unfold modifiedHazard\n  exact mul_pos hH (methModifier_pos xi e)\n\ntheorem methModifier_strictMono {xi e1 e2 : \u211d} (hxi : 0 < xi) (he : e1 < e2) :\n    methModifier xi e1 < methModifier xi e2 := by\n  unfold methModifier\n  exact Real.exp_lt_exp.mpr (mul_lt_mul_of_pos_left he hxi)\n\ntheorem modifiedHazard_mono {H0 xi e1 e2 : \u211d}\n    (hH : 0 \u2264 H0) (hxi : 0 \u2264 xi) (he : e1 \u2264 e2) :\n    modifiedHazard H0 xi e1 \u2264 modifiedHazard H0 xi e2 := by\n  unfold modifiedHazard methModifier\n  exact mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left he hxi)) hH\n\ntheorem methModifier_zero_slope (e : \u211d) : methModifier 0 e = 1 := by\n  unfold methModifier\n  rw [zero_mul, Real.exp_zero]\n\ntheorem modifiedHazard_zero_slope (H0 e : \u211d) : modifiedHazard H0 0 e = H0 := by\n  unfold modifiedHazard\n  rw [methModifier_zero_slope, mul_one]\n\ntheorem modifiedHazard_baseline_meth (H0 xi : \u211d) : modifiedHazard H0 xi 0 = H0 := by\n  unfold modifiedHazard methModifier\n  rw [mul_zero, Real.exp_zero, mul_one]\n\nend F4_PairedMeth\n\n#print axioms F4_PairedMeth.methModifier_pos\n#print axioms F4_PairedMeth.modifiedHazard_pos\n#print axioms F4_PairedMeth.methModifier_strictMono\n#print axioms F4_PairedMeth.modifiedHazard_mono\n#print axioms F4_PairedMeth.methModifier_zero_slope\n#print axioms F4_PairedMeth.modifiedHazard_zero_slope\n#print axioms F4_PairedMeth.modifiedHazard_baseline_meth\n"
+    },
+    {
+      "artifact_id": "LEAN-F6-CIN",
+      "family": "F6_WithinStratum",
+      "filename": "F6_WithinStratum.lean",
+      "target_repo_path": "lean/F6_WithinStratum.lean",
+      "namespace": "F6_WithinStratum",
+      "tier_status": "NEVER COMPILED (no Lean kernel check). Tier [C] label only: STATICALLY PRE-CHECKED, UNCOMPILED LOCALLY (lean absent on container); run sim/lean_gate_file.py on host with LEAN_ENV_B ; any tier change is an owner decision",
+      "sha256": "588ab6c607368f29e8b9a267b504999c9fa1ecfe8f178ef084017b7654a242cc",
+      "lines": 100,
+      "n_theorems": 8,
+      "required_theorems": [
+        "cinFactor_pos",
+        "cinFactor_ge_one",
+        "cinFactor_mono",
+        "cinFactor_strictMono",
+        "cinFactor_at_zero_fga",
+        "stratumRate_at_zero_fga",
+        "within_stratum_ratio_scale_invariant",
+        "within_stratum_rate_ratio_eq_exp_diff"
+      ],
+      "declared_theorems": [
+        "cinFactor_pos",
+        "cinFactor_ge_one",
+        "cinFactor_mono",
+        "cinFactor_strictMono",
+        "cinFactor_at_zero_fga",
+        "stratumRate_at_zero_fga",
+        "within_stratum_ratio_scale_invariant",
+        "within_stratum_rate_ratio_eq_exp_diff"
+      ],
+      "printed_axioms": [
+        "F6_WithinStratum.cinFactor_pos",
+        "F6_WithinStratum.cinFactor_ge_one",
+        "F6_WithinStratum.cinFactor_mono",
+        "F6_WithinStratum.cinFactor_strictMono",
+        "F6_WithinStratum.cinFactor_at_zero_fga",
+        "F6_WithinStratum.stratumRate_at_zero_fga",
+        "F6_WithinStratum.within_stratum_ratio_scale_invariant",
+        "F6_WithinStratum.within_stratum_rate_ratio_eq_exp_diff"
+      ],
+      "pinned_imports": [
+        "Mathlib.Analysis.SpecialFunctions.Exp",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.FieldSimp"
+      ],
+      "blanket_import_mathlib": false,
+      "zero_sorry": true,
+      "zero_custom_axiom": true,
+      "precheck_passed": true,
+      "min_n_required": "60 MC / 120 Asimov events",
+      "host_gate_command": "LEAN_ENV_B=/mnt/data/home/xavkal/lake_packages python3 sim/lean_gate_file.py lean/F6_WithinStratum.lean cinFactor_pos cinFactor_ge_one cinFactor_mono cinFactor_strictMono cinFactor_at_zero_fga stratumRate_at_zero_fga within_stratum_ratio_scale_invariant within_stratum_rate_ratio_eq_exp_diff",
+      "source": "/-\n  F6_WithinStratum.lean \u2014 elementary properties of the within-stratum CIN\n  metastatic progression rate F6_WithinStratum (Stream D13 / D17), 2026-12-02.\n  Produced by a language model; no human has read these proofs.\n  Tier [C] \u2014 STATICALLY PRE-CHECKED, UNCOMPILED LOCALLY (lean absent on container);\n  run sim/lean_gate_file.py on host with LEAN_ENV_B to promote to Tier [A].\n\n  These are properties of real-valued formulas, NOT statements about MSK-MET,\n  genomic assays, patients, or clinical staging.\n\n  PROVED HERE (real numbers, elementary):\n    1. strict positivity of the CIN hazard factor exp(gamma * fga);\n    2. lower bound exp(gamma * fga) >= 1 whenever gamma >= 0 and fga >= 0;\n    3. weak and strict monotonicity of exp(gamma * fga) in fga;\n    4. exact reference equality at fga = 0: cinFactor gamma 0 = 1 and\n       stratumRate lam0 gamma 0 = lam0;\n    5. algebraic invariance under stratum baseline scaling: scaling the stratum\n       baseline lam0 by any c != 0 leaves the within-stratum hazard ratio\n       stratumRate (c * lam0) gamma f1 / stratumRate (c * lam0) gamma f2 unchanged\n       and equal to exp(gamma * (f1 - f2)).\n  NOT PROVED HERE: absence of unmeasured confounding in real registry data,\n  causal roles of chromosomal instability, or any clinical claim.\n-/\nimport Mathlib.Analysis.SpecialFunctions.Exp\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.Positivity\nimport Mathlib.Tactic.Ring\nimport Mathlib.Tactic.FieldSimp\n\nnamespace F6_WithinStratum\n\n/-- Multiplicative chromosomal instability (CIN) hazard factor exp(gamma * fga). -/\nnoncomputable def cinFactor (gamma fga : \u211d) : \u211d := Real.exp (gamma * fga)\n\n/-- Within-stratum metastatic progression rate lam0 * exp(gamma * fga). -/\nnoncomputable def stratumRate (lam0 gamma fga : \u211d) : \u211d := lam0 * cinFactor gamma fga\n\ntheorem cinFactor_pos (gamma fga : \u211d) : 0 < cinFactor gamma fga := by\n  unfold cinFactor\n  exact Real.exp_pos _\n\ntheorem cinFactor_ge_one {gamma fga : \u211d} (hgam : 0 \u2264 gamma) (hfga : 0 \u2264 fga) :\n    1 \u2264 cinFactor gamma fga := by\n  unfold cinFactor\n  rw [\u2190 Real.exp_zero]\n  exact Real.exp_le_exp.mpr (mul_nonneg hgam hfga)\n\ntheorem cinFactor_mono {gamma f1 f2 : \u211d} (hgam : 0 \u2264 gamma) (hf : f1 \u2264 f2) :\n    cinFactor gamma f1 \u2264 cinFactor gamma f2 := by\n  unfold cinFactor\n  exact Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left hf hgam)\n\ntheorem cinFactor_strictMono {gamma f1 f2 : \u211d} (hgam : 0 < gamma) (hf : f1 < f2) :\n    cinFactor gamma f1 < cinFactor gamma f2 := by\n  unfold cinFactor\n  exact Real.exp_lt_exp.mpr (mul_lt_mul_of_pos_left hf hgam)\n\ntheorem cinFactor_at_zero_fga (gamma : \u211d) : cinFactor gamma 0 = 1 := by\n  unfold cinFactor\n  rw [mul_zero, Real.exp_zero]\n\ntheorem stratumRate_at_zero_fga (lam0 gamma : \u211d) :\n    stratumRate lam0 gamma 0 = lam0 := by\n  unfold stratumRate\n  rw [cinFactor_at_zero_fga, mul_one]\n\ntheorem within_stratum_ratio_scale_invariant {c lam0 gamma f1 f2 : \u211d}\n    (hc : c \u2260 0) (hlam : lam0 \u2260 0) :\n    stratumRate (c * lam0) gamma f1 / stratumRate (c * lam0) gamma f2 =\n    stratumRate lam0 gamma f1 / stratumRate lam0 gamma f2 := by\n  unfold stratumRate cinFactor\n  have he2 : Real.exp (gamma * f2) \u2260 0 := (Real.exp_pos _).ne'\n  field_simp\n\ntheorem within_stratum_rate_ratio_eq_exp_diff {lam0 gamma f1 f2 : \u211d} (hlam : lam0 \u2260 0) :\n    stratumRate lam0 gamma f1 / stratumRate lam0 gamma f2 =\n    Real.exp (gamma * (f1 - f2)) := by\n  unfold stratumRate cinFactor\n  have he2 : Real.exp (gamma * f2) \u2260 0 := (Real.exp_pos _).ne'\n  have hadd : Real.exp (gamma * (f1 - f2)) * Real.exp (gamma * f2) =\n      Real.exp (gamma * f1) := by\n    rw [\u2190 Real.exp_add]\n    congr 1\n    ring\n  rw [div_eq_iff (mul_ne_zero hlam he2)]\n  calc\n    lam0 * Real.exp (gamma * f1)\n        = lam0 * (Real.exp (gamma * (f1 - f2)) * Real.exp (gamma * f2)) := by rw [hadd]\n    _   = Real.exp (gamma * (f1 - f2)) * (lam0 * Real.exp (gamma * f2)) := by ring\n\nend F6_WithinStratum\n\n#print axioms F6_WithinStratum.cinFactor_pos\n#print axioms F6_WithinStratum.cinFactor_ge_one\n#print axioms F6_WithinStratum.cinFactor_mono\n#print axioms F6_WithinStratum.cinFactor_strictMono\n#print axioms F6_WithinStratum.cinFactor_at_zero_fga\n#print axioms F6_WithinStratum.stratumRate_at_zero_fga\n#print axioms F6_WithinStratum.within_stratum_ratio_scale_invariant\n#print axioms F6_WithinStratum.within_stratum_rate_ratio_eq_exp_diff\n"
+    },
+    {
+      "artifact_id": "LEAN-F7B-COMP",
+      "family": "F7b_PairedClonePanel",
+      "filename": "F7b_AntagonisticCompetition.lean",
+      "target_repo_path": "lean/F7b_AntagonisticCompetition.lean",
+      "namespace": "F7b_AntagonisticCompetition",
+      "tier_status": "NEVER COMPILED (no Lean kernel check). Tier [C] label only: STATICALLY PRE-CHECKED, UNCOMPILED LOCALLY (lean absent on container); run sim/lean_gate_file.py on host with LEAN_ENV_B ; any tier change is an owner decision",
+      "sha256": "dc671fc500f4d42080c749b3e923bb48059b13ae346cb09e50a4c5125bb96f04",
+      "lines": 114,
+      "n_theorems": 6,
+      "required_theorems": [
+        "simplex_conservation",
+        "boundary_inward_W",
+        "boundary_inward_N",
+        "boundary_inward_P",
+        "dP_antagonistic_decomposition",
+        "antagonistic_strict_suppression"
+      ],
+      "declared_theorems": [
+        "simplex_conservation",
+        "boundary_inward_W",
+        "boundary_inward_N",
+        "boundary_inward_P",
+        "dP_antagonistic_decomposition",
+        "antagonistic_strict_suppression"
+      ],
+      "printed_axioms": [
+        "F7b_AntagonisticCompetition.simplex_conservation",
+        "F7b_AntagonisticCompetition.boundary_inward_W",
+        "F7b_AntagonisticCompetition.boundary_inward_N",
+        "F7b_AntagonisticCompetition.boundary_inward_P",
+        "F7b_AntagonisticCompetition.dP_antagonistic_decomposition",
+        "F7b_AntagonisticCompetition.antagonistic_strict_suppression"
+      ],
+      "pinned_imports": [
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring"
+      ],
+      "blanket_import_mathlib": false,
+      "zero_sorry": true,
+      "zero_custom_axiom": true,
+      "precheck_passed": true,
+      "min_n_required": "30 paired donor biopsies",
+      "host_gate_command": "LEAN_ENV_B=/mnt/data/home/xavkal/lake_packages python3 sim/lean_gate_file.py lean/F7b_AntagonisticCompetition.lean simplex_conservation boundary_inward_W boundary_inward_N boundary_inward_P dP_antagonistic_decomposition antagonistic_strict_suppression",
+      "source": "/-\n  F7b_AntagonisticCompetition.lean \u2014 elementary vector-field properties of the\n  three-compartment normal-tissue antagonistic competition ODE\n  F7b_PairedClonePanel (Stream D13 / D17), 2026-12-02.\n  Produced by a language model; no human has read these proofs.\n  Tier [C] \u2014 STATICALLY PRE-CHECKED, UNCOMPILED LOCALLY (lean absent on container);\n  run sim/lean_gate_file.py on host with LEAN_ENV_B to promote to Tier [A].\n\n  These are properties of a polynomial replicator vector field on the real\n  simplex, NOT statements about oesophageal biopsies, NOTCH1/TP53 biology, or\n  any clinical outcome.\n\n  PROVED HERE (real numbers, elementary):\n    1. exact simplex conservation: dW + dN + dP = 0 whenever W + N + P = 1;\n    2. boundary inwardness on all three faces of the simplex:\n       - at W = 0: dW = 0 (non-negative);\n       - at N = 0 with W >= 0, muN >= 0: dN >= 0;\n       - at P = 0 with W >= 0, muP >= 0: dP >= 0;\n    3. exact antagonistic decomposition on W + N + P = 1:\n       dP(alpha) = dP(0) - alpha * N * P * (W + N);\n    4. strict suppression theorem: on W + N + P = 1 with W >= 0, N > 0, P > 0,\n       and alpha > 0, positive antagonistic competition strictly lowers dP\n       relative to the neutral baseline alpha = 0.\n  NOT PROVED HERE: global ODE trajectory existence/uniqueness, spatial tissue\n  geometry, identifiability in biopsy panels, or any clinical claim.\n-/\nimport Mathlib.Data.Real.Basic\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.Ring\n\nnamespace F7b_AntagonisticCompetition\n\n/-- Effective fitness of precancerous clone P under antagonistic suppression alpha * N. -/\ndef fitP (sP alpha N : \u211d) : \u211d := sP - alpha * N\n\n/-- Population mean fitness on compartments (W, N, P) with wild-type fitness 0. -/\ndef meanFit (N P sN sP alpha : \u211d) : \u211d := N * sN + P * fitP sP alpha N\n\n/-- Vector field component dW/dt for wild-type tissue fraction W. -/\ndef dW (W N P sN sP alpha muN muP : \u211d) : \u211d :=\n  -W * meanFit N P sN sP alpha - (muN + muP) * W\n\n/-- Vector field component dN/dt for protective clone fraction N. -/\ndef dN (W N P sN sP alpha muN : \u211d) : \u211d :=\n  N * (sN - meanFit N P sN sP alpha) + muN * W\n\n/-- Vector field component dP/dt for precancerous clone fraction P. -/\ndef dP (W N P sN sP alpha muP : \u211d) : \u211d :=\n  P * (fitP sP alpha N - meanFit N P sN sP alpha) + muP * W\n\ntheorem simplex_conservation {W N P sN sP alpha muN muP : \u211d}\n    (hsum : W + N + P = 1) :\n    dW W N P sN sP alpha muN muP +\n    dN W N P sN sP alpha muN +\n    dP W N P sN sP alpha muP = 0 := by\n  unfold dW dN dP meanFit fitP\n  have h1 :\n      (-W * (N * sN + P * (sP - alpha * N)) - (muN + muP) * W) +\n      (N * (sN - (N * sN + P * (sP - alpha * N))) + muN * W) +\n      (P * (sP - alpha * N - (N * sN + P * (sP - alpha * N))) + muP * W) =\n      (1 - (W + N + P)) * (N * sN + P * (sP - alpha * N)) := by ring\n  rw [h1, hsum]\n  ring\n\ntheorem boundary_inward_W (N P sN sP alpha muN muP : \u211d) :\n    0 \u2264 dW 0 N P sN sP alpha muN muP := by\n  unfold dW\n  have h0 : -(0 : \u211d) * meanFit N P sN sP alpha - (muN + muP) * 0 = 0 := by ring\n  linarith\n\ntheorem boundary_inward_N {W muN : \u211d} (P sN sP alpha : \u211d)\n    (hW : 0 \u2264 W) (hmu : 0 \u2264 muN) :\n    0 \u2264 dN W 0 P sN sP alpha muN := by\n  unfold dN\n  have hterm : 0 \u2264 muN * W := mul_nonneg hmu hW\n  linarith\n\ntheorem boundary_inward_P {W muP : \u211d} (N sN sP alpha : \u211d)\n    (hW : 0 \u2264 W) (hmu : 0 \u2264 muP) :\n    0 \u2264 dP W N 0 sN sP alpha muP := by\n  unfold dP\n  have hterm : 0 \u2264 muP * W := mul_nonneg hmu hW\n  linarith\n\ntheorem dP_antagonistic_decomposition {W N P sN sP alpha muP : \u211d}\n    (hsum : W + N + P = 1) :\n    dP W N P sN sP alpha muP =\n      dP W N P sN sP 0 muP - alpha * N * P * (W + N) := by\n  unfold dP meanFit fitP\n  have h1 :\n      (P * (sP - alpha * N - (N * sN + P * (sP - alpha * N))) + muP * W) -\n      (P * (sP - 0 * N - (N * sN + P * (sP - 0 * N))) + muP * W -\n        alpha * N * P * (W + N)) =\n      alpha * N * P * ((W + N + P) - 1) := by ring\n  rw [hsum] at h1\n  linarith\n\ntheorem antagonistic_strict_suppression {W N P sN sP alpha muP : \u211d}\n    (hsum : W + N + P = 1) (hW : 0 \u2264 W) (hN : 0 < N) (hP : 0 < P) (halpha : 0 < alpha) :\n    dP W N P sN sP alpha muP < dP W N P sN sP 0 muP := by\n  rw [dP_antagonistic_decomposition hsum]\n  have hWN : 0 < W + N := by linarith\n  have hterm : 0 < alpha * N * P * (W + N) :=\n    mul_pos (mul_pos (mul_pos halpha hN) hP) hWN\n  linarith\n\nend F7b_AntagonisticCompetition\n\n#print axioms F7b_AntagonisticCompetition.simplex_conservation\n#print axioms F7b_AntagonisticCompetition.boundary_inward_W\n#print axioms F7b_AntagonisticCompetition.boundary_inward_N\n#print axioms F7b_AntagonisticCompetition.boundary_inward_P\n#print axioms F7b_AntagonisticCompetition.dP_antagonistic_decomposition\n#print axioms F7b_AntagonisticCompetition.antagonistic_strict_suppression\n"
+    },
+    {
+      "artifact_id": "LEAN-U1AB-CLOCK",
+      "family": "U1ab_LinearPlusJumpClock",
+      "filename": "U1ab_Clock.lean",
+      "target_repo_path": "lean/U1ab_Clock.lean",
+      "namespace": "U1ab_Clock",
+      "tier_status": "NEVER COMPILED (no Lean kernel check). Tier [C] label only: STATICALLY PRE-CHECKED, UNCOMPILED LOCALLY (lean absent on container); run sim/lean_gate_file.py on host with LEAN_ENV_B ; any tier change is an owner decision",
+      "sha256": "e3774599d67f26c61cb4a10314bfeb7f55948b8bddf262d95a3fd8b6feea5653",
+      "lines": 102,
+      "n_theorems": 7,
+      "required_theorems": [
+        "postmitotic_decomposition",
+        "burdenClock_pos",
+        "burdenFull_pos",
+        "postmitotic_rate_pos",
+        "postmitotic_strictMono_age",
+        "reduces_to_pure_linear_at_zero_jump",
+        "division_only_rival_zero_postmitotic"
+      ],
+      "declared_theorems": [
+        "postmitotic_decomposition",
+        "burdenClock_pos",
+        "burdenFull_pos",
+        "postmitotic_rate_pos",
+        "postmitotic_strictMono_age",
+        "reduces_to_pure_linear_at_zero_jump",
+        "division_only_rival_zero_postmitotic"
+      ],
+      "printed_axioms": [
+        "U1ab_Clock.postmitotic_decomposition",
+        "U1ab_Clock.burdenClock_pos",
+        "U1ab_Clock.burdenFull_pos",
+        "U1ab_Clock.postmitotic_rate_pos",
+        "U1ab_Clock.postmitotic_strictMono_age",
+        "U1ab_Clock.reduces_to_pure_linear_at_zero_jump",
+        "U1ab_Clock.division_only_rival_zero_postmitotic"
+      ],
+      "pinned_imports": [
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring"
+      ],
+      "blanket_import_mathlib": false,
+      "zero_sorry": true,
+      "zero_custom_axiom": true,
+      "precheck_passed": true,
+      "min_n_required": "20 MC / 40 Asimov cells",
+      "host_gate_command": "LEAN_ENV_B=/mnt/data/home/xavkal/lake_packages python3 sim/lean_gate_file.py lean/U1ab_Clock.lean postmitotic_decomposition burdenClock_pos burdenFull_pos postmitotic_rate_pos postmitotic_strictMono_age reduces_to_pure_linear_at_zero_jump division_only_rival_zero_postmitotic",
+      "source": "/-\n  U1ab_Clock.lean \u2014 elementary algebraic and positivity properties of the\n  decomposed somatic mutation clock U1ab_LinearPlusJumpClock (PREREG-U1AB-CLOCK),\n  2026-12-02.\n  Produced by a language model; no human has read these proofs.\n  Tier [C] \u2014 STATICALLY PRE-CHECKED, UNCOMPILED LOCALLY (lean absent on container);\n  run sim/lean_gate_file.py on host with LEAN_ENV_B to promote to Tier [A].\n\n  These are properties of linear-plus-jump real formulas, NOT statements about\n  sequencing error rates, single-cell cohorts, or clinical risk.\n\n  PROVED HERE (real numbers, elementary):\n    1. exact decomposition identity M(a, s) = r0 * a + Delta * I for the\n       post-mitotic / zero-intercept form and M_full(a, d, I) = m0 + clockRate * a\n       + Delta * I for the unified multi-tissue model;\n    2. strict positivity of M(a, s) = r0 * a + Delta * I whenever a > 0, r0 > 0,\n       Delta >= 0, and I >= 0 (and likewise for M_full with m0 >= 0, rDiv >= 0, d >= 0);\n    3. non-zero post-mitotic accumulation rate: even at division rate d = 0,\n       clockRate r0 rDiv 0 = r0 > 0 whenever r0 > 0, and post-mitotic burden is\n       strictly increasing in age a;\n    4. exact nested reductions to the two rivals:\n       - Delta = 0 recovers the pure linear clock R_U1_PureLinear;\n       - r0 = 0, d = 0, I = 0 recovers the division-only rival R_U6_DivisionOnly\n         with zero post-mitotic accumulation above m0.\n  NOT PROVED HERE: that somatic mutation accumulation is strictly linear in any\n  real tissue, WLS statistical power, or any clinical claim.\n-/\nimport Mathlib.Data.Real.Basic\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.Ring\n\nnamespace U1ab_Clock\n\n/-- Continuous background mutation rate per year: division-independent r0 plus rDiv * d. -/\ndef clockRate (r0 rDiv d : \u211d) : \u211d := r0 + rDiv * d\n\n/-- Core linear-plus-jump clock M(a, I) = r0 * a + delta * I. -/\ndef burdenClock (r0 delta a jumpI : \u211d) : \u211d := r0 * a + delta * jumpI\n\n/-- Full unified multi-tissue somatic burden M(a, d, I) = m0 + (r0 + rDiv * d) * a + delta * I. -/\ndef burdenFull (m0 r0 rDiv delta a d jumpI : \u211d) : \u211d :=\n  m0 + clockRate r0 rDiv d * a + delta * jumpI\n\ntheorem postmitotic_decomposition (r0 rDiv delta a jumpI : \u211d) :\n    burdenFull 0 r0 rDiv delta a 0 jumpI = r0 * a + delta * jumpI := by\n  unfold burdenFull clockRate\n  ring\n\ntheorem burdenClock_pos {r0 delta a jumpI : \u211d}\n    (ha : 0 < a) (hr0 : 0 < r0) (hdelta : 0 \u2264 delta) (hj : 0 \u2264 jumpI) :\n    0 < burdenClock r0 delta a jumpI := by\n  unfold burdenClock\n  have h1 : 0 < r0 * a := mul_pos hr0 ha\n  have h2 : 0 \u2264 delta * jumpI := mul_nonneg hdelta hj\n  linarith\n\ntheorem burdenFull_pos {m0 r0 rDiv delta a d jumpI : \u211d}\n    (hm0 : 0 \u2264 m0) (hr0 : 0 < r0) (hrd : 0 \u2264 rDiv) (hdelta : 0 \u2264 delta)\n    (ha : 0 < a) (hd : 0 \u2264 d) (hj : 0 \u2264 jumpI) :\n    0 < burdenFull m0 r0 rDiv delta a d jumpI := by\n  unfold burdenFull clockRate\n  have h1 : 0 \u2264 rDiv * d := mul_nonneg hrd hd\n  have h2 : 0 < (r0 + rDiv * d) * a := mul_pos (by linarith) ha\n  have h3 : 0 \u2264 delta * jumpI := mul_nonneg hdelta hj\n  linarith\n\ntheorem postmitotic_rate_pos {r0 : \u211d} (rDiv : \u211d) (hr0 : 0 < r0) :\n    0 < clockRate r0 rDiv 0 \u2227 clockRate r0 rDiv 0 = r0 := by\n  unfold clockRate\n  constructor\n  \u00b7 linarith\n  \u00b7 ring\n\ntheorem postmitotic_strictMono_age {m0 r0 rDiv delta a1 a2 jumpI : \u211d}\n    (hr0 : 0 < r0) (ha : a1 < a2) :\n    burdenFull m0 r0 rDiv delta a1 0 jumpI <\n    burdenFull m0 r0 rDiv delta a2 0 jumpI := by\n  unfold burdenFull clockRate\n  have h1 : r0 * a1 < r0 * a2 := mul_lt_mul_of_pos_left ha hr0\n  have h2 : (r0 + rDiv * 0) * a1 = r0 * a1 := by ring\n  have h3 : (r0 + rDiv * 0) * a2 = r0 * a2 := by ring\n  linarith\n\ntheorem reduces_to_pure_linear_at_zero_jump (m0 r0 rDiv a d jumpI : \u211d) :\n    burdenFull m0 r0 rDiv 0 a d jumpI = m0 + clockRate r0 rDiv d * a := by\n  unfold burdenFull clockRate\n  ring\n\ntheorem division_only_rival_zero_postmitotic (m0 rDiv delta a : \u211d) :\n    burdenFull m0 0 rDiv delta a 0 0 = m0 := by\n  unfold burdenFull clockRate\n  ring\n\nend U1ab_Clock\n\n#print axioms U1ab_Clock.postmitotic_decomposition\n#print axioms U1ab_Clock.burdenClock_pos\n#print axioms U1ab_Clock.burdenFull_pos\n#print axioms U1ab_Clock.postmitotic_rate_pos\n#print axioms U1ab_Clock.postmitotic_strictMono_age\n#print axioms U1ab_Clock.reduces_to_pure_linear_at_zero_jump\n#print axioms U1ab_Clock.division_only_rival_zero_postmitotic\n"
+    }
+  ],
+  "static_precheck_verification_log": {
+    "tier_status": "NEVER COMPILED (no Lean kernel check). Tier [C] label only: STATICALLY PRE-CHECKED, UNCOMPILED LOCALLY (lean absent on container); run sim/lean_gate_file.py on host with LEAN_ENV_B ; any tier change is an owner decision",
+    "modules_passed": 5,
+    "modules_total": 5,
+    "all_modules_passed": true,
+    "modules": {
+      "F1_NicheDecel.lean": {
+        "module": "F1_NicheDecel.lean",
+        "passed": true,
+        "failures": [],
+        "imports": [
+          "Mathlib.Analysis.SpecialFunctions.Exp",
+          "Mathlib.Tactic.Linarith",
+          "Mathlib.Tactic.Positivity",
+          "Mathlib.Tactic.Ring",
+          "Mathlib.Tactic.FieldSimp",
+          "Mathlib.Tactic.NormNum"
+        ],
+        "blanket_import": false,
+        "n_theorems": 7,
+        "declared_theorems": [
+          "logisticWeight_bounds",
+          "logisticWeight_strictAnti",
+          "decelMultiplier_pos",
+          "decelMultiplier_strictAnti",
+          "decelMultiplier_asymptotic_bounds",
+          "decelMultiplier_at_zero_eq_one",
+          "effectiveGrowth_at_zero_eq_baseline"
+        ],
+        "printed_axioms": [
+          "F1_NicheDecel.logisticWeight_bounds",
+          "F1_NicheDecel.logisticWeight_strictAnti",
+          "F1_NicheDecel.decelMultiplier_pos",
+          "F1_NicheDecel.decelMultiplier_strictAnti",
+          "F1_NicheDecel.decelMultiplier_asymptotic_bounds",
+          "F1_NicheDecel.decelMultiplier_at_zero_eq_one",
+          "F1_NicheDecel.effectiveGrowth_at_zero_eq_baseline"
+        ],
+        "zero_sorry": true,
+        "zero_custom_axiom": true,
+        "sha256": "b6be23da802b441bdf9052d25bb5f993ec1aaf742c2416147af6b08adda8b23c",
+        "lines": 110
+      },
+      "F4_PairedMeth.lean": {
+        "module": "F4_PairedMeth.lean",
+        "passed": true,
+        "failures": [],
+        "imports": [
+          "Mathlib.Analysis.SpecialFunctions.Exp",
+          "Mathlib.Tactic.Linarith",
+          "Mathlib.Tactic.Positivity",
+          "Mathlib.Tactic.Ring"
+        ],
+        "blanket_import": false,
+        "n_theorems": 7,
+        "declared_theorems": [
+          "methModifier_pos",
+          "modifiedHazard_pos",
+          "methModifier_strictMono",
+          "modifiedHazard_mono",
+          "methModifier_zero_slope",
+          "modifiedHazard_zero_slope",
+          "modifiedHazard_baseline_meth"
+        ],
+        "printed_axioms": [
+          "F4_PairedMeth.methModifier_pos",
+          "F4_PairedMeth.modifiedHazard_pos",
+          "F4_PairedMeth.methModifier_strictMono",
+          "F4_PairedMeth.modifiedHazard_mono",
+          "F4_PairedMeth.methModifier_zero_slope",
+          "F4_PairedMeth.modifiedHazard_zero_slope",
+          "F4_PairedMeth.modifiedHazard_baseline_meth"
+        ],
+        "zero_sorry": true,
+        "zero_custom_axiom": true,
+        "sha256": "073d4a070e2af7a0dba377fa1351d4656e70b65929cae7a80c6595924e389b27",
+        "lines": 76
+      },
+      "F6_WithinStratum.lean": {
+        "module": "F6_WithinStratum.lean",
+        "passed": true,
+        "failures": [],
+        "imports": [
+          "Mathlib.Analysis.SpecialFunctions.Exp",
+          "Mathlib.Tactic.Linarith",
+          "Mathlib.Tactic.Positivity",
+          "Mathlib.Tactic.Ring",
+          "Mathlib.Tactic.FieldSimp"
+        ],
+        "blanket_import": false,
+        "n_theorems": 8,
+        "declared_theorems": [
+          "cinFactor_pos",
+          "cinFactor_ge_one",
+          "cinFactor_mono",
+          "cinFactor_strictMono",
+          "cinFactor_at_zero_fga",
+          "stratumRate_at_zero_fga",
+          "within_stratum_ratio_scale_invariant",
+          "within_stratum_rate_ratio_eq_exp_diff"
+        ],
+        "printed_axioms": [
+          "F6_WithinStratum.cinFactor_pos",
+          "F6_WithinStratum.cinFactor_ge_one",
+          "F6_WithinStratum.cinFactor_mono",
+          "F6_WithinStratum.cinFactor_strictMono",
+          "F6_WithinStratum.cinFactor_at_zero_fga",
+          "F6_WithinStratum.stratumRate_at_zero_fga",
+          "F6_WithinStratum.within_stratum_ratio_scale_invariant",
+          "F6_WithinStratum.within_stratum_rate_ratio_eq_exp_diff"
+        ],
+        "zero_sorry": true,
+        "zero_custom_axiom": true,
+        "sha256": "588ab6c607368f29e8b9a267b504999c9fa1ecfe8f178ef084017b7654a242cc",
+        "lines": 100
+      },
+      "F7b_AntagonisticCompetition.lean": {
+        "module": "F7b_AntagonisticCompetition.lean",
+        "passed": true,
+        "failures": [],
+        "imports": [
+          "Mathlib.Data.Real.Basic",
+          "Mathlib.Tactic.Linarith",
+          "Mathlib.Tactic.Ring"
+        ],
+        "blanket_import": false,
+        "n_theorems": 6,
+        "declared_theorems": [
+          "simplex_conservation",
+          "boundary_inward_W",
+          "boundary_inward_N",
+          "boundary_inward_P",
+          "dP_antagonistic_decomposition",
+          "antagonistic_strict_suppression"
+        ],
+        "printed_axioms": [
+          "F7b_AntagonisticCompetition.simplex_conservation",
+          "F7b_AntagonisticCompetition.boundary_inward_W",
+          "F7b_AntagonisticCompetition.boundary_inward_N",
+          "F7b_AntagonisticCompetition.boundary_inward_P",
+          "F7b_AntagonisticCompetition.dP_antagonistic_decomposition",
+          "F7b_AntagonisticCompetition.antagonistic_strict_suppression"
+        ],
+        "zero_sorry": true,
+        "zero_custom_axiom": true,
+        "sha256": "dc671fc500f4d42080c749b3e923bb48059b13ae346cb09e50a4c5125bb96f04",
+        "lines": 114
+      },
+      "U1ab_Clock.lean": {
+        "module": "U1ab_Clock.lean",
+        "passed": true,
+        "failures": [],
+        "imports": [
+          "Mathlib.Data.Real.Basic",
+          "Mathlib.Tactic.Linarith",
+          "Mathlib.Tactic.Ring"
+        ],
+        "blanket_import": false,
+        "n_theorems": 7,
+        "declared_theorems": [
+          "postmitotic_decomposition",
+          "burdenClock_pos",
+          "burdenFull_pos",
+          "postmitotic_rate_pos",
+          "postmitotic_strictMono_age",
+          "reduces_to_pure_linear_at_zero_jump",
+          "division_only_rival_zero_postmitotic"
+        ],
+        "printed_axioms": [
+          "U1ab_Clock.postmitotic_decomposition",
+          "U1ab_Clock.burdenClock_pos",
+          "U1ab_Clock.burdenFull_pos",
+          "U1ab_Clock.postmitotic_rate_pos",
+          "U1ab_Clock.postmitotic_strictMono_age",
+          "U1ab_Clock.reduces_to_pure_linear_at_zero_jump",
+          "U1ab_Clock.division_only_rival_zero_postmitotic"
+        ],
+        "zero_sorry": true,
+        "zero_custom_axiom": true,
+        "sha256": "e3774599d67f26c61cb4a10314bfeb7f55948b8bddf262d95a3fd8b6feea5653",
+        "lines": 102
+      }
+    },
+    "planted_faults": {
+      "caught": 5,
+      "total": 5,
+      "all_caught": true,
+      "cases": {
+        "PF1_BlanketImportMathlib": {
+          "caught": true,
+          "expected_substr": "blanket/umbrella import",
+          "failures": [
+            "PF1_BlanketImportMathlib: forbidden blanket/umbrella import(s): ['Mathlib']"
+          ]
+        },
+        "PF2_SorryProofStub": {
+          "caught": true,
+          "expected_substr": "sorry",
+          "failures": [
+            "PF2_SorryProofStub: forbidden proof stub token(s): ['sorry']"
+          ]
+        },
+        "PF3_AdmitProofStub": {
+          "caught": true,
+          "expected_substr": "admit",
+          "failures": [
+            "PF3_AdmitProofStub: forbidden proof stub token(s): ['admit']"
+          ]
+        },
+        "PF4_CustomAxiomInjection": {
+          "caught": true,
+          "expected_substr": "custom axiom",
+          "failures": [
+            "PF4_CustomAxiomInjection: forbidden custom axiom declaration(s): ['\\naxiom injected_unsound_rule']"
+          ]
+        },
+        "PF5_MissingRequiredTheorem": {
+          "caught": true,
+          "expected_substr": "missing required theorem",
+          "failures": [
+            "PF5_MissingRequiredTheorem: missing required theorem declaration(s): ['nonexistent_required_theorem']",
+            "PF5_MissingRequiredTheorem: required theorem(s) missing '#print axioms': ['nonexistent_required_theorem']"
+          ]
+        }
+      }
+    }
+  },
+  "draft_notice": "DRAFT proposal, not registered, owner decides. NEVER COMPILED: no Lean kernel check of any of the 35 theorems. Corrections after review 2026-12-03: 'frozen' wording and freeze hashes relabelled; E51 is a reference only and is not coupled; these drafts must not be run on the pooled NHANES sample before the owner has read E51 and decided."
+}
