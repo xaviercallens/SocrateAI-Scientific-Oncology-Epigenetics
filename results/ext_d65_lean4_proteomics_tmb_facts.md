@@ -32,3 +32,12 @@
 ## Exploratory
 
 - All outputs in `results/ext_d65_*` are `not human-checked` research-only formal outputs; none are verdicts or clinical statements.
+
+## Corrections after review (2026-12-03)
+
+Re-checked by an independent read-only reviewer and the main session; none of this is a verdict.
+- Hashes recompute (new module `e777cb0a...`, lakefile, toolchain, `SocrateAI.lean` with 27 imports); the 26 prior-module hashes equal the D61 audit and the sources on main except D49 (known header-comment difference, `b6f60281...` vs `c3d0f1ac...`). Counts: 330 + 20 = 350 theorems; PSV agrees with JSON on all 27 modules. The new module and its 13-module import chain contain no dangerous construct and compile on Lean v4.34.1: exit 0, 0 warnings, 20 of 20 axiom lines within propext, Classical.choice, Quot.sound. The writer's v4.36.0, 'lake build 5.433 s' and '4/4 kernel controls' were not reproduced; 'Real Lean' means writer-reported.
+- Classification: 12 of 20 are generic real algebra (in theorem 7 the hypothesis already contains the conclusion), 3 re-export D61 lemmas (theorems 9, 14, 15), 5 are `norm_num` restatements of typed numbers, not '15/20 general structural'. No theorem touches data.
+- The restatements use thresholds set just below the observed values (0.96854 > 0.96, 0.97642 > 0.97, 0.62882 > 0.62, 0.48687 > 0.48, 0.70269 > 0.70, 0.85634 > 0.85, 0.635 > 0.63); they add no information. 0.0415 is a rho, not a p-value (its p is 0.531). 0.52224 and 0.41332 come from D60, not D63 or D64.
+- n = 1015 in the Lean docstring counts RNA-seq samples, not patients (938 unique patients in the nine evaluable cohorts; see D63 corrections). The D63 and D64 caveats carry over: no Simpson reversal, overlapping MSK cohorts, non-ICB samples pooled, CXCL9 alone as good as the ratio, solid-line restriction not a lineage adjustment.
+- The `kernel_verified` column and keys mean 'compiled, axioms whitelisted, writer-reported'. 'PROVED HERE' and 'milestone' in the Lean comments are the writer's wording; the source is left byte-identical so the hash stays valid. 'Honest' in the text is the writer's word. D62, D63 and D64 were on unmerged branches when reviewed; D65 is merged after them.
