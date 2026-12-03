@@ -43,3 +43,10 @@
 
 - All outputs in `results/ext_d40_*` are `not human-checked` pure descriptive retrieval outputs; none are verdicts or clinical statements.
 - Next step (`ext/D41`): pair these `3297`-tumor stromal-immune measurements with the `6`-organ HM450 methylation compass (`ext/D39`) in Lean 4 Module #21 (`SocrateAI/PanCancerEpigeneticImmuneCompass.lean`, `21/21` modules).
+
+## Corrections after review (2026-12-03)
+
+Re-checked by independent read-only reviewers (own recomputation from the public sources, GET-only) and the main session. None of this is a verdict.
+- Live mRNA values (`<study>_pan_can_atlas_2018_rna_seq_v2_mrna`, log2(x+1)) recomputed by a reviewer and matching: n per organ 592, 510, 177, 1,082, 493, 443 (3,297); medians; Spearman values (Prostate 0.57653 vs 0.57651 in the file, a tie-handling difference); AUROCs.
+- The TBP 'non-immune control' is not a null: TBP correlates with the cytolytic index (Lung rho 0.149 p 7.7e-4; Pancreas rho 0.236 p 1.6e-3), pointing to a shared factor such as tumour purity or library effects. Tumour purity and immune-cell TGFB1 expression are uncontrolled, so stroma-versus-cytolytic correlations may reflect purity. 'Stromal barrier' and 'exclusion gap' are ad hoc composites (a difference of means over different gene sets). The '21/21 modules' remark and the next-step directive have no source here; the D28 and D37 files listed under 'Files opened' were only consulted.
+- About 25 p-values are reported without multiple-testing correction; read every p as descriptive.
