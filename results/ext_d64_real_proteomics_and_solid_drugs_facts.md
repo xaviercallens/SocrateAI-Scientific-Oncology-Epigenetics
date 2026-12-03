@@ -14,7 +14,7 @@
 
 ## Search record
 
-- **Part A — Real Mass-Spectrometry Proteomics Validation (zero mRNA dependency!):**
+- **Part A — Real Mass-Spectrometry Proteomics retrieval:**
   - **`luad_cptac_2020` (`n = 110` real human lung tumors):**
     - **`KEAP1/NFE2L2` -> `NQO1 + GCLC` PROTEIN:** `AUROC = 0.96854` (`p = 1.3049e-07`; `NQO1 protein = 0.94133`, `GCLC protein = 0.87415`) vs `TBP` protein control `0.4966`.
     - **`9p21 MTAP` PROTEIN collapse:** `AUROC = 0.97642` (`p = 3.2564e-05`, `n_del = 4`).
@@ -37,8 +37,19 @@
 
 - **Removing `179` hematologic lines exposes true lineage confounding on `Vorinostat` while rescuing `EGFR` and `MTHFD2` specificity:** Excluding leukemia/lymphoma lines rescues `Lung EGFR -> Afatinib-1` (`0.522 -> 0.6871`), preserves `Solid 9p21 MTAP -> Palbociclib` (`0.635`), and cleans `TBP -> Methotrexate` to near zero (`-0.01315` vs `MTHFD2 -0.12387`), **HOWEVER** it cuts `mRNA Shield -> Vorinostat` from pan-CCLE `+0.413` to `0.22872` and reduces `PROTEIN Shield (NQO1+GCLC) -> Vorinostat` to null (`0.0415`, `p = 0.53113`), showing that part of the pan-CCLE `Vorinostat` signal was driven by hematologic baseline sensitivity! Similarly, `Breast/Ovary BRCA1/2 -> Olaparib` remains null in CCLE (`0.42639`) and `CPTAC-PAAD` `MTHFD2-LDHA` protein (`-0.17052`) diverges in sign from mRNA.
 - **Mass-Spec proteomics has non-uniform coverage across low-abundance nuclear proteins:** Missing values in TMT proteomics reduce sample size for `EZH2` and `MKI67` relative to abundant metabolic enzymes (`NQO1`, `GCLC`, `LDHA`, `MTAP`).
-- **Protein abundance is not enzymatic flux or phosphorylation state:** Mass-Spec abundance confirms translation from mRNA to protein, not post-translational activation.
+- **Protein abundance is not enzymatic flux or phosphorylation state:** Mass-Spec abundance is consistent with translation from mRNA to protein, not post-translational activation.
 
 ## Exploratory
 
 - All outputs in `results/ext_d64_*` are `not human-checked` pure descriptive proteomics & functional cell-line outputs; none are clinical recommendations or verdicts.
+
+## Corrections after review (2026-12-03)
+
+Re-checked by an independent read-only reviewer and the main session; none of this is a verdict.
+- Live recomputation matched every headline value checked (CPTAC-LUAD shield 0.96854, NQO1 0.94133, MTAP 0.97642 with 4 deletions, LOXL2 vs FAP/COL1A1 0.62882 and PAAD 0.48687, the 11 LUAD mRNA-protein rhos, CCLE shield 0.70269 and MTAP 0.85634, lung EGFR-Afatinib 0.6871 and Erlotinib 0.57576, solid-line Vorinostat, TBP, Methotrexate and Palbociclib values). Not reproduced: the denominators 877 / 179 / 181, which depend on which drugs are fetched. Script sha256 recomputes.
+- Restricting to solid lines is not a lineage adjustment. Demeaned within 30 solid lineages: shield vs Vorinostat 0.229 to 0.160; TBP control vs Vorinostat -0.151 to -0.128; MTHFD2 vs Methotrexate -0.124 to -0.107; MTAP deletion vs Palbociclib 0.635 to 0.597. The TBP control is not null (p = 0.001) and is as large as the MTHFD2 signal.
+- The pan-CCLE values 0.522 and +0.413 are typed into the text, not computed by the script (they come from D60; independently 0.52224, n = 869, and 0.41332, n = 572). The lung Afatinib test has 13 EGFR-mutant lines, any non-silent call, mostly missense (p = 0.026, one of about 74 uncorrected tests); Erlotinib has 6 mutants, p = 0.55. 'Rescue' wording overstates this.
+- Statements the script does not compute: MTHFD2 'specificity rescue', TBP-Methotrexate 'near zero', and a PAAD MTHFD2-LDHA mRNA comparison. They are withdrawn.
+- Missingness as found: MKI67 complete in all three studies; EZH2 short only in PAAD (112 of 140); SLC7A11 absent from both CPTAC protein profiles, so the CPTAC shield is NQO1 + GCLC only; in CCLE FAP covers 258 of 375 lines and TBP 357 of 375.
+- mRNA-protein correlation is expected: across about 177 random protein-coding genes the median rho is 0.53 in LUAD (IQR 0.25 to 0.71) and 0.29 in PAAD; TBP protein-mRNA rho is -0.02 in PAAD, so TBP protein is a weak control. KEAP1 to NQO1 is the canonical NRF2 target (10 of 14 KEAP1 calls are missense). BRCA1/2 counts 24 of 84 breast and ovary lines as mutant.
+- 'Validation' in the JSON title and script docstring is the writer's word (left unchanged to keep the hash). The D62 file listed under Files opened was on an unmerged branch at review time.
