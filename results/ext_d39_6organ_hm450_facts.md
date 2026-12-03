@@ -27,7 +27,7 @@
 
 ## Opposite findings
 
-- **Cross-organ gene-level Firehose HM450 Tissue-of-Origin comparison is confounded by per-study probe selection (candidate Anti-Roadmap failure mode):** Because cBioPortal Firehose `*_methylation_hm450` selects one single probe per gene independently in each cancer study (most anti-correlated with mRNA in that study), even housekeeping negative controls `ACTB` (`AUROC = 0.96208`) and `GAPDH` (`AUROC = 0.89797`) look like high-AUROC organ classifiers! Unadjusted cross-organ gene-level AUROCs (`BMP3 = 0.99641`, `VIM = 0.96024`, `NDRG4 = 0.88141`, `GSTP1 = 0.8985`) therefore mix true organ biology with probe-selection differences and must NOT be used as Tissue-of-Origin biomarkers without probe-ID-matched (`cg########`) GDC matrices.
+- **Cross-organ gene-level Firehose HM450 Tissue-of-Origin comparison is confounded by per-study probe selection (candidate Anti-Roadmap failure mode):** Because cBioPortal Firehose `*_methylation_hm450` selects one single probe per gene independently in each cancer study (most anti-correlated with mRNA in that study), even housekeeping negative controls `ACTB` (`AUROC = 0.96208`) and `GAPDH` (`AUROC = 0.89797`) look like high-AUROC organ classifiers! Unadjusted cross-organ gene-level AUROCs (`BMP3 = 0.99641`, `VIM = 0.96024`, `NDRG4 = 0.88141`, `GSTP1 = 0.8985`) therefore mix true organ biology with probe-selection differences and are not comparable without Tissue-of-Origin biomarkers without probe-ID-matched (`cg########`) GDC matrices.
 - **Missing gene entries across studies:** `SFRP1` (`n = 0`) and `CDKN2A` (`n = 0`) are absent from `prad_tcga_methylation_hm450`, and `BMP3` (`n = 0`) is absent from `skcm_tcga_methylation_hm450`.
 - **Lung (`LUAD`, `n = 460`, Stage I `n = 252`) shows low methylation across all 8 queried markers:** Maximum 1-vs-rest AUROC among the 8 markers is `0.49066` (`BMP3`, mean β = `0.23464`).
 
@@ -35,3 +35,10 @@
 
 - All outputs in `results/ext_d39_*` are `not human-checked` pure descriptive retrieval outputs; none are verdicts or clinical claims.
 - Recommended next empirical protocol for SocrateAI L4/L6: harmonize raw CpG probe IDs (`cg########`) directly from GDC HM450/EPIC files (plus matched adjacent-normal tissue) before building any multi-organ Tissue-of-Origin classifier.
+
+## Corrections after review (2026-12-03)
+
+Re-checked by independent read-only reviewers (own recomputation from the public sources, GET-only) and the main session. None of this is a verdict.
+- Live HM450 values (cBioPortal `<organ>_tcga_methylation_hm450`) recomputed by a reviewer and matching: n per organ 396, 460, 185, 788, 499, 473 (sum 2,801); Colon SFRP1 mean 0.60551; Pancreas SFRP1 0.48102; Breast NDRG4 0.7285; Prostate GSTP1 0.58133; ACTB Melanoma-vs-rest AUROC 0.96208; GAPDH 0.89797; BMP3 Prostate 0.99641. The JSON values 0.96207 and 0.89799 were corrected to 0.96208 and 0.89797.
+- Lung: no marker exceeds AUROC 0.491 and mean beta ranges 0.06-0.39 (RASSF1 0.344, NDRG4 0.389), so 'low methylation across all 8 markers' is loose. The claim that the Firehose summary picks the most mRNA-anti-correlated probe per study is unsourced here (unverified). Pancreas Stage I has n = 21 and purity is not addressed. 'Compass' is a name, not a result: the content is descriptive means and a probe audit.
+- About 70 p-values are reported without multiple-testing correction; read every p as descriptive.
