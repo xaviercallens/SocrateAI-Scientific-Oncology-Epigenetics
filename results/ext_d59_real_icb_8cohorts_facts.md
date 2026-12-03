@@ -1,6 +1,6 @@
 # Loop D59 Facts — Layer AGIR-2: Real Immunotherapy (ICB) Response Across `8` Published Cohorts (`ext/D59`)
 
-> **Status:** `not human-checked` — pure descriptive retrospective evaluation of frozen SocrateAI biomarkers (zero model fitting) against real clinical tumor responses (`CR/PR` vs `SD/PD`, `DCB`, `PFS`, `12-month OS`) across `6` harmonized `iAtlas` RNA-seq ICB cohorts (`n = 1023` samples) and `2` MSK genomic ICB cohorts (`nsclc_pd1_msk_2018 n = 240`, `tmb_mskcc_2018 n = 1661`). Strictly research-only; zero clinical guidance; zero NHANES access.
+> **Status:** `not human-checked` — pure descriptive retrospective evaluation of SocrateAI composite scores (not pre-registered; defined in earlier merged D4x files) (zero model fitting) against real clinical tumor responses (`CR/PR` vs `SD/PD`, `DCB`, `PFS`, `12-month OS`) across `6` harmonized `iAtlas` RNA-seq ICB cohorts (`n = 1023` samples) and `2` MSK genomic ICB cohorts (`nsclc_pd1_msk_2018 n = 240`, `tmb_mskcc_2018 n = 1661`). Strictly research-only; zero clinical guidance; zero NHANES access.
 
 ## Rule commit seen
 
@@ -9,7 +9,7 @@
 ## Files opened
 
 - Live public cBioPortal REST API (`https://www.cbioportal.org/api`): `blca_iatlas_imvigor210_2017`, `mel_iatlas_liu_2019`, `mel_iatlas_gide_2019`, `mel_iatlas_riaz_nivolumab_2017`, `rcc_iatlas_immotion150_2018`, `paad_iatlas_prince_2022`, `nsclc_pd1_msk_2018`, `tmb_mskcc_2018`
-- `results/ext_d58_autoresearch_wave6_agir.json` (Wave-6 AGIR screening candidates `A01`–`A11`)
+- `results/ext_d58_autoresearch_wave6_agir.json (not on main when reviewed; not opened by the script)` (Wave-6 AGIR screening candidates `A01`–`A11`)
 - `sim/ext_pr_check.py` and `sim/check_ledger.py`
 
 ## Search record
@@ -44,3 +44,12 @@
 ## Exploratory
 
 - All outputs in `results/ext_d59_*` are `not human-checked` pure descriptive retrospective ICB retrieval outputs; none are clinical recommendations or verdicts.
+
+## Corrections after review (2026-12-03)
+
+Re-checked by an independent read-only reviewer and the main session; none of this is a verdict.
+- Live recomputation matched all values checked (responder = cBioPortal RESPONSE CR/PR vs SD/PD; IMvigor210, Gide, Riaz, Prince AUROCs; TMB 12-month OS gap 17.588 pp; NSCLC STK11 and KEAP1/NFE2L2 gaps; Rizvi TMB 0.61204). Rizvi STK11-mutant is 12 of 52 in the facts and 12 yes / 40 no in the reviewer's count; the denominator was not reconciled. Script sha256 recomputes.
+- 'frozen' and 'validation' are the writer's words: the composite scores were never registered, so no frozen-biomarker or validation claim is made here.
+- 211 of the 240 `nsclc_pd1_msk_2018` patient IDs also appear in `tmb_mskcc_2018` (88%): these two are not independent cohorts and the summed 2,924 double-counts. Overlap among the six iAtlas cohorts could not be checked by ID.
+- CXCL9 and CD8A correlate strongly (Spearman 0.57 to 0.88), so they are one T-cell axis, not two findings; SPP1 does not improve on CXCL9 alone (IMvigor210 0.639 vs 0.643; Gide 0.765 vs 0.808). In Liu and Riaz CXCL9:SPP1 does not separate responders (p 0.11 to 0.20) and IMmotion150 (p 0.0096) is modest; 'separate responders cleanly' does not apply to them. Nothing in the file supports 'chemo-immunotherapy' for Prince.
+- About 68 uncorrected tests; EZH2, YTHDF1, B2M/JAK in Rizvi and bladder B2M/JAK were computed and not reported. At Bonferroni 7.4e-4 only IMvigor210 CXCL9 and CXCL9:SPP1, Gide and the pan-cancer TMB gap survive. All cohorts are single-arm, so prognostic and predictive effects are not separated; mutation calls are any non-silent type.
