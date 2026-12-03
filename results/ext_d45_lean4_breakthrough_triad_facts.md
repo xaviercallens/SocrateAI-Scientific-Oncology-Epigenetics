@@ -1,4 +1,4 @@
-# Loop D45 Facts — Lean 4 `v4.36.0` Breakthrough Triad Proofs (`22/22` Modules, `250/250` Theorems) (`ext/D45`)
+# Loop D45 Facts — Lean 4 `v4.36.0` candidate Triad Proofs (`22/22` Modules, `250/250` Theorems) (`ext/D45`)
 
 > **Status:** `not human-checked` — writer-reported single-env Lean 4 `v4.36.0` formalization of Wave 14 (`ext/D42`, `ext/D43`, `ext/D44`) covering macrophage polarity, `B2M/JAK1/2` immunoediting escape, `BRCA1/2-POLQ` backup-repair flux, and `IDH1/2` TET2 equilibrium methylation. Research-only formal mathematics; zero clinical guidance; zero NHANES access. Tier `[A]` promotion is the owner's decision after dual-env `ENV_A`/`ENV_B` verification via `sim/lean_gate_file.py`.
 
@@ -34,3 +34,11 @@
 ## Exploratory
 
 - All outputs in `results/ext_d45_*` are `not human-checked` research-only formal outputs; none are verdicts or clinical statements.
+
+## Corrections after review (2026-12-03)
+
+Re-checked by independent read-only reviewers (own recomputation from the public sources, GET-only) and the main session. None of this is a verdict.
+- Theorem 18 sums 3,297 + 1,875 + 530 + 1,526 + 200 = 7,428 as 'real TCGA observations'; the cohorts overlap in patients, so it is not an independent count. Theorem 17 (`8/8 = 1`) restates the writer's own planted-fault count from D42. Theorems 3, 4, 7, 8, 11, 14, 15, 16, 17, 18 are `norm_num` restatements; 1, 2, 5, 6, 9, 10, 12, 13 are generic algebra. The Lean header cites the Pancreas polarity as -5.22923 while D44 has -5.22911 (comment only). About 30 of 35 spot values from D43/D44 were found in those branches.
+- The root aggregator imports the D38 and D41 modules: build order is D38, D41, then D45. 'Breakthrough Triad' (title and file names) is the writer's label.
+- Compile check: a reviewer compiled this branch's new module plus its dependencies (recovered from earlier merged JSONs) on Lean v4.34.1: exit 0, no errors or warnings, `#print axioms` lines all within propext, Classical.choice, Quot.sound, no sorryAx. The writer's v4.36.0 build, `lake build`, the 4 controls and compile times were not reproduced; 15 other prior modules in the audit were not recompiled.
+- The writer's header labels inside the embedded Lean source ('kernel-verified candidate', 'PROVED HERE', 'pre-registered', 'crush') are left byte-identical so the recorded sha256 stays valid; read them as 'compiled candidate', 'writer's reference value' and 'compared with'.
