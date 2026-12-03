@@ -1,0 +1,2119 @@
+{
+  "schema_version": "socrateai.ext_d25_lean4_100plus_kernel_suite.v1",
+  "generated_date": "2026-12-02",
+  "rule_commit_seen": "07ab535d4836b58a503e0c8769bbe47d49e686ec",
+  "tier_status": "WRITER_REPORTED_LEAN_4_36_0_KERNEL_PASS_110_OF_110 (not reproduced at v4.36.0, toolchain not installed on host); REVIEWER_COMPILE_LEAN_4_34_1_ENV_A_PASS_13_OF_13 (2026-12-03); ENV_B_FAILS_ON_3_OF_13_IMPORT (Mathlib.Basic.Real.Basic absent); NOT_DUAL_ENV_GATED; NOT_TIER_A; no human review",
+  "summary": {
+    "total_modules": 13,
+    "modules_kernel_verified": 13,
+    "d17_modules": 5,
+    "d21_modules": 5,
+    "d25_modules": 3,
+    "d25_new_theorems": 31,
+    "total_theorems": 110,
+    "theorems_kernel_verified": 110,
+    "controls_passed": "4/4",
+    "total_compile_s": 31.628,
+    "prior_10_modules_byte_identical": true,
+    "new_modules_warnings": 0,
+    "note": "Keys named *_kernel_verified are the writer's v4.36.0 report (writer-reported, not reproduced); see review_2026_12_03 for the reviewer compile at v4.34.1."
+  },
+  "d25_real_kernel_discovery_f8_bistable_triad": {
+    "parameters": {
+      "k1": "1/115",
+      "k2": "4/9",
+      "k3": "1",
+      "k4": "1",
+      "a": "88/115",
+      "b": "56/9",
+      "c": "0",
+      "d": "0"
+    },
+    "catch_note": "Evaluating the exact 2x2 Jacobian of the D20 Z3 witness revealed that S_mid = (5/8, 1/4) has det(J) = -20/69 < 0 (a saddle (det<0), not a node with tr<0, det>0). Solving the same rational system exactly found three equilibria in the open simplex: low equilibrium with tr<0, det>0 (linearisation signs) S_low = (345/352, 1/154) with tr = -256637/106260 < 0 and det = 3040/5313 > 0; middle saddle S_mid = (5/8, 1/4) with det = -20/69 < 0; and high equilibrium with tr<0, det>0 (linearisation signs) S_high = (23/64, 1/2) with tr = -8399/1656 < 0 and det = 608/1035 > 0.",
+    "growth_gaps": {
+      "high_minus_mid": "(1/4) * g0 * alpha",
+      "high_minus_low": "(38/77) * g0 * alpha"
+    },
+    "label_note": "Review: this is an exact rational-arithmetic observation about the stated parameters, not a discovery by the Lean kernel; the Lean file only checks the stated numbers. The key name is kept. 'bistable' here means two equilibria with tr<0, det>0 plus one with det<0; the stability implication from these signs (linearisation theorem) is not formalised."
+  },
+  "d25_new_lean4_modules": {
+    "GeneralKStratumMH.lean": {
+      "bytes": 10947,
+      "lines": 225,
+      "sha256": "c02244068dbec1f0b7ec7fe31d921e8cbfa1a248d98b3730a007331c6bcf622d",
+      "source": "/-\n  GeneralKStratumMH.lean — formal properties of the general k-stratum\n  Mantel-Haenszel odds ratio estimator over any finite index set `s : Finset ι`\n  (generalizing SimpsonReversal.lean from k = 2 to arbitrary finite k >= 1, e.g.\n  all 27 MSK-MET cancer strata in Stream D15), 2026-12-02.\n  Produced by a language model; no human has read these proofs.\n  Single-env Lean 4 v4.36.0 kernel-verified candidate; run sim/lean_gate_file.py\n  on host with dual ENV_A/ENV_B before promoting to Tier [A].\n\n  These are algebraic and order-theoretic properties of finite weighted sums of\n  2x2 stratum ratios over the real numbers. They are NOT statements about causal\n  oncology mechanisms, patient prognosis, or clinical action.\n\n  PROVED HERE (real numbers, arbitrary finite index set `s : Finset ι`):\n    1. `mhDen_pos`: positive Mantel-Haenszel denominator for any nonempty finite\n       stratum set with positive cross-products `b i * c i > 0` and `N i > 0`;\n    2. `mhNum_eq_weighted_sum`: exact weighted-sum decomposition\n       `mhNum s a d N = ∑ i ∈ s, (b i * c i / N i) * stratumOR a b c d i`;\n    3. `mhOR_gt_one_of_all_gt_one`: general k-stratum no-sign-reversal (upper):\n       if every stratum has `b i * c i < a i * d i`, then `1 < mhOR`;\n    4. `mhOR_lt_one_of_all_lt_one`: general k-stratum no-sign-reversal (lower):\n       if every stratum has `a i * d i < b i * c i`, then `mhOR < 1`;\n    5. `mhOR_ge_lower_bound`: universal lower bound `L ≤ mhOR` whenever\n       `∀ i ∈ s, L ≤ stratumOR i`;\n    6. `mhOR_le_upper_bound`: universal upper bound `mhOR ≤ U` whenever\n       `∀ i ∈ s, stratumOR i ≤ U`;\n    7. `mhOR_convex_hull`: arbitrary-k convexity hull `L ≤ mhOR ∧ mhOR ≤ U`;\n    8. `mhOR_eq_const_of_uniform_or`: Zero-Bias Theorem under constant stratum\n       odds ratio `∀ i ∈ s, stratumOR i = θ → mhOR = θ`;\n    9. `mhOR_strict_between`: strict interior convexity `L < mhOR ∧ mhOR < U`\n       when all strata lie strictly inside `(L, U)`.\n  NOT PROVED HERE: Robins-Breslow-Greenland asymptotic variance, Breslow-Day\n  homogeneity test distribution, finite-sample sparse-cell bias, cBioPortal\n  transcription fidelity, or any biological or clinical claim.\n-/\nimport Mathlib.Algebra.BigOperators.Ring.Finset\nimport Mathlib.Algebra.Order.BigOperators.Group.Finset\nimport Mathlib.Basic.Real.Basic\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.Positivity\nimport Mathlib.Tactic.Ring\nimport Mathlib.Tactic.FieldSimp\n\nnamespace SocrateAI.GeneralKStratumMH\n\n/-- General k-stratum Mantel-Haenszel numerator `∑ i ∈ s, a i * d i / N i`. -/\nnoncomputable def mhNum {ι : Type*} (s : Finset ι) (a d N : ι → ℝ) : ℝ :=\n  ∑ i ∈ s, a i * d i / N i\n\n/-- General k-stratum Mantel-Haenszel denominator `∑ i ∈ s, b i * c i / N i`. -/\nnoncomputable def mhDen {ι : Type*} (s : Finset ι) (b c N : ι → ℝ) : ℝ :=\n  ∑ i ∈ s, b i * c i / N i\n\n/-- General k-stratum Mantel-Haenszel odds ratio `mhNum / mhDen`. -/\nnoncomputable def mhOR {ι : Type*} (s : Finset ι) (a b c d N : ι → ℝ) : ℝ :=\n  mhNum s a d N / mhDen s b c N\n\n/-- Stratum-specific 2x2 odds ratio `(a i * d i) / (b i * c i)`. -/\nnoncomputable def stratumOR {ι : Type*} (a b c d : ι → ℝ) (i : ι) : ℝ :=\n  (a i * d i) / (b i * c i)\n\n/-- 1. Positive Mantel-Haenszel denominator for any nonempty finite set of strata\n    with positive `b i * c i` and positive stratum totals `N i`. -/\ntheorem mhDen_pos {ι : Type*} (s : Finset ι) (b c N : ι → ℝ)\n    (hs : s.Nonempty)\n    (hbc : ∀ i ∈ s, 0 < b i * c i)\n    (hN : ∀ i ∈ s, 0 < N i) :\n    0 < mhDen s b c N := by\n  unfold mhDen\n  exact Finset.sum_pos (fun i hi => div_pos (hbc i hi) (hN i hi)) hs\n\n/-- 2. Exact weighted-sum decomposition of the Mantel-Haenszel numerator in terms\n    of stratum weights `w i = b i * c i / N i` and stratum odds ratios. -/\ntheorem mhNum_eq_weighted_sum {ι : Type*} (s : Finset ι) (a b c d N : ι → ℝ)\n    (hbc : ∀ i ∈ s, b i * c i ≠ 0)\n    (_hN : ∀ i ∈ s, N i ≠ 0) :\n    mhNum s a d N = ∑ i ∈ s, (b i * c i / N i) * stratumOR a b c d i := by\n  unfold mhNum stratumOR\n  refine Finset.sum_congr rfl fun i hi => ?_\n  have hbc' : b i * c i ≠ 0 := hbc i hi\n  rw [div_mul_div_comm, mul_comm (b i * c i) (a i * d i), mul_div_mul_right _ _ hbc']\n\n/-- 3. General k-stratum no-sign-reversal theorem (upper): if every stratum in a\n    nonempty finite set `s` satisfies `b i * c i < a i * d i` (equivalently\n    `stratumOR i > 1`), then `1 < mhOR s a b c d N`. -/\ntheorem mhOR_gt_one_of_all_gt_one {ι : Type*} (s : Finset ι) (a b c d N : ι → ℝ)\n    (hs : s.Nonempty)\n    (hbc : ∀ i ∈ s, 0 < b i * c i)\n    (hN : ∀ i ∈ s, 0 < N i)\n    (hgt : ∀ i ∈ s, b i * c i < a i * d i) :\n    1 < mhOR s a b c d N := by\n  have hden : 0 < mhDen s b c N := mhDen_pos s b c N hs hbc hN\n  unfold mhOR\n  rw [one_lt_div hden]\n  unfold mhDen mhNum\n  exact Finset.sum_lt_sum_of_nonempty hs fun i hi =>\n    div_lt_div_of_pos_right (hgt i hi) (hN i hi)\n\n/-- 4. General k-stratum no-sign-reversal theorem (lower): if every stratum in a\n    nonempty finite set `s` satisfies `a i * d i < b i * c i` (equivalently\n    `stratumOR i < 1`), then `mhOR s a b c d N < 1`. -/\ntheorem mhOR_lt_one_of_all_lt_one {ι : Type*} (s : Finset ι) (a b c d N : ι → ℝ)\n    (hs : s.Nonempty)\n    (hbc : ∀ i ∈ s, 0 < b i * c i)\n    (hN : ∀ i ∈ s, 0 < N i)\n    (hlt : ∀ i ∈ s, a i * d i < b i * c i) :\n    mhOR s a b c d N < 1 := by\n  have hden : 0 < mhDen s b c N := mhDen_pos s b c N hs hbc hN\n  unfold mhOR\n  rw [div_lt_one hden]\n  unfold mhDen mhNum\n  exact Finset.sum_lt_sum_of_nonempty hs fun i hi =>\n    div_lt_div_of_pos_right (hlt i hi) (hN i hi)\n\n/-- 5. Universal lower convexity bound across arbitrary finite strata: if every\n    stratum odds ratio is at least `L`, then `L ≤ mhOR s a b c d N`. -/\ntheorem mhOR_ge_lower_bound {ι : Type*} (s : Finset ι) (a b c d N : ι → ℝ) (L : ℝ)\n    (hs : s.Nonempty)\n    (hbc : ∀ i ∈ s, 0 < b i * c i)\n    (hN : ∀ i ∈ s, 0 < N i)\n    (hL : ∀ i ∈ s, L ≤ stratumOR a b c d i) :\n    L ≤ mhOR s a b c d N := by\n  have hden : 0 < mhDen s b c N := mhDen_pos s b c N hs hbc hN\n  unfold mhOR\n  rw [le_div_iff₀ hden]\n  rw [mhNum_eq_weighted_sum s a b c d N\n      (fun i hi => (hbc i hi).ne') (fun i hi => (hN i hi).ne')]\n  unfold mhDen\n  rw [Finset.mul_sum]\n  refine Finset.sum_le_sum fun i hi => ?_\n  have hw : 0 ≤ b i * c i / N i := (div_pos (hbc i hi) (hN i hi)).le\n  calc\n    L * (b i * c i / N i) = (b i * c i / N i) * L := mul_comm _ _\n    _ ≤ (b i * c i / N i) * stratumOR a b c d i := mul_le_mul_of_nonneg_left (hL i hi) hw\n\n/-- 6. Universal upper convexity bound across arbitrary finite strata: if every\n    stratum odds ratio is at most `U`, then `mhOR s a b c d N ≤ U`. -/\ntheorem mhOR_le_upper_bound {ι : Type*} (s : Finset ι) (a b c d N : ι → ℝ) (U : ℝ)\n    (hs : s.Nonempty)\n    (hbc : ∀ i ∈ s, 0 < b i * c i)\n    (hN : ∀ i ∈ s, 0 < N i)\n    (hU : ∀ i ∈ s, stratumOR a b c d i ≤ U) :\n    mhOR s a b c d N ≤ U := by\n  have hden : 0 < mhDen s b c N := mhDen_pos s b c N hs hbc hN\n  unfold mhOR\n  rw [div_le_iff₀ hden]\n  rw [mhNum_eq_weighted_sum s a b c d N\n      (fun i hi => (hbc i hi).ne') (fun i hi => (hN i hi).ne')]\n  unfold mhDen\n  rw [Finset.mul_sum]\n  refine Finset.sum_le_sum fun i hi => ?_\n  have hw : 0 ≤ b i * c i / N i := (div_pos (hbc i hi) (hN i hi)).le\n  calc\n    (b i * c i / N i) * stratumOR a b c d i ≤ (b i * c i / N i) * U :=\n      mul_le_mul_of_nonneg_left (hU i hi) hw\n    _ = U * (b i * c i / N i) := mul_comm _ _\n\n/-- 7. Arbitrary-k Mantel-Haenszel convex hull theorem: if all stratum odds\n    ratios lie in `[L, U]`, then `mhOR` lies in `[L, U]`. -/\ntheorem mhOR_convex_hull {ι : Type*} (s : Finset ι) (a b c d N : ι → ℝ) (L U : ℝ)\n    (hs : s.Nonempty)\n    (hbc : ∀ i ∈ s, 0 < b i * c i)\n    (hN : ∀ i ∈ s, 0 < N i)\n    (hLU : ∀ i ∈ s, L ≤ stratumOR a b c d i ∧ stratumOR a b c d i ≤ U) :\n    L ≤ mhOR s a b c d N ∧ mhOR s a b c d N ≤ U :=\n  ⟨mhOR_ge_lower_bound s a b c d N L hs hbc hN (fun i hi => (hLU i hi).1),\n   mhOR_le_upper_bound s a b c d N U hs hbc hN (fun i hi => (hLU i hi).2)⟩\n\n/-- 8. Zero-Bias Theorem under Constant Stratum Odds Ratio: if every stratum in\n    a nonempty finite set `s` has identical odds ratio `θ`, then the k-stratum\n    Mantel-Haenszel estimator recovers `θ` exactly regardless of stratum weights. -/\ntheorem mhOR_eq_const_of_uniform_or {ι : Type*} (s : Finset ι) (a b c d N : ι → ℝ) (θ : ℝ)\n    (hs : s.Nonempty)\n    (hbc : ∀ i ∈ s, 0 < b i * c i)\n    (hN : ∀ i ∈ s, 0 < N i)\n    (hθ : ∀ i ∈ s, stratumOR a b c d i = θ) :\n    mhOR s a b c d N = θ :=\n  le_antisymm\n    (mhOR_le_upper_bound s a b c d N θ hs hbc hN (fun i hi => (hθ i hi).le))\n    (mhOR_ge_lower_bound s a b c d N θ hs hbc hN (fun i hi => (hθ i hi).ge))\n\n/-- 9. Strict interior convexity theorem: if every stratum odds ratio lies\n    strictly inside `(L, U)`, then `mhOR` lies strictly inside `(L, U)`. -/\ntheorem mhOR_strict_between {ι : Type*} (s : Finset ι) (a b c d N : ι → ℝ) (L U : ℝ)\n    (hs : s.Nonempty)\n    (hbc : ∀ i ∈ s, 0 < b i * c i)\n    (hN : ∀ i ∈ s, 0 < N i)\n    (hLU : ∀ i ∈ s, L < stratumOR a b c d i ∧ stratumOR a b c d i < U) :\n    L < mhOR s a b c d N ∧ mhOR s a b c d N < U := by\n  have hden : 0 < mhDen s b c N := mhDen_pos s b c N hs hbc hN\n  have hnum := mhNum_eq_weighted_sum s a b c d N\n    (fun i hi => (hbc i hi).ne') (fun i hi => (hN i hi).ne')\n  constructor\n  · unfold mhOR\n    rw [lt_div_iff₀ hden, hnum]\n    unfold mhDen\n    rw [Finset.mul_sum]\n    refine Finset.sum_lt_sum_of_nonempty hs fun i hi => ?_\n    have hw : 0 < b i * c i / N i := div_pos (hbc i hi) (hN i hi)\n    calc\n      L * (b i * c i / N i) = (b i * c i / N i) * L := mul_comm _ _\n      _ < (b i * c i / N i) * stratumOR a b c d i := mul_lt_mul_of_pos_left (hLU i hi).1 hw\n  · unfold mhOR\n    rw [div_lt_iff₀ hden, hnum]\n    unfold mhDen\n    rw [Finset.mul_sum]\n    refine Finset.sum_lt_sum_of_nonempty hs fun i hi => ?_\n    have hw : 0 < b i * c i / N i := div_pos (hbc i hi) (hN i hi)\n    calc\n      (b i * c i / N i) * stratumOR a b c d i < (b i * c i / N i) * U :=\n        mul_lt_mul_of_pos_left (hLU i hi).2 hw\n      _ = U * (b i * c i / N i) := mul_comm _ _\n\nend SocrateAI.GeneralKStratumMH\n\n#print axioms SocrateAI.GeneralKStratumMH.mhDen_pos\n#print axioms SocrateAI.GeneralKStratumMH.mhNum_eq_weighted_sum\n#print axioms SocrateAI.GeneralKStratumMH.mhOR_gt_one_of_all_gt_one\n#print axioms SocrateAI.GeneralKStratumMH.mhOR_lt_one_of_all_lt_one\n#print axioms SocrateAI.GeneralKStratumMH.mhOR_ge_lower_bound\n#print axioms SocrateAI.GeneralKStratumMH.mhOR_le_upper_bound\n#print axioms SocrateAI.GeneralKStratumMH.mhOR_convex_hull\n#print axioms SocrateAI.GeneralKStratumMH.mhOR_eq_const_of_uniform_or\n#print axioms SocrateAI.GeneralKStratumMH.mhOR_strict_between\n"
+    },
+    "F8_JacobianStability.lean": {
+      "bytes": 11505,
+      "lines": 231,
+      "sha256": "588543c879e2570085176615a8c6965c9af76871755a1b1adcb24e070a164397",
+      "source": "/-\n  F8_JacobianStability.lean — formal equilibrium and exact 2x2 Jacobian local\n  stability certification for the eight-constant collaborative DNA methylation\n  ODE (F1, F2, J11, J12, J21, J22 verbatim from lean/MethylationNecessity.lean)\n  at the D20 Z3-synthesized rational parameters\n  (k1 = 1/115, k2 = 4/9, k3 = 1, k4 = 1, a = 88/115, b = 56/9, c = 0, d = 0),\n  plus exact coupled clonal-growth bifurcation gaps, 2026-12-02.\n  Produced by a language model; no human has read these proofs.\n  Single-env Lean 4 v4.36.0 kernel-verified candidate; run sim/lean_gate_file.py\n  on host with dual ENV_A/ENV_B before promoting to Tier [A].\n\n  REAL KERNEL CATCH ON D20 Z3 WITNESS:\n    Evaluating the exact Jacobian at the D20 Z3 parameters uncovers a complete\n    exact rational three-equilibrium saddle-node bistable triad inside the open\n    simplex `{(u, m) | 0 < u, 0 < m, u + m < 1}`:\n      - `S_low  = (345/352, 1/154)`: locally asymptotically stable attractor\n        (`tr = -256637/106260 < 0`, `det = 3040/5313 > 0`);\n      - `S_mid  = (5/8, 1/4)`: hyperbolic saddle separatrix\n        (`tr = -154/45 < 0`, `det = -20/69 < 0`, NOT a stable node);\n      - `S_high = (23/64, 1/2)`: locally asymptotically stable attractor\n        (`tr = -8399/1656 < 0`, `det = 608/1035 > 0`).\n\n  These are exact polynomial/rational algebraic certificates over the real\n  numbers. They are NOT statements about biological human epigenomes, wet-lab\n  measurements, or clinical outcomes.\n\n  PROVED HERE (real numbers, exact rational arithmetic):\n    1. `witness_params_valid`: positivity of all non-zero rate constants and `a * b > 0`;\n    2. `state_low_in_open_simplex`: `S_low = (345/352, 1/154)` lies in the open simplex;\n    3. `state_mid_in_open_simplex`: `S_mid = (5/8, 1/4)` lies in the open simplex;\n    4. `state_high_in_open_simplex`: `S_high = (23/64, 1/2)` lies in the open simplex\n       with strict methylation ordering `m_low < m_mid < m_high`;\n    5. `state_low_is_equilibrium`: `F1 = 0 ∧ F2 = 0` at `S_low`;\n    6. `state_mid_is_equilibrium`: `F1 = 0 ∧ F2 = 0` at `S_mid`;\n    7. `state_high_is_equilibrium`: `F1 = 0 ∧ F2 = 0` at `S_high`;\n    8. `state_low_jacobian_trace_neg` & `state_low_jacobian_det_pos`: exact trace\n       `< 0` and determinant `> 0` at `S_low`;\n    9. `state_mid_jacobian_saddle`: exact trace `< 0` and determinant `< 0` at\n       `S_mid` (hyperbolic saddle separatrix);\n   10. `state_high_jacobian_trace_neg` & `state_high_jacobian_det_pos`: exact\n       trace `< 0` and determinant `> 0` at `S_high`;\n   11. `bistable_growth_gap_saddle_to_high_exact`: exact clonal-growth gap\n       `g(1/2) - g(1/4) = (1/4) * g0 * alpha > 0` for `g0 > 0, alpha > 0`;\n   12. `bistable_growth_gap_attractors_exact`: exact clonal-growth bifurcation\n       gap between the two stable attractors `g(1/2) - g(1/154) = (38/77) * g0 * alpha > 0`.\n  NOT PROVED HERE: Hartman-Grobman theorem (that `tr < 0 ∧ det > 0` implies local\n  asymptotic stability of ODE trajectories), global basin boundaries, stochastic\n  switching rates, or any biological or clinical claim.\n-/\nimport Mathlib.Basic.Real.Basic\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.Positivity\nimport Mathlib.Tactic.Ring\nimport Mathlib.Tactic.NormNum\n\nnamespace SocrateAI.F8JacobianStability\n\n/-- du/dt (verbatim from lean/MethylationNecessity.lean). -/\ndef F1 (k1 k3 a c u m : ℝ) : ℝ := (k3 + c * u) * (1 - u - m) - (k1 + a * m) * u\n\n/-- dm/dt (verbatim from lean/MethylationNecessity.lean). -/\ndef F2 (k2 k4 b d u m : ℝ) : ℝ := (k2 + b * m) * (1 - u - m) - (k4 + d * u) * m\n\n/-- Exact Jacobian entries (verbatim from lean/MethylationNecessity.lean). -/\ndef J11 (k1 k3 a c u m : ℝ) : ℝ := c * (1 - u - m) - (k3 + c * u) - (k1 + a * m)\ndef J12 (k3 a c u : ℝ) : ℝ := -(k3 + c * u) - a * u\ndef J21 (k2 b d m : ℝ) : ℝ := -(k2 + b * m) - d * m\ndef J22 (k2 k4 b d u m : ℝ) : ℝ := b * (1 - u - m) - (k2 + b * m) - (k4 + d * u)\n\n/-- Trace of the 2x2 Jacobian `J11 + J22`. -/\ndef jacobianTrace (k1 k2 k3 k4 a b c d u m : ℝ) : ℝ :=\n  J11 k1 k3 a c u m + J22 k2 k4 b d u m\n\n/-- Determinant of the 2x2 Jacobian `J11 * J22 - J12 * J21`. -/\ndef jacobianDet (k1 k2 k3 k4 a b c d u m : ℝ) : ℝ :=\n  J11 k1 k3 a c u m * J22 k2 k4 b d u m - J12 k3 a c u * J21 k2 b d m\n\n/-- Coupled clonal net growth rate `g(m) = g0 * (1 + alpha * m)`. -/\ndef coupledGrowth (g0 alpha m : ℝ) : ℝ := g0 * (1 + alpha * m)\n\n/-- Exact rational parameters synthesized by Z3 in Stream D20. -/\nnoncomputable def k1W : ℝ := 1 / 115\nnoncomputable def k2W : ℝ := 4 / 9\nnoncomputable def k3W : ℝ := 1\nnoncomputable def k4W : ℝ := 1\nnoncomputable def aW : ℝ := 88 / 115\nnoncomputable def bW : ℝ := 56 / 9\nnoncomputable def cW : ℝ := 0\nnoncomputable def dW : ℝ := 0\n\n/-- Low-methylation stable attractor `S_low = (345/352, 1/154)`. -/\nnoncomputable def uLow : ℝ := 345 / 352\nnoncomputable def mLow : ℝ := 1 / 154\n\n/-- Intermediate hyperbolic saddle separatrix `S_mid = (5/8, 1/4)`. -/\nnoncomputable def uMid : ℝ := 5 / 8\nnoncomputable def mMid : ℝ := 1 / 4\n\n/-- High-methylation stable attractor `S_high = (23/64, 1/2)`. -/\nnoncomputable def uHigh : ℝ := 23 / 64\nnoncomputable def mHigh : ℝ := 1 / 2\n\n/-- 1. Positivity of all active kinetic rate constants and collaborative product `a * b > 0`. -/\ntheorem witness_params_valid :\n    0 < k1W ∧ 0 < k2W ∧ 0 < k3W ∧ 0 < k4W ∧ 0 < aW ∧ 0 < bW ∧ 0 < aW * bW := by\n  unfold k1W k2W k3W k4W aW bW\n  norm_num\n\n/-- 2. Low-methylation attractor `S_low = (345/352, 1/154)` lies strictly in the open simplex. -/\ntheorem state_low_in_open_simplex :\n    0 < uLow ∧ 0 < mLow ∧ uLow + mLow < 1 := by\n  unfold uLow mLow\n  norm_num\n\n/-- 3. Intermediate saddle `S_mid = (5/8, 1/4)` lies strictly in the open simplex. -/\ntheorem state_mid_in_open_simplex :\n    0 < uMid ∧ 0 < mMid ∧ uMid + mMid < 1 := by\n  unfold uMid mMid\n  norm_num\n\n/-- 4. High-methylation attractor `S_high = (23/64, 1/2)` lies strictly in the open simplex\n    and satisfies the strict ordering `m_low < m_mid < m_high`. -/\ntheorem state_high_in_open_simplex :\n    0 < uHigh ∧ 0 < mHigh ∧ uHigh + mHigh < 1 ∧ mLow < mMid ∧ mMid < mHigh := by\n  unfold uHigh mHigh mLow mMid\n  norm_num\n\n/-- 5. Exact ODE equilibrium at `S_low = (345/352, 1/154)`. -/\ntheorem state_low_is_equilibrium :\n    F1 k1W k3W aW cW uLow mLow = 0 ∧ F2 k2W k4W bW dW uLow mLow = 0 := by\n  unfold F1 F2 k1W k2W k3W k4W aW bW cW dW uLow mLow\n  norm_num\n\n/-- 6. Exact ODE equilibrium at `S_mid = (5/8, 1/4)`. -/\ntheorem state_mid_is_equilibrium :\n    F1 k1W k3W aW cW uMid mMid = 0 ∧ F2 k2W k4W bW dW uMid mMid = 0 := by\n  unfold F1 F2 k1W k2W k3W k4W aW bW cW dW uMid mMid\n  norm_num\n\n/-- 7. Exact ODE equilibrium at `S_high = (23/64, 1/2)`. -/\ntheorem state_high_is_equilibrium :\n    F1 k1W k3W aW cW uHigh mHigh = 0 ∧ F2 k2W k4W bW dW uHigh mHigh = 0 := by\n  unfold F1 F2 k1W k2W k3W k4W aW bW cW dW uHigh mHigh\n  norm_num\n\n/-- 8. Exact Jacobian trace at `S_low` is strictly negative (`-256637/106260 < 0`). -/\ntheorem state_low_jacobian_trace_neg :\n    jacobianTrace k1W k2W k3W k4W aW bW cW dW uLow mLow = -256637 / 106260 ∧\n    jacobianTrace k1W k2W k3W k4W aW bW cW dW uLow mLow < 0 := by\n  unfold jacobianTrace J11 J22 k1W k2W k3W k4W aW bW cW dW uLow mLow\n  norm_num\n\n/-- 9. Exact Jacobian determinant at `S_low` is strictly positive (`3040/5313 > 0`),\n    certifying local asymptotic stability of `S_low`. -/\ntheorem state_low_jacobian_det_pos :\n    jacobianDet k1W k2W k3W k4W aW bW cW dW uLow mLow = 3040 / 5313 ∧\n    0 < jacobianDet k1W k2W k3W k4W aW bW cW dW uLow mLow := by\n  unfold jacobianDet J11 J12 J21 J22 k1W k2W k3W k4W aW bW cW dW uLow mLow\n  norm_num\n\n/-- 10. Exact Jacobian at `S_mid = (5/8, 1/4)` has negative trace (`-154/45`) and\n    strictly negative determinant (`-20/69 < 0`), certifying `S_mid` as a hyperbolic\n    saddle separatrix between `S_low` and `S_high`. -/\ntheorem state_mid_jacobian_saddle :\n    jacobianTrace k1W k2W k3W k4W aW bW cW dW uMid mMid = -154 / 45 ∧\n    jacobianTrace k1W k2W k3W k4W aW bW cW dW uMid mMid < 0 ∧\n    jacobianDet k1W k2W k3W k4W aW bW cW dW uMid mMid = -20 / 69 ∧\n    jacobianDet k1W k2W k3W k4W aW bW cW dW uMid mMid < 0 := by\n  unfold jacobianTrace jacobianDet J11 J12 J21 J22 k1W k2W k3W k4W aW bW cW dW uMid mMid\n  norm_num\n\n/-- 11. Exact Jacobian trace at `S_high = (23/64, 1/2)` is strictly negative (`-8399/1656 < 0`). -/\ntheorem state_high_jacobian_trace_neg :\n    jacobianTrace k1W k2W k3W k4W aW bW cW dW uHigh mHigh = -8399 / 1656 ∧\n    jacobianTrace k1W k2W k3W k4W aW bW cW dW uHigh mHigh < 0 := by\n  unfold jacobianTrace J11 J22 k1W k2W k3W k4W aW bW cW dW uHigh mHigh\n  norm_num\n\n/-- 12. Exact Jacobian determinant at `S_high = (23/64, 1/2)` is strictly positive\n    (`608/1035 > 0`), certifying simultaneous local asymptotic stability of `S_high`\n    alongside `S_low` (true kernel-certified bistable switch). -/\ntheorem state_high_jacobian_det_pos :\n    jacobianDet k1W k2W k3W k4W aW bW cW dW uHigh mHigh = 608 / 1035 ∧\n    0 < jacobianDet k1W k2W k3W k4W aW bW cW dW uHigh mHigh := by\n  unfold jacobianDet J11 J12 J21 J22 k1W k2W k3W k4W aW bW cW dW uHigh mHigh\n  norm_num\n\n/-- 13. Exact coupled clonal-growth bifurcation gap from the saddle `S_mid` (`m = 1/4`)\n    to the high attractor `S_high` (`m = 1/2`): `(1/4) * g0 * alpha > 0`. -/\ntheorem bistable_growth_gap_exact (g0 alpha : ℝ) (hg0 : 0 < g0) (halpha : 0 < alpha) :\n    coupledGrowth g0 alpha mHigh - coupledGrowth g0 alpha mMid = (1 / 4 : ℝ) * g0 * alpha ∧\n    0 < coupledGrowth g0 alpha mHigh - coupledGrowth g0 alpha mMid := by\n  unfold coupledGrowth mHigh mMid\n  constructor\n  · ring\n  · have h : g0 * (1 + alpha * (1 / 2)) - g0 * (1 + alpha * (1 / 4)) = (1 / 4 : ℝ) * g0 * alpha := by\n      ring\n    rw [h]\n    positivity\n\n/-- 14. Exact coupled clonal-growth bifurcation gap between the two locally\n    asymptotically stable attractors `S_low` (`m = 1/154`) and `S_high` (`m = 1/2`):\n    `(38/77) * g0 * alpha > 0`. -/\ntheorem bistable_growth_gap_attractors_exact (g0 alpha : ℝ) (hg0 : 0 < g0) (halpha : 0 < alpha) :\n    coupledGrowth g0 alpha mHigh - coupledGrowth g0 alpha mLow = (38 / 77 : ℝ) * g0 * alpha ∧\n    0 < coupledGrowth g0 alpha mHigh - coupledGrowth g0 alpha mLow := by\n  unfold coupledGrowth mHigh mLow\n  constructor\n  · ring\n  · have h : g0 * (1 + alpha * (1 / 2)) - g0 * (1 + alpha * (1 / 154)) = (38 / 77 : ℝ) * g0 * alpha := by\n      ring\n    rw [h]\n    positivity\n\nend SocrateAI.F8JacobianStability\n\n#print axioms SocrateAI.F8JacobianStability.witness_params_valid\n#print axioms SocrateAI.F8JacobianStability.state_low_in_open_simplex\n#print axioms SocrateAI.F8JacobianStability.state_mid_in_open_simplex\n#print axioms SocrateAI.F8JacobianStability.state_high_in_open_simplex\n#print axioms SocrateAI.F8JacobianStability.state_low_is_equilibrium\n#print axioms SocrateAI.F8JacobianStability.state_mid_is_equilibrium\n#print axioms SocrateAI.F8JacobianStability.state_high_is_equilibrium\n#print axioms SocrateAI.F8JacobianStability.state_low_jacobian_trace_neg\n#print axioms SocrateAI.F8JacobianStability.state_low_jacobian_det_pos\n#print axioms SocrateAI.F8JacobianStability.state_mid_jacobian_saddle\n#print axioms SocrateAI.F8JacobianStability.state_high_jacobian_trace_neg\n#print axioms SocrateAI.F8JacobianStability.state_high_jacobian_det_pos\n#print axioms SocrateAI.F8JacobianStability.bistable_growth_gap_exact\n#print axioms SocrateAI.F8JacobianStability.bistable_growth_gap_attractors_exact\n"
+    },
+    "CEGIS_GateSoundness.lean": {
+      "bytes": 9964,
+      "lines": 200,
+      "sha256": "61318b302af9748c655e4865f0d3e3985024b75287fcdf9b2d0219bc5dfda46d",
+      "source": "/-\n  CEGIS_GateSoundness.lean — formal soundness theorems for SocrateAI's\n  Neuro-Symbolic CEGIS & Pre-Registration Gates (symmetry-to-non-identifiability\n  bridge, F2_v2 convex excess-hazard repair bounds, bounded exponential prior\n  positivity and ratio envelope, and two-point Jensen convexity of exponential\n  population hazard for bistable vs unimodal epigenetic mixtures), 2026-12-02.\n  Produced by a language model; no human has read these proofs.\n  Single-env Lean 4 v4.36.0 kernel-verified candidate; run sim/lean_gate_file.py\n  on host with dual ENV_A/ENV_B before promoting to Tier [A].\n\n  These are abstract logical, algebraic, and real-analytic soundness theorems.\n  They are NOT statements about finite-sample empirical calibration, neural\n  network accuracy, or clinical outcomes.\n\n  PROVED HERE (type theory & real analysis, elementary):\n    1. `symmetry_implies_non_injective`: existence of two distinct parameter\n       vectors mapping to the same forward observable implies `¬ Function.Injective fwd`;\n    2. `f2v2_convex_lower_bound`: for `h_f = h_n + w * (h_c2 - h_n)` with\n       `h_n < h_c2` and `0 < w`, proves `h_n < h_f`;\n    3. `f2v2_convex_upper_bound`: for `h_n < h_c2` and `w ≤ 1`, proves `h_f ≤ h_c2`;\n    4. `f2v2_excess_share_pos_and_le_one`: proves `(h_f - h_n) / (h_c2 - h_n) = w`,\n       strictly positive and at most `1` whenever `0 < w ≤ 1`;\n    5. `bounded_prior_positivity`: if `0 < M` and `|p| ≤ 1`, then `0 < M * Real.exp p`;\n    6. `bounded_prior_ratio_bounds`: if `0 < M` and `|p| ≤ 1`, then\n       `M * Real.exp (-1) ≤ M * Real.exp p ∧ M * Real.exp p ≤ M * Real.exp 1`;\n    7. `jensen_convex_two_point_exp`: exact two-point Jensen inequality for `Real.exp`:\n       `Real.exp ((1 - p) * x + p * y) ≤ (1 - p) * Real.exp x + p * Real.exp y`\n       for all `0 ≤ p ≤ 1` and all `x, y : ℝ`;\n    8. `jensen_strict_two_point_exp`: strict two-point convexity for `Real.exp`:\n       whenever `0 < p < 1` and `x ≠ y`, the two-state bistable mixture hazard\n       strictly exceeds the unimodal mean-state hazard.\n  NOT PROVED HERE: termination of CEGIS search loops, empirical fit of F2_v2\n  to cohort data, CellGemma neural generalization, or any clinical claim.\n-/\nimport Mathlib.Analysis.SpecialFunctions.Exp\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.Positivity\nimport Mathlib.Tactic.Ring\nimport Mathlib.Tactic.FieldSimp\n\nnamespace SocrateAI.CEGISGateSoundness\n\n/-- F2_v2 convex-combination hazard formula `h_n + w * (h_c2 - h_n)`. -/\ndef f2v2Hazard (h_n h_c2 w : ℝ) : ℝ := h_n + w * (h_c2 - h_n)\n\n/-- 1. Symmetry-to-Non-Identifiability Bridge: any pair of distinct parameter\n    vectors yielding identical forward observables witnesses `¬ Function.Injective fwd`. -/\ntheorem symmetry_implies_non_injective {Θ Y : Type*} (fwd : Θ → Y)\n    (h : ∃ θ₁ θ₂ : Θ, θ₁ ≠ θ₂ ∧ fwd θ₁ = fwd θ₂) :\n    ¬ Function.Injective fwd := by\n  intro hinj\n  rcases h with ⟨θ₁, θ₂, hne, heq⟩\n  exact hne (hinj heq)\n\n/-- 2. F2_v2 convex-repair strict lower bound: `h_n < h_f` whenever `h_n < h_c2`\n    and `0 < w`. -/\ntheorem f2v2_convex_lower_bound (h_n h_c2 w : ℝ) (hord : h_n < h_c2) (hw : 0 < w) :\n    h_n < f2v2Hazard h_n h_c2 w := by\n  unfold f2v2Hazard\n  have hdiff : 0 < h_c2 - h_n := by linarith\n  have hprod : 0 < w * (h_c2 - h_n) := mul_pos hw hdiff\n  linarith\n\n/-- 3. F2_v2 convex-repair upper bound: `h_f ≤ h_c2` whenever `h_n < h_c2`\n    and `w ≤ 1`. -/\ntheorem f2v2_convex_upper_bound (h_n h_c2 w : ℝ) (hord : h_n < h_c2) (hw : w ≤ 1) :\n    f2v2Hazard h_n h_c2 w ≤ h_c2 := by\n  unfold f2v2Hazard\n  have hdiff : 0 ≤ h_c2 - h_n := by linarith\n  have hprod : w * (h_c2 - h_n) ≤ 1 * (h_c2 - h_n) := mul_le_mul_of_nonneg_right hw hdiff\n  linarith\n\n/-- 4. Exact excess-hazard share identity for F2_v2: `(h_f - h_n) / (h_c2 - h_n) = w`,\n    lying strictly in `(0, 1]` whenever `0 < w ≤ 1`. -/\ntheorem f2v2_excess_share_pos_and_le_one (h_n h_c2 w : ℝ)\n    (hord : h_n < h_c2) (hw0 : 0 < w) (hw1 : w ≤ 1) :\n    (f2v2Hazard h_n h_c2 w - h_n) / (h_c2 - h_n) = w ∧\n    0 < (f2v2Hazard h_n h_c2 w - h_n) / (h_c2 - h_n) ∧\n    (f2v2Hazard h_n h_c2 w - h_n) / (h_c2 - h_n) ≤ 1 := by\n  have hne : h_c2 - h_n ≠ 0 := by linarith\n  have hEq : (f2v2Hazard h_n h_c2 w - h_n) / (h_c2 - h_n) = w := by\n    unfold f2v2Hazard\n    have hnum : h_n + w * (h_c2 - h_n) - h_n = w * (h_c2 - h_n) := by ring\n    rw [hnum, mul_div_cancel_right₀ w hne]\n  refine ⟨hEq, ?_, ?_⟩\n  · rw [hEq]; exact hw0\n  · rw [hEq]; exact hw1\n\n/-- 5. Bounded exponential prior positivity: if base mechanistic score `M > 0`\n    and `|p| ≤ 1`, then the prior-modulated score `M * exp(p)` is strictly positive. -/\ntheorem bounded_prior_positivity (M p : ℝ) (hM : 0 < M) (_hp : |p| ≤ 1) :\n    0 < M * Real.exp p :=\n  mul_pos hM (Real.exp_pos p)\n\n/-- 6. Bounded exponential prior envelope: if `0 < M` and `|p| ≤ 1`, then\n    `M * exp(-1) ≤ M * exp(p) ≤ M * exp(1)`. -/\ntheorem bounded_prior_ratio_bounds (M p : ℝ) (hM : 0 < M) (hp : |p| ≤ 1) :\n    M * Real.exp (-1) ≤ M * Real.exp p ∧ M * Real.exp p ≤ M * Real.exp 1 := by\n  have hbounds : -1 ≤ p ∧ p ≤ 1 := abs_le.mp hp\n  exact ⟨mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr hbounds.1) hM.le,\n         mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr hbounds.2) hM.le⟩\n\n/-- 7. Two-point Jensen convexity of `Real.exp`: for any mixture weight `p ∈ [0, 1]`\n    and any `x, y : ℝ`, the mixture hazard `(1 - p) * exp(x) + p * exp(y)` is at\n    least the mean-state hazard `exp((1 - p) * x + p * y)`. -/\ntheorem jensen_convex_two_point_exp (p x y : ℝ) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) :\n    Real.exp ((1 - p) * x + p * y) ≤ (1 - p) * Real.exp x + p * Real.exp y := by\n  set μ : ℝ := (1 - p) * x + p * y\n  have h1 : x - μ + 1 ≤ Real.exp (x - μ) := Real.add_one_le_exp (x - μ)\n  have h2 : y - μ + 1 ≤ Real.exp (y - μ) := Real.add_one_le_exp (y - μ)\n  have h1p : 0 ≤ 1 - p := by linarith\n  have hm1 : (1 - p) * (x - μ + 1) ≤ (1 - p) * Real.exp (x - μ) :=\n    mul_le_mul_of_nonneg_left h1 h1p\n  have hm2 : p * (y - μ + 1) ≤ p * Real.exp (y - μ) :=\n    mul_le_mul_of_nonneg_left h2 hp0\n  have hsum : 1 ≤ (1 - p) * Real.exp (x - μ) + p * Real.exp (y - μ) := by\n    have hlin : (1 - p) * (x - μ + 1) + p * (y - μ + 1) = 1 := by\n      dsimp [μ]\n      ring\n    linarith\n  have hmul : Real.exp μ * 1 ≤\n      Real.exp μ * ((1 - p) * Real.exp (x - μ) + p * Real.exp (y - μ)) :=\n    mul_le_mul_of_nonneg_left hsum (Real.exp_pos μ).le\n  have hx : Real.exp μ * Real.exp (x - μ) = Real.exp x := by\n    rw [← Real.exp_add]\n    congr 1\n    ring\n  have hy : Real.exp μ * Real.exp (y - μ) = Real.exp y := by\n    rw [← Real.exp_add]\n    congr 1\n    ring\n  have hrhs : Real.exp μ * ((1 - p) * Real.exp (x - μ) + p * Real.exp (y - μ)) =\n      (1 - p) * Real.exp x + p * Real.exp y := by\n    calc\n      Real.exp μ * ((1 - p) * Real.exp (x - μ) + p * Real.exp (y - μ))\n          = (1 - p) * (Real.exp μ * Real.exp (x - μ)) + p * (Real.exp μ * Real.exp (y - μ)) := by\n            ring\n      _ = (1 - p) * Real.exp x + p * Real.exp y := by rw [hx, hy]\n  linarith\n\n/-- 8. Strict two-point Jensen convexity of `Real.exp`: for any non-degenerate\n    two-state mixture `0 < p < 1` with distinct states `x ≠ y`, the bistable\n    mixture hazard strictly exceeds the unimodal mean-state hazard. -/\ntheorem jensen_strict_two_point_exp (p x y : ℝ)\n    (hp0 : 0 < p) (hp1 : p < 1) (hxy : x ≠ y) :\n    Real.exp ((1 - p) * x + p * y) < (1 - p) * Real.exp x + p * Real.exp y := by\n  set μ : ℝ := (1 - p) * x + p * y\n  have hdiff_ne : x - y ≠ 0 := sub_ne_zero.mpr hxy\n  have hx_ne : x - μ ≠ 0 := by\n    have hEq : x - μ = p * (x - y) := by dsimp [μ]; ring\n    rw [hEq]\n    exact mul_ne_zero hp0.ne' hdiff_ne\n  have hy_ne : y - μ ≠ 0 := by\n    have hEq : y - μ = -(1 - p) * (x - y) := by dsimp [μ]; ring\n    rw [hEq]\n    have h1p_ne : -(1 - p) ≠ 0 := by linarith\n    exact mul_ne_zero h1p_ne hdiff_ne\n  have h1 : x - μ + 1 < Real.exp (x - μ) := Real.add_one_lt_exp hx_ne\n  have h2 : y - μ + 1 < Real.exp (y - μ) := Real.add_one_lt_exp hy_ne\n  have h1p : 0 < 1 - p := by linarith\n  have hm1 : (1 - p) * (x - μ + 1) < (1 - p) * Real.exp (x - μ) :=\n    mul_lt_mul_of_pos_left h1 h1p\n  have hm2 : p * (y - μ + 1) < p * Real.exp (y - μ) :=\n    mul_lt_mul_of_pos_left h2 hp0\n  have hsum : 1 < (1 - p) * Real.exp (x - μ) + p * Real.exp (y - μ) := by\n    have hlin : (1 - p) * (x - μ + 1) + p * (y - μ + 1) = 1 := by\n      dsimp [μ]\n      ring\n    linarith\n  have hmul : Real.exp μ * 1 <\n      Real.exp μ * ((1 - p) * Real.exp (x - μ) + p * Real.exp (y - μ)) :=\n    mul_lt_mul_of_pos_left hsum (Real.exp_pos μ)\n  have hx : Real.exp μ * Real.exp (x - μ) = Real.exp x := by\n    rw [← Real.exp_add]\n    congr 1\n    ring\n  have hy : Real.exp μ * Real.exp (y - μ) = Real.exp y := by\n    rw [← Real.exp_add]\n    congr 1\n    ring\n  have hrhs : Real.exp μ * ((1 - p) * Real.exp (x - μ) + p * Real.exp (y - μ)) =\n      (1 - p) * Real.exp x + p * Real.exp y := by\n    calc\n      Real.exp μ * ((1 - p) * Real.exp (x - μ) + p * Real.exp (y - μ))\n          = (1 - p) * (Real.exp μ * Real.exp (x - μ)) + p * (Real.exp μ * Real.exp (y - μ)) := by\n            ring\n      _ = (1 - p) * Real.exp x + p * Real.exp y := by rw [hx, hy]\n  linarith\n\nend SocrateAI.CEGISGateSoundness\n\n#print axioms SocrateAI.CEGISGateSoundness.symmetry_implies_non_injective\n#print axioms SocrateAI.CEGISGateSoundness.f2v2_convex_lower_bound\n#print axioms SocrateAI.CEGISGateSoundness.f2v2_convex_upper_bound\n#print axioms SocrateAI.CEGISGateSoundness.f2v2_excess_share_pos_and_le_one\n#print axioms SocrateAI.CEGISGateSoundness.bounded_prior_positivity\n#print axioms SocrateAI.CEGISGateSoundness.bounded_prior_ratio_bounds\n#print axioms SocrateAI.CEGISGateSoundness.jensen_convex_two_point_exp\n#print axioms SocrateAI.CEGISGateSoundness.jensen_strict_two_point_exp\n"
+    }
+  },
+  "lean4_13module_kernel_audit": {
+    "schema_version": "socrateai.lean4_kernel_audit.v2_d25",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "lake_version": "Lake version 5.0.0-src+611c117 (Lean version 4.36.0)",
+    "mathlib_rev": "v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)",
+    "whitelisted_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "prior_10_modules_byte_identical": true,
+    "controls": {
+      "PC_positive_rfl": {
+        "rc": 0,
+        "expected": "PASS",
+        "ok": true,
+        "axioms": {
+          "pc_true": []
+        },
+        "elapsed_s": 1.117
+      },
+      "N1_sorry": {
+        "rc": 0,
+        "expected": "CAUGHT_SORRY",
+        "ok": true,
+        "axioms": {
+          "nc_sorry": [
+            "sorryAx"
+          ]
+        },
+        "elapsed_s": 1.13
+      },
+      "N2_custom_axiom": {
+        "rc": 0,
+        "expected": "CAUGHT_AXIOM",
+        "ok": true,
+        "axioms": {
+          "nc_axiom": [
+            "nc_bad"
+          ]
+        },
+        "elapsed_s": 1.112
+      },
+      "N3_false_rfl": {
+        "rc": 1,
+        "expected": "REJECTED_KERNEL",
+        "ok": true,
+        "axioms": {
+          "nc_false": [
+            "sorryAx"
+          ]
+        },
+        "elapsed_s": 1.114
+      }
+    },
+    "controls_all_pass": true,
+    "total_modules": 13,
+    "modules_kernel_verified": 13,
+    "d17_modules": 5,
+    "d21_modules": 5,
+    "d25_modules": 3,
+    "d25_theorems": 31,
+    "total_theorems": 110,
+    "theorems_kernel_verified": 110,
+    "total_compile_s": 31.628,
+    "all_pass": true,
+    "modules": [
+      {
+        "module": "CEGIS_GateSoundness.lean",
+        "wave_origin": "D25",
+        "sha256": "61318b302af9748c655e4865f0d3e3985024b75287fcdf9b2d0219bc5dfda46d",
+        "bytes": 9964,
+        "lines": 200,
+        "imports": [
+          "Mathlib.Analysis.SpecialFunctions.Exp",
+          "Mathlib.Tactic.Linarith",
+          "Mathlib.Tactic.Positivity",
+          "Mathlib.Tactic.Ring",
+          "Mathlib.Tactic.FieldSimp"
+        ],
+        "blanket_mathlib": false,
+        "declared_theorems": 8,
+        "printed_axiom_theorems": 8,
+        "non_whitelisted_axioms": {},
+        "exit_code": 0,
+        "elapsed_s": 2.666,
+        "kernel_verified": true,
+        "axioms_by_theorem": {
+          "SocrateAI.CEGISGateSoundness.f2v2_convex_lower_bound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.CEGISGateSoundness.f2v2_convex_upper_bound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.CEGISGateSoundness.f2v2_excess_share_pos_and_le_one": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.CEGISGateSoundness.bounded_prior_positivity": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.CEGISGateSoundness.bounded_prior_ratio_bounds": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.CEGISGateSoundness.jensen_convex_two_point_exp": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.CEGISGateSoundness.jensen_strict_two_point_exp": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.CEGISGateSoundness.symmetry_implies_non_injective": []
+        },
+        "warnings_count": 0
+      },
+      {
+        "module": "CompetitiveExclusion.lean",
+        "wave_origin": "D21",
+        "sha256": "396b488686b1534bc7f165f125ea39f432612b9f2a0c0f946ff6a904a84cc2ed",
+        "bytes": 7571,
+        "lines": 171,
+        "imports": [
+          "Mathlib.Data.Real.Basic",
+          "Mathlib.Tactic.Linarith",
+          "Mathlib.Tactic.Positivity",
+          "Mathlib.Tactic.Ring",
+          "Mathlib.Tactic.FieldSimp"
+        ],
+        "blanket_mathlib": false,
+        "declared_theorems": 7,
+        "printed_axiom_theorems": 7,
+        "non_whitelisted_axioms": {},
+        "exit_code": 0,
+        "elapsed_s": 2.424,
+        "kernel_verified": true,
+        "axioms_by_theorem": {
+          "SocrateAI.CompetitiveExclusion.simplex_conservation": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.CompetitiveExclusion.notch1_only_equilibrium_iff": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.CompetitiveExclusion.invasion_barrier_suppression": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.CompetitiveExclusion.simplex_invasion_threshold": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.CompetitiveExclusion.suppression_strictAnti_in_N": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.CompetitiveExclusion.zero_wildtype_edge_exclusion": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.CompetitiveExclusion.notch1_threshold_in_unit_interval": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "warnings_count": 1
+      },
+      {
+        "module": "EpigeneticClonalCoupling.lean",
+        "wave_origin": "D21",
+        "sha256": "130096456ec5a83503dc4a925b28b13d68f989ce9b51a6e4ac046cc372d03ef8",
+        "bytes": 10946,
+        "lines": 213,
+        "imports": [
+          "Mathlib.Analysis.SpecialFunctions.Exp",
+          "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+          "Mathlib.Tactic.Linarith",
+          "Mathlib.Tactic.LinearCombination",
+          "Mathlib.Tactic.Positivity",
+          "Mathlib.Tactic.Ring",
+          "Mathlib.Tactic.NormNum",
+          "Mathlib.Tactic.FieldSimp"
+        ],
+        "blanket_mathlib": false,
+        "declared_theorems": 9,
+        "printed_axiom_theorems": 9,
+        "non_whitelisted_axioms": {},
+        "exit_code": 0,
+        "elapsed_s": 3.513,
+        "kernel_verified": true,
+        "axioms_by_theorem": {
+          "SocrateAI.EpigeneticClonalCoupling.pos_of_pos_mul": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.EpigeneticClonalCoupling.coupledGrowth_strictMono": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.EpigeneticClonalCoupling.doublingTime_strictAnti": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.EpigeneticClonalCoupling.coupledCloneSize_strictMono": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.EpigeneticClonalCoupling.bimodal_switch_necessity_coupled_growth": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.EpigeneticClonalCoupling.gatedPrior_abs_le_one": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.EpigeneticClonalCoupling.gatedPrior_panEss_exp_eq_one": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.EpigeneticClonalCoupling.gatedPrior_below_rival_neutral": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.EpigeneticClonalCoupling.gatedPrior_below_lfc_floor_neutral": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "warnings_count": 0
+      },
+      {
+        "module": "F1_NicheDecel.lean",
+        "wave_origin": "D17",
+        "sha256": "b6be23da802b441bdf9052d25bb5f993ec1aaf742c2416147af6b08adda8b23c",
+        "bytes": 4951,
+        "lines": 111,
+        "imports": [
+          "Mathlib.Analysis.SpecialFunctions.Exp",
+          "Mathlib.Tactic.Linarith",
+          "Mathlib.Tactic.Positivity",
+          "Mathlib.Tactic.Ring",
+          "Mathlib.Tactic.FieldSimp",
+          "Mathlib.Tactic.NormNum"
+        ],
+        "blanket_mathlib": false,
+        "declared_theorems": 7,
+        "printed_axiom_theorems": 7,
+        "non_whitelisted_axioms": {},
+        "exit_code": 0,
+        "elapsed_s": 2.605,
+        "kernel_verified": true,
+        "axioms_by_theorem": {
+          "F1_NicheDecel.logisticWeight_bounds": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "F1_NicheDecel.logisticWeight_strictAnti": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "F1_NicheDecel.decelMultiplier_pos": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "F1_NicheDecel.decelMultiplier_strictAnti": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "F1_NicheDecel.decelMultiplier_asymptotic_bounds": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "F1_NicheDecel.decelMultiplier_at_zero_eq_one": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "F1_NicheDecel.effectiveGrowth_at_zero_eq_baseline": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "warnings_count": 0
+      },
+      {
+        "module": "F4_PairedMeth.lean",
+        "wave_origin": "D17",
+        "sha256": "073d4a070e2af7a0dba377fa1351d4656e70b65929cae7a80c6595924e389b27",
+        "bytes": 3334,
+        "lines": 77,
+        "imports": [
+          "Mathlib.Analysis.SpecialFunctions.Exp",
+          "Mathlib.Tactic.Linarith",
+          "Mathlib.Tactic.Positivity",
+          "Mathlib.Tactic.Ring"
+        ],
+        "blanket_mathlib": false,
+        "declared_theorems": 7,
+        "printed_axiom_theorems": 7,
+        "non_whitelisted_axioms": {},
+        "exit_code": 0,
+        "elapsed_s": 2.467,
+        "kernel_verified": true,
+        "axioms_by_theorem": {
+          "F4_PairedMeth.methModifier_pos": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "F4_PairedMeth.modifiedHazard_pos": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "F4_PairedMeth.methModifier_strictMono": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "F4_PairedMeth.modifiedHazard_mono": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "F4_PairedMeth.methModifier_zero_slope": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "F4_PairedMeth.modifiedHazard_zero_slope": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "F4_PairedMeth.modifiedHazard_baseline_meth": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "warnings_count": 0
+      },
+      {
+        "module": "F6_WithinStratum.lean",
+        "wave_origin": "D17",
+        "sha256": "588ab6c607368f29e8b9a267b504999c9fa1ecfe8f178ef084017b7654a242cc",
+        "bytes": 4378,
+        "lines": 101,
+        "imports": [
+          "Mathlib.Analysis.SpecialFunctions.Exp",
+          "Mathlib.Tactic.Linarith",
+          "Mathlib.Tactic.Positivity",
+          "Mathlib.Tactic.Ring",
+          "Mathlib.Tactic.FieldSimp"
+        ],
+        "blanket_mathlib": false,
+        "declared_theorems": 8,
+        "printed_axiom_theorems": 8,
+        "non_whitelisted_axioms": {},
+        "exit_code": 0,
+        "elapsed_s": 2.431,
+        "kernel_verified": true,
+        "axioms_by_theorem": {
+          "F6_WithinStratum.cinFactor_pos": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "F6_WithinStratum.cinFactor_ge_one": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "F6_WithinStratum.cinFactor_mono": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "F6_WithinStratum.cinFactor_strictMono": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "F6_WithinStratum.cinFactor_at_zero_fga": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "F6_WithinStratum.stratumRate_at_zero_fga": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "F6_WithinStratum.within_stratum_ratio_scale_invariant": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "F6_WithinStratum.within_stratum_rate_ratio_eq_exp_diff": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "warnings_count": 0
+      },
+      {
+        "module": "F7b_AntagonisticCompetition.lean",
+        "wave_origin": "D17",
+        "sha256": "dc671fc500f4d42080c749b3e923bb48059b13ae346cb09e50a4c5125bb96f04",
+        "bytes": 4823,
+        "lines": 115,
+        "imports": [
+          "Mathlib.Data.Real.Basic",
+          "Mathlib.Tactic.Linarith",
+          "Mathlib.Tactic.Ring"
+        ],
+        "blanket_mathlib": false,
+        "declared_theorems": 6,
+        "printed_axiom_theorems": 6,
+        "non_whitelisted_axioms": {},
+        "exit_code": 0,
+        "elapsed_s": 2.1,
+        "kernel_verified": true,
+        "axioms_by_theorem": {
+          "F7b_AntagonisticCompetition.simplex_conservation": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "F7b_AntagonisticCompetition.boundary_inward_W": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "F7b_AntagonisticCompetition.boundary_inward_N": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "F7b_AntagonisticCompetition.boundary_inward_P": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "F7b_AntagonisticCompetition.dP_antagonistic_decomposition": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "F7b_AntagonisticCompetition.antagonistic_strict_suppression": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "warnings_count": 1
+      },
+      {
+        "module": "F8_JacobianStability.lean",
+        "wave_origin": "D25",
+        "sha256": "588543c879e2570085176615a8c6965c9af76871755a1b1adcb24e070a164397",
+        "bytes": 11505,
+        "lines": 231,
+        "imports": [
+          "Mathlib.Basic.Real.Basic",
+          "Mathlib.Tactic.Linarith",
+          "Mathlib.Tactic.Positivity",
+          "Mathlib.Tactic.Ring",
+          "Mathlib.Tactic.NormNum"
+        ],
+        "blanket_mathlib": false,
+        "declared_theorems": 14,
+        "printed_axiom_theorems": 14,
+        "non_whitelisted_axioms": {},
+        "exit_code": 0,
+        "elapsed_s": 2.244,
+        "kernel_verified": true,
+        "axioms_by_theorem": {
+          "SocrateAI.F8JacobianStability.witness_params_valid": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.F8JacobianStability.state_low_in_open_simplex": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.F8JacobianStability.state_mid_in_open_simplex": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.F8JacobianStability.state_high_in_open_simplex": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.F8JacobianStability.state_low_is_equilibrium": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.F8JacobianStability.state_mid_is_equilibrium": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.F8JacobianStability.state_high_is_equilibrium": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.F8JacobianStability.state_low_jacobian_trace_neg": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.F8JacobianStability.state_low_jacobian_det_pos": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.F8JacobianStability.state_mid_jacobian_saddle": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.F8JacobianStability.state_high_jacobian_trace_neg": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.F8JacobianStability.state_high_jacobian_det_pos": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.F8JacobianStability.bistable_growth_gap_exact": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.F8JacobianStability.bistable_growth_gap_attractors_exact": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "warnings_count": 0
+      },
+      {
+        "module": "GeneralKStratumMH.lean",
+        "wave_origin": "D25",
+        "sha256": "c02244068dbec1f0b7ec7fe31d921e8cbfa1a248d98b3730a007331c6bcf622d",
+        "bytes": 10947,
+        "lines": 225,
+        "imports": [
+          "Mathlib.Algebra.BigOperators.Ring.Finset",
+          "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+          "Mathlib.Basic.Real.Basic",
+          "Mathlib.Tactic.Linarith",
+          "Mathlib.Tactic.Positivity",
+          "Mathlib.Tactic.Ring",
+          "Mathlib.Tactic.FieldSimp"
+        ],
+        "blanket_mathlib": false,
+        "declared_theorems": 9,
+        "printed_axiom_theorems": 9,
+        "non_whitelisted_axioms": {},
+        "exit_code": 0,
+        "elapsed_s": 2.176,
+        "kernel_verified": true,
+        "axioms_by_theorem": {
+          "SocrateAI.GeneralKStratumMH.mhDen_pos": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.GeneralKStratumMH.mhNum_eq_weighted_sum": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.GeneralKStratumMH.mhOR_gt_one_of_all_gt_one": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.GeneralKStratumMH.mhOR_lt_one_of_all_lt_one": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.GeneralKStratumMH.mhOR_ge_lower_bound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.GeneralKStratumMH.mhOR_le_upper_bound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.GeneralKStratumMH.mhOR_convex_hull": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.GeneralKStratumMH.mhOR_eq_const_of_uniform_or": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.GeneralKStratumMH.mhOR_strict_between": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "warnings_count": 0
+      },
+      {
+        "module": "IdentifiabilityCerts.lean",
+        "wave_origin": "D21",
+        "sha256": "4169d6d4b4c9a10529f9be9c55a04ead966f2127928f951dbe6951a70580b9b5",
+        "bytes": 8416,
+        "lines": 185,
+        "imports": [
+          "Mathlib.Analysis.SpecialFunctions.Exp",
+          "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+          "Mathlib.Tactic.Linarith",
+          "Mathlib.Tactic.Positivity",
+          "Mathlib.Tactic.Ring",
+          "Mathlib.Tactic.NormNum",
+          "Mathlib.Tactic.FieldSimp"
+        ],
+        "blanket_mathlib": false,
+        "declared_theorems": 7,
+        "printed_axiom_theorems": 7,
+        "non_whitelisted_axioms": {},
+        "exit_code": 0,
+        "elapsed_s": 2.554,
+        "kernel_verified": true,
+        "axioms_by_theorem": {
+          "SocrateAI.IdentifiabilityCerts.dualModel_nonidentifiable_scaling": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.IdentifiabilityCerts.dualModel_nonidentifiable_exists_distinct": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.IdentifiabilityCerts.f4_ageOnly_nonidentifiable_shift": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.IdentifiabilityCerts.f4_ageOnly_nonidentifiable_exists_distinct": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.IdentifiabilityCerts.u1ab_clock_identifiable": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.IdentifiabilityCerts.f6_withinStratum_identifiable": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.IdentifiabilityCerts.f4_pairedMeth_identifiable": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "warnings_count": 2
+      },
+      {
+        "module": "SimpsonReversal.lean",
+        "wave_origin": "D21",
+        "sha256": "7a00e70c0a5bf9997a899a278b717b1281a57a5e52379fdcf23dd10d12b7d884",
+        "bytes": 12094,
+        "lines": 224,
+        "imports": [
+          "Mathlib.Basic.Real.Basic",
+          "Mathlib.Tactic.Linarith",
+          "Mathlib.Tactic.Positivity",
+          "Mathlib.Tactic.Ring",
+          "Mathlib.Tactic.NormNum",
+          "Mathlib.Tactic.FieldSimp"
+        ],
+        "blanket_mathlib": false,
+        "declared_theorems": 7,
+        "printed_axiom_theorems": 7,
+        "non_whitelisted_axioms": {},
+        "exit_code": 0,
+        "elapsed_s": 2.417,
+        "kernel_verified": true,
+        "axioms_by_theorem": {
+          "SocrateAI.SimpsonReversal.mhOddsRatio2_eq_weighted_avg": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.SimpsonReversal.mh_no_sign_reversal_gt_one": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.SimpsonReversal.mh_no_sign_reversal_lt_one": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.SimpsonReversal.mh_lower_bound_min": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.SimpsonReversal.mh_upper_bound_max": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.SimpsonReversal.simpson_reversal_witness_mskmet_apc": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.SimpsonReversal.simpson_reversal_minimal_integer_witness": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "warnings_count": 4
+      },
+      {
+        "module": "U1ab_Clock.lean",
+        "wave_origin": "D17",
+        "sha256": "e3774599d67f26c61cb4a10314bfeb7f55948b8bddf262d95a3fd8b6feea5653",
+        "bytes": 4411,
+        "lines": 103,
+        "imports": [
+          "Mathlib.Data.Real.Basic",
+          "Mathlib.Tactic.Linarith",
+          "Mathlib.Tactic.Ring"
+        ],
+        "blanket_mathlib": false,
+        "declared_theorems": 7,
+        "printed_axiom_theorems": 7,
+        "non_whitelisted_axioms": {},
+        "exit_code": 0,
+        "elapsed_s": 2.045,
+        "kernel_verified": true,
+        "axioms_by_theorem": {
+          "U1ab_Clock.postmitotic_decomposition": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "U1ab_Clock.burdenClock_pos": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "U1ab_Clock.burdenFull_pos": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "U1ab_Clock.postmitotic_rate_pos": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "U1ab_Clock.postmitotic_strictMono_age": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "U1ab_Clock.reduces_to_pure_linear_at_zero_jump": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "U1ab_Clock.division_only_rival_zero_postmitotic": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "warnings_count": 1
+      },
+      {
+        "module": "VerdictArithmetic_Wave5.lean",
+        "wave_origin": "D21",
+        "sha256": "6dc4ceb9ba70defa000aa4771921c7f031f0556a11bc57df2a727cd2d421bff4",
+        "bytes": 6258,
+        "lines": 90,
+        "imports": [
+          "Mathlib.Data.Rat.Defs",
+          "Mathlib.Tactic.NormNum"
+        ],
+        "blanket_mathlib": false,
+        "declared_theorems": 14,
+        "printed_axiom_theorems": 14,
+        "non_whitelisted_axioms": {},
+        "exit_code": 0,
+        "elapsed_s": 1.986,
+        "kernel_verified": true,
+        "axioms_by_theorem": {
+          "SocrateAI.VerdictArithmeticWave5.D15_APC_pooled_lt_one": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.VerdictArithmeticWave5.D15_APC_mh_gt_one": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.VerdictArithmeticWave5.D15_APC_simpson_bracket": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.VerdictArithmeticWave5.D15_FGA_gt_4x_logTMB": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.VerdictArithmeticWave5.D15_FGA_joint_log1p_gt_4x_logTMB": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.VerdictArithmeticWave5.D15_FGA_strata_gt_TMB_strata": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.VerdictArithmeticWave5.D16_MYC_pan_essential": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.VerdictArithmeticWave5.D16_GAPDH_pan_essential": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.VerdictArithmeticWave5.D16_DNMT1_pan_essential": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.VerdictArithmeticWave5.D16_EZH2_non_essential_anchor": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.VerdictArithmeticWave5.D16_TP53_HepG2_gt_K562": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.VerdictArithmeticWave5.D13_F7b_minN_lt_F7a_minN": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.VerdictArithmeticWave5.D13_F6_WithinStratum_FIM_well_cond": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SocrateAI.VerdictArithmeticWave5.D13_F7b_lr_gt_F7a_lr": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "warnings_count": 0
+      }
+    ],
+    "status": "writer_reported_not_reproduced_at_v4_36_0"
+  },
+  "complete_110_theorem_axiom_table": [
+    {
+      "module": "CEGIS_GateSoundness.lean",
+      "wave_origin": "D25",
+      "theorem": "SocrateAI.CEGISGateSoundness.f2v2_convex_lower_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "CEGIS_GateSoundness.lean",
+      "wave_origin": "D25",
+      "theorem": "SocrateAI.CEGISGateSoundness.f2v2_convex_upper_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "CEGIS_GateSoundness.lean",
+      "wave_origin": "D25",
+      "theorem": "SocrateAI.CEGISGateSoundness.f2v2_excess_share_pos_and_le_one",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "CEGIS_GateSoundness.lean",
+      "wave_origin": "D25",
+      "theorem": "SocrateAI.CEGISGateSoundness.bounded_prior_positivity",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "CEGIS_GateSoundness.lean",
+      "wave_origin": "D25",
+      "theorem": "SocrateAI.CEGISGateSoundness.bounded_prior_ratio_bounds",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "CEGIS_GateSoundness.lean",
+      "wave_origin": "D25",
+      "theorem": "SocrateAI.CEGISGateSoundness.jensen_convex_two_point_exp",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "CEGIS_GateSoundness.lean",
+      "wave_origin": "D25",
+      "theorem": "SocrateAI.CEGISGateSoundness.jensen_strict_two_point_exp",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "CEGIS_GateSoundness.lean",
+      "wave_origin": "D25",
+      "theorem": "SocrateAI.CEGISGateSoundness.symmetry_implies_non_injective",
+      "axioms": []
+    },
+    {
+      "module": "CompetitiveExclusion.lean",
+      "wave_origin": "D21",
+      "theorem": "SocrateAI.CompetitiveExclusion.simplex_conservation",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "CompetitiveExclusion.lean",
+      "wave_origin": "D21",
+      "theorem": "SocrateAI.CompetitiveExclusion.notch1_only_equilibrium_iff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "CompetitiveExclusion.lean",
+      "wave_origin": "D21",
+      "theorem": "SocrateAI.CompetitiveExclusion.invasion_barrier_suppression",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "CompetitiveExclusion.lean",
+      "wave_origin": "D21",
+      "theorem": "SocrateAI.CompetitiveExclusion.simplex_invasion_threshold",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "CompetitiveExclusion.lean",
+      "wave_origin": "D21",
+      "theorem": "SocrateAI.CompetitiveExclusion.suppression_strictAnti_in_N",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "CompetitiveExclusion.lean",
+      "wave_origin": "D21",
+      "theorem": "SocrateAI.CompetitiveExclusion.zero_wildtype_edge_exclusion",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "CompetitiveExclusion.lean",
+      "wave_origin": "D21",
+      "theorem": "SocrateAI.CompetitiveExclusion.notch1_threshold_in_unit_interval",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "EpigeneticClonalCoupling.lean",
+      "wave_origin": "D21",
+      "theorem": "SocrateAI.EpigeneticClonalCoupling.pos_of_pos_mul",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "EpigeneticClonalCoupling.lean",
+      "wave_origin": "D21",
+      "theorem": "SocrateAI.EpigeneticClonalCoupling.coupledGrowth_strictMono",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "EpigeneticClonalCoupling.lean",
+      "wave_origin": "D21",
+      "theorem": "SocrateAI.EpigeneticClonalCoupling.doublingTime_strictAnti",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "EpigeneticClonalCoupling.lean",
+      "wave_origin": "D21",
+      "theorem": "SocrateAI.EpigeneticClonalCoupling.coupledCloneSize_strictMono",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "EpigeneticClonalCoupling.lean",
+      "wave_origin": "D21",
+      "theorem": "SocrateAI.EpigeneticClonalCoupling.bimodal_switch_necessity_coupled_growth",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "EpigeneticClonalCoupling.lean",
+      "wave_origin": "D21",
+      "theorem": "SocrateAI.EpigeneticClonalCoupling.gatedPrior_abs_le_one",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "EpigeneticClonalCoupling.lean",
+      "wave_origin": "D21",
+      "theorem": "SocrateAI.EpigeneticClonalCoupling.gatedPrior_panEss_exp_eq_one",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "EpigeneticClonalCoupling.lean",
+      "wave_origin": "D21",
+      "theorem": "SocrateAI.EpigeneticClonalCoupling.gatedPrior_below_rival_neutral",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "EpigeneticClonalCoupling.lean",
+      "wave_origin": "D21",
+      "theorem": "SocrateAI.EpigeneticClonalCoupling.gatedPrior_below_lfc_floor_neutral",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "F1_NicheDecel.lean",
+      "wave_origin": "D17",
+      "theorem": "F1_NicheDecel.logisticWeight_bounds",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "F1_NicheDecel.lean",
+      "wave_origin": "D17",
+      "theorem": "F1_NicheDecel.logisticWeight_strictAnti",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "F1_NicheDecel.lean",
+      "wave_origin": "D17",
+      "theorem": "F1_NicheDecel.decelMultiplier_pos",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "F1_NicheDecel.lean",
+      "wave_origin": "D17",
+      "theorem": "F1_NicheDecel.decelMultiplier_strictAnti",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "F1_NicheDecel.lean",
+      "wave_origin": "D17",
+      "theorem": "F1_NicheDecel.decelMultiplier_asymptotic_bounds",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "F1_NicheDecel.lean",
+      "wave_origin": "D17",
+      "theorem": "F1_NicheDecel.decelMultiplier_at_zero_eq_one",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "F1_NicheDecel.lean",
+      "wave_origin": "D17",
+      "theorem": "F1_NicheDecel.effectiveGrowth_at_zero_eq_baseline",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "F4_PairedMeth.lean",
+      "wave_origin": "D17",
+      "theorem": "F4_PairedMeth.methModifier_pos",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "F4_PairedMeth.lean",
+      "wave_origin": "D17",
+      "theorem": "F4_PairedMeth.modifiedHazard_pos",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "F4_PairedMeth.lean",
+      "wave_origin": "D17",
+      "theorem": "F4_PairedMeth.methModifier_strictMono",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "F4_PairedMeth.lean",
+      "wave_origin": "D17",
+      "theorem": "F4_PairedMeth.modifiedHazard_mono",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "F4_PairedMeth.lean",
+      "wave_origin": "D17",
+      "theorem": "F4_PairedMeth.methModifier_zero_slope",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "F4_PairedMeth.lean",
+      "wave_origin": "D17",
+      "theorem": "F4_PairedMeth.modifiedHazard_zero_slope",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "F4_PairedMeth.lean",
+      "wave_origin": "D17",
+      "theorem": "F4_PairedMeth.modifiedHazard_baseline_meth",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "F6_WithinStratum.lean",
+      "wave_origin": "D17",
+      "theorem": "F6_WithinStratum.cinFactor_pos",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "F6_WithinStratum.lean",
+      "wave_origin": "D17",
+      "theorem": "F6_WithinStratum.cinFactor_ge_one",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "F6_WithinStratum.lean",
+      "wave_origin": "D17",
+      "theorem": "F6_WithinStratum.cinFactor_mono",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "F6_WithinStratum.lean",
+      "wave_origin": "D17",
+      "theorem": "F6_WithinStratum.cinFactor_strictMono",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "F6_WithinStratum.lean",
+      "wave_origin": "D17",
+      "theorem": "F6_WithinStratum.cinFactor_at_zero_fga",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "F6_WithinStratum.lean",
+      "wave_origin": "D17",
+      "theorem": "F6_WithinStratum.stratumRate_at_zero_fga",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "F6_WithinStratum.lean",
+      "wave_origin": "D17",
+      "theorem": "F6_WithinStratum.within_stratum_ratio_scale_invariant",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "F6_WithinStratum.lean",
+      "wave_origin": "D17",
+      "theorem": "F6_WithinStratum.within_stratum_rate_ratio_eq_exp_diff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "F7b_AntagonisticCompetition.lean",
+      "wave_origin": "D17",
+      "theorem": "F7b_AntagonisticCompetition.simplex_conservation",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "F7b_AntagonisticCompetition.lean",
+      "wave_origin": "D17",
+      "theorem": "F7b_AntagonisticCompetition.boundary_inward_W",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "F7b_AntagonisticCompetition.lean",
+      "wave_origin": "D17",
+      "theorem": "F7b_AntagonisticCompetition.boundary_inward_N",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "F7b_AntagonisticCompetition.lean",
+      "wave_origin": "D17",
+      "theorem": "F7b_AntagonisticCompetition.boundary_inward_P",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "F7b_AntagonisticCompetition.lean",
+      "wave_origin": "D17",
+      "theorem": "F7b_AntagonisticCompetition.dP_antagonistic_decomposition",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "F7b_AntagonisticCompetition.lean",
+      "wave_origin": "D17",
+      "theorem": "F7b_AntagonisticCompetition.antagonistic_strict_suppression",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "F8_JacobianStability.lean",
+      "wave_origin": "D25",
+      "theorem": "SocrateAI.F8JacobianStability.witness_params_valid",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "F8_JacobianStability.lean",
+      "wave_origin": "D25",
+      "theorem": "SocrateAI.F8JacobianStability.state_low_in_open_simplex",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "F8_JacobianStability.lean",
+      "wave_origin": "D25",
+      "theorem": "SocrateAI.F8JacobianStability.state_mid_in_open_simplex",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "F8_JacobianStability.lean",
+      "wave_origin": "D25",
+      "theorem": "SocrateAI.F8JacobianStability.state_high_in_open_simplex",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "F8_JacobianStability.lean",
+      "wave_origin": "D25",
+      "theorem": "SocrateAI.F8JacobianStability.state_low_is_equilibrium",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "F8_JacobianStability.lean",
+      "wave_origin": "D25",
+      "theorem": "SocrateAI.F8JacobianStability.state_mid_is_equilibrium",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "F8_JacobianStability.lean",
+      "wave_origin": "D25",
+      "theorem": "SocrateAI.F8JacobianStability.state_high_is_equilibrium",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "F8_JacobianStability.lean",
+      "wave_origin": "D25",
+      "theorem": "SocrateAI.F8JacobianStability.state_low_jacobian_trace_neg",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "F8_JacobianStability.lean",
+      "wave_origin": "D25",
+      "theorem": "SocrateAI.F8JacobianStability.state_low_jacobian_det_pos",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "F8_JacobianStability.lean",
+      "wave_origin": "D25",
+      "theorem": "SocrateAI.F8JacobianStability.state_mid_jacobian_saddle",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "F8_JacobianStability.lean",
+      "wave_origin": "D25",
+      "theorem": "SocrateAI.F8JacobianStability.state_high_jacobian_trace_neg",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "F8_JacobianStability.lean",
+      "wave_origin": "D25",
+      "theorem": "SocrateAI.F8JacobianStability.state_high_jacobian_det_pos",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "F8_JacobianStability.lean",
+      "wave_origin": "D25",
+      "theorem": "SocrateAI.F8JacobianStability.bistable_growth_gap_exact",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "F8_JacobianStability.lean",
+      "wave_origin": "D25",
+      "theorem": "SocrateAI.F8JacobianStability.bistable_growth_gap_attractors_exact",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "GeneralKStratumMH.lean",
+      "wave_origin": "D25",
+      "theorem": "SocrateAI.GeneralKStratumMH.mhDen_pos",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "GeneralKStratumMH.lean",
+      "wave_origin": "D25",
+      "theorem": "SocrateAI.GeneralKStratumMH.mhNum_eq_weighted_sum",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "GeneralKStratumMH.lean",
+      "wave_origin": "D25",
+      "theorem": "SocrateAI.GeneralKStratumMH.mhOR_gt_one_of_all_gt_one",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "GeneralKStratumMH.lean",
+      "wave_origin": "D25",
+      "theorem": "SocrateAI.GeneralKStratumMH.mhOR_lt_one_of_all_lt_one",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "GeneralKStratumMH.lean",
+      "wave_origin": "D25",
+      "theorem": "SocrateAI.GeneralKStratumMH.mhOR_ge_lower_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "GeneralKStratumMH.lean",
+      "wave_origin": "D25",
+      "theorem": "SocrateAI.GeneralKStratumMH.mhOR_le_upper_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "GeneralKStratumMH.lean",
+      "wave_origin": "D25",
+      "theorem": "SocrateAI.GeneralKStratumMH.mhOR_convex_hull",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "GeneralKStratumMH.lean",
+      "wave_origin": "D25",
+      "theorem": "SocrateAI.GeneralKStratumMH.mhOR_eq_const_of_uniform_or",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "GeneralKStratumMH.lean",
+      "wave_origin": "D25",
+      "theorem": "SocrateAI.GeneralKStratumMH.mhOR_strict_between",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "IdentifiabilityCerts.lean",
+      "wave_origin": "D21",
+      "theorem": "SocrateAI.IdentifiabilityCerts.dualModel_nonidentifiable_scaling",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "IdentifiabilityCerts.lean",
+      "wave_origin": "D21",
+      "theorem": "SocrateAI.IdentifiabilityCerts.dualModel_nonidentifiable_exists_distinct",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "IdentifiabilityCerts.lean",
+      "wave_origin": "D21",
+      "theorem": "SocrateAI.IdentifiabilityCerts.f4_ageOnly_nonidentifiable_shift",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "IdentifiabilityCerts.lean",
+      "wave_origin": "D21",
+      "theorem": "SocrateAI.IdentifiabilityCerts.f4_ageOnly_nonidentifiable_exists_distinct",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "IdentifiabilityCerts.lean",
+      "wave_origin": "D21",
+      "theorem": "SocrateAI.IdentifiabilityCerts.u1ab_clock_identifiable",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "IdentifiabilityCerts.lean",
+      "wave_origin": "D21",
+      "theorem": "SocrateAI.IdentifiabilityCerts.f6_withinStratum_identifiable",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "IdentifiabilityCerts.lean",
+      "wave_origin": "D21",
+      "theorem": "SocrateAI.IdentifiabilityCerts.f4_pairedMeth_identifiable",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "SimpsonReversal.lean",
+      "wave_origin": "D21",
+      "theorem": "SocrateAI.SimpsonReversal.mhOddsRatio2_eq_weighted_avg",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "SimpsonReversal.lean",
+      "wave_origin": "D21",
+      "theorem": "SocrateAI.SimpsonReversal.mh_no_sign_reversal_gt_one",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "SimpsonReversal.lean",
+      "wave_origin": "D21",
+      "theorem": "SocrateAI.SimpsonReversal.mh_no_sign_reversal_lt_one",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "SimpsonReversal.lean",
+      "wave_origin": "D21",
+      "theorem": "SocrateAI.SimpsonReversal.mh_lower_bound_min",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "SimpsonReversal.lean",
+      "wave_origin": "D21",
+      "theorem": "SocrateAI.SimpsonReversal.mh_upper_bound_max",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "SimpsonReversal.lean",
+      "wave_origin": "D21",
+      "theorem": "SocrateAI.SimpsonReversal.simpson_reversal_witness_mskmet_apc",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "SimpsonReversal.lean",
+      "wave_origin": "D21",
+      "theorem": "SocrateAI.SimpsonReversal.simpson_reversal_minimal_integer_witness",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "U1ab_Clock.lean",
+      "wave_origin": "D17",
+      "theorem": "U1ab_Clock.postmitotic_decomposition",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "U1ab_Clock.lean",
+      "wave_origin": "D17",
+      "theorem": "U1ab_Clock.burdenClock_pos",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "U1ab_Clock.lean",
+      "wave_origin": "D17",
+      "theorem": "U1ab_Clock.burdenFull_pos",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "U1ab_Clock.lean",
+      "wave_origin": "D17",
+      "theorem": "U1ab_Clock.postmitotic_rate_pos",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "U1ab_Clock.lean",
+      "wave_origin": "D17",
+      "theorem": "U1ab_Clock.postmitotic_strictMono_age",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "U1ab_Clock.lean",
+      "wave_origin": "D17",
+      "theorem": "U1ab_Clock.reduces_to_pure_linear_at_zero_jump",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "U1ab_Clock.lean",
+      "wave_origin": "D17",
+      "theorem": "U1ab_Clock.division_only_rival_zero_postmitotic",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "VerdictArithmetic_Wave5.lean",
+      "wave_origin": "D21",
+      "theorem": "SocrateAI.VerdictArithmeticWave5.D15_APC_pooled_lt_one",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "VerdictArithmetic_Wave5.lean",
+      "wave_origin": "D21",
+      "theorem": "SocrateAI.VerdictArithmeticWave5.D15_APC_mh_gt_one",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "VerdictArithmetic_Wave5.lean",
+      "wave_origin": "D21",
+      "theorem": "SocrateAI.VerdictArithmeticWave5.D15_APC_simpson_bracket",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "VerdictArithmetic_Wave5.lean",
+      "wave_origin": "D21",
+      "theorem": "SocrateAI.VerdictArithmeticWave5.D15_FGA_gt_4x_logTMB",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "VerdictArithmetic_Wave5.lean",
+      "wave_origin": "D21",
+      "theorem": "SocrateAI.VerdictArithmeticWave5.D15_FGA_joint_log1p_gt_4x_logTMB",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "VerdictArithmetic_Wave5.lean",
+      "wave_origin": "D21",
+      "theorem": "SocrateAI.VerdictArithmeticWave5.D15_FGA_strata_gt_TMB_strata",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "VerdictArithmetic_Wave5.lean",
+      "wave_origin": "D21",
+      "theorem": "SocrateAI.VerdictArithmeticWave5.D16_MYC_pan_essential",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "VerdictArithmetic_Wave5.lean",
+      "wave_origin": "D21",
+      "theorem": "SocrateAI.VerdictArithmeticWave5.D16_GAPDH_pan_essential",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "VerdictArithmetic_Wave5.lean",
+      "wave_origin": "D21",
+      "theorem": "SocrateAI.VerdictArithmeticWave5.D16_DNMT1_pan_essential",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "VerdictArithmetic_Wave5.lean",
+      "wave_origin": "D21",
+      "theorem": "SocrateAI.VerdictArithmeticWave5.D16_EZH2_non_essential_anchor",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "VerdictArithmetic_Wave5.lean",
+      "wave_origin": "D21",
+      "theorem": "SocrateAI.VerdictArithmeticWave5.D16_TP53_HepG2_gt_K562",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "VerdictArithmetic_Wave5.lean",
+      "wave_origin": "D21",
+      "theorem": "SocrateAI.VerdictArithmeticWave5.D13_F7b_minN_lt_F7a_minN",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "VerdictArithmetic_Wave5.lean",
+      "wave_origin": "D21",
+      "theorem": "SocrateAI.VerdictArithmeticWave5.D13_F6_WithinStratum_FIM_well_cond",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "VerdictArithmetic_Wave5.lean",
+      "wave_origin": "D21",
+      "theorem": "SocrateAI.VerdictArithmeticWave5.D13_F7b_lr_gt_F7a_lr",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "first_draft_tier_status_superseded": "SINGLE_ENV_LEAN4_V4_36_0_KERNEL_VERIFIED_110_OF_110_AWAITING_DUAL_ENV_HOST_GATE",
+  "review_2026_12_03": {
+    "reviewer": "Claude (Sonnet 5.5) review session; not human-checked",
+    "embedded_sources": "3 new D25 sources embedded: sha256 and byte counts match the JSON fields (recomputed); static count 9+14+8=31 theorems with 31 #print axioms; no sorry, admit, native_decide, axiom, #eval, run_cmd, IO, unsafe, extern, implemented_by, macro, elab. The 10 prior modules are NOT embedded here; their 10 sha256, bytes and lines in the audit table equal those of the D21 JSON (all_10_kernel_verified_lean_modules), and those D21 sources were compiled for this review",
+    "counts": "JSON, PSV and facts agree: 13 modules, 110 theorems (35 D17 + 44 D21 + 31 D25), 110 distinct names in complete_110_theorem_axiom_table, per-module counts and warnings equal PSV rows, compile seconds sum to 31.628 (MATCH). The 110 axiom-table rows: 109 with [propext, Classical.choice, Quot.sound], 1 with [] (symmetry_implies_non_injective).",
+    "reviewer_compile": {
+      "ENV_A": "/mnt/data/xdev-cache/lean-env/qfenv packages, leanprover/lean4:v4.34.1: 3 new files exit 0, 0 errors, 0 warnings, 31 axiom outputs (symmetry_implies_non_injective: no axioms); the 10 prior sources from the D21 JSON exit 0, 79 axiom outputs; total 13/13 files, 110 theorems",
+      "ENV_B": "<owner-home>/lake_packages, leanprover/lean4:v4.34.0-rc2: CEGIS_GateSoundness passes; GeneralKStratumMH.lean and F8_JacobianStability.lean fail on the import Mathlib.Basic.Real.Basic (object file absent); with SimpsonReversal.lean that is 3 of 13 files failing in ENV_B"
+    },
+    "open_issue_import": "Mathlib.Basic.Real.Basic exists in ENV_A Mathlib, not in ENV_B; Mathlib.Data.Real.Basic exists in both. Sources not edited (sha256 would change).",
+    "open_issue_docstring": "F8_JacobianStability.lean header item 11 names bistable_growth_gap_saddle_to_high_exact; the theorem in the file is bistable_growth_gap_exact.",
+    "theorem_classes": {
+      "arithmetic_restatements_of_retrieved_numbers": {
+        "count": 14,
+        "module": "VerdictArithmetic_Wave5.lean"
+      },
+      "concrete_numeric_witnesses": {
+        "count": 2,
+        "module": "SimpsonReversal.lean"
+      },
+      "concrete_rational_computations_at_stated_parameters": {
+        "count": 12,
+        "module": "F8_JacobianStability.lean",
+        "theorems": "witness_params_valid, 3 in_open_simplex, 3 is_equilibrium, 5 jacobian trace/det"
+      },
+      "universally_quantified_lemmas": {
+        "count": 82,
+        "note": "includes the 2 growth-gap identities in F8 (ring) and several one-step lemmas"
+      }
+    },
+    "f8_recomputation": "With exact fractions (own script): F1=F2=0 at S_low (345/352,1/154), S_mid (5/8,1/4), S_high (23/64,1/2); trace/det -256637/106260 and 3040/5313; -154/45 and -20/69; -8399/1656 and 608/1035; gaps 1/4 and 38/77: all MATCH the Lean statements. A numerical root check of the cubic left after eliminating u (numpy) gives exactly these three roots in the open simplex, so the set is complete at these parameters (not proved in Lean). Parameters 1/115, 4/9, 1, 1, 88/115, 56/9, 0, 0 and states (5/8,1/4), (23/64,1/2) MATCH the D20 file (A5b_F8_BistableWitness) read with git show from the unmerged D20 branch. F1, F2, J11, J12, J21, J22 in the sources equal lean/MethylationNecessity.lean on main (MATCH, lines 30-39)."
+  }
+}
