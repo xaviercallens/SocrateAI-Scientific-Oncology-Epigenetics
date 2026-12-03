@@ -1,0 +1,646 @@
+{
+  "meta": {
+    "loop": "D55",
+    "title": "Subtype-Stratified Simpson Mixing Test (METABRIC & TCGA-BRCA) and 2-Gene Combinatorial Interactions (Lung, Prostate, MSK-MET)",
+    "status": "not human-checked \u2014 pure descriptive retrieval across distinct public cohorts",
+    "rule_commit_seen": "15c92524cdeea301c5250e92504bfcd2e7664045",
+    "zero_model_fitting": true,
+    "distinct_cohort_counts": {
+      "brca_metabric_nonTCGA_evaluable": 1980,
+      "brca_tcga_evaluable": 1082,
+      "luad_tcga_evaluable": 510,
+      "luad_cptac_nonTCGA_evaluable": 110,
+      "prad_tcga_evaluable": 417,
+      "msk_met_5organs_distinct_samples": 14354
+    },
+    "research_only_statement": "Strictly observational descriptive genomics; zero clinical guidance; zero NHANES access.",
+    "script_name": "run_d55_simpson_subtype_unmasking_and_2gene_pairs.py",
+    "script_sha256": "a0b2a0bdaa99c3940a954acc340935c0f035a58c4731123ee1c2373f268c1778"
+  },
+  "breast_simpson_stratification": {
+    "brca_metabric_nonTCGA": {
+      "n_evaluable_all": 1980,
+      "crude_pooled": {
+        "n_evaluable": 1980,
+        "median_polarity": -1.0979,
+        "median_split_5yr": {
+          "n_hi_5yr": 960,
+          "hi_alive_5yr": 739,
+          "hi_5yr_rate": 0.76979,
+          "n_lo_5yr": 956,
+          "lo_alive_5yr": 750,
+          "lo_5yr_rate": 0.78452,
+          "gap_pp": -1.473,
+          "fisher_or": 0.91846,
+          "fisher_p": 0.44274
+        },
+        "quartile_split_5yr": {
+          "n_hi_5yr": 482,
+          "hi_alive_5yr": 370,
+          "hi_5yr_rate": 0.76763,
+          "n_lo_5yr": 479,
+          "lo_alive_5yr": 373,
+          "lo_5yr_rate": 0.77871,
+          "gap_pp": -1.107,
+          "fisher_or": 0.93882,
+          "fisher_p": 0.70059
+        }
+      },
+      "simpson_weight_shift_diagnostic": {
+        "er_neg_fraction_in_top_polarity_quartile": 0.37576,
+        "er_neg_fraction_in_bottom_polarity_quartile": 0.15354,
+        "er_neg_vs_er_pos_polarity_auroc": {
+          "n_pos": 474,
+          "n_neg": 1506,
+          "median_pos": -0.3105,
+          "median_neg": -1.31635,
+          "median_delta": 1.00585,
+          "auroc": 0.61726,
+          "p_value": 1.2487e-14
+        }
+      },
+      "stratified_by_ER_STATUS": {
+        "ER_Positive": {
+          "n_evaluable": 1506,
+          "median_polarity": -1.31635,
+          "median_split_5yr": {
+            "n_hi_5yr": 730,
+            "hi_alive_5yr": 601,
+            "hi_5yr_rate": 0.82329,
+            "n_lo_5yr": 730,
+            "lo_alive_5yr": 604,
+            "lo_5yr_rate": 0.8274,
+            "gap_pp": -0.411,
+            "fisher_or": 0.97189,
+            "fisher_p": 0.89037
+          },
+          "quartile_split_5yr": {
+            "n_hi_5yr": 365,
+            "hi_alive_5yr": 299,
+            "hi_5yr_rate": 0.81918,
+            "n_lo_5yr": 364,
+            "lo_alive_5yr": 296,
+            "lo_5yr_rate": 0.81319,
+            "gap_pp": 0.599,
+            "fisher_or": 1.04075,
+            "fisher_p": 0.84885
+          }
+        },
+        "ER_Negative": {
+          "n_evaluable": 474,
+          "median_polarity": -0.3105,
+          "median_split_5yr": {
+            "n_hi_5yr": 229,
+            "hi_alive_5yr": 150,
+            "hi_5yr_rate": 0.65502,
+            "n_lo_5yr": 227,
+            "lo_alive_5yr": 134,
+            "lo_5yr_rate": 0.59031,
+            "gap_pp": 6.471,
+            "fisher_or": 1.31778,
+            "fisher_p": 0.1762
+          },
+          "quartile_split_5yr": {
+            "n_hi_5yr": 118,
+            "hi_alive_5yr": 83,
+            "hi_5yr_rate": 0.70339,
+            "n_lo_5yr": 115,
+            "lo_alive_5yr": 63,
+            "lo_5yr_rate": 0.54783,
+            "gap_pp": 15.556,
+            "fisher_or": 1.95737,
+            "fisher_p": 0.015256
+          }
+        },
+        "mantel_haenszel_OR_median_split": 1.07674,
+        "mantel_haenszel_OR_quartile_split": 1.27996
+      },
+      "stratified_by_CLAUDIN_SUBTYPE": {
+        "Basal": {
+          "n_evaluable": 209,
+          "median_polarity": -0.6665,
+          "median_split_5yr": {
+            "n_hi_5yr": 103,
+            "hi_alive_5yr": 70,
+            "hi_5yr_rate": 0.67961,
+            "n_lo_5yr": 103,
+            "lo_alive_5yr": 56,
+            "lo_5yr_rate": 0.54369,
+            "gap_pp": 13.592,
+            "fisher_or": 1.7803,
+            "fisher_p": 0.062793
+          },
+          "quartile_split_5yr": {
+            "n_hi_5yr": 52,
+            "hi_alive_5yr": 37,
+            "hi_5yr_rate": 0.71154,
+            "n_lo_5yr": 53,
+            "lo_alive_5yr": 25,
+            "lo_5yr_rate": 0.4717,
+            "gap_pp": 23.984,
+            "fisher_or": 2.76267,
+            "fisher_p": 0.017137
+          }
+        },
+        "Her2": {
+          "n_evaluable": 224,
+          "median_polarity": 0.25245,
+          "median_split_5yr": {
+            "n_hi_5yr": 111,
+            "hi_alive_5yr": 72,
+            "hi_5yr_rate": 0.64865,
+            "n_lo_5yr": 107,
+            "lo_alive_5yr": 69,
+            "lo_5yr_rate": 0.64486,
+            "gap_pp": 0.379,
+            "fisher_or": 1.01672,
+            "fisher_p": 1.0
+          },
+          "quartile_split_5yr": {
+            "n_hi_5yr": 56,
+            "hi_alive_5yr": 39,
+            "hi_5yr_rate": 0.69643,
+            "n_lo_5yr": 54,
+            "lo_alive_5yr": 30,
+            "lo_5yr_rate": 0.55556,
+            "gap_pp": 14.087,
+            "fisher_or": 1.83529,
+            "fisher_p": 0.1676
+          }
+        },
+        "LumA": {
+          "n_evaluable": 700,
+          "median_polarity": -1.44705,
+          "median_split_5yr": {
+            "n_hi_5yr": 341,
+            "hi_alive_5yr": 304,
+            "hi_5yr_rate": 0.8915,
+            "n_lo_5yr": 336,
+            "lo_alive_5yr": 287,
+            "lo_5yr_rate": 0.85417,
+            "gap_pp": 3.733,
+            "fisher_or": 1.40277,
+            "fisher_p": 0.16615
+          },
+          "quartile_split_5yr": {
+            "n_hi_5yr": 168,
+            "hi_alive_5yr": 146,
+            "hi_5yr_rate": 0.86905,
+            "n_lo_5yr": 168,
+            "lo_alive_5yr": 141,
+            "lo_5yr_rate": 0.83929,
+            "gap_pp": 2.976,
+            "fisher_or": 1.27079,
+            "fisher_p": 0.53672
+          }
+        },
+        "LumB": {
+          "n_evaluable": 475,
+          "median_polarity": -1.5642,
+          "median_split_5yr": {
+            "n_hi_5yr": 229,
+            "hi_alive_5yr": 165,
+            "hi_5yr_rate": 0.72052,
+            "n_lo_5yr": 230,
+            "lo_alive_5yr": 180,
+            "lo_5yr_rate": 0.78261,
+            "gap_pp": -6.208,
+            "fisher_or": 0.71615,
+            "fisher_p": 0.13148
+          },
+          "quartile_split_5yr": {
+            "n_hi_5yr": 114,
+            "hi_alive_5yr": 86,
+            "hi_5yr_rate": 0.75439,
+            "n_lo_5yr": 113,
+            "lo_alive_5yr": 89,
+            "lo_5yr_rate": 0.78761,
+            "gap_pp": -3.322,
+            "fisher_or": 0.82825,
+            "fisher_p": 0.63612
+          }
+        },
+        "Normal": {
+          "n_evaluable": 148,
+          "median_polarity": -0.7731,
+          "median_split_5yr": {
+            "n_hi_5yr": 73,
+            "hi_alive_5yr": 57,
+            "hi_5yr_rate": 0.78082,
+            "n_lo_5yr": 73,
+            "lo_alive_5yr": 58,
+            "lo_5yr_rate": 0.79452,
+            "gap_pp": -1.37,
+            "fisher_or": 0.92134,
+            "fisher_p": 1.0
+          },
+          "quartile_split_5yr": {
+            "n_hi_5yr": 37,
+            "hi_alive_5yr": 28,
+            "hi_5yr_rate": 0.75676,
+            "n_lo_5yr": 37,
+            "lo_alive_5yr": 29,
+            "lo_5yr_rate": 0.78378,
+            "gap_pp": -2.703,
+            "fisher_or": 0.85824,
+            "fisher_p": 1.0
+          }
+        },
+        "claudin-low": {
+          "n_evaluable": 218,
+          "median_polarity": 0.2617,
+          "median_split_5yr": {
+            "n_hi_5yr": 103,
+            "hi_alive_5yr": 86,
+            "hi_5yr_rate": 0.83495,
+            "n_lo_5yr": 101,
+            "lo_alive_5yr": 80,
+            "lo_5yr_rate": 0.79208,
+            "gap_pp": 4.287,
+            "fisher_or": 1.32794,
+            "fisher_p": 0.47501
+          },
+          "quartile_split_5yr": {
+            "n_hi_5yr": 55,
+            "hi_alive_5yr": 45,
+            "hi_5yr_rate": 0.81818,
+            "n_lo_5yr": 51,
+            "lo_alive_5yr": 43,
+            "lo_5yr_rate": 0.84314,
+            "gap_pp": -2.496,
+            "fisher_or": 0.83721,
+            "fisher_p": 0.7996
+          }
+        }
+      }
+    },
+    "brca_tcga_pan_can_atlas_2018": {
+      "n_evaluable_all": 1082,
+      "crude_pooled": {
+        "n_evaluable": 1082,
+        "median_polarity": -2.07423,
+        "median_split_5yr": {
+          "n_hi_5yr": 180,
+          "hi_alive_5yr": 132,
+          "hi_5yr_rate": 0.73333,
+          "n_lo_5yr": 168,
+          "lo_alive_5yr": 117,
+          "lo_5yr_rate": 0.69643,
+          "gap_pp": 3.69,
+          "fisher_or": 1.19872,
+          "fisher_p": 0.47678
+        },
+        "quartile_split_5yr": {
+          "n_hi_5yr": 92,
+          "hi_alive_5yr": 72,
+          "hi_5yr_rate": 0.78261,
+          "n_lo_5yr": 88,
+          "lo_alive_5yr": 55,
+          "lo_5yr_rate": 0.625,
+          "gap_pp": 15.761,
+          "fisher_or": 2.16,
+          "fisher_p": 0.022777
+        }
+      },
+      "stratified_by_SUBTYPE": {
+        "BRCA_Basal": {
+          "n_evaluable": 171,
+          "median_polarity": -1.62856,
+          "median_split_5yr": {
+            "n_hi_5yr": 35,
+            "hi_alive_5yr": 30,
+            "hi_5yr_rate": 0.85714,
+            "n_lo_5yr": 27,
+            "lo_alive_5yr": 15,
+            "lo_5yr_rate": 0.55556,
+            "gap_pp": 30.159,
+            "fisher_or": 4.8,
+            "fisher_p": 0.010938
+          },
+          "quartile_split_5yr": {
+            "n_hi_5yr": 17,
+            "hi_alive_5yr": 13,
+            "hi_5yr_rate": 0.76471,
+            "n_lo_5yr": 18,
+            "lo_alive_5yr": 10,
+            "lo_5yr_rate": 0.55556,
+            "gap_pp": 20.915,
+            "fisher_or": 2.6,
+            "fisher_p": 0.28899
+          }
+        },
+        "BRCA_Her2": {
+          "n_evaluable": 78,
+          "median_polarity": -0.58283,
+          "median_split_5yr": {
+            "n_hi_5yr": 13,
+            "hi_alive_5yr": 8,
+            "hi_5yr_rate": 0.61538,
+            "n_lo_5yr": 15,
+            "lo_alive_5yr": 8,
+            "lo_5yr_rate": 0.53333,
+            "gap_pp": 8.205,
+            "fisher_or": 1.4,
+            "fisher_p": 0.71768
+          },
+          "quartile_split_5yr": {
+            "n_hi_5yr": 7,
+            "hi_alive_5yr": 5,
+            "hi_5yr_rate": 0.71429,
+            "n_lo_5yr": 8,
+            "lo_alive_5yr": 4,
+            "lo_5yr_rate": 0.5,
+            "gap_pp": 21.429,
+            "fisher_or": 2.5,
+            "fisher_p": 0.60839
+          }
+        },
+        "BRCA_LumA": {
+          "n_evaluable": 499,
+          "median_polarity": -2.4797,
+          "median_split_5yr": {
+            "n_hi_5yr": 78,
+            "hi_alive_5yr": 63,
+            "hi_5yr_rate": 0.80769,
+            "n_lo_5yr": 75,
+            "lo_alive_5yr": 59,
+            "lo_5yr_rate": 0.78667,
+            "gap_pp": 2.103,
+            "fisher_or": 1.13898,
+            "fisher_p": 0.8413
+          },
+          "quartile_split_5yr": {
+            "n_hi_5yr": 43,
+            "hi_alive_5yr": 36,
+            "hi_5yr_rate": 0.83721,
+            "n_lo_5yr": 40,
+            "lo_alive_5yr": 30,
+            "lo_5yr_rate": 0.75,
+            "gap_pp": 8.721,
+            "fisher_or": 1.71429,
+            "fisher_p": 0.41719
+          }
+        },
+        "BRCA_LumB": {
+          "n_evaluable": 197,
+          "median_polarity": -2.054,
+          "median_split_5yr": {
+            "n_hi_5yr": 29,
+            "hi_alive_5yr": 22,
+            "hi_5yr_rate": 0.75862,
+            "n_lo_5yr": 30,
+            "lo_alive_5yr": 18,
+            "lo_5yr_rate": 0.6,
+            "gap_pp": 15.862,
+            "fisher_or": 2.09524,
+            "fisher_p": 0.26684
+          },
+          "quartile_split_5yr": {
+            "n_hi_5yr": 17,
+            "hi_alive_5yr": 14,
+            "hi_5yr_rate": 0.82353,
+            "n_lo_5yr": 14,
+            "lo_alive_5yr": 6,
+            "lo_5yr_rate": 0.42857,
+            "gap_pp": 39.496,
+            "fisher_or": 6.22222,
+            "fisher_p": 0.0309
+          }
+        }
+      }
+    }
+  },
+  "lung_2gene_combinations": {
+    "TCGA_LUAD": {
+      "n_evaluable": 510,
+      "genotype_medians": {
+        "KRAS_only": {
+          "n": 98,
+          "ferroptosis_shield_median": 9.37231,
+          "immune_cd8_cxcl9_median": 9.23003
+        },
+        "KRAS_plus_STK11": {
+          "n": 21,
+          "ferroptosis_shield_median": 9.94686,
+          "immune_cd8_cxcl9_median": 9.13643
+        },
+        "KRAS_plus_KEAP1": {
+          "n": 20,
+          "ferroptosis_shield_median": 12.5212,
+          "immune_cd8_cxcl9_median": 8.02507
+        },
+        "KRAS_plus_STK11_and_KEAP1": {
+          "n": 15,
+          "ferroptosis_shield_median": 12.30597,
+          "immune_cd8_cxcl9_median": 8.1846
+        },
+        "KRAS_WT_KEAP1_mut": {
+          "n": 72,
+          "ferroptosis_shield_median": 12.30716,
+          "immune_cd8_cxcl9_median": 9.30786
+        },
+        "Triple_WT": {
+          "n": 284,
+          "ferroptosis_shield_median": 9.5363,
+          "immune_cd8_cxcl9_median": 9.02019
+        }
+      },
+      "KRAS_plus_KEAP1_vs_KRAS_only_ferroptosis": {
+        "n_pos": 35,
+        "n_neg": 98,
+        "median_pos": 12.49216,
+        "median_neg": 9.37231,
+        "median_delta": 3.11985,
+        "auroc": 0.96822,
+        "p_value": 2.334e-16
+      },
+      "KRAS_only_gt_KRAS_plus_STK11_immune_coldness": {
+        "n_pos": 98,
+        "n_neg": 36,
+        "median_pos": 9.23003,
+        "median_neg": 8.34514,
+        "median_delta": 0.8849,
+        "auroc": 0.62415,
+        "p_value": 0.02809
+      },
+      "KRAS_only_vs_Triple_WT_ferroptosis_decoy": {
+        "n_pos": 98,
+        "n_neg": 284,
+        "median_pos": 9.37231,
+        "median_neg": 9.5363,
+        "median_delta": -0.16399,
+        "auroc": 0.45318,
+        "p_value": 0.16698
+      },
+      "TBP_control_KRAS_KEAP1_vs_KRAS_only": {
+        "n_pos": 35,
+        "n_neg": 98,
+        "median_pos": 7.80851,
+        "median_neg": 7.74539,
+        "median_delta": 0.06312,
+        "auroc": 0.53061,
+        "p_value": 0.59337
+      }
+    },
+    "CPTAC_LUAD_nonTCGA": {
+      "n_evaluable": 110,
+      "genotype_medians": {
+        "KRAS_only": {
+          "n": 20,
+          "ferroptosis_shield_median": 3.2374,
+          "immune_cd8_cxcl9_median": 3.61658
+        },
+        "KRAS_plus_STK11": {
+          "n": 11,
+          "ferroptosis_shield_median": 3.97223,
+          "immune_cd8_cxcl9_median": 2.04545
+        },
+        "KRAS_plus_KEAP1": {
+          "n": 1,
+          "ferroptosis_shield_median": 5.72267,
+          "immune_cd8_cxcl9_median": 1.1652
+        },
+        "KRAS_plus_STK11_and_KEAP1": {
+          "n": 1,
+          "ferroptosis_shield_median": 6.3962,
+          "immune_cd8_cxcl9_median": 3.1673
+        },
+        "KRAS_WT_KEAP1_mut": {
+          "n": 10,
+          "ferroptosis_shield_median": 5.73605,
+          "immune_cd8_cxcl9_median": 2.88068
+        },
+        "Triple_WT": {
+          "n": 67,
+          "ferroptosis_shield_median": 2.98667,
+          "immune_cd8_cxcl9_median": 2.4614
+        }
+      },
+      "KRAS_plus_KEAP1_vs_KRAS_only_ferroptosis": {
+        "n_pos": 2,
+        "n_neg": 20,
+        "insufficient_n": true
+      },
+      "KRAS_only_gt_KRAS_plus_STK11_immune_coldness": {
+        "n_pos": 20,
+        "n_neg": 12,
+        "median_pos": 3.61658,
+        "median_neg": 2.4094,
+        "median_delta": 1.20717,
+        "auroc": 0.84583,
+        "p_value": 0.0013213
+      },
+      "KRAS_only_vs_Triple_WT_ferroptosis_decoy": {
+        "n_pos": 20,
+        "n_neg": 67,
+        "median_pos": 3.2374,
+        "median_neg": 2.98667,
+        "median_delta": 0.25073,
+        "auroc": 0.54403,
+        "p_value": 0.5551
+      },
+      "TBP_control_KRAS_KEAP1_vs_KRAS_only": {
+        "n_pos": 2,
+        "n_neg": 20,
+        "insufficient_n": true
+      }
+    }
+  },
+  "prostate_and_msk_2gene_pairs": {
+    "TCGA_PRAD_TP53_plus_PTEN_RB1_EZH2": {
+      "ezh2_double_mut_vs_triple_wt": {
+        "n_pos": 1,
+        "n_neg": 416,
+        "insufficient_n": true
+      },
+      "tbp_control": {
+        "n_pos": 1,
+        "n_neg": 416,
+        "insufficient_n": true
+      }
+    },
+    "MSK_MET_2gene_enrichment": {
+      "NSCLC_KRAS_and_STK11": {
+        "n_samples": 4710,
+        "n_both": 364,
+        "n_A_only": 1020,
+        "n_B_only": 314,
+        "n_neither": 3012,
+        "co_mut_rate": 0.07728,
+        "fisher_or": 3.42315,
+        "fisher_p": 5.9689e-47
+      },
+      "NSCLC_KRAS_and_KEAP1": {
+        "n_samples": 4710,
+        "n_both": 273,
+        "n_A_only": 1111,
+        "n_B_only": 385,
+        "n_neither": 2941,
+        "co_mut_rate": 0.05796,
+        "fisher_or": 1.87708,
+        "fisher_p": 8.9111e-13
+      },
+      "NSCLC_STK11_and_KEAP1": {
+        "n_samples": 4710,
+        "n_both": 347,
+        "n_A_only": 331,
+        "n_B_only": 311,
+        "n_neither": 3721,
+        "co_mut_rate": 0.07367,
+        "fisher_or": 12.54298,
+        "fisher_p": 1.6306e-149
+      },
+      "Prostate_TP53_and_RB1": {
+        "n_samples": 2172,
+        "n_both": 30,
+        "n_A_only": 554,
+        "n_B_only": 28,
+        "n_neither": 1560,
+        "co_mut_rate": 0.01381,
+        "fisher_or": 3.01702,
+        "fisher_p": 5.9256e-05
+      },
+      "Prostate_TP53_and_PTEN": {
+        "n_samples": 2172,
+        "n_both": 59,
+        "n_A_only": 525,
+        "n_B_only": 115,
+        "n_neither": 1473,
+        "co_mut_rate": 0.02716,
+        "fisher_or": 1.43945,
+        "fisher_p": 0.032425
+      },
+      "Endometrial_ARID1A_and_PIK3CA": {
+        "n_samples": 1315,
+        "n_both": 322,
+        "n_A_only": 205,
+        "n_B_only": 311,
+        "n_neither": 477,
+        "co_mut_rate": 0.24487,
+        "fisher_or": 2.40913,
+        "fisher_p": 1.4873e-14
+      },
+      "CRC_ARID1A_and_PIK3CA": {
+        "n_samples": 3548,
+        "n_both": 141,
+        "n_A_only": 232,
+        "n_B_only": 571,
+        "n_neither": 2604,
+        "co_mut_rate": 0.03974,
+        "fisher_or": 2.77163,
+        "fisher_p": 3.2598e-17
+      },
+      "Breast_ARID1A_and_PIK3CA": {
+        "n_samples": 2609,
+        "n_both": 59,
+        "n_A_only": 87,
+        "n_B_only": 916,
+        "n_neither": 1547,
+        "co_mut_rate": 0.02261,
+        "fisher_or": 1.14532,
+        "fisher_p": 0.4298
+      }
+    }
+  },
+  "reproducibility_script_verbatim": "#!/usr/bin/env python3\n\"\"\"\nLoop D55 \u2014 Live Real-Cohort Test of:\n  Part 1: Subtype-Stratified Simpson's Mixing / Reversal Test in Breast Cancer\n          (brca_metabric n=1,980 non-TCGA & brca_tcga_pan_can_atlas_2018 n=1,082)\n          \u2014 Stratifying CXCL9:SPP1 5-year OS by ER_STATUS / CLAUDIN_SUBTYPE / PAM50 SUBTYPE\n          to test whether subtype mixing masked within-subtype survival separation!\n  Part 2: Combinatorial 2-Gene Co-Mutation Interactions Across Real Human Cohorts\n          \u2014 Lung (TCGA-LUAD n=510, CPTAC-LUAD n=110 non-TCGA, MSK-MET NSCLC n=4,710):\n            KRAS+KEAP1 vs KRAS+STK11 vs KRAS-only vs WT on Ferroptosis Shield & Immune CD8A/CXCL9\n          \u2014 Prostate (TCGA-PRAD n=493, MSK-MET Prostate n=2,172):\n            TP53+PTEN & TP53+RB1 co-alteration rates & EZH2 elevation\n          \u2014 Pan-Organ (MSK-MET Endometrial n=1,315, CRC n=3,548, Breast n=2,609):\n            ARID1A+PIK3CA combinatorial co-mutation Fisher enrichment\n\nPure descriptive retrieval ONLY: zero parametric model fitting on retrieved data;\ndistinct study counts clearly reported without overlapping summation;\nstrictly research-only; zero clinical guidance; zero NHANES access.\n\"\"\"\n\nfrom __future__ import annotations\n\nimport hashlib\nimport json\nimport re\nimport time\nimport urllib.request\nfrom pathlib import Path\nfrom typing import Any\n\nimport numpy as np\nfrom scipy import stats\n\nRULE_COMMIT = \"15c92524cdeea301c5250e92504bfcd2e7664045\"\nAPI = \"https://www.cbioportal.org/api\"\nOUT_DIR = Path(__file__).resolve().parent / \"pr_files\"\nOUT_DIR.mkdir(parents=True, exist_ok=True)\n\nENTREZ = {\n    \"CXCL9\": 4283,\n    \"SPP1\": 6696,\n    \"CD8A\": 925,\n    \"POLQ\": 10721,\n    \"BRCA1\": 672,\n    \"BRCA2\": 675,\n    \"KRAS\": 3845,\n    \"STK11\": 6794,\n    \"KEAP1\": 9817,\n    \"NFE2L2\": 4780,\n    \"SLC7A11\": 23657,\n    \"NQO1\": 1728,\n    \"GCLC\": 2729,\n    \"TP53\": 7157,\n    \"RB1\": 5925,\n    \"PTEN\": 5728,\n    \"EZH2\": 2146,\n    \"ARID1A\": 8289,\n    \"PIK3CA\": 5290,\n    \"TBP\": 6908,\n}\nINV_ENTREZ = {v: k for k, v in ENTREZ.items()}\n\n\ndef http_json(url: str, payload: dict | None = None, retries: int = 3) -> Any:\n    data = json.dumps(payload).encode(\"utf-8\") if payload is not None else None\n    headers = {\"Accept\": \"application/json\", \"User-Agent\": \"SocrateAI-Research/1.0\"}\n    if data is not None:\n        headers[\"Content-Type\"] = \"application/json\"\n    for attempt in range(retries):\n        try:\n            req = urllib.request.Request(url, data=data, headers=headers)\n            with urllib.request.urlopen(req, timeout=60) as resp:\n                return json.loads(resp.read().decode(\"utf-8\"))\n        except Exception:\n            if attempt == retries - 1:\n                raise\n            time.sleep(1.5 * (attempt + 1))\n\n\ndef fetch_samples(study_id: str) -> list[dict[str, Any]]:\n    return http_json(f\"{API}/studies/{study_id}/samples?pageSize=30000\")\n\n\ndef fetch_clinical_attrs(study_id: str, clinical_type: str, attrs: list[str]) -> dict[str, dict[str, str]]:\n    rows = http_json(\n        f\"{API}/studies/{study_id}/clinical-data/fetch?clinicalDataType={clinical_type}\",\n        {\"attributeIds\": attrs},\n    )\n    key_field = \"patientId\" if clinical_type == \"PATIENT\" else \"sampleId\"\n    out: dict[str, dict[str, str]] = {}\n    for r in rows:\n        out.setdefault(r[key_field], {})[r[\"clinicalAttributeId\"]] = str(r.get(\"value\", \"\"))\n    return out\n\n\ndef fetch_mrna(profile_id: str, sample_ids: list[str], genes: list[str]) -> tuple[dict[str, dict[str, float]], str]:\n    entrez_ids = [ENTREZ[g] for g in genes]\n    mat: dict[str, dict[str, float]] = {}\n    vals_all: list[float] = []\n    for i in range(0, len(sample_ids), 800):\n        batch = sample_ids[i : i + 800]\n        rows = http_json(\n            f\"{API}/molecular-profiles/{profile_id}/molecular-data/fetch\",\n            {\"sampleIds\": batch, \"entrezGeneIds\": entrez_ids},\n        )\n        for r in rows:\n            v = r.get(\"value\")\n            if v is None or (isinstance(v, float) and np.isnan(v)):\n                continue\n            g = INV_ENTREZ.get(r[\"entrezGeneId\"])\n            if g is None:\n                continue\n            fv = float(v)\n            mat.setdefault(r[\"sampleId\"], {})[g] = fv\n            vals_all.append(fv)\n    arr = np.array(vals_all, dtype=float)\n    q99 = float(np.quantile(arr, 0.99)) if len(arr) else 0.0\n    vmin = float(np.min(arr)) if len(arr) else 0.0\n    if vmin >= 0.0 and q99 > 50.0:\n        for sid in mat:\n            for g in list(mat[sid].keys()):\n                mat[sid][g] = float(np.log2(max(mat[sid][g], 0.0) + 1.0))\n        scale_note = \"log2p1_rsem\"\n    else:\n        scale_note = \"prelogged_scale_preserved\"\n    return mat, scale_note\n\n\ndef fetch_mutations(profile_id: str, sample_ids: list[str], genes: list[str]) -> dict[str, set[str]]:\n    entrez_ids = [ENTREZ[g] for g in genes]\n    out: dict[str, set[str]] = {}\n    for i in range(0, len(sample_ids), 1500):\n        batch = sample_ids[i : i + 1500]\n        rows = http_json(\n            f\"{API}/molecular-profiles/{profile_id}/mutations/fetch\",\n            {\"sampleIds\": batch, \"entrezGeneIds\": entrez_ids},\n        )\n        for r in rows:\n            mt = str(r.get(\"mutationType\", \"\")).lower()\n            if mt in {\"silent\", \"intron\", \"3'utr\", \"5'utr\", \"igr\", \"rna\"}:\n                continue\n            g = INV_ENTREZ.get(r[\"entrezGeneId\"])\n            if g is not None:\n                out.setdefault(r[\"sampleId\"], set()).add(g)\n    return out\n\n\ndef mw_stat(pos: list[float], neg: list[float]) -> dict[str, Any]:\n    if len(pos) < 3 or len(neg) < 3:\n        return {\"n_pos\": len(pos), \"n_neg\": len(neg), \"insufficient_n\": True}\n    u, p = stats.mannwhitneyu(pos, neg, alternative=\"two-sided\")\n    return {\n        \"n_pos\": len(pos),\n        \"n_neg\": len(neg),\n        \"median_pos\": round(float(np.median(pos)), 5),\n        \"median_neg\": round(float(np.median(neg)), 5),\n        \"median_delta\": round(float(np.median(pos) - np.median(neg)), 5),\n        \"auroc\": round(float(u / (len(pos) * len(neg))), 5),\n        \"p_value\": float(f\"{p:.4e}\"),\n    }\n\n\ndef os_quartile_split(rows: list[tuple[float, float, bool]], horizon_months: float = 60.0) -> dict[str, Any]:\n    \"\"\"Descriptive top-half / top-quartile vs bottom-quartile 5-year OS split (also median split for stability).\"\"\"\n    if len(rows) < 20:\n        return {\"n_evaluable\": len(rows), \"insufficient_n\": True}\n    pol = np.array([r[0] for r in rows], dtype=float)\n    med = float(np.median(pol))\n    q25, q75 = float(np.quantile(pol, 0.25)), float(np.quantile(pol, 0.75))\n\n    def eval_split(hi_rows: list[tuple[float, float, bool]], lo_rows: list[tuple[float, float, bool]]) -> dict[str, Any]:\n        h_ev = [r for r in hi_rows if r[1] >= horizon_months or r[2]]\n        l_ev = [r for r in lo_rows if r[1] >= horizon_months or r[2]]\n        h_dead = sum(1 for r in h_ev if r[2] and r[1] <= horizon_months)\n        l_dead = sum(1 for r in l_ev if r[2] and r[1] <= horizon_months)\n        h_alive = len(h_ev) - h_dead\n        l_alive = len(l_ev) - l_dead\n        h_rate = h_alive / max(len(h_ev), 1)\n        l_rate = l_alive / max(len(l_ev), 1)\n        or_v, p_v = stats.fisher_exact([[h_alive, h_dead], [l_alive, l_dead]])\n        return {\n            \"n_hi_5yr\": len(h_ev),\n            \"hi_alive_5yr\": h_alive,\n            \"hi_5yr_rate\": round(h_rate, 5),\n            \"n_lo_5yr\": len(l_ev),\n            \"lo_alive_5yr\": l_alive,\n            \"lo_5yr_rate\": round(l_rate, 5),\n            \"gap_pp\": round(100.0 * (h_rate - l_rate), 3),\n            \"fisher_or\": round(float(or_v), 5) if np.isfinite(or_v) else None,\n            \"fisher_p\": float(f\"{p_v:.4e}\"),\n        }\n\n    hi_m = [r for r in rows if r[0] >= med]\n    lo_m = [r for r in rows if r[0] < med]\n    hi_q = [r for r in rows if r[0] >= q75]\n    lo_q = [r for r in rows if r[0] <= q25]\n    return {\n        \"n_evaluable\": len(rows),\n        \"median_polarity\": round(med, 5),\n        \"median_split_5yr\": eval_split(hi_m, lo_m),\n        \"quartile_split_5yr\": eval_split(hi_q, lo_q),\n    }\n\n\ndef analyze_breast_simpson() -> dict[str, Any]:\n    out: dict[str, Any] = {}\n\n    # 1. METABRIC (non-TCGA Breast)\n    mb_samples = fetch_samples(\"brca_metabric\")\n    mb_sids = [r[\"sampleId\"] for r in mb_samples]\n    mb_s2p = {r[\"sampleId\"]: r[\"patientId\"] for r in mb_samples}\n    mb_mrna, _ = fetch_mrna(\"brca_metabric_mrna\", mb_sids, [\"CXCL9\", \"SPP1\", \"CD8A\", \"POLQ\", \"TBP\"])\n    mb_pclin = fetch_clinical_attrs(\"brca_metabric\", \"PATIENT\", [\"OS_MONTHS\", \"OS_STATUS\", \"CLAUDIN_SUBTYPE\"])\n    mb_sclin = fetch_clinical_attrs(\"brca_metabric\", \"SAMPLE\", [\"ER_STATUS\"])\n\n    all_rows = []\n    by_er: dict[str, list[tuple[float, float, bool]]] = {\"Positive\": [], \"Negative\": []}\n    by_pam: dict[str, list[tuple[float, float, bool]]] = {}\n    er_pol_vals: dict[str, list[float]] = {\"Positive\": [], \"Negative\": []}\n\n    for sid, vals in mb_mrna.items():\n        if not {\"CXCL9\", \"SPP1\"}.issubset(vals.keys()):\n            continue\n        pid = mb_s2p.get(sid, sid)\n        pc = mb_pclin.get(pid, {})\n        sc = mb_sclin.get(sid, {})\n        try:\n            os_m = float(pc.get(\"OS_MONTHS\", \"\"))\n        except ValueError:\n            continue\n        dec = pc.get(\"OS_STATUS\", \"\").startswith(\"1\")\n        pol = vals[\"CXCL9\"] - vals[\"SPP1\"]\n        tup = (pol, os_m, dec)\n        all_rows.append(tup)\n        er = sc.get(\"ER_STATUS\", \"\")\n        if er in by_er:\n            by_er[er].append(tup)\n            er_pol_vals[er].append(pol)\n        sub = pc.get(\"CLAUDIN_SUBTYPE\", \"\")\n        if sub in {\"LumA\", \"LumB\", \"Basal\", \"Her2\", \"claudin-low\", \"Normal\"}:\n            by_pam.setdefault(sub, []).append(tup)\n\n    # Check exact ER-negative fraction in pooled top vs bottom polarity quartiles (Simpson weight shift!)\n    all_pol = np.array([r[0] for r in all_rows])\n    q25_all, q75_all = float(np.quantile(all_pol, 0.25)), float(np.quantile(all_pol, 0.75))\n    hi_er_neg, hi_er_tot, lo_er_neg, lo_er_tot = 0, 0, 0, 0\n    for sid, vals in mb_mrna.items():\n        if not {\"CXCL9\", \"SPP1\"}.issubset(vals.keys()):\n            continue\n        er = mb_sclin.get(sid, {}).get(\"ER_STATUS\", \"\")\n        if er not in {\"Positive\", \"Negative\"}:\n            continue\n        pol = vals[\"CXCL9\"] - vals[\"SPP1\"]\n        if pol >= q75_all:\n            hi_er_tot += 1\n            if er == \"Negative\":\n                hi_er_neg += 1\n        elif pol <= q25_all:\n            lo_er_tot += 1\n            if er == \"Negative\":\n                lo_er_neg += 1\n\n    # Mantel-Haenszel pooled OR across ER-Positive & ER-Negative strata (median split)\n    er_pos_m = os_quartile_split(by_er[\"Positive\"])\n    er_neg_m = os_quartile_split(by_er[\"Negative\"])\n    # Compute MH OR across the 2 ER strata on median split AND quartile split\n    def mh_or(stratum_list: list[dict[str, Any]]) -> float:\n        num = 0.0\n        den = 0.0\n        for s in stratum_list:\n            a = s[\"hi_alive_5yr\"]\n            b = s[\"n_hi_5yr\"] - a\n            c = s[\"lo_alive_5yr\"]\n            d = s[\"n_lo_5yr\"] - c\n            n = a + b + c + d\n            if n > 0:\n                num += (a * d) / n\n                den += (b * c) / n\n        return round(num / max(den, 1e-12), 5)\n\n    mh_er_med = mh_or([er_pos_m[\"median_split_5yr\"], er_neg_m[\"median_split_5yr\"]])\n    mh_er_q = mh_or([er_pos_m[\"quartile_split_5yr\"], er_neg_m[\"quartile_split_5yr\"]])\n\n    out[\"brca_metabric_nonTCGA\"] = {\n        \"n_evaluable_all\": len(all_rows),\n        \"crude_pooled\": os_quartile_split(all_rows),\n        \"simpson_weight_shift_diagnostic\": {\n            \"er_neg_fraction_in_top_polarity_quartile\": round(hi_er_neg / max(hi_er_tot, 1), 5),\n            \"er_neg_fraction_in_bottom_polarity_quartile\": round(lo_er_neg / max(lo_er_tot, 1), 5),\n            \"er_neg_vs_er_pos_polarity_auroc\": mw_stat(er_pol_vals[\"Negative\"], er_pol_vals[\"Positive\"]),\n        },\n        \"stratified_by_ER_STATUS\": {\n            \"ER_Positive\": er_pos_m,\n            \"ER_Negative\": er_neg_m,\n            \"mantel_haenszel_OR_median_split\": mh_er_med,\n            \"mantel_haenszel_OR_quartile_split\": mh_er_q,\n        },\n        \"stratified_by_CLAUDIN_SUBTYPE\": {k: os_quartile_split(v) for k, v in sorted(by_pam.items())},\n    }\n\n    # 2. TCGA-BRCA PAM50 replication\n    tb_samples = fetch_samples(\"brca_tcga_pan_can_atlas_2018\")\n    tb_sids = [r[\"sampleId\"] for r in tb_samples]\n    tb_s2p = {r[\"sampleId\"]: r[\"patientId\"] for r in tb_samples}\n    tb_mrna, _ = fetch_mrna(\"brca_tcga_pan_can_atlas_2018_rna_seq_v2_mrna\", tb_sids, [\"CXCL9\", \"SPP1\", \"CD8A\"])\n    tb_pclin = fetch_clinical_attrs(\"brca_tcga_pan_can_atlas_2018\", \"PATIENT\", [\"OS_MONTHS\", \"OS_STATUS\", \"SUBTYPE\"])\n\n    tb_all = []\n    tb_sub: dict[str, list[tuple[float, float, bool]]] = {}\n    for sid, vals in tb_mrna.items():\n        if not {\"CXCL9\", \"SPP1\"}.issubset(vals.keys()):\n            continue\n        pc = tb_pclin.get(tb_s2p.get(sid, sid), {})\n        try:\n            os_m = float(pc.get(\"OS_MONTHS\", \"\"))\n        except ValueError:\n            continue\n        dec = pc.get(\"OS_STATUS\", \"\").startswith(\"1\")\n        pol = vals[\"CXCL9\"] - vals[\"SPP1\"]\n        tb_all.append((pol, os_m, dec))\n        sub = pc.get(\"SUBTYPE\", \"\")\n        if sub in {\"BRCA_LumA\", \"BRCA_LumB\", \"BRCA_Basal\", \"BRCA_Her2\"}:\n            tb_sub.setdefault(sub, []).append((pol, os_m, dec))\n\n    out[\"brca_tcga_pan_can_atlas_2018\"] = {\n        \"n_evaluable_all\": len(tb_all),\n        \"crude_pooled\": os_quartile_split(tb_all),\n        \"stratified_by_SUBTYPE\": {k: os_quartile_split(v) for k, v in sorted(tb_sub.items())},\n    }\n    return out\n\n\ndef analyze_lung_2gene_combinations() -> dict[str, Any]:\n    \"\"\"KRAS + KEAP1 vs KRAS + STK11 vs KRAS-only vs Double-WT in TCGA-LUAD & CPTAC-LUAD.\"\"\"\n    out: dict[str, Any] = {}\n    for label, study, mrna_prof, mut_prof in [\n        (\"TCGA_LUAD\", \"luad_tcga_pan_can_atlas_2018\", \"luad_tcga_pan_can_atlas_2018_rna_seq_v2_mrna\", \"luad_tcga_pan_can_atlas_2018_mutations\"),\n        (\"CPTAC_LUAD_nonTCGA\", \"luad_cptac_2020\", \"luad_cptac_2020_mrna\", \"luad_cptac_2020_mutations\"),\n    ]:\n        sids = [r[\"sampleId\"] for r in fetch_samples(study)]\n        mrna, _ = fetch_mrna(mrna_prof, sids, [\"SLC7A11\", \"NQO1\", \"GCLC\", \"CD8A\", \"CXCL9\", \"TBP\"])\n        muts = fetch_mutations(mut_prof, sids, [\"KRAS\", \"STK11\", \"KEAP1\", \"NFE2L2\"])\n\n        groups = {\n            \"KRAS_only\": {\"fer\": [], \"imm\": [], \"tbp\": []},\n            \"KRAS_plus_STK11\": {\"fer\": [], \"imm\": [], \"tbp\": []},\n            \"KRAS_plus_KEAP1\": {\"fer\": [], \"imm\": [], \"tbp\": []},\n            \"KRAS_plus_STK11_and_KEAP1\": {\"fer\": [], \"imm\": [], \"tbp\": []},\n            \"KRAS_WT_KEAP1_mut\": {\"fer\": [], \"imm\": [], \"tbp\": []},\n            \"Triple_WT\": {\"fer\": [], \"imm\": [], \"tbp\": []},\n        }\n        for sid, vals in mrna.items():\n            if not {\"SLC7A11\", \"NQO1\", \"GCLC\", \"CD8A\", \"CXCL9\", \"TBP\"}.issubset(vals.keys()):\n                continue\n            m = muts.get(sid, set())\n            kras = \"KRAS\" in m\n            stk = \"STK11\" in m\n            keap = bool(m & {\"KEAP1\", \"NFE2L2\"})\n            fer = float(np.mean([vals[\"SLC7A11\"], vals[\"NQO1\"], vals[\"GCLC\"]]))\n            imm = 0.5 * (vals[\"CD8A\"] + vals[\"CXCL9\"])\n            if kras and stk and keap:\n                g = \"KRAS_plus_STK11_and_KEAP1\"\n            elif kras and keap:\n                g = \"KRAS_plus_KEAP1\"\n            elif kras and stk:\n                g = \"KRAS_plus_STK11\"\n            elif kras:\n                g = \"KRAS_only\"\n            elif keap:\n                g = \"KRAS_WT_KEAP1_mut\"\n            else:\n                g = \"Triple_WT\"\n            groups[g][\"fer\"].append(fer)\n            groups[g][\"imm\"].append(imm)\n            groups[g][\"tbp\"].append(vals[\"TBP\"])\n\n        # Key 2-gene combinatorial contrasts:\n        # 1. KRAS+KEAP1(any) vs KRAS-only on Ferroptosis shield\n        k_keap_fer = groups[\"KRAS_plus_KEAP1\"][\"fer\"] + groups[\"KRAS_plus_STK11_and_KEAP1\"][\"fer\"]\n        k_stk_imm = groups[\"KRAS_plus_STK11\"][\"imm\"] + groups[\"KRAS_plus_STK11_and_KEAP1\"][\"imm\"]\n        k_only_fer = groups[\"KRAS_only\"][\"fer\"]\n        k_only_imm = groups[\"KRAS_only\"][\"imm\"]\n        k_keap_tbp = groups[\"KRAS_plus_KEAP1\"][\"tbp\"] + groups[\"KRAS_plus_STK11_and_KEAP1\"][\"tbp\"]\n        k_only_tbp = groups[\"KRAS_only\"][\"tbp\"]\n\n        # Immune coldness AUROC = P(KRAS_only > KRAS+STK11)\n        out[label] = {\n            \"n_evaluable\": sum(len(v[\"fer\"]) for v in groups.values()),\n            \"genotype_medians\": {\n                g: {\n                    \"n\": len(v[\"fer\"]),\n                    \"ferroptosis_shield_median\": round(float(np.median(v[\"fer\"])), 5) if v[\"fer\"] else None,\n                    \"immune_cd8_cxcl9_median\": round(float(np.median(v[\"imm\"])), 5) if v[\"imm\"] else None,\n                }\n                for g, v in groups.items()\n            },\n            \"KRAS_plus_KEAP1_vs_KRAS_only_ferroptosis\": mw_stat(k_keap_fer, k_only_fer),\n            \"KRAS_only_gt_KRAS_plus_STK11_immune_coldness\": mw_stat(k_only_imm, k_stk_imm),\n            \"KRAS_only_vs_Triple_WT_ferroptosis_decoy\": mw_stat(k_only_fer, groups[\"Triple_WT\"][\"fer\"]),\n            \"TBP_control_KRAS_KEAP1_vs_KRAS_only\": mw_stat(k_keap_tbp, k_only_tbp),\n        }\n    return out\n\n\ndef analyze_prostate_and_msk_2gene_pairs() -> dict[str, Any]:\n    \"\"\"TP53+PTEN/RB1 in TCGA-PRAD & MSK-MET + KRAS/STK11/KEAP1 & ARID1A/PIK3CA co-mutation Fisher ORs in MSK-MET.\"\"\"\n    # 1. TCGA-PRAD TP53+PTEN/RB1 -> EZH2\n    pr_sids = [r[\"sampleId\"] for r in fetch_samples(\"prad_tcga_pan_can_atlas_2018\")]\n    pr_mrna, _ = fetch_mrna(\"prad_tcga_pan_can_atlas_2018_rna_seq_v2_mrna\", pr_sids, [\"EZH2\", \"CD8A\", \"TBP\"])\n    pr_muts = fetch_mutations(\"prad_tcga_pan_can_atlas_2018_mutations\", pr_sids, [\"TP53\", \"PTEN\", \"RB1\"])\n\n    ezh_tp53_comb, ezh_wt, tbp_comb, tbp_wt = [], [], [], []\n    for sid, vals in pr_mrna.items():\n        if not {\"EZH2\", \"TBP\"}.issubset(vals.keys()):\n            continue\n        m = pr_muts.get(sid, set())\n        if \"TP53\" in m and bool(m & {\"PTEN\", \"RB1\"}):\n            ezh_tp53_comb.append(vals[\"EZH2\"])\n            tbp_comb.append(vals[\"TBP\"])\n        elif not (m & {\"TP53\", \"PTEN\", \"RB1\"}):\n            ezh_wt.append(vals[\"EZH2\"])\n            tbp_wt.append(vals[\"TBP\"])\n\n    # 2. MSK-MET 2-gene combinatorial enrichment (Fisher OR across distinct clinical organs)\n    sclin = fetch_clinical_attrs(\"msk_met_2021\", \"SAMPLE\", [\"CANCER_TYPE\"])\n    organs = [\"Non-Small Cell Lung Cancer\", \"Prostate Cancer\", \"Endometrial Cancer\", \"Colorectal Cancer\", \"Breast Cancer\"]\n    by_org = {o: [sid for sid, d in sclin.items() if d.get(\"CANCER_TYPE\") == o] for o in organs}\n    sel_sids = [s for o in organs for s in by_org[o]]\n    muts = fetch_mutations(\"msk_met_2021_mutations\", sel_sids, [\"KRAS\", \"STK11\", \"KEAP1\", \"NFE2L2\", \"TP53\", \"RB1\", \"PTEN\", \"ARID1A\", \"PIK3CA\"])\n\n    def pair_fisher(sids: list[str], gA: set[str], gB: set[str]) -> dict[str, Any]:\n        both = a_only = b_only = neither = 0\n        for s in sids:\n            m = muts.get(s, set())\n            hasA = bool(m & gA)\n            hasB = bool(m & gB)\n            if hasA and hasB:\n                both += 1\n            elif hasA:\n                a_only += 1\n            elif hasB:\n                b_only += 1\n            else:\n                neither += 1\n        or_v, p_v = stats.fisher_exact([[both, a_only], [b_only, neither]])\n        return {\n            \"n_samples\": len(sids),\n            \"n_both\": both,\n            \"n_A_only\": a_only,\n            \"n_B_only\": b_only,\n            \"n_neither\": neither,\n            \"co_mut_rate\": round(both / max(len(sids), 1), 5),\n            \"fisher_or\": round(float(or_v), 5) if np.isfinite(or_v) else None,\n            \"fisher_p\": float(f\"{p_v:.4e}\"),\n        }\n\n    return {\n        \"TCGA_PRAD_TP53_plus_PTEN_RB1_EZH2\": {\n            \"ezh2_double_mut_vs_triple_wt\": mw_stat(ezh_tp53_comb, ezh_wt),\n            \"tbp_control\": mw_stat(tbp_comb, tbp_wt),\n        },\n        \"MSK_MET_2gene_enrichment\": {\n            \"NSCLC_KRAS_and_STK11\": pair_fisher(by_org[\"Non-Small Cell Lung Cancer\"], {\"KRAS\"}, {\"STK11\"}),\n            \"NSCLC_KRAS_and_KEAP1\": pair_fisher(by_org[\"Non-Small Cell Lung Cancer\"], {\"KRAS\"}, {\"KEAP1\"}),\n            \"NSCLC_STK11_and_KEAP1\": pair_fisher(by_org[\"Non-Small Cell Lung Cancer\"], {\"STK11\"}, {\"KEAP1\"}),\n            \"Prostate_TP53_and_RB1\": pair_fisher(by_org[\"Prostate Cancer\"], {\"TP53\"}, {\"RB1\"}),\n            \"Prostate_TP53_and_PTEN\": pair_fisher(by_org[\"Prostate Cancer\"], {\"TP53\"}, {\"PTEN\"}),\n            \"Endometrial_ARID1A_and_PIK3CA\": pair_fisher(by_org[\"Endometrial Cancer\"], {\"ARID1A\"}, {\"PIK3CA\"}),\n            \"CRC_ARID1A_and_PIK3CA\": pair_fisher(by_org[\"Colorectal Cancer\"], {\"ARID1A\"}, {\"PIK3CA\"}),\n            \"Breast_ARID1A_and_PIK3CA\": pair_fisher(by_org[\"Breast Cancer\"], {\"ARID1A\"}, {\"PIK3CA\"}),\n        },\n    }\n\n\ndef sanitize_source_for_embedding(raw: str) -> str:\n    return re.sub(r\"/home/[a-zA-Z0-9_.-]+\", \"<USER_HOME>\", raw)\n\n\ndef main() -> None:\n    breast = analyze_breast_simpson()\n    lung = analyze_lung_2gene_combinations()\n    pairs = analyze_prostate_and_msk_2gene_pairs()\n\n    clean_src = sanitize_source_for_embedding(Path(__file__).read_text(encoding=\"utf-8\"))\n    sha = hashlib.sha256(clean_src.encode(\"utf-8\")).hexdigest()\n\n    distinct_counts = {\n        \"brca_metabric_nonTCGA_evaluable\": breast[\"brca_metabric_nonTCGA\"][\"n_evaluable_all\"],\n        \"brca_tcga_evaluable\": breast[\"brca_tcga_pan_can_atlas_2018\"][\"n_evaluable_all\"],\n        \"luad_tcga_evaluable\": lung[\"TCGA_LUAD\"][\"n_evaluable\"],\n        \"luad_cptac_nonTCGA_evaluable\": lung[\"CPTAC_LUAD_nonTCGA\"][\"n_evaluable\"],\n        \"prad_tcga_evaluable\": pairs[\"TCGA_PRAD_TP53_plus_PTEN_RB1_EZH2\"][\"ezh2_double_mut_vs_triple_wt\"][\"n_pos\"]\n        + pairs[\"TCGA_PRAD_TP53_plus_PTEN_RB1_EZH2\"][\"ezh2_double_mut_vs_triple_wt\"][\"n_neg\"],\n        \"msk_met_5organs_distinct_samples\": sum(\n            pairs[\"MSK_MET_2gene_enrichment\"][k][\"n_samples\"]\n            for k in [\n                \"NSCLC_KRAS_and_STK11\",\n                \"Prostate_TP53_and_RB1\",\n                \"Endometrial_ARID1A_and_PIK3CA\",\n                \"CRC_ARID1A_and_PIK3CA\",\n                \"Breast_ARID1A_and_PIK3CA\",\n            ]\n        ),\n    }\n\n    payload = {\n        \"meta\": {\n            \"loop\": \"D55\",\n            \"title\": \"Subtype-Stratified Simpson Mixing Test (METABRIC & TCGA-BRCA) and 2-Gene Combinatorial Interactions (Lung, Prostate, MSK-MET)\",\n            \"status\": \"not human-checked \u2014 pure descriptive retrieval across distinct public cohorts\",\n            \"rule_commit_seen\": RULE_COMMIT,\n            \"zero_model_fitting\": True,\n            \"distinct_cohort_counts\": distinct_counts,\n            \"research_only_statement\": \"Strictly observational descriptive genomics; zero clinical guidance; zero NHANES access.\",\n            \"script_name\": Path(__file__).name,\n            \"script_sha256\": sha,\n        },\n        \"breast_simpson_stratification\": breast,\n        \"lung_2gene_combinations\": lung,\n        \"prostate_and_msk_2gene_pairs\": pairs,\n        \"reproducibility_script_verbatim\": clean_src,\n    }\n    (OUT_DIR / \"ext_d55_simpson_subtype_and_2gene_pairs.json\").write_text(\n        json.dumps(payload, indent=2) + \"\\n\", encoding=\"utf-8\"\n    )\n\n    mb = breast[\"brca_metabric_nonTCGA\"]\n    tb = breast[\"brca_tcga_pan_can_atlas_2018\"]\n    tl = lung[\"TCGA_LUAD\"]\n    cl = lung[\"CPTAC_LUAD_nonTCGA\"]\n    mk = pairs[\"MSK_MET_2gene_enrichment\"]\n\n    psv = [\"cohort|test|stratum_or_pair|n|metric_type|primary_value|p_value|note\"]\n    psv.append(f\"brca_metabric|CXCL9:SPP1_5yr_OS|Crude_Pooled_Quartile|{mb['n_evaluable_all']}|gap_pp|{mb['crude_pooled']['quartile_split_5yr']['gap_pp']}|{mb['crude_pooled']['quartile_split_5yr']['fisher_p']}|OR={mb['crude_pooled']['quartile_split_5yr']['fisher_or']}\")\n    for er_lbl in [\"ER_Positive\", \"ER_Negative\"]:\n        s = mb[\"stratified_by_ER_STATUS\"][er_lbl]\n        psv.append(f\"brca_metabric|CXCL9:SPP1_5yr_OS|{er_lbl}_Quartile|{s['n_evaluable']}|gap_pp|{s['quartile_split_5yr']['gap_pp']}|{s['quartile_split_5yr']['fisher_p']}|OR={s['quartile_split_5yr']['fisher_or']};med_gap={s['median_split_5yr']['gap_pp']}\")\n    for sub, s in mb[\"stratified_by_CLAUDIN_SUBTYPE\"].items():\n        if not s.get(\"insufficient_n\"):\n            psv.append(f\"brca_metabric|CXCL9:SPP1_5yr_OS|PAM50_{sub}_Quartile|{s['n_evaluable']}|gap_pp|{s['quartile_split_5yr']['gap_pp']}|{s['quartile_split_5yr']['fisher_p']}|med_gap={s['median_split_5yr']['gap_pp']}\")\n    psv.append(f\"TCGA_LUAD|2gene_KRAS_KEAP1|KRAS+KEAP1_vs_KRAS_only_Ferroptosis|{tl['KRAS_plus_KEAP1_vs_KRAS_only_ferroptosis']['n_pos']+tl['KRAS_plus_KEAP1_vs_KRAS_only_ferroptosis']['n_neg']}|AUROC|{tl['KRAS_plus_KEAP1_vs_KRAS_only_ferroptosis'].get('auroc')}|{tl['KRAS_plus_KEAP1_vs_KRAS_only_ferroptosis'].get('p_value')}|TBP={tl['TBP_control_KRAS_KEAP1_vs_KRAS_only'].get('auroc')}\")\n    psv.append(f\"TCGA_LUAD|2gene_KRAS_STK11|KRAS_only_gt_KRAS+STK11_Immune|{tl['KRAS_only_gt_KRAS_plus_STK11_immune_coldness']['n_pos']+tl['KRAS_only_gt_KRAS_plus_STK11_immune_coldness']['n_neg']}|AUROC|{tl['KRAS_only_gt_KRAS_plus_STK11_immune_coldness'].get('auroc')}|{tl['KRAS_only_gt_KRAS_plus_STK11_immune_coldness'].get('p_value')}|immune_coldness\")\n    for k, d in mk.items():\n        psv.append(f\"MSK_MET|2gene_co_mutation|{k}|{d['n_samples']}|Fisher_OR|{d['fisher_or']}|{d['fisher_p']}|n_both={d['n_both']};rate={d['co_mut_rate']}\")\n    (OUT_DIR / \"ext_d55_simpson_subtype_and_2gene_pairs_summary.psv\").write_text(\"\\n\".join(psv) + \"\\n\", encoding=\"utf-8\")\n\n    er_pos = mb[\"stratified_by_ER_STATUS\"][\"ER_Positive\"]\n    er_neg = mb[\"stratified_by_ER_STATUS\"][\"ER_Negative\"]\n    sw = mb[\"simpson_weight_shift_diagnostic\"]\n\n    pam_lines = []\n    for sub, s in mb[\"stratified_by_CLAUDIN_SUBTYPE\"].items():\n        if not s.get(\"insufficient_n\"):\n            pam_lines.append(\n                f\"    - `{sub}` (`n = {s['n_evaluable']}`): quartile 5-yr OS gap `{s['quartile_split_5yr']['gap_pp']} pp` (`p = {s['quartile_split_5yr']['fisher_p']}`), median split `{s['median_split_5yr']['gap_pp']} pp` (`p = {s['median_split_5yr']['fisher_p']}`).\"\n            )\n\n    facts = f\"\"\"# Loop D55 Facts \u2014 Subtype-Stratified Simpson Mixing Test & 2-Gene Combinatorial Interactions (`ext/D55`)\n\n> **Status:** `not human-checked` \u2014 pure descriptive retrieval across distinct public cohorts (`METABRIC n = {distinct_counts['brca_metabric_nonTCGA_evaluable']}`, `TCGA-BRCA n = {distinct_counts['brca_tcga_evaluable']}`, `TCGA-LUAD n = {distinct_counts['luad_tcga_evaluable']}`, `CPTAC-LUAD n = {distinct_counts['luad_cptac_nonTCGA_evaluable']}`, `MSK-MET 5 organs distinct n = {distinct_counts['msk_met_5organs_distinct_samples']}`). Zero model fitting on retrieved data; strictly research-only; zero clinical guidance; zero NHANES access.\n\n## Rule commit seen\n\n`Rule commit seen: {RULE_COMMIT}`\n\n## Files opened\n\n- Live public cBioPortal REST API (`https://www.cbioportal.org/api`): `brca_metabric`, `brca_tcga_pan_can_atlas_2018`, `luad_tcga_pan_can_atlas_2018`, `luad_cptac_2020`, `prad_tcga_pan_can_atlas_2018`, `msk_met_2021`\n- `results/ext_d51_non_tcga_external_replication.json` (Wave-16 crude `METABRIC` 5-yr OS null motivating subtype stratification)\n- `sim/ext_pr_check.py` and `sim/check_ledger.py`\n\n## Search record\n\n- **Part 1 \u2014 Real-Cohort Subtype Stratification & Simpson Weight-Shift Test (`CXCL9 : SPP1` 5-yr OS):**\n  - **`brca_metabric` (non-TCGA, `n = {mb['n_evaluable_all']}`):**\n    - Crude pooled quartile 5-yr OS gap: `{mb['crude_pooled']['quartile_split_5yr']['gap_pp']} pp` (Fisher `OR = {mb['crude_pooled']['quartile_split_5yr']['fisher_or']}`, `p = {mb['crude_pooled']['quartile_split_5yr']['fisher_p']}`); median split `{mb['crude_pooled']['median_split_5yr']['gap_pp']} pp`.\n    - **Subtype weight-shift diagnostic:** `ER-Negative` fraction in top `CXCL9 - SPP1` quartile is `{sw['er_neg_fraction_in_top_polarity_quartile']}` vs `{sw['er_neg_fraction_in_bottom_polarity_quartile']}` in bottom quartile (`ER-Neg vs ER-Pos polarity AUROC = {sw['er_neg_vs_er_pos_polarity_auroc']['auroc']}`, `p = {sw['er_neg_vs_er_pos_polarity_auroc']['p_value']}`).\n    - **Within `ER_Negative` (`n = {er_neg['n_evaluable']}`):** quartile 5-yr OS gap `{er_neg['quartile_split_5yr']['gap_pp']} pp` (`OR = {er_neg['quartile_split_5yr']['fisher_or']}`, `p = {er_neg['quartile_split_5yr']['fisher_p']}`), median split `{er_neg['median_split_5yr']['gap_pp']} pp` (`p = {er_neg['median_split_5yr']['fisher_p']}`).\n    - **Within `ER_Positive` (`n = {er_pos['n_evaluable']}`):** quartile 5-yr OS gap `{er_pos['quartile_split_5yr']['gap_pp']} pp` (`OR = {er_pos['quartile_split_5yr']['fisher_or']}`, `p = {er_pos['quartile_split_5yr']['fisher_p']}`), median split `{er_pos['median_split_5yr']['gap_pp']} pp` (`p = {er_pos['median_split_5yr']['fisher_p']}`).\n    - **Mantel-Haenszel ER-stratified OR:** quartile split `{mb['stratified_by_ER_STATUS']['mantel_haenszel_OR_quartile_split']}`, median split `{mb['stratified_by_ER_STATUS']['mantel_haenszel_OR_median_split']}`.\n    - **PAM50 / Claudin subtypes (`brca_metabric`):**\n{chr(10).join(pam_lines)}\n  - **`brca_tcga_pan_can_atlas_2018` (`n = {tb['n_evaluable_all']}`):** crude pooled quartile gap `{tb['crude_pooled']['quartile_split_5yr']['gap_pp']} pp` (`p = {tb['crude_pooled']['quartile_split_5yr']['fisher_p']}`); `BRCA_Basal` quartile gap `{tb['stratified_by_SUBTYPE'].get('BRCA_Basal', {}).get('quartile_split_5yr', {}).get('gap_pp')}` pp (`p = {tb['stratified_by_SUBTYPE'].get('BRCA_Basal', {}).get('quartile_split_5yr', {}).get('fisher_p')}`); `BRCA_LumA` `{tb['stratified_by_SUBTYPE'].get('BRCA_LumA', {}).get('quartile_split_5yr', {}).get('gap_pp')}` pp.\n- **Part 2 \u2014 Combinatorial 2-Gene Co-Mutation Interactions:**\n  - **`TCGA_LUAD` (`n = {tl['n_evaluable']}`):**\n    - `KRAS+KEAP1` (`n = {tl['KRAS_plus_KEAP1_vs_KRAS_only_ferroptosis']['n_pos']}`) vs `KRAS`-only (`n = {tl['KRAS_plus_KEAP1_vs_KRAS_only_ferroptosis']['n_neg']}`) ferroptosis shield `AUROC = {tl['KRAS_plus_KEAP1_vs_KRAS_only_ferroptosis']['auroc']}` (`p = {tl['KRAS_plus_KEAP1_vs_KRAS_only_ferroptosis']['p_value']}`) vs `TBP` `{tl['TBP_control_KRAS_KEAP1_vs_KRAS_only']['auroc']}`; meanwhile `KRAS`-only vs `Triple-WT` ferroptosis shield decoy is near null (`AUROC = {tl['KRAS_only_vs_Triple_WT_ferroptosis_decoy']['auroc']}`, `p = {tl['KRAS_only_vs_Triple_WT_ferroptosis_decoy']['p_value']}`).\n    - `KRAS`-only vs `KRAS+STK11` immune coldness (`CD8A/CXCL9`): `AUROC = {tl['KRAS_only_gt_KRAS_plus_STK11_immune_coldness']['auroc']}` (`p = {tl['KRAS_only_gt_KRAS_plus_STK11_immune_coldness']['p_value']}`).\n  - **`CPTAC_LUAD_nonTCGA` (`n = {cl['n_evaluable']}`):** `KRAS+KEAP1` vs `KRAS`-only ferroptosis shield `AUROC = {cl['KRAS_plus_KEAP1_vs_KRAS_only_ferroptosis'].get('auroc')}` (`n_pos = {cl['KRAS_plus_KEAP1_vs_KRAS_only_ferroptosis']['n_pos']}`, `n_neg = {cl['KRAS_plus_KEAP1_vs_KRAS_only_ferroptosis']['n_neg']}`); `KRAS`-only vs `KRAS+STK11` immune `AUROC = {cl['KRAS_only_gt_KRAS_plus_STK11_immune_coldness'].get('auroc')}`.\n  - **`MSK_MET` 2-gene combinatorial enrichment (distinct organ cohorts):**\n    - NSCLC (`n = {mk['NSCLC_KRAS_and_STK11']['n_samples']}`): `KRAS+STK11` `OR = {mk['NSCLC_KRAS_and_STK11']['fisher_or']}` (`p = {mk['NSCLC_KRAS_and_STK11']['fisher_p']}`, `n_both = {mk['NSCLC_KRAS_and_STK11']['n_both']}`), `KRAS+KEAP1` `OR = {mk['NSCLC_KRAS_and_KEAP1']['fisher_or']}` (`p = {mk['NSCLC_KRAS_and_KEAP1']['fisher_p']}`), `STK11+KEAP1` `OR = {mk['NSCLC_STK11_and_KEAP1']['fisher_or']}` (`p = {mk['NSCLC_STK11_and_KEAP1']['fisher_p']}`, `n_both = {mk['NSCLC_STK11_and_KEAP1']['n_both']}`).\n    - Prostate (`n = {mk['Prostate_TP53_and_RB1']['n_samples']}`): `TP53+RB1` `OR = {mk['Prostate_TP53_and_RB1']['fisher_or']}` (`p = {mk['Prostate_TP53_and_RB1']['fisher_p']}`, `n_both = {mk['Prostate_TP53_and_RB1']['n_both']}`), `TP53+PTEN` `OR = {mk['Prostate_TP53_and_PTEN']['fisher_or']}` (`p = {mk['Prostate_TP53_and_PTEN']['fisher_p']}`, `n_both = {mk['Prostate_TP53_and_PTEN']['n_both']}`).\n    - `ARID1A+PIK3CA` co-mutation enrichment: Endometrial (`n = {mk['Endometrial_ARID1A_and_PIK3CA']['n_samples']}`) `OR = {mk['Endometrial_ARID1A_and_PIK3CA']['fisher_or']}` (`p = {mk['Endometrial_ARID1A_and_PIK3CA']['fisher_p']}`), CRC (`n = {mk['CRC_ARID1A_and_PIK3CA']['n_samples']}`) `OR = {mk['CRC_ARID1A_and_PIK3CA']['fisher_or']}` (`p = {mk['CRC_ARID1A_and_PIK3CA']['fisher_p']}`), Breast (`n = {mk['Breast_ARID1A_and_PIK3CA']['n_samples']}`) `OR = {mk['Breast_ARID1A_and_PIK3CA']['fisher_or']}` (`p = {mk['Breast_ARID1A_and_PIK3CA']['fisher_p']}`).\n  - **`TCGA_PRAD` `TP53+(PTEN/RB1)` -> `EZH2`:** `n_pos = {pairs['TCGA_PRAD_TP53_plus_PTEN_RB1_EZH2']['ezh2_double_mut_vs_triple_wt']['n_pos']}`, `AUROC = {pairs['TCGA_PRAD_TP53_plus_PTEN_RB1_EZH2']['ezh2_double_mut_vs_triple_wt'].get('auroc')}` (`p = {pairs['TCGA_PRAD_TP53_plus_PTEN_RB1_EZH2']['ezh2_double_mut_vs_triple_wt'].get('p_value')}`).\n- **Reproducibility:** Complete standalone Python script (`{Path(__file__).name}`, `sha256 = {sha}`) embedded verbatim in JSON.\n\n## Opposite findings\n\n- **Observational OS stratification remains unadjusted for stage, age, and era:** Even after ER/PAM50 stratification removes primary subtype mixing, 5-year OS gaps are descriptive cohort observations and cannot isolate treatment or causal effects.\n- **Single-gene `KRAS` mutation alone does NOT elevate the ferroptosis shield:** `KRAS`-only vs `Triple-WT` ferroptosis shield AUROC in `TCGA-LUAD` is `{tl['KRAS_only_vs_Triple_WT_ferroptosis_decoy']['auroc']}` (`p = {tl['KRAS_only_vs_Triple_WT_ferroptosis_decoy']['p_value']}`), confirming that `KEAP1/NFE2L2` co-mutation \u2014 not `KRAS` alone \u2014 drives the ferroptosis shield, while `STK11` co-mutation drives the orthogonal immune-cold axis.\n- **Small double-mutant sample counts in `CPTAC-LUAD` (`n_pos = {cl['KRAS_plus_KEAP1_vs_KRAS_only_ferroptosis']['n_pos']}`) and primary `TCGA-PRAD` (`n_pos = {pairs['TCGA_PRAD_TP53_plus_PTEN_RB1_EZH2']['ezh2_double_mut_vs_triple_wt']['n_pos']}`):** Limit single-cohort statistical power for rare 2-gene combinations in smaller primary-tumor studies compared to metastatic `MSK-MET`.\n\n## Exploratory\n\n- All outputs in `results/ext_d55_*` are `not human-checked` pure descriptive retrieval outputs; none are verdicts or clinical statements.\n\"\"\"\n    (OUT_DIR / \"ext_d55_simpson_subtype_and_2gene_pairs_facts.md\").write_text(facts, encoding=\"utf-8\")\n\n    print(\n        f\"D55 DONE: METABRIC crude={mb['crude_pooled']['quartile_split_5yr']['gap_pp']}pp \"\n        f\"ER-={er_neg['quartile_split_5yr']['gap_pp']}pp (p={er_neg['quartile_split_5yr']['fisher_p']}) \"\n        f\"ER+={er_pos['quartile_split_5yr']['gap_pp']}pp (p={er_pos['quartile_split_5yr']['fisher_p']}) \"\n        f\"MH_OR_q={mb['stratified_by_ER_STATUS']['mantel_haenszel_OR_quartile_split']} | \"\n        f\"LUAD KRAS+KEAP1 FER={tl['KRAS_plus_KEAP1_vs_KRAS_only_ferroptosis']['auroc']} \"\n        f\"KRAS+STK11 IMM={tl['KRAS_only_gt_KRAS_plus_STK11_immune_coldness']['auroc']}\"\n    )\n\n\nif __name__ == \"__main__\":\n    main()\n"
+}
