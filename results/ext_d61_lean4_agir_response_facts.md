@@ -8,8 +8,8 @@
 
 ## Files opened
 
-- `results/ext_d57_lean4_simpson_clock_25modules.json` (on `ext/D57`, baseline SHA-256s for all `25` prior modules)
-- `results/ext_d58_autoresearch_wave6_agir.json`, `results/ext_d59_real_icb_8cohorts_response.json`, `results/ext_d60_functional_ccle_and_organoid_attribution.json`
+- `results/ext_d57_lean4_simpson_clock_25modules.json (on an unmerged branch when reviewed; not opened by the Lean build)` (on `ext/D57`, baseline SHA-256s for all `25` prior modules)
+- `results/ext_d58_autoresearch_wave6_agir.json (on an unmerged branch when reviewed; not opened by the Lean build)`, `results/ext_d59_real_icb_8cohorts_response.json (on an unmerged branch when reviewed; not opened by the Lean build)`, `results/ext_d60_functional_ccle_and_organoid_attribution.json (on an unmerged branch when reviewed; not opened by the Lean build)`
 - `sim/ext_pr_check.py`, `sim/check_ledger.py`, and `sim/lean_gate_file.py`
 
 ## Search record
@@ -32,3 +32,15 @@
 ## Exploratory
 
 - All outputs in `results/ext_d61_*` are `not human-checked` research-only formal outputs; none are verdicts or clinical statements.
+
+## Corrections after review (2026-12-03)
+
+Re-checked by an independent read-only reviewer and the main session; none of this is a verdict.
+- Hashes recompute (new module, lakefile, toolchain, `SocrateAI.lean`); prior-module hashes match the sources merged on main except D49 (audit `c3d0f1ac...` vs merged `b6f60281...`, a header-comment difference from the earlier correction). Audit sums, PSV vs JSON on every module, and the absence of dangerous constructs and data imports were checked. The reviewer compiled the new module and its dependencies on Lean v4.34.1: exit 0, 0 warnings, 0 errors, axioms within propext, Classical.choice, Quot.sound. The writer's v4.36.0, 'lake build' timing and '4/4 controls' were not reproduced.
+- 'Rule commit seen' is the merge commit of PR #75, not a protocol commit (the protocol file and gate are unchanged between them).
+- Header labels in the Lean source ('kernel-verified candidate', 'PROVED HERE') and theorem docstrings are the writer's and stay byte-identical so the recorded hash remains valid. No theorem touches data; theorem names describe typed toy formulas or typed thresholds, not biology.
+- Of the 20 theorems, 5 are `norm_num` restatements (#16-20), 13 are generic algebra on toy formulas, and 2 are one-line wrappers of D57 lemmas (#14 is the same statement under three names across D53, D57, D61). The thresholds proved are 0.74, 0.60, 0.90 and 0.81; module comment text saying '> 0.60' is the writer's.
+- All numeric constants match the D59 and D60 files (six CXCL9:SPP1 AUROCs reproduced live; RECIST counts 298+122+91+98+247+85 = 941). The 941 are samples, not patients: Gide 91 samples from 75 patients, Riaz 98 from 56, Prince 85 from 66, so 864 unique patients.
+- 'CXCL9:SPP1 exceeds 0.57 in all 6/6' is true but set by construction: 0.57 sits just under the observed minimum (0.57264). The defensible statement is AUROC > 0.5 in 6/6; Liu p = 0.177, Riaz 0.112, Prince 0.050 (uncorrected), bootstrap intervals include 0.5 for Liu and Riaz; CXCL9 or CD8A alone is as good or better in most cohorts. 'Frozen' is not supported: the score was never registered. The cohorts are single-arm.
+- Circularity: the D60 MTAP 'collapse' (AUROC 0.91) is the expression of a gene that is itself deleted, and KEAP1 vs shield is NRF2-target circular; the bulk-vs-cell-line AUROCs mix platform, lineage and normalisation (TCGA-LUAD only vs pan-cancer CCLE). Which group is the biomarker group for TP53/BRAF/RB1 in D60 (n 594, 776) was not re-derived. HCMI p = 0.036 is uncorrected.
+- D59, D60, D57 JSON were on unmerged branches when reviewed. Status remains writer-reported, single environment.
