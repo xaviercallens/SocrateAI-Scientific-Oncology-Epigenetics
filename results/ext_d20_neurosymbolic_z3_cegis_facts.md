@@ -8,9 +8,9 @@ Stream: GOAL-D20 / LOOP-D20 — Neuro-Symbolic Z3 SMT + SymPy CEGIS, Structural 
 - Research-only scope (`layers/POLICY.md`): purely mathematical/symbolic verification and virtual-cell prior safety gating; zero NHANES outcome access, zero clinical guidance, zero regimen advice.
 
 ## Files opened
-- `/home/kalxav/SocrateAI-Scientific-Oncology-Epigenetics/lean/MethylationNecessity.lean` (sha256: `6c267c591ffe83df`)
-- `/home/kalxav/SocrateAI-Scientific-Oncology-Epigenetics/lean/DualModel.lean` (sha256: `b5675bde72f7aa9d`)
-- `/home/kalxav/SocrateAI-Scientific-Oncology-Epigenetics/sim/ext_pr_check.py`
+- `<repo>/lean/MethylationNecessity.lean` (sha256: `6c267c591ffe83df`)
+- `<repo>/lean/DualModel.lean` (sha256: `b5675bde72f7aa9d`)
+- `<repo>/sim/ext_pr_check.py`
 - `d12_payload/d12_panel_spec.json` (45 perturbations; sha256: `2aeb19639f0b446a`)
 - `d13_payload/pr_files/ext_d13_alphaevolve_r3_results.json` (sha256: `a6e175ef25cc1fab`)
 - `d15_payload/pr_files/ext_d15_f6_within_stratum_cbioportal.json` (sha256: `c4affc56157c6663`)
@@ -62,3 +62,4 @@ Reviewer: Claude Sonnet 5.5 (correction pass); not human-checked. Rule commit se
 - Merged D12 corrections (2026-12-02) say several Axis 2B rows (`B2M`, `HLA-A`, `GPNMB`, `STAT1`) do not match their decoders; D20 partition buckets (for example `ELIGIBLE_EXTERNAL_CTRL_CLEAN`) were computed on the uncorrected D12 panel and do not reflect that. Not recomputed.
 - PSV: field count unchanged (6 fields); only text columns edited. JSON reloaded OK.
 - Not fixable by editing: the Z3/SymPy results themselves.
+- Second pass (2026-12-03): absolute host paths replaced by `<repo>`. Residual wording noted by the re-check and left as is: JSON keys `module_c_cellgemma_formal_safety_verifier` and `executive_counts.z3_module_c_safety_unsat` keep their names; read them as 'encoded policy checks', as relabelled in the corrections above.
