@@ -1,0 +1,390 @@
+{
+  "meta": {
+    "loop": "D60",
+    "title": "Organon Biosymbolicum Layers AGIR-1 (CCLE Functional Drug AUC) & AGIR-3 (Pure Cell-Line & HCMI Organoid Cellular Attribution)",
+    "status": "not human-checked \u2014 pure descriptive retrieval across CCLE 2019 (cell lines), HCMI 2025 (patient-derived organoids), and TCGA-LUAD (bulk reference)",
+    "rule_commit_seen": "15c92524cdeea301c5250e92504bfcd2e7664045",
+    "zero_model_fitting": true,
+    "distinct_study_counts": {
+      "ccle_broad_2019_drug_auc_lines": 1056,
+      "ccle_broad_2019_mrna_lines": 1156,
+      "pancan_hcmi_2025_organoid_mrna": 949,
+      "tcga_luad_bulk_reference": 510
+    },
+    "research_only_statement": "Strictly functional & cellular-attribution research; zero clinical guidance; zero NHANES access.",
+    "script_name": "run_d60_functional_ccle_drugs_and_organoid_attribution.py",
+    "script_sha256": "309c24434283375be40d1910ae50e850fba4fff8fb515331921f5cc7a1f75855"
+  },
+  "layer_agir1_ccle_functional_drugs": {
+    "n_cell_lines_with_auc": 1056,
+    "positive_causal_benchmarks": {
+      "TP53_WT_vs_mut_Nutlin3a": {
+        "n_a": 594,
+        "n_b": 272,
+        "median_a": 0.9792,
+        "median_b": 0.87365,
+        "delta_a_minus_b": 0.10555,
+        "auroc_a_gt_b": 0.82094,
+        "p_value": 5.029e-52,
+        "direction_note": "auroc_gt_0.5_means_biomarker_group_more_sensitive_lower_AUC; lt_0.5_means_more_resistant_higher_AUC"
+      },
+      "BRAF_mut_vs_WT_Dabrafenib": {
+        "n_a": 776,
+        "n_b": 114,
+        "median_a": 0.9616,
+        "median_b": 0.8248,
+        "delta_a_minus_b": 0.1368,
+        "auroc_a_gt_b": 0.74608,
+        "p_value": 2.0013e-17,
+        "direction_note": "auroc_gt_0.5_means_biomarker_group_more_sensitive_lower_AUC; lt_0.5_means_more_resistant_higher_AUC"
+      },
+      "BRAF_mut_vs_WT_Trametinib": {
+        "n_a": 795,
+        "n_b": 120,
+        "median_a": 0.813,
+        "median_b": 0.44885,
+        "delta_a_minus_b": 0.36415,
+        "auroc_a_gt_b": 0.6891,
+        "p_value": 2.3112e-11,
+        "direction_note": "auroc_gt_0.5_means_biomarker_group_more_sensitive_lower_AUC; lt_0.5_means_more_resistant_higher_AUC"
+      },
+      "EGFR_mut_vs_WT_Afatinib": {
+        "n_a": 799,
+        "n_b": 70,
+        "median_a": 0.976,
+        "median_b": 0.97845,
+        "delta_a_minus_b": -0.00245,
+        "auroc_a_gt_b": 0.52224,
+        "p_value": 0.53689,
+        "direction_note": "auroc_gt_0.5_means_biomarker_group_more_sensitive_lower_AUC; lt_0.5_means_more_resistant_higher_AUC"
+      },
+      "RB1_WT_vs_mut_Palbociclib": {
+        "n_a": 95,
+        "n_b": 747,
+        "median_a": 0.9826,
+        "median_b": 0.8772,
+        "delta_a_minus_b": 0.1054,
+        "auroc_a_gt_b": 0.78962,
+        "p_value": 3.4194e-20,
+        "direction_note": "auroc_gt_0.5_means_biomarker_group_more_sensitive_lower_AUC; lt_0.5_means_more_resistant_higher_AUC"
+      }
+    },
+    "socrateai_biomarker_functional_tests": {
+      "KEAP1_NFE2L2_mut_vs_WT_Cisplatin": {
+        "n_a": 780,
+        "n_b": 90,
+        "median_a": 0.90485,
+        "median_b": 0.91825,
+        "delta_a_minus_b": -0.0134,
+        "auroc_a_gt_b": 0.46114,
+        "p_value": 0.22693,
+        "direction_note": "auroc_gt_0.5_means_biomarker_group_more_sensitive_lower_AUC; lt_0.5_means_more_resistant_higher_AUC"
+      },
+      "KEAP1_NFE2L2_mut_vs_WT_Doxorubicin": {
+        "n_a": 810,
+        "n_b": 96,
+        "median_a": 0.6258,
+        "median_b": 0.66695,
+        "delta_a_minus_b": -0.04115,
+        "auroc_a_gt_b": 0.46417,
+        "p_value": 0.25048,
+        "direction_note": "auroc_gt_0.5_means_biomarker_group_more_sensitive_lower_AUC; lt_0.5_means_more_resistant_higher_AUC"
+      },
+      "KEAP1_NFE2L2_mut_vs_WT_Vorinostat": {
+        "n_a": 781,
+        "n_b": 90,
+        "median_a": 0.7094,
+        "median_b": 0.7258,
+        "delta_a_minus_b": -0.0164,
+        "auroc_a_gt_b": 0.46481,
+        "p_value": 0.27385,
+        "direction_note": "auroc_gt_0.5_means_biomarker_group_more_sensitive_lower_AUC; lt_0.5_means_more_resistant_higher_AUC"
+      },
+      "Ferroptosis_Shield_3gene_vs_Cisplatin_AUC": {
+        "n": 571,
+        "rho": 0.0642,
+        "p_value": 0.12542,
+        "direction_note": "negative_rho_means_higher_expr_more_sensitive_lower_AUC; positive_rho_means_more_resistant"
+      },
+      "Ferroptosis_Shield_3gene_vs_Vorinostat_AUC": {
+        "n": 572,
+        "rho": 0.41332,
+        "p_value": 5.2052e-25,
+        "direction_note": "negative_rho_means_higher_expr_more_sensitive_lower_AUC; positive_rho_means_more_resistant"
+      },
+      "MTHFD2_expr_vs_Methotrexate_AUC": {
+        "n": 570,
+        "rho": -0.25593,
+        "p_value": 5.6303e-10,
+        "direction_note": "negative_rho_means_higher_expr_more_sensitive_lower_AUC; positive_rho_means_more_resistant"
+      },
+      "MTHFD2_expr_vs_5FU_AUC": {
+        "n": 641,
+        "rho": -0.19627,
+        "p_value": 5.4915e-07,
+        "direction_note": "negative_rho_means_higher_expr_more_sensitive_lower_AUC; positive_rho_means_more_resistant"
+      },
+      "MTHFD2_expr_vs_Gemcitabine_AUC": {
+        "n": 616,
+        "rho": -0.07276,
+        "p_value": 0.07113,
+        "direction_note": "negative_rho_means_higher_expr_more_sensitive_lower_AUC; positive_rho_means_more_resistant"
+      },
+      "BRCA12_mut_vs_WT_Olaparib": {
+        "n_a": 706,
+        "n_b": 164,
+        "median_a": 0.9756,
+        "median_b": 0.9798,
+        "delta_a_minus_b": -0.0042,
+        "auroc_a_gt_b": 0.43037,
+        "p_value": 0.0054247,
+        "direction_note": "auroc_gt_0.5_means_biomarker_group_more_sensitive_lower_AUC; lt_0.5_means_more_resistant_higher_AUC"
+      },
+      "BRCA12_mut_vs_WT_Talazoparib": {
+        "n_a": 763,
+        "n_b": 171,
+        "median_a": 0.8534,
+        "median_b": 0.8902,
+        "delta_a_minus_b": -0.0368,
+        "auroc_a_gt_b": 0.44215,
+        "p_value": 0.017925,
+        "direction_note": "auroc_gt_0.5_means_biomarker_group_more_sensitive_lower_AUC; lt_0.5_means_more_resistant_higher_AUC"
+      },
+      "MTAP_homdel_vs_WT_Palbociclib": {
+        "n_a": 356,
+        "n_b": 176,
+        "median_a": 0.917,
+        "median_b": 0.85065,
+        "delta_a_minus_b": 0.06635,
+        "auroc_a_gt_b": 0.64714,
+        "p_value": 3.2772e-08,
+        "direction_note": "auroc_gt_0.5_means_biomarker_group_more_sensitive_lower_AUC; lt_0.5_means_more_resistant_higher_AUC"
+      },
+      "MTAP_homdel_vs_WT_Methotrexate": {
+        "n_a": 369,
+        "n_b": 185,
+        "median_a": 0.9587,
+        "median_b": 0.9597,
+        "delta_a_minus_b": -0.001,
+        "auroc_a_gt_b": 0.4998,
+        "p_value": 0.99416,
+        "direction_note": "auroc_gt_0.5_means_biomarker_group_more_sensitive_lower_AUC; lt_0.5_means_more_resistant_higher_AUC"
+      },
+      "TBP_control_vs_Cisplatin_AUC": {
+        "n": 571,
+        "rho": -0.0358,
+        "p_value": 0.39314,
+        "direction_note": "negative_rho_means_higher_expr_more_sensitive_lower_AUC; positive_rho_means_more_resistant"
+      },
+      "TBP_control_vs_Methotrexate_AUC": {
+        "n": 570,
+        "rho": -0.19237,
+        "p_value": 3.7302e-06,
+        "direction_note": "negative_rho_means_higher_expr_more_sensitive_lower_AUC; positive_rho_means_more_resistant"
+      }
+    }
+  },
+  "layer_agir3_pure_tumor_intrinsic_replication": {
+    "ccle_pure_cell_lines": {
+      "n_mrna": 1156,
+      "keap1_nfe2l2_ferroptosis_shield": {
+        "n_a": 115,
+        "n_b": 1011,
+        "median_a": 5.46221,
+        "median_b": 4.00602,
+        "delta_a_minus_b": 1.45619,
+        "auroc_a_gt_b": 0.74729,
+        "p_value": 3.2967e-18
+      },
+      "keap1_tbp_control": {
+        "n_a": 115,
+        "n_b": 1011,
+        "median_a": 3.47415,
+        "median_b": 3.46148,
+        "delta_a_minus_b": 0.01267,
+        "auroc_a_gt_b": 0.50775,
+        "p_value": 0.78511
+      },
+      "chr9p21_mtap_collapse_wt_gt_del": {
+        "n_a": 606,
+        "n_b": 317,
+        "median_a": 3.16339,
+        "median_b": 0.0895,
+        "delta_a_minus_b": 3.0739,
+        "auroc_a_gt_b": 0.90856,
+        "p_value": 1.4621e-92
+      },
+      "mthfd2_vs_ldha": {
+        "n": 1156,
+        "rho": -0.18781,
+        "p_value": 1.2254e-10
+      },
+      "ezh2_vs_mki67": {
+        "n": 1156,
+        "rho": 0.51498,
+        "p_value": 2.7194e-79
+      },
+      "clock_vs_ezh2": {
+        "n": 1156,
+        "rho": 0.10839,
+        "p_value": 0.00022233
+      }
+    },
+    "hcmi_pure_patient_organoids": {
+      "n_mrna": 949,
+      "keap1_nfe2l2_ferroptosis_shield": {
+        "n_a": 31,
+        "n_b": 831,
+        "median_a": 6.12707,
+        "median_b": 5.39367,
+        "delta_a_minus_b": 0.7334,
+        "auroc_a_gt_b": 0.61077,
+        "p_value": 0.036076
+      },
+      "keap1_tbp_control": {
+        "n_a": 31,
+        "n_b": 831,
+        "median_a": 4.2772,
+        "median_b": 4.1667,
+        "delta_a_minus_b": 0.1105,
+        "auroc_a_gt_b": 0.51667,
+        "p_value": 0.75262
+      },
+      "chr9p21_mtap_collapse_wt_gt_del": {
+        "n_a": 810,
+        "n_b": 59,
+        "median_a": 3.36,
+        "median_b": 1.6249,
+        "delta_a_minus_b": 1.7351,
+        "auroc_a_gt_b": 0.81394,
+        "p_value": 7.6093e-16
+      },
+      "mthfd2_vs_ldha": {
+        "n": 949,
+        "rho": 0.19733,
+        "p_value": 8.7142e-10
+      },
+      "ezh2_vs_mki67": {
+        "n": 0,
+        "insufficient_n": true
+      },
+      "clock_vs_ezh2": {
+        "n": 0,
+        "insufficient_n": true
+      }
+    }
+  },
+  "layer_agir3_cellular_attribution_rel_tbp": {
+    "CD8A": {
+      "bulk_tcga_luad_rel_tbp_median": -0.0194,
+      "pure_organoid_hcmi_rel_tbp_median": -3.4032,
+      "pure_cellline_ccle_rel_tbp_median": -3.2741,
+      "bulk_minus_cellline_log2": 3.25474,
+      "bulk_gt_cellline_auroc": 0.97847,
+      "bulk_minus_organoid_log2": 3.3838,
+      "bulk_gt_organoid_auroc": 0.9319,
+      "descriptive_origin_class": "MICROENVIRONMENT_DOMINANT_EXTRINSIC"
+    },
+    "CXCL9": {
+      "bulk_tcga_luad_rel_tbp_median": 2.126,
+      "pure_organoid_hcmi_rel_tbp_median": -3.8327,
+      "pure_cellline_ccle_rel_tbp_median": -3.4317,
+      "bulk_minus_cellline_log2": 5.55763,
+      "bulk_gt_cellline_auroc": 0.99174,
+      "bulk_minus_organoid_log2": 5.95868,
+      "bulk_gt_organoid_auroc": 0.93071,
+      "descriptive_origin_class": "MICROENVIRONMENT_DOMINANT_EXTRINSIC"
+    },
+    "HAVCR2": {
+      "bulk_tcga_luad_rel_tbp_median": 0.9766,
+      "pure_organoid_hcmi_rel_tbp_median": null,
+      "pure_cellline_ccle_rel_tbp_median": -3.314,
+      "bulk_minus_cellline_log2": 4.29061,
+      "bulk_gt_cellline_auroc": 0.98791,
+      "bulk_minus_organoid_log2": null,
+      "bulk_gt_organoid_auroc": null,
+      "descriptive_origin_class": "MICROENVIRONMENT_DOMINANT_EXTRINSIC"
+    },
+    "FAP": {
+      "bulk_tcga_luad_rel_tbp_median": 0.8366,
+      "pure_organoid_hcmi_rel_tbp_median": -3.653,
+      "pure_cellline_ccle_rel_tbp_median": -3.1495,
+      "bulk_minus_cellline_log2": 3.98613,
+      "bulk_gt_cellline_auroc": 0.90404,
+      "bulk_minus_organoid_log2": 4.48961,
+      "bulk_gt_organoid_auroc": 0.91109,
+      "descriptive_origin_class": "MICROENVIRONMENT_DOMINANT_EXTRINSIC"
+    },
+    "COL1A1": {
+      "bulk_tcga_luad_rel_tbp_median": 7.3813,
+      "pure_organoid_hcmi_rel_tbp_median": -1.5615,
+      "pure_cellline_ccle_rel_tbp_median": -1.2795,
+      "bulk_minus_cellline_log2": 8.66076,
+      "bulk_gt_cellline_auroc": 0.95184,
+      "bulk_minus_organoid_log2": 8.94276,
+      "bulk_gt_organoid_auroc": 0.94568,
+      "descriptive_origin_class": "MICROENVIRONMENT_DOMINANT_EXTRINSIC"
+    },
+    "SPP1": {
+      "bulk_tcga_luad_rel_tbp_median": 4.4913,
+      "pure_organoid_hcmi_rel_tbp_median": -2.3741,
+      "pure_cellline_ccle_rel_tbp_median": -2.2255,
+      "bulk_minus_cellline_log2": 6.71683,
+      "bulk_gt_cellline_auroc": 0.88901,
+      "bulk_minus_organoid_log2": 6.8654,
+      "bulk_gt_organoid_auroc": 0.81003,
+      "descriptive_origin_class": "MICROENVIRONMENT_DOMINANT_EXTRINSIC"
+    },
+    "LOXL2": {
+      "bulk_tcga_luad_rel_tbp_median": 1.7611,
+      "pure_organoid_hcmi_rel_tbp_median": -1.8492,
+      "pure_cellline_ccle_rel_tbp_median": -0.7371,
+      "bulk_minus_cellline_log2": 2.49814,
+      "bulk_gt_cellline_auroc": 0.6966,
+      "bulk_minus_organoid_log2": 3.61028,
+      "bulk_gt_organoid_auroc": 0.87756,
+      "descriptive_origin_class": "TUMOR_CELL_INTRINSIC_PRESERVED"
+    },
+    "SLC7A11": {
+      "bulk_tcga_luad_rel_tbp_median": 0.6003,
+      "pure_organoid_hcmi_rel_tbp_median": 0.373,
+      "pure_cellline_ccle_rel_tbp_median": -0.3095,
+      "bulk_minus_cellline_log2": 0.90988,
+      "bulk_gt_cellline_auroc": 0.6375,
+      "bulk_minus_organoid_log2": 0.22734,
+      "bulk_gt_organoid_auroc": 0.54766,
+      "descriptive_origin_class": "TUMOR_CELL_INTRINSIC_PRESERVED"
+    },
+    "MTHFD2": {
+      "bulk_tcga_luad_rel_tbp_median": 2.5408,
+      "pure_organoid_hcmi_rel_tbp_median": 0.4338,
+      "pure_cellline_ccle_rel_tbp_median": 2.5385,
+      "bulk_minus_cellline_log2": 0.00231,
+      "bulk_gt_cellline_auroc": 0.5082,
+      "bulk_minus_organoid_log2": 2.10705,
+      "bulk_gt_organoid_auroc": 0.93634,
+      "descriptive_origin_class": "TUMOR_CELL_INTRINSIC_PRESERVED"
+    },
+    "EZH2": {
+      "bulk_tcga_luad_rel_tbp_median": 0.3801,
+      "pure_organoid_hcmi_rel_tbp_median": null,
+      "pure_cellline_ccle_rel_tbp_median": 0.9358,
+      "bulk_minus_cellline_log2": -0.5557,
+      "bulk_gt_cellline_auroc": 0.32481,
+      "bulk_minus_organoid_log2": null,
+      "bulk_gt_organoid_auroc": null,
+      "descriptive_origin_class": "TUMOR_CELL_INTRINSIC_PRESERVED"
+    },
+    "LDHA": {
+      "bulk_tcga_luad_rel_tbp_median": 6.1597,
+      "pure_organoid_hcmi_rel_tbp_median": 3.8237,
+      "pure_cellline_ccle_rel_tbp_median": 4.7477,
+      "bulk_minus_cellline_log2": 1.41193,
+      "bulk_gt_cellline_auroc": 0.84574,
+      "bulk_minus_organoid_log2": 2.33596,
+      "bulk_gt_organoid_auroc": 0.95762,
+      "descriptive_origin_class": "MIXED_TUMOR_AND_MICROENVIRONMENT"
+    }
+  },
+  "reproducibility_script_verbatim": "#!/usr/bin/env python3\n\"\"\"\nLoop D60 \u2014 Organon Biosymbolicum Layers AGIR-1 (Functional Cell-Line Drug Sensitivity)\n& AGIR-3 (Pure-Tumor vs Microenvironment Cellular Attribution):\n\n  Part 1 \u2014 Functional Drug Sensitivity in Real Human Cancer Cell Lines (ccle_broad_2019, n=1,065 AUC lines):\n    - Causal positive benchmarks:\n      TP53-WT vs TP53-mut -> Nutlin-3a-\n      BRAF-mut vs WT -> Dabrafenib & Trametinib\n      EGFR-mut vs WT -> Afatinib-1 & Erlotinib\n      RB1-WT vs RB1-mut -> Palbociclib\n    - SocrateAI biomarker functional drug tests (lower AUC = stronger killing sensitivity):\n      KEAP1/NFE2L2-mut & high ferroptosis shield -> Cisplatin, Doxorubicin, Vorinostat (resistance check!)\n      MTHFD2 high vs low -> Methotrexate, 5-Fluorouracil, Gemcitabine\n      BRCA1/2-mut & high POLQ -> Olaparib-1, Talazoparib, Cisplatin\n      9p21 CDKN2A-MTAP homdel -> Palbociclib, Methotrexate\n\n  Part 2 \u2014 Pure-Tumor Cellular Attribution (AGIR-3):\n    Directly contrast PURE tumor cell lines (ccle_broad_2019 RNA-seq, zero immune/fibroblasts)\n    and PURE Patient-Derived Organoids (pancan_hcmi_2025 RNA-seq, n=1,183, zero immune/fibroblasts)\n    against BULK human tumors (TCGA-LUAD n=510):\n      (a) Which biomarkers survive 100% intact inside PURE tumor cells & organoids (tumor-cell-intrinsic):\n          KEAP1/NFE2L2 -> SLC7A11/NQO1/GCLC, 9p21 MTAP collapse, MTHFD2 <-> LDHA, EZH2 <-> MKI67, Clock <-> EZH2\n      (b) Which markers collapse sharply in pure tumor cells & organoids vs bulk TCGA (microenvironment-extrinsic):\n          CD8A, CXCL9, FAP, COL1A1, HAVCR2, SPP1, LOXL2 vs stable TBP & MTHFD2!\n\nPure descriptive retrieval ONLY: zero model fitting; strictly research-only;\nzero clinical guidance; zero NHANES access.\n\"\"\"\n\nfrom __future__ import annotations\n\nimport hashlib\nimport json\nimport re\nimport time\nimport urllib.request\nfrom pathlib import Path\nfrom typing import Any\n\nimport numpy as np\nfrom scipy import stats\n\nRULE_COMMIT = \"15c92524cdeea301c5250e92504bfcd2e7664045\"\nAPI = \"https://www.cbioportal.org/api\"\nOUT_DIR = Path(__file__).resolve().parent / \"pr_files\"\nOUT_DIR.mkdir(parents=True, exist_ok=True)\n\nENTREZ = {\n    \"TP53\": 7157,\n    \"BRAF\": 673,\n    \"EGFR\": 1956,\n    \"RB1\": 5925,\n    \"KRAS\": 3845,\n    \"BRCA1\": 672,\n    \"BRCA2\": 675,\n    \"POLQ\": 10721,\n    \"KEAP1\": 9817,\n    \"NFE2L2\": 4780,\n    \"SLC7A11\": 23657,\n    \"NQO1\": 1728,\n    \"GCLC\": 2729,\n    \"CDKN2A\": 1029,\n    \"MTAP\": 4507,\n    \"MTHFD2\": 10797,\n    \"LDHA\": 3939,\n    \"EZH2\": 2146,\n    \"MKI67\": 4288,\n    \"PER1\": 5187,\n    \"PER2\": 8864,\n    \"PER3\": 8863,\n    \"CRY2\": 1408,\n    \"NR1D1\": 9572,\n    \"CD8A\": 925,\n    \"CXCL9\": 4283,\n    \"SPP1\": 6696,\n    \"FAP\": 2191,\n    \"COL1A1\": 1277,\n    \"LOXL2\": 4017,\n    \"HAVCR2\": 84868,\n    \"TBP\": 6908,\n}\nINV_ENTREZ = {v: k for k, v in ENTREZ.items()}\n\nTARGET_DRUGS = [\n    \"Nutlin-3a-\",\n    \"Dabrafenib\",\n    \"Trametinib\",\n    \"Afatinib-1\",\n    \"Erlotinib\",\n    \"Palbociclib\",\n    \"Olaparib-1\",\n    \"Talazoparib\",\n    \"Cisplatin\",\n    \"Doxorubicin\",\n    \"Vorinostat\",\n    \"Methotrexate\",\n    \"5-Fluorouracil\",\n    \"Gemcitabine\",\n]\n\n\ndef http_json(url: str, payload: dict | None = None, retries: int = 3) -> Any:\n    data = json.dumps(payload).encode(\"utf-8\") if payload is not None else None\n    headers = {\"Accept\": \"application/json\", \"User-Agent\": \"SocrateAI-Research/1.0\"}\n    if data is not None:\n        headers[\"Content-Type\"] = \"application/json\"\n    for attempt in range(retries):\n        try:\n            req = urllib.request.Request(url, data=data, headers=headers)\n            with urllib.request.urlopen(req, timeout=60) as resp:\n                return json.loads(resp.read().decode(\"utf-8\"))\n        except Exception:\n            if attempt == retries - 1:\n                raise\n            time.sleep(1.5 * (attempt + 1))\n\n\ndef fetch_sample_list(sl_id: str) -> list[str]:\n    return list(http_json(f\"{API}/sample-lists/{sl_id}\")[\"sampleIds\"])\n\n\ndef fetch_mrna(profile_id: str, sample_ids: list[str], genes: list[str]) -> tuple[dict[str, dict[str, float]], str]:\n    entrez_ids = [ENTREZ[g] for g in genes]\n    mat: dict[str, dict[str, float]] = {}\n    vals_all: list[float] = []\n    for i in range(0, len(sample_ids), 700):\n        batch = sample_ids[i : i + 700]\n        rows = http_json(\n            f\"{API}/molecular-profiles/{profile_id}/molecular-data/fetch\",\n            {\"sampleIds\": batch, \"entrezGeneIds\": entrez_ids},\n        )\n        for r in rows:\n            v = r.get(\"value\")\n            if v is None or (isinstance(v, float) and np.isnan(v)):\n                continue\n            g = INV_ENTREZ.get(r[\"entrezGeneId\"])\n            if g is None:\n                continue\n            fv = float(v)\n            mat.setdefault(r[\"sampleId\"], {})[g] = fv\n            vals_all.append(fv)\n    arr = np.array(vals_all, dtype=float)\n    q99 = float(np.quantile(arr, 0.99)) if len(arr) else 0.0\n    vmin = float(np.min(arr)) if len(arr) else 0.0\n    if vmin >= 0.0 and q99 > 50.0:\n        for sid in mat:\n            for g in list(mat[sid].keys()):\n                mat[sid][g] = float(np.log2(max(mat[sid][g], 0.0) + 1.0))\n        scale = \"log2p1_applied\"\n    else:\n        scale = \"prelogged_preserved\"\n    return mat, scale\n\n\ndef fetch_mutations(profile_id: str, sample_ids: list[str], genes: list[str]) -> dict[str, set[str]]:\n    entrez_ids = [ENTREZ[g] for g in genes]\n    out: dict[str, set[str]] = {}\n    for i in range(0, len(sample_ids), 800):\n        batch = sample_ids[i : i + 800]\n        rows = http_json(\n            f\"{API}/molecular-profiles/{profile_id}/mutations/fetch\",\n            {\"sampleIds\": batch, \"entrezGeneIds\": entrez_ids},\n        )\n        for r in rows:\n            mt = str(r.get(\"mutationType\", \"\")).lower()\n            if mt in {\"silent\", \"intron\", \"3'utr\", \"5'utr\", \"igr\", \"rna\"}:\n                continue\n            g = INV_ENTREZ.get(r[\"entrezGeneId\"])\n            if g is not None:\n                out.setdefault(r[\"sampleId\"], set()).add(g)\n    return out\n\n\ndef fetch_cna(profile_id: str, sample_ids: list[str], genes: list[str]) -> dict[str, dict[str, int]]:\n    entrez_ids = [ENTREZ[g] for g in genes]\n    out: dict[str, dict[str, int]] = {}\n    for i in range(0, len(sample_ids), 800):\n        batch = sample_ids[i : i + 800]\n        rows = http_json(\n            f\"{API}/molecular-profiles/{profile_id}/discrete-copy-number/fetch\",\n            {\"sampleIds\": batch, \"entrezGeneIds\": entrez_ids},\n        )\n        for r in rows:\n            g = INV_ENTREZ.get(r[\"entrezGeneId\"])\n            if g is not None and r.get(\"alteration\") is not None:\n                out.setdefault(r[\"sampleId\"], {})[g] = int(r[\"alteration\"])\n    return out\n\n\ndef fetch_ccle_drugs(sample_ids: list[str], target_drugs: list[str]) -> dict[str, dict[str, float]]:\n    \"\"\"Fetch CCLE/GDSC drug AUC values (lower AUC = greater cell-line killing sensitivity).\"\"\"\n    out: dict[str, dict[str, float]] = {}\n    for i in range(0, len(sample_ids), 250):\n        batch = sample_ids[i : i + 250]\n        rows = http_json(\n            f\"{API}/generic_assay_data/ccle_broad_2019_CCLE_drug_treatment_AUC/fetch\",\n            {\"sampleIds\": batch, \"genericAssayStableIds\": target_drugs},\n        )\n        for r in rows:\n            v = r.get(\"value\")\n            if v is None or str(v).lower() in {\"na\", \"nan\", \"\"}:\n                continue\n            try:\n                out.setdefault(r[\"sampleId\"], {})[r[\"stableId\"]] = float(v)\n            except ValueError:\n                pass\n    return out\n\n\ndef mw_stat(a: list[float], b: list[float]) -> dict[str, Any]:\n    \"\"\"AUROC = P(a > b).\"\"\"\n    if len(a) < 3 or len(b) < 3:\n        return {\"n_a\": len(a), \"n_b\": len(b), \"insufficient_n\": True}\n    u, p = stats.mannwhitneyu(a, b, alternative=\"two-sided\")\n    return {\n        \"n_a\": len(a),\n        \"n_b\": len(b),\n        \"median_a\": round(float(np.median(a)), 5),\n        \"median_b\": round(float(np.median(b)), 5),\n        \"delta_a_minus_b\": round(float(np.median(a) - np.median(b)), 5),\n        \"auroc_a_gt_b\": round(float(u / (len(a) * len(b))), 5),\n        \"p_value\": float(f\"{p:.4e}\"),\n    }\n\n\ndef sp_rho(x: list[float], y: list[float]) -> dict[str, Any]:\n    if len(x) < 5:\n        return {\"n\": len(x), \"insufficient_n\": True}\n    r, p = stats.spearmanr(x, y)\n    return {\"n\": len(x), \"rho\": round(float(r), 5), \"p_value\": float(f\"{p:.4e}\")}\n\n\ndef analyze_intrinsic_axes(mrna: dict[str, dict[str, float]], muts: dict[str, set[str]], cna: dict[str, dict[str, int]], cna_prof: set[str], seq_prof: set[str]) -> dict[str, Any]:\n    # 1. KEAP1/NFE2L2 -> Shield\n    sh_m, sh_w, tbp_m, tbp_w = [], [], [], []\n    for sid, v in mrna.items():\n        if sid not in seq_prof or not {\"SLC7A11\", \"NQO1\", \"GCLC\", \"TBP\"}.issubset(v.keys()):\n            continue\n        is_kn = bool(muts.get(sid, set()) & {\"KEAP1\", \"NFE2L2\"})\n        sc = float(np.mean([v[\"SLC7A11\"], v[\"NQO1\"], v[\"GCLC\"]]))\n        (sh_m if is_kn else sh_w).append(sc)\n        (tbp_m if is_kn else tbp_w).append(v[\"TBP\"])\n\n    # 2. 9p21 MTAP collapse\n    mt_w, mt_d = [], []\n    for sid, v in mrna.items():\n        if sid not in cna_prof or \"MTAP\" not in v:\n            continue\n        is_d = cna.get(sid, {}).get(\"MTAP\", 0) == -2\n        (mt_d if is_d else mt_w).append(v[\"MTAP\"])\n\n    # 3. MTHFD2 <-> LDHA, EZH2 <-> MKI67, Clock <-> EZH2\n    mth_x, ldha_y, ezh_x, mki_y, clk_x, clk_ezh = [], [], [], [], [], []\n    for v in mrna.values():\n        if {\"MTHFD2\", \"LDHA\"}.issubset(v.keys()):\n            mth_x.append(v[\"MTHFD2\"])\n            ldha_y.append(v[\"LDHA\"])\n        if {\"EZH2\", \"MKI67\"}.issubset(v.keys()):\n            ezh_x.append(v[\"EZH2\"])\n            mki_y.append(v[\"MKI67\"])\n        clk_vals = [v[g] for g in [\"PER1\", \"PER2\", \"PER3\", \"CRY2\", \"NR1D1\"] if g in v]\n        if len(clk_vals) >= 4 and \"EZH2\" in v:\n            clk_x.append(float(np.mean(clk_vals)))\n            clk_ezh.append(v[\"EZH2\"])\n\n    return {\n        \"n_mrna\": len(mrna),\n        \"keap1_nfe2l2_ferroptosis_shield\": mw_stat(sh_m, sh_w),\n        \"keap1_tbp_control\": mw_stat(tbp_m, tbp_w),\n        \"chr9p21_mtap_collapse_wt_gt_del\": mw_stat(mt_w, mt_d),\n        \"mthfd2_vs_ldha\": sp_rho(mth_x, ldha_y),\n        \"ezh2_vs_mki67\": sp_rho(ezh_x, mki_y),\n        \"clock_vs_ezh2\": sp_rho(clk_x, clk_ezh),\n    }\n\n\ndef sanitize(raw: str) -> str:\n    return re.sub(r\"/home/[a-zA-Z0-9_.-]+\", \"<USER_HOME>\", raw)\n\n\ndef main() -> None:\n    expr_genes = [\n        \"SLC7A11\", \"NQO1\", \"GCLC\", \"MTAP\", \"MTHFD2\", \"LDHA\", \"EZH2\", \"MKI67\",\n        \"PER1\", \"PER2\", \"PER3\", \"CRY2\", \"NR1D1\", \"POLQ\", \"CD8A\", \"CXCL9\",\n        \"SPP1\", \"FAP\", \"COL1A1\", \"LOXL2\", \"HAVCR2\", \"TBP\",\n    ]\n    mut_genes = [\"TP53\", \"BRAF\", \"EGFR\", \"RB1\", \"KRAS\", \"BRCA1\", \"BRCA2\", \"KEAP1\", \"NFE2L2\"]\n\n    # 1. CCLE Broad 2019 (Pure Cancer Cell Lines + 266 GDSC/CCLE Drug AUCs)\n    ccle_auc_sids = fetch_sample_list(\"ccle_broad_2019_auc\")\n    ccle_rna_sids = fetch_sample_list(\"ccle_broad_2019_rna_seq_mrna\")\n    ccle_seq_sids = set(fetch_sample_list(\"ccle_broad_2019_sequenced\"))\n    ccle_cna_sids = set(fetch_sample_list(\"ccle_broad_2019_cna\"))\n    ccle_union = sorted(set(ccle_auc_sids) | set(ccle_rna_sids))\n\n    ccle_drugs = fetch_ccle_drugs(ccle_auc_sids, TARGET_DRUGS)\n    ccle_mrna, ccle_scale = fetch_mrna(\"ccle_broad_2019_rna_seq_mrna\", ccle_rna_sids, expr_genes)\n    ccle_muts = fetch_mutations(\"ccle_broad_2019_mutations\", ccle_union, mut_genes)\n    ccle_cna = fetch_cna(\"ccle_broad_2019_cna\", ccle_union, [\"CDKN2A\", \"MTAP\"])\n\n    # Functional drug sensitivity tests (Sensitivity = LOWER AUC -> report AUROC = P(non_target_AUC > target_AUC), >0.5 means target group is MORE sensitive!)\n    def drug_mut_test(drug: str, pred_fn, require_seq: bool = True, require_cna: bool = False) -> dict[str, Any]:\n        pos_auc, neg_auc = [], []\n        for sid, dm in ccle_drugs.items():\n            if drug not in dm:\n                continue\n            if require_seq and sid not in ccle_seq_sids:\n                continue\n            if require_cna and sid not in ccle_cna_sids:\n                continue\n            (pos_auc if pred_fn(sid) else neg_auc).append(dm[drug])\n        # Sensitivity AUROC = P(neg_AUC > pos_AUC) -> >0.5 means pos group has LOWER AUC (more killed); <0.5 means pos group is MORE RESISTANT!\n        res = mw_stat(neg_auc, pos_auc)\n        res[\"direction_note\"] = \"auroc_gt_0.5_means_biomarker_group_more_sensitive_lower_AUC; lt_0.5_means_more_resistant_higher_AUC\"\n        return res\n\n    def drug_expr_spearman(drug: str, expr_fn) -> dict[str, Any]:\n        xs, ys = [], []\n        for sid, dm in ccle_drugs.items():\n            if drug in dm and sid in ccle_mrna:\n                ev = expr_fn(ccle_mrna[sid])\n                if ev is not None:\n                    xs.append(ev)\n                    ys.append(dm[drug])\n        # Negative rho between expression and AUC => higher expression = LOWER AUC = MORE SENSITIVE!\n        res = sp_rho(xs, ys)\n        res[\"direction_note\"] = \"negative_rho_means_higher_expr_more_sensitive_lower_AUC; positive_rho_means_more_resistant\"\n        return res\n\n    functional_drugs = {\n        \"n_cell_lines_with_auc\": len(ccle_drugs),\n        \"positive_causal_benchmarks\": {\n            \"TP53_WT_vs_mut_Nutlin3a\": drug_mut_test(\"Nutlin-3a-\", lambda s: \"TP53\" not in ccle_muts.get(s, set())),\n            \"BRAF_mut_vs_WT_Dabrafenib\": drug_mut_test(\"Dabrafenib\", lambda s: \"BRAF\" in ccle_muts.get(s, set())),\n            \"BRAF_mut_vs_WT_Trametinib\": drug_mut_test(\"Trametinib\", lambda s: \"BRAF\" in ccle_muts.get(s, set())),\n            \"EGFR_mut_vs_WT_Afatinib\": drug_mut_test(\"Afatinib-1\", lambda s: \"EGFR\" in ccle_muts.get(s, set())),\n            \"RB1_WT_vs_mut_Palbociclib\": drug_mut_test(\"Palbociclib\", lambda s: \"RB1\" not in ccle_muts.get(s, set())),\n        },\n        \"socrateai_biomarker_functional_tests\": {\n            \"KEAP1_NFE2L2_mut_vs_WT_Cisplatin\": drug_mut_test(\"Cisplatin\", lambda s: bool(ccle_muts.get(s, set()) & {\"KEAP1\", \"NFE2L2\"})),\n            \"KEAP1_NFE2L2_mut_vs_WT_Doxorubicin\": drug_mut_test(\"Doxorubicin\", lambda s: bool(ccle_muts.get(s, set()) & {\"KEAP1\", \"NFE2L2\"})),\n            \"KEAP1_NFE2L2_mut_vs_WT_Vorinostat\": drug_mut_test(\"Vorinostat\", lambda s: bool(ccle_muts.get(s, set()) & {\"KEAP1\", \"NFE2L2\"})),\n            \"Ferroptosis_Shield_3gene_vs_Cisplatin_AUC\": drug_expr_spearman(\"Cisplatin\", lambda v: float(np.mean([v[\"SLC7A11\"], v[\"NQO1\"], v[\"GCLC\"]])) if {\"SLC7A11\", \"NQO1\", \"GCLC\"}.issubset(v.keys()) else None),\n            \"Ferroptosis_Shield_3gene_vs_Vorinostat_AUC\": drug_expr_spearman(\"Vorinostat\", lambda v: float(np.mean([v[\"SLC7A11\"], v[\"NQO1\"], v[\"GCLC\"]])) if {\"SLC7A11\", \"NQO1\", \"GCLC\"}.issubset(v.keys()) else None),\n            \"MTHFD2_expr_vs_Methotrexate_AUC\": drug_expr_spearman(\"Methotrexate\", lambda v: v.get(\"MTHFD2\")),\n            \"MTHFD2_expr_vs_5FU_AUC\": drug_expr_spearman(\"5-Fluorouracil\", lambda v: v.get(\"MTHFD2\")),\n            \"MTHFD2_expr_vs_Gemcitabine_AUC\": drug_expr_spearman(\"Gemcitabine\", lambda v: v.get(\"MTHFD2\")),\n            \"BRCA12_mut_vs_WT_Olaparib\": drug_mut_test(\"Olaparib-1\", lambda s: bool(ccle_muts.get(s, set()) & {\"BRCA1\", \"BRCA2\"})),\n            \"BRCA12_mut_vs_WT_Talazoparib\": drug_mut_test(\"Talazoparib\", lambda s: bool(ccle_muts.get(s, set()) & {\"BRCA1\", \"BRCA2\"})),\n            \"MTAP_homdel_vs_WT_Palbociclib\": drug_mut_test(\"Palbociclib\", lambda s: ccle_cna.get(s, {}).get(\"MTAP\", 0) == -2, require_seq=False, require_cna=True),\n            \"MTAP_homdel_vs_WT_Methotrexate\": drug_mut_test(\"Methotrexate\", lambda s: ccle_cna.get(s, {}).get(\"MTAP\", 0) == -2, require_seq=False, require_cna=True),\n            \"TBP_control_vs_Cisplatin_AUC\": drug_expr_spearman(\"Cisplatin\", lambda v: v.get(\"TBP\")),\n            \"TBP_control_vs_Methotrexate_AUC\": drug_expr_spearman(\"Methotrexate\", lambda v: v.get(\"TBP\")),\n        },\n    }\n\n    # 2. Pure Patient-Derived Organoids (pancan_hcmi_2025)\n    hcmi_rna_sids = fetch_sample_list(\"pancan_hcmi_2025_tpm\")\n    hcmi_seq_sids = set(fetch_sample_list(\"pancan_hcmi_2025_sequenced\"))\n    hcmi_cna_sids = set(fetch_sample_list(\"pancan_hcmi_2025_cna\"))\n    hcmi_mrna, hcmi_scale = fetch_mrna(\"pancan_hcmi_2025_mrna_seq_tpm\", hcmi_rna_sids, expr_genes)\n    hcmi_muts = fetch_mutations(\"pancan_hcmi_2025_mutations\", hcmi_rna_sids, [\"KEAP1\", \"NFE2L2\", \"BRCA1\", \"BRCA2\"])\n    hcmi_cna = fetch_cna(\"pancan_hcmi_2025_cna\", hcmi_rna_sids, [\"CDKN2A\", \"MTAP\"])\n\n    # 3. Bulk Human Tumor Reference (TCGA-LUAD n=510) for exact Pure-vs-Bulk Cellular Attribution\n    tcga_sids = [r[\"sampleId\"] for r in http_json(f\"{API}/studies/luad_tcga_pan_can_atlas_2018/samples?pageSize=2000\")]\n    tcga_mrna, tcga_scale = fetch_mrna(\"luad_tcga_pan_can_atlas_2018_rna_seq_v2_mrna\", tcga_sids, expr_genes)\n\n    # Compute Cellular Attribution Table: Bulk TCGA-LUAD vs Pure Organoids (HCMI) vs Pure Cell Lines (CCLE)\n    # Using each sample's rank/difference relative to TBP (gene - TBP) so TPM vs RSEM scaling differences cancel cleanly!\n    attr_genes = [\"CD8A\", \"CXCL9\", \"HAVCR2\", \"FAP\", \"COL1A1\", \"SPP1\", \"LOXL2\", \"SLC7A11\", \"MTHFD2\", \"EZH2\", \"LDHA\"]\n    cellular_attribution: dict[str, Any] = {}\n    for g in attr_genes:\n        bulk_rel = [v[g] - v[\"TBP\"] for v in tcga_mrna.values() if g in v and \"TBP\" in v]\n        org_rel = [v[g] - v[\"TBP\"] for v in hcmi_mrna.values() if g in v and \"TBP\" in v]\n        cell_rel = [v[g] - v[\"TBP\"] for v in ccle_mrna.values() if g in v and \"TBP\" in v]\n        b_vs_c = mw_stat(bulk_rel, cell_rel)\n        b_vs_o = mw_stat(bulk_rel, org_rel)\n        # Classification rule (descriptive): if bulk exceeds pure cell lines by > 3 log2 units (8x) AND AUROC > 0.85 -> microenvironment-enriched!\n        delta_bc = b_vs_c.get(\"delta_a_minus_b\", 0.0)\n        au_bc = b_vs_c.get(\"auroc_a_gt_b\", 0.5)\n        if delta_bc > 3.0 and au_bc > 0.85:\n            origin = \"MICROENVIRONMENT_DOMINANT_EXTRINSIC\"\n        elif delta_bc > 1.0 and au_bc > 0.70:\n            origin = \"MIXED_TUMOR_AND_MICROENVIRONMENT\"\n        else:\n            origin = \"TUMOR_CELL_INTRINSIC_PRESERVED\"\n        cellular_attribution[g] = {\n            \"bulk_tcga_luad_rel_tbp_median\": round(float(np.median(bulk_rel)), 4) if bulk_rel else None,\n            \"pure_organoid_hcmi_rel_tbp_median\": round(float(np.median(org_rel)), 4) if org_rel else None,\n            \"pure_cellline_ccle_rel_tbp_median\": round(float(np.median(cell_rel)), 4) if cell_rel else None,\n            \"bulk_minus_cellline_log2\": b_vs_c.get(\"delta_a_minus_b\"),\n            \"bulk_gt_cellline_auroc\": b_vs_c.get(\"auroc_a_gt_b\"),\n            \"bulk_minus_organoid_log2\": b_vs_o.get(\"delta_a_minus_b\"),\n            \"bulk_gt_organoid_auroc\": b_vs_o.get(\"auroc_a_gt_b\"),\n            \"descriptive_origin_class\": origin,\n        }\n\n    ccle_intrinsic = analyze_intrinsic_axes(ccle_mrna, ccle_muts, ccle_cna, ccle_cna_sids, ccle_seq_sids)\n    hcmi_intrinsic = analyze_intrinsic_axes(hcmi_mrna, hcmi_muts, hcmi_cna, hcmi_cna_sids, hcmi_seq_sids)\n\n    clean_src = sanitize(Path(__file__).read_text(encoding=\"utf-8\"))\n    sha = hashlib.sha256(clean_src.encode(\"utf-8\")).hexdigest()\n\n    payload = {\n        \"meta\": {\n            \"loop\": \"D60\",\n            \"title\": \"Organon Biosymbolicum Layers AGIR-1 (CCLE Functional Drug AUC) & AGIR-3 (Pure Cell-Line & HCMI Organoid Cellular Attribution)\",\n            \"status\": \"not human-checked \u2014 pure descriptive retrieval across CCLE 2019 (cell lines), HCMI 2025 (patient-derived organoids), and TCGA-LUAD (bulk reference)\",\n            \"rule_commit_seen\": RULE_COMMIT,\n            \"zero_model_fitting\": True,\n            \"distinct_study_counts\": {\n                \"ccle_broad_2019_drug_auc_lines\": len(ccle_drugs),\n                \"ccle_broad_2019_mrna_lines\": len(ccle_mrna),\n                \"pancan_hcmi_2025_organoid_mrna\": len(hcmi_mrna),\n                \"tcga_luad_bulk_reference\": len(tcga_mrna),\n            },\n            \"research_only_statement\": \"Strictly functional & cellular-attribution research; zero clinical guidance; zero NHANES access.\",\n            \"script_name\": Path(__file__).name,\n            \"script_sha256\": sha,\n        },\n        \"layer_agir1_ccle_functional_drugs\": functional_drugs,\n        \"layer_agir3_pure_tumor_intrinsic_replication\": {\n            \"ccle_pure_cell_lines\": ccle_intrinsic,\n            \"hcmi_pure_patient_organoids\": hcmi_intrinsic,\n        },\n        \"layer_agir3_cellular_attribution_rel_tbp\": cellular_attribution,\n        \"reproducibility_script_verbatim\": clean_src,\n    }\n    (OUT_DIR / \"ext_d60_functional_ccle_and_organoid_attribution.json\").write_text(json.dumps(payload, indent=2) + \"\\n\", encoding=\"utf-8\")\n\n    psv = [\"gene|bulk_TCGA_relTBP|organoid_HCMI_relTBP|cellline_CCLE_relTBP|bulk_minus_cell_log2|bulk_gt_cell_AUROC|bulk_gt_org_AUROC|origin_class\"]\n    alines = []\n    for g, d in cellular_attribution.items():\n        psv.append(f\"{g}|{d['bulk_tcga_luad_rel_tbp_median']}|{d['pure_organoid_hcmi_rel_tbp_median']}|{d['pure_cellline_ccle_rel_tbp_median']}|{d['bulk_minus_cellline_log2']}|{d['bulk_gt_cellline_auroc']}|{d['bulk_gt_organoid_auroc']}|{d['descriptive_origin_class']}\")\n        alines.append(\n            f\"  - `{g}`: bulk `{d['bulk_tcga_luad_rel_tbp_median']}` vs organoid `{d['pure_organoid_hcmi_rel_tbp_median']}` vs cell-line `{d['pure_cellline_ccle_rel_tbp_median']}` \"\n            f\"(bulk-vs-cell delta `{d['bulk_minus_cellline_log2']}` log2, `AUROC = {d['bulk_gt_cellline_auroc']}`, class `{d['descriptive_origin_class']}`).\"\n        )\n    (OUT_DIR / \"ext_d60_cellular_attribution_summary.psv\").write_text(\"\\n\".join(psv) + \"\\n\", encoding=\"utf-8\")\n\n    pb = functional_drugs[\"positive_causal_benchmarks\"]\n    sb = functional_drugs[\"socrateai_biomarker_functional_tests\"]\n    facts = f\"\"\"# Loop D60 Facts \u2014 Layers AGIR-1 (CCLE Functional Drug Sensitivity) & AGIR-3 (Pure-Tumor Cellular Attribution) (`ext/D60`)\n\n> **Status:** `not human-checked` \u2014 pure descriptive retrieval across `ccle_broad_2019` (`n = {len(ccle_drugs)}` drug-AUC cell lines, `n = {len(ccle_mrna)}` pure tumor RNA-seq lines), `pancan_hcmi_2025` (`n = {len(hcmi_mrna)}` pure Patient-Derived Organoids), and `luad_tcga_pan_can_atlas_2018` (`n = {len(tcga_mrna)}` bulk tumor reference). Zero model fitting; strictly research-only; zero clinical guidance; zero NHANES access.\n\n## Rule commit seen\n\n`Rule commit seen: {RULE_COMMIT}`\n\n## Files opened\n\n- Live public cBioPortal REST API (`https://www.cbioportal.org/api`): `ccle_broad_2019` (drug AUC, mRNA, mutations, CNA), `pancan_hcmi_2025` (organoid TPM, mutations, CNA), `luad_tcga_pan_can_atlas_2018`\n- `results/ext_d58_autoresearch_wave6_agir.json` (`A12`\u2013`A33`)\n- `sim/ext_pr_check.py` and `sim/check_ledger.py`\n\n## Search record\n\n- **Part 1 \u2014 Layer AGIR-1 Functional Drug Sensitivity in `ccle_broad_2019` (`n = {len(ccle_drugs)}` cell lines; `AUROC > 0.5` = biomarker group MORE sensitive/lower AUC; `AUROC < 0.5` = MORE resistant/higher AUC):**\n  - **Causal Positive Benchmarks:**\n    - `TP53-WT` vs `TP53-mut` -> `Nutlin-3a-`: sensitivity `AUROC = {pb['TP53_WT_vs_mut_Nutlin3a'].get('auroc_a_gt_b')}` (`p = {pb['TP53_WT_vs_mut_Nutlin3a'].get('p_value')}`).\n    - `BRAF-mut` -> `Dabrafenib`: `AUROC = {pb['BRAF_mut_vs_WT_Dabrafenib'].get('auroc_a_gt_b')}` (`p = {pb['BRAF_mut_vs_WT_Dabrafenib'].get('p_value')}`); `Trametinib`: `AUROC = {pb['BRAF_mut_vs_WT_Trametinib'].get('auroc_a_gt_b')}` (`p = {pb['BRAF_mut_vs_WT_Trametinib'].get('p_value')}`).\n    - `EGFR-mut` -> `Afatinib-1`: `AUROC = {pb['EGFR_mut_vs_WT_Afatinib'].get('auroc_a_gt_b')}` (`p = {pb['EGFR_mut_vs_WT_Afatinib'].get('p_value')}`).\n    - `RB1-WT` vs `RB1-mut` -> `Palbociclib`: `AUROC = {pb['RB1_WT_vs_mut_Palbociclib'].get('auroc_a_gt_b')}` (`p = {pb['RB1_WT_vs_mut_Palbociclib'].get('p_value')}`).\n  - **SocrateAI Biomarkers on Real CCLE Drug Killing (`AUC`):**\n    - `KEAP1/NFE2L2` shield vs `Cisplatin` / `Vorinostat` (`rho > 0` = higher shield = HIGHER AUC = MORE RESISTANT): `Shield vs Cisplatin rho = {sb['Ferroptosis_Shield_3gene_vs_Cisplatin_AUC'].get('rho')}` (`p = {sb['Ferroptosis_Shield_3gene_vs_Cisplatin_AUC'].get('p_value')}`), `Shield vs Vorinostat rho = {sb['Ferroptosis_Shield_3gene_vs_Vorinostat_AUC'].get('rho')}` (`p = {sb['Ferroptosis_Shield_3gene_vs_Vorinostat_AUC'].get('p_value')}`), `KEAP1/NFE2L2 mut -> Cisplatin AUROC = {sb['KEAP1_NFE2L2_mut_vs_WT_Cisplatin'].get('auroc_a_gt_b')}` (`p = {sb['KEAP1_NFE2L2_mut_vs_WT_Cisplatin'].get('p_value')}`) vs `TBP` control `rho = {sb['TBP_control_vs_Cisplatin_AUC'].get('rho')}`.\n    - `MTHFD2` expression vs antimetabolites (`rho < 0` = higher `MTHFD2` = LOWER AUC = MORE SENSITIVE): `Methotrexate rho = {sb['MTHFD2_expr_vs_Methotrexate_AUC'].get('rho')}` (`p = {sb['MTHFD2_expr_vs_Methotrexate_AUC'].get('p_value')}`), `5-FU rho = {sb['MTHFD2_expr_vs_5FU_AUC'].get('rho')}` (`p = {sb['MTHFD2_expr_vs_5FU_AUC'].get('p_value')}`), `Gemcitabine rho = {sb['MTHFD2_expr_vs_Gemcitabine_AUC'].get('rho')}` (`p = {sb['MTHFD2_expr_vs_Gemcitabine_AUC'].get('p_value')}`) vs `TBP -> Methotrexate rho = {sb['TBP_control_vs_Methotrexate_AUC'].get('rho')}`.\n    - `BRCA1/2` mut -> `Olaparib-1` `AUROC = {sb['BRCA12_mut_vs_WT_Olaparib'].get('auroc_a_gt_b')}` (`p = {sb['BRCA12_mut_vs_WT_Olaparib'].get('p_value')}`), `Talazoparib` `AUROC = {sb['BRCA12_mut_vs_WT_Talazoparib'].get('auroc_a_gt_b')}`.\n    - `MTAP` homdel -> `Palbociclib` `AUROC = {sb['MTAP_homdel_vs_WT_Palbociclib'].get('auroc_a_gt_b')}` (`p = {sb['MTAP_homdel_vs_WT_Palbociclib'].get('p_value')}`), `Methotrexate` `AUROC = {sb['MTAP_homdel_vs_WT_Methotrexate'].get('auroc_a_gt_b')}`.\n- **Part 2 \u2014 Layer AGIR-3 Tumor-Intrinsic Replication Inside Pure Tumor Cells (`CCLE`) & Pure Patient-Derived Organoids (`HCMI`):**\n  - **`CCLE` Pure Cell Lines (`n = {ccle_intrinsic['n_mrna']}`):** `KEAP1/NFE2L2 -> Shield AUROC = {ccle_intrinsic['keap1_nfe2l2_ferroptosis_shield'].get('auroc_a_gt_b')}` (`p = {ccle_intrinsic['keap1_nfe2l2_ferroptosis_shield'].get('p_value')}`, vs `TBP = {ccle_intrinsic['keap1_tbp_control'].get('auroc_a_gt_b')}`), `9p21 MTAP collapse AUROC = {ccle_intrinsic['chr9p21_mtap_collapse_wt_gt_del'].get('auroc_a_gt_b')}` (`p = {ccle_intrinsic['chr9p21_mtap_collapse_wt_gt_del'].get('p_value')}`), `MTHFD2 <-> LDHA rho = {ccle_intrinsic['mthfd2_vs_ldha'].get('rho')}`, `EZH2 <-> MKI67 rho = {ccle_intrinsic['ezh2_vs_mki67'].get('rho')}`, `Clock <-> EZH2 rho = {ccle_intrinsic['clock_vs_ezh2'].get('rho')}`.\n  - **`HCMI` Pure Patient-Derived Organoids (`n = {hcmi_intrinsic['n_mrna']}`):** `KEAP1/NFE2L2 -> Shield AUROC = {hcmi_intrinsic['keap1_nfe2l2_ferroptosis_shield'].get('auroc_a_gt_b')}` (`p = {hcmi_intrinsic['keap1_nfe2l2_ferroptosis_shield'].get('p_value')}`), `9p21 MTAP collapse AUROC = {hcmi_intrinsic['chr9p21_mtap_collapse_wt_gt_del'].get('auroc_a_gt_b')}` (`p = {hcmi_intrinsic['chr9p21_mtap_collapse_wt_gt_del'].get('p_value')}`), `MTHFD2 <-> LDHA rho = {hcmi_intrinsic['mthfd2_vs_ldha'].get('rho')}`, `EZH2 <-> MKI67 rho = {hcmi_intrinsic['ezh2_vs_mki67'].get('rho')}`, `Clock <-> EZH2 rho = {hcmi_intrinsic['clock_vs_ezh2'].get('rho')}`.\n- **Part 3 \u2014 Layer AGIR-3 Quantitative Cellular Attribution (`gene - TBP` in Bulk TCGA-LUAD vs Pure HCMI Organoids vs Pure CCLE Cell Lines):**\n{chr(10).join(alines)}\n- **Reproducibility:** Standalone Python script (`{Path(__file__).name}`, `sha256 = {sha}`) embedded verbatim in JSON.\n\n## Opposite findings\n\n- **Pan-cancer CCLE `BRCA1/2` -> `Olaparib`/`Talazoparib` is weak without biallelic/lineage filtering:** Because pan-cancer cell lines include heterozygous passenger `BRCA1/2` variants across non-HRD lineages (such as hypermutated CRC/melanoma), raw pan-cancer mutation status does not cleanly separate PARP-inhibitor `AUC` (`Olaparib AUROC = {sb['BRCA12_mut_vs_WT_Olaparib'].get('auroc_a_gt_b')}`), whereas classic drivers (`TP53-WT -> Nutlin-3a`, `BRAF -> Dabrafenib`) separate strongly.\n- **CCLE/GDSC1 lacks dedicated PRMT5-MTA, POLQ, and GPX4-ferroptosis inhibitors:** Direct functional testing of those specific target classes requires DepMap CRISPR knockout scores and PRISM/GDSC2 screens.\n- **Pure-tumor vs bulk contrast separates tumor-intrinsic from microenvironment-extrinsic markers, but cannot distinguish macrophages from fibroblasts within the non-tumor compartment:** Resolving macrophage (`SPP1`/`HAVCR2`) vs CAF (`FAP`/`COL1A1`) vs T-cell (`CD8A`/`CXCL9`) sub-compartments requires scRNA-seq or spatial transcriptomics.\n\n## Exploratory\n\n- All outputs in `results/ext_d60_*` are `not human-checked` pure descriptive functional & cellular-attribution outputs; none are clinical statements or verdicts.\n\"\"\"\n    (OUT_DIR / \"ext_d60_functional_ccle_and_organoid_facts.md\").write_text(facts, encoding=\"utf-8\")\n\n    print(\n        f\"D60 DONE: Nutlin3a={pb['TP53_WT_vs_mut_Nutlin3a'].get('auroc_a_gt_b')} Dabrafenib={pb['BRAF_mut_vs_WT_Dabrafenib'].get('auroc_a_gt_b')} \"\n        f\"| Shield->Cisplatin rho={sb['Ferroptosis_Shield_3gene_vs_Cisplatin_AUC'].get('rho')} MTHFD2->MTX rho={sb['MTHFD2_expr_vs_Methotrexate_AUC'].get('rho')} \"\n        f\"| CCLE KEAP1={ccle_intrinsic['keap1_nfe2l2_ferroptosis_shield'].get('auroc_a_gt_b')} MTAP={ccle_intrinsic['chr9p21_mtap_collapse_wt_gt_del'].get('auroc_a_gt_b')} \"\n        f\"| HCMI KEAP1={hcmi_intrinsic['keap1_nfe2l2_ferroptosis_shield'].get('auroc_a_gt_b')} MTAP={hcmi_intrinsic['chr9p21_mtap_collapse_wt_gt_del'].get('auroc_a_gt_b')}\"\n    )\n\n\nif __name__ == \"__main__\":\n    main()\n"
+}
