@@ -48,7 +48,7 @@ Spending money on a cloud VM is an owner-only decision (protocol section 5). The
 
 ## 3. Opening PRs for the ext branches (owner action; plan only)
 
-The draft said "All 18 branches (`ext/B4`, `ext/D3`-`ext/D19`) are already pushed to `origin` and verified `FORM OK`" and pointed to a script `create_all_18_prs.sh` in the writer's private scratch directory (not in this branch). Status on 2026-12-03 (reviewer, from `gh pr list`): PRs #2-#37 are merged, only PR #1 is open; D19-D25 have no PR. Creating PRs is the owner's decision; no command is given here. The `FORM OK` claim is writer-reported for the `ext_d19_*` files only (see facts file).
+The draft said "All 18 branches (`ext/B4`, `ext/D3`-`ext/D19`) are already pushed to `origin` and verified `FORM OK`" and pointed to a script `create_all_18_prs.sh` in the writer's private scratch directory (not in this branch). Status on 2026-12-03 (reviewer, from `gh pr list`): PRs #2-#37 are merged, PR #1 was the only open PR at that time; on 2026-12-03 draft PRs #38 to #50 (D10, D13 to D25) were opened and #1 and #38 to #50 are open. Creating PRs is the owner's decision; no command is given here. The `FORM OK` claim is writer-reported for the `ext_d19_*` files only (see facts file).
 
 ---
 

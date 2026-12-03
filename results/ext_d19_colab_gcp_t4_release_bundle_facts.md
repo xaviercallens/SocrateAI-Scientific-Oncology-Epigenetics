@@ -2,12 +2,12 @@ Written 2026-12-02 by parallel orchestrator; not human-checked.
 Rule commit seen: 22d4bb204a06f31ee8e859745a3f14d894b10b61
 
 ## Files opened
-- `/home/kalxav/SocrateAI-Scientific-Oncology-Epigenetics/tools/zenodo_new_version.py` (release convention check; named by the writer, not re-opened by the reviewer)
-- `/home/kalxav/SocrateAI-Scientific-Oncology-Epigenetics/sim/ext_pr_check.py` (mechanical PR gate)
-- `/home/kalxav/SocrateAI-Scientific-Oncology-Epigenetics/sim/check_ledger.py` (ledger integrity check)
-- `/home/kalxav/.gemini/antigravity-cli/brain/f4fdd8ed-ef87-4a98-8c5b-5e7270753039/scratch/d18_payload/pr_files/ext_d18_master_pr_registry.json`
-- `/home/kalxav/.gemini/antigravity-cli/brain/f4fdd8ed-ef87-4a98-8c5b-5e7270753039/scratch/d12_payload/d12_colab_t4_notebook.ipynb`
-- `/home/kalxav/.gemini/antigravity-cli/brain/f4fdd8ed-ef87-4a98-8c5b-5e7270753039/scratch/synthesis_book/SocrateAI_Synthese_FR.pdf` & `SocrateAI_Synthesis_EN.pdf`
+- `<repo>/tools/zenodo_new_version.py` (release convention check; named by the writer, not re-opened by the reviewer)
+- `<repo>/sim/ext_pr_check.py` (mechanical PR gate)
+- `<repo>/sim/check_ledger.py` (ledger integrity check)
+- `<writer-scratch>/scratch/d18_payload/pr_files/ext_d18_master_pr_registry.json`
+- `<writer-scratch>/scratch/d12_payload/d12_colab_t4_notebook.ipynb`
+- `<writer-scratch>/scratch/synthesis_book/SocrateAI_Synthese_FR.pdf` & `SocrateAI_Synthesis_EN.pdf`
 
 ## Search record
 - Writer-reported SHA-256 digests and page counts of both Tectonic-compiled synthesis PDFs (the PDFs are not in this branch) (`37` pages FR, `34` pages EN; `0` LaTeX errors, `0` overfull margin warnings).
@@ -24,7 +24,7 @@ Rule commit seen: 22d4bb204a06f31ee8e859745a3f14d894b10b61
 ## Corrections after review (2026-12-03)
 Reviewer: Claude Sonnet 5.5 (parallel-session correction pass); not human-checked. Rule commit seen unchanged (22d4bb2); `origin/main` at 0e01a9d when checked.
 - `.md` section 2 Option B: removed the runnable `gcloud compute instances create/ssh/stop` block and the runner call; replaced with owner-only plan text. Reason: spending is owner-only, and `d12_cellgemma_phase2_runner.py` is in no branch (D12 facts: writer's local staging). Flagged the CLI mismatch: removed draft used `--out-dir`, the D12 facts and notebook cell 10 use `--panel/--checkpoint/--output`.
-- `.md` section 3: removed the `gh auth` / `create_all_18_prs.sh` commands (script is in the writer's scratch, not in the branch). Status as of 2026-12-03 from `gh pr list`: PRs #2-#37 MERGED, #1 OPEN, D19-D25 no PR. MATCH with caller's finding.
+- `.md` section 3: removed the `gh auth` / `create_all_18_prs.sh` commands (script is in the writer's scratch, not in the branch). Status as of 2026-12-03 from `gh pr list`: PRs #2-#37 MERGED, #1 OPEN; later the same day draft PRs #38 to #50 were opened for D10, D13 to D25 (D19 is #44). The 'no PR' wording was true only at the first check.
 - `.md` section 4: removed `gh release create v6.0-research` and the `zenodo_new_version.py` step; now owner-only plan text. Release check: `git tag` and `git ls-remote --tags origin` show latest `v1.8.1`; no `v6.0-research` exists.
 - `.md` and `.json` and `.psv`: removed the personal name of a physician reviewer; now "a clinician reviewer designated by the owner".
 - Cost and time ("15-25 minutes", "$0.11-$0.35") relabelled UNMEASURED ESTIMATE (`.md` and `.json`): no run and no price quote exists.
@@ -33,3 +33,4 @@ Reviewer: Claude Sonnet 5.5 (parallel-session correction pass); not human-checke
 - Merged D12 corrections (2026-12-02) say only 3 of 12 Axis 2B rows are usable as written; the "23/45 native-control perturbations run out of the box" figure is writer-reported and inherits that caveat; not recomputed.
 - JSON: `gh_pr_create_cmd` keys renamed `gh_pr_create_text_historical_not_to_run`; owner-action strings and cost/time fields edited; key `corrections_after_review_2026_12_03` added. JSON reloaded OK; PSV keeps 7 fields on every row.
 - Not fixable by editing: the PDFs, runner, panel spec, notebook run, `create_all_18_prs.sh` do not exist in the branch; the 40-row VERIFICATION-SHEET and 35-theorem counts were not re-counted.
+- Second pass (2026-12-03, after independent re-check): stale 'no PR' and 'only 1 open' statements updated (draft PRs #38 to #50 exist); the 17 historical `gh pr create` command strings in the JSON were replaced by a one-line note (key name unchanged); absolute host paths replaced by `<repo>` and `<writer-scratch>`.
