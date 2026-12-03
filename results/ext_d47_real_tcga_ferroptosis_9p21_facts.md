@@ -9,7 +9,7 @@
 ## Files opened
 
 - Live public cBioPortal REST API (`https://www.cbioportal.org/api`) PanCanAtlas 2018 studies: `luad`, `lusc`, `kirc`, `gbm`, `paad`, `skcm`, `blca`
-- `results/ext_d46_autoresearch_wave3_disruptive.json` (Wave-3 screening candidates `X01`, `X02`, `X12`, `X13`)
+- `results/ext_d46_autoresearch_wave3_screened.json` (Wave-3 screening candidates `X01`, `X02`, `X12`, `X13`)
 - `sim/ext_pr_check.py` and `sim/check_ledger.py`
 
 ## Search record
@@ -24,7 +24,7 @@
   - `Melanoma` (`n = 367`): prevalence `0.1962`, co-del `0.6161`, `MTAP` collapse `AUROC = 0.92891`, immune-cold `AUROC = 0.54068` (`p = 0.28465`).
   - `Bladder` (`n = 404`): prevalence `0.2624`, co-del `0.8217`, `MTAP` collapse `AUROC = 0.96989`, immune-cold `AUROC = 0.54774` (`p = 0.14428`).
   - `Lung` (`n = 507`): prevalence `0.1223`, co-del `0.7209`, `MTAP` collapse `AUROC = 0.9569`, immune-cold `AUROC = 0.5153` (`p = 0.69653`).
-- **Reproducibility:** Complete standalone Python script (`run_d47_real_tcga_ferroptosis_9p21_mtap.py`, `sha256 = 281c02b8a7ea0c27a5e2fdaa3ec1d257101f8082ecbed357339656bea5dcc95d`) embedded verbatim in JSON.
+- **Reproducibility:** Complete standalone Python script (`run_d47_real_tcga_ferroptosis_9p21_mtap.py`, `sha256 = 13619600f63ee397206881cc916b3bbb5bfeb2c8525a60875e90dba654e26e35`) embedded verbatim in JSON.
 
 ## Opposite findings
 
@@ -35,3 +35,10 @@
 ## Exploratory
 
 - All outputs in `results/ext_d47_*` are `not human-checked` pure descriptive retrieval outputs; none are verdicts or clinical statements.
+
+## Corrections after review (2026-12-03)
+
+Re-checked by independent read-only reviewers (own recomputation from the public sources, GET-only) and the main session. None of this is a verdict.
+- Live values recomputed by a reviewer and matching: LUAD shield AUROC 0.90353 (SLC7A11 0.85831, TBP control 0.5043), LUSC 0.89555, KIRC vs LUAD ACSL4 0.45226; 9p21 homozygous deletion prevalence and MTAP collapse AUROC per organ (GBM 0.3851/0.92173, Pancreas 0.2102/0.91853, Melanoma 0.1962/0.92891, Bladder 0.2624/0.96989, Lung 0.1223/0.9569); sum of n = 1,602. The cohorts are 7 distinct studies and 8 analyses (LUAD is reused).
+- Near-circular by construction: the 'shield' is the mean of SLC7A11, NQO1 and GCLC (NFE2L2 targets) against KEAP1/NFE2L2 mutation of any call; MTAP mRNA against the same gene's GISTIC -2 call. The 'immune-cold' score (CXCL9, CD8A, IFNG) is purity-confounded and unadjusted; groups are small (37-106), so a null is not absence. GISTIC -2 is taken as homozygous deletion. No multiple-testing correction.
+- The 'Opposite findings' text was hand-edited and differs from the embedded script's template; the 'embedded verbatim reproduces' claim covers the numbers only. An identity-derived string was removed from the script and its sha256 updated.
