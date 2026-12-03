@@ -63,8 +63,8 @@ All live NCBI queries and synthetic simulations executed on `2026-12-02`:
 3. The synthetic values were computed without confounding, recall error on quit age or competing mortality; real data could differ in either direction. This was not examined.
 
 ## Exploratory
-Not requested, exploratory (cannot change any frozen rule):
-- Hypothesis only: if the `S2` synthetic values hold under a reproducible script, then mortality-only comparisons of the two relaxation forms would need much larger event counts than the `500` to `3,000` simulated, and cellular data (for example `U3`, Yoshida 2020) or pooled lung tables (Pirie 2013, Park 2024, Reitsma 2020) might carry more information. This was not tested here and is not a recommendation about `S5` or any frozen test.
+Not requested, exploratory (cannot change any registered rule):
+- Hypothesis only: if the `S2` synthetic values hold under a reproducible script, then mortality-only comparisons of the two relaxation forms would need much larger event counts than the `500` to `3,000` simulated, and cellular data (for example `U3`, Yoshida 2020) or pooled lung tables (Pirie 2013, Park 2024, Reitsma 2020) might carry more information. This was not tested here and is not a recommendation about `S5` or any registered test.
 
 ## Corrections after review (2026-12-03)
 - Part B retitled and relabelled as a synthetic exploratory computation, reproducible only from a scratch script not in this branch; its numbers are marked writer-reported, unverified. The statement in the header that no model was fitted was narrowed: Part B fits a rival (`constrelax`) to constructed regimes.
