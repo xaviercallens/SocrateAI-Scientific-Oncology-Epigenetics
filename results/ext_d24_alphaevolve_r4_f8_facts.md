@@ -108,7 +108,7 @@ Synthetic-model caveats and limits (all writer-reported simulation outputs, unve
 5. Raw vs correlation-normalised joint FIM: `raw_cond = 1,296,598.85` (JSON) vs `corr_cond = 4,483.33`; the ratio `150,058.9 / 4,483.3 = 33.5` compares `F8a` with `F8c`. The `I_epi ~ 4e5` and `I_surv ~ 0.4–5e3` magnitudes were not found in the JSON and are unverified.
 
 ## Exploratory
-Not requested, exploratory (cannot change any frozen rule). Hypotheses only, about a synthetic model; no recommendation on any frozen test:
+Not requested, exploratory (cannot change any registered rule). Hypotheses only, about a synthetic model; no recommendation on any registered test:
 - Hypothesis: because the synthetic bulk-array variants were poorly identified, a design using single-molecule long-read methylation (`MM/ML` tags retained, `.claude/skills/pacsomatic/SKILL.md`) might be more informative about two-component versus unimodal epiallele distributions. Stage 1 would compare a 2-component mixture with a unimodal rival (`N >= 30` donors at `K >= 20x` was the synthetic setting); stage 2 would relate a per-donor switch fraction `p_high_i` to clonal growth (`g_high > g_low`), with `N >= 250–500` events or deeper targeted coverage in the synthetic setting. Whether real data behave like the synthetic model is unknown. This is not a pre-registration and not a plan for `S5` or `E51`.
 
 ## Corrections after review (2026-12-03)
