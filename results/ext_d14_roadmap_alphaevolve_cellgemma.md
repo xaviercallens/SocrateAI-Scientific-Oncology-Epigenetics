@@ -15,13 +15,13 @@ Research infrastructure and hypothesis generation only (layers/POLICY.md). Zero 
 
 ---
 
-## 1. Closed-Loop Scientific Architecture (Pre-Freeze Firewall -> Sandbox -> External Governance)
+## 1. Closed-Loop Scientific Architecture (Pre-Registration Firewall -> Sandbox -> External Governance)
 
-SocrateAI strictly separates **Phase-I Prior Grounding & Outcome-Blind Mechanism Discovery** from **Post-Freeze Registered Cohort Evaluation** (`program/PARALLEL-SESSION-PROTOCOL.md` Rule P0, `program/LOOP.md`, `layers/POLICY.md`).
+SocrateAI strictly separates **Phase-I Prior Grounding & Outcome-Blind Mechanism Discovery** from **Post-Registration Registered Cohort Evaluation** (`program/PARALLEL-SESSION-PROTOCOL.md` Rule P0, `program/LOOP.md`, `layers/POLICY.md`).
 
 ```text
 ┌──────────────────────────────────────────────────────────────────────────────────────────┐
-│ STAGE S0: EMPIRICAL DATASETS & INSTITUTIONAL MCP GROUNDING (CPU-ONLY, PRE-FREEZE)        │
+│ STAGE S0: EMPIRICAL DATASETS & INSTITUTIONAL MCP GROUNDING (CPU-ONLY, PRE-REGISTRATION)        │
 │  • MCP (HTTP 200): embl-ebi-intact (25 tools, exact_id), embl-ebi-ols4 (12), OT (5)      │
 │  • Genomics: gnomAD v4, PGS Catalog (multi-ancestry), MSK-MET (25,775), ENCODE, DisProt  │
 │  • DeepMind Structural/Reg: AlphaFold DB v6 (DisProt-checked), AlphaGenome GRCh38 URLs   │
@@ -43,7 +43,7 @@ SocrateAI strictly separates **Phase-I Prior Grounding & Outcome-Blind Mechanism
 │  • E4: Synthetic healthy-tissue unit fixtures (U1-U9) + 6/6 planted-fault harness        │
 └───────────────────────────────────────────┬──────────────────────────────────────────────┘
                  ▲                          ▼ (OWNER GATE: protocol/PREREG-*.md commit)
-                 │   [Anti-Roadmap & VOI Feedback on REFUTED / UNINFORMATIVE / Collinear]
+                 │   [Anti-Roadmap & VOI Feedback on contradicted / UNINFORMATIVE / Collinear]
 ┌────────────────┴─────────────────────────────────────────────────────────────────────────┐
 │ STAGE S3: PRE-REGISTERED EXTERNAL VALIDATION & GOVERNANCE (MAIN SESSION + HUMAN REVIEW)  │
 │  • Controls-first single-shot reads on locked/external cohorts (NHANES/SEER/UKB/TOPMed)  │
@@ -143,16 +143,16 @@ Every item below is a **proposal to deprioritise**, not a decision. The evidence
 - **Wave 4 Hooks:** `ext/D12-cellgemma-phase2-k562-hepg2-panel` (`da91f7b`)
 - **Measurable Objectives:**
   - Verify 4-bit NF4 vs BF16 reference parity of google/cellgemma-e4b on a fixed panel of >=20 perturbations spanning high-generalization decoders (tahoe, emeraldbay, tisch, hepg2, rpe1).
-  - Run Phase-I virtual-cell perturbation screens for SocrateAI epigenetic/clonal/immune targets (DNMT1/3A/3B, TET2, SETD2, EZH2, TP53, KRAS, B2M/HLA-A/GPNMB) strictly BEFORE any real outcome freeze.
+  - Run Phase-I virtual-cell perturbation screens for SocrateAI epigenetic/clonal/immune targets (DNMT1/3A/3B, TET2, SETD2, EZH2, TP53, KRAS, B2M/HLA-A/GPNMB) strictly BEFORE any real outcome owner decision to lock.
   - Emit SHA-256-stamped PerturbationPriorSpec JSON bundles through the D5 Prior Bridge, applying Mean-Shift Baseline shrinkage (|z|>=2.0 AND |delta LFC|>=0.15, bounded log_effect in [-1.0, +1.0]).
   - Cross-link Wave 4 ext/D12 GPU pilot outputs and empirical NF4 fidelity diagnostics upon Wave 4 assembly.
 - **Hard Kill-Criteria:**
   - 4-bit NF4 vs BF16 Pearson correlation on top-200 DE genes < 0.95 OR sign-flip rate on significant genes > 5% -> ABORT 4-bit NF4 on 16 GB T4 and require >=24 GB BF16/8-bit GPU.
   - Zero perturbations clear the Mean-Shift Baseline rival gate (|z|>=2.0 & |delta LFC|>=0.15) on high-generalization decoders (Pearson Delta >= 0.40) -> shrink all virtual-cell priors to log_effect = 0.0 and mark CellGemma UNINFORMATIVE for that perturbation class.
   - Any perturbation uses a decoder split with official Pearson Delta < 0.30 (10/32 splits in D5) without an explicit LOW_DECODER_GENERALIZATION flag -> REJECT prior bundle.
-- **Owner Gates (Mandatory Halt):** Freeze of Phase-I CellGemma prior JSON before any pre-registration; GPU compute budget sign-off for BF16/A10G fallback if NF4 parity fails
+- **Owner Gates (Mandatory Halt):** Owner decision on locking the Phase-I CellGemma prior JSON before any pre-registration; GPU compute budget sign-off for BF16/A10G fallback if NF4 parity fails
 
-### Phase 3 — `GOAL-P3`: AlphaEvolve Round 3 (F6/F7/U1 + Survivors F1/F3/F4_PairedMeth), Strict Lean 4 Proofs & Site-Specific P0 Design
+### Phase 3 — `GOAL-P3`: AlphaEvolve Round 3 (F6/F7/U1 + Survivors F1/F3/F4_PairedMeth), Lean 4 statements (not compiled by the reviewer) & Site-Specific P0 Design
 - **Owner Track:** Autonomous Evolution Sandbox (LOOP-R3-F6F7U1) + Formal Proof Track
 - **Compute / GPU Requirement:** CPU-only (0 GB VRAM; multi-core SciPy DOP853 + Lean 4 toolchain)
 - **Dependencies:** GOAL-P1, GOAL-P2
@@ -178,10 +178,10 @@ Every item below is a **proposal to deprioritise**, not a decision. The evidence
   - OWNER-GATED PLAN only, no command and no read is authorised by this document: any single-shot read (after the owner registers a test) for Phase 3 survivors (F1, F3, F4_PairedMeth, site-specific lung/colon/prostate models) on locked held-out cohorts (NHANES locked control, SEER/NORDCAN, UKB/TOPMed/All of Us aggregate exports).
   - Achieve GL4 (first FITTED slot beyond colorectal via registered-test) and GL5 (first VALIDATED_EXTERNAL slot with independent human reviewer recorded in program/CLAIMS.psv).
   - Complete multi-ancestry calibration, subgroup discrimination, and harm/overdiagnosis audits required by layers/POLICY.md Rule 4 before any L5/L6 slot leaves specification status.
-  - Publish all outcomes — including REFUTED and UNINFORMATIVE verdicts — in FR and EN at equal rank with full reproducible regeneration commands.
+  - Publish all outcomes — including contradicted and uninformative outcomes — in FR and EN at equal rank with full reproducible regeneration commands.
 - **Hard Kill-Criteria:**
   - Pre-registered positive or negative control fails -> verdict is UNINFORMATIVE; main real outcome is NOT interpreted or promoted.
-  - Held-out discrimination/calibration fails pre-registered rival bar -> record REFUTED in program/CLAIMS.psv and archive mechanism as negative knowledge.
+  - Held-out discrimination/calibration fails pre-registered rival bar -> the owner decides how to record it in program/CLAIMS.psv and archive mechanism as negative knowledge.
   - Any L5/L6 slot lacks independent human review or multi-ancestry calibration -> HARD LOCK at specification/scenario-only status (layers/POLICY.md Rule 4).
 - **Owner Gates (Mandatory Halt):** Every status promotion above PRIOR (FITTED, VALIDATED_INTERNAL, VALIDATED_EXTERNAL); Every external cohort contact, DUA/application export, and publication; Independent human reviewer assignment and sign-off
 
@@ -235,7 +235,7 @@ Every item below is a **proposal to deprioritise**, not a decision. The evidence
   1. 2 GATE-E2-LEAN: Verify non-negative smoking shares (former >= never, former <= current), simplex bounds, and compile pinned-import Lean 4 theorems with #print axioms whitelist {propext, Classical.choice, Quot.sound}.
   1. 3 GATE-E3-P0: Run full-rank FIM (cond < 1e5), profile flatness (< 0.60), and Asimov P0 event-floor sweep (180/500/1200/3000) against C2 AND 1-param rival (require separation LR >= 3.84 at target cohort size).
   1. 4 GATE-E4-FAULTS: Validate against synthetic non-cancer healthy-tissue unit fixtures (U1/U2/U3/U4/U9b) and verify 6/6 planted faults caught.
-  1. 5 ARCHIVE-OR-PRUNE: Insert verified survivors into MAP-Elites archive; log pruned failures in Anti-Roadmap with exact numerical proof.
+  1. 5 ARCHIVE-OR-PRUNE: Insert verified survivors into MAP-Elites archive; log pruned failures in Anti-Roadmap with exact numerical record (writer-reported).
 - **Repair Policy:** Max 2 structural mutations per candidate family (e.g., excess-hazard refactor or paired-covariate upgrade). If profile_flat_frac >= 0.60 or rival separation LR < 3.84 persists across 2 mutations, prune permanently into Anti-Roadmap.
 - **Stop Conditions:** At least one Round 3 candidate clears E0-E4 + Lean 4 strict gate + Asimov P0 separation and enters MAP-Elites archive. | Two consecutive rounds produce zero new survivors (program/LOOP-GT7.md dry-round stop rule). | Any planted fault escapes detection -> IMMEDIATE HALT and harness repair.
 - **Owner Gates:** Pre-registration of surviving candidate (protocol/PREREG-*.md) | Approval to execute single-shot read on real cohort data
@@ -251,7 +251,7 @@ Every item below is a **proposal to deprioritise**, not a decision. The evidence
   1. 4 CALIBRATION-HARM: For any L5/L6 candidate, run multi-ancestry calibration, subgroup discrimination, and harm/overdiagnosis evaluation (layers/POLICY.md Rule 4).
   1. 5 HUMAN-SIGN-OFF: Record named independent human reviewer + date in program/CLAIMS.psv before promoting status to VALIDATED_EXTERNAL.
 - **Repair Policy:** No post-hoc tuning on read data. Any deviation requires a logged entry in protocol/AMENDMENTS.md marked exploratory and a fresh unseen cohort for confirmation.
-- **Stop Conditions:** Named independent human reviewer verifies external read -> slot promoted to VALIDATED_EXTERNAL (GL5 met). | Pre-registered control fails -> verdict locked as UNINFORMATIVE. | Primary endpoint fails rival bar -> verdict locked as REFUTED and published at equal rank.
+- **Stop Conditions:** Named independent human reviewer verifies external read -> slot promoted to VALIDATED_EXTERNAL (GL5 met). | Pre-registered control fails -> verdict locked as UNINFORMATIVE. | Primary endpoint fails rival bar -> verdict locked as contradicted and published at equal rank.
 - **Owner Gates:** Every cohort contact and data-use agreement | Every status promotion to FITTED, VALIDATED_INTERNAL, or VALIDATED_EXTERNAL | Every public release or FR/EN publication
 
 ---
@@ -267,7 +267,7 @@ To guarantee zero drift when Wave 4 finishes, the following two hooks are explic
 
 ## 7. Proposed Epistemic Guardrails (DRAFT, not adopted; owner decides) (`EG-01` – `EG-07`)
 
-| ID | Guardrail | Enforcement Mechanism | Verified Wave 1–3 Proof |
+| ID | Guardrail | Enforcement Mechanism | Writer-reported Wave 1–3 evidence |
 |---|---|---|---|
 | `EG-01` | Zero-Outcome-Leakage Synthetic Discovery (Rule P0) | AlphaEvolve E0 AST filter + disjoint ext/* branches; zero NHANES/SEER/patient outcomes touched before pre-registration commit on main. | D3 PF1_OutcomeLeak caught at E0; 6/6 D3 and 8/8 B4 planted faults caught. |
 | `EG-02` | Non-Clinical Research-Only & Zero Advice/Dosing Phrasing | sim/ext_pr_check.py regex lint + layers/core/validate.py + layers/POLICY.md Rules 1 and 4. | 0 matches to advice/dosing regex across all Wave 1-3 and D14 artifacts; L5/L6 locked to specifications until VALIDATED_EXTERNAL. |
