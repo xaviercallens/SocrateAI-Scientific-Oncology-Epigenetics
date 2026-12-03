@@ -14,9 +14,9 @@
 
 ## Search record
 
-- **Real Lean 4 `v4.36.0` 28-module composable library build (`lake build SocrateAI`):** exit code `0`, elapsed `4.878` s, `root_imports_count = 28`, `prior_27_modules_byte_identical = true`.
+- **Writer-reported Lean 4 `v4.36.0` 28-module composable library build (`lake build SocrateAI`):** exit code `0`, elapsed `4.878` s, `root_imports_count = 28`, `prior_27_modules_byte_identical = true`.
 - **Per-module `lake env lean` audit across all `28` modules:** `370`/`370` theorems checked (`350` prior + `20` new in `SocrateAI/DemeaningAnovaAndFdrBounds.lean`), `0` errors, `0` warnings on `SocrateAI/DemeaningAnovaAndFdrBounds.lean`, `0` duplicate wrappers, `0` `sorryAx`, `100%` `#print axioms` strictly within `Classical.choice`, `Quot.sound`, `propext`, total per-module compile time `73.109` s (`DemeaningAnovaAndFdrBounds.lean` compile time `2.355` s).
-- **Real Lean 4 kernel controls (`4`/`4` PASS):** `PC_positive_rfl`, `N1_sorry`, `N2_custom_axiom`, `N3_false_rfl`.
+- **Writer-reported Lean 4 kernel controls (`4`/`4` PASS):** `PC_positive_rfl`, `N1_sorry`, `N2_custom_axiom`, `N3_false_rfl`.
 - **Original structural theorems (`15/20`, zero duplicate wrappers):**
   - General `Finset` within-group demeaning (`finset_demeaned_sum_zero`, `finset_demeaned_orthogonal_const`, `finset_demeaned_shift_invariant`, `finset_anova_pythagorean_decomp`, `finset_anova_ssw_le_sst`, `finset_anova_ssb_le_sst`).
   - Multiple-testing theory (`bonferroni_scaled_sum_eq_alpha`, `bonferroni_p_lt_threshold_implies_adj_lt_alpha`, `bonferroni_strict_tightening`, `bh_threshold_strict_mono_in_rank`, `bh_threshold_bounds_unit_rank`, `bh_threshold_ge_bonferroni`, `bh_step_down_monotone_cap`).
@@ -31,3 +31,11 @@
 ## Exploratory
 
 - All outputs in `results/ext_d69_*` are `not human-checked` research-only formal outputs; none are verdicts or clinical statements.
+
+## Corrections after review (2026-12-03)
+
+Re-checked by an independent read-only reviewer (a language model) and the main session; not human-checked; none of this is a verdict. Where the body above and this section differ, this section holds.
+- Independent check: the embedded sha256 values recompute; the new module `SocrateAI/DemeaningAnovaAndFdrBounds.lean` contains no dangerous construct and compiles standalone on Lean v4.34.1 with `env -i`: exit 0, 0 errors, 0 warnings, 20 of 20 `#print axioms` within propext, Classical.choice, Quot.sound. The 27 prior-module hashes equal D65's audit (D49's known comment-only difference carried forward). The writer's v4.36.0 build, its 4.878 s elapsed time (consistent with a cached build) and the 4 kernel controls were not reproduced.
+- Classification: 15 of 20 are generic lemmas (within-group demeaning sums to zero and is shift-invariant, SST = SSW + SSB, Bonferroni and Benjamini-Hochberg bounds, two `Nat.sub` facts for deduplication). None is a property of a cancer model or constrains the data. The other 5 are `norm_num` comparisons of digits typed by the writer, with thresholds just past the observed values (0.62701 > 0.62, 0.35864 < 0.36, 0.78202 > 0.78, 0.70152 and 0.70685 > 0.70, 0.15647 < 0.16, 0.88854 > 0.88, -0.41102 < -0.4); they test nothing.
+- Two Part D inequalities are mis-captioned: `6/81 < 1/10` and `31/266 > 1/10` are ratios of hit counts and encode neither the Bonferroni alpha = 0.05 nor the BH q < 0.05 named in their docstrings. The raw Vorinostat value 0.41332 comes from D60 (on main), not D67.
+- Every other typed constant matches the D67 and D68 files, which were on unmerged branches at review time and are merged before this one. 'PROVED HERE' in the Lean docstring is the writer's wording; the source is left byte-identical so the hash stays valid.
