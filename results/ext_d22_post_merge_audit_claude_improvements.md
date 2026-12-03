@@ -94,7 +94,7 @@ index 7e9a36c..f5cd74f 100644
 3. **`scikit-survival` (`#16`) $\times$ `F6_WithinStratum` (`D13`/`D15`):**
    - `scikit-survival/SKILL.md` notes built-in competing risks are nonparametric cumulative incidence (no Fine-Gray regression). Couple this with `ext/D15`'s mandatory **within-cancer-type stratification** (preventing the `APC` Simpson sign reversal `0.871 -> 1.233`) and `E27`'s non-cancer frailty guard.
 4. **Apply Already-Merged `ext/B4` Patches (`PR #27`, `8444cc3`):**
-   - `results/ext_b4_unitval_hardening_patches.md` is now on `main`! The files are on `main` as proposals only: `tools/planted_fault_check.py` does not exist on `main` and nothing from B4 is wired into `tools/check_all.sh`. Whether to apply the diffs or the harness is an owner decision (the 4/4 `git apply` and 8/8 results are the B4 writer's, see `ext_b4_unitval_hardening_patches_facts.md`).
+   - `results/ext_b4_unitval_hardening_patches.md` is now on `main`. The files are on `main` as proposals only: `tools/planted_fault_check.py` does not exist on `main` and nothing from B4 is wired into `tools/check_all.sh`. Whether to apply the diffs or the harness is an owner decision (the 4/4 `git apply` and 8/8 results are the B4 writer's, see `ext_b4_unitval_hardening_patches_facts.md`).
 
 ---
 
@@ -104,7 +104,7 @@ index 7e9a36c..f5cd74f 100644
 - **Resolved: spot-check alert on `PR #34` (`ext/D7`), merged `71e8b37`.** The label was already fixed by the correction pass on that branch (merged D7 facts, 'Corrections after review (2026-12-02)'; on `main` `studies[6].label` is `Fabre_2022_Nature_CH` and `studies[8]` is `Mitchell_2022_Nature_HSC_Phylogeny`, PMIDs `35650444` and `35650442`: MATCH). Original alert as written at `07ab535`: In `results/ext_d7_u1_normal_tissue_clocks.json`, `studies[6]` contains the real `Fabre et al. 2022 Nature` record (`PMID:35650444`, `PMC9177423`, DOI `10.1038/s41586-022-04785-z`), but its string `label` field says `Mitchell_2022_Nature_HSC` (whereas `studies[8]` is the actual `Mitchell 2022 Nature` `PMID:35650442`, `PMC9177428`). All extracted text, PMIDs, and numbers are valid — simply note or rename `studies[6].label` to `Fabre_2022_Nature_CHIP` during/after merge.
 - **Lean 4 `v4.36.0` forward-compatibility (writer-reported `5/5` compile; the reviewer did not re-run Lean, so this is not reproduced; warning counts and `79/79` theorems for `ext/D21` are likewise the writer's, and kernel-verification wording applies only to what the writer's toolchain reported):**
   - `NetworkModel.lean` (`0` warns), `DualModel.lean` (`6` warns), `MethylationNecessity.lean` (`0` warns), `VerdictArithmetic.lean` (`0` warns), and `ToySwitch.lean` (`2` warns) reported as compiling on `Lean 4 v4.36.0`, alongside `10/10` modules (`79/79` theorems) of `ext/D21`.
-  - Note: `ext/D21` (`bf55571`) already includes the kernel-verified versions of all 5 `D17` modules plus 5 new deep modules (`79/79` total), a possible route for the owner; registration, `lean/` edits and tier promotion are owner-only.
+  - Note: `ext/D21` (`bf55571`) already includes versions of all 5 `D17` modules that the writer reports as compiled plus 5 new deep modules (`79/79` total), a possible route for the owner; registration, `lean/` edits and tier promotion are owner-only.
 
 ---
 

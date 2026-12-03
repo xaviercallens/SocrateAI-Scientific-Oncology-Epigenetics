@@ -2,13 +2,13 @@ Written 2026-12-02 by Antigravity parallel session; not human-checked.
 Rule commit seen: 07ab535d4836b58a503e0c8769bbe47d49e686ec
 
 ## Files opened
-- `/home/kalxav/SocrateAI-Scientific-Oncology-Epigenetics/.agents/skills.json`
-- `/home/kalxav/SocrateAI-Scientific-Oncology-Epigenetics/.agents/plugins/socrateai-biomed-mcp/mcp_config.json`
-- `/home/kalxav/SocrateAI-Scientific-Oncology-Epigenetics/.agents/plugins/socrateai-biomed-mcp/rules/AGENTS.md`
-- `/home/kalxav/SocrateAI-Scientific-Oncology-Epigenetics/.agents/plugins/socrateai-biomed-mcp/CHECKSUMS.sha256`
-- `/home/kalxav/SocrateAI-Scientific-Oncology-Epigenetics/.claude/skills/{pacsomatic,scikit-survival,statistical-power}/SKILL.md`
-- `/home/kalxav/SocrateAI-Scientific-Oncology-Epigenetics/results/ext_b3_hardening_facts.md`
-- `/home/kalxav/SocrateAI-Scientific-Oncology-Epigenetics/lean/{NetworkModel,DualModel,MethylationNecessity,VerdictArithmetic,ToySwitch}.lean`
+- `<repo>/.agents/skills.json`
+- `<repo>/.agents/plugins/socrateai-biomed-mcp/mcp_config.json`
+- `<repo>/.agents/plugins/socrateai-biomed-mcp/rules/AGENTS.md`
+- `<repo>/.agents/plugins/socrateai-biomed-mcp/CHECKSUMS.sha256`
+- `<repo>/.claude/skills/{pacsomatic,scikit-survival,statistical-power}/SKILL.md`
+- `<repo>/results/ext_b3_hardening_facts.md`
+- `<repo>/lean/{NetworkModel,DualModel,MethylationNecessity,VerdictArithmetic,ToySwitch}.lean`
 - Git refs `refs/remotes/pr/32`..`37` and `refs/remotes/origin/ext/D10..D21`
 
 ## Search record
@@ -44,3 +44,4 @@ Not verified or relabelled:
 - pacsomatic x `F4`/`F7b` and SymPy-before-power-sweep ideas relabelled exploratory hypotheses (the SymPy/D20 results are themselves writer-reported).
 - Removed promotional wording ('proved', 'kernel-verified', exclamation marks) and relabelled 'Recommended merge queue' as the writer's suggestion; merges, patch application, Lean promotion and registration are owner-only.
 - JSON keys renamed: `verified_owner_patches` -> `proposed_owner_patches`; `git_apply_check_on_07ab535` -> `..._writer_reported`; `lean4_v4_36_0_main_compatibility` -> `..._writer_reported`; added `review_status_2026_12_03`. PSV keeps 7 fields; JSON reloaded OK.
+- Second pass (2026-12-03): triage PSV statuses `UNOPENED_PR` replaced (draft PRs #38 to #50 now exist), 'kernel-verified' labels in the PSV and `.md` replaced by writer-reported wording, a leftover exclamation mark removed, absolute host paths replaced by placeholders.
