@@ -81,7 +81,8 @@
     "d7_brunner_liver_rate": 33.0,
     "d7_abascal_neuron_rate": 17.0,
     "d7_cagan_human_colon_rate": 47.12,
-    "d7_cagan_colibactin_pct": 21.0
+    "d7_cagan_colibactin_pct": 21.0,
+    "review_note_2026_12_03": "machado 1034/SD 70->820, brunner 1251, cagan 47.12 and 21% re-checked in PMC open-access text; hspc SD in facts text was 120, source says 70"
   },
   "loop_d13_trace": [
     {
@@ -605,9 +606,9 @@
           "min_n_aid_jump_p80": 20,
           "min_n_cirrhosis_jump_p80": 20,
           "min_n_neuron_vs_colon_p80": 20,
-          "asimov_lr_ref": 378.503,
           "min_rival_sep_lr": 47.027,
-          "ref_n": 120
+          "ref_n": 120,
+          "asimov_lr_sum_of_two_rival_lrs_not_an_lr": 378.503
         }
       },
       "E4": {
@@ -848,7 +849,8 @@
       "code_sha256": "301b7793b4ba94a6",
       "fim_cond": 192.72,
       "asimov_lr_ref": 55.538,
-      "min_rival_sep_lr": 55.339
+      "min_rival_sep_lr": 55.339,
+      "score_note": "writer-reported; formula in a script not in this branch; not reproducible; not comparable between cells"
     },
     "l1_normal_tissue_clonal_selection|k=1|moderate": {
       "candidate_id": "F7b_PairedClonePanel",
@@ -857,7 +859,8 @@
       "code_sha256": "3dd74f56304a7a7f",
       "fim_cond": 24438.89,
       "asimov_lr_ref": 943.547,
-      "min_rival_sep_lr": 6648.908
+      "min_rival_sep_lr": 6648.908,
+      "score_note": "writer-reported; formula in a script not in this branch; not reproducible; not comparable between cells"
     },
     "l1_somatic_mutation_clock|k=2|moderate": {
       "candidate_id": "U1ab_LinearPlusJumpClock",
@@ -865,8 +868,9 @@
       "score": 397.1898,
       "code_sha256": "11379d8ef53e72c5",
       "fim_cond": 2026.69,
-      "asimov_lr_ref": 378.503,
-      "min_rival_sep_lr": 47.027
+      "min_rival_sep_lr": 47.027,
+      "score_note": "writer-reported; formula in a script not in this branch; not reproducible; not comparable between cells; built on a sum of LRs against two different rivals (47.027 + 331.476)",
+      "asimov_lr_sum_of_two_rival_lrs_not_an_lr": 378.503
     }
   },
   "planted_faults": {
@@ -915,7 +919,7 @@
     "F6_CIN_Metastasis": {
       "lines": 39,
       "zero_sorry": true,
-      "source": "-- Auto-generated Lean 4 formal obligation by SocrateAI Stream D13 (not human-checked)\n-- Target gate: sim/lean_gate_file.py (targeted imports only; zero sorry/admit)\nimport Mathlib.Analysis.SpecialFunctions.ExpDeriv\n\nnamespace SocrateAI.F6_CIN_Metastasis\n\n/-- Strict positivity of within-stratum CIN metastatic transition rate. -/\ntheorem lam_met_pos (lam0 gamma f : Real) (hlam : 0 < lam0) :\n    0 < lam0 * Real.exp (gamma * f) :=\n  mul_pos hlam (Real.exp_pos (gamma * f))\n\n/-- Exact reduction to baseline stratum progression rate when gamma_cin = 0. -/\ntheorem reduces_to_baseline_at_zero (lam0 f : Real) :\n    lam0 * Real.exp ((0 : Real) * f) = lam0 := by\n  simp [Real.exp_zero]\n\n/-- Monotonicity of metastatic transition rate in CIN burden f when gamma >= 0. -/\ntheorem lam_met_mono_in_cin (lam0 gamma f1 f2 : Real)\n    (hlam : 0 <= lam0) (hgam : 0 <= gamma) (hf : f1 <= f2) :\n    lam0 * Real.exp (gamma * f1) <= lam0 * Real.exp (gamma * f2) := by\n  apply mul_le_mul_of_nonneg_left _ hlam\n  exact Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left hf hgam)\n\n/-- Stage-transition instantaneous hazard h = (mu_loc*S1 + mu_met*S2)/(S1 + S2) stays bracketed in [mu_loc, mu_met]. -/\ntheorem stage_hazard_bracket (mu_loc mu_met S1 S2 : Real)\n    (hmu : mu_loc <= mu_met) (hS1 : 0 <= S1) (hS2 : 0 <= S2) (hpos : 0 < S1 + S2) :\n    mu_loc <= (mu_loc * S1 + mu_met * S2) / (S1 + S2) \u2227\n    (mu_loc * S1 + mu_met * S2) / (S1 + S2) <= mu_met := by\n  constructor\n  \u00b7 rw [le_div_iff\u2080 hpos]\n    nlinarith\n  \u00b7 rw [div_le_iff\u2080 hpos]\n    nlinarith\n\n#print axioms lam_met_pos\n#print axioms reduces_to_baseline_at_zero\n#print axioms lam_met_mono_in_cin\n#print axioms stage_hazard_bracket\nend SocrateAI.F6_CIN_Metastasis\n"
+      "source": "-- Auto-generated Lean 4 formal obligation by SocrateAI Stream D13 (not human-checked)\n-- Target gate: sim/lean_gate_file.py (targeted imports only; zero sorry/admit)\nimport Mathlib.Analysis.SpecialFunctions.ExpDeriv\n\nnamespace SocrateAI.F6_CIN_Metastasis\n\n/-- Strict positivity of within-stratum CIN metastatic transition rate. -/\ntheorem lam_met_pos (lam0 gamma f : Real) (hlam : 0 < lam0) :\n    0 < lam0 * Real.exp (gamma * f) :=\n  mul_pos hlam (Real.exp_pos (gamma * f))\n\n/-- Exact reduction to baseline stratum progression rate when gamma_cin = 0. -/\ntheorem reduces_to_baseline_at_zero (lam0 f : Real) :\n    lam0 * Real.exp ((0 : Real) * f) = lam0 := by\n  simp [Real.exp_zero]\n\n/-- Monotonicity of metastatic transition rate in CIN burden f when gamma >= 0. -/\ntheorem lam_met_mono_in_cin (lam0 gamma f1 f2 : Real)\n    (hlam : 0 <= lam0) (hgam : 0 <= gamma) (hf : f1 <= f2) :\n    lam0 * Real.exp (gamma * f1) <= lam0 * Real.exp (gamma * f2) := by\n  apply mul_le_mul_of_nonneg_left _ hlam\n  exact Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left hf hgam)\n\n/-- Stage-transition instantaneous hazard h = (mu_loc*S1 + mu_met*S2)/(S1 + S2) stays bracketed in [mu_loc, mu_met]. -/\ntheorem stage_hazard_bracket (mu_loc mu_met S1 S2 : Real)\n    (hmu : mu_loc <= mu_met) (hS1 : 0 <= S1) (hS2 : 0 <= S2) (hpos : 0 < S1 + S2) :\n    mu_loc <= (mu_loc * S1 + mu_met * S2) / (S1 + S2) ∧\n    (mu_loc * S1 + mu_met * S2) / (S1 + S2) <= mu_met := by\n  constructor\n  · rw [le_div_iff₀ hpos]\n    nlinarith\n  · rw [div_le_iff₀ hpos]\n    nlinarith\n\n#print axioms lam_met_pos\n#print axioms reduces_to_baseline_at_zero\n#print axioms lam_met_mono_in_cin\n#print axioms stage_hazard_bracket\nend SocrateAI.F6_CIN_Metastasis\n"
     },
     "F7_AntagonisticCompetition": {
       "lines": 51,

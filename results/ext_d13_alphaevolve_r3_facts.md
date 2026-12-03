@@ -7,7 +7,7 @@ Hand-back facts, LOOP-D13 evolutionary repair log, E0-E4 gate tables, Lean 4 for
 ## Rule commit seen: 22d4bb204a06f31ee8e859745a3f14d894b10b61
 
 ## Files opened
-Stream D13 is `blind: no` (100% synthetic evolutionary sandbox anchored solely on verified published summary statistics from Waves 2–3). Files opened read-only:
+Stream D13 is `blind: no` (100% synthetic evolutionary sandbox anchored on published summary statistics (checked status: see 'Corrections after review')). Files opened read-only:
 1. Repository read-only gate check: `sim/ext_pr_check.py` (at `22d4bb204a06f31ee8e859745a3f14d894b10b61`)
 2. Scratch Wave-1/2 AlphaEvolve sandboxes: `d3_alphaevolve_f1_f5_sandbox.py`, `run_d8_alphaevolve_r2.py`, `d8_alphaevolve_r2_results.json`
 3. Scratch empirical summary anchors (read-only): `d6_mcp_disprot_intact_cbioportal.json` (`NOTCH1` `3.97%` vs `TP53` `48.30%` in MSK-MET), `d7_u1_normal_tissue_clocks.json` (`Machado 2022`, `Brunner 2019`, `Abascal 2021`, `Cagan 2022`, `Mitchell 2022`), and `d9_mskmet_civic_otmcp.json` (`MSK-MET 2021` `n=25,775`, `FGA` `1.904x` vs `TMB` `1.000x`, top-5 cancer strata).
@@ -60,8 +60,8 @@ Area-conserving 3-compartment replicator ODE (`W + N + P = 1`, max sum error `6.
 | 500 | `8.274` (0.820 / MC 0.825) | `39.67` | **2620.963** (1.000 / MC **1.000**) | **`18469.189`** |
 | 1,000 | `16.548` (0.982 / MC 0.950) | `79.339` | **5241.926** (1.000 / MC **1.000**) | **`36938.378`** |
 
-### Table 3 — `U1ab_LinearPlusJumpClock`: Continuous Post-Mitotic Clock (`U1a`) + Discrete State/Exposure Jump (`U1b`) (Resolving `U1 FAIL` & `U6`)
-Heteroscedastic multi-tissue single-cell/colony clock `M(a, d, s) = m0 + (r_const + r_div * d) * a + Delta_s * I_jump(s)` anchored on `D7` (`Mitchell 2022` `m0 = 55` birth SNVs; `Abascal 2021` `17`/yr post-mitotic neuron at `d=0`; `Cagan 2022` `47`/yr colon crypt at `d=30` & `21%` colibactin; `Machado 2022` `+1,034` SNV memory B-cell AID jump with SD `120 -> 820`; `Brunner 2019` `+1,251` SNV cirrhosis jump). DOP853 ODE error `0.0`.
+### Table 3 — `U1ab_LinearPlusJumpClock`: Continuous Post-Mitotic Clock (`U1a`) + Discrete State/Exposure Jump (`U1b`), synthetic
+Heteroscedastic multi-tissue single-cell/colony clock `M(a, d, s) = m0 + (r_const + r_div * d) * a + Delta_s * I_jump(s)` anchored on `D7` (`Mitchell 2022` `m0 = 55` birth SNVs; `Abascal 2021` `17`/yr post-mitotic neuron at `d=0`; `Cagan 2022` `47`/yr colon crypt at `d=30` & `21%` colibactin; `Machado 2022` `+1,034` SNV memory B-cell excess over HSPCs, SD `70` (HSPC) vs `820` (memory B); `Brunner 2019` `+1,251` SNV cirrhosis jump). DOP853 ODE error `0.0`.
 
 | Single Cells (`N`) | `FIM` Cond (`4/4`) | Unified `LR` vs `R_U1_PureLinear` (Asimov / MC 200w) | Unified `LR` vs `R_U6_DivisionOnly` (Asimov / MC 200w) |
 |---:|---:|---|---|
@@ -86,7 +86,9 @@ Heteroscedastic multi-tissue single-cell/colony clock `M(a, d, s) = m0 + (r_cons
 |---|---|---|---:|---:|---:|---:|---|
 | `l1_metastasis_progression|k=1|well_conditioned` | `F6_WithinStratum` | `F6` | `192.72` | `55.538` | `55.339` | **80.6363** | `301b7793b4ba94a6` |
 | `l1_normal_tissue_clonal_selection|k=1|moderate` | `F7b_PairedClonePanel` | `F7` | `24438.89` | `943.547` | `6648.908` | **4264.904** | `3dd74f56304a7a7f` |
-| `l1_somatic_mutation_clock|k=2|moderate` | `U1ab_LinearPlusJumpClock` | `U1ab` | `2026.69` | `378.503` | `47.027` | **397.1898** | `11379d8ef53e72c5` |
+| `l1_somatic_mutation_clock|k=2|moderate` | `U1ab_LinearPlusJumpClock` | `U1ab` | `2026.69` | not an LR: `378.503` = `47.027` + `331.476`, the SUM of two LRs against two different rivals | `47.027` | `397.1898` writer-reported, built on the summed term, NOT comparable with the other rows | `11379d8ef53e72c5` |
+
+The score formula is in a scratch script that is not in this branch, so none of the three scores can be reproduced or checked; they are writer-reported and are not comparable between rows or families (different `N`, different rivals, different quantities in the `Asimov LR` column; for `F7b` the rival-separation value `6648.908` is larger than its LR against the null `943.547`). Do not rank the archive cells by score.
 
 ### Table 5 — Planted-Fault Verification Suite (`7/7` Caught, `100%`)
 
@@ -115,14 +117,19 @@ All Wave-4 simulations and verification passes ran locally on `2026-12-02` with 
 
 ## Opposite findings
 Honest negative results, rejected variants, and structural ceilings discovered in Round 3:
-1. **Pan-cancer pooling destroys `F6_CIN_Metastasis` (`F6_PooledConfounded` REJECTED):** Ignoring cancer-type strata yields a superficially well-conditioned 2-parameter FIM (`cond = 127.26`), YET silently distorts `gamma_cin` by **`-23.16%`** (`3.227` vs `4.200`) and fabricates a spurious protective trunk-driver **`OR = 0.5667`** (true within-stratum `OR = 1.000`). Any future `S3` / `l1_metastasis_progression` pre-registration MUST enforce within-cancer-type stratification.
-2. **Unpaired cross-sectional precancerous clone area (`F7a_CrossSectionalOnly`) is unidentifiable at realistic donor sample sizes (REJECTED):** Observing only `TP53` clone area `P_i` without paired `NOTCH1` coverage `N_i` yields a **`72.7%` flat profile likelihood** at `N = 180` donors (`FIM cond = 78,092.79`, `MC power = 0.475`) and requires **`N = 500` donors** to reach `80%` power — far above real normal-esophagus/bronchus biopsy cohorts (`n ~ 9–50` donors). Measuring both clones in paired biopsies (`F7b_PairedClonePanel`) is strictly required to collapse the floor to `N = 30` donors.
+1. **In the synthetic set-up, pooling over cancer types changes the `F6` estimate (`F6_PooledConfounded` fails the writer's own gates):** Ignoring cancer-type strata yields a superficially well-conditioned 2-parameter FIM (`cond = 127.26`), YET silently distorts `gamma_cin` by **`-23.16%`** (`3.227` vs `4.200`) and fabricates a spurious protective trunk-driver **`OR = 0.5667`** (true within-stratum `OR = 1.000`). In the same synthetic set-up the within-stratum version did not show this.
+2. **Unpaired cross-sectional precancerous clone area (`F7a_CrossSectionalOnly`) had a flat profile likelihood at the donor counts simulated (fails the writer's own gate `E3`):** Observing only `TP53` clone area `P_i` without paired `NOTCH1` coverage `N_i` yields a **`72.7%` flat profile likelihood** at `N = 180` donors (`FIM cond = 78,092.79`, `MC power = 0.475`) and requires **`N = 500` donors** to reach `80%` power — the cohort sizes `n ~ 9–50` donors quoted for normal-esophagus/bronchus biopsies are writer-reported and unverified. In the synthetic set-up the paired version (`F7b_PairedClonePanel`) reached the gate at `N = 30` donors.
 3. **`F7b_PairedClonePanel` remains moderately conditioned (`FIM cond = 24,438.89`) and depends on non-saturated `N(a)` variation:** Even with paired `(N_i, P_i)` measurements, `ln(mu_P)` and `s_P` still exhibit natural exponential-growth correlation across donor ages, and if `N(a)` approaches `100%` tissue saturation (e.g., very elderly heavy-smoker/aged esophagus), donor-to-donor contrast in `N_i` shrinks and FIM conditioning worsens.
 4. **Synthetic Asimov and WLS floors are optimistic lower bounds:** Real `MSK-MET` survival models have therapy-line confounding (`ESR1` in treated breast cancer per `D9`), real `F7` biopsies have spatial patch-size sampling error and multi-gene competition (`FAT1`, `TP53`, `NOTCH1`), and real `U1ab` single-cell sequencing carries donor-level random effects (nested colonies within donors) that inflate effective sample-size floors above independent-cell `N = 20`.
 
 ## Exploratory
-Not requested, exploratory (cannot change any frozen rule):
-- **Pre-registration design map for Wave 4 (`S3`, `U3`, `U1ab/U6`):**
-  - `F6_WithinStratum` is ready for a within-cancer-type `S3` stage-mortality pre-registration once an independent cohort with `>= 120–180` events per cancer stratum and measured `FGA` is selected (never pooled pan-cancer).
-  - `F7b_PairedClonePanel` proves that normal-tissue competition (`U3`) can be tested at feasible donor counts (`N >= 30`) ONLY with paired protective + precancerous clone-area sequencing (`NOTCH1` + `TP53` in normal esophagus or `NOTCH1`/wild-type + `TP53` in normal bronchus).
-  - `U1ab_LinearPlusJumpClock` cleanly resolves the `U1 FAIL` and `U6` tensions by splitting continuous division-independent ageing (`U1a`, active at `~17` SNVs/yr in post-mitotic neurons) from episodic differentiation/microenvironmental bursts (`U1b`, `+1,034` AID / `+1,251` cirrhosis), with `>= 20–40` single-cell genomes per state sufficient for `>= 80%` power even under `12x` variance inflation.
+Not requested, exploratory (cannot change any frozen rule; all are hypotheses about synthetic results):
+- Hypothesis: a within-cancer-type `S3` stage-mortality design with measured `FGA` might be considered once an independent cohort with `>= 120–180` events per stratum exists. This is a design idea only, not a recommendation about any frozen test.
+- Hypothesis: paired protective plus precancerous clone-area sequencing (`NOTCH1` + `TP53`) might make normal-tissue competition (`U3`) testable at donor counts near `N = 30`; this holds only inside the synthetic model.
+- Hypothesis: splitting continuous division-independent change (`U1a`) from episodic jumps (`U1b`, `+1,034` / `+1,251`) might reconcile the `U1` and `U6` tensions; `>= 20–40` single-cell genomes per state gave `>= 80%` synthetic power. The `12x variance inflation` figure is writer-reported and unverified.
+
+## Corrections after review (2026-12-03)
+- Table 4 / PSV / JSON: the `U1ab` value `378.503` labelled `Asimov LR` equals `47.027 + 331.476`, the sum of LRs against two different rivals (`R_U1_PureLinear`, `R_U6_DivisionOnly`). Relabelled as a sum, not an LR; the archive score `397.1898` built on it is marked not comparable. The scores of `F6_WithinStratum` (`80.6363`) and `F7b_PairedClonePanel` (`4264.904`) could not be reproduced (formula in a script not in the branch): marked writer-reported and not comparable. Their LR columns match the sweep tables (`55.538`, `55.339`, `943.547`, `6648.908` checked against the sweep rows).
+- Verdict wording removed ('REJECTED', 'MUST enforce', 'strictly required', 'proves', 'cleanly resolves', 'ready for ... pre-registration', 'destroys', 'Resolving U1 FAIL'). The pre-registration idea is now an exploratory hypothesis. The gate labels `PASS`/`FAIL` and archive labels `ARCHIVED_*`/`REJECT_*` in the PSV and JSON are the writer's own sandbox labels on synthetic data and are unchanged; they are not verdicts on any real test.
+- Anchors re-checked in open-access text (2026-12-03): Machado 2022 (PMC9402440): memory B `1,034` (95% CI 604–1,465) more SNVs per cell than HSPCs, SD `70` (HSPC) vs `820` (memory B): MATCH; the earlier 'SD `120 -> 820`' does not appear there and is corrected to `70 -> 820`. Brunner 2019 (PMC6837891): cirrhosis `1251` (95% CI 233–2268) extra substitutions: MATCH. Cagan 2022 (PMC9021023): human `47` substitutions/yr (Table 1 minimum `47.12`) and colibactin evidence in `21%` of human crypts: MATCH. Abascal 17/yr and MSK-MET values were checked in review earlier.
+- Not checked: `12x variance inflation`, donor-cohort sizes `n ~ 9–50`, the Lean statements and the planted-fault results (script not in branch; writer-reported). The scratch scripts and scratch JSONs named under 'Files opened' are not in this branch.
