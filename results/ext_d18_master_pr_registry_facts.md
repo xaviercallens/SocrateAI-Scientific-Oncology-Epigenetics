@@ -2,8 +2,8 @@ Written 2026-12-02 by parallel orchestrator; not human-checked.
 Rule commit seen: 22d4bb204a06f31ee8e859745a3f14d894b10b61
 
 ## Files opened
-- `/home/kalxav/SocrateAI-Scientific-Oncology-Epigenetics/sim/ext_pr_check.py` (mechanical PR validator)
-- `/home/kalxav/SocrateAI-Scientific-Oncology-Epigenetics/sim/check_ledger.py` (ledger integrity check)
+- `<repo>/sim/ext_pr_check.py` (mechanical PR validator)
+- `<repo>/sim/check_ledger.py` (ledger integrity check)
 - Git commit trees of all 16 local & pushed `ext/*` branches (`ext/B4`, `ext/D3` through `ext/D17`) via `git diff --name-status main...<branch>` and `git show <branch>:<path>`
 
 ## Search record
@@ -14,7 +14,7 @@ Rule commit seen: 22d4bb204a06f31ee8e859745a3f14d894b10b61
 ## Opposite findings
 - **GitHub PR UI creation blocked locally:** Because `gh` is unauthenticated on this Linux container, git branches and this registry are pushed to `origin`, (writer-reported; since then pull requests #27 to #37 were opened for most of the listed branches by the owner/main session).
 - **Lean 4 compilation remains host-bound (`Tier [C]`):** Because `lean`/`lake` is not installed on this container, all 35 Lean 4 theorems in `ext/D17` are statically pre-checked (`5/5` + `5/5` planted faults) and explicitly never compiled; the 'Tier [C]' label is the writer's own, and any compile or tier change is owner-only.
-- **Zero-outcome & non-clinical guardrails preserved:** None of the 16 registered branches opened NHANES outcome files or modified `main`; negative/pruned findings (`F4_AgeOnly`, `F2v2` vs `constrelax` >10,800-death floor, `F6_PooledConfounded`, `F7a_CrossSectionalOnly`, `VHL` AFDB hallucination, `pLI` 0/12 germline TSG paradox, `EZH2` non-essentiality, `k562`/`hepg2` missing MHC-I genes) are explicitly preserved alongside positive results.
+- **Zero-outcome & non-clinical guardrails preserved:** None of the 16 registered branches opened NHANES outcome files or modified `main`; negative/pruned findings (`F4_AgeOnly`, `F2v2` vs `constrelax` S2 comparison (the '>10,800 deaths' figure was removed from D10), `F6_PooledConfounded`, `F7a_CrossSectionalOnly`, `VHL` AFDB hallucination, `pLI` 0/12 germline TSG paradox, `EZH2` non-essentiality, `k562`/`hepg2` missing MHC-I genes) are explicitly preserved alongside positive results.
 
 ## Exploratory
 - This master registry consolidates Waves 1–5 (`16` scientific/engineering branches + `ext/D18` itself = `17` branches total on `origin`) into a single reproducible git-tracked index (`JSON` + `PSV` + `Markdown`) as an index only; merge decisions are the owner's.
@@ -28,3 +28,4 @@ Reviewed against origin/main `0e01a9d` by a second Claude session (not human-che
 5. Commands and owner-only steps. The 18 embedded `gh pr create` commands (md section 2 and the json `gh_pr_create_cmd` fields) and the review and merge runbook (section 4, including registering PREREG-F1-NICHE and PREREG-U1AB-CLOCK, a Colab pilot, Lean compile and tier promotion) were removed. Section 2 is now owner-only plan text with no runnable publish command. The path `/home/kalxav/...` was a wrong host path and is gone.
 6. Wording. 'proving/proves', 'verified', 'Frozen SHA-256 pre-registration specs', '5 pruned dead ends', 'Tier [C] pending host LEAN_ENV_B' in summaries became neutral writer-reported wording; D17 is described as DRAFT proposals and its 35 Lean theorems as never compiled. The `ext_pr_check` and ledger marks (`FORM OK` for 16 of 16, `ACCEPTED`) are now labelled writer-reported and were not re-run here. File SHA-256 values and `commit_full` in the json are writer-reported and unchanged.
 Not fixed: the key findings text remains a writer summary of other branches and was not re-verified.
+- Second pass (2026-12-03, after independent re-check): rows S09, S12, S13, S14, S16 now point to draft PRs #38 to #42 (D18 itself is PR #43, D19 to D25 are PRs #44 to #50); text repeating content that D10 and D15 removed (the '>10,800 deaths' extrapolation and the logistic-regression result) is replaced; 'rejects F6_Pooled' reworded as writer-reported gate results; the host path under a user directory is replaced by '<repo>'. Branch heads move with every correction, so any head listed here is only a snapshot.
