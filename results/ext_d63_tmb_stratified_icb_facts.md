@@ -45,9 +45,20 @@
 ## Opposite findings
 
 - **TMB stratification shifts `STK11`/`KEAP1` odds ratios downward as predicted by Simpson's confounding, yet single-stratum p-values remain modest due to subgroup sample size:** Splitting `n = 240` or `n = 350` by TMB cuts subgroup denominators in half, and both MSK NSCLC studies may partially overlap in patient pool (reported strictly separately).
-- **Small-`n` and CNS/cold-organ `iAtlas` cohorts expose real response boundaries:** Including all `10` public `iAtlas` cohorts without cherry-picking reveals small-`n` variance (`Hugo`, `Choueiri`, `Anders`, `Prins GBM`) where individual AUROCs fluctuate widely around `0.50`, proving that single-gene/ratio RNA biomarkers remain moderate (`meta-AUROC ~ 0.61–0.63`) rather than standalone diagnostic classifiers.
+- **Small-`n` and CNS/cold-organ `iAtlas` cohorts expose real response boundaries:** Including all `10` public `iAtlas` cohorts without cherry-picking reveals small-`n` variance (`Hugo`, `Choueiri`, `Anders`, `Prins GBM`) where individual AUROCs fluctuate widely around `0.50`, consistent with single-gene/ratio RNA biomarkers remain moderate (`meta-AUROC ~ 0.61–0.63`) rather than standalone diagnostic classifiers.
 - **Retrospective single-arm limitation remains:** None of these `12` studies has a randomized non-ICB control arm.
 
 ## Exploratory
 
 - All outputs in `results/ext_d63_*` are `not human-checked` pure descriptive retrieval outputs; none are verdicts or clinical recommendations.
+
+## Corrections after review (2026-12-03)
+
+Re-checked by an independent read-only reviewer and the main session; none of this is a verdict.
+- Live recomputation matched every headline value checked: Rizvi (`nsclc_pd1_msk_2018`, durable clinical benefit yes vs no, n = 227) and Samstein (`tmb_mskcc_2018`, NSCLC, alive at 12 months, n = 328) TMB medians, AUROCs, crude and Mantel-Haenszel ORs; all nine evaluable iAtlas AUROCs and the weighted means (ratio 0.62861, CXCL9 0.62535, CD8A 0.62207). Script sha256 recomputes.
+- Units: n = 1015 counts RNA-seq samples, not patients: the nine evaluable cohorts hold 938 unique patients (Gide 91 samples / 75 patients, Riaz 98 / 56, Prince 85 / 66), and include 97 on-treatment samples. Counts written as 240 or 350 in the text are 227 and 328 in the run.
+- Not all samples are immunotherapy: IMmotion150 includes 82 samples from its randomised sunitinib arm and Prince 26 samples without checkpoint therapy; both were pooled as ICB. The statement that none of the studies has a non-ICB control arm is wrong for IMmotion150. ICI-only IMmotion150: ratio 0.630, CXCL9 0.634, CD8A 0.689.
+- 'Simpson' does not apply: there is no sign reversal. In Samstein the crude and Mantel-Haenszel ORs are the same (0.865 vs 0.862), and the strata point in opposite directions (STK11: OR 0.46 in high TMB, 1.85 in low TMB), which is effect modification; pooling with Mantel-Haenszel is then not appropriate. The median cut was chosen after the fact and the result depends on it (Rizvi MH OR 0.955 / 0.740 / 0.833 at the 33rd / 50th / 67th percentile). Histology and smoking were not stratified.
+- 187 of the 227 evaluable Rizvi patients are also in the Samstein set: the two are not independent. 'STK11|KEAP1' includes NFE2L2 and counts any non-silent call (47 of 55 KEAP1 calls are missense); without NFE2L2 the Rizvi values are crude 0.971, MH 0.750.
+- CXCL9 alone (0.625) and CD8A alone (0.622) match CXCL9:SPP1 (0.629); rho(CXCL9, CD8A) is 0.57 to 0.90. With one pre-treatment sample per patient (n = 918): 0.621 / 0.631 / 0.609, and the ratio exceeds 0.5 in 8 of 9 cohorts. TBP is noisy in small cohorts (Riaz 0.635, Hugo 0.670). Hugo and Riaz share 15 'PtN' identifiers, probably label collisions, not checked. 80 uncorrected p-values.
+- 'frozen' in the script docstring is the writer's word; the score was never registered. The script sends a project-named User-Agent. The D62 file listed under Files opened was on an unmerged branch at review time and is not read by the script.
