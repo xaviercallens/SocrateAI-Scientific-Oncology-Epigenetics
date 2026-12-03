@@ -45,43 +45,6 @@
       "topic": "ext/D16 Open Targets DepMap Chronos calibration & 7/7 native controls"
     }
   ],
-  "verified_owner_patches": {
-    "patch_01_skills_json": {
-      "target": ".agents/skills.json",
-      "git_apply_check_on_07ab535": true,
-      "sha256": "a2379130e6303695f9e23b83c714599b6810ba6fcae05f02e8e0c4fa1c9671a6",
-      "unified_diff": "diff --git a/.agents/skills.json b/.agents/skills.json\nindex 2abf670..53d7847 100644\n--- a/.agents/skills.json\n+++ b/.agents/skills.json\n@@ -28,6 +28,24 @@\n       \"path\": \".claude/skills/resume-lost-session/SKILL.md\",\n       \"status\": \"active_on_main\",\n       \"description\": \"Repository state recovery runbook after an interrupted session.\"\n+    },\n+    {\n+      \"name\": \"pacsomatic\",\n+      \"path\": \".claude/skills/pacsomatic/SKILL.md\",\n+      \"status\": \"active_on_main\",\n+      \"description\": \"MIT K-Dense skill (PR #16): nf-core/pacsomatic matched tumor-normal PacBio HiFi workflow retaining native MM/ML 5mC methylation tags.\"\n+    },\n+    {\n+      \"name\": \"scikit-survival\",\n+      \"path\": \".claude/skills/scikit-survival/SKILL.md\",\n+      \"status\": \"active_on_main\",\n+      \"description\": \"MIT K-Dense skill (PR #16): leakage-safe right-censored & nonparametric competing-risk survival modeling (no Fine-Gray overclaim).\"\n+    },\n+    {\n+      \"name\": \"statistical-power\",\n+      \"path\": \".claude/skills/statistical-power/SKILL.md\",\n+      \"status\": \"active_on_main\",\n+      \"description\": \"MIT K-Dense skill (PR #16): a priori analytical & Monte Carlo power analysis (subordinate to local p0-preflight under Rule P0).\"\n     }\n   ],\n   \"optional_skills\": [\n@@ -36,12 +54,6 @@\n       \"expected_path\": \".claude/skills/ontology-grounding/SKILL.md\",\n       \"status\": \"pending_pr_1\",\n       \"note\": \"Proposed in PR #1 (ext/p4-ontology-mcp-skills); automatically discovered under .claude/skills once merged.\"\n-    },\n-    {\n-      \"name\": \"complementary-mit-scientific-skills\",\n-      \"expected_path\": \".claude/skills/\",\n-      \"status\": \"separate_owner_review_pr\",\n-      \"note\": \"Optional MIT-licensed scientific skills are isolated in a separate Owner-Review PR and automatically discovered if merged into .claude/skills.\"\n     }\n   ]\n }\n"
-    },
-    "patch_02_biomed_mcp_agents_md": {
-      "target": ".agents/plugins/socrateai-biomed-mcp/rules/AGENTS.md",
-      "git_apply_check_on_07ab535": true,
-      "sha256": "a706c0de8df3391faa1751003323e12cbb247e7f142400a9ed8b590114568305",
-      "unified_diff": "diff --git a/.agents/plugins/socrateai-biomed-mcp/rules/AGENTS.md b/.agents/plugins/socrateai-biomed-mcp/rules/AGENTS.md\nindex 7e9a36c..f5cd74f 100644\n--- a/.agents/plugins/socrateai-biomed-mcp/rules/AGENTS.md\n+++ b/.agents/plugins/socrateai-biomed-mcp/rules/AGENTS.md\n@@ -11,3 +11,7 @@ Binding repository policy: `layers/POLICY.md` and `program/PARALLEL-SESSION-PROT\n 5. **No paywall, login, or anti-bot bypass (`program/PARALLEL-SESSION-PROTOCOL.md` §2.6):** Query only documented public institutional endpoints under polite rate limits and upstream Terms of Use. If any external source or supplement is paywalled, login-gated, or protected by an anti-bot challenge, stop and log it transparently as `BLOCKED_ACCESS`.\n 6. **Strict NHANES P0 barrier (`program/PARALLEL-SESSION-PROTOCOL.md` §2.5):** Never access NHANES individual-level files (`/mnt/data/...`), never disturb running `sim/agegrowth_preflight.py` processes, and never tabulate NHANES mortality or cancer outcomes against any exposure prior to owner-approved registration.\n 7. **Strict parallel-session and owner-gate boundaries (`program/PARALLEL-SESSION-PROTOCOL.md` §1, §5):** Sessions using this plugin never commit to `main`, never edit protected paths (`program/`, `layers/`, `lean/`, `protocol/`, `LL.md`, `sim/check_ledger.py`), never issue scientific verdicts or ledger rows, and never execute unpinned third-party local executables. Tier 2 local execution (`biomcp-cli==0.9.3`) requires explicit owner opt-in and SHA-256 verification against `CHECKSUMS.sha256` (never install the unrelated PyPI package named `biomcp`).\n+8. **Empirically verified MCP query & confounder guardrails (merged PR #29 `D6`, PR #31 `D16`; open PR #32 `D4`, PR #36 `D11`):**\n+   - **`embl-ebi-intact` exact-ID mandate:** Always pass `match=\"exact_id\"` when querying canonical UniProt accessions; default `broad` matching inflates interaction counts via isoform bleed (e.g., `KRAS` `2.06x`, `103` vs `50`; `EED` `1.34x`, `196` vs `146`).\n+   - **DisProt disorder cross-check:** Never treat monomer-only AlphaFold DB `pLDDT < 50` as ground truth for obligate complex proteins; cross-check against `DisProt` and `feature_disorder_overlap` (e.g., `VHL` AFDB `13.1%` vs DisProt `100.0%`).\n+   - **Open Targets DepMap & germline `pLI` boundaries:** Exclude `depMapEssentiality` pan-essential viability confounders (`MYC`, `GAPDH`, `DNMT1`, `UHRF1`) from clonal-growth slope regressions, and never filter adult hereditary cancer TSGs by `gnomAD` `pLI > 0.90` (`0/12` sensitivity due to post-reproductive selection shadow).\n"
-    }
-  },
-  "lean4_v4_36_0_main_compatibility": {
-    "NetworkModel.lean": {
-      "status": "COMPAT_PASS",
-      "warnings": 0
-    },
-    "DualModel.lean": {
-      "status": "COMPAT_PASS",
-      "warnings": 6
-    },
-    "MethylationNecessity.lean": {
-      "status": "COMPAT_PASS",
-      "warnings": 0
-    },
-    "VerdictArithmetic.lean": {
-      "status": "COMPAT_PASS",
-      "warnings": 0
-    },
-    "ToySwitch.lean": {
-      "status": "COMPAT_PASS",
-      "warnings": 2
-    },
-    "summary": "5/5 core main lean/*.lean files compile cleanly on Lean 4 v4.36.0 alongside all 10/10 new modules (79/79 theorems) in ext/D21."
-  },
   "pr34_d7_spotcheck_alert": {
     "pr": "#34",
     "branch": "ext/D7-u1-normal-tissue-mutational-clocks",
@@ -239,5 +202,54 @@
       "review_note": "READY_CLEAN_79_THEOREMS_KERNEL_VERIFIED",
       "compare_url": "https://github.com/xaviercallens/SocrateAI-Scientific-Oncology-Epigenetics/compare/main...ext/D21-lean4-kernel-verified-suite-and-ns-study"
     }
-  ]
+  ],
+  "review_status_2026_12_03": {
+    "reviewer": "Claude Sonnet 5.5 (correction pass), not human-checked",
+    "origin_main_at_review": "0e01a9d",
+    "stale": "PRs #32-#37 MERGED (1b5dc57, 95caba2, 71e8b37, b811733, 1764d3a, 0e01a9d); only PR #1 open; the 'open_and_unopened_triage' pr_status strings describe 07ab535.",
+    "pr_merge_commits_8_listed": "MATCH gh pr list for #15,#16,#18,#27-#31",
+    "git_apply_check_on_origin_main_0e01a9d": "both patches pass (reviewer, apply --check only, nothing applied); recorded sha256 of each unified_diff string MATCH; .agents/ and lean/ unchanged between 07ab535 and 0e01a9d",
+    "owner_patches": "PROPOSALS ONLY; touch owner-gated files; patch 2 wording is stale/overclaiming ('open PR #32/#36', '0/12 sensitivity'); see md reviewer notes",
+    "lean4_v4_36_0_main_compatibility": "writer-reported, not reproduced by reviewer",
+    "pr34_d7_spotcheck_alert": "RESOLVED: label already fixed on merged D7 (studies[6].label = Fabre_2022_Nature_CH)"
+  },
+  "proposed_owner_patches": {
+    "patch_01_skills_json": {
+      "target": ".agents/skills.json",
+      "sha256": "a2379130e6303695f9e23b83c714599b6810ba6fcae05f02e8e0c4fa1c9671a6",
+      "unified_diff": "diff --git a/.agents/skills.json b/.agents/skills.json\nindex 2abf670..53d7847 100644\n--- a/.agents/skills.json\n+++ b/.agents/skills.json\n@@ -28,6 +28,24 @@\n       \"path\": \".claude/skills/resume-lost-session/SKILL.md\",\n       \"status\": \"active_on_main\",\n       \"description\": \"Repository state recovery runbook after an interrupted session.\"\n+    },\n+    {\n+      \"name\": \"pacsomatic\",\n+      \"path\": \".claude/skills/pacsomatic/SKILL.md\",\n+      \"status\": \"active_on_main\",\n+      \"description\": \"MIT K-Dense skill (PR #16): nf-core/pacsomatic matched tumor-normal PacBio HiFi workflow retaining native MM/ML 5mC methylation tags.\"\n+    },\n+    {\n+      \"name\": \"scikit-survival\",\n+      \"path\": \".claude/skills/scikit-survival/SKILL.md\",\n+      \"status\": \"active_on_main\",\n+      \"description\": \"MIT K-Dense skill (PR #16): leakage-safe right-censored & nonparametric competing-risk survival modeling (no Fine-Gray overclaim).\"\n+    },\n+    {\n+      \"name\": \"statistical-power\",\n+      \"path\": \".claude/skills/statistical-power/SKILL.md\",\n+      \"status\": \"active_on_main\",\n+      \"description\": \"MIT K-Dense skill (PR #16): a priori analytical & Monte Carlo power analysis (subordinate to local p0-preflight under Rule P0).\"\n     }\n   ],\n   \"optional_skills\": [\n@@ -36,12 +54,6 @@\n       \"expected_path\": \".claude/skills/ontology-grounding/SKILL.md\",\n       \"status\": \"pending_pr_1\",\n       \"note\": \"Proposed in PR #1 (ext/p4-ontology-mcp-skills); automatically discovered under .claude/skills once merged.\"\n-    },\n-    {\n-      \"name\": \"complementary-mit-scientific-skills\",\n-      \"expected_path\": \".claude/skills/\",\n-      \"status\": \"separate_owner_review_pr\",\n-      \"note\": \"Optional MIT-licensed scientific skills are isolated in a separate Owner-Review PR and automatically discovered if merged into .claude/skills.\"\n     }\n   ]\n }\n",
+      "git_apply_check_on_07ab535_writer_reported": true,
+      "git_apply_check_on_origin_main_0e01a9d_reviewer": true
+    },
+    "patch_02_biomed_mcp_agents_md": {
+      "target": ".agents/plugins/socrateai-biomed-mcp/rules/AGENTS.md",
+      "sha256": "a706c0de8df3391faa1751003323e12cbb247e7f142400a9ed8b590114568305",
+      "unified_diff": "diff --git a/.agents/plugins/socrateai-biomed-mcp/rules/AGENTS.md b/.agents/plugins/socrateai-biomed-mcp/rules/AGENTS.md\nindex 7e9a36c..f5cd74f 100644\n--- a/.agents/plugins/socrateai-biomed-mcp/rules/AGENTS.md\n+++ b/.agents/plugins/socrateai-biomed-mcp/rules/AGENTS.md\n@@ -11,3 +11,7 @@ Binding repository policy: `layers/POLICY.md` and `program/PARALLEL-SESSION-PROT\n 5. **No paywall, login, or anti-bot bypass (`program/PARALLEL-SESSION-PROTOCOL.md` §2.6):** Query only documented public institutional endpoints under polite rate limits and upstream Terms of Use. If any external source or supplement is paywalled, login-gated, or protected by an anti-bot challenge, stop and log it transparently as `BLOCKED_ACCESS`.\n 6. **Strict NHANES P0 barrier (`program/PARALLEL-SESSION-PROTOCOL.md` §2.5):** Never access NHANES individual-level files (`/mnt/data/...`), never disturb running `sim/agegrowth_preflight.py` processes, and never tabulate NHANES mortality or cancer outcomes against any exposure prior to owner-approved registration.\n 7. **Strict parallel-session and owner-gate boundaries (`program/PARALLEL-SESSION-PROTOCOL.md` §1, §5):** Sessions using this plugin never commit to `main`, never edit protected paths (`program/`, `layers/`, `lean/`, `protocol/`, `LL.md`, `sim/check_ledger.py`), never issue scientific verdicts or ledger rows, and never execute unpinned third-party local executables. Tier 2 local execution (`biomcp-cli==0.9.3`) requires explicit owner opt-in and SHA-256 verification against `CHECKSUMS.sha256` (never install the unrelated PyPI package named `biomcp`).\n+8. **Empirically verified MCP query & confounder guardrails (merged PR #29 `D6`, PR #31 `D16`; open PR #32 `D4`, PR #36 `D11`):**\n+   - **`embl-ebi-intact` exact-ID mandate:** Always pass `match=\"exact_id\"` when querying canonical UniProt accessions; default `broad` matching inflates interaction counts via isoform bleed (e.g., `KRAS` `2.06x`, `103` vs `50`; `EED` `1.34x`, `196` vs `146`).\n+   - **DisProt disorder cross-check:** Never treat monomer-only AlphaFold DB `pLDDT < 50` as ground truth for obligate complex proteins; cross-check against `DisProt` and `feature_disorder_overlap` (e.g., `VHL` AFDB `13.1%` vs DisProt `100.0%`).\n+   - **Open Targets DepMap & germline `pLI` boundaries:** Exclude `depMapEssentiality` pan-essential viability confounders (`MYC`, `GAPDH`, `DNMT1`, `UHRF1`) from clonal-growth slope regressions, and never filter adult hereditary cancer TSGs by `gnomAD` `pLI > 0.90` (`0/12` sensitivity due to post-reproductive selection shadow).\n",
+      "git_apply_check_on_07ab535_writer_reported": true,
+      "git_apply_check_on_origin_main_0e01a9d_reviewer": true
+    }
+  },
+  "lean4_v4_36_0_main_compatibility_writer_reported": {
+    "NetworkModel.lean": {
+      "status": "COMPAT_PASS",
+      "warnings": 0
+    },
+    "DualModel.lean": {
+      "status": "COMPAT_PASS",
+      "warnings": 6
+    },
+    "MethylationNecessity.lean": {
+      "status": "COMPAT_PASS",
+      "warnings": 0
+    },
+    "VerdictArithmetic.lean": {
+      "status": "COMPAT_PASS",
+      "warnings": 0
+    },
+    "ToySwitch.lean": {
+      "status": "COMPAT_PASS",
+      "warnings": 2
+    },
+    "summary": "5/5 core main lean/*.lean files compile cleanly on Lean 4 v4.36.0 alongside all 10/10 new modules (79/79 theorems) in ext/D21."
+  }
 }
