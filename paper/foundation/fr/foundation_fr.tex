@@ -30,7 +30,7 @@
 y compris les résultats négatifs}
 \author{Programme SocrateAI Scientific Oncology and Epigenetics\\
 \small Direction : X.~Callens. Texte, code et lecture de la littérature : un modèle de langage (Claude, Anthropic).}
-\date{Version de travail du 3 décembre 2026 \quad (état du dépôt \code{cd32a4c}, après l'étiquette \code{v1.8.1})}
+\date{Version de travail du 3 décembre 2026 \quad (état du dépôt \code{6d79eb4}, après l'étiquette \code{v1.8.1})}
 
 \begin{document}
 \maketitle
@@ -52,7 +52,7 @@ lit jamais le résultat ; les échecs sont publiés. (2) Un \emph{registre} de 1
 enregistrés, en majorité négatifs ou non informatifs. (3) Un \emph{registre en couches} de 261 emplacements répartis
 en six couches (biologie générale, modèles par cancer et par organe, traitements, diagnostic, estimation du risque,
 prévention) plus une couche d'entrée des données ; 126 emplacements sont conçus, 132 ont des sources, 3 sont ajustés,
-aucun n'est validé. (4) Une \emph{piste exploratoire parallèle} de 61 paquets écrits par un second système d'IA et
+aucun n'est validé. (4) Une \emph{piste exploratoire parallèle} de 65 paquets écrits par un second système d'IA et
 revérifiés valeur par valeur : les cohortes publiques réelles ont été réinterrogées et les nombres concordaient, mais la
 relecture a trouvé des défauts d'interprétation récurrents (scores composites circulaires, contrôles qui ne sont pas des
 nuls, tests multiples non corrigés, cohortes comptées deux fois, criblages simulés présentés comme des preuves, preuves
@@ -356,7 +356,7 @@ résultats contraires et les notes exploratoires, et commence par « non vérifi
 vérifie la forme. Puis la session principale revérifie des valeurs à la source avant toute fusion.
 
 Quatre-vingt-quatre paquets ont été livrés : recherches documentaires et ré-extractions à l'aveugle (séries A, B, C),
-audits de scripts avec fautes implantées, et 61 paquets D1 à D61. À partir de D4 (55 fichiers), un relecteur
+audits de scripts avec fautes implantées, et 65 paquets D1 à D65. À partir de D4 (59 fichiers), un relecteur
 indépendant en lecture seule a recalculé les valeurs depuis les sources publiques avec son propre code, compilé les
 modules formels, et une section « Corrections after review » a été ajoutée. Quand le corps et cette section divergent,
 c'est la section qui fait foi. Les relecteurs étaient eux aussi des modèles de langage.
@@ -393,7 +393,11 @@ Score des gènes de l'horloge circadienne et prolifération, 7 cohortes & $\rho=
 \textbf{Résultats nuls à garder.} Le candidat classé premier par un criblage simulé n'est pas apparu dans les cohortes
 colorectales réelles ($\rho=0{,}09$ ; signe opposé dans CPTAC). La délétion 9p21 n'était pas associée à un score
 immunitaire (tous les $p\ge 0{,}14$). Aucun des marqueurs de mutation examinés (STK11, KEAP1/NFE2L2, CDKN2A, B2M/JAK)
-ne séparait les répondeurs à l'immunothérapie. Les mutations du splicéosome et l'expression des enzymes m6A donnaient
+ne séparait les répondeurs à l'immunothérapie. L'extension de l'analyse de réponse à dix cohortes (1\,015 échantillons,
+938 patients) laisse CXCL9 seul (0,625) et CD8A seul (0,622) au niveau du composite (0,629) ; une cohorte incluait son
+bras randomisé sans immunothérapie, d'abord regroupé par erreur. Les mesures de protéines (CPTAC) reproduisent
+l'association du score antioxydant (0,969), avec des corrélations ARNm--protéine pas plus élevées que pour des gènes pris
+au hasard. Les mutations du splicéosome et l'expression des enzymes m6A donnaient
 des valeurs proches du hasard.
 
 \subsection{Criblages simulés}
@@ -405,12 +409,12 @@ les a priori saisis. « Le classement est de la comptabilité, pas une preuve. �
 idée de conception, avec un avertissement en tête de chaque fichier.
 
 \subsection{La bibliothèque formelle}
-La piste a produit une bibliothèque Lean passée de 5 modules et 35 théorèmes à 26 modules et 330 théorèmes. Le relecteur
+La piste a produit une bibliothèque Lean passée de 5 modules et 35 théorèmes à 27 modules et 350 théorèmes. Le relecteur
 a compilé toute la bibliothèque à trois moments (10, 13 et 18 modules) puis chaque nouveau module avec sa chaîne
 d'imports, sous Lean v4.34.1 : aucune erreur, aucun \code{sorry}, axiomes dans les trois autorisés. L'environnement de
 l'auteur (v4.36.0), ses temps de compilation et ses quatre contrôles du noyau n'ont jamais été reproduits, et un second
 environnement échoue sur trois modules. Aucune barrière à deux environnements n'a été passée, donc \textbf{aucun de ces
-330 théorèmes n'est de palier A}.
+350 théorèmes n'est de palier A}.
 
 Plus important est ce que disent les théorèmes. Dans les modules classés par la relecture, entre 5 et 11 théorèmes sur
 20 recopient des nombres saisis par l'auteur (par exemple « $0{,}9035 > 0{,}89$ ») ; les autres sont de l'algèbre
@@ -565,7 +569,7 @@ règle de pré-étude et un protocole de session parallèle avec son historique 
 \textbf{Non établi.} Qu'un nombre extrait de la littérature soit juste : 0 valeur sur 40 a été vérifiée par un humain.
 Qu'une fiche des couches 2 à 6 soit correcte : aucun humain n'en a lu une. Qu'une association exploratoire de la
 section~5 soit réelle au-delà de la cohorte où elle a été lue. Que le modèle cellulaire décrive un mécanisme. Que les
-330 théorèmes de la piste parallèle disent quoi que ce soit de la biologie : ce n'est pas le cas. Tout usage clinique.
+350 théorèmes de la piste parallèle disent quoi que ce soit de la biologie : ce n'est pas le cas. Tout usage clinique.
 
 \textbf{Limites de reproduction.} Une seule machine, pas de conteneur ; chaque test enregistré a été exécuté une fois ;
 les personnes des vagues 2005--2014 de l'enquête ont été lues par plusieurs tests, donc « tenu à l'écart » signifie
@@ -584,7 +588,7 @@ procédure de test enregistré ;
 (7) l'exécution sur GPU de la section~7, après que le porteur a commité son fichier de barrières.
 
 \section*{Disponibilité}
-Dépôt : SocrateAI-Scientific-Oncology-Epigenetics, état \code{cd32a4c}. Registre : \code{program/CLAIMS.psv},
+Dépôt : SocrateAI-Scientific-Oncology-Epigenetics, état \code{6d79eb4}. Registre : \code{program/CLAIMS.psv},
 \code{program/VERDICTS.psv}. Pré-enregistrements et amendements : \code{protocol/}. Couches : \code{layers/}. Piste
 parallèle : \code{results/ext\_*}. Les versions antérieures sont archivées sur Zenodo (DOI de concept
 10.5281/zenodo.24307466), marquées comme pré-publication et non évaluées par les pairs. Manuscrits CC BY 4.0 ; code et
