@@ -441,22 +441,36 @@ def cpu_gather_ple_class():
     return CpuGatherPLE
 
 
-def load_model(watchdog: VramWatchdog):
-    """4-bit NF4 load with an explicit device map and a CPU-gather PLE table."""
+def load_model(watchdog: VramWatchdog, quantise: bool = True,
+               cap_mib: int | None = None):
+    """Explicit device map, CPU-gather PLE table, 4-bit NF4 or 16-bit.
+
+    `quantise=False` gives the **16-bit reference** the quantisation fidelity
+    gate needs. The v1 gate file said that reference "cannot be run on the T4",
+    reasoning from the 14.40 GiB total against ~15 GiB of VRAM. That reasoning
+    was incomplete: 5.65 GiB of the total is the Per-Layer Embedding table,
+    which this runner already keeps on the CPU with an exactly-equivalent
+    gather. The weights that must actually be resident are
+    7,730,531,328 - 3,034,644,480 = 4,695,886,848 parameters, which is
+    **8.75 GiB in 16-bit** and does fit. So the gate is runnable here, and
+    comparing 16-bit to NF4 through this same code path is cleaner than
+    comparing a GPU run to a CPU one, because only the quantisation differs.
+    """
     import safetensors.torch
     import torch
     from accelerate.hooks import remove_hook_from_module
     from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 
+    cap = cap_mib if cap_mib is not None else GPU_CAP_MIB
     free = gpu_free_mib()
-    if free - GPU_CAP_MIB < VRAM_FLOOR_MIB:
+    if free - cap < VRAM_FLOOR_MIB:
         raise HeadroomBreach(
-            f"only {free} MiB free; a {GPU_CAP_MIB} MiB cap would leave "
-            f"{free - GPU_CAP_MIB} MiB, below the {VRAM_FLOOR_MIB} MiB floor"
+            f"only {free} MiB free; a {cap} MiB cap would leave "
+            f"{free - cap} MiB, below the {VRAM_FLOOR_MIB} MiB floor"
         )
     # Hard cap: PyTorch refuses allocations past this, so an error here starves
     # this process and nothing else.
-    torch.cuda.set_per_process_memory_fraction(GPU_CAP_MIB / T4_TOTAL_MIB, 0)
+    torch.cuda.set_per_process_memory_fraction(cap / T4_TOTAL_MIB, 0)
 
     cfg = json.load(open(os.path.join(MODEL_DIR, "config.json")))
     device_map = {
@@ -471,19 +485,21 @@ def load_model(watchdog: VramWatchdog):
     for i in range(cfg["num_hidden_layers"]):
         device_map[f"model.layers.{i}"] = 0
 
-    qcfg = BitsAndBytesConfig(
-        load_in_4bit=True,
-        bnb_4bit_quant_type="nf4",
-        bnb_4bit_compute_dtype=torch.bfloat16,
-        bnb_4bit_use_double_quant=True,
-        llm_int8_enable_fp32_cpu_offload=True,
-    )
+    kwargs = {}
+    if quantise:
+        kwargs["quantization_config"] = BitsAndBytesConfig(
+            load_in_4bit=True,
+            bnb_4bit_quant_type="nf4",
+            bnb_4bit_compute_dtype=torch.bfloat16,
+            bnb_4bit_use_double_quant=True,
+            llm_int8_enable_fp32_cpu_offload=True,
+        )
     tok = AutoTokenizer.from_pretrained(MODEL_DIR)
     model = AutoModelForCausalLM.from_pretrained(
         MODEL_DIR,
-        quantization_config=qcfg,
         device_map=device_map,
         dtype=torch.bfloat16,
+        **kwargs,
     ).eval()
     watchdog.check()
 
@@ -511,8 +527,14 @@ def load_model(watchdog: VramWatchdog):
     equiv = ple.assert_equivalent()
     model.model.embed_tokens_per_layer = ple
     watchdog.check()
-    return tok, model, {"ple_equivalence": equiv, "embed_scale": scale_val,
-                        "gpu_cap_mib": GPU_CAP_MIB}
+    import torch as _torch
+    return tok, model, {
+        "ple_equivalence": equiv,
+        "embed_scale": scale_val,
+        "gpu_cap_mib": cap,
+        "quantisation": "4-bit NF4" if quantise else "16-bit bfloat16",
+        "gpu_weights_mib": round(_torch.cuda.memory_allocated() / 2**20),
+    }
 
 
 def make_generator(tok, model) -> Callable[[str], str]:

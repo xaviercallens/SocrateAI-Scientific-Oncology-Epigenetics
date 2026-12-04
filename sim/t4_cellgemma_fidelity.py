@@ -34,8 +34,9 @@ may stop carrying the label `UNVERIFIED`.
 
 Usage:
     python3 sim/t4_cellgemma_fidelity.py --selftest
-    python3 sim/t4_cellgemma_fidelity.py --device gpu-nf4  --out A.json
-    python3 sim/t4_cellgemma_fidelity.py --device cpu-bf16 --out B.json
+    python3 sim/t4_cellgemma_fidelity.py --device gpu-bf16 --out REF.json
+    python3 sim/t4_cellgemma_fidelity.py --device gpu-nf4  --out TEST.json
+    python3 sim/t4_cellgemma_fidelity.py --compare REF.json TEST.json
     python3 sim/t4_cellgemma_fidelity.py --compare A.json B.json
 """
 
@@ -289,6 +290,7 @@ def run_device(device: str, out_path: str, topk: int = 64) -> int:
     rows, runner = reference_prompts(MODEL_DIR)
     print(f"{len(rows)} reference prompts", flush=True)
 
+    load_info = {}
     if device == "cpu-bf16":
         from transformers import AutoModelForCausalLM, AutoTokenizer
         torch.set_num_threads(int(os.environ.get("NT", "8")))
@@ -298,10 +300,21 @@ def run_device(device: str, out_path: str, topk: int = 64) -> int:
             low_cpu_mem_usage=True).eval()
         dev = torch.device("cpu")
         quant = "16-bit bfloat16, CPU reference"
+    elif device == "gpu-bf16":
+        # The 16-bit reference, on the GPU. Only 4,695,886,848 of the
+        # 7,730,531,328 parameters need to be resident -- 8.75 GiB -- because
+        # the 5.65 GiB Per-Layer Embedding table is gathered on the CPU with an
+        # exactly-equivalent lookup. Needs the GPU to itself.
+        wd = runner["VramWatchdog"]()
+        wd.__enter__()
+        tok, model, load_info = runner["load_model"](
+            wd, quantise=False, cap_mib=int(os.environ.get("CAP_MIB", "11500")))
+        dev = torch.device("cuda:0")
+        quant = "16-bit bfloat16, GPU reference"
     else:
         wd = runner["VramWatchdog"]()
         wd.__enter__()
-        tok, model, _ = runner["load_model"](wd)
+        tok, model, load_info = runner["load_model"](wd)
         dev = torch.device("cuda:0")
         quant = "4-bit NF4"
 
@@ -314,6 +327,8 @@ def run_device(device: str, out_path: str, topk: int = 64) -> int:
             "fidelity_script_sha256": runner_sha256(),
             "teacher_forced_tokens": TEACHER_FORCED_CONTINUATION_TOKENS,
             "topk": topk,
+            "greedy_tokens": GREEDY_TOKENS,
+            "load": load_info,
         },
         "rows": [],
     }
@@ -442,7 +457,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     ap = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--selftest", action="store_true")
-    ap.add_argument("--device", choices=["gpu-nf4", "cpu-bf16"])
+    ap.add_argument("--device",
+                    choices=["gpu-nf4", "gpu-bf16", "cpu-bf16"])
     ap.add_argument("--out")
     ap.add_argument("--compare", nargs=2, metavar=("REF_16BIT", "TEST_4BIT"))
     args = ap.parse_args(argv)
