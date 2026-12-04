@@ -37,10 +37,14 @@ control is null, or whether a theorem says what its name says. A PASS means a re
 
 Its Lean similarity screen is the weakest part, and the numbers are in the script: at its threshold it flagged
 10 of D89's 20 theorems (11 were real duplicates), 2 of D93's 20 (none was), 12 of D97's 20 (2 were), 11 of
-D101's 20 (1 was), and 8 of D105's 20 (none was, **and it missed all four real overlaps**). It ranks what to
+D101's 20 (1 was), 8 of D105's 20 (none was, **and it missed all four real overlaps**), and 3 of D109's 20
+(none was a duplicate, one was a real structural match — **and the one prior theorem that shares real proof
+structure scored 0.65 against the 0.66 threshold and so was never shown at all**). It ranks what to
 read first. It never shows that a module is free of duplicates: you still
 read the nearest prior modules yourself — D101 inspected all 11 of its leads by hand, and that, not the screen,
-is what took the duplicate count from 9 of 20 at D85 to 1 of 20.
+is what took the duplicate count from 9 of 20 at D85 to 1 of 20. Read the nearest few *below* your threshold too,
+and write what you actually saw in each lead: D109's note attributed all three of its leads to shared
+finite-set sum syntax, and none of the six theorems involved contains a finite-set sum.
 
 `--branch` takes either `ext/D<NN>-<name>` or `origin/ext/D<NN>-<name>`; with no local ref it resolves against
 the remote and prints a note saying so.
@@ -118,6 +122,39 @@ Two more that cost a whole round each:
 - **A forward reference to an unmerged sibling.** D100 deferred an instruction to a package that was not on
   `main`, so the reference was not checkable — and its own data already answered the instruction. Name only
   `main`, and put your answer where the instruction asks for it.
+- **An arm named after a model that was never called.** D106's two headline arms are `M1_CellGemma_MeanOnly`
+  and `M5_OrgaGemma_Full_NeuroSymbolic`, reported at macro-F1 0.343 and 0.983 — and they are a logistic
+  regression on six numbers and a calibrated logistic regression on twenty-five. Worse, `OrgaGemma` already
+  names a different model on `main` (D26 to D28, a spatial paracrine kernel passing 12 of 12 known-answer
+  benchmarks), and D106 neither says it is not that model nor cites those packages. **Grep `main` for any name
+  you invent.** Name an arm after what it consumes, never after a model that has never been called.
+- **A disclosure that certifies the data and not the model.** D106's `SYNTHETIC / SIMULATED` discipline is
+  otherwise the best in the series — title, status line, three JSON blocks, script docstring, and a
+  `data_origin` column on every row — yet the summary table pairs `synthetic_benchmark` with two named models
+  and two performance figures and says nothing about the models. Put the disclosure in the same row as the
+  thing it disclaims; a reader of your table alone must not be able to reach a false conclusion.
+- **A count in a disclosure line that is typed rather than computed.** Three of D106's interpolations read
+  module constants where the body reads the payload, so a failing check would be reported as `3/3` and a
+  failing guard as `8/8`. A line that cannot say `7/8` is not a report. And a flag multiplied by three can
+  read only 3 or 0: it cannot express a partial failure.
+- **A guard whose input is stochastic and whose threshold was never calibrated.** D106's conformal guard
+  takes a coverage on 60 organs against a floor 2.07 binomial standard deviations below target: it false-fails
+  **3.4 per cent of correctly calibrated runs**. Compute that rate and print it beside the threshold. Guard a
+  two-sided quantity on both sides — D106's guard is a floor only, and D106's own output departs upward.
+- **A symbolic object typed into the form the identity then recovers.** D106 typed its transport tradeoff as
+  affine and verified its own difference quotient; the real quantity departs from the affine interpolation of
+  its own endpoints by 38 per cent and is not even monotone. Connect the symbol to the computed quantity, or do
+  not name the result after it.
+- **A total that contradicts your own arithmetic.** D109 states 553 prior theorems in one place and 550 in
+  another, with the whole overstatement in one catalog row that says 23 where the hash-matched source and the
+  merged manifest both say 20. Recompute every total from the artifacts, never from a previous document.
+- **A shuffled-label control that is not null because of the design.** D107's four label-shuffled controls came
+  back at −0.31 to −0.13 with p down to 1.7e-13, and the **no-model baseline reproduces the same values**: the
+  sign is an artefact of holding out whole groups. Run your no-model baseline through the same control and
+  print both, and disclose where a control keeps its true values (D107's keeps them in the calibration set).
+- **A class you inherit and drop rather than re-enumerate.** D107 re-enumerated two of the seven class
+  definitions its predecessor carried and silently dropped five; a reviewer's sweep found a missing annotated
+  member in them, and two coherence results that still held were lost with the classes. Say which you dropped.
 
 ## 5. What makes a package strong
 
@@ -166,3 +203,11 @@ nothing and would have been true.
 And before writing `not changed` for an instruction, **restate the instruction in your own words**, then say
 what in your package it does or does not reach. One sentence each. Two of D98's grouped dismissals applied
 verbatim.
+
+**An instruction can also be wrong, and the way to show it is a measurement.** Instruction 08-10 told D108 to
+resolve an apparent contradiction between its own target-side absorption correlation of +0.2714 and a
+predecessor's −0.7214. There was no contradiction: both reproduce exactly on the identical definition, and the
+predictor's spread differs by a factor of four, so **restricting the predecessor's own cells to D108's range
+collapses its figure to +0.0714 at p 0.8665**. D108 answered by computing the discriminating quantity instead
+of choosing the reading that favoured it, and the instruction was rewritten. Do that: contest an instruction
+with a number a reviewer can recompute, not with a disagreement.
