@@ -49,3 +49,32 @@ stays armed.
 `hivemind_producer_agent.py` enforces the same 4,300 MiB floor on its own side,
 so it will decline to load a model while the runner is resident. That is the
 intended interlock, not a coincidence; it is why the agent was left running.
+
+## Second stop, 2026-12-04: the producer agent and ollama
+
+The owner authorised stopping HiveMind for the CellGemma work. Stopping
+`llama-server` alone was **not enough**, for a reason worth recording:
+
+- **pid 5029, `hivemind_producer_agent.py --min-free-vram-mib 4300` — STOPPED.**
+  This agent is built to claim VRAM whenever it sees headroom. Left running, it
+  would have taken the GPU back the moment the other tenant freed it, so the
+  "wait until the GPU is clear" condition would never have held and the
+  unattended fidelity chain would have timed out after 90 minutes having done
+  nothing. Restart with the command recorded for it above.
+- **pid 1849, `ollama serve` — STILL RUNNING, and not stoppable from here.**
+  It runs as user `ollama`, so `kill` returns "Operation not permitted" and
+  stopping it would need elevated privileges, which were not sought for this.
+  It holds **0 MiB** while idle and only loads a model on demand; with the
+  producer agent stopped its main client is gone. **Residual risk:** if
+  something does drive it, it will take VRAM, the chain's clear-GPU condition
+  will not hold, and the chain exits 3 without running. That is a visible,
+  non-destructive failure, not a corrupted result.
+- **pid 1847, CPU-only `llama-server` (JEPA-LeanLM) — LEFT RUNNING.** It holds
+  no VRAM, so it cannot affect this work.
+
+### A tenant that is NOT ours and must not be stopped
+
+`experiments/bl30_grouped_widths/run.py --seed 0 --dry-run` (pid 194689) held
+5.5 to 7.4 GiB of the T4 throughout. It is **not** HiveMind and not part of this
+work, so the owner's authorisation does not cover it and it was left alone. The
+fidelity chain waits for it rather than killing it.

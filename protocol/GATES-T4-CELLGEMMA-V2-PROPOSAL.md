@@ -140,22 +140,45 @@ difficulty, each scored by the same statistic `T` as section 2:
 
 | rival | what it is | what beating it proves |
 |---|---|---|
-| R1 chance | a random gene list of the same length as the model's, signs random | that the output is not arbitrary. The weakest bar |
-| R2 abundance | name the cell's top-expressed genes, in expression order | that the model is not just reciting what is abundant |
-| R3 the prior | the mean null residual vector `p` from section 1 | that the model responds to the perturbation at all. **This is the bar the S4 row failed** |
-| R4 **the mean shift** | the dataset-wide average response, `mean_delta_global`, which ships with each decoder | that CellGemma adds anything over the baseline **it was designed to improve on** |
+| R0 no change | predict the control cell unchanged: residual identically zero | that the model claims *anything*. For a non-expressed target such as `OR1A1` this is the **correct** naive answer, which is why R0 is reported and not a gate |
+| R1 chance | a random gene list of the model's own length, signs drawn at random | that the output is not arbitrary. The weakest bar |
+| R2 abundance | name the cell's top-expressed genes, in expression order | that the model is not merely reciting what is abundant |
+| R3 the prior | the mean null residual vector `p` from section 1 | that the model responds to the perturbation **at all**. This is the bar the S4 row failed |
+| R4 the mean shift | the dataset-wide average response `mean_delta_global`, which ships with each decoder | that CellGemma adds something over the baseline it was built to improve on |
 
-**R4 is the one that matters**, and it is not an invention of this file: the model card states that
-CellGemma predicts *the residual from a mean-shift baseline*, and its own benchmark table reports
-CellGemma against "Mean Shift Baseline" side by side — for `k562` unseen perturbations, 0.45
-against 0.34. The mean shift is therefore the model's own declared rival, it is free to compute,
-and it is already in the repository. A CellGemma prediction that does not beat
-`mean_delta_global` is not a result, whatever its *p*-value against a null.
+### R4 cannot be scored the way a first draft of this section said, and the reason matters
 
-**Proposed rule: a row is reported as informative only if it beats R3 and R4.** R1 and R2 are
-reported for context and are not gates. If the measured CellGemma-minus-mean-shift margin is far
-below the card's claimed +0.11 on `k562`, that gap is itself the finding and belongs in the
-write-up rather than being smoothed over.
+A first version of this section scored R4 with the same statistic `T` as section 2 and called it
+"the one that matters". **That gate was vacuous.** CellGemma predicts the residual *from* the mean
+shift, so the mean shift's residual is **identically zero by construction**. Any `T > 0`
+whatsoever beats it. The gate could never have failed, which means it tested nothing.
+
+The card's `0.45` against `0.34` is **Pearson Δ against observed held-out perturbation data** —
+confirmed by reading the card, which names the metric explicitly. That number cannot be reproduced
+here, because **this host has no observed perturbation responses**. The pinned model directory
+holds `controls_sample.json` (unperturbed controls), `mean_delta_global.json`, `kg_sentences.json`
+and the decoder weights, and nothing else; a search of the repository for Replogle-style or any
+other observed response data returns nothing. Without a measured truth there is no Pearson Δ to
+compute, for CellGemma or for its baseline.
+
+**So R4 is restated in the only form this host can test.** The mean shift is
+*perturbation-agnostic*: it is one fixed vector, identical for `OR1A1`, `KLF1` and every other
+perturbation. It therefore predicts **exactly zero difference between any two perturbations**. The
+paired contrast of section 4's KA2-02 is precisely a measurement of that difference. So:
+
+> **R4, restated.** CellGemma beats the mean shift if and only if its paired contrast
+> `r(OR1A1) - r(KLF1)` is non-zero in the **direction biology requires** and larger than the
+> spread of the null contrast distribution. A zero or wrong-signed contrast means the model has
+> added nothing to the mean shift on this pair, whatever its *p*-value against a null.
+
+This makes the paired contrast load-bearing rather than merely desirable, which is why section 4
+now requires KA2-02 in the passing set.
+
+**Proposed rule: a row is reported as informative only if it beats R3 and the restated R4.**
+R0, R1 and R2 are reported for context. If the CellGemma-minus-mean-shift margin turns out far
+below the card's claimed `+0.11` on `k562`, that gap is itself the finding and belongs in the
+write-up rather than being smoothed over — and if it cannot be measured at all for want of
+observed data, the write-up says that instead of implying the card's number was reproduced.
 
 **Proposed pass number: 3 of 5, and KA2-02 (the paired contrast) must be among them.** A pass made
 up only of prior-aligned rows does not count. `MYC` knockdown is **dropped** as a known answer:

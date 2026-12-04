@@ -784,6 +784,33 @@ def selftest() -> int:
     except RuntimeError:
         ck("a wrong PLE stand-in is refused", True)
 
+    # 8b. The watchdog must honour a floor lowered AFTER __enter__, because
+    # load_model sets watchdog.floor_mib only once its own checks have passed,
+    # which is after run_device has entered the watchdog. If the poll compared
+    # against the module constant instead of the attribute, an authorised
+    # 16-bit run would raise a breach the moment its weights landed -- after a
+    # long wait for a free GPU. Exercised here without touching a GPU.
+    # Runs the real polling thread against a stand-in VRAM reading of 2,000 MiB,
+    # which sits between the suspended floor (1,000) and the AGENTS.md one
+    # (4,300), so the two cases give opposite answers and a constant-reading
+    # bug cannot pass both.
+    def watchdog_breaches(floor_after_enter: int) -> bool:
+        orig = globals()["gpu_free_mib"]
+        globals()["gpu_free_mib"] = lambda: 2000
+        try:
+            w = VramWatchdog(floor_mib=VRAM_FLOOR_MIB, period_s=0.01)
+            with w:
+                w.floor_mib = floor_after_enter   # what load_model does
+                time.sleep(0.1)                   # several poll iterations
+                return w.breached
+        finally:
+            globals()["gpu_free_mib"] = orig
+
+    ck("watchdog honours a floor lowered after __enter__ (no false breach)",
+       watchdog_breaches(1000) is False, "free 2000 vs suspended floor 1000")
+    ck("watchdog still breaches when the lowered floor is itself crossed",
+       watchdog_breaches(3000) is True, "free 2000 vs floor 3000")
+
     # 8c. Lowering the AGENTS.md floor is an owner decision. The code must
     # refuse it when no reason is given, whatever the caller passes.
     try:
