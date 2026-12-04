@@ -311,3 +311,38 @@ and the reason are written into every output header, and the services are restor
 
 The abandonment criterion in section 1 remains the one worth reading twice: it is written so that
 the measurement can end this line of work, rather than being adjusted until it does not.
+
+## 8. Calibration run record, written 2026-12-04 before the first calibration call
+
+Written by a language model (Claude) during an unattended overnight session. Not human-checked.
+It changes no threshold and no criterion in sections 1 to 4b.
+
+**What runs.** Section 1 only (`sim/t4_cellgemma_null.py`), no graded output.
+
+| item | as run | note |
+|---|---|---|
+| precision | **16-bit**, not the 4-bit NF4 of the first pass | the session's decision, not the owner's: the fidelity gate failed (median r 0.359 against 0.95), so a 4-bit calibration would describe a model that does not match its reference. If the owner rejects this, the run is void |
+| rows | 12 olfactory receptors, 4 scrambled sentences, 1 DMSO, 3 repeats of the first receptor | as section 1 |
+| receptor rule | full match of `OR<n><letters><n>[P]`, zero in control cell 0, sentence present; `OR1A1` excluded (arm of KA2-02) | 306 eligible. The 310 of section 1 came from a prefix rule that also admits `ORAI3`, `ORM1`, `ORM2` |
+| ensemble | **19 rows on `k562`**; DMSO runs on `tahoe` and is outside `p`, `rho_null`, `rho_repeat` | so section 2's `n = 20` is not met on `k562` |
+| `rho_null` / `rho_repeat` | median over the 120 pairs of 16 distinct inputs / over the 6 pairs of the 4 draws | variants are reported, not decisive |
+| resolutions the text does not state | `RESOLUTIONS` in the script, copied into the manifest | open to the owner |
+
+**VRAM floor.** For this run only, the `AGENTS.md` 4,300 MiB floor is lowered to 1,000 MiB through
+the named suspension of section 7, on the owner's instruction of 2026-12-04 (stop HiveMind, this
+work has priority on the T4, continue overnight in autonomy). The loader refuses if another compute
+process holds the GPU. The window runs from the launch of this calibration to its exit; restoring
+the `llama-server` service is attempted on any exit.
+
+**Known weaknesses, stated before the numbers.** A review run the same night, by simulation under an
+assumed row generator (not CellGemma behaviour), found:
+
+- the abandonment criterion fires with probability 0.77 to 0.94 when different nulls correctly have
+  no input effect;
+- the section-2 quantile at this `n` has a false-positive rate near 0.09, not 0.05;
+- the eligible receptor sentences resemble each other (median partner Jaccard 0.48), which pushes
+  `rho_null` up.
+
+The criterion is evaluated and reported **exactly as written**. Raw texts and residuals of every row
+are kept, so another criterion can be computed later; one adopted after seeing these outputs is
+post hoc and must be labelled so.
