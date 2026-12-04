@@ -369,6 +369,10 @@ def selftest() -> int:
                   _side("4-bit NF4", "reference", rsha="DIFFERENT"))
     checks.append(("compare REFUSES two sides run on different code",
                    "runner_sha256 differs" in msg, msg[:46]))
+    msg = _raises(_side("16-bit bfloat16, GPU reference", "reference", rsha=None),
+                  _side("4-bit NF4", "reference", rsha=None))
+    checks.append(("compare REFUSES two sides that both lack runner_sha256",
+                   "runner_sha256 is missing" in msg, msg[:46]))
     msg = _raises(_side("4-bit NF4", "reference"),
                   _side("4-bit NF4", "reference"))
     checks.append(("compare REFUSES the sides in the wrong order",
@@ -491,6 +495,7 @@ def run_device(device: str, out_path: str, topk: int = 64,
             "model_id": MODEL_ID, "model_commit": PINNED_COMMIT,
             "quantisation": quant, "device": device,
             "date": time.strftime("%Y-%m-%d"),
+            "runner_sha256": runner["runner_sha256"](),
             "fidelity_script_sha256": runner_sha256(),
             "teacher_forced_tokens": TEACHER_FORCED_CONTINUATION_TOKENS,
             "topk": topk,
@@ -579,6 +584,9 @@ def compare(ref_path: str, test_path: str, out_path: str | None) -> int:
     # Both sides must have run the SAME code. Comparing outputs from different
     # script versions would attribute a code change to quantisation.
     for key in ("runner_sha256", "fidelity_script_sha256"):
+        if not ref["header"].get(key) or not test["header"].get(key):
+            raise SystemExit(f"{key} is missing from a header; cannot show that "
+                             f"both sides ran the same code")
         if ref["header"].get(key) != test["header"].get(key):
             raise SystemExit(
                 f"{key} differs between the two sides "

@@ -664,13 +664,33 @@ def kg_sentence(kg: dict, gene: str) -> str:
     return kg[gene].strip()
 
 
-def header(stage: str) -> dict:
+def load_kwargs(precision: str) -> dict:
+    """Arguments of load_model for a precision. "nf4" is the approved default.
+
+    "bf16" needs the AGENTS.md floor suspended, so it goes through the named
+    suspension path: load_model still refuses if any other process holds the GPU.
+    """
+    if precision == "nf4":
+        return {}
+    if precision == "bf16":
+        return {"quantise": False, "cap_mib": 13200, "floor_mib": 1000,
+                "floor_suspension_reason": (
+                    "owner instruction 2026-12-04: HiveMind stopped and CellGemma "
+                    "given T4 priority; GPU verified empty before loading")}
+    raise ValueError(f"unknown precision {precision!r}")
+
+
+def quantisation_label(precision: str) -> str:
+    return QUANTISATION if precision == "nf4" else "16-bit bfloat16, unquantised"
+
+
+def header(stage: str, precision: str = "nf4") -> dict:
     return {
         "data_kind": "MODEL PREDICTION",
         "note": "A prediction is never called an observation.",
         "model_id": MODEL_ID,
         "model_commit": PINNED_COMMIT,
-        "quantisation": QUANTISATION,
+        "quantisation": quantisation_label(precision),
         "date": time.strftime("%Y-%m-%d"),
         "stage": stage,
         "gate_file": "protocol/GATES-T4-CELLGEMMA-PHASE2.md",
@@ -845,6 +865,15 @@ def selftest() -> int:
     except RuntimeError:
         ck("a wrong PLE stand-in is refused", True)
 
+    ck("default precision loads with the AGENTS.md floor untouched",
+       load_kwargs("nf4") == {}, f"{load_kwargs('nf4')}")
+    ck("bf16 goes through the named floor-suspension path",
+       load_kwargs("bf16")["quantise"] is False
+       and bool(load_kwargs("bf16")["floor_suspension_reason"]), "")
+    ck("a 16-bit header is not labelled 4-bit",
+       "4-bit" not in header("probe", "bf16")["quantisation"]
+       and "UNVERIFIED" in header("probe")["quantisation"], "")
+
     # 8z. Repeats of ONE null must get different seeds. Section 1's abandonment
     # criterion compares rho_null against rho_repeat, the correlation between
     # repeats of the same null. A single seed re-applied before every call
@@ -941,7 +970,8 @@ def main(argv: Sequence[str] | None = None) -> int:
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--selftest", action="store_true",
                     help="run the mock-data self-test and exit (no GPU, no model)")
-    ap.add_argument("--stage", choices=["controls", "known"],
+    ap.add_argument("--precision", choices=["nf4", "bf16"], default="nf4")
+    ap.add_argument("--stage", choices=["controls", "known", "probe"],
                     help="controls = S4 negative controls, known = S5 known answers")
     ap.add_argument("--cell-idx", type=int, default=0)
     ap.add_argument("--out", default=None, help="output JSON path")
@@ -959,7 +989,12 @@ def main(argv: Sequence[str] | None = None) -> int:
     kg = json.load(open(os.path.join(MODEL_DIR, "kg_sentences.json")))
 
     # Only decoders with native bundled controls (gate file section 7).
-    if args.stage == "controls":
+    if args.stage == "probe":
+        # Resource probe only: does one full-length decode fit and how long does
+        # it take? Never counted among the calibration or graded rows.
+        rows = [("PROBE_ONLY_NOT_COUNTED", "k562",
+                 lambda: f"Gene knockdown: {kg_sentence(kg, 'OR4F5')}")]
+    elif args.stage == "controls":
         rows = [
             ("P2N_01", "k562", lambda: f"Gene knockdown: {kg_sentence(kg, 'OR1A1')}"),
             ("P2N_03", "k562", lambda: f"Gene knockdown: {kg_sentence(kg, 'GAPDH')}"),
@@ -986,11 +1021,12 @@ def main(argv: Sequence[str] | None = None) -> int:
         "prc2_targets": PRC2_TARGET_GENES,
     }
 
-    out: dict = {"header": header(args.stage), "rows": [], "stopped": None}
+    out: dict = {"header": header(args.stage, args.precision), "rows": [],
+                 "stopped": None}
 
     with VramWatchdog() as wd:
         out["header"]["vram_free_mib_at_start"] = wd.min_free_mib
-        tok, model, load_info = load_model(wd)
+        tok, model, load_info = load_model(wd, **load_kwargs(args.precision))
         out["header"]["load"] = load_info
         decode_log: list = []
         gen = make_generator(tok, model, log=decode_log)
