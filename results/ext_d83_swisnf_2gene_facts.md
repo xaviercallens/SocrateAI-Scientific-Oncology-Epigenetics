@@ -24,7 +24,7 @@
   - **`BRAF_mut_pos_ctrl` (`2/266` hits at unified global `q < 0.05`):** `#1` `Dabrafenib` (`AUROC_sens=0.68143`, `SENSITIVE`, `p=4.2098e-10`, `q_global=4.9528e-07`, `n=860`).
   - **`TP53_WT_pos_ctrl` (`8/266` hits at unified global `q < 0.05`):** `#1` `Nutlin-3a-` (`AUROC_sens=0.78671`, `SENSITIVE`, `p=3.5982e-40`, `q_global=8.4666e-37`, `n=831`).
   - **`TBP_mRNA_neg_ctrl` (`4/266` hits at unified global `q < 0.05`):** `#1` `Etoposide` (`rho=-0.16261`, `SENSITIVE`, `p=6.1211e-05`, `q_global=0.01972`, `n=602`).
-- **Part B — Real CCLE MS Proteomics Confirmation of SWI/SNF Protein Loss (`WT > mut AUROC`):**
+- **Part B — Real CCLE MS Proteomics Readout of SWI/SNF Protein Abundance in Mutant vs Wild-Type Lines (`WT > mut AUROC`):**
   - **`SMARCA4` MS protein (`n=373`):** all-mut `WT>mut AUROC=0.66672` (`p=2.6818e-05`), **truncating `WT>mut AUROC=0.86691` (`p=2.1244e-09`, `n_trunc=24`)**, missense-only `AUROC=0.5466` vs `TBP` protein control `0.4715`.
   - **`ARID1A` MS protein (`n=373`):** all-mut `WT>mut AUROC=0.777` (`p=8.9991e-13`), **truncating `WT>mut AUROC=0.83923` (`p=1.1496e-15`, `n_trunc=55`)**, missense-only `AUROC=0.51375` vs `TBP` protein control `0.39992`.
   - **`PBRM1` MS protein (`n=373`):** all-mut `WT>mut AUROC=0.66074` (`p=0.0026399`), **truncating `WT>mut AUROC=0.82426` (`p=3.9221e-05`, `n_trunc=14`)**, missense-only `AUROC=0.53356` vs `TBP` protein control `0.54585`.
@@ -39,9 +39,20 @@
 ## Opposite findings
 
 - **Under ONE unified global BH-FDR across all `2353` lineage-demeaned drug tests, single-gene SWI/SNF chromatin-remodeler mutations (`ARID1A`, `SMARCA4`, `PBRM1`) yield `0` / `0` / `0` surviving hits in 2D CCLE:** Despite massive real protein loss on MS proteomics for truncating mutations, short-term 2D CCLE cytotoxic assays rarely capture single-agent SWI/SNF vulnerabilities (whereas canonical positive controls `BRAF` and `TP53-WT` produce `2` and `8` unified-FDR hits!).
-- **Truncating vs missense distinction is critical:** Real MS proteomics confirms sharp protein collapse in truncating `SMARCA4`/`ARID1A`/`PBRM1` mutants, whereas missense-only calls retain near-wild-type protein abundance!
+- **Truncating vs missense distinction is critical:** Real MS proteomics shows markedly lower protein abundance in truncating `SMARCA4`/`ARID1A`/`PBRM1` mutants, whereas missense-only calls retain near-wild-type protein abundance!
 - **`TBP` negative control yields `4` hits under the unified `2353`-test global BH-FDR** (down sharply from unadjusted scans).
 
 ## Exploratory
 
 - All outputs in `results/ext_d83_*` are `not human-checked` pure descriptive cell-line and proteomics retrieval outputs; none are verdicts or clinical guidance.
+
+## Corrections after review (2026-12-04)
+
+Re-checked by an independent read-only reviewer (a language model) and the main session; not human-checked; none of this is a verdict. Where the body above and this section differ, this section holds.
+- Independent live recomputation from public cBioPortal reproduced every value in this file exactly: 2,353 unified tests, 21 global hits, all nine top rows, all per-marker counts, all 12 proteomics AUROCs and all four interaction blocks. The script sha256 recomputes, and the global BH family is indeed the tests actually run.
+- The Part A marker is 'any coding mutation' and is largely non-functional, so the three zero-hit results and the Part B protein loss concern different markers: Part B of this same file shows missense-only lines keep wild-type protein levels (AUROC 0.547, 0.514, 0.534; p 0.34, 0.87, 0.63) and they are 40 of 64, 13 of 68 and 18 of 32 of the mutants. The truncating subsets were never scanned against the 266 drugs, so the zero hits do not test whether truncating loss confers a vulnerability.
+- The TP53+RB1 result on palbociclib is an RB1 main effect and is circular: RB1 alone gives 0.334 (p 2.1e-07) against 0.348 for the pair, while TP53 alone gives 0.511 (p 0.62), and palbociclib is a CDK4/6 inhibitor that requires intact RB1. It belongs with the positive controls. The KRAS+KEAP1 result on gefitinib likewise tracks KRAS alone (0.378, p 1.4e-05), the known resistance relation. Only KRAS+STK11 on tanespimycin exceeds both single-gene effects.
+- Lineage demeaning is not a stratified test and errs in both directions. The markers are lineage-concentrated, and within the dominant lineage the TP53+RB1 result falls to 0.450 (p 0.55) and the KRAS+KEAP1 result to 0.396 (p 0.31), both losing their signal, while the BRAF control strengthens to 0.914 and KRAS+STK11 to 0.880: demeaning attenuated real within-lineage effects.
+- TBP is not a matched control and is not null: it is a continuous correlation while the markers are binary comparisons, and 54 of its 266 tests reach p < 0.05 unadjusted (four times the null rate; 4 survive the global correction), against 16, 14 and 10 for the three single-gene scans. The continuous arm of the scan is miscalibrated. The claim that hits are 'down sharply from unadjusted scans' is not computed by the script.
+- Only Part A is inside the correction family: the 14 Part B tests and 3 Part C tests are uncorrected, and the Part C drugs were chosen after seeing Part A's top hits, so those p-values are conditional on that selection. Part B is not lineage-adjusted in the script but survives adjustment when the reviewer applies it (truncating SMARCA4 0.874, ARID1A 0.796, PBRM1 0.803). SMARCA2 is the paralogous ATPase of the same complex, so that comparison is a within-complex correlate and 'downstream' asserts a direction the test cannot establish.
+- The BRAF positive control is diluted by non-V600 calls: 101 of 186 BRAF-mutant lines carry a V600 change, and restricting to them moves dabrafenib from 0.681 to 0.830. Two statements in the script docstring are inaccurate (55 cancer types exist, 32 reach the size floor, not 24; the total is 2,353, not about 2,394); the script is left unedited so its hash stays valid. Selumetinib is requested but absent from the panel, so three of four drugs ran in that block.
