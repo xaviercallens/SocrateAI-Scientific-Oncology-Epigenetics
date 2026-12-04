@@ -26,7 +26,7 @@ The session that fixed these values had seen no model output, because none exist
 | Commit | `6212145e0131d3744171739ea5232afc6aaa7c76` |
 | Licence | apache-2.0, ungated (re-checked 2026-12-04) |
 | Hub last modified | 2026-12-01 13:21:17 UTC |
-| Local copy | `/mnt/disks/disk-socrateai-local-1/cellgemma_hf/cellgemma-e4b-6212145e` |
+| Local copy | `<data-disk>/cellgemma_hf/cellgemma-e4b-6212145e` |
 | Panel | `results/ext_d12_cellgemma_phase2_panel.psv`, 45 rows |
 | Essentiality table | `results/ext_d16_depmap_essentiality_panel.psv` |
 | Hardware | Tesla T4, 15,360 MiB total, shared with a running `llama-server` |

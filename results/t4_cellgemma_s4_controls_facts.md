@@ -1,6 +1,6 @@
 # First CellGemma GPU pass: stopped at step S4 by its own negative control
 
-Written 2026-12-04 by a language model (Claude) on `socreateai-agora-hermes-node1`.
+Written 2026-12-04 by a language model (Claude) on `<gpu-host>`.
 Not human-checked. **MODEL PREDICTION**, never an observation. No clinical statement, no advice.
 
 | | |

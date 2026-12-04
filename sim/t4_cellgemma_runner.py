@@ -38,10 +38,10 @@ from typing import Callable, Sequence
 
 import numpy as np
 
-MODEL_DIR = os.environ.get(
-    "CELLGEMMA_DIR",
-    "/mnt/disks/disk-socrateai-local-1/cellgemma_hf/cellgemma-e4b-6212145e",
-)
+# Where the pinned snapshot lives. Set CELLGEMMA_DIR; there is deliberately no
+# absolute default, because a host path is an identity string
+# (program/WRITER-INSTRUCTIONS.md, blocking requirement 8).
+MODEL_DIR = os.environ.get("CELLGEMMA_DIR", "")
 MODEL_ID = "google/cellgemma-e4b"
 PINNED_COMMIT = "6212145e0131d3744171739ea5232afc6aaa7c76"
 QUANTISATION = "4-bit NF4, UNVERIFIED"
@@ -762,6 +762,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         return selftest()
     if not args.stage:
         ap.error("give --selftest or --stage")
+    if not MODEL_DIR or not os.path.isdir(MODEL_DIR):
+        ap.error("set CELLGEMMA_DIR to the directory holding the pinned "
+                 f"{PINNED_COMMIT[:12]} snapshot (currently {MODEL_DIR!r})")
 
     controls_all = json.load(open(os.path.join(MODEL_DIR, "controls_sample.json")))
     kg = json.load(open(os.path.join(MODEL_DIR, "kg_sentences.json")))

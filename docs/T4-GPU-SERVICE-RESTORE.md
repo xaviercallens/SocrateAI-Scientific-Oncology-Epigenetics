@@ -22,9 +22,9 @@ root, which this session does not have.
 ## Exact command to restart pid 1775
 
 ```
-/home/callensxavier_gmail_com/gwaya-lite/llama.cpp/build/bin/llama-server \
-  -m /mnt/disks/disk-socrateai-local-1/leanmaster/ollama/blobs/sha256-60e05f2100071479f596b964f89f510f057ce397ea22f2833a0cfe029bfc2463 \
-  --lora /mnt/disks/disk-socrateai-local-1/hivemind-train/adapters/stars.gguf \
+<owner-home>/gwaya-lite/llama.cpp/build/bin/llama-server \
+  -m <data-disk>/leanmaster/ollama/blobs/sha256-60e05f2100071479f596b964f89f510f057ce397ea22f2833a0cfe029bfc2463 \
+  --lora <data-disk>/hivemind-train/adapters/stars.gguf \
   --alias hivemind-bee-stars \
   -c 4096 -ngl 99 -np 1 --host 127.0.0.1 --port 8294
 ```
