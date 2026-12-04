@@ -27,7 +27,7 @@
     - **`Esophagus_Mucosa`:** `NQO1 = 79.826`, `CAT = 25.211`, `SLC7A11 = 2.046` (`NQO1/CAT = 3.1663`).
     - **`Thyroid`:** `NQO1 = 67.037`, `CAT = 139.809`, `SLC7A11 = 1.992`.
   - **Honest CNS & stromal off-target alerts:**
-    - **`Brain_Cortex`:** `SLC7A11 = 10.245 TPM` (highest healthy vital organ for `SLC7A11`!), `NQO1 = 15.302`, `CAT = 18.753` (`Double = 8.3597`) — directly flags that future `NQO1+SLC7A11` double-lock prodrug research for peripheral solid tumors should favor **blood-brain-barrier-impermeant** scaffolds.
+    - **`Brain_Cortex`:** `SLC7A11 = 10.245 TPM`, `NQO1 = 15.302`, `CAT = 18.753` (`Double = 8.3597`). Brain regions are among the highest healthy `SLC7A11` medians, but `Brain_Cortex` is not the highest (see Corrections). Retrieved expression only; no inference about any compound is made here.
     - **`Cells_Cultured_fibroblasts`:** `NQO1 = 295.267 TPM` (in-vitro cultured fibroblasts upregulate `NQO1` strongly under atmospheric oxygen).
 - **Part B — Same-Organ Matched Tumor (`TCGA`) vs Healthy Organ (`GTEx v8`) `TBP`-Anchored `log2` Shift:**
   - **`LUAD` vs healthy `Lung` (`n=510`):** All tumors `ΔNQO1=+3.30`, `ΔCAT=+0.43`, `ΔSLC7A11=+3.06`, `ΔSingle=+2.88`, `ΔDouble=+5.51` (`ΔMTHFD2=+1.46`, `ΔEZH2=+1.72`) | KEAP1/NFE2L2-mut (`n=107`): `ΔNQO1=+5.66`, `ΔSingle=+5.23`, `ΔDouble=+10.33`.
@@ -44,9 +44,20 @@
 ## Opposite findings
 
 - **Normal `Stomach` (`112.782 TPM`) and `Esophagus_Mucosa` (`79.826 TPM`) have high basal `NQO1`:** Consequently, `STAD` (which looked top-ranked on tumor-only `NQO1-CAT`) shows a sharply reduced or negative Tumor-vs-Healthy `ΔNQO1` (`+1.50`) once matched against healthy stomach!
-- **Normal `Brain` regions express the highest healthy `SLC7A11` (`Brain_Cortex = 10.245 TPM`)** alongside relatively low `CAT` (`18.753 TPM`), representing a concrete off-target warning for brain-penetrant `SLC7A11/GSH`-triggered prodrugs.
+- **Several `Brain` regions carry high healthy `SLC7A11` medians** (`Brain_Caudate_basal_ganglia = 11.720`, `Brain_Nucleus_accumbens = 11.069`, `Brain_Amygdala = 10.907`, `Brain_Cortex = 10.245`) alongside relatively low `CAT` (`Brain_Cortex = 18.753 TPM`). This is a retrieved expression contrast, not a safety, toxicity or tissue-distribution finding.
 - **Cross-platform caveat (`TCGA` RSEM vs `GTEx v8` TPM):** While `TBP`-anchoring removes global per-sample scaling constants, residual gene-length / alignment-pipeline offsets between `TCGA` and `GTEx` remain; `Part B` deltas should be interpreted as relative cross-organ rankings rather than exact linear fold-changes, and future work should cross-check unified recount3/Toil TPM pipelines.
 
 ## Exploratory
 
 - All outputs in `results/ext_d75_*` are `not human-checked` pure descriptive healthy-vs-tumor retrieval outputs; none are verdicts or clinical guidance.
+
+## Corrections after review (2026-12-04)
+
+Re-checked by an independent read-only reviewer (a language model) and the main session; not human-checked; none of this is a verdict. Where the body above and this section differ, this section holds.
+- Independent live recomputation: GTEx v8 medians reproduce exactly for every tissue and gene checked, and Part B reproduces exactly for LUAD (510), STAD (412), LIHC (366) and KIRC (510), including the KEAP1/NFE2L2 strata; in these four, samples equal patients. Script sha256 recomputes.
+- 'Safety' is a misnomer and is withdrawn from the claim set. Every value is bulk healthy-tissue mRNA median expression: not protein, not enzyme activity, not exposure, not toxicity. It supports no statement about the safety of any compound, and the earlier sentence recommending a scaffold design is withdrawn as unsupported by anything computed here.
+- Brain cortex is not the highest healthy SLC7A11 tissue: it ranks sixth in GTEx v8, behind brain caudate (11.720), cultured fibroblasts (11.669), nucleus accumbens (11.069), amygdala (10.907) and anterior cingulate (10.879). The claim was typed into the text; the script's own output lists all six.
+- The 54 GTEx groups are 52 primary tissues plus 2 cultured cell lines; the cultured-fibroblast NQO1 value (295.3 TPM) is an in-vitro culture value, not an organ. GTEx values are per-tissue medians of sample-level TPM, with no n and no dispersion reported; the live sample counts range from 11 (kidney medulla) to 803 (whole blood).
+- The 'double lock' index NQO1 x SLC7A11 / CAT has units of TPM, so its ordering scales with absolute expression and is not comparable with the dimensionless single-lock ratio.
+- TBP is a single-gene anchor and is not invariant: its own healthy median spans 4.294 TPM (whole blood) to 52.48 (testis), with liver 6.158 and stomach 13.332, so every Part B difference carries the TCGA-versus-GTEx TBP difference for that organ. No second reference gene and no invariance check were run. The two sides are also summarised differently (log of medians for GTEx, median of per-sample logs for TCGA) and across two pipelines, so the differences are ordinal comparisons, not fold-changes.
+- KEAP1/NFE2L2 strata are unfiltered mutation calls (any non-wildtype record, all missense included); the re-checked call types contain no silent or intronic calls. The BRCA and KIRC strata (6 patients each) are too small for the two-decimal values printed above and carry no interval or test.
