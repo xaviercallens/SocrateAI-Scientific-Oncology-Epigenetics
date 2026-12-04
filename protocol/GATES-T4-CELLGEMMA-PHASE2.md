@@ -105,17 +105,35 @@ The proposed gate was `r >= 0.95` against a 16-bit reference on ten reference pe
 
 Arithmetic re-done against the downloaded files rather than carried over:
 
-- `model.safetensors.index.json` reports `total_parameters = 8,453,065,728` and
-  `total_size = 15,461,062,740` bytes = 14.40 GiB. The plan and the readiness check both use
-  7,730,531,370 parameters. **The plan's parameter count is wrong**; the byte total it derives is
-  right by coincidence, because the shards are not uniformly 2 bytes per parameter
-  (15,461,062,740 / 8,453,065,728 = 1.83 bytes). The extra parameters are the Per-Layer Embedding
-  tables (`vocab_size_per_layer_input = 282,240`, `hidden_size_per_layer_input = 256`, 42 layers).
-- 14.40 GiB of 16-bit weights does not fit a T4's ~15 GiB with activations.
+- **The plan's parameter count is correct. An earlier version of this section said it was wrong;
+  that claim was mine and it was false.** Instantiating the config under
+  `accelerate.init_empty_weights` and summing `named_parameters()` gives **7,730,531,328**
+  parameters, which is the plan's 7,730,531,370 to within 42 (one per layer, a counting detail).
+  At 7,730,531,328 parameters the shards are **exactly 2.000 bytes per parameter**
+  (7,730,531,328 x 2 = 15,461,062,656 against a reported `total_size` of 15,461,062,740, an
+  84-byte header difference). The plan's 14.40 GiB is right, and right for the right reason.
+- What misled me: `model.safetensors.index.json` reports `total_parameters = 8,453,065,728`. The
+  excess over the instantiated count is **722,534,400, exactly the size of `model.embed_tokens`**.
+  `tie_word_embeddings` is `true`, so the index counts the tied embedding twice, once as the
+  embedding and once as the head. Dividing the byte total by that inflated count is what produced
+  the bogus "1.83 bytes per parameter". The lesson is the ordinary one: an index field is a claim
+  about a file, not a measurement of a model.
+- 14.40 GiB of 16-bit weights does not fit a T4's ~15 GiB with activations. Unchanged.
 - On this host the T4 is **shared**: 4,821 MiB are held by a running `llama-server`, and
   `AGENTS.md` requires at least 4,300 MiB free at all times. The usable budget is therefore about
   **5,790 MiB**, not 15 GiB. This is tighter than the plan assumed, and tighter than 4-bit
   weights plus un-quantised embeddings.
+- **The binding constraint is not the weight total but one module.**
+  `model.embed_tokens_per_layer` is 3,034,644,480 parameters = **5.65 GiB in 16-bit**, and
+  `model.embed_tokens` a further 1.35 GiB. bitsandbytes quantises `nn.Linear`, not embeddings, so
+  those 7.0 GiB stay 16-bit whatever the quantisation setting. 5.65 GiB alone exceeds the
+  5,790 MiB budget, and the table is in `_no_split_modules`, so it cannot be divided.
+  Consequence: `device_map="auto"` places **the entire model on the CPU** (measured:
+  `infer_auto_device_map` returns `cpu` for every module at both a 5,000 MiB and a 4,000 MiB cap).
+  An explicit device map is therefore required: the Per-Layer Embedding table on the CPU, the 42
+  decoder layers and the head on the GPU in NF4. Per-layer lookups transfer about 21 KiB per
+  decode step, which is negligible; the alternative, running the decoder layers on the CPU, is not
+  a GPU run at all.
 
 Consequences, binding on every output of this run:
 
