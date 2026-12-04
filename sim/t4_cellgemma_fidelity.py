@@ -284,7 +284,42 @@ def selftest() -> int:
 
 # ----------------------------------------------------------------------- main
 
-def run_device(device: str, out_path: str, topk: int = 64) -> int:
+def greedy_decode(model, ids, max_new_tokens: int, eos_ids) -> "object":
+    """Greedy continuation. Greedy, not sampled, so the two sides of the
+    comparison differ only by quantisation and not by a random draw."""
+    import torch
+    with torch.no_grad():
+        out = model.generate(input_ids=ids, max_new_tokens=max_new_tokens,
+                             do_sample=False, pad_token_id=model.config.pad_token_id,
+                             eos_token_id=sorted(eos_ids), logits_to_keep=1)
+    return out[:, ids.shape[1]:]
+
+
+def teacher_forced_positions(model, ids, forced, topk: int) -> list[dict]:
+    """Next-token top-k at each forced-continuation position.
+
+    One forward pass over prompt + forced continuation. Position j holds the
+    distribution the model would use to predict forced token j, so position 0
+    reads off the last prompt token.
+    """
+    import torch
+    with torch.no_grad():
+        o = model(input_ids=torch.cat([ids, forced], dim=1))
+    logits = o.logits[0].float().cpu().numpy()
+    start = ids.shape[1] - 1
+    positions = []
+    for j in range(forced.shape[1]):
+        lg = logits[start + j]
+        top_idx = np.argpartition(-lg, topk)[:topk]
+        top_idx = top_idx[np.argsort(-lg[top_idx], kind="stable")]
+        positions.append({"position": j,
+                          "topk_ids": [int(i) for i in top_idx],
+                          "topk_logits": [float(x) for x in lg[top_idx]]})
+    return positions
+
+
+def run_device(device: str, out_path: str, topk: int = 64,
+               teacher_from: str | None = None) -> int:
     import torch
 
     rows, runner = reference_prompts(MODEL_DIR)
@@ -307,8 +342,19 @@ def run_device(device: str, out_path: str, topk: int = 64) -> int:
         # exactly-equivalent lookup. Needs the GPU to itself.
         wd = runner["VramWatchdog"]()
         wd.__enter__()
+        # The owner authorised stopping the HiveMind inference services for
+        # this work (owner instruction, 2026-12-04), so the AGENTS.md 4,300 MiB
+        # floor is suspended here BY INSTRUCTION, with nothing left on the GPU
+        # for it to protect. The suspension is named and logged into the output
+        # header rather than hidden behind an override flag.
         tok, model, load_info = runner["load_model"](
-            wd, quantise=False, cap_mib=int(os.environ.get("CAP_MIB", "11500")))
+            wd, quantise=False,
+            cap_mib=int(os.environ.get("CAP_MIB", "13200")),
+            floor_mib=int(os.environ.get("FLOOR_MIB", "1000")),
+            floor_suspension_reason=(
+                "owner instruction 2026-12-04: HiveMind inference services "
+                "stopped for this work; GPU verified empty of other compute "
+                "processes before loading"))
         dev = torch.device("cuda:0")
         quant = "16-bit bfloat16, GPU reference"
     else:
@@ -333,6 +379,14 @@ def run_device(device: str, out_path: str, topk: int = 64) -> int:
         "rows": [],
     }
 
+    eot_id = tok.convert_tokens_to_ids("<turn|>")
+    eos_ids = {int(tok.eos_token_id), int(eot_id)}
+    ref_conts = {}
+    if teacher_from:
+        ref = json.load(open(teacher_from))
+        ref_conts = {r["id"]: r["continuation_ids"] for r in ref["rows"]}
+        print(f"teacher-forcing on continuations from {teacher_from}", flush=True)
+
     for row in rows:
         genes, ctrl, base, prompt = build_inputs(runner, MODEL_DIR,
                                                  row["decoder"],
@@ -340,32 +394,20 @@ def run_device(device: str, out_path: str, topk: int = 64) -> int:
         enc = tok(f"<bos><|turn>user\n{prompt}<turn|>\n<|turn>model\n",
                   return_tensors="pt", add_special_tokens=False)
         ids = enc["input_ids"].to(dev)
-        t0 = time.time()
-        with torch.no_grad():
-            gen = model.generate(input_ids=ids, max_new_tokens=GREEDY_TOKENS,
-                                 do_sample=False, pad_token_id=tok.pad_token_id,
-                                 logits_to_keep=1)
-        dt_gen = time.time() - t0
-        cont = gen[:, ids.shape[1]:]
 
-        # Teacher-forced: one pass over prompt + this device's own continuation,
-        # truncated to a fixed length so both sides align position by position.
-        k = min(TEACHER_FORCED_CONTINUATION_TOKENS, cont.shape[1])
-        tf_ids = torch.cat([ids, cont[:, :k]], dim=1)
         t0 = time.time()
-        with torch.no_grad():
-            o = model(input_ids=tf_ids)
+        cont = greedy_decode(model, ids, GREEDY_TOKENS, eos_ids)
+        dt_gen = time.time() - t0
+
+        # Teacher-forced. Both sides must read the SAME tokens, so the test side
+        # is fed the reference side's continuation, not its own. Without that the
+        # two sides diverge and the comparison measures drift, not quantisation.
+        forced = (torch.tensor([ref_conts[row["id"]]], dtype=torch.long, device=dev)
+                  if row["id"] in ref_conts else cont)
+        k = min(TEACHER_FORCED_CONTINUATION_TOKENS, forced.shape[1])
+        t0 = time.time()
+        positions = teacher_forced_positions(model, ids, forced[:, :k], topk)
         dt_tf = time.time() - t0
-        logits = o.logits[0].float().cpu().numpy()
-        start = ids.shape[1] - 1
-        positions = []
-        for j in range(k):
-            lg = logits[start + j]
-            top_idx = np.argpartition(-lg, topk)[:topk]
-            top_idx = top_idx[np.argsort(-lg[top_idx], kind="stable")]
-            positions.append({"position": j,
-                              "topk_ids": [int(i) for i in top_idx],
-                              "topk_logits": [float(x) for x in lg[top_idx]]})
 
         text = tok.decode(cont[0], skip_special_tokens=True).strip()
         dec, mean_deltas = runner["load_decoder"](row["decoder"])
@@ -374,6 +416,8 @@ def run_device(device: str, out_path: str, topk: int = 64) -> int:
             "id": row["id"], "kind": row["kind"], "gene": row["gene"],
             "decoder": row["decoder"],
             "continuation_tokens": int(cont.shape[1]),
+            "continuation_ids": [int(x) for x in cont[0].tolist()],
+            "teacher_forced_on": ("reference" if row["id"] in ref_conts else "own"),
             "teacher_forced_positions": k,
             "n_named": len(up) + len(down),
             "residual_named_values": [float(x) for x in resid[resid != 0]],
@@ -461,6 +505,9 @@ def main(argv: Sequence[str] | None = None) -> int:
                     choices=["gpu-nf4", "gpu-bf16", "cpu-bf16"])
     ap.add_argument("--out")
     ap.add_argument("--compare", nargs=2, metavar=("REF_16BIT", "TEST_4BIT"))
+    ap.add_argument("--teacher-from", metavar="REF_JSON",
+                    help="teacher-force on this run's continuations; required "
+                         "for the 4-bit side so both sides read the same tokens")
     args = ap.parse_args(argv)
 
     if args.selftest:
@@ -473,7 +520,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         ap.error("set CELLGEMMA_DIR to the pinned snapshot directory")
     return run_device(args.device, args.out or
                       f"results/t4_fidelity_{args.device}_"
-                      f"{time.strftime('%Y%m%d')}.json")
+                      f"{time.strftime('%Y%m%d')}.json",
+                      teacher_from=args.teacher_from)
 
 
 if __name__ == "__main__":

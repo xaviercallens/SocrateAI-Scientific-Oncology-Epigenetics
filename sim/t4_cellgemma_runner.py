@@ -125,6 +125,17 @@ LINEAGE_MARKERS_K562 = ["HBG1", "HBG2"]
 
 # ---------------------------------------------------------------- VRAM guard
 
+def gpu_compute_processes() -> list[str]:
+    """Other processes holding the GPU, as `nvidia-smi` reports them."""
+    out = subprocess.run(
+        ["nvidia-smi", "--query-compute-apps=pid,used_memory",
+         "--format=csv,noheader"],
+        capture_output=True, text=True, check=True).stdout.strip()
+    mine = str(os.getpid())
+    return [ln for ln in out.splitlines()
+            if ln.strip() and not ln.split(",")[0].strip() == mine]
+
+
 def gpu_free_mib() -> int:
     out = subprocess.run(
         ["nvidia-smi", "--query-gpu=memory.free", "--format=csv,noheader,nounits"],
@@ -442,7 +453,8 @@ def cpu_gather_ple_class():
 
 
 def load_model(watchdog: VramWatchdog, quantise: bool = True,
-               cap_mib: int | None = None):
+               cap_mib: int | None = None, floor_mib: int | None = None,
+               floor_suspension_reason: str | None = None):
     """Explicit device map, CPU-gather PLE table, 4-bit NF4 or 16-bit.
 
     `quantise=False` gives the **16-bit reference** the quantisation fidelity
@@ -462,12 +474,30 @@ def load_model(watchdog: VramWatchdog, quantise: bool = True,
     from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 
     cap = cap_mib if cap_mib is not None else GPU_CAP_MIB
+    floor = VRAM_FLOOR_MIB if floor_mib is None else floor_mib
+    if floor < VRAM_FLOOR_MIB:
+        # Lowering the AGENTS.md floor is an owner decision, never this code's.
+        # It is allowed only with a stated reason AND only when the GPU holds no
+        # other compute process, so there is nothing left for the floor to
+        # protect. Both conditions are checked here, not assumed by the caller.
+        if not floor_suspension_reason:
+            raise HeadroomBreach(
+                f"a floor of {floor} MiB is below the AGENTS.md {VRAM_FLOOR_MIB} "
+                f"MiB floor and no suspension reason was given; refusing"
+            )
+        others = gpu_compute_processes()
+        if others:
+            raise HeadroomBreach(
+                f"refusing to suspend the {VRAM_FLOOR_MIB} MiB floor while other "
+                f"compute processes hold the GPU: {others}"
+            )
     free = gpu_free_mib()
-    if free - cap < VRAM_FLOOR_MIB:
+    if free - cap < floor:
         raise HeadroomBreach(
             f"only {free} MiB free; a {cap} MiB cap would leave "
-            f"{free - cap} MiB, below the {VRAM_FLOOR_MIB} MiB floor"
+            f"{free - cap} MiB, below the {floor} MiB floor"
         )
+    watchdog.floor_mib = floor
     # Hard cap: PyTorch refuses allocations past this, so an error here starves
     # this process and nothing else.
     torch.cuda.set_per_process_memory_fraction(cap / T4_TOTAL_MIB, 0)
@@ -534,6 +564,9 @@ def load_model(watchdog: VramWatchdog, quantise: bool = True,
         "gpu_cap_mib": cap,
         "quantisation": "4-bit NF4" if quantise else "16-bit bfloat16",
         "gpu_weights_mib": round(_torch.cuda.memory_allocated() / 2**20),
+        "vram_floor_mib_enforced": floor,
+        "agents_md_floor_mib": VRAM_FLOOR_MIB,
+        "floor_suspension_reason": floor_suspension_reason,
     }
 
 
@@ -750,6 +783,19 @@ def selftest() -> int:
         ck("a wrong PLE stand-in is refused", False, "no exception raised")
     except RuntimeError:
         ck("a wrong PLE stand-in is refused", True)
+
+    # 8c. Lowering the AGENTS.md floor is an owner decision. The code must
+    # refuse it when no reason is given, whatever the caller passes.
+    try:
+        load_model(VramWatchdog(), floor_mib=100)
+        ck("a floor below the AGENTS.md floor is refused without a reason",
+           False, "no exception raised")
+    except HeadroomBreach as ex:
+        ck("a floor below the AGENTS.md floor is refused without a reason",
+           "suspension reason" in str(ex), str(ex)[:80])
+    except Exception as ex:  # no GPU, missing model: the check is inconclusive
+        ck("a floor below the AGENTS.md floor is refused without a reason",
+           False, f"inconclusive: {type(ex).__name__}")
 
     # 9. Every output carries its provenance header.
     h = header("selftest")
