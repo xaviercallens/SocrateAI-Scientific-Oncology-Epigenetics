@@ -1,4 +1,4 @@
-# Loop D76 Facts — RNA Splicing Synthetic-Lethal Mutual Exclusivity (`n = 29963` Unique Patients) & Downstream NMD / Epitranscriptomic Audit (`ext/D76`)
+# Loop D76 Facts — Spliceosome-Gene Pairwise Co-Mutation and Mutual Exclusivity in Four Public Cohorts (`29963` patients summed across studies) & Downstream NMD / Epitranscriptomic Audit (`ext/D76`)
 
 > **Status:** `not human-checked` — pure descriptive retrieval across **`29963` strictly patient-deduplicated real human patients** (`mds_iwg_2022` `n=3323`, `aml_ohsu_2022` BeatAML `n=785`, `msk_met_2021` `n=25775`, `uvm_tcga` `n=80`) with global BH-FDR across all `24` Fisher exclusivity tests and all `40` downstream RNA-seq tests. Zero model fitting; strictly research-only; zero clinical guidance; zero NHANES access.
 
@@ -23,7 +23,7 @@
   - **`BeatAML_2022` (`903` samples -> `785` unique patients; `SF3B1=38`, `SRSF2=100`, `U2AF1=42`):**
     - **`SF3B1 vs SRSF2`:** `both = 2` (expected `4.84`), `OR = 0.36791`, `p = 0.2126`, `q_BH = 0.31523`.
     - **`SRSF2 vs U2AF1`:** `both = 1` (expected `5.35`), `OR = 0.15866`, `q_BH = 0.051987`.
-  - **`MSK_MET_2021_Solid` (`n = 25775` unique solid-tumor patients; `SF3B1=616`, `SRSF2=114`, `U2AF1=285`):**
+  - **`MSK_MET_2021` (`n = 25775` unique solid-tumor patients; `SF3B1=616`, `SRSF2=114`, `U2AF1=285`):**
     - `SF3B1 vs SRSF2`: `both = 8` (expected `2.72`), `OR = 3.10986`, `q_BH = 0.011291` (`CO_OCCURRING` — solid-tumor passenger/hypermutator contrast!).
 - **Part B — Downstream Splicing NMD & Epitranscriptomic RNA-seq Audit (global BH-FDR across `40` tests):**
   - **`UVM_TCGA` (`n = 80`, `SF3B1-mut n = 18` vs `WT n = 62`):**
@@ -36,10 +36,20 @@
 
 ## Opposite findings
 
-- **Myeloid vs Solid-Tumor Inversion (`MSK_MET_2021_Solid`):** While `SF3B1/SRSF2/U2AF1/ZRSR2` show massive mutual exclusivity in `MDS_IWG_2022` (`OR = 0.14718`), in pan-cancer solid tumors (`MSK_MET_2021`, `n=25775`) where splicing mutations are rare (`<2%`) and frequently passenger mutations inside hypermutated/MSI tumors, `SF3B1` and `SRSF2` **co-occur** (`OR = 3.10986`) — proving that synthetic-lethal mutual exclusivity is **lineage- and hotspot-context-dependent**!
+- **Myeloid vs Solid-Tumor Inversion (`MSK_MET_2021`):** While `SF3B1/SRSF2/U2AF1/ZRSR2` show massive mutual exclusivity in `MDS_IWG_2022` (`OR = 0.14718`), in pan-cancer solid tumors (`MSK_MET_2021`, `n=25775`) where splicing mutations are rare (`<2%`) and frequently passenger mutations inside hypermutated/MSI tumors, `SF3B1` and `SRSF2` **co-occur** (`OR = 3.10986`) (this crude co-occurrence does not survive adjustment for mutational burden: see Corrections).
 - **Epitranscriptomic m6A genes (`METTL3`, `FTO`, `ALKBH5`, `YTHDF1`) show mostly modest or null bulk mRNA shifts** in splicing-mutant AML/UVM compared to canonical NMD targets (`BRD9`, `ABCB7`).
 - **Gene-level RNA-seq counts cannot resolve cryptic 3'-splice-site isoforms** directly (only downstream NMD transcript abundance reduction).
 
 ## Exploratory
 
 - All outputs in `results/ext_d76_*` are `not human-checked` pure descriptive genomics & RNA-seq retrieval outputs; none are verdicts or clinical guidance.
+
+## Corrections after review (2026-12-04)
+
+Re-checked by an independent read-only reviewer (a language model) and the main session; not human-checked; none of this is a verdict. Where the body above and this section differ, this section holds.
+- Independent live recomputation: all 24 Fisher odds ratios, p-values and BH q-values, all 40 RNA-seq AUROC/p/q values, and all four cohort sizes (3,323; 903 samples to 785 patients; 25,775; 80) reproduce to every printed digit. Script sha256 recomputes. Multiplicity is honestly reported (two families of 24 and 40, each corrected within itself) and the patient deduplication is real.
+- The co-occurrence in MSK-MET is a mutational-burden artifact, and the text asserted that confounder in prose without testing it. Live re-check of TMB for all 25,775 patients: median 7.78 in SF3B1-mutant vs 4.32 wild-type, 19.09 in SRSF2-mutant, 26.81 in ZRSR2-mutant, 24.21 in TET2-mutant. Stratified by TMB quintile, SF3B1 vs SRSF2 falls from 3.110 to 1.598, SF3B1 vs ZRSR2 from 7.893 to 4.432, SF3B1 vs TET2 from 5.112 to 2.798. Among non-hypermutated patients (TMB < 10, n 21,946), SF3B1 vs SRSF2 has no double mutants at all (p = 1.00). The 'solid-tumour inversion' reading is withdrawn; the exclusivity direction stands only in MDS_IWG_2022. The MSK tests also pool more than 50 cancer types with no stratification.
+- 'Proving' and 'synthetic-lethal' are withdrawn: only co-mutation frequencies were retrieved, and no viability, dependency or perturbation data was touched. 'Hotspot-context-dependent' is withdrawn too: hotspots are counted but no hotspot-restricted test was run; all 24 tests use every non-wildtype call.
+- 29,963 is the sum of four studies analysed separately, not an analysis cohort: the largest single test uses 25,775 patients and Part B uses 645. Deduplication is within-study only and keeps the alphabetically first sample, which is arbitrary between diagnosis and relapse in BeatAML. 'Solid' is dropped from the MSK label: the script applies no solid-tumour filter.
+- Checked and clean: 1,801 of 25,775 MSK patients were sequenced on a panel lacking SRSF2 and ZRSR2 and are counted as non-mutant; restricting to the 23,974 covered patients barely moves the odds ratios (3.110 to 3.084; 7.893 to 7.838; 5.308 to 4.933). Mutation calls contain no silent events, and the UVM SF3B1 set is 18 of 18 missense hotspots.
+- TBP is a single control gene, not a calibrated null (AUROC 0.412, 0.493, 0.522, none significant). BRD9, ABCB7 and MAP3K7 are co-directional targets of the same pathway, and no purity or blast-percentage adjustment is applied.
