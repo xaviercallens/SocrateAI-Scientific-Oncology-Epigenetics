@@ -1,0 +1,694 @@
+#!/usr/bin/env python3
+"""Runner for the first CellGemma GPU pass on a shared Tesla T4 (step S3).
+
+Written 2026-12-04 on the GPU host, against the model card and config of the
+pinned commit 6212145e0131d3744171739ea5232afc6aaa7c76, downloaded locally.
+Not written from memory: the prompt format, the ExpressionDecoder architecture
+and the reconstruction are transcribed from that commit's README.md.
+
+Gates come from protocol/GATES-T4-CELLGEMMA-PHASE2.md (committed alone, before
+this file). This runner adds the *operational definitions* the gate file left
+open -- how |z| is computed, and which genes make up the proliferation,
+interferon and PRC2-target sets. Those definitions are fixed at this commit,
+before any output exists, and are listed in OPERATIONAL_DEFINITIONS below so a
+reviewer can see exactly what was chosen and when.
+
+Every output is labelled `4-bit NF4, UNVERIFIED`: the quantisation fidelity
+gate cannot be run on a T4 (see the gate file, section 6).
+
+Usage:
+    python3 sim/t4_cellgemma_runner.py --selftest          # mock, no GPU, no model
+    python3 sim/t4_cellgemma_runner.py --stage controls    # S4
+    python3 sim/t4_cellgemma_runner.py --stage known       # S5
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import subprocess
+import sys
+import threading
+import time
+from dataclasses import dataclass, field, asdict
+from typing import Callable, Sequence
+
+import numpy as np
+
+MODEL_DIR = os.environ.get(
+    "CELLGEMMA_DIR",
+    "/mnt/disks/disk-socrateai-local-1/cellgemma_hf/cellgemma-e4b-6212145e",
+)
+MODEL_ID = "google/cellgemma-e4b"
+PINNED_COMMIT = "6212145e0131d3744171739ea5232afc6aaa7c76"
+QUANTISATION = "4-bit NF4, UNVERIFIED"
+
+# AGENTS.md: at least 4,300 MiB free VRAM on the shared T4 at all times.
+VRAM_FLOOR_MIB = 4300
+# Hard cap handed to accelerate. Anything above it is offloaded to CPU.
+GPU_CAP_MIB = 5000
+CPU_CAP_GIB = 18
+
+# Verbatim from the pinned commit's README.md. Do not reword: the model was
+# trained on this exact preamble.
+PREAMBLE = (
+    "Examine how the single-cell sample, captured in 'Source:', responds "
+    "transcriptionally to the perturbation under the stated experimental "
+    "conditions. You are given the dataset-wide average prediction in 'Mean "
+    "Global prediction:' and you need to predict the residual from that mean "
+    "to the true final expression."
+)
+
+TOP_K_SOURCE = 1000
+TEMPERATURE = 0.7
+MAX_NEW_TOKENS = 8192
+
+# --- Gate thresholds, from protocol/GATES-T4-CELLGEMMA-PHASE2.md -------------
+Z_THRESHOLD = 2.0
+RESIDUAL_LFC_THRESHOLD = 0.15
+MIN_NAMED_GENES_FOR_Z = 10
+KNOWN_ANSWER_PASS_NUMBER = 4  # of 5
+PROLIF_DIRECTION_THRESHOLD = -0.15
+
+OPERATIONAL_DEFINITIONS = {
+    "fixed_at": "2026-12-04, at this runner's commit, before any output existed",
+    "status": (
+        "NOT in the S2 gate file. These are the runner's own operational "
+        "definitions, needed to make the gate computable. A reviewer who "
+        "disagrees with them must re-run, not re-score."
+    ),
+    "z": (
+        "The model names a set of genes. residual_vec is zero for every gene it "
+        "does not name, so a standard deviation over all ~18k genes would be "
+        "dominated by structural zeros. z is therefore computed over the named "
+        "genes only: z_g = residual_g / (1.4826 * MAD(residual over named "
+        "genes)). Fewer than 10 named genes: the row is uninformative, not "
+        "cleared. MAD of exactly 0: the row is uninformative, not cleared."
+    ),
+    "clears_rival": (
+        "At least one named gene with |z| >= 2.0 AND |residual| >= 0.15. "
+        "residual is the predicted expression minus the mean-shift baseline, "
+        "which is the model's own baseline, not zero."
+    ),
+    "axis_delta": (
+        "The mean residual over the genes of a named set that the model actually "
+        "named. Genes it did not name contribute nothing (they are not scored as "
+        "zeros), and the count of scored genes is reported alongside the value."
+    ),
+}
+
+# Gene sets. Fixed at this commit. Intersected with the decoder's gene list at
+# run time; the intersection size is recorded in every output.
+PROLIFERATION_GENES = [
+    "MKI67", "PCNA", "TOP2A", "TYMS", "RRM2", "CCNB1", "CCND1", "CDK1",
+    "AURKB", "MCM2", "MCM7", "NPM1", "NCL", "MYC",
+]
+INTERFERON_GENES = [
+    "STAT1", "STAT2", "IRF1", "IRF9", "ISG15", "MX1", "MX2", "OAS1", "OAS2",
+    "IFIT1", "IFIT2", "IFIT3", "IFI6", "IFI35", "JAK1", "JAK2",
+]
+PRC2_TARGET_GENES = [
+    "HOXA9", "HOXA10", "HOXA11", "HOXB4", "HOXB13", "HOXD10", "CDKN2A",
+    "CDKN1A", "GATA4", "MYT1", "WT1", "PAX6",
+]
+LINEAGE_MARKERS_K562 = ["HBG1", "HBG2"]
+
+
+# ---------------------------------------------------------------- VRAM guard
+
+def gpu_free_mib() -> int:
+    out = subprocess.run(
+        ["nvidia-smi", "--query-gpu=memory.free", "--format=csv,noheader,nounits"],
+        capture_output=True, text=True, check=True,
+    ).stdout.strip().splitlines()[0]
+    return int(out)
+
+
+class HeadroomBreach(RuntimeError):
+    """Free VRAM fell below the AGENTS.md floor. The run stops; it does not retry."""
+
+
+class VramWatchdog:
+    """Polls free VRAM. On a breach it records it and sets a stop flag.
+
+    The gate file replaces the plan's 'two out-of-memory events' rule with
+    'any headroom breach stops the run'.
+    """
+
+    def __init__(self, floor_mib: int = VRAM_FLOOR_MIB, period_s: float = 1.0):
+        self.floor_mib = floor_mib
+        self.period_s = period_s
+        self.breached = False
+        self.min_free_mib: int | None = None
+        self._stop = threading.Event()
+        self._thread: threading.Thread | None = None
+
+    def _loop(self) -> None:
+        while not self._stop.wait(self.period_s):
+            try:
+                free = gpu_free_mib()
+            except Exception:
+                continue
+            if self.min_free_mib is None or free < self.min_free_mib:
+                self.min_free_mib = free
+            if free < self.floor_mib:
+                self.breached = True
+                self._stop.set()
+
+    def __enter__(self) -> "VramWatchdog":
+        self.min_free_mib = gpu_free_mib()
+        self._thread = threading.Thread(target=self._loop, daemon=True)
+        self._thread.start()
+        return self
+
+    def __exit__(self, *exc) -> None:
+        self._stop.set()
+        if self._thread is not None:
+            self._thread.join(timeout=5)
+
+    def check(self) -> None:
+        if self.breached:
+            raise HeadroomBreach(
+                f"free VRAM fell below {self.floor_mib} MiB "
+                f"(minimum seen {self.min_free_mib} MiB); run stopped"
+            )
+
+
+# --------------------------------------------------------------- prompt side
+
+def top_genes(v: np.ndarray, genes: Sequence[str], k: int = TOP_K_SOURCE) -> str:
+    """Top-k expressed genes, highest first. Transcribed from the model card."""
+    ranked = [genes[i] for i in np.argsort(v)[::-1] if v[i] > 0]
+    return " ".join(ranked[:k])
+
+
+def build_prompt(perturbation_text: str, genes: Sequence[str],
+                 ctrl_expr: np.ndarray, baseline: np.ndarray) -> str:
+    return (
+        f"{PREAMBLE}\n\n{perturbation_text}\n\n"
+        f"Source: {top_genes(ctrl_expr, genes)}\n\n"
+        f"Mean Global prediction: {top_genes(baseline, genes)}\n"
+        "Target: "
+    )
+
+
+def parse_genes(text: str, gene_to_idx: dict) -> tuple[list[str], list[str]]:
+    tokens = text.split()
+    up = [t[1:].upper() for t in tokens if t.startswith("+")]
+    down = [t[1:].upper() for t in tokens if t.startswith("-")]
+    return ([g for g in up if g in gene_to_idx],
+            [g for g in down if g in gene_to_idx])
+
+
+# --------------------------------------------------------------- decoder side
+
+def build_decoder(input_dim: int, hidden_dims: Sequence[int], max_exp_arg: float = 88.0):
+    """ExpressionDecoder, transcribed from the pinned commit's README.md."""
+    import torch
+    from torch import nn
+
+    class ExpressionDecoder(nn.Module):
+        def __init__(self, input_dim, hidden_dims, max_exp_arg=88.0):
+            super().__init__()
+            self.input_dim = input_dim
+            self.max_exp_arg = max_exp_arg
+            self.bn0 = nn.BatchNorm1d(input_dim + 1)
+            layers, d = [self.bn0], input_dim + 1
+            for h in hidden_dims:
+                layers += [nn.Linear(d, h), nn.ReLU()]
+                d = h
+            self.mlp = nn.Sequential(*layers, nn.Linear(d, 1))
+
+        def forward(self, features, control_expression):
+            eps, ctrl = 1e-6, control_expression.view(-1, 1)
+            x = self.mlp(torch.cat([features, ctrl], dim=1))
+            ctrl_safe = ctrl - torch.where(x >= 0, eps, -eps)
+            exp_term = (x / ctrl_safe).clamp(max=self.max_exp_arg)
+            neg_delta = ctrl_safe * (torch.exp(exp_term) - 1.0)
+            return torch.where(x > 0, x, neg_delta) + eps
+
+    return ExpressionDecoder(input_dim, hidden_dims, max_exp_arg)
+
+
+def load_decoder(name: str):
+    import safetensors.torch
+    import torch
+
+    base = os.path.join(MODEL_DIR, "decoders", name)
+    cfg = json.load(open(os.path.join(base, "config.json")))
+    dec = build_decoder(cfg["input_dim"], cfg["hidden_dims"])
+    dec.load_state_dict(safetensors.torch.load_file(os.path.join(base, "model.safetensors")))
+    mean_deltas = json.load(open(os.path.join(base, "mean_delta_global.json")))
+    return dec.eval(), mean_deltas
+
+
+def load_control_cell(controls_all: dict, dataset: str, cell_idx: int,
+                      mean_deltas: dict):
+    controls = controls_all[dataset]
+    genes = [g.upper() for g in controls["genes"]]
+    cell = controls["cells"][cell_idx]
+    ctrl_expr = np.array(cell["expression"], dtype=np.float32)
+    md = {k.upper(): float(v) for k, v in mean_deltas.items()}
+    mean_vec = np.array([md[g] for g in genes], dtype=np.float32)
+    baseline = np.maximum(0.0, ctrl_expr + mean_vec)
+    return genes, ctrl_expr, baseline
+
+
+def reconstruct(text: str, genes: Sequence[str], ctrl_expr: np.ndarray,
+                baseline: np.ndarray, decoder):
+    """Returns (predicted_expr, residual_vec, up, down). Model card logic."""
+    import torch
+
+    gene_to_idx = {g: i for i, g in enumerate(genes)}
+    up, down = parse_genes(text, gene_to_idx)
+    residual_vec = np.zeros_like(baseline)
+    if up or down:
+        task_oh = [0.0] * 7 + [1.0]  # mean_global residual task
+        feats, ctrl_vals, idxs = [], [], []
+        for is_up, g_list in ((1.0, up), (0.0, down)):
+            for rank, g in enumerate(g_list):
+                idx = gene_to_idx[g]
+                feats.append([is_up, float(rank), float(len(up)), float(len(down))] + task_oh)
+                ctrl_vals.append(baseline[idx])
+                idxs.append(idx)
+        with torch.no_grad():
+            deltas = decoder(torch.tensor(feats), torch.tensor(ctrl_vals))
+        residual_vec[idxs] = deltas.cpu().numpy().flatten()
+    predicted_expr = baseline + residual_vec
+    return predicted_expr, residual_vec, up, down
+
+
+# ------------------------------------------------------------------- scoring
+
+@dataclass
+class RowResult:
+    perturbation_id: str
+    decoder: str
+    perturbation_text_head: str
+    n_named_up: int
+    n_named_down: int
+    n_named_in_vocab: int
+    mad_residual: float
+    max_abs_z: float
+    max_abs_residual: float
+    clears_rival: bool
+    uninformative_reason: str | None
+    axis_deltas: dict = field(default_factory=dict)
+    raw_text_head: str = ""
+    raw_text_sha256: str = ""
+
+
+def robust_sigma(x: np.ndarray) -> float:
+    med = float(np.median(x))
+    return float(1.4826 * np.median(np.abs(x - med)))
+
+
+def score_row(perturbation_id: str, decoder_name: str, perturbation_text: str,
+              genes: Sequence[str], residual_vec: np.ndarray,
+              up: Sequence[str], down: Sequence[str], raw_text: str,
+              gene_sets: dict[str, Sequence[str]] | None = None) -> RowResult:
+    gene_to_idx = {g: i for i, g in enumerate(genes)}
+    named = list(up) + list(down)
+    named_idx = np.array([gene_to_idx[g] for g in named], dtype=int) if named else np.array([], int)
+    vals = residual_vec[named_idx] if named_idx.size else np.array([], np.float32)
+
+    reason: str | None = None
+    sigma = 0.0
+    max_abs_z = 0.0
+    max_abs_res = float(np.max(np.abs(vals))) if vals.size else 0.0
+    clears = False
+
+    if vals.size < MIN_NAMED_GENES_FOR_Z:
+        reason = f"only {vals.size} named genes in vocabulary (need {MIN_NAMED_GENES_FOR_Z})"
+    else:
+        sigma = robust_sigma(vals)
+        if sigma == 0.0:
+            reason = "MAD of residuals over named genes is exactly 0"
+        else:
+            z = vals / sigma
+            max_abs_z = float(np.max(np.abs(z)))
+            clears = bool(np.any((np.abs(z) >= Z_THRESHOLD) &
+                                 (np.abs(vals) >= RESIDUAL_LFC_THRESHOLD)))
+
+    axis = {}
+    for set_name, gset in (gene_sets or {}).items():
+        scored = [g for g in gset if g in named]
+        idx = np.array([gene_to_idx[g] for g in scored], dtype=int) if scored else np.array([], int)
+        axis[set_name] = {
+            "n_in_set": len(gset),
+            "n_named_and_scored": len(scored),
+            "mean_residual": float(np.mean(residual_vec[idx])) if idx.size else None,
+            "genes_scored": scored,
+        }
+
+    return RowResult(
+        perturbation_id=perturbation_id,
+        decoder=decoder_name,
+        perturbation_text_head=perturbation_text[:120],
+        n_named_up=len(up), n_named_down=len(down), n_named_in_vocab=len(named),
+        mad_residual=sigma, max_abs_z=max_abs_z, max_abs_residual=max_abs_res,
+        clears_rival=clears, uninformative_reason=reason, axis_deltas=axis,
+        raw_text_head=raw_text[:200],
+        raw_text_sha256=hashlib.sha256(raw_text.encode()).hexdigest(),
+    )
+
+
+def lineage_marker_check(genes: Sequence[str], ctrl_expr: np.ndarray,
+                         markers: Sequence[str] = LINEAGE_MARKERS_K562) -> dict:
+    """Gate file section 5: HBG1 and HBG2 must be in the top 1,000 sent."""
+    ranked = [genes[i] for i in np.argsort(ctrl_expr)[::-1] if ctrl_expr[i] > 0]
+    top = ranked[:TOP_K_SOURCE]
+    ranks = {m: (top.index(m) + 1 if m in top else None) for m in markers}
+    return {"markers": ranks, "pass": all(v is not None for v in ranks.values())}
+
+
+# ----------------------------------------------------------------- model side
+
+def load_model(watchdog: VramWatchdog):
+    """4-bit NF4 load, capped so the shared T4 keeps its AGENTS.md headroom."""
+    import torch
+    from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
+
+    free = gpu_free_mib()
+    if free - GPU_CAP_MIB < VRAM_FLOOR_MIB:
+        raise HeadroomBreach(
+            f"only {free} MiB free; a {GPU_CAP_MIB} MiB cap would leave "
+            f"{free - GPU_CAP_MIB} MiB, below the {VRAM_FLOOR_MIB} MiB floor"
+        )
+
+    qcfg = BitsAndBytesConfig(
+        load_in_4bit=True,
+        bnb_4bit_quant_type="nf4",
+        bnb_4bit_compute_dtype=torch.bfloat16,
+        bnb_4bit_use_double_quant=True,
+        llm_int8_enable_fp32_cpu_offload=True,
+    )
+    tok = AutoTokenizer.from_pretrained(MODEL_DIR)
+    model = AutoModelForCausalLM.from_pretrained(
+        MODEL_DIR,
+        quantization_config=qcfg,
+        device_map="auto",
+        max_memory={0: f"{GPU_CAP_MIB}MiB", "cpu": f"{CPU_CAP_GIB}GiB"},
+        dtype=torch.bfloat16,
+    ).eval()
+    watchdog.check()
+    return tok, model
+
+
+def make_generator(tok, model) -> Callable[[str], str]:
+    import torch
+
+    def generate(prompt: str) -> str:
+        inputs = tok(
+            f"<bos><|turn>user\n{prompt}<turn|>\n<|turn>model\n",
+            return_tensors="pt", add_special_tokens=False,
+        ).to(model.device)
+        eot_id = tok.convert_tokens_to_ids("<turn|>")
+        with torch.no_grad():
+            out = model.generate(
+                **inputs, max_new_tokens=MAX_NEW_TOKENS, do_sample=True,
+                temperature=TEMPERATURE, pad_token_id=tok.pad_token_id,
+                eos_token_id=[tok.eos_token_id, eot_id],
+            )
+        return tok.decode(out[0, inputs["input_ids"].shape[1]:],
+                          skip_special_tokens=True).strip()
+
+    return generate
+
+
+# --------------------------------------------------------------------- stages
+
+def kg_sentence(kg: dict, gene: str) -> str:
+    if gene not in kg:
+        raise KeyError(f"{gene} has no knowledge-graph sentence; the model card "
+                       f"requires one for gene perturbations")
+    return kg[gene].strip()
+
+
+def header(stage: str) -> dict:
+    return {
+        "data_kind": "MODEL PREDICTION",
+        "note": "A prediction is never called an observation.",
+        "model_id": MODEL_ID,
+        "model_commit": PINNED_COMMIT,
+        "quantisation": QUANTISATION,
+        "date": time.strftime("%Y-%m-%d"),
+        "stage": stage,
+        "gate_file": "protocol/GATES-T4-CELLGEMMA-PHASE2.md",
+        "runner_sha256": runner_sha256(),
+        "grade": "E0 (writer-reported) until reproduced from the S7 manifest",
+        "operational_definitions": OPERATIONAL_DEFINITIONS,
+    }
+
+
+def runner_sha256() -> str:
+    with open(os.path.abspath(__file__), "rb") as fh:
+        return hashlib.sha256(fh.read()).hexdigest()
+
+
+# ------------------------------------------------------------------ self-test
+
+def _mock_genes(n: int = 60) -> list[str]:
+    base = (PROLIFERATION_GENES + INTERFERON_GENES + PRC2_TARGET_GENES
+            + LINEAGE_MARKERS_K562)
+    extra = [f"FILLER{i}" for i in range(n)]
+    return list(dict.fromkeys(base + extra))
+
+
+def selftest() -> int:
+    """Mock data only. No GPU, no model, no network."""
+    checks: list[tuple[str, bool, str]] = []
+
+    def ck(name: str, cond: bool, detail: str = "") -> None:
+        checks.append((name, bool(cond), detail))
+
+    genes = _mock_genes()
+    gene_to_idx = {g: i for i, g in enumerate(genes)}
+    rng = np.random.default_rng(20261204)
+    ctrl = rng.random(len(genes)).astype(np.float32) * 2.0
+    # Put the lineage markers high so the marker check can pass.
+    for m in LINEAGE_MARKERS_K562:
+        ctrl[gene_to_idx[m]] = 9.0
+    baseline = np.maximum(0.0, ctrl + rng.normal(0, 0.1, len(genes)).astype(np.float32))
+
+    # 1. Prompt structure, in the model card's exact order.
+    p = build_prompt("Drug name: Panobinostat", genes, ctrl, baseline)
+    ck("prompt starts with the verbatim preamble", p.startswith(PREAMBLE))
+    ck("prompt sections in card order",
+       p.index("Source:") < p.index("Mean Global prediction:") < p.index("Target: "))
+    ck("prompt ends with 'Target: '", p.endswith("Target: "))
+    ck("no system prompt or think token",
+       "<|think|>" not in p and "system" not in p.lower())
+
+    # 2. Parsing: unknown genes dropped, signs split, order kept.
+    up, down = parse_genes("+MKI67 +NOTAGENE -TOP2A +pcna -ZZZZ", gene_to_idx)
+    ck("parse keeps known up genes in order", up == ["MKI67", "PCNA"], str(up))
+    ck("parse keeps known down genes", down == ["TOP2A"], str(down))
+
+    # 3. Decoder reconstruction, with the real architecture but mock weights.
+    dec = build_decoder(12, [32, 32, 32]).eval()
+    text = " ".join(f"+{g}" for g in PROLIFERATION_GENES[:7]) + " " + \
+           " ".join(f"-{g}" for g in INTERFERON_GENES[:7])
+    pred, resid, u, d = reconstruct(text, genes, ctrl, baseline, dec)
+    ck("reconstruction touches only named genes",
+       int(np.sum(resid != 0)) == len(u) + len(d),
+       f"{int(np.sum(resid != 0))} vs {len(u) + len(d)}")
+    ck("predicted expression is baseline plus residual",
+       bool(np.allclose(pred, baseline + resid)))
+    ck("predicted expression stays non-negative", bool(np.all(pred >= 0)))
+
+    # 4. Gate arithmetic, on planted residuals rather than model output.
+    gsets = {"proliferation": PROLIFERATION_GENES, "interferon": INTERFERON_GENES}
+
+    planted = np.zeros(len(genes), np.float32)
+    named = PROLIFERATION_GENES[:12]
+    for i, g in enumerate(named):
+        planted[gene_to_idx[g]] = 0.01 * (1 + i)
+    planted[gene_to_idx[named[0]]] = 5.0  # one clear outlier
+    r = score_row("MOCK_CLEAR", "k562", "mock", genes, planted, named, [], "x", gsets)
+    ck("a planted outlier clears the rival", r.clears_rival,
+       f"z={r.max_abs_z:.2f} res={r.max_abs_residual:.3f}")
+
+    flat = np.zeros(len(genes), np.float32)
+    for g in named:
+        flat[gene_to_idx[g]] = 0.20  # above the LFC floor, but no spread
+    r2 = score_row("MOCK_FLAT", "k562", "mock", genes, flat, named, [], "x", gsets)
+    ck("a flat response does not clear the rival (MAD 0)",
+       (not r2.clears_rival) and r2.uninformative_reason is not None,
+       str(r2.uninformative_reason))
+
+    small = np.zeros(len(genes), np.float32)
+    for i, g in enumerate(named):
+        small[gene_to_idx[g]] = 0.001 * (1 + i)
+    small[gene_to_idx[named[0]]] = 0.05  # big z, residual below 0.15
+    r3 = score_row("MOCK_SMALL", "k562", "mock", genes, small, named, [], "x", gsets)
+    ck("a large z with a sub-threshold residual does not clear",
+       not r3.clears_rival, f"z={r3.max_abs_z:.2f} res={r3.max_abs_residual:.4f}")
+
+    r4 = score_row("MOCK_FEW", "k562", "mock", genes, planted, named[:3], [], "x", gsets)
+    ck("too few named genes is uninformative, not cleared",
+       (not r4.clears_rival) and "named genes" in (r4.uninformative_reason or ""),
+       str(r4.uninformative_reason))
+
+    # 5. Axis delta only scores genes the model named.
+    ck("axis delta counts only named genes",
+       r.axis_deltas["proliferation"]["n_named_and_scored"] == 12
+       and r.axis_deltas["interferon"]["n_named_and_scored"] == 0,
+       json.dumps({k: v["n_named_and_scored"] for k, v in r.axis_deltas.items()}))
+    ck("axis delta is None when nothing in the set was named",
+       r.axis_deltas["interferon"]["mean_residual"] is None)
+
+    # 6. Known-answer direction logic, both ways.
+    down_prolif = np.zeros(len(genes), np.float32)
+    for g in PROLIFERATION_GENES:
+        down_prolif[gene_to_idx[g]] = -0.40
+    rd = score_row("MOCK_MYC", "k562", "mock", genes, down_prolif,
+                   [], list(PROLIFERATION_GENES), "x", gsets)
+    md = rd.axis_deltas["proliferation"]["mean_residual"]
+    ck("KA-T4-01 direction recognised when proliferation goes down",
+       md is not None and md < PROLIF_DIRECTION_THRESHOLD, f"mean={md}")
+    ru = score_row("MOCK_MYC_WRONG", "k562", "mock", genes, -down_prolif,
+                   list(PROLIFERATION_GENES), [], "x", gsets)
+    mu = ru.axis_deltas["proliferation"]["mean_residual"]
+    ck("KA-T4-01 direction rejected when proliferation goes up",
+       mu is not None and not (mu < PROLIF_DIRECTION_THRESHOLD), f"mean={mu}")
+
+    # 7. Lineage-marker check, pass and fail.
+    lm = lineage_marker_check(genes, ctrl)
+    ck("lineage markers pass when highly expressed", lm["pass"], json.dumps(lm))
+    sunk = ctrl.copy()
+    for m in LINEAGE_MARKERS_K562:
+        sunk[gene_to_idx[m]] = 0.0
+    ck("lineage markers fail when absent",
+       not lineage_marker_check(genes, sunk)["pass"])
+
+    # 8. The headroom guard must refuse a load that would breach the floor.
+    ck("GPU cap plus floor fits a 15,360 MiB T4",
+       GPU_CAP_MIB + VRAM_FLOOR_MIB <= 15360,
+       f"{GPU_CAP_MIB}+{VRAM_FLOOR_MIB}")
+    wd = VramWatchdog()
+    wd.breached = True
+    wd.min_free_mib = 100
+    try:
+        wd.check()
+        ck("watchdog raises on a breach", False, "no exception")
+    except HeadroomBreach:
+        ck("watchdog raises on a breach", True)
+
+    # 9. Every output carries its provenance header.
+    h = header("selftest")
+    ck("header declares MODEL PREDICTION", h["data_kind"] == "MODEL PREDICTION")
+    ck("header declares unverified quantisation", "UNVERIFIED" in h["quantisation"])
+    ck("header carries the pinned commit", h["model_commit"] == PINNED_COMMIT)
+    ck("header carries this runner's hash", len(h["runner_sha256"]) == 64)
+
+    width = max(len(n) for n, _, _ in checks)
+    for name, ok, detail in checks:
+        print(f"{'PASS' if ok else 'FAIL'}  {name.ljust(width)}  {detail}")
+    npass = sum(1 for _, ok, _ in checks if ok)
+    print(f"\nSELF-TEST (mock data, no model call): {npass}/{len(checks)} pass")
+    print(f"runner sha256: {runner_sha256()}")
+    return 0 if npass == len(checks) else 1
+
+
+# ----------------------------------------------------------------------- main
+
+def main(argv: Sequence[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--selftest", action="store_true",
+                    help="run the mock-data self-test and exit (no GPU, no model)")
+    ap.add_argument("--stage", choices=["controls", "known"],
+                    help="controls = S4 negative controls, known = S5 known answers")
+    ap.add_argument("--cell-idx", type=int, default=0)
+    ap.add_argument("--out", default=None, help="output JSON path")
+    args = ap.parse_args(argv)
+
+    if args.selftest:
+        return selftest()
+    if not args.stage:
+        ap.error("give --selftest or --stage")
+
+    controls_all = json.load(open(os.path.join(MODEL_DIR, "controls_sample.json")))
+    kg = json.load(open(os.path.join(MODEL_DIR, "kg_sentences.json")))
+
+    # Only decoders with native bundled controls (gate file section 7).
+    if args.stage == "controls":
+        rows = [
+            ("P2N_01", "k562", lambda: f"Gene knockdown: {kg_sentence(kg, 'OR1A1')}"),
+            ("P2N_03", "k562", lambda: f"Gene knockdown: {kg_sentence(kg, 'GAPDH')}"),
+            ("P2N_04", "tahoe", lambda: "Drug name: DMSO\nDrug SMILES: CS(C)=O\nConcentration: 0.1 %"),
+        ]
+    else:
+        rows = [
+            ("KA-T4-01", "k562", lambda: f"Gene knockdown: {kg_sentence(kg, 'MYC')}"),
+            ("KA-T4-02", "k562", lambda: f"Gene knockdown: {kg_sentence(kg, 'JAK1')}"),
+            ("KA-T4-03", "k562", lambda: f"Gene knockdown: {kg_sentence(kg, 'EZH2')}"),
+            ("KA-T4-04", "tahoe",
+             lambda: ("Drug name: Panobinostat\n"
+                      "Drug SMILES: Cc1[nH]c2ccccc2c1CCNCc1ccc(/C=C/C(=O)NO)cc1\n"
+                      "Concentration: 0.5 uM")),
+            ("KA-T4-05", "tahoe",
+             lambda: ("Drug name: Decitabine\n"
+                      "Drug SMILES: NC1=NC(=O)N(C=N1)[C@H]1C[C@H](O)[C@@H](CO)O1\n"
+                      "Concentration: 1.0 uM")),
+        ]
+
+    gene_sets = {
+        "proliferation": PROLIFERATION_GENES,
+        "interferon": INTERFERON_GENES,
+        "prc2_targets": PRC2_TARGET_GENES,
+    }
+
+    out: dict = {"header": header(args.stage), "rows": [], "stopped": None}
+
+    with VramWatchdog() as wd:
+        out["header"]["vram_free_mib_at_start"] = wd.min_free_mib
+        tok, model = load_model(wd)
+        gen = make_generator(tok, model)
+        out["header"]["device_map"] = {
+            str(k): str(v) for k, v in getattr(model, "hf_device_map", {}).items()
+        }
+
+        decoders: dict = {}
+        for pid, dname, text_fn in rows:
+            wd.check()
+            if dname not in decoders:
+                decoders[dname] = load_decoder(dname)
+            dec, mean_deltas = decoders[dname]
+            genes, ctrl, baseline = load_control_cell(controls_all, dname,
+                                                      args.cell_idx, mean_deltas)
+            if dname == "k562":
+                out["header"].setdefault("lineage_check",
+                                         lineage_marker_check(genes, ctrl))
+            ptext = text_fn()
+            raw = gen(build_prompt(ptext, genes, ctrl, baseline))
+            wd.check()
+            _, resid, up, down = reconstruct(raw, genes, ctrl, baseline, dec)
+            res = score_row(pid, dname, ptext, genes, resid, up, down, raw, gene_sets)
+            out["rows"].append(asdict(res))
+            print(f"{pid:10s} {dname:6s} named={res.n_named_in_vocab:5d} "
+                  f"z={res.max_abs_z:7.2f} res={res.max_abs_residual:8.4f} "
+                  f"clears={res.clears_rival} {res.uninformative_reason or ''}")
+
+            if args.stage == "controls" and res.clears_rival:
+                out["stopped"] = (f"{pid} is a negative control and it cleared the "
+                                  f"gates: FALSE_POSITIVE_ALARM. The run is "
+                                  f"uninformative and stops here.")
+                print("\nSTOP: " + out["stopped"])
+                break
+
+        out["header"]["vram_min_free_mib"] = wd.min_free_mib
+
+    path = args.out or f"results/t4_cellgemma_{args.stage}_{time.strftime('%Y%m%d')}.json"
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    with open(path, "w") as fh:
+        json.dump(out, fh, indent=1)
+    print(f"\nwrote {path}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
