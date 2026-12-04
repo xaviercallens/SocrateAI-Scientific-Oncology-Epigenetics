@@ -1,0 +1,1940 @@
+{
+  "loop_id": "ext/D113-lean4-persistence-matching-and-pacbayes-kl-39modules",
+  "rule_commit_seen": "b878d36f0052d729701e9198d65a6aaa44a61208",
+  "status": "not human-checked",
+  "research_only_statement": "Abstract mathematical formalization over R, Finset, Fintype, and Equiv.Perm. Writer-reported single-env Lean 4 v4.36.0 audit; not human-checked; Tier [A] promotion requires dual-env sim/lean_gate_file.py verification and owner approval; makes no empirical, biological, or clinical claims; zero NHANES access.",
+  "prior_modules_note": "Only Module #39 (SocrateAI/PersistentHomologyAndPACBayes.lean), SocrateAI.lean, lakefile.toml, lean-toolchain, and the 4 kernel-control sources are embedded verbatim here. Because SocrateAI.lean imports all 39 modules, the full 39-module `lake build SocrateAI` cannot be run from this branch alone without restoring Modules #1-#38 from origin/main; Module #39 itself imports only Mathlib and compiles standalone. All 38/38 prior modules match merged D109's audit hashes on origin/main byte-for-byte; the longstanding D49 comment-only hash (c3d0f1ac audited vs b6f60281 merged on origin/main) is unchanged.",
+  "library_summary": {
+    "toolchain_writer_reported": "leanprover/lean4:v4.36.0",
+    "lake_build_exit_code": 0,
+    "lake_build_incremental_seconds_writer_reported": 21.672,
+    "total_standalone_per_module_seconds_writer_reported": 127.519,
+    "module39_standalone_seconds_writer_reported": 7.278,
+    "root_imports_count": 39,
+    "prior_38_merged_main_modules_byte_identical": true,
+    "total_modules": 39,
+    "prior_public_declarations": 570,
+    "total_declarations": 590,
+    "total_declarations_checked": 590,
+    "module39_declarations": 20,
+    "module39_substantive_independent_results": 13,
+    "module39_short_foundational_or_corollaries": 7,
+    "module39_warnings": 0,
+    "module39_errors": 0,
+    "module39_contains_norm_num": false,
+    "module39_contains_private_decl": false,
+    "kernel_controls_passed": "4/4"
+  },
+  "prior_diff_and_declaration_audit": {
+    "n_recoverable_total_on_origin_main": 38,
+    "n_named_SocrateAI_key_D35_to_D109": 20,
+    "n_legacy_source_key_D17_to_D31": 18,
+    "n_prior_public_theorems_scanned_named_20": 398,
+    "n_prior_public_theorems_scanned_all_38": 570,
+    "n_prior_private_helpers_excluded": 3,
+    "statement_leads_ge_066": [
+      {
+        "theorem": "kl_finset_log_sum_ineq",
+        "prior_theorem": "weighted_meta_auroc_lower_bound",
+        "prior_module": "SocrateAI/PairedWilcoxonAndExhaustionBounds.lean",
+        "statement_jaccard": 0.8889,
+        "concrete_reading": "`kl_finset_log_sum_ineq` derives `(\u2211 a_i) * log((\u2211 a_i)/(\u2211 b_i)) <= \u2211 a_i * log(a_i/b_i)` via `gibbs_inequality_discKL_nonneg` on normalized ratios; `weighted_meta_auroc_lower_bound` (`PairedWilcoxonAndExhaustionBounds.lean`) derives `b <= (\u2211 w_k * a_k) / (\u2211 w_k)` for a uniform pointwise lower bound `b <= a_k` with no logarithms."
+      },
+      {
+        "theorem": "donsker_varadhan_attained_by_gibbs",
+        "prior_theorem": "mhDen_pos",
+        "prior_module": "SocrateAI/GeneralKStratumMH.lean",
+        "statement_jaccard": 0.8667,
+        "concrete_reading": "`donsker_varadhan_attained_by_gibbs` derives exact attainment `\u2211 P_i * f_i - discKL s P Q = log Z` when `P_i = Q_i * exp(f_i) / Z`; `mhDen_pos` (`GeneralKStratumMH.lean`) derives positivity of the Mantel-Haenszel denominator `\u2211 b_i * c_i / N_i` (completely unrelated; token overlap comes from `(s : Finset \u03b9) (hs : s.Nonempty) (\u2200 i \u2208 s, 0 < ...)`)."
+      },
+      {
+        "theorem": "gibbs_inequality_discKL_nonneg",
+        "prior_theorem": "convex_diffusion_min_principle",
+        "prior_module": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+        "statement_jaccard": 0.8333,
+        "concrete_reading": "`gibbs_inequality_discKL_nonneg` derives `0 <= \u2211 P_i * log(P_i / Q_i)` via `Real.log_le_sub_one_of_pos` on `Q_i / P_i`; its nearest match `convex_diffusion_min_principle` (`GraphLaplacianAndHodgeBoundary.lean`) derives `m <= \u2211 K_j * x_j` for a convex combination `\u2211 K_j = 1` of values `x_j >= m` with no logarithm or second distribution `Q`."
+      },
+      {
+        "theorem": "gibbsZ_pos",
+        "prior_theorem": "mhDen_pos",
+        "prior_module": "SocrateAI/GeneralKStratumMH.lean",
+        "statement_jaccard": 0.8125,
+        "concrete_reading": "`gibbsZ_pos` derives `0 < \u2211 Q_i * Real.exp(f_i)` from `Finset.sum_pos` and `Real.exp_pos`; `mhDen_pos` (`GeneralKStratumMH.lean`) derives `0 < \u2211 b_i * c_i / N_i` for the Mantel-Haenszel denominator. Both are 2-line `Finset.sum_pos` lemmas (and `gibbsZ_pos` is honestly classified `short_lemma_or_corollary`)."
+      },
+      {
+        "theorem": "jsDiv_symm_and_nonneg",
+        "prior_theorem": "weightedCoverage_bounds",
+        "prior_module": "SocrateAI/ConformalAndEffectiveDimension.lean",
+        "statement_jaccard": 0.8,
+        "concrete_reading": "`jsDiv_symm_and_nonneg` derives symmetry and nonnegativity of the midpoint KL average `jsDiv s P Q`; `weightedCoverage_bounds` (`ConformalAndEffectiveDimension.lean`) derives `0 <= weightedCoverage <= 1` for nonnegative normalized conformal weights (tied at `0.80` with `iterMatVec_preserves_bounds`; neither involves logarithms or KL divergence)."
+      },
+      {
+        "theorem": "discKL_self_eq_zero",
+        "prior_theorem": "sheafEnergy_zero_iff_harmonic_on_pos",
+        "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+        "statement_jaccard": 0.7647,
+        "concrete_reading": "`discKL_self_eq_zero` derives `discKL s P P = 0` from `log(P_i / P_i) = log 1 = 0`; its nearest match `sheafEnergy_zero_iff_harmonic_on_pos` (`CellularSheafAndStrictContraction.lean`) characterizes zero quadratic cellular-sheaf Dirichlet energy on edge weights `w i j > 0` (`sheafEnergy = 0 <-> sheafCoboundary = 0`). Match arises solely because `lean_statements` folds 1-3 letter identifiers into `v` across `(s : Finset \u03b9) (\u2200 i \u2208 s, 0 < ...) : ... = 0`."
+      },
+      {
+        "theorem": "donsker_varadhan_variational_bound",
+        "prior_theorem": "dobrushin_factor_bounds",
+        "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+        "statement_jaccard": 0.76,
+        "concrete_reading": "`donsker_varadhan_variational_bound` derives `\u2211 P_i * f_i - discKL s P Q <= log(\u2211 Q_i * exp(f_i))` by introducing the Gibbs-tilted measure `Q_i * exp(f_i) / Z`; `dobrushin_factor_bounds` (`CellularSheafAndStrictContraction.lean`) bounds the scalar Dobrushin minorisation factor `1 - |s| * delta`."
+      },
+      {
+        "theorem": "jsDiv_le_log_two",
+        "prior_theorem": "convex_diffusion_min_principle",
+        "prior_module": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+        "statement_jaccard": 0.75,
+        "concrete_reading": "`jsDiv_le_log_two` derives Lin's `jsDiv s P Q <= Real.log 2` bound from `P_i / ((P_i+Q_i)/2) <= 2` and `Real.log_le_log`; `convex_diffusion_min_principle` (`GraphLaplacianAndHodgeBoundary.lean`) derives a convex-combination lower bound `m <= \u2211 K_j * x_j` with no logarithm or divergence."
+      },
+      {
+        "theorem": "shannonH_le_log_card",
+        "prior_theorem": "dobrushin_factor_bounds",
+        "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+        "statement_jaccard": 0.75,
+        "concrete_reading": "`shannonH_le_log_card` bounds Shannon entropy `-\u2211 P_i * log(P_i) <= log |s|` via `discKL` to uniform `1/|s|`; `dobrushin_factor_bounds` (`CellularSheafAndStrictContraction.lean`) bounds `0 <= 1 - |s| * delta` for a row-stochastic matrix row bounded below by `delta > 0` (no logarithm or entropy)."
+      },
+      {
+        "theorem": "discKL_eq_zero_iff_eq_on_support",
+        "prior_theorem": "sheafEnergy_zero_iff_harmonic_on_pos",
+        "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+        "statement_jaccard": 0.7368,
+        "concrete_reading": "`discKL_eq_zero_iff_eq_on_support` derives `discKL s P Q = 0 <-> \u2200 i \u2208 s, P i = Q i` in 43 lines via strict logarithm inequality `Real.log_lt_sub_one_of_pos` by contradiction; `sheafEnergy_zero_iff_harmonic_on_pos` (`CellularSheafAndStrictContraction.lean`) characterizes vanishing of a double sum of squared sheaf coboundaries `w i j * (r i j * x_i - x_j)^2`."
+      },
+      {
+        "theorem": "kl_two_bin_log_sum_ineq",
+        "prior_theorem": "mutual_exclusivity_iff_cond_prob_lt",
+        "prior_module": "SocrateAI/HealthyOrganSafetyMarginAndExclusivity.lean",
+        "statement_jaccard": 0.7273,
+        "concrete_reading": "`kl_two_bin_log_sum_ineq` derives `(a1+a2)*log((a1+a2)/(b1+b2)) <= a1*log(a1/b1) + a2*log(a2/b2)` from `Real.log_le_sub_one_of_pos`; `mutual_exclusivity_iff_cond_prob_lt` (`HealthyOrganSafetyMarginAndExclusivity.lean`) derives the rational cross-multiplication equivalence `a*d < b*c <-> a/(a+b) < c/(c+d)` with no logarithm."
+      },
+      {
+        "theorem": "persEntropy_eq_log_card_iff_equal_lifetimes",
+        "prior_theorem": "effDim_uniform_eq_card",
+        "prior_module": "SocrateAI/ConformalAndEffectiveDimension.lean",
+        "statement_jaccard": 0.7143,
+        "concrete_reading": "`persEntropy_eq_log_card_iff_equal_lifetimes` derives the full bidirectional `\u2194` theorem that persistent entropy equals `log |s|` iff all `PersFeature` lifetimes are equal via `discKL_eq_zero_iff_eq_on_support`; `effDim_uniform_eq_card` (`ConformalAndEffectiveDimension.lean`) derives the one-way direction that participation ratio `(\u2211 lam)^2 / \u2211 lam^2` equals `|s|` when all `lam_i = c` (no logarithm, no KL, no converse)."
+      }
+    ],
+    "statement_matches_below_066_inspected": [
+      {
+        "theorem": "persEntropy_nonneg",
+        "prior_theorem": "mhOR_le_upper_bound",
+        "prior_module": "SocrateAI/GeneralKStratumMH.lean",
+        "statement_jaccard": 0.65,
+        "concrete_reading": "Below-0.66 lead: `persEntropy_nonneg` derives `0 <= -(\u2211 W_i * log W_i)` from `W_i <= 1` and `Real.log_nonpos`; `mhOR_le_upper_bound` (`GeneralKStratumMH.lean`) derives `mhOR <= U` when every stratum odds ratio satisfies `stratumOR <= U` (tied at `0.65` with `mhOR_ge_lower_bound`; no logarithms or persistence features)."
+      },
+      {
+        "theorem": "shannonH_eq_log_card_sub_kl_uniform",
+        "prior_theorem": "dobrushin_factor_bounds",
+        "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+        "statement_jaccard": 0.6429,
+        "concrete_reading": "Below-0.66 lead: `shannonH_eq_log_card_sub_kl_uniform` derives the exact logarithmic identity `shannonH s P = log |s| - discKL s P (1/|s|)`; `dobrushin_factor_bounds` (`CellularSheafAndStrictContraction.lean`) derives `0 <= 1 - |s| * delta` for minorised stochastic rows."
+      },
+      {
+        "theorem": "pacbayes_scaled_linear_bound",
+        "prior_theorem": "weighted_meta_auroc_lower_bound",
+        "prior_module": "SocrateAI/PairedWilcoxonAndExhaustionBounds.lean",
+        "statement_jaccard": 0.6154,
+        "concrete_reading": "Below-0.66 lead: `pacbayes_scaled_linear_bound` scales Donsker-Varadhan by `lam > 0` to bound `\u2211 P_i * f_i <= (discKL + log gibbsZ(lam*f)) / lam`; `weighted_meta_auroc_lower_bound` (`PairedWilcoxonAndExhaustionBounds.lean`) bounds a weighted average from below by a constant `b`."
+      },
+      {
+        "theorem": "persWeight_coarse_grain_kl_contraction",
+        "prior_theorem": "mhDen_pos",
+        "prior_module": "SocrateAI/GeneralKStratumMH.lean",
+        "statement_jaccard": 0.5714,
+        "concrete_reading": "Below-0.66 lead: `persWeight_coarse_grain_kl_contraction` derives 2-subdiagram KL data-processing contraction across `Disjoint s1 s2` via `kl_finset_log_sum_ineq` and `Finset.sum_union`; `mhDen_pos` (`GeneralKStratumMH.lean`) derives strict positivity of the Mantel-Haenszel denominator `\u2211 b_i * c_i / N_i` (no logarithms, disjoint sets, or persistence features)."
+      },
+      {
+        "theorem": "pacbayes_abs_persistence_lifetime_shift_bound",
+        "prior_theorem": "convex_diffusion_oscillation_contraction",
+        "prior_module": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+        "statement_jaccard": 0.5294,
+        "concrete_reading": "Below-0.66 lead: `pacbayes_abs_persistence_lifetime_shift_bound` bounds `|\u2211 P_i * persLen(D1 i) - \u2211 P_i * persLen(D2 i)|` via `(discKL + log gibbsZ(lam * 2 * persCost)) / lam`; `convex_diffusion_oscillation_contraction` (`GraphLaplacianAndHodgeBoundary.lean`) bounds `|\u2211 K1_j x_j - \u2211 K2_j x_j|` by `(M-m)/2 * \u2211 |K1_j - K2_j|`."
+      },
+      {
+        "theorem": "totalPersLen_perm_matching_stability",
+        "prior_theorem": "wasserstein1_lifespan_stability",
+        "prior_module": "SocrateAI/SimplicialFiltrationAndBottleneckBounds.lean",
+        "statement_jaccard": 0.5,
+        "concrete_reading": "Below-0.66 REAL structural relation (`09-24`): `totalPersLen_perm_matching_stability` bounds `|\u2211 persLen(D1 i) - \u2211 persLen(D2 i)| <= 2 * permMatchCost D1 D2 sigma` for an arbitrary permutation `sigma : Equiv.Perm \u03b9` by re-indexing `D2` via `Equiv.sum_comp`; after that re-indexing step, its algebraic core mirrors Module #34's fixed-index `wasserstein1_lifespan_stability` (`SimplicialFiltrationAndBottleneckBounds.lean`). Therefore it is honestly classified `short_lemma_or_corollary` rather than `substantive_independent`."
+      },
+      {
+        "theorem": "permMatchCost_inv_eq",
+        "prior_theorem": "curl_of_gradient_zero",
+        "prior_module": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+        "statement_jaccard": 0.375,
+        "concrete_reading": "Below-0.66 lead: `permMatchCost_inv_eq` derives bijection-inversion symmetry `permMatchCost D2 D1 sigma.symm = permMatchCost D1 D2 sigma` via `Equiv.sum_comp`; `curl_of_gradient_zero` (`GraphLaplacianAndHodgeBoundary.lean`) derives the simplicial discrete Hodge identity `curl(grad f) = 0` on 2-simplices."
+      },
+      {
+        "theorem": "permMatchCost_comp_triangle",
+        "prior_theorem": "supMatchCost_triangle",
+        "prior_module": "SocrateAI/SimplicialFiltrationAndBottleneckBounds.lean",
+        "statement_jaccard": 0.3684,
+        "concrete_reading": "Below-0.66 lead: `permMatchCost_comp_triangle` derives the `\u21131`-sum triangle inequality under permutation composition `sigma.trans tau` via `Equiv.sum_comp`; `supMatchCost_triangle` (`SimplicialFiltrationAndBottleneckBounds.lean`) derives the `Finset.sup'` triangle inequality over fixed indices without permutations."
+      }
+    ],
+    "recoverable_modules_catalog": [
+      {
+        "module_file": "SocrateAI/CEGIS_GateSoundness.lean",
+        "origin_main_json": "results/ext_d25_lean4_100plus_kernel_suite.json",
+        "json_key": "source",
+        "key_group": "legacy_source_key_D17_to_D31",
+        "embedded_sha256": "61318b302af9748c655e4865f0d3e3985024b75287fcdf9b2d0219bc5dfda46d",
+        "hash_match_note": "exact_match",
+        "public_theorems_parsed": 8,
+        "private_helper_lemmas_excluded": 0
+      },
+      {
+        "module_file": "SocrateAI/CompetitiveExclusion.lean",
+        "origin_main_json": "results/ext_d21_lean4_deep_suite.json",
+        "json_key": "lean4_source",
+        "key_group": "legacy_source_key_D17_to_D31",
+        "embedded_sha256": "396b488686b1534bc7f165f125ea39f432612b9f2a0c0f946ff6a904a84cc2ed",
+        "hash_match_note": "exact_match",
+        "public_theorems_parsed": 7,
+        "private_helper_lemmas_excluded": 0
+      },
+      {
+        "module_file": "SocrateAI/EpigeneticClonalCoupling.lean",
+        "origin_main_json": "results/ext_d21_lean4_deep_suite.json",
+        "json_key": "source",
+        "key_group": "legacy_source_key_D17_to_D31",
+        "embedded_sha256": "130096456ec5a83503dc4a925b28b13d68f989ce9b51a6e4ac046cc372d03ef8",
+        "hash_match_note": "exact_match",
+        "public_theorems_parsed": 9,
+        "private_helper_lemmas_excluded": 0
+      },
+      {
+        "module_file": "SocrateAI/F1_NicheDecel.lean",
+        "origin_main_json": "results/ext_d17_lean4_proof_proposals.json",
+        "json_key": "source",
+        "key_group": "legacy_source_key_D17_to_D31",
+        "embedded_sha256": "b6be23da802b441bdf9052d25bb5f993ec1aaf742c2416147af6b08adda8b23c",
+        "hash_match_note": "exact_match",
+        "public_theorems_parsed": 7,
+        "private_helper_lemmas_excluded": 0
+      },
+      {
+        "module_file": "SocrateAI/F4_PairedMeth.lean",
+        "origin_main_json": "results/ext_d17_lean4_proof_proposals.json",
+        "json_key": "source",
+        "key_group": "legacy_source_key_D17_to_D31",
+        "embedded_sha256": "073d4a070e2af7a0dba377fa1351d4656e70b65929cae7a80c6595924e389b27",
+        "hash_match_note": "exact_match",
+        "public_theorems_parsed": 7,
+        "private_helper_lemmas_excluded": 0
+      },
+      {
+        "module_file": "SocrateAI/F6_WithinStratum.lean",
+        "origin_main_json": "results/ext_d17_lean4_proof_proposals.json",
+        "json_key": "source",
+        "key_group": "legacy_source_key_D17_to_D31",
+        "embedded_sha256": "588ab6c607368f29e8b9a267b504999c9fa1ecfe8f178ef084017b7654a242cc",
+        "hash_match_note": "exact_match",
+        "public_theorems_parsed": 8,
+        "private_helper_lemmas_excluded": 0
+      },
+      {
+        "module_file": "SocrateAI/F7b_AntagonisticCompetition.lean",
+        "origin_main_json": "results/ext_d17_lean4_proof_proposals.json",
+        "json_key": "source",
+        "key_group": "legacy_source_key_D17_to_D31",
+        "embedded_sha256": "dc671fc500f4d42080c749b3e923bb48059b13ae346cb09e50a4c5125bb96f04",
+        "hash_match_note": "exact_match",
+        "public_theorems_parsed": 6,
+        "private_helper_lemmas_excluded": 0
+      },
+      {
+        "module_file": "SocrateAI/F8_JacobianStability.lean",
+        "origin_main_json": "results/ext_d25_lean4_100plus_kernel_suite.json",
+        "json_key": "source",
+        "key_group": "legacy_source_key_D17_to_D31",
+        "embedded_sha256": "588543c879e2570085176615a8c6965c9af76871755a1b1adcb24e070a164397",
+        "hash_match_note": "exact_match",
+        "public_theorems_parsed": 14,
+        "private_helper_lemmas_excluded": 0
+      },
+      {
+        "module_file": "SocrateAI/GeneralKStratumMH.lean",
+        "origin_main_json": "results/ext_d25_lean4_100plus_kernel_suite.json",
+        "json_key": "source",
+        "key_group": "legacy_source_key_D17_to_D31",
+        "embedded_sha256": "c02244068dbec1f0b7ec7fe31d921e8cbfa1a248d98b3730a007331c6bcf622d",
+        "hash_match_note": "exact_match",
+        "public_theorems_parsed": 9,
+        "private_helper_lemmas_excluded": 0
+      },
+      {
+        "module_file": "SocrateAI/GeneticsAncestryPGx.lean",
+        "origin_main_json": "results/ext_d31_lean4_genomics_library.json",
+        "json_key": "source",
+        "key_group": "legacy_source_key_D17_to_D31",
+        "embedded_sha256": "2ecc97284b0cc47c47575830f7ffe40ebbcc6aa01fef4ac91602cf3c599ab75a",
+        "hash_match_note": "exact_match",
+        "public_theorems_parsed": 12,
+        "private_helper_lemmas_excluded": 0
+      },
+      {
+        "module_file": "SocrateAI/IdentifiabilityCerts.lean",
+        "origin_main_json": "results/ext_d21_lean4_deep_suite.json",
+        "json_key": "lean4_source",
+        "key_group": "legacy_source_key_D17_to_D31",
+        "embedded_sha256": "4169d6d4b4c9a10529f9be9c55a04ead966f2127928f951dbe6951a70580b9b5",
+        "hash_match_note": "exact_match",
+        "public_theorems_parsed": 7,
+        "private_helper_lemmas_excluded": 0
+      },
+      {
+        "module_file": "SocrateAI/KnownAnswerBenchmarks.lean",
+        "origin_main_json": "results/ext_d29_layers_l1_l6_and_lean4_ka.json",
+        "json_key": "source",
+        "key_group": "legacy_source_key_D17_to_D31",
+        "embedded_sha256": "0a7a3ea64b2b655d520992e08d7ddf0257c6ac70b2dacc8d19f4405ef5740a97",
+        "hash_match_note": "exact_match",
+        "public_theorems_parsed": 16,
+        "private_helper_lemmas_excluded": 0
+      },
+      {
+        "module_file": "SocrateAI/MultiOrganMetastasis.lean",
+        "origin_main_json": "results/ext_d31_lean4_genomics_library.json",
+        "json_key": "source",
+        "key_group": "legacy_source_key_D17_to_D31",
+        "embedded_sha256": "b75598269932a57f4fe959d0a309b80fe2b0dac9a462ec271edabe5fb3f828fe",
+        "hash_match_note": "exact_match",
+        "public_theorems_parsed": 11,
+        "private_helper_lemmas_excluded": 0
+      },
+      {
+        "module_file": "SocrateAI/OrgaGemmaGraph.lean",
+        "origin_main_json": "results/ext_d26_orgagemma_v0_and_lean4.json",
+        "json_key": "source",
+        "key_group": "legacy_source_key_D17_to_D31",
+        "embedded_sha256": "54bf1658b7b70c5fd960d19b1f151f07df5fddbaaf7d1517e5176acfdc19861c",
+        "hash_match_note": "exact_match",
+        "public_theorems_parsed": 13,
+        "private_helper_lemmas_excluded": 0
+      },
+      {
+        "module_file": "SocrateAI/SimpsonReversal.lean",
+        "origin_main_json": "results/ext_d21_lean4_deep_suite.json",
+        "json_key": "source",
+        "key_group": "legacy_source_key_D17_to_D31",
+        "embedded_sha256": "7a00e70c0a5bf9997a899a278b717b1281a57a5e52379fdcf23dd10d12b7d884",
+        "hash_match_note": "exact_match",
+        "public_theorems_parsed": 7,
+        "private_helper_lemmas_excluded": 0
+      },
+      {
+        "module_file": "SocrateAI/U1ab_Clock.lean",
+        "origin_main_json": "results/ext_d17_lean4_proof_proposals.json",
+        "json_key": "source",
+        "key_group": "legacy_source_key_D17_to_D31",
+        "embedded_sha256": "e3774599d67f26c61cb4a10314bfeb7f55948b8bddf262d95a3fd8b6feea5653",
+        "hash_match_note": "exact_match",
+        "public_theorems_parsed": 7,
+        "private_helper_lemmas_excluded": 0
+      },
+      {
+        "module_file": "SocrateAI/UnifiedOncologyBridge.lean",
+        "origin_main_json": "results/ext_d31_lean4_genomics_library.json",
+        "json_key": "source",
+        "key_group": "legacy_source_key_D17_to_D31",
+        "embedded_sha256": "2a7384087f0aa3241be48063db8537f5e3ac872ba7726a559bed7367292fce3a",
+        "hash_match_note": "exact_match",
+        "public_theorems_parsed": 10,
+        "private_helper_lemmas_excluded": 0
+      },
+      {
+        "module_file": "SocrateAI/VerdictArithmetic_Wave5.lean",
+        "origin_main_json": "results/ext_d21_lean4_deep_suite.json",
+        "json_key": "lean4_source",
+        "key_group": "legacy_source_key_D17_to_D31",
+        "embedded_sha256": "6dc4ceb9ba70defa000aa4771921c7f031f0556a11bc57df2a727cd2d421bff4",
+        "hash_match_note": "exact_match",
+        "public_theorems_parsed": 14,
+        "private_helper_lemmas_excluded": 0
+      },
+      {
+        "module_file": "SocrateAI/AgirResponseAndAttribution.lean",
+        "origin_main_json": "results/ext_d61_lean4_agir_response_26modules.json",
+        "json_key": "SocrateAI/AgirResponseAndAttribution.lean",
+        "key_group": "named_SocrateAI_key_D35_to_D109",
+        "embedded_sha256": "4f9903778b2ebe46f823c59a8d861c97048f875237a05aa0b513ab87edbfff54",
+        "hash_match_note": "exact_match",
+        "public_theorems_parsed": 20,
+        "private_helper_lemmas_excluded": 0
+      },
+      {
+        "module_file": "SocrateAI/BreakthroughTriadProofs.lean",
+        "origin_main_json": "results/ext_d45_lean4_breakthrough_triad_22modules.json",
+        "json_key": "SocrateAI/BreakthroughTriadProofs.lean",
+        "key_group": "named_SocrateAI_key_D35_to_D109",
+        "embedded_sha256": "fca9006ad19bfd2a79a45087e60611812022609690b21d668dd43cec1d230467",
+        "hash_match_note": "exact_match",
+        "public_theorems_parsed": 18,
+        "private_helper_lemmas_excluded": 0
+      },
+      {
+        "module_file": "SocrateAI/CellularSheafAndStrictContraction.lean",
+        "origin_main_json": "results/ext_d101_lean4_sheaf_laplacian_dobrushin_36modules.json",
+        "json_key": "SocrateAI/CellularSheafAndStrictContraction.lean",
+        "key_group": "named_SocrateAI_key_D35_to_D109",
+        "embedded_sha256": "0aaaa270d3d607a14757beb7eb754e87a7a55774d02f7713b08f559e4c360d3d",
+        "hash_match_note": "exact_match",
+        "public_theorems_parsed": 20,
+        "private_helper_lemmas_excluded": 0
+      },
+      {
+        "module_file": "SocrateAI/ConformalAndEffectiveDimension.lean",
+        "origin_main_json": "results/ext_d105_lean4_conformal_effdim_contraction_37modules.json",
+        "json_key": "SocrateAI/ConformalAndEffectiveDimension.lean",
+        "key_group": "named_SocrateAI_key_D35_to_D109",
+        "embedded_sha256": "dbb6820e8220d1a1dc0a1219fbbfd89d1ac67f2a267e87af22c1d81398550d97",
+        "hash_match_note": "exact_match",
+        "public_theorems_parsed": 20,
+        "private_helper_lemmas_excluded": 0
+      },
+      {
+        "module_file": "SocrateAI/DemeaningAnovaAndFdrBounds.lean",
+        "origin_main_json": "results/ext_d69_lean4_demeaning_anova_fdr_28modules.json",
+        "json_key": "SocrateAI/DemeaningAnovaAndFdrBounds.lean",
+        "key_group": "named_SocrateAI_key_D35_to_D109",
+        "embedded_sha256": "abc15fdec723e49b81cdc433ad50246da5e7bf44d29d7cb046b0f7248459661a",
+        "hash_match_note": "exact_match",
+        "public_theorems_parsed": 20,
+        "private_helper_lemmas_excluded": 0
+      },
+      {
+        "module_file": "SocrateAI/DisruptiveOncologyFrontiers.lean",
+        "origin_main_json": "results/ext_d49_lean4_disruptive_frontiers_23modules.json",
+        "json_key": "SocrateAI/DisruptiveOncologyFrontiers.lean",
+        "key_group": "named_SocrateAI_key_D35_to_D109",
+        "embedded_sha256": "b6f6028190dfd42493cc434bf3e17f54c2ec43461438ccb2ad7a34ccd5f5af28",
+        "hash_match_note": "d49_comment_only_hash_diff_b6f60281_vs_c3d0f1ac",
+        "public_theorems_parsed": 20,
+        "private_helper_lemmas_excluded": 0
+      },
+      {
+        "module_file": "SocrateAI/EmpiricalFalsificationBridge.lean",
+        "origin_main_json": "results/ext_d38_lean4_empirical_bridge_20modules.json",
+        "json_key": "SocrateAI/EmpiricalFalsificationBridge.lean",
+        "key_group": "named_SocrateAI_key_D35_to_D109",
+        "embedded_sha256": "92418f8df9d8c1b01cbf30aab4d89cbc702c1490b37c841206c8502b10d80c1b",
+        "hash_match_note": "exact_match",
+        "public_theorems_parsed": 20,
+        "private_helper_lemmas_excluded": 0
+      },
+      {
+        "module_file": "SocrateAI/FibonacciTop3.lean",
+        "origin_main_json": "results/ext_d35_fibonacci_top3_lean4_and_prereg.json",
+        "json_key": "SocrateAI/FibonacciTop3.lean",
+        "key_group": "named_SocrateAI_key_D35_to_D109",
+        "embedded_sha256": "6c4daee126b31a44cb7cd715ecdc4f79c27a19c37ce2db322f4bfc9fc8311fe4",
+        "hash_match_note": "exact_match",
+        "public_theorems_parsed": 22,
+        "private_helper_lemmas_excluded": 0
+      },
+      {
+        "module_file": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+        "origin_main_json": "results/ext_d97_lean4_graph_laplacian_hodge_boundary_35modules.json",
+        "json_key": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+        "key_group": "named_SocrateAI_key_D35_to_D109",
+        "embedded_sha256": "04720fdf6226831750afd56e51260951d63005ba053c92be8c800a9ffc83ab65",
+        "hash_match_note": "exact_match",
+        "public_theorems_parsed": 20,
+        "private_helper_lemmas_excluded": 0
+      },
+      {
+        "module_file": "SocrateAI/HealthyOrganSafetyMarginAndExclusivity.lean",
+        "origin_main_json": "results/ext_d77_lean4_healthy_safety_exclusivity_30modules.json",
+        "json_key": "SocrateAI/HealthyOrganSafetyMarginAndExclusivity.lean",
+        "key_group": "named_SocrateAI_key_D35_to_D109",
+        "embedded_sha256": "18e3f3d3db01a7b01c3a4edd3466e33f6da5a80e07f548c1e1763683a7a9bd87",
+        "hash_match_note": "exact_match",
+        "public_theorems_parsed": 20,
+        "private_helper_lemmas_excluded": 0
+      },
+      {
+        "module_file": "SocrateAI/MantelHaenszelAndGlobalFdrBounds.lean",
+        "origin_main_json": "results/ext_d85_lean4_mh_global_fdr_32modules.json",
+        "json_key": "SocrateAI/MantelHaenszelAndGlobalFdrBounds.lean",
+        "key_group": "named_SocrateAI_key_D35_to_D109",
+        "embedded_sha256": "1d00ad8426140ae26f8819ddccc891abb4d6f863bdf3a7737ef10b45512efa3d",
+        "hash_match_note": "exact_match",
+        "public_theorems_parsed": 20,
+        "private_helper_lemmas_excluded": 0
+      },
+      {
+        "module_file": "SocrateAI/NonTcgaReplicationAndMetabolic.lean",
+        "origin_main_json": "results/ext_d53_lean4_non_tcga_replication_24modules.json",
+        "json_key": "SocrateAI/NonTcgaReplicationAndMetabolic.lean",
+        "key_group": "named_SocrateAI_key_D35_to_D109",
+        "embedded_sha256": "f2a4992893b523470d069bb121acadb699909f5f6d320cee8850f7299b8b899d",
+        "hash_match_note": "exact_match",
+        "public_theorems_parsed": 20,
+        "private_helper_lemmas_excluded": 0
+      },
+      {
+        "module_file": "SocrateAI/OptimalTransportBrierAndGPUCB.lean",
+        "origin_main_json": "results/ext_d109_lean4_ot_brier_gpucb_38modules.json",
+        "json_key": "SocrateAI/OptimalTransportBrierAndGPUCB.lean",
+        "key_group": "named_SocrateAI_key_D35_to_D109",
+        "embedded_sha256": "b28a2715e99aecfededf28d8934ae5c26baad158230ce978cc06d02a499e7133",
+        "hash_match_note": "exact_match",
+        "public_theorems_parsed": 20,
+        "private_helper_lemmas_excluded": 0
+      },
+      {
+        "module_file": "SocrateAI/PairedWilcoxonAndExhaustionBounds.lean",
+        "origin_main_json": "results/ext_d81_lean4_paired_wilcoxon_exhaustion_31modules.json",
+        "json_key": "SocrateAI/PairedWilcoxonAndExhaustionBounds.lean",
+        "key_group": "named_SocrateAI_key_D35_to_D109",
+        "embedded_sha256": "9a31492ff77e712dfac9e429f6dfb1eebb45d219d6eb011be3f0ab8c4ef74c27",
+        "hash_match_note": "exact_match",
+        "public_theorems_parsed": 20,
+        "private_helper_lemmas_excluded": 0
+      },
+      {
+        "module_file": "SocrateAI/PanCancerEpigeneticImmuneCompass.lean",
+        "origin_main_json": "results/ext_d41_lean4_6organ_compass_21modules.json",
+        "json_key": "SocrateAI/PanCancerEpigeneticImmuneCompass.lean",
+        "key_group": "named_SocrateAI_key_D35_to_D109",
+        "embedded_sha256": "a1ea9ca26b4a8ddce070b7e40c978a3ebe4ac5ae469f1bd9234d55ac14bd4bcc",
+        "hash_match_note": "exact_match",
+        "public_theorems_parsed": 18,
+        "private_helper_lemmas_excluded": 0
+      },
+      {
+        "module_file": "SocrateAI/ProdrugSelectivityAndPartialCorr.lean",
+        "origin_main_json": "results/ext_d73_lean4_prodrug_selectivity_29modules.json",
+        "json_key": "SocrateAI/ProdrugSelectivityAndPartialCorr.lean",
+        "key_group": "named_SocrateAI_key_D35_to_D109",
+        "embedded_sha256": "cd9842b6172c98184453e64667d08b6e316c77268a105fdd980cc0634d845890",
+        "hash_match_note": "exact_match",
+        "public_theorems_parsed": 20,
+        "private_helper_lemmas_excluded": 0
+      },
+      {
+        "module_file": "SocrateAI/ProteomicsAndLineageStratification.lean",
+        "origin_main_json": "results/ext_d65_lean4_proteomics_tmb_27modules.json",
+        "json_key": "SocrateAI/ProteomicsAndLineageStratification.lean",
+        "key_group": "named_SocrateAI_key_D35_to_D109",
+        "embedded_sha256": "e777cb0aaea3f401e9318a33ff3bb3f0db728862059000f5fab2a12579894fee",
+        "hash_match_note": "exact_match",
+        "public_theorems_parsed": 20,
+        "private_helper_lemmas_excluded": 0
+      },
+      {
+        "module_file": "SocrateAI/SimplicialFiltrationAndBottleneckBounds.lean",
+        "origin_main_json": "results/ext_d93_lean4_simplicial_filtration_bottleneck_34modules.json",
+        "json_key": "SocrateAI/SimplicialFiltrationAndBottleneckBounds.lean",
+        "key_group": "named_SocrateAI_key_D35_to_D109",
+        "embedded_sha256": "8ea0b5f8b4c9487af35668d5ce16604ad3aaa2f5da83185235034ccd12c44551",
+        "hash_match_note": "exact_match",
+        "public_theorems_parsed": 20,
+        "private_helper_lemmas_excluded": 3
+      },
+      {
+        "module_file": "SocrateAI/StratifiedSimpsonAndClockInvariants.lean",
+        "origin_main_json": "results/ext_d57_lean4_simpson_clock_25modules.json",
+        "json_key": "SocrateAI/StratifiedSimpsonAndClockInvariants.lean",
+        "key_group": "named_SocrateAI_key_D35_to_D109",
+        "embedded_sha256": "649c565c98355e688a3fcaec8648fd7752e2c9b259a3db86a60eb3cb4376ef11",
+        "hash_match_note": "exact_match",
+        "public_theorems_parsed": 20,
+        "private_helper_lemmas_excluded": 0
+      },
+      {
+        "module_file": "SocrateAI/VarianceMatchedResidualAndTruncationBounds.lean",
+        "origin_main_json": "results/ext_d89_lean4_variance_mismatch_dilution_33modules.json",
+        "json_key": "SocrateAI/VarianceMatchedResidualAndTruncationBounds.lean",
+        "key_group": "named_SocrateAI_key_D35_to_D109",
+        "embedded_sha256": "5f5abbb8b691c8b8aac89899234ead0273b70c9d9e951470525ca52297852184",
+        "hash_match_note": "exact_match",
+        "public_theorems_parsed": 20,
+        "private_helper_lemmas_excluded": 0
+      }
+    ],
+    "per_declaration_audit_20": [
+      {
+        "index": 1,
+        "theorem": "discKL_self_eq_zero",
+        "group": "G1_InformationTheory_PACBayes",
+        "proof_lines": 3,
+        "classification": "short_lemma_or_corollary",
+        "mathlib_deps": [
+          "Finset.sum_eq_zero",
+          "div_self",
+          "Real.log_one",
+          "mul_zero"
+        ],
+        "internal_deps": [
+          "discKL"
+        ],
+        "nearest_stmt_match_38": "sheafEnergy_zero_iff_harmonic_on_pos",
+        "nearest_stmt_module_38": "SocrateAI/CellularSheafAndStrictContraction.lean",
+        "nearest_stmt_jaccard_38": 0.7647,
+        "nearest_skel_match_20": "curl_of_gradient_twochain_zero",
+        "nearest_skel_module_20": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+        "nearest_skel_jaccard_20": 0.4286,
+        "nearest_skel_match_38": "ovarian_fga_ceiling_invariance",
+        "nearest_skel_module_38": "SocrateAI/MultiOrganMetastasis.lean",
+        "nearest_skel_jaccard_38": 0.5556,
+        "duplicate_or_restatement": false,
+        "note": "3-line self-divergence zero identity on strictly positive weights."
+      },
+      {
+        "index": 2,
+        "theorem": "gibbs_inequality_discKL_nonneg",
+        "group": "G1_InformationTheory_PACBayes",
+        "proof_lines": 19,
+        "classification": "substantive_independent",
+        "mathlib_deps": [
+          "Real.log_le_sub_one_of_pos",
+          "Real.log_inv",
+          "inv_div",
+          "Finset.sum_le_sum",
+          "Finset.sum_sub_distrib"
+        ],
+        "internal_deps": [
+          "discKL"
+        ],
+        "nearest_stmt_match_38": "convex_diffusion_min_principle",
+        "nearest_stmt_module_38": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+        "nearest_stmt_jaccard_38": 0.8333,
+        "nearest_skel_match_20": "michaelis_menten_selectivity_substrate_invariant",
+        "nearest_skel_module_20": "SocrateAI/ProdrugSelectivityAndPartialCorr.lean",
+        "nearest_skel_jaccard_20": 0.375,
+        "nearest_skel_match_38": "dualModel_nonidentifiable_scaling",
+        "nearest_skel_module_38": "SocrateAI/IdentifiabilityCerts.lean",
+        "nearest_skel_jaccard_38": 0.4118,
+        "duplicate_or_restatement": false,
+        "note": "Discrete Gibbs' inequality (0 <= discKL s P Q) via log(Q_i/P_i) <= Q_i/P_i - 1 summed over normalized supports."
+      },
+      {
+        "index": 3,
+        "theorem": "discKL_eq_zero_iff_eq_on_support",
+        "group": "G1_InformationTheory_PACBayes",
+        "proof_lines": 43,
+        "classification": "substantive_independent",
+        "mathlib_deps": [
+          "Real.log_le_sub_one_of_pos",
+          "Real.log_lt_sub_one_of_pos",
+          "Finset.sum_eq_zero_iff_of_nonneg",
+          "div_eq_one_iff_eq",
+          "mul_lt_mul_of_pos_left"
+        ],
+        "internal_deps": [
+          "discKL"
+        ],
+        "nearest_stmt_match_38": "sheafEnergy_zero_iff_harmonic_on_pos",
+        "nearest_stmt_module_38": "SocrateAI/CellularSheafAndStrictContraction.lean",
+        "nearest_stmt_jaccard_38": 0.7368,
+        "nearest_skel_match_20": "sheafEnergy_zero_iff_harmonic_on_pos",
+        "nearest_skel_module_20": "SocrateAI/CellularSheafAndStrictContraction.lean",
+        "nearest_skel_jaccard_20": 0.3448,
+        "nearest_skel_match_38": "sheafEnergy_zero_iff_harmonic_on_pos",
+        "nearest_skel_module_38": "SocrateAI/CellularSheafAndStrictContraction.lean",
+        "nearest_skel_jaccard_38": 0.3448,
+        "duplicate_or_restatement": false,
+        "note": "43-line strict-inequality equality characterization: discKL s P Q = 0 iff P i = Q i on all i in s."
+      },
+      {
+        "index": 4,
+        "theorem": "shannonH_eq_log_card_sub_kl_uniform",
+        "group": "G1_InformationTheory_PACBayes",
+        "proof_lines": 13,
+        "classification": "substantive_independent",
+        "mathlib_deps": [
+          "Nat.cast_pos",
+          "Real.log_mul",
+          "Finset.sum_congr",
+          "Finset.sum_add_distrib",
+          "Finset.sum_mul",
+          "field_simp"
+        ],
+        "internal_deps": [
+          "shannonH",
+          "discKL"
+        ],
+        "nearest_stmt_match_38": "dobrushin_factor_bounds",
+        "nearest_stmt_module_38": "SocrateAI/CellularSheafAndStrictContraction.lean",
+        "nearest_stmt_jaccard_38": 0.6429,
+        "nearest_skel_match_20": "brier_murphy_decomposition",
+        "nearest_skel_module_20": "SocrateAI/OptimalTransportBrierAndGPUCB.lean",
+        "nearest_skel_jaccard_20": 0.5294,
+        "nearest_skel_match_38": "brier_murphy_decomposition",
+        "nearest_skel_module_38": "SocrateAI/OptimalTransportBrierAndGPUCB.lean",
+        "nearest_skel_jaccard_38": 0.5294,
+        "duplicate_or_restatement": false,
+        "note": "Exact Shannon maximum-entropy decomposition identity shannonH s P = log |s| - discKL s P Uniform."
+      },
+      {
+        "index": 5,
+        "theorem": "shannonH_le_log_card",
+        "group": "G1_InformationTheory_PACBayes",
+        "proof_lines": 7,
+        "classification": "short_lemma_or_corollary",
+        "mathlib_deps": [
+          "Finset.sum_const",
+          "nsmul_eq_mul",
+          "mul_one_div_cancel",
+          "linarith"
+        ],
+        "internal_deps": [
+          "shannonH_eq_log_card_sub_kl_uniform",
+          "gibbs_inequality_discKL_nonneg"
+        ],
+        "nearest_stmt_match_38": "dobrushin_factor_bounds",
+        "nearest_stmt_module_38": "SocrateAI/CellularSheafAndStrictContraction.lean",
+        "nearest_stmt_jaccard_38": 0.75,
+        "nearest_skel_match_20": "mantelHaenszel_twoStratum_lt_one_resistance",
+        "nearest_skel_module_20": "SocrateAI/ProteomicsAndLineageStratification.lean",
+        "nearest_skel_jaccard_20": 0.5,
+        "nearest_skel_match_38": "mantelHaenszel_twoStratum_lt_one_resistance",
+        "nearest_skel_module_38": "SocrateAI/ProteomicsAndLineageStratification.lean",
+        "nearest_skel_jaccard_38": 0.5,
+        "duplicate_or_restatement": false,
+        "note": "7-line direct corollary of shannonH_eq_log_card_sub_kl_uniform and gibbs_inequality_discKL_nonneg."
+      },
+      {
+        "index": 6,
+        "theorem": "kl_two_bin_log_sum_ineq",
+        "group": "G1_InformationTheory_PACBayes",
+        "proof_lines": 31,
+        "classification": "substantive_independent",
+        "mathlib_deps": [
+          "Real.log_le_sub_one_of_pos",
+          "Real.log_div",
+          "mul_le_mul_of_nonneg_left",
+          "field_simp",
+          "ring",
+          "linarith"
+        ],
+        "internal_deps": [],
+        "nearest_stmt_match_38": "mutual_exclusivity_iff_cond_prob_lt",
+        "nearest_stmt_module_38": "SocrateAI/HealthyOrganSafetyMarginAndExclusivity.lean",
+        "nearest_stmt_jaccard_38": 0.7273,
+        "nearest_skel_match_20": "triple_lock_catalase_strict_gain",
+        "nearest_skel_module_20": "SocrateAI/HealthyOrganSafetyMarginAndExclusivity.lean",
+        "nearest_skel_jaccard_20": 0.4286,
+        "nearest_skel_match_38": "mh_lower_bound_min",
+        "nearest_skel_module_38": "SocrateAI/SimpsonReversal.lean",
+        "nearest_skel_jaccard_38": 0.4667,
+        "duplicate_or_restatement": false,
+        "note": "31-line two-bin Log-Sum Inequality (elementary 2-bin data-processing step) proved directly from log(x) <= x - 1."
+      },
+      {
+        "index": 7,
+        "theorem": "kl_finset_log_sum_ineq",
+        "group": "G1_InformationTheory_PACBayes",
+        "proof_lines": 26,
+        "classification": "substantive_independent",
+        "mathlib_deps": [
+          "Finset.sum_pos",
+          "Finset.sum_div",
+          "Finset.mul_sum",
+          "Real.log_div",
+          "Finset.sum_congr",
+          "Finset.sum_sub_distrib"
+        ],
+        "internal_deps": [
+          "gibbs_inequality_discKL_nonneg",
+          "discKL"
+        ],
+        "nearest_stmt_match_38": "weighted_meta_auroc_lower_bound",
+        "nearest_stmt_module_38": "SocrateAI/PairedWilcoxonAndExhaustionBounds.lean",
+        "nearest_stmt_jaccard_38": 0.8889,
+        "nearest_skel_match_20": "rowStoch_conformal_oscillation_envelope",
+        "nearest_skel_module_20": "SocrateAI/ConformalAndEffectiveDimension.lean",
+        "nearest_skel_jaccard_20": 0.4091,
+        "nearest_skel_match_38": "rowStoch_conformal_oscillation_envelope",
+        "nearest_skel_module_38": "SocrateAI/ConformalAndEffectiveDimension.lean",
+        "nearest_skel_jaccard_38": 0.4091,
+        "duplicate_or_restatement": false,
+        "note": "General finite-set Log-Sum Inequality over arbitrary nonempty s and positive sequences a, b."
+      },
+      {
+        "index": 8,
+        "theorem": "jsDiv_symm_and_nonneg",
+        "group": "G1_InformationTheory_PACBayes",
+        "proof_lines": 18,
+        "classification": "short_lemma_or_corollary",
+        "mathlib_deps": [
+          "Finset.sum_div",
+          "Finset.sum_add_distrib",
+          "Finset.sum_congr",
+          "ring",
+          "linarith"
+        ],
+        "internal_deps": [
+          "jsDiv",
+          "discKL",
+          "gibbs_inequality_discKL_nonneg"
+        ],
+        "nearest_stmt_match_38": "weightedCoverage_bounds",
+        "nearest_stmt_module_38": "SocrateAI/ConformalAndEffectiveDimension.lean",
+        "nearest_stmt_jaccard_38": 0.8,
+        "nearest_skel_match_20": "dirichlet_energy_eq_half_laplacianQuad",
+        "nearest_skel_module_20": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+        "nearest_skel_jaccard_20": 0.5,
+        "nearest_skel_match_38": "dirichlet_energy_eq_half_laplacianQuad",
+        "nearest_skel_module_38": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+        "nearest_skel_jaccard_38": 0.5,
+        "duplicate_or_restatement": false,
+        "note": "Direct symmetry and nonnegativity of jsDiv from gibbs_inequality_discKL_nonneg on midpoint (P+Q)/2."
+      },
+      {
+        "index": 9,
+        "theorem": "jsDiv_le_log_two",
+        "group": "G1_InformationTheory_PACBayes",
+        "proof_lines": 35,
+        "classification": "substantive_independent",
+        "mathlib_deps": [
+          "div_le_iff\u2080",
+          "Real.log_le_log",
+          "mul_le_mul_of_nonneg_left",
+          "Finset.sum_le_sum",
+          "Finset.sum_mul",
+          "linarith"
+        ],
+        "internal_deps": [
+          "jsDiv",
+          "discKL"
+        ],
+        "nearest_stmt_match_38": "convex_diffusion_min_principle",
+        "nearest_stmt_module_38": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+        "nearest_stmt_jaccard_38": 0.75,
+        "nearest_skel_match_20": "dobrushin_pair_diff_bound",
+        "nearest_skel_module_20": "SocrateAI/CellularSheafAndStrictContraction.lean",
+        "nearest_skel_jaccard_20": 0.4167,
+        "nearest_skel_match_38": "mhOR_le_upper_bound",
+        "nearest_skel_module_38": "SocrateAI/GeneralKStratumMH.lean",
+        "nearest_skel_jaccard_38": 0.4444,
+        "duplicate_or_restatement": false,
+        "note": "35-line proof of Lin's boundedness theorem jsDiv s P Q <= Real.log 2."
+      },
+      {
+        "index": 10,
+        "theorem": "gibbsZ_pos",
+        "group": "G1_InformationTheory_PACBayes",
+        "proof_lines": 2,
+        "classification": "short_lemma_or_corollary",
+        "mathlib_deps": [
+          "Finset.sum_pos",
+          "mul_pos",
+          "Real.exp_pos"
+        ],
+        "internal_deps": [
+          "gibbsZ"
+        ],
+        "nearest_stmt_match_38": "mhDen_pos",
+        "nearest_stmt_module_38": "SocrateAI/GeneralKStratumMH.lean",
+        "nearest_stmt_jaccard_38": 0.8125,
+        "nearest_skel_match_20": "global_bh_threshold_strictly_tighter",
+        "nearest_skel_module_20": "SocrateAI/MantelHaenszelAndGlobalFdrBounds.lean",
+        "nearest_skel_jaccard_20": 0.6,
+        "nearest_skel_match_38": "gbody_escape_pos",
+        "nearest_skel_module_38": "SocrateAI/KnownAnswerBenchmarks.lean",
+        "nearest_skel_jaccard_38": 0.8,
+        "duplicate_or_restatement": false,
+        "note": "2-line positivity lemma for the exponential partition function gibbsZ."
+      },
+      {
+        "index": 11,
+        "theorem": "donsker_varadhan_variational_bound",
+        "group": "G1_InformationTheory_PACBayes",
+        "proof_lines": 31,
+        "classification": "substantive_independent",
+        "mathlib_deps": [
+          "Real.exp_pos",
+          "Finset.sum_div",
+          "Real.log_div",
+          "Real.log_mul",
+          "Real.log_exp",
+          "Finset.sum_congr",
+          "Finset.sum_add_distrib",
+          "Finset.sum_sub_distrib"
+        ],
+        "internal_deps": [
+          "gibbsZ",
+          "gibbsZ_pos",
+          "discKL",
+          "gibbs_inequality_discKL_nonneg"
+        ],
+        "nearest_stmt_match_38": "dobrushin_factor_bounds",
+        "nearest_stmt_module_38": "SocrateAI/CellularSheafAndStrictContraction.lean",
+        "nearest_stmt_jaccard_38": 0.76,
+        "nearest_skel_match_20": "otCost_kantorovich_complementary_slackness",
+        "nearest_skel_module_20": "SocrateAI/OptimalTransportBrierAndGPUCB.lean",
+        "nearest_skel_jaccard_20": 0.4062,
+        "nearest_skel_match_38": "otCost_kantorovich_complementary_slackness",
+        "nearest_skel_module_38": "SocrateAI/OptimalTransportBrierAndGPUCB.lean",
+        "nearest_skel_jaccard_38": 0.4062,
+        "duplicate_or_restatement": false,
+        "note": "31-line discrete Donsker-Varadhan / PAC-Bayes change-of-measure inequality introducing Gibbs-tilted measure Q_i*exp(f_i)/Z."
+      },
+      {
+        "index": 12,
+        "theorem": "donsker_varadhan_attained_by_gibbs",
+        "group": "G1_InformationTheory_PACBayes",
+        "proof_lines": 18,
+        "classification": "substantive_independent",
+        "mathlib_deps": [
+          "Finset.sum_div",
+          "div_self",
+          "Real.log_div",
+          "Real.log_exp",
+          "Finset.sum_congr",
+          "Finset.sum_sub_distrib",
+          "Finset.sum_mul"
+        ],
+        "internal_deps": [
+          "gibbsZ",
+          "gibbsZ_pos",
+          "discKL"
+        ],
+        "nearest_stmt_match_38": "mhDen_pos",
+        "nearest_stmt_module_38": "SocrateAI/GeneralKStratumMH.lean",
+        "nearest_stmt_jaccard_38": 0.8667,
+        "nearest_skel_match_20": "matVec_eq_sub_wLap",
+        "nearest_skel_module_20": "SocrateAI/CellularSheafAndStrictContraction.lean",
+        "nearest_skel_jaccard_20": 0.45,
+        "nearest_skel_match_38": "matVec_eq_sub_wLap",
+        "nearest_skel_module_38": "SocrateAI/CellularSheafAndStrictContraction.lean",
+        "nearest_skel_jaccard_38": 0.45,
+        "duplicate_or_restatement": false,
+        "note": "Exact equality showing the Gibbs-tilted posterior P_i = Q_i*exp(f_i)/Z attains the Donsker-Varadhan upper bound."
+      },
+      {
+        "index": 13,
+        "theorem": "pacbayes_scaled_linear_bound",
+        "group": "G1_InformationTheory_PACBayes",
+        "proof_lines": 7,
+        "classification": "short_lemma_or_corollary",
+        "mathlib_deps": [
+          "Finset.mul_sum",
+          "Finset.sum_congr",
+          "le_div_iff\u2080",
+          "linarith"
+        ],
+        "internal_deps": [
+          "donsker_varadhan_variational_bound",
+          "discKL",
+          "gibbsZ"
+        ],
+        "nearest_stmt_match_38": "weighted_meta_auroc_lower_bound",
+        "nearest_stmt_module_38": "SocrateAI/PairedWilcoxonAndExhaustionBounds.lean",
+        "nearest_stmt_jaccard_38": 0.6154,
+        "nearest_skel_match_20": "lower_progenitor_loading_creates_negative_bulk_association",
+        "nearest_skel_module_20": "SocrateAI/PairedWilcoxonAndExhaustionBounds.lean",
+        "nearest_skel_jaccard_20": 0.8889,
+        "nearest_skel_match_38": "lower_progenitor_loading_creates_negative_bulk_association",
+        "nearest_skel_module_38": "SocrateAI/PairedWilcoxonAndExhaustionBounds.lean",
+        "nearest_skel_jaccard_38": 0.8889,
+        "duplicate_or_restatement": false,
+        "note": "7-line temperature-scaling corollary of donsker_varadhan_variational_bound at lam * f."
+      },
+      {
+        "index": 14,
+        "theorem": "permMatchCost_inv_eq",
+        "group": "G2_PersistenceBijection_Entropy",
+        "proof_lines": 9,
+        "classification": "short_lemma_or_corollary",
+        "mathlib_deps": [
+          "Equiv.sum_comp",
+          "Equiv.symm_apply_apply",
+          "abs_sub_comm",
+          "Finset.sum_congr"
+        ],
+        "internal_deps": [
+          "permMatchCost",
+          "persCost"
+        ],
+        "nearest_stmt_match_38": "curl_of_gradient_zero",
+        "nearest_stmt_module_38": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+        "nearest_stmt_jaccard_38": 0.375,
+        "nearest_skel_match_20": "weightedCoverage_shift_scale_invariant",
+        "nearest_skel_module_20": "SocrateAI/ConformalAndEffectiveDimension.lean",
+        "nearest_skel_jaccard_20": 0.4,
+        "nearest_skel_match_38": "weightedCoverage_shift_scale_invariant",
+        "nearest_skel_module_38": "SocrateAI/ConformalAndEffectiveDimension.lean",
+        "nearest_skel_jaccard_38": 0.4,
+        "duplicate_or_restatement": false,
+        "note": "9-line bijection-inversion symmetry permMatchCost D2 D1 sigma.symm = permMatchCost D1 D2 sigma."
+      },
+      {
+        "index": 15,
+        "theorem": "permMatchCost_comp_triangle",
+        "group": "G2_PersistenceBijection_Entropy",
+        "proof_lines": 20,
+        "classification": "substantive_independent",
+        "mathlib_deps": [
+          "Equiv.sum_comp",
+          "Equiv.trans_apply",
+          "Finset.sum_add_distrib",
+          "Finset.sum_le_sum",
+          "abs_add_le",
+          "sub_add_sub_cancel",
+          "max_le"
+        ],
+        "internal_deps": [
+          "permMatchCost",
+          "persCost"
+        ],
+        "nearest_stmt_match_38": "supMatchCost_triangle",
+        "nearest_stmt_module_38": "SocrateAI/SimplicialFiltrationAndBottleneckBounds.lean",
+        "nearest_stmt_jaccard_38": 0.3684,
+        "nearest_skel_match_20": "linfDist_triangle",
+        "nearest_skel_module_20": "SocrateAI/SimplicialFiltrationAndBottleneckBounds.lean",
+        "nearest_skel_jaccard_20": 0.5,
+        "nearest_skel_match_38": "linfDist_triangle",
+        "nearest_skel_module_38": "SocrateAI/SimplicialFiltrationAndBottleneckBounds.lean",
+        "nearest_skel_jaccard_38": 0.5,
+        "duplicate_or_restatement": false,
+        "note": "20-line permutation-composition triangle inequality permMatchCost D1 D3 (sigma.trans tau) <= permMatchCost D1 D2 sigma + permMatchCost D2 D3 tau."
+      },
+      {
+        "index": 16,
+        "theorem": "totalPersLen_perm_matching_stability",
+        "group": "G2_PersistenceBijection_Entropy",
+        "proof_lines": 24,
+        "classification": "short_lemma_or_corollary",
+        "mathlib_deps": [
+          "Equiv.sum_comp",
+          "Finset.sum_sub_distrib",
+          "Finset.mul_sum",
+          "Finset.abs_sum_le_sum_abs",
+          "abs_add_le",
+          "abs_sub_comm"
+        ],
+        "internal_deps": [
+          "permMatchCost",
+          "persLen",
+          "persCost"
+        ],
+        "nearest_stmt_match_38": "wasserstein1_lifespan_stability",
+        "nearest_stmt_module_38": "SocrateAI/SimplicialFiltrationAndBottleneckBounds.lean",
+        "nearest_stmt_jaccard_38": 0.5,
+        "nearest_skel_match_20": "abs_lifespan_sub_le_two_mul_linfDist",
+        "nearest_skel_module_20": "SocrateAI/SimplicialFiltrationAndBottleneckBounds.lean",
+        "nearest_skel_jaccard_20": 0.5625,
+        "nearest_skel_match_38": "abs_lifespan_sub_le_two_mul_linfDist",
+        "nearest_skel_module_38": "SocrateAI/SimplicialFiltrationAndBottleneckBounds.lean",
+        "nearest_skel_jaccard_38": 0.5625,
+        "duplicate_or_restatement": false,
+        "note": "Honestly classified short_lemma_or_corollary: generalizes Module #34's fixed-index wasserstein1_lifespan_stability to arbitrary Equiv.Perm bijections via Equiv.sum_comp re-indexing."
+      },
+      {
+        "index": 17,
+        "theorem": "persEntropy_nonneg",
+        "group": "G2_PersistenceBijection_Entropy",
+        "proof_lines": 14,
+        "classification": "substantive_independent",
+        "mathlib_deps": [
+          "Finset.sum_pos",
+          "Finset.sum_nonpos",
+          "Finset.single_le_sum",
+          "div_le_one",
+          "Real.log_nonpos",
+          "mul_nonpos_of_nonneg_of_nonpos"
+        ],
+        "internal_deps": [
+          "persEntropy",
+          "shannonH",
+          "persWeight",
+          "persLen"
+        ],
+        "nearest_stmt_match_38": "mhOR_le_upper_bound",
+        "nearest_stmt_module_38": "SocrateAI/GeneralKStratumMH.lean",
+        "nearest_stmt_jaccard_38": 0.65,
+        "nearest_skel_match_20": "tet2_equilibrium_in_unit_interval",
+        "nearest_skel_module_20": "SocrateAI/BreakthroughTriadProofs.lean",
+        "nearest_skel_jaccard_20": 0.3846,
+        "nearest_skel_match_38": "tet2_equilibrium_in_unit_interval",
+        "nearest_skel_module_38": "SocrateAI/BreakthroughTriadProofs.lean",
+        "nearest_skel_jaccard_38": 0.3846,
+        "duplicate_or_restatement": false,
+        "note": "Nonnegativity of Chintakunta/Atienza persistent entropy via normalized weights 0 < W_i <= 1 and log(W_i) <= 0."
+      },
+      {
+        "index": 18,
+        "theorem": "persEntropy_eq_log_card_iff_equal_lifetimes",
+        "group": "G3_CrossGroupBridges",
+        "proof_lines": 37,
+        "classification": "substantive_independent",
+        "mathlib_deps": [
+          "Finset.sum_pos",
+          "Nat.cast_pos",
+          "Finset.sum_div",
+          "Finset.sum_const",
+          "div_left_inj\u2080",
+          "Finset.sum_congr",
+          "field_simp"
+        ],
+        "internal_deps": [
+          "persEntropy",
+          "persWeight",
+          "persLen",
+          "shannonH_eq_log_card_sub_kl_uniform",
+          "discKL_eq_zero_iff_eq_on_support"
+        ],
+        "nearest_stmt_match_38": "effDim_uniform_eq_card",
+        "nearest_stmt_module_38": "SocrateAI/ConformalAndEffectiveDimension.lean",
+        "nearest_stmt_jaccard_38": 0.7143,
+        "nearest_skel_match_20": "rowStoch_conformal_oscillation_envelope",
+        "nearest_skel_module_20": "SocrateAI/ConformalAndEffectiveDimension.lean",
+        "nearest_skel_jaccard_20": 0.4167,
+        "nearest_skel_match_38": "rowStoch_conformal_oscillation_envelope",
+        "nearest_skel_module_38": "SocrateAI/ConformalAndEffectiveDimension.lean",
+        "nearest_skel_jaccard_38": 0.4167,
+        "duplicate_or_restatement": false,
+        "note": "37-line Bridge 1 (G2 <-> G1): persistent entropy equals log |s| iff all persistence features share identical lifetime, via discKL to uniform."
+      },
+      {
+        "index": 19,
+        "theorem": "pacbayes_abs_persistence_lifetime_shift_bound",
+        "group": "G3_CrossGroupBridges",
+        "proof_lines": 33,
+        "classification": "substantive_independent",
+        "mathlib_deps": [
+          "Finset.sum_sub_distrib",
+          "Finset.abs_sum_le_sum_abs",
+          "abs_mul",
+          "abs_of_pos",
+          "abs_add_le",
+          "abs_sub_comm",
+          "le_trans"
+        ],
+        "internal_deps": [
+          "persLen",
+          "persCost",
+          "discKL",
+          "gibbsZ",
+          "pacbayes_scaled_linear_bound"
+        ],
+        "nearest_stmt_match_38": "convex_diffusion_oscillation_contraction",
+        "nearest_stmt_module_38": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+        "nearest_stmt_jaccard_38": 0.5294,
+        "nearest_skel_match_20": "otCost_cost_lipschitz",
+        "nearest_skel_module_20": "SocrateAI/OptimalTransportBrierAndGPUCB.lean",
+        "nearest_skel_jaccard_20": 0.6667,
+        "nearest_skel_match_38": "otCost_cost_lipschitz",
+        "nearest_skel_module_38": "SocrateAI/OptimalTransportBrierAndGPUCB.lean",
+        "nearest_skel_jaccard_38": 0.6667,
+        "duplicate_or_restatement": false,
+        "note": "33-line Bridge 2 (G1 <-> G2): two-sided temperature-scaled PAC-Bayes bound on |E_P[persLen(D1)] - E_P[persLen(D2)]|."
+      },
+      {
+        "index": 20,
+        "theorem": "persWeight_coarse_grain_kl_contraction",
+        "group": "G3_CrossGroupBridges",
+        "proof_lines": 20,
+        "classification": "substantive_independent",
+        "mathlib_deps": [
+          "Finset.Nonempty.mono",
+          "Finset.subset_union_left",
+          "Finset.sum_pos",
+          "Finset.mem_union_left",
+          "Finset.mem_union_right",
+          "Finset.sum_union",
+          "linarith"
+        ],
+        "internal_deps": [
+          "persWeight",
+          "persLen",
+          "kl_finset_log_sum_ineq",
+          "discKL"
+        ],
+        "nearest_stmt_match_38": "mhDen_pos",
+        "nearest_stmt_module_38": "SocrateAI/GeneralKStratumMH.lean",
+        "nearest_stmt_jaccard_38": 0.5714,
+        "nearest_skel_match_20": "tet2_equilibrium_in_unit_interval",
+        "nearest_skel_module_20": "SocrateAI/BreakthroughTriadProofs.lean",
+        "nearest_skel_jaccard_20": 0.3077,
+        "nearest_skel_match_38": "tet2_equilibrium_in_unit_interval",
+        "nearest_skel_module_38": "SocrateAI/BreakthroughTriadProofs.lean",
+        "nearest_skel_jaccard_38": 0.3077,
+        "duplicate_or_restatement": false,
+        "note": "20-line Bridge 3 (G1 <-> G2): disjoint-subdiagram coarse-graining KL data-processing contraction for persistence-lifetime weight distributions."
+      }
+    ]
+  },
+  "kernel_controls": [
+    {
+      "control_id": "PC_positive_rfl",
+      "expected": "PASS_CLEAN",
+      "exit_code": 0,
+      "axioms_observed": {
+        "pc_check": []
+      },
+      "passed": true,
+      "source_sha256": "6c8f4368bb57650117cd5cca6470cf481fa5ae8bd449143a83ef09477e97a2d2",
+      "source": "theorem pc_check : (1 : Nat) + 1 = 2 := rfl\n#print axioms pc_check\n"
+    },
+    {
+      "control_id": "N1_sorry",
+      "expected": "REJECT_SORRY",
+      "exit_code": 0,
+      "axioms_observed": {
+        "n1_check": [
+          "sorryAx"
+        ]
+      },
+      "passed": true,
+      "source_sha256": "4f46a3dd0b53adc9b39a7dd7e518d6cf03a60d26da84994dcec9a20a17feeb59",
+      "source": "theorem n1_check : (1 : Nat) + 1 = 3 := by sorry\n#print axioms n1_check\n"
+    },
+    {
+      "control_id": "N2_custom_axiom",
+      "expected": "REJECT_CUSTOM_AXIOM",
+      "exit_code": 0,
+      "axioms_observed": {
+        "n2_check": [
+          "custom_untrusted_ax"
+        ]
+      },
+      "passed": true,
+      "source_sha256": "7800cf08561b6431d39dc3e15c44248fa8c52b20e742a0b719cbc907fd4a1af4",
+      "source": "axiom custom_untrusted_ax : False\ntheorem n2_check : False := custom_untrusted_ax\n#print axioms n2_check\n"
+    },
+    {
+      "control_id": "N3_false_rfl",
+      "expected": "REJECT_TYPE_ERROR",
+      "exit_code": 1,
+      "axioms_observed": {},
+      "passed": true,
+      "source_sha256": "b4e3148d6692971a83c49563a8c8400eda4d2ce97f16354309d779b3e71f9109",
+      "source": "theorem n3_check : (1 : Nat) + 1 = 3 := rfl\n"
+    }
+  ],
+  "modules_audit": [
+    {
+      "module_file": "SocrateAI/AgirResponseAndAttribution.lean",
+      "origin_status": "merged_main_d89",
+      "byte_identical_to_prior": true,
+      "sha256": "4f9903778b2ebe46f823c59a8d861c97048f875237a05aa0b513ab87edbfff54",
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 2.969,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/BreakthroughTriadProofs.lean",
+      "origin_status": "merged_main_d89",
+      "byte_identical_to_prior": true,
+      "sha256": "fca9006ad19bfd2a79a45087e60611812022609690b21d668dd43cec1d230467",
+      "theorems_declared": 18,
+      "theorems_checked": 18,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 2.966,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/CEGIS_GateSoundness.lean",
+      "origin_status": "merged_main_d89",
+      "byte_identical_to_prior": true,
+      "sha256": "61318b302af9748c655e4865f0d3e3985024b75287fcdf9b2d0219bc5dfda46d",
+      "theorems_declared": 8,
+      "theorems_checked": 8,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 2.956,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/CellularSheafAndStrictContraction.lean",
+      "origin_status": "merged_main_d101",
+      "byte_identical_to_prior": true,
+      "sha256": "0aaaa270d3d607a14757beb7eb754e87a7a55774d02f7713b08f559e4c360d3d",
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 3.943,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/CompetitiveExclusion.lean",
+      "origin_status": "merged_main_d89",
+      "byte_identical_to_prior": true,
+      "sha256": "396b488686b1534bc7f165f125ea39f432612b9f2a0c0f946ff6a904a84cc2ed",
+      "theorems_declared": 7,
+      "theorems_checked": 7,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 1,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 2.55,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/ConformalAndEffectiveDimension.lean",
+      "origin_status": "merged_main_d105",
+      "byte_identical_to_prior": true,
+      "sha256": "dbb6820e8220d1a1dc0a1219fbbfd89d1ac67f2a267e87af22c1d81398550d97",
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.938,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/DemeaningAnovaAndFdrBounds.lean",
+      "origin_status": "merged_main_d89",
+      "byte_identical_to_prior": true,
+      "sha256": "abc15fdec723e49b81cdc433ad50246da5e7bf44d29d7cb046b0f7248459661a",
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 2.562,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/DisruptiveOncologyFrontiers.lean",
+      "origin_status": "merged_main_d89",
+      "byte_identical_to_prior": true,
+      "sha256": "c3d0f1acb067f1fb748e3b360de94b8ac5ab14d69310fdf0bdad0051f832f144",
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 3.878,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/EmpiricalFalsificationBridge.lean",
+      "origin_status": "merged_main_d89",
+      "byte_identical_to_prior": true,
+      "sha256": "92418f8df9d8c1b01cbf30aab4d89cbc702c1490b37c841206c8502b10d80c1b",
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 3.096,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/EpigeneticClonalCoupling.lean",
+      "origin_status": "merged_main_d89",
+      "byte_identical_to_prior": true,
+      "sha256": "130096456ec5a83503dc4a925b28b13d68f989ce9b51a6e4ac046cc372d03ef8",
+      "theorems_declared": 9,
+      "theorems_checked": 9,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 3.906,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/F1_NicheDecel.lean",
+      "origin_status": "merged_main_d89",
+      "byte_identical_to_prior": true,
+      "sha256": "b6be23da802b441bdf9052d25bb5f993ec1aaf742c2416147af6b08adda8b23c",
+      "theorems_declared": 7,
+      "theorems_checked": 7,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 2.982,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/F4_PairedMeth.lean",
+      "origin_status": "merged_main_d89",
+      "byte_identical_to_prior": true,
+      "sha256": "073d4a070e2af7a0dba377fa1351d4656e70b65929cae7a80c6595924e389b27",
+      "theorems_declared": 7,
+      "theorems_checked": 7,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 2.505,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/F6_WithinStratum.lean",
+      "origin_status": "merged_main_d89",
+      "byte_identical_to_prior": true,
+      "sha256": "588ab6c607368f29e8b9a267b504999c9fa1ecfe8f178ef084017b7654a242cc",
+      "theorems_declared": 8,
+      "theorems_checked": 8,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 2.624,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/F7b_AntagonisticCompetition.lean",
+      "origin_status": "merged_main_d89",
+      "byte_identical_to_prior": true,
+      "sha256": "dc671fc500f4d42080c749b3e923bb48059b13ae346cb09e50a4c5125bb96f04",
+      "theorems_declared": 6,
+      "theorems_checked": 6,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 1,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 2.294,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/F8_JacobianStability.lean",
+      "origin_status": "merged_main_d89",
+      "byte_identical_to_prior": true,
+      "sha256": "588543c879e2570085176615a8c6965c9af76871755a1b1adcb24e070a164397",
+      "theorems_declared": 14,
+      "theorems_checked": 14,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 2.616,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/FibonacciTop3.lean",
+      "origin_status": "merged_main_d89",
+      "byte_identical_to_prior": true,
+      "sha256": "6c4daee126b31a44cb7cd715ecdc4f79c27a19c37ce2db322f4bfc9fc8311fe4",
+      "theorems_declared": 22,
+      "theorems_checked": 22,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 4.026,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/GeneralKStratumMH.lean",
+      "origin_status": "merged_main_d89",
+      "byte_identical_to_prior": true,
+      "sha256": "c02244068dbec1f0b7ec7fe31d921e8cbfa1a248d98b3730a007331c6bcf622d",
+      "theorems_declared": 9,
+      "theorems_checked": 9,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 2.595,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/GeneticsAncestryPGx.lean",
+      "origin_status": "merged_main_d89",
+      "byte_identical_to_prior": true,
+      "sha256": "2ecc97284b0cc47c47575830f7ffe40ebbcc6aa01fef4ac91602cf3c599ab75a",
+      "theorems_declared": 12,
+      "theorems_checked": 12,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 2.76,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+      "origin_status": "merged_main_d97",
+      "byte_identical_to_prior": true,
+      "sha256": "04720fdf6226831750afd56e51260951d63005ba053c92be8c800a9ffc83ab65",
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 4.036,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/HealthyOrganSafetyMarginAndExclusivity.lean",
+      "origin_status": "merged_main_d89",
+      "byte_identical_to_prior": true,
+      "sha256": "18e3f3d3db01a7b01c3a4edd3466e33f6da5a80e07f548c1e1763683a7a9bd87",
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 2.957,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/IdentifiabilityCerts.lean",
+      "origin_status": "merged_main_d89",
+      "byte_identical_to_prior": true,
+      "sha256": "4169d6d4b4c9a10529f9be9c55a04ead966f2127928f951dbe6951a70580b9b5",
+      "theorems_declared": 7,
+      "theorems_checked": 7,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 1,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 3.093,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/KnownAnswerBenchmarks.lean",
+      "origin_status": "merged_main_d89",
+      "byte_identical_to_prior": true,
+      "sha256": "0a7a3ea64b2b655d520992e08d7ddf0257c6ac70b2dacc8d19f4405ef5740a97",
+      "theorems_declared": 16,
+      "theorems_checked": 16,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 3.341,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/MantelHaenszelAndGlobalFdrBounds.lean",
+      "origin_status": "merged_main_d89",
+      "byte_identical_to_prior": true,
+      "sha256": "1d00ad8426140ae26f8819ddccc891abb4d6f863bdf3a7737ef10b45512efa3d",
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 2.667,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/MultiOrganMetastasis.lean",
+      "origin_status": "merged_main_d89",
+      "byte_identical_to_prior": true,
+      "sha256": "b75598269932a57f4fe959d0a309b80fe2b0dac9a462ec271edabe5fb3f828fe",
+      "theorems_declared": 11,
+      "theorems_checked": 11,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 3.102,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/NonTcgaReplicationAndMetabolic.lean",
+      "origin_status": "merged_main_d89",
+      "byte_identical_to_prior": true,
+      "sha256": "f2a4992893b523470d069bb121acadb699909f5f6d320cee8850f7299b8b899d",
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 3.18,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/OptimalTransportBrierAndGPUCB.lean",
+      "origin_status": "merged_main_d109",
+      "byte_identical_to_prior": true,
+      "sha256": "b28a2715e99aecfededf28d8934ae5c26baad158230ce978cc06d02a499e7133",
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 4.704,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/OrgaGemmaGraph.lean",
+      "origin_status": "merged_main_d89",
+      "byte_identical_to_prior": true,
+      "sha256": "54bf1658b7b70c5fd960d19b1f151f07df5fddbaaf7d1517e5176acfdc19861c",
+      "theorems_declared": 13,
+      "theorems_checked": 13,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 2.853,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/PairedWilcoxonAndExhaustionBounds.lean",
+      "origin_status": "merged_main_d89",
+      "byte_identical_to_prior": true,
+      "sha256": "9a31492ff77e712dfac9e429f6dfb1eebb45d219d6eb011be3f0ab8c4ef74c27",
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 2.655,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/PanCancerEpigeneticImmuneCompass.lean",
+      "origin_status": "merged_main_d89",
+      "byte_identical_to_prior": true,
+      "sha256": "a1ea9ca26b4a8ddce070b7e40c978a3ebe4ac5ae469f1bd9234d55ac14bd4bcc",
+      "theorems_declared": 18,
+      "theorems_checked": 18,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 3.056,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+      "origin_status": "new_module39_ext_d113",
+      "byte_identical_to_prior": null,
+      "sha256": "dc8a8bafb6c705429e0304c51664f18948888220801dad3f00226ef3cae1ed31",
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 7.278,
+      "kernel_checked": true,
+      "theorem_names": [
+        "discKL_self_eq_zero",
+        "gibbs_inequality_discKL_nonneg",
+        "discKL_eq_zero_iff_eq_on_support",
+        "shannonH_eq_log_card_sub_kl_uniform",
+        "shannonH_le_log_card",
+        "kl_two_bin_log_sum_ineq",
+        "kl_finset_log_sum_ineq",
+        "jsDiv_symm_and_nonneg",
+        "jsDiv_le_log_two",
+        "gibbsZ_pos",
+        "donsker_varadhan_variational_bound",
+        "donsker_varadhan_attained_by_gibbs",
+        "pacbayes_scaled_linear_bound",
+        "permMatchCost_inv_eq",
+        "permMatchCost_comp_triangle",
+        "totalPersLen_perm_matching_stability",
+        "persEntropy_nonneg",
+        "persEntropy_eq_log_card_iff_equal_lifetimes",
+        "pacbayes_abs_persistence_lifetime_shift_bound",
+        "persWeight_coarse_grain_kl_contraction"
+      ],
+      "axioms_per_theorem": {
+        "SocrateAI.PersistentHomologyAndPACBayes.discKL_self_eq_zero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.PersistentHomologyAndPACBayes.gibbs_inequality_discKL_nonneg": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.PersistentHomologyAndPACBayes.discKL_eq_zero_iff_eq_on_support": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.PersistentHomologyAndPACBayes.shannonH_eq_log_card_sub_kl_uniform": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.PersistentHomologyAndPACBayes.shannonH_le_log_card": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.PersistentHomologyAndPACBayes.kl_two_bin_log_sum_ineq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.PersistentHomologyAndPACBayes.kl_finset_log_sum_ineq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.PersistentHomologyAndPACBayes.jsDiv_symm_and_nonneg": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.PersistentHomologyAndPACBayes.jsDiv_le_log_two": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.PersistentHomologyAndPACBayes.gibbsZ_pos": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.PersistentHomologyAndPACBayes.donsker_varadhan_variational_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.PersistentHomologyAndPACBayes.donsker_varadhan_attained_by_gibbs": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.PersistentHomologyAndPACBayes.pacbayes_scaled_linear_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.PersistentHomologyAndPACBayes.permMatchCost_inv_eq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.PersistentHomologyAndPACBayes.permMatchCost_comp_triangle": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.PersistentHomologyAndPACBayes.totalPersLen_perm_matching_stability": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.PersistentHomologyAndPACBayes.persEntropy_nonneg": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.PersistentHomologyAndPACBayes.persEntropy_eq_log_card_iff_equal_lifetimes": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.PersistentHomologyAndPACBayes.pacbayes_abs_persistence_lifetime_shift_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.PersistentHomologyAndPACBayes.persWeight_coarse_grain_kl_contraction": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "contains_norm_num_tactic": false,
+      "contains_sorry_or_admit": false,
+      "contains_private_decl": false
+    },
+    {
+      "module_file": "SocrateAI/ProdrugSelectivityAndPartialCorr.lean",
+      "origin_status": "merged_main_d89",
+      "byte_identical_to_prior": true,
+      "sha256": "cd9842b6172c98184453e64667d08b6e316c77268a105fdd980cc0634d845890",
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 3.03,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/ProteomicsAndLineageStratification.lean",
+      "origin_status": "merged_main_d89",
+      "byte_identical_to_prior": true,
+      "sha256": "e777cb0aaea3f401e9318a33ff3bb3f0db728862059000f5fab2a12579894fee",
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 3.366,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/SimplicialFiltrationAndBottleneckBounds.lean",
+      "origin_status": "merged_main_d93",
+      "byte_identical_to_prior": true,
+      "sha256": "8ea0b5f8b4c9487af35668d5ce16604ad3aaa2f5da83185235034ccd12c44551",
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 3.322,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/SimpsonReversal.lean",
+      "origin_status": "merged_main_d89",
+      "byte_identical_to_prior": true,
+      "sha256": "7a00e70c0a5bf9997a899a278b717b1281a57a5e52379fdcf23dd10d12b7d884",
+      "theorems_declared": 7,
+      "theorems_checked": 7,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 2,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 3.041,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/StratifiedSimpsonAndClockInvariants.lean",
+      "origin_status": "merged_main_d89",
+      "byte_identical_to_prior": true,
+      "sha256": "649c565c98355e688a3fcaec8648fd7752e2c9b259a3db86a60eb3cb4376ef11",
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 3.746,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/U1ab_Clock.lean",
+      "origin_status": "merged_main_d89",
+      "byte_identical_to_prior": true,
+      "sha256": "e3774599d67f26c61cb4a10314bfeb7f55948b8bddf262d95a3fd8b6feea5653",
+      "theorems_declared": 7,
+      "theorems_checked": 7,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 1,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 2.498,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/UnifiedOncologyBridge.lean",
+      "origin_status": "merged_main_d89",
+      "byte_identical_to_prior": true,
+      "sha256": "2a7384087f0aa3241be48063db8537f5e3ac872ba7726a559bed7367292fce3a",
+      "theorems_declared": 10,
+      "theorems_checked": 10,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 3.23,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/VarianceMatchedResidualAndTruncationBounds.lean",
+      "origin_status": "merged_main_d89",
+      "byte_identical_to_prior": true,
+      "sha256": "5f5abbb8b691c8b8aac89899234ead0273b70c9d9e951470525ca52297852184",
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 2.823,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/VerdictArithmetic_Wave5.lean",
+      "origin_status": "merged_main_d89",
+      "byte_identical_to_prior": true,
+      "sha256": "6dc4ceb9ba70defa000aa4771921c7f031f0556a11bc57df2a727cd2d421bff4",
+      "theorems_declared": 14,
+      "theorems_checked": 14,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 2.375,
+      "kernel_checked": true
+    }
+  ],
+  "verbatim_files_sha256": {
+    "lakefile.toml": "e2590ca84be61ea88ccdb4735e943573a7ac96c8a432c178016807ce36db8b02",
+    "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+    "SocrateAI.lean": "96ac6bc3dcdf39f08b77cecf2f2749f2010cac715ea58e3575c778ab4b750e13",
+    "SocrateAI/PersistentHomologyAndPACBayes.lean": "dc8a8bafb6c705429e0304c51664f18948888220801dad3f00226ef3cae1ed31"
+  },
+  "verbatim_files": {
+    "lakefile.toml": "name = \"socrateai_lean4\"\nversion = \"0.1.0\"\ndefaultTargets = [\"SocrateAI\"]\n\n[[require]]\nname = \"mathlib\"\ngit = \"https://github.com/leanprover-community/mathlib4.git\"\nrev = \"v4.36.0\"\n\n[[lean_lib]]\nname = \"SocrateAI\"\n",
+    "lean-toolchain": "leanprover/lean4:v4.36.0\n",
+    "SocrateAI.lean": "-- Root aggregator for the 39-module composable SocrateAI Lean 4 v4.36.0 library.\nimport SocrateAI.AgirResponseAndAttribution\nimport SocrateAI.BreakthroughTriadProofs\nimport SocrateAI.CEGIS_GateSoundness\nimport SocrateAI.CellularSheafAndStrictContraction\nimport SocrateAI.CompetitiveExclusion\nimport SocrateAI.ConformalAndEffectiveDimension\nimport SocrateAI.DemeaningAnovaAndFdrBounds\nimport SocrateAI.DisruptiveOncologyFrontiers\nimport SocrateAI.EmpiricalFalsificationBridge\nimport SocrateAI.EpigeneticClonalCoupling\nimport SocrateAI.F1_NicheDecel\nimport SocrateAI.F4_PairedMeth\nimport SocrateAI.F6_WithinStratum\nimport SocrateAI.F7b_AntagonisticCompetition\nimport SocrateAI.F8_JacobianStability\nimport SocrateAI.FibonacciTop3\nimport SocrateAI.GeneralKStratumMH\nimport SocrateAI.GeneticsAncestryPGx\nimport SocrateAI.GraphLaplacianAndHodgeBoundary\nimport SocrateAI.HealthyOrganSafetyMarginAndExclusivity\nimport SocrateAI.IdentifiabilityCerts\nimport SocrateAI.KnownAnswerBenchmarks\nimport SocrateAI.MantelHaenszelAndGlobalFdrBounds\nimport SocrateAI.MultiOrganMetastasis\nimport SocrateAI.NonTcgaReplicationAndMetabolic\nimport SocrateAI.OptimalTransportBrierAndGPUCB\nimport SocrateAI.OrgaGemmaGraph\nimport SocrateAI.PairedWilcoxonAndExhaustionBounds\nimport SocrateAI.PanCancerEpigeneticImmuneCompass\nimport SocrateAI.PersistentHomologyAndPACBayes\nimport SocrateAI.ProdrugSelectivityAndPartialCorr\nimport SocrateAI.ProteomicsAndLineageStratification\nimport SocrateAI.SimplicialFiltrationAndBottleneckBounds\nimport SocrateAI.SimpsonReversal\nimport SocrateAI.StratifiedSimpsonAndClockInvariants\nimport SocrateAI.U1ab_Clock\nimport SocrateAI.UnifiedOncologyBridge\nimport SocrateAI.VarianceMatchedResidualAndTruncationBounds\nimport SocrateAI.VerdictArithmetic_Wave5\n",
+    "SocrateAI/PersistentHomologyAndPACBayes.lean": "import Mathlib\n\n/-!\n# SocrateAI Module #39: Discrete KL Divergence, Donsker-Varadhan PAC-Bayes,\n# Persistence Bijection Matching & Persistent Entropy\n\nStandalone Lean 4 formalization over `\u211d`, `Finset`, `Fintype`, and `Equiv.Perm`\nimporting Mathlib only. Makes no empirical, biological, or clinical claims.\n\n## Structure\n- **Group 1 (Theorems 1\u201313): Discrete KL Divergence, Shannon Entropy, Log-Sum Inequality,\n  Jensen-Shannon Divergence & Donsker-Varadhan PAC-Bayes Variational Theory.**\n  Defines `discKL`, `shannonH`, `jsDiv`, and `gibbsZ`; proves Gibbs' inequality, exact\n  equality characterization on strictly positive supports, Shannon maximum-entropy identity\n  and bound, 2-bin and general finite-set Log-Sum inequalities, Jensen-Shannon symmetry,\n  nonnegativity, and `Real.log 2` upper bound, the Donsker-Varadhan change-of-measure\n  inequality, exact attainment by the Gibbs-tilted posterior, and temperature-scaled\n  PAC-Bayes linear expectation bounds.\n- **Group 2 (Theorems 14\u201317): Finite-Bijection Persistence Matching & Persistent Entropy.**\n  Defines `PersFeature`, `persLen`, `persCost`, `permMatchCost`, `persWeight`, and\n  `persEntropy`; proves bijection-matching inverse symmetry, permutation-composition\n  triangle inequality, bijection-matched total-persistence stability, and persistent\n  entropy nonnegativity.\n- **Group 3 (Theorems 18\u201320): Cross-Group Bridges (Persistence Diagrams <-> KL / PAC-Bayes).**\n  Proves (18) the exact equality characterization of maximum persistent entropy via\n  KL divergence to the uniform distribution, (19) the two-sided temperature-scaled\n  PAC-Bayes stability bound for posterior expected persistence lifetimes, and (20) the\n  disjoint-subdiagram coarse-graining KL data-processing contraction for normalized\n  persistence-lifetime distributions.\n-/\n\nnamespace SocrateAI.PersistentHomologyAndPACBayes\n\nopen scoped BigOperators\n\n/-! ## Group 1: Discrete KL Divergence, Shannon Entropy, Log-Sum, Jensen-Shannon & PAC-Bayes -/\n\n/-- Discrete Kullback-Leibler divergence `\u2211 i \u2208 s, P i * log (P i / Q i)` over a finite set `s`. -/\nnoncomputable def discKL {\u03b9 : Type*} (s : Finset \u03b9) (P Q : \u03b9 \u2192 \u211d) : \u211d :=\n  \u2211 i \u2208 s, P i * Real.log (P i / Q i)\n\n/-- Discrete Shannon entropy `-\u2211 i \u2208 s, P i * log (P i)` over a finite set `s`. -/\nnoncomputable def shannonH {\u03b9 : Type*} (s : Finset \u03b9) (P : \u03b9 \u2192 \u211d) : \u211d :=\n  -(\u2211 i \u2208 s, P i * Real.log (P i))\n\n/-- Discrete Jensen-Shannon divergence with midpoint mixture `M i = (P i + Q i) / 2`. -/\nnoncomputable def jsDiv {\u03b9 : Type*} (s : Finset \u03b9) (P Q : \u03b9 \u2192 \u211d) : \u211d :=\n  (discKL s P (fun i => (P i + Q i) / 2) + discKL s Q (fun i => (P i + Q i) / 2)) / 2\n\n/-- Discrete exponential moment (Gibbs partition function) `\u2211 i \u2208 s, Q i * exp (f i)`. -/\nnoncomputable def gibbsZ {\u03b9 : Type*} (s : Finset \u03b9) (Q f : \u03b9 \u2192 \u211d) : \u211d :=\n  \u2211 i \u2208 s, Q i * Real.exp (f i)\n\n/-- 1. Self-divergence identity: `discKL s P P = 0` on strictly positive weights. -/\ntheorem discKL_self_eq_zero {\u03b9 : Type*} (s : Finset \u03b9) (P : \u03b9 \u2192 \u211d)\n    (hP : \u2200 i \u2208 s, 0 < P i) :\n    discKL s P P = 0 := by\n  unfold discKL\n  refine Finset.sum_eq_zero (fun i hi => ?_)\n  rw [div_self (ne_of_gt (hP i hi)), Real.log_one, mul_zero]\n\n/-- 2. Gibbs' inequality: for normalized strictly positive distributions `P, Q` on `s`,\n    `0 \u2264 discKL s P Q`. -/\ntheorem gibbs_inequality_discKL_nonneg {\u03b9 : Type*} (s : Finset \u03b9) (P Q : \u03b9 \u2192 \u211d)\n    (hP : \u2200 i \u2208 s, 0 < P i) (hQ : \u2200 i \u2208 s, 0 < Q i)\n    (hsumP : \u2211 i \u2208 s, P i = 1) (hsumQ : \u2211 i \u2208 s, Q i = 1) :\n    0 \u2264 discKL s P Q := by\n  unfold discKL\n  have hterm : \u2200 i \u2208 s, P i - Q i \u2264 P i * Real.log (P i / Q i) := by\n    intro i hi\n    have hpi : 0 < P i := hP i hi\n    have hqi : 0 < Q i := hQ i hi\n    have hlog : Real.log (Q i / P i) \u2264 Q i / P i - 1 :=\n      Real.log_le_sub_one_of_pos (div_pos hqi hpi)\n    have hmul : P i * Real.log (Q i / P i) \u2264 P i * (Q i / P i - 1) :=\n      mul_le_mul_of_nonneg_left hlog hpi.le\n    have hneg : Real.log (Q i / P i) = -Real.log (P i / Q i) := by\n      rw [\u2190 Real.log_inv, inv_div]\n    have hsimp : P i * (Q i / P i - 1) = Q i - P i := by\n      field_simp [ne_of_gt hpi]\n    rw [hneg, hsimp] at hmul\n    linarith\n  have hsum : \u2211 i \u2208 s, (P i - Q i) \u2264 \u2211 i \u2208 s, P i * Real.log (P i / Q i) :=\n    Finset.sum_le_sum hterm\n  rw [Finset.sum_sub_distrib, hsumP, hsumQ, sub_self] at hsum\n  exact hsum\n\n/-- 3. Exact equality characterization of Gibbs' inequality: under normalized strictly\n    positive distributions `P, Q` on `s`, `discKL s P Q = 0 \u2194 \u2200 i \u2208 s, P i = Q i`. -/\ntheorem discKL_eq_zero_iff_eq_on_support {\u03b9 : Type*} (s : Finset \u03b9) (P Q : \u03b9 \u2192 \u211d)\n    (hP : \u2200 i \u2208 s, 0 < P i) (hQ : \u2200 i \u2208 s, 0 < Q i)\n    (hsumP : \u2211 i \u2208 s, P i = 1) (hsumQ : \u2211 i \u2208 s, Q i = 1) :\n    discKL s P Q = 0 \u2194 \u2200 i \u2208 s, P i = Q i := by\n  constructor\n  \u00b7 intro hzero i hi\n    have hgap_nonneg : \u2200 j \u2208 s, 0 \u2264 P j * Real.log (P j / Q j) - (P j - Q j) := by\n      intro j hj\n      have hpj : 0 < P j := hP j hj\n      have hqj : 0 < Q j := hQ j hj\n      have hlog : Real.log (Q j / P j) \u2264 Q j / P j - 1 :=\n        Real.log_le_sub_one_of_pos (div_pos hqj hpj)\n      have hmul : P j * Real.log (Q j / P j) \u2264 P j * (Q j / P j - 1) :=\n        mul_le_mul_of_nonneg_left hlog hpj.le\n      have hneg : Real.log (Q j / P j) = -Real.log (P j / Q j) := by\n        rw [\u2190 Real.log_inv, inv_div]\n      have hsimp : P j * (Q j / P j - 1) = Q j - P j := by\n        field_simp [ne_of_gt hpj]\n      rw [hneg, hsimp] at hmul\n      linarith\n    have hsum_zero : \u2211 j \u2208 s, (P j * Real.log (P j / Q j) - (P j - Q j)) = 0 := by\n      rw [Finset.sum_sub_distrib, Finset.sum_sub_distrib, hsumP, hsumQ, sub_self, sub_zero]\n      exact hzero\n    have hterm_zero : P i * Real.log (P i / Q i) - (P i - Q i) = 0 :=\n      (Finset.sum_eq_zero_iff_of_nonneg hgap_nonneg).mp hsum_zero i hi\n    by_contra hne\n    have hpi : 0 < P i := hP i hi\n    have hqi : 0 < Q i := hQ i hi\n    have hratio_ne : Q i / P i \u2260 1 := by\n      intro h1\n      apply hne\n      have h2 : Q i = P i := (div_eq_one_iff_eq (ne_of_gt hpi)).mp h1\n      exact h2.symm\n    have hstrict : Real.log (Q i / P i) < Q i / P i - 1 :=\n      Real.log_lt_sub_one_of_pos (div_pos hqi hpi) hratio_ne\n    have hmul : P i * Real.log (Q i / P i) < P i * (Q i / P i - 1) :=\n      mul_lt_mul_of_pos_left hstrict hpi\n    have hneg : Real.log (Q i / P i) = -Real.log (P i / Q i) := by\n      rw [\u2190 Real.log_inv, inv_div]\n    have hsimp : P i * (Q i / P i - 1) = Q i - P i := by\n      field_simp [ne_of_gt hpi]\n    rw [hneg, hsimp] at hmul\n    linarith\n  \u00b7 intro heq\n    unfold discKL\n    refine Finset.sum_eq_zero (fun i hi => ?_)\n    rw [heq i hi, div_self (ne_of_gt (hQ i hi)), Real.log_one, mul_zero]\n\n/-- 4. Exact Shannon maximum-entropy decomposition identity: for normalized positive `P`\n    on nonempty `s`, `shannonH s P = log |s| - discKL s P (fun _ => 1 / |s|)`. -/\ntheorem shannonH_eq_log_card_sub_kl_uniform {\u03b9 : Type*} (s : Finset \u03b9) (hs : s.Nonempty)\n    (P : \u03b9 \u2192 \u211d) (hP : \u2200 i \u2208 s, 0 < P i) (hsumP : \u2211 i \u2208 s, P i = 1) :\n    shannonH s P = Real.log (s.card : \u211d) - discKL s P (fun _ => 1 / (s.card : \u211d)) := by\n  have hcard_pos : (0 : \u211d) < (s.card : \u211d) := Nat.cast_pos.mpr hs.card_pos\n  unfold shannonH discKL\n  have hterm : \u2200 i \u2208 s,\n      P i * Real.log (P i / (1 / (s.card : \u211d))) =\n        P i * Real.log (P i) + P i * Real.log (s.card : \u211d) := by\n    intro i hi\n    have hpi : 0 < P i := hP i hi\n    have hdiv : P i / (1 / (s.card : \u211d)) = P i * (s.card : \u211d) := by\n      field_simp [ne_of_gt hcard_pos]\n    rw [hdiv, Real.log_mul (ne_of_gt hpi) (ne_of_gt hcard_pos)]\n    ring\n  rw [Finset.sum_congr rfl hterm, Finset.sum_add_distrib, \u2190 Finset.sum_mul, hsumP, one_mul]\n  ring\n\n/-- 5. Maximum Shannon entropy bound: `shannonH s P \u2264 Real.log (s.card : \u211d)`. -/\ntheorem shannonH_le_log_card {\u03b9 : Type*} (s : Finset \u03b9) (hs : s.Nonempty)\n    (P : \u03b9 \u2192 \u211d) (hP : \u2200 i \u2208 s, 0 < P i) (hsumP : \u2211 i \u2208 s, P i = 1) :\n    shannonH s P \u2264 Real.log (s.card : \u211d) := by\n  have hcard_pos : (0 : \u211d) < (s.card : \u211d) := Nat.cast_pos.mpr hs.card_pos\n  have hU_pos : \u2200 i \u2208 s, 0 < (1 / (s.card : \u211d)) := fun _ _ => div_pos one_pos hcard_pos\n  have hU_sum : \u2211 _i \u2208 s, (1 / (s.card : \u211d)) = 1 := by\n    rw [Finset.sum_const, nsmul_eq_mul, mul_one_div_cancel (ne_of_gt hcard_pos)]\n  have hkl := gibbs_inequality_discKL_nonneg s P (fun _ => 1 / (s.card : \u211d)) hP hU_pos hsumP hU_sum\n  rw [shannonH_eq_log_card_sub_kl_uniform s hs P hP hsumP]\n  linarith\n\n/-- 6. Two-bin Log-Sum Inequality (coarse-graining data-processing step): for positive\n    `a\u2081, a\u2082, b\u2081, b\u2082`, `(a\u2081 + a\u2082) * log ((a\u2081 + a\u2082) / (b\u2081 + b\u2082)) \u2264 a\u2081 * log (a\u2081 / b\u2081) + a\u2082 * log (a\u2082 / b\u2082)`. -/\ntheorem kl_two_bin_log_sum_ineq {a\u2081 a\u2082 b\u2081 b\u2082 : \u211d}\n    (ha\u2081 : 0 < a\u2081) (ha\u2082 : 0 < a\u2082) (hb\u2081 : 0 < b\u2081) (hb\u2082 : 0 < b\u2082) :\n    (a\u2081 + a\u2082) * Real.log ((a\u2081 + a\u2082) / (b\u2081 + b\u2082)) \u2264\n      a\u2081 * Real.log (a\u2081 / b\u2081) + a\u2082 * Real.log (a\u2082 / b\u2082) := by\n  have hA : 0 < a\u2081 + a\u2082 := add_pos ha\u2081 ha\u2082\n  have hB : 0 < b\u2081 + b\u2082 := add_pos hb\u2081 hb\u2082\n  have h1 : Real.log ((b\u2081 * (a\u2081 + a\u2082)) / (a\u2081 * (b\u2081 + b\u2082))) \u2264\n      (b\u2081 * (a\u2081 + a\u2082)) / (a\u2081 * (b\u2081 + b\u2082)) - 1 :=\n    Real.log_le_sub_one_of_pos (div_pos (mul_pos hb\u2081 hA) (mul_pos ha\u2081 hB))\n  have h2 : Real.log ((b\u2082 * (a\u2081 + a\u2082)) / (a\u2082 * (b\u2081 + b\u2082))) \u2264\n      (b\u2082 * (a\u2081 + a\u2082)) / (a\u2082 * (b\u2081 + b\u2082)) - 1 :=\n    Real.log_le_sub_one_of_pos (div_pos (mul_pos hb\u2082 hA) (mul_pos ha\u2082 hB))\n  have hm1 : a\u2081 * Real.log ((b\u2081 * (a\u2081 + a\u2082)) / (a\u2081 * (b\u2081 + b\u2082))) \u2264\n      a\u2081 * ((b\u2081 * (a\u2081 + a\u2082)) / (a\u2081 * (b\u2081 + b\u2082)) - 1) :=\n    mul_le_mul_of_nonneg_left h1 ha\u2081.le\n  have hm2 : a\u2082 * Real.log ((b\u2082 * (a\u2081 + a\u2082)) / (a\u2082 * (b\u2081 + b\u2082))) \u2264\n      a\u2082 * ((b\u2082 * (a\u2081 + a\u2082)) / (a\u2082 * (b\u2081 + b\u2082)) - 1) :=\n    mul_le_mul_of_nonneg_left h2 ha\u2082.le\n  have hlog1 : Real.log ((b\u2081 * (a\u2081 + a\u2082)) / (a\u2081 * (b\u2081 + b\u2082))) =\n      Real.log ((a\u2081 + a\u2082) / (b\u2081 + b\u2082)) - Real.log (a\u2081 / b\u2081) := by\n    have heq : (b\u2081 * (a\u2081 + a\u2082)) / (a\u2081 * (b\u2081 + b\u2082)) = ((a\u2081 + a\u2082) / (b\u2081 + b\u2082)) / (a\u2081 / b\u2081) := by\n      field_simp [ne_of_gt ha\u2081, ne_of_gt hb\u2081, ne_of_gt hB]\n    rw [heq, Real.log_div (ne_of_gt (div_pos hA hB)) (ne_of_gt (div_pos ha\u2081 hb\u2081))]\n  have hlog2 : Real.log ((b\u2082 * (a\u2081 + a\u2082)) / (a\u2082 * (b\u2081 + b\u2082))) =\n      Real.log ((a\u2081 + a\u2082) / (b\u2081 + b\u2082)) - Real.log (a\u2082 / b\u2082) := by\n    have heq : (b\u2082 * (a\u2081 + a\u2082)) / (a\u2082 * (b\u2081 + b\u2082)) = ((a\u2081 + a\u2082) / (b\u2081 + b\u2082)) / (a\u2082 / b\u2082) := by\n      field_simp [ne_of_gt ha\u2082, ne_of_gt hb\u2082, ne_of_gt hB]\n    rw [heq, Real.log_div (ne_of_gt (div_pos hA hB)) (ne_of_gt (div_pos ha\u2082 hb\u2082))]\n  have hrhs : a\u2081 * ((b\u2081 * (a\u2081 + a\u2082)) / (a\u2081 * (b\u2081 + b\u2082)) - 1) +\n      a\u2082 * ((b\u2082 * (a\u2081 + a\u2082)) / (a\u2082 * (b\u2081 + b\u2082)) - 1) = 0 := by\n    field_simp [ne_of_gt ha\u2081, ne_of_gt ha\u2082, ne_of_gt hB]\n    ring\n  rw [hlog1] at hm1\n  rw [hlog2] at hm2\n  linarith\n\n/-- 7. General Finite-Set Log-Sum Inequality: for any nonempty `s` and strictly positive\n    `a, b : \u03b9 \u2192 \u211d`, `(\u2211 a) * log ((\u2211 a) / (\u2211 b)) \u2264 \u2211 a_i * log (a_i / b_i)`. -/\ntheorem kl_finset_log_sum_ineq {\u03b9 : Type*} (s : Finset \u03b9) (hs : s.Nonempty)\n    (a b : \u03b9 \u2192 \u211d) (ha : \u2200 i \u2208 s, 0 < a i) (hb : \u2200 i \u2208 s, 0 < b i) :\n    (\u2211 i \u2208 s, a i) * Real.log ((\u2211 i \u2208 s, a i) / (\u2211 i \u2208 s, b i)) \u2264\n      \u2211 i \u2208 s, a i * Real.log (a i / b i) := by\n  set A := \u2211 i \u2208 s, a i\n  set B := \u2211 i \u2208 s, b i\n  have hA : 0 < A := Finset.sum_pos ha hs\n  have hB : 0 < B := Finset.sum_pos hb hs\n  have hP_pos : \u2200 i \u2208 s, 0 < a i / A := fun i hi => div_pos (ha i hi) hA\n  have hQ_pos : \u2200 i \u2208 s, 0 < b i / B := fun i hi => div_pos (hb i hi) hB\n  have hP_sum : \u2211 i \u2208 s, a i / A = 1 := by\n    rw [\u2190 Finset.sum_div, div_self (ne_of_gt hA)]\n  have hQ_sum : \u2211 i \u2208 s, b i / B = 1 := by\n    rw [\u2190 Finset.sum_div, div_self (ne_of_gt hB)]\n  have hkl := gibbs_inequality_discKL_nonneg s (fun i => a i / A) (fun i => b i / B)\n    hP_pos hQ_pos hP_sum hQ_sum\n  unfold discKL at hkl\n  have hmul : 0 \u2264 A * \u2211 i \u2208 s, (a i / A) * Real.log ((a i / A) / (b i / B)) :=\n    mul_nonneg hA.le hkl\n  rw [Finset.mul_sum] at hmul\n  have hrewrite : \u2200 i \u2208 s,\n      A * ((a i / A) * Real.log ((a i / A) / (b i / B))) =\n        a i * Real.log (a i / b i) - a i * Real.log (A / B) := by\n    intro i hi\n    have hdiv : (a i / A) / (b i / B) = (a i / b i) / (A / B) := by\n      field_simp [ne_of_gt hA, ne_of_gt hB, ne_of_gt (hb i hi)]\n    rw [hdiv, Real.log_div (ne_of_gt (div_pos (ha i hi) (hb i hi))) (ne_of_gt (div_pos hA hB))]\n    field_simp [ne_of_gt hA]\n  rw [Finset.sum_congr rfl hrewrite, Finset.sum_sub_distrib, \u2190 Finset.sum_mul] at hmul\n  linarith\n\n/-- 8. Jensen-Shannon divergence symmetry and nonnegativity on normalized positive weights. -/\ntheorem jsDiv_symm_and_nonneg {\u03b9 : Type*} (s : Finset \u03b9) (P Q : \u03b9 \u2192 \u211d)\n    (hP : \u2200 i \u2208 s, 0 < P i) (hQ : \u2200 i \u2208 s, 0 < Q i)\n    (hsumP : \u2211 i \u2208 s, P i = 1) (hsumQ : \u2211 i \u2208 s, Q i = 1) :\n    jsDiv s P Q = jsDiv s Q P \u2227 0 \u2264 jsDiv s P Q := by\n  have hM_pos : \u2200 i \u2208 s, 0 < (P i + Q i) / 2 := fun i hi =>\n    div_pos (add_pos (hP i hi) (hQ i hi)) two_pos\n  have hM_sum : \u2211 i \u2208 s, (P i + Q i) / 2 = 1 := by\n    rw [\u2190 Finset.sum_div, Finset.sum_add_distrib, hsumP, hsumQ]\n    ring\n  have h1 := gibbs_inequality_discKL_nonneg s P (fun i => (P i + Q i) / 2) hP hM_pos hsumP hM_sum\n  have h2 := gibbs_inequality_discKL_nonneg s Q (fun i => (P i + Q i) / 2) hQ hM_pos hsumQ hM_sum\n  constructor\n  \u00b7 unfold jsDiv discKL\n    have hcomm : \u2200 i \u2208 s, (P i + Q i) / 2 = (Q i + P i) / 2 := fun _ _ => by ring\n    have hc1 : \u2211 i \u2208 s, P i * Real.log (P i / ((P i + Q i) / 2)) =\n        \u2211 i \u2208 s, P i * Real.log (P i / ((Q i + P i) / 2)) :=\n      Finset.sum_congr rfl (fun i hi => by rw [hcomm i hi])\n    have hc2 : \u2211 i \u2208 s, Q i * Real.log (Q i / ((P i + Q i) / 2)) =\n        \u2211 i \u2208 s, Q i * Real.log (Q i / ((Q i + P i) / 2)) :=\n      Finset.sum_congr rfl (fun i hi => by rw [hcomm i hi])\n    rw [hc1, hc2]; ring\n  \u00b7 unfold jsDiv; linarith\n\n/-- 9. Lin's boundedness theorem for Jensen-Shannon divergence: for any normalized\n    strictly positive distributions `P, Q`, `jsDiv s P Q \u2264 Real.log 2`. -/\ntheorem jsDiv_le_log_two {\u03b9 : Type*} (s : Finset \u03b9) (P Q : \u03b9 \u2192 \u211d)\n    (hP : \u2200 i \u2208 s, 0 < P i) (hQ : \u2200 i \u2208 s, 0 < Q i)\n    (hsumP : \u2211 i \u2208 s, P i = 1) (hsumQ : \u2211 i \u2208 s, Q i = 1) :\n    jsDiv s P Q \u2264 Real.log 2 := by\n  unfold jsDiv discKL\n  have hboundP : \u2200 i \u2208 s, P i * Real.log (P i / ((P i + Q i) / 2)) \u2264 P i * Real.log 2 := by\n    intro i hi\n    have hpi : 0 < P i := hP i hi\n    have hqi : 0 < Q i := hQ i hi\n    have hmp : 0 < (P i + Q i) / 2 := div_pos (add_pos hpi hqi) two_pos\n    have hle : P i / ((P i + Q i) / 2) \u2264 2 := by\n      rw [div_le_iff\u2080 hmp]\n      linarith\n    have hlog : Real.log (P i / ((P i + Q i) / 2)) \u2264 Real.log 2 :=\n      Real.log_le_log (div_pos hpi hmp) hle\n    exact mul_le_mul_of_nonneg_left hlog hpi.le\n  have hboundQ : \u2200 i \u2208 s, Q i * Real.log (Q i / ((P i + Q i) / 2)) \u2264 Q i * Real.log 2 := by\n    intro i hi\n    have hpi : 0 < P i := hP i hi\n    have hqi : 0 < Q i := hQ i hi\n    have hmp : 0 < (P i + Q i) / 2 := div_pos (add_pos hpi hqi) two_pos\n    have hle : Q i / ((P i + Q i) / 2) \u2264 2 := by\n      rw [div_le_iff\u2080 hmp]\n      linarith\n    have hlog : Real.log (Q i / ((P i + Q i) / 2)) \u2264 Real.log 2 :=\n      Real.log_le_log (div_pos hqi hmp) hle\n    exact mul_le_mul_of_nonneg_left hlog hqi.le\n  have hsP : \u2211 i \u2208 s, P i * Real.log (P i / ((P i + Q i) / 2)) \u2264 Real.log 2 := by\n    calc \u2211 i \u2208 s, P i * Real.log (P i / ((P i + Q i) / 2))\n        \u2264 \u2211 i \u2208 s, P i * Real.log 2 := Finset.sum_le_sum hboundP\n      _ = (\u2211 i \u2208 s, P i) * Real.log 2 := (Finset.sum_mul _ _ _).symm\n      _ = Real.log 2 := by rw [hsumP, one_mul]\n  have hsQ : \u2211 i \u2208 s, Q i * Real.log (Q i / ((P i + Q i) / 2)) \u2264 Real.log 2 := by\n    calc \u2211 i \u2208 s, Q i * Real.log (Q i / ((P i + Q i) / 2))\n        \u2264 \u2211 i \u2208 s, Q i * Real.log 2 := Finset.sum_le_sum hboundQ\n      _ = (\u2211 i \u2208 s, Q i) * Real.log 2 := (Finset.sum_mul _ _ _).symm\n      _ = Real.log 2 := by rw [hsumQ, one_mul]\n  dsimp only\n  linarith\n\n/-- 10. Strict positivity of the Gibbs partition function `gibbsZ s Q f`. -/\ntheorem gibbsZ_pos {\u03b9 : Type*} (s : Finset \u03b9) (hs : s.Nonempty)\n    (Q f : \u03b9 \u2192 \u211d) (hQ : \u2200 i \u2208 s, 0 < Q i) :\n    0 < gibbsZ s Q f := by\n  unfold gibbsZ\n  exact Finset.sum_pos (fun i hi => mul_pos (hQ i hi) (Real.exp_pos (f i))) hs\n\n/-- 11. Discrete Donsker-Varadhan / PAC-Bayes Change-of-Measure Variational Inequality:\n    for normalized positive `P, Q` on nonempty `s` and any real-valued `f`,\n    `\u2211 i \u2208 s, P i * f i - discKL s P Q \u2264 Real.log (gibbsZ s Q f)`. -/\ntheorem donsker_varadhan_variational_bound {\u03b9 : Type*} (s : Finset \u03b9) (hs : s.Nonempty)\n    (P Q f : \u03b9 \u2192 \u211d) (hP : \u2200 i \u2208 s, 0 < P i) (hQ : \u2200 i \u2208 s, 0 < Q i)\n    (hsumP : \u2211 i \u2208 s, P i = 1) :\n    \u2211 i \u2208 s, P i * f i - discKL s P Q \u2264 Real.log (gibbsZ s Q f) := by\n  set Z := gibbsZ s Q f\n  have hZ : 0 < Z := gibbsZ_pos s hs Q f hQ\n  set Qtil : \u03b9 \u2192 \u211d := fun i => Q i * Real.exp (f i) / Z\n  have hQtil_pos : \u2200 i \u2208 s, 0 < Qtil i := fun i hi =>\n    div_pos (mul_pos (hQ i hi) (Real.exp_pos (f i))) hZ\n  have hQtil_sum : \u2211 i \u2208 s, Qtil i = 1 := by\n    show \u2211 i \u2208 s, Q i * Real.exp (f i) / Z = 1\n    rw [\u2190 Finset.sum_div]\n    exact div_self (ne_of_gt hZ)\n  have hkl_nonneg : 0 \u2264 discKL s P Qtil :=\n    gibbs_inequality_discKL_nonneg s P Qtil hP hQtil_pos hsumP hQtil_sum\n  have hdecomp : discKL s P Qtil = discKL s P Q - \u2211 i \u2208 s, P i * f i + Real.log Z := by\n    unfold discKL\n    have hterm : \u2200 i \u2208 s,\n        P i * Real.log (P i / Qtil i) =\n          P i * Real.log (P i / Q i) - P i * f i + P i * Real.log Z := by\n      intro i hi\n      have hpi : 0 < P i := hP i hi\n      have hqi : 0 < Q i := hQ i hi\n      have hexp : 0 < Real.exp (f i) := Real.exp_pos (f i)\n      have hquot : P i / Qtil i = (P i / Q i) * Z / Real.exp (f i) := by\n        show P i / (Q i * Real.exp (f i) / Z) = (P i / Q i) * Z / Real.exp (f i)\n        field_simp [ne_of_gt hqi, ne_of_gt hexp, ne_of_gt hZ]\n      rw [hquot,\n          Real.log_div (ne_of_gt (mul_pos (div_pos hpi hqi) hZ)) (ne_of_gt hexp),\n          Real.log_mul (ne_of_gt (div_pos hpi hqi)) (ne_of_gt hZ),\n          Real.log_exp]\n      ring\n    rw [Finset.sum_congr rfl hterm, Finset.sum_add_distrib, Finset.sum_sub_distrib,\n        \u2190 Finset.sum_mul, hsumP, one_mul]\n  linarith\n\n/-- 12. Exact attainment of the Donsker-Varadhan variational bound by the Gibbs-tilted\n    posterior `P i = Q i * exp (f i) / gibbsZ s Q f`. -/\ntheorem donsker_varadhan_attained_by_gibbs {\u03b9 : Type*} (s : Finset \u03b9) (hs : s.Nonempty)\n    (Q f : \u03b9 \u2192 \u211d) (hQ : \u2200 i \u2208 s, 0 < Q i) :\n    let Z := gibbsZ s Q f\n    let P := fun i => Q i * Real.exp (f i) / Z\n    \u2211 i \u2208 s, P i * f i - discKL s P Q = Real.log Z := by\n  intro Z P\n  have hZ : 0 < Z := gibbsZ_pos s hs Q f hQ\n  have hsumP : \u2211 i \u2208 s, P i = 1 := by\n    show \u2211 i \u2208 s, Q i * Real.exp (f i) / Z = 1\n    rw [\u2190 Finset.sum_div]\n    exact div_self (ne_of_gt hZ)\n  unfold discKL\n  have hterm : \u2200 i \u2208 s, P i * Real.log (P i / Q i) = P i * f i - P i * Real.log Z := by\n    intro i hi\n    have hqi : 0 < Q i := hQ i hi\n    have hexp : 0 < Real.exp (f i) := Real.exp_pos (f i)\n    have hdiv : P i / Q i = Real.exp (f i) / Z := by\n      show (Q i * Real.exp (f i) / Z) / Q i = Real.exp (f i) / Z\n      field_simp [ne_of_gt hqi, ne_of_gt hZ]\n    rw [hdiv, Real.log_div (ne_of_gt hexp) (ne_of_gt hZ), Real.log_exp]\n    ring\n  rw [Finset.sum_congr rfl hterm, Finset.sum_sub_distrib, \u2190 Finset.sum_mul, hsumP, one_mul]\n  ring\n\n/-- 13. Temperature-scaled PAC-Bayes linear expectation bound: for any `\u03bb > 0`,\n    `\u2211 i \u2208 s, P i * f i \u2264 (discKL s P Q + Real.log (gibbsZ s Q (fun i => \u03bb * f i))) / \u03bb`. -/\ntheorem pacbayes_scaled_linear_bound {\u03b9 : Type*} (s : Finset \u03b9) (hs : s.Nonempty)\n    (P Q f : \u03b9 \u2192 \u211d) (hP : \u2200 i \u2208 s, 0 < P i) (hQ : \u2200 i \u2208 s, 0 < Q i)\n    (hsumP : \u2211 i \u2208 s, P i = 1) {lam : \u211d} (hlam : 0 < lam) :\n    \u2211 i \u2208 s, P i * f i \u2264\n      (discKL s P Q + Real.log (gibbsZ s Q (fun i => lam * f i))) / lam := by\n  have hdv := donsker_varadhan_variational_bound s hs P Q (fun i => lam * f i) hP hQ hsumP\n  have hscale : \u2211 i \u2208 s, P i * (lam * f i) = lam * \u2211 i \u2208 s, P i * f i := by\n    rw [Finset.mul_sum]\n    refine Finset.sum_congr rfl (fun i _ => by ring)\n  rw [hscale] at hdv\n  rw [le_div_iff\u2080 hlam]\n  linarith\n\n/-! ## Group 2: Finite-Bijection Persistence Matching & Persistent Entropy -/\n\n/-- A persistence diagram feature `(birth, death)` with `birth \u2264 death`. -/\nstructure PersFeature where\n  birth : \u211d\n  death : \u211d\n  valid : birth \u2264 death\n\n/-- Lifetime (persistence) `death - birth` of a persistence diagram feature. -/\ndef persLen (p : PersFeature) : \u211d :=\n  p.death - p.birth\n\n/-- Pointwise `\u2113\u221e` transport cost between two persistence features in the birth-death plane. -/\ndef persCost (p q : PersFeature) : \u211d :=\n  max |p.birth - q.birth| |p.death - q.death|\n\n/-- Finite-bijection `\u21131`-matching cost `\u2211 i, persCost (D\u2081 i) (D\u2082 (\u03c3 i))` over `Equiv.Perm \u03b9`. -/\ndef permMatchCost {\u03b9 : Type*} [Fintype \u03b9] (D\u2081 D\u2082 : \u03b9 \u2192 PersFeature) (\u03c3 : Equiv.Perm \u03b9) : \u211d :=\n  \u2211 i, persCost (D\u2081 i) (D\u2082 (\u03c3 i))\n\n/-- Normalized persistence-lifetime weight `persLen (D i) / \u2211 j \u2208 s, persLen (D j)`. -/\nnoncomputable def persWeight {\u03b9 : Type*} (s : Finset \u03b9) (D : \u03b9 \u2192 PersFeature) (i : \u03b9) : \u211d :=\n  persLen (D i) / (\u2211 j \u2208 s, persLen (D j))\n\n/-- Persistent entropy (Chintakunta / Rucco / Atienza): Shannon entropy of the normalized\n    persistence-lifetime distribution over `s`. -/\nnoncomputable def persEntropy {\u03b9 : Type*} (s : Finset \u03b9) (D : \u03b9 \u2192 PersFeature) : \u211d :=\n  shannonH s (persWeight s D)\n\n/-- 14. Bijection-matching inverse symmetry: `permMatchCost D\u2082 D\u2081 \u03c3.symm = permMatchCost D\u2081 D\u2082 \u03c3`. -/\ntheorem permMatchCost_inv_eq {\u03b9 : Type*} [Fintype \u03b9]\n    (D\u2081 D\u2082 : \u03b9 \u2192 PersFeature) (\u03c3 : Equiv.Perm \u03b9) :\n    permMatchCost D\u2082 D\u2081 \u03c3.symm = permMatchCost D\u2081 D\u2082 \u03c3 := by\n  unfold permMatchCost\n  have hsym : \u2200 i : \u03b9, persCost (D\u2082 (\u03c3 i)) (D\u2081 (\u03c3.symm (\u03c3 i))) = persCost (D\u2081 i) (D\u2082 (\u03c3 i)) := by\n    intro i\n    simp only [Equiv.symm_apply_apply, persCost, abs_sub_comm]\n  calc \u2211 j, persCost (D\u2082 j) (D\u2081 (\u03c3.symm j))\n      = \u2211 i, persCost (D\u2082 (\u03c3 i)) (D\u2081 (\u03c3.symm (\u03c3 i))) :=\n        (Equiv.sum_comp \u03c3 (fun j => persCost (D\u2082 j) (D\u2081 (\u03c3.symm j)))).symm\n    _ = \u2211 i, persCost (D\u2081 i) (D\u2082 (\u03c3 i)) :=\n        Finset.sum_congr rfl (fun i _ => hsym i)\n\n/-- 15. Permutation-composition triangle inequality for bijection matching cost:\n    `permMatchCost D\u2081 D\u2083 (\u03c3.trans \u03c4) \u2264 permMatchCost D\u2081 D\u2082 \u03c3 + permMatchCost D\u2082 D\u2083 \u03c4`. -/\ntheorem permMatchCost_comp_triangle {\u03b9 : Type*} [Fintype \u03b9]\n    (D\u2081 D\u2082 D\u2083 : \u03b9 \u2192 PersFeature) (\u03c3 \u03c4 : Equiv.Perm \u03b9) :\n    permMatchCost D\u2081 D\u2083 (\u03c3.trans \u03c4) \u2264 permMatchCost D\u2081 D\u2082 \u03c3 + permMatchCost D\u2082 D\u2083 \u03c4 := by\n  unfold permMatchCost\n  have hreindex : \u2211 i, persCost (D\u2082 (\u03c3 i)) (D\u2083 (\u03c4 (\u03c3 i))) =\n      \u2211 j, persCost (D\u2082 j) (D\u2083 (\u03c4 j)) :=\n    Equiv.sum_comp \u03c3 (fun j => persCost (D\u2082 j) (D\u2083 (\u03c4 j)))\n  rw [\u2190 hreindex, \u2190 Finset.sum_add_distrib]\n  refine Finset.sum_le_sum (fun i _ => ?_)\n  simp only [Equiv.trans_apply, persCost]\n  have hb : |(D\u2081 i).birth - (D\u2083 (\u03c4 (\u03c3 i))).birth| \u2264\n      |(D\u2081 i).birth - (D\u2082 (\u03c3 i)).birth| + |(D\u2082 (\u03c3 i)).birth - (D\u2083 (\u03c4 (\u03c3 i))).birth| := by\n    have h := abs_add_le ((D\u2081 i).birth - (D\u2082 (\u03c3 i)).birth)\n                         ((D\u2082 (\u03c3 i)).birth - (D\u2083 (\u03c4 (\u03c3 i))).birth)\n    simpa [sub_add_sub_cancel] using h\n  have hd : |(D\u2081 i).death - (D\u2083 (\u03c4 (\u03c3 i))).death| \u2264\n      |(D\u2081 i).death - (D\u2082 (\u03c3 i)).death| + |(D\u2082 (\u03c3 i)).death - (D\u2083 (\u03c4 (\u03c3 i))).death| := by\n    have h := abs_add_le ((D\u2081 i).death - (D\u2082 (\u03c3 i)).death)\n                         ((D\u2082 (\u03c3 i)).death - (D\u2083 (\u03c4 (\u03c3 i))).death)\n    simpa [sub_add_sub_cancel] using h\n  exact max_le\n    (le_trans hb (add_le_add (le_max_left _ _) (le_max_left _ _)))\n    (le_trans hd (add_le_add (le_max_right _ _) (le_max_right _ _)))\n\n/-- 16. Bijection-matched total-persistence stability: for any finite bijection `\u03c3 : Equiv.Perm \u03b9`,\n    `|(\u2211 i, persLen (D\u2081 i)) - (\u2211 i, persLen (D\u2082 i))| \u2264 2 * permMatchCost D\u2081 D\u2082 \u03c3`. -/\ntheorem totalPersLen_perm_matching_stability {\u03b9 : Type*} [Fintype \u03b9]\n    (D\u2081 D\u2082 : \u03b9 \u2192 PersFeature) (\u03c3 : Equiv.Perm \u03b9) :\n    |(\u2211 i, persLen (D\u2081 i)) - (\u2211 i, persLen (D\u2082 i))| \u2264 2 * permMatchCost D\u2081 D\u2082 \u03c3 := by\n  unfold permMatchCost\n  have hreindex : \u2211 i, persLen (D\u2082 i) = \u2211 i, persLen (D\u2082 (\u03c3 i)) :=\n    (Equiv.sum_comp \u03c3 (fun j => persLen (D\u2082 j))).symm\n  rw [hreindex, \u2190 Finset.sum_sub_distrib, Finset.mul_sum]\n  calc |\u2211 i, (persLen (D\u2081 i) - persLen (D\u2082 (\u03c3 i)))|\n      \u2264 \u2211 i, |persLen (D\u2081 i) - persLen (D\u2082 (\u03c3 i))| :=\n        Finset.abs_sum_le_sum_abs _ _\n    _ \u2264 \u2211 i, 2 * persCost (D\u2081 i) (D\u2082 (\u03c3 i)) := by\n        refine Finset.sum_le_sum (fun i _ => ?_)\n        unfold persLen persCost\n        have heq : ((D\u2081 i).death - (D\u2081 i).birth) - ((D\u2082 (\u03c3 i)).death - (D\u2082 (\u03c3 i)).birth) =\n            ((D\u2081 i).death - (D\u2082 (\u03c3 i)).death) + ((D\u2082 (\u03c3 i)).birth - (D\u2081 i).birth) := by ring\n        rw [heq]\n        have h1 : |((D\u2081 i).death - (D\u2082 (\u03c3 i)).death) + ((D\u2082 (\u03c3 i)).birth - (D\u2081 i).birth)| \u2264\n            |(D\u2081 i).death - (D\u2082 (\u03c3 i)).death| + |(D\u2082 (\u03c3 i)).birth - (D\u2081 i).birth| :=\n          abs_add_le _ _\n        rw [abs_sub_comm (D\u2082 (\u03c3 i)).birth (D\u2081 i).birth] at h1\n        have hbm : |(D\u2081 i).birth - (D\u2082 (\u03c3 i)).birth| \u2264\n            max |(D\u2081 i).birth - (D\u2082 (\u03c3 i)).birth| |(D\u2081 i).death - (D\u2082 (\u03c3 i)).death| :=\n          le_max_left _ _\n        have hdm : |(D\u2081 i).death - (D\u2082 (\u03c3 i)).death| \u2264\n            max |(D\u2081 i).birth - (D\u2082 (\u03c3 i)).birth| |(D\u2081 i).death - (D\u2082 (\u03c3 i)).death| :=\n          le_max_right _ _\n        linarith\n\n/-- 17. Nonnegativity of persistent entropy for any nonempty diagram of positive-lifetime features. -/\ntheorem persEntropy_nonneg {\u03b9 : Type*} (s : Finset \u03b9) (hs : s.Nonempty)\n    (D : \u03b9 \u2192 PersFeature) (hL : \u2200 i \u2208 s, 0 < persLen (D i)) :\n    0 \u2264 persEntropy s D := by\n  unfold persEntropy shannonH persWeight\n  set Ltot := \u2211 j \u2208 s, persLen (D j)\n  have hLtot : 0 < Ltot := Finset.sum_pos hL hs\n  have hnonpos : \u2211 i \u2208 s, (persLen (D i) / Ltot) * Real.log (persLen (D i) / Ltot) \u2264 0 := by\n    refine Finset.sum_nonpos (fun i hi => ?_)\n    have hli : 0 < persLen (D i) := hL i hi\n    have hle_tot : persLen (D i) \u2264 Ltot :=\n      Finset.single_le_sum (fun j hj => (hL j hj).le) hi\n    have hwi_pos : 0 < persLen (D i) / Ltot := div_pos hli hLtot\n    have hwi_le_one : persLen (D i) / Ltot \u2264 1 := (div_le_one hLtot).mpr hle_tot\n    have hlog_nonpos : Real.log (persLen (D i) / Ltot) \u2264 0 :=\n      Real.log_nonpos hwi_pos.le hwi_le_one\n    exact mul_nonpos_of_nonneg_of_nonpos hwi_pos.le hlog_nonpos\n  linarith\n\n/-! ## Group 3: Cross-Group Bridges (Persistence Diagrams <-> KL Divergence & PAC-Bayes) -/\n\n/-- 18. Cross-Group Bridge 1 (Group 2 <-> Group 1): Persistent entropy equals its maximum\n    `Real.log (s.card : \u211d)` if and only if all diagram features share identical lifetime. -/\ntheorem persEntropy_eq_log_card_iff_equal_lifetimes {\u03b9 : Type*} (s : Finset \u03b9) (hs : s.Nonempty)\n    (D : \u03b9 \u2192 PersFeature) (hL : \u2200 i \u2208 s, 0 < persLen (D i)) :\n    persEntropy s D = Real.log (s.card : \u211d) \u2194\n      \u2200 i \u2208 s, \u2200 j \u2208 s, persLen (D i) = persLen (D j) := by\n  set Ltot := \u2211 j \u2208 s, persLen (D j)\n  have hLtot : 0 < Ltot := Finset.sum_pos hL hs\n  have hcard_pos : (0 : \u211d) < (s.card : \u211d) := Nat.cast_pos.mpr hs.card_pos\n  have hW_pos : \u2200 i \u2208 s, 0 < persWeight s D i := fun i hi => div_pos (hL i hi) hLtot\n  have hW_sum : \u2211 i \u2208 s, persWeight s D i = 1 := by\n    unfold persWeight\n    rw [\u2190 Finset.sum_div, div_self (ne_of_gt hLtot)]\n  have hU_pos : \u2200 i \u2208 s, 0 < (1 / (s.card : \u211d)) := fun _ _ => div_pos one_pos hcard_pos\n  have hU_sum : \u2211 _i \u2208 s, (1 / (s.card : \u211d)) = 1 := by\n    rw [Finset.sum_const, nsmul_eq_mul, mul_one_div_cancel (ne_of_gt hcard_pos)]\n  have hdecomp : persEntropy s D =\n      Real.log (s.card : \u211d) - discKL s (persWeight s D) (fun _ => 1 / (s.card : \u211d)) :=\n    shannonH_eq_log_card_sub_kl_uniform s hs (persWeight s D) hW_pos hW_sum\n  constructor\n  \u00b7 intro hmax i hi j hj\n    have hkl0 : discKL s (persWeight s D) (fun _ => 1 / (s.card : \u211d)) = 0 := by linarith\n    have heqU := (discKL_eq_zero_iff_eq_on_support s (persWeight s D)\n      (fun _ => 1 / (s.card : \u211d)) hW_pos hU_pos hW_sum hU_sum).mp hkl0\n    have hwi : persLen (D i) / Ltot = 1 / (s.card : \u211d) := heqU i hi\n    have hwj : persLen (D j) / Ltot = 1 / (s.card : \u211d) := heqU j hj\n    have hdiv_eq : persLen (D i) / Ltot = persLen (D j) / Ltot := by rw [hwi, hwj]\n    exact (div_left_inj\u2080 (ne_of_gt hLtot)).mp hdiv_eq\n  \u00b7 intro hall\n    rcases hs with \u27e8i\u2080, hi\u2080\u27e9\n    have htot_eq : Ltot = (s.card : \u211d) * persLen (D i\u2080) := by\n      calc Ltot = \u2211 j \u2208 s, persLen (D j) := rfl\n        _ = \u2211 _j \u2208 s, persLen (D i\u2080) := Finset.sum_congr rfl (fun j hj => hall j hj i\u2080 hi\u2080)\n        _ = (s.card : \u211d) * persLen (D i\u2080) := by rw [Finset.sum_const, nsmul_eq_mul]\n    have hWU : \u2200 i \u2208 s, persWeight s D i = 1 / (s.card : \u211d) := by\n      intro i hi\n      change persLen (D i) / Ltot = 1 / (s.card : \u211d)\n      rw [hall i hi i\u2080 hi\u2080, htot_eq]\n      field_simp [ne_of_gt (hL i\u2080 hi\u2080), ne_of_gt hcard_pos]\n    have hkl0 : discKL s (persWeight s D) (fun _ => 1 / (s.card : \u211d)) = 0 :=\n      (discKL_eq_zero_iff_eq_on_support s (persWeight s D)\n        (fun _ => 1 / (s.card : \u211d)) hW_pos hU_pos hW_sum hU_sum).mpr hWU\n    linarith\n\n/-- 19. Cross-Group Bridge 2 (Group 1 <-> Group 2): Two-sided temperature-scaled PAC-Bayes\n    stability bound for the posterior expected persistence lifetime shift between diagrams\n    `D\u2081` and `D\u2082`. -/\ntheorem pacbayes_abs_persistence_lifetime_shift_bound {\u03b9 : Type*} (s : Finset \u03b9) (hs : s.Nonempty)\n    (P Q : \u03b9 \u2192 \u211d) (D\u2081 D\u2082 : \u03b9 \u2192 PersFeature)\n    (hP : \u2200 i \u2208 s, 0 < P i) (hQ : \u2200 i \u2208 s, 0 < Q i)\n    (hsumP : \u2211 i \u2208 s, P i = 1) {lam : \u211d} (hlam : 0 < lam) :\n    |\u2211 i \u2208 s, P i * persLen (D\u2081 i) - \u2211 i \u2208 s, P i * persLen (D\u2082 i)| \u2264\n      (discKL s P Q + Real.log (gibbsZ s Q (fun i => lam * (2 * persCost (D\u2081 i) (D\u2082 i))))) / lam := by\n  have hsub : \u2211 i \u2208 s, P i * persLen (D\u2081 i) - \u2211 i \u2208 s, P i * persLen (D\u2082 i) =\n      \u2211 i \u2208 s, P i * (persLen (D\u2081 i) - persLen (D\u2082 i)) := by\n    rw [\u2190 Finset.sum_sub_distrib]\n    refine Finset.sum_congr rfl (fun i _ => by ring)\n  rw [hsub]\n  have habs_le : |\u2211 i \u2208 s, P i * (persLen (D\u2081 i) - persLen (D\u2082 i))| \u2264\n      \u2211 i \u2208 s, P i * (2 * persCost (D\u2081 i) (D\u2082 i)) := by\n    calc |\u2211 i \u2208 s, P i * (persLen (D\u2081 i) - persLen (D\u2082 i))|\n        \u2264 \u2211 i \u2208 s, |P i * (persLen (D\u2081 i) - persLen (D\u2082 i))| :=\n          Finset.abs_sum_le_sum_abs _ _\n      _ = \u2211 i \u2208 s, P i * |persLen (D\u2081 i) - persLen (D\u2082 i)| := by\n          refine Finset.sum_congr rfl (fun i hi => ?_)\n          rw [abs_mul, abs_of_pos (hP i hi)]\n      _ \u2264 \u2211 i \u2208 s, P i * (2 * persCost (D\u2081 i) (D\u2082 i)) := by\n          refine Finset.sum_le_sum (fun i hi => mul_le_mul_of_nonneg_left ?_ (hP i hi).le)\n          unfold persLen persCost\n          have heq : ((D\u2081 i).death - (D\u2081 i).birth) - ((D\u2082 i).death - (D\u2082 i).birth) =\n              ((D\u2081 i).death - (D\u2082 i).death) + ((D\u2082 i).birth - (D\u2081 i).birth) := by ring\n          rw [heq]\n          have h1 : |((D\u2081 i).death - (D\u2082 i).death) + ((D\u2082 i).birth - (D\u2081 i).birth)| \u2264\n              |(D\u2081 i).death - (D\u2082 i).death| + |(D\u2082 i).birth - (D\u2081 i).birth| :=\n            abs_add_le _ _\n          rw [abs_sub_comm (D\u2082 i).birth (D\u2081 i).birth] at h1\n          have hbm : |(D\u2081 i).birth - (D\u2082 i).birth| \u2264\n              max |(D\u2081 i).birth - (D\u2082 i).birth| |(D\u2081 i).death - (D\u2082 i).death| :=\n            le_max_left _ _\n          have hdm : |(D\u2081 i).death - (D\u2082 i).death| \u2264\n              max |(D\u2081 i).birth - (D\u2082 i).birth| |(D\u2081 i).death - (D\u2082 i).death| :=\n            le_max_right _ _\n          linarith\n  have hpb := pacbayes_scaled_linear_bound s hs P Q (fun i => 2 * persCost (D\u2081 i) (D\u2082 i))\n    hP hQ hsumP hlam\n  exact le_trans habs_le hpb\n\n/-- 20. Cross-Group Bridge 3 (Group 1 <-> Group 2): Coarse-graining KL data-processing\n    contraction for persistence diagrams partitioned into two disjoint nonempty sub-diagrams\n    `s\u2081, s\u2082`: the 2-bin KL divergence between sub-diagram total-persistence shares is bounded\n    above by the fine-grained feature-level KL divergence `discKL (s\u2081 \u222a s\u2082) W\u2081 W\u2082`. -/\ntheorem persWeight_coarse_grain_kl_contraction {\u03b9 : Type*} [DecidableEq \u03b9]\n    (s\u2081 s\u2082 : Finset \u03b9) (hs\u2081 : s\u2081.Nonempty) (hs\u2082 : s\u2082.Nonempty) (hdisj : Disjoint s\u2081 s\u2082)\n    (D\u2081 D\u2082 : \u03b9 \u2192 PersFeature)\n    (hL\u2081 : \u2200 i \u2208 s\u2081 \u222a s\u2082, 0 < persLen (D\u2081 i))\n    (hL\u2082 : \u2200 i \u2208 s\u2081 \u222a s\u2082, 0 < persLen (D\u2082 i)) :\n    let U := s\u2081 \u222a s\u2082\n    let W\u2081 := persWeight U D\u2081\n    let W\u2082 := persWeight U D\u2082\n    (\u2211 i \u2208 s\u2081, W\u2081 i) * Real.log ((\u2211 i \u2208 s\u2081, W\u2081 i) / (\u2211 i \u2208 s\u2081, W\u2082 i)) +\n      (\u2211 i \u2208 s\u2082, W\u2081 i) * Real.log ((\u2211 i \u2208 s\u2082, W\u2081 i) / (\u2211 i \u2208 s\u2082, W\u2082 i)) \u2264\n      discKL U W\u2081 W\u2082 := by\n  intro U W\u2081 W\u2082\n  have hU_ne : U.Nonempty := hs\u2081.mono Finset.subset_union_left\n  have hLtot\u2081 : 0 < \u2211 j \u2208 U, persLen (D\u2081 j) := Finset.sum_pos hL\u2081 hU_ne\n  have hLtot\u2082 : 0 < \u2211 j \u2208 U, persLen (D\u2082 j) := Finset.sum_pos hL\u2082 hU_ne\n  have hW\u2081_s\u2081 : \u2200 i \u2208 s\u2081, 0 < W\u2081 i := fun i hi =>\n    div_pos (hL\u2081 i (Finset.mem_union_left s\u2082 hi)) hLtot\u2081\n  have hW\u2082_s\u2081 : \u2200 i \u2208 s\u2081, 0 < W\u2082 i := fun i hi =>\n    div_pos (hL\u2082 i (Finset.mem_union_left s\u2082 hi)) hLtot\u2082\n  have hW\u2081_s\u2082 : \u2200 i \u2208 s\u2082, 0 < W\u2081 i := fun i hi =>\n    div_pos (hL\u2081 i (Finset.mem_union_right s\u2081 hi)) hLtot\u2081\n  have hW\u2082_s\u2082 : \u2200 i \u2208 s\u2082, 0 < W\u2082 i := fun i hi =>\n    div_pos (hL\u2082 i (Finset.mem_union_right s\u2081 hi)) hLtot\u2082\n  have hls\u2081 := kl_finset_log_sum_ineq s\u2081 hs\u2081 W\u2081 W\u2082 hW\u2081_s\u2081 hW\u2082_s\u2081\n  have hls\u2082 := kl_finset_log_sum_ineq s\u2082 hs\u2082 W\u2081 W\u2082 hW\u2081_s\u2082 hW\u2082_s\u2082\n  unfold discKL\n  have hunion : \u2211 i \u2208 U, W\u2081 i * Real.log (W\u2081 i / W\u2082 i) =\n      (\u2211 i \u2208 s\u2081, W\u2081 i * Real.log (W\u2081 i / W\u2082 i)) +\n        (\u2211 i \u2208 s\u2082, W\u2081 i * Real.log (W\u2081 i / W\u2082 i)) :=\n    Finset.sum_union hdisj\n  linarith\n\nend SocrateAI.PersistentHomologyAndPACBayes\n"
+  }
+}
