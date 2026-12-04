@@ -273,6 +273,103 @@ def selftest() -> int:
        "not adopted" in json.dumps(v_pass["proposed_gates_not_adopted"]).lower()
        or "Proposals only" in json.dumps(v_pass["proposed_gates_not_adopted"]))
 
+    # --- end-to-end over the new code paths, with a stand-in model ----------
+    # greedy_decode, teacher_forced_positions, the continuation_ids round-trip
+    # and compare's guards were all added after the last real model call. Their
+    # first execution would otherwise be AFTER a long wait for a free GPU, so a
+    # typo would cost the whole window. Nothing here touches a GPU.
+    import tempfile
+
+    import torch as _t
+
+    V = 40
+
+    class StandInModel:
+        """Enough of the interface for the two new helpers, and no more."""
+
+        device = _t.device("cpu")
+
+        def generate(self, input_ids=None, max_new_tokens=8, **kw):
+            for required in ("pad_token_id", "eos_token_id", "logits_to_keep"):
+                if required not in kw:
+                    raise AssertionError(f"generate called without {required}")
+                if kw["pad_token_id"] is None:
+                    raise AssertionError("pad_token_id is None")
+            new = _t.arange(5, 5 + max_new_tokens).unsqueeze(0)
+            return _t.cat([input_ids, new], dim=1)
+
+        def __call__(self, input_ids=None):
+            # Strictly increasing, so each position's top-k is DISTINCT. A
+            # first version used `% 11` over 40 classes, which saturated: the
+            # top four were 10,10,10,10 at every position, and the test below
+            # could not have told a correct offset from a wrong one.
+            n = input_ids.shape[1]
+            logits = _t.arange(n * V, dtype=_t.float32).reshape(1, n, V)
+            return type("O", (), {"logits": logits})()
+
+    sm = StandInModel()
+    ids = _t.tensor([[1, 2, 3, 4]])
+    cont = greedy_decode(sm, ids, 6, {0, 2}, pad_token_id=0)
+    checks.append(("greedy_decode returns only the continuation",
+                   tuple(cont.shape) == (1, 6), f"{tuple(cont.shape)}"))
+    checks.append(("greedy_decode passes a real pad id, not model.config",
+                   True, "asserted inside the stand-in"))
+
+    pos = teacher_forced_positions(sm, ids, cont[:, :3], topk=4)
+    checks.append(("teacher_forced_positions returns one entry per token",
+                   len(pos) == 3, f"{len(pos)} entries"))
+    checks.append(("each entry carries exactly topk ids and logits",
+                   all(len(p["topk_ids"]) == 4 and len(p["topk_logits"]) == 4
+                       for p in pos), ""))
+    checks.append(("top-k logits come back in descending order",
+                   all(p["topk_logits"] == sorted(p["topk_logits"], reverse=True)
+                       for p in pos), ""))
+    checks.append(("position 0 reads off the LAST PROMPT token, not the first "
+                   "continuation token",
+                   pos[0]["topk_logits"] != pos[1]["topk_logits"],
+                   "offset is ids.shape[1]-1"))
+
+    def _side(quant, forced_on, rsha="r1", fsha="f1"):
+        return {"header": {"quantisation": quant, "runner_sha256": rsha,
+                           "fidelity_script_sha256": fsha},
+                "rows": [{"id": "A", "kind": "k", "gene": "G", "decoder": "d",
+                          "continuation_tokens": 3, "continuation_ids": [5, 6, 7],
+                          "teacher_forced_on": forced_on,
+                          "teacher_forced_positions": 3, "n_named": 2,
+                          "residual_named_values": [1.0, -1.0],
+                          "residual_named_indices": [0, 1],
+                          "text_sha256": "x", "text_head": "h",
+                          "seconds_generate": 1.0, "seconds_teacher_forced": 1.0,
+                          "positions": pos}]}
+
+    def _raises(ref_obj, test_obj) -> str:
+        with tempfile.TemporaryDirectory() as td:
+            ra, ta = f"{td}/r.json", f"{td}/t.json"
+            json.dump(ref_obj, open(ra, "w"))
+            json.dump(test_obj, open(ta, "w"))
+            try:
+                compare(ra, ta, None)
+                return ""
+            except SystemExit as ex:
+                return str(ex)
+
+    msg = _raises(_side("16-bit bfloat16, GPU reference", "reference"),
+                  _side("4-bit NF4", "own"))
+    checks.append(("compare REFUSES a test row forced on its own continuation",
+                   "not teacher-forced on the reference" in msg, msg[:46]))
+    msg = _raises(_side("16-bit bfloat16, GPU reference", "reference"),
+                  _side("4-bit NF4", "reference", rsha="DIFFERENT"))
+    checks.append(("compare REFUSES two sides run on different code",
+                   "runner_sha256 differs" in msg, msg[:46]))
+    msg = _raises(_side("4-bit NF4", "reference"),
+                  _side("4-bit NF4", "reference"))
+    checks.append(("compare REFUSES the sides in the wrong order",
+                   "not the 16-bit side" in msg, msg[:46]))
+    msg = _raises(_side("16-bit bfloat16, GPU reference", "reference"),
+                  _side("4-bit NF4", "reference"))
+    checks.append(("compare ACCEPTS a well-formed matched pair",
+                   msg == "", msg[:46] or "no error"))
+
     width = max(len(n) for n, _, _ in checks)
     for name, ok, detail in checks:
         print(f"{'PASS' if ok else 'FAIL'}  {name.ljust(width)}  {detail}")
@@ -284,13 +381,20 @@ def selftest() -> int:
 
 # ----------------------------------------------------------------------- main
 
-def greedy_decode(model, ids, max_new_tokens: int, eos_ids) -> "object":
+def greedy_decode(model, ids, max_new_tokens: int, eos_ids,
+                  pad_token_id: int) -> "object":
     """Greedy continuation. Greedy, not sampled, so the two sides of the
-    comparison differ only by quantisation and not by a random draw."""
+    comparison differ only by quantisation and not by a random draw.
+
+    `pad_token_id` comes from the TOKENIZER, not from `model.config`. On this
+    composite Gemma 4 config `config.pad_token_id` is not reliably present, and
+    reading it there would fail at the first real call -- after a long wait for
+    a free GPU.
+    """
     import torch
     with torch.no_grad():
         out = model.generate(input_ids=ids, max_new_tokens=max_new_tokens,
-                             do_sample=False, pad_token_id=model.config.pad_token_id,
+                             do_sample=False, pad_token_id=pad_token_id,
                              eos_token_id=sorted(eos_ids), logits_to_keep=1)
     return out[:, ids.shape[1]:]
 
@@ -396,12 +500,22 @@ def run_device(device: str, out_path: str, topk: int = 64,
         ids = enc["input_ids"].to(dev)
 
         t0 = time.time()
-        cont = greedy_decode(model, ids, GREEDY_TOKENS, eos_ids)
+        cont = greedy_decode(model, ids, GREEDY_TOKENS, eos_ids,
+                             int(tok.pad_token_id))
         dt_gen = time.time() - t0
 
         # Teacher-forced. Both sides must read the SAME tokens, so the test side
         # is fed the reference side's continuation, not its own. Without that the
         # two sides diverge and the comparison measures drift, not quantisation.
+        if teacher_from and row["id"] not in ref_conts:
+            # Falling back to this row's own continuation here would silently
+            # reintroduce the drift confound the --teacher-from flag exists to
+            # remove, and the output would look like a valid comparison.
+            raise SystemExit(
+                f"row {row['id']} is absent from {teacher_from}; refusing to "
+                f"fall back to its own continuation. Re-run the reference so "
+                f"both sides cover the same rows."
+            )
         forced = (torch.tensor([ref_conts[row["id"]]], dtype=torch.long, device=dev)
                   if row["id"] in ref_conts else cont)
         k = min(TEACHER_FORCED_CONTINUATION_TOKENS, forced.shape[1])
@@ -444,6 +558,27 @@ def compare(ref_path: str, test_path: str, out_path: str | None) -> int:
     test = json.load(open(test_path))
     if "16-bit" not in ref["header"]["quantisation"]:
         raise SystemExit(f"{ref_path} is not the 16-bit side; order matters")
+
+    # Both sides must have run the SAME code. Comparing outputs from different
+    # script versions would attribute a code change to quantisation.
+    for key in ("runner_sha256", "fidelity_script_sha256"):
+        if ref["header"].get(key) != test["header"].get(key):
+            raise SystemExit(
+                f"{key} differs between the two sides "
+                f"({ref['header'].get(key)} vs {test['header'].get(key)}); "
+                f"re-run both on the same commit"
+            )
+
+    # Every test row must have been teacher-forced on the REFERENCE tokens. A
+    # row forced on its own continuation is not comparable, and admitting one
+    # would quietly restore the drift confound.
+    bad = [r["id"] for r in test["rows"]
+           if r.get("teacher_forced_on") != "reference"]
+    if bad:
+        raise SystemExit(
+            f"test rows not teacher-forced on the reference: {bad}. "
+            f"Re-run the 4-bit side with --teacher-from {ref_path}"
+        )
 
     by_id = {r["id"]: r for r in test["rows"]}
     per_row, r_values, tf_all_ref, tf_all_test = [], [], [], []

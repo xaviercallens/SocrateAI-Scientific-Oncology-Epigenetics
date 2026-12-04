@@ -59,8 +59,10 @@ The owner authorised stopping HiveMind for the CellGemma work. Stopping
   This agent is built to claim VRAM whenever it sees headroom. Left running, it
   would have taken the GPU back the moment the other tenant freed it, so the
   "wait until the GPU is clear" condition would never have held and the
-  unattended fidelity chain would have timed out after 90 minutes having done
-  nothing. Restart with the command recorded for it above.
+  unattended fidelity chain would have timed out having done nothing.
+  **Correction: the command was NOT recorded here before I stopped it, and an
+  earlier version of this line claimed it was.** See the section below for what
+  is actually known and what the owner must supply.
 - **pid 1849, `ollama serve` — STILL RUNNING, and not stoppable from here.**
   It runs as user `ollama`, so `kill` returns "Operation not permitted" and
   stopping it would need elevated privileges, which were not sought for this.
@@ -78,3 +80,42 @@ The owner authorised stopping HiveMind for the CellGemma work. Stopping
 5.5 to 7.4 GiB of the T4 throughout. It is **not** HiveMind and not part of this
 work, so the owner's authorisation does not cover it and it was left alone. The
 fidelity chain waits for it rather than killing it.
+
+## Restoring the producer agent: what is known, and what only the owner has
+
+I stopped `hivemind_producer_agent.py` (pid 5029) **without first capturing its
+full command line.** Every `ps` I ran was truncated at 120 characters, and once
+the process was dead `/proc/5029/cmdline` was gone with it. That was my mistake
+and this section records the consequences rather than implying a clean restore.
+
+**Recovered from disk, so this much is certain:**
+
+- Script: `~/HiveMind/scripts/hivemind_producer_agent.py` (also present at
+  `~/hivemind-producer/` and in the `HiveMind-wt-audit` worktree).
+- Credentials already exist: `~/.hivemind_producer/t4_big_gpu_moe.env` holds
+  `HIVEMIND_API_KEY` and `HIVEMIND_ENDPOINT_TOKEN`; `~/.hivemind_producer/endpoint_token`
+  holds the shield token at mode 600. **No credential needs to be re-issued.**
+- The canonical invocation is written in `~/.hivemind_producer/RUNBOOK.md`:
+
+      python3 scripts/hivemind_producer_agent.py \
+        --gateway https://hivemind-openrouter-1003063861791.us-central1.run.app \
+        --endpoint https://THE-TUNNEL-URL \
+        --model coder=qwen2.5-coder:7b-instruct --model coder-lite=qwen2.5-coder:3b \
+        --cost-per-1k 0.4 --capacity-1k 60
+
+- The live process additionally carried `--min-free-vram-mib 4300`, which is the
+  `AGENTS.md` floor and should be kept.
+- `~/.local/share/hivemind/hivemind-producer-runner.sh`, the launcher
+  `hivemind_producer_autostart.py` generates, **does not exist**, so there is no
+  systemd unit or script to restart and no stored copy of the exact flags.
+
+**Why a full restore needs the owner anyway, and not because of my mistake.**
+`--endpoint` must be a public HTTPS URL, and the runbook's own step 1 is a
+`cloudflared` tunnel whose URL **changes on every start**; that step is labelled
+"the step that exposes this machine; needs the owner". So the producer could not
+have been restarted unattended even with the command in hand. The honest status
+is: credentials intact, command shape known, **the tunnel URL is the missing
+piece and it is the owner's to create.**
+
+A `--once` heartbeat is the cheap way to confirm the gateway still accepts this
+node before re-opening a tunnel.

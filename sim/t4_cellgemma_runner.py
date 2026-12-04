@@ -591,8 +591,24 @@ def load_model(watchdog: VramWatchdog, quantise: bool = True,
     }
 
 
+def row_seed(row_id: str, repeat: int = 0, base: int = DECODE_SEED) -> int:
+    """A seed fixed by row identity, NOT by call order.
+
+    Section 1's abandonment criterion compares `rho_null` against
+    `rho_repeat`, the correlation between **repeats of the same null**. A
+    single seed re-applied before every call would make those repeats
+    byte-identical, forcing `rho_repeat = 1.0` and turning a measured baseline
+    into the constant 0.9 -- which would destroy the one criterion written to
+    be able to end this line of work. Deriving the seed from (base, row id,
+    repeat index) keeps repeats genuinely different while leaving every row
+    re-runnable from its recorded seed, whatever order the rows ran in.
+    """
+    h = hashlib.sha256(f"{base}:{row_id}:{repeat}".encode()).digest()
+    return int.from_bytes(h[:4], "big")
+
+
 def make_generator(tok, model, seed: int = DECODE_SEED,
-                   log: list | None = None) -> Callable[[str], str]:
+                   log: list | None = None) -> Callable[..., str]:
     """Sampling generator, seeded, with its token counts recorded.
 
     `do_sample=True` at a non-zero temperature makes every row stochastic. The
@@ -607,13 +623,14 @@ def make_generator(tok, model, seed: int = DECODE_SEED,
     """
     import torch
 
-    def generate(prompt: str) -> str:
+    def generate(prompt: str, call_seed: int | None = None) -> str:
         inputs = tok(
             f"<bos><|turn>user\n{prompt}<turn|>\n<|turn>model\n",
             return_tensors="pt", add_special_tokens=False,
         ).to(model.device)
         eot_id = tok.convert_tokens_to_ids("<turn|>")
-        torch.manual_seed(seed)
+        used_seed = seed if call_seed is None else call_seed
+        torch.manual_seed(used_seed)
         with torch.no_grad():
             out = model.generate(
                 **inputs, max_new_tokens=MAX_NEW_TOKENS, do_sample=True,
@@ -630,7 +647,7 @@ def make_generator(tok, model, seed: int = DECODE_SEED,
                 "prompt_tokens": n_prompt, "generated_tokens": n_gen,
                 "max_new_tokens": MAX_NEW_TOKENS,
                 "hit_max_new_tokens": n_gen >= MAX_NEW_TOKENS,
-                "decode_seed": seed, "temperature": TEMPERATURE,
+                "decode_seed": used_seed, "temperature": TEMPERATURE,
                 "do_sample": True,
             })
         return tok.decode(out[0, n_prompt:], skip_special_tokens=True).strip()
@@ -828,6 +845,22 @@ def selftest() -> int:
     except RuntimeError:
         ck("a wrong PLE stand-in is refused", True)
 
+    # 8z. Repeats of ONE null must get different seeds. Section 1's abandonment
+    # criterion compares rho_null against rho_repeat, the correlation between
+    # repeats of the same null. A single seed re-applied before every call
+    # would make those repeats byte-identical, force rho_repeat = 1.0, and turn
+    # a measured baseline into the constant 0.9 -- silently gutting the one
+    # criterion written so the measurement can end this line of work.
+    ck("repeats of one null get DIFFERENT seeds",
+       len({row_seed("N_01", i) for i in range(3)}) == 3,
+       f"{sorted(row_seed('N_01', i) for i in range(3))}")
+    ck("different rows get different seeds",
+       row_seed("N_01") != row_seed("N_02"), "")
+    ck("a row's seed is fixed by identity, not by call order",
+       row_seed("N_01", 2) == row_seed("N_01", 2), "re-derivable")
+    ck("the seed base changes every seed (so a run can be re-rolled wholesale)",
+       row_seed("N_01", 0, base=1) != row_seed("N_01", 0, base=2), "")
+
     # 8a. Ties must rank deterministically, and by gene index. This is the
     # recorded S4 defect: 23 genes tie at HBG1's exact value, so under an
     # unstable sort the lineage rank was not reproducible between runs.
@@ -959,7 +992,13 @@ def main(argv: Sequence[str] | None = None) -> int:
         out["header"]["vram_free_mib_at_start"] = wd.min_free_mib
         tok, model, load_info = load_model(wd)
         out["header"]["load"] = load_info
-        gen = make_generator(tok, model)
+        decode_log: list = []
+        gen = make_generator(tok, model, log=decode_log)
+        out["header"]["decode_seed_base"] = DECODE_SEED
+        out["header"]["decode_seed_rule"] = (
+            "sha256(base:row_id:repeat)[:4]; fixed by row identity, not call "
+            "order, so repeats of one null differ and every row re-runs exactly"
+        )
         placement: dict[str, int] = {}
         for v in getattr(model, "hf_device_map", {}).values():
             placement[str(v)] = placement.get(str(v), 0) + 1
@@ -977,10 +1016,15 @@ def main(argv: Sequence[str] | None = None) -> int:
                 out["header"].setdefault("lineage_check",
                                          lineage_marker_check(genes, ctrl))
             ptext = text_fn()
-            raw = gen(build_prompt(ptext, genes, ctrl, baseline))
+            raw = gen(build_prompt(ptext, genes, ctrl, baseline),
+                      call_seed=row_seed(pid))
             wd.check()
             _, resid, up, down = reconstruct(raw, genes, ctrl, baseline, dec)
             res = score_row(pid, dname, ptext, genes, resid, up, down, raw, gene_sets)
+            # The decode record for THIS row: token counts, whether the
+            # generation was truncated, and the seed it can be re-run from.
+            if decode_log:
+                res["decode"] = decode_log[-1]
             out["rows"].append(asdict(res))
             print(f"{pid:10s} {dname:6s} named={res.n_named_in_vocab:5d} "
                   f"z={res.max_abs_z:7.2f} res={res.max_abs_residual:8.4f} "
