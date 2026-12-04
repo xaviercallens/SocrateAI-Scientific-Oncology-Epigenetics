@@ -31,3 +31,11 @@
 ## Exploratory
 
 - All outputs in `results/ext_d77_*` are `not human-checked` research-only formal outputs; none are verdicts or clinical statements.
+
+## Corrections after review (2026-12-04)
+
+Re-checked by an independent read-only reviewer (a language model) and the main session; not human-checked; none of this is a verdict. Where the body above and this section differ, this section holds.
+- Independent check: the four embedded sha256 values recompute; the 29 prior-module hashes and theorem counts equal the D73 audit on main (D49's comment-only difference carried forward), and the D69 and D73 sources embedded on main hash to the values listed. The new module `SocrateAI/HealthyOrganSafetyMarginAndExclusivity.lean` contains no dangerous construct and no typed data constant, imports only Mathlib, and compiles standalone on Lean v4.34.1 with `env -i`: exit 0, 0 errors, 0 warnings, 20 of 20 `#print axioms` within the three standard axioms. The writer's v4.36.0 30-module build, its timings and the 4 kernel controls were not reproduced. Modules #28 and #29 are now on main; the 'pending merge' notes above are out of date.
+- All 20 are generic lemmas over arbitrary reals and finite sets, not 'completely original' results: eight are single Mathlib lemmas given organ or contingency-table names (theorem 2 is `Finset.exists_max_image`, theorem 17 is `mul_comm`), three are `ring` identities, theorem 3 repeats theorem 1 for every organ, theorem 7 reduces to theorem 6, and theorems 4, 9 and 11 restate D73 and D61 lemmas. None is a model property and none refers to data.
+- Docstrings claim more than the statements: theorem 6 names a condition (normal stomach NQO1 at least tumour NQO1) that is not a hypothesis of the statement, and D75's data show the opposite on average (tumour above healthy stomach, +1.50); theorem 18 says 'OR = 0' but states `0*d < b*c`; theorem 20 describes a flip it does not state. The 2x2 lemmas say nothing about Fisher p-values. 'Milestone', 'GRAND MILESTONE' and 'zero duplicate wrappers' are the writer's words; the Lean source is left byte-identical so the hash stays valid.
+- Healthy-tissue expression lemmas say nothing about the safety of any drug.
