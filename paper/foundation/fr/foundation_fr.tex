@@ -1,0 +1,603 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{mathpazo}
+\usepackage[expansion=false]{microtype}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\captionsetup{font=small,labelfont=bf}
+\setlist{itemsep=1pt,topsep=3pt,parsep=0pt}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{0.8em}{}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\tabcolsep}{3.5pt}
+\setlength{\LTleft}{0pt}\setlength{\LTright}{0pt}
+\emergencystretch=2em
+
+\title{\textbf{Une fondation en couches, réfutable, pour la recherche computationnelle sur le cancer}\\[4pt]
+\large Méthode, six couches de modèles et bilan complet des résultats,\\
+y compris les résultats négatifs}
+\author{Programme SocrateAI Scientific Oncology and Epigenetics\\
+\small Direction : X.~Callens. Texte, code et lecture de la littérature : un modèle de langage (Claude, Anthropic).}
+\date{Version de travail du 3 décembre 2026 \quad (état du dépôt \code{6d79eb4}, après l'étiquette \code{v1.8.1})}
+
+\begin{document}
+\maketitle
+
+\noindent\fbox{\parbox{0.97\linewidth}{\small
+\textbf{Statut de ce document.} Rédigé par un modèle de langage à la demande du porteur du projet. \textbf{Non relu
+par un humain.} C'est un article de méthode et d'infrastructure. Il ne donne aucun diagnostic, aucun traitement, aucune
+dose, aucun chiffre de risque pour une personne et aucune consigne de mode de vie. Aucun énoncé n'a été validé sur une
+cohorte indépendante avec un relecteur humain : sur 261 emplacements de modèle, 0 est validé ; sur 132 lignes du
+registre, la colonne de relecture humaine vaut \code{none} pour les 132. Chaque nombre est recopié d'un fichier du
+dépôt, nommé à côté. Non évalué par les pairs.}}
+
+\begin{abstract}
+\noindent Nous décrivons un programme de recherche qui cherche à ajouter sur le cancer des énoncés qui restent vrais,
+et nous rapportons tout ce qu'il a produit à ce jour. Le programme a quatre volets. (1) Une \emph{méthode} : chaque
+énoncé porte un palier (vérifié par le noyau Lean, calculé, cité, non vérifié) ; chaque test est pré-enregistré avec un
+tableau de verdict qui contient une ligne nous donnant tort ; chaque test est précédé d'une étude de puissance qui ne
+lit jamais le résultat ; les échecs sont publiés. (2) Un \emph{registre} de 132 énoncés et d'une cinquantaine de tests
+enregistrés, en majorité négatifs ou non informatifs. (3) Un \emph{registre en couches} de 261 emplacements répartis
+en six couches (biologie générale, modèles par cancer et par organe, traitements, diagnostic, estimation du risque,
+prévention) plus une couche d'entrée des données ; 126 emplacements sont conçus, 132 ont des sources, 3 sont ajustés,
+aucun n'est validé. (4) Une \emph{piste exploratoire parallèle} de 65 paquets écrits par un second système d'IA et
+revérifiés valeur par valeur : les cohortes publiques réelles ont été réinterrogées et les nombres concordaient, mais la
+relecture a trouvé des défauts d'interprétation récurrents (scores composites circulaires, contrôles qui ne sont pas des
+nuls, tests multiples non corrigés, cohortes comptées deux fois, criblages simulés présentés comme des preuves, preuves
+formelles qui recopient des nombres saisis). De ces défauts nous tirons la version~2 de la méthode : douze règles
+supplémentaires et un contrôle mécanique renforcé. Les résultats principaux sont négatifs : l'homologie persistante ne
+bat pas une référence sans topologie ; 29 des 40 classements publiés de critères de substitution ne sont pas déterminés
+par leur propre intervalle ; le lien entre une horloge épigénétique et le décès par cancer disparaît après ajustement
+sur la dose de tabac ; le paramètre de croissance du modèle cellulaire n'est pas la croissance clonale mesurée ; dix
+mécanismes proposés ont échoué ; les dix validations unitaires de la couche de biologie générale ont échoué ou sont
+non concluantes. Nous disons ce qu'il faudrait pour qu'un emplacement devienne utilisable, et ce qu'aucune partie de ce
+travail n'établit.
+\end{abstract}
+
+\tableofcontents
+
+\section{But et périmètre}
+
+Le but, dans les termes du programme (\code{program/GOAL.md}), est de « produire des énoncés mathématiques vérifiables
+par machine sur la régulation épigénétique en lien avec le cancer, chacun calculé avec une numérique certifiée, prouvé en
+Lean~4 quand une preuve est revendiquée, et relié aux données cliniques uniquement par des tests pré-enregistrés et
+réfutables ». Le manifeste ajoute : « Rien ici ne \og résout le cancer\fg{}, et aucune phrase de ce dépôt ne peut le dire
+ou le laisser entendre. » Le livrable est un registre d'énoncés, pas un produit.
+
+La raison de cette discipline est dans notre propre historique (\code{MANIFESTO.md}) : notre boucle d'autorecherche a
+« amélioré » sa métrique de 1,37 à 1,98 alors que des boucles nulles franchissaient le seuil de significativité dans
+38\,\% des cas ; un solveur numérique annonçait « dans la tolérance » alors que l'erreur réelle sur une espèce en trace
+atteignait 169 fois sa tolérance ; un fichier présenté comme formellement vérifié contenait \code{sorry}. Un énoncé
+coûte peu, une vérification coûte cher, donc les énoncés s'accumulent.
+
+\textbf{Ce que cet article n'est pas.} Ce n'est pas un article clinique. Les tests enregistrés utilisent des données
+publiques d'enquêtes et d'essais ; NHANES ne contient aucune variable de traitement, donc aucun effet de traitement
+n'est estimé à partir de nos données (\code{program/TREATMENT-GOAL.md}). Les couches 5 et 6 restent des spécifications
+tant qu'elles ne sont pas validées à l'extérieur (\code{layers/POLICY.md}, règle~4).
+
+\textbf{Qui a fait quoi.} Tous les textes, le code et la lecture de la littérature ont été produits par des modèles de
+langage sous la direction d'un seul porteur. Pour l'étude des critères de substitution, « aucun humain n'a lu les 119
+résumés » (\code{protocol/AI-INVOLVEMENT.md}). La lecture des documents par les auteurs est une déclaration, pas une
+relecture indépendante (\code{docs/CONTRIBUTION-HUMAINE.md}). Le médecin coauteur n'a pas signé les textes. La feuille
+de vérification humaine de 40 valeurs en est à 0 sur 40 (\code{data/VERIFICATION-SHEET.md}).
+
+\section{Méthode, version 1 : les règles en vigueur}
+
+\subsection{Paliers}
+Chaque énoncé de \code{program/CLAIMS.psv} porte un palier. \textbf{A} : vérifié par le noyau Lean, axiomes limités à
+\code{propext}, \code{Classical.choice}, \code{Quot.sound} ; « formellement vérifié » est réservé à ce palier.
+\textbf{C} : calculé par un script conservé dans le dépôt, avec la commande qui le régénère. \textbf{L} : cité d'une
+source récupérée. \textbf{X} : non vérifié ou supposé, y compris les remarques orales d'un médecin. Le palier d'un
+énoncé est le plus bas de tout ce dont il dépend : un calcul sur des entrées non vérifiées n'est de palier C que pour
+l'arithmétique (\code{program/LOOP.md}).
+
+\subsection{La boucle}
+SÉLECTIONNER, CRIBLER (l'antériorité d'abord ; retirer ce qui existe), ENREGISTRER (le pré-enregistrement est commité
+seul, avec une ligne de réfutation, un contrôle positif et un négatif, le nombre de boucles nulles, un budget et un
+critère d'arrêt), PRODUIRE, CONTRÔLER (si un contrôle échoue, le verdict est \emph{non informatif} quoi que montre le
+résultat principal), EXAMINER (tentative de réfutation par une autre partie que le producteur), REGISTRE, PUBLIER,
+ARRÊTER. Le commit fait foi. Chaque test enregistré est exécuté une seule fois.
+
+\subsection{Règle P0 : la puissance avant l'enregistrement}
+Adoptée le 23 novembre 2026 après que six tests se sont arrêtés sur une barrière de puissance ou un contrôle en échec.
+Avant l'enregistrement, l'analyse prévue est simulée sur le plan réel ; le résultat n'est jamais lu ; la ligne
+principale n'est confirmatoire que si sa puissance atteint 0,80 ; le script et sa sortie sont conservés quel que soit
+le résultat (\code{protocol/POWER-PREFLIGHT.md}). Quand un paramètre est mal identifié, le seuil est calibré sur des
+nuls simulés : le plus grand du 95\textsuperscript{e} centile empirique et de la moyenne nulle multipliée par 3,84
+(leçon LL-3).
+
+\subsection{Contrôles mécaniques}
+\code{sim/check\_ledger.py} impose sept règles de forme au registre (vocabulaire des paliers, identifiants uniques,
+fichiers de preuve existants, commandes de régénération, pas de \code{sorry} derrière un palier A, champ de relecture
+humaine, pas de « formellement vérifié » sous le palier A). Il ne vérifie pas qu'un nombre est juste.
+\code{sim/verdict\_lean.py} transforme chaque comparaison de verdict en théorème Lean sur les rationnels : le noyau
+vérifie la comparaison, les nombres restent au palier C. \code{layers/core/validate.py} impose l'échelle des statuts des
+couches (section~\ref{sec:couches}).
+
+\subsection{Douze leçons}
+\code{LL.md} consigne douze leçons, dont : garder chaque script de pré-étude (LL-1) ; chronométrer un monde simulé
+complet sous charge réelle avant d'annoncer une durée (LL-6, LL-11) ; poser des points de reprise sur les longs calculs
+(LL-7) ; consigner les résultats non concluants avec ce qu'ils laissent ouvert (LL-8) ; verrouiller une décision du
+porteur contre toute réapplication (LL-10) ; une règle de monotonie stricte doit indiquer la largeur des classes des
+données (LL-12).
+
+\section{Le registre : ce qu'ont trouvé les tests enregistrés}
+
+Le registre compte 132 lignes : 10 de palier A, 99 de palier C, 5 de palier L, 18 de palier X (\code{sim/check\_ledger.py},
+verdict ACCEPTED). \code{program/VERDICTS.psv} contient 79 comparaisons ; selon l'étiquette, 17 sont RÉFUTÉ, 12
+CONFIRMÉ, 10 NON INFORMATIF, les autres sont des garde-fous et des barrières. \code{protocol/} contient 80 fichiers de
+pré-enregistrement et un journal d'amendements de 2553 lignes.
+
+\subsection{Palier A : dix énoncés vérifiés par le noyau, tous sur des formules}
+
+\begin{longtable}{L{1.1cm}L{9.6cm}L{4.8cm}}
+\toprule Id. & Énoncé & Limite indiquée au registre\\ \midrule \endhead
+A-001 & Stabilité en entrée de la filtration de Vietoris-Rips (21 théorèmes) & le fichier d'origine ne compilait pas (X-002)\\
+A-002 & Interrupteur jouet $f=a\,m^2(1-m)-b\,m$ : états stationnaires et condition $a>4b$ & résultat élémentaire connu\\
+A-003 & Modèle de méthylation : trois états stationnaires en un point rationnel des paramètres & un point, pas une région\\
+A-004 & Sous-famille symétrique bistable exactement si $k_1<b$ et $4k_1k_2b<a(b-k_1)^2$ & tranche de mesure nulle\\
+A-005 & Plus d'un état stationnaire exige une collaboration ($ab>0$ ou $cd>0$) & nécessaire, pas suffisant\\
+A-006 & Pour une échelle $0<\theta\le 2/3$, au plus un état stationnaire & n'atteint pas le seuil calculé 0,957\\
+A-007 & Modèle H : pour une entrée histone $\sigma\ge 500$, l'état stationnaire est unique & rien de prouvé entre 487,63 et 500\\
+A-008 & Formules du modèle dual : $r$ et $\rho$ n'interviennent que par leur produit (26 théorèmes) & sur des formules, pas des données\\
+A-009 & Chaque comparaison de verdict listée est arithmétiquement vraie & les nombres restent au palier C\\
+A-010 & Formules du modèle de réseau immunitaire R (8 théorèmes) & rien sur la fonction immunitaire\\
+\bottomrule
+\end{longtable}
+
+Le même agent d'IA a produit et contrôlé ces preuves ; aucun humain ne les a lues. Le modèle de méthylation est notre
+réduction en champ moyen d'un modèle publié à trois états (Bonsu et al.\ 2026) ; sa transcription n'a pas été vérifiée
+par un humain et le modèle n'est pas ajusté à des données (\code{program/MODEL.md}).
+
+\subsection{Études I à VI}
+
+\begin{longtable}{L{3.6cm}L{8.2cm}L{3.6cm}}
+\toprule Étude & Résultat principal & Statut\\ \midrule \endhead
+I. Homologie persistante en oncogénomique & la topologie ne bat pas une référence sans topologie : force des modules
+0,07 à 0,27 contre 0,88 & négatif ; simulation seule ; un « avantage décisif » antérieur rétracté comme artefact\\
+II. Déterminance des critères de substitution & 29 des 40 classements publiés (72\,\%) ne sont pas déterminés par
+l'intervalle imprimé à côté ; 16 sont compatibles avec « faible » comme avec « fort » & extraction par machine, sans
+vérification humaine ; atlas retiré, résultat d'inversion rétracté\\
+III. Note de veille épigénétique & quatre pages tirées de résumés et de comptes rendus de congrès & non systématique\\
+IV. Personnalisation par apprentissage & la sélection de variables hors validation croisée donne une AUC de 0,98 à 1,00
+sur du bruit & non relu par un médecin\\
+V. Petits effectifs & à $n=60$, l'AUC en validation croisée va de 0,39 à 0,78 ; les boucles nulles dépassent 1,96 dans
+38\,\% des cas & personnalisation non trouvée sur ces données\\
+VI. Contrôle positif prostate & interaction implantée détectée dans 36\,\% des cas (seuil 50\,\%) & non informatif ;
+rend sans poids le « non trouvé » de l'étude V\\
+\bottomrule
+\end{longtable}
+
+\subsection{Ancrages de l'interrupteur de méthylation dans les données (G4)}
+Bimodalité : 89,8\,\% pour un seuil de 90\,\% (partiel). Mémoire après décitabine dans HCT116 : 34,6\,\% des sites au
+plus à moitié revenus au jour 68 (confirmé), plateau réfuté. Quels sites restent : AUC 0,776 dans la même lignée,
+médiane 0,48 dans six autres lignées (réfuté hors HCT116). H3K36me3 : rapport de cotes 293 (114 à 700), avec la
+prédiction décisive de croisement réfutée. Invalidation de SETD2 : le contrôle a échoué, et le test de suivi, plus
+faible, est allé contre le modèle H.
+
+\subsection{La série E : expositions, revenus, horloges et décès par cancer}
+La question du porteur était de savoir si les cancers deviennent plus fréquents à cause des perturbateurs endocriniens
+agissant par l'épigénétique, et si cela dépend du travail ou du revenu. La réponse consignée dans le README : « les
+données publiques trouvées ne le montrent pas. L'hypothèse n'est ni prouvée ni exclue. » Le tableau~\ref{tab:e} liste
+les tests qui portent cette réponse.
+
+\begin{longtable}{L{1.5cm}L{7.4cm}L{6.4cm}}
+\caption{Tests enregistrés choisis. Liste complète : README section VII et \code{program/GOAL.md}.\label{tab:e}}\\
+\toprule Test & Question & Résultat\\ \midrule \endhead
+E1 & Trois perturbateurs modifient-ils la méthylation en culture ? & réfuté, $p=0{,}42$, puissance faible\\
+E5, E6 & GrimAge2 et décès par cancer & HR 1,482 [1,316 ; 1,668] ; après paquets-années 1,068 [0,847 ; 1,345] : E6 corrige E5\\
+E9-b & Vagues regroupées, 37\,763 adultes, 1\,230 décès par cancer & tabagisme actuel 2,88 [2,38 ; 3,49] ; aucun nutriment\\
+E11, E12 & Dix substances ; réplication du phtalate & MnBP 1,207 [1,035 ; 1,408], non répliqué : 1,041 [0,906 ; 1,195]\\
+E13--E16 & Modèle multi-étapes de comptage, test rétrospectif & O/E 0,908 [0,832 ; 0,984] ; un modèle libre fait aussi bien\\
+E17 & Modèle cellulaire à deux étapes (C2) & promotion par le tabac $\times 1{,}25$, LR 33,45 ; aucun gain en prédiction\\
+E22, E47 & La croissance ajustée $g$ est-elle la croissance clonale mesurée dans le sang ? & mesurée 0,069/an, ajustée 0,088 ; remplacement réfuté, LR 18,64 (seuil 3,84)\\
+E23, E39, E50 & Topologie des co-mutations et du tissu lymphocytaire & barrières non franchies ; E50 HR 0,987 [0,870 ; 1,119]\\
+E25 & Six couplages par le bas & aucun retenu\\
+E32 & Essai à réponse connue I-SPY2 & réponse connue retrouvée (LR 19,07) ; hypothèse nouvelle réfutée\\
+E38--E46 & Modèle de réseau immunitaire R & forme stricte à un facteur réfutée ; queue de lymphopénie confirmée (1,59 [1,21 ; 2,10]) ; randomisation mendélienne réfutée\\
+E24, E28, E29, E33, E34 & organes, compétition clonale, sites commutables, formes de dose & non informatifs : barrière de puissance ou contrôle\\
+E30, E31 & enregistrés & non exécutés (règle d'arrêt)\\
+E41, E48, E49 & & non enregistrés : puissance de pré-étude sous 0,80\\
+E51 & Croissance clonale dépendant de l'âge dans C2 & enregistré le 30 nov.\ 2026 (seuil 4,191, puissance 59/60) ; \textbf{non exécuté}\\
+\bottomrule
+\end{longtable}
+
+\subsection{Le modèle cellulaire, et pourquoi ce n'est pas un mécanisme}
+C2 est un modèle d'expansion clonale à deux étapes : initiation $r$, croissance clonale nette $g$, conversion $\rho$,
+décès cinq ans après la première cellule maligne. Il est ajusté sur les décès par cancer de NHANES ($g=0{,}088$ par an,
+0,0906 en regroupé). Rien n'a été mesuré dans des cellules. Ce qui a échoué : aucun gain en prédiction sur le modèle de
+comptage ; la croissance clonale mesurée ne peut pas remplacer $g$ (E47) ; une action sur la seule croissance ne
+reproduit ni la décroissance du risque après l'arrêt du tabac (excès modélisé de 75 à 82\,\% à dix ans contre 36,9\,\%
+publié) ni l'effet de l'aspirine ; dix mécanismes proposés, aucun survivant ; la lecture aspirine échoue sur trois essais
+tenus à l'écart (JPPP, ASCEND, WHS). Une preuve (A-008) montre que les âges seuls ne séparent pas $r$ de $\rho$.
+
+\section{Les six couches}\label{sec:couches}
+
+\subsection{Conception}
+Les couches répondent à une demande du porteur : « construire des couches qui puissent être remplies plus tard, même
+sans données ni certitude ». Ce sont « un registre typé et validé d'emplacements, chacun avec un statut honnête » ;
+« ni un calculateur de risque, ni un guide de traitement, ni un plan de prévention pour une personne »
+(\code{program/LAYERS-GOAL.md}).
+
+Un \emph{emplacement} a un identifiant, une nature, un statut, un palier, des dépendances, les entrées dont il a
+besoin, ses sorties, une règle d'acceptation, des preuves et la prochaine demande de données. L'échelle des statuts ne
+se saute jamais :
+
+\begin{center}\small
+EMPTY $<$ DESIGNED $<$ PRIOR $<$ FITTED $<$ VALIDATED\_INTERNAL $<$ VALIDATED\_EXTERNAL
+\end{center}
+
+DESIGNED : entrées, sortie et règle d'acceptation écrites. PRIOR : au moins deux sources récupérées et listées ; ce
+n'est pas un a priori numérique utilisable. FITTED : une ligne de registre de palier C et son script.
+VALIDATED\_INTERNAL : un résultat sur données tenues à l'écart, avec une règle figée avant la lecture.
+VALIDATED\_EXTERNAL : une cohorte indépendante et un relecteur humain nommé, autre que l'auteur. « Un emplacement vide
+est un état valide et honnête ; un emplacement qui a l'air rempli sans preuve est un défaut » (\code{layers/POLICY.md}).
+Une décision du porteur de garder un emplacement bas est verrouillée par un plafond (\code{status\_cap}) que ni le
+validateur ni l'outil de fusion ne franchissent ; 30 emplacements en portent un.
+
+\subsection{État au 3 décembre 2026}
+
+\begin{table}[h]\centering\small
+\begin{tabular}{lrrrrrr}
+\toprule Couche & Empl. & DESIGNED & PRIOR & FITTED & Validés & Plafonnés\\ \midrule
+L1 Biologie générale & 19 & 12 & 6 & 1 & 0 & 1\\
+L2 Modèles par cancer et organe & 41 & 7 & 33 & 1 & 0 & 0\\
+L3 Traitements & 46 & 30 & 15 & 1 & 0 & 14\\
+L4 Diagnostic et biomarqueurs & 45 & 13 & 32 & 0 & 0 & 0\\
+L5 Estimation du risque & 44 & 35 & 9 & 0 & 0 & 11\\
+L6 Prévention et détection précoce & 52 & 17 & 35 & 0 & 0 & 4\\
+Entrée des données & 14 & 12 & 2 & 0 & 0 & 0\\ \midrule
+Total & 261 & 126 & 132 & 3 & 0 & 30\\
+\bottomrule
+\end{tabular}
+\caption{Compté dans les sept manifestes ; identique à \code{layers/STATUS.md}.}
+\end{table}
+
+Les trois emplacements ajustés sont le noyau clonal de L1, le modèle colorectal de L2 et l'emplacement aspirine de L3.
+Leurs propres fichiers les décrivent comme des ajustements descriptifs, pas des tests de mécanisme.
+
+\subsection{Couche par couche}
+
+\textbf{L1, biologie générale.} Variables d'état : initiation $r$, croissance clonale $g$, conversion $\rho$, délai, un
+multiplicateur de période, une clairance, et deux états prévus (épigénétique $e(t)$, microenvironnement $m(t)$).
+« Seuls $r$, $g$, $\rho$ et le délai sont ajustés aujourd'hui. Le reste, ce sont des places nommées, pas des
+estimations. » Cinq emplacements n'ont aucune preuve.
+
+\textbf{L2, modèles par cancer et organe.} Quarante fiches de cancer et un modèle de fiche. Le côlon-rectum est le seul
+organe ajusté (ajustement descriptif SEER sous dépistage ; la ligne du compartiment adénome a été arrêtée). Les 33
+fiches PRIOR sont des fiches narratives tirées de résumés. Plusieurs entités regroupées (leucémies, lymphomes, tête et
+cou, sous-types du sein, histologies du poumon) sont marquées pour être séparées.
+
+\textbf{L3, traitements.} Les traitements conventionnels, traditionnels et alternatifs suivent une seule règle : même
+tableau, même échelle de preuve, même colonne de nuisances. Les leviers ($r$, $g$, $\rho$, clairance, retrait de la
+charge, résistance, microenvironnement, détection, nuisance, accès) « sont des étiquettes pour une hypothèse de
+correspondance, pas les paramètres ajustés du modèle cellulaire C2 » ; la barrière de validité de cette correspondance
+n'est pas franchie. Dix fiches de traitement par cancer existent (poumon, sein, côlon-rectum, estomac, foie, œsophage au
+statut PRIOR ; prostate, col de l'utérus, pancréas, vessie plafonnés à DESIGNED faute d'avoir récupéré les schémas de
+référence). Les colonnes de nuisances sont incomplètes : par exemple 12 des 16 entrées conventionnelles du sein et 11
+des 12 entrées non conventionnelles du col n'ont pas de chiffre de nuisance. Le schéma d'interface n'a volontairement
+ni champ de dose ni champ de rang.
+
+\textbf{L4, diagnostic et biomarqueurs.} Un seul usage prévu par entrée ; aucune valeur prédictive sans la prévalence à
+laquelle elle a été calculée. 29 des 32 fiches de cancer sont PRIOR ; les catalogues transversaux sont seulement conçus.
+
+\textbf{L5, estimation du risque.} « Cette couche contient des spécifications et des règles de validation [\ldots]. Elle
+ne contient pas de calculateur de risque. Rien n'est ajusté ici. » Son contenu le plus solide est le cadre de
+validation (onze lignes de barrière). 35 des 44 emplacements sont seulement conçus ; aucune table d'incidence de registre
+n'a été lue.
+
+\textbf{L6, prévention et détection précoce.} Domaines gradués selon la preuve (tabac et alcool, alimentation et
+activité, infections et vaccination, programmes de dépistage, chimioprévention avec bénéfice et saignement à poids égal,
+et d'autres) et 33 fiches de cancer. Toute la lecture se limite aux résumés. Les parcours stratifiés sont bloqués tant
+que L5 n'est pas validée.
+
+\textbf{Entrée des données.} L'ordre est fixé pour toute nouvelle donnée : demande, enregistrement, contrôle de
+gouvernance, pré-étude de puissance, règle figée, données, registre. Une exécution autonome s'arrête après la première
+étape. Les registres de protocoles et d'analyses s'ouvrent vides, volontairement.
+
+\subsection{Interfaces}
+Sept contrats JSON-Schema relient les couches (paramètres L1 ; fiche L2 ; entrée de traitement L3 ; variable L4 ;
+entrées et sorties L5 ; barrière L6), avec 118 exemples synthétiques. Un test de mutation supprime chacune des 672
+contraintes des schémas ; aucune suppression ne passe inaperçue. Les contrats portent la politique : un paramètre
+ajusté sur des décès ne peut pas servir pour l'incidence ; sous la validation externe, une sortie L5 n'est qu'une
+strate de population ou un scénario ; une barrière L6 dont l'emplacement L5 n'est pas validé porte un refus et ne peut
+pas être publiée. Limites : aucun fichier réel de paramètres par cancer n'existe, et seules trois entrées réelles de
+traitement (poumon) ont rencontré le contrat.
+
+\subsection{Citations}
+Les couches citent 802 identifiants PubMed ; tous existent ; un est rétracté et nommé comme tel. « Vérifié » signifie
+ici existence seulement. Qu'un résumé soutienne la phrase qui le cite n'a été vérifié que par sondage, et aucun humain
+n'a lu une fiche.
+
+\subsection{Validation unitaire de la couche 1 : dix unités, aucune ne passe}
+Chaque mécanisme de L1 qui a un observable dans un tissu sain a reçu une unité : un observable, une prédiction, une
+règle et un résultat de réfutation écrits avant la lecture des données. Ce sont des lectures de cohérence à règles
+figées, pas des tests à l'aveugle.
+
+\begin{longtable}{L{1.6cm}L{4.2cm}L{2.0cm}L{7.2cm}}
+\toprule Unité & Mécanisme & Résultat & Lecture\\ \midrule \endhead
+U0 & paramètre de croissance clonale & ÉCHEC & 0,069/an mesuré ne remplace pas 0,088 ajusté (LR 18,64)\\
+U2 & équation clonale et prévalence de la CHIP & ÉCHEC & la forme tient, le paramètre diffère (0,14 contre 0,033 à 0,076 mesurés)\\
+U2b, U2c & croissance dépendant de l'âge & NON CONCL. & passe un jeu tenu à l'écart de justesse, non répliqué sur un second\\
+U7 & fission des cryptes coliques & NON CONCL. & trois des quatre valeurs ajustées dans l'intervalle mesuré\\
+U1 & taux de mutation constant & ÉCHEC & linéaire dans 11 groupes de tissus, exponentiel dans deux études unicellulaires\\
+U3 & sélection dans les tissus sains & NON CONCL. & la forme croissance et la forme neutre ajustent toutes deux\\
+U4 & méthylation des cibles Polycomb & ÉCHEC & à la lettre de la règle\\
+U5 & vieillissement immunitaire & ÉCHEC & sens confirmé, CD4 pas strictement monotone\\
+U6 & nombre de cellules souches & ÉCHEC & valeur sanguine environ 1\,350 fois les mesures récentes\\
+U9, U9b & inflammation avec l'âge & ÉCHEC & la CRP augmente de 2,1 fois chez les hommes, pas chez les femmes\\
+\bottomrule
+\end{longtable}
+
+Sur les 19 emplacements de L1, 6 sont testés en échec, 1 testé non concluant, 12 non testés, 0 testé réussi. Selon la
+barrière, aucun cas d'usage sur le cancer ne peut aujourd'hui appeler un mécanisme de L1 un composant testé.
+
+\section{La piste exploratoire parallèle}
+
+\subsection{Protocole}
+Une seconde session, menée par un autre système d'IA, a pu travailler à côté de la principale selon neuf règles
+(\code{program/PARALLEL-SESSION-PROTOCOL.md}) : elle « récupère, vérifie et audite. Elle ne juge rien. » Elle ne peut
+qu'ajouter de nouveaux fichiers \code{results/ext\_*} sur sa propre branche ; elle ne peut ni ajuster un modèle sur des
+valeurs récupérées, ni écrire une ligne de registre, ni changer un statut, ni enregistrer un test, ni lire un résultat
+regroupé de NHANES. Chaque remise indique le commit de règle vu, les fichiers ouverts, le journal de recherche, les
+résultats contraires et les notes exploratoires, et commence par « non vérifié par un humain ». Un contrôle mécanique
+vérifie la forme. Puis la session principale revérifie des valeurs à la source avant toute fusion.
+
+Quatre-vingt-quatre paquets ont été livrés : recherches documentaires et ré-extractions à l'aveugle (séries A, B, C),
+audits de scripts avec fautes implantées, et 65 paquets D1 à D65. À partir de D4 (59 fichiers), un relecteur
+indépendant en lecture seule a recalculé les valeurs depuis les sources publiques avec son propre code, compilé les
+modules formels, et une section « Corrections after review » a été ajoutée. Quand le corps et cette section divergent,
+c'est la section qui fait foi. Les relecteurs étaient eux aussi des modèles de langage.
+
+\subsection{Ce qui a été récupéré et concordait}
+Le tableau~\ref{tab:reel} liste des observations sur des cohortes publiques réelles dont le relecteur a reproduit les
+nombres en direct. Elles sont \emph{descriptives, exploratoires et non corrigées} ; aucune n'est un test enregistré et
+aucune n'entre au registre.
+
+\begin{longtable}{L{4.1cm}L{5.6cm}L{5.8cm}}
+\caption{Observations sur cohortes réelles reproduites à la source, avec la réserve attachée par la relecture.\label{tab:reel}}\\
+\toprule Observation & Nombres & Réserve\\ \midrule \endhead
+MSK-MET, primitives et métastases (25\,775 tumeurs) & fraction du génome altérée 1,904 fois plus élevée dans les
+métastases ; rapport de cotes APC 0,8714 regroupé, 1,2334 par type de cancer & échantillons non appariés ; composition et
+sélection par les traitements\\
+Mutation KEAP1/NFE2L2 et un score antioxydant à trois gènes & AUROC 0,904 (TCGA-LUAD), 0,896 (LUSC), 0,985 (CPTAC-LUAD,
+12 contre 98) & quasi circulaire : ces gènes sont des cibles de NRF2 ; aucune interaction avec KRAS (0,879 sans KRAS)\\
+Expression de MTAP sous délétion 9p21 & AUROC 0,918 à 0,970 (TCGA), 0,922 (METABRIC) & un gène contre sa propre délétion :
+un contrôle positif\\
+CXCL9 moins SPP1 et réponse à l'immunothérapie, six cohortes & AUROC 0,573 à 0,765 & CXCL9 seul fait aussi bien ;
+corrélé de 0,57 à 0,88 avec CD8A ; après Bonferroni, seuls IMvigor210 et Gide restent ; bras unique ; jamais enregistré\\
+Charge mutationnelle tumorale, 1\,661 patients traités & survie à 12 mois 0,685 contre 0,510 dans le quartile supérieur
+& regroupé sur types de cancer et médicaments\\
+Survie METABRIC selon le quartile CXCL9--SPP1 & écart brut $-1{,}1$ point ($p=0{,}70$) ; RE négatif $+15{,}6$
+($p=0{,}015$) & sous-groupe a posteriori ; environ 47 tests non corrigés ; pas d'inversion avec un découpage à la
+médiane\\
+Contrôles médicamenteux sur lignées (CCLE) & TP53 sauvage et Nutlin-3a 0,821 ; RB1 et palbociclib 0,790 & associations
+connues ; les autres corrélations disparaissent après ajustement sur la lignée (0,413 à 0,078)\\
+Score des gènes de l'horloge circadienne et prolifération, 7 cohortes & $\rho=-0{,}41$ (sein) & dominé par un gène
+(CRY2) ; axe général de prolifération ; 77 tests non corrigés\\
+\bottomrule
+\end{longtable}
+
+\textbf{Résultats nuls à garder.} Le candidat classé premier par un criblage simulé n'est pas apparu dans les cohortes
+colorectales réelles ($\rho=0{,}09$ ; signe opposé dans CPTAC). La délétion 9p21 n'était pas associée à un score
+immunitaire (tous les $p\ge 0{,}14$). Aucun des marqueurs de mutation examinés (STK11, KEAP1/NFE2L2, CDKN2A, B2M/JAK)
+ne séparait les répondeurs à l'immunothérapie. L'extension de l'analyse de réponse à dix cohortes (1\,015 échantillons,
+938 patients) laisse CXCL9 seul (0,625) et CD8A seul (0,622) au niveau du composite (0,629) ; une cohorte incluait son
+bras randomisé sans immunothérapie, d'abord regroupé par erreur. Les mesures de protéines (CPTAC) reproduisent
+l'association du score antioxydant (0,969), avec des corrélations ARNm--protéine pas plus élevées que pour des gènes pris
+au hasard. Les mutations du splicéosome et l'expression des enzymes m6A donnaient
+des valeurs proches du hasard.
+
+\subsection{Criblages simulés}
+Sept paquets ont organisé des « tournois » de 55 à 81 hypothèses réduites à trois. La relecture a trouvé que chaque
+métrique était un tirage aléatoire à partir de paramètres saisis par l'auteur, avec un indicateur de validité saisi pour
+chaque hypothèse : les hypothèses marquées invalides étaient exactement celles éliminées, toutes les autres atteignaient
+la plus petite valeur $p$ de permutation possible ($1/201$), et le score composite était corrélé à environ 0,98 avec
+les a priori saisis. « Le classement est de la comptabilité, pas une preuve. » Ces paquets sont gardés comme trace d'une
+idée de conception, avec un avertissement en tête de chaque fichier.
+
+\subsection{La bibliothèque formelle}
+La piste a produit une bibliothèque Lean passée de 5 modules et 35 théorèmes à 27 modules et 350 théorèmes. Le relecteur
+a compilé toute la bibliothèque à trois moments (10, 13 et 18 modules) puis chaque nouveau module avec sa chaîne
+d'imports, sous Lean v4.34.1 : aucune erreur, aucun \code{sorry}, axiomes dans les trois autorisés. L'environnement de
+l'auteur (v4.36.0), ses temps de compilation et ses quatre contrôles du noyau n'ont jamais été reproduits, et un second
+environnement échoue sur trois modules. Aucune barrière à deux environnements n'a été passée, donc \textbf{aucun de ces
+350 théorèmes n'est de palier A}.
+
+Plus important est ce que disent les théorèmes. Dans les modules classés par la relecture, entre 5 et 11 théorèmes sur
+20 recopient des nombres saisis par l'auteur (par exemple « $0{,}9035 > 0{,}89$ ») ; les autres sont de l'algèbre
+générique sur des formules jouets inventées ou des enveloppes de lemmes antérieurs. Un même énoncé apparaît sous trois
+noms. Les mots de la relecture : « Aucun ne prouve un énoncé biologique ou clinique et aucun ne teste les données. »
+
+\subsection{Défauts récurrents}
+
+\begin{longtable}{L{6.0cm}L{9.5cm}}
+\toprule Défaut & Exemple\\ \midrule \endhead
+Données simulées présentées comme preuve de criblage & sept tournois ; indicateurs de validité saisis par l'auteur\\
+Un nul qui ne peut pas échouer & $p$ de permutation au plancher $1/(B+1)$ pour toute hypothèse « valide »\\
+Fautes implantées détectées par leur auteur & « 8 sur 8 détectées » dont six codées en dur ; les audits indépendants de nos
+propres scripts en ont détecté 5 sur 10 et 3 sur 14\\
+Scores composites circulaires & une mutation contre l'expression des cibles de sa propre voie ; un gène contre sa propre
+délétion\\
+Un contrôle qui n'est pas un nul & le gène de ménage TBP corrélé à $-0{,}34$ avec le score testé\\
+Facteurs de confusion non ajustés & pureté tumorale dans l'expression en masse ; lignée dans les lignées cellulaires\\
+Multiplicité non déclarée & de 23 à environ 100 tests non corrigés par paquet\\
+Mauvaise unité d'analyse & 6\,403 « tumeurs » additionnant jusqu'à quatre fois les mêmes études ; 211 des 240 patients
+communs à deux cohortes ; 941 échantillons pour 864 patients\\
+Seuils fixés d'après les données & un seuil de 0,57 sous un minimum observé de 0,57264\\
+Ajustement de modèle par une session qui n'en a pas le droit & régressions sur valeurs récupérées, retirées ou réétiquetées\\
+Entrées introuvables & fichiers cités comme ouverts absents de la branche principale ; scripts restés en brouillon\\
+Des mots en avance sur la preuve & « figé », « validé », « réplication », « prouvé », « percée »\\
+Fuites d'identité et de commandes & chaînes dérivées de l'utilisateur et commandes de publication exécutables dans les livrables\\
+\bottomrule
+\end{longtable}
+
+Le contrôle de forme n'a détecté aucun des défauts scientifiques de ce tableau. Ils n'ont été trouvés qu'en recalculant
+à la source. C'est le principal résultat méthodologique de cette piste.
+
+\section{Méthode, version 2 : douze règles ajoutées}
+
+Ces règles sont \emph{proposées}. Elles découlent des défauts ci-dessus et des audits de nos propres scripts. Leur
+adoption, comme toute modification des fichiers de protocole, relève du porteur.
+
+\begin{enumerate}[label=\textbf{M\arabic*.},leftmargin=2.6em]
+\item \textbf{Dire d'abord de quelles données il s'agit.} Les premières lignes de tout fichier de résultat indiquent
+RÉEL (avec identifiants d'étude et date d'accès), SIMULÉ (avec qui a choisi les paramètres) ou FORMEL. Un résultat
+simulé ne porte jamais un mot qui suggère une observation.
+\item \textbf{Un nul doit pouvoir échouer.} Indiquer où la statistique se situe dans la distribution nulle, jamais une
+seule valeur $p$ au plancher de résolution. Un criblage où chaque candidat franchit le garde-fou nul est déclaré sans
+garde-fou nul.
+\item \textbf{Qui implante une faute n'en note pas la détection.} Les jeux de fautes implantées sont écrits et notés par
+une session qui n'a pas écrit le script, et chaque faute doit passer par le code vérifié.
+\item \textbf{Déclarer la construction de chaque score composite et en tester la circularité.} Si le score contient des
+cibles du gène testé, ou si le résultat contient un terme du prédicteur, le résultat est étiqueté contrôle positif.
+Toujours donner la meilleure composante seule à côté du composite.
+\item \textbf{Calibrer le contrôle négatif.} Un gène ou une variable de contrôle n'est accepté comme nul que si son
+association avec les deux côtés est donnée et faible ; sinon il est présenté comme covariable, pas comme contrôle.
+\item \textbf{Ajuster, ou écrire « non ajusté » dans le titre.} Les associations en tissu sont données avec et sans
+indicateur de pureté ou de composition ; celles sur lignées, avec et sans moyennes par lignée.
+\item \textbf{Compter les tests.} Chaque fichier indique le nombre de statistiques calculées, y compris celles non
+rapportées, et lesquelles survivent à une correction déclarée.
+\item \textbf{Une seule unité d'analyse.} Les effectifs sont donnés en patients ; on vérifie l'absence d'identifiants
+communs avant de compter des cohortes comme indépendantes ; une somme sur des analyses n'est jamais appelée un nombre de
+patients.
+\item \textbf{Les seuils ont une date.} Un seuil n'est admissible que s'il est commité avant la récupération de la
+valeur ; sinon la valeur est donnée sans réussite ni échec.
+\item \textbf{Les énoncés formels sont classés.} Chaque théorème est étiqueté \emph{recopie arithmétique},
+\emph{lemme générique} ou \emph{propriété de modèle} ; seules les propriétés de modèle comptent pour un énoncé de palier
+A, et seulement après la barrière à deux environnements. Les noms ne doivent pas affirmer de biologie.
+\item \textbf{Tout ce qui est ouvert doit exister.} Un fichier cité comme entrée existe sur la branche principale ou
+dans la même modification ; chaque script ayant produit un nombre est dans la modification, avec son empreinte.
+\item \textbf{Les observations exploratoires ont leur propre grade.} Nous proposons cinq niveaux pour la piste
+parallèle, sous les paliers du registre : E0 déclaré par l'auteur ; E1 contrôle de forme passé ; E2 valeurs reproduites
+à la source par une autre session ; E3 reproduites et éprouvées (M4 à M8 appliquées) ; E4 confiées à la procédure de
+test enregistré. Rien sous un test enregistré ne change le statut d'un emplacement.
+\end{enumerate}
+
+\textbf{Un contrôle renforcé.} Le contrôle mécanique a été étendu en conséquence (modification en attente de la revue du
+porteur) : il refuse désormais les chaînes dérivées d'une identité dans tout fichier, un « commit de règle vu » qui n'est
+pas un commit, et un fichier ouvert qui n'existe pas ; il émet des avertissements non bloquants pour l'absence de
+mention de simulation, pour le vocabulaire des affirmations non méritées, pour des statistiques sans mention de
+multiplicité et pour une AUROC sans contrôle. Rejoué sur trois paquets fusionnés, il n'a produit aucun faux rejet.
+
+\textbf{Le pont entre l'exploration et les couches.} Une observation de grade E3 peut être proposée comme demande de
+données dans la couche d'entrée. Ensuite l'ordre fixé s'applique : enregistrement, contrôle de gouvernance, pré-étude
+de puissance, règle figée, données, registre. Selon ce pont, les candidats du tableau~\ref{tab:reel} sont des demandes,
+pas des résultats. Celui dont le dossier est le plus propre est l'association entre l'expression de CXCL9 et la réponse
+à l'immunothérapie, et la formulation honnête de la question est de savoir si CXCL9 apporte quelque chose au-delà de
+CD8A, dans une cohorte avec un bras témoin.
+
+\section{Cinq niveaux de modélisation et une première exécution sur GPU, préparée et non lancée}
+
+\subsection{Cinq niveaux, six couches}
+Le programme nomme cinq niveaux de description et l'instrument disponible à chacun. Le tableau~\ref{tab:niveaux} donne
+leur statut honnête.
+
+\begin{longtable}{L{2.4cm}L{6.2cm}L{6.9cm}}
+\caption{Niveaux de modélisation et leur statut.\label{tab:niveaux}}\\
+\toprule Niveau & Instrument aujourd'hui & Statut\\ \midrule \endhead
+Moléculaire & interrupteur de méthylation (palier A en un point et sur une tranche symétrique) ; prédictions d'un modèle
+de langage de cellule virtuelle (prévues) & modèle non ajusté aux données ; prédictions jamais lancées\\
+Cellule et clone & modèle à deux étapes C2 ; test E51 enregistré & ajusté, pas un mécanisme ; 0 validation unitaire sur
+10 ne passe\\
+Réseau tissulaire & un modèle synthétique en réseau des voisinages cellulaires par organe (« OrgaGemma ») & simulé ; un
+seuil de référence a servi à modifier le modèle après son échec, ce point de référence est donc une donnée d'ajustement\\
+Organe & 40 fiches de cancer (L2) ; côlon-rectum ajusté & 33 fiches tirées de résumés, non lues par un humain\\
+Population & tests enregistrés sur enquêtes et essais publics ; lectures exploratoires de cohortes & surtout négatifs ;
+lectures exploratoires non corrigées\\
+\bottomrule
+\end{longtable}
+
+Les quatre buts du porteur correspondent aux couches, et chacun a une barrière non encore franchie.
+\emph{Comprendre} (L1, L2) : un mécanisme ne compte comme testé qu'après une validation unitaire réussie ; aucune ne
+l'est. \emph{Détecter} (L4) : un usage prévu par test, des valeurs prédictives seulement avec leur prévalence ; les
+catalogues sont conçus, pas remplis. \emph{Prévenir} (L6) : spécification seulement tant que la couche 5 n'est pas
+validée sur une cohorte indépendante avec un relecteur humain. \emph{Agir} (L3) : nos données d'enquête ne contiennent
+aucune variable de traitement, les entrées n'ont ni dose ni rang, et la correspondance entre un traitement et un levier
+du modèle n'a pas franchi sa barrière de validité.
+
+Les preuves formelles servent un seul but à travers les niveaux : vérifier des propriétés des formules d'un modèle
+(états stationnaires, monotonie, identifiabilité). Un théorème qui recopie un nombre récupéré ne vérifie que
+l'arithmétique.
+
+\subsection{Préparer une exécution sur un GPU de 16 Go}
+Un modèle de langage de cellule virtuelle (\code{google/cellgemma-e4b}, audité le 2 décembre 2026 : licence apache-2.0,
+7\,730\,531\,370 paramètres stockés sur 16 bits, 13 décodeurs d'expression) pourrait fournir des prédictions au niveau
+moléculaire. Rien n'a été lancé. La préparation (\code{docs/T4-EXECUTION-PLAN.md}, vérificateur
+\code{sim/t4\_readiness\_check.py}) a établi quatre faits.
+
+\begin{enumerate}
+\item Sur les 45 perturbations du panel prévu, 36 sont exécutables, 7 ne doivent pas être envoyées (perturbation d'un
+gène adressée à un décodeur de cytokines ou d'études cliniques) et 2 sont non vérifiées ; 4 des lignes exécutables sont
+des contrôles négatifs.
+\item Les poids sur 16 bits occupent 14,4~Gio et ne tiennent pas sur une carte de 16~Go avec de la marge ; les poids
+sur 4 bits tiennent (au moins 3,6~Gio). Le contrôle prévu de fidélité 4 bits contre 16 bits demande donc une référence
+calculée ailleurs.
+\item Aucun script d'exécution n'existe dans le dépôt ; un précédent est resté dans un dossier de brouillon d'un
+auteur. Nous n'en avons pas écrit de mémoire : l'interface d'appel n'a pas été vérifiée dans cette session.
+\item La durée et le coût cités auparavant étaient des estimations non mesurées.
+\end{enumerate}
+
+Le plan applique la méthode v2 : les seuils des barrières sont commités seuls avant le premier appel ; les contrôles
+négatifs et les cibles brouillées passent en premier, et l'exécution s'arrête comme non informative si les barrières en
+acceptent un ; une liste de perturbations dont la réponse mesurée est publiée, fixée par une session qui ne voit pas les
+sorties en premier, sert de contrôle positif ; chaque sortie commence par les mots PRÉDICTION DE MODÈLE et reste au grade
+E0 tant qu'une autre session ne l'a pas reproduite à partir du manifeste. Une telle exécution peut ajouter des
+prédictions au niveau moléculaire. Elle ne peut à elle seule franchir aucune des quatre barrières ci-dessus.
+
+\section{Ce qui est établi, et ce qui ne l'est pas}
+
+\textbf{Établi dans ses limites déclarées.} Dix énoncés formels sur des formules de modèles. Un ensemble de résultats
+négatifs obtenus sous pré-enregistrement : la barrière topologique n'a pas été franchie dans trois cadres différents ;
+l'association avec l'horloge n'a pas survécu à l'ajustement ; le signal du phtalate ne s'est pas répliqué ; la
+croissance clonale mesurée n'est pas le paramètre du modèle ; aucun des dix mécanismes n'a survécu. Une infrastructure :
+261 emplacements typés, sept contrats d'interface avec un vérificateur testé par mutation, un contrôle du registre, une
+règle de pré-étude et un protocole de session parallèle avec son historique de relecture.
+
+\textbf{Non établi.} Qu'un nombre extrait de la littérature soit juste : 0 valeur sur 40 a été vérifiée par un humain.
+Qu'une fiche des couches 2 à 6 soit correcte : aucun humain n'en a lu une. Qu'une association exploratoire de la
+section~5 soit réelle au-delà de la cohorte où elle a été lue. Que le modèle cellulaire décrive un mécanisme. Que les
+350 théorèmes de la piste parallèle disent quoi que ce soit de la biologie : ce n'est pas le cas. Tout usage clinique.
+
+\textbf{Limites de reproduction.} Une seule machine, pas de conteneur ; chaque test enregistré a été exécuté une fois ;
+les personnes des vagues 2005--2014 de l'enquête ont été lues par plusieurs tests, donc « tenu à l'écart » signifie
+tenu à l'écart pour une variable. Plusieurs documents du dépôt sont en retard sur le registre (par exemple le guide de
+reproduction affiche encore un ancien décompte).
+
+\section{Étapes suivantes}
+Dans l'ordre de ce qui ajoute de la connaissance plutôt que du texte :
+(1) la vérification humaine des 40 valeurs extraites et de la transcription du modèle ;
+(2) l'exécution d'E51, enregistré et suffisamment puissant, une fois son script audité de façon indépendante ;
+(3) une première étape sur données réelles pour la référence de la couche 5 (tables d'incidence de registre), par la
+procédure de test enregistré ;
+(4) un relecteur extérieur pour un emplacement, pour atteindre le premier VALIDATED\_EXTERNAL ;
+(5) l'adoption ou le rejet par le porteur des règles M1 à M12 ;
+(6) une barrière à deux environnements sur le sous-ensemble des modules formels qui énoncent des propriétés de modèle ;
+(7) l'exécution sur GPU de la section~7, après que le porteur a commité son fichier de barrières.
+
+\section*{Disponibilité}
+Dépôt : SocrateAI-Scientific-Oncology-Epigenetics, état \code{6d79eb4}. Registre : \code{program/CLAIMS.psv},
+\code{program/VERDICTS.psv}. Pré-enregistrements et amendements : \code{protocol/}. Couches : \code{layers/}. Piste
+parallèle : \code{results/ext\_*}. Les versions antérieures sont archivées sur Zenodo (DOI de concept
+10.5281/zenodo.24307466), marquées comme pré-publication et non évaluées par les pairs. Manuscrits CC BY 4.0 ; code et
+fichiers Lean MIT.
+
+\section*{Usage de l'IA}
+Tous les textes, le code, le criblage et l'extraction de la littérature et les passes de relecture ont été réalisés par
+des modèles de langage (Claude, Anthropic, pour la session principale et les relectures ; le système d'un autre éditeur
+pour les paquets parallèles). Deux instances d'une même famille de modèles ne sont pas deux évaluateurs indépendants. Le
+modèle n'est pas auteur.
+
+\end{document}
