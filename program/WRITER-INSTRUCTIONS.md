@@ -1,0 +1,122 @@
+# Instructions for a contributing writer session (`ext/D` packages)
+
+*Written 2026-12-04 by a language model (Claude) at the owner's request; not reviewed by a human. It describes
+what the integrating session and its reviewers actually check on packages D36 to D93, so that a package can be
+merged in one pass instead of three. It adds no scientific requirement and changes no rule: `program/PARALLEL-SESSION-PROTOCOL.md`
+and `layers/POLICY.md` still hold. Hypothesis generation only: no clinical claim, advice or dose.*
+
+Read this before writing a package, and read the feedback file of the last review round (section 7).
+
+## 1. What a package is
+
+One branch, one commit, three files, nothing else:
+
+```
+branch  ext/D<NN>-<short-kebab-name>          one commit, parent = a recent origin/main
+files   results/ext_d<NN>_<name>_facts.md     the hand-back a human reads
+        results/ext_d<NN>_<name>.json         everything a machine reads, including every embedded source
+        results/ext_d<NN>_<name>_summary.psv  the table, pipe-separated, constant field count
+```
+
+Nothing outside `results/ext_d<NN>_*`. No pull request is required: the integrating session opens a draft one,
+gates it, has an independent read-only reviewer recompute the values at source, appends a
+`## Corrections after review (DATE)` section, and merges. You never edit that section.
+
+## 2. Run the self-check before you deliver
+
+```
+python3 -P sim/writer_selfcheck.py --branch ext/D<NN>-<name>
+```
+
+It must print `SELFCHECK: PASS`, and the `WARN` lines should be empty too: nearly every warning it prints has
+become a written correction on some earlier package. It is CPU-only, makes no network call and reads nothing
+outside the repository. `python3 -P sim/writer_selfcheck.py --selftest` checks the script itself.
+
+What it cannot do: judge the science. It does not know whether your effect survives a confounder, whether your
+control is null, or whether a theorem says what its name says. A PASS means a reviewer can start.
+
+## 3. Blocking requirements
+
+A package that fails any of these is sent back without review.
+
+1. **File paths and names** exactly as in section 1; exactly one `_facts.md`; one package per branch.
+2. **First lines of `_facts.md`** carry `not human-checked` and who wrote it (tool, model) with the date.
+3. **Five sections present** in `_facts.md`: `Rule commit seen`, `Files opened`, `Search record`,
+   `Opposite findings`, `Exploratory`.
+4. **`Rule commit seen` is a real commit** that is an ancestor of `origin/main`. Give the full 40 characters.
+5. **Every path under `Files opened` exists on `origin/main`.** A file you read on another branch is not
+   on main: say so in the text and do not list it.
+6. **sha256 of every embedded source** (Python script, Lean module, `lakefile`, toolchain file) is stated in the
+   JSON and recomputes. Once written, an embedded source is never edited, by you or by review: wording problems
+   inside it are disclosed in prose instead.
+7. **The PSV has a constant field count** and no Python value in a cell: no `None`, `nan`, `null`, `<NA>`.
+   Write `NA`.
+8. **No identity string anywhere**: no user name, no e-mail, no `/home/...` or `/mnt/...` path, no host token.
+9. **The JSON parses**, and the PSV regenerates from it.
+10. **No executable, no configuration, no hook**, and nothing under `program/`, `layers/`, `lean/`, `protocol/`.
+    Those are owner decisions and a package touching them is held, not merged.
+11. **No verdict, no status change, no ledger row, no tier promotion, no model fitted to retrieved values.**
+    A parallel session retrieves, checks and audits. It concludes nothing.
+12. **Nothing about the safety, dose or use of any drug**, and no statement about a person.
+
+## 4. The twelve defects that have actually recurred — and what to write instead
+
+| # | Defect found in review | What to do instead |
+|---|---|---|
+| 1 | A screening is simulated and the header does not say so | Put `SIMULATED` in the first lines of `_facts.md`, in the script docstring and in the JSON. D86 and D90 do this; copy them. |
+| 2 | A "locked holdout" that is a fresh random draw | Call it what it is: `simulated 40% holdout draw (not a split)`. The word *locked* is reserved for a committed file. |
+| 3 | Writer-typed priors dominate the ranking | State the composite weights, the rank correlation between the priors alone and the composite, and whether hypotheses with identical typed inputs land at different ranks. If the pruning boundaries are narrower than that noise, say the order is noise. |
+| 4 | Hypotheses typed false occupy the bottom ranks, and this is reported as detection | Say "true by construction" and give the score ranges. A screen that cannot fail detects nothing. |
+| 5 | Permutation p-values sit on the `1/(B+1)` floor | Print the floor, the count at it, and that the test cannot rank those rows. Raise `B` if you need resolution. |
+| 6 | "8/8 planted faults caught" from a hard-coded list of `(id, True)` | Either inject the fault into the real path and let the check find it, or drop the claim. A fault sized to exceed the tolerance of the check that looks for it is self-detection; say so if that is what it is. |
+| 7 | A declared negative control that is not null | Print how many of its tests reach significance and how many survive correction. Three packages in a row reported a control at four times the null rate. If it is not null, the arm is not calibrated — write that under `Opposite findings`. |
+| 8 | Uncorrected multiple tests, or a family size that is not the tests actually run | Give the family size, the method, and what is *outside* the family. Nested or near-duplicate variants of one relation are not independent tests: say how many distinct relations there are. |
+| 9 | "Any coding mutation" diluting a marker; comparison group is everything-else | Scan the truncating subset too, compare against strict wild type, and count the non-truncating mutants you excluded. D91 does this; copy it. |
+| 10 | Lineage or subtype demeaning presented as a stratified test | A single pooled adjustment is not stratification. Report the estimate inside each stratum, with its n, and run a heterogeneity test before saying the pooled value masks anything. |
+| 11 | A Lean theorem that restates typed numbers, or reproduces one already merged | No numeric literal in a module. Before delivering, run the self-check's similarity screen, then read the nearest prior modules yourself: D85 had 9 of 20 duplicates and D89 had 11 of 20, two of them renamings with the same proof script. Do not hand-prove a Mathlib lemma — search for it first. |
+| 12 | A theorem name or docstring claiming more than the statement carries | If the statement has no variance, do not call it a variance result. If no definition takes an infimum over matchings, do not name a theorem after the bottleneck distance. Name the object you actually defined. |
+
+Two more that cost a whole round each:
+
+- **Hash-order dependence.** A counter or `max` over an unordered set breaks ties by the interpreter's hash
+  seed. D91's family size and three of its corrected p-values were not reproducible for this reason. Sort the
+  candidates before taking the first, and say which tie-break you used.
+- **A cross-branch import.** A Lean root that imports a module living only on another unmerged branch cannot be
+  merged before it. State the dependency in `_facts.md` so the integrating session can order the merges.
+
+## 5. What makes a package strong
+
+Taken from the packages that needed fewest corrections:
+
+- Say what you did **not** do, in the same paragraph as the result.
+- Put the number that weakens your claim next to the number that supports it.
+- Give `n` for every group, and say whether it counts samples or patients.
+- Compute the direct test of your own `Opposite findings` claim and print the numbers, rather than asserting it.
+- When an earlier package's correction applies to yours, name it and say what you changed.
+
+## 6. What gets a package held rather than merged
+
+A package is held, with the reason written in the pull request, when it touches an owner-gated path (section 3,
+item 10), when its Lean root depends on an unmerged sibling, or when the review of it could not be completed.
+Held is not rejected: it waits for the owner.
+
+## 7. The feedback loop — read this, it is the part that saves you a round
+
+After every review round the integrating session writes
+
+```
+results/review-feedback/FEEDBACK-REV-<YYYY-MM-DD>-<nn>.md
+```
+
+and registers the round in `program/REVIEW-ROUNDS.psv` with its identifier, the packages it covers and the
+`main` commit it ended on. The file lists, per package, what was corrected and what to do differently.
+
+**Your next package's `_facts.md` must open with one line:**
+
+```
+> **Feedback read:** REV-2026-12-04-05 — changed: <one clause per item you acted on>; not changed: <item and why>
+```
+
+If you disagree with a correction, say so in that line and give your reason: a correction is a reviewer's
+reading, not a verdict, and the owner decides. What is not acceptable is silence — a defect that reappears
+after it was written down costs the round twice.
