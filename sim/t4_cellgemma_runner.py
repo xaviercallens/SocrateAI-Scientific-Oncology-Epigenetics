@@ -47,9 +47,15 @@ QUANTISATION = "4-bit NF4, UNVERIFIED"
 
 # AGENTS.md: at least 4,300 MiB free VRAM on the shared T4 at all times.
 VRAM_FLOOR_MIB = 4300
-# Hard cap handed to accelerate. Anything above it is offloaded to CPU.
-GPU_CAP_MIB = 5000
+T4_TOTAL_MIB = 15360
+# Hard cap, enforced by PyTorch itself (set_per_process_memory_fraction) so a
+# mistake makes *this* process OOM rather than starve another service. 9,000 MiB
+# still leaves more than the 4,300 MiB floor free on a 15,360 MiB T4, which is
+# why the floor holds even with llama-server stopped
+# (see docs/T4-GPU-SERVICE-RESTORE.md).
+GPU_CAP_MIB = 9000
 CPU_CAP_GIB = 18
+PLE_WEIGHT_KEY = "model.embed_tokens_per_layer.weight"
 
 # Verbatim from the pinned commit's README.md. Do not reword: the model was
 # trained on this exact preamble.
@@ -366,9 +372,69 @@ def lineage_marker_check(genes: Sequence[str], ctrl_expr: np.ndarray,
 
 # ----------------------------------------------------------------- model side
 
+class CpuGatherPLE:
+    """The Per-Layer Embedding lookup, done on the CPU.
+
+    Why this exists, measured rather than assumed: the model's
+    `embed_tokens_per_layer` is a single `nn.Embedding(282240, 10752)` holding
+    3,034,644,480 parameters = 5.65 GiB in 16-bit. bitsandbytes quantises
+    `nn.Linear`, not embeddings, so it stays 16-bit, and the module is in
+    `_no_split_modules`, so it cannot be divided. Two consequences were
+    measured on this host:
+
+      * `device_map="auto"` puts the *whole model* on the CPU, at both a
+        5,000 MiB and a 4,000 MiB cap, because that one module never fits.
+      * Assigning it to `"cpu"` in an explicit map is not enough either:
+        accelerate's offload hook copies the module's whole weight to the
+        execution device before each forward, which tried to allocate 5.65 GiB
+        and raised CUDA OOM.
+
+    The module's forward is `F.embedding(ids, weight) * embed_scale`, so the
+    gather can be done on the CPU and only the gathered rows moved to the GPU:
+    about 96 MiB for a 4,484-token prefill, about 21 KiB per decode step.
+    `assert_equivalent` checks this against an independent computation on the
+    same weight and requires *exact* equality, not closeness.
+    """
+
+    def __init__(self, weight, scale: float, padding_idx, device):
+        self.w = weight  # stays on the CPU; deliberately not a registered param
+        self.scale = scale
+        self.padding_idx = padding_idx
+        self.out_device = device
+        self.num_embeddings, self.embedding_dim = weight.shape
+
+    def __call__(self, input_ids):
+        import torch.nn.functional as F
+        out = F.embedding(input_ids.to("cpu"), self.w, self.padding_idx)
+        return (out * self.scale).to(self.out_device, non_blocking=True)
+
+    def assert_equivalent(self) -> dict:
+        import torch
+        import torch.nn.functional as F
+
+        # Probe ids must stay inside the table, whatever its size: the first
+        # rows, the last row, and a couple of interior ones.
+        n = self.num_embeddings
+        cand = [0, 1, 2, n // 3, n // 2, n - 2, n - 1]
+        ids = torch.tensor([sorted({i for i in cand if 0 <= i < n})],
+                           dtype=torch.long)
+        got = self(ids.to(self.out_device)).float().cpu()
+        ref = (F.embedding(ids, self.w, self.padding_idx) * self.scale).float()
+        exact = bool(torch.equal(got, ref))
+        if not exact:
+            raise RuntimeError(
+                "CPU-gather Per-Layer Embedding is not exactly equivalent to the "
+                f"reference lookup (max abs diff {float((got - ref).abs().max()):.3e}); "
+                "refusing to run"
+            )
+        return {"exact": exact, "max_abs_diff": 0.0, "probe_shape": list(got.shape)}
+
+
 def load_model(watchdog: VramWatchdog):
-    """4-bit NF4 load, capped so the shared T4 keeps its AGENTS.md headroom."""
+    """4-bit NF4 load with an explicit device map and a CPU-gather PLE table."""
+    import safetensors.torch
     import torch
+    from accelerate.hooks import remove_hook_from_module
     from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 
     free = gpu_free_mib()
@@ -377,6 +443,22 @@ def load_model(watchdog: VramWatchdog):
             f"only {free} MiB free; a {GPU_CAP_MIB} MiB cap would leave "
             f"{free - GPU_CAP_MIB} MiB, below the {VRAM_FLOOR_MIB} MiB floor"
         )
+    # Hard cap: PyTorch refuses allocations past this, so an error here starves
+    # this process and nothing else.
+    torch.cuda.set_per_process_memory_fraction(GPU_CAP_MIB / T4_TOTAL_MIB, 0)
+
+    cfg = json.load(open(os.path.join(MODEL_DIR, "config.json")))
+    device_map = {
+        "model.embed_tokens_per_layer": "cpu",
+        "model.per_layer_model_projection": 0,
+        "model.per_layer_projection_norm": 0,
+        "model.embed_tokens": 0,
+        "model.norm": 0,
+        "model.rotary_emb": 0,
+        "lm_head": 0,
+    }
+    for i in range(cfg["num_hidden_layers"]):
+        device_map[f"model.layers.{i}"] = 0
 
     qcfg = BitsAndBytesConfig(
         load_in_4bit=True,
@@ -389,12 +471,36 @@ def load_model(watchdog: VramWatchdog):
     model = AutoModelForCausalLM.from_pretrained(
         MODEL_DIR,
         quantization_config=qcfg,
-        device_map="auto",
-        max_memory={0: f"{GPU_CAP_MIB}MiB", "cpu": f"{CPU_CAP_GIB}GiB"},
+        device_map=device_map,
         dtype=torch.bfloat16,
     ).eval()
     watchdog.check()
-    return tok, model
+
+    # Replace the offloaded PLE table with a CPU gather of the real weight.
+    orig = model.model.embed_tokens_per_layer
+    scale = getattr(orig, "embed_scale", None)
+    derived = float(cfg["hidden_size_per_layer_input"]) ** 0.5
+    if scale is None or getattr(scale, "is_meta", False) or scale.numel() == 0:
+        scale_val = derived
+    else:
+        scale_val = float(scale.reshape(-1)[0].item())
+    if abs(scale_val - derived) > 1e-6:
+        raise RuntimeError(
+            f"embed_scale {scale_val} does not match sqrt(hidden_size_per_layer_"
+            f"input) {derived}; the architecture is not what this runner assumes"
+        )
+    shard = json.load(open(os.path.join(MODEL_DIR, "model.safetensors.index.json"))
+                      )["weight_map"][PLE_WEIGHT_KEY]
+    with safetensors.torch.safe_open(os.path.join(MODEL_DIR, shard),
+                                     framework="pt", device="cpu") as fh:
+        ple_w = fh.get_tensor(PLE_WEIGHT_KEY)
+    remove_hook_from_module(orig, recurse=True)
+    ple = CpuGatherPLE(ple_w, scale_val, orig.padding_idx, torch.device("cuda:0"))
+    equiv = ple.assert_equivalent()
+    model.model.embed_tokens_per_layer = ple
+    watchdog.check()
+    return tok, model, {"ple_equivalence": equiv, "embed_scale": scale_val,
+                        "gpu_cap_mib": GPU_CAP_MIB}
 
 
 def make_generator(tok, model) -> Callable[[str], str]:
@@ -411,6 +517,9 @@ def make_generator(tok, model) -> Callable[[str], str]:
                 **inputs, max_new_tokens=MAX_NEW_TOKENS, do_sample=True,
                 temperature=TEMPERATURE, pad_token_id=tok.pad_token_id,
                 eos_token_id=[tok.eos_token_id, eot_id],
+                # Only the last position's logits are needed. Without this the
+                # prefill materialises 4,484 x 282,240 logits and OOMs.
+                logits_to_keep=1,
             )
         return tok.decode(out[0, inputs["input_ids"].shape[1]:],
                           skip_special_tokens=True).strip()
@@ -566,8 +675,8 @@ def selftest() -> int:
 
     # 8. The headroom guard must refuse a load that would breach the floor.
     ck("GPU cap plus floor fits a 15,360 MiB T4",
-       GPU_CAP_MIB + VRAM_FLOOR_MIB <= 15360,
-       f"{GPU_CAP_MIB}+{VRAM_FLOOR_MIB}")
+       GPU_CAP_MIB + VRAM_FLOOR_MIB <= T4_TOTAL_MIB,
+       f"{GPU_CAP_MIB}+{VRAM_FLOOR_MIB}<={T4_TOTAL_MIB}")
     wd = VramWatchdog()
     wd.breached = True
     wd.min_free_mib = 100
@@ -576,6 +685,35 @@ def selftest() -> int:
         ck("watchdog raises on a breach", False, "no exception")
     except HeadroomBreach:
         ck("watchdog raises on a breach", True)
+
+    # 8b. The CPU-gather PLE stand-in must be exactly equivalent, and must
+    # refuse to run when it is not. Checked on a small mock table on the CPU.
+    import torch
+    import torch.nn.functional as F
+
+    mock_w = torch.randn(64, 8, dtype=torch.float32)
+    ple = CpuGatherPLE(mock_w, 16.0, 0, torch.device("cpu"))
+    ple.num_embeddings, ple.embedding_dim = mock_w.shape
+    try:
+        info = ple.assert_equivalent()
+        ck("CPU-gather PLE is exactly equivalent to the reference lookup",
+           info["exact"], json.dumps(info))
+    except RuntimeError as ex:
+        ck("CPU-gather PLE is exactly equivalent to the reference lookup",
+           False, str(ex)[:120])
+    ck("CPU-gather PLE applies embed_scale",
+       bool(torch.equal(ple(torch.tensor([[3]])),
+                        F.embedding(torch.tensor([[3]]), mock_w, 0) * 16.0)))
+
+    class _Wrong(CpuGatherPLE):
+        def __call__(self, input_ids):
+            return super().__call__(input_ids) + 1.0
+
+    try:
+        _Wrong(mock_w, 16.0, 0, torch.device("cpu")).assert_equivalent()
+        ck("a wrong PLE stand-in is refused", False, "no exception raised")
+    except RuntimeError:
+        ck("a wrong PLE stand-in is refused", True)
 
     # 9. Every output carries its provenance header.
     h = header("selftest")
@@ -646,11 +784,13 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     with VramWatchdog() as wd:
         out["header"]["vram_free_mib_at_start"] = wd.min_free_mib
-        tok, model = load_model(wd)
+        tok, model, load_info = load_model(wd)
+        out["header"]["load"] = load_info
         gen = make_generator(tok, model)
-        out["header"]["device_map"] = {
-            str(k): str(v) for k, v in getattr(model, "hf_device_map", {}).items()
-        }
+        placement: dict[str, int] = {}
+        for v in getattr(model, "hf_device_map", {}).values():
+            placement[str(v)] = placement.get(str(v), 0) + 1
+        out["header"]["placement_counts"] = placement
 
         decoders: dict = {}
         for pid, dname, text_fn in rows:
