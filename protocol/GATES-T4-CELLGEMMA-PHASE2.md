@@ -100,6 +100,32 @@ Gate: both `HBG1` and `HBG2` must appear in the top 1,000 ranked baseline genes.
 
 ## 6. Quantisation fidelity: NOT RUNNABLE on this hardware
 
+> **CORRECTION APPENDED 2026-12-04, after the S4 outputs existed.** The heading and the paragraphs
+> below are left exactly as pre-registered, because a pre-registered file is a record of what was
+> decided and when, not a document to tidy up. But its conclusion **no longer holds**, and the
+> write-up of any later pass must say so.
+>
+> The arithmetic below is not wrong. What changed is a **premise**, by owner decision. Section 6
+> computes a usable budget of about **5,790 MiB** from two conditions: the T4 is shared with a
+> running `llama-server` holding 4,821 MiB, and `AGENTS.md` requires 4,300 MiB free at all times.
+> Under those conditions 16-bit was genuinely impossible, and this section was right.
+>
+> On 2026-12-04 the owner authorised stopping the HiveMind inference services for this work. With
+> the GPU freed, the budget is about **14.5 GiB** rather than 5,790 MiB. Combined with this
+> section's own key finding — that the 5.65 GiB Per-Layer Embedding table can live on the CPU with
+> a gather proved *exactly* equivalent — the weights that must be resident are
+> `7,730,531,328 - 3,034,644,480 = 4,695,886,848` parameters, **8.75 GiB in 16-bit**, which fits.
+>
+> So the gate **is** runnable, as `--device gpu-bf16` in `sim/t4_cellgemma_fidelity.py`. The
+> v2.0.0 release notes repeat the "cannot be run on the T4" claim and are **superseded** on this
+> point. Two honest caveats: the comparison had not completed at the time of writing, because the
+> T4 is shared with other tenants that are not HiveMind and must not be stopped; and the 16-bit
+> run requires the `AGENTS.md` floor to be suspended, which is permitted only with a stated reason
+> and only while no other process holds the GPU, both checked in code.
+>
+> Consequences 1 to 4 below stay in force for **every S4 output of this run**, which was produced
+> in 4-bit with no reference. They are not retroactively lifted by a later comparison.
+
 The proposed gate was `r >= 0.95` against a 16-bit reference on ten reference perturbations. It
 **cannot be run here**, and no substitute is accepted.
 
