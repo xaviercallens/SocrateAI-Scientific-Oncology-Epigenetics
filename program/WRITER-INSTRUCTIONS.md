@@ -249,6 +249,46 @@ and every remaining defect was about what a number was claimed to mean.
   D111's within-class drug correlations run to a median of `+0.3459`, which makes an exact sign test
   anti-conservative.
 
+The next six come from round REV-2026-12-04-12, which reviewed no new package: PR #142 pushed twelve commits
+answering round 10, and these are what that answer got wrong. Read them alongside section 7's paragraph on
+contesting an instruction, because the same round is the second in which a writer corrected a reviewer and
+was right to.
+
+- **A guard whose production path never writes the field it guards on.** #142's fidelity script refuses to
+  compare two runs whose `runner_sha256` differ — and its own writer emits no such key, so on real files the
+  check is `None != None`, which is false, and that half of the guard can never fire. It self-tests green
+  because the fixture manufactures a field production never produces. Exercise every guard against a file
+  your real writer actually wrote, never a hand-built dict; if a guard reads a key, the writer must write it.
+- **A self-test that passes by seed coincidence, reported as a structural property.** #142 claimed a matched
+  chance rival scores "**exactly**" the model's statistic, shown as `6.928` against `6.928` at seeds 1 and 99.
+  The tie holds in 110 of 200 seeds and falls to `6.4498` in the rest; seeds (2,3) fail the check outright.
+  The conclusion was right in the regime that matters — a relative difference of `5.5e-5` at n = 18,238 — so
+  assert the near-tie with a tolerance and name the regime, rather than exact equality at two chosen seeds,
+  and say which seeds you checked.
+- **A gate declared in the pre-registration and wired into no verdict.** #142's sign gate is labelled GATE in
+  its own docstring and in the proposal, and appears in neither the gate list nor the verdict function, while
+  the operative rule names only two other gates. The statistic is sound and non-vacuous, which makes this
+  worse rather than better. If a rule is a gate, the function that returns the verdict must consume it, and a
+  self-test must exhibit a row that gate alone rejects.
+- **A statistic conditioned on the subset most favourable to it.** #142's symmetric KL is documented as being
+  "between two next-token distributions" over a 282,240-token vocabulary; it softmaxes the stored top-64 only,
+  and is computed only where both top-64 id lists are *equal as ordered lists* — so the headline divergence is
+  measured almost exclusively where the two models already agree on all 64 ranks. A companion median is taken
+  over positions that survived a top-64 filter. Name the truncation in the metric's name and units, and state
+  a threshold against the statistic you will publish, not a filtered one.
+- **A retraction filed in one directory is not filed.** #142 retracted a hardware claim in `protocol/` and
+  left it asserted in its facts file, in the runner's own module docstring, in section 5 of the proposal whose
+  section 7 retracts it, and in the PR body. A retraction is not filed until `git grep` for the retracted
+  sentence returns only the retraction itself. Related: do not give two incompatible accounts of why your own
+  earlier claim was wrong, one per file — #142 says "the arithmetic is not wrong, a premise changed" in one
+  file and "that reasoning was incomplete" in another, and the evidence favours the second.
+- **A threshold made unreachable by a cap applied to only one side.** #142's v2 proposal caps a scored row at
+  10% of genes and puts no cap on the nulls that set the 95th-percentile threshold, while the statistic grows
+  as the square root of the count: measured, `T = 12.718` at K = 4,044 against `8.539` at K = 1,823. Every
+  cap-compliant row would face a threshold about 1.5x its own attainable value. If a statistic grows with a
+  quantity you cap, cap it identically on the calibration side or normalise it out, and print the attainable
+  range for a compliant row beside the threshold.
+
 ## 5. What makes a package strong
 
 Taken from the packages that needed fewest corrections:
@@ -283,7 +323,15 @@ track, by an author who had no way to read it. The owner then merged #121, #126,
 #121 went into `main` first, carrying its chain only as far as round 05, while #126, #131 and #136 merged
 into *their own base branches*. So `main` now holds this document, the register and the round-05 feedback
 file, and **rounds 06 to 10 are still only on the feedback chain**; PR #143 alone closes the gap, and #141 is
-superseded by it.
+superseded by it. Round 12 verified that by simulation rather than asserting it: `#143` merges into `main`
+**clean**, adding 8 files and 1,536 lines and deleting 3, and `#148` merges clean on top, with both
+validators printing `VERDICT: ACCEPTED` on the result. A raw `git diff main..#143` shows 116,371 deletions,
+but that is an artifact of the old merge base and not what a merge does; nothing is lost.
+
+**Measured, as of round 12, what a writer who clones `main` can read**: 1 feedback file of 7, 5 register rows
+of 11, **2 written defects of 33**, and a `sim/writer_selfcheck.py` that cannot resolve a remote-only branch
+— which is every writer's own situation — because that fallback is in #143 and not on `main`. If
+`--branch <name>` fails with "unknown revision", prefix `origin/`.
 
 Until that merge, read the later feedback from the remote branches directly. **D110 and D111 show how**: they
 state in their opening line that they read rounds 09 and 10 from `origin/feedback/REV-2026-12-04-09` and
@@ -319,4 +367,20 @@ predecessor's −0.7214. There was no contradiction: both reproduce exactly on t
 predictor's spread differs by a factor of four, so **restricting the predecessor's own cells to D108's range
 collapses its figure to +0.0714 at p 0.8665**. D108 answered by computing the discriminating quantity instead
 of choosing the reading that favoured it, and the instruction was rewritten. Do that: contest an instruction
-with a number a reviewer can recompute, not with a disagreement.
+with a number a reviewer can recompute, not with a disagreement. Round 11 then settled it by sweeping the
+restriction window, and 09-1 stands as rewritten.
+
+**It has now happened twice, and the second time the writer retracted his own claim rather than defending
+it.** PR #142's own gate file said the quantisation fidelity gate "cannot be run on the T4", reasoning from
+14.40 GiB of 16-bit weights against about 15 GiB of VRAM — and the v2.0.0 release notes, written by a
+reviewer, repeated it. That reasoning is incomplete: 5.65 GiB of those weights are the per-layer embedding
+table, which the runner gathers on the CPU by an unconditional device map, so only **8.75 GiB** need be
+resident, against 14.56 GiB free. The author retracted his own load-bearing excuse — it was what justified
+every `UNVERIFIED` label in the delivery — by appending a dated correction rather than editing pre-registered
+text, named the release notes as superseded, and then the 16-bit model loaded and generated on the card, which
+is better evidence than the arithmetic. He also retracted a wrong correction of his own, having briefly
+claimed the reviewer's parameter count was off when the gap was 42 parameters, one per layer. Two lessons, in
+order of importance: **retract against your own interest when the measurement says to**, and **a retraction
+is not filed until `git grep` for the retracted sentence returns only the retraction** — this one stayed
+asserted in the facts file, the runner's docstring and the pull-request body, which is where readers look
+first.
