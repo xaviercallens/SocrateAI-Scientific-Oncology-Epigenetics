@@ -1,0 +1,182 @@
+\section{Géométrie, topologie des organes et OrgaGemma : pourquoi une tumeur n'est pas une «~soupe bien mélangée~»}
+\label{sec:orgagemma}
+
+Imaginez que vous souhaitiez comprendre le fonctionnement d'une ville entière --- ses embouteillages, ses ponts coupés, ses quartiers isolés --- mais que votre seul outil consiste à recenser les habitants dans un tableau Excel : tant de piétons, tant de voitures, tant de policiers. Sur le papier, deux villes affichant exactement les mêmes effectifs sembleraient identiques. Pourtant, dans la première, les avenues sont dégagées et les secours circulent librement ; dans la seconde, un périphérique effondré et une muraille continue isolent totalement le centre-ville. Les chiffres sont les mêmes ; la réalité, elle, est radicalement différente.
+
+C'est très exactement le tournant conceptuel que nous avons souhaité opérer avec \textbf{OrgaGemma}. En bio-informatique classique, lorsqu'on analyse une biopsie par séquençage global (\emph{bulk RNA-seq}), on commence souvent par dissocier ou broyer le fragment de tissu. On obtient alors une sorte de «~smoothie moléculaire~» : une moyenne globale de l'activité des gènes, ou, au mieux, un tableau d'effectifs indiquant combien de cellules de chaque type s'y trouvaient. Ce paradigme historique repose sur l'hypothèse implicite du \textbf{modèle \emph{well-mixed}} (littéralement «~bien mélangé~»), hérité de la chimie en solution, où l'on suppose que toutes les molécules et toutes les cellules se rencontrent librement comme dans un bécher agité.
+
+Or un organe vivant n'a rien d'une soupe homogène. C'est une architecture en trois dimensions dotée d'une \textbf{géométrie} --- qui touche qui ? à quelle distance exacte ? --- et d'une \textbf{topologie} --- existe-t-il des couloirs ouverts pour circuler, ou un mur fibreux s'est-il refermé autour de la tumeur ? Deux tissus contenant \emph{strictement le même nombre} de cellules cancéreuses et de lymphocytes T peuvent connaître des destins opposés selon que les défenses immunitaires atteignent leur cible ou restent piégées derrière une enceinte de collagène et de fibroblastes.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\linewidth]{images/img_01_organ_topology_orgagemma.jpg}
+  \caption{\textbf{Deux architectures, deux destins tissulaires.} \emph{À gauche (architecture exclue) :} un anneau fibreux doré continu encercle la masse tumorale (au centre) ; les lymphocytes T (en bleu) et les macrophages (en violet) sont pourtant présents autour, mais restent physiquement bloqués à l'extérieur de la muraille. \emph{À droite (architecture ouverte en forêt) :} les fibres stromales laissent des couloirs ouverts ; les lymphocytes T (en turquoise) s'infiltrent au cœur de la tumeur le long de trajectoires directes, tandis que le graphe spatial d'\textbf{OrgaGemma} (fines arêtes lumineuses) encode précisément qui communique avec qui dans l'espace. \emph{Illustration conceptuelle, recherche fondamentale.}}
+  \label{fig:orgagemma_art}
+\end{figure}
+
+La figure~\ref{fig:orgagemma_art} résume d'un seul coup d'œil cette idée fondatrice. À gauche, la forteresse close ; à droite, la forêt ouverte. Pour transformer cette intuition biologique en un outil mathématique fiable, reproductible et exempt de biais numériques, nous avons formalisé les fondations d'\textbf{OrgaGemma} dans un module dédié de l'assistant de preuve \textbf{Lean~4} : \texttt{SocrateAI/OrgaGemmaGraph.lean}, qui rassemble \textbf{13 théorèmes vérifiés mécaniquement}. Dans les pages qui suivent, nous ouvrons le capot de cette horlogerie spatiale à travers ses quatre avancées conceptuelles, illustrées synthétiquement dans la figure~\ref{fig:orgagemma_math}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.96\linewidth]{images/fig_orgagemma_geometrie_topologie_fr.png}
+  \caption{\textbf{Les quatre piliers mathématiques d'OrgaGemma (module \texttt{SocrateAI/OrgaGemmaGraph.lean}).} \textbf{A.}~Théorème d'indiscernabilité : deux tissus comptant chacun exactement $14$ cellules tumorales et $14$ lymphocytes~T paraissent identiques à un modèle «~soupe~», mais OrgaGemma distingue immédiatement la forêt infiltrée ($\beta_1 = 0$) de l'anneau fermé ($\beta_1 \ge 1$). \textbf{B.}~Premier nombre de Betti $\beta_1 = E - V + b_0$ (ici pour $V = 12$ nœuds et $b_0 = 1$ composante) : nul pour une forêt ouverte ($E = 11$), il bascule à $\beta_1 \ge 1$ dès la fermeture d'une boucle ($E \ge 12$) et croît strictement à chaque fibre supplémentaire. \textbf{C.}~Simplexe vivant à $5$ compartiments $(W, N, P, T, M)$ dont les proportions somment exactement à $1{,}00$, couplé à un passage de messages garanti borné. \textbf{D.}~Modificateur de risque spatial $M(\Gamma, E) = 1 + \Gamma(1 - E)$ illustrant la hiérarchie stricte \emph{Inflammé $<$ Exclu $<$ Désert} (pour $\Gamma = 1{,}5$) et le sur-risque induit par le frein moléculaire \texttt{PD-L1} ($E \mapsto E(1 - q)$, ici $q = 0{,}45$). \emph{Cadre strictement recherche fondamentale.}}
+  \label{fig:orgagemma_math}
+\end{figure}
+
+% ============================================================================
+\subsection{Du \emph{CellGemma} à l'\emph{OrgaGemma} : faire parler un voisinage sans jamais faire exploser le signal}
+
+La première génération de modèles de fondation en biologie cellulaire --- que nous désignons ici par l'approche \textbf{CellGemma} --- raisonne cellule par cellule : elle observe le profil interne d'une cellule isolée et tente d'en déduire l'état. C'est déjà précieux, mais une cellule dans un organe ne décide presque jamais seule. Elle écoute ses voisines immédiates par contact membranaire, capte des cytokines à courte portée et subit les contraintes mécaniques de la matrice qui l'entoure.
+
+Passer de \emph{CellGemma} à \textbf{OrgaGemma}, c'est relier ces cellules individuelles au sein d'un \textbf{graphe d'organe en trois dimensions}. Chaque cellule devient un \emph{nœud} du graphe, et deux cellules suffisamment proches pour interagir sont reliées par une \emph{arête}. À chaque étape de calcul, chaque voisine $i$ envoie un signal élémentaire (une petite perturbation biologique $\Delta_i$, positive ou négative) pondéré par un poids spatial $K_i \ge 0$ qui reflète la proximité physique ou l'intensité du contact. La cellule réceptrice additionne ensuite les contributions de son voisinage pour former son message agrégé :
+\[
+  m = \sum_{i} K_i \cdot \Delta_i.
+\]
+
+\begin{analogie}[La table de mixage d'un orchestre de chambre]
+  Imaginez un chef d'orchestre écoutant plusieurs musiciens autour de lui. Chaque musicien joue à un volume maîtrisé, jamais au-delà d'une borne maximale normalisée ($|\Delta_i| \le 1$). Si les curseurs de la table de mixage ($K_i \ge 0$) sont réglés de sorte que la somme totale de leurs gains ne dépasse jamais $100\,\%$ ($\sum_i K_i \le 1$), alors le son final qui parvient aux oreilles du chef restera \emph{mathématiquement impossible à saturer}. Même avec cent musiciens autour de lui, aucun larsen numérique ne peut faire exploser l'amplificateur.
+\end{analogie}
+
+En apprentissage profond sur graphes (\emph{Graph Neural Networks}), l'explosion numérique des activations au fil des couches est pourtant un fléau bien connu : un petit bruit de mesure peut s'amplifier de voisin en voisin jusqu'à produire des prédictions absurdes. Dans \texttt{SocrateAI/OrgaGemmaGraph.lean}, le théorème \texttt{msg\_\allowbreak abs\_\allowbreak le\_\allowbreak one} élimine ce risque à la racine :
+
+\begin{theoremebox}[Garantie de stabilité du passage de messages (\texttt{msg\_abs\_le\_one})]
+  Si les poids spatiaux du voisinage sont positifs ou nuls et somment au plus à $1$ ($\sum_i K_i \le 1$), et si chaque signal élémentaire émis par une cellule voisine reste borné ($|\Delta_i| \le 1$), alors le message agrégé reçu par la cellule cible reste \textbf{inconditionnellement borné dans $[-1, +1]$} :
+  \[
+    \left| \sum_{i} K_i \cdot \Delta_i \right| \le 1.
+  \]
+  Cette propriété est prouvée de manière générale, quel que soit le nombre de voisines dans le tissu : zéro dérive silencieuse, zéro explosion numérique.
+\end{theoremebox}
+
+% ============================================================================
+\subsection{Le simplexe vivant à 5 compartiments $(W, N, P, T, M)$}
+
+Pour lire un organe sans se noyer dans des dizaines de milliers de variables désordonnées, OrgaGemma organise le tissu en \textbf{cinq grandes familles cellulaires complémentaires}, formant ce que les mathématiciens appellent un \emph{simplexe unité}. À chaque instant et dans chaque région de l'organe, la composition locale est décrite par un quintuplet $(s_W, s_N, s_P, s_T, s_M)$ représentant la part relative de chacun des cinq compartiments résumés dans le tableau~\ref{tab:simplexe_5}.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.22}
+  \begin{tabularx}{\linewidth}{@{} l >{\raggedright\arraybackslash}X c c c @{}}
+    \toprule
+    \textbf{Compartiment} & \textbf{Rôle biologique dans le tissu} & \textbf{Inflammé} & \textbf{Exclu} & \textbf{Désert} \\
+    \midrule
+    $W$ : Stroma / Vaisseaux & Charpente fibreuse, fibroblastes et réseau vasculaire & $0{,}15$ & $0{,}35$ & $0{,}22$ \\
+    $N$ : Tissu sain voisin & Cellules résidentes normales de l'organe hôte & $0{,}15$ & $0{,}10$ & $0{,}13$ \\
+    $P$ : Prolifératif & Cellules tumorales engagées dans la division active & $0{,}25$ & $0{,}32$ & $0{,}55$ \\
+    $T$ : Lymphocytes T & Sentinelles et unités effectrices de l'immunité adaptative & $0{,}30$ & $0{,}11$ & $0{,}03$ \\
+    $M$ : Macrophages & «~Intendants~» du terrain (axes \texttt{CXCL9} / \texttt{SPP1}) & $0{,}15$ & $0{,}12$ & $0{,}07$ \\
+    \midrule
+    \textbf{Somme totale ($\Sigma$)} & \textbf{Conservation exacte du simplexe unité} & $\mathbf{1{,}00}$ & $\mathbf{1{,}00}$ & $\mathbf{1{,}00}$ \\
+    \bottomrule
+  \end{tabularx}
+  \caption{\textbf{Les cinq compartiments du simplexe vivant d'OrgaGemma} et les trois profils archétypaux illustratifs représentés au panneau~C de la figure~\ref{fig:orgagemma_math}. Dans l'archétype \emph{Exclu}, le stroma fibreux ($W = 0{,}35$) gonfle nettement ; dans l'archétype \emph{Désert}, les lymphocytes~T ($T = 0{,}03$) ont presque disparu au profit de la prolifération ($P = 0{,}55$).}
+  \label{tab:simplexe_5}
+\end{table}
+
+Pourquoi parler de «~simplexe~» ? Parce qu'un tissu obéit à une comptabilité physique stricte : on ne peut pas avoir une proportion négative de lymphocytes, ni un organe composé à $127\,\%$ de cellules ! Dans bien des modèles statistiques purement empiriques, des extrapolations imprudentes brisent pourtant ces bornes élémentaires. Deux théorèmes de \texttt{SocrateAI/OrgaGemmaGraph.lean} verrouillent cette comptabilité tissulaire :
+\begin{itemize}
+  \item \texttt{organ\_\allowbreak simplex\_\allowbreak sum\_\allowbreak one} démontre que les cinq parts normalisées somment \emph{toujours exactement} à $1$ :
+  \[
+    s_W + s_N + s_P + s_T + s_M = 1.
+  \]
+  \item \texttt{organ\_\allowbreak five\_\allowbreak compartment\_\allowbreak share\_\allowbreak bounds} garantit simultanément que chaque compartiment demeure compris dans l'intervalle physique $[0, 1]$ ($0 \le s_c \le 1$ pour tout $c \in \{W, N, P, T, M\}$).
+\end{itemize}
+Ce cadre propre permet ensuite de comparer des tissus très différents sur une même boussole géométrique, où les macrophages ($M$) eux-mêmes peuvent être distingués selon leur polarité biologique (par exemple l'axe pro-recrutement \texttt{CXCL9} contre l'axe plus pro-fibrotique \texttt{SPP1}), sans jamais perdre la conservation globale de l'organe.
+
+% ============================================================================
+\subsection{La topologie des barrières : le premier nombre de Betti $\beta_1$}
+
+Connaître la proportion de stroma ($W$) ne suffit pas encore. Imaginons un jardinier qui possède vingt mètres de grillage. S'il dispose ses piquets en ligne droite ou en haies éparses, n'importe qui peut les contourner. S'il referme le dernier mètre de grillage sur le premier piquet pour former une enceinte continue, l'accès au centre devient soudain impossible --- avec \emph{exactement la même quantité de grillage}.
+
+Comment apprendre à un ordinateur à faire la différence entre des fibres éparses et un mur fermé ? La réponse vient d'une branche fascinante des mathématiques : la \textbf{topologie algébrique}, et plus précisément d'un nombre entier appelé le \textbf{premier nombre de Betti}, noté $\beta_1$. Pour un graphe stromal constitué de $V$ nœuds (par exemple des fibroblastes ou des points d'ancrage de collagène), reliés par $E$ arêtes (les fibres qui les connectent) et formant $b_0$ morceaux d'un seul tenant (composantes connexes), ce nombre se calcule par une formule d'une élégance remarquable :
+\[
+  \beta_1 = E - V + b_0.
+\]
+
+\begin{analogie}[La forêt ouverte contre le château fort ceinturé]
+  Promenez-vous dans une \textbf{forêt d'arbres} dont les sentiers forment des ramifications qui ne se referment jamais sur elles-mêmes. En théorie des graphes, une telle structure sans boucle s'appelle littéralement une \emph{forêt}. Tant qu'aucune boucle n'est fermée, le premier nombre de Betti vaut exactement $\beta_1 = 0$ : il n'existe aucun enclos hermétique, et un promeneur --- ou un lymphocyte~T --- peut toujours se faufiler vers l'intérieur.
+
+  À présent, reliez bout à bout les remparts autour d'un \textbf{château fort}, ou bouclez un périphérique continu autour d'une cité. À l'instant précis où la dernière jonction referme le cercle, le nombre d'arêtes atteint le nombre de nœuds ($E = V$ pour un seul bloc $b_0 = 1$) : $\beta_1$ saute brutalement de $0$ à $1$ ! Vous venez de créer une \textbf{boucle topologique fermée}. Si vous ajoutez encore des murs transversaux ou une seconde enceinte, chaque nouvelle arête qui referme un circuit augmente $\beta_1$ d'une unité supplémentaire.
+\end{analogie}
+
+Le panneau~B de la figure~\ref{fig:orgagemma_math} donne un exemple concret de cette bascule avec $V = 12$ nœuds stromaux réunis en un seul bloc ($b_0 = 1$). Avec $E = 11$ arêtes, les nœuds forment un arbre ouvert : $\beta_1 = 11 - 12 + 1 = 0$, aucun mur fermé n'entrave le passage. Ajoutez \emph{une seule arête} ($E = 12$) : l'anneau se verrouille et $\beta_1 = 12 - 12 + 1 = 1$. À $E = 15$, on compte déjà $\beta_1 = 4$ cycles indépendants ; à $E = 21$, le maillage atteint $\beta_1 = 10$.
+
+\begin{theoremebox}[Les trois lois topologiques prouvées en Lean~4]
+  Notre module \texttt{SocrateAI/OrgaGemmaGraph.lean} démontre formellement trois propriétés clés de cette barrière :
+  \begin{enumerate}
+    \item \texttt{betti1\_\allowbreak zero\_\allowbreak for\_\allowbreak forest} : dans toute architecture en forêt ouverte (où $E + b_0 = V$), le nombre de cycles vaut \emph{rigoureusement zéro} ($\beta_1 = 0$).
+    \item \texttt{betti1\_\allowbreak pos\_\allowbreak of\_\allowbreak closed\_\allowbreak ring} : dès qu'un réseau connexe possède au moins autant d'arêtes que de nœuds ($E \ge V$ pour $b_0 = 1$), au moins un anneau fermé existe nécessairement ($\beta_1 \ge 1$).
+    \item \texttt{betti1\_\allowbreak monotone\_\allowbreak in\_\allowbreak edges} : à nombre de nœuds et de composantes constants, chaque nouvelle fibre qui referme le maillage ($E' > E$) augmente \emph{strictement} le nombre de cycles ($\beta_1(E') > \beta_1(E)$).
+  \end{enumerate}
+\end{theoremebox}
+
+La topologie offre ainsi un langage quantitatif, insensible aux petites déformations géométriques : qu'un anneau fibreux soit parfaitement rond ou légèrement ovale, tant qu'il encercle la tumeur sans brèche, $\beta_1 \ge 1$ le détecte immédiatement.
+
+% ============================================================================
+\subsection{Le théorème d'indiscernabilité et la hiérarchie \emph{Inflammé $<$ Exclu $<$ Désert}}
+
+Nous touchons ici au cœur de la démonstration. Pourquoi insistons-nous autant sur le fait qu'une tumeur n'est pas une soupe bien mélangée ? Parce que nous avons pu prouver, noir sur blanc, la limite structurelle de toute analyse non spatiale.
+
+Regardez à nouveau le panneau~A de la figure~\ref{fig:orgagemma_math}. À gauche se trouve une micro-architecture \textbf{Inflammée} ($\beta_1 = 0$) contenant \textbf{14 cellules tumorales} et \textbf{14 lymphocytes~T} intimement mêlés : les cellules immunitaires touchent directement leurs cibles. À droite se trouve une micro-architecture \textbf{Exclue} ($\beta_1 \ge 1$) contenant \textbf{14 cellules tumorales} et \textbf{14 lymphocytes~T} --- \emph{strictement les mêmes effectifs !} --- mais cette fois séparés par un anneau fermé de fibroblastes.
+
+\begin{decouverte}[Le théorème d'indiscernabilité : l'aveuglement du modèle «~soupe~»]
+  Formellement établi par le théorème \texttt{well\_\allowbreak mixed\_\allowbreak indistinguishable\_\allowbreak equal\_\allowbreak counts}, ce résultat montre que si l'on réduit un tissu à son seul vecteur d'effectifs globaux, deux configurations spatiales radicalement opposées (l'une infiltrée à contact maximal, l'autre emmurée derrière un anneau fibreux) produisent \textbf{exactement la même signature mathématique} dès qu'elles partagent les mêmes nombres de cellules ($14$ contre $14$). Un modèle purement \emph{well-mixed} est donc \emph{structurellement aveugle} à la différence entre un tissu inflammé et un tissu exclu : aucune astuce statistique sur les seuls comptes totaux ne peut restaurer une géométrie qui a été détruite au broyage.
+\end{decouverte}
+
+Une fois cette architecture prise en compte, comment relier la géométrie du tissu à la pression qu'exerce la surveillance immunitaire ? Dans le modèle théorique d'OrgaGemma, l'efficacité effective de la surveillance immunitaire spatiale est représentée par un indice $E \in [0, 1]$ (proche de $1$ lorsque les lymphocytes~T pénètrent abondamment au contact de la tumeur, proche de $0$ lorsqu'ils sont absents ou tenus à distance). Le modificateur de risque tumoral associé s'écrit simplement :
+\[
+  M(\Gamma, E) = 1 + \Gamma \cdot (1 - E),
+\]
+où $\Gamma > 0$ mesure l'amplitude de la sensibilité du tissu à la perte de surveillance immunitaire. Lorsque l'accès immunitaire est maximal ($E = 1$), le facteur $1 - E$ s'annule et le modificateur atteint son plancher minimal $M(\Gamma, 1) = 1$. À l'inverse, plus l'accès spatial se dégrade, plus le terme $\Gamma(1 - E)$ grimpe.
+
+Cette formule très lisible, représentée au panneau~D de la figure~\ref{fig:orgagemma_math} (pour $\Gamma = 1{,}5$), fait émerger naturellement la grande triade de l'immuno-architecture tumorale :
+\begin{itemize}
+  \item \textbf{Régime Inflammé} (par exemple $E = 0{,}80$, d'où $M = 1{,}30$) : architecture ouverte ($\beta_1 = 0$), lymphocytes~T au contact direct ; le modificateur de risque est le plus bas.
+  \item \textbf{Régime Exclu} (par exemple $E = 0{,}45$, d'où $M = 1{,}825$) : les lymphocytes sont présents mais freinés en périphérie par la couronne stromale ($\beta_1 \ge 1$) ; le risque grimpe nettement.
+  \item \textbf{Régime Désert} (par exemple $E = 0{,}12$, d'où $M = 2{,}32$) : quasi-absence de lymphocytes~T dans le micro-environnement ; la tumeur évolue presque sans contrôle immunitaire local.
+\end{itemize}
+
+Le théorème \texttt{inflamed\_\allowbreak excluded\_\allowbreak desert\_\allowbreak hazard\_\allowbreak order} démontre que, pour tout $\Gamma > 0$ et dès que $E_{\text{Inflammé}} > E_{\text{Exclu}} > E_{\text{Désert}}$, l'ordre du risque est \textbf{strictement et universellement conservé} :
+\[
+  M_{\text{Inflammé}} \;<\; M_{\text{Exclu}} \;<\; M_{\text{Désert}}.
+\]
+
+Mais l'histoire ne s'arrête pas à la géométrie physique ! Même lorsque les lymphocytes~T parviennent à franchir le terrain et à toucher les cellules tumorales, la tumeur dispose encore d'une ruse moléculaire bien connue en biologie fondamentale : le point de contrôle immunitaire \textbf{\texttt{PD-L1}} (codé par le gène \texttt{CD274}).
+
+\begin{analogie}[Le faux badge qui endort la sentinelle]
+  Imaginez qu'un gardien ait enfin réussi à franchir la forêt et à atteindre l'intrus. L'intrus brandit alors un «~faux badge officiel~» --- la protéine \texttt{PD-L1} à sa surface --- qui déclenche instantanément un frein d'urgence chez le lymphocyte~T. La sentinelle est physiquement au bon endroit, mais son efficacité d'action chute d'une fraction $q \in (0, 1)$, passant de $E$ à $E \cdot (1 - q)$.
+\end{analogie}
+
+Dans le panneau~D de la figure~\ref{fig:orgagemma_math}, cette perte d'efficacité ($q = 0{,}45$, soit une réduction de $45\,\%$ de la surveillance effective) déplace toute la courbe vers le haut (ligne rouge en pointillés), faisant apparaître une zone ombrée de sur-risque. Le théorème \texttt{checkpoint\_\allowbreak escape\_\allowbreak raises\_\allowbreak hazard} prouve formellement que tant qu'il existe une surveillance initiale non nulle ($E > 0$), une sensibilité positive ($\Gamma > 0$) et un échappement \texttt{PD-L1} strictement actif ($q \in (0, 1)$), le modificateur de risque augmente \emph{strictement} : la géométrie ouverte est une condition nécessaire, mais le frein moléculaire peut encore neutraliser l'avantage spatial.
+
+% ============================================================================
+\subsection{Synthèse des garanties mathématiques d'OrgaGemma}
+
+Le tableau~\ref{tab:synthese_orgagemma} rassemble les principales garanties prouvées dans les 13 théorèmes du module \texttt{SocrateAI/OrgaGemmaGraph.lean}, afin de relier chaque question biologique concrète au garde-fou formel qui l'encadre.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.24}
+  \begin{tabularx}{\linewidth}{@{} >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}X @{}}
+    \toprule
+    \textbf{Question biologique} & \textbf{Théorème Lean~4} & \textbf{Garantie mathématique établie} \\
+    \midrule
+    Un signal local peut-il «~exploser~» dans le graphe ? & \texttt{msg\_\allowbreak abs\_\allowbreak le\_\allowbreak one} & Si $\sum_i K_i \le 1$ et $|\Delta_i| \le 1$, alors $|\sum_i K_i \Delta_i| \le 1$ (stabilité absolue). \\
+    Les 5 familles cellulaires sont-elles cohérentes ? & \texttt{organ\_\allowbreak simplex\_\allowbreak sum\_\allowbreak one}, \texttt{organ\_\allowbreak five\_\allowbreak compartment\_\allowbreak share\_\allowbreak bounds} & Les parts $(W, N, P, T, M)$ restent dans $[0, 1]$ et somment exactement à $1$. \\
+    Comment distinguer forêt ouverte et mur fermé ? & \texttt{betti1\_\allowbreak zero\_\allowbreak for\_\allowbreak forest}, \texttt{betti1\_\allowbreak pos\_\allowbreak of\_\allowbreak closed\_\allowbreak ring}, \texttt{betti1\_\allowbreak monotone\_\allowbreak in\_\allowbreak edges} & $\beta_1 = 0$ sans boucle, $\beta_1 \ge 1$ dès la fermeture d'un anneau, croissance stricte avec chaque fibre bouclante. \\
+    Un comptage global voit-il la barrière ? & \texttt{well\_\allowbreak mixed\_\allowbreak indistinguishable\_\allowbreak equal\_\allowbreak counts} & Non : à effectifs égaux ($14$ vs $14$), les configurations \emph{Inflammé} et \emph{Exclu} sont indiscernables sans géométrie. \\
+    Comment s'ordonnent les régimes spatiaux et \texttt{PD-L1} ? & \texttt{inflamed\_\allowbreak excluded\_\allowbreak desert\_\allowbreak hazard\_\allowbreak order}, \texttt{checkpoint\_\allowbreak escape\_\allowbreak raises\_\allowbreak hazard} & Hiérarchie stricte \emph{Inflammé $<$ Exclu $<$ Désert} et hausse stricte du risque sous frein \texttt{PD-L1} (\texttt{CD274}). \\
+    \bottomrule
+  \end{tabularx}
+  \caption{\textbf{Carte des principaux théorèmes formels d'OrgaGemma} (extraits des $13$ théorèmes prouvés dans \texttt{SocrateAI/OrgaGemmaGraph.lean}). Chaque invariant assure qu'aucune incohérence cachée ne se glisse entre l'intuition biologique et l'implémentation logicielle.}
+  \label{tab:synthese_orgagemma}
+\end{table}
+
+Au terme de cette plongée géométrique, gardons toutefois la lucidité scientifique qui guide toute la démarche \emph{Organon Biosymbolicum} : la rigueur d'une démonstration mathématique ne doit jamais être confondue avec une preuve biologique sur le vivant.
+
+\begin{alerte}[Ce que prouve Lean~4 --- et ce qu'il ne peut pas prouver seul]
+  Les $13$ théorèmes formalisés dans \texttt{SocrateAI/OrgaGemmaGraph.lean} garantissent la \textbf{cohérence mathématique interne} du modèle spatial OrgaGemma : conservation exacte du simplexe à cinq compartiments, absence d'explosion numérique dans le passage de messages, exactitude topologique du nombre de Betti $\beta_1$, et cohérence logique de la hiérarchie \emph{Inflammé $<$ Exclu $<$ Désert} et de l'effet du frein \texttt{PD-L1}.
+
+  En revanche, \textbf{un théorème ne remplace jamais une expérience de biologie !} Ces résultats relèvent strictement de la \textbf{recherche fondamentale exploratoire} et ne constituent en aucun cas un outil diagnostique ni une recommandation clinique ou thérapeutique. La confrontation directe d'OrgaGemma à des coupes réelles de \textbf{transcriptomique spatiale} (où l'on mesure simultanément la position exacte et les gènes exprimés de milliers de cellules) ainsi qu'à des \textbf{organoïdes 3D} cultivés en laboratoire demeure une étape indispensable pour éprouver, calibrer ou, le cas échéant, réfuter chacune de ces prédictions sur la matière vivante.
+\end{alerte}
