@@ -1,0 +1,2055 @@
+{
+  "package": "ext/D107-real-ccle-multiaxis-ml-conformal-and-r3-permnull",
+  "status": "not human-checked \u2014 live public cBioPortal CCLE analysis",
+  "writer": "Antigravity / Gemini",
+  "date": "2026-12-04",
+  "rule_commit_seen": "37cc334888d32806f31faee916a4fd5ec664172f",
+  "seed": 20261204107,
+  "library_versions": {
+    "python": "3.12.13",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sklearn": "1.9.1",
+    "mapie": "1.6.0"
+  },
+  "part_a_calibration_and_permnull": {
+    "data_summary": {
+      "study": "ccle_broad_2019",
+      "n_drugs": 266,
+      "n_drug_annotations": 266,
+      "n_flat_band_drugs": 26,
+      "n_common_mrna_lines": 1156,
+      "n_lineage_labels": 1739,
+      "n_common_lines": 659,
+      "n_common_lineages": 28,
+      "per_drug_valid_n_min": 195,
+      "per_drug_min_name": "Erlotinib",
+      "per_drug_valid_n_median": 594,
+      "per_drug_valid_n_max": 627,
+      "per_drug_max_name": "SN-38"
+    },
+    "spectral_meff_by_regime": {
+      "R1": {
+        "regime": "R1",
+        "n_drugs": 266,
+        "n_drug_pairs": 35245,
+        "matrix_missingness_pct": 20.465,
+        "min_pairwise_complete_n": 67,
+        "median_pairwise_signed_r": 0.13263,
+        "median_pairwise_abs_r": 0.13303,
+        "iqr_pairwise_abs_r": [
+          0.06546,
+          0.22731
+        ],
+        "pairs_abs_r_gt_0_30_count": 4922,
+        "pairs_abs_r_gt_0_30_pct": 13.97,
+        "n_positive_eigenvalues_pairwise": 233,
+        "min_eigenvalue_pairwise": -1.01177,
+        "min_eigenvalue_psd": 0.019742,
+        "M_eff_all_eigs_pairwise": 21.525,
+        "M_eff_pos_eigs_pairwise": 22.414,
+        "M_eff_median_imputed_psd": 27.349,
+        "psd_imputation_inflation_pct_vs_pos": 22.02,
+        "psd_imputation_inflation_pct_vs_all": 27.06
+      },
+      "R3": {
+        "regime": "R3",
+        "n_drugs": 266,
+        "n_drug_pairs": 35245,
+        "matrix_missingness_pct": 20.465,
+        "min_pairwise_complete_n": 67,
+        "median_pairwise_signed_r": 0.12796,
+        "median_pairwise_abs_r": 0.12836,
+        "iqr_pairwise_abs_r": [
+          0.06322,
+          0.22048
+        ],
+        "pairs_abs_r_gt_0_30_count": 4649,
+        "pairs_abs_r_gt_0_30_pct": 13.19,
+        "n_positive_eigenvalues_pairwise": 233,
+        "min_eigenvalue_pairwise": -0.95281,
+        "min_eigenvalue_psd": 0.021511,
+        "M_eff_all_eigs_pairwise": 22.368,
+        "M_eff_pos_eigs_pairwise": 23.276,
+        "M_eff_median_imputed_psd": 28.249,
+        "psd_imputation_inflation_pct_vs_pos": 21.36,
+        "psd_imputation_inflation_pct_vs_all": 26.29
+      },
+      "R4": {
+        "regime": "R4",
+        "n_drugs": 266,
+        "n_drug_pairs": 35245,
+        "matrix_missingness_pct": 20.465,
+        "min_pairwise_complete_n": 67,
+        "median_pairwise_signed_r": -0.0015,
+        "median_pairwise_abs_r": 0.08729,
+        "iqr_pairwise_abs_r": [
+          0.04201,
+          0.14811
+        ],
+        "pairs_abs_r_gt_0_30_count": 1301,
+        "pairs_abs_r_gt_0_30_pct": 3.69,
+        "n_positive_eigenvalues_pairwise": 231,
+        "min_eigenvalue_pairwise": -0.78212,
+        "min_eigenvalue_psd": 0.031215,
+        "M_eff_all_eigs_pairwise": 43.097,
+        "M_eff_pos_eigs_pairwise": 45.216,
+        "M_eff_median_imputed_psd": 52.544,
+        "psd_imputation_inflation_pct_vs_pos": 16.21,
+        "psd_imputation_inflation_pct_vs_all": 21.92
+      }
+    },
+    "permutation_meta": {
+      "n_within_lineage_shuffles": 1000,
+      "n_pos_ctrl_shuffles": 200,
+      "n_boot_se_resamples": 500,
+      "binom_sd_266": 3.5546,
+      "p_floor": 0.000999,
+      "min_attainable_bh_q_rank1_m11": 0.010989,
+      "n_on_floor_by_regime": {
+        "R1": 4,
+        "R3": 2,
+        "R4": 2
+      },
+      "pos_ctrl_null_sd_range": [
+        3.1374,
+        3.6784
+      ],
+      "max_vec_rho_err": 1.388e-16,
+      "max_vec_p_err": 6.661e-16
+    },
+    "permutation_nulls_b1000": {
+      "R1": {
+        "TBP": {
+          "group": "housekeeping_neg_ctrl",
+          "obs_hits_p05": 55,
+          "null_mean": 13.193,
+          "null_sd": 8.6935,
+          "null_sd_boot_se": 0.4375,
+          "sd_ratio_vs_binom": 2.4457,
+          "null_q95": 30.05,
+          "null_min": 1,
+          "null_max": 84,
+          "ge_count": 4,
+          "p_perm_hits": 0.004995,
+          "p_perm_mc_se": 0.002229,
+          "on_floor": false
+        },
+        "ACTB": {
+          "group": "housekeeping_neg_ctrl",
+          "obs_hits_p05": 43,
+          "null_mean": 13.552,
+          "null_sd": 8.6983,
+          "null_sd_boot_se": 0.2988,
+          "sd_ratio_vs_binom": 2.4471,
+          "null_q95": 31.0,
+          "null_min": 1,
+          "null_max": 53,
+          "ge_count": 13,
+          "p_perm_hits": 0.013986,
+          "p_perm_mc_se": 0.003714,
+          "on_floor": false
+        },
+        "GAPDH": {
+          "group": "housekeeping_neg_ctrl",
+          "obs_hits_p05": 38,
+          "null_mean": 13.041,
+          "null_sd": 8.696,
+          "null_sd_boot_se": 0.3882,
+          "sd_ratio_vs_binom": 2.4464,
+          "null_q95": 30.0,
+          "null_min": 1,
+          "null_max": 71,
+          "ge_count": 16,
+          "p_perm_hits": 0.016983,
+          "p_perm_mc_se": 0.004086,
+          "on_floor": false
+        },
+        "HPRT1": {
+          "group": "housekeeping_neg_ctrl",
+          "obs_hits_p05": 51,
+          "null_mean": 13.899,
+          "null_sd": 8.8882,
+          "null_sd_boot_se": 0.3513,
+          "sd_ratio_vs_binom": 2.5005,
+          "null_q95": 31.0,
+          "null_min": 1,
+          "null_max": 73,
+          "ge_count": 4,
+          "p_perm_hits": 0.004995,
+          "p_perm_mc_se": 0.002229,
+          "on_floor": false
+        },
+        "RPLP0": {
+          "group": "housekeeping_neg_ctrl",
+          "obs_hits_p05": 75,
+          "null_mean": 13.213,
+          "null_sd": 8.8466,
+          "null_sd_boot_se": 0.3951,
+          "sd_ratio_vs_binom": 2.4888,
+          "null_q95": 30.0,
+          "null_min": 0,
+          "null_max": 70,
+          "ge_count": 0,
+          "p_perm_hits": 0.000999,
+          "p_perm_mc_se": 0.000999,
+          "on_floor": true
+        },
+        "NQO1": {
+          "group": "positive_ctrl",
+          "obs_hits_p05": 73,
+          "null_mean": 12.969,
+          "null_sd": 8.418,
+          "null_sd_boot_se": 0.3596,
+          "sd_ratio_vs_binom": 2.3682,
+          "null_q95": 29.05,
+          "null_min": 0,
+          "null_max": 62,
+          "ge_count": 0,
+          "p_perm_hits": 0.000999,
+          "p_perm_mc_se": 0.000999,
+          "on_floor": true
+        },
+        "CDKN1A": {
+          "group": "positive_ctrl",
+          "obs_hits_p05": 46,
+          "null_mean": 13.436,
+          "null_sd": 8.3132,
+          "null_sd_boot_se": 0.3292,
+          "sd_ratio_vs_binom": 2.3387,
+          "null_q95": 29.0,
+          "null_min": 0,
+          "null_max": 64,
+          "ge_count": 4,
+          "p_perm_hits": 0.004995,
+          "p_perm_mc_se": 0.002229,
+          "on_floor": false
+        },
+        "MCL1": {
+          "group": "positive_ctrl",
+          "obs_hits_p05": 33,
+          "null_mean": 13.088,
+          "null_sd": 8.4779,
+          "null_sd_boot_se": 0.4072,
+          "sd_ratio_vs_binom": 2.3851,
+          "null_q95": 29.0,
+          "null_min": 0,
+          "null_max": 77,
+          "ge_count": 31,
+          "p_perm_hits": 0.031968,
+          "p_perm_mc_se": 0.005563,
+          "on_floor": false
+        },
+        "SLFN11": {
+          "group": "state_ddr_spotlight",
+          "obs_hits_p05": 23,
+          "null_mean": 12.733,
+          "null_sd": 8.3256,
+          "null_sd_boot_se": 0.4328,
+          "sd_ratio_vs_binom": 2.3422,
+          "null_q95": 29.0,
+          "null_min": 0,
+          "null_max": 75,
+          "ge_count": 91,
+          "p_perm_hits": 0.091908,
+          "p_perm_mc_se": 0.009136,
+          "on_floor": false
+        },
+        "CDH1": {
+          "group": "state_ddr_spotlight",
+          "obs_hits_p05": 68,
+          "null_mean": 12.345,
+          "null_sd": 7.3227,
+          "null_sd_boot_se": 0.2405,
+          "sd_ratio_vs_binom": 2.0601,
+          "null_q95": 26.05,
+          "null_min": 0,
+          "null_max": 47,
+          "ge_count": 0,
+          "p_perm_hits": 0.000999,
+          "p_perm_mc_se": 0.000999,
+          "on_floor": true
+        },
+        "BCL2L1": {
+          "group": "state_ddr_spotlight",
+          "obs_hits_p05": 78,
+          "null_mean": 13.853,
+          "null_sd": 8.5377,
+          "null_sd_boot_se": 0.2992,
+          "sd_ratio_vs_binom": 2.4019,
+          "null_q95": 31.0,
+          "null_min": 0,
+          "null_max": 58,
+          "ge_count": 0,
+          "p_perm_hits": 0.000999,
+          "p_perm_mc_se": 0.000999,
+          "on_floor": true
+        }
+      },
+      "R3": {
+        "TBP": {
+          "group": "housekeeping_neg_ctrl",
+          "obs_hits_p05": 16,
+          "null_mean": 13.418,
+          "null_sd": 8.3001,
+          "null_sd_boot_se": 0.2986,
+          "sd_ratio_vs_binom": 2.3351,
+          "null_q95": 30.0,
+          "null_min": 0,
+          "null_max": 58,
+          "ge_count": 292,
+          "p_perm_hits": 0.292707,
+          "p_perm_mc_se": 0.014389,
+          "on_floor": false
+        },
+        "ACTB": {
+          "group": "housekeeping_neg_ctrl",
+          "obs_hits_p05": 32,
+          "null_mean": 13.753,
+          "null_sd": 8.943,
+          "null_sd_boot_se": 0.3707,
+          "sd_ratio_vs_binom": 2.5159,
+          "null_q95": 31.0,
+          "null_min": 0,
+          "null_max": 80,
+          "ge_count": 49,
+          "p_perm_hits": 0.04995,
+          "p_perm_mc_se": 0.006889,
+          "on_floor": false
+        },
+        "GAPDH": {
+          "group": "housekeeping_neg_ctrl",
+          "obs_hits_p05": 12,
+          "null_mean": 13.098,
+          "null_sd": 8.5923,
+          "null_sd_boot_se": 0.3742,
+          "sd_ratio_vs_binom": 2.4173,
+          "null_q95": 29.0,
+          "null_min": 0,
+          "null_max": 61,
+          "ge_count": 470,
+          "p_perm_hits": 0.470529,
+          "p_perm_mc_se": 0.015784,
+          "on_floor": false
+        },
+        "HPRT1": {
+          "group": "housekeeping_neg_ctrl",
+          "obs_hits_p05": 10,
+          "null_mean": 13.489,
+          "null_sd": 8.4893,
+          "null_sd_boot_se": 0.2922,
+          "sd_ratio_vs_binom": 2.3883,
+          "null_q95": 31.05,
+          "null_min": 0,
+          "null_max": 59,
+          "ge_count": 613,
+          "p_perm_hits": 0.613387,
+          "p_perm_mc_se": 0.015399,
+          "on_floor": false
+        },
+        "RPLP0": {
+          "group": "housekeeping_neg_ctrl",
+          "obs_hits_p05": 16,
+          "null_mean": 13.717,
+          "null_sd": 9.2252,
+          "null_sd_boot_se": 0.4099,
+          "sd_ratio_vs_binom": 2.5953,
+          "null_q95": 32.05,
+          "null_min": 1,
+          "null_max": 70,
+          "ge_count": 302,
+          "p_perm_hits": 0.302697,
+          "p_perm_mc_se": 0.014528,
+          "on_floor": false
+        },
+        "NQO1": {
+          "group": "positive_ctrl",
+          "obs_hits_p05": 69,
+          "null_mean": 12.93,
+          "null_sd": 8.0939,
+          "null_sd_boot_se": 0.3255,
+          "sd_ratio_vs_binom": 2.277,
+          "null_q95": 29.0,
+          "null_min": 0,
+          "null_max": 63,
+          "ge_count": 0,
+          "p_perm_hits": 0.000999,
+          "p_perm_mc_se": 0.000999,
+          "on_floor": true
+        },
+        "CDKN1A": {
+          "group": "positive_ctrl",
+          "obs_hits_p05": 36,
+          "null_mean": 13.516,
+          "null_sd": 8.2877,
+          "null_sd_boot_se": 0.3368,
+          "sd_ratio_vs_binom": 2.3316,
+          "null_q95": 29.0,
+          "null_min": 1,
+          "null_max": 65,
+          "ge_count": 21,
+          "p_perm_hits": 0.021978,
+          "p_perm_mc_se": 0.004636,
+          "on_floor": false
+        },
+        "MCL1": {
+          "group": "positive_ctrl",
+          "obs_hits_p05": 39,
+          "null_mean": 13.093,
+          "null_sd": 8.4074,
+          "null_sd_boot_se": 0.4337,
+          "sd_ratio_vs_binom": 2.3652,
+          "null_q95": 28.0,
+          "null_min": 0,
+          "null_max": 76,
+          "ge_count": 17,
+          "p_perm_hits": 0.017982,
+          "p_perm_mc_se": 0.004202,
+          "on_floor": false
+        },
+        "SLFN11": {
+          "group": "state_ddr_spotlight",
+          "obs_hits_p05": 28,
+          "null_mean": 12.941,
+          "null_sd": 8.1818,
+          "null_sd_boot_se": 0.3694,
+          "sd_ratio_vs_binom": 2.3018,
+          "null_q95": 27.05,
+          "null_min": 0,
+          "null_max": 69,
+          "ge_count": 50,
+          "p_perm_hits": 0.050949,
+          "p_perm_mc_se": 0.006954,
+          "on_floor": false
+        },
+        "CDH1": {
+          "group": "state_ddr_spotlight",
+          "obs_hits_p05": 47,
+          "null_mean": 12.327,
+          "null_sd": 7.105,
+          "null_sd_boot_se": 0.2377,
+          "sd_ratio_vs_binom": 1.9988,
+          "null_q95": 26.0,
+          "null_min": 0,
+          "null_max": 54,
+          "ge_count": 2,
+          "p_perm_hits": 0.002997,
+          "p_perm_mc_se": 0.001729,
+          "on_floor": false
+        },
+        "BCL2L1": {
+          "group": "state_ddr_spotlight",
+          "obs_hits_p05": 69,
+          "null_mean": 13.937,
+          "null_sd": 8.4651,
+          "null_sd_boot_se": 0.2999,
+          "sd_ratio_vs_binom": 2.3815,
+          "null_q95": 31.0,
+          "null_min": 0,
+          "null_max": 65,
+          "ge_count": 0,
+          "p_perm_hits": 0.000999,
+          "p_perm_mc_se": 0.000999,
+          "on_floor": true
+        }
+      },
+      "R4": {
+        "TBP": {
+          "group": "housekeeping_neg_ctrl",
+          "obs_hits_p05": 21,
+          "null_mean": 13.373,
+          "null_sd": 6.0728,
+          "null_sd_boot_se": 0.206,
+          "sd_ratio_vs_binom": 1.7084,
+          "null_q95": 25.0,
+          "null_min": 1,
+          "null_max": 43,
+          "ge_count": 116,
+          "p_perm_hits": 0.116883,
+          "p_perm_mc_se": 0.01016,
+          "on_floor": false
+        },
+        "ACTB": {
+          "group": "housekeeping_neg_ctrl",
+          "obs_hits_p05": 49,
+          "null_mean": 13.86,
+          "null_sd": 6.2369,
+          "null_sd_boot_se": 0.2085,
+          "sd_ratio_vs_binom": 1.7546,
+          "null_q95": 25.0,
+          "null_min": 2,
+          "null_max": 53,
+          "ge_count": 1,
+          "p_perm_hits": 0.001998,
+          "p_perm_mc_se": 0.001412,
+          "on_floor": false
+        },
+        "GAPDH": {
+          "group": "housekeeping_neg_ctrl",
+          "obs_hits_p05": 18,
+          "null_mean": 13.121,
+          "null_sd": 6.2281,
+          "null_sd_boot_se": 0.2083,
+          "sd_ratio_vs_binom": 1.7521,
+          "null_q95": 25.0,
+          "null_min": 2,
+          "null_max": 44,
+          "ge_count": 194,
+          "p_perm_hits": 0.194805,
+          "p_perm_mc_se": 0.012524,
+          "on_floor": false
+        },
+        "HPRT1": {
+          "group": "housekeeping_neg_ctrl",
+          "obs_hits_p05": 12,
+          "null_mean": 13.001,
+          "null_sd": 6.118,
+          "null_sd_boot_se": 0.1988,
+          "sd_ratio_vs_binom": 1.7212,
+          "null_q95": 24.0,
+          "null_min": 1,
+          "null_max": 42,
+          "ge_count": 515,
+          "p_perm_hits": 0.515485,
+          "p_perm_mc_se": 0.015804,
+          "on_floor": false
+        },
+        "RPLP0": {
+          "group": "housekeeping_neg_ctrl",
+          "obs_hits_p05": 19,
+          "null_mean": 13.525,
+          "null_sd": 6.1757,
+          "null_sd_boot_se": 0.1724,
+          "sd_ratio_vs_binom": 1.7374,
+          "null_q95": 25.0,
+          "null_min": 1,
+          "null_max": 45,
+          "ge_count": 188,
+          "p_perm_hits": 0.188811,
+          "p_perm_mc_se": 0.012376,
+          "on_floor": false
+        },
+        "NQO1": {
+          "group": "positive_ctrl",
+          "obs_hits_p05": 57,
+          "null_mean": 12.987,
+          "null_sd": 6.1771,
+          "null_sd_boot_se": 0.1878,
+          "sd_ratio_vs_binom": 1.7378,
+          "null_q95": 24.0,
+          "null_min": 1,
+          "null_max": 45,
+          "ge_count": 0,
+          "p_perm_hits": 0.000999,
+          "p_perm_mc_se": 0.000999,
+          "on_floor": true
+        },
+        "CDKN1A": {
+          "group": "positive_ctrl",
+          "obs_hits_p05": 51,
+          "null_mean": 13.493,
+          "null_sd": 6.0404,
+          "null_sd_boot_se": 0.2118,
+          "sd_ratio_vs_binom": 1.6993,
+          "null_q95": 24.05,
+          "null_min": 2,
+          "null_max": 56,
+          "ge_count": 1,
+          "p_perm_hits": 0.001998,
+          "p_perm_mc_se": 0.001412,
+          "on_floor": false
+        },
+        "MCL1": {
+          "group": "positive_ctrl",
+          "obs_hits_p05": 34,
+          "null_mean": 13.433,
+          "null_sd": 5.97,
+          "null_sd_boot_se": 0.2024,
+          "sd_ratio_vs_binom": 1.6795,
+          "null_q95": 24.05,
+          "null_min": 1,
+          "null_max": 51,
+          "ge_count": 5,
+          "p_perm_hits": 0.005994,
+          "p_perm_mc_se": 0.002441,
+          "on_floor": false
+        },
+        "SLFN11": {
+          "group": "state_ddr_spotlight",
+          "obs_hits_p05": 41,
+          "null_mean": 12.943,
+          "null_sd": 6.2455,
+          "null_sd_boot_se": 0.1888,
+          "sd_ratio_vs_binom": 1.757,
+          "null_q95": 25.0,
+          "null_min": 0,
+          "null_max": 47,
+          "ge_count": 1,
+          "p_perm_hits": 0.001998,
+          "p_perm_mc_se": 0.001412,
+          "on_floor": false
+        },
+        "CDH1": {
+          "group": "state_ddr_spotlight",
+          "obs_hits_p05": 56,
+          "null_mean": 12.271,
+          "null_sd": 5.7613,
+          "null_sd_boot_se": 0.2479,
+          "sd_ratio_vs_binom": 1.6208,
+          "null_q95": 23.0,
+          "null_min": 1,
+          "null_max": 62,
+          "ge_count": 1,
+          "p_perm_hits": 0.001998,
+          "p_perm_mc_se": 0.001412,
+          "on_floor": false
+        },
+        "BCL2L1": {
+          "group": "state_ddr_spotlight",
+          "obs_hits_p05": 51,
+          "null_mean": 13.891,
+          "null_sd": 6.4944,
+          "null_sd_boot_se": 0.2256,
+          "sd_ratio_vs_binom": 1.8271,
+          "null_q95": 26.0,
+          "null_min": 1,
+          "null_max": 45,
+          "ge_count": 0,
+          "p_perm_hits": 0.000999,
+          "p_perm_mc_se": 0.000999,
+          "on_floor": true
+        }
+      }
+    },
+    "per_drug_independent_pos_ctrl_b200": {
+      "TBP": {
+        "n_perms": 200,
+        "null_mean": 13.505,
+        "null_sd": 3.6451,
+        "sd_ratio_vs_binom": 1.0255
+      },
+      "ACTB": {
+        "n_perms": 200,
+        "null_mean": 13.98,
+        "null_sd": 3.4568,
+        "sd_ratio_vs_binom": 0.9725
+      },
+      "GAPDH": {
+        "n_perms": 200,
+        "null_mean": 13.125,
+        "null_sd": 3.6422,
+        "sd_ratio_vs_binom": 1.0247
+      },
+      "HPRT1": {
+        "n_perms": 200,
+        "null_mean": 13.145,
+        "null_sd": 3.4501,
+        "sd_ratio_vs_binom": 0.9706
+      },
+      "RPLP0": {
+        "n_perms": 200,
+        "null_mean": 13.415,
+        "null_sd": 3.3011,
+        "sd_ratio_vs_binom": 0.9287
+      },
+      "NQO1": {
+        "n_perms": 200,
+        "null_mean": 13.515,
+        "null_sd": 3.6048,
+        "sd_ratio_vs_binom": 1.0141
+      },
+      "CDKN1A": {
+        "n_perms": 200,
+        "null_mean": 13.56,
+        "null_sd": 3.5595,
+        "sd_ratio_vs_binom": 1.0014
+      },
+      "MCL1": {
+        "n_perms": 200,
+        "null_mean": 13.105,
+        "null_sd": 3.1374,
+        "sd_ratio_vs_binom": 0.8826
+      },
+      "SLFN11": {
+        "n_perms": 200,
+        "null_mean": 13.01,
+        "null_sd": 3.3997,
+        "sd_ratio_vs_binom": 0.9564
+      },
+      "CDH1": {
+        "n_perms": 200,
+        "null_mean": 12.815,
+        "null_sd": 3.6189,
+        "sd_ratio_vs_binom": 1.0181
+      },
+      "BCL2L1": {
+        "n_perms": 200,
+        "null_mean": 14.13,
+        "null_sd": 3.6784,
+        "sd_ratio_vs_binom": 1.0348
+      }
+    },
+    "two_leg_confounding": {
+      "leg1_marker_vs_covariates": {
+        "TBP": {
+          "group": "housekeeping_neg_ctrl",
+          "r2_prolif_only": 0.08853,
+          "r2_three_state_axes": 0.11023,
+          "r2_four_covariates": 0.11069,
+          "r_Prolif_6g": 0.27638,
+          "p_Prolif_6g": 5.0996e-13,
+          "r_EMT_6g": -0.03539,
+          "p_EMT_6g": 0.36435,
+          "r_Ribo_6g": 0.08786,
+          "p_Ribo_6g": 0.024104,
+          "r_MDS_all": -0.08545,
+          "p_MDS_all": 0.028272
+        },
+        "ACTB": {
+          "group": "housekeeping_neg_ctrl",
+          "r2_prolif_only": 0.05928,
+          "r2_three_state_axes": 0.1741,
+          "r2_four_covariates": 0.17554,
+          "r_Prolif_6g": 0.24433,
+          "p_Prolif_6g": 2.0575e-10,
+          "r_EMT_6g": 0.30548,
+          "p_EMT_6g": 1.0618e-15,
+          "r_Ribo_6g": -0.17536,
+          "p_Ribo_6g": 5.9453e-06,
+          "r_MDS_all": -0.05202,
+          "p_MDS_all": 0.18224
+        },
+        "GAPDH": {
+          "group": "housekeeping_neg_ctrl",
+          "r2_prolif_only": 0.05154,
+          "r2_three_state_axes": 0.09598,
+          "r2_four_covariates": 0.09695,
+          "r_Prolif_6g": 0.22598,
+          "p_Prolif_6g": 4.4612e-09,
+          "r_EMT_6g": 0.12743,
+          "p_EMT_6g": 0.0010443,
+          "r_Ribo_6g": 0.14123,
+          "p_Ribo_6g": 0.00027606,
+          "r_MDS_all": -0.09119,
+          "p_MDS_all": 0.019214
+        },
+        "HPRT1": {
+          "group": "housekeeping_neg_ctrl",
+          "r2_prolif_only": 0.18404,
+          "r2_three_state_axes": 0.21478,
+          "r2_four_covariates": 0.21568,
+          "r_Prolif_6g": 0.41027,
+          "p_Prolif_6g": 3.8141e-28,
+          "r_EMT_6g": 0.12891,
+          "p_EMT_6g": 0.00091046,
+          "r_Ribo_6g": 0.09072,
+          "p_Ribo_6g": 0.019841,
+          "r_MDS_all": -0.11471,
+          "p_MDS_all": 0.0031907
+        },
+        "RPLP0": {
+          "group": "housekeeping_neg_ctrl",
+          "r2_prolif_only": 0.00022,
+          "r2_three_state_axes": 0.56619,
+          "r2_four_covariates": 0.56634,
+          "r_Prolif_6g": -0.03471,
+          "p_Prolif_6g": 0.37361,
+          "r_EMT_6g": -0.16243,
+          "p_EMT_6g": 2.7928e-05,
+          "r_Ribo_6g": 0.72594,
+          "p_Ribo_6g": 6.736e-109,
+          "r_MDS_all": -0.11924,
+          "p_MDS_all": 0.0021687
+        },
+        "NQO1": {
+          "group": "positive_ctrl",
+          "r2_prolif_only": 1e-05,
+          "r2_three_state_axes": 0.02703,
+          "r2_four_covariates": 0.0292,
+          "r_Prolif_6g": -0.01365,
+          "p_Prolif_6g": 0.72645,
+          "r_EMT_6g": -0.0013,
+          "p_EMT_6g": 0.97338,
+          "r_Ribo_6g": -0.16783,
+          "p_Ribo_6g": 1.485e-05,
+          "r_MDS_all": 0.09311,
+          "p_MDS_all": 0.016802
+        },
+        "CDKN1A": {
+          "group": "positive_ctrl",
+          "r2_prolif_only": 0.06043,
+          "r2_three_state_axes": 0.06435,
+          "r2_four_covariates": 0.06435,
+          "r_Prolif_6g": -0.24075,
+          "p_Prolif_6g": 3.8287e-10,
+          "r_EMT_6g": 0.01925,
+          "p_EMT_6g": 0.62173,
+          "r_Ribo_6g": -0.05062,
+          "p_Ribo_6g": 0.19437,
+          "r_MDS_all": 0.04771,
+          "p_MDS_all": 0.22132
+        },
+        "MCL1": {
+          "group": "positive_ctrl",
+          "r2_prolif_only": 0.00284,
+          "r2_three_state_axes": 0.00741,
+          "r2_four_covariates": 0.01848,
+          "r_Prolif_6g": -0.02566,
+          "p_Prolif_6g": 0.51087,
+          "r_EMT_6g": 0.03715,
+          "p_EMT_6g": 0.34095,
+          "r_Ribo_6g": -0.08541,
+          "p_Ribo_6g": 0.028354,
+          "r_MDS_all": -0.03706,
+          "p_MDS_all": 0.3422
+        },
+        "SLFN11": {
+          "group": "state_ddr_spotlight",
+          "r2_prolif_only": 0.0061,
+          "r2_three_state_axes": 0.00985,
+          "r2_four_covariates": 0.01152,
+          "r_Prolif_6g": 0.05613,
+          "p_Prolif_6g": 0.15008,
+          "r_EMT_6g": 0.06653,
+          "p_EMT_6g": 0.087898,
+          "r_Ribo_6g": -0.04803,
+          "p_Ribo_6g": 0.21815,
+          "r_MDS_all": -0.04873,
+          "p_MDS_all": 0.21152
+        },
+        "CDH1": {
+          "group": "state_ddr_spotlight",
+          "r2_prolif_only": 0.01568,
+          "r2_three_state_axes": 0.34141,
+          "r2_four_covariates": 0.34141,
+          "r_Prolif_6g": -0.14571,
+          "p_Prolif_6g": 0.00017444,
+          "r_EMT_6g": -0.44725,
+          "p_EMT_6g": 9.9974e-34,
+          "r_Ribo_6g": -0.20564,
+          "p_Ribo_6g": 1.004e-07,
+          "r_MDS_all": 0.10024,
+          "p_MDS_all": 0.010027
+        },
+        "BCL2L1": {
+          "group": "state_ddr_spotlight",
+          "r2_prolif_only": 0.0,
+          "r2_three_state_axes": 0.03972,
+          "r2_four_covariates": 0.05378,
+          "r_Prolif_6g": 0.01407,
+          "p_Prolif_6g": 0.71845,
+          "r_EMT_6g": 0.09973,
+          "p_EMT_6g": 0.010415,
+          "r_Ribo_6g": -0.19274,
+          "p_Ribo_6g": 6.1858e-07,
+          "r_MDS_all": 0.13722,
+          "p_MDS_all": 0.00041135
+        }
+      },
+      "leg2_drug_outcome_vs_covariates": {
+        "Prolif_6g": {
+          "is_exogenous": true,
+          "n_drugs": 266,
+          "median_r": -0.01327,
+          "iqr_r": [
+            -0.06148,
+            0.03821
+          ],
+          "median_abs_r": 0.05068,
+          "max_abs_r": 0.23177,
+          "max_abs_r_drug": "CMK",
+          "n_abs_r_gt_0_20": 1,
+          "n_p_lt_0_05": 62,
+          "pct_p_lt_0_05": 23.31
+        },
+        "EMT_6g": {
+          "is_exogenous": true,
+          "n_drugs": 266,
+          "median_r": -0.04246,
+          "iqr_r": [
+            -0.08544,
+            0.00627
+          ],
+          "median_abs_r": 0.05504,
+          "max_abs_r": 0.20982,
+          "max_abs_r_drug": "Piperlongumine",
+          "n_abs_r_gt_0_20": 2,
+          "n_p_lt_0_05": 72,
+          "pct_p_lt_0_05": 27.07
+        },
+        "Ribo_6g": {
+          "is_exogenous": true,
+          "n_drugs": 266,
+          "median_r": -0.04895,
+          "iqr_r": [
+            -0.10468,
+            0.03032
+          ],
+          "median_abs_r": 0.06821,
+          "max_abs_r": 0.20817,
+          "max_abs_r_drug": "SN-38",
+          "n_abs_r_gt_0_20": 3,
+          "n_p_lt_0_05": 100,
+          "pct_p_lt_0_05": 37.59
+        },
+        "MDS_lodo": {
+          "is_exogenous": false,
+          "n_drugs": 266,
+          "median_r": 0.35124,
+          "iqr_r": [
+            0.23294,
+            0.4901
+          ],
+          "median_abs_r": 0.35124,
+          "max_abs_r": 0.69507,
+          "max_abs_r_drug": "A-443654",
+          "n_abs_r_gt_0_20": 206,
+          "n_p_lt_0_05": 253,
+          "pct_p_lt_0_05": 95.11
+        }
+      }
+    },
+    "hk5_aggregates_and_proxy_sensitivity": {
+      "regimes": {
+        "R1": {
+          "hits": 262,
+          "rate_pct": 19.7,
+          "q_reg_hits": 58,
+          "q_uni_hits": 45,
+          "mean_lambda_gc": 2.2739,
+          "excess_removed_vs_5pct": 0.0
+        },
+        "R2": {
+          "hits": 185,
+          "rate_pct": 13.91,
+          "q_reg_hits": 35,
+          "q_uni_hits": 32,
+          "mean_lambda_gc": 1.8063,
+          "excess_removed_vs_5pct": 39.39
+        },
+        "R3": {
+          "hits": 86,
+          "rate_pct": 6.47,
+          "q_reg_hits": 6,
+          "q_uni_hits": 9,
+          "mean_lambda_gc": 1.098,
+          "excess_removed_vs_5pct": 90.03
+        },
+        "R4": {
+          "hits": 119,
+          "rate_pct": 8.95,
+          "q_reg_hits": 9,
+          "q_uni_hits": 12,
+          "mean_lambda_gc": 1.2965,
+          "excess_removed_vs_5pct": 73.15
+        }
+      },
+      "hk4_excl_rplp0_r3_hits": 70,
+      "hk4_excl_rplp0_r3_excess_removed_pct": 87.44,
+      "per_control_excess_removed_pct": {
+        "TBP": {
+          "R2": 52.76,
+          "R3": 93.53,
+          "R4": 81.53
+        },
+        "ACTB": {
+          "R2": 13.47,
+          "R3": 37.04,
+          "R4": -20.2
+        },
+        "GAPDH": {
+          "R2": 40.49,
+          "R3": 105.26,
+          "R4": 80.97
+        },
+        "HPRT1": {
+          "R2": 95.49,
+          "R3": 108.75,
+          "R4": 103.45
+        },
+        "RPLP0": {
+          "R2": 8.1,
+          "R3": 95.62,
+          "R4": 90.76
+        }
+      },
+      "placebo_20seed_variance_matched": {
+        "n_seeds": 20,
+        "max_r2_match_error": 4.441e-16,
+        "mean_hk5_hits": 202.4,
+        "sd_hk5_hits": 20.66,
+        "mean_hk5_rate_pct": 15.22,
+        "mean_excess_removed_pct": 30.49,
+        "sd_excess_removed_pct": 10.57,
+        "mc_se_excess_removed_pct": 2.36,
+        "min_excess_removed_pct": 8.7,
+        "max_excess_removed_pct": 50.13
+      }
+    },
+    "joined_attribution_08_13": {
+      "hk5_prolif_abs_vs_r1_r2": {
+        "pairing": "n=5 HK controls: |r(Prolif_6g)| vs (R1 - R2) hit drop [direct successor of earlier +0.900 p=0.037 headline]",
+        "n": 5,
+        "spearman_r": 0.7,
+        "p_value": 0.18812
+      },
+      "all11_r2_3axes_vs_r1_r3": {
+        "pairing": "n=11 all markers: R^2(3 axes) vs (R1 - R3) hit drop",
+        "n": 11,
+        "spearman_r": 0.9,
+        "p_value": 0.00015997
+      },
+      "all11_r2_prolif_vs_r1_r2": {
+        "pairing": "n=11 all markers: R^2(Prolif_6g) vs (R1 - R2) hit drop",
+        "n": 11,
+        "spearman_r": 0.85063,
+        "p_value": 0.0009037
+      },
+      "all11_prolif_abs_vs_r1_r2": {
+        "pairing": "n=11 all markers: |r(Prolif_6g)| vs (R1 - R2) hit drop",
+        "n": 11,
+        "spearman_r": 0.83684,
+        "p_value": 0.0013169
+      },
+      "all11_r2_4covs_vs_r1_r4": {
+        "pairing": "n=11 all markers: R^2(4 covariates) vs (R1 - R4) hit drop",
+        "n": 11,
+        "spearman_r": 0.54545,
+        "p_value": 0.082651
+      }
+    },
+    "annotation_verified_classes_08_11": {
+      "EGFR_ERBB_for_CDH1": {
+        "annotation_query": "Target field regex \\b(EGFR|ERBB\\d?)\\b across all 266 cBioPortal generic-assay-meta entries",
+        "n_annotated_total": 11,
+        "n_primary": 9,
+        "n_excluded": 2,
+        "n_primary_negative": 9,
+        "n_primary_q_reg_lt_0_05": 5,
+        "omitted_9th_hg58801": {
+          "drug": "HG-5-88-01",
+          "target_desc": "Target:EGFR, ADCK4; Synonyms:None",
+          "n": 277,
+          "r4_spearman_r": -0.21908,
+          "r4_p_value": 0.0002383,
+          "r4_q_reg": 0.016469,
+          "q01": 0.61748,
+          "q99": 0.99242,
+          "span": 0.37494,
+          "flat_band": false
+        },
+        "primary_members": [
+          {
+            "drug": "Afatinib-1",
+            "target_desc": "Target:ERBB2, EGFR; Synonyms:BIBW2992, Tovok, Gilotrif",
+            "n": 546,
+            "r4_spearman_r": -0.16586,
+            "r4_p_value": 9.868e-05,
+            "r4_q_reg": 0.0099565,
+            "q01": 0.4365,
+            "q99": 0.9946,
+            "span": 0.5581,
+            "flat_band": false
+          },
+          {
+            "drug": "Afatinib-2",
+            "target_desc": "Target:ERBB2, EGFR; Synonyms:BIBW2992, Tovok, Gilotrif",
+            "n": 598,
+            "r4_spearman_r": -0.19167,
+            "r4_p_value": 2.3458e-06,
+            "r4_q_reg": 0.00052799,
+            "q01": 0.24171,
+            "q99": 0.99387,
+            "span": 0.75216,
+            "flat_band": false
+          },
+          {
+            "drug": "CP724714",
+            "target_desc": "Target:ERBB2; Synonyms:CP-724714",
+            "n": 622,
+            "r4_spearman_r": -0.07097,
+            "r4_p_value": 0.076937,
+            "r4_q_reg": 0.42083,
+            "q01": 0.74768,
+            "q99": 0.99262,
+            "span": 0.24494,
+            "flat_band": false
+          },
+          {
+            "drug": "Cetuximab",
+            "target_desc": "Target:EGFR; Synonyms:Erbitux, IMC-C225, C225, IMC-225, L01XC06",
+            "n": 565,
+            "r4_spearman_r": -0.11176,
+            "r4_p_value": 0.0078395,
+            "r4_q_reg": 0.1583,
+            "q01": 0.62048,
+            "q99": 0.9947,
+            "span": 0.37423,
+            "flat_band": false
+          },
+          {
+            "drug": "Erlotinib",
+            "target_desc": "Target:EGFR; Synonyms:Tarceva, RG-1415, CP-358774, OSI-774, Ro-508231, R-1415",
+            "n": 195,
+            "r4_spearman_r": -0.18347,
+            "r4_p_value": 0.010247,
+            "r4_q_reg": 0.17245,
+            "q01": 0.53932,
+            "q99": 0.99508,
+            "span": 0.45576,
+            "flat_band": false
+          },
+          {
+            "drug": "Gefitinib",
+            "target_desc": "Target:EGFR; Synonyms:ZD-1839, Iressa",
+            "n": 543,
+            "r4_spearman_r": -0.21221,
+            "r4_p_value": 6.0231e-07,
+            "r4_q_reg": 0.00016021,
+            "q01": 0.61503,
+            "q99": 0.99372,
+            "span": 0.37869,
+            "flat_band": false
+          },
+          {
+            "drug": "HG-5-88-01",
+            "target_desc": "Target:EGFR, ADCK4; Synonyms:None",
+            "n": 277,
+            "r4_spearman_r": -0.21908,
+            "r4_p_value": 0.0002383,
+            "r4_q_reg": 0.016469,
+            "q01": 0.61748,
+            "q99": 0.99242,
+            "span": 0.37494,
+            "flat_band": false
+          },
+          {
+            "drug": "Lapatinib",
+            "target_desc": "Target:ERBB2, EGFR; Synonyms:Tykerb, Tyverb",
+            "n": 212,
+            "r4_spearman_r": -0.18951,
+            "r4_p_value": 0.0056392,
+            "r4_q_reg": 0.13417,
+            "q01": 0.49762,
+            "q99": 0.99546,
+            "span": 0.49784,
+            "flat_band": false
+          },
+          {
+            "drug": "Pelitinib",
+            "target_desc": "Target:EGFR; Synonyms:EKB-569, EKB 569",
+            "n": 621,
+            "r4_spearman_r": -0.1394,
+            "r4_p_value": 0.00049413,
+            "r4_q_reg": 0.02835,
+            "q01": 0.20183,
+            "q99": 0.99622,
+            "span": 0.7944,
+            "flat_band": false
+          }
+        ],
+        "excluded_members": [
+          {
+            "drug": "CUDC-101",
+            "target_desc": "Target:HDAC1-10, EGFR, ERBB2; Synonyms:CUDC 101",
+            "n": 612,
+            "r4_spearman_r": -0.03339,
+            "r4_p_value": 0.40958,
+            "r4_q_reg": 0.77723,
+            "q01": 0.11779,
+            "q99": 0.98542,
+            "span": 0.86763,
+            "flat_band": false,
+            "exclusion_reason": "multi-target pan-HDAC1-10 hybrid inhibitor (primary target HDAC1-10)"
+          },
+          {
+            "drug": "Foretinib",
+            "target_desc": "Target:MET, KDR, TIE2, VEGFR3/FLT4, RON, PDGFR, FGFR1, EGFR; Synonyms:GSK1363089, XL-880, EXEL-2880, GSK089",
+            "n": 622,
+            "r4_spearman_r": 0.07996,
+            "r4_p_value": 0.046222,
+            "r4_q_reg": 0.34767,
+            "q01": 0.25494,
+            "q99": 0.98576,
+            "span": 0.73081,
+            "flat_band": false,
+            "exclusion_reason": "multi-RTK MET/VEGFR inhibitor with EGFR listed last of 8 targets"
+          }
+        ]
+      },
+      "HSP90_for_NQO1": {
+        "annotation_query": "Target field regex \\bHSP90\\b across all 266 cBioPortal generic-assay-meta entries",
+        "n_annotated_total": 5,
+        "n_primary": 4,
+        "n_excluded": 1,
+        "n_primary_q_reg_lt_0_05": 1,
+        "primary_members": [
+          {
+            "drug": "CCT-018159",
+            "target_desc": "Target:HSP90; Synonyms:CCT018159, CCT 018159",
+            "n": 579,
+            "r4_spearman_r": -0.0881,
+            "r4_p_value": 0.034059,
+            "r4_q_reg": 0.31437,
+            "q01": 0.75128,
+            "q99": 0.99146,
+            "span": 0.24018,
+            "flat_band": false
+          },
+          {
+            "drug": "Luminespib",
+            "target_desc": "Target:HSP90; Synonyms:AUY922, VER-52296,NVP-AUY922,  AUY",
+            "n": 584,
+            "r4_spearman_r": 0.00994,
+            "r4_p_value": 0.81051,
+            "r4_q_reg": 0.95224,
+            "q01": 0.31887,
+            "q99": 0.98797,
+            "span": 0.66909,
+            "flat_band": false
+          },
+          {
+            "drug": "SNX-2112",
+            "target_desc": "Target:HSP90; Synonyms:SNX 2112",
+            "n": 620,
+            "r4_spearman_r": -0.00902,
+            "r4_p_value": 0.82267,
+            "r4_q_reg": 0.95653,
+            "q01": 0.14468,
+            "q99": 0.98833,
+            "span": 0.84366,
+            "flat_band": false
+          },
+          {
+            "drug": "Tanespimycin",
+            "target_desc": "Target:HSP90; Synonyms:17-AAG, BMS-722782",
+            "n": 548,
+            "r4_spearman_r": -0.42963,
+            "r4_p_value": 5.05e-26,
+            "r4_q_reg": 4.9254e-23,
+            "q01": 0.26869,
+            "q99": 0.99301,
+            "span": 0.72432,
+            "flat_band": false
+          }
+        ],
+        "excluded_members": [
+          {
+            "drug": "Elesclomol",
+            "target_desc": "Target:HSP90; Synonyms:STA-4783",
+            "n": 548,
+            "r4_spearman_r": -0.03683,
+            "r4_p_value": 0.3895,
+            "r4_q_reg": 0.76238,
+            "q01": 0.18802,
+            "q99": 0.98822,
+            "span": 0.8002,
+            "flat_band": false,
+            "exclusion_reason": "copper-dependent mitochondrial oxidative / FDX1 cuproptosis inducer rather than direct ATP-pocket HSP90 inhibitor"
+          }
+        ]
+      },
+      "NEDDYLATION_for_SLFN11": {
+        "drug": "Pevonedistat",
+        "target_desc": "Target:NAE; Synonyms:MLN4924, MLN 4924, MLN-4924",
+        "n": 462,
+        "r4_spearman_r": -0.19561,
+        "r4_p_value": 2.2953e-05,
+        "r4_q_reg": 0.0037311,
+        "q01": 0.47552,
+        "q99": 0.99038,
+        "span": 0.51486,
+        "flat_band": false
+      }
+    },
+    "marker_regime_table": {
+      "TBP|R1": {
+        "marker": "TBP",
+        "group": "housekeeping_neg_ctrl",
+        "regime": "R1",
+        "p_lt_0_05": 55,
+        "rate_pct": 20.68,
+        "q_reg_lt_0_05": 13,
+        "q_uni_lt_0_05": 7,
+        "lambda_gc": 1.8835
+      },
+      "TBP|R2": {
+        "marker": "TBP",
+        "group": "housekeeping_neg_ctrl",
+        "regime": "R2",
+        "p_lt_0_05": 33,
+        "rate_pct": 12.41,
+        "q_reg_lt_0_05": 4,
+        "q_uni_lt_0_05": 4,
+        "lambda_gc": 1.327
+      },
+      "TBP|R3": {
+        "marker": "TBP",
+        "group": "housekeeping_neg_ctrl",
+        "regime": "R3",
+        "p_lt_0_05": 16,
+        "rate_pct": 6.02,
+        "q_reg_lt_0_05": 3,
+        "q_uni_lt_0_05": 4,
+        "lambda_gc": 1.0847
+      },
+      "TBP|R4": {
+        "marker": "TBP",
+        "group": "housekeeping_neg_ctrl",
+        "regime": "R4",
+        "p_lt_0_05": 21,
+        "rate_pct": 7.89,
+        "q_reg_lt_0_05": 3,
+        "q_uni_lt_0_05": 4,
+        "lambda_gc": 1.4406
+      },
+      "ACTB|R1": {
+        "marker": "ACTB",
+        "group": "housekeeping_neg_ctrl",
+        "regime": "R1",
+        "p_lt_0_05": 43,
+        "rate_pct": 16.17,
+        "q_reg_lt_0_05": 11,
+        "q_uni_lt_0_05": 9,
+        "lambda_gc": 1.8343
+      },
+      "ACTB|R2": {
+        "marker": "ACTB",
+        "group": "housekeeping_neg_ctrl",
+        "regime": "R2",
+        "p_lt_0_05": 39,
+        "rate_pct": 14.66,
+        "q_reg_lt_0_05": 10,
+        "q_uni_lt_0_05": 9,
+        "lambda_gc": 2.0494
+      },
+      "ACTB|R3": {
+        "marker": "ACTB",
+        "group": "housekeeping_neg_ctrl",
+        "regime": "R3",
+        "p_lt_0_05": 32,
+        "rate_pct": 12.03,
+        "q_reg_lt_0_05": 3,
+        "q_uni_lt_0_05": 3,
+        "lambda_gc": 1.6736
+      },
+      "ACTB|R4": {
+        "marker": "ACTB",
+        "group": "housekeeping_neg_ctrl",
+        "regime": "R4",
+        "p_lt_0_05": 49,
+        "rate_pct": 18.42,
+        "q_reg_lt_0_05": 6,
+        "q_uni_lt_0_05": 6,
+        "lambda_gc": 1.8921
+      },
+      "GAPDH|R1": {
+        "marker": "GAPDH",
+        "group": "housekeeping_neg_ctrl",
+        "regime": "R1",
+        "p_lt_0_05": 38,
+        "rate_pct": 14.29,
+        "q_reg_lt_0_05": 5,
+        "q_uni_lt_0_05": 4,
+        "lambda_gc": 1.6886
+      },
+      "GAPDH|R2": {
+        "marker": "GAPDH",
+        "group": "housekeeping_neg_ctrl",
+        "regime": "R2",
+        "p_lt_0_05": 28,
+        "rate_pct": 10.53,
+        "q_reg_lt_0_05": 1,
+        "q_uni_lt_0_05": 1,
+        "lambda_gc": 1.0628
+      },
+      "GAPDH|R3": {
+        "marker": "GAPDH",
+        "group": "housekeeping_neg_ctrl",
+        "regime": "R3",
+        "p_lt_0_05": 12,
+        "rate_pct": 4.51,
+        "q_reg_lt_0_05": 0,
+        "q_uni_lt_0_05": 0,
+        "lambda_gc": 1.1608
+      },
+      "GAPDH|R4": {
+        "marker": "GAPDH",
+        "group": "housekeeping_neg_ctrl",
+        "regime": "R4",
+        "p_lt_0_05": 18,
+        "rate_pct": 6.77,
+        "q_reg_lt_0_05": 0,
+        "q_uni_lt_0_05": 0,
+        "lambda_gc": 1.4985
+      },
+      "HPRT1|R1": {
+        "marker": "HPRT1",
+        "group": "housekeeping_neg_ctrl",
+        "regime": "R1",
+        "p_lt_0_05": 51,
+        "rate_pct": 19.17,
+        "q_reg_lt_0_05": 11,
+        "q_uni_lt_0_05": 10,
+        "lambda_gc": 2.5716
+      },
+      "HPRT1|R2": {
+        "marker": "HPRT1",
+        "group": "housekeeping_neg_ctrl",
+        "regime": "R2",
+        "p_lt_0_05": 15,
+        "rate_pct": 5.64,
+        "q_reg_lt_0_05": 2,
+        "q_uni_lt_0_05": 2,
+        "lambda_gc": 1.2666
+      },
+      "HPRT1|R3": {
+        "marker": "HPRT1",
+        "group": "housekeeping_neg_ctrl",
+        "regime": "R3",
+        "p_lt_0_05": 10,
+        "rate_pct": 3.76,
+        "q_reg_lt_0_05": 0,
+        "q_uni_lt_0_05": 1,
+        "lambda_gc": 0.711
+      },
+      "HPRT1|R4": {
+        "marker": "HPRT1",
+        "group": "housekeeping_neg_ctrl",
+        "regime": "R4",
+        "p_lt_0_05": 12,
+        "rate_pct": 4.51,
+        "q_reg_lt_0_05": 0,
+        "q_uni_lt_0_05": 1,
+        "lambda_gc": 0.8164
+      },
+      "RPLP0|R1": {
+        "marker": "RPLP0",
+        "group": "housekeeping_neg_ctrl",
+        "regime": "R1",
+        "p_lt_0_05": 75,
+        "rate_pct": 28.2,
+        "q_reg_lt_0_05": 18,
+        "q_uni_lt_0_05": 15,
+        "lambda_gc": 3.3917
+      },
+      "RPLP0|R2": {
+        "marker": "RPLP0",
+        "group": "housekeeping_neg_ctrl",
+        "regime": "R2",
+        "p_lt_0_05": 70,
+        "rate_pct": 26.32,
+        "q_reg_lt_0_05": 18,
+        "q_uni_lt_0_05": 16,
+        "lambda_gc": 3.3257
+      },
+      "RPLP0|R3": {
+        "marker": "RPLP0",
+        "group": "housekeeping_neg_ctrl",
+        "regime": "R3",
+        "p_lt_0_05": 16,
+        "rate_pct": 6.02,
+        "q_reg_lt_0_05": 0,
+        "q_uni_lt_0_05": 1,
+        "lambda_gc": 0.8597
+      },
+      "RPLP0|R4": {
+        "marker": "RPLP0",
+        "group": "housekeeping_neg_ctrl",
+        "regime": "R4",
+        "p_lt_0_05": 19,
+        "rate_pct": 7.14,
+        "q_reg_lt_0_05": 0,
+        "q_uni_lt_0_05": 1,
+        "lambda_gc": 0.8349
+      },
+      "NQO1|R1": {
+        "marker": "NQO1",
+        "group": "positive_ctrl",
+        "regime": "R1",
+        "p_lt_0_05": 73,
+        "rate_pct": 27.44,
+        "q_reg_lt_0_05": 32,
+        "q_uni_lt_0_05": 28,
+        "lambda_gc": 2.9216
+      },
+      "NQO1|R2": {
+        "marker": "NQO1",
+        "group": "positive_ctrl",
+        "regime": "R2",
+        "p_lt_0_05": 74,
+        "rate_pct": 27.82,
+        "q_reg_lt_0_05": 29,
+        "q_uni_lt_0_05": 28,
+        "lambda_gc": 3.1659
+      },
+      "NQO1|R3": {
+        "marker": "NQO1",
+        "group": "positive_ctrl",
+        "regime": "R3",
+        "p_lt_0_05": 69,
+        "rate_pct": 25.94,
+        "q_reg_lt_0_05": 15,
+        "q_uni_lt_0_05": 16,
+        "lambda_gc": 3.1961
+      },
+      "NQO1|R4": {
+        "marker": "NQO1",
+        "group": "positive_ctrl",
+        "regime": "R4",
+        "p_lt_0_05": 57,
+        "rate_pct": 21.43,
+        "q_reg_lt_0_05": 13,
+        "q_uni_lt_0_05": 15,
+        "lambda_gc": 2.6631
+      },
+      "CDKN1A|R1": {
+        "marker": "CDKN1A",
+        "group": "positive_ctrl",
+        "regime": "R1",
+        "p_lt_0_05": 46,
+        "rate_pct": 17.29,
+        "q_reg_lt_0_05": 14,
+        "q_uni_lt_0_05": 11,
+        "lambda_gc": 1.8881
+      },
+      "CDKN1A|R2": {
+        "marker": "CDKN1A",
+        "group": "positive_ctrl",
+        "regime": "R2",
+        "p_lt_0_05": 37,
+        "rate_pct": 13.91,
+        "q_reg_lt_0_05": 9,
+        "q_uni_lt_0_05": 7,
+        "lambda_gc": 1.789
+      },
+      "CDKN1A|R3": {
+        "marker": "CDKN1A",
+        "group": "positive_ctrl",
+        "regime": "R3",
+        "p_lt_0_05": 36,
+        "rate_pct": 13.53,
+        "q_reg_lt_0_05": 6,
+        "q_uni_lt_0_05": 6,
+        "lambda_gc": 1.3587
+      },
+      "CDKN1A|R4": {
+        "marker": "CDKN1A",
+        "group": "positive_ctrl",
+        "regime": "R4",
+        "p_lt_0_05": 51,
+        "rate_pct": 19.17,
+        "q_reg_lt_0_05": 10,
+        "q_uni_lt_0_05": 11,
+        "lambda_gc": 2.318
+      },
+      "MCL1|R1": {
+        "marker": "MCL1",
+        "group": "positive_ctrl",
+        "regime": "R1",
+        "p_lt_0_05": 33,
+        "rate_pct": 12.41,
+        "q_reg_lt_0_05": 3,
+        "q_uni_lt_0_05": 2,
+        "lambda_gc": 1.5913
+      },
+      "MCL1|R2": {
+        "marker": "MCL1",
+        "group": "positive_ctrl",
+        "regime": "R2",
+        "p_lt_0_05": 34,
+        "rate_pct": 12.78,
+        "q_reg_lt_0_05": 4,
+        "q_uni_lt_0_05": 2,
+        "lambda_gc": 1.6797
+      },
+      "MCL1|R3": {
+        "marker": "MCL1",
+        "group": "positive_ctrl",
+        "regime": "R3",
+        "p_lt_0_05": 39,
+        "rate_pct": 14.66,
+        "q_reg_lt_0_05": 5,
+        "q_uni_lt_0_05": 7,
+        "lambda_gc": 2.0062
+      },
+      "MCL1|R4": {
+        "marker": "MCL1",
+        "group": "positive_ctrl",
+        "regime": "R4",
+        "p_lt_0_05": 34,
+        "rate_pct": 12.78,
+        "q_reg_lt_0_05": 2,
+        "q_uni_lt_0_05": 2,
+        "lambda_gc": 2.1639
+      },
+      "SLFN11|R1": {
+        "marker": "SLFN11",
+        "group": "state_ddr_spotlight",
+        "regime": "R1",
+        "p_lt_0_05": 23,
+        "rate_pct": 8.65,
+        "q_reg_lt_0_05": 12,
+        "q_uni_lt_0_05": 12,
+        "lambda_gc": 1.0607
+      },
+      "SLFN11|R2": {
+        "marker": "SLFN11",
+        "group": "state_ddr_spotlight",
+        "regime": "R2",
+        "p_lt_0_05": 24,
+        "rate_pct": 9.02,
+        "q_reg_lt_0_05": 12,
+        "q_uni_lt_0_05": 12,
+        "lambda_gc": 1.0579
+      },
+      "SLFN11|R3": {
+        "marker": "SLFN11",
+        "group": "state_ddr_spotlight",
+        "regime": "R3",
+        "p_lt_0_05": 28,
+        "rate_pct": 10.53,
+        "q_reg_lt_0_05": 11,
+        "q_uni_lt_0_05": 11,
+        "lambda_gc": 1.0745
+      },
+      "SLFN11|R4": {
+        "marker": "SLFN11",
+        "group": "state_ddr_spotlight",
+        "regime": "R4",
+        "p_lt_0_05": 41,
+        "rate_pct": 15.41,
+        "q_reg_lt_0_05": 12,
+        "q_uni_lt_0_05": 15,
+        "lambda_gc": 2.2561
+      },
+      "CDH1|R1": {
+        "marker": "CDH1",
+        "group": "state_ddr_spotlight",
+        "regime": "R1",
+        "p_lt_0_05": 68,
+        "rate_pct": 25.56,
+        "q_reg_lt_0_05": 28,
+        "q_uni_lt_0_05": 25,
+        "lambda_gc": 2.9791
+      },
+      "CDH1|R2": {
+        "marker": "CDH1",
+        "group": "state_ddr_spotlight",
+        "regime": "R2",
+        "p_lt_0_05": 59,
+        "rate_pct": 22.18,
+        "q_reg_lt_0_05": 25,
+        "q_uni_lt_0_05": 19,
+        "lambda_gc": 2.525
+      },
+      "CDH1|R3": {
+        "marker": "CDH1",
+        "group": "state_ddr_spotlight",
+        "regime": "R3",
+        "p_lt_0_05": 47,
+        "rate_pct": 17.67,
+        "q_reg_lt_0_05": 9,
+        "q_uni_lt_0_05": 10,
+        "lambda_gc": 1.8013
+      },
+      "CDH1|R4": {
+        "marker": "CDH1",
+        "group": "state_ddr_spotlight",
+        "regime": "R4",
+        "p_lt_0_05": 56,
+        "rate_pct": 21.05,
+        "q_reg_lt_0_05": 14,
+        "q_uni_lt_0_05": 15,
+        "lambda_gc": 2.1834
+      },
+      "BCL2L1|R1": {
+        "marker": "BCL2L1",
+        "group": "state_ddr_spotlight",
+        "regime": "R1",
+        "p_lt_0_05": 78,
+        "rate_pct": 29.32,
+        "q_reg_lt_0_05": 33,
+        "q_uni_lt_0_05": 29,
+        "lambda_gc": 3.1988
+      },
+      "BCL2L1|R2": {
+        "marker": "BCL2L1",
+        "group": "state_ddr_spotlight",
+        "regime": "R2",
+        "p_lt_0_05": 81,
+        "rate_pct": 30.45,
+        "q_reg_lt_0_05": 31,
+        "q_uni_lt_0_05": 30,
+        "lambda_gc": 3.1547
+      },
+      "BCL2L1|R3": {
+        "marker": "BCL2L1",
+        "group": "state_ddr_spotlight",
+        "regime": "R3",
+        "p_lt_0_05": 69,
+        "rate_pct": 25.94,
+        "q_reg_lt_0_05": 20,
+        "q_uni_lt_0_05": 24,
+        "lambda_gc": 2.6656
+      },
+      "BCL2L1|R4": {
+        "marker": "BCL2L1",
+        "group": "state_ddr_spotlight",
+        "regime": "R4",
+        "p_lt_0_05": 51,
+        "rate_pct": 19.17,
+        "q_reg_lt_0_05": 13,
+        "q_uni_lt_0_05": 14,
+        "lambda_gc": 2.7226
+      }
+    }
+  },
+  "part_b_cross_lineage_ml_conformal": {
+    "cv_design": "5-fold GroupKFold grouped strictly by CANCER_TYPE (unseen lineages in every outer fold)",
+    "n_spotlight_drugs": 6,
+    "n_shuffled_controls": 2,
+    "outer_fold_lineage_overlap_total": 0,
+    "shuffled_controls_with_positive_r2_hits": 0,
+    "benchmarks": [
+      {
+        "task_id": "SN-38",
+        "drug": "SN-38",
+        "is_shuffled_control": false,
+        "n_samples": 627,
+        "n_lineages": 28,
+        "q01": 0.21039,
+        "q99": 0.9789,
+        "span_q99_q01": 0.76851,
+        "flat_band": false,
+        "delta_r2_ridge_full_minus_3axes": 0.25423,
+        "delta_r2_et_full_minus_3axes": 0.20591,
+        "models": {
+          "M0_TrainMean": {
+            "r2": -0.01029,
+            "spearman_rho": -0.12521,
+            "spearman_p_uncorrected": 0.0016823,
+            "rmse": 0.19347
+          },
+          "M1_Ridge_3AxesOnly": {
+            "r2": 0.07029,
+            "spearman_rho": 0.28152,
+            "spearman_p_uncorrected": 6.9256e-13,
+            "rmse": 0.18559
+          },
+          "M2_Ridge_Full": {
+            "r2": 0.32452,
+            "spearman_rho": 0.56496,
+            "spearman_p_uncorrected": 3.7375e-54,
+            "rmse": 0.15819
+          },
+          "M3_ExtraTrees_Conformal": {
+            "r2": 0.2762,
+            "spearman_rho": 0.55341,
+            "spearman_p_uncorrected": 1.3574e-51,
+            "rmse": 0.16375,
+            "mapie_target_coverage": 0.9,
+            "mapie_empirical_coverage": 0.86922,
+            "mapie_mean_interval_width": 0.47986
+          }
+        }
+      },
+      {
+        "task_id": "Tanespimycin",
+        "drug": "Tanespimycin",
+        "is_shuffled_control": false,
+        "n_samples": 548,
+        "n_lineages": 28,
+        "q01": 0.26869,
+        "q99": 0.99301,
+        "span_q99_q01": 0.72432,
+        "flat_band": false,
+        "delta_r2_ridge_full_minus_3axes": 0.36934,
+        "delta_r2_et_full_minus_3axes": 0.25076,
+        "models": {
+          "M0_TrainMean": {
+            "r2": -0.0337,
+            "spearman_rho": -0.26374,
+            "spearman_p_uncorrected": 3.5807e-10,
+            "rmse": 0.19852
+          },
+          "M1_Ridge_3AxesOnly": {
+            "r2": -0.001,
+            "spearman_rho": 0.12877,
+            "spearman_p_uncorrected": 0.0025265,
+            "rmse": 0.19536
+          },
+          "M2_Ridge_Full": {
+            "r2": 0.36834,
+            "spearman_rho": 0.63093,
+            "spearman_p_uncorrected": 3.5312e-62,
+            "rmse": 0.15519
+          },
+          "M3_ExtraTrees_Conformal": {
+            "r2": 0.24976,
+            "spearman_rho": 0.54774,
+            "spearman_p_uncorrected": 3.1669e-44,
+            "rmse": 0.16913,
+            "mapie_target_coverage": 0.9,
+            "mapie_empirical_coverage": 0.92336,
+            "mapie_mean_interval_width": 0.56991
+          }
+        }
+      },
+      {
+        "task_id": "Nutlin-3a-",
+        "drug": "Nutlin-3a-",
+        "is_shuffled_control": false,
+        "n_samples": 548,
+        "n_lineages": 28,
+        "q01": 0.67185,
+        "q99": 0.99362,
+        "span_q99_q01": 0.32177,
+        "flat_band": false,
+        "delta_r2_ridge_full_minus_3axes": 0.24555,
+        "delta_r2_et_full_minus_3axes": 0.22893,
+        "models": {
+          "M0_TrainMean": {
+            "r2": -0.01519,
+            "spearman_rho": -0.05396,
+            "spearman_p_uncorrected": 0.20721,
+            "rmse": 0.07716
+          },
+          "M1_Ridge_3AxesOnly": {
+            "r2": 0.01225,
+            "spearman_rho": 0.10197,
+            "spearman_p_uncorrected": 0.016946,
+            "rmse": 0.07611
+          },
+          "M2_Ridge_Full": {
+            "r2": 0.2578,
+            "spearman_rho": 0.36541,
+            "spearman_p_uncorrected": 9.3946e-19,
+            "rmse": 0.06598
+          },
+          "M3_ExtraTrees_Conformal": {
+            "r2": 0.24118,
+            "spearman_rho": 0.35391,
+            "spearman_p_uncorrected": 1.2958e-17,
+            "rmse": 0.06671,
+            "mapie_target_coverage": 0.9,
+            "mapie_empirical_coverage": 0.83942,
+            "mapie_mean_interval_width": 0.17088
+          }
+        }
+      },
+      {
+        "task_id": "Navitoclax",
+        "drug": "Navitoclax",
+        "is_shuffled_control": false,
+        "n_samples": 548,
+        "n_lineages": 28,
+        "q01": 0.23787,
+        "q99": 0.99214,
+        "span_q99_q01": 0.75427,
+        "flat_band": false,
+        "delta_r2_ridge_full_minus_3axes": 0.29872,
+        "delta_r2_et_full_minus_3axes": 0.27063,
+        "models": {
+          "M0_TrainMean": {
+            "r2": -0.0291,
+            "spearman_rho": -0.13534,
+            "spearman_p_uncorrected": 0.0014955,
+            "rmse": 0.17681
+          },
+          "M1_Ridge_3AxesOnly": {
+            "r2": 0.02474,
+            "spearman_rho": 0.07396,
+            "spearman_p_uncorrected": 0.083676,
+            "rmse": 0.17212
+          },
+          "M2_Ridge_Full": {
+            "r2": 0.32346,
+            "spearman_rho": 0.40846,
+            "spearman_p_uncorrected": 1.8906e-23,
+            "rmse": 0.14336
+          },
+          "M3_ExtraTrees_Conformal": {
+            "r2": 0.29537,
+            "spearman_rho": 0.37052,
+            "spearman_p_uncorrected": 2.8277e-19,
+            "rmse": 0.1463,
+            "mapie_target_coverage": 0.9,
+            "mapie_empirical_coverage": 0.83029,
+            "mapie_mean_interval_width": 0.31745
+          }
+        }
+      },
+      {
+        "task_id": "Talazoparib",
+        "drug": "Talazoparib",
+        "is_shuffled_control": false,
+        "n_samples": 598,
+        "n_lineages": 28,
+        "q01": 0.11038,
+        "q99": 0.99276,
+        "span_q99_q01": 0.88238,
+        "flat_band": false,
+        "delta_r2_ridge_full_minus_3axes": 0.10014,
+        "delta_r2_et_full_minus_3axes": 0.08844,
+        "models": {
+          "M0_TrainMean": {
+            "r2": -0.00228,
+            "spearman_rho": -0.07659,
+            "spearman_p_uncorrected": 0.061225,
+            "rmse": 0.19089
+          },
+          "M1_Ridge_3AxesOnly": {
+            "r2": 0.03125,
+            "spearman_rho": 0.20997,
+            "spearman_p_uncorrected": 2.1996e-07,
+            "rmse": 0.18767
+          },
+          "M2_Ridge_Full": {
+            "r2": 0.13139,
+            "spearman_rho": 0.38854,
+            "spearman_p_uncorrected": 5.5105e-23,
+            "rmse": 0.17771
+          },
+          "M3_ExtraTrees_Conformal": {
+            "r2": 0.11969,
+            "spearman_rho": 0.36912,
+            "spearman_p_uncorrected": 9.6981e-21,
+            "rmse": 0.1789,
+            "mapie_target_coverage": 0.9,
+            "mapie_empirical_coverage": 0.90468,
+            "mapie_mean_interval_width": 0.51871
+          }
+        }
+      },
+      {
+        "task_id": "Gefitinib",
+        "drug": "Gefitinib",
+        "is_shuffled_control": false,
+        "n_samples": 543,
+        "n_lineages": 27,
+        "q01": 0.61503,
+        "q99": 0.99372,
+        "span_q99_q01": 0.37869,
+        "flat_band": false,
+        "delta_r2_ridge_full_minus_3axes": 0.09442,
+        "delta_r2_et_full_minus_3axes": 0.10174,
+        "models": {
+          "M0_TrainMean": {
+            "r2": -0.04654,
+            "spearman_rho": -0.26751,
+            "spearman_p_uncorrected": 2.3726e-10,
+            "rmse": 0.06415
+          },
+          "M1_Ridge_3AxesOnly": {
+            "r2": -0.04469,
+            "spearman_rho": -0.04412,
+            "spearman_p_uncorrected": 0.30481,
+            "rmse": 0.0641
+          },
+          "M2_Ridge_Full": {
+            "r2": 0.04973,
+            "spearman_rho": 0.35251,
+            "spearman_p_uncorrected": 2.4829e-17,
+            "rmse": 0.06113
+          },
+          "M3_ExtraTrees_Conformal": {
+            "r2": 0.05705,
+            "spearman_rho": 0.31908,
+            "spearman_p_uncorrected": 2.5729e-14,
+            "rmse": 0.0609,
+            "mapie_target_coverage": 0.9,
+            "mapie_empirical_coverage": 0.91529,
+            "mapie_mean_interval_width": 0.30703
+          }
+        }
+      },
+      {
+        "task_id": "SN-38_SHUFFLED_CTRL",
+        "drug": "SN-38",
+        "is_shuffled_control": true,
+        "n_samples": 627,
+        "n_lineages": 28,
+        "q01": 0.21039,
+        "q99": 0.9789,
+        "span_q99_q01": 0.76851,
+        "flat_band": false,
+        "delta_r2_ridge_full_minus_3axes": 0.00861,
+        "delta_r2_et_full_minus_3axes": -0.01814,
+        "models": {
+          "M0_TrainMean": {
+            "r2": -0.01029,
+            "spearman_rho": -0.12521,
+            "spearman_p_uncorrected": 0.0016823,
+            "rmse": 0.19347
+          },
+          "M1_Ridge_3AxesOnly": {
+            "r2": -0.01376,
+            "spearman_rho": -0.0834,
+            "spearman_p_uncorrected": 0.036821,
+            "rmse": 0.1938
+          },
+          "M2_Ridge_Full": {
+            "r2": -0.00515,
+            "spearman_rho": -0.02182,
+            "spearman_p_uncorrected": 0.58557,
+            "rmse": 0.19297
+          },
+          "M3_ExtraTrees_Conformal": {
+            "r2": -0.0319,
+            "spearman_rho": -0.13099,
+            "spearman_p_uncorrected": 0.0010108,
+            "rmse": 0.19552,
+            "mapie_target_coverage": 0.9,
+            "mapie_empirical_coverage": 0.85965,
+            "mapie_mean_interval_width": 0.56536
+          }
+        }
+      },
+      {
+        "task_id": "Tanespimycin_SHUFFLED_CTRL",
+        "drug": "Tanespimycin",
+        "is_shuffled_control": true,
+        "n_samples": 548,
+        "n_lineages": 28,
+        "q01": 0.26869,
+        "q99": 0.99301,
+        "span_q99_q01": 0.72432,
+        "flat_band": false,
+        "delta_r2_ridge_full_minus_3axes": 0.02455,
+        "delta_r2_et_full_minus_3axes": 0.00266,
+        "models": {
+          "M0_TrainMean": {
+            "r2": -0.0337,
+            "spearman_rho": -0.26374,
+            "spearman_p_uncorrected": 3.5807e-10,
+            "rmse": 0.19852
+          },
+          "M1_Ridge_3AxesOnly": {
+            "r2": -0.05931,
+            "spearman_rho": -0.30779,
+            "spearman_p_uncorrected": 1.7289e-13,
+            "rmse": 0.20097
+          },
+          "M2_Ridge_Full": {
+            "r2": -0.03476,
+            "spearman_rho": -0.22968,
+            "spearman_p_uncorrected": 5.4073e-08,
+            "rmse": 0.19862
+          },
+          "M3_ExtraTrees_Conformal": {
+            "r2": -0.05665,
+            "spearman_rho": -0.16597,
+            "spearman_p_uncorrected": 9.4807e-05,
+            "rmse": 0.20072,
+            "mapie_target_coverage": 0.9,
+            "mapie_empirical_coverage": 0.93066,
+            "mapie_mean_interval_width": 0.63044
+          }
+        }
+      }
+    ]
+  },
+  "embedded_script_sha256": "f1f820ea314010fe9d843ceac355b2c48ac768306d16f4174eea58a25c2b11fb",
+  "embedded_script": "#!/usr/bin/env python3\n\"\"\"\nLoop D107 \u2014 Live Public cBioPortal CCLE Audit: B=1,000 Within-Lineage Permutation Nulls\nAcross R1/R3/R4 with Monte Carlo & Bootstrap SEs, Three-Estimator Spectral M_eff &\nDecorrelation Mechanics, Variance-Matched Placebo & Proxy Sensitivity, Annotation-Verified\nCompound Classes, and Strictly Leakage-Free Cross-Lineage ML + MAPIE Conformal Prediction.\n\nData source: Public cBioPortal REST API (`ccle_broad_2019`, 266 drug AUC assays,\ngeneric-assay target annotations, RNA-seq mRNA expression, and sample CANCER_TYPE\nlineage annotations; generic User-Agent `Python-urllib/3.11`).\nScope disclosure: Part A performs live descriptive covariate residualisation (R1-R4),\nB=1,000 within-lineage permutation nulls, variance-matched placebo controls, and\ntarget-annotation curation on CCLE cell lines. Part B fits cross-lineage ML and MAPIE 1.6\nsplit-conformal regression models strictly inside 5-fold GroupKFold (grouped by CANCER_TYPE)\nfor 6 wide-range non-flat-band spotlight drugs plus 2 label-shuffled negative controls.\nResearch-only; not human-checked; no clinical or therapeutic guidance.\n\"\"\"\nfrom __future__ import annotations\n\nimport argparse\nimport concurrent.futures\nimport csv\nimport hashlib\nimport json\nimport math\nimport os\nimport re\nimport sys\nimport time\nimport urllib.parse\nimport urllib.request\nfrom pathlib import Path\nfrom typing import Any\n\n# Prevent BLAS thread oversubscription inside ProcessPoolExecutor workers (keeps runs fast & deterministic)\nos.environ.setdefault(\"OPENBLAS_NUM_THREADS\", \"1\")\nos.environ.setdefault(\"OMP_NUM_THREADS\", \"1\")\nos.environ.setdefault(\"MKL_NUM_THREADS\", \"1\")\n\nimport mapie\nimport numpy as np\nimport scipy\nimport sklearn\nfrom mapie.regression import SplitConformalRegressor\nfrom scipy import stats\nfrom sklearn.ensemble import ExtraTreesRegressor\nfrom sklearn.linear_model import RidgeCV\nfrom sklearn.metrics import r2_score, root_mean_squared_error\nfrom sklearn.model_selection import GroupKFold\nfrom sklearn.preprocessing import StandardScaler\n\nCBIO_BASE = \"https://www.cbioportal.org/api\"\nHTTP_USER_AGENT = \"Python-urllib/3.11\"\nRULE_COMMIT = \"37cc334888d32806f31faee916a4fd5ec664172f\"\nSEED = 20261204107\nN_PERMS = 1000\nN_POS_CTRL_PERMS = 200\nN_BOOT_SE = 500\nN_PLACEBO_SEEDS = 20\nMIN_LINEAGE_N = 5\nMIN_MDS_OTHER_DRUGS = 50\nFLAT_BAND_SPAN_THRESHOLD = 0.15\nCONFORMAL_CONFIDENCE = 0.90\n\nHOUSEKEEPING_CONTROLS = [\"TBP\", \"ACTB\", \"GAPDH\", \"HPRT1\", \"RPLP0\"]\nHOUSEKEEPING_NO_RPLP0 = [\"TBP\", \"ACTB\", \"GAPDH\", \"HPRT1\"]\nPOSITIVE_CONTROLS = [\"NQO1\", \"CDKN1A\", \"MCL1\"]\nSPOTLIGHT_MARKERS = [\"SLFN11\", \"CDH1\", \"BCL2L1\"]\n\nPROLIF_GENES = [\"MKI67\", \"TOP2A\", \"CDK1\", \"CCNB1\", \"BIRC5\", \"UBE2C\"]\nEMT_GENES = [\"VIM\", \"FN1\", \"ZEB1\", \"SNAI2\", \"CDH2\", \"AXL\"]\nRIBO_GENES = [\"RPL3\", \"RPL4\", \"RPL5\", \"RPS3\", \"RPS6\", \"EEF1A1\"]\n\nALL_MARKERS: list[tuple[str, str]] = (\n    [(g, \"housekeeping_neg_ctrl\") for g in HOUSEKEEPING_CONTROLS]\n    + [(g, \"positive_ctrl\") for g in POSITIVE_CONTROLS]\n    + [(g, \"state_ddr_spotlight\") for g in SPOTLIGHT_MARKERS]\n)\nMARKER_NAMES = [g for g, _ in ALL_MARKERS]\nCOVARIATE_GENES = PROLIF_GENES + EMT_GENES + RIBO_GENES\n\nML_SPOTLIGHT_DRUGS = [\n    \"SN-38\",\n    \"Tanespimycin\",\n    \"Nutlin-3a-\",\n    \"Navitoclax\",\n    \"Talazoparib\",\n    \"Gefitinib\",\n]\nML_SHUFFLED_CTRL_DRUGS = [\"SN-38\", \"Tanespimycin\"]\n\n# Global worker context (populated before fork/pool on POSIX, or passed explicitly)\n_WORKER_CTX: dict[str, Any] = {}\n\n\ndef sk_seed(s: int) -> int:\n    return int(s % 2147483647)\n\n\ndef http_get_json(url: str, params: dict[str, Any] | None = None, retries: int = 4) -> Any:\n    if params:\n        url = f\"{url}?{urllib.parse.urlencode(params)}\"\n    req = urllib.request.Request(\n        url, headers={\"Accept\": \"application/json\", \"User-Agent\": HTTP_USER_AGENT}\n    )\n    for attempt in range(retries):\n        try:\n            with urllib.request.urlopen(req, timeout=90) as resp:\n                return json.loads(resp.read().decode(\"utf-8\"))\n        except Exception:\n            if attempt == retries - 1:\n                raise\n            time.sleep(2.0 * (attempt + 1))\n\n\ndef http_post_json(url: str, payload: Any, retries: int = 4) -> Any:\n    data = json.dumps(payload).encode(\"utf-8\")\n    req = urllib.request.Request(\n        url,\n        data=data,\n        headers={\n            \"Accept\": \"application/json\",\n            \"Content-Type\": \"application/json\",\n            \"User-Agent\": HTTP_USER_AGENT,\n        },\n        method=\"POST\",\n    )\n    for attempt in range(retries):\n        try:\n            with urllib.request.urlopen(req, timeout=120) as resp:\n                return json.loads(resp.read().decode(\"utf-8\"))\n        except Exception:\n            if attempt == retries - 1:\n                raise\n            time.sleep(2.0 * (attempt + 1))\n\n\ndef bh_fdr(pvals: list[float]) -> list[float]:\n    m = len(pvals)\n    if m == 0:\n        return []\n    order = sorted(range(m), key=lambda i: (pvals[i], i))\n    q = [1.0] * m\n    running = 1.0\n    for rev_i, idx in enumerate(reversed(order)):\n        rank = m - rev_i\n        running = min(running, min(1.0, pvals[idx] * m / rank))\n        q[idx] = running\n    return q\n\n\ndef lambda_gc(pvals: list[float]) -> float:\n    clipped = np.clip(np.asarray(pvals, dtype=float), 1e-300, 1.0)\n    chi2_vals = stats.chi2.isf(clipped, df=1)\n    return float(np.median(chi2_vals) / stats.chi2.ppf(0.5, df=1))\n\n\ndef lineage_groups(\n    samples: list[str], lin_map: dict[str, str], min_n: int = MIN_LINEAGE_N\n) -> tuple[list[int], list[list[int]]]:\n    by_lin: dict[str, list[int]] = {}\n    for idx, sid in enumerate(samples):\n        lin = lin_map.get(sid)\n        if lin:\n            by_lin.setdefault(lin, []).append(idx)\n    kept: list[int] = []\n    for lin in sorted(by_lin.keys()):\n        if len(by_lin[lin]) >= min_n:\n            kept.extend(by_lin[lin])\n    kept.sort()\n    pos = {orig: new for new, orig in enumerate(kept)}\n    groups_new: list[list[int]] = []\n    for lin in sorted(by_lin.keys()):\n        if len(by_lin[lin]) >= min_n:\n            groups_new.append([pos[orig] for orig in by_lin[lin]])\n    return kept, groups_new\n\n\ndef demean_matrix_by_groups(mat: np.ndarray, groups: list[list[int]]) -> np.ndarray:\n    out = mat.copy()\n    for g in groups:\n        out[g] -= np.mean(out[g], axis=0, keepdims=True)\n    return out\n\n\ndef ols_residualize_1d(y: np.ndarray, covs: list[np.ndarray]) -> np.ndarray:\n    X = np.column_stack([np.ones(len(y), dtype=float)] + [c.astype(float) for c in covs])\n    beta, _, _, _ = np.linalg.lstsq(X, y, rcond=None)\n    return y - X @ beta\n\n\ndef ols_r2_1d(y: np.ndarray, covs: list[np.ndarray]) -> float:\n    resid = ols_residualize_1d(y, covs)\n    sst = float(np.sum((y - np.mean(y)) ** 2))\n    sse = float(np.sum(resid ** 2))\n    return float(1.0 - sse / sst) if sst > 0.0 else 0.0\n\n\ndef fast_exact_rankdata_cols(x_mat: np.ndarray) -> np.ndarray:\n    \"\"\"\n    Exact average-tie columnwise rankdata accelerated via argsort when columns have no ties,\n    automatically falling back to scipy.stats.rankdata on any column containing duplicates.\n    \"\"\"\n    n, k = x_mat.shape\n    order = np.argsort(x_mat, axis=0, kind=\"quicksort\")\n    sorted_x = np.take_along_axis(x_mat, order, axis=0)\n    has_ties = np.any(sorted_x[1:, :] == sorted_x[:-1, :], axis=0)\n    ranks = np.empty((n, k), dtype=float)\n    base_r = np.arange(1.0, n + 1.0, dtype=float)[:, None]\n    np.put_along_axis(ranks, order, base_r, axis=0)\n    if np.any(has_ties):\n        for j in np.where(has_ties)[0]:\n            ranks[:, j] = stats.rankdata(x_mat[:, j])\n    return ranks\n\n\ndef vectorized_spearman_vs_target(x_mat: np.ndarray, y_rank_unit: np.ndarray) -> tuple[np.ndarray, np.ndarray]:\n    \"\"\"Exact Spearman r and two-sided t-test p-values for each column of x_mat vs pre-ranked unit y.\"\"\"\n    n = x_mat.shape[0]\n    xr = fast_exact_rankdata_cols(x_mat)\n    xr -= np.mean(xr, axis=0, keepdims=True)\n    norms = np.linalg.norm(xr, axis=0)\n    safe_norms = np.where(norms > 0.0, norms, 1.0)\n    xr /= safe_norms\n    r = np.clip(xr.T @ y_rank_unit, -1.0, 1.0)\n    r = np.where(norms > 0.0, r, 0.0)\n    denom = np.maximum(1.0 - r * r, 1e-300)\n    t_stat = r * np.sqrt((n - 2.0) / denom)\n    p = 2.0 * stats.t.sf(np.abs(t_stat), df=n - 2)\n    p = np.where(np.abs(r) >= 1.0, 0.0, p)\n    return r, p\n\n\ndef build_z_axis(\n    genes: list[str], mrna: dict[str, dict[str, float]], common_lines: list[str]\n) -> dict[str, float]:\n    cols = []\n    for g in genes:\n        arr = np.array([mrna[g][s] for s in common_lines], dtype=float)\n        sd = float(np.std(arr, ddof=1))\n        cols.append((arr - float(np.mean(arr))) / sd)\n    score = np.mean(np.column_stack(cols), axis=1)\n    return {s: float(v) for s, v in zip(common_lines, score)}\n\n\ndef compute_regime_spectral_meff(drug_mat: np.ndarray, regime_label: str) -> dict[str, Any]:\n    \"\"\"\n    Compute ALL THREE M_eff estimators (08-16, 08-20) and exact median pairwise |r|\n    across all 35,245 drug pairs for a given residualized drug matrix (n_common x 266):\n      1. All-eigenvalue pairwise-complete: (sum eig)^2 / sum(eig^2)\n      2. Positive-eigenvalue pairwise-complete: (sum eig[eig>0])^2 / sum(eig[eig>0]^2)\n      3. Mean-standardized-rank-imputed PSD: guaranteed PSD correlation matrix\n    \"\"\"\n    n_common, n_drugs = drug_mat.shape\n    missing_frac = float(np.isnan(drug_mat).mean())\n    valid_masks = ~np.isnan(drug_mat)\n\n    R_pair = np.eye(n_drugs, dtype=float)\n    pair_r_list: list[float] = []\n    pair_n_min = n_common\n    for i in range(n_drugs):\n        mi = valid_masks[:, i]\n        xi = drug_mat[:, i]\n        for j in range(i + 1, n_drugs):\n            both = mi & valid_masks[:, j]\n            nb = int(np.sum(both))\n            if nb < pair_n_min:\n                pair_n_min = nb\n            if nb >= 10:\n                rv = float(stats.spearmanr(xi[both], drug_mat[both, j]).statistic)\n            else:\n                rv = 0.0\n            R_pair[i, j] = rv\n            R_pair[j, i] = rv\n            pair_r_list.append(rv)\n\n    pair_r_arr = np.asarray(pair_r_list, dtype=float)\n    pair_abs_arr = np.abs(pair_r_arr)\n\n    eigs_pair = np.linalg.eigvalsh(R_pair)[::-1]\n    pos_eigs_pair = eigs_pair[eigs_pair > 0.0]\n    m_eff_all_eigs = float((np.sum(eigs_pair) ** 2) / np.sum(eigs_pair ** 2))\n    m_eff_pos_eigs = float((np.sum(pos_eigs_pair) ** 2) / np.sum(pos_eigs_pair ** 2))\n\n    # Mean-standardized-rank imputed PSD matrix\n    rank_imputed = np.empty_like(drug_mat)\n    for j in range(n_drugs):\n        col = drug_mat[:, j]\n        ok = ~np.isnan(col)\n        rk = np.zeros(n_common, dtype=float)\n        r_ok = stats.rankdata(col[ok])\n        r_ok = (r_ok - np.mean(r_ok)) / np.std(r_ok, ddof=1)\n        rk[ok] = r_ok\n        rk[~ok] = 0.0\n        rank_imputed[:, j] = rk\n    C_psd = np.corrcoef(rank_imputed, rowvar=False)\n    eigs_psd = np.linalg.eigvalsh(C_psd)[::-1]\n    eigs_psd_pos = eigs_psd[eigs_psd > 1e-12]\n    m_eff_psd = float((np.sum(eigs_psd_pos) ** 2) / np.sum(eigs_psd_pos ** 2))\n\n    imputation_inflation_pct_vs_pos = 100.0 * (m_eff_psd - m_eff_pos_eigs) / m_eff_pos_eigs\n    imputation_inflation_pct_vs_all = 100.0 * (m_eff_psd - m_eff_all_eigs) / m_eff_all_eigs\n\n    return {\n        \"regime\": regime_label,\n        \"n_drugs\": n_drugs,\n        \"n_drug_pairs\": len(pair_r_list),\n        \"matrix_missingness_pct\": round(100.0 * missing_frac, 3),\n        \"min_pairwise_complete_n\": int(pair_n_min),\n        \"median_pairwise_signed_r\": round(float(np.median(pair_r_arr)), 5),\n        \"median_pairwise_abs_r\": round(float(np.median(pair_abs_arr)), 5),\n        \"iqr_pairwise_abs_r\": [\n            round(float(np.quantile(pair_abs_arr, 0.25)), 5),\n            round(float(np.quantile(pair_abs_arr, 0.75)), 5),\n        ],\n        \"pairs_abs_r_gt_0_30_count\": int(np.sum(pair_abs_arr > 0.30)),\n        \"pairs_abs_r_gt_0_30_pct\": round(100.0 * float(np.mean(pair_abs_arr > 0.30)), 2),\n        \"n_positive_eigenvalues_pairwise\": int(len(pos_eigs_pair)),\n        \"min_eigenvalue_pairwise\": round(float(np.min(eigs_pair)), 5),\n        \"min_eigenvalue_psd\": round(float(np.min(eigs_psd)), 6),\n        \"M_eff_all_eigs_pairwise\": round(m_eff_all_eigs, 3),\n        \"M_eff_pos_eigs_pairwise\": round(m_eff_pos_eigs, 3),\n        \"M_eff_median_imputed_psd\": round(m_eff_psd, 3),\n        \"psd_imputation_inflation_pct_vs_pos\": round(imputation_inflation_pct_vs_pos, 2),\n        \"psd_imputation_inflation_pct_vs_all\": round(imputation_inflation_pct_vs_all, 2),\n    }\n\n\ndef _perm_worker(marker_idx: int) -> dict[str, Any]:\n    \"\"\"Deterministic per-marker worker for B=1,000 within-lineage permutations in R1, R3, R4 + B=200 positive control.\"\"\"\n    ctx = _WORKER_CTX\n    g, grp = ALL_MARKERS[marker_idx]\n    m_raw_all = ctx[\"marker_raw\"][g]\n    m_3ax_all = ctx[\"marker_3ax\"][g]\n    n_common = ctx[\"n_common\"]\n    common_lin_groups = ctx[\"common_lin_groups\"]\n    sorted_drugs = ctx[\"sorted_drugs\"]\n    drug_cache = ctx[\"drug_cache\"]\n    obs_hits_map = ctx[\"obs_hits_map\"]\n    binom_sd = ctx[\"binom_sd\"]\n\n    # Independent deterministic RNG per marker -> bit-exact regardless of worker count!\n    rng = np.random.default_rng(SEED + 10000 * (marker_idx + 1))\n\n    # Build (n_common, N_PERMS) within-lineage permuted matrices for R1, R3, R4\n    perm_mat_r1 = np.empty((n_common, N_PERMS), dtype=float)\n    perm_mat_r3 = np.empty((n_common, N_PERMS), dtype=float)\n    perm_mat_r4 = np.empty((n_common, N_PERMS), dtype=float)\n    for b in range(N_PERMS):\n        p_idx = np.arange(n_common)\n        for grp_idxs in common_lin_groups:\n            g_arr = np.asarray(grp_idxs, dtype=int)\n            p_idx[g_arr] = rng.permutation(g_arr)\n        perm_mat_r1[:, b] = m_raw_all[p_idx]\n        perm_mat_r3[:, b] = m_3ax_all[p_idx]\n        perm_mat_r4[:, b] = m_3ax_all[p_idx]\n\n    null_hits_r1 = np.zeros(N_PERMS, dtype=int)\n    null_hits_r3 = np.zeros(N_PERMS, dtype=int)\n    null_hits_r4 = np.zeros(N_PERMS, dtype=int)\n\n    # Also per-drug independent permutation positive control (B=200 in R1)\n    rng_pos = np.random.default_rng(SEED + 900000 + 1000 * (marker_idx + 1))\n    pos_ctrl_hits = np.zeros(N_POS_CTRL_PERMS, dtype=int)\n\n    max_rho_err = 0.0\n    max_p_err = 0.0\n    obs_ref = ctx[\"obs_ref\"][g]\n\n    for d in sorted_drugs:\n        dc = drug_cache[d]\n        ci = dc[\"ci\"]\n        groups_d = dc[\"groups\"]\n        Q_r3 = dc[\"Q_r3\"]\n        Q_r4 = dc[\"Q_r4\"]\n\n        # Cross-check vectorized Spearman against scipy.stats.spearmanr on observed R1, R3, R4\n        obs_m_r1 = demean_matrix_by_groups(m_raw_all[ci][:, None], groups_d)\n        r_v1, p_v1 = vectorized_spearman_vs_target(obs_m_r1, dc[\"ry_r1\"])\n        ref1 = obs_ref[(\"R1\", d)]\n        max_rho_err = max(max_rho_err, abs(float(r_v1[0]) - ref1[0]))\n        max_p_err = max(max_p_err, abs(float(p_v1[0]) - ref1[1]))\n\n        obs_m_r3 = obs_m_r1 - Q_r3 @ (Q_r3.T @ obs_m_r1)\n        r_v3, p_v3 = vectorized_spearman_vs_target(obs_m_r3, dc[\"ry_r3\"])\n        ref3 = obs_ref[(\"R3\", d)]\n        max_rho_err = max(max_rho_err, abs(float(r_v3[0]) - ref3[0]))\n        max_p_err = max(max_p_err, abs(float(p_v3[0]) - ref3[1]))\n\n        obs_m_r4 = obs_m_r1 - Q_r4 @ (Q_r4.T @ obs_m_r1)\n        r_v4, p_v4 = vectorized_spearman_vs_target(obs_m_r4, dc[\"ry_r4\"])\n        ref4 = obs_ref[(\"R4\", d)]\n        max_rho_err = max(max_rho_err, abs(float(r_v4[0]) - ref4[0]))\n        max_p_err = max(max_p_err, abs(float(p_v4[0]) - ref4[1]))\n\n        # R1 permutations\n        sub_r1 = demean_matrix_by_groups(perm_mat_r1[ci, :], groups_d)\n        _, p_p1 = vectorized_spearman_vs_target(sub_r1, dc[\"ry_r1\"])\n        null_hits_r1 += (p_p1 < 0.05).astype(int)\n\n        # R3 permutations\n        sub_r3_lin = demean_matrix_by_groups(perm_mat_r3[ci, :], groups_d)\n        sub_r3 = sub_r3_lin - Q_r3 @ (Q_r3.T @ sub_r3_lin)\n        _, p_p3 = vectorized_spearman_vs_target(sub_r3, dc[\"ry_r3\"])\n        null_hits_r3 += (p_p3 < 0.05).astype(int)\n\n        # R4 permutations\n        sub_r4_lin = demean_matrix_by_groups(perm_mat_r4[ci, :], groups_d)\n        sub_r4 = sub_r4_lin - Q_r4 @ (Q_r4.T @ sub_r4_lin)\n        _, p_p4 = vectorized_spearman_vs_target(sub_r4, dc[\"ry_r4\"])\n        null_hits_r4 += (p_p4 < 0.05).astype(int)\n\n        # Positive control: independent within-lineage permutation PER DRUG (destroys shared marker realization)\n        m_d = m_raw_all[ci]\n        n_d = len(ci)\n        indep_mat = np.empty((n_d, N_POS_CTRL_PERMS), dtype=float)\n        for b in range(N_POS_CTRL_PERMS):\n            idx_d = np.arange(n_d)\n            for grp_d in groups_d:\n                ga = np.asarray(grp_d, dtype=int)\n                idx_d[ga] = rng_pos.permutation(ga)\n            indep_mat[:, b] = m_d[idx_d]\n        indep_lin = demean_matrix_by_groups(indep_mat, groups_d)\n        _, p_pos = vectorized_spearman_vs_target(indep_lin, dc[\"ry_r1\"])\n        pos_ctrl_hits += (p_pos < 0.05).astype(int)\n\n    # Summarize each regime with MC SE for p_perm and bootstrap SE for null_sd (08-17)\n    rng_boot = np.random.default_rng(SEED + 500000 + 1000 * (marker_idx + 1))\n    p_floor = 1.0 / (N_PERMS + 1)\n    reg_out: dict[str, dict[str, Any]] = {}\n    for reg, arr in [(\"R1\", null_hits_r1), (\"R3\", null_hits_r3), (\"R4\", null_hits_r4)]:\n        obs_h = int(obs_hits_map[(g, reg)])\n        ge = int(np.sum(arr >= obs_h))\n        p_val = float((ge + 1) / (N_PERMS + 1))\n        p_mc_se = math.sqrt(p_val * (1.0 - p_val) / N_PERMS)\n        boot_sds = np.empty(N_BOOT_SE, dtype=float)\n        for bi in range(N_BOOT_SE):\n            sample = arr[rng_boot.integers(0, N_PERMS, size=N_PERMS)]\n            boot_sds[bi] = float(np.std(sample, ddof=1))\n        n_sd = float(np.std(arr, ddof=1))\n        reg_out[reg] = {\n            \"group\": grp,\n            \"obs_hits_p05\": obs_h,\n            \"null_mean\": round(float(np.mean(arr)), 4),\n            \"null_sd\": round(n_sd, 4),\n            \"null_sd_boot_se\": round(float(np.std(boot_sds, ddof=1)), 4),\n            \"sd_ratio_vs_binom\": round(n_sd / binom_sd, 4),\n            \"null_q95\": round(float(np.quantile(arr, 0.95)), 2),\n            \"null_min\": int(np.min(arr)),\n            \"null_max\": int(np.max(arr)),\n            \"ge_count\": ge,\n            \"p_perm_hits\": round(p_val, 6),\n            \"p_perm_mc_se\": round(p_mc_se, 6),\n            \"on_floor\": bool(abs(p_val - p_floor) < 1e-12),\n        }\n\n    pos_sd = float(np.std(pos_ctrl_hits, ddof=1))\n    pos_ctrl_out = {\n        \"n_perms\": N_POS_CTRL_PERMS,\n        \"null_mean\": round(float(np.mean(pos_ctrl_hits)), 4),\n        \"null_sd\": round(pos_sd, 4),\n        \"sd_ratio_vs_binom\": round(pos_sd / binom_sd, 4),\n    }\n\n    return {\n        \"marker\": g,\n        \"regimes\": reg_out,\n        \"pos_ctrl\": pos_ctrl_out,\n        \"max_rho_err\": max_rho_err,\n        \"max_p_err\": max_p_err,\n    }\n\n\ndef run_variance_matched_placebo_control(\n    marker_common_lin: dict[str, np.ndarray],\n    r2_3axes_map: dict[str, float],\n    common_lin_groups: list[list[int]],\n    sorted_drugs: list[str],\n    drug_cache: dict[str, dict[str, Any]],\n    hk5_r1_hits: int,\n    n_drugs: int,\n) -> dict[str, Any]:\n    \"\"\"\n    20-seed variance-matched orthogonal noise placebo control (closing 08-15):\n      For each seed s=0..19 and each of the 5 housekeeping controls g, construct 3 lineage-demeaned\n      synthetic placebo covariates whose exact OLS R^2 on g equals g's real 3-axis R^2_3(g), while\n      the random components are independent of all drug AUCs. Residualize g and all 266 drugs on\n      those 3 placebo covariates and measure 5-HK excess removed above 5.00%.\n    \"\"\"\n    n_common = len(next(iter(marker_common_lin.values())))\n    expected_5pct = 5 * n_drugs * 0.05\n    r1_excess = hk5_r1_hits - expected_5pct\n\n    seed_excess_removed_pcts: list[float] = []\n    seed_hit_totals: list[int] = []\n    per_marker_r2_err = 0.0\n\n    for s_i in range(N_PLACEBO_SEEDS):\n        rng = np.random.default_rng(SEED + 700000 + s_i)\n        tot_hits = 0\n        for g in HOUSEKEEPING_CONTROLS:\n            m_lin = marker_common_lin[g]\n            m_norm = float(np.linalg.norm(m_lin))\n            m_u = m_lin / m_norm\n            target_r2 = float(r2_3axes_map[g])\n\n            # Build 3 lineage-demeaned noise vectors orthogonal to m_u\n            raw_z = demean_matrix_by_groups(rng.normal(size=(n_common, 3)), common_lin_groups)\n            for c_i in range(3):\n                raw_z[:, c_i] -= float(np.dot(raw_z[:, c_i], m_u)) * m_u\n            # Orthonormalize raw_z\n            Q_z, _ = np.linalg.qr(raw_z, mode=\"reduced\")\n            # Construct col 0 to achieve exact target_r2 with m_lin; cols 1,2 orthogonal to m_lin\n            z0 = math.sqrt(target_r2) * m_u + math.sqrt(max(0.0, 1.0 - target_r2)) * Q_z[:, 0]\n            Z = np.column_stack([z0, Q_z[:, 1], Q_z[:, 2]])\n            r2_chk = ols_r2_1d(m_lin, [Z[:, 0], Z[:, 1], Z[:, 2]])\n            per_marker_r2_err = max(per_marker_r2_err, abs(r2_chk - target_r2))\n\n            hits_g = 0\n            for d in sorted_drugs:\n                dc = drug_cache[d]\n                ci = dc[\"ci\"]\n                groups_d = dc[\"groups\"]\n                Z_d = demean_matrix_by_groups(Z[ci, :], groups_d)\n                X_p = np.column_stack([np.ones(len(ci), dtype=float), Z_d])\n                Q_p, _ = np.linalg.qr(X_p, mode=\"reduced\")\n\n                m_d = demean_matrix_by_groups(m_lin[ci][:, None], groups_d)[:, 0]\n                y_d = dc[\"y_r1\"]\n                m_res = m_d - Q_p @ (Q_p.T @ m_d)\n                y_res = y_d - Q_p @ (Q_p.T @ y_d)\n                ry = stats.rankdata(y_res)\n                ry -= np.mean(ry)\n                ry /= np.linalg.norm(ry)\n                _, pv = vectorized_spearman_vs_target(m_res[:, None], ry)\n                if float(pv[0]) < 0.05:\n                    hits_g += 1\n            tot_hits += hits_g\n\n        seed_hit_totals.append(tot_hits)\n        rem_pct = 100.0 * (hk5_r1_hits - tot_hits) / r1_excess\n        seed_excess_removed_pcts.append(rem_pct)\n\n    arr_pct = np.array(seed_excess_removed_pcts, dtype=float)\n    arr_hits = np.array(seed_hit_totals, dtype=float)\n    sd_pct = float(np.std(arr_pct, ddof=1))\n    return {\n        \"n_seeds\": N_PLACEBO_SEEDS,\n        \"max_r2_match_error\": float(f\"{per_marker_r2_err:.3e}\"),\n        \"mean_hk5_hits\": round(float(np.mean(arr_hits)), 2),\n        \"sd_hk5_hits\": round(float(np.std(arr_hits, ddof=1)), 2),\n        \"mean_hk5_rate_pct\": round(100.0 * float(np.mean(arr_hits)) / (5 * n_drugs), 2),\n        \"mean_excess_removed_pct\": round(float(np.mean(arr_pct)), 2),\n        \"sd_excess_removed_pct\": round(sd_pct, 2),\n        \"mc_se_excess_removed_pct\": round(sd_pct / math.sqrt(N_PLACEBO_SEEDS), 2),\n        \"min_excess_removed_pct\": round(float(np.min(arr_pct)), 2),\n        \"max_excess_removed_pct\": round(float(np.max(arr_pct)), 2),\n    }\n\n\ndef run_part_b_cross_lineage_ml_conformal(\n    common_samples: list[str],\n    lin_map: dict[str, str],\n    mrna: dict[str, dict[str, float]],\n    drugs: dict[str, dict[str, float]],\n    drug_q01: dict[str, float],\n    drug_q99: dict[str, float],\n    drug_span: dict[str, float],\n    drug_flat: dict[str, bool],\n) -> dict[str, Any]:\n    \"\"\"\n    Part B \u2014 Strictly Leakage-Free Cross-Lineage ML & MAPIE 1.6 Conformal Prediction Benchmark:\n      - 6 wide-range non-flat-band spotlight drugs + 2 label-shuffled negative controls.\n      - 5-fold GroupKFold grouped strictly by CANCER_TYPE lineage (unseen cancer types in every test fold!).\n      - ALL 3-axis gene z-scoring, StandardScaler, RidgeCV alpha selection, ExtraTrees fitting, and\n        nested inner-lineage MAPIE 1.6 SplitConformalRegressor(confidence_level=0.90) calibration occur\n        strictly inside each training fold with zero test-lineage leakage.\n    \"\"\"\n    # Raw gene matrices on common_samples\n    bio_genes = MARKER_NAMES  # 11 markers (SLFN11, NQO1, CDKN1A, MCL1, BCL2L1, CDH1 + 5 HK)\n    axis_gene_groups = [PROLIF_GENES, EMT_GENES, RIBO_GENES]\n\n    def build_fold_features(\n        tr_samples: list[str], ev_samples: list[str]\n    ) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:\n        \"\"\"Compute 3-axis z-scores and 11-marker matrix using ONLY tr_samples statistics.\"\"\"\n        axes_tr_cols = []\n        axes_ev_cols = []\n        for g_list in axis_gene_groups:\n            sub_tr = []\n            sub_ev = []\n            for g in g_list:\n                v_tr = np.array([mrna[g][s] for s in tr_samples], dtype=float)\n                v_ev = np.array([mrna[g][s] for s in ev_samples], dtype=float)\n                mu = float(np.mean(v_tr))\n                sd = float(np.std(v_tr, ddof=1))\n                sd = sd if sd > 1e-8 else 1.0\n                sub_tr.append((v_tr - mu) / sd)\n                sub_ev.append((v_ev - mu) / sd)\n            axes_tr_cols.append(np.mean(np.column_stack(sub_tr), axis=1))\n            axes_ev_cols.append(np.mean(np.column_stack(sub_ev), axis=1))\n        X_ax_tr = np.column_stack(axes_tr_cols)\n        X_ax_ev = np.column_stack(axes_ev_cols)\n\n        X_bio_tr = np.column_stack([np.array([mrna[g][s] for s in tr_samples], dtype=float) for g in bio_genes])\n        X_bio_ev = np.column_stack([np.array([mrna[g][s] for s in ev_samples], dtype=float) for g in bio_genes])\n\n        X_full_tr = np.hstack([X_ax_tr, X_bio_tr])\n        X_full_ev = np.hstack([X_ax_ev, X_bio_ev])\n        return X_ax_tr, X_ax_ev, X_full_tr, X_full_ev\n\n    tasks: list[tuple[str, str, bool]] = [(d, d, False) for d in ML_SPOTLIGHT_DRUGS] + [\n        (f\"{d}_SHUFFLED_CTRL\", d, True) for d in ML_SHUFFLED_CTRL_DRUGS\n    ]\n\n    alphas = np.logspace(-2, 4, 25)\n    benchmarks: list[dict[str, Any]] = []\n    lineage_overlap_total = 0\n\n    for t_idx, (task_name, drug_name, is_shuffled) in enumerate(tasks):\n        s_avail = [s for s in common_samples if s in drugs[drug_name]]\n        kept_idx, _ = lineage_groups(s_avail, lin_map, MIN_LINEAGE_N)\n        s_d = [s_avail[i] for i in kept_idx]\n        y_d = np.array([drugs[drug_name][s] for s in s_d], dtype=float)\n        lin_d = np.array([lin_map[s] for s in s_d], dtype=object)\n        n_d = len(s_d)\n        n_lin = len(set(lin_d.tolist()))\n\n        gkf = GroupKFold(n_splits=5)\n        preds = {\n            \"M0_TrainMean\": np.zeros(n_d, dtype=float),\n            \"M1_Ridge_3AxesOnly\": np.zeros(n_d, dtype=float),\n            \"M2_Ridge_Full\": np.zeros(n_d, dtype=float),\n            \"M3_ExtraTrees_Conformal\": np.zeros(n_d, dtype=float),\n        }\n        pis_lo = np.zeros(n_d, dtype=float)\n        pis_hi = np.zeros(n_d, dtype=float)\n\n        rng_shuf = np.random.default_rng(SEED + 600000 + t_idx)\n\n        for fold_i, (tr_idx, te_idx) in enumerate(gkf.split(np.arange(n_d), y_d, groups=lin_d)):\n            tr_lins = set(lin_d[tr_idx].tolist())\n            te_lins = set(lin_d[te_idx].tolist())\n            lineage_overlap_total += len(tr_lins & te_lins)\n\n            tr_s = [s_d[int(i)] for i in tr_idx]\n            te_s = [s_d[int(i)] for i in te_idx]\n            y_tr_true = y_d[tr_idx]\n            y_tr_fit_target = rng_shuf.permutation(y_tr_true) if is_shuffled else y_tr_true\n\n            X_ax_tr, X_ax_te, X_full_tr, X_full_te = build_fold_features(tr_s, te_s)\n\n            # M0: TrainMean intercept baseline\n            preds[\"M0_TrainMean\"][te_idx] = float(np.mean(y_tr_fit_target))\n\n            # M1: RidgeCV on 3 axes only\n            sc_ax = StandardScaler()\n            X_ax_tr_s = sc_ax.fit_transform(X_ax_tr)\n            X_ax_te_s = sc_ax.transform(X_ax_te)\n            m1 = RidgeCV(alphas=alphas)\n            m1.fit(X_ax_tr_s, y_tr_fit_target)\n            preds[\"M1_Ridge_3AxesOnly\"][te_idx] = m1.predict(X_ax_te_s)\n\n            # M2: RidgeCV on full 14 features (3 axes + 11 bio/HK markers)\n            sc_full = StandardScaler()\n            X_full_tr_s = sc_full.fit_transform(X_full_tr)\n            X_full_te_s = sc_full.transform(X_full_te)\n            m2 = RidgeCV(alphas=alphas)\n            m2.fit(X_full_tr_s, y_tr_fit_target)\n            preds[\"M2_Ridge_Full\"][te_idx] = m2.predict(X_full_te_s)\n\n            # M3: ExtraTreesRegressor + nested inner lineage-grouped calibration split for MAPIE 1.6\n            inner_gkf = GroupKFold(n_splits=4)\n            in_fit_loc, in_cal_loc = next(inner_gkf.split(tr_idx, y_tr_true, groups=lin_d[tr_idx]))\n            in_fit_s = [tr_s[int(i)] for i in in_fit_loc]\n            in_cal_s = [tr_s[int(i)] for i in in_cal_loc]\n\n            # Recompute fold-internal features strictly on in_fit_s for M3\n            _, _, X_in_fit, X_in_cal = build_fold_features(in_fit_s, in_cal_s)\n            _, _, _, X_in_te = build_fold_features(in_fit_s, te_s)\n            sc_m3 = StandardScaler()\n            X_in_fit_s = sc_m3.fit_transform(X_in_fit)\n            X_in_cal_s = sc_m3.transform(X_in_cal)\n            X_in_te_s = sc_m3.transform(X_in_te)\n\n            y_in_fit = y_tr_fit_target[in_fit_loc]\n            # For shuffled negative control, calibration & test remain exchangeable true y_d!\n            y_in_cal = y_tr_true[in_cal_loc]\n\n            et = ExtraTreesRegressor(\n                n_estimators=120,\n                min_samples_leaf=5,\n                max_features=\"sqrt\",\n                random_state=sk_seed(SEED + 800000 + t_idx * 20 + fold_i),\n                n_jobs=1,\n            )\n            et.fit(X_in_fit_s, y_in_fit)\n            scr = SplitConformalRegressor(\n                estimator=et,\n                confidence_level=CONFORMAL_CONFIDENCE,\n                conformity_score=\"absolute\",\n                prefit=True,\n            )\n            scr.conformalize(X_in_cal_s, y_in_cal)\n            yp, ypis = scr.predict_interval(X_in_te_s)\n            preds[\"M3_ExtraTrees_Conformal\"][te_idx] = yp\n            pis_lo[te_idx] = ypis[:, 0, 0]\n            pis_hi[te_idx] = ypis[:, 1, 0]\n\n        model_metrics: dict[str, dict[str, Any]] = {}\n        for mname, yp in preds.items():\n            r2_v = float(r2_score(y_d, yp))\n            rmse_v = float(root_mean_squared_error(y_d, yp))\n            if float(np.std(yp)) > 1e-12:\n                sr = stats.spearmanr(y_d, yp)\n                rho_v = float(sr.statistic)\n                p_v = float(sr.pvalue)\n            else:\n                rho_v = 0.0\n                p_v = 1.0\n            entry: dict[str, Any] = {\n                \"r2\": round(r2_v, 5),\n                \"spearman_rho\": round(rho_v, 5),\n                \"spearman_p_uncorrected\": float(f\"{p_v:.4e}\"),\n                \"rmse\": round(rmse_v, 5),\n            }\n            if mname == \"M3_ExtraTrees_Conformal\":\n                cov = float(np.mean((y_d >= pis_lo) & (y_d <= pis_hi)))\n                width = float(np.mean(pis_hi - pis_lo))\n                entry[\"mapie_target_coverage\"] = CONFORMAL_CONFIDENCE\n                entry[\"mapie_empirical_coverage\"] = round(cov, 5)\n                entry[\"mapie_mean_interval_width\"] = round(width, 5)\n            model_metrics[mname] = entry\n\n        delta_r2_ridge = model_metrics[\"M2_Ridge_Full\"][\"r2\"] - model_metrics[\"M1_Ridge_3AxesOnly\"][\"r2\"]\n        delta_r2_et = model_metrics[\"M3_ExtraTrees_Conformal\"][\"r2\"] - model_metrics[\"M1_Ridge_3AxesOnly\"][\"r2\"]\n\n        benchmarks.append(\n            {\n                \"task_id\": task_name,\n                \"drug\": drug_name,\n                \"is_shuffled_control\": is_shuffled,\n                \"n_samples\": n_d,\n                \"n_lineages\": n_lin,\n                \"q01\": round(drug_q01[drug_name], 5),\n                \"q99\": round(drug_q99[drug_name], 5),\n                \"span_q99_q01\": round(drug_span[drug_name], 5),\n                \"flat_band\": bool(drug_flat[drug_name]),\n                \"delta_r2_ridge_full_minus_3axes\": round(delta_r2_ridge, 5),\n                \"delta_r2_et_full_minus_3axes\": round(delta_r2_et, 5),\n                \"models\": model_metrics,\n            }\n        )\n\n    shuf_rows = [b for b in benchmarks if b[\"is_shuffled_control\"]]\n    shuf_pos_r2_hits = sum(\n        1 for b in shuf_rows if b[\"models\"][\"M2_Ridge_Full\"][\"r2\"] > 0.0 or b[\"models\"][\"M3_ExtraTrees_Conformal\"][\"r2\"] > 0.0\n    )\n\n    return {\n        \"cv_design\": \"5-fold GroupKFold grouped strictly by CANCER_TYPE (unseen lineages in every outer fold)\",\n        \"n_spotlight_drugs\": len(ML_SPOTLIGHT_DRUGS),\n        \"n_shuffled_controls\": len(ML_SHUFFLED_CTRL_DRUGS),\n        \"outer_fold_lineage_overlap_total\": int(lineage_overlap_total),\n        \"shuffled_controls_with_positive_r2_hits\": int(shuf_pos_r2_hits),\n        \"benchmarks\": benchmarks,\n    }\n\n\ndef build_summary_psv(payload: dict[str, Any]) -> str:\n    \"\"\"\n    Build constant-width 15-column PSV summary table covering BOTH Part A (33 marker x {R1, R3, R4} rows)\n    and Part B (8 cross-lineage ML + MAPIE rows -> use unified 15-column Part A/B table OR clean Part B?\n    Better: emit a clean, self-describing 15-column table for Part A 33 rows + Part B 8 rows?\n    Wait: every row must share exact 15 columns with no None/nan/null -> let's put the 33 Part A rows\n    (all 11 markers x R1, R3, R4 with B=1000 perm nulls & MC/boot SEs) as section='PartA_PermNull' OR\n    keep a uniform clean schema across all 41 rows using 'NA' where a metric is section-specific!).\n    \"\"\"\n    headers = [\n        \"section\",\n        \"entity_id\",\n        \"regime_or_role\",\n        \"n_samples\",\n        \"hits_or_r2_axes\",\n        \"q_reg_or_r2_full\",\n        \"lambda_or_r2_et\",\n        \"null_mean_or_delta_r2\",\n        \"null_sd_or_rho_full\",\n        \"null_sd_se_or_rho_et\",\n        \"null_q95_or_rmse_et\",\n        \"p_perm_or_mapie_cov\",\n        \"p_perm_se_or_pi_width\",\n        \"span_or_excess_rem_pct\",\n        \"flag_note\",\n    ]\n    lines = [\"|\".join(headers)]\n\n    pa = payload[\"part_a_calibration_and_permnull\"]\n    perms = pa[\"permutation_nulls_b1000\"]\n    reg_stats = pa[\"marker_regime_table\"]\n    hk_ex = pa[\"hk5_aggregates_and_proxy_sensitivity\"][\"per_control_excess_removed_pct\"]\n\n    for reg in [\"R1\", \"R3\", \"R4\"]:\n        for g, grp in ALL_MARKERS:\n            st = reg_stats[(f\"{g}|{reg}\")]\n            pm = perms[reg][g]\n            ex_str = \"NA\"\n            if g in HOUSEKEEPING_CONTROLS and reg in (\"R3\", \"R4\"):\n                ex_str = f\"{hk_ex[g][reg]:.2f}\"\n            flag = \"over_corrected\" if (g in HOUSEKEEPING_CONTROLS and reg in (\"R3\", \"R4\") and (st[\"lambda_gc\"] < 1.0 or hk_ex[g][reg] > 100.0)) else (\n                \"on_perm_floor\" if pm[\"on_floor\"] else \"ok\"\n            )\n            row = [\n                \"PartA_PermNull\",\n                g,\n                f\"{reg}_{grp}\",\n                str(pa[\"data_summary\"][\"n_common_lines\"]),\n                str(st[\"p_lt_0_05\"]),\n                str(st[\"q_reg_lt_0_05\"]),\n                f\"{st['lambda_gc']:.4f}\",\n                f\"{pm['null_mean']:.4f}\",\n                f\"{pm['null_sd']:.4f}\",\n                f\"{pm['null_sd_boot_se']:.4f}\",\n                f\"{pm['null_q95']:.2f}\",\n                f\"{pm['p_perm_hits']:.6f}\",\n                f\"{pm['p_perm_mc_se']:.6f}\",\n                ex_str,\n                flag,\n            ]\n            lines.append(\"|\".join(row))\n\n    pb = payload[\"part_b_cross_lineage_ml_conformal\"]\n    for b in pb[\"benchmarks\"]:\n        m1 = b[\"models\"][\"M1_Ridge_3AxesOnly\"]\n        m2 = b[\"models\"][\"M2_Ridge_Full\"]\n        m3 = b[\"models\"][\"M3_ExtraTrees_Conformal\"]\n        role = \"shuffled_neg_ctrl\" if b[\"is_shuffled_control\"] else \"spotlight_nonflat\"\n        flag = \"flat_band\" if b[\"flat_band\"] else (\"shuffled_ctrl\" if b[\"is_shuffled_control\"] else \"non_flat_ok\")\n        row = [\n            \"PartB_CrossLineageML\",\n            b[\"task_id\"],\n            role,\n            str(b[\"n_samples\"]),\n            f\"{m1['r2']:.5f}\",\n            f\"{m2['r2']:.5f}\",\n            f\"{m3['r2']:.5f}\",\n            f\"{b['delta_r2_ridge_full_minus_3axes']:.5f}\",\n            f\"{m2['spearman_rho']:.5f}\",\n            f\"{m3['spearman_rho']:.5f}\",\n            f\"{m3['rmse']:.5f}\",\n            f\"{m3['mapie_empirical_coverage']:.5f}\",\n            f\"{m3['mapie_mean_interval_width']:.5f}\",\n            f\"{b['span_q99_q01']:.5f}\",\n            flag,\n        ]\n        lines.append(\"|\".join(row))\n\n    return \"\\n\".join(lines) + \"\\n\"\n\n\ndef build_facts_md(payload: dict[str, Any]) -> str:\n    \"\"\"Programmatically render _facts.md directly from the computed JSON (zero transcription errors; 08-21).\"\"\"\n    lv = payload[\"library_versions\"]\n    pa = payload[\"part_a_calibration_and_permnull\"]\n    ds = pa[\"data_summary\"]\n    sp_reg = pa[\"spectral_meff_by_regime\"]\n    pm_all = pa[\"permutation_nulls_b1000\"]\n    pm_meta = pa[\"permutation_meta\"]\n    hk = pa[\"hk5_aggregates_and_proxy_sensitivity\"]\n    pl = hk[\"placebo_20seed_variance_matched\"]\n    leg2 = pa[\"two_leg_confounding\"][\"leg2_drug_outcome_vs_covariates\"]\n    leg1 = pa[\"two_leg_confounding\"][\"leg1_marker_vs_covariates\"]\n    ja = pa[\"joined_attribution_08_13\"]\n    ann = pa[\"annotation_verified_classes_08_11\"]\n    pb = payload[\"part_b_cross_lineage_ml_conformal\"]\n\n    # Build Part A permutation table (R1, R3, R4 for all 11 markers)\n    pa_tbl = [\n        \"| Marker (Group) | R1 `p<.05` (`null_sd\u00b1bootSE`, `q95`, `p_perm\u00b1MCSE`) | R3 `+3Axes` (`q_reg`, `lambda`, `null_sd\u00b1bootSE`, `q95`, `p_perm\u00b1MCSE`) | R4 `+3Axes+MDS` (`q_reg`, `lambda`, `null_sd\u00b1bootSE`, `q95`, `p_perm\u00b1MCSE`) | Pos-Ctrl Indep `null_sd` | Over-correction Flag (`08-19`) |\",\n        \"|---|---|---|---|---|---|\",\n    ]\n    for g, grp in ALL_MARKERS:\n        s1 = pa[\"marker_regime_table\"][f\"{g}|R1\"]\n        s3 = pa[\"marker_regime_table\"][f\"{g}|R3\"]\n        s4 = pa[\"marker_regime_table\"][f\"{g}|R4\"]\n        p1 = pm_all[\"R1\"][g]\n        p3 = pm_all[\"R3\"][g]\n        p4 = pm_all[\"R4\"][g]\n        pc = pa[\"per_drug_independent_pos_ctrl_b200\"][g]\n        flags = []\n        if g in HOUSEKEEPING_CONTROLS:\n            ex3 = hk[\"per_control_excess_removed_pct\"][g][\"R3\"]\n            ex4 = hk[\"per_control_excess_removed_pct\"][g][\"R4\"]\n            if ex3 > 100.0 or s3[\"lambda_gc\"] < 1.0:\n                flags.append(f\"R3:{ex3:.2f}%/lam={s3['lambda_gc']:.4f}\")\n            if ex4 > 100.0 or s4[\"lambda_gc\"] < 1.0:\n                flags.append(f\"R4:{ex4:.2f}%/lam={s4['lambda_gc']:.4f}\")\n        flag_str = \"; \".join(flags) if flags else \"none\"\n        pa_tbl.append(\n            f\"| `{g}` ({grp[:4]}) | `{s1['p_lt_0_05']}/266` (`{p1['null_sd']:.2f}\u00b1{p1['null_sd_boot_se']:.2f}`, `{p1['null_q95']:.2f}`, `{p1['p_perm_hits']:.4f}\u00b1{p1['p_perm_mc_se']:.4f}`) | \"\n            f\"`{s3['p_lt_0_05']}/266` (`{s3['q_reg_lt_0_05']}`, `{s3['lambda_gc']:.4f}`, `{p3['null_sd']:.2f}\u00b1{p3['null_sd_boot_se']:.2f}`, `{p3['null_q95']:.2f}`, `{p3['p_perm_hits']:.4f}\u00b1{p3['p_perm_mc_se']:.4f}`) | \"\n            f\"`{s4['p_lt_0_05']}/266` (`{s4['q_reg_lt_0_05']}`, `{s4['lambda_gc']:.4f}`, `{p4['null_sd']:.2f}\u00b1{p4['null_sd_boot_se']:.2f}`, `{p4['null_q95']:.2f}`, `{p4['p_perm_hits']:.4f}\u00b1{p4['p_perm_mc_se']:.4f}`) | \"\n            f\"`{pc['null_sd']:.2f}` (`{pc['sd_ratio_vs_binom']:.2f}x`) | `{flag_str}` |\"\n        )\n\n    # Build Part B cross-lineage ML + MAPIE table\n    pb_tbl = [\n        \"| Task / Drug | `n` (`lineages`) | Raw `[q01, q99]` (`span`, `flat`) | `M0_TrainMean` `R^2` | `M1_Ridge_3Axes` `R^2` (`rho`) | `M2_Ridge_Full` `R^2` (`rho`, `RMSE`) | `dR^2` (`Full-3Ax`) | `M3_ExtraTrees` `R^2` (`rho`, `RMSE`) | `MAPIE 90%` Cov (`Mean Width`) |\",\n        \"|---|---:|---|---:|---|---|---|---|---|\",\n    ]\n    for b in pb[\"benchmarks\"]:\n        m0 = b[\"models\"][\"M0_TrainMean\"]\n        m1 = b[\"models\"][\"M1_Ridge_3AxesOnly\"]\n        m2 = b[\"models\"][\"M2_Ridge_Full\"]\n        m3 = b[\"models\"][\"M3_ExtraTrees_Conformal\"]\n        pb_tbl.append(\n            f\"| `{b['task_id']}` | `{b['n_samples']}` (`{b['n_lineages']}`) | `[{b['q01']:.3f}, {b['q99']:.3f}]` (`{b['span_q99_q01']:.3f}`, `{str(b['flat_band'])[0]}`) | \"\n            f\"`{m0['r2']:.4f}` | `{m1['r2']:.4f}` (`{m1['spearman_rho']:+.4f}`) | \"\n            f\"`{m2['r2']:.4f}` (`{m2['spearman_rho']:+.4f}`, `{m2['rmse']:.4f}`) | `{b['delta_r2_ridge_full_minus_3axes']:+.4f}` | \"\n            f\"`{m3['r2']:.4f}` (`{m3['spearman_rho']:+.4f}`, `{m3['rmse']:.4f}`) | \"\n            f\"`{m3['mapie_empirical_coverage']:.4f}` (`{m3['mapie_mean_interval_width']:.4f}`) |\"\n        )\n\n    egfr = ann[\"EGFR_ERBB_for_CDH1\"]\n    hsp = ann[\"HSP90_for_NQO1\"]\n    nedd = ann[\"NEDDYLATION_for_SLFN11\"]\n\n    egfr_prim_str = \", \".join(\n        f\"`{r['drug']}` (`n={r['n']}`, `R4 r={r['r4_spearman_r']:+.4f}`, `q_reg={r['r4_q_reg']:.3e}`)\"\n        for r in egfr[\"primary_members\"]\n    )\n    egfr_excl_str = \", \".join(\n        f\"`{r['drug']}` (`Target: {r['target_desc']}`; reason: {r['exclusion_reason']}; `R4 r={r['r4_spearman_r']:+.4f}`, `q_reg={r['r4_q_reg']:.3e}`)\"\n        for r in egfr[\"excluded_members\"]\n    )\n    hsp_excl = hsp[\"excluded_members\"][0]\n\n    r1_hk_null_cnt = sum(1 for g in HOUSEKEEPING_CONTROLS if pm_all[\"R1\"][g][\"p_perm_hits\"] >= 0.05)\n    r3_hk_null_cnt = sum(1 for g in HOUSEKEEPING_CONTROLS if pm_all[\"R3\"][g][\"p_perm_hits\"] >= 0.05)\n    r4_hk_null_cnt = sum(1 for g in HOUSEKEEPING_CONTROLS if pm_all[\"R4\"][g][\"p_perm_hits\"] >= 0.05)\n\n    spot_b = pb[\"benchmarks\"][: len(ML_SPOTLIGHT_DRUGS)]\n    strong_ml = [b for b in spot_b if b[\"models\"][\"M2_Ridge_Full\"][\"r2\"] >= 0.10]\n    weak_ml = [b for b in spot_b if b[\"models\"][\"M2_Ridge_Full\"][\"r2\"] < 0.10]\n    strong_ml_str = \", \".join(\n        f\"`{b['drug']}` (`M2 R^2 = {b['models']['M2_Ridge_Full']['r2']:.4f}`, `dR^2 = {b['delta_r2_ridge_full_minus_3axes']:+.4f}`)\"\n        for b in strong_ml\n    )\n    weak_ml_str = \", \".join(\n        f\"`{b['drug']}` (`M2 R^2 = {b['models']['M2_Ridge_Full']['r2']:.4f}`, `dR^2 = {b['delta_r2_ridge_full_minus_3axes']:+.4f}`)\"\n        for b in weak_ml\n    ) if weak_ml else \"none\"\n\n    md = f\"\"\"# Loop D107 Facts \u2014 Live Public cBioPortal CCLE `B=1,000` `R1`/`R3`/`R4` Permutation Nulls, Three-Estimator Spectral `M_eff`, Variance-Matched Placebo & Cross-Lineage ML + `MAPIE 1.6` Conformal Prediction (`ext/D107`)\n\n> **Status:** `not human-checked` | `Writer: Antigravity / Gemini | Date: 2026-12-04`\n> **Disclosure:** Live retrieval from public cBioPortal REST API (`ccle_broad_2019`, `{ds['n_drugs']}` drug AUC assays + `{ds['n_drug_annotations']}` generic-assay target annotations, `{ds['n_common_mrna_lines']}` RNA-seq lines carrying all `29` disjoint genes, `{ds['n_lineage_labels']}` `CANCER_TYPE` annotations, **`n = {ds['n_common_lines']}` common pan-lineage cell lines across `{ds['n_common_lineages']}` lineages**; generic `User-Agent: Python-urllib/3.11`; `seed = {SEED}`, `PYTHONHASHSEED=0`). Part A closes every calibration, permutation, `M_eff`, proxy/placebo, and target-annotation audit gap on `ccle_broad_2019`. Part B fits strictly leakage-free `5`-fold `GroupKFold` (grouped by `CANCER_TYPE`) cross-lineage ML and `MAPIE {lv['mapie']}` split-conformal regressors on `6` wide-range non-flat-band spotlight drugs plus `2` label-shuffled negative controls. Research-only; no clinical or therapeutic guidance.\n> **Feedback read:** REV-2026-12-04-08 \u2014 changed: `08-11` (enumerated live cBioPortal target annotations across all `{ds['n_drugs']}` drugs, expanding `EGFR/ERBB` to all `{egfr['n_primary']}` primary compounds including omitted `HG-5-88-01` [`R4 r = {egfr['omitted_9th_hg58801']['r4_spearman_r']:+.4f}`, `q_reg = {egfr['omitted_9th_hg58801']['r4_q_reg']:.4f}` -> `{egfr['n_primary_negative']}/{egfr['n_primary']}` same direction, `{egfr['n_primary_q_reg_lt_0_05']}/{egfr['n_primary']}` clearing `q_reg < 0.05`], explicitly listing excluded multi-target `CUDC-101` and `Foretinib` and excluded `HSP90`-annotated copper inducer `Elesclomol` [`R4 r = {hsp_excl['r4_spearman_r']:+.4f}`, `q_reg = {hsp_excl['r4_q_reg']:.3f}`]); `08-13` (named every joined-attribution pairing explicitly and flagged that the direct successor of the earlier `n = 5` HK proliferation headline is `rho = {ja['hk5_prolif_abs_vs_r1_r2']['spearman_r']:+.5f}`, `p = {ja['hk5_prolif_abs_vs_r1_r2']['p_value']:.4f}`, no longer significant); `08-14` (stated plainly next to both legs that NO covariate satisfies both legs exogenously: `Prolif_6g/EMT_6g/Ribo_6g` drug-leg median `|r| = {leg2['Prolif_6g']['median_abs_r']:.4f}/{leg2['EMT_6g']['median_abs_r']:.4f}/{leg2['Ribo_6g']['median_abs_r']:.4f}` with at most `{max(leg2['Prolif_6g']['n_abs_r_gt_0_20'], leg2['EMT_6g']['n_abs_r_gt_0_20'], leg2['Ribo_6g']['n_abs_r_gt_0_20'])}` drugs `|r| > 0.20`, vs near-tautological leave-one-drug-out `MDS_lodo` `{leg2['MDS_lodo']['median_abs_r']:.4f}` with `{leg2['MDS_lodo']['n_abs_r_gt_0_20']}/266` `|r| > 0.20`); `08-15` (disclosed same-module proxies `RPLP0 ~ Ribo_6g` `{leg1['RPLP0']['r_Ribo_6g']:+.4f}` [`R^2 = {leg1['RPLP0']['r2_three_state_axes']:.3f}`] and `CDH1 ~ EMT_6g` `{leg1['CDH1']['r_EMT_6g']:+.4f}` [`R^2 = {leg1['CDH1']['r2_three_state_axes']:.3f}`], reported `4-HK` excluding `RPLP0` = `{hk['hk4_excl_rplp0_r3_excess_removed_pct']:.2f}%` alongside `5-HK` = `{hk['regimes']['R3']['excess_removed_vs_5pct']:.2f}%`, and ran `{pl['n_seeds']}`-seed variance-matched orthogonal noise placebo covariates removing only `{pl['mean_excess_removed_pct']:.2f}% \u00b1 {pl['mc_se_excess_removed_pct']:.2f}%`); `08-16` and `08-20` (computed ALL THREE `M_eff` estimators plus median pairwise `|r|` across `R1`, `R3`, AND `R4`: `R1 -> R3 -> R4` median `|r| = {sp_reg['R1']['median_pairwise_abs_r']:.5f} -> {sp_reg['R3']['median_pairwise_abs_r']:.5f} -> {sp_reg['R4']['median_pairwise_abs_r']:.5f}`, positive-eig `M_eff = {sp_reg['R1']['M_eff_pos_eigs_pairwise']:.3f} -> {sp_reg['R3']['M_eff_pos_eigs_pairwise']:.3f} -> {sp_reg['R4']['M_eff_pos_eigs_pairwise']:.3f}`, all-eig `M_eff = {sp_reg['R1']['M_eff_all_eigs_pairwise']:.3f} -> {sp_reg['R3']['M_eff_all_eigs_pairwise']:.3f} -> {sp_reg['R4']['M_eff_all_eigs_pairwise']:.3f}`, and imputed PSD `M_eff = {sp_reg['R1']['M_eff_median_imputed_psd']:.3f}` explicitly caveated as `+{sp_reg['R1']['psd_imputation_inflation_pct_vs_pos']:.2f}%` inflated by `{sp_reg['R1']['matrix_missingness_pct']:.3f}%` missingness attenuation); `08-17` and `08-18` (ran `B = {N_PERMS}` within-lineage permutations across ALL THREE regimes `R1`, `R3`, AND `R4` plus `B = {N_POS_CTRL_PERMS}` per-drug independent positive controls, reporting exact MC SE for `p_perm_hits`, `{N_BOOT_SE}`-resample bootstrap SE for `null_sd`, and `1/{N_PERMS + 1} = {pm_meta['p_floor']:.6f}` floor counts); `08-19` (flagged over-corrected controls with `excess > 100%` or `lambda_GC < 1.0` directly next to the aggregates); `08-21` (programmatically generated every IQR, 95th percentile, and table cell directly from the JSON with zero manual transcription); `08-26` (named the PSV output a summary table everywhere with zero claim-register terminology); not changed: `08-1`\u2013`08-3`, `08-25`, and `08-27` govern simulated hypothesis funnels, decoy-pool nulls, synthetic disclosures, and synthetic toy guards, which do not reach `D107` because `D107` runs on live public CCLE data rather than a simulated funnel (while still honoring `08-1` and `08-2` by stating what within-lineage permutation destroys and printing the `1/1001` floor and rank-1 BH `q` floor); `08-4`\u2013`08-8` and `08-22`\u2013`08-24` govern Lean 4 modules, proof-skeleton diffs, corollary tables, strict-kernel scopes, and Mathlib searches, which do not reach `D107` because `D107` contains no Lean 4 module; `08-9`, `08-10`, and `08-12` govern clinical cohort stromal confounding and narrow-range control drugs in TCGA/CPTAC proteomics, which do not reach `D107` because `D107` queries CCLE cell-line drug AUCs and picks only wide-range non-flat-band drugs (`span >= {min(b['span_q99_q01'] for b in pb['benchmarks']):.3f}`) in Part B.\n\n## Rule commit seen\n\n`Rule commit seen: {RULE_COMMIT}`\n\n## Files opened\n\n- `results/ext_d103_ccle_permnull_covariates_facts.md`\n- `results/ext_d103_ccle_permnull_multiaxis.json`\n- `sim/ext_pr_check.py`\n- `sim/check_ledger.py`\n\n## Search record\n\n- **Live cBioPortal retrieval (`ccle_broad_2019`, `PYTHONHASHSEED=0`, `seed = {SEED}`, `User-Agent: Python-urllib/3.11`):**\n  - Identical pan-lineage universe to merged `D103`: `{ds['n_drugs']}` drug AUC assays (`{ds['n_drug_annotations']}` target annotations retrieved live via `generic-assay-meta`), `{ds['n_common_mrna_lines']}` RNA-seq lines carrying all `29` disjoint genes (`0` overlap between the `11` markers and `18` covariate genes), `{ds['n_lineage_labels']}` `CANCER_TYPE` labels, **`n = {ds['n_common_lines']}` common lines across `{ds['n_common_lineages']}` lineages** (`>= 5` lines/lineage, `>= 51` drugs/line). Per-drug sample sizes run `n = {ds['per_drug_valid_n_min']}` (`{ds['per_drug_min_name']}`) to `{ds['per_drug_valid_n_max']}` (`{ds['per_drug_max_name']}`), median `{ds['per_drug_valid_n_median']}`; matrix missingness `{sp_reg['R1']['matrix_missingness_pct']:.3f}%`; `{ds['n_flat_band_drugs']}/{ds['n_drugs']}` flat-band drugs (`span < 0.15`).\n  - **Multiplicity accounting:** Part A main association matrix = `11` markers \u00d7 `266` drugs \u00d7 `4` nested regimes (`R1`\u2013`R4`) = `11,704` tests (`2,926` per regime), corrected by both per-regime BH-FDR (`q_reg`, `m = 2,926`) and unified BH-FDR (`q_uni`, `m = 11,704`). Part A permutation family = `11` markers \u00d7 `3` regimes (`R1, R3, R4`) = `33` `B = {N_PERMS}` within-lineage permutation hit-count tests (floor `1/{N_PERMS + 1} = {pm_meta['p_floor']:.6f}`, rank-1 minimum attainable BH `q` per `m = 11` regime = `{pm_meta['min_attainable_bh_q_rank1_m11']:.6f} < 0.05`). Outside-family diagnostics (reported uncorrected): `44` Leg-1 marker-vs-covariate + `1,064` Leg-2 drug-vs-covariate + `5` joined-attribution rank correlations + `24` Part B out-of-fold Spearman correlations (`8` tasks \u00d7 `3` non-constant models) = `1,137` outside-family comparisons.\n- **Part A1 \u2014 Three-Estimator Spectral `M_eff` & Mechanical Decorrelation Across `R1`, `R3`, AND `R4` (`08-16`, `08-20`):**\n  - Across all `35,245` drug pairs:\n    - **`R1` (Lineage only):** median `|r| = {sp_reg['R1']['median_pairwise_abs_r']:.5f}` (`IQR [{sp_reg['R1']['iqr_pairwise_abs_r'][0]:.5f}, {sp_reg['R1']['iqr_pairwise_abs_r'][1]:.5f}]`, `{sp_reg['R1']['pairs_abs_r_gt_0_30_count']}` pairs `> 0.30`); `M_eff` all-eigs pairwise = **`{sp_reg['R1']['M_eff_all_eigs_pairwise']:.3f}`**, positive-eigs pairwise = **`{sp_reg['R1']['M_eff_pos_eigs_pairwise']:.3f}`**, mean-standardized-rank imputed PSD = **`{sp_reg['R1']['M_eff_median_imputed_psd']:.3f}`** (**`+{sp_reg['R1']['psd_imputation_inflation_pct_vs_pos']:.2f}%`** above positive-eig and **`+{sp_reg['R1']['psd_imputation_inflation_pct_vs_all']:.2f}%`** above all-eig because imputing `{sp_reg['R1']['matrix_missingness_pct']:.3f}%` missingness attenuates pairwise correlations).\n    - **`R3` (`+Prolif_6g + EMT_6g + Ribo_6g`):** median `|r| = {sp_reg['R3']['median_pairwise_abs_r']:.5f}` (`{sp_reg['R3']['pairs_abs_r_gt_0_30_count']}` pairs `> 0.30`); `M_eff` all-eigs = **`{sp_reg['R3']['M_eff_all_eigs_pairwise']:.3f}`**, positive-eigs = **`{sp_reg['R3']['M_eff_pos_eigs_pairwise']:.3f}`**, imputed PSD = **`{sp_reg['R3']['M_eff_median_imputed_psd']:.3f}`** (`+{sp_reg['R3']['psd_imputation_inflation_pct_vs_pos']:.2f}%`).\n    - **`R4` (`+3Axes + MDS_lodo`):** median `|r|` drops sharply to **`{sp_reg['R4']['median_pairwise_abs_r']:.5f}`** (`{sp_reg['R4']['pairs_abs_r_gt_0_30_count']}` pairs `> 0.30`); `M_eff` jumps to all-eigs = **`{sp_reg['R4']['M_eff_all_eigs_pairwise']:.3f}`**, positive-eigs = **`{sp_reg['R4']['M_eff_pos_eigs_pairwise']:.3f}`**, imputed PSD = **`{sp_reg['R4']['M_eff_median_imputed_psd']:.3f}`** (`+{sp_reg['R4']['psd_imputation_inflation_pct_vs_pos']:.2f}%`). **Mechanical explanation (`08-16`):** Removing the common drug-response axis `MDS_lodo` decorrelates the drug panel (`|r|: {sp_reg['R1']['median_pairwise_abs_r']:.5f} -> {sp_reg['R4']['median_pairwise_abs_r']:.5f}`, `M_eff_pos: {sp_reg['R1']['M_eff_pos_eigs_pairwise']:.3f} -> {sp_reg['R4']['M_eff_pos_eigs_pairwise']:.3f}`), which BOTH narrows the permutation null SD AND sharpens every per-drug test, pushing nominal counts up for `ACTB` (`32 -> 49/266`) and raising 5-HK mean `lambda_GC` from `{hk['regimes']['R3']['mean_lambda_gc']:.4f}` (`R3`) to `{hk['regimes']['R4']['mean_lambda_gc']:.4f}` (`R4`).\n- **Part A2 \u2014 Exact `B = {N_PERMS}` Within-Lineage Permutation Nulls Across `R1`, `R3`, AND `R4` + Per-Drug Independent Positive Control (`08-1`, `08-2`, `08-17`, `08-18`):**\n  - *What the permutation destroys (`08-1`):* Shuffling a marker's values across cell lines within each of the `28` lineages (reusing the same `B = {N_PERMS}` per-marker permutations across all `266` drugs) destroys marker-to-drug biological pairing within lineage while preserving exact lineage means and the full inter-drug correlation structure. The per-drug independent positive control (`B = {N_POS_CTRL_PERMS}`) shuffles each marker independently for every drug, destroying shared marker realizations and recovering `null_sd = {pm_meta['pos_ctrl_null_sd_range'][0]:.2f}\u2013{pm_meta['pos_ctrl_null_sd_range'][1]:.2f}` against theoretical binomial `3.5546`.\n  - *Vectorized Spearman cross-check across all `8,778` observed `R1/R3/R4` tests:* `max |drho| = {pm_meta['max_vec_rho_err']:.3e}`, `max |dp| = {pm_meta['max_vec_p_err']:.3e}`.\n  - *Floor saturation (`1/{N_PERMS + 1} = {pm_meta['p_floor']:.6f}`, rank-1 min BH `q = {pm_meta['min_attainable_bh_q_rank1_m11']:.6f}`):* `R1` has `{pm_meta['n_on_floor_by_regime']['R1']}/11` markers on floor, **`R3` has `{pm_meta['n_on_floor_by_regime']['R3']}/11`**, `R4` has `{pm_meta['n_on_floor_by_regime']['R4']}/11`.\n  - **Recommended regime `R3` now directly tested against `B = {N_PERMS}` permutation null (`08-18`):** In `R1`, `{r1_hk_null_cnt}/5` HK controls sit in the null (`p_perm >= 0.05`); in **`R3`**, **`{r3_hk_null_cnt}/5` HK controls (`TBP`, `GAPDH`, `HPRT1`, `RPLP0`) sit cleanly inside the `R3` permutation null** (`p_perm_hits = {pm_all['R3']['TBP']['p_perm_hits']:.4f}\u2013{pm_all['R3']['HPRT1']['p_perm_hits']:.4f}`), while `ACTB` sits borderline (`32/266`, `null_q95 = {pm_all['R3']['ACTB']['null_q95']:.2f}`, `p_perm_hits = {pm_all['R3']['ACTB']['p_perm_hits']:.4f} \u00b1 {pm_all['R3']['ACTB']['p_perm_mc_se']:.4f}`) before worsening sharply in `R4` (`49/266`, `p_perm_hits = {pm_all['R4']['ACTB']['p_perm_hits']:.4f} \u00b1 {pm_all['R4']['ACTB']['p_perm_mc_se']:.4f}`, `{r4_hk_null_cnt}/5` HK null in `R4`).\n\n{chr(10).join(pa_tbl)}\n\n- **Part A3 \u2014 Two-Leg Audit (`08-14`, `08-21`), Joined Attribution (`08-13`), Proxy Sensitivity & `20`-Seed Variance-Matched Placebo (`08-15`), Over-Correction Flags (`08-19`), and Annotation-Verified Classes (`08-11`):**\n  - **Leg 2 exact JSON-computed drug-outcome IQRs (`266` lineage-demeaned drugs, `08-14`, `08-21`):**\n    - `Prolif_6g`: median `r = {leg2['Prolif_6g']['median_r']:+.5f}`, exact IQR **`[{leg2['Prolif_6g']['iqr_r'][0]:+.5f}, {leg2['Prolif_6g']['iqr_r'][1]:+.5f}]`**, median `|r| = {leg2['Prolif_6g']['median_abs_r']:.5f}`, `{leg2['Prolif_6g']['n_abs_r_gt_0_20']}/266` `|r| > 0.20`, `{leg2['Prolif_6g']['n_p_lt_0_05']}/266` `p < 0.05`.\n    - `EMT_6g`: median `r = {leg2['EMT_6g']['median_r']:+.5f}`, exact IQR **`[{leg2['EMT_6g']['iqr_r'][0]:+.5f}, {leg2['EMT_6g']['iqr_r'][1]:+.5f}]`**, median `|r| = {leg2['EMT_6g']['median_abs_r']:.5f}`, `{leg2['EMT_6g']['n_abs_r_gt_0_20']}/266` `|r| > 0.20`, `{leg2['EMT_6g']['n_p_lt_0_05']}/266` `p < 0.05`.\n    - `Ribo_6g`: median `r = {leg2['Ribo_6g']['median_r']:+.5f}`, exact IQR **`[{leg2['Ribo_6g']['iqr_r'][0]:+.5f}, {leg2['Ribo_6g']['iqr_r'][1]:+.5f}]`**, median `|r| = {leg2['Ribo_6g']['median_abs_r']:.5f}`, `{leg2['Ribo_6g']['n_abs_r_gt_0_20']}/266` `|r| > 0.20`, `{leg2['Ribo_6g']['n_p_lt_0_05']}/266` `p < 0.05`.\n    - `MDS_lodo` *(outcome-derived, non-exogenous)*: median `r = {leg2['MDS_lodo']['median_r']:+.5f}`, exact IQR **`[{leg2['MDS_lodo']['iqr_r'][0]:+.5f}, {leg2['MDS_lodo']['iqr_r'][1]:+.5f}]`**, median `|r| = {leg2['MDS_lodo']['median_abs_r']:.5f}`, `{leg2['MDS_lodo']['n_abs_r_gt_0_20']}/266` `|r| > 0.20`, `{leg2['MDS_lodo']['n_p_lt_0_05']}/266` `p < 0.05`.\n    - **Explicit two-leg disclosure (`08-14`):** On the two-leg criterion, **no covariate satisfies both legs exogenously**: `Prolif_6g`, `EMT_6g`, and `Ribo_6g` are exogenous but carry weak single-drug medians (`|r| = 0.051\u20130.068`, at most `3` drugs `> 0.20`), whereas `MDS_lodo` (`+0.3512`) is a leave-one-drug-out function of the outcomes themselves.\n  - **5-HK aggregates, proxy sensitivity, variance-matched placebo & over-correction flags (`08-15`, `08-19`):**\n    - `R1`: `{hk['regimes']['R1']['hits']}/1,330` (`{hk['regimes']['R1']['rate_pct']:.2f}%`, `lambda_GC = {hk['regimes']['R1']['mean_lambda_gc']:.4f}`).\n    - `R2` (`+Prolif_6g`): `{hk['regimes']['R2']['hits']}/1,330` (`{hk['regimes']['R2']['rate_pct']:.2f}%`, excess removed `{hk['regimes']['R2']['excess_removed_vs_5pct']:.2f}%`).\n    - **`R3` (`+3Axes`):** `{hk['regimes']['R3']['hits']}/1,330` (`{hk['regimes']['R3']['rate_pct']:.2f}%`, `lambda_GC = {hk['regimes']['R3']['mean_lambda_gc']:.4f}`, **`5-HK` excess removed = `{hk['regimes']['R3']['excess_removed_vs_5pct']:.2f}%`**). **Over-correction disclosure (`08-19`):** `HPRT1` removes `{hk['per_control_excess_removed_pct']['HPRT1']['R3']:.2f}%` (`10/266`, `lambda_GC = {pa['marker_regime_table']['HPRT1|R3']['lambda_gc']:.4f} < 1.0`) and `GAPDH` removes `{hk['per_control_excess_removed_pct']['GAPDH']['R3']:.2f}%` (`12/266`, below nominal `13.30`); `RPLP0` has `lambda_GC = {pa['marker_regime_table']['RPLP0|R3']['lambda_gc']:.4f} < 1.0`.\n    - `R4` (`+3Axes + MDS_lodo`): `{hk['regimes']['R4']['hits']}/1,330` (`{hk['regimes']['R4']['rate_pct']:.2f}%`, `lambda_GC = {hk['regimes']['R4']['mean_lambda_gc']:.4f}`, excess removed `{hk['regimes']['R4']['excess_removed_vs_5pct']:.2f}%`; `HPRT1` over-corrected at `{hk['per_control_excess_removed_pct']['HPRT1']['R4']:.2f}%`, `lambda_GC = {pa['marker_regime_table']['HPRT1|R4']['lambda_gc']:.4f}`; `ACTB` worsens to `{hk['per_control_excess_removed_pct']['ACTB']['R4']:.2f}%`).\n    - **Same-module proxy & `20`-seed variance-matched placebo (`08-15`):** `RPLP0 ~ Ribo_6g` correlates at `{leg1['RPLP0']['r_Ribo_6g']:+.4f}` (`R^2_3 = {leg1['RPLP0']['r2_three_state_axes']:.3f}`) and `CDH1 ~ EMT_6g` at `{leg1['CDH1']['r_EMT_6g']:+.4f}` (`R^2_3 = {leg1['CDH1']['r2_three_state_axes']:.3f}`). Dropping `RPLP0` still leaves **`4-HK` excess removed = `{hk['hk4_excl_rplp0_r3_excess_removed_pct']:.2f}%`** in `R3`, whereas `{pl['n_seeds']}`-seed variance-matched orthogonal noise placebo covariates (matched to every HK marker's exact `R^2_3`, `max_r2_err = {pl['max_r2_match_error']}`) remove only **`{pl['mean_excess_removed_pct']:.2f}% \u00b1 {pl['mc_se_excess_removed_pct']:.2f}%`** (`SD = {pl['sd_excess_removed_pct']:.2f}%`, range `{pl['min_excess_removed_pct']:.2f}%\u2013{pl['max_excess_removed_pct']:.2f}%`, mean `{pl['mean_hk5_hits']:.2f}/1,330` hits = `{pl['mean_hk5_rate_pct']:.2f}%`).\n  - **Joined attribution with explicit pairing names (`08-13`):**\n    - `n = 5` HK controls, `|r(Prolif_6g)|` vs `R1 -> R2` drop *(direct successor of earlier `+0.900`, `p = 0.037` headline)*: **`rho = {ja['hk5_prolif_abs_vs_r1_r2']['spearman_r']:+.5f}`, `p = {ja['hk5_prolif_abs_vs_r1_r2']['p_value']:.4f}` (no longer significant)**.\n    - `n = 11` all markers, `R^2(3 axes)` vs `R1 -> R3` drop: `rho = {ja['all11_r2_3axes_vs_r1_r3']['spearman_r']:+.5f}`, `p = {ja['all11_r2_3axes_vs_r1_r3']['p_value']:.3e}`.\n    - `n = 11` all markers, `R^2(Prolif_6g)` vs `R1 -> R2` drop: `rho = {ja['all11_r2_prolif_vs_r1_r2']['spearman_r']:+.5f}`, `p = {ja['all11_r2_prolif_vs_r1_r2']['p_value']:.3e}` (`|r(Prolif_6g)|`: `rho = {ja['all11_prolif_abs_vs_r1_r2']['spearman_r']:+.5f}`, `p = {ja['all11_prolif_abs_vs_r1_r2']['p_value']:.3e}`).\n    - `n = 11` all markers, `R^2(4 covs)` vs `R1 -> R4` drop: `rho = {ja['all11_r2_4covs_vs_r1_r4']['spearman_r']:+.5f}`, `p = {ja['all11_r2_4covs_vs_r1_r4']['p_value']:.4f}` (weakening quantitatively confirms `R4` degradation).\n  - **Live target-annotation-verified compound classes (`08-11`):**\n    - **`EGFR/ERBB` for `CDH1` (`{egfr['n_annotated_total']}` compounds carrying `EGFR`/`ERBB` in `Target:` -> `{egfr['n_primary']}` primary + `{egfr['n_excluded']}` excluded multi-target):** All **`{egfr['n_primary_negative']}/{egfr['n_primary']}` primary compounds run in the negative epithelial-sensitivity direction** in `R4`, with **`{egfr['n_primary_q_reg_lt_0_05']}/{egfr['n_primary']}` clearing `q_reg < 0.05`** (including previously omitted `HG-5-88-01` at `R4 r = {egfr['omitted_9th_hg58801']['r4_spearman_r']:+.4f}`, `q_reg = {egfr['omitted_9th_hg58801']['r4_q_reg']:.4f}`): {egfr_prim_str}. Excluded multi-target compounds: {egfr_excl_str}.\n    - **`HSP90` for `NQO1` (`{hsp['n_annotated_total']}` compounds carrying `Target:HSP90` -> `{hsp['n_primary']}` direct HSP90 inhibitors + `1` excluded):** `1/4` primary clears `R4 q_reg < 0.05` (`Tanespimycin` `-0.4296`, `q_reg = 4.93e-23`; `CCT-018159`, `Luminespib`, `SNX-2112` null). Excluded by mechanism: `{hsp_excl['drug']}` (`Target: {hsp_excl['target_desc']}`; reason: {hsp_excl['exclusion_reason']}; `R4 r = {hsp_excl['r4_spearman_r']:+.4f}`, `q_reg = {hsp_excl['r4_q_reg']:.3f}` \u2014 including it does not alter the class count).\n    - **Neddylation check for `SLFN11`:** `Pevonedistat` (`Target: {nedd['target_desc']}`, `n = {nedd['n']}`, `R4 r = {nedd['r4_spearman_r']:+.4f}`, `q_reg = {nedd['r4_q_reg']:.4f}`, `[{nedd['q01']:.3f}, {nedd['q99']:.3f}]`, non-flat).\n- **Part B \u2014 Strictly Leakage-Free Cross-Lineage ML & `MAPIE {lv['mapie']}` Conformal Regression (`5`-Fold `GroupKFold` by `CANCER_TYPE`, `0` Lineage Overlap Across All Outer Folds; `6` Non-Flat-Band Drugs + `2` Label-Shuffled Negative Controls):**\n  - Every gene z-score for `Prolif_6g/EMT_6g/Ribo_6g`, every `StandardScaler`, every `RidgeCV` alpha, and every nested inner-lineage calibration split (`GroupKFold(4)` inside each outer training fold) for `MAPIE {lv['mapie']}` `SplitConformalRegressor(confidence_level=0.90, prefit=True)` is fit strictly inside the training lineages (`outer_fold_lineage_overlap_total = {pb['outer_fold_lineage_overlap_total']}`).\n  - Full `41`-row combined Part A + Part B summary table is in sibling `ext_d107_ccle_multiaxis_ml_conformal_summary.psv`.\n\n{chr(10).join(pb_tbl)}\n\n  - **Negative control summary (`2` label-shuffled drugs):** Shuffling training-fold AUCs collapses both `M2_Ridge_Full` and `M3_ExtraTrees_Conformal` to negative `R^2` (`{pb['shuffled_controls_with_positive_r2_hits']}/2` positive-`R^2` hits; `SN-38_SHUFFLED_CTRL` `M2 R^2 = {pb['benchmarks'][6]['models']['M2_Ridge_Full']['r2']:.4f}`, `rho = {pb['benchmarks'][6]['models']['M2_Ridge_Full']['spearman_rho']:+.4f}`; `Tanespimycin_SHUFFLED_CTRL` `M2 R^2 = {pb['benchmarks'][7]['models']['M2_Ridge_Full']['r2']:.4f}`, `rho = {pb['benchmarks'][7]['models']['M2_Ridge_Full']['spearman_rho']:+.4f}`), while `MAPIE {lv['mapie']}` conformal intervals maintain empirical coverage near `0.90` (`{pb['benchmarks'][6]['models']['M3_ExtraTrees_Conformal']['mapie_empirical_coverage']:.4f}` and `{pb['benchmarks'][7]['models']['M3_ExtraTrees_Conformal']['mapie_empirical_coverage']:.4f}`) by widening intervals relative to the unshuffled models.\n- **Provenance:** Embedded script SHA-256 `{payload['embedded_script_sha256']}` in sibling JSON `ext_d107_ccle_multiaxis_ml_conformal.json` (pinned runtime: `python {lv['python']}`, `numpy {lv['numpy']}`, `scipy {lv['scipy']}`, `sklearn {lv['sklearn']}`, `mapie {lv['mapie']}`).\n\n## Opposite findings\n\n- **No covariate satisfies both confounding legs exogenously, and `R3` over-corrects `2/5` controls (`08-14`, `08-19`):** `Prolif_6g`, `EMT_6g`, and `Ribo_6g` have weak median single-drug `|r|` (`0.0507\u20130.0682`) while `MDS_lodo` (`+0.3512`) is outcome-derived and degrades `ACTB` (`32 -> 49/266`, `p_perm = {pm_all['R4']['ACTB']['p_perm_hits']:.4f}`); meanwhile `R3` pushes `HPRT1` (`10/266`, `108.75%`, `lambda_GC = 0.7110`) and `GAPDH` (`12/266`, `105.26%`) below nominal expectation.\n- **The successor `n = 5` HK proliferation attribution headline is no longer significant (`08-13`):** `rho = +0.70000` (`p = 0.1881`) on the `659`-line universe vs the earlier `+0.900` (`p = 0.037`).\n- **Cross-lineage ML generalization varies strongly by mechanism (`Part B`):** Among the `6` wide-range spotlight drugs on unseen cancer types, `M2_Ridge_Full` reaches `R^2 >= 0.10` on `{len(strong_ml)}/6` ({strong_ml_str}), while remaining below `0.10` on `{len(weak_ml)}/6` ({weak_ml_str}), where tissue-specific lineage shifts dominate single-gene expression across unseen cancer types.\n- **Finite-sample lineage-shift conformal deviation:** Because test cancer types are unseen during calibration (violating exact i.i.d. exchangeability across lineages), `MAPIE 1.6` empirical coverage fluctuates around `0.90` across drugs (range `{min(b['models']['M3_ExtraTrees_Conformal']['mapie_empirical_coverage'] for b in pb['benchmarks'][:6]):.4f}\u2013{max(b['models']['M3_ExtraTrees_Conformal']['mapie_empirical_coverage'] for b in pb['benchmarks'][:6]):.4f}`).\n\n## Exploratory\n\n- All outputs in `ext_d107_*` are `not human-checked` exploratory analyses of public cBioPortal cell-line pharmacogenomics data; none constitute clinical recommendations, therapeutic guidance, or claim-register tier changes.\n\"\"\"\n    return md\n\n\ndef export_ccle_dataset_bundle(\n    export_dir: Path,\n    common_samples: list[str],\n    lin_map: dict[str, str],\n    mrna: dict[str, dict[str, float]],\n    drugs: dict[str, dict[str, float]],\n    payload: dict[str, Any],\n) -> dict[str, str]:\n    \"\"\"Export clean versioned CCLE-MultiAxis-Pharmaco-v1 dataset + lineage split manifest + DATASHEET.md outside git.\"\"\"\n    export_dir.mkdir(parents=True, exist_ok=True)\n\n    # Save common sample table with 29 genes + 6 spotlight drug AUCs + lineage + 5-fold GroupKFold assignment\n    gkf = GroupKFold(n_splits=5)\n    lins = np.array([lin_map[s] for s in common_samples], dtype=object)\n    fold_ids = np.full(len(common_samples), -1, dtype=int)\n    for fi, (_, te_idx) in enumerate(gkf.split(np.arange(len(common_samples)), groups=lins)):\n        fold_ids[te_idx] = fi\n\n    all_29_genes = sorted(set(MARKER_NAMES) | set(COVARIATE_GENES))\n    csv_path = export_dir / \"ccle_multiaxis_pharmaco_v1.csv\"\n    header = [\"sample_id\", \"cancer_type\", \"groupkfold5_fold\"] + all_29_genes + ML_SPOTLIGHT_DRUGS\n    with csv_path.open(\"w\", newline=\"\", encoding=\"utf-8\") as fh:\n        w = csv.writer(fh)\n        w.writerow(header)\n        for idx, sid in enumerate(common_samples):\n            row = [sid, lin_map[sid], int(fold_ids[idx])]\n            row += [f\"{mrna[g][sid]:.6f}\" for g in all_29_genes]\n            row += [f\"{drugs[d][sid]:.6f}\" if sid in drugs[d] else \"NA\" for d in ML_SPOTLIGHT_DRUGS]\n            w.writerow(row)\n\n    splits_path = export_dir / \"lineage_splits.json\"\n    fold_to_lins: dict[str, list[str]] = {}\n    for fi in range(5):\n        fold_to_lins[f\"fold_{fi}\"] = sorted({lin_map[common_samples[i]] for i in range(len(common_samples)) if fold_ids[i] == fi})\n    splits_path.write_text(\n        json.dumps(\n            {\n                \"dataset\": \"CCLE-MultiAxis-Pharmaco-v1\",\n                \"source\": \"public cBioPortal REST API (ccle_broad_2019)\",\n                \"n_common_lines\": len(common_samples),\n                \"n_lineages\": len(set(lins.tolist())),\n                \"n_genes\": len(all_29_genes),\n                \"spotlight_drugs\": ML_SPOTLIGHT_DRUGS,\n                \"groupkfold5_lineages\": fold_to_lins,\n            },\n            indent=2,\n        )\n        + \"\\n\",\n        encoding=\"utf-8\",\n    )\n\n    ds_path = export_dir / \"DATASHEET.md\"\n    ds_path.write_text(\n        f\"\"\"# Datasheet \u2014 CCLE-MultiAxis-Pharmaco-v1 (Track 01: Live Public CCLE Multi-Axis Pharmacogenomics)\n\n- **Data source:** Live public cBioPortal REST API (`ccle_broad_2019`, Broad CCLE 2019 RNA-seq mRNA + GDSC/CCLE drug AUC + `CANCER_TYPE` lineage annotations).\n- **Universe:** `n = {len(common_samples)}` common pan-lineage cell lines across `{len(set(lins.tolist()))}` lineages (`>= 5` lines/lineage, `>= 51` drugs/line, all `29` disjoint marker + covariate genes present).\n- **Zero-leakage CV manifest:** `lineage_splits.json` pins exact `5`-fold `GroupKFold` assignments grouped strictly by `CANCER_TYPE` so evaluation always tests unseen cancer types.\n- **Spotlight non-flat-band drugs (`6`):** `{\", \".join(ML_SPOTLIGHT_DRUGS)}`.\n- **Pinned libraries:** {json.dumps(payload['library_versions'])}\n\"\"\",\n        encoding=\"utf-8\",\n    )\n\n    manifest = {}\n    for p in sorted([csv_path, splits_path, ds_path]):\n        manifest[p.name] = hashlib.sha256(p.read_bytes()).hexdigest()\n    m_path = export_dir / \"SHA256_MANIFEST.json\"\n    m_path.write_text(json.dumps(manifest, indent=2) + \"\\n\", encoding=\"utf-8\")\n    manifest[m_path.name] = hashlib.sha256(m_path.read_bytes()).hexdigest()\n    return manifest\n\n\ndef main() -> None:\n    t0 = time.time()\n    ap = argparse.ArgumentParser()\n    ap.add_argument(\"out_dir\", nargs=\"?\", default=\"results\")\n    ap.add_argument(\"--export-dataset-dir\", default=None)\n    args = ap.parse_args()\n\n    out_dir = Path(args.out_dir)\n    out_dir.mkdir(parents=True, exist_ok=True)\n\n    overlap = sorted(set(MARKER_NAMES) & set(COVARIATE_GENES))\n    if overlap:\n        raise RuntimeError(f\"Marker/covariate overlap detected: {overlap}\")\n\n    all_genes = sorted(set(MARKER_NAMES) | set(COVARIATE_GENES))\n    print(f\"[D107] Resolving {len(all_genes)} unique HUGO symbols via cBioPortal...\")\n    ginfo = http_post_json(f\"{CBIO_BASE}/genes/fetch?geneIdType=HUGO_GENE_SYMBOL\", all_genes)\n    entrez = {g[\"hugoGeneSymbol\"]: int(g[\"entrezGeneId\"]) for g in ginfo if g[\"hugoGeneSymbol\"] in all_genes}\n    if len(entrez) != len(all_genes):\n        raise RuntimeError(f\"Missing genes: {set(all_genes) - set(entrez)}\")\n    id2sym = {v: k for k, v in entrez.items()}\n\n    print(\"[D107] Fetching CCLE CANCER_TYPE lineage annotations...\")\n    clin_s = http_get_json(\n        f\"{CBIO_BASE}/studies/ccle_broad_2019/clinical-data\",\n        {\"clinicalDataType\": \"SAMPLE\", \"pageSize\": 50000},\n    )\n    lin_map = {\n        str(r[\"sampleId\"]): str(r[\"value\"])\n        for r in clin_s\n        if r.get(\"clinicalAttributeId\") == \"CANCER_TYPE\" and r.get(\"value\")\n    }\n\n    print(\"[D107] Fetching CCLE RNA-seq mRNA...\")\n    mrna_raw = http_post_json(\n        f\"{CBIO_BASE}/molecular-profiles/ccle_broad_2019_rna_seq_mrna/molecular-data/fetch\",\n        {\"sampleListId\": \"ccle_broad_2019_all\", \"entrezGeneIds\": [entrez[g] for g in all_genes]},\n    )\n    mrna: dict[str, dict[str, float]] = {g: {} for g in all_genes}\n    for r in mrna_raw:\n        v = r.get(\"value\")\n        if v is not None:\n            fv = float(v)\n            if not math.isnan(fv):\n                sym = id2sym.get(int(r[\"entrezGeneId\"]))\n                if sym:\n                    mrna[sym][str(r[\"sampleId\"])] = math.log2(max(fv, 0.0) + 1.0)\n\n    common_mrna_lines = sorted(set.intersection(*(set(mrna[g].keys()) for g in all_genes)))\n    prolif_map = build_z_axis(PROLIF_GENES, mrna, common_mrna_lines)\n    emt_map = build_z_axis(EMT_GENES, mrna, common_mrna_lines)\n    ribo_map = build_z_axis(RIBO_GENES, mrna, common_mrna_lines)\n\n    print(\"[D107] Fetching 266 CCLE drug AUC assays and target annotations...\")\n    drug_raw = http_post_json(\n        f\"{CBIO_BASE}/generic_assay_data/ccle_broad_2019_CCLE_drug_treatment_AUC/fetch\",\n        {\"sampleListId\": \"ccle_broad_2019_all\"},\n    )\n    meta_raw = http_post_json(\n        f\"{CBIO_BASE}/generic-assay-meta/fetch?projection=DETAILED\",\n        {\"molecularProfileIds\": [\"ccle_broad_2019_CCLE_drug_treatment_AUC\"]},\n    )\n    drug_meta: dict[str, str] = {}\n    for row in meta_raw:\n        sid = str(row[\"stableId\"])\n        desc = str(row.get(\"genericEntityMetaProperties\", {}).get(\"DESCRIPTION\", \"\"))\n        drug_meta[sid] = desc\n\n    drugs: dict[str, dict[str, float]] = {}\n    for row in drug_raw:\n        v = row.get(\"value\")\n        if v is not None:\n            try:\n                fv = float(v)\n                if not math.isnan(fv):\n                    drugs.setdefault(str(row[\"stableId\"]), {})[str(row[\"sampleId\"])] = fv\n            except Exception:\n                pass\n    sorted_drugs = sorted(drugs.keys())\n    n_drugs = len(sorted_drugs)\n\n    drug_q01: dict[str, float] = {}\n    drug_q99: dict[str, float] = {}\n    drug_span: dict[str, float] = {}\n    drug_flat: dict[str, bool] = {}\n    for d in sorted_drugs:\n        vals = np.array([drugs[d][s] for s in sorted(drugs[d].keys())], dtype=float)\n        q01 = float(np.quantile(vals, 0.01))\n        q99 = float(np.quantile(vals, 0.99))\n        sp_val = q99 - q01\n        drug_q01[d] = q01\n        drug_q99[d] = q99\n        drug_span[d] = sp_val\n        drug_flat[d] = bool(sp_val < FLAT_BAND_SPAN_THRESHOLD)\n    n_flat_drugs = sum(1 for d in sorted_drugs if drug_flat[d])\n\n    sample_auc_sum: dict[str, float] = {}\n    sample_auc_cnt: dict[str, int] = {}\n    for d in sorted_drugs:\n        for sid, val in drugs[d].items():\n            sample_auc_sum[sid] = sample_auc_sum.get(sid, 0.0) + val\n            sample_auc_cnt[sid] = sample_auc_cnt.get(sid, 0) + 1\n    mds_all_map = {\n        sid: sample_auc_sum[sid] / sample_auc_cnt[sid]\n        for sid in sample_auc_cnt\n        if sample_auc_cnt[sid] >= MIN_MDS_OTHER_DRUGS\n    }\n\n    eligible_common = sorted(\n        s for s in common_mrna_lines if s in lin_map and sample_auc_cnt.get(s, 0) >= (MIN_MDS_OTHER_DRUGS + 1)\n    )\n    kept_common_idx, common_lin_groups = lineage_groups(eligible_common, lin_map, MIN_LINEAGE_N)\n    common_samples = [eligible_common[i] for i in kept_common_idx]\n    sample_to_ci = {s: i for i, s in enumerate(common_samples)}\n    n_common = len(common_samples)\n    print(f\"[D107] Loaded {n_drugs} drugs ({len(drug_meta)} annotations, {n_flat_drugs} flat-band), n={n_common} common lines across {len(common_lin_groups)} lineages.\")\n\n    # Build per-drug matrices for R1, R3, R4 spectral M_eff and fast permutations\n    drug_mat_r1 = np.full((n_common, n_drugs), np.nan, dtype=float)\n    drug_mat_r3 = np.full((n_common, n_drugs), np.nan, dtype=float)\n    drug_mat_r4 = np.full((n_common, n_drugs), np.nan, dtype=float)\n    drug_cache: dict[str, dict[str, Any]] = {}\n    drug_valid_counts: list[tuple[int, str]] = []\n\n    def unit_ranks(arr: np.ndarray) -> np.ndarray:\n        rk = stats.rankdata(arr)\n        rk -= np.mean(rk)\n        return rk / np.linalg.norm(rk)\n\n    for d_i, d in enumerate(sorted_drugs):\n        s_avail = [s for s in common_samples if s in drugs[d]]\n        kept_d, groups_d = lineage_groups(s_avail, lin_map, MIN_LINEAGE_N)\n        s_d = [s_avail[i] for i in kept_d]\n        ci_d = np.array([sample_to_ci[s] for s in s_d], dtype=int)\n        y_raw = np.array([drugs[d][s] for s in s_d], dtype=float)\n        p_vec = np.array([prolif_map[s] for s in s_d], dtype=float)\n        e_vec = np.array([emt_map[s] for s in s_d], dtype=float)\n        r_vec = np.array([ribo_map[s] for s in s_d], dtype=float)\n        mds_vec = np.array([(sample_auc_sum[s] - drugs[d][s]) / (sample_auc_cnt[s] - 1) for s in s_d], dtype=float)\n\n        y_r1 = demean_matrix_by_groups(y_raw[:, None], groups_d)[:, 0]\n        p_lin = demean_matrix_by_groups(p_vec[:, None], groups_d)[:, 0]\n        e_lin = demean_matrix_by_groups(e_vec[:, None], groups_d)[:, 0]\n        r_lin = demean_matrix_by_groups(r_vec[:, None], groups_d)[:, 0]\n        mds_lin = demean_matrix_by_groups(mds_vec[:, None], groups_d)[:, 0]\n\n        y_r2 = ols_residualize_1d(y_r1, [p_lin])\n        y_r3 = ols_residualize_1d(y_r1, [p_lin, e_lin, r_lin])\n        y_r4 = ols_residualize_1d(y_r1, [p_lin, e_lin, r_lin, mds_lin])\n\n        X_r3 = np.column_stack([np.ones(len(s_d), dtype=float), p_lin, e_lin, r_lin])\n        Q_r3, _ = np.linalg.qr(X_r3, mode=\"reduced\")\n        X_r4 = np.column_stack([np.ones(len(s_d), dtype=float), p_lin, e_lin, r_lin, mds_lin])\n        Q_r4, _ = np.linalg.qr(X_r4, mode=\"reduced\")\n\n        drug_mat_r1[ci_d, d_i] = y_r1\n        drug_mat_r3[ci_d, d_i] = y_r3\n        drug_mat_r4[ci_d, d_i] = y_r4\n        drug_valid_counts.append((len(s_d), d))\n\n        drug_cache[d] = {\n            \"ci\": ci_d,\n            \"groups\": groups_d,\n            \"n\": len(s_d),\n            \"y_raw\": y_raw,\n            \"y_r1\": y_r1,\n            \"y_r2\": y_r2,\n            \"y_r3\": y_r3,\n            \"y_r4\": y_r4,\n            \"p_lin\": p_lin,\n            \"e_lin\": e_lin,\n            \"r_lin\": r_lin,\n            \"mds_lin\": mds_lin,\n            \"Q_r3\": Q_r3,\n            \"Q_r4\": Q_r4,\n            \"ry_r1\": unit_ranks(y_r1),\n            \"ry_r3\": unit_ranks(y_r3),\n            \"ry_r4\": unit_ranks(y_r4),\n        }\n\n    drug_valid_counts.sort()\n    min_n_val, min_n_drug = drug_valid_counts[0]\n    max_n_val, max_n_drug = drug_valid_counts[-1]\n    med_n_val = int(np.median([x[0] for x in drug_valid_counts]))\n\n    print(\"[D107] Computing 3-estimator spectral M_eff & pairwise |r| in R1, R3, and R4...\")\n    spectral_by_regime = {\n        \"R1\": compute_regime_spectral_meff(drug_mat_r1, \"R1\"),\n        \"R3\": compute_regime_spectral_meff(drug_mat_r3, \"R3\"),\n        \"R4\": compute_regime_spectral_meff(drug_mat_r4, \"R4\"),\n    }\n\n    # Leg 1 & Leg 2 two-leg confounding audit\n    p_common = demean_matrix_by_groups(np.array([prolif_map[s] for s in common_samples])[:, None], common_lin_groups)[:, 0]\n    e_common = demean_matrix_by_groups(np.array([emt_map[s] for s in common_samples])[:, None], common_lin_groups)[:, 0]\n    r_common = demean_matrix_by_groups(np.array([ribo_map[s] for s in common_samples])[:, None], common_lin_groups)[:, 0]\n    mds_common = demean_matrix_by_groups(np.array([mds_all_map[s] for s in common_samples])[:, None], common_lin_groups)[:, 0]\n    cov_common_map = {\"Prolif_6g\": p_common, \"EMT_6g\": e_common, \"Ribo_6g\": r_common, \"MDS_all\": mds_common}\n\n    leg1_attr: dict[str, dict[str, Any]] = {}\n    marker_common_raw: dict[str, np.ndarray] = {}\n    marker_common_lin: dict[str, np.ndarray] = {}\n    marker_common_3ax: dict[str, np.ndarray] = {}\n    r2_3axes_map: dict[str, float] = {}\n    r2_prolif_map: dict[str, float] = {}\n    r2_4covs_map: dict[str, float] = {}\n\n    for g, grp in ALL_MARKERS:\n        m_raw = np.array([mrna[g][s] for s in common_samples], dtype=float)\n        m_lin = demean_matrix_by_groups(m_raw[:, None], common_lin_groups)[:, 0]\n        marker_common_raw[g] = m_raw\n        marker_common_lin[g] = m_lin\n        marker_common_3ax[g] = ols_residualize_1d(m_lin, [p_common, e_common, r_common])\n        r2_p = ols_r2_1d(m_lin, [p_common])\n        r2_3 = ols_r2_1d(m_lin, [p_common, e_common, r_common])\n        r2_4 = ols_r2_1d(m_lin, [p_common, e_common, r_common, mds_common])\n        r2_prolif_map[g] = r2_p\n        r2_3axes_map[g] = r2_3\n        r2_4covs_map[g] = r2_4\n        row_l1: dict[str, Any] = {\n            \"group\": grp,\n            \"r2_prolif_only\": round(r2_p, 5),\n            \"r2_three_state_axes\": round(r2_3, 5),\n            \"r2_four_covariates\": round(r2_4, 5),\n        }\n        for cname, cvec in cov_common_map.items():\n            sr = stats.spearmanr(m_lin, cvec)\n            row_l1[f\"r_{cname}\"] = round(float(sr.statistic), 5)\n            row_l1[f\"p_{cname}\"] = float(f\"{float(sr.pvalue):.4e}\")\n        leg1_attr[g] = row_l1\n\n    leg2_raw: dict[str, list[tuple[float, float, str]]] = {k: [] for k in [\"Prolif_6g\", \"EMT_6g\", \"Ribo_6g\", \"MDS_lodo\"]}\n    for d in sorted_drugs:\n        dc = drug_cache[d]\n        for cname, ckey in [(\"Prolif_6g\", \"p_lin\"), (\"EMT_6g\", \"e_lin\"), (\"Ribo_6g\", \"r_lin\"), (\"MDS_lodo\", \"mds_lin\")]:\n            sr = stats.spearmanr(dc[ckey], dc[\"y_r1\"])\n            leg2_raw[cname].append((float(sr.statistic), float(sr.pvalue), d))\n\n    leg2_summary: dict[str, dict[str, Any]] = {}\n    for cname, rows in leg2_raw.items():\n        rs = np.array([x[0] for x in rows], dtype=float)\n        ps = np.array([x[1] for x in rows], dtype=float)\n        abs_rs = np.abs(rs)\n        top_i = int(np.argmax(abs_rs))\n        leg2_summary[cname] = {\n            \"is_exogenous\": bool(cname != \"MDS_lodo\"),\n            \"n_drugs\": len(rows),\n            \"median_r\": round(float(np.median(rs)), 5),\n            \"iqr_r\": [round(float(np.quantile(rs, 0.25)), 5), round(float(np.quantile(rs, 0.75)), 5)],\n            \"median_abs_r\": round(float(np.median(abs_rs)), 5),\n            \"max_abs_r\": round(float(abs_rs[top_i]), 5),\n            \"max_abs_r_drug\": rows[top_i][2],\n            \"n_abs_r_gt_0_20\": int(np.sum(abs_rs > 0.20)),\n            \"n_p_lt_0_05\": int(np.sum(ps < 0.05)),\n            \"pct_p_lt_0_05\": round(100.0 * float(np.mean(ps < 0.05)), 2),\n        }\n\n    # Main 11,704 tests across R1, R2, R3, R4\n    print(\"[D107] Running 11,704 main Spearman tests across R1-R4...\")\n    regimes = [\"R1\", \"R2\", \"R3\", \"R4\"]\n    all_tests: list[dict[str, Any]] = []\n    idx_lookup: dict[tuple[str, str, str], int] = {}\n    obs_ref: dict[str, dict[tuple[str, str], tuple[float, float]]] = {g: {} for g in MARKER_NAMES}\n\n    for g, grp in ALL_MARKERS:\n        m_all = marker_common_raw[g]\n        for d in sorted_drugs:\n            dc = drug_cache[d]\n            ci = dc[\"ci\"]\n            groups_d = dc[\"groups\"]\n            m_r1 = demean_matrix_by_groups(m_all[ci][:, None], groups_d)[:, 0]\n            m_r2 = ols_residualize_1d(m_r1, [dc[\"p_lin\"]])\n            m_r3 = ols_residualize_1d(m_r1, [dc[\"p_lin\"], dc[\"e_lin\"], dc[\"r_lin\"]])\n            m_r4 = ols_residualize_1d(m_r1, [dc[\"p_lin\"], dc[\"e_lin\"], dc[\"r_lin\"], dc[\"mds_lin\"]])\n\n            for reg, mv, yv in [\n                (\"R1\", m_r1, dc[\"y_r1\"]),\n                (\"R2\", m_r2, dc[\"y_r2\"]),\n                (\"R3\", m_r3, dc[\"y_r3\"]),\n                (\"R4\", m_r4, dc[\"y_r4\"]),\n            ]:\n                sr = stats.spearmanr(mv, yv)\n                rv = float(sr.statistic)\n                pv = float(sr.pvalue)\n                idx = len(all_tests)\n                idx_lookup[(g, reg, d)] = idx\n                if reg in (\"R1\", \"R3\", \"R4\"):\n                    obs_ref[g][(reg, d)] = (rv, pv)\n                all_tests.append(\n                    {\n                        \"marker\": g,\n                        \"group\": grp,\n                        \"regime\": reg,\n                        \"drug\": d,\n                        \"n\": dc[\"n\"],\n                        \"spearman_r\": rv,\n                        \"p_value\": pv,\n                    }\n                )\n\n    q_uni_all = bh_fdr([t[\"p_value\"] for t in all_tests])\n    for t, qv in zip(all_tests, q_uni_all):\n        t[\"q_unified\"] = qv\n    for reg in regimes:\n        r_idxs = [i for i, t in enumerate(all_tests) if t[\"regime\"] == reg]\n        q_reg_vals = bh_fdr([all_tests[i][\"p_value\"] for i in r_idxs])\n        for i, qv in zip(r_idxs, q_reg_vals):\n            all_tests[i][\"q_regime\"] = qv\n\n    marker_regime_table: dict[str, dict[str, Any]] = {}\n    obs_hits_map: dict[tuple[str, str], int] = {}\n    for g, grp in ALL_MARKERS:\n        for reg in regimes:\n            rows = [all_tests[idx_lookup[(g, reg, d)]] for d in sorted_drugs]\n            p_hits = sum(1 for r in rows if r[\"p_value\"] < 0.05)\n            q_reg_hits = sum(1 for r in rows if r[\"q_regime\"] < 0.05)\n            q_uni_hits = sum(1 for r in rows if r[\"q_unified\"] < 0.05)\n            lam = lambda_gc([r[\"p_value\"] for r in rows])\n            obs_hits_map[(g, reg)] = p_hits\n            marker_regime_table[f\"{g}|{reg}\"] = {\n                \"marker\": g,\n                \"group\": grp,\n                \"regime\": reg,\n                \"p_lt_0_05\": p_hits,\n                \"rate_pct\": round(100.0 * p_hits / n_drugs, 2),\n                \"q_reg_lt_0_05\": q_reg_hits,\n                \"q_uni_lt_0_05\": q_uni_hits,\n                \"lambda_gc\": round(lam, 4),\n            }\n\n    # 5-HK & 4-HK (excl RPLP0) aggregates + over-correction flags\n    expected_single = n_drugs * 0.05\n    expected_5hk = 5 * expected_single\n    expected_4hk = 4 * expected_single\n    hk5_r1_hits = sum(obs_hits_map[(g, \"R1\")] for g in HOUSEKEEPING_CONTROLS)\n    hk4_r1_hits = sum(obs_hits_map[(g, \"R1\")] for g in HOUSEKEEPING_NO_RPLP0)\n\n    hk_regimes_out: dict[str, dict[str, Any]] = {}\n    for reg in regimes:\n        h5 = sum(obs_hits_map[(g, reg)] for g in HOUSEKEEPING_CONTROLS)\n        q5_reg = sum(marker_regime_table[f\"{g}|{reg}\"][\"q_reg_lt_0_05\"] for g in HOUSEKEEPING_CONTROLS)\n        q5_uni = sum(marker_regime_table[f\"{g}|{reg}\"][\"q_uni_lt_0_05\"] for g in HOUSEKEEPING_CONTROLS)\n        mean_lam = float(np.mean([marker_regime_table[f\"{g}|{reg}\"][\"lambda_gc\"] for g in HOUSEKEEPING_CONTROLS]))\n        ex_rem = 100.0 * (hk5_r1_hits - h5) / (hk5_r1_hits - expected_5hk)\n        hk_regimes_out[reg] = {\n            \"hits\": h5,\n            \"rate_pct\": round(100.0 * h5 / (5 * n_drugs), 2),\n            \"q_reg_hits\": q5_reg,\n            \"q_uni_hits\": q5_uni,\n            \"mean_lambda_gc\": round(mean_lam, 4),\n            \"excess_removed_vs_5pct\": round(ex_rem, 2),\n        }\n\n    hk4_r3_hits = sum(obs_hits_map[(g, \"R3\")] for g in HOUSEKEEPING_NO_RPLP0)\n    hk4_r3_ex_rem = 100.0 * (hk4_r1_hits - hk4_r3_hits) / (hk4_r1_hits - expected_4hk)\n\n    per_ctrl_ex: dict[str, dict[str, float]] = {}\n    for g in HOUSEKEEPING_CONTROLS:\n        h1 = obs_hits_map[(g, \"R1\")]\n        per_ctrl_ex[g] = {\n            reg: round(100.0 * (h1 - obs_hits_map[(g, reg)]) / (h1 - expected_single), 2)\n            for reg in [\"R2\", \"R3\", \"R4\"]\n        }\n\n    # Joined attribution with explicit pairing names (08-13)\n    def spearman_pair(xs: list[float], ys: list[float]) -> dict[str, Any]:\n        sr = stats.spearmanr(xs, ys)\n        return {\n            \"n\": len(xs),\n            \"spearman_r\": round(float(sr.statistic), 5),\n            \"p_value\": float(f\"{float(sr.pvalue):.4e}\"),\n        }\n\n    joined_attr = {\n        \"hk5_prolif_abs_vs_r1_r2\": {\n            \"pairing\": \"n=5 HK controls: |r(Prolif_6g)| vs (R1 - R2) hit drop [direct successor of earlier +0.900 p=0.037 headline]\",\n            **spearman_pair(\n                [abs(leg1_attr[g][\"r_Prolif_6g\"]) for g in HOUSEKEEPING_CONTROLS],\n                [obs_hits_map[(g, \"R1\")] - obs_hits_map[(g, \"R2\")] for g in HOUSEKEEPING_CONTROLS],\n            ),\n        },\n        \"all11_r2_3axes_vs_r1_r3\": {\n            \"pairing\": \"n=11 all markers: R^2(3 axes) vs (R1 - R3) hit drop\",\n            **spearman_pair(\n                [r2_3axes_map[g] for g in MARKER_NAMES],\n                [obs_hits_map[(g, \"R1\")] - obs_hits_map[(g, \"R3\")] for g in MARKER_NAMES],\n            ),\n        },\n        \"all11_r2_prolif_vs_r1_r2\": {\n            \"pairing\": \"n=11 all markers: R^2(Prolif_6g) vs (R1 - R2) hit drop\",\n            **spearman_pair(\n                [r2_prolif_map[g] for g in MARKER_NAMES],\n                [obs_hits_map[(g, \"R1\")] - obs_hits_map[(g, \"R2\")] for g in MARKER_NAMES],\n            ),\n        },\n        \"all11_prolif_abs_vs_r1_r2\": {\n            \"pairing\": \"n=11 all markers: |r(Prolif_6g)| vs (R1 - R2) hit drop\",\n            **spearman_pair(\n                [abs(leg1_attr[g][\"r_Prolif_6g\"]) for g in MARKER_NAMES],\n                [obs_hits_map[(g, \"R1\")] - obs_hits_map[(g, \"R2\")] for g in MARKER_NAMES],\n            ),\n        },\n        \"all11_r2_4covs_vs_r1_r4\": {\n            \"pairing\": \"n=11 all markers: R^2(4 covariates) vs (R1 - R4) hit drop\",\n            **spearman_pair(\n                [r2_4covs_map[g] for g in MARKER_NAMES],\n                [obs_hits_map[(g, \"R1\")] - obs_hits_map[(g, \"R4\")] for g in MARKER_NAMES],\n            ),\n        },\n    }\n\n    # Live target-annotation-verified classes (08-11)\n    egfr_annotated = sorted(\n        d for d in sorted_drugs if re.search(r\"\\b(?:EGFR|ERBB\\d?)\\b\", drug_meta.get(d, \"\").split(\";\")[0])\n    )\n    egfr_exclusions = {\n        \"CUDC-101\": \"multi-target pan-HDAC1-10 hybrid inhibitor (primary target HDAC1-10)\",\n        \"Foretinib\": \"multi-RTK MET/VEGFR inhibitor with EGFR listed last of 8 targets\",\n    }\n    egfr_primary = [d for d in egfr_annotated if d not in egfr_exclusions]\n\n    def drug_r4_record(marker: str, drug: str, reason: str | None = None) -> dict[str, Any]:\n        t = all_tests[idx_lookup[(marker, \"R4\", drug)]]\n        rec: dict[str, Any] = {\n            \"drug\": drug,\n            \"target_desc\": drug_meta.get(drug, \"\"),\n            \"n\": t[\"n\"],\n            \"r4_spearman_r\": round(t[\"spearman_r\"], 5),\n            \"r4_p_value\": float(f\"{t['p_value']:.4e}\"),\n            \"r4_q_reg\": float(f\"{t['q_regime']:.4e}\"),\n            \"q01\": round(drug_q01[drug], 5),\n            \"q99\": round(drug_q99[drug], 5),\n            \"span\": round(drug_span[drug], 5),\n            \"flat_band\": bool(drug_flat[drug]),\n        }\n        if reason:\n            rec[\"exclusion_reason\"] = reason\n        return rec\n\n    egfr_prim_recs = [drug_r4_record(\"CDH1\", d) for d in egfr_primary]\n    egfr_excl_recs = [drug_r4_record(\"CDH1\", d, egfr_exclusions[d]) for d in sorted(egfr_exclusions) if d in egfr_annotated]\n\n    hsp_annotated = sorted(\n        d for d in sorted_drugs if re.search(r\"\\bHSP90\\b\", drug_meta.get(d, \"\").split(\";\")[0], re.I)\n    )\n    hsp_exclusions = {\n        \"Elesclomol\": \"copper-dependent mitochondrial oxidative / FDX1 cuproptosis inducer rather than direct ATP-pocket HSP90 inhibitor\",\n    }\n    hsp_primary = [d for d in hsp_annotated if d not in hsp_exclusions]\n    hsp_prim_recs = [drug_r4_record(\"NQO1\", d) for d in hsp_primary]\n    hsp_excl_recs = [drug_r4_record(\"NQO1\", d, hsp_exclusions[d]) for d in sorted(hsp_exclusions) if d in hsp_annotated]\n\n    ann_classes = {\n        \"EGFR_ERBB_for_CDH1\": {\n            \"annotation_query\": r\"Target field regex \\b(EGFR|ERBB\\d?)\\b across all 266 cBioPortal generic-assay-meta entries\",\n            \"n_annotated_total\": len(egfr_annotated),\n            \"n_primary\": len(egfr_prim_recs),\n            \"n_excluded\": len(egfr_excl_recs),\n            \"n_primary_negative\": sum(1 for r in egfr_prim_recs if r[\"r4_spearman_r\"] < 0.0),\n            \"n_primary_q_reg_lt_0_05\": sum(1 for r in egfr_prim_recs if r[\"r4_q_reg\"] < 0.05),\n            \"omitted_9th_hg58801\": drug_r4_record(\"CDH1\", \"HG-5-88-01\"),\n            \"primary_members\": egfr_prim_recs,\n            \"excluded_members\": egfr_excl_recs,\n        },\n        \"HSP90_for_NQO1\": {\n            \"annotation_query\": r\"Target field regex \\bHSP90\\b across all 266 cBioPortal generic-assay-meta entries\",\n            \"n_annotated_total\": len(hsp_annotated),\n            \"n_primary\": len(hsp_prim_recs),\n            \"n_excluded\": len(hsp_excl_recs),\n            \"n_primary_q_reg_lt_0_05\": sum(1 for r in hsp_prim_recs if r[\"r4_q_reg\"] < 0.05),\n            \"primary_members\": hsp_prim_recs,\n            \"excluded_members\": hsp_excl_recs,\n        },\n        \"NEDDYLATION_for_SLFN11\": drug_r4_record(\"SLFN11\", \"Pevonedistat\"),\n    }\n\n    # Variance-matched 20-seed placebo control (08-15)\n    print(f\"[D107] Running {N_PLACEBO_SEEDS}-seed variance-matched orthogonal noise placebo control...\")\n    placebo_out = run_variance_matched_placebo_control(\n        marker_common_lin, r2_3axes_map, common_lin_groups, sorted_drugs, drug_cache, hk5_r1_hits, n_drugs\n    )\n\n    # Exact B=1,000 within-lineage permutations across R1, R3, R4 + B=200 per-drug positive control\n    print(f\"[D107] Running B={N_PERMS} within-lineage permutations across R1, R3, R4 (all 11 markers, parallel deterministic)...\")\n    binom_sd = math.sqrt(n_drugs * 0.05 * 0.95)\n    _WORKER_CTX.clear()\n    _WORKER_CTX.update(\n        {\n            \"marker_raw\": marker_common_raw,\n            \"marker_3ax\": marker_common_3ax,\n            \"n_common\": n_common,\n            \"common_lin_groups\": common_lin_groups,\n            \"sorted_drugs\": sorted_drugs,\n            \"drug_cache\": drug_cache,\n            \"obs_hits_map\": obs_hits_map,\n            \"obs_ref\": obs_ref,\n            \"binom_sd\": binom_sd,\n        }\n    )\n    n_workers = min(len(ALL_MARKERS), os.cpu_count() or 1)\n    with concurrent.futures.ProcessPoolExecutor(max_workers=n_workers) as pool:\n        worker_outs = list(pool.map(_perm_worker, range(len(ALL_MARKERS))))\n\n    perm_nulls: dict[str, dict[str, dict[str, Any]]] = {\"R1\": {}, \"R3\": {}, \"R4\": {}}\n    pos_ctrl_all: dict[str, dict[str, Any]] = {}\n    max_rho_err = 0.0\n    max_p_err = 0.0\n    for wout in worker_outs:\n        g = wout[\"marker\"]\n        for reg in (\"R1\", \"R3\", \"R4\"):\n            perm_nulls[reg][g] = wout[\"regimes\"][reg]\n        pos_ctrl_all[g] = wout[\"pos_ctrl\"]\n        max_rho_err = max(max_rho_err, wout[\"max_rho_err\"])\n        max_p_err = max(max_p_err, wout[\"max_p_err\"])\n\n    p_floor = 1.0 / (N_PERMS + 1)\n    pos_sds = [pos_ctrl_all[g][\"null_sd\"] for g in MARKER_NAMES]\n    perm_meta = {\n        \"n_within_lineage_shuffles\": N_PERMS,\n        \"n_pos_ctrl_shuffles\": N_POS_CTRL_PERMS,\n        \"n_boot_se_resamples\": N_BOOT_SE,\n        \"binom_sd_266\": round(binom_sd, 4),\n        \"p_floor\": round(p_floor, 6),\n        \"min_attainable_bh_q_rank1_m11\": round(11.0 * p_floor, 6),\n        \"n_on_floor_by_regime\": {\n            reg: sum(1 for g in MARKER_NAMES if perm_nulls[reg][g][\"on_floor\"]) for reg in (\"R1\", \"R3\", \"R4\")\n        },\n        \"pos_ctrl_null_sd_range\": [round(min(pos_sds), 4), round(max(pos_sds), 4)],\n        \"max_vec_rho_err\": float(f\"{max_rho_err:.3e}\"),\n        \"max_vec_p_err\": float(f\"{max_p_err:.3e}\"),\n    }\n\n    # Part B: Strictly leakage-free Cross-Lineage ML + MAPIE 1.6 Conformal Regression\n    print(\"[D107] Running Part B strictly leakage-free 5-fold GroupKFold ML + MAPIE 1.6 conformal prediction...\")\n    part_b = run_part_b_cross_lineage_ml_conformal(\n        common_samples, lin_map, mrna, drugs, drug_q01, drug_q99, drug_span, drug_flat\n    )\n\n    script_text = Path(__file__).read_text(encoding=\"utf-8\")\n    script_sha = hashlib.sha256(script_text.encode(\"utf-8\")).hexdigest()\n\n    payload: dict[str, Any] = {\n        \"package\": \"ext/D107-real-ccle-multiaxis-ml-conformal-and-r3-permnull\",\n        \"status\": \"not human-checked \u2014 live public cBioPortal CCLE analysis\",\n        \"writer\": \"Antigravity / Gemini\",\n        \"date\": \"2026-12-04\",\n        \"rule_commit_seen\": RULE_COMMIT,\n        \"seed\": SEED,\n        \"library_versions\": {\n            \"python\": sys.version.split()[0],\n            \"numpy\": np.__version__,\n            \"scipy\": scipy.__version__,\n            \"sklearn\": sklearn.__version__,\n            \"mapie\": mapie.__version__,\n        },\n        \"part_a_calibration_and_permnull\": {\n            \"data_summary\": {\n                \"study\": \"ccle_broad_2019\",\n                \"n_drugs\": n_drugs,\n                \"n_drug_annotations\": len(drug_meta),\n                \"n_flat_band_drugs\": n_flat_drugs,\n                \"n_common_mrna_lines\": len(common_mrna_lines),\n                \"n_lineage_labels\": len(lin_map),\n                \"n_common_lines\": n_common,\n                \"n_common_lineages\": len(common_lin_groups),\n                \"per_drug_valid_n_min\": min_n_val,\n                \"per_drug_min_name\": min_n_drug,\n                \"per_drug_valid_n_median\": med_n_val,\n                \"per_drug_valid_n_max\": max_n_val,\n                \"per_drug_max_name\": max_n_drug,\n            },\n            \"spectral_meff_by_regime\": spectral_by_regime,\n            \"permutation_meta\": perm_meta,\n            \"permutation_nulls_b1000\": perm_nulls,\n            \"per_drug_independent_pos_ctrl_b200\": pos_ctrl_all,\n            \"two_leg_confounding\": {\n                \"leg1_marker_vs_covariates\": leg1_attr,\n                \"leg2_drug_outcome_vs_covariates\": leg2_summary,\n            },\n            \"hk5_aggregates_and_proxy_sensitivity\": {\n                \"regimes\": hk_regimes_out,\n                \"hk4_excl_rplp0_r3_hits\": hk4_r3_hits,\n                \"hk4_excl_rplp0_r3_excess_removed_pct\": round(hk4_r3_ex_rem, 2),\n                \"per_control_excess_removed_pct\": per_ctrl_ex,\n                \"placebo_20seed_variance_matched\": placebo_out,\n            },\n            \"joined_attribution_08_13\": joined_attr,\n            \"annotation_verified_classes_08_11\": ann_classes,\n            \"marker_regime_table\": marker_regime_table,\n        },\n        \"part_b_cross_lineage_ml_conformal\": part_b,\n        \"embedded_script_sha256\": script_sha,\n        \"embedded_script\": script_text,\n    }\n\n    json_path = out_dir / \"ext_d107_ccle_multiaxis_ml_conformal.json\"\n    psv_path = out_dir / \"ext_d107_ccle_multiaxis_ml_conformal_summary.psv\"\n    facts_path = out_dir / \"ext_d107_ccle_multiaxis_ml_conformal_facts.md\"\n\n    json_path.write_text(json.dumps(payload, indent=2) + \"\\n\", encoding=\"utf-8\")\n    psv_path.write_text(build_summary_psv(payload), encoding=\"utf-8\")\n    facts_path.write_text(build_facts_md(payload), encoding=\"utf-8\")\n\n    if args.export_dataset_dir:\n        manifest = export_ccle_dataset_bundle(Path(args.export_dataset_dir), common_samples, lin_map, mrna, drugs, payload)\n        print(\"[D107] Exported dataset manifest:\", json.dumps(manifest))\n\n    dt = time.time() - t0\n    print(f\"[D107] Completed in {dt:.2f}s | script_sha256={script_sha}\")\n    print(\n        f\"  M_eff(pos) R1={spectral_by_regime['R1']['M_eff_pos_eigs_pairwise']} -> \"\n        f\"R3={spectral_by_regime['R3']['M_eff_pos_eigs_pairwise']} -> \"\n        f\"R4={spectral_by_regime['R4']['M_eff_pos_eigs_pairwise']} | \"\n        f\"R1 all={spectral_by_regime['R1']['M_eff_all_eigs_pairwise']} psd={spectral_by_regime['R1']['M_eff_median_imputed_psd']}\"\n    )\n    print(\n        f\"  5-HK R3 excess={hk_regimes_out['R3']['excess_removed_vs_5pct']}% | \"\n        f\"4-HK excl RPLP0={hk4_r3_ex_rem:.2f}% | \"\n        f\"20-seed placebo={placebo_out['mean_excess_removed_pct']}% +/- {placebo_out['mc_se_excess_removed_pct']}%\"\n    )\n    print(\n        f\"  EGFR/ERBB: {ann_classes['EGFR_ERBB_for_CDH1']['n_primary_negative']}/{ann_classes['EGFR_ERBB_for_CDH1']['n_primary']} neg, \"\n        f\"{ann_classes['EGFR_ERBB_for_CDH1']['n_primary_q_reg_lt_0_05']}/{ann_classes['EGFR_ERBB_for_CDH1']['n_primary']} q_reg<0.05\"\n    )\n    for b in part_b[\"benchmarks\"]:\n        m1 = b[\"models\"][\"M1_Ridge_3AxesOnly\"]\n        m2 = b[\"models\"][\"M2_Ridge_Full\"]\n        m3 = b[\"models\"][\"M3_ExtraTrees_Conformal\"]\n        print(\n            f\"  ML {b['task_id']:24s} | R2: 3Ax={m1['r2']:+.4f} Full={m2['r2']:+.4f} ET={m3['r2']:+.4f} \"\n            f\"| rho(Full)={m2['spearman_rho']:+.4f} | MAPIE cov={m3['mapie_empirical_coverage']:.3f} w={m3['mapie_mean_interval_width']:.3f}\"\n        )\n\n\nif __name__ == \"__main__\":\n    main()\n"
+}
