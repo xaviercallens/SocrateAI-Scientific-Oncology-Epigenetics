@@ -36,8 +36,9 @@ What it cannot do: judge the science. It does not know whether your effect survi
 control is null, or whether a theorem says what its name says. A PASS means a reviewer can start.
 
 Its Lean similarity screen is the weakest part, and the numbers are in the script: at its threshold it flagged
-10 of D89's 20 theorems (11 were real duplicates), 2 of D93's 20 (none was), 12 of D97's 20 (2 were), and 11 of
-D101's 20 (1 was). It ranks what to read first. It never shows that a module is free of duplicates: you still
+10 of D89's 20 theorems (11 were real duplicates), 2 of D93's 20 (none was), 12 of D97's 20 (2 were), 11 of
+D101's 20 (1 was), and 8 of D105's 20 (none was, **and it missed all four real overlaps**). It ranks what to
+read first. It never shows that a module is free of duplicates: you still
 read the nearest prior modules yourself — D101 inspected all 11 of its leads by hand, and that, not the screen,
 is what took the duplicate count from 9 of 20 at D85 to 1 of 20.
 
@@ -100,6 +101,20 @@ Two more that cost a whole round each:
   honestly, under a positive parameter — and the two theorems that carry the contraction do not take that
   hypothesis, so instantiating them at zero gives factor one and no decay. If a name says *strict*, the
   statement carries the strict hypothesis.
+- **A duplicate at proof level that no statement screen can see.** D105's four overlaps with merged material
+  were invisible to the similarity screen, which compares statements, and a proof-skeleton comparison put each
+  true counterpart first. Compare *how* a theorem is proved, not only what it says: two of the four were a
+  merged factor bound and a merged difference bound conjoined, one was the upper half of a merged theorem with
+  the identical calculation skeleton, and one re-derived two merged principles inline.
+- **A count of your own independent results that is too generous.** Claimed against measured: D97 15 against
+  11, D101 18 against 12, D105 17 against 8. Publish a per-declaration table with each proof's length and what
+  it depends on, and the number will be right by construction.
+- **A permutation that is real but is the wrong null.** D102 permuted each component column independently,
+  which destroys the row pairing the composite is built from; the resulting null was the same distribution for
+  every row, so the test was a monotone relabelling of the score. State what your permutation destroys.
+- **A floor that cannot reach your threshold.** With B permutations the smallest attainable value is 1/(B+1).
+  D102 reported that nothing survived correction when its design could not have produced a corrected value
+  below 0.136816. Print the smallest corrected value your B allows, next to the one you got.
 - **A forward reference to an unmerged sibling.** D100 deferred an instruction to a package that was not on
   `main`, so the reference was not checkable — and its own data already answered the instruction. Name only
   `main`, and put your answer where the instruction asks for it.
