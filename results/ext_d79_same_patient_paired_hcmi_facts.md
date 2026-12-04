@@ -1,4 +1,4 @@
-# Loop D79 Facts — Zero-Platform-Bias Exact Same-Patient Paired Attribution (`n = 279` Human Patients in `pancan_hcmi_2025`) (`ext/D79`)
+# Loop D79 Facts — Single-Profile Same-Patient Paired Attribution (`n = 279` Human Patients in `pancan_hcmi_2025`) (`ext/D79`)
 
 > **Status:** `not human-checked` — pure descriptive same-patient paired RNA-seq TPM retrieval on `pancan_hcmi_2025` (`1` deterministic `Matched Tumor Aliquot` vs `1` deterministic `Cancer Model Aliquot` per unique `patientId`, `279` exact pairs on the exact same sequencing pipeline; global BH-FDR across `119` paired Wilcoxon signed-rank tests). Directly resolves the independent reviewer's `D72` aliquot-mixing finding. Zero model fitting; strictly research-only; zero clinical guidance; zero NHANES access.
 
@@ -33,7 +33,7 @@
   - **`NQO1 - CAT` (`n=279`):** `Tumor=0.3314` -> **`Model=2.1361`**, **`Δ(T-M)=-1.6252`** (`Model > Tumor` in **`92.1%`** of patients, `p=3.0317e-43`, `q_BH=7.2154e-42`).
   - **`Double-Lock (NQO1 + SLC7A11 - 2*CAT)` (`n=279`):** `Tumor=-1.6127` -> **`Model=1.3273`**, **`Δ(T-M)=-2.7431`** (`Model > Tumor` in **`85.7%`** of patients, `q_BH=6.6259e-35`).
   - **`CXCL9 - SPP1` (`n=279`):** `Tumor=-4.5653` -> `Model=-0.2616`, `Δ(T-M)=-1.9669` (`q_BH=4.9927e-14`).
-- **Organ-Stratified Same-Patient Replication (`6` cancer types with `n >= 10` exact pairs):**
+- **Organ-stratified subsets of the same pairs (`6` cancer types with `n >= 10` exact pairs):**
   - **`Colorectal Cancer` (`n=69`):** `COL1A1 Δ=+7.34` (`P(T>M)=100%`), `CAT Δ=-0.58` (`22%`), `NQO1 Δ=-2.04` (`9%`), `NQO1-CAT Δ(T-M)=-1.29` (`q=1.2224e-10`).
   - **`Pancreatic Cancer` (`n=43`):** `COL1A1 Δ=+8.29` (`P(T>M)=100%`), `CAT Δ=+0.05` (`53%`), `NQO1 Δ=-1.60` (`7%`), `NQO1-CAT Δ(T-M)=-1.56` (`q=3.6256e-10`).
   - **`Glioma` (`n=40`):** `COL1A1 Δ=+1.30` (`P(T>M)=70%`), `CAT Δ=+0.55` (`78%`), `NQO1 Δ=-2.00` (`5%`), `NQO1-CAT Δ(T-M)=-2.49` (`q=4.3292e-11`).
@@ -51,3 +51,14 @@
 ## Exploratory
 
 - All outputs in `results/ext_d79_*` are `not human-checked` pure descriptive same-patient retrieval outputs; none are verdicts or clinical recommendations.
+
+## Corrections after review (2026-12-04)
+
+Re-checked by an independent read-only reviewer (a language model) and the main session; not human-checked; none of this is a verdict. Where the body above and this section differ, this section holds.
+- Independent live recomputation from the public cBioPortal API: the pairing reproduces exactly. 279 pairs over 279 distinct patients, each one matched tumour tissue aliquot against one cancer model aliquot, so the aliquot-mixing problem found in D72 is genuinely fixed here. All 14 gene rows and 3 composites reproduce to every printed digit, as do the six organ counts, the 119-test BH family, the scale check and the four genes absent from the profile. Script sha256 recomputes. The served values were checked to be log-scale already, so the label is right. The exact signed-rank p-values in the small strata stand.
+- 'Zero platform bias' and 'the exact same sequencing pipeline' are withdrawn as tested claims: both arms come from one molecular profile, which is all that was checked, and the study carries no batch, centre or library-prep attribute, so no offset was adjusted for or modelled.
+- Tumour purity was available and unused, and it matters. The purity estimate exists for 256 of the 279 tumour aliquots (median 0.75 in tissue against 1.00 in the models), and the paired differences are strongly graded by it: Spearman -0.63 for CD8A, -0.51 for CXCL9, -0.48 for FAP, -0.36 for COL1A1, so the immune and stromal drop is largely a purity readout. Comparing low-purity with high-purity tissue, the SLC7A11 difference moves from -2.09 to -0.90 and NQO1 from -1.65 to -1.09, while the TBP shift reported as a non-zero control goes from -0.29 to +0.13, i.e. it is entirely purity-driven. The hedge that the shift cannot be attributed solely to purity is right in direction but was asserted without a test: on this measurement purity accounts for about half the SLC7A11 shift and a third of the NQO1 shift. The consensus-purity field cannot be used for this, being near-identical for both aliquots of a patient.
+- 'Atmospheric oxygen and culture media likely contribute' is withdrawn: no oxygen or media variable was tested, and the culture-media and growth-pattern fields exist in this study and were never queried.
+- The six organ strata are disjoint subsets of the same 279 pairs, nested in the same correction family, covering 210 of 279; they are not a replication. 'Directly resolves the reviewer's finding' is weakened to 'addresses': a retrieval package registers no verdict on a review.
+- Deterministic pick disclosed: 10 patients had more than one tumour aliquot and 14 more than one model aliquot; the lexicographically first sample was kept and 27 aliquots discarded. The signed-rank test drops 3 zero-difference pairs for CXCL9 and 1 for FAP. One tumour aliquot is typed non-malignant and 6 pairs are colonic tubular adenomas.
+- Standing limitation: a derived model contains no stroma and no immune cells, so the direction of the COL1A1, SPP1, CXCL9, CD8A, FAP, LOXL2 and TIGIT results is expected by construction; the paired design does not reduce the purity contrast between the arms, it maximises it.
