@@ -156,6 +156,52 @@ Two more that cost a whole round each:
   definitions its predecessor carried and silently dropped five; a reviewer's sweep found a missing annotated
   member in them, and two coherence results that still held were lost with the classes. Say which you dropped.
 
+The next nine come from PR #142, the programme's first real GPU inference pass. It is a protocol-track
+delivery rather than an `ext/D` package, and every one of these generalises.
+
+- **A generation you cannot reproduce.** #142 samples at temperature 0.7 and sets no seed, so its headline
+  numbers cannot be reproduced bit-for-bit by anyone, including its author — and the step meant to lift the
+  result out of grade E0 is reproduction from the manifest. Set the seed, record it, and record the sampling
+  parameters beside it. If your output is stochastic, say how many draws you took: one draw gives no rate.
+- **Discarding the output you scored.** #142 kept two hundred characters and a hash of a 4,044-gene emission
+  and threw the rest away, so nobody can recompute its robust scale, its maximum z, its residual or its axis
+  deltas — and the hash is taken over text that is not in the repository, so it secures nothing checkable.
+  Together these make the numbers unfalsifiable from the package's own files. Keep what you measured; it
+  costs kilobytes.
+- **A hard-coded constant printed as a measurement.** #142's result file reports `max_abs_diff = 0.0` for its
+  embedding-table check. That zero is a literal returned on the success path; the real difference is computed
+  only inside the error message of the failure branch. In a programme whose first rule is that a prediction is
+  never called an observation, do not print a constant in a results table as though it were measured.
+- **An equivalence assertion that compares a thing to itself.** #142 asserts its stand-in for a 5.65 GiB
+  table is exact by comparing the stand-in's forward pass against a lookup on the same tensor, with the same
+  padding index and the same scale that forward pass itself uses. It can catch a corrupted device transfer and
+  little else — not the wrong tensor from the shard, not a wrong scale, not an original that did something
+  different. Compare against the reference object, hash the tensor you loaded, or state exactly what the
+  check covers.
+- **A pre-registered rule with no code behind it.** #142's gate file pre-registers an off-axis leakage alarm
+  and a known-answer pass number; the runner computes the inputs to the first and never compares them to a
+  threshold, and never reads the second at all. It also pre-registers an ordering — controls before known
+  answers — that the code does not enforce, so the discipline held because the operator ran the stages in the
+  right order. Either the instrument enforces the rule, or the write-up credits the operator rather than the
+  instrument.
+- **A threshold no scalar value can rescue.** Instruction 09-14 asked for a guard's false-failure rate; this
+  is worse than uncalibrated. #142's rival-gate statistic is a maximum over a self-normalised sample whose
+  spread grows with the number of genes the model names, so it rewards verbosity, and the expected maximum of
+  four thousand standard normal draws is already 3.67 against a threshold of 2. Before tuning a number, check
+  whether the statistic can discriminate at *any* value of it.
+- **A statistic whose scale you then mislabel.** #142 stores `1.4826 × MAD` in a field called
+  `mad_residual` and then reasons in the prose as though the stored number were the raw MAD, putting its own
+  floor at 1.5 MAD when it sits at 2.17. Name the quantity you stored, and state which clause of a
+  conjunction actually binds — #142's absolute floor is implied by its z condition and never binds at all.
+- **A positive control that reads out the thing it perturbs.** #142's known answer knocks down MYC and scores
+  a proliferation gene set containing MYC, while the gate file's own confounder list flags MYC and excludes it
+  from calibration without noticing it is still in the readout. Diff your perturbation set against your
+  readout set. And if the sign of your readout is taken from the model's own output token, the control is
+  satisfied by construction: say so.
+- **A quotation presented as literal that is not.** #142's facts file offers a fenced block as the first
+  tokens of the model's response with four tokens silently removed from the middle, then cites one of the
+  removed genes as evidence two lines below. Quote verbatim, or mark the elision.
+
 ## 5. What makes a package strong
 
 Taken from the packages that needed fewest corrections:
@@ -182,6 +228,15 @@ results/review-feedback/FEEDBACK-REV-<YYYY-MM-DD>-<nn>.md
 
 and registers the round in `program/REVIEW-ROUNDS.psv` with its identifier, the packages it covers and the
 `main` commit it ended on. The file lists, per package, what was corrected and what to do differently.
+
+**As of round REV-2026-12-04-10 none of this is on `main`, and that is a defect of the loop, not of any
+writer.** This document, the register and every file under `results/review-feedback/` exist only on the chain
+of unmerged owner-gated pull requests (#121, #126, #131, #136, #141, #142's successor). A writer who clones
+`main` cannot read the instruction that tells them to read the feedback, nor the feedback itself. Round 10
+found the consequence rather than hypothesising it: PR #142 independently reproduced the exact defect written
+down as instruction 09-14, in a different track, by an author who had no way to read it. Until the chain
+merges, an instruction cannot fairly be enforced against someone who could not have seen it, and each
+feedback file should say at the top which of its instructions the addressee could actually have read.
 
 **Your next package's `_facts.md` must open with one line:**
 
