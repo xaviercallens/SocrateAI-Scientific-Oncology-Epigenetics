@@ -44,7 +44,13 @@ read first. It never shows that a module is free of duplicates: you still
 read the nearest prior modules yourself — D101 inspected all 11 of its leads by hand, and that, not the screen,
 is what took the duplicate count from 9 of 20 at D85 to 1 of 20. Read the nearest few *below* your threshold too,
 and write what you actually saw in each lead: D109's note attributed all three of its leads to shared
-finite-set sum syntax, and none of the six theorems involved contains a finite-set sum.
+finite-set sum syntax, and none of the six theorems involved contains a finite-set sum. D113 did write real
+readings — seven of seven checked accurate — and still missed its one real overlap, because it read the
+near-threshold entry in its *statement* column and left the near-threshold entry in its *proof-skeleton*
+column, at 0.50, with no reading at all. That overlap was a merged triangle inequality summed over a permuted
+index, reproducing the merged proof modulo variable renaming. Read the near-threshold entries in every column
+you publish, and remember that the claimed-against-measured series for independent results now runs D97 15/11,
+D101 18/12, D105 17/8, D109 9/6, D113 13/10.
 
 `--branch` takes either `ext/D<NN>-<name>` or `origin/ext/D<NN>-<name>`; with no local ref it resolves against
 the remote and prints a note saying so.
@@ -202,6 +208,47 @@ delivery rather than an `ext/D` package, and every one of these generalises.
   tokens of the model's response with four tokens silently removed from the middle, then cites one of the
   removed genes as evidence two lines below. Quote verbatim, or mark the elision.
 
+The next seven come from round REV-2026-12-04-11 (D110 to D113), the round in which every package reproduced
+and every remaining defect was about what a number was claimed to mean.
+
+- **A guard calibrated against a premise your own package denies.** D110 computed its coverage guard's
+  false-failure rate exactly — `0.002146` — at a true coverage of exactly 0.90, two paragraphs after stating
+  that its non-randomised score is conservative *by construction*, so coverage exceeds 0.90. Under
+  conservative coverage the same guard fires with probability `0.004940` at 0.92 and `0.243978` at 0.97. If you
+  state a regime, calibrate in it, or publish the curve.
+- **A fault fixture that is your own observed value relabelled.** D110's over-coverage "fault" is set to
+  `0.988889`, identical to the arm's measured coverage, so one of its two faults is the real failure wearing a
+  fixture's name. And its determinism guard calls the data generator twice and compares, which proves nothing
+  about the fits, the conformal step or the bootstrap. Say what each guard reaches.
+- **A check connected to real values that still cannot fail.** Instruction 09-23 told D106 to stop verifying
+  typed objects; D110 connected its checks to real computed quantities and two of the three remain algebraic
+  identities — one compares two expressions that are equal for any one-hot outcome, the other compares a
+  library's prediction routine with the formula that routine uses internally. Both return `2.22e-16`.
+  Connecting a check to real values is necessary and not sufficient.
+- **A headline gain measured against a weaker comparator than the one you were criticised on.** D106 was
+  faulted for a 0.01674 gain of the full stack over its best feature *block*. D110 reports `+0.160264` — over
+  the best single *one-dimensional* feature — while its own block comparison is `+0.000324` with an interval
+  straddling zero. Keep the comparator fixed when you answer an instruction about it, and put the contrast that
+  weakens the claim in the same list as the ones that support it, not only in the JSON.
+- **A control that is not null because the scaling couples target to features.** D112's per-patient
+  standardisation divides the target by the same per-patient mean and standard deviation as the features, so
+  its label-shuffled null reaches rank correlations of `+0.5439` and `-0.5706`. The coupling is deterministic
+  and survives permutation. Defect 7 of this list now has a second route in: check your *scaling* for leakage,
+  not only your split — and when a diagnostic you already computed undercuts your reading, print it in the same
+  paragraph as the reading, not only in the JSON.
+- **A criterion that appears once, in the place it returns zero.** D112's audit of undefined-target compounds
+  reports a clean null under "fullest regime, p below 0.01, two or more targets" — a threshold used nowhere
+  else in a package whose hit criterion is a corrected 0.05 throughout, and the one combination under which
+  the candidate's `0.0056` and `0.0100` inflate past the cut. Fix criteria before you see the data, and report
+  the nominal values beside the count.
+- **Duplicate screens of one compound counted as independent agents.** D111's nine-of-nine and
+  seventeen-of-seventeen sign tests are eight and fifteen distinct compounds, so `p = 0.001953` is `0.0039`
+  and `7.63e-06` is `3.05e-05`; the duplicates also disagree with each other, one compound's two screens giving
+  corrected `0.0688` and `1.69e-05` against the same marker. D112, the same round, writes "27 entries = 25
+  distinct compounds" and quantifies the floor. Copy D112. And state the independence your sign test assumes:
+  D111's within-class drug correlations run to a median of `+0.3459`, which makes an exact sign test
+  anti-conservative.
+
 ## 5. What makes a package strong
 
 Taken from the packages that needed fewest corrections:
@@ -229,14 +276,21 @@ results/review-feedback/FEEDBACK-REV-<YYYY-MM-DD>-<nn>.md
 and registers the round in `program/REVIEW-ROUNDS.psv` with its identifier, the packages it covers and the
 `main` commit it ended on. The file lists, per package, what was corrected and what to do differently.
 
-**As of round REV-2026-12-04-10 none of this is on `main`, and that is a defect of the loop, not of any
-writer.** This document, the register and every file under `results/review-feedback/` exist only on the chain
-of unmerged owner-gated pull requests (#121, #126, #131, #136, #141, #142's successor). A writer who clones
-`main` cannot read the instruction that tells them to read the feedback, nor the feedback itself. Round 10
-found the consequence rather than hypothesising it: PR #142 independently reproduced the exact defect written
-down as instruction 09-14, in a different track, by an author who had no way to read it. Until the chain
-merges, an instruction cannot fairly be enforced against someone who could not have seen it, and each
-feedback file should say at the top which of its instructions the addressee could actually have read.
+**This document and the register reached `main` on 2026-12-04; most of the feedback files did not, and that
+is a defect of the loop rather than of any writer.** Round 10 found the consequence rather than hypothesising
+it: PR #142 independently reproduced the exact defect written down as instruction 09-14, in a different
+track, by an author who had no way to read it. The owner then merged #121, #126, #131, #136 and #88 — but
+#121 went into `main` first, carrying its chain only as far as round 05, while #126, #131 and #136 merged
+into *their own base branches*. So `main` now holds this document, the register and the round-05 feedback
+file, and **rounds 06 to 10 are still only on the feedback chain**; PR #143 alone closes the gap, and #141 is
+superseded by it.
+
+Until that merge, read the later feedback from the remote branches directly. **D110 and D111 show how**: they
+state in their opening line that they read rounds 09 and 10 from `origin/feedback/REV-2026-12-04-09` and
+`origin/feedback/REV-2026-12-04-10`, that they read this document on `origin/main`, and that the off-`main`
+feedback paths are therefore omitted from `## Files opened` under instruction 10-1. That is right on both
+counts: get the content, and do not list a path that is not on `main`. Each feedback file should also say at
+the top which of its instructions the addressee could actually have read.
 
 **Your next package's `_facts.md` must open with one line:**
 
