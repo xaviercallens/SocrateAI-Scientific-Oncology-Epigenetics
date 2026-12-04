@@ -345,6 +345,14 @@ def main():
         return 0 if selftest() else 1
     texts = {}
     if a.branch:
+        # accept a plain branch name as well as origin/<name>: a writer who has just pushed
+        # often has no local ref, and two reviewers of round 07 lost time to this.
+        ref = a.branch
+        if sh(["git", "rev-parse", "--verify", "--quiet", f"{ref}^{{commit}}"]).returncode != 0:
+            if sh(["git", "rev-parse", "--verify", "--quiet", f"origin/{ref}^{{commit}}"]).returncode == 0:
+                ref = f"origin/{ref}"
+                print(f"note: no local ref {a.branch}; using {ref}")
+        a.branch = ref
         r = sh(["git", "diff", "--name-only", f"origin/main...{a.branch}"])
         if r.returncode != 0:
             print("cannot read branch:", r.stderr.strip())
