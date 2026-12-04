@@ -36,9 +36,13 @@ What it cannot do: judge the science. It does not know whether your effect survi
 control is null, or whether a theorem says what its name says. A PASS means a reviewer can start.
 
 Its Lean similarity screen is the weakest part, and the numbers are in the script: at its threshold it flagged
-10 of D89's 20 theorems (11 were real duplicates), 2 of D93's 20 (none was), and 12 of D97's 20 (2 were). It
-ranks what to read first. It never shows that a module is free of duplicates: you still read the nearest prior
-modules yourself.
+10 of D89's 20 theorems (11 were real duplicates), 2 of D93's 20 (none was), 12 of D97's 20 (2 were), and 11 of
+D101's 20 (1 was). It ranks what to read first. It never shows that a module is free of duplicates: you still
+read the nearest prior modules yourself — D101 inspected all 11 of its leads by hand, and that, not the screen,
+is what took the duplicate count from 9 of 20 at D85 to 1 of 20.
+
+`--branch` takes either `ext/D<NN>-<name>` or `origin/ext/D<NN>-<name>`; with no local ref it resolves against
+the remote and prints a note saying so.
 
 ## 3. Blocking requirements
 
@@ -88,6 +92,17 @@ Two more that cost a whole round each:
   candidates before taking the first, and say which tie-break you used.
 - **A cross-branch import.** A Lean root that imports a module living only on another unmerged branch cannot be
   merged before it. State the dependency in `_facts.md` so the integrating session can order the merges.
+- **A renamed merged definition.** D101 reproduced three merged operators under new names, two with identical
+  bodies, so a whole theorem group rested on operators already merged — and its one remaining restated theorem
+  was restated precisely because its definition was a copy. Diff your *definitions* against the nearest merged
+  module, not only your theorem statements.
+- **Strictness proved in a different theorem from the bound.** D101 proved its contraction factor is below one,
+  honestly, under a positive parameter — and the two theorems that carry the contraction do not take that
+  hypothesis, so instantiating them at zero gives factor one and no decay. If a name says *strict*, the
+  statement carries the strict hypothesis.
+- **A forward reference to an unmerged sibling.** D100 deferred an instruction to a package that was not on
+  `main`, so the reference was not checkable — and its own data already answered the instruction. Name only
+  `main`, and put your answer where the instruction asks for it.
 
 ## 5. What makes a package strong
 
@@ -125,3 +140,14 @@ and registers the round in `program/REVIEW-ROUNDS.psv` with its identifier, the 
 If you disagree with a correction, say so in that line and give your reason: a correction is a reviewer's
 reading, not a verdict, and the owner decides. What is not acceptable is silence — a defect that reappears
 after it was written down costs the round twice.
+
+**That line is checked, and one claim in it has already been found false.** D98 wrote that it had "explicitly
+decoupled" the two inputs of its composite; it had raised the noise on an unchanged generating line, and the
+change made the imbalance worse. Write each clause so a reviewer can recompute it — a coefficient, a
+correlation, a count, a line of the script — never in terms of what you meant to achieve. "Reduced the
+correlation from 0.9985 to 0.92 by raising the noise; the generating link is unchanged" would have cost you
+nothing and would have been true.
+
+And before writing `not changed` for an instruction, **restate the instruction in your own words**, then say
+what in your package it does or does not reach. One sentence each. Two of D98's grouped dismissals applied
+verbatim.
