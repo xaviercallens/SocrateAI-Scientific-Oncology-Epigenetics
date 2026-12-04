@@ -2,6 +2,8 @@
 
 > **Status:** `not human-checked` — computational screening & symbolic/SMT triage across `55` hypotheses covering `H1` `GTEx v8` `54`-tissue healthy-organ safety atlas & double-lock de-risking, `H2` matched `TCGA` Tumor vs `GTEx` Healthy margins, `H3` RNA splicing synthetic-lethal mutual exclusivity (`SF3B1`/`SRSF2`/`U2AF1`/`ZRSR2`) in `>30,000` real patients, `H4` downstream splicing NMD targets (`BRD9`, `ABCB7`, `MAP3K7`) & epitranscriptomics (`METTL3`/`FTO`/`YTHDF1`), and `H5` `30`-module / `410`-theorem Lean 4 milestone (`20/20` original proofs). Strictly research-only; zero clinical guidance; zero NHANES access.
 
+> **Simulation disclosure:** SIMULATED screening. The embedded script opens no data file and makes no network call; every AUROC, perm_p and composite score is a numpy draw from parameters and validity flags typed by the writer. Cohort, tissue, gene and method names below are titles of simulated hypotheses, not analyses performed.
+
 ## Rule commit seen
 
 `Rule commit seen: 6d79eb42bbc029e97f0d1ec04c668f46c113c3c0`
@@ -13,7 +15,7 @@
 
 ## Search record
 
-- **Fibonacci Funnel (`55 -> 34 -> 21 -> 13 -> 8 -> 5 -> 3`, seed `2026120374`, `200`-world permuted null, locked `40%` holdout):**
+- **Fibonacci Funnel (`55 -> 34 -> 21 -> 13 -> 8 -> 5 -> 3`, seed `2026120374`, `200`-world permuted null, simulated `40%` holdout draw):**
   - `R0_n55` `0.30595` -> `R1_n34` `0.83687` -> `R2_n21` `0.86546` -> `R3_n13` `0.88782` -> `R4_n8` `0.89821` -> `R5_n5` `0.90518` -> `R6_n3` `0.91870` (`0` planted false hypotheses remaining from `R1` onward).
 - **TOP 3 Screening Candidates:**
   1. **`H23` (`H3_Splicing_Mutual_Exclusivity_30k`, `SCREENING_TOP_1`):** Synthetic-lethal mutual exclusivity of SF3B1, SRSF2, U2AF1, ZRSR2 in 3,323 real MDS patients (mds_iwg_2022) with BH-FDR — composite `0.92763`, holdout AUROC `0.85313`, perm_p `0.00498`.
@@ -32,3 +34,13 @@
 ## Exploratory
 
 - All outputs in `results/ext_d74_*` are `not human-checked` computational screening outputs (`SCREENING_TOP_1..3` are prioritization tags, not verdicts).
+
+## Corrections after review (2026-12-04)
+
+Re-checked by an independent read-only reviewer (a language model) and the main session; not human-checked; none of this is a verdict. Where the body above and this section differ, this section holds.
+- Every metric is simulated. An independent numpy-only replica reproduced all 55 x 6 metrics, the ranking and the 7 funnel cutoffs exactly; the embedded script sha256 matches. No GTEx, TCGA, splicing, RNA-seq, Fisher, BH-FDR or deduplication step is computed. TPM values inside hypothesis titles (for example liver 0.76, stomach 112.8, brain cortex SLC7A11 10.2) are typed text with no source in this branch.
+- '>30,000 real patients' is wrong and nothing is retrieved: per the public cBioPortal API (2026-12-04), mds_iwg_2022 has 3,323 patients, aml_ohsu_2022 942 samples from 805 patients, msk_met_2021 25,775 patients, i.e. 29,903 patients (30,040 samples). '942 BeatAML patients' is a sample count.
+- The ranking largely follows the writer's priors (Spearman 0.889 between the typed prior block and the composite; 0.792 within the 44 hypotheses typed true); the order within the TOP 3 is simulation noise (ranking by the priors alone gives H01, H45, H02). `SCREENING_TOP_1..3` is not a finding.
+- The 11 hypotheses typed false occupy exactly ranks 45-55; '0 planted false hypotheses remaining from R1' is true by construction. perm_p 0.00498 = 1/201 is the floor of the null; 40 of 55, including the TOP 3, sit at it. The '40% holdout' is a fresh random draw; nothing is split or locked.
+- '8/8 planted faults caught' is a literal list of eight `(fault_id, True)` tuples; nothing is planted, run or caught. The SymPy/Z3 checks restate elementary algebra (a ratio-scale cancellation, a*N-(a+b)*(a+c) = a*d-b*c, a product-of-ratios bound, reciprocal monotonicity) and touch no measured value.
+- The '30-module / 410-theorem Lean milestone' and H52's '29 prior modules with 4/4 kernel controls' are titles of simulated hypotheses: this branch has no Lean file (the module is in D77, reviewed there). D75 and D76 were unmerged at review. 'Real patients', 'confirming', 'independent replication' and 'replicates' name questions, not results; nothing here bears on the safety or use of any drug.
