@@ -298,13 +298,15 @@ def selftest() -> int:
             new = _t.arange(5, 5 + max_new_tokens).unsqueeze(0)
             return _t.cat([input_ids, new], dim=1)
 
-        def __call__(self, input_ids=None):
+        def __call__(self, input_ids=None, logits_to_keep=0, use_cache=True):
             # Strictly increasing, so each position's top-k is DISTINCT. A
             # first version used `% 11` over 40 classes, which saturated: the
             # top four were 10,10,10,10 at every position, and the test below
             # could not have told a correct offset from a wrong one.
             n = input_ids.shape[1]
             logits = _t.arange(n * V, dtype=_t.float32).reshape(1, n, V)
+            if logits_to_keep:
+                logits = logits[:, -logits_to_keep:]
             return type("O", (), {"logits": logits})()
 
     sm = StandInModel()
@@ -328,6 +330,12 @@ def selftest() -> int:
                    "continuation token",
                    pos[0]["topk_logits"] != pos[1]["topk_logits"],
                    "offset is ids.shape[1]-1"))
+
+    # Against the full-logits answer: token j is predicted at ids_len - 1 + j.
+    full = sm(input_ids=_t.cat([ids, cont[:, :3]], dim=1)).logits[0]
+    want = [float(full[ids.shape[1] - 1 + j].max()) for j in range(3)]
+    checks.append(("sliced logits give the same positions as full logits",
+                   [p["topk_logits"][0] for p in pos] == want, f"{want}"))
 
     def _side(quant, forced_on, rsha="r1", fsha="f1"):
         return {"header": {"quantisation": quant, "runner_sha256": rsha,
@@ -405,12 +413,21 @@ def teacher_forced_positions(model, ids, forced, topk: int) -> list[dict]:
     One forward pass over prompt + forced continuation. Position j holds the
     distribution the model would use to predict forced token j, so position 0
     reads off the last prompt token.
+
+    Only the last `k + 1` positions' logits are requested. Materialising all of
+    them over a 282,240-token vocabulary ran the T4 out of memory on the first
+    real 16-bit run (4,484 prompt tokens).
     """
     import torch
+    k = forced.shape[1]
     with torch.no_grad():
-        o = model(input_ids=torch.cat([ids, forced], dim=1))
+        o = model(input_ids=torch.cat([ids, forced], dim=1),
+                  logits_to_keep=k + 1, use_cache=False)
+    if o.logits.shape[1] != k + 1:
+        raise RuntimeError(f"asked for {k + 1} logit positions, got "
+                           f"{o.logits.shape[1]}; the offset would be wrong")
     logits = o.logits[0].float().cpu().numpy()
-    start = ids.shape[1] - 1
+    start = 0  # first kept position is the last prompt token
     positions = []
     for j in range(forced.shape[1]):
         lg = logits[start + j]
