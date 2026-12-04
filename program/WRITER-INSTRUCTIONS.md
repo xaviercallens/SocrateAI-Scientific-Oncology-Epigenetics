@@ -35,6 +35,11 @@ outside the repository. `python3 -P sim/writer_selfcheck.py --selftest` checks t
 What it cannot do: judge the science. It does not know whether your effect survives a confounder, whether your
 control is null, or whether a theorem says what its name says. A PASS means a reviewer can start.
 
+Its Lean similarity screen is the weakest part, and the numbers are in the script: at its threshold it flagged
+10 of D89's 20 theorems (11 were real duplicates), 2 of D93's 20 (none was), and 12 of D97's 20 (2 were). It
+ranks what to read first. It never shows that a module is free of duplicates: you still read the nearest prior
+modules yourself.
+
 ## 3. Blocking requirements
 
 A package that fails any of these is sent back without review.
