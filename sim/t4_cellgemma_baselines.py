@@ -32,12 +32,18 @@ model*, whatever it names. R1 and R2 are therefore **near-ties by construction
 under T**, which is why they are reported and not gates: calling them gates
 would be claiming a bar the statistic cannot measure.
 
-Making R1 and R2 into real bars needs an identity-aware measure -- overlap with
-a biologically expected gene set, or correlation with an expected direction.
-This module does **not** invent one. Choosing a statistic and its threshold
-after seeing which rows fail is the defect this whole programme exists to
-prevent, so it is written up as an open gap for the owner to close *before* the
-next pass, not filled in here.
+**The gap is now closed, and closed in time.** `sign_score` and `r1_signs`
+score a row by how many of the KA required directions it gets right -- reading
+WHICH genes moved and WHICH WAY, which is exactly what `T` cannot see -- against
+a Monte Carlo distribution of count- and magnitude-matched random lists. A
+prediction that fails to name a required gene scores nothing for it, so silence
+is never credited as a correct call.
+
+This is **pre-registration, not fitting**: it is written while no v2 row has
+been graded, so it cannot have been chosen to suit results already seen. Had it
+been added after the numbers existed it would have been the defect this whole
+programme exists to prevent. The required-direction genes are themselves
+pre-registered in the gate file's known answers, not selected here.
 
 Committed with its hash before any v2 output exists. Thresholds live in the
 gate file; this module reads them and does not invent any.
@@ -122,6 +128,64 @@ def r2_abundance(expression: np.ndarray, k_named: int,
 def beats(t_model: float, t_rival: float) -> bool:
     """Strictly greater. A tie is not a win."""
     return bool(t_model > t_rival)
+
+
+# --------------------------------------------------------------------------
+# The identity-aware bar. This closes the gap the docstring above describes,
+# and it is written BEFORE any v2 row has been graded, which is what makes it
+# pre-registration rather than fitting a statistic to results already seen.
+# --------------------------------------------------------------------------
+SIGN_ALPHA = 0.05          # same alpha as section 2's rival gate
+SIGN_DRAWS = 10_000        # Monte Carlo draws for the chance distribution
+
+
+def sign_score(r: np.ndarray, up_idx, down_idx) -> int:
+    """How many of the required directions a prediction actually gets right.
+
+    Unlike `T`, this reads WHICH genes moved and WHICH WAY. A prediction that
+    does not name a required gene scores nothing for it: `r[i] == 0` is neither
+    up nor down, so silence is not credited as a correct call.
+    """
+    return (sum(1 for i in up_idx if r[i] > 0)
+            + sum(1 for i in down_idx if r[i] < 0))
+
+
+def chance_sign_distribution(n_genes: int, k_named: int, magnitude: float,
+                             up_idx, down_idx, draws: int = SIGN_DRAWS,
+                             base_seed: int = 0) -> np.ndarray:
+    """The sign score a count- and magnitude-matched random list achieves.
+
+    This is the rival `T` could not express. A random list of `k` genes out of
+    `n` names any particular required gene with probability about `k/n`, and
+    then still has to pick the right sign, so chance scores near zero and a
+    model that names the right genes the right way beats it decisively -- which
+    is exactly the claim the owner's decision (d) asks for.
+    """
+    out = np.empty(draws, dtype=np.int32)
+    for d in range(draws):
+        rng = np.random.default_rng([base_seed, d])
+        out[d] = sign_score(r1_chance(n_genes, k_named, magnitude, rng),
+                            up_idx, down_idx)
+    return out
+
+
+def r1_signs(model_score: int, chance_scores: np.ndarray,
+             alpha: float = SIGN_ALPHA) -> dict:
+    """GATE. Does the model call the required directions better than chance?
+
+    The p-value is the conservative add-one estimate
+    `(1 + #{chance >= model}) / (1 + draws)`, so a model that merely ties
+    chance cannot pass, and the p-value can never be reported as exactly zero.
+    """
+    if len(chance_scores) == 0:
+        return {"gate": "R1_signs", "verdict": "NOT_TESTABLE",
+                "reason": "no chance draws"}
+    p = float((1 + int(np.sum(chance_scores >= model_score)))
+              / (1 + len(chance_scores)))
+    return {"gate": "R1_signs", "verdict": "PASS" if p <= alpha else "FAIL",
+            "model_sign_score": int(model_score), "p_value": p, "alpha": alpha,
+            "chance_mean": float(chance_scores.mean()),
+            "chance_max": int(chance_scores.max()), "draws": len(chance_scores)}
 
 
 def r3_prior(t_model: float, null_ts: np.ndarray) -> dict:
@@ -302,6 +366,32 @@ def selftest() -> int:
     ck("R4 with no required genes cannot pass on magnitude alone",
        r4_contrast(a, b, p, [], [], nc)["verdict"] == "FAIL",
        "no sign requirement given")
+
+    # The identity-aware chance bar: the gate T could not express.
+    up_req, down_req = [30, 31], [32]
+    r_right = np.zeros(n)
+    r_right[30] = r_right[31] = 1.0
+    r_right[32] = -1.0
+    cs = chance_sign_distribution(n, 3, 1.0, up_req, down_req, draws=2000)
+    ck("a model calling every required direction right beats chance",
+       r1_signs(sign_score(r_right, up_req, down_req), cs)["verdict"] == "PASS",
+       f"score 3, chance mean {cs.mean():.3f}")
+    r_wrong = -r_right
+    ck("the SAME genes with every sign flipped does NOT beat chance",
+       r1_signs(sign_score(r_wrong, up_req, down_req), cs)["verdict"] == "FAIL",
+       f"score {sign_score(r_wrong, up_req, down_req)}")
+    ck("naming none of the required genes does not beat chance",
+       r1_signs(sign_score(np.zeros(n), up_req, down_req), cs)["verdict"]
+       == "FAIL", "silence is not credited as a correct call")
+    ck("chance does not beat chance",
+       r1_signs(int(np.median(cs)), cs)["verdict"] == "FAIL",
+       f"median draw {int(np.median(cs))}")
+    ck("the p-value is never reported as exactly zero",
+       r1_signs(99, cs)["p_value"] > 0.0,
+       f"p={r1_signs(99, cs)['p_value']:.2e} (add-one estimate)")
+    ck("sign_score reads direction, not magnitude",
+       sign_score(r_right * 1e6, up_req, down_req)
+       == sign_score(r_right, up_req, down_req), "scale-free")
 
     # The 10% dump cap overrides everything, including both gates passing.
     dump = np.zeros(n)

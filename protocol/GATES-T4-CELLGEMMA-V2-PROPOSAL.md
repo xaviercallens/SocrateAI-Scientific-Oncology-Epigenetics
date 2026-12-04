@@ -186,12 +186,32 @@ magnitude therefore scores **exactly** the model's `T`: the self-test measures `
 So R1 and R2 are **near-ties by construction under `T`**, which is why they are reported and not
 gates. Calling them gates would claim a bar the statistic cannot measure.
 
-Turning them into real bars needs an **identity-aware** measure — overlap with a biologically
-expected gene set, or correlation with an expected direction. This proposal deliberately **does
-not invent one**, because choosing a statistic and its threshold after seeing which rows fail is
-the precise defect the programme exists to prevent. It is recorded here as a gap for the owner to
-close **before** the next pass. Until it is closed, "beats chance" is not a claim this protocol
-can make, and the write-up must not imply otherwise.
+### The gap, closed — the sign gate
+
+Turning R1 into a real bar needs an **identity-aware** measure, and one is now defined. It is
+written while **no v2 row has been graded**, which is what makes it pre-registration rather than
+fitting a statistic to results already in hand; added later it would have been the exact defect
+this programme exists to prevent.
+
+> **R1-signs (GATE).** Score a row by how many of the known answer's required directions it gets
+> right: `+1` for each gene required up that the row puts up, `+1` for each required down that it
+> puts down. A gene the row does not name scores **nothing** — silence is not credited as a
+> correct call. Compare that score against the distribution obtained by drawing
+> `SIGN_DRAWS = 10,000` random gene lists matched to the row on **both** count and magnitude. The
+> row passes if the conservative add-one empirical *p*-value
+> `(1 + #{chance >= model}) / (1 + draws)` is at most `alpha = 0.05`, the same alpha as section 2.
+
+Three properties make this the bar `T` could not express, each covered by a self-test:
+
+- It reads **direction and identity**: the same genes with every sign flipped **fails**, where `T`
+  would score them identically.
+- It is **scale-free**: multiplying a prediction by `10^6` changes nothing.
+- **Chance does not beat chance.** Feeding the median chance draw back in fails, so the gate
+  cannot be passed by a row that merely looks busy.
+
+The required-direction genes are not chosen here: they are the pre-registered known answers of
+section 4 (`HBG1`, `HBG2`, `GYPB`, `HEMGN` under `KLF1`/`TAL1`). With this gate in place, "the
+model beats chance" **is** a claim this protocol can make — which is what decision (d) asked for.
 
 **Proposed rule: a row is reported as informative only if it beats R3 and the restated R4.**
 R0, R1 and R2 are reported for context. If the CellGemma-minus-mean-shift margin turns out far
