@@ -329,6 +329,8 @@ class RowResult:
     axis_deltas: dict = field(default_factory=dict)
     raw_text_head: str = ""
     raw_text_sha256: str = ""
+    decode: dict = field(default_factory=dict)
+    seconds_generate: float = 0.0
 
 
 def robust_sigma(x: np.ndarray) -> float:
@@ -700,6 +702,70 @@ def header(stage: str, precision: str = "nf4") -> dict:
     }
 
 
+def write_output(path: str, out: dict) -> None:
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    with open(path + ".tmp", "w") as fh:
+        json.dump(out, fh, indent=1)
+    os.replace(path + ".tmp", path)
+
+
+def _main_end_to_end() -> tuple[bool, str]:
+    """Run main() itself with stand-ins for the GPU, model and decoder.
+
+    The first full-length real row crashed AFTER generation, on a line of
+    main() that no test executed. This executes all of it.
+    """
+    import contextlib
+    import io
+    import tempfile
+
+    g = globals()
+    saved = {k: g[k] for k in ("MODEL_DIR", "load_model", "make_generator",
+                               "load_decoder", "VramWatchdog")}
+    genes = _mock_genes()
+
+    class Watchdog:
+        min_free_mib = 9999
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *exc):
+            return None
+
+        def check(self):
+            return None
+
+    def fake_generator(tok, model, log=None, **kw):
+        def gen(prompt, call_seed=None):
+            log.append({"decode_seed": call_seed, "generated_tokens": 4})
+            return f"+{genes[0]} -{genes[1]}"
+        return gen
+
+    try:
+        with tempfile.TemporaryDirectory() as td:
+            json.dump({"k562": {"genes": genes, "cells": [
+                {"expression": [float(len(genes) - i) for i in range(len(genes))]}]}},
+                open(os.path.join(td, "controls_sample.json"), "w"))
+            json.dump({"OR4F5": "a sentence."},
+                      open(os.path.join(td, "kg_sentences.json"), "w"))
+            g.update(MODEL_DIR=td, VramWatchdog=Watchdog,
+                     load_model=lambda wd, **kw: (None, object(), {}),
+                     make_generator=fake_generator,
+                     load_decoder=lambda name: (build_decoder(12, [32, 32, 32]).eval(),
+                                                {x: 0.0 for x in genes}))
+            path = os.path.join(td, "o.json")
+            with contextlib.redirect_stdout(io.StringIO()):
+                rc = main(["--stage", "probe", "--precision", "bf16", "--out", path])
+            row = json.load(open(path))["rows"][0]
+        ok = rc == 0 and row["decode"]["decode_seed"] == row_seed(row["perturbation_id"])
+        return ok, f"rc={rc} named={row['n_named_in_vocab']}"
+    except Exception as ex:
+        return False, f"{type(ex).__name__}: {ex}"[:120]
+    finally:
+        g.update(saved)
+
+
 def runner_sha256() -> str:
     with open(os.path.abspath(__file__), "rb") as fh:
         return hashlib.sha256(fh.read()).hexdigest()
@@ -874,6 +940,10 @@ def selftest() -> int:
        "4-bit" not in header("probe", "bf16")["quantisation"]
        and "UNVERIFIED" in header("probe")["quantisation"], "")
 
+    ok_main, why = _main_end_to_end()
+    ck("main() runs end to end and writes the row with its decode record",
+       ok_main, why)
+
     # 8z. Repeats of ONE null must get different seeds. Section 1's abandonment
     # criterion compares rho_null against rho_repeat, the correlation between
     # repeats of the same null. A single seed re-applied before every call
@@ -1041,6 +1111,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         out["header"]["placement_counts"] = placement
 
         decoders: dict = {}
+        path = args.out or (f"results/t4_cellgemma_{args.stage}_"
+                            f"{time.strftime('%Y%m%d')}.json")
         for pid, dname, text_fn in rows:
             wd.check()
             if dname not in decoders:
@@ -1052,16 +1124,21 @@ def main(argv: Sequence[str] | None = None) -> int:
                 out["header"].setdefault("lineage_check",
                                          lineage_marker_check(genes, ctrl))
             ptext = text_fn()
+            t0 = time.time()
             raw = gen(build_prompt(ptext, genes, ctrl, baseline),
                       call_seed=row_seed(pid))
+            seconds = time.time() - t0
             wd.check()
             _, resid, up, down = reconstruct(raw, genes, ctrl, baseline, dec)
             res = score_row(pid, dname, ptext, genes, resid, up, down, raw, gene_sets)
             # The decode record for THIS row: token counts, whether the
             # generation was truncated, and the seed it can be re-run from.
             if decode_log:
-                res["decode"] = decode_log[-1]
+                res.decode = decode_log[-1]
+            res.seconds_generate = round(seconds, 1)
             out["rows"].append(asdict(res))
+            # Written after EVERY row: a crash must not lose finished rows.
+            write_output(path, out)
             print(f"{pid:10s} {dname:6s} named={res.n_named_in_vocab:5d} "
                   f"z={res.max_abs_z:7.2f} res={res.max_abs_residual:8.4f} "
                   f"clears={res.clears_rival} {res.uninformative_reason or ''}")
@@ -1075,10 +1152,7 @@ def main(argv: Sequence[str] | None = None) -> int:
 
         out["header"]["vram_min_free_mib"] = wd.min_free_mib
 
-    path = args.out or f"results/t4_cellgemma_{args.stage}_{time.strftime('%Y%m%d')}.json"
-    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
-    with open(path, "w") as fh:
-        json.dump(out, fh, indent=1)
+    write_output(path, out)
     print(f"\nwrote {path}")
     return 0
 
