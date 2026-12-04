@@ -71,6 +71,10 @@ PREAMBLE = (
 TOP_K_SOURCE = 1000
 TEMPERATURE = 0.7
 MAX_NEW_TOKENS = 8192
+# Sampling at a non-zero temperature makes each row stochastic. Fixing and
+# RECORDING the seed is what lets a row be re-run exactly; the S4 outputs
+# recorded none, so they cannot be reproduced even on the same weights.
+DECODE_SEED = 20261204
 
 # --- Gate thresholds, from protocol/GATES-T4-CELLGEMMA-PHASE2.md -------------
 Z_THRESHOLD = 2.0
@@ -197,8 +201,17 @@ class VramWatchdog:
 # --------------------------------------------------------------- prompt side
 
 def top_genes(v: np.ndarray, genes: Sequence[str], k: int = TOP_K_SOURCE) -> str:
-    """Top-k expressed genes, highest first. Transcribed from the model card."""
-    ranked = [genes[i] for i in np.argsort(v)[::-1] if v[i] > 0]
+    """Top-k expressed genes, highest first. Transcribed from the model card.
+
+    Sorted with `argsort(-v, kind="stable")`, NOT `argsort(v)[::-1]`. The
+    S4 run recorded a defect this fixes: 23 genes tie at HBG1's exact
+    expression value, and under an unstable sort which of them lands inside the
+    top 1,000 varies between runs, so the gate file's lineage rank was not
+    reproducible. Negating before a stable sort breaks ties by gene index, so
+    the same input always yields the same prompt -- which also means the two
+    sides of the quantisation comparison are fed byte-identical prompts.
+    """
+    ranked = [genes[i] for i in np.argsort(-v, kind="stable") if v[i] > 0]
     return " ".join(ranked[:k])
 
 
@@ -376,10 +389,18 @@ def score_row(perturbation_id: str, decoder_name: str, perturbation_text: str,
 def lineage_marker_check(genes: Sequence[str], ctrl_expr: np.ndarray,
                          markers: Sequence[str] = LINEAGE_MARKERS_K562) -> dict:
     """Gate file section 5: HBG1 and HBG2 must be in the top 1,000 sent."""
-    ranked = [genes[i] for i in np.argsort(ctrl_expr)[::-1] if ctrl_expr[i] > 0]
+    ranked = [genes[i] for i in np.argsort(-ctrl_expr, kind="stable")
+              if ctrl_expr[i] > 0]
     top = ranked[:TOP_K_SOURCE]
     ranks = {m: (top.index(m) + 1 if m in top else None) for m in markers}
-    return {"markers": ranks, "pass": all(v is not None for v in ranks.values())}
+    # How many genes share each marker's exact value. A rank backed by a large
+    # tie group is reproducible only because the sort is stable, and a reader
+    # is entitled to know that rather than reading the rank as a measurement.
+    ties = {m: int(np.sum(ctrl_expr == ctrl_expr[list(genes).index(m)]))
+            for m in markers if m in genes}
+    return {"markers": ranks, "tie_group_size": ties,
+            "sort": "argsort(-v, kind='stable'), ties broken by gene index",
+            "pass": all(v is not None for v in ranks.values())}
 
 
 # ----------------------------------------------------------------- model side
@@ -570,7 +591,20 @@ def load_model(watchdog: VramWatchdog, quantise: bool = True,
     }
 
 
-def make_generator(tok, model) -> Callable[[str], str]:
+def make_generator(tok, model, seed: int = DECODE_SEED,
+                   log: list | None = None) -> Callable[[str], str]:
+    """Sampling generator, seeded, with its token counts recorded.
+
+    `do_sample=True` at a non-zero temperature makes every row stochastic. The
+    S4 outputs did not record a seed, so they cannot be reproduced exactly even
+    on the same weights -- a defect this closes. The seed is re-applied before
+    EACH call, so a row's output depends on its own prompt and the seed alone,
+    not on how many rows preceded it in the process.
+
+    `log` receives one entry per call with the prompt and generated token
+    counts. A truncated generation and a complete one are different events, and
+    a reader cannot tell them apart from the decoded text.
+    """
     import torch
 
     def generate(prompt: str) -> str:
@@ -579,6 +613,7 @@ def make_generator(tok, model) -> Callable[[str], str]:
             return_tensors="pt", add_special_tokens=False,
         ).to(model.device)
         eot_id = tok.convert_tokens_to_ids("<turn|>")
+        torch.manual_seed(seed)
         with torch.no_grad():
             out = model.generate(
                 **inputs, max_new_tokens=MAX_NEW_TOKENS, do_sample=True,
@@ -588,8 +623,17 @@ def make_generator(tok, model) -> Callable[[str], str]:
                 # prefill materialises 4,484 x 282,240 logits and OOMs.
                 logits_to_keep=1,
             )
-        return tok.decode(out[0, inputs["input_ids"].shape[1]:],
-                          skip_special_tokens=True).strip()
+        n_prompt = int(inputs["input_ids"].shape[1])
+        n_gen = int(out.shape[1]) - n_prompt
+        if log is not None:
+            log.append({
+                "prompt_tokens": n_prompt, "generated_tokens": n_gen,
+                "max_new_tokens": MAX_NEW_TOKENS,
+                "hit_max_new_tokens": n_gen >= MAX_NEW_TOKENS,
+                "decode_seed": seed, "temperature": TEMPERATURE,
+                "do_sample": True,
+            })
+        return tok.decode(out[0, n_prompt:], skip_special_tokens=True).strip()
 
     return generate
 
@@ -783,6 +827,23 @@ def selftest() -> int:
         ck("a wrong PLE stand-in is refused", False, "no exception raised")
     except RuntimeError:
         ck("a wrong PLE stand-in is refused", True)
+
+    # 8a. Ties must rank deterministically, and by gene index. This is the
+    # recorded S4 defect: 23 genes tie at HBG1's exact value, so under an
+    # unstable sort the lineage rank was not reproducible between runs.
+    tied = np.array([5.0, 3.0, 5.0, 5.0, 1.0], dtype=np.float32)
+    tied_genes = ["A", "B", "C", "D", "E"]
+    first = top_genes(tied, tied_genes, k=5)
+    ck("tied expression values rank by gene index, not arbitrarily",
+       first == "A C D B E", f"{first!r}")
+    ck("the tied ranking is identical on a repeat call",
+       top_genes(tied, tied_genes, k=5) == first, "stable across calls")
+    ck("reversing a stable ascending sort would NOT give this order",
+       " ".join(tied_genes[i] for i in np.argsort(tied)[::-1]) != first,
+       "which is why argsort(-v) is used instead")
+    lin = lineage_marker_check(tied_genes, tied, markers=["A", "B"])
+    ck("the lineage check reports each marker's tie-group size",
+       lin["tie_group_size"] == {"A": 3, "B": 1}, f"{lin['tie_group_size']}")
 
     # 8b. The watchdog must honour a floor lowered AFTER __enter__, because
     # load_model sets watchdog.floor_mib only once its own checks have passed,
