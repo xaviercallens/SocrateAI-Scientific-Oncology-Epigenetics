@@ -174,6 +174,25 @@ paired contrast of section 4's KA2-02 is precisely a measurement of that differe
 This makes the paired contrast load-bearing rather than merely desirable, which is why section 4
 now requires KA2-02 in the passing set.
 
+### An open gap, found by the baseline module's own self-test
+
+Writing `sim/t4_cellgemma_baselines.py` surfaced a limitation of section 2's statistic that no
+amount of threshold-setting can fix. **`T` is blind to gene identity.** It is the norm of the
+off-prior component, so it depends on how many genes are named, at what magnitude, and how far
+they lie from the prior — and *never on which genes they are*. A chance rival matched on count and
+magnitude therefore scores **exactly** the model's `T`: the self-test measures `6.928` against
+`6.928`.
+
+So R1 and R2 are **near-ties by construction under `T`**, which is why they are reported and not
+gates. Calling them gates would claim a bar the statistic cannot measure.
+
+Turning them into real bars needs an **identity-aware** measure — overlap with a biologically
+expected gene set, or correlation with an expected direction. This proposal deliberately **does
+not invent one**, because choosing a statistic and its threshold after seeing which rows fail is
+the precise defect the programme exists to prevent. It is recorded here as a gap for the owner to
+close **before** the next pass. Until it is closed, "beats chance" is not a claim this protocol
+can make, and the write-up must not imply otherwise.
+
 **Proposed rule: a row is reported as informative only if it beats R3 and the restated R4.**
 R0, R1 and R2 are reported for context. If the CellGemma-minus-mean-shift margin turns out far
 below the card's claimed `+0.11` on `k562`, that gap is itself the finding and belongs in the
