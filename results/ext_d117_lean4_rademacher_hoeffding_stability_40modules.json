@@ -1,0 +1,1947 @@
+{
+  "loop_id": "ext/D117-lean4-rademacher-hoeffding-stability-40modules",
+  "rule_commit_seen": "29da851d22d9466e9a3abb4f901cce517d0e7980",
+  "status": "not human-checked",
+  "research_only_statement": "Abstract mathematical formalization over R, Finset, and single-variable real calculus. Writer-reported single-env Lean 4 v4.36.0 audit; not human-checked; Tier [A] promotion requires dual-env sim/lean_gate_file.py verification and owner approval; makes no empirical, biological, or clinical claims; zero NHANES access.",
+  "prior_modules_note": "Only Module #40 (SocrateAI/RademacherHoeffdingAndStability.lean), SocrateAI.lean, lakefile.toml, lean-toolchain, and the 4 kernel-control sources are embedded verbatim here. Because SocrateAI.lean imports all 40 modules, the full 40-module `lake build SocrateAI` cannot be run from this branch alone without restoring Modules #1-#39 from origin/main; Module #40 itself imports only Mathlib and compiles standalone. All 39/39 prior modules match merged D113's audit hashes on origin/main byte-for-byte with exact per-module origin attribution across D17..D113; the longstanding D49 comment-only hash (c3d0f1ac audited vs b6f60281 merged on origin/main) is unchanged.",
+  "library_summary": {
+    "toolchain_writer_reported": "leanprover/lean4:v4.36.0",
+    "lake_build_exit_code": 0,
+    "lake_build_incremental_seconds_writer_reported": 37.197,
+    "total_standalone_per_module_seconds_writer_reported": 369.625,
+    "module40_standalone_seconds_writer_reported": 16.984,
+    "root_imports_count": 40,
+    "prior_39_merged_main_modules_byte_identical": true,
+    "total_modules": 40,
+    "prior_public_declarations": 590,
+    "total_declarations": 610,
+    "total_declarations_checked": 610,
+    "module40_declarations": 20,
+    "module40_substantive_independent_results": 8,
+    "module40_short_foundational_or_corollaries": 12,
+    "module40_warnings": 0,
+    "module40_errors": 0,
+    "module40_contains_norm_num": false,
+    "module40_contains_private_decl": false,
+    "kernel_controls_passed": "4/4"
+  },
+  "prior_diff_and_declaration_audit": {
+    "n_recoverable_total_on_origin_main": 39,
+    "n_distinct_origin_packages_prior_39": 27,
+    "n_named_SocrateAI_key_D35_to_D113": 21,
+    "n_legacy_source_key_D17_to_D31": 18,
+    "n_prior_public_theorems_scanned_all_39": 590,
+    "n_prior_private_helpers_excluded": 3,
+    "statement_leads_ge_066": [
+      {
+        "theorem": "exp_bounded_interval_convex_bound",
+        "prior_theorem": "kl_two_bin_log_sum_ineq",
+        "prior_module": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+        "statement_jaccard": 0.8182,
+        "concrete_reading": "`exp_bounded_interval_convex_bound` bounds `Real.exp(t*x)` on `[a, b]` by the convex combination of endpoint exponentials via `convexOn_exp.2` (honestly classified `short_lemma_or_corollary`, noting its relation to `CEGIS_GateSoundness.jensen_convex_two_point_exp`); its nearest token match `kl_two_bin_log_sum_ineq` (`PersistentHomologyAndPACBayes.lean`) derives the two-bin logarithmic inequality `(a1+a2)*log((a1+a2)/(b1+b2)) <= a1*log(a1/b1) + a2*log(a2/b2)` with no exponential function. Token overlap comes solely from four real parameters and `<`/`\u2264`."
+      },
+      {
+        "theorem": "bernoulli_var_le_quarter",
+        "prior_theorem": "carrier_freq_le_half",
+        "prior_module": "SocrateAI/GeneticsAncestryPGx.lean",
+        "statement_jaccard": 0.7778,
+        "concrete_reading": "REAL structural relation (`11-24`/`11-25`, honestly classified `short_lemma_or_corollary`): `bernoulli_var_le_quarter` derives `u * (1 - u) <= 1 / 4` by `nlinarith [sq_nonneg (u - 1/2)]`; `carrier_freq_le_half` (`GeneticsAncestryPGx.lean`) derives the exact `2x`-scaled inequality `2 * p * (1 - p) <= 1 / 2` by `nlinarith [sq_nonneg (p - 1/2)]`. Disclosed explicitly and excluded from the independent count."
+      },
+      {
+        "theorem": "mcdiarmid_sum_sq_sensitivity_eq",
+        "prior_theorem": "finset_anova_pythagorean_decomp",
+        "prior_module": "SocrateAI/DemeaningAnovaAndFdrBounds.lean",
+        "statement_jaccard": 0.7083,
+        "concrete_reading": "`mcdiarmid_sum_sq_sensitivity_eq` evaluates the constant-term sum `\u2211 (c i)^2 / 4 = (M + |s|*beta)^2 / (4*|s|)` when `c i = M/|s| + beta` (`short_lemma_or_corollary`); `finset_anova_pythagorean_decomp` (`DemeaningAnovaAndFdrBounds.lean`) derives the ANOVA orthogonal decomposition `\u2211 (x_i - mu)^2 = \u2211 (x_i - mean)^2 + |s|*(mean - mu)^2` with no constant-value hypothesis or denominator `4*|s|`."
+      },
+      {
+        "theorem": "subGauss_product_sum_bound",
+        "prior_theorem": "laplacianQuad_mono_weights",
+        "prior_module": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+        "statement_jaccard": 0.6667,
+        "concrete_reading": "`subGauss_product_sum_bound` aggregates a finite product of sub-Gaussian exponential envelopes `\u220f exp(t^2 * v_i / 2) = exp(t^2 * (\u2211 v_i) / 2)` via `Real.exp_sum` (`short_lemma_or_corollary`); `laplacianQuad_mono_weights` (`GraphLaplacianAndHodgeBoundary.lean`, tied at `0.67` with `finset_within_patient_redox_sum_identity` in `PairedWilcoxonAndExhaustionBounds.lean`) derives monotonicity of a graph Laplacian quadratic form (or linear redox sum decomposition) with no finite product or exponential."
+      }
+    ],
+    "statement_leads_050_to_065_inspected": [
+      {
+        "theorem": "loo_expected_gap_le_stability",
+        "prior_theorem": "finset_bottleneck_organ_exists",
+        "prior_module": "SocrateAI/HealthyOrganSafetyMarginAndExclusivity.lean",
+        "statement_jaccard": 0.6316,
+        "concrete_reading": "Below-0.66 lead (`0.63`): `loo_expected_gap_le_stability` bounds `empRisk s L_test - empRisk s L_train <= beta` from pointwise `L_test i - L_train i <= beta` (`short_lemma_or_corollary`); `finset_bottleneck_organ_exists` (`HealthyOrganSafetyMarginAndExclusivity.lean`) invokes `Finset.exists_max_image` to obtain a maximizing element `oStar \u2208 s` with no averages or risk differences."
+      },
+      {
+        "theorem": "hoeffding_cgf_second_deriv_bound",
+        "prior_theorem": "finite_sample_conformal_ceiling",
+        "prior_module": "SocrateAI/ConformalAndEffectiveDimension.lean",
+        "statement_jaccard": 0.6087,
+        "concrete_reading": "Below-0.66 lead (`0.61`): `hoeffding_cgf_second_deriv_bound` derives exact `HasDerivAt` 1st and 2nd derivatives of `hoeffdingCGF p h = -p*h + log(1 - p + p*exp h)` and bounds `psi''(h) <= 1/4`; `finite_sample_conformal_ceiling` (`ConformalAndEffectiveDimension.lean`) bounds a finite-sample conformal quantile index `k` against `(n+1)*(1-alpha)` with no derivatives, logarithms, or exponentials."
+      },
+      {
+        "theorem": "symmetric_rademacher_mgf_le_subGauss",
+        "prior_theorem": "crossModality_min_le_avg_le_max",
+        "prior_module": "SocrateAI/ProteomicsAndLineageStratification.lean",
+        "statement_jaccard": 0.6,
+        "concrete_reading": "Below-0.66 lead (`0.60`): `symmetric_rademacher_mgf_le_subGauss` derives `(exp u + exp(-u)) / 2 <= exp(u^2 / 2)` for all `u : \u211d` in 113 lines via 2nd-order `HasDerivAt` and `monotoneOn_of_deriv_nonneg`; `crossModality_min_le_avg_le_max` (`ProteomicsAndLineageStratification.lean`) is a 1-line `linarith` check that `a <= (a+b)/2 <= b` when `a <= b` (no exponentials or calculus)."
+      },
+      {
+        "theorem": "empRad_monotone_subset",
+        "prior_theorem": "filtration_face_closure_sublevel",
+        "prior_module": "SocrateAI/SimplicialFiltrationAndBottleneckBounds.lean",
+        "statement_jaccard": 0.5714,
+        "concrete_reading": "Below-0.66 lead (`0.57`): `empRad_monotone_subset` derives monotonicity of `empRad` for `F1 \u2286 F2` (`short_lemma_or_corollary`); `filtration_face_closure_sublevel` (`SimplicialFiltrationAndBottleneckBounds.lean`) derives that sublevel sets of monotone simplicial filtrations are face-closed (`\u03c3 \u2286 \u03c4`)."
+      },
+      {
+        "theorem": "massart_finite_class_mgf_bound",
+        "prior_theorem": "shannonH_le_log_card",
+        "prior_module": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+        "statement_jaccard": 0.5667,
+        "concrete_reading": "Below-0.66 lead (`0.57`): `massart_finite_class_mgf_bound` derives Massart's Finite-Class Lemma `empRad <= log |F| / lam + lam * Rsq / 2` via `convexOn_exp.map_sum_le`, `Finset.exists_mem_eq_sup'`, and `Finset.sum_comm`; `shannonH_le_log_card` (`PersistentHomologyAndPACBayes.lean`) bounds discrete Shannon entropy `shannonH s P <= log |s|` via `discKL` to uniform (no `Finset.sup'`, no `convexOn_exp`, no sub-Gaussian MGF)."
+      },
+      {
+        "theorem": "massart_finite_class_sqrt_bound",
+        "prior_theorem": "shannonH_le_log_card",
+        "prior_module": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+        "statement_jaccard": 0.5484,
+        "concrete_reading": "Below-0.66 lead (`0.55`): `massart_finite_class_sqrt_bound` optimizes `massart_finite_class_mgf_bound` at `lam = sqrt(2 log |F|) / R` (`short_lemma_or_corollary`); `shannonH_le_log_card` (`PersistentHomologyAndPACBayes.lean`) bounds discrete Shannon entropy `<= log |s|` with no square root or temperature optimization."
+      },
+      {
+        "theorem": "empRad_shift_invariant_eq",
+        "prior_theorem": "boundary_of_boundary_twochain_zero",
+        "prior_module": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+        "statement_jaccard": 0.5417,
+        "concrete_reading": "Below-0.66 lead (`0.54`): `empRad_shift_invariant_eq` derives translation invariance of `empRad` under any zero-weighted shift `g` (`\u2211 w \u03c3 * g \u03c3 = 0`) via `Finset.sup'` shift equality; `boundary_of_boundary_twochain_zero` (`GraphLaplacianAndHodgeBoundary.lean`) derives telescoping cancellation of simplicial 2-chain boundaries with no supremum."
+      },
+      {
+        "theorem": "empRad_nonneg_of_zero_mem",
+        "prior_theorem": "finset_bottleneck_organ_exists",
+        "prior_module": "SocrateAI/HealthyOrganSafetyMarginAndExclusivity.lean",
+        "statement_jaccard": 0.5238,
+        "concrete_reading": "Below-0.66 lead (`0.52`): `empRad_nonneg_of_zero_mem` derives `0 <= empRad` when `0 \u2208 F` (`short_lemma_or_corollary`); `finset_bottleneck_organ_exists` (`HealthyOrganSafetyMarginAndExclusivity.lean`) invokes `Finset.exists_max_image` on a finite set."
+      },
+      {
+        "theorem": "massart_rademacher_bounded_eval_bridge",
+        "prior_theorem": "donsker_varadhan_variational_bound",
+        "prior_module": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+        "statement_jaccard": 0.5135,
+        "concrete_reading": "Below-0.66 lead (`0.51`): `massart_rademacher_bounded_eval_bridge` derives `empRad <= B * sqrt(2 log |F| / |s|)` directly from `|eval f i| <= B` via `Finset.induction_on`, `symmetric_rademacher_mgf_le_subGauss`, `subGauss_product_sum_bound`, and `massart_finite_class_mgf_bound`; `donsker_varadhan_variational_bound` (`PersistentHomologyAndPACBayes.lean`) derives the variational KL inequality `E_P[f] - KL(P||Q) <= log E_Q[exp f]` (no `Finset.sup'`, no product MGF, no square root)."
+      },
+      {
+        "theorem": "chernoff_markov_exp_tail_bound",
+        "prior_theorem": "kl_finset_log_sum_ineq",
+        "prior_module": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+        "statement_jaccard": 0.5,
+        "concrete_reading": "Below-0.66 lead (`0.50`): `chernoff_markov_exp_tail_bound` derives the finite-sample weighted Chernoff-Markov tail `(\u2211_{\u03b5 \u2264 X} w) <= exp(-t*\u03b5) * \u2211 w * exp(t*X)`; `kl_finset_log_sum_ineq` (`PersistentHomologyAndPACBayes.lean`) derives the finite-set log-sum inequality with no indicator filter `S.filter` or exponential tail."
+      }
+    ],
+    "skeleton_leads_ge_040_inspected": [
+      {
+        "theorem": "bernoulli_var_le_quarter",
+        "prior_theorem": "heterogeneous_tumor_mean_strictly_increasing_in_fraction",
+        "prior_module": "SocrateAI/ProdrugSelectivityAndPartialCorr.lean",
+        "skeleton_jaccard": 1.0,
+        "concrete_reading": "Proof-skeleton `1.00` vs `heterogeneous_tumor_mean_strictly_increasing_in_fraction` (`ProdrugSelectivityAndPartialCorr.lean`): both are 1-line `nlinarith` proofs; `bernoulli_var_le_quarter` is already honestly classified `short_lemma_or_corollary` (and its true mathematical counterpart `carrier_freq_le_half` is disclosed above)."
+      },
+      {
+        "theorem": "mcdiarmid_sum_sq_sensitivity_eq",
+        "prior_theorem": "effDim_uniform_eq_card",
+        "prior_module": "SocrateAI/ConformalAndEffectiveDimension.lean",
+        "skeleton_jaccard": 0.7,
+        "concrete_reading": "Proof-skeleton `0.70` vs `effDim_uniform_eq_card` (`ConformalAndEffectiveDimension.lean`): both rewrite a constant summand over `s : Finset \u03b9` using `Finset.sum_congr`, `Finset.sum_const`, `nsmul_eq_mul`, and `field_simp`; `mcdiarmid_sum_sq_sensitivity_eq` is honestly classified `short_lemma_or_corollary`."
+      },
+      {
+        "theorem": "subGauss_optimal_chernoff_tail_bound",
+        "prior_theorem": "jensen_convex_two_point_exp",
+        "prior_module": "SocrateAI/CEGIS_GateSoundness.lean",
+        "skeleton_jaccard": 0.625,
+        "concrete_reading": "Proof-skeleton `0.62` vs `jensen_convex_two_point_exp` (`CEGIS_GateSoundness.lean`): shared tactic tokens (`have`, `rw`, `Real.exp_add`, `field_simp`, `ring`, `linarith`) arise from combining two exponentials; `subGauss_optimal_chernoff_tail_bound` optimizes `chernoff_markov_exp_tail_bound` at `t = \u03b5 / Rsq` (already classified `short_lemma_or_corollary`) whereas `jensen_convex_two_point_exp` derives two-point convexity of `exp`."
+      },
+      {
+        "theorem": "empRad_monotone_subset",
+        "prior_theorem": "laplacianQuad_mono_weights",
+        "prior_module": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+        "skeleton_jaccard": 0.5714,
+        "concrete_reading": "Proof-skeleton `0.57` vs `laplacianQuad_mono_weights` (`GraphLaplacianAndHodgeBoundary.lean`): both are 3-line `Finset.sum_le_sum` monotonicity wrappers; `empRad_monotone_subset` is honestly classified `short_lemma_or_corollary`."
+      },
+      {
+        "theorem": "empRad_subadditive_add",
+        "prior_theorem": "mhOR_ge_lower_bound",
+        "prior_module": "SocrateAI/GeneralKStratumMH.lean",
+        "skeleton_jaccard": 0.5385,
+        "concrete_reading": "Proof-skeleton `0.54` vs `mhOR_ge_lower_bound` (`GeneralKStratumMH.lean`): shared tokens (`unfold`, `rw`, `refine`, `Finset.sum_le_sum`, `calc`, `mul_le_mul_of_nonneg_left`) reflect standard weighted-sum algebra; `empRad_subadditive_add` derives `Finset.sup'` subadditivity `sup'(Z1+Z2) <= sup' Z1 + sup' Z2` via `Finset.sup'_le`/`Finset.le_sup'`, whereas `mhOR_ge_lower_bound` bounds a ratio of Mantel-Haenszel sums with no `sup'`."
+      },
+      {
+        "theorem": "empRad_nonneg_of_zero_mem",
+        "prior_theorem": "supMatchCost_triangle",
+        "prior_module": "SocrateAI/SimplicialFiltrationAndBottleneckBounds.lean",
+        "skeleton_jaccard": 0.5,
+        "concrete_reading": "Proof-skeleton `0.50` vs `supMatchCost_triangle` (`SimplicialFiltrationAndBottleneckBounds.lean`): shared tokens (`unfold`, `refine`, `calc`, `Finset.le_sup'`) come from `Finset.sup'` bounds; `empRad_nonneg_of_zero_mem` is honestly classified `short_lemma_or_corollary`."
+      },
+      {
+        "theorem": "empRad_scale_nonneg_eq",
+        "prior_theorem": "lower_progenitor_loading_creates_negative_bulk_association",
+        "prior_module": "SocrateAI/PairedWilcoxonAndExhaustionBounds.lean",
+        "skeleton_jaccard": 0.5,
+        "concrete_reading": "Proof-skeleton `0.50` vs `lower_progenitor_loading_creates_negative_bulk_association` (`PairedWilcoxonAndExhaustionBounds.lean`): shared tokens (`rw`, `Finset.mul_sum`, `have`, `exact`, `ring`) reflect scalar factoring out of a sum; `empRad_scale_nonneg_eq` pulls `c >= 0` through `Finset.sup'` and is honestly classified `short_lemma_or_corollary`."
+      },
+      {
+        "theorem": "empRisk_replace_one_coarse_bound",
+        "prior_theorem": "probeNoiseFloor_attenuates_signal_ratio",
+        "prior_module": "SocrateAI/NonTcgaReplicationAndMetabolic.lean",
+        "skeleton_jaccard": 0.5,
+        "concrete_reading": "Proof-skeleton `0.50` vs `probeNoiseFloor_attenuates_signal_ratio` (merged `D53` metabolic module): both are short `have`/`rw`/`linarith` algebraic corollaries; `empRisk_replace_one_coarse_bound` is honestly classified `short_lemma_or_corollary`."
+      },
+      {
+        "theorem": "empRad_shift_invariant_eq",
+        "prior_theorem": "sheafLap_dirichlet_identity",
+        "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+        "skeleton_jaccard": 0.4737,
+        "concrete_reading": "Proof-skeleton `0.47` vs `sheafLap_dirichlet_identity` (`CellularSheafAndStrictContraction.lean`): shared tokens (`unfold`, `have`, `intro`, `rw`, `calc`, `Finset.sum_congr`, `Finset.sum_add_distrib`) reflect finite-sum rewriting; `empRad_shift_invariant_eq` derives `F.sup'(Z + g) = F.sup' Z + g` via `le_antisymm` and `Finset.exists_mem_eq_sup'`, whereas `sheafLap_dirichlet_identity` expands a quadratic cellular-sheaf Laplacian double sum."
+      },
+      {
+        "theorem": "loo_expected_gap_le_stability",
+        "prior_theorem": "mhOR_le_upper_bound",
+        "prior_module": "SocrateAI/GeneralKStratumMH.lean",
+        "skeleton_jaccard": 0.4615,
+        "concrete_reading": "Proof-skeleton `0.46` vs `mhOR_le_upper_bound` (`GeneralKStratumMH.lean`): both bound a normalized sum using `div_le_iff\u2080` and `Finset.sum_le_sum`; `loo_expected_gap_le_stability` is honestly classified `short_lemma_or_corollary`."
+      },
+      {
+        "theorem": "hoeffding_cgf_second_deriv_bound",
+        "prior_theorem": "kl_two_bin_log_sum_ineq",
+        "prior_module": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+        "skeleton_jaccard": 0.4444,
+        "concrete_reading": "Proof-skeleton `0.44` vs `kl_two_bin_log_sum_ineq` (`PersistentHomologyAndPACBayes.lean`): shared tokens (`have`, `rw`, `linarith`, `ring`, `field_simp`, `exact`, `ne_of_gt`) are generic real-algebra tactics; `hoeffding_cgf_second_deriv_bound` derives exact `HasDerivAt` 1st and 2nd derivatives of `hoeffdingCGF`, whereas `kl_two_bin_log_sum_ineq` uses zero calculus (`HasDerivAt` appears nowhere in Modules #1-#39)."
+      },
+      {
+        "theorem": "massart_finite_class_sqrt_bound",
+        "prior_theorem": "triple_lock_catalase_strict_gain",
+        "prior_module": "SocrateAI/HealthyOrganSafetyMarginAndExclusivity.lean",
+        "skeleton_jaccard": 0.4286,
+        "concrete_reading": "Proof-skeleton `0.43` vs `triple_lock_catalase_strict_gain` (`HealthyOrganSafetyMarginAndExclusivity.lean`): generic `have`/`rw`/`field_simp`/`linarith`/`nlinarith` tokens; `massart_finite_class_sqrt_bound` is honestly classified `short_lemma_or_corollary`."
+      },
+      {
+        "theorem": "subGauss_product_sum_bound",
+        "prior_theorem": "multiScaleHazard_pdac_monotherapy_futile",
+        "prior_module": "SocrateAI/UnifiedOncologyBridge.lean",
+        "skeleton_jaccard": 0.4286,
+        "concrete_reading": "Proof-skeleton `0.43` vs `multiScaleHazard_pdac_monotherapy_futile` (`UnifiedOncologyBridge.lean`): both are 6-line `unfold`/`rw`/`congr` identities; `subGauss_product_sum_bound` uses `Real.exp_sum` and is honestly classified `short_lemma_or_corollary`."
+      },
+      {
+        "theorem": "massart_finite_class_mgf_bound",
+        "prior_theorem": "donsker_varadhan_variational_bound",
+        "prior_module": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+        "skeleton_jaccard": 0.4211,
+        "concrete_reading": "Proof-skeleton `0.42` vs `donsker_varadhan_variational_bound` (`PersistentHomologyAndPACBayes.lean`): shared tokens (`have`, `unfold`, `rw`, `calc`, `Real.log_le_log`, `Real.log_mul`, `Real.log_exp`, `Finset.sum_le_sum`) arise from taking `Real.log` of an exponential expectation; `massart_finite_class_mgf_bound` uses `convexOn_exp.map_sum_le` (Jensen), `Finset.exists_mem_eq_sup'`, and `Finset.sum_comm` to bound a class supremum `empRad`, whereas `donsker_varadhan_variational_bound` invokes `gibbs_inequality_discKL_nonneg` on a Gibbs-tilted measure with no `sup'` or Jensen step."
+      },
+      {
+        "theorem": "exp_bounded_interval_convex_bound",
+        "prior_theorem": "gpPostVar_precision_additivity",
+        "prior_module": "SocrateAI/OptimalTransportBrierAndGPUCB.lean",
+        "skeleton_jaccard": 0.4,
+        "concrete_reading": "Proof-skeleton `0.40` vs `gpPostVar_precision_additivity` (`OptimalTransportBrierAndGPUCB.lean`): shared tokens (`have`, `rw`, `field_simp`, `ring`, `ne_of_gt`) arise from clearing `(b - a) \u2260 0`; `exp_bounded_interval_convex_bound` invokes `convexOn_exp.2` and is honestly classified `short_lemma_or_corollary`."
+      }
+    ],
+    "recoverable_modules_catalog": [
+      {
+        "module_file": "SocrateAI/F1_NicheDecel.lean",
+        "true_origin_package": "merged_main_d17",
+        "origin_main_json": "results/ext_d17_lean4_proof_proposals.json",
+        "json_key": "source",
+        "key_group": "legacy_source_key_D17_to_D31",
+        "embedded_sha256": "b6be23da802b441bdf9052d25bb5f993ec1aaf742c2416147af6b08adda8b23c",
+        "hash_match_note": "exact_match",
+        "public_theorems_parsed": 7,
+        "private_helper_lemmas_excluded": 0
+      },
+      {
+        "module_file": "SocrateAI/F4_PairedMeth.lean",
+        "true_origin_package": "merged_main_d17",
+        "origin_main_json": "results/ext_d17_lean4_proof_proposals.json",
+        "json_key": "source",
+        "key_group": "legacy_source_key_D17_to_D31",
+        "embedded_sha256": "073d4a070e2af7a0dba377fa1351d4656e70b65929cae7a80c6595924e389b27",
+        "hash_match_note": "exact_match",
+        "public_theorems_parsed": 7,
+        "private_helper_lemmas_excluded": 0
+      },
+      {
+        "module_file": "SocrateAI/F6_WithinStratum.lean",
+        "true_origin_package": "merged_main_d17",
+        "origin_main_json": "results/ext_d17_lean4_proof_proposals.json",
+        "json_key": "source",
+        "key_group": "legacy_source_key_D17_to_D31",
+        "embedded_sha256": "588ab6c607368f29e8b9a267b504999c9fa1ecfe8f178ef084017b7654a242cc",
+        "hash_match_note": "exact_match",
+        "public_theorems_parsed": 8,
+        "private_helper_lemmas_excluded": 0
+      },
+      {
+        "module_file": "SocrateAI/F7b_AntagonisticCompetition.lean",
+        "true_origin_package": "merged_main_d17",
+        "origin_main_json": "results/ext_d17_lean4_proof_proposals.json",
+        "json_key": "source",
+        "key_group": "legacy_source_key_D17_to_D31",
+        "embedded_sha256": "dc671fc500f4d42080c749b3e923bb48059b13ae346cb09e50a4c5125bb96f04",
+        "hash_match_note": "exact_match",
+        "public_theorems_parsed": 6,
+        "private_helper_lemmas_excluded": 0
+      },
+      {
+        "module_file": "SocrateAI/U1ab_Clock.lean",
+        "true_origin_package": "merged_main_d17",
+        "origin_main_json": "results/ext_d17_lean4_proof_proposals.json",
+        "json_key": "source",
+        "key_group": "legacy_source_key_D17_to_D31",
+        "embedded_sha256": "e3774599d67f26c61cb4a10314bfeb7f55948b8bddf262d95a3fd8b6feea5653",
+        "hash_match_note": "exact_match",
+        "public_theorems_parsed": 7,
+        "private_helper_lemmas_excluded": 0
+      },
+      {
+        "module_file": "SocrateAI/CompetitiveExclusion.lean",
+        "true_origin_package": "merged_main_d21",
+        "origin_main_json": "results/ext_d21_lean4_deep_suite.json",
+        "json_key": "lean4_source",
+        "key_group": "legacy_source_key_D17_to_D31",
+        "embedded_sha256": "396b488686b1534bc7f165f125ea39f432612b9f2a0c0f946ff6a904a84cc2ed",
+        "hash_match_note": "exact_match",
+        "public_theorems_parsed": 7,
+        "private_helper_lemmas_excluded": 0
+      },
+      {
+        "module_file": "SocrateAI/EpigeneticClonalCoupling.lean",
+        "true_origin_package": "merged_main_d21",
+        "origin_main_json": "results/ext_d21_lean4_deep_suite.json",
+        "json_key": "source",
+        "key_group": "legacy_source_key_D17_to_D31",
+        "embedded_sha256": "130096456ec5a83503dc4a925b28b13d68f989ce9b51a6e4ac046cc372d03ef8",
+        "hash_match_note": "exact_match",
+        "public_theorems_parsed": 9,
+        "private_helper_lemmas_excluded": 0
+      },
+      {
+        "module_file": "SocrateAI/IdentifiabilityCerts.lean",
+        "true_origin_package": "merged_main_d21",
+        "origin_main_json": "results/ext_d21_lean4_deep_suite.json",
+        "json_key": "lean4_source",
+        "key_group": "legacy_source_key_D17_to_D31",
+        "embedded_sha256": "4169d6d4b4c9a10529f9be9c55a04ead966f2127928f951dbe6951a70580b9b5",
+        "hash_match_note": "exact_match",
+        "public_theorems_parsed": 7,
+        "private_helper_lemmas_excluded": 0
+      },
+      {
+        "module_file": "SocrateAI/SimpsonReversal.lean",
+        "true_origin_package": "merged_main_d21",
+        "origin_main_json": "results/ext_d21_lean4_deep_suite.json",
+        "json_key": "source",
+        "key_group": "legacy_source_key_D17_to_D31",
+        "embedded_sha256": "7a00e70c0a5bf9997a899a278b717b1281a57a5e52379fdcf23dd10d12b7d884",
+        "hash_match_note": "exact_match",
+        "public_theorems_parsed": 7,
+        "private_helper_lemmas_excluded": 0
+      },
+      {
+        "module_file": "SocrateAI/VerdictArithmetic_Wave5.lean",
+        "true_origin_package": "merged_main_d21",
+        "origin_main_json": "results/ext_d21_lean4_deep_suite.json",
+        "json_key": "lean4_source",
+        "key_group": "legacy_source_key_D17_to_D31",
+        "embedded_sha256": "6dc4ceb9ba70defa000aa4771921c7f031f0556a11bc57df2a727cd2d421bff4",
+        "hash_match_note": "exact_match",
+        "public_theorems_parsed": 14,
+        "private_helper_lemmas_excluded": 0
+      },
+      {
+        "module_file": "SocrateAI/CEGIS_GateSoundness.lean",
+        "true_origin_package": "merged_main_d25",
+        "origin_main_json": "results/ext_d25_lean4_100plus_kernel_suite.json",
+        "json_key": "source",
+        "key_group": "legacy_source_key_D17_to_D31",
+        "embedded_sha256": "61318b302af9748c655e4865f0d3e3985024b75287fcdf9b2d0219bc5dfda46d",
+        "hash_match_note": "exact_match",
+        "public_theorems_parsed": 8,
+        "private_helper_lemmas_excluded": 0
+      },
+      {
+        "module_file": "SocrateAI/F8_JacobianStability.lean",
+        "true_origin_package": "merged_main_d25",
+        "origin_main_json": "results/ext_d25_lean4_100plus_kernel_suite.json",
+        "json_key": "source",
+        "key_group": "legacy_source_key_D17_to_D31",
+        "embedded_sha256": "588543c879e2570085176615a8c6965c9af76871755a1b1adcb24e070a164397",
+        "hash_match_note": "exact_match",
+        "public_theorems_parsed": 14,
+        "private_helper_lemmas_excluded": 0
+      },
+      {
+        "module_file": "SocrateAI/GeneralKStratumMH.lean",
+        "true_origin_package": "merged_main_d25",
+        "origin_main_json": "results/ext_d25_lean4_100plus_kernel_suite.json",
+        "json_key": "source",
+        "key_group": "legacy_source_key_D17_to_D31",
+        "embedded_sha256": "c02244068dbec1f0b7ec7fe31d921e8cbfa1a248d98b3730a007331c6bcf622d",
+        "hash_match_note": "exact_match",
+        "public_theorems_parsed": 9,
+        "private_helper_lemmas_excluded": 0
+      },
+      {
+        "module_file": "SocrateAI/OrgaGemmaGraph.lean",
+        "true_origin_package": "merged_main_d26",
+        "origin_main_json": "results/ext_d26_orgagemma_v0_and_lean4.json",
+        "json_key": "source",
+        "key_group": "legacy_source_key_D17_to_D31",
+        "embedded_sha256": "54bf1658b7b70c5fd960d19b1f151f07df5fddbaaf7d1517e5176acfdc19861c",
+        "hash_match_note": "exact_match",
+        "public_theorems_parsed": 13,
+        "private_helper_lemmas_excluded": 0
+      },
+      {
+        "module_file": "SocrateAI/KnownAnswerBenchmarks.lean",
+        "true_origin_package": "merged_main_d29",
+        "origin_main_json": "results/ext_d29_layers_l1_l6_and_lean4_ka.json",
+        "json_key": "source",
+        "key_group": "legacy_source_key_D17_to_D31",
+        "embedded_sha256": "0a7a3ea64b2b655d520992e08d7ddf0257c6ac70b2dacc8d19f4405ef5740a97",
+        "hash_match_note": "exact_match",
+        "public_theorems_parsed": 16,
+        "private_helper_lemmas_excluded": 0
+      },
+      {
+        "module_file": "SocrateAI/GeneticsAncestryPGx.lean",
+        "true_origin_package": "merged_main_d31",
+        "origin_main_json": "results/ext_d31_lean4_genomics_library.json",
+        "json_key": "source",
+        "key_group": "legacy_source_key_D17_to_D31",
+        "embedded_sha256": "2ecc97284b0cc47c47575830f7ffe40ebbcc6aa01fef4ac91602cf3c599ab75a",
+        "hash_match_note": "exact_match",
+        "public_theorems_parsed": 12,
+        "private_helper_lemmas_excluded": 0
+      },
+      {
+        "module_file": "SocrateAI/MultiOrganMetastasis.lean",
+        "true_origin_package": "merged_main_d31",
+        "origin_main_json": "results/ext_d31_lean4_genomics_library.json",
+        "json_key": "source",
+        "key_group": "legacy_source_key_D17_to_D31",
+        "embedded_sha256": "b75598269932a57f4fe959d0a309b80fe2b0dac9a462ec271edabe5fb3f828fe",
+        "hash_match_note": "exact_match",
+        "public_theorems_parsed": 11,
+        "private_helper_lemmas_excluded": 0
+      },
+      {
+        "module_file": "SocrateAI/UnifiedOncologyBridge.lean",
+        "true_origin_package": "merged_main_d31",
+        "origin_main_json": "results/ext_d31_lean4_genomics_library.json",
+        "json_key": "source",
+        "key_group": "legacy_source_key_D17_to_D31",
+        "embedded_sha256": "2a7384087f0aa3241be48063db8537f5e3ac872ba7726a559bed7367292fce3a",
+        "hash_match_note": "exact_match",
+        "public_theorems_parsed": 10,
+        "private_helper_lemmas_excluded": 0
+      },
+      {
+        "module_file": "SocrateAI/FibonacciTop3.lean",
+        "true_origin_package": "merged_main_d35",
+        "origin_main_json": "results/ext_d35_fibonacci_top3_lean4_and_prereg.json",
+        "json_key": "SocrateAI/FibonacciTop3.lean",
+        "key_group": "named_SocrateAI_key_D35_to_D113",
+        "embedded_sha256": "6c4daee126b31a44cb7cd715ecdc4f79c27a19c37ce2db322f4bfc9fc8311fe4",
+        "hash_match_note": "exact_match",
+        "public_theorems_parsed": 22,
+        "private_helper_lemmas_excluded": 0
+      },
+      {
+        "module_file": "SocrateAI/EmpiricalFalsificationBridge.lean",
+        "true_origin_package": "merged_main_d38",
+        "origin_main_json": "results/ext_d38_lean4_empirical_bridge_20modules.json",
+        "json_key": "SocrateAI/EmpiricalFalsificationBridge.lean",
+        "key_group": "named_SocrateAI_key_D35_to_D113",
+        "embedded_sha256": "92418f8df9d8c1b01cbf30aab4d89cbc702c1490b37c841206c8502b10d80c1b",
+        "hash_match_note": "exact_match",
+        "public_theorems_parsed": 20,
+        "private_helper_lemmas_excluded": 0
+      },
+      {
+        "module_file": "SocrateAI/PanCancerEpigeneticImmuneCompass.lean",
+        "true_origin_package": "merged_main_d41",
+        "origin_main_json": "results/ext_d41_lean4_6organ_compass_21modules.json",
+        "json_key": "SocrateAI/PanCancerEpigeneticImmuneCompass.lean",
+        "key_group": "named_SocrateAI_key_D35_to_D113",
+        "embedded_sha256": "a1ea9ca26b4a8ddce070b7e40c978a3ebe4ac5ae469f1bd9234d55ac14bd4bcc",
+        "hash_match_note": "exact_match",
+        "public_theorems_parsed": 18,
+        "private_helper_lemmas_excluded": 0
+      },
+      {
+        "module_file": "SocrateAI/BreakthroughTriadProofs.lean",
+        "true_origin_package": "merged_main_d45",
+        "origin_main_json": "results/ext_d45_lean4_breakthrough_triad_22modules.json",
+        "json_key": "SocrateAI/BreakthroughTriadProofs.lean",
+        "key_group": "named_SocrateAI_key_D35_to_D113",
+        "embedded_sha256": "fca9006ad19bfd2a79a45087e60611812022609690b21d668dd43cec1d230467",
+        "hash_match_note": "exact_match",
+        "public_theorems_parsed": 18,
+        "private_helper_lemmas_excluded": 0
+      },
+      {
+        "module_file": "SocrateAI/DisruptiveOncologyFrontiers.lean",
+        "true_origin_package": "merged_main_d49",
+        "origin_main_json": "results/ext_d49_lean4_disruptive_frontiers_23modules.json",
+        "json_key": "SocrateAI/DisruptiveOncologyFrontiers.lean",
+        "key_group": "named_SocrateAI_key_D35_to_D113",
+        "embedded_sha256": "b6f6028190dfd42493cc434bf3e17f54c2ec43461438ccb2ad7a34ccd5f5af28",
+        "hash_match_note": "d49_comment_only_hash_diff_b6f60281_vs_c3d0f1ac",
+        "public_theorems_parsed": 20,
+        "private_helper_lemmas_excluded": 0
+      },
+      {
+        "module_file": "SocrateAI/NonTcgaReplicationAndMetabolic.lean",
+        "true_origin_package": "merged_main_d53",
+        "origin_main_json": "results/ext_d53_lean4_non_tcga_replication_24modules.json",
+        "json_key": "SocrateAI/NonTcgaReplicationAndMetabolic.lean",
+        "key_group": "named_SocrateAI_key_D35_to_D113",
+        "embedded_sha256": "f2a4992893b523470d069bb121acadb699909f5f6d320cee8850f7299b8b899d",
+        "hash_match_note": "exact_match",
+        "public_theorems_parsed": 20,
+        "private_helper_lemmas_excluded": 0
+      },
+      {
+        "module_file": "SocrateAI/StratifiedSimpsonAndClockInvariants.lean",
+        "true_origin_package": "merged_main_d57",
+        "origin_main_json": "results/ext_d57_lean4_simpson_clock_25modules.json",
+        "json_key": "SocrateAI/StratifiedSimpsonAndClockInvariants.lean",
+        "key_group": "named_SocrateAI_key_D35_to_D113",
+        "embedded_sha256": "649c565c98355e688a3fcaec8648fd7752e2c9b259a3db86a60eb3cb4376ef11",
+        "hash_match_note": "exact_match",
+        "public_theorems_parsed": 20,
+        "private_helper_lemmas_excluded": 0
+      },
+      {
+        "module_file": "SocrateAI/AgirResponseAndAttribution.lean",
+        "true_origin_package": "merged_main_d61",
+        "origin_main_json": "results/ext_d61_lean4_agir_response_26modules.json",
+        "json_key": "SocrateAI/AgirResponseAndAttribution.lean",
+        "key_group": "named_SocrateAI_key_D35_to_D113",
+        "embedded_sha256": "4f9903778b2ebe46f823c59a8d861c97048f875237a05aa0b513ab87edbfff54",
+        "hash_match_note": "exact_match",
+        "public_theorems_parsed": 20,
+        "private_helper_lemmas_excluded": 0
+      },
+      {
+        "module_file": "SocrateAI/ProteomicsAndLineageStratification.lean",
+        "true_origin_package": "merged_main_d65",
+        "origin_main_json": "results/ext_d65_lean4_proteomics_tmb_27modules.json",
+        "json_key": "SocrateAI/ProteomicsAndLineageStratification.lean",
+        "key_group": "named_SocrateAI_key_D35_to_D113",
+        "embedded_sha256": "e777cb0aaea3f401e9318a33ff3bb3f0db728862059000f5fab2a12579894fee",
+        "hash_match_note": "exact_match",
+        "public_theorems_parsed": 20,
+        "private_helper_lemmas_excluded": 0
+      },
+      {
+        "module_file": "SocrateAI/DemeaningAnovaAndFdrBounds.lean",
+        "true_origin_package": "merged_main_d69",
+        "origin_main_json": "results/ext_d69_lean4_demeaning_anova_fdr_28modules.json",
+        "json_key": "SocrateAI/DemeaningAnovaAndFdrBounds.lean",
+        "key_group": "named_SocrateAI_key_D35_to_D113",
+        "embedded_sha256": "abc15fdec723e49b81cdc433ad50246da5e7bf44d29d7cb046b0f7248459661a",
+        "hash_match_note": "exact_match",
+        "public_theorems_parsed": 20,
+        "private_helper_lemmas_excluded": 0
+      },
+      {
+        "module_file": "SocrateAI/ProdrugSelectivityAndPartialCorr.lean",
+        "true_origin_package": "merged_main_d73",
+        "origin_main_json": "results/ext_d73_lean4_prodrug_selectivity_29modules.json",
+        "json_key": "SocrateAI/ProdrugSelectivityAndPartialCorr.lean",
+        "key_group": "named_SocrateAI_key_D35_to_D113",
+        "embedded_sha256": "cd9842b6172c98184453e64667d08b6e316c77268a105fdd980cc0634d845890",
+        "hash_match_note": "exact_match",
+        "public_theorems_parsed": 20,
+        "private_helper_lemmas_excluded": 0
+      },
+      {
+        "module_file": "SocrateAI/HealthyOrganSafetyMarginAndExclusivity.lean",
+        "true_origin_package": "merged_main_d77",
+        "origin_main_json": "results/ext_d77_lean4_healthy_safety_exclusivity_30modules.json",
+        "json_key": "SocrateAI/HealthyOrganSafetyMarginAndExclusivity.lean",
+        "key_group": "named_SocrateAI_key_D35_to_D113",
+        "embedded_sha256": "18e3f3d3db01a7b01c3a4edd3466e33f6da5a80e07f548c1e1763683a7a9bd87",
+        "hash_match_note": "exact_match",
+        "public_theorems_parsed": 20,
+        "private_helper_lemmas_excluded": 0
+      },
+      {
+        "module_file": "SocrateAI/PairedWilcoxonAndExhaustionBounds.lean",
+        "true_origin_package": "merged_main_d81",
+        "origin_main_json": "results/ext_d81_lean4_paired_wilcoxon_exhaustion_31modules.json",
+        "json_key": "SocrateAI/PairedWilcoxonAndExhaustionBounds.lean",
+        "key_group": "named_SocrateAI_key_D35_to_D113",
+        "embedded_sha256": "9a31492ff77e712dfac9e429f6dfb1eebb45d219d6eb011be3f0ab8c4ef74c27",
+        "hash_match_note": "exact_match",
+        "public_theorems_parsed": 20,
+        "private_helper_lemmas_excluded": 0
+      },
+      {
+        "module_file": "SocrateAI/MantelHaenszelAndGlobalFdrBounds.lean",
+        "true_origin_package": "merged_main_d85",
+        "origin_main_json": "results/ext_d85_lean4_mh_global_fdr_32modules.json",
+        "json_key": "SocrateAI/MantelHaenszelAndGlobalFdrBounds.lean",
+        "key_group": "named_SocrateAI_key_D35_to_D113",
+        "embedded_sha256": "1d00ad8426140ae26f8819ddccc891abb4d6f863bdf3a7737ef10b45512efa3d",
+        "hash_match_note": "exact_match",
+        "public_theorems_parsed": 20,
+        "private_helper_lemmas_excluded": 0
+      },
+      {
+        "module_file": "SocrateAI/VarianceMatchedResidualAndTruncationBounds.lean",
+        "true_origin_package": "merged_main_d89",
+        "origin_main_json": "results/ext_d89_lean4_variance_mismatch_dilution_33modules.json",
+        "json_key": "SocrateAI/VarianceMatchedResidualAndTruncationBounds.lean",
+        "key_group": "named_SocrateAI_key_D35_to_D113",
+        "embedded_sha256": "5f5abbb8b691c8b8aac89899234ead0273b70c9d9e951470525ca52297852184",
+        "hash_match_note": "exact_match",
+        "public_theorems_parsed": 20,
+        "private_helper_lemmas_excluded": 0
+      },
+      {
+        "module_file": "SocrateAI/SimplicialFiltrationAndBottleneckBounds.lean",
+        "true_origin_package": "merged_main_d93",
+        "origin_main_json": "results/ext_d93_lean4_simplicial_filtration_bottleneck_34modules.json",
+        "json_key": "SocrateAI/SimplicialFiltrationAndBottleneckBounds.lean",
+        "key_group": "named_SocrateAI_key_D35_to_D113",
+        "embedded_sha256": "8ea0b5f8b4c9487af35668d5ce16604ad3aaa2f5da83185235034ccd12c44551",
+        "hash_match_note": "exact_match",
+        "public_theorems_parsed": 20,
+        "private_helper_lemmas_excluded": 3
+      },
+      {
+        "module_file": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+        "true_origin_package": "merged_main_d97",
+        "origin_main_json": "results/ext_d97_lean4_graph_laplacian_hodge_boundary_35modules.json",
+        "json_key": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+        "key_group": "named_SocrateAI_key_D35_to_D113",
+        "embedded_sha256": "04720fdf6226831750afd56e51260951d63005ba053c92be8c800a9ffc83ab65",
+        "hash_match_note": "exact_match",
+        "public_theorems_parsed": 20,
+        "private_helper_lemmas_excluded": 0
+      },
+      {
+        "module_file": "SocrateAI/CellularSheafAndStrictContraction.lean",
+        "true_origin_package": "merged_main_d101",
+        "origin_main_json": "results/ext_d101_lean4_sheaf_laplacian_dobrushin_36modules.json",
+        "json_key": "SocrateAI/CellularSheafAndStrictContraction.lean",
+        "key_group": "named_SocrateAI_key_D35_to_D113",
+        "embedded_sha256": "0aaaa270d3d607a14757beb7eb754e87a7a55774d02f7713b08f559e4c360d3d",
+        "hash_match_note": "exact_match",
+        "public_theorems_parsed": 20,
+        "private_helper_lemmas_excluded": 0
+      },
+      {
+        "module_file": "SocrateAI/ConformalAndEffectiveDimension.lean",
+        "true_origin_package": "merged_main_d105",
+        "origin_main_json": "results/ext_d105_lean4_conformal_effdim_contraction_37modules.json",
+        "json_key": "SocrateAI/ConformalAndEffectiveDimension.lean",
+        "key_group": "named_SocrateAI_key_D35_to_D113",
+        "embedded_sha256": "dbb6820e8220d1a1dc0a1219fbbfd89d1ac67f2a267e87af22c1d81398550d97",
+        "hash_match_note": "exact_match",
+        "public_theorems_parsed": 20,
+        "private_helper_lemmas_excluded": 0
+      },
+      {
+        "module_file": "SocrateAI/OptimalTransportBrierAndGPUCB.lean",
+        "true_origin_package": "merged_main_d109",
+        "origin_main_json": "results/ext_d109_lean4_ot_brier_gpucb_38modules.json",
+        "json_key": "SocrateAI/OptimalTransportBrierAndGPUCB.lean",
+        "key_group": "named_SocrateAI_key_D35_to_D113",
+        "embedded_sha256": "b28a2715e99aecfededf28d8934ae5c26baad158230ce978cc06d02a499e7133",
+        "hash_match_note": "exact_match",
+        "public_theorems_parsed": 20,
+        "private_helper_lemmas_excluded": 0
+      },
+      {
+        "module_file": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+        "true_origin_package": "merged_main_d113",
+        "origin_main_json": "results/ext_d113_lean4_persistence_pacbayes_kl_39modules.json",
+        "json_key": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+        "key_group": "named_SocrateAI_key_D35_to_D113",
+        "embedded_sha256": "dc8a8bafb6c705429e0304c51664f18948888220801dad3f00226ef3cae1ed31",
+        "hash_match_note": "exact_match",
+        "public_theorems_parsed": 20,
+        "private_helper_lemmas_excluded": 0
+      }
+    ],
+    "per_declaration_audit_20": [
+      {
+        "index": 1,
+        "theorem": "empRad_nonneg_of_zero_mem",
+        "group": "G1_Rademacher_Massart",
+        "proof_lines": 6,
+        "classification": "short_lemma_or_corollary",
+        "mathlib_deps": [
+          "Finset.sum_nonneg",
+          "mul_nonneg",
+          "Finset.le_sup'"
+        ],
+        "internal_deps": [
+          "empRad"
+        ],
+        "nearest_stmt_match_39": "finset_bottleneck_organ_exists",
+        "nearest_stmt_module_39": "SocrateAI/HealthyOrganSafetyMarginAndExclusivity.lean",
+        "nearest_stmt_jaccard_39": 0.5238,
+        "nearest_skel_match_39": "supMatchCost_triangle",
+        "nearest_skel_module_39": "SocrateAI/SimplicialFiltrationAndBottleneckBounds.lean",
+        "nearest_skel_jaccard_39": 0.5,
+        "note": "6-line nonnegativity lemma when the function class contains a zero element."
+      },
+      {
+        "index": 2,
+        "theorem": "empRad_scale_nonneg_eq",
+        "group": "G1_Rademacher_Massart",
+        "proof_lines": 12,
+        "classification": "short_lemma_or_corollary",
+        "mathlib_deps": [
+          "Finset.mul_sum",
+          "Finset.sum_congr",
+          "Finset.sup'_le",
+          "Finset.exists_mem_eq_sup'"
+        ],
+        "internal_deps": [
+          "empRad"
+        ],
+        "nearest_stmt_match_39": "finset_mh_scale_invariant",
+        "nearest_stmt_module_39": "SocrateAI/MantelHaenszelAndGlobalFdrBounds.lean",
+        "nearest_stmt_jaccard_39": 0.45,
+        "nearest_skel_match_39": "lower_progenitor_loading_creates_negative_bulk_association",
+        "nearest_skel_module_39": "SocrateAI/PairedWilcoxonAndExhaustionBounds.lean",
+        "nearest_skel_jaccard_39": 0.5,
+        "note": "12-line nonnegative homogeneity equality pulling scalar c >= 0 out of empRad."
+      },
+      {
+        "index": 3,
+        "theorem": "empRad_shift_invariant_eq",
+        "group": "G1_Rademacher_Massart",
+        "proof_lines": 18,
+        "classification": "substantive_independent",
+        "mathlib_deps": [
+          "le_antisymm",
+          "Finset.sup'_le",
+          "Finset.exists_mem_eq_sup'",
+          "Finset.sum_congr",
+          "Finset.sum_add_distrib"
+        ],
+        "internal_deps": [
+          "empRad"
+        ],
+        "nearest_stmt_match_39": "boundary_of_boundary_twochain_zero",
+        "nearest_stmt_module_39": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+        "nearest_stmt_jaccard_39": 0.5417,
+        "nearest_skel_match_39": "sheafLap_dirichlet_identity",
+        "nearest_skel_module_39": "SocrateAI/CellularSheafAndStrictContraction.lean",
+        "nearest_skel_jaccard_39": 0.4737,
+        "note": "18-line multi-step sup'-translation identity and zero-weighted sum cancellation for empRad."
+      },
+      {
+        "index": 4,
+        "theorem": "empRad_subadditive_add",
+        "group": "G1_Rademacher_Massart",
+        "proof_lines": 12,
+        "classification": "substantive_independent",
+        "mathlib_deps": [
+          "Finset.sum_add_distrib",
+          "Finset.sum_le_sum",
+          "Finset.sup'_le",
+          "Finset.le_sup'",
+          "mul_le_mul_of_nonneg_left"
+        ],
+        "internal_deps": [
+          "empRad"
+        ],
+        "nearest_stmt_match_39": "filtration_face_closure_sublevel",
+        "nearest_stmt_module_39": "SocrateAI/SimplicialFiltrationAndBottleneckBounds.lean",
+        "nearest_stmt_jaccard_39": 0.4783,
+        "nearest_skel_match_39": "mhOR_ge_lower_bound",
+        "nearest_skel_module_39": "SocrateAI/GeneralKStratumMH.lean",
+        "nearest_skel_jaccard_39": 0.5385,
+        "note": "12-line subadditivity proof for empRad over pointwise sums Z1 + Z2 via Finset.sup' subadditivity."
+      },
+      {
+        "index": 5,
+        "theorem": "empRad_monotone_subset",
+        "group": "G1_Rademacher_Massart",
+        "proof_lines": 3,
+        "classification": "short_lemma_or_corollary",
+        "mathlib_deps": [
+          "Finset.sum_le_sum",
+          "Finset.sup'_le",
+          "Finset.le_sup'"
+        ],
+        "internal_deps": [
+          "empRad"
+        ],
+        "nearest_stmt_match_39": "filtration_face_closure_sublevel",
+        "nearest_stmt_module_39": "SocrateAI/SimplicialFiltrationAndBottleneckBounds.lean",
+        "nearest_stmt_jaccard_39": 0.5714,
+        "nearest_skel_match_39": "laplacianQuad_mono_weights",
+        "nearest_skel_module_39": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+        "nearest_skel_jaccard_39": 0.5714,
+        "note": "3-line subset monotonicity lemma for F1 \u2286 F2."
+      },
+      {
+        "index": 6,
+        "theorem": "massart_finite_class_mgf_bound",
+        "group": "G1_Rademacher_Massart",
+        "proof_lines": 41,
+        "classification": "substantive_independent",
+        "mathlib_deps": [
+          "convexOn_exp",
+          "ConvexOn.map_sum_le",
+          "Finset.exists_mem_eq_sup'",
+          "Finset.single_le_sum",
+          "Finset.sum_comm",
+          "Real.log_le_log",
+          "Real.log_mul",
+          "Real.log_exp"
+        ],
+        "internal_deps": [
+          "empRad",
+          "subGaussBound"
+        ],
+        "nearest_stmt_match_39": "shannonH_le_log_card",
+        "nearest_stmt_module_39": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+        "nearest_stmt_jaccard_39": 0.5667,
+        "nearest_skel_match_39": "donsker_varadhan_variational_bound",
+        "nearest_skel_module_39": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+        "nearest_skel_jaccard_39": 0.4211,
+        "note": "41-line Massart Finite-Class Lemma (MGF form) via Jensen on Real.exp, sup' attainment, sum exchange, and logarithm."
+      },
+      {
+        "index": 7,
+        "theorem": "massart_finite_class_sqrt_bound",
+        "group": "G1_Rademacher_Massart",
+        "proof_lines": 30,
+        "classification": "short_lemma_or_corollary",
+        "mathlib_deps": [
+          "Real.log_pos",
+          "Real.sqrt_pos",
+          "Real.sq_sqrt",
+          "div_eq_div_iff"
+        ],
+        "internal_deps": [
+          "massart_finite_class_mgf_bound",
+          "empRad",
+          "subGaussBound"
+        ],
+        "nearest_stmt_match_39": "shannonH_le_log_card",
+        "nearest_stmt_module_39": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+        "nearest_stmt_jaccard_39": 0.5484,
+        "nearest_skel_match_39": "triple_lock_catalase_strict_gain",
+        "nearest_skel_module_39": "SocrateAI/HealthyOrganSafetyMarginAndExclusivity.lean",
+        "nearest_skel_jaccard_39": 0.4286,
+        "note": "Honestly classified short_lemma_or_corollary (11-8): instantiation of massart_finite_class_mgf_bound at optimal lam = sqrt(2 log |F|) / R."
+      },
+      {
+        "index": 8,
+        "theorem": "exp_bounded_interval_convex_bound",
+        "group": "G2_Hoeffding_SubGaussian_Chernoff",
+        "proof_lines": 12,
+        "classification": "short_lemma_or_corollary",
+        "mathlib_deps": [
+          "convexOn_exp",
+          "div_nonneg",
+          "div_self",
+          "field_simp"
+        ],
+        "internal_deps": [],
+        "nearest_stmt_match_39": "kl_two_bin_log_sum_ineq",
+        "nearest_stmt_module_39": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+        "nearest_stmt_jaccard_39": 0.8182,
+        "nearest_skel_match_39": "gpPostVar_precision_additivity",
+        "nearest_skel_module_39": "SocrateAI/OptimalTransportBrierAndGPUCB.lean",
+        "nearest_skel_jaccard_39": 0.4,
+        "note": "Honestly classified short_lemma_or_corollary (11-8): exact Hoeffding convex-hull step via convexOn_exp.2 on [a, b] (parallels CEGIS_GateSoundness.jensen_convex_two_point_exp)."
+      },
+      {
+        "index": 9,
+        "theorem": "bernoulli_var_le_quarter",
+        "group": "G2_Hoeffding_SubGaussian_Chernoff",
+        "proof_lines": 1,
+        "classification": "short_lemma_or_corollary",
+        "mathlib_deps": [
+          "sq_nonneg",
+          "nlinarith"
+        ],
+        "internal_deps": [],
+        "nearest_stmt_match_39": "carrier_freq_le_half",
+        "nearest_stmt_module_39": "SocrateAI/GeneticsAncestryPGx.lean",
+        "nearest_stmt_jaccard_39": 0.7778,
+        "nearest_skel_match_39": "heterogeneous_tumor_mean_strictly_increasing_in_fraction",
+        "nearest_skel_module_39": "SocrateAI/ProdrugSelectivityAndPartialCorr.lean",
+        "nearest_skel_jaccard_39": 1.0,
+        "note": "1-line elementary ceiling u(1-u) <= 1/4 (2x-scaled counterpart of GeneticsAncestryPGx.carrier_freq_le_half)."
+      },
+      {
+        "index": 10,
+        "theorem": "hoeffding_cgf_second_deriv_bound",
+        "group": "G2_Hoeffding_SubGaussian_Chernoff",
+        "proof_lines": 36,
+        "classification": "substantive_independent",
+        "mathlib_deps": [
+          "Real.hasDerivAt_exp",
+          "HasDerivAt.log",
+          "HasDerivAt.div",
+          "HasDerivAt.add",
+          "field_simp"
+        ],
+        "internal_deps": [
+          "hoeffdingCGF",
+          "hoeffdingCGFDeriv",
+          "bernoulli_var_le_quarter"
+        ],
+        "nearest_stmt_match_39": "finite_sample_conformal_ceiling",
+        "nearest_stmt_module_39": "SocrateAI/ConformalAndEffectiveDimension.lean",
+        "nearest_stmt_jaccard_39": 0.6087,
+        "nearest_skel_match_39": "kl_two_bin_log_sum_ineq",
+        "nearest_skel_module_39": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+        "nearest_skel_jaccard_39": 0.4444,
+        "note": "36-line exact HasDerivAt 1st and 2nd derivative calculus for Hoeffding's CGF plus upper bound psi''(h) <= 1/4."
+      },
+      {
+        "index": 11,
+        "theorem": "symmetric_rademacher_mgf_le_subGauss",
+        "group": "G2_Hoeffding_SubGaussian_Chernoff",
+        "proof_lines": 113,
+        "classification": "substantive_independent",
+        "mathlib_deps": [
+          "Real.hasDerivAt_exp",
+          "HasDerivAt.log",
+          "HasDerivAt.div",
+          "HasDerivAt.comp",
+          "hasDerivAt_pow",
+          "monotoneOn_of_deriv_nonneg",
+          "Real.exp_log",
+          "Real.exp_le_exp"
+        ],
+        "internal_deps": [],
+        "nearest_stmt_match_39": "crossModality_min_le_avg_le_max",
+        "nearest_stmt_module_39": "SocrateAI/ProteomicsAndLineageStratification.lean",
+        "nearest_stmt_jaccard_39": 0.6,
+        "nearest_skel_match_39": "jensen_strict_two_point_exp",
+        "nearest_skel_module_39": "SocrateAI/CEGIS_GateSoundness.lean",
+        "nearest_skel_jaccard_39": 0.3333,
+        "note": "113-line complete second-order calculus proof of (exp u + exp(-u))/2 <= exp(u^2/2) for all u in R via HasDerivAt, monotoneOn_of_deriv_nonneg on [0, inf), and even symmetry."
+      },
+      {
+        "index": 12,
+        "theorem": "subGauss_product_sum_bound",
+        "group": "G2_Hoeffding_SubGaussian_Chernoff",
+        "proof_lines": 6,
+        "classification": "short_lemma_or_corollary",
+        "mathlib_deps": [
+          "Real.exp_sum",
+          "Finset.mul_sum",
+          "Finset.sum_div"
+        ],
+        "internal_deps": [
+          "subGaussBound"
+        ],
+        "nearest_stmt_match_39": "laplacianQuad_mono_weights",
+        "nearest_stmt_module_39": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+        "nearest_stmt_jaccard_39": 0.6667,
+        "nearest_skel_match_39": "multiScaleHazard_pdac_monotherapy_futile",
+        "nearest_skel_module_39": "SocrateAI/UnifiedOncologyBridge.lean",
+        "nearest_skel_jaccard_39": 0.4286,
+        "note": "6-line product-to-sum variance-proxy aggregation via Real.exp_sum."
+      },
+      {
+        "index": 13,
+        "theorem": "chernoff_markov_exp_tail_bound",
+        "group": "G2_Hoeffding_SubGaussian_Chernoff",
+        "proof_lines": 27,
+        "classification": "substantive_independent",
+        "mathlib_deps": [
+          "Finset.mul_sum",
+          "Finset.sum_le_sum",
+          "Finset.mem_filter",
+          "Finset.sum_le_sum_of_subset_of_nonneg",
+          "Real.exp_le_exp",
+          "Real.exp_add"
+        ],
+        "internal_deps": [],
+        "nearest_stmt_match_39": "kl_finset_log_sum_ineq",
+        "nearest_stmt_module_39": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+        "nearest_stmt_jaccard_39": 0.5,
+        "nearest_skel_match_39": "multiScaleHazard_bounded_prior_envelope",
+        "nearest_skel_module_39": "SocrateAI/UnifiedOncologyBridge.lean",
+        "nearest_skel_jaccard_39": 0.3636,
+        "note": "27-line finite-sample weighted Chernoff-Markov exponential tail inequality over S.filter (eps <= X)."
+      },
+      {
+        "index": 14,
+        "theorem": "subGauss_optimal_chernoff_tail_bound",
+        "group": "G2_Hoeffding_SubGaussian_Chernoff",
+        "proof_lines": 14,
+        "classification": "short_lemma_or_corollary",
+        "mathlib_deps": [
+          "div_pos",
+          "Real.exp_add",
+          "field_simp"
+        ],
+        "internal_deps": [
+          "chernoff_markov_exp_tail_bound",
+          "subGaussBound"
+        ],
+        "nearest_stmt_match_39": "kl_finset_log_sum_ineq",
+        "nearest_stmt_module_39": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+        "nearest_stmt_jaccard_39": 0.4688,
+        "nearest_skel_match_39": "jensen_convex_two_point_exp",
+        "nearest_skel_module_39": "SocrateAI/CEGIS_GateSoundness.lean",
+        "nearest_skel_jaccard_39": 0.625,
+        "note": "Honestly classified short_lemma_or_corollary (11-8): specialization of chernoff_markov_exp_tail_bound at optimal t = eps / Rsq."
+      },
+      {
+        "index": 15,
+        "theorem": "empRisk_replace_one_diff_bound",
+        "group": "G3_AlgorithmicStability_Bridges",
+        "proof_lines": 32,
+        "classification": "substantive_independent",
+        "mathlib_deps": [
+          "Finset.sum_sub_distrib",
+          "Finset.add_sum_erase",
+          "Finset.card_erase_of_mem",
+          "Finset.abs_sum_le_sum_abs",
+          "abs_add_le",
+          "abs_div",
+          "div_le_div_of_nonneg_right"
+        ],
+        "internal_deps": [
+          "empRisk",
+          "unifStableBound"
+        ],
+        "nearest_stmt_match_39": "dobrushin_pair_diff_bound",
+        "nearest_stmt_module_39": "SocrateAI/CellularSheafAndStrictContraction.lean",
+        "nearest_stmt_jaccard_39": 0.4375,
+        "nearest_skel_match_39": "dobrushin_pair_diff_bound",
+        "nearest_skel_module_39": "SocrateAI/CellularSheafAndStrictContraction.lean",
+        "nearest_skel_jaccard_39": 0.3667,
+        "note": "32-line Bousquet-Elisseeff replace-one empirical risk sensitivity |empRisk s L1 - empRisk s L2| <= M/|s| + ((|s|-1)/|s|) * beta."
+      },
+      {
+        "index": 16,
+        "theorem": "empRisk_replace_one_coarse_bound",
+        "group": "G3_AlgorithmicStability_Bridges",
+        "proof_lines": 8,
+        "classification": "short_lemma_or_corollary",
+        "mathlib_deps": [
+          "div_le_one",
+          "mul_le_mul_of_nonneg_right",
+          "linarith"
+        ],
+        "internal_deps": [
+          "empRisk_replace_one_diff_bound",
+          "empRisk",
+          "unifStableBound"
+        ],
+        "nearest_stmt_match_39": "finset_paired_energy_nonneg",
+        "nearest_stmt_module_39": "SocrateAI/PairedWilcoxonAndExhaustionBounds.lean",
+        "nearest_stmt_jaccard_39": 0.4231,
+        "nearest_skel_match_39": "probeNoiseFloor_attenuates_signal_ratio",
+        "nearest_skel_module_39": "SocrateAI/NonTcgaReplicationAndMetabolic.lean",
+        "nearest_skel_jaccard_39": 0.5,
+        "note": "8-line direct corollary of empRisk_replace_one_diff_bound using (|s|-1)/|s| <= 1."
+      },
+      {
+        "index": 17,
+        "theorem": "loo_expected_gap_le_stability",
+        "group": "G3_AlgorithmicStability_Bridges",
+        "proof_lines": 7,
+        "classification": "short_lemma_or_corollary",
+        "mathlib_deps": [
+          "sub_div",
+          "Finset.sum_sub_distrib",
+          "div_le_iff\u2080",
+          "Finset.sum_le_sum",
+          "Finset.sum_const"
+        ],
+        "internal_deps": [
+          "empRisk"
+        ],
+        "nearest_stmt_match_39": "finset_bottleneck_organ_exists",
+        "nearest_stmt_module_39": "SocrateAI/HealthyOrganSafetyMarginAndExclusivity.lean",
+        "nearest_stmt_jaccard_39": 0.6316,
+        "nearest_skel_match_39": "mhOR_le_upper_bound",
+        "nearest_skel_module_39": "SocrateAI/GeneralKStratumMH.lean",
+        "nearest_skel_jaccard_39": 0.4615,
+        "note": "7-line leave-one-out empirical generalization gap bound by uniform stability beta."
+      },
+      {
+        "index": 18,
+        "theorem": "mcdiarmid_sum_sq_sensitivity_eq",
+        "group": "G3_AlgorithmicStability_Bridges",
+        "proof_lines": 8,
+        "classification": "short_lemma_or_corollary",
+        "mathlib_deps": [
+          "Finset.sum_congr",
+          "Finset.sum_const",
+          "nsmul_eq_mul",
+          "field_simp"
+        ],
+        "internal_deps": [],
+        "nearest_stmt_match_39": "finset_anova_pythagorean_decomp",
+        "nearest_stmt_module_39": "SocrateAI/DemeaningAnovaAndFdrBounds.lean",
+        "nearest_stmt_jaccard_39": 0.7083,
+        "nearest_skel_match_39": "effDim_uniform_eq_card",
+        "nearest_skel_module_39": "SocrateAI/ConformalAndEffectiveDimension.lean",
+        "nearest_skel_jaccard_39": 0.7,
+        "note": "8-line algebraic sum identity for uniform stability squared sensitivities (c_i)^2 / 4."
+      },
+      {
+        "index": 19,
+        "theorem": "stable_algorithm_two_sided_chernoff_bound",
+        "group": "G3_AlgorithmicStability_Bridges",
+        "proof_lines": 54,
+        "classification": "short_lemma_or_corollary",
+        "mathlib_deps": [
+          "Finset.mem_filter",
+          "Finset.mem_union",
+          "Finset.sum_le_sum_of_subset_of_nonneg",
+          "Finset.sum_union_inter",
+          "field_simp"
+        ],
+        "internal_deps": [
+          "mcdiarmid_sum_sq_sensitivity_eq",
+          "subGauss_product_sum_bound",
+          "subGauss_optimal_chernoff_tail_bound",
+          "subGaussBound"
+        ],
+        "nearest_stmt_match_39": "dobrushin_factor_bounds",
+        "nearest_stmt_module_39": "SocrateAI/CellularSheafAndStrictContraction.lean",
+        "nearest_stmt_jaccard_39": 0.4222,
+        "nearest_skel_match_39": "sheafEnergy_zero_iff_harmonic_on_pos",
+        "nearest_skel_module_39": "SocrateAI/CellularSheafAndStrictContraction.lean",
+        "nearest_skel_jaccard_39": 0.3333,
+        "note": "Honestly classified short_lemma_or_corollary (11-8): 54-line cross-group composition (G3 <-> G2) applying subGauss_optimal_chernoff_tail_bound twice with Finset.sum_union_inter union split, mcdiarmid_sum_sq_sensitivity_eq, and subGauss_product_sum_bound."
+      },
+      {
+        "index": 20,
+        "theorem": "massart_rademacher_bounded_eval_bridge",
+        "group": "G3_AlgorithmicStability_Bridges",
+        "proof_lines": 101,
+        "classification": "substantive_independent",
+        "mathlib_deps": [
+          "Finset.induction_on",
+          "Finset.prod_insert",
+          "Finset.prod_nonneg",
+          "mul_le_mul",
+          "Real.exp_le_exp",
+          "Real.sq_sqrt",
+          "div_mul_div_comm"
+        ],
+        "internal_deps": [
+          "symmetric_rademacher_mgf_le_subGauss",
+          "subGauss_product_sum_bound",
+          "massart_finite_class_mgf_bound",
+          "empRad",
+          "subGaussBound"
+        ],
+        "nearest_stmt_match_39": "donsker_varadhan_variational_bound",
+        "nearest_stmt_module_39": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+        "nearest_stmt_jaccard_39": 0.5135,
+        "nearest_skel_match_39": "kl_two_bin_log_sum_ineq",
+        "nearest_skel_module_39": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+        "nearest_skel_jaccard_39": 0.3235,
+        "note": "101-line Cross-Group Bridge (G1 <-> G2): derives sub-Gaussian product MGF directly from coordinate-wise |eval f i| <= B via Finset.induction_on and symmetric_rademacher_mgf_le_subGauss, then derives empRad <= B sqrt(2 log |F| / |s|)."
+      }
+    ]
+  },
+  "kernel_controls": [
+    {
+      "control_id": "PC_positive_rfl",
+      "expected": "PASS_CLEAN",
+      "exit_code": 0,
+      "axioms_observed": {
+        "pc_check": []
+      },
+      "passed": true,
+      "source_sha256": "6c8f4368bb57650117cd5cca6470cf481fa5ae8bd449143a83ef09477e97a2d2",
+      "source": "theorem pc_check : (1 : Nat) + 1 = 2 := rfl\n#print axioms pc_check\n"
+    },
+    {
+      "control_id": "N1_sorry",
+      "expected": "REJECT_SORRY",
+      "exit_code": 0,
+      "axioms_observed": {
+        "n1_check": [
+          "sorryAx"
+        ]
+      },
+      "passed": true,
+      "source_sha256": "4f46a3dd0b53adc9b39a7dd7e518d6cf03a60d26da84994dcec9a20a17feeb59",
+      "source": "theorem n1_check : (1 : Nat) + 1 = 3 := by sorry\n#print axioms n1_check\n"
+    },
+    {
+      "control_id": "N2_custom_axiom",
+      "expected": "REJECT_CUSTOM_AXIOM",
+      "exit_code": 0,
+      "axioms_observed": {
+        "n2_check": [
+          "custom_untrusted_ax"
+        ]
+      },
+      "passed": true,
+      "source_sha256": "7800cf08561b6431d39dc3e15c44248fa8c52b20e742a0b719cbc907fd4a1af4",
+      "source": "axiom custom_untrusted_ax : False\ntheorem n2_check : False := custom_untrusted_ax\n#print axioms n2_check\n"
+    },
+    {
+      "control_id": "N3_false_rfl",
+      "expected": "REJECT_TYPE_ERROR",
+      "exit_code": 1,
+      "axioms_observed": {},
+      "passed": true,
+      "source_sha256": "b4e3148d6692971a83c49563a8c8400eda4d2ce97f16354309d779b3e71f9109",
+      "source": "theorem n3_check : (1 : Nat) + 1 = 3 := rfl\n"
+    }
+  ],
+  "modules_audit": [
+    {
+      "module_file": "SocrateAI/AgirResponseAndAttribution.lean",
+      "origin_status": "merged_main_d61",
+      "byte_identical_to_prior": true,
+      "sha256": "4f9903778b2ebe46f823c59a8d861c97048f875237a05aa0b513ab87edbfff54",
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 10.344,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/BreakthroughTriadProofs.lean",
+      "origin_status": "merged_main_d45",
+      "byte_identical_to_prior": true,
+      "sha256": "fca9006ad19bfd2a79a45087e60611812022609690b21d668dd43cec1d230467",
+      "theorems_declared": 18,
+      "theorems_checked": 18,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 9.997,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/CEGIS_GateSoundness.lean",
+      "origin_status": "merged_main_d25",
+      "byte_identical_to_prior": true,
+      "sha256": "61318b302af9748c655e4865f0d3e3985024b75287fcdf9b2d0219bc5dfda46d",
+      "theorems_declared": 8,
+      "theorems_checked": 8,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 10.23,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/CellularSheafAndStrictContraction.lean",
+      "origin_status": "merged_main_d101",
+      "byte_identical_to_prior": true,
+      "sha256": "0aaaa270d3d607a14757beb7eb754e87a7a55774d02f7713b08f559e4c360d3d",
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 13.061,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/CompetitiveExclusion.lean",
+      "origin_status": "merged_main_d21",
+      "byte_identical_to_prior": true,
+      "sha256": "396b488686b1534bc7f165f125ea39f432612b9f2a0c0f946ff6a904a84cc2ed",
+      "theorems_declared": 7,
+      "theorems_checked": 7,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 1,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 9.808,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/ConformalAndEffectiveDimension.lean",
+      "origin_status": "merged_main_d105",
+      "byte_identical_to_prior": true,
+      "sha256": "dbb6820e8220d1a1dc0a1219fbbfd89d1ac67f2a267e87af22c1d81398550d97",
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 21.353,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/DemeaningAnovaAndFdrBounds.lean",
+      "origin_status": "merged_main_d69",
+      "byte_identical_to_prior": true,
+      "sha256": "abc15fdec723e49b81cdc433ad50246da5e7bf44d29d7cb046b0f7248459661a",
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 9.186,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/DisruptiveOncologyFrontiers.lean",
+      "origin_status": "merged_main_d49",
+      "byte_identical_to_prior": true,
+      "sha256": "c3d0f1acb067f1fb748e3b360de94b8ac5ab14d69310fdf0bdad0051f832f144",
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 11.265,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/EmpiricalFalsificationBridge.lean",
+      "origin_status": "merged_main_d38",
+      "byte_identical_to_prior": true,
+      "sha256": "92418f8df9d8c1b01cbf30aab4d89cbc702c1490b37c841206c8502b10d80c1b",
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 10.543,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/EpigeneticClonalCoupling.lean",
+      "origin_status": "merged_main_d21",
+      "byte_identical_to_prior": true,
+      "sha256": "130096456ec5a83503dc4a925b28b13d68f989ce9b51a6e4ac046cc372d03ef8",
+      "theorems_declared": 9,
+      "theorems_checked": 9,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 14.073,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/F1_NicheDecel.lean",
+      "origin_status": "merged_main_d17",
+      "byte_identical_to_prior": true,
+      "sha256": "b6be23da802b441bdf9052d25bb5f993ec1aaf742c2416147af6b08adda8b23c",
+      "theorems_declared": 7,
+      "theorems_checked": 7,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 10.338,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/F4_PairedMeth.lean",
+      "origin_status": "merged_main_d17",
+      "byte_identical_to_prior": true,
+      "sha256": "073d4a070e2af7a0dba377fa1351d4656e70b65929cae7a80c6595924e389b27",
+      "theorems_declared": 7,
+      "theorems_checked": 7,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 8.858,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/F6_WithinStratum.lean",
+      "origin_status": "merged_main_d17",
+      "byte_identical_to_prior": true,
+      "sha256": "588ab6c607368f29e8b9a267b504999c9fa1ecfe8f178ef084017b7654a242cc",
+      "theorems_declared": 8,
+      "theorems_checked": 8,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 8.324,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/F7b_AntagonisticCompetition.lean",
+      "origin_status": "merged_main_d17",
+      "byte_identical_to_prior": true,
+      "sha256": "dc671fc500f4d42080c749b3e923bb48059b13ae346cb09e50a4c5125bb96f04",
+      "theorems_declared": 6,
+      "theorems_checked": 6,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 1,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 7.901,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/F8_JacobianStability.lean",
+      "origin_status": "merged_main_d25",
+      "byte_identical_to_prior": true,
+      "sha256": "588543c879e2570085176615a8c6965c9af76871755a1b1adcb24e070a164397",
+      "theorems_declared": 14,
+      "theorems_checked": 14,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 8.289,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/FibonacciTop3.lean",
+      "origin_status": "merged_main_d35",
+      "byte_identical_to_prior": true,
+      "sha256": "6c4daee126b31a44cb7cd715ecdc4f79c27a19c37ce2db322f4bfc9fc8311fe4",
+      "theorems_declared": 22,
+      "theorems_checked": 22,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 11.489,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/GeneralKStratumMH.lean",
+      "origin_status": "merged_main_d25",
+      "byte_identical_to_prior": true,
+      "sha256": "c02244068dbec1f0b7ec7fe31d921e8cbfa1a248d98b3730a007331c6bcf622d",
+      "theorems_declared": 9,
+      "theorems_checked": 9,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.091,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/GeneticsAncestryPGx.lean",
+      "origin_status": "merged_main_d31",
+      "byte_identical_to_prior": true,
+      "sha256": "2ecc97284b0cc47c47575830f7ffe40ebbcc6aa01fef4ac91602cf3c599ab75a",
+      "theorems_declared": 12,
+      "theorems_checked": 12,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 7.974,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+      "origin_status": "merged_main_d97",
+      "byte_identical_to_prior": true,
+      "sha256": "04720fdf6226831750afd56e51260951d63005ba053c92be8c800a9ffc83ab65",
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 12.087,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/HealthyOrganSafetyMarginAndExclusivity.lean",
+      "origin_status": "merged_main_d77",
+      "byte_identical_to_prior": true,
+      "sha256": "18e3f3d3db01a7b01c3a4edd3466e33f6da5a80e07f548c1e1763683a7a9bd87",
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 8.714,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/IdentifiabilityCerts.lean",
+      "origin_status": "merged_main_d21",
+      "byte_identical_to_prior": true,
+      "sha256": "4169d6d4b4c9a10529f9be9c55a04ead966f2127928f951dbe6951a70580b9b5",
+      "theorems_declared": 7,
+      "theorems_checked": 7,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 1,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 9.554,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/KnownAnswerBenchmarks.lean",
+      "origin_status": "merged_main_d29",
+      "byte_identical_to_prior": true,
+      "sha256": "0a7a3ea64b2b655d520992e08d7ddf0257c6ac70b2dacc8d19f4405ef5740a97",
+      "theorems_declared": 16,
+      "theorems_checked": 16,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 9.973,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/MantelHaenszelAndGlobalFdrBounds.lean",
+      "origin_status": "merged_main_d85",
+      "byte_identical_to_prior": true,
+      "sha256": "1d00ad8426140ae26f8819ddccc891abb4d6f863bdf3a7737ef10b45512efa3d",
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 8.09,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/MultiOrganMetastasis.lean",
+      "origin_status": "merged_main_d31",
+      "byte_identical_to_prior": true,
+      "sha256": "b75598269932a57f4fe959d0a309b80fe2b0dac9a462ec271edabe5fb3f828fe",
+      "theorems_declared": 11,
+      "theorems_checked": 11,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 9.353,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/NonTcgaReplicationAndMetabolic.lean",
+      "origin_status": "merged_main_d53",
+      "byte_identical_to_prior": true,
+      "sha256": "f2a4992893b523470d069bb121acadb699909f5f6d320cee8850f7299b8b899d",
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 7.396,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/OptimalTransportBrierAndGPUCB.lean",
+      "origin_status": "merged_main_d109",
+      "byte_identical_to_prior": true,
+      "sha256": "b28a2715e99aecfededf28d8934ae5c26baad158230ce978cc06d02a499e7133",
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 10.022,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/OrgaGemmaGraph.lean",
+      "origin_status": "merged_main_d26",
+      "byte_identical_to_prior": true,
+      "sha256": "54bf1658b7b70c5fd960d19b1f151f07df5fddbaaf7d1517e5176acfdc19861c",
+      "theorems_declared": 13,
+      "theorems_checked": 13,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 8.468,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/PairedWilcoxonAndExhaustionBounds.lean",
+      "origin_status": "merged_main_d81",
+      "byte_identical_to_prior": true,
+      "sha256": "9a31492ff77e712dfac9e429f6dfb1eebb45d219d6eb011be3f0ab8c4ef74c27",
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 4.873,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/PanCancerEpigeneticImmuneCompass.lean",
+      "origin_status": "merged_main_d41",
+      "byte_identical_to_prior": true,
+      "sha256": "a1ea9ca26b4a8ddce070b7e40c978a3ebe4ac5ae469f1bd9234d55ac14bd4bcc",
+      "theorems_declared": 18,
+      "theorems_checked": 18,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 9.916,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+      "origin_status": "merged_main_d113",
+      "byte_identical_to_prior": true,
+      "sha256": "dc8a8bafb6c705429e0304c51664f18948888220801dad3f00226ef3cae1ed31",
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 24.868,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/ProdrugSelectivityAndPartialCorr.lean",
+      "origin_status": "merged_main_d73",
+      "byte_identical_to_prior": true,
+      "sha256": "cd9842b6172c98184453e64667d08b6e316c77268a105fdd980cc0634d845890",
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 8.788,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/ProteomicsAndLineageStratification.lean",
+      "origin_status": "merged_main_d65",
+      "byte_identical_to_prior": true,
+      "sha256": "e777cb0aaea3f401e9318a33ff3bb3f0db728862059000f5fab2a12579894fee",
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 9.56,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/RademacherHoeffdingAndStability.lean",
+      "origin_status": "new_module40_ext_d117",
+      "byte_identical_to_prior": null,
+      "sha256": "3d8c32500af703c13aa0a4b168c72b69b4c0c8b2694d1b7a371ce5f4bed2aec9",
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 16.984,
+      "kernel_checked": true,
+      "theorem_names": [
+        "empRad_nonneg_of_zero_mem",
+        "empRad_scale_nonneg_eq",
+        "empRad_shift_invariant_eq",
+        "empRad_subadditive_add",
+        "empRad_monotone_subset",
+        "massart_finite_class_mgf_bound",
+        "massart_finite_class_sqrt_bound",
+        "exp_bounded_interval_convex_bound",
+        "bernoulli_var_le_quarter",
+        "hoeffding_cgf_second_deriv_bound",
+        "symmetric_rademacher_mgf_le_subGauss",
+        "subGauss_product_sum_bound",
+        "chernoff_markov_exp_tail_bound",
+        "subGauss_optimal_chernoff_tail_bound",
+        "empRisk_replace_one_diff_bound",
+        "empRisk_replace_one_coarse_bound",
+        "loo_expected_gap_le_stability",
+        "mcdiarmid_sum_sq_sensitivity_eq",
+        "stable_algorithm_two_sided_chernoff_bound",
+        "massart_rademacher_bounded_eval_bridge"
+      ],
+      "axioms_per_theorem": {
+        "SocrateAI.RademacherHoeffdingAndStability.empRad_nonneg_of_zero_mem": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.RademacherHoeffdingAndStability.empRad_scale_nonneg_eq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.RademacherHoeffdingAndStability.empRad_shift_invariant_eq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.RademacherHoeffdingAndStability.empRad_subadditive_add": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.RademacherHoeffdingAndStability.empRad_monotone_subset": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.RademacherHoeffdingAndStability.massart_finite_class_mgf_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.RademacherHoeffdingAndStability.massart_finite_class_sqrt_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.RademacherHoeffdingAndStability.exp_bounded_interval_convex_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.RademacherHoeffdingAndStability.bernoulli_var_le_quarter": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.RademacherHoeffdingAndStability.hoeffding_cgf_second_deriv_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.RademacherHoeffdingAndStability.symmetric_rademacher_mgf_le_subGauss": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.RademacherHoeffdingAndStability.subGauss_product_sum_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.RademacherHoeffdingAndStability.chernoff_markov_exp_tail_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.RademacherHoeffdingAndStability.subGauss_optimal_chernoff_tail_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.RademacherHoeffdingAndStability.empRisk_replace_one_diff_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.RademacherHoeffdingAndStability.empRisk_replace_one_coarse_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.RademacherHoeffdingAndStability.loo_expected_gap_le_stability": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.RademacherHoeffdingAndStability.mcdiarmid_sum_sq_sensitivity_eq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.RademacherHoeffdingAndStability.stable_algorithm_two_sided_chernoff_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.RademacherHoeffdingAndStability.massart_rademacher_bounded_eval_bridge": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "contains_norm_num_tactic": false,
+      "contains_sorry_or_admit": false,
+      "contains_private_decl": false
+    },
+    {
+      "module_file": "SocrateAI/SimplicialFiltrationAndBottleneckBounds.lean",
+      "origin_status": "merged_main_d93",
+      "byte_identical_to_prior": true,
+      "sha256": "8ea0b5f8b4c9487af35668d5ce16604ad3aaa2f5da83185235034ccd12c44551",
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 4.016,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/SimpsonReversal.lean",
+      "origin_status": "merged_main_d21",
+      "byte_identical_to_prior": true,
+      "sha256": "7a00e70c0a5bf9997a899a278b717b1281a57a5e52379fdcf23dd10d12b7d884",
+      "theorems_declared": 7,
+      "theorems_checked": 7,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 2,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 3.434,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/StratifiedSimpsonAndClockInvariants.lean",
+      "origin_status": "merged_main_d57",
+      "byte_identical_to_prior": true,
+      "sha256": "649c565c98355e688a3fcaec8648fd7752e2c9b259a3db86a60eb3cb4376ef11",
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 3.709,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/U1ab_Clock.lean",
+      "origin_status": "merged_main_d17",
+      "byte_identical_to_prior": true,
+      "sha256": "e3774599d67f26c61cb4a10314bfeb7f55948b8bddf262d95a3fd8b6feea5653",
+      "theorems_declared": 7,
+      "theorems_checked": 7,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 1,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 2.589,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/UnifiedOncologyBridge.lean",
+      "origin_status": "merged_main_d31",
+      "byte_identical_to_prior": true,
+      "sha256": "2a7384087f0aa3241be48063db8537f5e3ac872ba7726a559bed7367292fce3a",
+      "theorems_declared": 10,
+      "theorems_checked": 10,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 3.388,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/VarianceMatchedResidualAndTruncationBounds.lean",
+      "origin_status": "merged_main_d89",
+      "byte_identical_to_prior": true,
+      "sha256": "5f5abbb8b691c8b8aac89899234ead0273b70c9d9e951470525ca52297852184",
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 3.225,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/VerdictArithmetic_Wave5.lean",
+      "origin_status": "merged_main_d21",
+      "byte_identical_to_prior": true,
+      "sha256": "6dc4ceb9ba70defa000aa4771921c7f031f0556a11bc57df2a727cd2d421bff4",
+      "theorems_declared": 14,
+      "theorems_checked": 14,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 2.494,
+      "kernel_checked": true
+    }
+  ],
+  "verbatim_files_sha256": {
+    "lakefile.toml": "e2590ca84be61ea88ccdb4735e943573a7ac96c8a432c178016807ce36db8b02",
+    "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+    "SocrateAI.lean": "c279255ef4f2608823320d2f541dca01d006014d7e5ae221f90516be0f826313",
+    "SocrateAI/RademacherHoeffdingAndStability.lean": "3d8c32500af703c13aa0a4b168c72b69b4c0c8b2694d1b7a371ce5f4bed2aec9"
+  },
+  "verbatim_files": {
+    "lakefile.toml": "name = \"socrateai_lean4\"\nversion = \"0.1.0\"\ndefaultTargets = [\"SocrateAI\"]\n\n[[require]]\nname = \"mathlib\"\ngit = \"https://github.com/leanprover-community/mathlib4.git\"\nrev = \"v4.36.0\"\n\n[[lean_lib]]\nname = \"SocrateAI\"\n",
+    "lean-toolchain": "leanprover/lean4:v4.36.0\n",
+    "SocrateAI.lean": "-- Root aggregator for the 39-module composable SocrateAI Lean 4 v4.36.0 library.\nimport SocrateAI.AgirResponseAndAttribution\nimport SocrateAI.BreakthroughTriadProofs\nimport SocrateAI.CEGIS_GateSoundness\nimport SocrateAI.CellularSheafAndStrictContraction\nimport SocrateAI.CompetitiveExclusion\nimport SocrateAI.ConformalAndEffectiveDimension\nimport SocrateAI.DemeaningAnovaAndFdrBounds\nimport SocrateAI.DisruptiveOncologyFrontiers\nimport SocrateAI.EmpiricalFalsificationBridge\nimport SocrateAI.EpigeneticClonalCoupling\nimport SocrateAI.F1_NicheDecel\nimport SocrateAI.F4_PairedMeth\nimport SocrateAI.F6_WithinStratum\nimport SocrateAI.F7b_AntagonisticCompetition\nimport SocrateAI.F8_JacobianStability\nimport SocrateAI.FibonacciTop3\nimport SocrateAI.GeneralKStratumMH\nimport SocrateAI.GeneticsAncestryPGx\nimport SocrateAI.GraphLaplacianAndHodgeBoundary\nimport SocrateAI.HealthyOrganSafetyMarginAndExclusivity\nimport SocrateAI.IdentifiabilityCerts\nimport SocrateAI.KnownAnswerBenchmarks\nimport SocrateAI.MantelHaenszelAndGlobalFdrBounds\nimport SocrateAI.MultiOrganMetastasis\nimport SocrateAI.NonTcgaReplicationAndMetabolic\nimport SocrateAI.OptimalTransportBrierAndGPUCB\nimport SocrateAI.OrgaGemmaGraph\nimport SocrateAI.PairedWilcoxonAndExhaustionBounds\nimport SocrateAI.PanCancerEpigeneticImmuneCompass\nimport SocrateAI.PersistentHomologyAndPACBayes\nimport SocrateAI.ProdrugSelectivityAndPartialCorr\nimport SocrateAI.ProteomicsAndLineageStratification\nimport SocrateAI.SimplicialFiltrationAndBottleneckBounds\nimport SocrateAI.SimpsonReversal\nimport SocrateAI.StratifiedSimpsonAndClockInvariants\nimport SocrateAI.U1ab_Clock\nimport SocrateAI.UnifiedOncologyBridge\nimport SocrateAI.VarianceMatchedResidualAndTruncationBounds\nimport SocrateAI.VerdictArithmetic_Wave5\nimport SocrateAI.RademacherHoeffdingAndStability\n",
+    "SocrateAI/RademacherHoeffdingAndStability.lean": "import Mathlib.Analysis.SpecialFunctions.Log.Basic\nimport Mathlib.Analysis.SpecialFunctions.Log.Deriv\nimport Mathlib.Analysis.SpecialFunctions.Pow.Real\nimport Mathlib.Analysis.Convex.SpecificFunctions.Basic\nimport Mathlib.Analysis.Calculus.Deriv.Basic\nimport Mathlib.Analysis.Calculus.Deriv.Add\nimport Mathlib.Analysis.Calculus.Deriv.Mul\nimport Mathlib.Analysis.Calculus.Deriv.Inv\nimport Mathlib.Analysis.Calculus.Deriv.Comp\nimport Mathlib.Analysis.Calculus.Deriv.Pow\nimport Mathlib.Analysis.Calculus.Deriv.MeanValue\nimport Mathlib.Analysis.SpecialFunctions.ExpDeriv\nimport Mathlib.Algebra.BigOperators.Group.Finset.Basic\nimport Mathlib.Algebra.Order.BigOperators.Group.Finset\nimport Mathlib.Algebra.Order.BigOperators.Ring.Finset\nimport Mathlib.Tactic\n\n/-!\n# Module #40: Finite-Sample Empirical Rademacher Complexity, Massart's Finite-Class Lemma,\n# Hoeffding / Sub-Gaussian Concentration Calculus, and Bousquet-Elisseeff Algorithmic Stability\n\nAbstract mathematical formalization over `\u211d`, `Finset`, and real calculus (`HasDerivAt`,\n`monotoneOn_of_deriv_nonneg`, `convexOn_exp`). Compiles standalone against Mathlib only;\nzero `sorry`, zero `admit`, zero `norm_num`, zero `private` declarations, and zero\nempirical or clinical statements.\n-/\n\nnamespace SocrateAI.RademacherHoeffdingAndStability\n\nopen Finset\n\n/-! ### Core Definitions (8 brand-new objects; zero counterparts in Modules #1-#39) -/\n\n/-- Finite-sample weighted empirical Rademacher complexity over sign draws `S` and class `F`. -/\ndef empRad {\u03c4 \u03ba : Type*} (S : Finset \u03c4) (w : \u03c4 \u2192 \u211d) (F : Finset \u03ba) (hF : F.Nonempty)\n    (Z : \u03ba \u2192 \u03c4 \u2192 \u211d) : \u211d :=\n  \u2211 \u03c3 \u2208 S, w \u03c3 * F.sup' hF (fun f => Z f \u03c3)\n\n/-- Coordinate-sum empirical Rademacher average driven by sign assignments `\u03c3Sign`. -/\ndef radAvg {\u03c4 \u03ba \u03b9 : Type*} (S : Finset \u03c4) (w : \u03c4 \u2192 \u211d) (\u03c3Sign : \u03c4 \u2192 \u03b9 \u2192 \u211d)\n    (F : Finset \u03ba) (hF : F.Nonempty) (eval : \u03ba \u2192 \u03b9 \u2192 \u211d) (s : Finset \u03b9) : \u211d :=\n  empRad S w F hF (fun f \u03c40 => \u2211 i \u2208 s, \u03c3Sign \u03c40 i * eval f i)\n\n/-- Two-point exponential moment generating function on `{a, b}` with mass `p` on `a`. -/\nnoncomputable def twoPointMGF (p a b t : \u211d) : \u211d :=\n  p * Real.exp (t * a) + (1 - p) * Real.exp (t * b)\n\n/-- Sub-Gaussian exponential envelope `exp(t^2 * Rsq / 2)`. -/\nnoncomputable def subGaussBound (Rsq t : \u211d) : \u211d :=\n  Real.exp (t ^ 2 * Rsq / 2)\n\n/-- Hoeffding Bernoulli cumulant generating function `\u03c8(h) = -p h + log(1 - p + p e^h)`. -/\nnoncomputable def hoeffdingCGF (p h : \u211d) : \u211d :=\n  -p * h + Real.log (1 - p + p * Real.exp h)\n\n/-- First derivative of Hoeffding's CGF: `\u03c8'(h) = -p + (p e^h) / (1 - p + p e^h)`. -/\nnoncomputable def hoeffdingCGFDeriv (p h : \u211d) : \u211d :=\n  -p + (p * Real.exp h) / (1 - p + p * Real.exp h)\n\n/-- Empirical average risk over a finite sample `s`. -/\nnoncomputable def empRisk {\u03b9 : Type*} (s : Finset \u03b9) (loss : \u03b9 \u2192 \u211d) : \u211d :=\n  (\u2211 i \u2208 s, loss i) / (s.card : \u211d)\n\n/-- Uniform `\u03b2`-stability pointwise bound between two loss profiles on `s`. -/\ndef unifStableBound {\u03b9 : Type*} (\u03b2 : \u211d) (L\u2081 L\u2082 : \u03b9 \u2192 \u211d) (s : Finset \u03b9) : Prop :=\n  \u2200 i \u2208 s, |L\u2081 i - L\u2082 i| \u2264 \u03b2\n\n/-! ### Group 1: Finite-Sample Empirical Rademacher Complexity & Massart's Lemma (7 theorems) -/\n\n/-- Theorem 1: Nonnegativity of `empRad` when the class contains a zero element. -/\ntheorem empRad_nonneg_of_zero_mem {\u03c4 \u03ba : Type*} (S : Finset \u03c4) (w : \u03c4 \u2192 \u211d)\n    (F : Finset \u03ba) (hF : F.Nonempty) (Z : \u03ba \u2192 \u03c4 \u2192 \u211d)\n    (hw : \u2200 \u03c3 \u2208 S, 0 \u2264 w \u03c3) (hzero : \u2203 f\u2080 \u2208 F, \u2200 \u03c3 \u2208 S, Z f\u2080 \u03c3 = 0) :\n    0 \u2264 empRad S w F hF Z := by\n  rcases hzero with \u27e8f\u2080, hf\u2080, hZ0\u27e9\n  unfold empRad\n  refine Finset.sum_nonneg fun \u03c3 h\u03c3 => mul_nonneg (hw \u03c3 h\u03c3) ?_\n  calc\n    (0 : \u211d) = Z f\u2080 \u03c3 := (hZ0 \u03c3 h\u03c3).symm\n    _ \u2264 F.sup' hF (fun f => Z f \u03c3) := Finset.le_sup' (fun f => Z f \u03c3) hf\u2080\n\n/-- Theorem 2: Nonnegative homogeneity of `empRad` under scalar multiplication `c \u2265 0`. -/\ntheorem empRad_scale_nonneg_eq {\u03c4 \u03ba : Type*} (S : Finset \u03c4) (w : \u03c4 \u2192 \u211d)\n    (F : Finset \u03ba) (hF : F.Nonempty) (Z : \u03ba \u2192 \u03c4 \u2192 \u211d) (c : \u211d) (hc : 0 \u2264 c) :\n    empRad S w F hF (fun f \u03c3 => c * Z f \u03c3) = c * empRad S w F hF Z := by\n  unfold empRad\n  rw [Finset.mul_sum]\n  refine Finset.sum_congr rfl fun \u03c3 _ => ?_\n  have hsup : F.sup' hF (fun f => c * Z f \u03c3) = c * F.sup' hF (fun f => Z f \u03c3) := by\n    apply le_antisymm\n    \u00b7 refine Finset.sup'_le hF _ fun f hf => ?_\n      exact mul_le_mul_of_nonneg_left (Finset.le_sup' (fun f => Z f \u03c3) hf) hc\n    \u00b7 obtain \u27e8f\u2080, hf\u2080, heq\u27e9 := Finset.exists_mem_eq_sup' hF (fun f => Z f \u03c3)\n      rw [heq]\n      exact Finset.le_sup' (fun f => c * Z f \u03c3) hf\u2080\n  rw [hsup]\n  ring\n\n/-- Theorem 3: Exact translation invariance of `empRad` under any zero-weighted shift `g`. -/\ntheorem empRad_shift_invariant_eq {\u03c4 \u03ba : Type*} (S : Finset \u03c4) (w : \u03c4 \u2192 \u211d)\n    (F : Finset \u03ba) (hF : F.Nonempty) (Z : \u03ba \u2192 \u03c4 \u2192 \u211d) (g : \u03c4 \u2192 \u211d)\n    (hg : \u2211 \u03c3 \u2208 S, w \u03c3 * g \u03c3 = 0) :\n    empRad S w F hF (fun f \u03c3 => Z f \u03c3 + g \u03c3) = empRad S w F hF Z := by\n  unfold empRad\n  have hterm : \u2200 \u03c3 \u2208 S,\n      w \u03c3 * F.sup' hF (fun f => Z f \u03c3 + g \u03c3) =\n        w \u03c3 * F.sup' hF (fun f => Z f \u03c3) + w \u03c3 * g \u03c3 := by\n    intro \u03c3 _\n    have hsup : F.sup' hF (fun f => Z f \u03c3 + g \u03c3) = F.sup' hF (fun f => Z f \u03c3) + g \u03c3 := by\n      apply le_antisymm\n      \u00b7 refine Finset.sup'_le hF _ fun f hf => ?_\n        exact add_le_add (Finset.le_sup' (fun f => Z f \u03c3) hf) le_rfl\n      \u00b7 obtain \u27e8f\u2080, hf\u2080, heq\u27e9 := Finset.exists_mem_eq_sup' hF (fun f => Z f \u03c3)\n        rw [heq]\n        exact Finset.le_sup' (fun f => Z f \u03c3 + g \u03c3) hf\u2080\n    rw [hsup, mul_add]\n  calc\n    \u2211 \u03c3 \u2208 S, w \u03c3 * F.sup' hF (fun f => Z f \u03c3 + g \u03c3)\n        = \u2211 \u03c3 \u2208 S, (w \u03c3 * F.sup' hF (fun f => Z f \u03c3) + w \u03c3 * g \u03c3) := Finset.sum_congr rfl hterm\n    _ = (\u2211 \u03c3 \u2208 S, w \u03c3 * F.sup' hF (fun f => Z f \u03c3)) + \u2211 \u03c3 \u2208 S, w \u03c3 * g \u03c3 := Finset.sum_add_distrib\n    _ = \u2211 \u03c3 \u2208 S, w \u03c3 * F.sup' hF (fun f => Z f \u03c3) := by rw [hg, add_zero]\n\n/-- Theorem 4: Subadditivity of `empRad` under pointwise addition of empirical processes. -/\ntheorem empRad_subadditive_add {\u03c4 \u03ba : Type*} (S : Finset \u03c4) (w : \u03c4 \u2192 \u211d)\n    (F : Finset \u03ba) (hF : F.Nonempty) (Z\u2081 Z\u2082 : \u03ba \u2192 \u03c4 \u2192 \u211d)\n    (hw : \u2200 \u03c3 \u2208 S, 0 \u2264 w \u03c3) :\n    empRad S w F hF (fun f \u03c3 => Z\u2081 f \u03c3 + Z\u2082 f \u03c3) \u2264\n      empRad S w F hF Z\u2081 + empRad S w F hF Z\u2082 := by\n  unfold empRad\n  rw [\u2190 Finset.sum_add_distrib]\n  refine Finset.sum_le_sum fun \u03c3 h\u03c3 => ?_\n  have hsup : F.sup' hF (fun f => Z\u2081 f \u03c3 + Z\u2082 f \u03c3) \u2264\n      F.sup' hF (fun f => Z\u2081 f \u03c3) + F.sup' hF (fun f => Z\u2082 f \u03c3) := by\n    refine Finset.sup'_le hF _ fun f hf => ?_\n    exact add_le_add (Finset.le_sup' (fun f => Z\u2081 f \u03c3) hf) (Finset.le_sup' (fun f => Z\u2082 f \u03c3) hf)\n  calc\n    w \u03c3 * F.sup' hF (fun f => Z\u2081 f \u03c3 + Z\u2082 f \u03c3)\n        \u2264 w \u03c3 * (F.sup' hF (fun f => Z\u2081 f \u03c3) + F.sup' hF (fun f => Z\u2082 f \u03c3)) :=\n          mul_le_mul_of_nonneg_left hsup (hw \u03c3 h\u03c3)\n    _ = w \u03c3 * F.sup' hF (fun f => Z\u2081 f \u03c3) + w \u03c3 * F.sup' hF (fun f => Z\u2082 f \u03c3) := mul_add _ _ _\n\n/-- Theorem 5: Monotonicity of `empRad` under enlarging the function class `F\u2081 \u2286 F\u2082`. -/\ntheorem empRad_monotone_subset {\u03c4 \u03ba : Type*} (S : Finset \u03c4) (w : \u03c4 \u2192 \u211d)\n    (F\u2081 F\u2082 : Finset \u03ba) (hF\u2081 : F\u2081.Nonempty) (hF\u2082 : F\u2082.Nonempty) (hsub : F\u2081 \u2286 F\u2082)\n    (Z : \u03ba \u2192 \u03c4 \u2192 \u211d) (hw : \u2200 \u03c3 \u2208 S, 0 \u2264 w \u03c3) :\n    empRad S w F\u2081 hF\u2081 Z \u2264 empRad S w F\u2082 hF\u2082 Z := by\n  unfold empRad\n  refine Finset.sum_le_sum fun \u03c3 h\u03c3 => mul_le_mul_of_nonneg_left ?_ (hw \u03c3 h\u03c3)\n  exact Finset.sup'_le hF\u2081 _ fun f hf => Finset.le_sup' (fun f => Z f \u03c3) (hsub hf)\n\n/-- Theorem 6: Massart's Finite-Class Lemma (MGF form) via Jensen's inequality on `Real.exp`. -/\ntheorem massart_finite_class_mgf_bound {\u03c4 \u03ba : Type*} (S : Finset \u03c4) (w : \u03c4 \u2192 \u211d)\n    (F : Finset \u03ba) (hF : F.Nonempty) (Z : \u03ba \u2192 \u03c4 \u2192 \u211d) (Rsq lam : \u211d)\n    (hw : \u2200 \u03c3 \u2208 S, 0 \u2264 w \u03c3) (hw_sum : \u2211 \u03c3 \u2208 S, w \u03c3 = 1) (hlam : 0 < lam)\n    (hmgf : \u2200 f \u2208 F, \u2211 \u03c3 \u2208 S, w \u03c3 * Real.exp (lam * Z f \u03c3) \u2264 subGaussBound Rsq lam) :\n    empRad S w F hF Z \u2264 Real.log (F.card : \u211d) / lam + lam * Rsq / 2 := by\n  have hcard_pos : (0 : \u211d) < (F.card : \u211d) := Nat.cast_pos.mpr hF.card_pos\n  have hexp_bound : Real.exp (lam * empRad S w F hF Z) \u2264\n      (F.card : \u211d) * Real.exp (lam ^ 2 * Rsq / 2) := by\n    have h1 : lam * empRad S w F hF Z =\n        \u2211 \u03c3 \u2208 S, w \u03c3 * (lam * F.sup' hF (fun f => Z f \u03c3)) := by\n      unfold empRad\n      rw [Finset.mul_sum]\n      refine Finset.sum_congr rfl fun \u03c3 _ => by ring\n    have hjensen : Real.exp (\u2211 \u03c3 \u2208 S, w \u03c3 * (lam * F.sup' hF (fun f => Z f \u03c3))) \u2264\n        \u2211 \u03c3 \u2208 S, w \u03c3 * Real.exp (lam * F.sup' hF (fun f => Z f \u03c3)) := by\n      simpa [smul_eq_mul] using\n        convexOn_exp.map_sum_le hw hw_sum (fun \u03c3 _ => Set.mem_univ (lam * F.sup' hF (fun f => Z f \u03c3)))\n    have hsup_le_sum : \u2200 \u03c3 \u2208 S,\n        Real.exp (lam * F.sup' hF (fun f => Z f \u03c3)) \u2264 \u2211 f \u2208 F, Real.exp (lam * Z f \u03c3) := by\n      intro \u03c3 _\n      obtain \u27e8f\u2080, hf\u2080, heq\u27e9 := Finset.exists_mem_eq_sup' hF (fun f => Z f \u03c3)\n      rw [heq]\n      exact Finset.single_le_sum (fun f _ => (Real.exp_pos _).le) hf\u2080\n    calc\n      Real.exp (lam * empRad S w F hF Z)\n          = Real.exp (\u2211 \u03c3 \u2208 S, w \u03c3 * (lam * F.sup' hF (fun f => Z f \u03c3))) := by rw [h1]\n      _ \u2264 \u2211 \u03c3 \u2208 S, w \u03c3 * Real.exp (lam * F.sup' hF (fun f => Z f \u03c3)) := hjensen\n      _ \u2264 \u2211 \u03c3 \u2208 S, w \u03c3 * (\u2211 f \u2208 F, Real.exp (lam * Z f \u03c3)) :=\n          Finset.sum_le_sum fun \u03c3 h\u03c3 => mul_le_mul_of_nonneg_left (hsup_le_sum \u03c3 h\u03c3) (hw \u03c3 h\u03c3)\n      _ = \u2211 \u03c3 \u2208 S, \u2211 f \u2208 F, w \u03c3 * Real.exp (lam * Z f \u03c3) :=\n          Finset.sum_congr rfl fun \u03c3 _ => Finset.mul_sum _ _ _\n      _ = \u2211 f \u2208 F, \u2211 \u03c3 \u2208 S, w \u03c3 * Real.exp (lam * Z f \u03c3) := Finset.sum_comm\n      _ \u2264 \u2211 _f \u2208 F, subGaussBound Rsq lam := Finset.sum_le_sum fun f hf => hmgf f hf\n      _ = (F.card : \u211d) * Real.exp (lam ^ 2 * Rsq / 2) := by\n          unfold subGaussBound\n          rw [Finset.sum_const, nsmul_eq_mul]\n  have hlog : lam * empRad S w F hF Z \u2264 Real.log (F.card : \u211d) + lam ^ 2 * Rsq / 2 := by\n    have hle := Real.log_le_log (Real.exp_pos _) hexp_bound\n    rw [Real.log_exp, Real.log_mul (ne_of_gt hcard_pos) (ne_of_gt (Real.exp_pos _)), Real.log_exp] at hle\n    exact hle\n  have hdiv : empRad S w F hF Z \u2264 (Real.log (F.card : \u211d) + lam ^ 2 * Rsq / 2) / lam :=\n    (le_div_iff\u2080' hlam).mpr hlog\n  have halg : (Real.log (F.card : \u211d) + lam ^ 2 * Rsq / 2) / lam =\n      Real.log (F.card : \u211d) / lam + lam * Rsq / 2 := by\n    field_simp [ne_of_gt hlam]\n  linarith\n\n/-- Theorem 7: Optimal-temperature Massart square-root bound `empRad \u2264 R \u221a(2 log |F|)`. -/\ntheorem massart_finite_class_sqrt_bound {\u03c4 \u03ba : Type*} (S : Finset \u03c4) (w : \u03c4 \u2192 \u211d)\n    (F : Finset \u03ba) (hF : F.Nonempty) (Z : \u03ba \u2192 \u03c4 \u2192 \u211d) (R : \u211d)\n    (hw : \u2200 \u03c3 \u2208 S, 0 \u2264 w \u03c3) (hw_sum : \u2211 \u03c3 \u2208 S, w \u03c3 = 1)\n    (hcard : 2 \u2264 F.card) (hR : 0 < R)\n    (hmgf : \u2200 f \u2208 F, \u2200 lam : \u211d, 0 < lam \u2192\n      \u2211 \u03c3 \u2208 S, w \u03c3 * Real.exp (lam * Z f \u03c3) \u2264 subGaussBound (R ^ 2) lam) :\n    empRad S w F hF Z \u2264 R * Real.sqrt (2 * Real.log (F.card : \u211d)) := by\n  have hcard_gt1 : (1 : \u211d) < (F.card : \u211d) := by\n    have h2 : (2 : \u211d) \u2264 (F.card : \u211d) := by exact_mod_cast hcard\n    linarith\n  have hlog_pos : 0 < Real.log (F.card : \u211d) := Real.log_pos hcard_gt1\n  have h2log_pos : 0 < 2 * Real.log (F.card : \u211d) := by linarith\n  set lam := Real.sqrt (2 * Real.log (F.card : \u211d)) / R\n  have hlam_pos : 0 < lam := div_pos (Real.sqrt_pos.mpr h2log_pos) hR\n  have hbase := massart_finite_class_mgf_bound S w F hF Z (R ^ 2) lam hw hw_sum hlam_pos\n    (fun f hf => hmgf f hf lam hlam_pos)\n  have hsq : Real.sqrt (2 * Real.log (F.card : \u211d)) ^ 2 = 2 * Real.log (F.card : \u211d) :=\n    Real.sq_sqrt h2log_pos.le\n  have hs_ne : Real.sqrt (2 * Real.log (F.card : \u211d)) \u2260 0 :=\n    ne_of_gt (Real.sqrt_pos.mpr h2log_pos)\n  have halg : Real.log (F.card : \u211d) / lam + lam * R ^ 2 / 2 =\n      R * Real.sqrt (2 * Real.log (F.card : \u211d)) := by\n    dsimp [lam]\n    have hmul1 : Real.log (F.card : \u211d) / (Real.sqrt (2 * Real.log (F.card : \u211d)) / R) =\n        R * Real.log (F.card : \u211d) / Real.sqrt (2 * Real.log (F.card : \u211d)) := by\n      field_simp [ne_of_gt hR, hs_ne]\n    have hmul2 : (Real.sqrt (2 * Real.log (F.card : \u211d)) / R) * R ^ 2 / 2 =\n        R * Real.sqrt (2 * Real.log (F.card : \u211d)) / 2 := by\n      field_simp [ne_of_gt hR]\n    rw [hmul1, hmul2]\n    have hfirst : R * Real.log (F.card : \u211d) / Real.sqrt (2 * Real.log (F.card : \u211d)) =\n        R * Real.sqrt (2 * Real.log (F.card : \u211d)) / 2 := by\n      have h2ne : (2 : \u211d) \u2260 0 := by linarith\n      rw [div_eq_div_iff hs_ne h2ne]\n      nlinarith [hsq]\n    linarith\n  linarith\n\n/-! ### Group 2: Hoeffding Convexity, CGF Calculus, Symmetric Rademacher MGF & Chernoff Tails (7 theorems) -/\n\n/-- Theorem 8: Hoeffding bounded-interval exponential convexity bound on `[a, b]`. -/\ntheorem exp_bounded_interval_convex_bound {a b x t : \u211d} (hab : a < b)\n    (hax : a \u2264 x) (hxb : x \u2264 b) :\n    Real.exp (t * x) \u2264\n      ((b - x) / (b - a)) * Real.exp (t * a) + ((x - a) / (b - a)) * Real.exp (t * b) := by\n  have hba : 0 < b - a := sub_pos.mpr hab\n  have hp1 : 0 \u2264 (b - x) / (b - a) := div_nonneg (sub_nonneg.mpr hxb) hba.le\n  have hp2 : 0 \u2264 (x - a) / (b - a) := div_nonneg (sub_nonneg.mpr hax) hba.le\n  have hsum : (b - x) / (b - a) + (x - a) / (b - a) = 1 := by\n    rw [\u2190 add_div]\n    have hnum : (b - x) + (x - a) = b - a := by ring\n    rw [hnum, div_self (ne_of_gt hba)]\n  have hcomb : ((b - x) / (b - a)) * (t * a) + ((x - a) / (b - a)) * (t * b) = t * x := by\n    field_simp [ne_of_gt hba]\n    ring\n  have hcv := convexOn_exp.2 (Set.mem_univ (t * a)) (Set.mem_univ (t * b)) hp1 hp2 hsum\n  simpa [smul_eq_mul, hcomb] using hcv\n\n/-- Theorem 9: Elementary Bernoulli variance ceiling `u (1 - u) \u2264 1/4`. -/\ntheorem bernoulli_var_le_quarter (u : \u211d) : u * (1 - u) \u2264 1 / 4 := by\n  nlinarith [sq_nonneg (u - 1 / 2)]\n\n/-- Theorem 10: Exact first and second derivatives of Hoeffding's CGF and `\u03c8''(h) \u2264 1/4`. -/\ntheorem hoeffding_cgf_second_deriv_bound {p : \u211d} (hp0 : 0 < p) (hp1 : p < 1) (h : \u211d) :\n    HasDerivAt (hoeffdingCGF p) (hoeffdingCGFDeriv p h) h \u2227\n    HasDerivAt (hoeffdingCGFDeriv p)\n      ((p * (1 - p) * Real.exp h) / (1 - p + p * Real.exp h) ^ 2) h \u2227\n    (p * (1 - p) * Real.exp h) / (1 - p + p * Real.exp h) ^ 2 \u2264 1 / 4 := by\n  have hD_pos : 0 < 1 - p + p * Real.exp h := by\n    have h1 : 0 < 1 - p := sub_pos.mpr hp1\n    have h2 : 0 < p * Real.exp h := mul_pos hp0 (Real.exp_pos h)\n    linarith\n  have hD_ne : 1 - p + p * Real.exp h \u2260 0 := ne_of_gt hD_pos\n  have h_num : HasDerivAt (fun x => p * Real.exp x) (p * Real.exp h) h := by\n    simpa using (Real.hasDerivAt_exp h).const_mul p\n  have h_den : HasDerivAt (fun x => 1 - p + p * Real.exp x) (p * Real.exp h) h := by\n    simpa using h_num.const_add (1 - p)\n  have hd1 : HasDerivAt (hoeffdingCGF p) (hoeffdingCGFDeriv p h) h := by\n    have hlin : HasDerivAt (fun x => -p * x) (-p) h := by\n      simpa using (hasDerivAt_id h).const_mul (-p)\n    have hlog : HasDerivAt (fun x => Real.log (1 - p + p * Real.exp x))\n        ((p * Real.exp h) / (1 - p + p * Real.exp h)) h :=\n      h_den.log hD_ne\n    exact hlin.add hlog\n  have hd2 : HasDerivAt (hoeffdingCGFDeriv p)\n      ((p * (1 - p) * Real.exp h) / (1 - p + p * Real.exp h) ^ 2) h := by\n    have hq := h_num.div h_den hD_ne\n    have hconst : HasDerivAt (fun _ : \u211d => -p) 0 h := hasDerivAt_const h (-p)\n    have hsum := hconst.add hq\n    have hval : 0 + ((p * Real.exp h) * (1 - p + p * Real.exp h) -\n        (p * Real.exp h) * (p * Real.exp h)) / (1 - p + p * Real.exp h) ^ 2 =\n        (p * (1 - p) * Real.exp h) / (1 - p + p * Real.exp h) ^ 2 := by\n      ring\n    rw [hval] at hsum\n    exact hsum\n  have hle : (p * (1 - p) * Real.exp h) / (1 - p + p * Real.exp h) ^ 2 \u2264 1 / 4 := by\n    set u := (p * Real.exp h) / (1 - p + p * Real.exp h)\n    have hu : u * (1 - u) = (p * (1 - p) * Real.exp h) / (1 - p + p * Real.exp h) ^ 2 := by\n      dsimp [u]\n      field_simp [hD_ne]\n      ring\n    rw [\u2190 hu]\n    exact bernoulli_var_le_quarter u\n  exact \u27e8hd1, hd2, hle\u27e9\n\n/-- Theorem 11: Second-order calculus proof of symmetric Rademacher sub-Gaussianity\n    `(exp u + exp (-u)) / 2 \u2264 exp (u^2 / 2)` for all `u : \u211d`. -/\ntheorem symmetric_rademacher_mgf_le_subGauss (u : \u211d) :\n    (Real.exp u + Real.exp (-u)) / 2 \u2264 Real.exp (u ^ 2 / 2) := by\n  let g : \u211d \u2192 \u211d := fun x => x ^ 2 / 2 - Real.log ((Real.exp x + Real.exp (-x)) / 2)\n  let g' : \u211d \u2192 \u211d := fun x => x - (Real.exp x - Real.exp (-x)) / (Real.exp x + Real.exp (-x))\n  have hsum_pos : \u2200 x : \u211d, 0 < Real.exp x + Real.exp (-x) := fun x =>\n    add_pos (Real.exp_pos x) (Real.exp_pos (-x))\n  have hderiv_g : \u2200 x : \u211d, HasDerivAt g (g' x) x := by\n    intro x\n    have h1 : HasDerivAt (fun y : \u211d => y ^ 2 / 2) x x := by\n      have hsq : HasDerivAt (fun y : \u211d => y ^ 2) (2 * x) x := by\n        simpa using (hasDerivAt_pow 2 x)\n      have hdiv := hsq.div_const 2\n      have hval : 2 * x / 2 = x := by ring\n      rw [hval] at hdiv\n      exact hdiv\n    have he1 : HasDerivAt (fun y : \u211d => Real.exp y) (Real.exp x) x := Real.hasDerivAt_exp x\n    have he2 : HasDerivAt (fun y : \u211d => Real.exp (-y)) (-Real.exp (-x)) x := by\n      have hneg : HasDerivAt (fun y : \u211d => -y) (-1) x := (hasDerivAt_id x).neg\n      have hc := (Real.hasDerivAt_exp (-x)).comp x hneg\n      have hval : Real.exp (-x) * -1 = -Real.exp (-x) := by ring\n      rw [hval] at hc\n      exact hc\n    have hhalf : HasDerivAt (fun y : \u211d => (Real.exp y + Real.exp (-y)) / 2)\n        ((Real.exp x - Real.exp (-x)) / 2) x := by\n      have ha := (he1.add he2).div_const 2\n      have hval : (Real.exp x + -Real.exp (-x)) / 2 = (Real.exp x - Real.exp (-x)) / 2 := by ring\n      rw [hval] at ha\n      exact ha\n    have hhalf_ne : (Real.exp x + Real.exp (-x)) / 2 \u2260 0 := by\n      have hp := hsum_pos x\n      linarith\n    have hlog := hhalf.log hhalf_ne\n    have hsimp : ((Real.exp x - Real.exp (-x)) / 2) / ((Real.exp x + Real.exp (-x)) / 2) =\n        (Real.exp x - Real.exp (-x)) / (Real.exp x + Real.exp (-x)) := by\n      have hp := ne_of_gt (hsum_pos x)\n      field_simp [hp]\n    rw [hsimp] at hlog\n    exact h1.sub hlog\n  have hderiv_g' : \u2200 x : \u211d, HasDerivAt g'\n      (((Real.exp x - Real.exp (-x)) / (Real.exp x + Real.exp (-x))) ^ 2) x := by\n    intro x\n    have he1 : HasDerivAt (fun y : \u211d => Real.exp y) (Real.exp x) x := Real.hasDerivAt_exp x\n    have he2 : HasDerivAt (fun y : \u211d => Real.exp (-y)) (-Real.exp (-x)) x := by\n      have hneg : HasDerivAt (fun y : \u211d => -y) (-1) x := (hasDerivAt_id x).neg\n      have hc := (Real.hasDerivAt_exp (-x)).comp x hneg\n      have hval : Real.exp (-x) * -1 = -Real.exp (-x) := by ring\n      rw [hval] at hc\n      exact hc\n    have hnum : HasDerivAt (fun y : \u211d => Real.exp y - Real.exp (-y))\n        (Real.exp x + Real.exp (-x)) x := by\n      have hs := he1.sub he2\n      have hval : Real.exp x - -Real.exp (-x) = Real.exp x + Real.exp (-x) := by ring\n      rw [hval] at hs\n      exact hs\n    have hden : HasDerivAt (fun y : \u211d => Real.exp y + Real.exp (-y))\n        (Real.exp x - Real.exp (-x)) x := by\n      have ha := he1.add he2\n      have hval : Real.exp x + -Real.exp (-x) = Real.exp x - Real.exp (-x) := by ring\n      rw [hval] at ha\n      exact ha\n    have hq := hnum.div hden (ne_of_gt (hsum_pos x))\n    have hsub := (hasDerivAt_id x).sub hq\n    have halg : 1 - ((Real.exp x + Real.exp (-x)) * (Real.exp x + Real.exp (-x)) -\n        (Real.exp x - Real.exp (-x)) * (Real.exp x - Real.exp (-x))) /\n        (Real.exp x + Real.exp (-x)) ^ 2 =\n        ((Real.exp x - Real.exp (-x)) / (Real.exp x + Real.exp (-x))) ^ 2 := by\n      have hp := ne_of_gt (hsum_pos x)\n      field_simp [hp]\n      ring\n    rw [halg] at hsub\n    exact hsub\n  have hmem0 : (0 : \u211d) \u2208 Set.Ici (0 : \u211d) := Set.mem_Ici.mpr le_rfl\n  have hg'_mono : MonotoneOn g' (Set.Ici 0) := by\n    refine monotoneOn_of_deriv_nonneg (convex_Ici 0) ?_ ?_ ?_\n    \u00b7 exact fun x _ => (hderiv_g' x).continuousAt.continuousWithinAt\n    \u00b7 exact fun x _ => (hderiv_g' x).differentiableAt.differentiableWithinAt\n    \u00b7 intro x _\n      rw [(hderiv_g' x).deriv]\n      exact sq_nonneg _\n  have hg'_nonneg : \u2200 x : \u211d, 0 \u2264 x \u2192 0 \u2264 g' x := by\n    intro x hx\n    have hg'0 : g' 0 = 0 := by simp [g']\n    rw [\u2190 hg'0]\n    exact hg'_mono hmem0 hx hx\n  have hg_mono : MonotoneOn g (Set.Ici 0) := by\n    refine monotoneOn_of_deriv_nonneg (convex_Ici 0) ?_ ?_ ?_\n    \u00b7 exact fun x _ => (hderiv_g x).continuousAt.continuousWithinAt\n    \u00b7 exact fun x _ => (hderiv_g x).differentiableAt.differentiableWithinAt\n    \u00b7 intro x hx\n      rw [(hderiv_g x).deriv]\n      exact hg'_nonneg x (le_of_lt (by simpa [interior_Ici] using hx))\n  have hg_nonneg_of_nonneg : \u2200 x : \u211d, 0 \u2264 x \u2192 0 \u2264 g x := by\n    intro x hx\n    have hg0 : g 0 = 0 := by\n      simp [g]\n    rw [\u2190 hg0]\n    exact hg_mono hmem0 hx hx\n  have hg_nonneg : 0 \u2264 g u := by\n    rcases le_total 0 u with hu | hu\n    \u00b7 exact hg_nonneg_of_nonneg u hu\n    \u00b7 have hneg : 0 \u2264 g (-u) := hg_nonneg_of_nonneg (-u) (neg_nonneg.mpr hu)\n      have heven : g (-u) = g u := by\n        dsimp [g]\n        rw [neg_sq, neg_neg, add_comm (Real.exp (-u)) (Real.exp u)]\n      rwa [heven] at hneg\n  have hlog_le : Real.log ((Real.exp u + Real.exp (-u)) / 2) \u2264 u ^ 2 / 2 := by\n    dsimp [g] at hg_nonneg\n    linarith\n  have hpos_half : 0 < (Real.exp u + Real.exp (-u)) / 2 := by\n    have hp := hsum_pos u\n    linarith\n  calc\n    (Real.exp u + Real.exp (-u)) / 2\n        = Real.exp (Real.log ((Real.exp u + Real.exp (-u)) / 2)) := (Real.exp_log hpos_half).symm\n    _ \u2264 Real.exp (u ^ 2 / 2) := Real.exp_le_exp.mpr hlog_le\n\n/-- Theorem 12: Product sub-Gaussian variance-proxy additivity across independent coordinates. -/\ntheorem subGauss_product_sum_bound {\u03b9 : Type*} (s : Finset \u03b9) (M v : \u03b9 \u2192 \u211d) (t : \u211d)\n    (hprod : \u220f i \u2208 s, M i \u2264 \u220f i \u2208 s, subGaussBound (v i) t) :\n    \u220f i \u2208 s, M i \u2264 subGaussBound (\u2211 i \u2208 s, v i) t := by\n  have heq : \u220f i \u2208 s, subGaussBound (v i) t = subGaussBound (\u2211 i \u2208 s, v i) t := by\n    unfold subGaussBound\n    rw [\u2190 Real.exp_sum]\n    congr 1\n    rw [Finset.mul_sum, Finset.sum_div]\n  rwa [heq] at hprod\n\n/-- Theorem 13: Finite-sample weighted Chernoff-Markov exponential tail inequality. -/\ntheorem chernoff_markov_exp_tail_bound {\u03a9 : Type*} [DecidableEq \u03a9] (S : Finset \u03a9)\n    (w X : \u03a9 \u2192 \u211d) (\u03b5 t : \u211d) (hw : \u2200 \u03c9 \u2208 S, 0 \u2264 w \u03c9) (ht : 0 < t) :\n    (\u2211 \u03c9 \u2208 S.filter (fun \u03c9 => \u03b5 \u2264 X \u03c9), w \u03c9) \u2264\n      Real.exp (-t * \u03b5) * \u2211 \u03c9 \u2208 S, w \u03c9 * Real.exp (t * X \u03c9) := by\n  have hexp_pos : 0 < Real.exp (t * \u03b5) := Real.exp_pos _\n  have h1 : Real.exp (t * \u03b5) * (\u2211 \u03c9 \u2208 S.filter (fun \u03c9 => \u03b5 \u2264 X \u03c9), w \u03c9) \u2264\n      \u2211 \u03c9 \u2208 S.filter (fun \u03c9 => \u03b5 \u2264 X \u03c9), w \u03c9 * Real.exp (t * X \u03c9) := by\n    rw [Finset.mul_sum]\n    refine Finset.sum_le_sum fun \u03c9 h\u03c9 => ?_\n    have hmem : \u03c9 \u2208 S := (Finset.mem_filter.mp h\u03c9).1\n    have hge : \u03b5 \u2264 X \u03c9 := (Finset.mem_filter.mp h\u03c9).2\n    have hexp_le : Real.exp (t * \u03b5) \u2264 Real.exp (t * X \u03c9) :=\n      Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left hge ht.le)\n    calc\n      Real.exp (t * \u03b5) * w \u03c9 = w \u03c9 * Real.exp (t * \u03b5) := mul_comm _ _\n      _ \u2264 w \u03c9 * Real.exp (t * X \u03c9) := mul_le_mul_of_nonneg_left hexp_le (hw \u03c9 hmem)\n  have h2 : \u2211 \u03c9 \u2208 S.filter (fun \u03c9 => \u03b5 \u2264 X \u03c9), w \u03c9 * Real.exp (t * X \u03c9) \u2264\n      \u2211 \u03c9 \u2208 S, w \u03c9 * Real.exp (t * X \u03c9) := by\n    refine Finset.sum_le_sum_of_subset_of_nonneg (Finset.filter_subset _ S) ?_\n    intro \u03c9 h\u03c9 _\n    exact mul_nonneg (hw \u03c9 h\u03c9) (Real.exp_pos _).le\n  have h3 : Real.exp (t * \u03b5) * (\u2211 \u03c9 \u2208 S.filter (fun \u03c9 => \u03b5 \u2264 X \u03c9), w \u03c9) \u2264\n      \u2211 \u03c9 \u2208 S, w \u03c9 * Real.exp (t * X \u03c9) := le_trans h1 h2\n  calc\n    \u2211 \u03c9 \u2208 S.filter (fun \u03c9 => \u03b5 \u2264 X \u03c9), w \u03c9\n        = Real.exp (-t * \u03b5) * (Real.exp (t * \u03b5) * \u2211 \u03c9 \u2208 S.filter (fun \u03c9 => \u03b5 \u2264 X \u03c9), w \u03c9) := by\n          rw [\u2190 mul_assoc, \u2190 Real.exp_add]\n          have hz : -t * \u03b5 + t * \u03b5 = 0 := by ring\n          rw [hz, Real.exp_zero, one_mul]\n    _ \u2264 Real.exp (-t * \u03b5) * \u2211 \u03c9 \u2208 S, w \u03c9 * Real.exp (t * X \u03c9) :=\n        mul_le_mul_of_nonneg_left h3 (Real.exp_pos _).le\n\n/-- Theorem 14: Optimal-exponent sub-Gaussian Chernoff tail `\u2264 exp(-\u03b5^2 / (2 Rsq))`. -/\ntheorem subGauss_optimal_chernoff_tail_bound {\u03a9 : Type*} [DecidableEq \u03a9] (S : Finset \u03a9)\n    (w X : \u03a9 \u2192 \u211d) (\u03b5 Rsq : \u211d) (hw : \u2200 \u03c9 \u2208 S, 0 \u2264 w \u03c9) (h\u03b5 : 0 < \u03b5) (hRsq : 0 < Rsq)\n    (hmgf : \u2200 t : \u211d, 0 < t \u2192 \u2211 \u03c9 \u2208 S, w \u03c9 * Real.exp (t * X \u03c9) \u2264 subGaussBound Rsq t) :\n    (\u2211 \u03c9 \u2208 S.filter (fun \u03c9 => \u03b5 \u2264 X \u03c9), w \u03c9) \u2264 Real.exp (-(\u03b5 ^ 2) / (2 * Rsq)) := by\n  set t := \u03b5 / Rsq\n  have ht : 0 < t := div_pos h\u03b5 hRsq\n  have hch := chernoff_markov_exp_tail_bound S w X \u03b5 t hw ht\n  have hstep : Real.exp (-t * \u03b5) * \u2211 \u03c9 \u2208 S, w \u03c9 * Real.exp (t * X \u03c9) \u2264\n      Real.exp (-t * \u03b5) * subGaussBound Rsq t :=\n    mul_le_mul_of_nonneg_left (hmgf t ht) (Real.exp_pos _).le\n  have hcomb : Real.exp (-t * \u03b5) * subGaussBound Rsq t = Real.exp (-(\u03b5 ^ 2) / (2 * Rsq)) := by\n    unfold subGaussBound\n    rw [\u2190 Real.exp_add]\n    congr 1\n    dsimp [t]\n    field_simp [ne_of_gt hRsq]\n    ring\n  linarith\n\n/-! ### Group 3: Bousquet-Elisseeff Algorithmic `\u03b2`-Stability & Cross-Group Bridges (6 theorems) -/\n\n/-- Theorem 15: Exact Bousquet-Elisseeff replace-one empirical risk sensitivity\n    `|empRisk s L\u2081 - empRisk s L\u2082| \u2264 M / |s| + ((|s| - 1) / |s|) * \u03b2`. -/\ntheorem empRisk_replace_one_diff_bound {\u03b9 : Type*} [DecidableEq \u03b9] (s : Finset \u03b9)\n    (i\u2080 : \u03b9) (hi\u2080 : i\u2080 \u2208 s) (L\u2081 L\u2082 : \u03b9 \u2192 \u211d) (M \u03b2 : \u211d)\n    (h1_lo : 0 \u2264 L\u2081 i\u2080) (h1_hi : L\u2081 i\u2080 \u2264 M) (h2_lo : 0 \u2264 L\u2082 i\u2080) (h2_hi : L\u2082 i\u2080 \u2264 M)\n    (hstab : unifStableBound \u03b2 L\u2081 L\u2082 (s.erase i\u2080)) :\n    |empRisk s L\u2081 - empRisk s L\u2082| \u2264\n      M / (s.card : \u211d) + (((s.card : \u211d) - 1) / (s.card : \u211d)) * \u03b2 := by\n  have hcard_pos : (0 : \u211d) < (s.card : \u211d) := Nat.cast_pos.mpr (Finset.card_pos.mpr \u27e8i\u2080, hi\u2080\u27e9)\n  have hdiff_i0 : |L\u2081 i\u2080 - L\u2082 i\u2080| \u2264 M := by\n    rw [abs_le]\n    constructor <;> linarith\n  have hsum_split : (\u2211 i \u2208 s, L\u2081 i) - (\u2211 i \u2208 s, L\u2082 i) =\n      (L\u2081 i\u2080 - L\u2082 i\u2080) + \u2211 i \u2208 s.erase i\u2080, (L\u2081 i - L\u2082 i) := by\n    rw [\u2190 Finset.sum_sub_distrib, \u2190 Finset.add_sum_erase s (fun i => L\u2081 i - L\u2082 i) hi\u2080]\n  have hcard_erase : ((s.erase i\u2080).card : \u211d) = (s.card : \u211d) - 1 := by\n    rw [Finset.card_erase_of_mem hi\u2080]\n    have h1 : 1 \u2264 s.card := Finset.one_le_card.mpr \u27e8i\u2080, hi\u2080\u27e9\n    rw [Nat.cast_sub h1, Nat.cast_one]\n  have habs_erase : |\u2211 i \u2208 s.erase i\u2080, (L\u2081 i - L\u2082 i)| \u2264 ((s.card : \u211d) - 1) * \u03b2 := by\n    calc\n      |\u2211 i \u2208 s.erase i\u2080, (L\u2081 i - L\u2082 i)|\n          \u2264 \u2211 i \u2208 s.erase i\u2080, |L\u2081 i - L\u2082 i| := Finset.abs_sum_le_sum_abs _ _\n      _ \u2264 \u2211 _i \u2208 s.erase i\u2080, \u03b2 := Finset.sum_le_sum fun i hi => hstab i hi\n      _ = ((s.erase i\u2080).card : \u211d) * \u03b2 := by rw [Finset.sum_const, nsmul_eq_mul]\n      _ = ((s.card : \u211d) - 1) * \u03b2 := by rw [hcard_erase]\n  have habs_num : |(\u2211 i \u2208 s, L\u2081 i) - (\u2211 i \u2208 s, L\u2082 i)| \u2264 M + ((s.card : \u211d) - 1) * \u03b2 := by\n    rw [hsum_split]\n    exact le_trans (abs_add_le _ _) (add_le_add hdiff_i0 habs_erase)\n  have hrisk_eq : empRisk s L\u2081 - empRisk s L\u2082 =\n      ((\u2211 i \u2208 s, L\u2081 i) - (\u2211 i \u2208 s, L\u2082 i)) / (s.card : \u211d) := by\n    unfold empRisk\n    rw [sub_div]\n  rw [hrisk_eq, abs_div, abs_of_pos hcard_pos]\n  calc\n    |(\u2211 i \u2208 s, L\u2081 i) - (\u2211 i \u2208 s, L\u2082 i)| / (s.card : \u211d)\n        \u2264 (M + ((s.card : \u211d) - 1) * \u03b2) / (s.card : \u211d) :=\n          div_le_div_of_nonneg_right habs_num hcard_pos.le\n    _ = M / (s.card : \u211d) + (((s.card : \u211d) - 1) / (s.card : \u211d)) * \u03b2 := by\n          field_simp [ne_of_gt hcard_pos]\n\n/-- Theorem 16: Coarse Bousquet-Elisseeff bounded-difference sensitivity `\u2264 M / |s| + \u03b2`. -/\ntheorem empRisk_replace_one_coarse_bound {\u03b9 : Type*} [DecidableEq \u03b9] (s : Finset \u03b9)\n    (i\u2080 : \u03b9) (hi\u2080 : i\u2080 \u2208 s) (L\u2081 L\u2082 : \u03b9 \u2192 \u211d) (M \u03b2 : \u211d) (h\u03b2 : 0 \u2264 \u03b2)\n    (h1_lo : 0 \u2264 L\u2081 i\u2080) (h1_hi : L\u2081 i\u2080 \u2264 M) (h2_lo : 0 \u2264 L\u2082 i\u2080) (h2_hi : L\u2082 i\u2080 \u2264 M)\n    (hstab : unifStableBound \u03b2 L\u2081 L\u2082 (s.erase i\u2080)) :\n    |empRisk s L\u2081 - empRisk s L\u2082| \u2264 M / (s.card : \u211d) + \u03b2 := by\n  have hcard_pos : (0 : \u211d) < (s.card : \u211d) := Nat.cast_pos.mpr (Finset.card_pos.mpr \u27e8i\u2080, hi\u2080\u27e9)\n  have hfine := empRisk_replace_one_diff_bound s i\u2080 hi\u2080 L\u2081 L\u2082 M \u03b2 h1_lo h1_hi h2_lo h2_hi hstab\n  have hfrac : ((s.card : \u211d) - 1) / (s.card : \u211d) \u2264 1 := by\n    rw [div_le_one hcard_pos]\n    linarith\n  have hmul : (((s.card : \u211d) - 1) / (s.card : \u211d)) * \u03b2 \u2264 1 * \u03b2 :=\n    mul_le_mul_of_nonneg_right hfrac h\u03b2\n  linarith\n\n/-- Theorem 17: Leave-one-out empirical generalization gap bounded by uniform stability `\u03b2`. -/\ntheorem loo_expected_gap_le_stability {\u03b9 : Type*} (s : Finset \u03b9) (hs : s.Nonempty)\n    (L_test L_train : \u03b9 \u2192 \u211d) (\u03b2 : \u211d)\n    (hgap : \u2200 i \u2208 s, L_test i - L_train i \u2264 \u03b2) :\n    empRisk s L_test - empRisk s L_train \u2264 \u03b2 := by\n  have hcard_pos : (0 : \u211d) < (s.card : \u211d) := Nat.cast_pos.mpr hs.card_pos\n  unfold empRisk\n  rw [\u2190 sub_div, \u2190 Finset.sum_sub_distrib, div_le_iff\u2080 hcard_pos]\n  calc\n    \u2211 i \u2208 s, (L_test i - L_train i) \u2264 \u2211 _i \u2208 s, \u03b2 := Finset.sum_le_sum hgap\n    _ = (s.card : \u211d) * \u03b2 := by rw [Finset.sum_const, nsmul_eq_mul]\n    _ = \u03b2 * (s.card : \u211d) := mul_comm _ _\n\n/-- Theorem 18: Exact McDiarmid variance-proxy sum for uniform stability sensitivity `c_i = M/|s| + \u03b2`. -/\ntheorem mcdiarmid_sum_sq_sensitivity_eq {\u03b9 : Type*} (s : Finset \u03b9) (hs : s.Nonempty)\n    (c : \u03b9 \u2192 \u211d) (M \u03b2 : \u211d) (hc : \u2200 i \u2208 s, c i = M / (s.card : \u211d) + \u03b2) :\n    \u2211 i \u2208 s, (c i) ^ 2 / 4 = (M + (s.card : \u211d) * \u03b2) ^ 2 / (4 * (s.card : \u211d)) := by\n  have hcard_ne : (s.card : \u211d) \u2260 0 := ne_of_gt (Nat.cast_pos.mpr hs.card_pos)\n  calc\n    \u2211 i \u2208 s, (c i) ^ 2 / 4\n        = \u2211 _i \u2208 s, (M / (s.card : \u211d) + \u03b2) ^ 2 / 4 :=\n          Finset.sum_congr rfl fun i hi => by rw [hc i hi]\n    _ = (s.card : \u211d) * ((M / (s.card : \u211d) + \u03b2) ^ 2 / 4) := by rw [Finset.sum_const, nsmul_eq_mul]\n    _ = (M + (s.card : \u211d) * \u03b2) ^ 2 / (4 * (s.card : \u211d)) := by\n          field_simp [hcard_ne]\n\n/-- Theorem 19 (Cross-Group Bridge 1, Group 3 <-> Group 2): Two-sided high-probability\n    generalization tail bound for a `\u03b2`-stable algorithm with bounded-difference coordinates. -/\ntheorem stable_algorithm_two_sided_chernoff_bound {\u03a9 \u03b9 : Type*} [DecidableEq \u03a9]\n    (S : Finset \u03a9) (s : Finset \u03b9) (hs : s.Nonempty) (w G : \u03a9 \u2192 \u211d) (c : \u03b9 \u2192 \u211d)\n    (M \u03b2 \u03b5 : \u211d) (hw : \u2200 \u03c9 \u2208 S, 0 \u2264 w \u03c9) (h\u03b5 : 0 < \u03b5) (hMB : 0 < M + (s.card : \u211d) * \u03b2)\n    (hc : \u2200 i \u2208 s, c i = M / (s.card : \u211d) + \u03b2)\n    (hmgf_pos : \u2200 t : \u211d, 0 < t \u2192\n      \u2203 M_i : \u03b9 \u2192 \u211d,\n        \u2211 \u03c9 \u2208 S, w \u03c9 * Real.exp (t * G \u03c9) \u2264 \u220f i \u2208 s, M_i i \u2227\n        \u220f i \u2208 s, M_i i \u2264 \u220f i \u2208 s, subGaussBound ((c i) ^ 2 / 4) t)\n    (hmgf_neg : \u2200 t : \u211d, 0 < t \u2192\n      \u2203 M_i : \u03b9 \u2192 \u211d,\n        \u2211 \u03c9 \u2208 S, w \u03c9 * Real.exp (t * (-G \u03c9)) \u2264 \u220f i \u2208 s, M_i i \u2227\n        \u220f i \u2208 s, M_i i \u2264 \u220f i \u2208 s, subGaussBound ((c i) ^ 2 / 4) t) :\n    (\u2211 \u03c9 \u2208 S.filter (fun \u03c9 => \u03b5 \u2264 |G \u03c9|), w \u03c9) \u2264\n      2 * Real.exp (-(2 * (s.card : \u211d) * \u03b5 ^ 2) / (M + (s.card : \u211d) * \u03b2) ^ 2) := by\n  have hcard_pos : (0 : \u211d) < (s.card : \u211d) := Nat.cast_pos.mpr hs.card_pos\n  set Rsq := (M + (s.card : \u211d) * \u03b2) ^ 2 / (4 * (s.card : \u211d))\n  have hRsq_pos : 0 < Rsq := div_pos (sq_pos_of_pos hMB) (by linarith)\n  have hsum_c : \u2211 i \u2208 s, (c i) ^ 2 / 4 = Rsq := mcdiarmid_sum_sq_sensitivity_eq s hs c M \u03b2 hc\n  have hupper_mgf : \u2200 t : \u211d, 0 < t \u2192 \u2211 \u03c9 \u2208 S, w \u03c9 * Real.exp (t * G \u03c9) \u2264 subGaussBound Rsq t := by\n    intro t ht\n    rcases hmgf_pos t ht with \u27e8M_i, hle1, hle2\u27e9\n    have hprod := subGauss_product_sum_bound s M_i (fun i => (c i) ^ 2 / 4) t hle2\n    rw [hsum_c] at hprod\n    exact le_trans hle1 hprod\n  have hlower_mgf : \u2200 t : \u211d, 0 < t \u2192 \u2211 \u03c9 \u2208 S, w \u03c9 * Real.exp (t * (-G \u03c9)) \u2264 subGaussBound Rsq t := by\n    intro t ht\n    rcases hmgf_neg t ht with \u27e8M_i, hle1, hle2\u27e9\n    have hprod := subGauss_product_sum_bound s M_i (fun i => (c i) ^ 2 / 4) t hle2\n    rw [hsum_c] at hprod\n    exact le_trans hle1 hprod\n  have htail_pos := subGauss_optimal_chernoff_tail_bound S w G \u03b5 Rsq hw h\u03b5 hRsq_pos hupper_mgf\n  have htail_neg := subGauss_optimal_chernoff_tail_bound S w (fun \u03c9 => -G \u03c9) \u03b5 Rsq hw h\u03b5 hRsq_pos hlower_mgf\n  have hsub : S.filter (fun \u03c9 => \u03b5 \u2264 |G \u03c9|) \u2286\n      S.filter (fun \u03c9 => \u03b5 \u2264 G \u03c9) \u222a S.filter (fun \u03c9 => \u03b5 \u2264 -G \u03c9) := by\n    intro \u03c9 h\u03c9\n    rcases Finset.mem_filter.mp h\u03c9 with \u27e8hmem, habs\u27e9\n    rw [Finset.mem_union, Finset.mem_filter, Finset.mem_filter]\n    rcases le_or_gt 0 (G \u03c9) with hg | hg\n    \u00b7 left\n      exact \u27e8hmem, by rwa [abs_of_nonneg hg] at habs\u27e9\n    \u00b7 right\n      exact \u27e8hmem, by rwa [abs_of_neg hg] at habs\u27e9\n  have hunion : (\u2211 \u03c9 \u2208 S.filter (fun \u03c9 => \u03b5 \u2264 |G \u03c9|), w \u03c9) \u2264\n      (\u2211 \u03c9 \u2208 S.filter (fun \u03c9 => \u03b5 \u2264 G \u03c9), w \u03c9) +\n      (\u2211 \u03c9 \u2208 S.filter (fun \u03c9 => \u03b5 \u2264 -G \u03c9), w \u03c9) := by\n    have hle_u : (\u2211 \u03c9 \u2208 S.filter (fun \u03c9 => \u03b5 \u2264 |G \u03c9|), w \u03c9) \u2264\n        \u2211 \u03c9 \u2208 S.filter (fun \u03c9 => \u03b5 \u2264 G \u03c9) \u222a S.filter (fun \u03c9 => \u03b5 \u2264 -G \u03c9), w \u03c9 := by\n      refine Finset.sum_le_sum_of_subset_of_nonneg hsub ?_\n      intro \u03c9 h\u03c9 _\n      rcases Finset.mem_union.mp h\u03c9 with h1 | h2\n      \u00b7 exact hw \u03c9 (Finset.mem_filter.mp h1).1\n      \u00b7 exact hw \u03c9 (Finset.mem_filter.mp h2).1\n    have hadd_u : \u2211 \u03c9 \u2208 S.filter (fun \u03c9 => \u03b5 \u2264 G \u03c9) \u222a S.filter (fun \u03c9 => \u03b5 \u2264 -G \u03c9), w \u03c9 \u2264\n        (\u2211 \u03c9 \u2208 S.filter (fun \u03c9 => \u03b5 \u2264 G \u03c9), w \u03c9) +\n        (\u2211 \u03c9 \u2208 S.filter (fun \u03c9 => \u03b5 \u2264 -G \u03c9), w \u03c9) := by\n      have hnonneg : 0 \u2264 \u2211 \u03c9 \u2208 S.filter (fun \u03c9 => \u03b5 \u2264 G \u03c9) \u2229 S.filter (fun \u03c9 => \u03b5 \u2264 -G \u03c9), w \u03c9 :=\n        Finset.sum_nonneg fun \u03c9 h\u03c9 => hw \u03c9 (Finset.mem_filter.mp (Finset.mem_inter.mp h\u03c9).1).1\n      have hiu := Finset.sum_union_inter (s\u2081 := S.filter (fun \u03c9 => \u03b5 \u2264 G \u03c9))\n        (s\u2082 := S.filter (fun \u03c9 => \u03b5 \u2264 -G \u03c9)) (f := w)\n      linarith\n    exact le_trans hle_u hadd_u\n  have hexp_eq : -(\u03b5 ^ 2) / (2 * Rsq) =\n      -(2 * (s.card : \u211d) * \u03b5 ^ 2) / (M + (s.card : \u211d) * \u03b2) ^ 2 := by\n    dsimp [Rsq]\n    field_simp [ne_of_gt hMB, ne_of_gt hcard_pos]\n    ring\n  rw [\u2190 hexp_eq]\n  linarith\n\n/-- Theorem 20 (Cross-Group Bridge 2, Group 1 <-> Group 2): End-to-end Massart-Rademacher\n    complexity bound `O(B \u221a(log |F| / n))` derived directly from coordinate-wise bounded\n    evaluations `|eval f i| \u2264 B` and factorized symmetric Rademacher MGFs via\n    `symmetric_rademacher_mgf_le_subGauss`, `subGauss_product_sum_bound`, and\n    `massart_finite_class_mgf_bound`. -/\ntheorem massart_rademacher_bounded_eval_bridge {\u03c4 \u03ba \u03b9 : Type*} (S : Finset \u03c4) (w : \u03c4 \u2192 \u211d)\n    (F : Finset \u03ba) (hF : F.Nonempty) (s : Finset \u03b9) (hs : s.Nonempty)\n    (Z : \u03ba \u2192 \u03c4 \u2192 \u211d) (eval : \u03ba \u2192 \u03b9 \u2192 \u211d) (B : \u211d)\n    (hw : \u2200 \u03c3 \u2208 S, 0 \u2264 w \u03c3) (hw_sum : \u2211 \u03c3 \u2208 S, w \u03c3 = 1)\n    (hcard : 2 \u2264 F.card) (hB : 0 < B)\n    (heval_bdd : \u2200 f \u2208 F, \u2200 i \u2208 s, |eval f i| \u2264 B)\n    (hfactor : \u2200 f \u2208 F, \u2200 lam : \u211d, 0 < lam \u2192\n      \u2211 \u03c3 \u2208 S, w \u03c3 * Real.exp (lam * Z f \u03c3) \u2264\n        \u220f i \u2208 s, ((Real.exp (lam * (eval f i / (s.card : \u211d))) +\n          Real.exp (-(lam * (eval f i / (s.card : \u211d))))) / 2)) :\n    empRad S w F hF Z \u2264 B * Real.sqrt (2 * Real.log (F.card : \u211d) / (s.card : \u211d)) := by\n  have hcard_s_pos : (0 : \u211d) < (s.card : \u211d) := Nat.cast_pos.mpr hs.card_pos\n  have hcard_F_gt1 : (1 : \u211d) < (F.card : \u211d) := by\n    have h2 : (2 : \u211d) \u2264 (F.card : \u211d) := by exact_mod_cast hcard\n    linarith\n  have hlog_pos : 0 < Real.log (F.card : \u211d) := Real.log_pos hcard_F_gt1\n  have hRsq_eq : \u2211 _i \u2208 s, (B / (s.card : \u211d)) ^ 2 = B ^ 2 / (s.card : \u211d) := by\n    rw [Finset.sum_const, nsmul_eq_mul]\n    field_simp [ne_of_gt hcard_s_pos]\n  have hmgf_derived : \u2200 f \u2208 F, \u2200 lam : \u211d, 0 < lam \u2192\n      \u2211 \u03c3 \u2208 S, w \u03c3 * Real.exp (lam * Z f \u03c3) \u2264 subGaussBound (B ^ 2 / (s.card : \u211d)) lam := by\n    intro f hf lam hlam\n    have hterm_le : \u2200 i \u2208 s,\n        (Real.exp (lam * (eval f i / (s.card : \u211d))) +\n            Real.exp (-(lam * (eval f i / (s.card : \u211d))))) / 2 \u2264\n          subGaussBound ((B / (s.card : \u211d)) ^ 2) lam := by\n      intro i hi\n      have hstep1 := symmetric_rademacher_mgf_le_subGauss (lam * (eval f i / (s.card : \u211d)))\n      have hsq_le : (eval f i) ^ 2 \u2264 B ^ 2 := by\n        have habs := heval_bdd f hf i hi\n        nlinarith [sq_abs (eval f i), abs_nonneg (eval f i)]\n      have harg_le : (lam * (eval f i / (s.card : \u211d))) ^ 2 / 2 \u2264\n          lam ^ 2 * (B / (s.card : \u211d)) ^ 2 / 2 := by\n        have hdiv_le : (eval f i / (s.card : \u211d)) ^ 2 \u2264 (B / (s.card : \u211d)) ^ 2 := by\n          rw [div_pow, div_pow]\n          exact div_le_div_of_nonneg_right hsq_le (sq_nonneg _)\n        have hl2 : 0 \u2264 lam ^ 2 := sq_nonneg lam\n        have hmul : lam ^ 2 * (eval f i / (s.card : \u211d)) ^ 2 \u2264 lam ^ 2 * (B / (s.card : \u211d)) ^ 2 :=\n          mul_le_mul_of_nonneg_left hdiv_le hl2\n        have hrew : (lam * (eval f i / (s.card : \u211d))) ^ 2 =\n            lam ^ 2 * (eval f i / (s.card : \u211d)) ^ 2 := mul_pow _ _ 2\n        linarith\n      exact le_trans hstep1 (Real.exp_le_exp.mpr harg_le)\n    have hprod_le :\n        \u220f i \u2208 s, ((Real.exp (lam * (eval f i / (s.card : \u211d))) +\n            Real.exp (-(lam * (eval f i / (s.card : \u211d))))) / 2) \u2264\n          \u220f _i \u2208 s, subGaussBound ((B / (s.card : \u211d)) ^ 2) lam := by\n      classical\n      have haux : \u2200 t : Finset \u03b9, t \u2286 s \u2192\n          \u220f i \u2208 t, ((Real.exp (lam * (eval f i / (s.card : \u211d))) +\n              Real.exp (-(lam * (eval f i / (s.card : \u211d))))) / 2) \u2264\n            \u220f _i \u2208 t, subGaussBound ((B / (s.card : \u211d)) ^ 2) lam := by\n        intro t\n        induction t using Finset.induction_on with\n        | empty =>\n          intro _\n          simp\n        | insert a t ha ih =>\n          intro hsub\n          rw [Finset.prod_insert ha, Finset.prod_insert ha]\n          have ha_mem : a \u2208 s := hsub (Finset.mem_insert_self a t)\n          have ht_sub : t \u2286 s := fun x hx => hsub (Finset.mem_insert_of_mem hx)\n          have h1 := hterm_le a ha_mem\n          have h2 := ih ht_sub\n          have hnn1 : 0 \u2264 \u220f i \u2208 t, ((Real.exp (lam * (eval f i / (s.card : \u211d))) +\n              Real.exp (-(lam * (eval f i / (s.card : \u211d))))) / 2) :=\n            Finset.prod_nonneg fun i _ => by\n              have hp := add_pos (Real.exp_pos (lam * (eval f i / (s.card : \u211d))))\n                (Real.exp_pos (-(lam * (eval f i / (s.card : \u211d)))))\n              linarith\n          have hnn2 : 0 \u2264 subGaussBound ((B / (s.card : \u211d)) ^ 2) lam := (Real.exp_pos _).le\n          exact mul_le_mul h1 h2 hnn1 hnn2\n      exact haux s (Finset.Subset.refl s)\n    have hagg := subGauss_product_sum_bound s\n      (fun i => (Real.exp (lam * (eval f i / (s.card : \u211d))) +\n        Real.exp (-(lam * (eval f i / (s.card : \u211d))))) / 2)\n      (fun _ => (B / (s.card : \u211d)) ^ 2) lam hprod_le\n    rw [hRsq_eq] at hagg\n    exact le_trans (hfactor f hf lam hlam) hagg\n  set q := 2 * Real.log (F.card : \u211d) / (s.card : \u211d)\n  have hq_pos : 0 < q := div_pos (by linarith) hcard_s_pos\n  set lam := Real.sqrt q * (s.card : \u211d) / B\n  have hlam_pos : 0 < lam := div_pos (mul_pos (Real.sqrt_pos.mpr hq_pos) hcard_s_pos) hB\n  have hmass := massart_finite_class_mgf_bound S w F hF Z (B ^ 2 / (s.card : \u211d)) lam hw hw_sum\n    hlam_pos (fun f hf => hmgf_derived f hf lam hlam_pos)\n  have hsq_q : Real.sqrt q ^ 2 = q := Real.sq_sqrt hq_pos.le\n  have hsq_ne : Real.sqrt q \u2260 0 := ne_of_gt (Real.sqrt_pos.mpr hq_pos)\n  have h2ne : (2 : \u211d) \u2260 0 := by linarith\n  have hq_def : 2 * Real.log (F.card : \u211d) = q * (s.card : \u211d) := by\n    dsimp [q]\n    rw [div_mul_cancel\u2080 _ (ne_of_gt hcard_s_pos)]\n  have hterm1 : Real.log (F.card : \u211d) / lam = B * Real.sqrt q / 2 := by\n    have hlam_ne : lam \u2260 0 := ne_of_gt hlam_pos\n    rw [div_eq_div_iff hlam_ne h2ne]\n    dsimp [lam]\n    have hmul_b : B * Real.sqrt q * (Real.sqrt q * (s.card : \u211d) / B) =\n        Real.sqrt q ^ 2 * (s.card : \u211d) := by\n      have hB_ne : B \u2260 0 := ne_of_gt hB\n      rw [\u2190 mul_div_assoc, div_eq_iff hB_ne]\n      ring\n    rw [hmul_b, hsq_q, \u2190 hq_def]\n    ring\n  have hterm2 : lam * (B ^ 2 / (s.card : \u211d)) / 2 = B * Real.sqrt q / 2 := by\n    dsimp [lam]\n    have hB_ne : B \u2260 0 := ne_of_gt hB\n    have hs_ne : (s.card : \u211d) \u2260 0 := ne_of_gt hcard_s_pos\n    have hprod_eq : (Real.sqrt q * (s.card : \u211d) / B) * (B ^ 2 / (s.card : \u211d)) = B * Real.sqrt q := by\n      have hden : B * (s.card : \u211d) \u2260 0 := mul_ne_zero hB_ne hs_ne\n      rw [div_mul_div_comm, div_eq_iff hden]\n      ring\n    rw [hprod_eq]\n  linarith\n\nend SocrateAI.RademacherHoeffdingAndStability\n"
+  }
+}
