@@ -25,6 +25,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import functools
 import hashlib
 import json
 import os
@@ -372,10 +373,15 @@ def lineage_marker_check(genes: Sequence[str], ctrl_expr: np.ndarray,
 
 # ----------------------------------------------------------------- model side
 
-class CpuGatherPLE:
-    """The Per-Layer Embedding lookup, done on the CPU.
+@functools.lru_cache(maxsize=1)
+def cpu_gather_ple_class():
+    """Build the CPU-gather Per-Layer Embedding class.
 
-    Why this exists, measured rather than assumed: the model's
+    A factory, so `import torch` stays lazy and this file remains importable
+    without it. The class must subclass `nn.Module`: PyTorch refuses to accept
+    anything else as a child module, which is how the first attempt failed.
+
+    Why this class exists, measured rather than assumed: the model's
     `embed_tokens_per_layer` is a single `nn.Embedding(282240, 10752)` holding
     3,034,644,480 parameters = 5.65 GiB in 16-bit. bitsandbytes quantises
     `nn.Linear`, not embeddings, so it stays 16-bit, and the module is in
@@ -395,39 +401,44 @@ class CpuGatherPLE:
     `assert_equivalent` checks this against an independent computation on the
     same weight and requires *exact* equality, not closeness.
     """
+    import torch
+    import torch.nn.functional as F
+    from torch import nn
 
-    def __init__(self, weight, scale: float, padding_idx, device):
-        self.w = weight  # stays on the CPU; deliberately not a registered param
-        self.scale = scale
-        self.padding_idx = padding_idx
-        self.out_device = device
-        self.num_embeddings, self.embedding_dim = weight.shape
+    class CpuGatherPLE(nn.Module):
+        def __init__(self, weight, scale: float, padding_idx, device):
+            super().__init__()
+            # A plain tensor attribute, deliberately neither a parameter nor a
+            # registered buffer, so nothing moves it off the CPU.
+            self.w = weight
+            self.scale = scale
+            self.padding_idx = padding_idx
+            self.out_device = device
+            self.num_embeddings, self.embedding_dim = weight.shape
 
-    def __call__(self, input_ids):
-        import torch.nn.functional as F
-        out = F.embedding(input_ids.to("cpu"), self.w, self.padding_idx)
-        return (out * self.scale).to(self.out_device, non_blocking=True)
+        def forward(self, input_ids):
+            out = F.embedding(input_ids.to("cpu"), self.w, self.padding_idx)
+            return (out * self.scale).to(self.out_device, non_blocking=True)
 
-    def assert_equivalent(self) -> dict:
-        import torch
-        import torch.nn.functional as F
+        def assert_equivalent(self) -> dict:
+            # Probe ids must stay inside the table, whatever its size: the
+            # first rows, the last row, and a couple of interior ones.
+            n = self.num_embeddings
+            cand = [0, 1, 2, n // 3, n // 2, n - 2, n - 1]
+            ids = torch.tensor([sorted({i for i in cand if 0 <= i < n})],
+                               dtype=torch.long)
+            got = self(ids.to(self.out_device)).float().cpu()
+            ref = (F.embedding(ids, self.w, self.padding_idx) * self.scale).float()
+            if not bool(torch.equal(got, ref)):
+                raise RuntimeError(
+                    "CPU-gather Per-Layer Embedding is not exactly equivalent to "
+                    "the reference lookup (max abs diff "
+                    f"{float((got - ref).abs().max()):.3e}); refusing to run"
+                )
+            return {"exact": True, "max_abs_diff": 0.0,
+                    "probe_shape": list(got.shape)}
 
-        # Probe ids must stay inside the table, whatever its size: the first
-        # rows, the last row, and a couple of interior ones.
-        n = self.num_embeddings
-        cand = [0, 1, 2, n // 3, n // 2, n - 2, n - 1]
-        ids = torch.tensor([sorted({i for i in cand if 0 <= i < n})],
-                           dtype=torch.long)
-        got = self(ids.to(self.out_device)).float().cpu()
-        ref = (F.embedding(ids, self.w, self.padding_idx) * self.scale).float()
-        exact = bool(torch.equal(got, ref))
-        if not exact:
-            raise RuntimeError(
-                "CPU-gather Per-Layer Embedding is not exactly equivalent to the "
-                f"reference lookup (max abs diff {float((got - ref).abs().max()):.3e}); "
-                "refusing to run"
-            )
-        return {"exact": exact, "max_abs_diff": 0.0, "probe_shape": list(got.shape)}
+    return CpuGatherPLE
 
 
 def load_model(watchdog: VramWatchdog):
@@ -495,7 +506,8 @@ def load_model(watchdog: VramWatchdog):
                                      framework="pt", device="cpu") as fh:
         ple_w = fh.get_tensor(PLE_WEIGHT_KEY)
     remove_hook_from_module(orig, recurse=True)
-    ple = CpuGatherPLE(ple_w, scale_val, orig.padding_idx, torch.device("cuda:0"))
+    ple = cpu_gather_ple_class()(ple_w, scale_val, orig.padding_idx,
+                                 torch.device("cuda:0"))
     equiv = ple.assert_equivalent()
     model.model.embed_tokens_per_layer = ple
     watchdog.check()
@@ -691,9 +703,11 @@ def selftest() -> int:
     import torch
     import torch.nn.functional as F
 
+    ple_cls = cpu_gather_ple_class()
+    ck("the PLE stand-in is an nn.Module (PyTorch rejects anything else)",
+       issubclass(ple_cls, torch.nn.Module))
     mock_w = torch.randn(64, 8, dtype=torch.float32)
-    ple = CpuGatherPLE(mock_w, 16.0, 0, torch.device("cpu"))
-    ple.num_embeddings, ple.embedding_dim = mock_w.shape
+    ple = ple_cls(mock_w, 16.0, 0, torch.device("cpu"))
     try:
         info = ple.assert_equivalent()
         ck("CPU-gather PLE is exactly equivalent to the reference lookup",
@@ -705,9 +719,9 @@ def selftest() -> int:
        bool(torch.equal(ple(torch.tensor([[3]])),
                         F.embedding(torch.tensor([[3]]), mock_w, 0) * 16.0)))
 
-    class _Wrong(CpuGatherPLE):
-        def __call__(self, input_ids):
-            return super().__call__(input_ids) + 1.0
+    class _Wrong(ple_cls):
+        def forward(self, input_ids):
+            return super().forward(input_ids) + 1.0
 
     try:
         _Wrong(mock_w, 16.0, 0, torch.device("cpu")).assert_equivalent()
