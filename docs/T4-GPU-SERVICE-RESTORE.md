@@ -119,3 +119,10 @@ piece and it is the owner's to create.**
 
 A `--once` heartbeat is the cheap way to confirm the gateway still accepts this
 node before re-opening a tunnel.
+
+## Status 2026-12-05 05:05 UTC
+
+`llama-server` on port 8294 was restored at 05:02:28 UTC and answered its health check. The producer
+agent is still stopped (it needs a tunnel URL opened by the owner). Any queue of another session that
+was stopped for this work needs relaunching by that session. Before using the T4 again, take the
+shared lease on the data disk (`gpu_lease/gpu_lease.py acquire --holder <name> --purpose <text>`).

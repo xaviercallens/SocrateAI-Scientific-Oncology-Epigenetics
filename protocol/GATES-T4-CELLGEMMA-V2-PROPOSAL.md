@@ -361,3 +361,12 @@ A second window opens under the same owner instruction, once, through the runner
 `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True` (allocator behaviour only). The row in flight is
 generated again. If the watchdog fires again, the run stays incomplete. No correlation or criterion
 had been computed or seen: the analysis of 13 rows reports `NOT_EVALUATED`.
+
+### 8b. How the run ended, written 2026-12-05 after it
+
+19 of 20 rows. The second window stopped at 05:01:46 UTC when another project's scheduled 05:00 job
+took the GPU; that job's first step failed for lack of memory because of this run. No third window.
+The runner reports `INCOMPLETE` / `NOT_EVALUATED`; the criterion on the 19 `k562` rows, a declared
+departure from resolution R10, is `NOT_ABANDONED`. Details, and the strong dependence of `T` on list
+length, in `results/t4_null_calibration_20261205_facts.md`. For any further GPU run: take the shared
+lease (`gpu_lease`) first, and size the PyTorch cap to leave room for the CUDA context.
