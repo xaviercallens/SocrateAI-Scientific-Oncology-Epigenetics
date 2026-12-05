@@ -69,8 +69,8 @@ one classification testable at all (below).
 1. **Close seven redundant pull requests: #141, #143, #148, #149, #154, #155, #158.** Each is entirely contained
    in `main`; `gh pr close` was refused to the review session.
 2. **Merge #167, then #172, then this one (chained), and #162** (gate v2, the binary guard, the T4 plan
-   correction). Eleven packages (D122 to D133) have now cited feedback that exists on `main` only through
-   branches; every one of them read it, which shows the loop works, but also that `main`'s register is three rounds behind.
+   correction). Eight packages (D126 to D133) have now cited feedback that exists only on unmerged branches; every one of
+   them read it, which shows the loop works, but also that `main`'s register is three rounds behind.
 3. **D117 as merged does not compile on `v4.34.1`** (line `174`; `3` theorems on `sorryAx`); the JSON still says
    it compiles. Three later Lean packages (D125, D129, D133) compile first time there and still label themselves
    `v4.36.0` `writer-reported`. Decide which version is authoritative (`15-1`).
