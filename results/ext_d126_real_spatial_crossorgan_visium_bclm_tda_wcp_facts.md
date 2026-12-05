@@ -90,3 +90,12 @@
 ## Exploratory
 
 - All outputs in `ext_d126_*` are `not human-checked` exploratory analyses of public human spatial transcriptomics (`Zenodo 18306028` 10x Visium BCLM and `Zenodo 4751624` / `almaan/her2st` Primary HER2+ Breast). They make no clinical, diagnostic, prognostic, or therapeutic claim and propose no claim-register status change.
+
+## Corrections after review (2026-12-05)
+
+Re-checked by the main review session (REV-2026-12-05-06) against the live public APIs, the committed JSON payloads and `origin/main`; not human-checked; none of this is a verdict. Where the body above and this section differ, this section holds.
+
+- **Re-checked and exact:** the sha256 of the embedded script matches `embedded_script_sha256`; the script has no process, file-delete, eval or pickle calls, and its only network addresses are the Zenodo records API and `raw.githubusercontent.com/almaan/her2st`. Zenodo record `18306028` exists (title "Spatial Transcriptomics Dataset of BCLM", published 2026-01-19) and lists the section files the package names. Section spot counts `1184 + 1869 = 3053` agree. From the summary PSV (`6` transfer cells): `S4` beats `S1` in `2/6` cells, worst cell `ALB__B_0069229_to_A_0069226` (`-0.359333` vs `0.137267`, delta `-0.4966`); `S4` beats `S5_Context_Only_Baseline` in `0/6`, worst delta `-0.9514`; mean `R^2` of `S5` `0.190433`. All as stated. `C(10,2) = 45` gives `1/45 = 0.022222` and `2/45 = 0.044444`.
+- **Not re-run:** the large matrix files were not downloaded and the pipeline was not regenerated.
+- **Reading:** the liver-metastasis side has only `2` sections from one study, and the `6` cells are `3` targets in `2` transfer directions on those same two sections, so they are not independent observations. On this evidence a context-only baseline beats the multi-scale spatial model in every cell; the package says so (`S5` matches or beats `S4` in `6/6`) and that is the finding to carry forward, not the pooled conformal figures.
+- **Feedback instructions:** `15-2` (complement count and worst cell beside the positive count) and `15-3` (API scope and counts) are answered and reproduce. The package read `REV-2026-12-05-05` from the unmerged feedback branch and correctly kept that path out of `Files opened`.
