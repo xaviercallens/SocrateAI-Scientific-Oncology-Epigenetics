@@ -60,7 +60,7 @@ audit found by simulation. It supports decisions D5 and D6 in
 `protocol/GATES-T4-CELLGEMMA-V2-AMENDMENTS-PROPOSED.md`; any rule chosen from now on is chosen after
 seeing these rows.
 
-The prior `p` is dominated by negative residuals on proliferation-associated genes (`PTMA`, `H2AZ1`,
+The prior `p` is dominated by negative residuals on highly expressed genes (`PTMA`, `H2AZ1`,
 `RAN`, `HMGB1`, ...). Repeats of the same prompt gave between 337 and 3,092 genes.
 
 ## Files
