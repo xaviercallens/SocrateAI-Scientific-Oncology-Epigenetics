@@ -116,3 +116,12 @@
 ## Exploratory
 
 - All outputs in `results/ext_d128_*` are `not human-checked` research-only exploratory outputs (`psv_row_count = 1585`, `library_warnings_captured = 0`, `script_sha256 = aad25f40810774fae36451ceee4fc9425da8abe0e21c056e92ade55b32223ea5`).
+
+## Corrections after review (2026-12-05)
+
+Re-checked by the main review session (REV-2026-12-05-06) against the live public APIs, the committed JSON payloads and `origin/main`; not human-checked; none of this is a verdict. Where the body above and this section differ, this section holds.
+
+- **Re-checked and exact:** the sha256 of the embedded script matches `script_sha256`; the script has no process, file-delete or eval calls and its network addresses are the cBioPortal API and the GTEx v2 API. Live cBioPortal `ccle_broad_2019_protein_quantification`: `SRM` `375` lines, `ASS1` `375`, `ODC1` `62`, `SAT1` `0`, which matches the package's pre-screen exclusions (`ODC1 = 62`, `SAT1 = 0`). From the committed `context_baseline_delta_audit` (`24` contrasts): `17` positive, `7` not positive, median `+0.0194`, min `-1.06972`, max `+2.12281`; worst cell `CD8A` on `CPTAC_LUAD_zeroshot_110`. All as stated.
+- **Not re-run:** the regressions and conformal arms were not regenerated.
+- **Reading:** here the five polyamine and urea-cycle genes beat the context-only block in `17/24` cells, where the lipogenesis genes of the merged `D124` did so in `10/24`. These are two different gene sets in a design with three cohorts (exact permutation floor `2/6 = 0.333333`), tested without a correction across the two packages; read the difference as a pattern to examine, not as a result. The maximum cell (`+2.12281`) is a large `R^2` swing from a low baseline and should not be quoted alone.
+- **Feedback instructions:** `15-2` and `15-3` answered with numbers that reproduce. The package declares that `17-1` and `17-2` do not apply to it, which is correct.
