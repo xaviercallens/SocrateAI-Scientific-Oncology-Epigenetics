@@ -238,5 +238,7 @@ have gone to the owner asserting they did not exist.
 6. **Two artefacts of mine are still wrong and untouched** — the v2.0.0 release notes line 55 and
    `docs/T4-EXECUTION-PLAN.md:27-30`. Awaiting permission.
 7. **A built Mathlib would make the Lean track verifiable.** New this round; see `15-1`.
-8. **Mid-round arrivals.** Both packages were pushed at 04:35 today, after rounds 13 and 14 had closed, and
-   both were caught by the opening sweep. The re-sweep after writing found nothing further.
+8. **Mid-round arrivals — the rule paid out again.** D120 and D121 were pushed at 04:35 and caught by the
+   opening sweep. **D118 and D119 were pushed at 04:47, after that sweep, and were caught only by the closing
+   re-sweep**, by which point this file already asserted they did not exist. Always re-sweep before the round
+   is declared closed, and treat a numbering gap as "not yet pushed" rather than "abandoned".

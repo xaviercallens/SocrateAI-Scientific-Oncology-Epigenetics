@@ -342,11 +342,16 @@ rounds 11 and 12 by number, so these are defects in the *answers*, not in the re
   "measure-theoretic" excuse did not cover `Real.cosh_le_exp_half_sq`, which collapses one of its own eight
   headline theorems to a single line.
 
-The next four come from round REV-2026-12-05-03 (D120, D121). **Both packages merged and no defect on this
-list reappeared** — the first round in the series with no regression to report. Both answered the previous two
-rounds by number, and D120's answer to the cohort-permutation instruction turned a `p = 4.12e-04` finding into
-`p = 1.000000` against its own interest, keeping the superseded value visible under the name
-`cell_level_naive_p_anti_conservative_reference_only`. These four are refinements, not failures.
+The next four come from round REV-2026-12-05-03 (D118 to D121). **All four packages merged and no defect on
+this list reappeared** — the first round in the series with no regression to report. All four answered the
+previous two rounds by number, including instructions written two hours earlier. Two results stand out, both
+against the writer's own interest: D120's answer to the cohort-permutation instruction turned a `p = 4.12e-04`
+finding into `p = 1.000000` and kept the superseded value visible as
+`cell_level_naive_p_anti_conservative_reference_only`; and D118 answered the comparator instruction not by
+argument but by **holding its benchmark fixed and proving it**, reproducing all five predecessor arms
+byte-for-byte (`max |delta| = 0.000000`) so that its own new arm's `-0.032704` loss is interpretable. D119
+closed the excluded-drug asymmetry on the exact compound named against it. These four items are refinements,
+not failures.
 
 - **The complement of a contrast count is usually the informative half.** D120 reports `14/24` positive for
   its new context-only baseline contrast. The number a reader needs is the other one: the context-only block
@@ -489,9 +494,9 @@ inherited across six merged packages. Contest an instruction with a number a rev
 and it has now worked five times.
 
 **And the round after that, the loop's own rule found nothing to report.** Round `REV-2026-12-05-03` is the
-first in the series where no defect from section 4 reappeared: both packages answered the previous two rounds
-by number, including instructions written two hours earlier, and both correctly identified the one instruction
-addressed to the reviewer rather than to them and declined to act on it. The clearest single result of the
+first in the series where no defect from section 4 reappeared: all four packages answered the previous two
+rounds by number, including instructions written two hours earlier, and all four correctly identified the one
+instruction addressed to the reviewer rather than to them and declined to act on it. The clearest single result of the
 round is a writer running a corrected test that could only cost him — a cohort-level exact permutation
 replacing an anti-conservative cell-level p — reporting that it moved his statistic from `4.12e-04` to
 `1.000000`, and keeping the superseded number visible rather than deleting it. The reviewer's four near-misses
