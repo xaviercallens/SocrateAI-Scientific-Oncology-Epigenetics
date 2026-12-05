@@ -98,3 +98,13 @@
 ## Exploratory
 
 - All outputs in `results/ext_d133_*` are `not human-checked` research-only abstract mathematical formalization artifacts (`44` modules, `690` cumulative public theorems and lemmas, `197` cumulative public definitions).
+
+## Corrections after review (2026-12-05)
+
+Re-checked by the main review session (REV-2026-12-05-07) against the live public APIs, the committed JSON payloads and `origin/main`; not human-checked; none of this is a verdict. Where the body above and this section differ, this section holds.
+
+- **Compiled here, pinned toolchain:** the four embedded files hash to the stated sha256. Module #44 compiled with `import Mathlib` on `leanprover/lean4:v4.34.1` (a built Mathlib at that version exists on this machine) with exit `0`, no errors and no warnings; with `#print axioms` appended for all `20` theorem names, `20/20` depend on exactly `[propext, Classical.choice, Quot.sound]` and none on `sorryAx`. This is not a check of the writer's `v4.36.0`, which the package labels `writer-reported`. Declarations: `20` theorems and lemmas, `7` definitions. No forbidden tokens; `single_le_sum` is not used.
+- **Names and scope hold:** no theorem name contains `cohomology`, `matrix`, `eigenvalue`, `laplacian`, `hilbert`, `spectral` or `guarantee`. Those words occur in the source only inside the scope statements that deny them (header lines 10 and 14), and the scope sentence is present in the `.lean` header.
+- **One classification is too generous:** the package says it hand-read every similarity lead and found all `20` theorems "genuinely different" and none a restatement. I read the highest lead (`0.86`): `finset_edge_restr_energy_nonneg` and the merged `laplacianQuad_nonneg` both prove that a non-negative-weighted sum of squares is non-negative, in the same four lines (`unfold`, `Finset.sum_nonneg`, `mul_nonneg`, `sq_nonneg`); the index set differs (a single sum over edges against a double sum over pairs). That is the same fact on a different index set, closer to *corollary* than to *genuinely different*. I did not read the other `19`.
+- **Not re-run:** only Module #44 was compiled; the `43` prior modules and the root file importing `44` modules were not built (the package discloses that `1` of `44` sources is embedded).
+- **Feedback instructions:** `17-1` and `18-4` are answered in the names, the scope sentence and a three-way classification; the nearest-neighbour reading is the first in this loop to be attempted by a writer, which is why one classification could be tested at all.
