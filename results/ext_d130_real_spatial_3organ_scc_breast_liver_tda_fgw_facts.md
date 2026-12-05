@@ -129,3 +129,12 @@
 ## Exploratory
 
 - All outputs in `ext_d130_*` are `not human-checked` exploratory analyses of public human spatial transcriptomics (`GSE144239` Cutaneous SCC, `Zenodo 4751624` / `almaan/her2st` Primary HER2+ Breast, and `Zenodo 18306028` 10x Visium BCLM). They make no clinical, diagnostic, prognostic, or therapeutic claim and propose no claim-register status change.
+
+## Corrections after review (2026-12-05)
+
+Re-checked by the main review session (REV-2026-12-05-07) against the live public APIs, the committed JSON payloads and `origin/main`; not human-checked; none of this is a verdict. Where the body above and this section differ, this section holds.
+
+- **Re-checked and exact:** the sha256 of the embedded script matches; the script has no process, file-delete, eval or pickle calls and its network addresses are NCBI GEO, `raw.githubusercontent.com/almaan/her2st` and the Zenodo records API. GEO series `GSE144239` exists ("Single Cell and Spatial Analysis of Human Squamous Cell Carcinoma [ST]", `16` samples). Per-patient spots add up (`666 + 584 + 1125 + 545 + 722 + 3650 = 7292`). From the summary PSV (`18` cells): `S4` beats `S5_Context_Only_Baseline` in `11/18` cells with a mean difference of `-0.0434`; mean `R^2` of `S5` `0.1162`; `C3` beats `C2_CQR_QGBM` on Winkler in `6/18`; median Winkler of `C2` `3.8410` at median coverage `0.9417`. All as stated.
+- **Not re-run:** the GEO supplementary matrices were not downloaded and the pipeline was not regenerated.
+- **Reading:** `S4` wins a majority of cells (`11/18`) against the context-only baseline yet loses on average (`-0.0434`), so a few large losses outweigh many small wins; quote the mean beside the win count. The `18` cells are `6` patients x `3` targets and are not independent, and the patients come from two platforms (`4` at `100 um` ST, `2` at `55 um` Visium). The unclipped weighted arm `C5` reaches a median coverage of `0.9982`, which is over-coverage of the kind that goes with wide intervals, not an efficiency result. `C3` and `C4` also over-cover (`0.9510`, `0.9530`) without a better Winkler score than `C2`.
+- **Feedback instructions:** `18-1` (strongest baseline first), `18-2` (coverage beside every width) and `18-3` (`18 cells from 6 patients` in the title) are answered and reproduce.
