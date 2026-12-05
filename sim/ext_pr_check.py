@@ -14,9 +14,13 @@ SEEN = r"rule commit seen"
 SECTIONS = ["rule commit seen", "files opened", "search record", "opposite findings", "exploratory"]
 BLIND_FORBIDDEN = re.compile(r"(unitval_[a-z0-9_]*plan\.md|unitval_round3|unitval_u2[bc]|sim/unitval_|agegrowth_preflight_log)", re.I)
 HEADER = re.compile(r"not (human-checked|reviewed by a human)", re.I)
+IDENTITY = re.compile(r"(kalxav|xavkal|host_tok|callensxavier)", re.I)  # identity-derived strings: hard reject anywhere in a PR file
+SIM_WORDS = re.compile(r"(perm_p|null200|permuted null|funnel|planted fault|holdout)", re.I)
+OVERCLAIM = re.compile(r"\b(frozen|pre-?regist\w*|kernel-verified|PROVED HERE|validated|replicat\w+|breakthrough|proves?)\b", re.I)
+MULTI = re.compile(r"(uncorrected|multiplicity|multiple[- ]testing|bonferroni)", re.I)
 
 
-def check(changes, read, blind=False, brief_ok=True):
+def check(changes, read, blind=False, brief_ok=True, exists=None, commit_ok=None):
     """changes: list of (status, path); read(path) -> text. Returns list of failures."""
     bad = []
     for st, p in changes:
@@ -33,6 +37,8 @@ def check(changes, read, blind=False, brief_ok=True):
         if not (p.startswith("results/ext_") or p.startswith("program/parallel/")):
             continue
         t = read(p)
+        if IDENTITY.search(t):
+            bad.append(f"{p}: identity-derived string (name, host token or e-mail) in a published file")
         if p.endswith(".md") and not HEADER.search("\n".join(t.splitlines()[:3])):
             bad.append(f"{p}: first lines lack 'not human-checked' / 'not reviewed by a human'")
         if p.endswith(".json"):
@@ -57,25 +63,92 @@ def check(changes, read, blind=False, brief_ok=True):
         m = re.search(r"files opened[^\n]*\n((?:.*\n){0,40})", read(p), re.I)
         if blind and m and BLIND_FORBIDDEN.search(m.group(0)):
             bad.append(f"{p}: blind package lists a plan or reading script among the files opened")
-        if not re.search(r"rule commit seen[^\n]*[0-9a-f]{7,40}", read(p), re.I):
+        mh = re.search(r"rule commit seen[^\n]*?([0-9a-f]{7,40})", read(p), re.I)
+        if not mh:
             bad.append(f"{p}: no commit hash after 'rule commit seen'")
+        elif commit_ok and not commit_ok(mh.group(1)):
+            bad.append(f"{p}: 'rule commit seen' hash {mh.group(1)} is not a commit in this repository")
+        if exists and m:
+            for ref in sorted(set(re.findall(r"(?:results|sim|program)/[A-Za-z0-9_./-]+\.(?:json|md|psv|py)", m.group(0)))):
+                if not exists(ref):
+                    bad.append(f"{p}: 'files opened' names {ref}, which exists neither on main nor in this PR")
     return bad
+
+
+def warnings(changes, read):
+    """Non-blocking flags for the human reviewer: each one stands for a defect found in earlier parallel-session branches."""
+    w = []
+    for _, p in changes:
+        if not p.endswith("_facts.md"):
+            continue
+        t = read(p)
+        top = "\n".join(t.splitlines()[:8]).lower()
+        if SIM_WORDS.search(t) and "simulat" not in top and "synthetic" not in top:
+            w.append(f"{p}: mentions perm_p/null/holdout/funnel but the first lines do not say the data are simulated")
+        body = t.split("## Corrections after review")[0]
+        hits = sorted({m.group(0).lower() for m in OVERCLAIM.finditer(body)})
+        if hits:
+            w.append(f"{p}: wording to check by hand: {', '.join(hits)}")
+        if re.search(r"\b(rho|AUROC|p\s*=)", t) and not MULTI.search(t):
+            w.append(f"{p}: reports statistics but never mentions multiplicity or uncorrected tests")
+        if not re.search(r"(TBP|control)", t, re.I) and re.search(r"\bAUROC\b", t):
+            w.append(f"{p}: AUROC without any control gene or null stated")
+    return w
 
 
 def git(*a):
     return subprocess.run(["git", *a], capture_output=True, text=True, check=True).stdout
 
 
+def fetch_pr_refs():
+    """Refresh refs/remotes/pr/* from origin so the gate never checks a stale PR head (no GITHUB_TOKEN, per repo convention)."""
+    import os
+    env = {k: v for k, v in os.environ.items() if k != "GITHUB_TOKEN"}
+    subprocess.run(["git", "fetch", "-q", "origin", "refs/pull/*/head:refs/remotes/pr/*"], capture_output=True, text=True, env=env, check=True)
+
+
+OWNER_MARKERS = ("protected path", "status ", "outside results/ext_")
+
+
+def group(bad):
+    """Group failure lines by reason so long PRs stay readable: owner-gate reasons vs format reasons."""
+    buckets = {}
+    for b in bad:
+        path, _, reason = b.partition(": ")
+        key = reason.split(" (")[0] if reason else b
+        buckets.setdefault(key, []).append(path)
+    return buckets
+
+
 def main():
     n = sys.argv[1]
+    fetch_pr_refs()
     ch = [tuple(l.split("\t", 1)) for l in git("diff", "--name-status", f"main...pr/{n}").splitlines()]
     briefs = [p for _, p in ch if p.startswith("program/parallel/")]
     blind = any(re.search(r"^blind:\s*yes", git("show", f"pr/{n}:{b}"), re.I | re.M) for b in briefs)
-    bad = check(ch, lambda p: git("show", f"pr/{n}:{p}"), blind=blind)
+    main_files = set(git("ls-tree", "-r", "--name-only", "main").split())
+    pr_files = {p for _, p in ch}
+    def commit_ok(h):
+        return subprocess.run(["git", "cat-file", "-e", h + "^{commit}"], capture_output=True).returncode == 0
+    bad = check(ch, lambda p: git("show", f"pr/{n}:{p}"), blind=blind, exists=lambda r: r in main_files or r in pr_files, commit_ok=commit_ok)
+    for w in warnings(ch, lambda p: git("show", f"pr/{n}:{p}")):
+        print("  WARN (human check):", w)
     print(f"PR {n}: {len(ch)} files, blind={blind}")
-    for b in bad:
-        print("  FAIL", b)
-    print("FORM OK, READY FOR VALUE SPOT-CHECK" if not bad else "REJECT")
+    owner = [b for b in bad if any(m in b for m in OWNER_MARKERS)]
+    fmt = [b for b in bad if b not in owner]
+    for title, items in (("OWNER GATE (held for owner, never auto-merged)", owner), ("FORMAT", fmt)):
+        if not items:
+            continue
+        print(f"  {title}: {len(items)} issue(s)")
+        for key, paths in group(items).items():
+            shown = ", ".join(paths[:3]) + (f" (+{len(paths) - 3} more)" if len(paths) > 3 else "")
+            print(f"    - {key}: {len(paths)} file(s): {shown}")
+    if not bad:
+        print("FORM OK, READY FOR VALUE SPOT-CHECK")
+    elif owner:
+        print("OWNER GATE: do not merge without owner decision")
+    else:
+        print("REJECT (format)")
     return 1 if bad else 0
 
 
@@ -96,7 +169,13 @@ def selftest():
     ok.append(any("blind" in b for b in check(ch, blindbad.get, blind=True)) and not any("blind" in b for b in check(ch, blindbad.get, blind=False)))
     ok.append(any("hand-back" in b for b in check([("A", "results/ext_a1_2026_facts.md")], lambda p: "not human-checked\nRule commit seen: abc1234")))
     ok.append(any("advice" in b for b in check(ch, dict(good, **{"results/ext_a1_2026.json": '{"t": "take a dose"}'}).get)))
-    print("selftest (clean PR passes; protected path; modified file; outside path; psv columns; json; header; blind opened plan; missing sections; advice wording):", ok)
+    ok.append(any("identity" in b for b in check(ch, dict(good, **{"results/ext_a1_2026.json": '{"t": "host_tok"}'}).get)))
+    named = dict(good, **{"results/ext_a1_2026_facts.md": good["results/ext_a1_2026_facts.md"].replace("- nothing", "- results/ext_zz_missing.json")})
+    ok.append(any("exists neither" in b for b in check(ch, named.get, exists=lambda r: False)) and not any("exists neither" in b for b in check(ch, named.get, exists=lambda r: True)))
+    ok.append(any("not a commit" in b for b in check(ch, good.get, commit_ok=lambda h: False)))
+    sim = "x.md: not human-checked\nRule commit seen: abc1234\nperm_p 0.00498 funnel AUROC rho"
+    ok.append(len(warnings([("A", "results/ext_a_facts.md")], lambda p: sim)) >= 3)
+    print("selftest (clean PR passes; protected path; modified file; outside path; psv columns; json; header; blind opened plan; missing sections; advice wording; identity string; missing file named; fake commit; warnings):", ok)
     print("SELFTEST", "PASS" if all(ok) else "FAIL")
     return all(ok)
 

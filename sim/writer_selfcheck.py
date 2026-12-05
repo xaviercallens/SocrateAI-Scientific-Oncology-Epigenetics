@@ -344,6 +344,7 @@ def main():
     if a.selftest:
         return 0 if selftest() else 1
     texts = {}
+    binaries = []   # (path, size) of non-text files: reported, never decoded
     if a.branch:
         # accept a plain branch name as well as origin/<name>: a writer who has just pushed
         # often has no local ref, and two reviewers of round 07 lost time to this.
@@ -362,9 +363,17 @@ def main():
             r = sh(["git", "diff", "--name-only", f"{a.branch}~1", a.branch])
             names = r.stdout.split() if r.returncode == 0 else []
         for p in names:
-            t = sh(["git", "show", f"{a.branch}:{p}"])
-            if t.returncode == 0:
-                texts[p] = t.stdout
+            # read bytes, not text: a committed archive or image under results/ (first seen in round 16, a
+            # .tar.gz whose second byte 0x8b is not valid UTF-8) used to crash this script instead of being reported
+            t = subprocess.run(["git", "show", f"{a.branch}:{p}"], cwd=ROOT, capture_output=True, timeout=60)
+            if t.returncode != 0:
+                continue
+            try:
+                if b"\x00" in t.stdout:
+                    raise UnicodeDecodeError("utf-8", b"", 0, 1, "NUL byte")
+                texts[p] = t.stdout.decode("utf-8")
+            except UnicodeDecodeError:
+                binaries.append((p, len(t.stdout)))
     else:
         for f in a.files:
             p = Path(f).resolve()
@@ -373,6 +382,9 @@ def main():
         print("no files to check")
         return 1
     bad, warn = run(texts)
+    for p, size in binaries:
+        warn.append(f"{p}: binary file ({size} bytes), not checked here. A reviewer must list it by hand and "
+                    "extract nothing from it unread; say in the facts file what it holds and why it is binary")
     for b in bad:
         print("BLOCKING:", b)
     for w in warn:
