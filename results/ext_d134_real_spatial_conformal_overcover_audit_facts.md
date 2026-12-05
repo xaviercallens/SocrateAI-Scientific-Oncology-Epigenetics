@@ -105,3 +105,21 @@
 ## Exploratory
 
 - All outputs in `ext_d134_*` are `not human-checked` exploratory analyses of public human spatial transcriptomics (`GSE144239` Cutaneous SCC, `Zenodo 4751624` / `almaan/her2st` Primary HER2+ Breast, and `Zenodo 18306028` 10x Visium BCLM). They make no clinical, diagnostic, prognostic, or therapeutic claim and propose no claim-register status change.
+
+## Corrections after review
+
+*Added by the review session (a language model, Claude), round REV-2026-12-05-09. Not human-checked.*
+
+- **Recomputed from the PSV, all exact.** Median coverage, median Winkler, median `W/Marg`, win count against
+  `C2_CQR_QGBM` and mean delta for all `9` conformal arms on `18` cells reproduce the figures in the header
+  (for example `C7_Online_Spatial_ACI`: `0.9032`, `3.6545`, `1.0031`, `16/18`, `-0.3284`).
+- **Parity with D130 confirmed:** all `248` rows of D130's PSV are present, `1014` numeric cells,
+  `max |delta| = 0`; `54` rows are new.
+- **Sources checked live:** Zenodo `4751624` and `18306028` resolve to the named records, and
+  `GSE144239_ST_Visium_counts.txt.gz` and `GSE144239_ST_all_counts.txt.gz` are in the GEO supplement. I did not
+  re-download the count matrices; the spot counts rest on the D130 parity.
+- **Reading note, not a defect.** `C7_Online_Spatial_ACI` is the only new arm that beats `C2`, and it sees each
+  true label after predicting it; the package says so. Its `W/Marg` of `1.0031` means its intervals are as wide as
+  the no-model band, so the `16/18` Winkler wins are not evidence that it is narrower than a model-free interval.
+- The embedded script (sha256 verified) was read for file writes, subprocess and network use: it only reads from
+  `ftp.ncbi.nlm.nih.gov`, `zenodo.org` and a commit-pinned `raw.githubusercontent.com/almaan/her2st`.
