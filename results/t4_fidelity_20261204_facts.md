@@ -50,3 +50,16 @@ instruction, with no other process on the GPU. Per row: 16-bit generation 51 to 
 
 Files: `t4_fidelity_gpu_bf16_20261204.json`, `t4_fidelity_gpu_nf4_20261204.json`,
 `t4_fidelity_compare_20261204.json`.
+
+## Correction, 2026-12-05: symmetric KL now computed
+
+The aligned-support logic required identical ORDERED top-64 lists (true at 0 of
+640 positions). `sim/t4_cellgemma_fidelity.py` now takes the KL on the tokens
+present in both lists, aligned by token id and renormalised on that set (three
+new self-test checks, 35/35). Recomputed from the two recorded GPU outputs with
+`sim/t4_fidelity_kl_recompute.py`, CPU only, into
+`t4_fidelity_kl_recomputed_20261205.json`; the recorded comparison is unchanged.
+Median symmetric KL 0.057 nats over 640 positions (median 51 of 64 tokens shared);
+top-1 agreement 0.745, as recorded. Reported, not a gate; it ignores the
+probability mass outside the shared tokens. The 4-bit verdict (failed on residual
+correlation) does not change.

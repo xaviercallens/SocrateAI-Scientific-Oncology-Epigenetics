@@ -92,6 +92,19 @@ def symmetric_kl(p_logits: np.ndarray, q_logits: np.ndarray) -> float:
                  + np.sum(q * np.log((q + eps) / (p + eps))))
 
 
+def shared_support_kl(ids_a, la, ids_b, lb) -> tuple[float | None, int]:
+    """Symmetric KL on the tokens present in BOTH top-k lists, aligned by token
+    id (not by position in the list), each side renormalised on that shared set.
+    Returns (kl, size of the shared set); kl is None if fewer than 2 are shared.
+    It ignores the probability mass outside the shared set."""
+    pos_b = {int(t): i for i, t in enumerate(ids_b)}
+    pairs = [(i, pos_b[int(t)]) for i, t in enumerate(ids_a) if int(t) in pos_b]
+    if len(pairs) < 2:
+        return None, len(pairs)
+    ia, ib = (list(x) for x in zip(*pairs))
+    return symmetric_kl(np.asarray(la)[ia], np.asarray(lb)[ib]), len(pairs)
+
+
 def rank_of(logits: np.ndarray, token: int) -> int:
     """1-based rank of `token` under `logits` (1 = the argmax)."""
     return int(np.sum(logits > logits[token])) + 1
@@ -101,7 +114,7 @@ def teacher_forced_summary(ref: list[dict], test: list[dict]) -> dict:
     """Compare per-position next-token distributions. `ref` is the 16-bit side."""
     if len(ref) != len(test):
         raise ValueError(f"position count differs: {len(ref)} vs {len(test)}")
-    top1, ranks, kls = [], [], []
+    top1, ranks, kls, shared = [], [], [], []
     for a, b in zip(ref, test):
         if a["position"] != b["position"]:
             raise ValueError("positions are not aligned")
@@ -112,8 +125,12 @@ def teacher_forced_summary(ref: list[dict], test: list[dict]) -> dict:
         top1.append(ids_a[0] == ids_b[0])
         # Rank the 16-bit argmax takes under 4-bit, within the shared top-k.
         ranks.append(ids_b.index(ids_a[0]) + 1 if ids_a[0] in ids_b else None)
-        if ids_a == ids_b:
-            kls.append(symmetric_kl(la, lb))
+        # Fixed 2026-12-05: this required identical ORDERED top-k lists, which
+        # held at 0 of 640 positions; the KL is now taken on the shared tokens.
+        kl, k = shared_support_kl(ids_a, la, ids_b, lb)
+        shared.append(k)
+        if kl is not None:
+            kls.append(kl)
     placed = [r for r in ranks if r is not None]
     return {
         "n_positions": len(ref),
@@ -123,6 +140,8 @@ def teacher_forced_summary(ref: list[dict], test: list[dict]) -> dict:
         "max_rank_of_ref_argmax": int(np.max(placed)) if placed else None,
         "median_symmetric_kl_aligned_support": float(np.median(kls)) if kls else None,
         "n_positions_with_aligned_support": len(kls),
+        "kl_support": "tokens in both top-k lists, aligned by id, renormalised",
+        "median_shared_topk_tokens": float(np.median(shared)) if shared else None,
     }
 
 
@@ -231,6 +250,13 @@ def selftest() -> int:
     ck("identical sides give median rank 1", same["median_rank_of_ref_argmax"] == 1)
     ck("identical sides give median KL 0",
        abs(same["median_symmetric_kl_aligned_support"]) < 1e-12)
+    ka, _ = shared_support_kl([5, 7, 9], [3.0, 2.0, 1.0], [7, 5, 9], [2.0, 3.0, 1.0])
+    ck("KL aligns tokens by id, not by list position (reordered lists: 0)",
+       ka is not None and abs(ka) < 1e-12, f"{ka}")
+    kb, nb = shared_support_kl([5, 7, 9], [3.0, 2.0, 1.0], [7, 5, 11], [2.0, 1.0, 0.0])
+    ck("KL uses only the shared tokens and reports how many", nb == 2 and kb > 0, f"{kb} on {nb}")
+    ck("KL is not computed on fewer than 2 shared tokens",
+       shared_support_kl([1, 2], [1.0, 0.0], [3, 4], [1.0, 0.0]) == (None, 0))
 
     flipped = [{"position": i, "topk_ids": [2, 1, 3], "topk_logits": [5.0, 2.0, 1.0]}
                for i in range(10)]
