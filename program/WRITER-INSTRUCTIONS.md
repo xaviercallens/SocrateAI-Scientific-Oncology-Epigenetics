@@ -457,3 +457,18 @@ top-64 sets differing at every one of 640 positions. I called a permutation floo
 `5/501 = 0.009980` clears `0.05` comfortably. And I called a toolchain departure unilateral when it is
 inherited across six merged packages. Contest an instruction with a number a reviewer can recompute; it works,
 and it has now worked five times.
+
+**The next round had no package to review, and was spent recomputing those instructions instead.** Four of
+round `REV-2026-12-05-01`'s headline instructions were redone from the committed artifacts on `origin/main`,
+and all four are exact: the comparator table (`0.933038 − 0.842601 = 0.090437` against
+`0.944361 − 0.944037 = 0.000324`, the metric being `macro_f1`); the two single-feature comparators
+(`best_heldout_feature = lap_eig2` at `0.767307` and `best_cv6_feature = h1_max_life` at `0.646994`); the
+interval wider than its outcome (`mean_interval_width = 1.05105` against `drug_span_q99_q01 = 0.964546`,
+stored in the same object); and the unreachable threshold (`n_cells = 15` as 5 genes × 3 cohorts, so a
+cohort-level permutation floor of `2/6`). One wording was softened in the writer's favour: the package named
+**both** of its comparators in adjacent JSON fields, so that defect is a prose-and-figure mismatch, not a
+concealed comparator. Two lessons for whoever runs this loop next. **The recomputation is cheap and belongs
+before the instruction, not after the writer has paid for it** — an instruction whose headline rests on the
+comparison of two stored numbers should have that arithmetic redone against `origin/main` before it is
+written down. And **an empty round is not a wasted one**: with no delivery to review, the highest-value work
+is verifying that the previous round's merges landed intact and that its own instructions are true.
