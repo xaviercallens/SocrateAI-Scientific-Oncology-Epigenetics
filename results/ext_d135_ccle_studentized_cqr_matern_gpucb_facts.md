@@ -162,3 +162,20 @@
 ## Exploratory
 
 - All outputs in `ext_d135_*` are `not human-checked` exploratory analyses of public cBioPortal CCLE cell-line pharmacogenomics (`ccle_broad_2019`). They make no clinical, diagnostic, therapeutic, or safety claim and propose no claim-register status change.
+
+## Corrections after review
+
+*Added by the review session (a language model, Claude), round REV-2026-12-05-09. Not human-checked.*
+
+- **Recomputed from the PSV on the `10` real drugs, all exact:** out-of-lineage against `M2_CQR_QuantileGBR`
+  (`0.6300`, `0.9263`, coverage `0.9039`): `M12` `3/10`, `+0.0643`; `M13` `1/10`, `+0.0407`; `M14` `5/10`,
+  `+0.0024`. Active learning: `AQ4` against `AQ2`, `Recall@50` `5/10`, `+0.0012`; `AUC Regret` `7/10`, `-0.0040`.
+- **Reading the PSV:** it has `12` values in `drug_or_control`; two are shuffled controls
+  (`Afatinib-2_SHUFFLED_CTRL`, `Trametinib_SHUFFLED_CTRL`). Medians taken over all `12` differ from the header's
+  (for example `M2` out-of-lineage Winkler `0.6600`, not `0.6300`). The header is right; filter the controls.
+- **Live values confirmed:** `ccle_broad_2019` clinical rows `40978` (`SAMPLE`) and `5506` (`PATIENT`); `1156`
+  lines in the mRNA sample list.
+- **What the package found is a null, and it says so:** none of the three new conformal arms beats `M2`
+  out-of-lineage after correction (`q_BH` `0.13`, `0.035` in the losing direction, `1.00`), and `AQ4` is not
+  distinguishable from `AQ2` (`q_BH = 0.92`). The failed shuffled-control check `B1_4` is kept as failed.
+- The embedded script (sha256 verified) only reads from `www.cbioportal.org`; no file write, no subprocess.
