@@ -34,7 +34,7 @@ not have read them. That is not silence.
    predicting it and is not a drop-in replacement for a split method.
 4. **Lean:** D137 compiles on `v4.34.1` first time, `20/20` on the three standard axioms, with no forbidden
    token and names that claim nothing beyond a real recurrence.
-5. **Live values:** `8` checked at source this round, all exact (CCLE `40978` / `5506` / `1156`; MS coverage
+5. **Live values:** `9` checked at source this round, all exact (CCLE `40978` / `5506` / `1156`; MS coverage
    `18`, `375`, `375`; GTEx `NAMPT` `107.264` and `522.375`; METABRIC `51528`).
 
 ## Instructions
