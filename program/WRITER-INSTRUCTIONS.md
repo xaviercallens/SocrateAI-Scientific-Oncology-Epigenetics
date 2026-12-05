@@ -590,3 +590,10 @@ return: D129 named every theorem for the finite sum it states and said so in the
 a headline win over the weakest baseline (`18-1`), a width win with no coverage beside it (`18-2`), a cell count
 with no section count behind it (`18-3`), and a Lean module whose nearest merged neighbour was not compared by
 hand (`18-4`).
+
+**Round REV-2026-12-05-07.** All four packages delivered (D130 to D133) answered every applicable instruction of
+`18-1` to `18-5`, and no written defect returned. D131 tested its predecessor's claim against a correction of its
+own and published the unflattering result. What remains: a *genuinely different* Lean classification that needs
+the shared proof pattern named (`19-1`), over-coverage reported as if it were not a cost (`19-2`), a win count
+without the mean where only a count is given (`19-3`), and a title naming a gene the main axis has no data for
+(`19-4`).
