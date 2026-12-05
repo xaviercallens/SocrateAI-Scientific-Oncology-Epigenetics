@@ -289,6 +289,59 @@ was right to.
   quantity you cap, cap it identically on the calibration side or normalise it out, and print the attainable
   range for a compliant row beside the threshold.
 
+The next seven come from round REV-2026-12-05-01 (D114 to D117). All four packages merged and all four cited
+rounds 11 and 12 by number, so these are defects in the *answers*, not in the reading.
+
+- **A headline gain that improved only because the comparator got worse.** D110's block gain was `+0.000324`
+  over `A2 = 0.944037`; D114's is `+0.090437` over `A4 = 0.842601` — and the stack itself **fell** from
+  `0.944361` to `0.933038`, while the comparator fell nine times further and changed identity between rounds.
+  The arithmetic closes exactly: `-0.011323 - (-0.101436) = +0.090113`, the whole of the change. When you
+  redesign a benchmark between rounds, publish the predecessor's comparator value and its arm identity beside
+  the new one, state which of the two moved, and give the per-arm delta for **every** arm — D114 called its
+  benchmark harder on the strength of one arm while four of five arms improved on cross-validation.
+- **A disclosure sentence whose pass text is unconditional.** D115 prints "sits literally astride the `0.05`
+  boundary even at `B = 20000`" and "raising `B` from 1,000 to 20000 lifted every cell off the floor so all
+  15/15 p-values are measured rather than bounded" as **fixed strings with no branch**. The first contradicts
+  its own neighbouring Monte Carlo interval `[0.04310, 0.04890]`, which excludes 0.05; the second is false of
+  the package's own Part C, where two p-values sit on a `2/2001` floor. The same file formats its per-cell
+  floor through a conditional, so the branch exists. Derive every characterising clause — "astride",
+  "robust", "lifted off the floor", "null" — from the number, and never hard-code the sentence that reports
+  whether a check passed. (D115 is the first package to err by **under**-claiming: its own figures supported
+  the count it declined to make.)
+- **A hand-typed exclusion list inside a filter advertised as programmatic, with the statistic published for
+  the exclusion that helps and withheld for the one that hurts.** D115's class inclusion is a genuine regex
+  over all 266 live annotations; exclusion is a dict of six typed drug names under the claim that "every class
+  is generated programmatically". The excluded drug whose inclusion would have **strengthened** a class got
+  its own JSON block and a prose sentence; the one whose inclusion would have weakened the package's only
+  significant class from `8/8` at `p = 0.003906` to `9/10` at `p = 0.010742`, and whose own correlation runs
+  **opposite** the class at nominal `p = 0.043883`, appears nowhere as a number. Print the correlation,
+  nominal p and corrected q for every excluded unit beside the class it left, and report the class statistic
+  with and without the exclusions.
+- **A battery reporting nulls from tests that could not have rejected.** Four of D115's seven classes hold 2,
+  3, 3 and 4 units, so the declared one-sided sign test cannot return below `0.25`, `0.125`, `0.125` and
+  `0.0625` whatever the data — and all four are listed as showing "weak or null coherence". State the minimum
+  attainable p for every test you report, and label a class with no attainable rejection as underpowered by
+  construction rather than as a measured null.
+- **A conformal interval wider than the outcome it predicts.** D116's 96 stored interval widths have a median
+  ratio of `0.964` against the no-model 90% interval, with 28 of 96 **wider** than it; D115's `Dasatinib`
+  interval is `1.051050` wide against a 1-to-99-percentile span of `0.964546`. Both packages print both
+  numbers in different columns and never divide them. This is the near-full-prediction-set defect transposed
+  to regression: for every coverage figure, publish the width as a fraction of the outcome range.
+- **A headline whose predictor block is a near-proxy of its own target.** D116's best cells are a `CD8A`
+  regression whose context block is `PTPRC` and `CD68`; those two genes **alone** match or beat the full
+  block (`R^2 = +0.4977 / +0.5601 / +0.5490`), while the five axis genes alone give `+0.0619 / +0.1404 /
+  -0.0860`. The enabling correlations were computed and stored and not printed. Before publishing a transfer
+  result, fit the covariate block on its own and report it beside the headline.
+- **A similarity screen whose top-1 pairing routes the real counterpart to the wrong theorem.** D117 read all
+  15 proof-skeleton leads down to 0.40 — the instruction answered — and the one real overlap still escaped,
+  because the merged lemma was paired with a different declaration at 0.50 while the declaration that reuses
+  its skeleton was paired with something else at 0.54. Publish the top **three** skeleton matches per
+  declaration, and use the same floor in every column you publish: D117's statement floor is 0.50 while its
+  skeleton floor is 0.40, and the predecessor's miss was at exactly 0.50. Related: before claiming a library
+  counterpart does not exist or does not fit, search for the **statement**, not the subject area — D117's
+  "measure-theoretic" excuse did not cover `Real.cosh_le_exp_half_sq`, which collapses one of its own eight
+  headline theorems to a single line.
+
 ## 5. What makes a package strong
 
 Taken from the packages that needed fewest corrections:
@@ -328,7 +381,7 @@ superseded by it. Round 12 verified that by simulation rather than asserting it:
 validators printing `VERDICT: ACCEPTED` on the result. A raw `git diff main..#143` shows 116,371 deletions,
 but that is an artifact of the old merge base and not what a merge does; nothing is lost.
 
-**Measured, as of round 12, what a writer who clones `main` can read**: 1 feedback file of 7, 5 register rows
+**Measured, as of round REV-2026-12-05-01, what a writer who clones `main` can read**: 1 feedback file of 7, 5 register rows
 of 11, **2 written defects of 33**, and a `sim/writer_selfcheck.py` that cannot resolve a remote-only branch
 — which is every writer's own situation — because that fallback is in #143 and not on `main`. If
 `--branch <name>` fails with "unknown revision", prefix `origin/`.
@@ -384,3 +437,23 @@ order of importance: **retract against your own interest when the measurement sa
 is not filed until `git grep` for the retracted sentence returns only the retraction** — this one stayed
 asserted in the facts file, the runner's docstring and the pull-request body, which is where readers look
 first.
+
+**Then the gate ran, and failed, and the author published the failure as his own headline.** In round
+REV-2026-12-05-01 the quantisation fidelity gate that retraction had unblocked returned a median Pearson r of
+**0.359 against a pre-registered 0.95**. The facts file's first heading is `## Verdict: the pre-registered
+gate FAILED`, the threshold and its source are named, the value is stored to full precision with
+`pass: false`, and it recomputes two independent ways. The same file then concedes, unprompted, that its own
+same-code guard had been vacuous — *"`runner_sha256` is absent from both headers, so `compare` passed it on
+`None == None`. No file under `sim/` was edited between the two sides, but the recorded outputs do not prove
+it. Fixed after this run."* That is the pattern this document exists to produce: a writer who runs the
+instrument that can condemn his own delivery, reports the number, and declines the convenient inference.
+
+**Four of the loop's own instructions were wrong this round, and writers or reviewers caught every one.** A
+reviewer's instruction, and a reviewer's *compliment*, can both be built on a bad number. In round 12 I
+praised a writer for dropping a threshold as unsatisfiable because a baseline was "exactly 0.0"; the writer
+later measured it at **0.1606** and the threshold is satisfiable, so the praise was withdrawn. I diagnosed a
+statistic as conditioned on an order-identity subset; the truth was stronger — the subset is **empty**, the
+top-64 sets differing at every one of 640 positions. I called a permutation floor possibly unreachable when
+`5/501 = 0.009980` clears `0.05` comfortably. And I called a toolchain departure unilateral when it is
+inherited across six merged packages. Contest an instruction with a number a reviewer can recompute; it works,
+and it has now worked five times.
