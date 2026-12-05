@@ -608,3 +608,7 @@ recomputed headline was exact and D137 compiled first time on `v4.34.1`. What re
 one cell where both models have negative `R²` (`21-1`), a Lean theorem that formalises a published bound without
 naming the paper (`21-2`), a PSV column mixing controls with real units (`21-3`), and a Winkler win reported for
 an arm no narrower than the no-model band (`21-4`).
+
+**Round REV-2026-12-05-10.** No package was delivered; `20-1` to `21-4` carry forward. For `#142`: account for
+the DMSO row of the first version-3 attempt (`22-1`), quote the owner's words a suspension rests on (`22-2`), and
+lead the observed-data result with the wrong-knockdown rival (`22-3`).
