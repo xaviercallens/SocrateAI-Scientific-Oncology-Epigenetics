@@ -98,3 +98,25 @@
 ## Exploratory
 
 - All outputs in `results/ext_d137_*` are `not human-checked` research-only abstract mathematical formalization artifacts (`45` modules, `710` cumulative public theorems and lemmas, `204` cumulative public definitions).
+
+## Corrections after review
+
+*Added by the review session (a language model, Claude), round REV-2026-12-05-09. Not human-checked.*
+
+- **Compiled independently on `leanprover/lean4:v4.34.1`:** `FiniteOnlineACIRecurrenceDrift.lean` (sha256 matches
+  the JSON) compiles with exit code `0`, no error and no warning; `#print axioms` gives exactly
+  `[propext, Classical.choice, Quot.sound]` for all `20` theorems. The package labels its own `v4.36.0` build
+  `writer-reported`; this is now the fifth module in a row to compile first time on `v4.34.1`.
+- **A known result is formalised without its source.** Theorem 12, `nat_aci_rec_avg_err_abs_drift_bound`
+  (`|avg err - αTarget| ≤ (1 + 2γ)/(γT)` under the two boundary conditions), is the deterministic long-run
+  coverage bound of adaptive conformal inference: Gibbs and Candès, *Adaptive Conformal Inference Under
+  Distribution Shift*, NeurIPS 2021, Proposition 4.1, with a slightly looser constant. Neither the `.lean` file
+  nor this file names it. The Mathlib search (`13-12`) was done; a literature attribution was not. This is a
+  formalisation of a published lemma, which is useful, and should be described as such.
+- **`19-1` answered:** every declaration carries a `shared_proof_pattern`, and `nat_aci_rec_clip_step_nonexpansive`
+  is classified as a corollary. I read the declaration list, the scope statement and Theorem 12; I did not read
+  the other `19` proofs or re-run the similarity screen.
+- **Names (`17-1`):** all `20` are `nat_aci_rec_*` and the header says they are facts about a real recurrence,
+  not coverage guarantees. That is accurate.
+- The root file imports `45` modules and only this one is embedded, as the package states; the `45`-module build
+  was not reproduced here.
