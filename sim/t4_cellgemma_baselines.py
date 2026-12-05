@@ -264,11 +264,15 @@ def ladder(r_model: np.ndarray, expression: np.ndarray, p: np.ndarray,
     }
 
 
-def verdict(ladder_result: dict, r4: dict | None) -> str:
-    """INFORMATIVE only on both gates. Anything else is named, not softened."""
+def verdict(ladder_result: dict, r4: dict | None,
+            signs: dict | None = None) -> str:
+    """INFORMATIVE only if R3, R4 and R1-signs all pass. A gate that was not
+    computed is NOT_TESTABLE, never skipped."""
     if ladder_result["uninformative_dump"]:
         return "UNINFORMATIVE_DUMP"
-    gates = list(ladder_result["gates"]) + ([r4] if r4 else [])
+    if r4 is None or signs is None:
+        return "NOT_TESTABLE"
+    gates = list(ladder_result["gates"]) + [r4, signs]
     if any(g["verdict"] == "NOT_TESTABLE" for g in gates):
         return "NOT_TESTABLE"
     if all(g["verdict"] == "PASS" for g in gates):
@@ -400,20 +404,25 @@ def selftest() -> int:
     ck("naming 40% of the genes is an UNINFORMATIVE_DUMP",
        verdict(lad, good) == "UNINFORMATIVE_DUMP", f"frac={lad['named_fraction']}")
 
-    # A sane row: passes the cap, and the verdict needs BOTH gates.
+    # A sane row: passes the cap, and the verdict needs all three gates.
     r_good = np.zeros(n)
     r_good[30:33] = 4.0
     lad2 = ladder(r_good, expr, p, nulls)
-    ck("a row passing both gates is INFORMATIVE",
-       verdict(lad2, good) == "INFORMATIVE", f"T={lad2['t_model']:.3f}")
+    s_ok = {"gate": "R1_signs", "verdict": "PASS"}
+    s_no = {"gate": "R1_signs", "verdict": "FAIL"}
+    ck("a row passing all three gates is INFORMATIVE",
+       verdict(lad2, good, s_ok) == "INFORMATIVE", f"T={lad2['t_model']:.3f}")
     ck("the same row with R4 failed is NOT informative",
-       verdict(lad2, same).startswith("FAILS_"), verdict(lad2, same))
-    ck("a row failing R3 is NOT informative even if R4 passes",
+       verdict(lad2, same, s_ok).startswith("FAILS_"), verdict(lad2, same, s_ok))
+    ck("the same row with R1-signs failed is NOT informative",
+       verdict(lad2, good, s_no) == "FAILS_R1_signs", verdict(lad2, good, s_no))
+    ck("a row failing R3 is NOT informative even if the others pass",
        verdict(ladder(np.where(np.arange(n) == 30, 0.4, 0.0), expr, p, nulls),
-               good).startswith("FAILS_"), "")
-    ck("a missing R4 leaves the verdict ungranted",
-       verdict(lad2, None) in ("INFORMATIVE", "NOT_TESTABLE"),
-       "R4 absent is reported by the caller, not invented here")
+               good, s_ok).startswith("FAILS_"), "")
+    ck("a missing R4 is NOT_TESTABLE",
+       verdict(lad2, None, s_ok) == "NOT_TESTABLE")
+    ck("a missing R1-signs is NOT_TESTABLE",
+       verdict(lad2, good) == "NOT_TESTABLE")
 
     # Reproducibility: the seed is recorded, so chance is re-runnable.
     ck("R1 is reproducible from its recorded seed",
