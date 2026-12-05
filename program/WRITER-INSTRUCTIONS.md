@@ -377,6 +377,33 @@ not failures.
   labels its environment exactly that way and defers Tier `[A]` to the dual-env gate, which is the right
   posture.
 
+The next three come from round REV-2026-12-05-04, which had no package to review. They come from PR #142 on
+the protocol track, which measured its own Section-2/3 gate and found it cannot be passed. Every figure below
+was recomputed from the committed payload and is exact.
+
+- **A threshold at `1.693x` the maximum attainable value, measured rather than argued.** The gate's statistic
+  `T` correlates with the number of genes a row names at Pearson `0.983` (Spearman `0.946`), while a separate
+  section of the same protocol caps that count at 10% of the gene universe. The `0.95` quantile used as the
+  threshold is `15.1396`; the largest `T` any cap-compliant row achieved is `8.9442`. A row that obeys the cap
+  therefore cannot reach the threshold at all. The writer's own wording, that the two sections *"leave a test
+  row very little chance of passing"*, understates a measured impossibility: **publish the ratio and call it
+  unsatisfiable by construction.** This is the cap-versus-statistic defect already on this list, now confirmed
+  by its own author's measurement instead of by a reviewer's simulation.
+- **Publish a statistic's within-input repeat range beside its threshold.** The same prompt, run four times
+  under identical code and seeds, produced `337`, `1315`, `3009` and `3092` named genes — a **9.2x spread on an
+  unchanged input**. Because the statistic tracks list length at `r = 0.983`, it varies by nearly an order of
+  magnitude on one input, which is wider than the gap between the cap-compliant maximum and the threshold
+  calibrated from 19 rows. A quantile threshold is not interpretable without the repeat variance of the thing
+  it thresholds.
+- **Quantify a disclosed weakness instead of leaving it as a caveat — it usually helps you.** The same
+  package's abandonment criterion compares a median over `120` null pairs against a median over `6` pairs from
+  four draws of a single input, and says so honestly. Bootstrapping the weak side gives a 95% interval of
+  `[0.1325, 0.3466]` for that median, so the threshold ranges over `[0.1192, 0.3119]` — and the null median
+  `0.0783` sits below all of it, so **the verdict does not change anywhere in the interval**. Printing that
+  interval converts an admitted weakness into a measured non-issue. The accompanying sentence, that the
+  criterion *"does not show that the model reads biology, and licenses nothing"*, is exactly right and should
+  not be softened by the stronger estimate.
+
 ## 5. What makes a package strong
 
 Taken from the packages that needed fewest corrections:
@@ -496,7 +523,17 @@ and it has now worked five times.
 **And the round after that, the loop's own rule found nothing to report.** Round `REV-2026-12-05-03` is the
 first in the series where no defect from section 4 reappeared: all four packages answered the previous two
 rounds by number, including instructions written two hours earlier, and all four correctly identified the one
-instruction addressed to the reviewer rather than to them and declined to act on it. The clearest single result of the
+instruction addressed to the reviewer rather than to them and declined to act on it.
+
+**The round after that had no package at all, and the honest report of it is that `#142` answered a standing
+instruction without being asked again.** `12-4` had said the Section-2/3 statistic could not be rescued by
+moving its threshold. Rather than contest it, the writer ran the null calibration, measured `r = 0.983` between
+the statistic and list length, published a threshold at `1.693x` the maximum any cap-compliant row can reach,
+and wrote that the two sections together leave a test row almost no chance of passing. He also disclosed that
+his run exhausted the GPU and **broke another project's scheduled job** — naming the mechanism, naming the
+shared lease he had not taken, and writing "That damage was caused by this run." Neither disclosure was
+required of him and neither helps him. A writer who reports the operational harm his own run caused, in the
+same file as the statistics, is applying this document's standard past the point it asks for. The clearest single result of the
 round is a writer running a corrected test that could only cost him — a cohort-level exact permutation
 replacing an anti-conservative cell-level p — reporting that it moved his statistic from `4.12e-04` to
 `1.000000`, and keeping the superseded number visible rather than deleting it. The reviewer's four near-misses
