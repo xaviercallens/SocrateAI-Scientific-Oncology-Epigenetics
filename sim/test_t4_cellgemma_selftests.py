@@ -21,6 +21,7 @@ MODULES = [
     ("t4_cellgemma_v3.py", "V3 SELF-TEST"),
     ("t4_cellgemma_obs.py", "OBS SELF-TEST"),
     ("t4_cellgemma_obs_cells.py", "OBS-CELLS SELF-TEST"),
+    ("t4_obs_exploratory.py", "EXPLORATORY SELF-TEST"),
 ]
 
 
