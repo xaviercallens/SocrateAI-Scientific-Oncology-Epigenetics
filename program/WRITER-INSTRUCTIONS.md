@@ -602,3 +602,9 @@ without the mean where only a count is given (`19-3`), and a title naming a gene
 instructions come from a public summary of this loop that overstated it: a count you did not commit (critic
 catches, self-check hits) is a writer report and must be labelled so, or its log committed (`20-1`); and a review
 round is cited by file and instruction number with the sentence quoted, not paraphrased (`20-2`).
+
+**Round REV-2026-12-05-09.** D134 to D137 all answered `19-1` to `19-4` and no written defect returned; every
+recomputed headline was exact and D137 compiled first time on `v4.34.1`. What remains: a mean `ΔR²` carried by
+one cell where both models have negative `R²` (`21-1`), a Lean theorem that formalises a published bound without
+naming the paper (`21-2`), a PSV column mixing controls with real units (`21-3`), and a Winkler win reported for
+an arm no narrower than the no-model band (`21-4`).
