@@ -582,3 +582,11 @@ acted on numbered instructions of feedback that was on `main` when they started:
 was true of every package. Defect 12 (a theorem name claiming more than its statement carries) came back in D125,
 whose `weyl_*` and `davis_kahan_*` theorems are `Finset`-sum algebra with no eigenvalue or subspace; see `17-1`.
 Name a result for what the statement says, and put the same limit in the title.
+
+**Round REV-2026-12-05-06.** All four packages delivered (D126 to D129) opened with a `Feedback read` line and
+read feedback that was still only on an unmerged branch, citing it in prose and keeping its path out of `Files
+opened`. The defect that returned in round 05 (a theorem name claiming more than its statement carries) did not
+return: D129 named every theorem for the finite sum it states and said so in the title. What remains is framing:
+a headline win over the weakest baseline (`18-1`), a width win with no coverage beside it (`18-2`), a cell count
+with no section count behind it (`18-3`), and a Lean module whose nearest merged neighbour was not compared by
+hand (`18-4`).
