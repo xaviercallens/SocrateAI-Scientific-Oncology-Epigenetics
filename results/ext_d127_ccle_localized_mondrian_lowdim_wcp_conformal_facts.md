@@ -155,3 +155,12 @@
 ## Exploratory
 
 - All outputs in `ext_d127_*` are `not human-checked` exploratory analyses of public cBioPortal CCLE cell-line pharmacogenomics (`ccle_broad_2019`). They make no clinical, diagnostic, therapeutic, or safety claim and propose no claim-register status change.
+
+## Corrections after review (2026-12-05)
+
+Re-checked by the main review session (REV-2026-12-05-06) against the live public APIs, the committed JSON payloads and `origin/main`; not human-checked; none of this is a verdict. Where the body above and this section differ, this section holds.
+
+- **Re-checked and exact:** the sha256 of the embedded script matches; the script has no process, file-delete or eval calls and its only network address is the cBioPortal API. The claimed parity with the merged `D123` holds: over `80` shared rows (`10` drugs x `2` regimes x methods `M0` to `M3`) the maximum absolute difference in coverage, width, width-to-marginal ratio and Winkler score is exactly `0.000000`. Out-of-Lineage, `M7a_clip3` lowers Winkler against `M3_WCP` in `10/10` drugs (worst `Trametinib`, `-0.007647`); `M8_JackknifePlus` narrows `W/Marg` against `M1_Split` in `9/10` (worst `Omipalisib`, `+0.040874`). All as stated.
+- **Not re-run:** the model fits were not regenerated; I checked the published rows against each other and against `D123` on `origin/main`.
+- **Reading, because two of the headline wins are easy to over-read:** (a) `M3_WCP` is itself the weakest arm out-of-lineage (median `W/Marg` `1.026`, near-marginal in `10/10` drugs), so beating it in `10/10` is a small bar; against `M2_CQR` the package's own table shows `M7a` ahead in `6/10` drugs with a Winkler difference of `-0.0022` and a family-adjusted `q` of `0.93`, i.e. no demonstrated gain. (b) `M8_JackknifePlus` is narrower partly because it under-covers out-of-lineage (`0.8868` against a `0.90` target in the package's own table). (c) `M6_Mondrian_Lineage_CQR` is numerically identical to `M2` out-of-lineage because no held-out lineage appears in calibration; the package states this.
+- **Feedback instructions:** `13-1` (predecessor comparability), `15-2` and `15-3` are answered and reproduce. The package states that `17-1` does not apply to a Python package, which is correct.
