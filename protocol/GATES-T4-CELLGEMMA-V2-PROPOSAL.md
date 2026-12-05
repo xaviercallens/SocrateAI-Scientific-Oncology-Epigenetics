@@ -346,3 +346,18 @@ assumed row generator (not CellGemma behaviour), found:
 The criterion is evaluated and reported **exactly as written**. Raw texts and residuals of every row
 are kept, so another criterion can be computed later; one adopted after seeing these outputs is
 post hoc and must be labelled so.
+
+### 8a. Second window, written 2026-12-05 before the resume call
+
+The first window ended at 02:03:03 UTC on a breach of the session's own 1,000 MiB floor (975 MiB
+free), with 13 of 20 rows on disk. `llama-server` was restored at 02:03:33. Likely cause, from the
+settings rather than measured: 14,912 MiB free at start less the 13,200 MiB PyTorch cap leaves
+1,712 MiB, the CUDA context sits outside the cap, and the caching allocator grows across rows. No
+other compute process was seen on the GPU just after the stop; the `ollama` journal is not readable
+from this account.
+
+A second window opens under the same owner instruction, once, through the runner's
+`--resume-after-breach` path: same frozen code, same output directory, same seeds, with
+`PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True` (allocator behaviour only). The row in flight is
+generated again. If the watchdog fires again, the run stays incomplete. No correlation or criterion
+had been computed or seen: the analysis of 13 rows reports `NOT_EVALUATED`.
