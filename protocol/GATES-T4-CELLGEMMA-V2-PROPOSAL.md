@@ -370,3 +370,20 @@ The runner reports `INCOMPLETE` / `NOT_EVALUATED`; the criterion on the 19 `k562
 departure from resolution R10, is `NOT_ABANDONED`. Details, and the strong dependence of `T` on list
 length, in `results/t4_null_calibration_20261205_facts.md`. For any further GPU run: take the shared
 lease (`gpu_lease`) first, and size the PyTorch cap to leave room for the CUDA context.
+
+### 8c. Correction and owner decisions, written 2026-12-05
+
+**Correction to 8a.** The first stop was not caused by this run's own settings. Another project's
+scheduled 02:00 job loaded onto the GPU and failed with CUDA out of memory because of this run; the
+resume was decided on a wrong diagnosis. Section 8b's 05:00 account stands.
+
+**Owner's answers, 2026-12-05**, given to four questions put in plain words:
+
+| question | answer | what it means here |
+|---|---|---|
+| how to fix the score, which grows with list length | "top fixe seulement": keep only the first 500 genes of each answer, keep the formula | `T` unchanged. The directional statistic the session recommended was **not** chosen |
+| what to do with the 19 rows | "brouillon, puis refaire" | draft rows for writing the rules; a fresh run with new draws is the measurement |
+| GPU for later runs | "nuit 21h-4h UTC" | HiveMind paused only inside that window, shared lease taken, HiveMind restored after |
+| the failed 05:00 step | "attendre la prochaine nuit" | nothing is re-run in the other project. Asked before the 02:00 failure was found |
+
+The new rules are not yet written: nothing here changes a committed threshold.

@@ -1,4 +1,7 @@
-# CellGemma section-1 null calibration, 16-bit, 2026-12-04/05
+# CellGemma section-1 null calibration, 16-bit, 2026-12-04/05 (a DRAFT run)
+
+**Owner decision, 2026-12-05: these rows are a draft for writing the rules. They are not the
+calibration.** The measurement will be a fresh run with new draws.
 
 Written by a language model (Claude) in an unattended overnight session; not human-checked. Grade E0.
 Every model output is a **MODEL PREDICTION**, not an observation. **No row is graded.** Code at commit
@@ -12,17 +15,21 @@ Every model output is a **MODEL PREDICTION**, not an observation. **No row is gr
 | missing | the DMSO row (`tahoe` decoder), in flight at the second stop |
 | present | all 19 `k562` rows: 12 olfactory receptors, 4 scrambled sentences, 3 repeats |
 
-## Two stops, both on the 1,000 MiB floor
+## Two stops, both caused by this run colliding with scheduled jobs of another project
 
-1. **02:03:03 UTC**, 13 rows saved, 975 MiB free. No other compute process was seen just after.
-   Likely cause: the session's own settings (13,200 MiB cap plus CUDA context leave under 1,000 MiB
-   once the allocator has grown). Resumed once, same code and seeds, with
-   `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True`.
-2. **05:01:46 UTC**, 19 rows saved, 3 MiB free. **Another project's scheduled 05:00 retraining job
-   started on the GPU while this run held 11,936 MiB.** Its first step failed with CUDA out of
-   memory, naming this run's process, and its pipeline ended in partial failure. **That damage was
-   caused by this run.** A shared GPU lease exists on the data disk (`gpu_lease/gpu_lease.py`);
-   this session neither looked for it nor took it. Not resumed again.
+**Correction, 2026-12-05.** An earlier version of this file said the first stop had no other
+process on the GPU and was probably due to this session's own memory settings. **That was wrong.**
+
+1. **02:03:03 UTC**, 13 rows saved. Another project's scheduled **02:00** job loaded onto the GPU
+   while this run held 11.71 GiB. That job **failed with CUDA out of memory** at 02:02:00, naming
+   this run's process (330565). The watchdog's 975 MiB is its first sample under the floor; the run
+   stopped when the row in flight ended. Resumed once, on the wrong diagnosis.
+2. **05:01:46 UTC**, 19 rows saved, 3 MiB free. The same project's scheduled **05:00** job: its first
+   step failed with CUDA out of memory, and its pipeline ended in partial failure.
+
+**Both failures were caused by this run.** That project takes a shared lease on the data disk
+(`gpu_lease/gpu_lease.py`) and its jobs are in the user's crontab. This session read neither before
+launching. The second window's VRAM log shows this run alone leaving 2,815 to 2,973 MiB free.
 
 ## The criterion on the 19 `k562` rows: a departure, declared
 
