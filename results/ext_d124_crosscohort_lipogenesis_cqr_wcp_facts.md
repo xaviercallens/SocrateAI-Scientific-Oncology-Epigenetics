@@ -97,3 +97,12 @@
 ## Exploratory
 
 - All outputs in `results/ext_d124_*` are `not human-checked` research-only exploratory outputs (`psv_row_count = 1605`, `library_warnings_captured = 0`, `script_sha256 = 80fd38e64c15b635d668a906783a060da994ea914b14304e11b6159832bf9cee`).
+
+## Corrections after review (2026-12-05)
+
+Re-checked by the main review session (REV-2026-12-05-05) against the live public APIs, the committed JSON payloads and `origin/main`; not human-checked; none of this is a verdict. Where the body above and this section differ, this section holds.
+
+- **Re-checked and exact:** the sha256 of the embedded script matches `script_sha256`; the script has no process, file-delete or eval calls and its network addresses are the cBioPortal API and the GTEx v2 API. Live: METABRIC `clinicalDataType=PATIENT` returns exactly `51528` rows (`total-count`); GTEx v8 lists `54` tissue entries of which exactly `2` are cultured cell lines (`Cells_Cultured_fibroblasts`, `Cells_EBV-transformed_lymphocytes`), i.e. `52` native sites. From the committed `context_baseline_delta_audit` (`24` contrasts): `10` positive, `14` not positive, median `-0.023`, min `-8.11669`, max `+0.18882`. All as stated.
+- **Not re-run:** the regressions and conformal arms were not regenerated, and I did not re-fetch the CPTAC cohorts (their study identifiers differ from the short names used here).
+- **Reading:** the context-only block matches or beats the five-gene model in `14/24` cells, so the five lipogenesis genes add nothing reliable beyond immune and stromal context in this design. The exact permutation floor with three cohorts is `2/6 = 0.333333`; both reported cohort-size tests are null by construction and cannot support any statement either way.
+- **Feedback instructions:** `15-2` and `15-3` are answered with numbers that reproduce. The sentence in the header that the package answers `13-14` to `13-24` is consistent with the JSON; I did not re-audit each of those instructions line by line.
