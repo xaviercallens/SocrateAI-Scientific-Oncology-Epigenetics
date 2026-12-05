@@ -31,6 +31,12 @@ the GPU machine against the model card of the pinned commit, then committed befo
   the ten reference perturbations must come from CPU (slow) or from a larger GPU. Until it exists, every T4 output
   is labelled *unverified quantisation*.
 
+**Correction, 2026-12-05 (owner-approved).** The two statements above about the T4 were wrong in practice. PR #142
+ran the 16-bit model on the T4 holding about 11.7 GiB (not "does not fit"), and its fidelity gate **ran and
+failed** (r 0.359 against the 0.95 required). The "cannot be run on the T4 alone" consequence is therefore
+withdrawn: the gate can be run, and it did not pass. The arithmetic in this section stays as a computed lower
+bound, not a measurement.
+
 ## 3. Rules fixed before the run (method v2)
 
 1. **Data kind stated first (M1).** Every output file opens with: MODEL PREDICTION, model id and commit,
