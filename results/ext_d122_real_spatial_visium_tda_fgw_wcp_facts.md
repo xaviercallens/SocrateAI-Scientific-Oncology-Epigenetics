@@ -73,3 +73,12 @@
 ## Exploratory
 
 - All outputs in `ext_d122_*` are `not human-checked` exploratory analyses of public human HER2+ breast cancer spatial transcriptomics (Andersson et al. 2021, Zenodo `4751624` / `almaan/her2st`). They make no clinical, diagnostic, prognostic, or therapeutic claim and propose no claim-register status change.
+
+## Corrections after review (2026-12-05)
+
+Re-checked by the main review session (REV-2026-12-05-05) against the live public APIs, the committed JSON payloads and `origin/main`; not human-checked; none of this is a verdict. Where the body above and this section differ, this section holds.
+
+- **Re-checked and exact:** the sha256 of the embedded script matches `embedded_script_sha256`; the script contains no process, file-delete or eval calls and its only network address is `raw.githubusercontent.com/almaan/her2st`; the her2st commit `85df7411b987a7dec3feff9718b869a7a82091ec` exists upstream (committed 2022-11-27); `3481 - 324 = 3157` supervised spots. From the summary PSV: `S4` beats `S1` in `6/8` donors, worst donor `F` (`0.395739` vs `0.321062`, delta `-0.074677`); `S5` beats `S4` in `1/8`, worst donor `A` (delta `-0.119117`); pooled `S1` macro-F1 `0.468039`. All as stated.
+- **Not re-run:** I did not re-download the Zenodo archive or re-run the pipeline, so the per-donor F1 values are checked for consistency with the committed PSV, not regenerated.
+- **Reading:** with 8 donors the exact donor-unit permutation and Wilcoxon floors (`0.007812`) leave little power; the FGW-versus-F1 association (`rho = +0.071429`, exact two-sided `p = 0.881994`) is a null result and should be read as one. The `6/40` vacuous WCP cells and the donor-level coverage range for `S4` (`0.7734` to `1.0000`) are the stronger finding than any pooled coverage figure.
+- **Feedback instructions:** `15-2` and `15-3` are answered with measured numbers that reproduce. This package is the first to publish the complement count and the worst donor beside the positive count for every contrast, as `15-2` asked.
