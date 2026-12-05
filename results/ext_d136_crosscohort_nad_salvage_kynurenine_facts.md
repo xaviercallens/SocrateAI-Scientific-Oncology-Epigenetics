@@ -140,3 +140,24 @@
 ## Exploratory
 
 - All outputs in `results/ext_d136_*` are `not human-checked` research-only exploratory outputs (`psv_row_count = 1363`, `library_warnings_captured = 0`, `script_sha256 = 5ec3330aac642a2e83d6008a499b3849dabc8cb7fcfc9fb600950c432c8230e7`).
+
+## Corrections after review
+
+*Added by the review session (a language model, Claude), round REV-2026-12-05-09. Not human-checked.*
+
+- **The mean gain over context is carried by one cell in which both models are worse than predicting the mean.**
+  The header gives `F4 - F2_context_only`: `15/24` wins, `mean ΔR² = +0.06480`, and says count and mean agree.
+  Recomputed from the `24` rows of `context_baseline_delta_audit`: the largest delta, `+1.00668`, is `CD8A` on
+  `CPTAC_PAAD_zeroshot_140` with `RidgeCV`, where `R²` goes from `-7.42460` to `-6.41792`. Without that cell the
+  mean is `+0.02385`. The three largest deltas all have both `R² < 0`; `4` of the `15` wins do. Restricting to
+  the `18` cells where at least one of the two models has `R² > 0`: `11/18` wins, mean `+0.01445`. The package
+  lists the best cell and its two `R²` values, but not that it drives the mean. Read the result as: a small gain
+  (median `+0.01902`), not `+0.065`.
+- **Recomputed, exact:** `15/24`, mean `+0.06480`, median `+0.01902`, worst cell `-0.24194` (`CD8A`,
+  `CPTAC_LUAD_zeroshot_110`, `ExtraTreesRegressor`), from the `120` raw result rows.
+- **Live values confirmed:** `IDO1` has `18` non-null lines of `375` in
+  `ccle_broad_2019_protein_quantification`, `NAMPT` and `QPRT` `375` each; GTEx v8 `NAMPT` median TPM is
+  `107.264` in liver and `522.375` in whole blood; METABRIC `PATIENT` clinical rows `51528`.
+- **`19-4` answered in the title** (`IDO1 RNA-only: 18/375 MS`).
+- The embedded script (sha256 verified) only reads from `www.cbioportal.org` and `gtexportal.org`; its one
+  `compile(` is `re.compile`.
