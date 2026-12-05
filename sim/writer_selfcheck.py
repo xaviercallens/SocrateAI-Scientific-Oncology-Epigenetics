@@ -24,6 +24,13 @@ FORBIDDEN = ("validated", "validation", "frozen", "pre-registered", "pre-registr
 DANGEROUS_LEAN = ("#eval", "run_cmd", "IO ", "unsafe ", "extern", "implemented_by", "elab ", "macro ",
                   "syntax ", "initialize", "set_option", "native_decide", "axiom ", "sorry", "admit")
 NET = ("requests", "urllib", "http.client", "httpx", "socket", "cbioportal", "urlopen")
+# Threshold of the Lean similarity screen, set from measurement rather than taste, and weak enough that the
+# docstring says so. Flags raised at 0.66, against what full manual review of the same module found:
+#   D89  10 of 20 flagged, 11 real duplicates      D93  2 of 20 flagged, 0 real
+#   D97  12 of 20 flagged, 2 real (both flagged, at 0.78; at a 0.80 threshold both were missed)
+# So: poor precision, useful recall only once the threshold is this low, and a flag list that can reach half
+# the module. It ranks what to read first; it never shows that a module is free of duplicates.
+SIMILARITY_LEAD = 0.66
 
 
 def sh(args):
@@ -196,9 +203,10 @@ def check_lean(key, src):
                 j = jaccard(st, ps)
                 if j > best:
                     best, who = j, pn
-            if best >= 0.80:
-                warn.append(f"Lean theorem {nm} is {best:.2f} similar to {who}, already merged on main: "
-                            "a renamed restatement is a duplicate")
+            if best >= SIMILARITY_LEAD:
+                warn.append(f"Lean theorem {nm} resembles {who} ({best:.2f}), already merged on main: a lead to "
+                            "read by hand, not a duplicate. Measured on D85 to D97 this screen has poor "
+                            "precision and partial recall: read the nearest prior modules yourself.")
     if names:
         dup = [n for n in names if n in prior]
         for n in dup:
@@ -337,6 +345,14 @@ def main():
         return 0 if selftest() else 1
     texts = {}
     if a.branch:
+        # accept a plain branch name as well as origin/<name>: a writer who has just pushed
+        # often has no local ref, and two reviewers of round 07 lost time to this.
+        ref = a.branch
+        if sh(["git", "rev-parse", "--verify", "--quiet", f"{ref}^{{commit}}"]).returncode != 0:
+            if sh(["git", "rev-parse", "--verify", "--quiet", f"origin/{ref}^{{commit}}"]).returncode == 0:
+                ref = f"origin/{ref}"
+                print(f"note: no local ref {a.branch}; using {ref}")
+        a.branch = ref
         r = sh(["git", "diff", "--name-only", f"origin/main...{a.branch}"])
         if r.returncode != 0:
             print("cannot read branch:", r.stderr.strip())
