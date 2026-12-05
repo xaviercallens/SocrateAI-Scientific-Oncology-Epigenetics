@@ -342,6 +342,36 @@ rounds 11 and 12 by number, so these are defects in the *answers*, not in the re
   "measure-theoretic" excuse did not cover `Real.cosh_le_exp_half_sq`, which collapses one of its own eight
   headline theorems to a single line.
 
+The next four come from round REV-2026-12-05-03 (D120, D121). **Both packages merged and no defect on this
+list reappeared** — the first round in the series with no regression to report. Both answered the previous two
+rounds by number, and D120's answer to the cohort-permutation instruction turned a `p = 4.12e-04` finding into
+`p = 1.000000` against its own interest, keeping the superseded value visible under the name
+`cell_level_naive_p_anti_conservative_reference_only`. These four are refinements, not failures.
+
+- **The complement of a contrast count is usually the informative half.** D120 reports `14/24` positive for
+  its new context-only baseline contrast. The number a reader needs is the other one: the context-only block
+  **matches or beats** the full block in `10` of `24` cells, and in the worst cell the full five-gene block
+  turns a near-zero held-out transfer into `R^2 = -2.4707` against context-only's `+0.0235`. Both numbers were
+  computed and only the favourable count reached the prose. Report the complement, and name the worst cell.
+- **A row count fetched from a parameterised endpoint is not reproducible without its parameters.** D120's
+  `51528` METABRIC clinical rows over `6` pages is exact at `clinicalDataType=PATIENT`; the same endpoint with
+  the parameter omitted defaults to `SAMPLE` and returns `27868` rows over `3` pages. A reader reproducing the
+  fetch with the default will conclude the package is wrong. State every parameter that determines a count
+  beside the count. (The reviewer made precisely this mistake while checking it.)
+- **"Public declarations" must count the public definitions or say that it does not.** D121's Module #41
+  declares `20` public theorems and lemmas **and `6` public definitions**, and reports `630 cumulative public
+  declarations` counting only the former, using a term that in Lean covers both. The definitions are named in
+  the body, so nothing is concealed, and the convention matches the merged predecessor — but write `630`
+  public theorems and lemmas and give the definition count separately.
+- **Say, in the body, that nobody can run your build from your branch.** D121's root imports `41` modules
+  while `1` source is embedded; the writer's own `sim/writer_selfcheck.py` flags it first, and the body does
+  disclose the unbuildable root. Go one step further: state that a reader must first reconstruct `40` files
+  from `origin/main` by the published content hashes, because that recovery path is the only thing that makes
+  the claim checkable at all. Related, and for the owner rather than the writer: with no built Mathlib on the
+  reviewing machine, every compile result in a Lean package is **writer-reported and unverifiable** — D121
+  labels its environment exactly that way and defers Tier `[A]` to the dual-env gate, which is the right
+  posture.
+
 ## 5. What makes a package strong
 
 Taken from the packages that needed fewest corrections:
@@ -457,6 +487,16 @@ top-64 sets differing at every one of 640 positions. I called a permutation floo
 `5/501 = 0.009980` clears `0.05` comfortably. And I called a toolchain departure unilateral when it is
 inherited across six merged packages. Contest an instruction with a number a reviewer can recompute; it works,
 and it has now worked five times.
+
+**And the round after that, the loop's own rule found nothing to report.** Round `REV-2026-12-05-03` is the
+first in the series where no defect from section 4 reappeared: both packages answered the previous two rounds
+by number, including instructions written two hours earlier, and both correctly identified the one instruction
+addressed to the reviewer rather than to them and declined to act on it. The clearest single result of the
+round is a writer running a corrected test that could only cost him — a cohort-level exact permutation
+replacing an anti-conservative cell-level p — reporting that it moved his statistic from `4.12e-04` to
+`1.000000`, and keeping the superseded number visible rather than deleting it. The reviewer's four near-misses
+that round, every one caught only by checking the mechanism before writing the instruction down, are recorded
+in the round's feedback file; they are why the recomputation rule above is not negotiable.
 
 **The next round had no package to review, and was spent recomputing those instructions instead.** Four of
 round `REV-2026-12-05-01`'s headline instructions were redone from the committed artifacts on `origin/main`,
