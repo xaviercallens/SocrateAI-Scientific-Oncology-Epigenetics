@@ -1,0 +1,3556 @@
+{
+  "loop_id": "ext/D129-lean4-finite-weighted-conformal-shift",
+  "rule_commit_seen": "ee9398031b809164a5d884e7a37cb856aa10c1b4",
+  "status": "not human-checked",
+  "research_only_statement": "Abstract finite-sum mathematical formalization over Finset and R in Lean 4 (writer-reported leanprover/lean4:v4.36.0). No measure space, Radon-Nikodym density, or probabilistic exchangeability is assumed; makes zero empirical, biological, or clinical claims; zero NHANES access.",
+  "prior_modules_note": "All 42 prior .lean modules match merged D125 on origin/main byte-for-byte via SHA-256. Because only Module #43 is embedded verbatim in this branch JSON while SocrateAI.lean imports all 43 modules, a reader must reconstruct the 42 prior files from origin/main before running the root build.",
+  "library_summary": {
+    "toolchain_writer_reported": "leanprover/lean4:v4.36.0",
+    "compile_verification_status": "writer_reported_single_env_v4_36_0_designed_for_v4_34_1_compatibility",
+    "toolchain_inherited_from_packages": [
+      "D97",
+      "D101",
+      "D105",
+      "D109",
+      "D113",
+      "D117",
+      "D121",
+      "D125"
+    ],
+    "root_lean_toolchain_on_origin_main": false,
+    "lake_build_exit_code": 0,
+    "lake_build_incremental_seconds_writer_reported": 18.892,
+    "module43_standalone_seconds_writer_reported": 6.645,
+    "root_imports_count": 43,
+    "prior_42_merged_main_modules_byte_identical": true,
+    "total_modules": 43,
+    "prior_public_theorems_and_lemmas": 650,
+    "module43_public_theorems_and_lemmas": 20,
+    "total_public_theorems_and_lemmas": 670,
+    "total_public_theorems_and_lemmas_checked": 670,
+    "prior_public_definitions": 184,
+    "module43_public_definitions": 6,
+    "total_public_definitions": 190,
+    "module43_public_definition_names": [
+      "wcpTotal",
+      "wcpCalMass",
+      "wcpTestMass",
+      "wcpWeightedCDF",
+      "clipWeight",
+      "wcpCalL1Slack"
+    ],
+    "module43_substantive_independent_results": 9,
+    "module43_short_foundational_or_corollaries": 11,
+    "module43_warnings": 0,
+    "module43_errors": 0,
+    "module43_contains_norm_num": false,
+    "module43_contains_sorry_or_admit": false,
+    "module43_contains_private_decl": false,
+    "module43_contains_forbidden_tokens_in_comments": false,
+    "kernel_controls_passed": "4/4",
+    "tier_a_promotion_note": "Tier [A] promotion requires dual-env sim/lean_gate_file.py verification and owner approval."
+  },
+  "mathlib4_statement_search_13_12": {
+    "mathlib_rev": "v4.36.0",
+    "unimported_mathlib_counterparts": [
+      {
+        "mathlib_module": "Mathlib.Algebra.Order.Chebyshev",
+        "symbols": [
+          "sq_sum_le_card_mul_sum_sq"
+        ],
+        "affected_module43_decls": [
+          "finset_bounded_weights_ess_sandwich"
+        ],
+        "classification_applied": "directly invoked for upper bound <= |s| while proving the new bounded-ratio (m/M)^2 * |s| lower bound"
+      },
+      {
+        "mathlib_module": "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "symbols": [
+          "Finset.abs_sum_le_sum_abs"
+        ],
+        "affected_module43_decls": [
+          "finset_wcp_perturbed_weight_cdf_slack"
+        ],
+        "classification_applied": "directly invoked as intermediate triangle-inequality step"
+      },
+      {
+        "mathlib_module": "Mathlib.Probability.CDF / Mathlib.Probability.Density",
+        "symbols": [
+          "ProbabilityTheory.cdf",
+          "MeasureTheory.HasPDF"
+        ],
+        "affected_module43_decls": [
+          "wcpWeightedCDF",
+          "finset_wcp_cdf_threshold_unattainable_iff"
+        ],
+        "classification_applied": "measure-theoretic counterparts; Module #43 strictly formalizes finite-sum Finset/R CDF threshold-attainment algebra (17-1)"
+      }
+    ],
+    "absent_from_mathlib_v4_36_0": [
+      "Finite-sum (n+1)-point weighted CDF threshold-unattainability equivalence (wcpTestMass > alpha iff (alpha/(1-alpha))*sum(w) < wTest)",
+      "Two-sided weight-clipping real-threshold attainment criterion hi/lo <= (alpha/(1-alpha))*|s|",
+      "Multiplicative weight perturbation propagation (2*eps)/(1-eps) to normalized calibration L1 slack",
+      "Bounded-ratio Kish effective sample size lower floor (m/M)^2 * |s| and exact 1/(1+cvSq) dispersion bridge"
+    ]
+  },
+  "prior_diff_and_declaration_audit": {
+    "uniform_inspection_floor_both_columns": 0.4,
+    "selfcheck_statement_lead_threshold": 0.66,
+    "top_k_published_per_column": 3,
+    "n_recoverable_total_on_origin_main": 42,
+    "n_distinct_origin_packages_prior_42": 30,
+    "n_prior_public_theorems_scanned_all_42": 650,
+    "n_prior_public_definitions_all_42": 184,
+    "n_prior_private_helpers_excluded": 3,
+    "d49_comment_only_hash_note": "Merged D49 comment-only hash difference (b6f60281 merged vs c3d0f1ac audited) noted neutrally; all 42 prior modules match merged D125 on origin/main byte-for-byte.",
+    "statement_leads_ge_066": [
+      {
+        "theorem": "finset_bounded_weights_ess_sandwich",
+        "classification": "substantive_independent",
+        "proof_lines": 38,
+        "top_statement_jaccard": 0.7727,
+        "top3_stmt_matches_42": [
+          {
+            "prior_theorem": "kl_finset_log_sum_ineq",
+            "prior_module": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+            "statement_jaccard": 0.7727,
+            "rank": 1
+          },
+          {
+            "prior_theorem": "weighted_meta_auroc_lower_bound",
+            "prior_module": "SocrateAI/PairedWilcoxonAndExhaustionBounds.lean",
+            "statement_jaccard": 0.7619,
+            "rank": 2
+          },
+          {
+            "prior_theorem": "gpucb_cumulative_regret_sq_bound",
+            "prior_module": "SocrateAI/OptimalTransportBrierAndGPUCB.lean",
+            "statement_jaccard": 0.75,
+            "rank": 3
+          }
+        ],
+        "concrete_reading": "Establishes the quantitative bounded-ratio lower bound `(m/M)^2 * |s|` on Kish ESS `(∑ w)^2 / ∑ w^2` alongside Mathlib's `≤ |s|` upper bound (strictly extending Module #37's `1 ≤ effDim ≤ |s|`, and distinct from `kl_finset_log_sum_ineq`)."
+      },
+      {
+        "theorem": "finset_wcp_uniform_weights_reduction",
+        "classification": "short_lemma_or_corollary",
+        "proof_lines": 25,
+        "top_statement_jaccard": 0.7407,
+        "top3_stmt_matches_42": [
+          {
+            "prior_theorem": "weightedCoverage_uniform_eq_empirical",
+            "prior_module": "SocrateAI/ConformalAndEffectiveDimension.lean",
+            "statement_jaccard": 0.7407,
+            "rank": 1
+          },
+          {
+            "prior_theorem": "weightedCoverage_bounds",
+            "prior_module": "SocrateAI/ConformalAndEffectiveDimension.lean",
+            "statement_jaccard": 0.5714,
+            "rank": 2
+          },
+          {
+            "prior_theorem": "jsDiv_symm_and_nonneg",
+            "prior_module": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+            "statement_jaccard": 0.5714,
+            "rank": 3
+          }
+        ],
+        "concrete_reading": "Reduces `(n+1)`-point test-augmented weights to `1/(|s|+1)` and `|filter|/(|s|+1)` (unlike Module #37's calibration-only `|filter|/|s|`); conservatively classified `short_lemma_or_corollary`."
+      },
+      {
+        "theorem": "finset_wcp_cal_and_test_mass_bounds",
+        "classification": "short_lemma_or_corollary",
+        "proof_lines": 23,
+        "top_statement_jaccard": 0.7391,
+        "top3_stmt_matches_42": [
+          {
+            "prior_theorem": "jsDiv_symm_and_nonneg",
+            "prior_module": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+            "statement_jaccard": 0.7391,
+            "rank": 1
+          },
+          {
+            "prior_theorem": "convex_diffusion_oscillation_contraction",
+            "prior_module": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+            "statement_jaccard": 0.7083,
+            "rank": 2
+          },
+          {
+            "prior_theorem": "gibbs_inequality_discKL_nonneg",
+            "prior_module": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+            "statement_jaccard": 0.6957,
+            "rank": 3
+          }
+        ],
+        "concrete_reading": "Bounds both `(n+1)`-point `wcpCalMass` and `wcpTestMass` in `[0, 1]` and equates calibration sum to `1 - wcpTestMass`; already classified `short_lemma_or_corollary`."
+      },
+      {
+        "theorem": "finset_clipped_weights_ess_guarantee",
+        "classification": "short_lemma_or_corollary",
+        "proof_lines": 3,
+        "top_statement_jaccard": 0.7273,
+        "top3_stmt_matches_42": [
+          {
+            "prior_theorem": "effDim_le_card",
+            "prior_module": "SocrateAI/ConformalAndEffectiveDimension.lean",
+            "statement_jaccard": 0.7273,
+            "rank": 1
+          },
+          {
+            "prior_theorem": "kl_finset_log_sum_ineq",
+            "prior_module": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+            "statement_jaccard": 0.6957,
+            "rank": 2
+          },
+          {
+            "prior_theorem": "weighted_meta_auroc_lower_bound",
+            "prior_module": "SocrateAI/PairedWilcoxonAndExhaustionBounds.lean",
+            "statement_jaccard": 0.6818,
+            "rank": 3
+          }
+        ],
+        "concrete_reading": "Specializes the bounded-ratio ESS sandwich to two-sided clipped weights `clipWeight lo hi`; conservatively classified `short_lemma_or_corollary`."
+      },
+      {
+        "theorem": "finset_ess_cv_identity_and_clipped_wcp_bridge",
+        "classification": "substantive_independent",
+        "proof_lines": 35,
+        "top_statement_jaccard": 0.72,
+        "top3_stmt_matches_42": [
+          {
+            "prior_theorem": "dobrushin_factor_bounds",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "statement_jaccard": 0.72,
+            "rank": 1
+          },
+          {
+            "prior_theorem": "kl_finset_log_sum_ineq",
+            "prior_module": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+            "statement_jaccard": 0.6957,
+            "rank": 2
+          },
+          {
+            "prior_theorem": "lower_progenitor_loading_creates_negative_bulk_association",
+            "prior_module": "SocrateAI/PairedWilcoxonAndExhaustionBounds.lean",
+            "statement_jaccard": 0.6818,
+            "rank": 3
+          }
+        ],
+        "concrete_reading": "Unites the exact squared-CV identity `ESS = |s| / (1 + cvSq)` with simultaneous clipped-ESS floor and finite conformal threshold attainment; prior matches share only real-ratio hypotheses."
+      },
+      {
+        "theorem": "finset_wcp_cdf_le_one_sub_test_mass",
+        "classification": "short_lemma_or_corollary",
+        "proof_lines": 15,
+        "top_statement_jaccard": 0.6957,
+        "top3_stmt_matches_42": [
+          {
+            "prior_theorem": "weightedCoverage_bounds",
+            "prior_module": "SocrateAI/ConformalAndEffectiveDimension.lean",
+            "statement_jaccard": 0.6957,
+            "rank": 1
+          },
+          {
+            "prior_theorem": "jsDiv_symm_and_nonneg",
+            "prior_module": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+            "statement_jaccard": 0.625,
+            "rank": 2
+          },
+          {
+            "prior_theorem": "finset_universal_safety_margin_gt_one",
+            "prior_module": "SocrateAI/HealthyOrganSafetyMarginAndExclusivity.lean",
+            "statement_jaccard": 0.6087,
+            "rank": 3
+          }
+        ],
+        "concrete_reading": "Bounds the test-augmented weighted CDF by `1 - wcpTestMass` (strictly `< 1` when `wTest > 0`), unlike Module #37's `[0, 1]` bound; conservatively classified `short_lemma_or_corollary`."
+      }
+    ],
+    "statement_leads_040_to_065_inspected": [
+      {
+        "theorem": "finset_wcp_test_mass_strict_mono_in_wTest",
+        "classification": "substantive_independent",
+        "proof_lines": 14,
+        "top_statement_jaccard": 0.6522,
+        "top3_stmt_matches_42": [
+          {
+            "prior_theorem": "weighted_meta_auroc_lower_bound",
+            "prior_module": "SocrateAI/PairedWilcoxonAndExhaustionBounds.lean",
+            "statement_jaccard": 0.6522,
+            "rank": 1
+          },
+          {
+            "prior_theorem": "ridge_shrinkage_norm_and_residual_bounds",
+            "prior_module": "SocrateAI/SpectralPerturbationAndRKHS.lean",
+            "statement_jaccard": 0.6429,
+            "rank": 2
+          },
+          {
+            "prior_theorem": "convex_diffusion_oscillation_contraction",
+            "prior_module": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+            "statement_jaccard": 0.64,
+            "rank": 3
+          }
+        ],
+        "concrete_reading": "Establishes the exact closed-form test-mass increment `(w₂ - w₁) * (∑ w) / (T₁ * T₂)` and strict monotonicity; prior matches share only real-ratio inequality binders."
+      },
+      {
+        "theorem": "finset_wcp_cdf_test_weight_sensitivity",
+        "classification": "substantive_independent",
+        "proof_lines": 30,
+        "top_statement_jaccard": 0.64,
+        "top3_stmt_matches_42": [
+          {
+            "prior_theorem": "weightedCoverage_monotone",
+            "prior_module": "SocrateAI/ConformalAndEffectiveDimension.lean",
+            "statement_jaccard": 0.64,
+            "rank": 1
+          },
+          {
+            "prior_theorem": "weighted_meta_auroc_lower_bound",
+            "prior_module": "SocrateAI/PairedWilcoxonAndExhaustionBounds.lean",
+            "statement_jaccard": 0.625,
+            "rank": 2
+          },
+          {
+            "prior_theorem": "ridge_shrinkage_norm_and_residual_bounds",
+            "prior_module": "SocrateAI/SpectralPerturbationAndRKHS.lean",
+            "statement_jaccard": 0.6207,
+            "rank": 3
+          }
+        ],
+        "concrete_reading": "Establishes the exact test-weight multiplicative scaling law and drop identity for `wcpWeightedCDF` when `w₁ ≤ w₂`; no prior module formalizes test-weight sensitivity of weighted CDFs."
+      },
+      {
+        "theorem": "finset_wcp_simplex_sum_eq_one",
+        "classification": "short_lemma_or_corollary",
+        "proof_lines": 4,
+        "top_statement_jaccard": 0.6364,
+        "top3_stmt_matches_42": [
+          {
+            "prior_theorem": "discKL_eq_zero_iff_eq_on_support",
+            "prior_module": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+            "statement_jaccard": 0.6364,
+            "rank": 1
+          },
+          {
+            "prior_theorem": "gibbs_inequality_discKL_nonneg",
+            "prior_module": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+            "statement_jaccard": 0.6364,
+            "rank": 2
+          },
+          {
+            "prior_theorem": "jsDiv_symm_and_nonneg",
+            "prior_module": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+            "statement_jaccard": 0.6087,
+            "rank": 3
+          }
+        ],
+        "concrete_reading": "Establishes exact (n+1)-point simplex normalization `(∑ wcpCalMass) + wcpTestMass = 1` over `wcpTotal`; prior matches share generic `Finset` sum/positivity binders on KL/divergence objects."
+      },
+      {
+        "theorem": "finset_wcp_cdf_threshold_unattainable_iff",
+        "classification": "substantive_independent",
+        "proof_lines": 25,
+        "top_statement_jaccard": 0.6071,
+        "top3_stmt_matches_42": [
+          {
+            "prior_theorem": "weightedCoverage_bounds",
+            "prior_module": "SocrateAI/ConformalAndEffectiveDimension.lean",
+            "statement_jaccard": 0.6071,
+            "rank": 1
+          },
+          {
+            "prior_theorem": "csiszarKL_fenchel_variational_bound",
+            "prior_module": "SocrateAI/FDivergenceAndLeCamDuality.lean",
+            "statement_jaccard": 0.5938,
+            "rank": 2
+          },
+          {
+            "prior_theorem": "weighted_meta_auroc_lower_bound",
+            "prior_module": "SocrateAI/PairedWilcoxonAndExhaustionBounds.lean",
+            "statement_jaccard": 0.5926,
+            "rank": 3
+          }
+        ],
+        "concrete_reading": "Formalizes the exact finite-sum threshold-unattainability equivalence `α < wcpTestMass ↔ (α/(1-α)) * ∑ w < wTest` and universal bound `∀ q : ℝ, wcpWeightedCDF < 1 - α`; prior matches share only `Finset` non-negativity binders."
+      },
+      {
+        "theorem": "finset_wcp_scale_invariance",
+        "classification": "short_lemma_or_corollary",
+        "proof_lines": 18,
+        "top_statement_jaccard": 0.5909,
+        "top3_stmt_matches_42": [
+          {
+            "prior_theorem": "weightedCoverage_shift_scale_invariant",
+            "prior_module": "SocrateAI/ConformalAndEffectiveDimension.lean",
+            "statement_jaccard": 0.5909,
+            "rank": 1
+          },
+          {
+            "prior_theorem": "discKL_self_eq_zero",
+            "prior_module": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+            "statement_jaccard": 0.5455,
+            "rank": 2
+          },
+          {
+            "prior_theorem": "mhOR_strict_between",
+            "prior_module": "SocrateAI/GeneralKStratumMH.lean",
+            "statement_jaccard": 0.5417,
+            "rank": 3
+          }
+        ],
+        "concrete_reading": "Extends positive scale invariance to the test-augmented `(w, wTest)` triple (`wcpCalMass`, `wcpTestMass`, `wcpWeightedCDF`); conservatively classified `short_lemma_or_corollary`."
+      },
+      {
+        "theorem": "finset_wcp_multiplicative_weight_l1_bound",
+        "classification": "substantive_independent",
+        "proof_lines": 69,
+        "top_statement_jaccard": 0.5758,
+        "top3_stmt_matches_42": [
+          {
+            "prior_theorem": "davis_kahan_sin_sq_residual_bound",
+            "prior_module": "SocrateAI/SpectralPerturbationAndRKHS.lean",
+            "statement_jaccard": 0.5758,
+            "rank": 1
+          },
+          {
+            "prior_theorem": "ridge_shrinkage_norm_and_residual_bounds",
+            "prior_module": "SocrateAI/SpectralPerturbationAndRKHS.lean",
+            "statement_jaccard": 0.5625,
+            "rank": 2
+          },
+          {
+            "prior_theorem": "davis_kahan_perturbed_operator_transfer",
+            "prior_module": "SocrateAI/SpectralPerturbationAndRKHS.lean",
+            "statement_jaccard": 0.5588,
+            "rank": 3
+          }
+        ],
+        "concrete_reading": "Propagates multiplicative weight perturbation `(1-ε)w ≤ wHat ≤ (1+ε)w` through self-normalization into the explicit `(2*ε)/(1-ε)` calibration `L1` bound."
+      },
+      {
+        "theorem": "finset_clipped_test_mass_upper_bound",
+        "classification": "short_lemma_or_corollary",
+        "proof_lines": 21,
+        "top_statement_jaccard": 0.5714,
+        "top3_stmt_matches_42": [
+          {
+            "prior_theorem": "weightedCoverage_shift_scale_invariant",
+            "prior_module": "SocrateAI/ConformalAndEffectiveDimension.lean",
+            "statement_jaccard": 0.5714,
+            "rank": 1
+          },
+          {
+            "prior_theorem": "weighted_meta_auroc_lower_bound",
+            "prior_module": "SocrateAI/PairedWilcoxonAndExhaustionBounds.lean",
+            "statement_jaccard": 0.5455,
+            "rank": 2
+          },
+          {
+            "prior_theorem": "weightedCoverage_uniform_eq_empirical",
+            "prior_module": "SocrateAI/ConformalAndEffectiveDimension.lean",
+            "statement_jaccard": 0.5,
+            "rank": 3
+          }
+        ],
+        "concrete_reading": "Establishes the worst-case clipped test mass `hi / (|s|*lo + hi)` for arbitrary raw weights; conservatively classified `short_lemma_or_corollary`."
+      },
+      {
+        "theorem": "finset_wcp_augmented_cdf_lower_bound",
+        "classification": "substantive_independent",
+        "proof_lines": 21,
+        "top_statement_jaccard": 0.5667,
+        "top3_stmt_matches_42": [
+          {
+            "prior_theorem": "weightedCoverage_bounds",
+            "prior_module": "SocrateAI/ConformalAndEffectiveDimension.lean",
+            "statement_jaccard": 0.5667,
+            "rank": 1
+          },
+          {
+            "prior_theorem": "effDim_vif_weightedConformal_union_bound",
+            "prior_module": "SocrateAI/ConformalAndEffectiveDimension.lean",
+            "statement_jaccard": 0.5526,
+            "rank": 2
+          },
+          {
+            "prior_theorem": "weightedCoverage_miscoverage_union_bound",
+            "prior_module": "SocrateAI/ConformalAndEffectiveDimension.lean",
+            "statement_jaccard": 0.5484,
+            "rank": 3
+          }
+        ],
+        "concrete_reading": "Couples calibration weighted CDF `>= 1 - α` with the `(n+1)`-th test indicator and exact complementary mass bound `<= α`; distinct from Module #37's `n`-point bounds."
+      },
+      {
+        "theorem": "finset_clipWeight_bounds",
+        "classification": "short_lemma_or_corollary",
+        "proof_lines": 3,
+        "top_statement_jaccard": 0.5556,
+        "top3_stmt_matches_42": [
+          {
+            "prior_theorem": "boundary_inward_N",
+            "prior_module": "SocrateAI/F7b_AntagonisticCompetition.lean",
+            "statement_jaccard": 0.5556,
+            "rank": 1
+          },
+          {
+            "prior_theorem": "boundary_inward_P",
+            "prior_module": "SocrateAI/F7b_AntagonisticCompetition.lean",
+            "statement_jaccard": 0.5556,
+            "rank": 2
+          },
+          {
+            "prior_theorem": "bh_step_down_monotone_cap",
+            "prior_module": "SocrateAI/DemeaningAnovaAndFdrBounds.lean",
+            "statement_jaccard": 0.5,
+            "rank": 3
+          }
+        ],
+        "concrete_reading": "3-line `[lo, hi]` clamp range lemma; conservatively classified `short_lemma_or_corollary`."
+      },
+      {
+        "theorem": "finset_wcp_finite_threshold_attained_of_test_mass_le_alpha",
+        "classification": "short_lemma_or_corollary",
+        "proof_lines": 12,
+        "top_statement_jaccard": 0.5556,
+        "top3_stmt_matches_42": [
+          {
+            "prior_theorem": "weightedCoverage_bounds",
+            "prior_module": "SocrateAI/ConformalAndEffectiveDimension.lean",
+            "statement_jaccard": 0.5556,
+            "rank": 1
+          },
+          {
+            "prior_theorem": "csiszarKL_fenchel_variational_bound",
+            "prior_module": "SocrateAI/FDivergenceAndLeCamDuality.lean",
+            "statement_jaccard": 0.5484,
+            "rank": 2
+          },
+          {
+            "prior_theorem": "donsker_varadhan_attained_by_gibbs",
+            "prior_module": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+            "statement_jaccard": 0.5417,
+            "rank": 3
+          }
+        ],
+        "concrete_reading": "Constructive existential converse `∃ q₀ : ℝ, 1 - α ≤ wcpWeightedCDF` via `Finset.sup'` under `wcpTestMass ≤ α`; conservatively classified `short_lemma_or_corollary`."
+      },
+      {
+        "theorem": "finset_clipped_wcp_attains_finite_cdf_threshold",
+        "classification": "substantive_independent",
+        "proof_lines": 32,
+        "top_statement_jaccard": 0.5135,
+        "top3_stmt_matches_42": [
+          {
+            "prior_theorem": "effDim_vif_weightedConformal_union_bound",
+            "prior_module": "SocrateAI/ConformalAndEffectiveDimension.lean",
+            "statement_jaccard": 0.5135,
+            "rank": 1
+          },
+          {
+            "prior_theorem": "dobrushin_factor_bounds",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "statement_jaccard": 0.5,
+            "rank": 2
+          },
+          {
+            "prior_theorem": "csiszarKL_fenchel_variational_bound",
+            "prior_module": "SocrateAI/FDivergenceAndLeCamDuality.lean",
+            "statement_jaccard": 0.4706,
+            "rank": 3
+          }
+        ],
+        "concrete_reading": "Directly connects clipping ratio `hi/lo ≤ (α/(1-α))*|s|` to `wcpTestMass ≤ α` and real threshold attainment `∃ q₀ : ℝ, 1 - α ≤ wcpWeightedCDF`; zero prior module treats weight-clipping threshold attainment."
+      },
+      {
+        "theorem": "finset_clipWeight_total_bounds",
+        "classification": "short_lemma_or_corollary",
+        "proof_lines": 12,
+        "top_statement_jaccard": 0.4762,
+        "top3_stmt_matches_42": [
+          {
+            "prior_theorem": "wLap_linear_comb",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "statement_jaccard": 0.4762,
+            "rank": 1
+          },
+          {
+            "prior_theorem": "laplacianQuad_shift_invariant",
+            "prior_module": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+            "statement_jaccard": 0.4737,
+            "rank": 2
+          },
+          {
+            "prior_theorem": "quadForm_add",
+            "prior_module": "SocrateAI/SpectralPerturbationAndRKHS.lean",
+            "statement_jaccard": 0.4737,
+            "rank": 3
+          }
+        ],
+        "concrete_reading": "Sandwiches clipped total `(n+1)`-point weight between `(|s|+1)*lo` and `(|s|+1)*hi`; conservatively classified `short_lemma_or_corollary`."
+      },
+      {
+        "theorem": "finset_clipWeight_mono_idempotent_lipschitz",
+        "classification": "short_lemma_or_corollary",
+        "proof_lines": 35,
+        "top_statement_jaccard": 0.4,
+        "top3_stmt_matches_42": [
+          {
+            "prior_theorem": "well_mixed_indistinguishable_equal_counts",
+            "prior_module": "SocrateAI/OrgaGemmaGraph.lean",
+            "statement_jaccard": 0.4,
+            "rank": 1
+          },
+          {
+            "prior_theorem": "auroc_excess_over_chance_bounds",
+            "prior_module": "SocrateAI/PanCancerEpigeneticImmuneCompass.lean",
+            "statement_jaccard": 0.3889,
+            "rank": 2
+          },
+          {
+            "prior_theorem": "fenchel_young_kl_ineq",
+            "prior_module": "SocrateAI/FDivergenceAndLeCamDuality.lean",
+            "statement_jaccard": 0.381,
+            "rank": 3
+          }
+        ],
+        "concrete_reading": "Standard piecewise monotonicity, idempotence, and 1-Lipschitz property of `clipWeight`; conservatively classified `short_lemma_or_corollary`."
+      }
+    ],
+    "n_total_stmt_leads_ge_040": 19,
+    "skeleton_leads_ge_040_inspected": [
+      {
+        "theorem": "finset_clipWeight_bounds",
+        "classification": "short_lemma_or_corollary",
+        "proof_lines": 3,
+        "top_skeleton_jaccard": 1.0,
+        "top3_skel_matches_42": [
+          {
+            "prior_theorem": "coupledCloneSize_strictMono",
+            "prior_module": "SocrateAI/EpigeneticClonalCoupling.lean",
+            "skeleton_jaccard": 1.0,
+            "rank": 1
+          },
+          {
+            "prior_theorem": "decelMultiplier_pos",
+            "prior_module": "SocrateAI/F1_NicheDecel.lean",
+            "skeleton_jaccard": 1.0,
+            "rank": 2
+          },
+          {
+            "prior_theorem": "methModifier_pos",
+            "prior_module": "SocrateAI/F4_PairedMeth.lean",
+            "skeleton_jaccard": 1.0,
+            "rank": 3
+          }
+        ],
+        "concrete_reading": "3-line `unfold`/`exact` proof, already excluded from the substantive count."
+      },
+      {
+        "theorem": "finset_wcp_cdf_le_one_sub_test_mass",
+        "classification": "short_lemma_or_corollary",
+        "proof_lines": 15,
+        "top_skeleton_jaccard": 0.9,
+        "top3_skel_matches_42": [
+          {
+            "prior_theorem": "weightedCoverage_bounds",
+            "prior_module": "SocrateAI/ConformalAndEffectiveDimension.lean",
+            "skeleton_jaccard": 0.9,
+            "rank": 1
+          },
+          {
+            "prior_theorem": "weightedCoverage_monotone",
+            "prior_module": "SocrateAI/ConformalAndEffectiveDimension.lean",
+            "skeleton_jaccard": 0.5455,
+            "rank": 2
+          },
+          {
+            "prior_theorem": "opResidualSq_nonneg_and_zero_of_eigenpair",
+            "prior_module": "SocrateAI/SpectralPerturbationAndRKHS.lean",
+            "skeleton_jaccard": 0.5455,
+            "rank": 3
+          }
+        ],
+        "concrete_reading": "Shares `Finset.sum_nonneg`/`Finset.sum_le_sum`/`split_ifs` boilerplate with `weightedCoverage_bounds`; already classified `short_lemma_or_corollary`."
+      },
+      {
+        "theorem": "finset_wcp_simplex_sum_eq_one",
+        "classification": "short_lemma_or_corollary",
+        "proof_lines": 4,
+        "top_skeleton_jaccard": 0.75,
+        "top3_skel_matches_42": [
+          {
+            "prior_theorem": "cinFactor_ge_one",
+            "prior_module": "SocrateAI/F6_WithinStratum.lean",
+            "skeleton_jaccard": 0.75,
+            "rank": 1
+          },
+          {
+            "prior_theorem": "finset_mh_preserves_strict_cooccurrence",
+            "prior_module": "SocrateAI/MantelHaenszelAndGlobalFdrBounds.lean",
+            "skeleton_jaccard": 0.75,
+            "rank": 2
+          },
+          {
+            "prior_theorem": "finset_mh_preserves_strict_exclusivity",
+            "prior_module": "SocrateAI/MantelHaenszelAndGlobalFdrBounds.lean",
+            "skeleton_jaccard": 0.75,
+            "rank": 3
+          }
+        ],
+        "concrete_reading": "4-line `unfold`/`rw`/`exact` division normalization, already conservatively classified `short_lemma_or_corollary`."
+      },
+      {
+        "theorem": "finset_wcp_test_mass_strict_mono_in_wTest",
+        "classification": "substantive_independent",
+        "proof_lines": 14,
+        "top_skeleton_jaccard": 0.75,
+        "top3_skel_matches_42": [
+          {
+            "prior_theorem": "f2v2_excess_share_pos_and_le_one",
+            "prior_module": "SocrateAI/CEGIS_GateSoundness.lean",
+            "skeleton_jaccard": 0.75,
+            "rank": 1
+          },
+          {
+            "prior_theorem": "prmt5Activity_pos_and_anti_in_mta",
+            "prior_module": "SocrateAI/DisruptiveOncologyFrontiers.lean",
+            "skeleton_jaccard": 0.75,
+            "rank": 2
+          },
+          {
+            "prior_theorem": "bimodal_switch_necessity_coupled_growth",
+            "prior_module": "SocrateAI/EpigeneticClonalCoupling.lean",
+            "skeleton_jaccard": 0.75,
+            "rank": 3
+          }
+        ],
+        "concrete_reading": "Shares `div_sub_div`/`div_pos`/`ring` rational-difference tokens with prior Hill/activity monotonicity lemmas while proving an `(n+1)`-point weighted mass identity."
+      },
+      {
+        "theorem": "finset_wcp_cdf_threshold_unattainable_iff",
+        "classification": "substantive_independent",
+        "proof_lines": 25,
+        "top_skeleton_jaccard": 0.6667,
+        "top3_skel_matches_42": [
+          {
+            "prior_theorem": "mutual_exclusivity_iff_below_expected",
+            "prior_module": "SocrateAI/HealthyOrganSafetyMarginAndExclusivity.lean",
+            "skeleton_jaccard": 0.6667,
+            "rank": 1
+          },
+          {
+            "prior_theorem": "prmt5Activity_pos_and_anti_in_mta",
+            "prior_module": "SocrateAI/DisruptiveOncologyFrontiers.lean",
+            "skeleton_jaccard": 0.6,
+            "rank": 2
+          },
+          {
+            "prior_theorem": "h28_stratified_fga_strict_mono_and_lt_one",
+            "prior_module": "SocrateAI/EmpiricalFalsificationBridge.lean",
+            "skeleton_jaccard": 0.6,
+            "rank": 3
+          }
+        ],
+        "concrete_reading": "Uses bidirectional `lt_div_iff₀`/`div_lt_iff₀` algebraic equivalence chained into the `1 - wcpTestMass` ceiling; distinct mathematical object from prior exclusivity/bounds proofs."
+      },
+      {
+        "theorem": "finset_wcp_finite_threshold_attained_of_test_mass_le_alpha",
+        "classification": "short_lemma_or_corollary",
+        "proof_lines": 12,
+        "top_skeleton_jaccard": 0.6667,
+        "top3_skel_matches_42": [
+          {
+            "prior_theorem": "ridge_shrinkage_norm_and_residual_bounds",
+            "prior_module": "SocrateAI/SpectralPerturbationAndRKHS.lean",
+            "skeleton_jaccard": 0.6667,
+            "rank": 1
+          },
+          {
+            "prior_theorem": "rowStoch_conformal_oscillation_envelope",
+            "prior_module": "SocrateAI/ConformalAndEffectiveDimension.lean",
+            "skeleton_jaccard": 0.6364,
+            "rank": 2
+          },
+          {
+            "prior_theorem": "weightedCoverage_shift_scale_invariant",
+            "prior_module": "SocrateAI/ConformalAndEffectiveDimension.lean",
+            "skeleton_jaccard": 0.6364,
+            "rank": 3
+          }
+        ],
+        "concrete_reading": "12-line `refine`/`Finset.sum_congr`/`Finset.le_sup'` proof, already excluded from the substantive count."
+      },
+      {
+        "theorem": "finset_wcp_perturbed_weight_cdf_slack",
+        "classification": "substantive_independent",
+        "proof_lines": 28,
+        "top_skeleton_jaccard": 0.6471,
+        "top3_skel_matches_42": [
+          {
+            "prior_theorem": "pacbayes_abs_persistence_lifetime_shift_bound",
+            "prior_module": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+            "skeleton_jaccard": 0.6471,
+            "rank": 1
+          },
+          {
+            "prior_theorem": "dobrushin_pair_diff_bound",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "skeleton_jaccard": 0.6,
+            "rank": 2
+          },
+          {
+            "prior_theorem": "tvDist_variational_upper_bound",
+            "prior_module": "SocrateAI/FDivergenceAndLeCamDuality.lean",
+            "skeleton_jaccard": 0.5789,
+            "rank": 3
+          }
+        ],
+        "concrete_reading": "Uses `Finset.abs_sum_le_sum_abs` directly on indicator-gated `(n+1)`-point calibration mass differences; completely distinct from `rowStoch_conformal_oscillation_envelope`."
+      },
+      {
+        "theorem": "finset_wcp_scale_invariance",
+        "classification": "short_lemma_or_corollary",
+        "proof_lines": 18,
+        "top_skeleton_jaccard": 0.6364,
+        "top3_skel_matches_42": [
+          {
+            "prior_theorem": "finset_ols_collinear_bystander_exact_cancellation",
+            "prior_module": "SocrateAI/ProdrugSelectivityAndPartialCorr.lean",
+            "skeleton_jaccard": 0.6364,
+            "rank": 1
+          },
+          {
+            "prior_theorem": "rayleighQ_scale_invariant",
+            "prior_module": "SocrateAI/SpectralPerturbationAndRKHS.lean",
+            "skeleton_jaccard": 0.6364,
+            "rank": 2
+          },
+          {
+            "prior_theorem": "empRad_scale_nonneg_eq",
+            "prior_module": "SocrateAI/RademacherHoeffdingAndStability.lean",
+            "skeleton_jaccard": 0.6154,
+            "rank": 3
+          }
+        ],
+        "concrete_reading": "Shares `Finset.mul_sum`/`mul_div_mul_left` cancellation tokens with prior ratio-invariance lemmas; already classified `short_lemma_or_corollary`."
+      },
+      {
+        "theorem": "finset_clipWeight_total_bounds",
+        "classification": "short_lemma_or_corollary",
+        "proof_lines": 12,
+        "top_skeleton_jaccard": 0.625,
+        "top3_skel_matches_42": [
+          {
+            "prior_theorem": "dobrushin_factor_bounds",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "skeleton_jaccard": 0.625,
+            "rank": 1
+          },
+          {
+            "prior_theorem": "loo_expected_gap_le_stability",
+            "prior_module": "SocrateAI/RademacherHoeffdingAndStability.lean",
+            "skeleton_jaccard": 0.6,
+            "rank": 2
+          },
+          {
+            "prior_theorem": "leCam_hellingerSq_le_tvDist",
+            "prior_module": "SocrateAI/FDivergenceAndLeCamDuality.lean",
+            "skeleton_jaccard": 0.5833,
+            "rank": 3
+          }
+        ],
+        "concrete_reading": "12-line `Finset.sum_const`/`Finset.sum_le_sum` sandwich, already excluded from the substantive count."
+      },
+      {
+        "theorem": "finset_clipped_wcp_attains_finite_cdf_threshold",
+        "classification": "substantive_independent",
+        "proof_lines": 32,
+        "top_skeleton_jaccard": 0.625,
+        "top3_skel_matches_42": [
+          {
+            "prior_theorem": "simplex_invasion_threshold",
+            "prior_module": "SocrateAI/CompetitiveExclusion.lean",
+            "skeleton_jaccard": 0.625,
+            "rank": 1
+          },
+          {
+            "prior_theorem": "klGen_nonneg_of_pos",
+            "prior_module": "SocrateAI/FDivergenceAndLeCamDuality.lean",
+            "skeleton_jaccard": 0.625,
+            "rank": 2
+          },
+          {
+            "prior_theorem": "kl_two_bin_log_sum_ineq",
+            "prior_module": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+            "skeleton_jaccard": 0.625,
+            "rank": 3
+          }
+        ],
+        "concrete_reading": "Composes clipping bounds, `field_simp` ratio conversion, and `Finset.sup'` real-threshold existence; distinct from ecological invasion threshold proofs."
+      },
+      {
+        "theorem": "finset_wcp_cdf_test_weight_sensitivity",
+        "classification": "substantive_independent",
+        "proof_lines": 30,
+        "top_skeleton_jaccard": 0.625,
+        "top3_skel_matches_42": [
+          {
+            "prior_theorem": "ridge_primal_dual_representer_bridge",
+            "prior_module": "SocrateAI/SpectralPerturbationAndRKHS.lean",
+            "skeleton_jaccard": 0.625,
+            "rank": 1
+          },
+          {
+            "prior_theorem": "sheafLap_dirichlet_identity",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "skeleton_jaccard": 0.6,
+            "rank": 2
+          },
+          {
+            "prior_theorem": "massart_finite_class_mgf_bound",
+            "prior_module": "SocrateAI/RademacherHoeffdingAndStability.lean",
+            "skeleton_jaccard": 0.5789,
+            "rank": 3
+          }
+        ],
+        "concrete_reading": "Combines `Finset.mul_sum`/`field_simp`/`calc` multiplicative rescaling with non-negativity of the weighted CDF drop."
+      },
+      {
+        "theorem": "finset_wcp_augmented_cdf_lower_bound",
+        "classification": "substantive_independent",
+        "proof_lines": 21,
+        "top_skeleton_jaccard": 0.6154,
+        "top3_skel_matches_42": [
+          {
+            "prior_theorem": "wLap_dirichlet_bilinear",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "skeleton_jaccard": 0.6154,
+            "rank": 1
+          },
+          {
+            "prior_theorem": "sheafLap_dirichlet_identity",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "skeleton_jaccard": 0.5714,
+            "rank": 2
+          },
+          {
+            "prior_theorem": "empRad_shift_invariant_eq",
+            "prior_module": "SocrateAI/RademacherHoeffdingAndStability.lean",
+            "skeleton_jaccard": 0.5714,
+            "rank": 3
+          }
+        ],
+        "concrete_reading": "Shares generic `Finset.sum_add_distrib`/`split_ifs`/`linarith` tokens with prior finite-sum decompositions while establishing a three-part `(n+1)`-point CDF split."
+      },
+      {
+        "theorem": "finset_wcp_cal_and_test_mass_bounds",
+        "classification": "short_lemma_or_corollary",
+        "proof_lines": 23,
+        "top_skeleton_jaccard": 0.6154,
+        "top3_skel_matches_42": [
+          {
+            "prior_theorem": "weightedCoverage_bounds",
+            "prior_module": "SocrateAI/ConformalAndEffectiveDimension.lean",
+            "skeleton_jaccard": 0.6154,
+            "rank": 1
+          },
+          {
+            "prior_theorem": "permMatchCost_comp_triangle",
+            "prior_module": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+            "skeleton_jaccard": 0.5385,
+            "rank": 2
+          },
+          {
+            "prior_theorem": "sheafEnergy_zero_iff_harmonic_on_pos",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "skeleton_jaccard": 0.5333,
+            "rank": 3
+          }
+        ],
+        "concrete_reading": "Standard `Finset.sum_le_sum`/`div_nonneg`/`div_le_one` bracket proof, already excluded from the substantive count."
+      },
+      {
+        "theorem": "finset_ess_cv_identity_and_clipped_wcp_bridge",
+        "classification": "substantive_independent",
+        "proof_lines": 35,
+        "top_skeleton_jaccard": 0.5882,
+        "top3_skel_matches_42": [
+          {
+            "prior_theorem": "rowStoch_l2_variance_contraction_step",
+            "prior_module": "SocrateAI/ConformalAndEffectiveDimension.lean",
+            "skeleton_jaccard": 0.5882,
+            "rank": 1
+          },
+          {
+            "prior_theorem": "otCost_kantorovich_complementary_slackness",
+            "prior_module": "SocrateAI/OptimalTransportBrierAndGPUCB.lean",
+            "skeleton_jaccard": 0.5556,
+            "rank": 2
+          },
+          {
+            "prior_theorem": "donsker_varadhan_variational_bound",
+            "prior_module": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+            "skeleton_jaccard": 0.5556,
+            "rank": 3
+          }
+        ],
+        "concrete_reading": "Combines finite-sum centered-variance expansion `∑ (w - μ)^2 = ∑ w^2 - |s| μ^2` with `field_simp` algebraic identity and cross-group clipping lemmas."
+      },
+      {
+        "theorem": "finset_clipWeight_mono_idempotent_lipschitz",
+        "classification": "short_lemma_or_corollary",
+        "proof_lines": 35,
+        "top_skeleton_jaccard": 0.5833,
+        "top3_skel_matches_42": [
+          {
+            "prior_theorem": "rowStoch_conformal_oscillation_envelope",
+            "prior_module": "SocrateAI/ConformalAndEffectiveDimension.lean",
+            "skeleton_jaccard": 0.5833,
+            "rank": 1
+          },
+          {
+            "prior_theorem": "tent_support_outside_zero",
+            "prior_module": "SocrateAI/SimplicialFiltrationAndBottleneckBounds.lean",
+            "skeleton_jaccard": 0.5833,
+            "rank": 2
+          },
+          {
+            "prior_theorem": "f2v2_excess_share_pos_and_le_one",
+            "prior_module": "SocrateAI/CEGIS_GateSoundness.lean",
+            "skeleton_jaccard": 0.5455,
+            "rank": 3
+          }
+        ],
+        "concrete_reading": "Case-split piecewise inequality proof, already excluded from the substantive count."
+      },
+      {
+        "theorem": "finset_clipped_test_mass_upper_bound",
+        "classification": "short_lemma_or_corollary",
+        "proof_lines": 21,
+        "top_skeleton_jaccard": 0.5333,
+        "top3_skel_matches_42": [
+          {
+            "prior_theorem": "leCam_hellingerSq_le_tvDist",
+            "prior_module": "SocrateAI/FDivergenceAndLeCamDuality.lean",
+            "skeleton_jaccard": 0.5333,
+            "rank": 1
+          },
+          {
+            "prior_theorem": "two_hellingerSq_le_csiszarKL",
+            "prior_module": "SocrateAI/FDivergenceAndLeCamDuality.lean",
+            "skeleton_jaccard": 0.4667,
+            "rank": 2
+          },
+          {
+            "prior_theorem": "otCost_kantorovich_weak_duality",
+            "prior_module": "SocrateAI/OptimalTransportBrierAndGPUCB.lean",
+            "skeleton_jaccard": 0.4375,
+            "rank": 3
+          }
+        ],
+        "concrete_reading": "Cross-multiplication ratio bound via `div_le_div_iff₀`/`nlinarith`; already excluded from the substantive count."
+      },
+      {
+        "theorem": "finset_wcp_uniform_weights_reduction",
+        "classification": "short_lemma_or_corollary",
+        "proof_lines": 25,
+        "top_skeleton_jaccard": 0.5,
+        "top3_skel_matches_42": [
+          {
+            "prior_theorem": "fenchel_young_kl_ineq",
+            "prior_module": "SocrateAI/FDivergenceAndLeCamDuality.lean",
+            "skeleton_jaccard": 0.5,
+            "rank": 1
+          },
+          {
+            "prior_theorem": "donsker_varadhan_attained_by_gibbs",
+            "prior_module": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+            "skeleton_jaccard": 0.5,
+            "rank": 2
+          },
+          {
+            "prior_theorem": "within_stratum_pure_confounder_contrast_zero",
+            "prior_module": "SocrateAI/SimplicialFiltrationAndBottleneckBounds.lean",
+            "skeleton_jaccard": 0.5,
+            "rank": 3
+          }
+        ],
+        "concrete_reading": "Uses standard `Finset.sum_filter`/`Finset.sum_const`/`field_simp` reduction; already excluded from the substantive count."
+      },
+      {
+        "theorem": "finset_bounded_weights_ess_sandwich",
+        "classification": "substantive_independent",
+        "proof_lines": 38,
+        "top_skeleton_jaccard": 0.4667,
+        "top3_skel_matches_42": [
+          {
+            "prior_theorem": "metaAuroc_twoCohort_convex_bounds",
+            "prior_module": "SocrateAI/ProteomicsAndLineageStratification.lean",
+            "skeleton_jaccard": 0.4667,
+            "rank": 1
+          },
+          {
+            "prior_theorem": "massart_finite_class_mgf_bound",
+            "prior_module": "SocrateAI/RademacherHoeffdingAndStability.lean",
+            "skeleton_jaccard": 0.4545,
+            "rank": 2
+          },
+          {
+            "prior_theorem": "iterMatVec_strict_contraction",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "skeleton_jaccard": 0.45,
+            "rank": 3
+          }
+        ],
+        "concrete_reading": "38-line quadratic envelope proof combining `nlinarith` lower/upper square sums with `sq_sum_le_card_mul_sum_sq`; low skeleton similarity (`< 0.50`) across all 650 prior theorems."
+      },
+      {
+        "theorem": "finset_wcp_multiplicative_weight_l1_bound",
+        "classification": "substantive_independent",
+        "proof_lines": 69,
+        "top_skeleton_jaccard": 0.4615,
+        "top3_skel_matches_42": [
+          {
+            "prior_theorem": "persEntropy_eq_log_card_iff_equal_lifetimes",
+            "prior_module": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+            "skeleton_jaccard": 0.4615,
+            "rank": 1
+          },
+          {
+            "prior_theorem": "effDim_vif_weightedConformal_union_bound",
+            "prior_module": "SocrateAI/ConformalAndEffectiveDimension.lean",
+            "skeleton_jaccard": 0.4516,
+            "rank": 2
+          },
+          {
+            "prior_theorem": "dobrushin_pair_diff_bound",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "skeleton_jaccard": 0.4286,
+            "rank": 3
+          }
+        ],
+        "concrete_reading": "69-line two-sided denominator/numerator envelope proof via `div_sub_div` and `div_le_div_of_nonneg_left/right`; low skeleton similarity (`< 0.50`) to all 650 prior theorems."
+      }
+    ],
+    "n_total_skel_leads_ge_040": 19,
+    "per_declaration_audit_20": [
+      {
+        "index": 1,
+        "theorem": "finset_wcp_simplex_sum_eq_one",
+        "group": "G1_Simplex_Scaling",
+        "proof_lines": 4,
+        "classification": "short_lemma_or_corollary",
+        "axioms_observed": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "mathlib_deps": [
+          "Finset.sum_div",
+          "add_div",
+          "div_self"
+        ],
+        "internal_deps": [
+          "wcpTotal",
+          "wcpCalMass",
+          "wcpTestMass"
+        ],
+        "nearest_stmt_match_42": "discKL_eq_zero_iff_eq_on_support",
+        "nearest_stmt_module_42": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+        "nearest_stmt_jaccard_42": 0.6364,
+        "top3_stmt_matches_42": [
+          {
+            "prior_theorem": "discKL_eq_zero_iff_eq_on_support",
+            "prior_module": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+            "statement_jaccard": 0.6364,
+            "rank": 1
+          },
+          {
+            "prior_theorem": "gibbs_inequality_discKL_nonneg",
+            "prior_module": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+            "statement_jaccard": 0.6364,
+            "rank": 2
+          },
+          {
+            "prior_theorem": "jsDiv_symm_and_nonneg",
+            "prior_module": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+            "statement_jaccard": 0.6087,
+            "rank": 3
+          }
+        ],
+        "nearest_skel_match_42": "cinFactor_ge_one",
+        "nearest_skel_module_42": "SocrateAI/F6_WithinStratum.lean",
+        "nearest_skel_jaccard_42": 0.75,
+        "top3_skel_matches_42": [
+          {
+            "prior_theorem": "cinFactor_ge_one",
+            "prior_module": "SocrateAI/F6_WithinStratum.lean",
+            "skeleton_jaccard": 0.75,
+            "rank": 1
+          },
+          {
+            "prior_theorem": "finset_mh_preserves_strict_cooccurrence",
+            "prior_module": "SocrateAI/MantelHaenszelAndGlobalFdrBounds.lean",
+            "skeleton_jaccard": 0.75,
+            "rank": 2
+          },
+          {
+            "prior_theorem": "finset_mh_preserves_strict_exclusivity",
+            "prior_module": "SocrateAI/MantelHaenszelAndGlobalFdrBounds.lean",
+            "skeleton_jaccard": 0.75,
+            "rank": 3
+          }
+        ],
+        "note": "4-line finite-sum simplex normalization identity for (n+1)-point test-augmented weights."
+      },
+      {
+        "index": 2,
+        "theorem": "finset_wcp_cal_and_test_mass_bounds",
+        "group": "G1_Simplex_Scaling",
+        "proof_lines": 23,
+        "classification": "short_lemma_or_corollary",
+        "axioms_observed": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "mathlib_deps": [
+          "Finset.sum_nonneg",
+          "Finset.sum_le_sum",
+          "div_nonneg",
+          "div_le_one"
+        ],
+        "internal_deps": [
+          "wcpTotal",
+          "wcpCalMass",
+          "wcpTestMass",
+          "finset_wcp_simplex_sum_eq_one"
+        ],
+        "nearest_stmt_match_42": "jsDiv_symm_and_nonneg",
+        "nearest_stmt_module_42": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+        "nearest_stmt_jaccard_42": 0.7391,
+        "top3_stmt_matches_42": [
+          {
+            "prior_theorem": "jsDiv_symm_and_nonneg",
+            "prior_module": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+            "statement_jaccard": 0.7391,
+            "rank": 1
+          },
+          {
+            "prior_theorem": "convex_diffusion_oscillation_contraction",
+            "prior_module": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+            "statement_jaccard": 0.7083,
+            "rank": 2
+          },
+          {
+            "prior_theorem": "gibbs_inequality_discKL_nonneg",
+            "prior_module": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+            "statement_jaccard": 0.6957,
+            "rank": 3
+          }
+        ],
+        "nearest_skel_match_42": "weightedCoverage_bounds",
+        "nearest_skel_module_42": "SocrateAI/ConformalAndEffectiveDimension.lean",
+        "nearest_skel_jaccard_42": 0.6154,
+        "top3_skel_matches_42": [
+          {
+            "prior_theorem": "weightedCoverage_bounds",
+            "prior_module": "SocrateAI/ConformalAndEffectiveDimension.lean",
+            "skeleton_jaccard": 0.6154,
+            "rank": 1
+          },
+          {
+            "prior_theorem": "permMatchCost_comp_triangle",
+            "prior_module": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+            "skeleton_jaccard": 0.5385,
+            "rank": 2
+          },
+          {
+            "prior_theorem": "sheafEnergy_zero_iff_harmonic_on_pos",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "skeleton_jaccard": 0.5333,
+            "rank": 3
+          }
+        ],
+        "note": "Pointwise [0,1] bounds on calibration and test-point masses plus complement identity `∑ p_i = 1 - p_test` (avoids `Finset.single_le_sum` for v4.34.1 compatibility)."
+      },
+      {
+        "index": 3,
+        "theorem": "finset_wcp_scale_invariance",
+        "group": "G1_Simplex_Scaling",
+        "proof_lines": 18,
+        "classification": "short_lemma_or_corollary",
+        "axioms_observed": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "mathlib_deps": [
+          "Finset.mul_sum",
+          "mul_div_mul_left",
+          "Finset.sum_congr"
+        ],
+        "internal_deps": [
+          "wcpTotal",
+          "wcpCalMass",
+          "wcpTestMass",
+          "wcpWeightedCDF"
+        ],
+        "nearest_stmt_match_42": "weightedCoverage_shift_scale_invariant",
+        "nearest_stmt_module_42": "SocrateAI/ConformalAndEffectiveDimension.lean",
+        "nearest_stmt_jaccard_42": 0.5909,
+        "top3_stmt_matches_42": [
+          {
+            "prior_theorem": "weightedCoverage_shift_scale_invariant",
+            "prior_module": "SocrateAI/ConformalAndEffectiveDimension.lean",
+            "statement_jaccard": 0.5909,
+            "rank": 1
+          },
+          {
+            "prior_theorem": "discKL_self_eq_zero",
+            "prior_module": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+            "statement_jaccard": 0.5455,
+            "rank": 2
+          },
+          {
+            "prior_theorem": "mhOR_strict_between",
+            "prior_module": "SocrateAI/GeneralKStratumMH.lean",
+            "statement_jaccard": 0.5417,
+            "rank": 3
+          }
+        ],
+        "nearest_skel_match_42": "finset_ols_collinear_bystander_exact_cancellation",
+        "nearest_skel_module_42": "SocrateAI/ProdrugSelectivityAndPartialCorr.lean",
+        "nearest_skel_jaccard_42": 0.6364,
+        "top3_skel_matches_42": [
+          {
+            "prior_theorem": "finset_ols_collinear_bystander_exact_cancellation",
+            "prior_module": "SocrateAI/ProdrugSelectivityAndPartialCorr.lean",
+            "skeleton_jaccard": 0.6364,
+            "rank": 1
+          },
+          {
+            "prior_theorem": "rayleighQ_scale_invariant",
+            "prior_module": "SocrateAI/SpectralPerturbationAndRKHS.lean",
+            "skeleton_jaccard": 0.6364,
+            "rank": 2
+          },
+          {
+            "prior_theorem": "empRad_scale_nonneg_eq",
+            "prior_module": "SocrateAI/RademacherHoeffdingAndStability.lean",
+            "skeleton_jaccard": 0.6154,
+            "rank": 3
+          }
+        ],
+        "note": "Positive scalar rescaling invariance of `(n+1)`-point calibration masses, test mass, and weighted empirical CDF."
+      },
+      {
+        "index": 4,
+        "theorem": "finset_wcp_uniform_weights_reduction",
+        "group": "G1_Simplex_Scaling",
+        "proof_lines": 25,
+        "classification": "short_lemma_or_corollary",
+        "axioms_observed": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "mathlib_deps": [
+          "Finset.sum_filter",
+          "Finset.sum_const",
+          "field_simp"
+        ],
+        "internal_deps": [
+          "wcpTotal",
+          "wcpCalMass",
+          "wcpTestMass",
+          "wcpWeightedCDF"
+        ],
+        "nearest_stmt_match_42": "weightedCoverage_uniform_eq_empirical",
+        "nearest_stmt_module_42": "SocrateAI/ConformalAndEffectiveDimension.lean",
+        "nearest_stmt_jaccard_42": 0.7407,
+        "top3_stmt_matches_42": [
+          {
+            "prior_theorem": "weightedCoverage_uniform_eq_empirical",
+            "prior_module": "SocrateAI/ConformalAndEffectiveDimension.lean",
+            "statement_jaccard": 0.7407,
+            "rank": 1
+          },
+          {
+            "prior_theorem": "weightedCoverage_bounds",
+            "prior_module": "SocrateAI/ConformalAndEffectiveDimension.lean",
+            "statement_jaccard": 0.5714,
+            "rank": 2
+          },
+          {
+            "prior_theorem": "jsDiv_symm_and_nonneg",
+            "prior_module": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+            "statement_jaccard": 0.5714,
+            "rank": 3
+          }
+        ],
+        "nearest_skel_match_42": "fenchel_young_kl_ineq",
+        "nearest_skel_module_42": "SocrateAI/FDivergenceAndLeCamDuality.lean",
+        "nearest_skel_jaccard_42": 0.5,
+        "top3_skel_matches_42": [
+          {
+            "prior_theorem": "fenchel_young_kl_ineq",
+            "prior_module": "SocrateAI/FDivergenceAndLeCamDuality.lean",
+            "skeleton_jaccard": 0.5,
+            "rank": 1
+          },
+          {
+            "prior_theorem": "donsker_varadhan_attained_by_gibbs",
+            "prior_module": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+            "skeleton_jaccard": 0.5,
+            "rank": 2
+          },
+          {
+            "prior_theorem": "within_stratum_pure_confounder_contrast_zero",
+            "prior_module": "SocrateAI/SimplicialFiltrationAndBottleneckBounds.lean",
+            "skeleton_jaccard": 0.5,
+            "rank": 3
+          }
+        ],
+        "note": "Under uniform positive weights `(w, wTest) = (c, c)`, `wcpTestMass = 1/(|s|+1)` and `wcpWeightedCDF = |s.filter(score <= q)|/(|s|+1)` (denominator `|s|+1`, distinct from Module #37's `|s|`)."
+      },
+      {
+        "index": 5,
+        "theorem": "finset_wcp_cdf_le_one_sub_test_mass",
+        "group": "G1_Simplex_Scaling",
+        "proof_lines": 15,
+        "classification": "short_lemma_or_corollary",
+        "axioms_observed": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "mathlib_deps": [
+          "Finset.sum_nonneg",
+          "Finset.sum_le_sum"
+        ],
+        "internal_deps": [
+          "wcpWeightedCDF",
+          "wcpTestMass",
+          "finset_wcp_cal_and_test_mass_bounds"
+        ],
+        "nearest_stmt_match_42": "weightedCoverage_bounds",
+        "nearest_stmt_module_42": "SocrateAI/ConformalAndEffectiveDimension.lean",
+        "nearest_stmt_jaccard_42": 0.6957,
+        "top3_stmt_matches_42": [
+          {
+            "prior_theorem": "weightedCoverage_bounds",
+            "prior_module": "SocrateAI/ConformalAndEffectiveDimension.lean",
+            "statement_jaccard": 0.6957,
+            "rank": 1
+          },
+          {
+            "prior_theorem": "jsDiv_symm_and_nonneg",
+            "prior_module": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+            "statement_jaccard": 0.625,
+            "rank": 2
+          },
+          {
+            "prior_theorem": "finset_universal_safety_margin_gt_one",
+            "prior_module": "SocrateAI/HealthyOrganSafetyMarginAndExclusivity.lean",
+            "statement_jaccard": 0.6087,
+            "rank": 3
+          }
+        ],
+        "nearest_skel_match_42": "weightedCoverage_bounds",
+        "nearest_skel_module_42": "SocrateAI/ConformalAndEffectiveDimension.lean",
+        "nearest_skel_jaccard_42": 0.9,
+        "top3_skel_matches_42": [
+          {
+            "prior_theorem": "weightedCoverage_bounds",
+            "prior_module": "SocrateAI/ConformalAndEffectiveDimension.lean",
+            "skeleton_jaccard": 0.9,
+            "rank": 1
+          },
+          {
+            "prior_theorem": "weightedCoverage_monotone",
+            "prior_module": "SocrateAI/ConformalAndEffectiveDimension.lean",
+            "skeleton_jaccard": 0.5455,
+            "rank": 2
+          },
+          {
+            "prior_theorem": "opResidualSq_nonneg_and_zero_of_eigenpair",
+            "prior_module": "SocrateAI/SpectralPerturbationAndRKHS.lean",
+            "skeleton_jaccard": 0.5455,
+            "rank": 3
+          }
+        ],
+        "note": "Calibration-mass ceiling `0 <= wcpWeightedCDF <= 1 - wcpTestMass`, strictly below `1` whenever `wTest > 0`."
+      },
+      {
+        "index": 6,
+        "theorem": "finset_wcp_cdf_threshold_unattainable_iff",
+        "group": "G2_Threshold_Attainment",
+        "proof_lines": 25,
+        "classification": "substantive_independent",
+        "axioms_observed": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "mathlib_deps": [
+          "lt_div_iff₀",
+          "div_lt_iff₀",
+          "linarith",
+          "ring"
+        ],
+        "internal_deps": [
+          "wcpTotal",
+          "wcpTestMass",
+          "wcpWeightedCDF",
+          "finset_wcp_cdf_le_one_sub_test_mass"
+        ],
+        "nearest_stmt_match_42": "weightedCoverage_bounds",
+        "nearest_stmt_module_42": "SocrateAI/ConformalAndEffectiveDimension.lean",
+        "nearest_stmt_jaccard_42": 0.6071,
+        "top3_stmt_matches_42": [
+          {
+            "prior_theorem": "weightedCoverage_bounds",
+            "prior_module": "SocrateAI/ConformalAndEffectiveDimension.lean",
+            "statement_jaccard": 0.6071,
+            "rank": 1
+          },
+          {
+            "prior_theorem": "csiszarKL_fenchel_variational_bound",
+            "prior_module": "SocrateAI/FDivergenceAndLeCamDuality.lean",
+            "statement_jaccard": 0.5938,
+            "rank": 2
+          },
+          {
+            "prior_theorem": "weighted_meta_auroc_lower_bound",
+            "prior_module": "SocrateAI/PairedWilcoxonAndExhaustionBounds.lean",
+            "statement_jaccard": 0.5926,
+            "rank": 3
+          }
+        ],
+        "nearest_skel_match_42": "mutual_exclusivity_iff_below_expected",
+        "nearest_skel_module_42": "SocrateAI/HealthyOrganSafetyMarginAndExclusivity.lean",
+        "nearest_skel_jaccard_42": 0.6667,
+        "top3_skel_matches_42": [
+          {
+            "prior_theorem": "mutual_exclusivity_iff_below_expected",
+            "prior_module": "SocrateAI/HealthyOrganSafetyMarginAndExclusivity.lean",
+            "skeleton_jaccard": 0.6667,
+            "rank": 1
+          },
+          {
+            "prior_theorem": "prmt5Activity_pos_and_anti_in_mta",
+            "prior_module": "SocrateAI/DisruptiveOncologyFrontiers.lean",
+            "skeleton_jaccard": 0.6,
+            "rank": 2
+          },
+          {
+            "prior_theorem": "h28_stratified_fga_strict_mono_and_lt_one",
+            "prior_module": "SocrateAI/EmpiricalFalsificationBridge.lean",
+            "skeleton_jaccard": 0.6,
+            "rank": 3
+          }
+        ],
+        "note": "Exact finite-sum threshold-unattainability equivalence `α < wcpTestMass ↔ (α/(1-α)) * ∑ w < wTest`, forcing every real `q : ℝ` strictly below `1 - α` (pure Finset/ℝ algebra, 17-1)."
+      },
+      {
+        "index": 7,
+        "theorem": "finset_wcp_finite_threshold_attained_of_test_mass_le_alpha",
+        "group": "G2_Threshold_Attainment",
+        "proof_lines": 12,
+        "classification": "short_lemma_or_corollary",
+        "axioms_observed": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "mathlib_deps": [
+          "Finset.sup'",
+          "Finset.le_sup'",
+          "Finset.sum_congr"
+        ],
+        "internal_deps": [
+          "wcpWeightedCDF",
+          "wcpTestMass",
+          "finset_wcp_cal_and_test_mass_bounds"
+        ],
+        "nearest_stmt_match_42": "weightedCoverage_bounds",
+        "nearest_stmt_module_42": "SocrateAI/ConformalAndEffectiveDimension.lean",
+        "nearest_stmt_jaccard_42": 0.5556,
+        "top3_stmt_matches_42": [
+          {
+            "prior_theorem": "weightedCoverage_bounds",
+            "prior_module": "SocrateAI/ConformalAndEffectiveDimension.lean",
+            "statement_jaccard": 0.5556,
+            "rank": 1
+          },
+          {
+            "prior_theorem": "csiszarKL_fenchel_variational_bound",
+            "prior_module": "SocrateAI/FDivergenceAndLeCamDuality.lean",
+            "statement_jaccard": 0.5484,
+            "rank": 2
+          },
+          {
+            "prior_theorem": "donsker_varadhan_attained_by_gibbs",
+            "prior_module": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+            "statement_jaccard": 0.5417,
+            "rank": 3
+          }
+        ],
+        "nearest_skel_match_42": "ridge_shrinkage_norm_and_residual_bounds",
+        "nearest_skel_module_42": "SocrateAI/SpectralPerturbationAndRKHS.lean",
+        "nearest_skel_jaccard_42": 0.6667,
+        "top3_skel_matches_42": [
+          {
+            "prior_theorem": "ridge_shrinkage_norm_and_residual_bounds",
+            "prior_module": "SocrateAI/SpectralPerturbationAndRKHS.lean",
+            "skeleton_jaccard": 0.6667,
+            "rank": 1
+          },
+          {
+            "prior_theorem": "rowStoch_conformal_oscillation_envelope",
+            "prior_module": "SocrateAI/ConformalAndEffectiveDimension.lean",
+            "skeleton_jaccard": 0.6364,
+            "rank": 2
+          },
+          {
+            "prior_theorem": "weightedCoverage_shift_scale_invariant",
+            "prior_module": "SocrateAI/ConformalAndEffectiveDimension.lean",
+            "skeleton_jaccard": 0.6364,
+            "rank": 3
+          }
+        ],
+        "note": "12-line constructive converse via `q₀ = s.sup' hs score` whenever `wcpTestMass <= α`; conservatively classified `short_lemma_or_corollary` (matching .lean docstring)."
+      },
+      {
+        "index": 8,
+        "theorem": "finset_wcp_test_mass_strict_mono_in_wTest",
+        "group": "G2_Threshold_Attainment",
+        "proof_lines": 14,
+        "classification": "substantive_independent",
+        "axioms_observed": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "mathlib_deps": [
+          "div_sub_div",
+          "div_pos",
+          "mul_pos",
+          "ring"
+        ],
+        "internal_deps": [
+          "wcpTotal",
+          "wcpTestMass"
+        ],
+        "nearest_stmt_match_42": "weighted_meta_auroc_lower_bound",
+        "nearest_stmt_module_42": "SocrateAI/PairedWilcoxonAndExhaustionBounds.lean",
+        "nearest_stmt_jaccard_42": 0.6522,
+        "top3_stmt_matches_42": [
+          {
+            "prior_theorem": "weighted_meta_auroc_lower_bound",
+            "prior_module": "SocrateAI/PairedWilcoxonAndExhaustionBounds.lean",
+            "statement_jaccard": 0.6522,
+            "rank": 1
+          },
+          {
+            "prior_theorem": "ridge_shrinkage_norm_and_residual_bounds",
+            "prior_module": "SocrateAI/SpectralPerturbationAndRKHS.lean",
+            "statement_jaccard": 0.6429,
+            "rank": 2
+          },
+          {
+            "prior_theorem": "convex_diffusion_oscillation_contraction",
+            "prior_module": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+            "statement_jaccard": 0.64,
+            "rank": 3
+          }
+        ],
+        "nearest_skel_match_42": "f2v2_excess_share_pos_and_le_one",
+        "nearest_skel_module_42": "SocrateAI/CEGIS_GateSoundness.lean",
+        "nearest_skel_jaccard_42": 0.75,
+        "top3_skel_matches_42": [
+          {
+            "prior_theorem": "f2v2_excess_share_pos_and_le_one",
+            "prior_module": "SocrateAI/CEGIS_GateSoundness.lean",
+            "skeleton_jaccard": 0.75,
+            "rank": 1
+          },
+          {
+            "prior_theorem": "prmt5Activity_pos_and_anti_in_mta",
+            "prior_module": "SocrateAI/DisruptiveOncologyFrontiers.lean",
+            "skeleton_jaccard": 0.75,
+            "rank": 2
+          },
+          {
+            "prior_theorem": "bimodal_switch_necessity_coupled_growth",
+            "prior_module": "SocrateAI/EpigeneticClonalCoupling.lean",
+            "skeleton_jaccard": 0.75,
+            "rank": 3
+          }
+        ],
+        "note": "Exact finite-difference gap identity `(w₂ - w₁) * (∑ w) / (T₁ * T₂)` and strict monotonicity of `wcpTestMass` in `wTest`."
+      },
+      {
+        "index": 9,
+        "theorem": "finset_wcp_augmented_cdf_lower_bound",
+        "group": "G2_Threshold_Attainment",
+        "proof_lines": 21,
+        "classification": "substantive_independent",
+        "axioms_observed": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "mathlib_deps": [
+          "Finset.sum_add_distrib",
+          "Finset.sum_congr",
+          "split_ifs",
+          "linarith"
+        ],
+        "internal_deps": [
+          "wcpWeightedCDF",
+          "wcpTestMass",
+          "finset_wcp_simplex_sum_eq_one",
+          "finset_wcp_cal_and_test_mass_bounds"
+        ],
+        "nearest_stmt_match_42": "weightedCoverage_bounds",
+        "nearest_stmt_module_42": "SocrateAI/ConformalAndEffectiveDimension.lean",
+        "nearest_stmt_jaccard_42": 0.5667,
+        "top3_stmt_matches_42": [
+          {
+            "prior_theorem": "weightedCoverage_bounds",
+            "prior_module": "SocrateAI/ConformalAndEffectiveDimension.lean",
+            "statement_jaccard": 0.5667,
+            "rank": 1
+          },
+          {
+            "prior_theorem": "effDim_vif_weightedConformal_union_bound",
+            "prior_module": "SocrateAI/ConformalAndEffectiveDimension.lean",
+            "statement_jaccard": 0.5526,
+            "rank": 2
+          },
+          {
+            "prior_theorem": "weightedCoverage_miscoverage_union_bound",
+            "prior_module": "SocrateAI/ConformalAndEffectiveDimension.lean",
+            "statement_jaccard": 0.5484,
+            "rank": 3
+          }
+        ],
+        "nearest_skel_match_42": "wLap_dirichlet_bilinear",
+        "nearest_skel_module_42": "SocrateAI/CellularSheafAndStrictContraction.lean",
+        "nearest_skel_jaccard_42": 0.6154,
+        "top3_skel_matches_42": [
+          {
+            "prior_theorem": "wLap_dirichlet_bilinear",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "skeleton_jaccard": 0.6154,
+            "rank": 1
+          },
+          {
+            "prior_theorem": "sheafLap_dirichlet_identity",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "skeleton_jaccard": 0.5714,
+            "rank": 2
+          },
+          {
+            "prior_theorem": "empRad_shift_invariant_eq",
+            "prior_module": "SocrateAI/RademacherHoeffdingAndStability.lean",
+            "skeleton_jaccard": 0.5714,
+            "rank": 3
+          }
+        ],
+        "note": "Three-part `(n+1)`-point augmented CDF & complementary-mass decomposition coupling calibration CDF `>= 1 - α` with test-point indicator and complementary mass `<= α`."
+      },
+      {
+        "index": 10,
+        "theorem": "finset_wcp_cdf_test_weight_sensitivity",
+        "group": "G3_Perturbation_Sensitivity",
+        "proof_lines": 30,
+        "classification": "substantive_independent",
+        "axioms_observed": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "mathlib_deps": [
+          "Finset.mul_sum",
+          "Finset.sum_congr",
+          "field_simp",
+          "mul_nonneg"
+        ],
+        "internal_deps": [
+          "wcpTotal",
+          "wcpCalMass",
+          "wcpWeightedCDF",
+          "finset_wcp_cdf_le_one_sub_test_mass"
+        ],
+        "nearest_stmt_match_42": "weightedCoverage_monotone",
+        "nearest_stmt_module_42": "SocrateAI/ConformalAndEffectiveDimension.lean",
+        "nearest_stmt_jaccard_42": 0.64,
+        "top3_stmt_matches_42": [
+          {
+            "prior_theorem": "weightedCoverage_monotone",
+            "prior_module": "SocrateAI/ConformalAndEffectiveDimension.lean",
+            "statement_jaccard": 0.64,
+            "rank": 1
+          },
+          {
+            "prior_theorem": "weighted_meta_auroc_lower_bound",
+            "prior_module": "SocrateAI/PairedWilcoxonAndExhaustionBounds.lean",
+            "statement_jaccard": 0.625,
+            "rank": 2
+          },
+          {
+            "prior_theorem": "ridge_shrinkage_norm_and_residual_bounds",
+            "prior_module": "SocrateAI/SpectralPerturbationAndRKHS.lean",
+            "statement_jaccard": 0.6207,
+            "rank": 3
+          }
+        ],
+        "nearest_skel_match_42": "ridge_primal_dual_representer_bridge",
+        "nearest_skel_module_42": "SocrateAI/SpectralPerturbationAndRKHS.lean",
+        "nearest_skel_jaccard_42": 0.625,
+        "top3_skel_matches_42": [
+          {
+            "prior_theorem": "ridge_primal_dual_representer_bridge",
+            "prior_module": "SocrateAI/SpectralPerturbationAndRKHS.lean",
+            "skeleton_jaccard": 0.625,
+            "rank": 1
+          },
+          {
+            "prior_theorem": "sheafLap_dirichlet_identity",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "skeleton_jaccard": 0.6,
+            "rank": 2
+          },
+          {
+            "prior_theorem": "massart_finite_class_mgf_bound",
+            "prior_module": "SocrateAI/RademacherHoeffdingAndStability.lean",
+            "skeleton_jaccard": 0.5789,
+            "rank": 3
+          }
+        ],
+        "note": "Exact multiplicative shrinkage ratio `T₁ / T₂`, exact drop identity `((w₂ - w₁) / T₂) * CDF(w₁)`, and antitonicity of `wcpWeightedCDF` in test weight `wTest`."
+      },
+      {
+        "index": 11,
+        "theorem": "finset_wcp_perturbed_weight_cdf_slack",
+        "group": "G3_Perturbation_Sensitivity",
+        "proof_lines": 28,
+        "classification": "substantive_independent",
+        "axioms_observed": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "mathlib_deps": [
+          "Finset.sum_sub_distrib",
+          "Finset.abs_sum_le_sum_abs",
+          "Finset.sum_le_sum",
+          "abs_le"
+        ],
+        "internal_deps": [
+          "wcpCalMass",
+          "wcpWeightedCDF",
+          "wcpCalL1Slack"
+        ],
+        "nearest_stmt_match_42": "weightedCoverage_bounds",
+        "nearest_stmt_module_42": "SocrateAI/ConformalAndEffectiveDimension.lean",
+        "nearest_stmt_jaccard_42": 0.3929,
+        "top3_stmt_matches_42": [
+          {
+            "prior_theorem": "weightedCoverage_bounds",
+            "prior_module": "SocrateAI/ConformalAndEffectiveDimension.lean",
+            "statement_jaccard": 0.3929,
+            "rank": 1
+          },
+          {
+            "prior_theorem": "dobrushin_pair_diff_bound",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "statement_jaccard": 0.3871,
+            "rank": 2
+          },
+          {
+            "prior_theorem": "first_landscape_bottleneck_stability",
+            "prior_module": "SocrateAI/SimplicialFiltrationAndBottleneckBounds.lean",
+            "statement_jaccard": 0.3846,
+            "rank": 3
+          }
+        ],
+        "nearest_skel_match_42": "pacbayes_abs_persistence_lifetime_shift_bound",
+        "nearest_skel_module_42": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+        "nearest_skel_jaccard_42": 0.6471,
+        "top3_skel_matches_42": [
+          {
+            "prior_theorem": "pacbayes_abs_persistence_lifetime_shift_bound",
+            "prior_module": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+            "skeleton_jaccard": 0.6471,
+            "rank": 1
+          },
+          {
+            "prior_theorem": "dobrushin_pair_diff_bound",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "skeleton_jaccard": 0.6,
+            "rank": 2
+          },
+          {
+            "prior_theorem": "tvDist_variational_upper_bound",
+            "prior_module": "SocrateAI/FDivergenceAndLeCamDuality.lean",
+            "skeleton_jaccard": 0.5789,
+            "rank": 3
+          }
+        ],
+        "note": "Bounds perturbed-vs-reference weighted CDF discrepancy by `wcpCalL1Slack` WITHOUT requiring equal calibration mass sums (handling unequal test weights `wHatTest ≠ wTrueTest`)."
+      },
+      {
+        "index": 12,
+        "theorem": "finset_wcp_multiplicative_weight_l1_bound",
+        "group": "G3_Perturbation_Sensitivity",
+        "proof_lines": 69,
+        "classification": "substantive_independent",
+        "axioms_observed": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "mathlib_deps": [
+          "Finset.mul_sum",
+          "Finset.sum_le_sum",
+          "div_sub_div",
+          "div_le_div_of_nonneg_right",
+          "div_le_div_of_nonneg_left",
+          "field_simp"
+        ],
+        "internal_deps": [
+          "wcpTotal",
+          "wcpCalMass",
+          "wcpCalL1Slack"
+        ],
+        "nearest_stmt_match_42": "davis_kahan_sin_sq_residual_bound",
+        "nearest_stmt_module_42": "SocrateAI/SpectralPerturbationAndRKHS.lean",
+        "nearest_stmt_jaccard_42": 0.5758,
+        "top3_stmt_matches_42": [
+          {
+            "prior_theorem": "davis_kahan_sin_sq_residual_bound",
+            "prior_module": "SocrateAI/SpectralPerturbationAndRKHS.lean",
+            "statement_jaccard": 0.5758,
+            "rank": 1
+          },
+          {
+            "prior_theorem": "ridge_shrinkage_norm_and_residual_bounds",
+            "prior_module": "SocrateAI/SpectralPerturbationAndRKHS.lean",
+            "statement_jaccard": 0.5625,
+            "rank": 2
+          },
+          {
+            "prior_theorem": "davis_kahan_perturbed_operator_transfer",
+            "prior_module": "SocrateAI/SpectralPerturbationAndRKHS.lean",
+            "statement_jaccard": 0.5588,
+            "rank": 3
+          }
+        ],
+        "nearest_skel_match_42": "persEntropy_eq_log_card_iff_equal_lifetimes",
+        "nearest_skel_module_42": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+        "nearest_skel_jaccard_42": 0.4615,
+        "top3_skel_matches_42": [
+          {
+            "prior_theorem": "persEntropy_eq_log_card_iff_equal_lifetimes",
+            "prior_module": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+            "skeleton_jaccard": 0.4615,
+            "rank": 1
+          },
+          {
+            "prior_theorem": "effDim_vif_weightedConformal_union_bound",
+            "prior_module": "SocrateAI/ConformalAndEffectiveDimension.lean",
+            "skeleton_jaccard": 0.4516,
+            "rank": 2
+          },
+          {
+            "prior_theorem": "dobrushin_pair_diff_bound",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "skeleton_jaccard": 0.4286,
+            "rank": 3
+          }
+        ],
+        "note": "69-line non-trivial perturbation theorem: pointwise multiplicative weight error `ε ∈ [0, 1)` on `(w, wTest)` implies `wcpCalL1Slack <= (2 * ε) / (1 - ε)`."
+      },
+      {
+        "index": 13,
+        "theorem": "finset_clipWeight_bounds",
+        "group": "G4_Clipping_ESS_Bridge",
+        "proof_lines": 3,
+        "classification": "short_lemma_or_corollary",
+        "axioms_observed": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "mathlib_deps": [
+          "le_min",
+          "le_max_left",
+          "min_le_left"
+        ],
+        "internal_deps": [
+          "clipWeight"
+        ],
+        "nearest_stmt_match_42": "boundary_inward_N",
+        "nearest_stmt_module_42": "SocrateAI/F7b_AntagonisticCompetition.lean",
+        "nearest_stmt_jaccard_42": 0.5556,
+        "top3_stmt_matches_42": [
+          {
+            "prior_theorem": "boundary_inward_N",
+            "prior_module": "SocrateAI/F7b_AntagonisticCompetition.lean",
+            "statement_jaccard": 0.5556,
+            "rank": 1
+          },
+          {
+            "prior_theorem": "boundary_inward_P",
+            "prior_module": "SocrateAI/F7b_AntagonisticCompetition.lean",
+            "statement_jaccard": 0.5556,
+            "rank": 2
+          },
+          {
+            "prior_theorem": "bh_step_down_monotone_cap",
+            "prior_module": "SocrateAI/DemeaningAnovaAndFdrBounds.lean",
+            "statement_jaccard": 0.5,
+            "rank": 3
+          }
+        ],
+        "nearest_skel_match_42": "coupledCloneSize_strictMono",
+        "nearest_skel_module_42": "SocrateAI/EpigeneticClonalCoupling.lean",
+        "nearest_skel_jaccard_42": 1.0,
+        "top3_skel_matches_42": [
+          {
+            "prior_theorem": "coupledCloneSize_strictMono",
+            "prior_module": "SocrateAI/EpigeneticClonalCoupling.lean",
+            "skeleton_jaccard": 1.0,
+            "rank": 1
+          },
+          {
+            "prior_theorem": "decelMultiplier_pos",
+            "prior_module": "SocrateAI/F1_NicheDecel.lean",
+            "skeleton_jaccard": 1.0,
+            "rank": 2
+          },
+          {
+            "prior_theorem": "methModifier_pos",
+            "prior_module": "SocrateAI/F4_PairedMeth.lean",
+            "skeleton_jaccard": 1.0,
+            "rank": 3
+          }
+        ],
+        "note": "3-line `[lo, hi]` containment of two-sided weight clipping `clipWeight lo hi x`."
+      },
+      {
+        "index": 14,
+        "theorem": "finset_clipWeight_mono_idempotent_lipschitz",
+        "group": "G4_Clipping_ESS_Bridge",
+        "proof_lines": 35,
+        "classification": "short_lemma_or_corollary",
+        "axioms_observed": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "mathlib_deps": [
+          "min_le_min_left",
+          "max_le_max_left",
+          "max_eq_right",
+          "min_eq_right",
+          "abs_le"
+        ],
+        "internal_deps": [
+          "clipWeight",
+          "finset_clipWeight_bounds"
+        ],
+        "nearest_stmt_match_42": "well_mixed_indistinguishable_equal_counts",
+        "nearest_stmt_module_42": "SocrateAI/OrgaGemmaGraph.lean",
+        "nearest_stmt_jaccard_42": 0.4,
+        "top3_stmt_matches_42": [
+          {
+            "prior_theorem": "well_mixed_indistinguishable_equal_counts",
+            "prior_module": "SocrateAI/OrgaGemmaGraph.lean",
+            "statement_jaccard": 0.4,
+            "rank": 1
+          },
+          {
+            "prior_theorem": "auroc_excess_over_chance_bounds",
+            "prior_module": "SocrateAI/PanCancerEpigeneticImmuneCompass.lean",
+            "statement_jaccard": 0.3889,
+            "rank": 2
+          },
+          {
+            "prior_theorem": "fenchel_young_kl_ineq",
+            "prior_module": "SocrateAI/FDivergenceAndLeCamDuality.lean",
+            "statement_jaccard": 0.381,
+            "rank": 3
+          }
+        ],
+        "nearest_skel_match_42": "rowStoch_conformal_oscillation_envelope",
+        "nearest_skel_module_42": "SocrateAI/ConformalAndEffectiveDimension.lean",
+        "nearest_skel_jaccard_42": 0.5833,
+        "top3_skel_matches_42": [
+          {
+            "prior_theorem": "rowStoch_conformal_oscillation_envelope",
+            "prior_module": "SocrateAI/ConformalAndEffectiveDimension.lean",
+            "skeleton_jaccard": 0.5833,
+            "rank": 1
+          },
+          {
+            "prior_theorem": "tent_support_outside_zero",
+            "prior_module": "SocrateAI/SimplicialFiltrationAndBottleneckBounds.lean",
+            "skeleton_jaccard": 0.5833,
+            "rank": 2
+          },
+          {
+            "prior_theorem": "f2v2_excess_share_pos_and_le_one",
+            "prior_module": "SocrateAI/CEGIS_GateSoundness.lean",
+            "skeleton_jaccard": 0.5455,
+            "rank": 3
+          }
+        ],
+        "note": "Monotonicity, idempotence, and 1-Lipschitz stability of `clipWeight lo hi`; conservatively classified `short_lemma_or_corollary` as standard piecewise real clamp algebra."
+      },
+      {
+        "index": 15,
+        "theorem": "finset_clipWeight_total_bounds",
+        "group": "G4_Clipping_ESS_Bridge",
+        "proof_lines": 12,
+        "classification": "short_lemma_or_corollary",
+        "axioms_observed": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "mathlib_deps": [
+          "Finset.sum_const",
+          "Finset.sum_le_sum",
+          "linarith"
+        ],
+        "internal_deps": [
+          "wcpTotal",
+          "clipWeight",
+          "finset_clipWeight_bounds"
+        ],
+        "nearest_stmt_match_42": "wLap_linear_comb",
+        "nearest_stmt_module_42": "SocrateAI/CellularSheafAndStrictContraction.lean",
+        "nearest_stmt_jaccard_42": 0.4762,
+        "top3_stmt_matches_42": [
+          {
+            "prior_theorem": "wLap_linear_comb",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "statement_jaccard": 0.4762,
+            "rank": 1
+          },
+          {
+            "prior_theorem": "laplacianQuad_shift_invariant",
+            "prior_module": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+            "statement_jaccard": 0.4737,
+            "rank": 2
+          },
+          {
+            "prior_theorem": "quadForm_add",
+            "prior_module": "SocrateAI/SpectralPerturbationAndRKHS.lean",
+            "statement_jaccard": 0.4737,
+            "rank": 3
+          }
+        ],
+        "nearest_skel_match_42": "dobrushin_factor_bounds",
+        "nearest_skel_module_42": "SocrateAI/CellularSheafAndStrictContraction.lean",
+        "nearest_skel_jaccard_42": 0.625,
+        "top3_skel_matches_42": [
+          {
+            "prior_theorem": "dobrushin_factor_bounds",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "skeleton_jaccard": 0.625,
+            "rank": 1
+          },
+          {
+            "prior_theorem": "loo_expected_gap_le_stability",
+            "prior_module": "SocrateAI/RademacherHoeffdingAndStability.lean",
+            "skeleton_jaccard": 0.6,
+            "rank": 2
+          },
+          {
+            "prior_theorem": "leCam_hellingerSq_le_tvDist",
+            "prior_module": "SocrateAI/FDivergenceAndLeCamDuality.lean",
+            "skeleton_jaccard": 0.5833,
+            "rank": 3
+          }
+        ],
+        "note": "12-line `[(|s|+1)*lo, (|s|+1)*hi]` sandwich for clipped `(n+1)`-point total weight."
+      },
+      {
+        "index": 16,
+        "theorem": "finset_clipped_test_mass_upper_bound",
+        "group": "G4_Clipping_ESS_Bridge",
+        "proof_lines": 21,
+        "classification": "short_lemma_or_corollary",
+        "axioms_observed": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "mathlib_deps": [
+          "Finset.sum_const",
+          "Finset.sum_le_sum",
+          "div_le_div_iff₀",
+          "nlinarith"
+        ],
+        "internal_deps": [
+          "wcpTotal",
+          "wcpTestMass",
+          "clipWeight",
+          "finset_clipWeight_bounds"
+        ],
+        "nearest_stmt_match_42": "weightedCoverage_shift_scale_invariant",
+        "nearest_stmt_module_42": "SocrateAI/ConformalAndEffectiveDimension.lean",
+        "nearest_stmt_jaccard_42": 0.5714,
+        "top3_stmt_matches_42": [
+          {
+            "prior_theorem": "weightedCoverage_shift_scale_invariant",
+            "prior_module": "SocrateAI/ConformalAndEffectiveDimension.lean",
+            "statement_jaccard": 0.5714,
+            "rank": 1
+          },
+          {
+            "prior_theorem": "weighted_meta_auroc_lower_bound",
+            "prior_module": "SocrateAI/PairedWilcoxonAndExhaustionBounds.lean",
+            "statement_jaccard": 0.5455,
+            "rank": 2
+          },
+          {
+            "prior_theorem": "weightedCoverage_uniform_eq_empirical",
+            "prior_module": "SocrateAI/ConformalAndEffectiveDimension.lean",
+            "statement_jaccard": 0.5,
+            "rank": 3
+          }
+        ],
+        "nearest_skel_match_42": "leCam_hellingerSq_le_tvDist",
+        "nearest_skel_module_42": "SocrateAI/FDivergenceAndLeCamDuality.lean",
+        "nearest_skel_jaccard_42": 0.5333,
+        "top3_skel_matches_42": [
+          {
+            "prior_theorem": "leCam_hellingerSq_le_tvDist",
+            "prior_module": "SocrateAI/FDivergenceAndLeCamDuality.lean",
+            "skeleton_jaccard": 0.5333,
+            "rank": 1
+          },
+          {
+            "prior_theorem": "two_hellingerSq_le_csiszarKL",
+            "prior_module": "SocrateAI/FDivergenceAndLeCamDuality.lean",
+            "skeleton_jaccard": 0.4667,
+            "rank": 2
+          },
+          {
+            "prior_theorem": "otCost_kantorovich_weak_duality",
+            "prior_module": "SocrateAI/OptimalTransportBrierAndGPUCB.lean",
+            "skeleton_jaccard": 0.4375,
+            "rank": 3
+          }
+        ],
+        "note": "Universal test-mass upper bound `hi / (|s| * lo + hi)` under `[lo, hi]` clipping."
+      },
+      {
+        "index": 17,
+        "theorem": "finset_clipped_wcp_attains_finite_cdf_threshold",
+        "group": "G4_Clipping_ESS_Bridge",
+        "proof_lines": 32,
+        "classification": "substantive_independent",
+        "axioms_observed": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "mathlib_deps": [
+          "div_le_iff₀",
+          "field_simp",
+          "mul_le_mul_of_nonneg_left",
+          "le_trans"
+        ],
+        "internal_deps": [
+          "wcpTotal",
+          "wcpTestMass",
+          "wcpWeightedCDF",
+          "clipWeight",
+          "finset_clipped_test_mass_upper_bound",
+          "finset_clipWeight_bounds",
+          "finset_clipWeight_total_bounds",
+          "finset_wcp_finite_threshold_attained_of_test_mass_le_alpha"
+        ],
+        "nearest_stmt_match_42": "effDim_vif_weightedConformal_union_bound",
+        "nearest_stmt_module_42": "SocrateAI/ConformalAndEffectiveDimension.lean",
+        "nearest_stmt_jaccard_42": 0.5135,
+        "top3_stmt_matches_42": [
+          {
+            "prior_theorem": "effDim_vif_weightedConformal_union_bound",
+            "prior_module": "SocrateAI/ConformalAndEffectiveDimension.lean",
+            "statement_jaccard": 0.5135,
+            "rank": 1
+          },
+          {
+            "prior_theorem": "dobrushin_factor_bounds",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "statement_jaccard": 0.5,
+            "rank": 2
+          },
+          {
+            "prior_theorem": "csiszarKL_fenchel_variational_bound",
+            "prior_module": "SocrateAI/FDivergenceAndLeCamDuality.lean",
+            "statement_jaccard": 0.4706,
+            "rank": 3
+          }
+        ],
+        "nearest_skel_match_42": "simplex_invasion_threshold",
+        "nearest_skel_module_42": "SocrateAI/CompetitiveExclusion.lean",
+        "nearest_skel_jaccard_42": 0.625,
+        "top3_skel_matches_42": [
+          {
+            "prior_theorem": "simplex_invasion_threshold",
+            "prior_module": "SocrateAI/CompetitiveExclusion.lean",
+            "skeleton_jaccard": 0.625,
+            "rank": 1
+          },
+          {
+            "prior_theorem": "klGen_nonneg_of_pos",
+            "prior_module": "SocrateAI/FDivergenceAndLeCamDuality.lean",
+            "skeleton_jaccard": 0.625,
+            "rank": 2
+          },
+          {
+            "prior_theorem": "kl_two_bin_log_sum_ineq",
+            "prior_module": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+            "skeleton_jaccard": 0.625,
+            "rank": 3
+          }
+        ],
+        "note": "Sufficient clipping-cap theorem: `hi / lo ≤ (α / (1 - α)) * |s|` implies `wcpTestMass ≤ α` AND existence of a real threshold `q₀ : ℝ` attaining `1 - α ≤ wcpWeightedCDF` for ANY raw weights (pure Finset/ℝ algebra, 17-1)."
+      },
+      {
+        "index": 18,
+        "theorem": "finset_bounded_weights_ess_sandwich",
+        "group": "G4_Clipping_ESS_Bridge",
+        "proof_lines": 38,
+        "classification": "substantive_independent",
+        "axioms_observed": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "mathlib_deps": [
+          "Finset.sum_const",
+          "Finset.sum_le_sum",
+          "le_div_iff₀",
+          "div_le_iff₀",
+          "sq_sum_le_card_mul_sum_sq",
+          "field_simp"
+        ],
+        "internal_deps": [],
+        "nearest_stmt_match_42": "kl_finset_log_sum_ineq",
+        "nearest_stmt_module_42": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+        "nearest_stmt_jaccard_42": 0.7727,
+        "top3_stmt_matches_42": [
+          {
+            "prior_theorem": "kl_finset_log_sum_ineq",
+            "prior_module": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+            "statement_jaccard": 0.7727,
+            "rank": 1
+          },
+          {
+            "prior_theorem": "weighted_meta_auroc_lower_bound",
+            "prior_module": "SocrateAI/PairedWilcoxonAndExhaustionBounds.lean",
+            "statement_jaccard": 0.7619,
+            "rank": 2
+          },
+          {
+            "prior_theorem": "gpucb_cumulative_regret_sq_bound",
+            "prior_module": "SocrateAI/OptimalTransportBrierAndGPUCB.lean",
+            "statement_jaccard": 0.75,
+            "rank": 3
+          }
+        ],
+        "nearest_skel_match_42": "metaAuroc_twoCohort_convex_bounds",
+        "nearest_skel_module_42": "SocrateAI/ProteomicsAndLineageStratification.lean",
+        "nearest_skel_jaccard_42": 0.4667,
+        "top3_skel_matches_42": [
+          {
+            "prior_theorem": "metaAuroc_twoCohort_convex_bounds",
+            "prior_module": "SocrateAI/ProteomicsAndLineageStratification.lean",
+            "skeleton_jaccard": 0.4667,
+            "rank": 1
+          },
+          {
+            "prior_theorem": "massart_finite_class_mgf_bound",
+            "prior_module": "SocrateAI/RademacherHoeffdingAndStability.lean",
+            "skeleton_jaccard": 0.4545,
+            "rank": 2
+          },
+          {
+            "prior_theorem": "iterMatVec_strict_contraction",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "skeleton_jaccard": 0.45,
+            "rank": 3
+          }
+        ],
+        "note": "Bounded-ratio Kish Effective Sample Size sandwich `(m/M)^2 * |s| ≤ (∑ w)^2 / ∑ w^2 ≤ |s|` (upper bound invokes Mathlib's `sq_sum_le_card_mul_sum_sq`; lower bound is new relative to Module #37's `[1, |s|]`)."
+      },
+      {
+        "index": 19,
+        "theorem": "finset_clipped_weights_ess_guarantee",
+        "group": "G4_Clipping_ESS_Bridge",
+        "proof_lines": 3,
+        "classification": "short_lemma_or_corollary",
+        "axioms_observed": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "mathlib_deps": [],
+        "internal_deps": [
+          "clipWeight",
+          "finset_bounded_weights_ess_sandwich",
+          "finset_clipWeight_bounds"
+        ],
+        "nearest_stmt_match_42": "effDim_le_card",
+        "nearest_stmt_module_42": "SocrateAI/ConformalAndEffectiveDimension.lean",
+        "nearest_stmt_jaccard_42": 0.7273,
+        "top3_stmt_matches_42": [
+          {
+            "prior_theorem": "effDim_le_card",
+            "prior_module": "SocrateAI/ConformalAndEffectiveDimension.lean",
+            "statement_jaccard": 0.7273,
+            "rank": 1
+          },
+          {
+            "prior_theorem": "kl_finset_log_sum_ineq",
+            "prior_module": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+            "statement_jaccard": 0.6957,
+            "rank": 2
+          },
+          {
+            "prior_theorem": "weighted_meta_auroc_lower_bound",
+            "prior_module": "SocrateAI/PairedWilcoxonAndExhaustionBounds.lean",
+            "statement_jaccard": 0.6818,
+            "rank": 3
+          }
+        ],
+        "nearest_skel_match_42": "bayesPosteriorOdds_strict_gt_prior_of_lr_gt_one",
+        "nearest_skel_module_42": "SocrateAI/AgirResponseAndAttribution.lean",
+        "nearest_skel_jaccard_42": 0.0,
+        "top3_skel_matches_42": [
+          {
+            "prior_theorem": "bayesPosteriorOdds_strict_gt_prior_of_lr_gt_one",
+            "prior_module": "SocrateAI/AgirResponseAndAttribution.lean",
+            "skeleton_jaccard": 0.0,
+            "rank": 1
+          },
+          {
+            "prior_theorem": "bayesPosteriorProb_strict_mono_in_odds",
+            "prior_module": "SocrateAI/AgirResponseAndAttribution.lean",
+            "skeleton_jaccard": 0.0,
+            "rank": 2
+          },
+          {
+            "prior_theorem": "bulkMixture_convex_bounds",
+            "prior_module": "SocrateAI/AgirResponseAndAttribution.lean",
+            "skeleton_jaccard": 0.0,
+            "rank": 3
+          }
+        ],
+        "note": "3-line immediate corollary applying `finset_bounded_weights_ess_sandwich` to `clipWeight lo hi`."
+      },
+      {
+        "index": 20,
+        "theorem": "finset_ess_cv_identity_and_clipped_wcp_bridge",
+        "group": "G4_Clipping_ESS_Bridge",
+        "proof_lines": 35,
+        "classification": "substantive_independent",
+        "axioms_observed": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "mathlib_deps": [
+          "Finset.sum_congr",
+          "Finset.sum_add_distrib",
+          "Finset.sum_sub_distrib",
+          "Finset.mul_sum",
+          "Finset.sum_const",
+          "field_simp"
+        ],
+        "internal_deps": [
+          "wcpWeightedCDF",
+          "clipWeight",
+          "finset_clipped_weights_ess_guarantee",
+          "finset_clipped_wcp_attains_finite_cdf_threshold"
+        ],
+        "nearest_stmt_match_42": "dobrushin_factor_bounds",
+        "nearest_stmt_module_42": "SocrateAI/CellularSheafAndStrictContraction.lean",
+        "nearest_stmt_jaccard_42": 0.72,
+        "top3_stmt_matches_42": [
+          {
+            "prior_theorem": "dobrushin_factor_bounds",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "statement_jaccard": 0.72,
+            "rank": 1
+          },
+          {
+            "prior_theorem": "kl_finset_log_sum_ineq",
+            "prior_module": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+            "statement_jaccard": 0.6957,
+            "rank": 2
+          },
+          {
+            "prior_theorem": "lower_progenitor_loading_creates_negative_bulk_association",
+            "prior_module": "SocrateAI/PairedWilcoxonAndExhaustionBounds.lean",
+            "statement_jaccard": 0.6818,
+            "rank": 3
+          }
+        ],
+        "nearest_skel_match_42": "rowStoch_l2_variance_contraction_step",
+        "nearest_skel_module_42": "SocrateAI/ConformalAndEffectiveDimension.lean",
+        "nearest_skel_jaccard_42": 0.5882,
+        "top3_skel_matches_42": [
+          {
+            "prior_theorem": "rowStoch_l2_variance_contraction_step",
+            "prior_module": "SocrateAI/ConformalAndEffectiveDimension.lean",
+            "skeleton_jaccard": 0.5882,
+            "rank": 1
+          },
+          {
+            "prior_theorem": "otCost_kantorovich_complementary_slackness",
+            "prior_module": "SocrateAI/OptimalTransportBrierAndGPUCB.lean",
+            "skeleton_jaccard": 0.5556,
+            "rank": 2
+          },
+          {
+            "prior_theorem": "donsker_varadhan_variational_bound",
+            "prior_module": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+            "skeleton_jaccard": 0.5556,
+            "rank": 3
+          }
+        ],
+        "note": "Cross-group bridge: establishes exact finite-sum Kish ESS variance-dispersion identity `(∑ w)^2 / ∑ w^2 = |s| / (1 + cvSq)` AND simultaneously secures both `(lo/hi)^2 * |s|` ESS floor and finite conformal threshold existence under `hi/lo ≤ (α/(1-α))*|s|`."
+      }
+    ]
+  },
+  "kernel_controls": [
+    {
+      "control_id": "PC_positive_rfl",
+      "expected": "PASS_CLEAN",
+      "exit_code": 0,
+      "axioms_observed": {
+        "pc_check": []
+      },
+      "passed": true,
+      "source_sha256": "6c8f4368bb57650117cd5cca6470cf481fa5ae8bd449143a83ef09477e97a2d2",
+      "source": "theorem pc_check : (1 : Nat) + 1 = 2 := rfl\n#print axioms pc_check\n"
+    },
+    {
+      "control_id": "N1_sorry",
+      "expected": "FLAGS_SORRY_AX",
+      "exit_code": 0,
+      "axioms_observed": {
+        "neg_sorry": [
+          "sorryAx"
+        ]
+      },
+      "passed": true,
+      "source_sha256": "8c487329ddb704c938d0b9901b44fc0b3cf3d4b4d5045ce46d81f8c977cfafc7",
+      "source": "theorem neg_sorry : False := by sorry\n#print axioms neg_sorry\n"
+    },
+    {
+      "control_id": "N2_custom_axiom",
+      "expected": "FLAGS_CUSTOM_AXIOM",
+      "exit_code": 0,
+      "axioms_observed": {
+        "neg_ax": [
+          "custom_untrusted_ax"
+        ]
+      },
+      "passed": true,
+      "source_sha256": "b1f7a431d99122be7b0401e32b4c07bece600c2755d9d56a42f39a40359f260e",
+      "source": "axiom custom_untrusted_ax : False\ntheorem neg_ax : False := custom_untrusted_ax\n#print axioms neg_ax\n"
+    },
+    {
+      "control_id": "N3_false_rfl",
+      "expected": "REJECTED_NONZERO_EXIT",
+      "exit_code": 1,
+      "axioms_observed": {},
+      "passed": true,
+      "source_sha256": "9033a40d7f0cbe18dff59e9cfcf18515102ddb946122e2f72907762e184f8e7d",
+      "source": "theorem neg_false : (1 : Nat) + 1 = 3 := rfl\n"
+    }
+  ],
+  "modules_audit": [
+    {
+      "module_file": "SocrateAI/AgirResponseAndAttribution.lean",
+      "origin_status": "merged_main_d61",
+      "merged_origin_package": "merged_main_d61",
+      "byte_identical_to_prior": true,
+      "sha256": "4f9903778b2ebe46f823c59a8d861c97048f875237a05aa0b513ab87edbfff54",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 2,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 6.043,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/BreakthroughTriadProofs.lean",
+      "origin_status": "merged_main_d45",
+      "merged_origin_package": "merged_main_d45",
+      "byte_identical_to_prior": true,
+      "sha256": "fca9006ad19bfd2a79a45087e60611812022609690b21d668dd43cec1d230467",
+      "public_theorems_and_lemmas_declared": 18,
+      "public_theorems_and_lemmas_checked": 18,
+      "public_definitions_declared": 3,
+      "theorems_declared": 18,
+      "theorems_checked": 18,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.631,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/CEGIS_GateSoundness.lean",
+      "origin_status": "merged_main_d25",
+      "merged_origin_package": "merged_main_d25",
+      "byte_identical_to_prior": true,
+      "sha256": "61318b302af9748c655e4865f0d3e3985024b75287fcdf9b2d0219bc5dfda46d",
+      "public_theorems_and_lemmas_declared": 8,
+      "public_theorems_and_lemmas_checked": 8,
+      "public_definitions_declared": 1,
+      "theorems_declared": 8,
+      "theorems_checked": 8,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.46,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/CellularSheafAndStrictContraction.lean",
+      "origin_status": "merged_main_d101",
+      "merged_origin_package": "merged_main_d101",
+      "byte_identical_to_prior": true,
+      "sha256": "0aaaa270d3d607a14757beb7eb754e87a7a55774d02f7713b08f559e4c360d3d",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 12,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 7.432,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/CompetitiveExclusion.lean",
+      "origin_status": "merged_main_d21",
+      "merged_origin_package": "merged_main_d21",
+      "byte_identical_to_prior": true,
+      "sha256": "396b488686b1534bc7f165f125ea39f432612b9f2a0c0f946ff6a904a84cc2ed",
+      "public_theorems_and_lemmas_declared": 7,
+      "public_theorems_and_lemmas_checked": 7,
+      "public_definitions_declared": 3,
+      "theorems_declared": 7,
+      "theorems_checked": 7,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 1,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.589,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/ConformalAndEffectiveDimension.lean",
+      "origin_status": "merged_main_d105",
+      "merged_origin_package": "merged_main_d105",
+      "byte_identical_to_prior": true,
+      "sha256": "dbb6820e8220d1a1dc0a1219fbbfd89d1ac67f2a267e87af22c1d81398550d97",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 7,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 13.653,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/DemeaningAnovaAndFdrBounds.lean",
+      "origin_status": "merged_main_d69",
+      "merged_origin_package": "merged_main_d69",
+      "byte_identical_to_prior": true,
+      "sha256": "abc15fdec723e49b81cdc433ad50246da5e7bf44d29d7cb046b0f7248459661a",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 1,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.09,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/DisruptiveOncologyFrontiers.lean",
+      "origin_status": "merged_main_d49",
+      "merged_origin_package": "merged_main_d49",
+      "byte_identical_to_prior": true,
+      "sha256": "c3d0f1acb067f1fb748e3b360de94b8ac5ab14d69310fdf0bdad0051f832f144",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 4,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.275,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/EmpiricalFalsificationBridge.lean",
+      "origin_status": "merged_main_d38",
+      "merged_origin_package": "merged_main_d38",
+      "byte_identical_to_prior": true,
+      "sha256": "92418f8df9d8c1b01cbf30aab4d89cbc702c1490b37c841206c8502b10d80c1b",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 5,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.985,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/EpigeneticClonalCoupling.lean",
+      "origin_status": "merged_main_d21",
+      "merged_origin_package": "merged_main_d21",
+      "byte_identical_to_prior": true,
+      "sha256": "130096456ec5a83503dc4a925b28b13d68f989ce9b51a6e4ac046cc372d03ef8",
+      "public_theorems_and_lemmas_declared": 9,
+      "public_theorems_and_lemmas_checked": 9,
+      "public_definitions_declared": 7,
+      "theorems_declared": 9,
+      "theorems_checked": 9,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 8.396,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/F1_NicheDecel.lean",
+      "origin_status": "merged_main_d17",
+      "merged_origin_package": "merged_main_d17",
+      "byte_identical_to_prior": true,
+      "sha256": "b6be23da802b441bdf9052d25bb5f993ec1aaf742c2416147af6b08adda8b23c",
+      "public_theorems_and_lemmas_declared": 7,
+      "public_theorems_and_lemmas_checked": 7,
+      "public_definitions_declared": 3,
+      "theorems_declared": 7,
+      "theorems_checked": 7,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.394,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/F4_PairedMeth.lean",
+      "origin_status": "merged_main_d17",
+      "merged_origin_package": "merged_main_d17",
+      "byte_identical_to_prior": true,
+      "sha256": "073d4a070e2af7a0dba377fa1351d4656e70b65929cae7a80c6595924e389b27",
+      "public_theorems_and_lemmas_declared": 7,
+      "public_theorems_and_lemmas_checked": 7,
+      "public_definitions_declared": 2,
+      "theorems_declared": 7,
+      "theorems_checked": 7,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 4.654,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/F6_WithinStratum.lean",
+      "origin_status": "merged_main_d17",
+      "merged_origin_package": "merged_main_d17",
+      "byte_identical_to_prior": true,
+      "sha256": "588ab6c607368f29e8b9a267b504999c9fa1ecfe8f178ef084017b7654a242cc",
+      "public_theorems_and_lemmas_declared": 8,
+      "public_theorems_and_lemmas_checked": 8,
+      "public_definitions_declared": 2,
+      "theorems_declared": 8,
+      "theorems_checked": 8,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 4.5,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/F7b_AntagonisticCompetition.lean",
+      "origin_status": "merged_main_d17",
+      "merged_origin_package": "merged_main_d17",
+      "byte_identical_to_prior": true,
+      "sha256": "dc671fc500f4d42080c749b3e923bb48059b13ae346cb09e50a4c5125bb96f04",
+      "public_theorems_and_lemmas_declared": 6,
+      "public_theorems_and_lemmas_checked": 6,
+      "public_definitions_declared": 5,
+      "theorems_declared": 6,
+      "theorems_checked": 6,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 1,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 4.411,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/F8_JacobianStability.lean",
+      "origin_status": "merged_main_d25",
+      "merged_origin_package": "merged_main_d25",
+      "byte_identical_to_prior": true,
+      "sha256": "588543c879e2570085176615a8c6965c9af76871755a1b1adcb24e070a164397",
+      "public_theorems_and_lemmas_declared": 14,
+      "public_theorems_and_lemmas_checked": 14,
+      "public_definitions_declared": 23,
+      "theorems_declared": 14,
+      "theorems_checked": 14,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 4.992,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/FDivergenceAndLeCamDuality.lean",
+      "origin_status": "merged_main_d121",
+      "merged_origin_package": "merged_main_d121",
+      "byte_identical_to_prior": true,
+      "sha256": "ab5f61f11652115aa830d11eec7eb0b2043a43df75129899016653593c01587a",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 6,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 15.778,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/FibonacciTop3.lean",
+      "origin_status": "merged_main_d35",
+      "merged_origin_package": "merged_main_d35",
+      "byte_identical_to_prior": true,
+      "sha256": "6c4daee126b31a44cb7cd715ecdc4f79c27a19c37ce2db322f4bfc9fc8311fe4",
+      "public_theorems_and_lemmas_declared": 22,
+      "public_theorems_and_lemmas_checked": 22,
+      "public_definitions_declared": 3,
+      "theorems_declared": 22,
+      "theorems_checked": 22,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 7.44,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/FiniteWeightedConformalShift.lean",
+      "origin_status": "new_module43_d129",
+      "merged_origin_package": null,
+      "byte_identical_to_prior": null,
+      "sha256": "901ef167db7b24da0959a35926f3b3b0573d5f48787972db3f8a16d5fe4bc324",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 6,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 6.645,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/GeneralKStratumMH.lean",
+      "origin_status": "merged_main_d25",
+      "merged_origin_package": "merged_main_d25",
+      "byte_identical_to_prior": true,
+      "sha256": "c02244068dbec1f0b7ec7fe31d921e8cbfa1a248d98b3730a007331c6bcf622d",
+      "public_theorems_and_lemmas_declared": 9,
+      "public_theorems_and_lemmas_checked": 9,
+      "public_definitions_declared": 4,
+      "theorems_declared": 9,
+      "theorems_checked": 9,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 4.709,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/GeneticsAncestryPGx.lean",
+      "origin_status": "merged_main_d31",
+      "merged_origin_package": "merged_main_d31",
+      "byte_identical_to_prior": true,
+      "sha256": "2ecc97284b0cc47c47575830f7ffe40ebbcc6aa01fef4ac91602cf3c599ab75a",
+      "public_theorems_and_lemmas_declared": 12,
+      "public_theorems_and_lemmas_checked": 12,
+      "public_definitions_declared": 1,
+      "theorems_declared": 12,
+      "theorems_checked": 12,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.209,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+      "origin_status": "merged_main_d97",
+      "merged_origin_package": "merged_main_d97",
+      "byte_identical_to_prior": true,
+      "sha256": "04720fdf6226831750afd56e51260951d63005ba053c92be8c800a9ffc83ab65",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 8,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 8.324,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/HealthyOrganSafetyMarginAndExclusivity.lean",
+      "origin_status": "merged_main_d77",
+      "merged_origin_package": "merged_main_d77",
+      "byte_identical_to_prior": true,
+      "sha256": "18e3f3d3db01a7b01c3a4edd3466e33f6da5a80e07f548c1e1763683a7a9bd87",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 0,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 6.451,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/IdentifiabilityCerts.lean",
+      "origin_status": "merged_main_d21",
+      "merged_origin_package": "merged_main_d21",
+      "byte_identical_to_prior": true,
+      "sha256": "4169d6d4b4c9a10529f9be9c55a04ead966f2127928f951dbe6951a70580b9b5",
+      "public_theorems_and_lemmas_declared": 7,
+      "public_theorems_and_lemmas_checked": 7,
+      "public_definitions_declared": 5,
+      "theorems_declared": 7,
+      "theorems_checked": 7,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 2,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 7.037,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/KnownAnswerBenchmarks.lean",
+      "origin_status": "merged_main_d29",
+      "merged_origin_package": "merged_main_d29",
+      "byte_identical_to_prior": true,
+      "sha256": "0a7a3ea64b2b655d520992e08d7ddf0257c6ac70b2dacc8d19f4405ef5740a97",
+      "public_theorems_and_lemmas_declared": 16,
+      "public_theorems_and_lemmas_checked": 16,
+      "public_definitions_declared": 5,
+      "theorems_declared": 16,
+      "theorems_checked": 16,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.835,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/MantelHaenszelAndGlobalFdrBounds.lean",
+      "origin_status": "merged_main_d85",
+      "merged_origin_package": "merged_main_d85",
+      "byte_identical_to_prior": true,
+      "sha256": "1d00ad8426140ae26f8819ddccc891abb4d6f863bdf3a7737ef10b45512efa3d",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 4,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 4.546,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/MultiOrganMetastasis.lean",
+      "origin_status": "merged_main_d31",
+      "merged_origin_package": "merged_main_d31",
+      "byte_identical_to_prior": true,
+      "sha256": "b75598269932a57f4fe959d0a309b80fe2b0dac9a462ec271edabe5fb3f828fe",
+      "public_theorems_and_lemmas_declared": 11,
+      "public_theorems_and_lemmas_checked": 11,
+      "public_definitions_declared": 0,
+      "theorems_declared": 11,
+      "theorems_checked": 11,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.528,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/NonTcgaReplicationAndMetabolic.lean",
+      "origin_status": "merged_main_d53",
+      "merged_origin_package": "merged_main_d53",
+      "byte_identical_to_prior": true,
+      "sha256": "f2a4992893b523470d069bb121acadb699909f5f6d320cee8850f7299b8b899d",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 1,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 6.341,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/OptimalTransportBrierAndGPUCB.lean",
+      "origin_status": "merged_main_d109",
+      "merged_origin_package": "merged_main_d109",
+      "byte_identical_to_prior": true,
+      "sha256": "b28a2715e99aecfededf28d8934ae5c26baad158230ce978cc06d02a499e7133",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 12,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 8.119,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/OrgaGemmaGraph.lean",
+      "origin_status": "merged_main_d26",
+      "merged_origin_package": "merged_main_d26",
+      "byte_identical_to_prior": true,
+      "sha256": "54bf1658b7b70c5fd960d19b1f151f07df5fddbaaf7d1517e5176acfdc19861c",
+      "public_theorems_and_lemmas_declared": 13,
+      "public_theorems_and_lemmas_checked": 13,
+      "public_definitions_declared": 3,
+      "theorems_declared": 13,
+      "theorems_checked": 13,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 4.591,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/PairedWilcoxonAndExhaustionBounds.lean",
+      "origin_status": "merged_main_d81",
+      "merged_origin_package": "merged_main_d81",
+      "byte_identical_to_prior": true,
+      "sha256": "9a31492ff77e712dfac9e429f6dfb1eebb45d219d6eb011be3f0ab8c4ef74c27",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 0,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 4.52,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/PanCancerEpigeneticImmuneCompass.lean",
+      "origin_status": "merged_main_d41",
+      "merged_origin_package": "merged_main_d41",
+      "byte_identical_to_prior": true,
+      "sha256": "a1ea9ca26b4a8ddce070b7e40c978a3ebe4ac5ae469f1bd9234d55ac14bd4bcc",
+      "public_theorems_and_lemmas_declared": 18,
+      "public_theorems_and_lemmas_checked": 18,
+      "public_definitions_declared": 2,
+      "theorems_declared": 18,
+      "theorems_checked": 18,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.957,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+      "origin_status": "merged_main_d113",
+      "merged_origin_package": "merged_main_d113",
+      "byte_identical_to_prior": true,
+      "sha256": "dc8a8bafb6c705429e0304c51664f18948888220801dad3f00226ef3cae1ed31",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 9,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 13.651,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/ProdrugSelectivityAndPartialCorr.lean",
+      "origin_status": "merged_main_d73",
+      "merged_origin_package": "merged_main_d73",
+      "byte_identical_to_prior": true,
+      "sha256": "cd9842b6172c98184453e64667d08b6e316c77268a105fdd980cc0634d845890",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 5,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.127,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/ProteomicsAndLineageStratification.lean",
+      "origin_status": "merged_main_d65",
+      "merged_origin_package": "merged_main_d65",
+      "byte_identical_to_prior": true,
+      "sha256": "e777cb0aaea3f401e9318a33ff3bb3f0db728862059000f5fab2a12579894fee",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 0,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 6.819,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/RademacherHoeffdingAndStability.lean",
+      "origin_status": "merged_main_d117",
+      "merged_origin_package": "merged_main_d117",
+      "byte_identical_to_prior": true,
+      "sha256": "3d8c32500af703c13aa0a4b168c72b69b4c0c8b2694d1b7a371ce5f4bed2aec9",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 8,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 11.794,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/SimplicialFiltrationAndBottleneckBounds.lean",
+      "origin_status": "merged_main_d93",
+      "merged_origin_package": "merged_main_d93",
+      "byte_identical_to_prior": true,
+      "sha256": "8ea0b5f8b4c9487af35668d5ce16604ad3aaa2f5da83185235034ccd12c44551",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 8,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 7.373,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/SimpsonReversal.lean",
+      "origin_status": "merged_main_d21",
+      "merged_origin_package": "merged_main_d21",
+      "byte_identical_to_prior": true,
+      "sha256": "7a00e70c0a5bf9997a899a278b717b1281a57a5e52379fdcf23dd10d12b7d884",
+      "public_theorems_and_lemmas_declared": 7,
+      "public_theorems_and_lemmas_checked": 7,
+      "public_definitions_declared": 4,
+      "theorems_declared": 7,
+      "theorems_checked": 7,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 4,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 6.369,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/SpectralPerturbationAndRKHS.lean",
+      "origin_status": "merged_main_d125",
+      "merged_origin_package": "merged_main_d125",
+      "byte_identical_to_prior": true,
+      "sha256": "cc1f95e6b46a1f2343cb0e0d3875f08b22cbed97b0beb4cc6a7b981a3a26b2fe",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 5,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 7.91,
+      "kernel_checked": true,
+      "public_definition_names": [
+        "quadForm",
+        "rayleighQ",
+        "opResidualSq",
+        "gramKernel",
+        "ridgeObj"
+      ],
+      "theorem_names": [
+        "quadForm_add",
+        "rayleighQ_scale_invariant",
+        "rayleighQ_add_perturbation_bound",
+        "quadForm_frobenius_cauchy_schwarz_bound",
+        "weyl_extremal_rayleigh_stability",
+        "weyl_spectral_gap_preservation",
+        "opResidualSq_nonneg_and_zero_of_eigenpair",
+        "opResidualSq_pythagorean_eigenspace_decomp",
+        "davis_kahan_sin_sq_residual_bound",
+        "davis_kahan_perturbed_operator_transfer",
+        "gramKernel_symm_and_diag_nonneg",
+        "gramKernel_quadForm_eq_sum_sq_nonneg",
+        "gramKernel_cauchy_schwarz",
+        "rkhs_reproducing_eval_bound",
+        "ridgeObj_nonneg_and_mono_in_lam",
+        "ridgeObj_strict_convex_excess_identity",
+        "ridgeObj_unique_minimizer_of_pos_lam",
+        "ridge_shrinkage_norm_and_residual_bounds",
+        "ridge_primal_dual_representer_bridge",
+        "ridge_optimal_value_and_norm_mono_in_lam"
+      ],
+      "axioms_per_theorem": {
+        "SocrateAI.SpectralPerturbationAndRKHS.quadForm_add": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.rayleighQ_scale_invariant": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.rayleighQ_add_perturbation_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.quadForm_frobenius_cauchy_schwarz_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.weyl_extremal_rayleigh_stability": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.weyl_spectral_gap_preservation": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.opResidualSq_nonneg_and_zero_of_eigenpair": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.opResidualSq_pythagorean_eigenspace_decomp": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.davis_kahan_sin_sq_residual_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.davis_kahan_perturbed_operator_transfer": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.gramKernel_symm_and_diag_nonneg": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.gramKernel_quadForm_eq_sum_sq_nonneg": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.gramKernel_cauchy_schwarz": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.rkhs_reproducing_eval_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.ridgeObj_nonneg_and_mono_in_lam": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.ridgeObj_strict_convex_excess_identity": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.ridgeObj_unique_minimizer_of_pos_lam": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.ridge_shrinkage_norm_and_residual_bounds": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.ridge_primal_dual_representer_bridge": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.ridge_optimal_value_and_norm_mono_in_lam": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "contains_norm_num_tactic": false,
+      "contains_sorry_or_admit": false,
+      "contains_private_decl": false,
+      "contains_forbidden_tokens_in_comments": false
+    },
+    {
+      "module_file": "SocrateAI/StratifiedSimpsonAndClockInvariants.lean",
+      "origin_status": "merged_main_d57",
+      "merged_origin_package": "merged_main_d57",
+      "byte_identical_to_prior": true,
+      "sha256": "649c565c98355e688a3fcaec8648fd7752e2c9b259a3db86a60eb3cb4376ef11",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 3,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 6.88,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/U1ab_Clock.lean",
+      "origin_status": "merged_main_d17",
+      "merged_origin_package": "merged_main_d17",
+      "byte_identical_to_prior": true,
+      "sha256": "e3774599d67f26c61cb4a10314bfeb7f55948b8bddf262d95a3fd8b6feea5653",
+      "public_theorems_and_lemmas_declared": 7,
+      "public_theorems_and_lemmas_checked": 7,
+      "public_definitions_declared": 3,
+      "theorems_declared": 7,
+      "theorems_checked": 7,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 1,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.657,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/UnifiedOncologyBridge.lean",
+      "origin_status": "merged_main_d31",
+      "merged_origin_package": "merged_main_d31",
+      "byte_identical_to_prior": true,
+      "sha256": "2a7384087f0aa3241be48063db8537f5e3ac872ba7726a559bed7367292fce3a",
+      "public_theorems_and_lemmas_declared": 10,
+      "public_theorems_and_lemmas_checked": 10,
+      "public_definitions_declared": 2,
+      "theorems_declared": 10,
+      "theorems_checked": 10,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 6.385,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/VarianceMatchedResidualAndTruncationBounds.lean",
+      "origin_status": "merged_main_d89",
+      "merged_origin_package": "merged_main_d89",
+      "byte_identical_to_prior": true,
+      "sha256": "5f5abbb8b691c8b8aac89899234ead0273b70c9d9e951470525ca52297852184",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 3,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.954,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/VerdictArithmetic_Wave5.lean",
+      "origin_status": "merged_main_d21",
+      "merged_origin_package": "merged_main_d21",
+      "byte_identical_to_prior": true,
+      "sha256": "6dc4ceb9ba70defa000aa4771921c7f031f0556a11bc57df2a727cd2d421bff4",
+      "public_theorems_and_lemmas_declared": 14,
+      "public_theorems_and_lemmas_checked": 14,
+      "public_definitions_declared": 0,
+      "theorems_declared": 14,
+      "theorems_checked": 14,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 3.766,
+      "kernel_checked": true
+    }
+  ],
+  "verbatim_files_sha256": {
+    "lakefile.toml": "e2590ca84be61ea88ccdb4735e943573a7ac96c8a432c178016807ce36db8b02",
+    "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+    "SocrateAI.lean": "f89541671bb1ded5267e79d84df7632dc312f8b365dd9ea4855437210fb2604b",
+    "SocrateAI/FiniteWeightedConformalShift.lean": "901ef167db7b24da0959a35926f3b3b0573d5f48787972db3f8a16d5fe4bc324"
+  },
+  "verbatim_files": {
+    "lakefile.toml": "name = \"socrateai_lean4\"\nversion = \"0.1.0\"\ndefaultTargets = [\"SocrateAI\"]\n\n[[require]]\nname = \"mathlib\"\ngit = \"https://github.com/leanprover-community/mathlib4.git\"\nrev = \"v4.36.0\"\n\n[[lean_lib]]\nname = \"SocrateAI\"\n",
+    "lean-toolchain": "leanprover/lean4:v4.36.0\n",
+    "SocrateAI.lean": "-- Root aggregator for the 42-module composable SocrateAI Lean 4 v4.36.0 library.\nimport SocrateAI.AgirResponseAndAttribution\nimport SocrateAI.BreakthroughTriadProofs\nimport SocrateAI.CEGIS_GateSoundness\nimport SocrateAI.CellularSheafAndStrictContraction\nimport SocrateAI.CompetitiveExclusion\nimport SocrateAI.ConformalAndEffectiveDimension\nimport SocrateAI.DemeaningAnovaAndFdrBounds\nimport SocrateAI.DisruptiveOncologyFrontiers\nimport SocrateAI.EmpiricalFalsificationBridge\nimport SocrateAI.EpigeneticClonalCoupling\nimport SocrateAI.F1_NicheDecel\nimport SocrateAI.F4_PairedMeth\nimport SocrateAI.F6_WithinStratum\nimport SocrateAI.F7b_AntagonisticCompetition\nimport SocrateAI.F8_JacobianStability\nimport SocrateAI.FibonacciTop3\nimport SocrateAI.GeneralKStratumMH\nimport SocrateAI.GeneticsAncestryPGx\nimport SocrateAI.GraphLaplacianAndHodgeBoundary\nimport SocrateAI.HealthyOrganSafetyMarginAndExclusivity\nimport SocrateAI.IdentifiabilityCerts\nimport SocrateAI.KnownAnswerBenchmarks\nimport SocrateAI.MantelHaenszelAndGlobalFdrBounds\nimport SocrateAI.MultiOrganMetastasis\nimport SocrateAI.NonTcgaReplicationAndMetabolic\nimport SocrateAI.OptimalTransportBrierAndGPUCB\nimport SocrateAI.OrgaGemmaGraph\nimport SocrateAI.PairedWilcoxonAndExhaustionBounds\nimport SocrateAI.PanCancerEpigeneticImmuneCompass\nimport SocrateAI.PersistentHomologyAndPACBayes\nimport SocrateAI.ProdrugSelectivityAndPartialCorr\nimport SocrateAI.ProteomicsAndLineageStratification\nimport SocrateAI.SimplicialFiltrationAndBottleneckBounds\nimport SocrateAI.SimpsonReversal\nimport SocrateAI.StratifiedSimpsonAndClockInvariants\nimport SocrateAI.U1ab_Clock\nimport SocrateAI.UnifiedOncologyBridge\nimport SocrateAI.VarianceMatchedResidualAndTruncationBounds\nimport SocrateAI.VerdictArithmetic_Wave5\nimport SocrateAI.RademacherHoeffdingAndStability\nimport SocrateAI.FDivergenceAndLeCamDuality\nimport SocrateAI.SpectralPerturbationAndRKHS\nimport SocrateAI.FiniteWeightedConformalShift\n",
+    "SocrateAI/FiniteWeightedConformalShift.lean": "import Mathlib\n\n/-!\n# SocrateAI Milestone Module #43 — Finite-Sum (`Finset` / `ℝ`) Weighted Conformal CDF Threshold-Attainment, Kish Effective Sample Size, and Weight-Clipping Algebra\n\nPure abstract finite-sum mathematics over `Finset` and `ℝ` formalizing:\n- Group 1 (`G1_Simplex_Scaling`): `(n + 1)`-point test-augmented total weight `wcpTotal`,\n  normalized calibration masses `wcpCalMass`, test-point mass `wcpTestMass`, weighted\n  empirical CDF `wcpWeightedCDF`, simplex sum identity, `[0, 1]` bounds, positive\n  scale invariance, uniform-weight reduction to `1 / (|s| + 1)`, and calibration-mass ceiling.\n- Group 2 (`G2_Threshold_Attainment`): Exact finite-sum criterion for when no real threshold `q : ℝ`\n  attains `wcpWeightedCDF ≥ 1 - α` (`α < wcpTestMass ↔ (α / (1 - α)) * ∑ w < wTest`),\n  constructive converse via `s.sup' hs score` when `wcpTestMass ≤ α`, strict monotonicity\n  gap identity in `wTest`, and `(n + 1)`-point augmented CDF/complementary-mass decomposition.\n- Group 3 (`G3_Perturbation_Sensitivity`): Test-point weight sensitivity of `wcpWeightedCDF`\n  (exact multiplicative scaling ratio, antitonicity, and drop identity), `(n + 1)`-point\n  calibration-mass `L1` discrepancy `wcpCalL1Slack`, perturbed-weight CDF slack without\n  requiring equal calibration mass sums, and multiplicative weight error propagation `(2 * ε) / (1 - ε)`.\n- Group 4 (`G4_Clipping_ESS_Bridge`): Two-sided weight clipping `clipWeight lo hi`,\n  bounds/monotonicity/idempotence/`1`-Lipschitz stability, clipped total-weight and test-mass\n  upper bounds, exact sufficient clipping cap `hi / lo ≤ (α / (1 - α)) * |s|` securing real\n  threshold attainment `∃ q₀ : ℝ, 1 - α ≤ wcpWeightedCDF`, bounded-ratio Kish Effective Sample\n  Size sandwich `[(m/M)^2 * |s|, |s|]` (invoking Mathlib's `sq_sum_le_card_mul_sum_sq`),\n  clipped ESS corollary, and the exact variance-dispersion (`1 + cvSq`) identity bridged with\n  clipped threshold attainment.\n\nSCOPE NOTE (17-1):\nEvery theorem and definition in this file is strictly a finite-sum algebraic statement\nover `Finset` and `ℝ`. There is no measure space, Radon-Nikodym derivative, probability\ndistribution, conformal prediction interval, `±∞` extended real, or exchangeability\nassumption in this Lean source. Motivation only: these finite-sum `Finset` / `ℝ` bounds\ncorrespond to the finite-sample weight arithmetic observed empirically in `D123`/`D124`/`D128`.\nAll 20 public theorems and lemmas and 6 public definitions are abstract mathematics\nmaking no empirical, biological, or clinical claims.\n-/\n\nnamespace SocrateAI.FiniteWeightedConformalShift\n\nopen scoped BigOperators\nopen scoped Classical\n\n/-! ### Public Definitions (`6` finite-sum operators over `Finset` and `ℝ`) -/\n\n/-- Total `(n + 1)`-point likelihood-ratio weight combining a finite calibration set `s`\n    with a test-point weight `wTest`. -/\ndef wcpTotal {ι : Type*} (s : Finset ι) (w : ι → ℝ) (wTest : ℝ) : ℝ :=\n  (∑ i ∈ s, w i) + wTest\n\n/-- Normalized `(n + 1)`-point calibration point mass `p_i = w_i / (∑_{j ∈ s} w_j + wTest)`. -/\nnoncomputable def wcpCalMass {ι : Type*} (s : Finset ι) (w : ι → ℝ) (wTest : ℝ) (i : ι) : ℝ :=\n  w i / wcpTotal s w wTest\n\n/-- Normalized `(n + 1)`-point test point mass `p_{test} = wTest / (∑_{j ∈ s} w_j + wTest)`. -/\nnoncomputable def wcpTestMass {ι : Type*} (s : Finset ι) (w : ι → ℝ) (wTest : ℝ) : ℝ :=\n  wTest / wcpTotal s w wTest\n\n/-- Finite-sum test-augmented weighted empirical CDF over `s` at threshold `q`:\n    `∑_{i ∈ s, score i ≤ q} wcpCalMass s w wTest i`. -/\nnoncomputable def wcpWeightedCDF {ι : Type*}\n    (s : Finset ι) (w : ι → ℝ) (wTest : ℝ) (score : ι → ℝ) (q : ℝ) : ℝ :=\n  ∑ i ∈ s, if score i ≤ q then wcpCalMass s w wTest i else 0\n\n/-- Two-sided weight-clipping operator clamping `x : ℝ` into `[lo, hi]`. -/\ndef clipWeight (lo hi x : ℝ) : ℝ :=\n  min hi (max lo x)\n\n/-- Finite-sum `L1` discrepancy between normalized `(n + 1)`-point calibration masses\n    under estimated weights `(wHat, wHatTest)` and true weights `(wTrue, wTrueTest)`. -/\nnoncomputable def wcpCalL1Slack {ι : Type*}\n    (s : Finset ι) (wHat wTrue : ι → ℝ) (wHatTest wTrueTest : ℝ) : ℝ :=\n  ∑ i ∈ s, |wcpCalMass s wHat wHatTest i - wcpCalMass s wTrue wTrueTest i|\n\n/-! ### Group 1: `(n + 1)`-Point Finite-Sum Simplex, Bounds & Invariance -/\n\n/-- **Theorem 1** (short foundational lemma): Calibration masses plus test-point mass\n    sum identically to `1` whenever total `(n + 1)`-point weight is positive. -/\ntheorem finset_wcp_simplex_sum_eq_one {ι : Type*}\n    (s : Finset ι) (w : ι → ℝ) (wTest : ℝ)\n    (hTot : 0 < wcpTotal s w wTest) :\n    (∑ i ∈ s, wcpCalMass s w wTest i) + wcpTestMass s w wTest = 1 := by\n  unfold wcpCalMass wcpTestMass\n  rw [← Finset.sum_div, ← add_div]\n  exact div_self (ne_of_gt hTot)\n\n/-- **Theorem 2** (short foundational lemma): For non-negative weights with positive total,\n    every calibration mass and the test-point mass lie in `[0, 1]`, and total calibration\n    mass equals `1 - wcpTestMass`. -/\ntheorem finset_wcp_cal_and_test_mass_bounds {ι : Type*}\n    (s : Finset ι) (w : ι → ℝ) (wTest : ℝ)\n    (hw : ∀ i ∈ s, 0 ≤ w i) (hwt : 0 ≤ wTest)\n    (hTot : 0 < wcpTotal s w wTest) :\n    (∀ i ∈ s, 0 ≤ wcpCalMass s w wTest i ∧ wcpCalMass s w wTest i ≤ 1) ∧\n      (0 ≤ wcpTestMass s w wTest ∧ wcpTestMass s w wTest ≤ 1) ∧\n      (∑ i ∈ s, wcpCalMass s w wTest i = 1 - wcpTestMass s w wTest) := by\n  have hsum_nonneg : 0 ≤ ∑ i ∈ s, w i := Finset.sum_nonneg hw\n  have hsimp := finset_wcp_simplex_sum_eq_one s w wTest hTot\n  refine ⟨?_, ?_, by linarith⟩\n  · intro i hi\n    unfold wcpCalMass\n    have hwi_le_sum : w i ≤ ∑ j ∈ s, w j := by\n      have hsub : w i = ∑ j ∈ s, if j = i then w j else 0 := by simp [hi]\n      rw [hsub]\n      apply Finset.sum_le_sum\n      intro j hj\n      split_ifs\n      · exact le_rfl\n      · exact hw j hj\n    have hwi_le_tot : w i ≤ wcpTotal s w wTest := by\n      unfold wcpTotal\n      linarith\n    exact ⟨div_nonneg (hw i hi) (le_of_lt hTot), (div_le_one hTot).mpr hwi_le_tot⟩\n  · unfold wcpTestMass\n    have hwt_le_tot : wTest ≤ wcpTotal s w wTest := by\n      unfold wcpTotal\n      linarith\n    exact ⟨div_nonneg hwt (le_of_lt hTot), (div_le_one hTot).mpr hwt_le_tot⟩\n\n/-- **Theorem 3** (short foundational lemma): Positive scalar rescaling `(w, wTest) ↦ (c * w, c * wTest)`\n    (`c > 0`) leaves calibration masses, test mass, and the weighted empirical CDF invariant. -/\ntheorem finset_wcp_scale_invariance {ι : Type*}\n    (s : Finset ι) (w : ι → ℝ) (wTest c : ℝ) (score : ι → ℝ) (q : ℝ)\n    (hc : 0 < c) :\n    (∀ i, wcpCalMass s (fun j => c * w j) (c * wTest) i = wcpCalMass s w wTest i) ∧\n      wcpTestMass s (fun j => c * w j) (c * wTest) = wcpTestMass s w wTest ∧\n      wcpWeightedCDF s (fun j => c * w j) (c * wTest) score q =\n        wcpWeightedCDF s w wTest score q := by\n  have hc_ne : c ≠ 0 := ne_of_gt hc\n  have htot : wcpTotal s (fun j => c * w j) (c * wTest) = c * wcpTotal s w wTest := by\n    unfold wcpTotal\n    rw [← Finset.mul_sum, mul_add]\n  have hcal : ∀ i, wcpCalMass s (fun j => c * w j) (c * wTest) i = wcpCalMass s w wTest i := by\n    intro i\n    unfold wcpCalMass\n    rw [htot, mul_div_mul_left _ _ hc_ne]\n  refine ⟨hcal, ?_, ?_⟩\n  · unfold wcpTestMass\n    rw [htot, mul_div_mul_left _ _ hc_ne]\n  · unfold wcpWeightedCDF\n    apply Finset.sum_congr rfl\n    intro i _\n    split_ifs\n    · exact hcal i\n    · rfl\n\n/-- **Theorem 4** (short foundational lemma): Under uniform positive weights `w i = c` and\n    `wTest = c` (`c > 0`), the test mass reduces to `1 / (|s| + 1)` and the weighted CDF\n    reduces to `|s.filter (score ≤ q)| / (|s| + 1)`. -/\ntheorem finset_wcp_uniform_weights_reduction {ι : Type*}\n    (s : Finset ι) (w : ι → ℝ) (wTest c : ℝ) (score : ι → ℝ) (q : ℝ)\n    (hc : 0 < c) (hw : ∀ i ∈ s, w i = c) (hwt : wTest = c) :\n    wcpTestMass s w wTest = 1 / ((s.card : ℝ) + 1) ∧\n      wcpWeightedCDF s w wTest score q =\n        ((s.filter (fun i => score i ≤ q)).card : ℝ) / ((s.card : ℝ) + 1) := by\n  have hc_ne : c ≠ 0 := ne_of_gt hc\n  have htot : wcpTotal s w wTest = c * ((s.card : ℝ) + 1) := by\n    unfold wcpTotal\n    have hsum : ∑ i ∈ s, w i = (s.card : ℝ) * c := by\n      rw [Finset.sum_congr rfl (fun i hi => hw i hi), Finset.sum_const, nsmul_eq_mul]\n    rw [hsum, hwt]\n    ring\n  constructor\n  · unfold wcpTestMass\n    rw [htot, hwt]\n    field_simp [hc_ne]\n  · unfold wcpWeightedCDF wcpCalMass\n    rw [← Finset.sum_filter]\n    have hcongr : ∑ i ∈ s.filter (fun i => score i ≤ q), w i / wcpTotal s w wTest =\n        ∑ _i ∈ s.filter (fun i => score i ≤ q), 1 / ((s.card : ℝ) + 1) := by\n      apply Finset.sum_congr rfl\n      intro i hi\n      rw [hw i (Finset.mem_filter.mp hi).1, htot]\n      have hcard_ne : c * ((s.card : ℝ) + 1) ≠ 0 := by\n        have hpos : (0 : ℝ) < (s.card : ℝ) + 1 := by positivity\n        exact mul_ne_zero hc_ne (ne_of_gt hpos)\n      field_simp [hc_ne]\n    rw [hcongr, Finset.sum_const, nsmul_eq_mul]\n    ring\n\n/-- **Theorem 5** (short foundational lemma): For any finite threshold `q`, the finite-sum\n    weighted CDF is bounded in `[0, 1 - wcpTestMass]`. -/\ntheorem finset_wcp_cdf_le_one_sub_test_mass {ι : Type*}\n    (s : Finset ι) (w : ι → ℝ) (wTest : ℝ) (score : ι → ℝ) (q : ℝ)\n    (hw : ∀ i ∈ s, 0 ≤ w i) (hwt : 0 ≤ wTest)\n    (hTot : 0 < wcpTotal s w wTest) :\n    0 ≤ wcpWeightedCDF s w wTest score q ∧\n      wcpWeightedCDF s w wTest score q ≤ 1 - wcpTestMass s w wTest := by\n  have hb := finset_wcp_cal_and_test_mass_bounds s w wTest hw hwt hTot\n  unfold wcpWeightedCDF\n  constructor\n  · apply Finset.sum_nonneg\n    intro i hi\n    split_ifs\n    · exact (hb.1 i hi).1\n    · exact le_rfl\n  · rw [← hb.2.2]\n    apply Finset.sum_le_sum\n    intro i hi\n    split_ifs\n    · exact le_rfl\n    · exact (hb.1 i hi).1\n\n/-! ### Group 2: Exact Finite-Sum CDF Threshold-Attainment Criterion -/\n\n/-- **Theorem 6** (substantive_independent): Exact finite-sum criterion for when no real\n    threshold `q : ℝ` attains `wcpWeightedCDF s w wTest score q ≥ 1 - α`. Establishes the\n    exact algebraic equivalence `α < wcpTestMass s w wTest ↔ (α / (1 - α)) * (∑ i ∈ s, w i) < wTest`,\n    and shows that whenever `α < wcpTestMass`, every `q : ℝ` satisfies `wcpWeightedCDF < 1 - α`.\n    Scope (`17-1`): this is purely a `Finset`-sum inequality over `ℝ`; no conformal prediction\n    interval or extended-real `±∞` object is defined in Lean. -/\ntheorem finset_wcp_cdf_threshold_unattainable_iff {ι : Type*}\n    (s : Finset ι) (w : ι → ℝ) (wTest α : ℝ) (score : ι → ℝ)\n    (hw : ∀ i ∈ s, 0 ≤ w i) (hwt : 0 ≤ wTest)\n    (hTot : 0 < wcpTotal s w wTest)\n    (hα0 : 0 < α) (hα1 : α < 1) :\n    (α < wcpTestMass s w wTest ↔ (α / (1 - α)) * (∑ i ∈ s, w i) < wTest) ∧\n      (α < wcpTestMass s w wTest → ∀ q : ℝ, wcpWeightedCDF s w wTest score q < 1 - α) := by\n  have h1mα : 0 < 1 - α := by linarith\n  have h1mα_ne : 1 - α ≠ 0 := ne_of_gt h1mα\n  have _ : 0 < α := hα0\n  constructor\n  · unfold wcpTestMass\n    rw [lt_div_iff₀ hTot]\n    unfold wcpTotal\n    constructor\n    · intro h\n      have hstep : α * (∑ i ∈ s, w i) < (1 - α) * wTest := by linarith\n      have hdiv := (div_lt_iff₀ h1mα).mpr (by linarith : α * (∑ i ∈ s, w i) < wTest * (1 - α))\n      calc (α / (1 - α)) * (∑ i ∈ s, w i)\n          = (α * (∑ i ∈ s, w i)) / (1 - α) := by ring\n        _ < wTest := hdiv\n    · intro h\n      have hmul : (α * (∑ i ∈ s, w i)) / (1 - α) < wTest := by\n        calc (α * (∑ i ∈ s, w i)) / (1 - α)\n            = (α / (1 - α)) * (∑ i ∈ s, w i) := by ring\n          _ < wTest := h\n      have hstep := (div_lt_iff₀ h1mα).mp hmul\n      linarith\n  · intro hgt q\n    have hcdf := (finset_wcp_cdf_le_one_sub_test_mass s w wTest score q hw hwt hTot).2\n    linarith\n\n/-- **Theorem 7** (short_lemma_or_corollary): Constructive finite-sum converse of threshold\n    unattainability: whenever `wcpTestMass ≤ α` on a nonempty finite set `s`, the explicit\n    real threshold `q₀ = s.sup' hs score` attains `1 - α ≤ wcpWeightedCDF s w wTest score q₀`. -/\ntheorem finset_wcp_finite_threshold_attained_of_test_mass_le_alpha {ι : Type*}\n    (s : Finset ι) (hs : s.Nonempty) (w : ι → ℝ) (wTest α : ℝ) (score : ι → ℝ)\n    (hw : ∀ i ∈ s, 0 ≤ w i) (hwt : 0 ≤ wTest)\n    (hTot : 0 < wcpTotal s w wTest)\n    (hle : wcpTestMass s w wTest ≤ α) :\n    ∃ q₀ : ℝ, 1 - α ≤ wcpWeightedCDF s w wTest score q₀ := by\n  refine ⟨s.sup' hs score, ?_⟩\n  have hcdf_eq : wcpWeightedCDF s w wTest score (s.sup' hs score) =\n      ∑ i ∈ s, wcpCalMass s w wTest i := by\n    unfold wcpWeightedCDF\n    apply Finset.sum_congr rfl\n    intro i hi\n    have hle_sup : score i ≤ s.sup' hs score := Finset.le_sup' score hi\n    simp [hle_sup]\n  have hb := (finset_wcp_cal_and_test_mass_bounds s w wTest hw hwt hTot).2.2\n  rw [hcdf_eq, hb]\n  linarith\n\n/-- **Theorem 8** (substantive_independent): Exact gap identity and strict monotonicity of\n    test-point mass `wcpTestMass` in `wTest` when calibration weight `∑ i ∈ s, w i > 0`. -/\ntheorem finset_wcp_test_mass_strict_mono_in_wTest {ι : Type*}\n    (s : Finset ι) (w : ι → ℝ) {w₁ w₂ : ℝ}\n    (hS : 0 < ∑ i ∈ s, w i) (hw1 : 0 ≤ w₁) (hlt : w₁ < w₂) :\n    wcpTestMass s w w₂ - wcpTestMass s w w₁ =\n      (w₂ - w₁) * (∑ i ∈ s, w i) / (wcpTotal s w w₁ * wcpTotal s w w₂) ∧\n      wcpTestMass s w w₁ < wcpTestMass s w w₂ := by\n  have hT1 : 0 < wcpTotal s w w₁ := by unfold wcpTotal; linarith\n  have hT2 : 0 < wcpTotal s w w₂ := by unfold wcpTotal; linarith\n  have hT1_ne : wcpTotal s w w₁ ≠ 0 := ne_of_gt hT1\n  have hT2_ne : wcpTotal s w w₂ ≠ 0 := ne_of_gt hT2\n  have hgap : wcpTestMass s w w₂ - wcpTestMass s w w₁ =\n      (w₂ - w₁) * (∑ i ∈ s, w i) / (wcpTotal s w w₁ * wcpTotal s w w₂) := by\n    unfold wcpTestMass\n    rw [div_sub_div _ _ hT2_ne hT1_ne]\n    unfold wcpTotal\n    ring\n  have hpos : 0 < (w₂ - w₁) * (∑ i ∈ s, w i) / (wcpTotal s w w₁ * wcpTotal s w w₂) :=\n    div_pos (mul_pos (by linarith) hS) (mul_pos hT1 hT2)\n  exact ⟨hgap, by linarith⟩\n\n/-- **Theorem 9** (substantive_independent): Finite-sum `(n + 1)`-point augmented CDF and\n    complementary-mass decomposition: if `1 - α ≤ wcpWeightedCDF s w wTest score q`,\n    then (a) adding the test-point indicator keeps the augmented sum `≥ 1 - α`,\n    (b) when `scoreTest ≤ q` it is `≥ 1 - α + wcpTestMass`, and (c) the complementary\n    mass `(∑_{score i > q} wcpCalMass) + wcpTestMass` is `≤ α`. -/\ntheorem finset_wcp_augmented_cdf_lower_bound {ι : Type*}\n    (s : Finset ι) (w : ι → ℝ) (wTest α : ℝ) (score : ι → ℝ) (scoreTest q : ℝ)\n    (hw : ∀ i ∈ s, 0 ≤ w i) (hwt : 0 ≤ wTest)\n    (hTot : 0 < wcpTotal s w wTest)\n    (hcal : 1 - α ≤ wcpWeightedCDF s w wTest score q) :\n    1 - α ≤ wcpWeightedCDF s w wTest score q + (if scoreTest ≤ q then wcpTestMass s w wTest else 0) ∧\n      (scoreTest ≤ q → 1 - α + wcpTestMass s w wTest ≤\n        wcpWeightedCDF s w wTest score q + (if scoreTest ≤ q then wcpTestMass s w wTest else 0)) ∧\n      (∑ i ∈ s, if ¬ score i ≤ q then wcpCalMass s w wTest i else 0) + wcpTestMass s w wTest ≤ α := by\n  have hb := finset_wcp_cal_and_test_mass_bounds s w wTest hw hwt hTot\n  have htm_nonneg : 0 ≤ wcpTestMass s w wTest := hb.2.1.1\n  have hsplit :\n      wcpWeightedCDF s w wTest score q +\n        (∑ i ∈ s, if ¬ score i ≤ q then wcpCalMass s w wTest i else 0) =\n          ∑ i ∈ s, wcpCalMass s w wTest i := by\n    unfold wcpWeightedCDF\n    rw [← Finset.sum_add_distrib]\n    apply Finset.sum_congr rfl\n    intro i _\n    split_ifs <;> linarith\n  have hsimp := finset_wcp_simplex_sum_eq_one s w wTest hTot\n  refine ⟨?_, ?_, ?_⟩\n  · split_ifs\n    · linarith\n    · linarith\n  · intro hst\n    simp only [hst, ite_true]\n    linarith\n  · linarith\n\n/-! ### Group 3: Test-Weight Sensitivity, Calibration-Mass `L1` Slack & Ratio Perturbation -/\n\n/-- **Theorem 10** (substantive_independent): Exact test-point weight sensitivity of `wcpWeightedCDF`:\n    holding calibration weights `w` fixed while varying `wTest` from `w₁` to `w₂` (`0 ≤ w₁ ≤ w₂`),\n    establishes:\n    (a) exact multiplicative scaling `wcpWeightedCDF s w w₂ score q = (wcpTotal s w w₁ / wcpTotal s w w₂) * wcpWeightedCDF s w w₁ score q`,\n    (b) exact drop identity `wcpWeightedCDF s w w₁ score q - wcpWeightedCDF s w w₂ score q = ((w₂ - w₁) / wcpTotal s w w₂) * wcpWeightedCDF s w w₁ score q`, and\n    (c) antitonicity `wcpWeightedCDF s w w₂ score q ≤ wcpWeightedCDF s w w₁ score q`. -/\ntheorem finset_wcp_cdf_test_weight_sensitivity {ι : Type*}\n    (s : Finset ι) (w : ι → ℝ) {w₁ w₂ : ℝ} (score : ι → ℝ) (q : ℝ)\n    (hw : ∀ i ∈ s, 0 ≤ w i) (hw1 : 0 ≤ w₁) (hle : w₁ ≤ w₂)\n    (hT1 : 0 < wcpTotal s w w₁) :\n    wcpWeightedCDF s w w₂ score q =\n        (wcpTotal s w w₁ / wcpTotal s w w₂) * wcpWeightedCDF s w w₁ score q ∧\n      wcpWeightedCDF s w w₁ score q - wcpWeightedCDF s w w₂ score q =\n        ((w₂ - w₁) / wcpTotal s w w₂) * wcpWeightedCDF s w w₁ score q ∧\n      wcpWeightedCDF s w w₂ score q ≤ wcpWeightedCDF s w w₁ score q := by\n  have hT2 : 0 < wcpTotal s w w₂ := by unfold wcpTotal at *; linarith\n  have hT1_ne : wcpTotal s w w₁ ≠ 0 := ne_of_gt hT1\n  have hT2_ne : wcpTotal s w w₂ ≠ 0 := ne_of_gt hT2\n  have hscale : wcpWeightedCDF s w w₂ score q =\n      (wcpTotal s w w₁ / wcpTotal s w w₂) * wcpWeightedCDF s w w₁ score q := by\n    unfold wcpWeightedCDF wcpCalMass\n    rw [Finset.mul_sum]\n    apply Finset.sum_congr rfl\n    intro i _\n    split_ifs\n    · field_simp [hT1_ne, hT2_ne]\n    · ring\n  have hdrop : wcpWeightedCDF s w w₁ score q - wcpWeightedCDF s w w₂ score q =\n      ((w₂ - w₁) / wcpTotal s w w₂) * wcpWeightedCDF s w w₁ score q := by\n    rw [hscale]\n    have hdiff_tot : wcpTotal s w w₂ - wcpTotal s w w₁ = w₂ - w₁ := by\n      unfold wcpTotal\n      ring\n    have hcoeff : 1 - wcpTotal s w w₁ / wcpTotal s w w₂ = (w₂ - w₁) / wcpTotal s w w₂ := by\n      rw [← hdiff_tot]\n      field_simp [hT2_ne]\n    calc wcpWeightedCDF s w w₁ score q - (wcpTotal s w w₁ / wcpTotal s w w₂) * wcpWeightedCDF s w w₁ score q\n        = (1 - wcpTotal s w w₁ / wcpTotal s w w₂) * wcpWeightedCDF s w w₁ score q := by ring\n      _ = ((w₂ - w₁) / wcpTotal s w w₂) * wcpWeightedCDF s w w₁ score q := by rw [hcoeff]\n  have hcdf1_nonneg : 0 ≤ wcpWeightedCDF s w w₁ score q :=\n    (finset_wcp_cdf_le_one_sub_test_mass s w w₁ score q hw hw1 hT1).1\n  have hdrop_nonneg : 0 ≤ ((w₂ - w₁) / wcpTotal s w w₂) * wcpWeightedCDF s w w₁ score q :=\n    mul_nonneg (div_nonneg (by linarith) (le_of_lt hT2)) hcdf1_nonneg\n  exact ⟨hscale, hdrop, by linarith⟩\n\n/-- **Theorem 11** (substantive_independent): Perturbed-weight finite-sum CDF slack\n    (without requiring equal calibration mass sums): if a real threshold `q` achieves\n    `1 - α ≤ wcpWeightedCDF s wHat wHatTest score q` under perturbed weights `(wHat, wHatTest)`,\n    then under reference weights `(wTrue, wTrueTest)` the weighted CDF satisfies\n    `|wcpWeightedCDF_hat - wcpWeightedCDF_true| ≤ wcpCalL1Slack` and\n    `1 - α - wcpCalL1Slack s wHat wTrue wHatTest wTrueTest ≤ wcpWeightedCDF s wTrue wTrueTest score q`. -/\ntheorem finset_wcp_perturbed_weight_cdf_slack {ι : Type*}\n    (s : Finset ι) (wHat wTrue : ι → ℝ) (wHatTest wTrueTest α : ℝ)\n    (score : ι → ℝ) (q : ℝ)\n    (hcal : 1 - α ≤ wcpWeightedCDF s wHat wHatTest score q) :\n    |wcpWeightedCDF s wHat wHatTest score q - wcpWeightedCDF s wTrue wTrueTest score q| ≤\n        wcpCalL1Slack s wHat wTrue wHatTest wTrueTest ∧\n      1 - α - wcpCalL1Slack s wHat wTrue wHatTest wTrueTest ≤\n        wcpWeightedCDF s wTrue wTrueTest score q := by\n  have hdiff :\n      wcpWeightedCDF s wHat wHatTest score q - wcpWeightedCDF s wTrue wTrueTest score q =\n        ∑ i ∈ s, if score i ≤ q then\n          wcpCalMass s wHat wHatTest i - wcpCalMass s wTrue wTrueTest i else 0 := by\n    unfold wcpWeightedCDF\n    rw [← Finset.sum_sub_distrib]\n    apply Finset.sum_congr rfl\n    intro i _\n    split_ifs <;> ring\n  have habs :\n      |wcpWeightedCDF s wHat wHatTest score q - wcpWeightedCDF s wTrue wTrueTest score q| ≤\n        wcpCalL1Slack s wHat wTrue wHatTest wTrueTest := by\n    rw [hdiff]\n    calc |∑ i ∈ s, if score i ≤ q then\n            wcpCalMass s wHat wHatTest i - wcpCalMass s wTrue wTrueTest i else 0|\n        ≤ ∑ i ∈ s, |if score i ≤ q then\n            wcpCalMass s wHat wHatTest i - wcpCalMass s wTrue wTrueTest i else 0| :=\n          Finset.abs_sum_le_sum_abs _ _\n      _ ≤ ∑ i ∈ s, |wcpCalMass s wHat wHatTest i - wcpCalMass s wTrue wTrueTest i| := by\n          apply Finset.sum_le_sum\n          intro i _\n          split_ifs\n          · exact le_rfl\n          · rw [abs_zero]; exact abs_nonneg _\n      _ = wcpCalL1Slack s wHat wTrue wHatTest wTrueTest := rfl\n  have hsub := (abs_le.mp habs).2\n  exact ⟨habs, by linarith⟩\n\n/-- **Theorem 12** (substantive_independent): Multiplicative weight perturbation propagates\n    to an explicit `L1` bound on normalized calibration masses: if `(1 - ε) * wTrue ≤ wHat ≤ (1 + ε) * wTrue`\n    on `s` and for `wTest` with `0 ≤ ε < 1`, then `wcpCalL1Slack` is at most `(2 * ε) / (1 - ε)`. -/\ntheorem finset_wcp_multiplicative_weight_l1_bound {ι : Type*}\n    (s : Finset ι) (wHat wTrue : ι → ℝ) (wHatTest wTrueTest ε : ℝ)\n    (hw : ∀ i ∈ s, 0 ≤ wTrue i) (hwt : 0 ≤ wTrueTest)\n    (hTotTrue : 0 < wcpTotal s wTrue wTrueTest)\n    (hε0 : 0 ≤ ε) (hε1 : ε < 1)\n    (hlo : ∀ i ∈ s, (1 - ε) * wTrue i ≤ wHat i)\n    (hhi : ∀ i ∈ s, wHat i ≤ (1 + ε) * wTrue i)\n    (htlo : (1 - ε) * wTrueTest ≤ wHatTest)\n    (hthi : wHatTest ≤ (1 + ε) * wTrueTest) :\n    wcpCalL1Slack s wHat wTrue wHatTest wTrueTest ≤\n      (2 * ε) / (1 - ε) := by\n  set T := wcpTotal s wTrue wTrueTest\n  set Th := wcpTotal s wHat wHatTest\n  have h1mε : 0 < 1 - ε := by linarith\n  have hTh_lo : (1 - ε) * T ≤ Th := by\n    have hsum_lo : (1 - ε) * ∑ i ∈ s, wTrue i ≤ ∑ i ∈ s, wHat i := by\n      rw [Finset.mul_sum]\n      exact Finset.sum_le_sum hlo\n    dsimp only [T, Th]\n    unfold wcpTotal\n    linarith\n  have hTh_hi : Th ≤ (1 + ε) * T := by\n    have hsum_hi : ∑ i ∈ s, wHat i ≤ (1 + ε) * ∑ i ∈ s, wTrue i := by\n      rw [Finset.mul_sum]\n      exact Finset.sum_le_sum hhi\n    dsimp only [T, Th]\n    unfold wcpTotal\n    linarith\n  have hTh_pos : 0 < Th := lt_of_lt_of_le (mul_pos h1mε hTotTrue) hTh_lo\n  have hpt : ∀ i ∈ s,\n      |wcpCalMass s wHat wHatTest i - wcpCalMass s wTrue wTrueTest i| ≤\n        ((2 * ε) / (1 - ε)) * (wTrue i / T) := by\n    intro i hi\n    have hwi : 0 ≤ wTrue i := hw i hi\n    have hT_ne : T ≠ 0 := ne_of_gt hTotTrue\n    have hTh_ne : Th ≠ 0 := ne_of_gt hTh_pos\n    have hnum_abs : |wHat i * T - wTrue i * Th| ≤ (2 * ε) * (wTrue i * T) := by\n      apply abs_le.mpr\n      constructor\n      · have h1 : (1 - ε) * wTrue i * T ≤ wHat i * T :=\n          mul_le_mul_of_nonneg_right (hlo i hi) (le_of_lt hTotTrue)\n        have h2 : wTrue i * Th ≤ wTrue i * ((1 + ε) * T) :=\n          mul_le_mul_of_nonneg_left hTh_hi hwi\n        linarith\n      · have h1 : wHat i * T ≤ (1 + ε) * wTrue i * T :=\n          mul_le_mul_of_nonneg_right (hhi i hi) (le_of_lt hTotTrue)\n        have h2 : wTrue i * ((1 - ε) * T) ≤ wTrue i * Th :=\n          mul_le_mul_of_nonneg_left hTh_lo hwi\n        linarith\n    have hsub_eq : wcpCalMass s wHat wHatTest i - wcpCalMass s wTrue wTrueTest i =\n        (wHat i * T - wTrue i * Th) / (Th * T) := by\n      unfold wcpCalMass\n      change wHat i / Th - wTrue i / T = (wHat i * T - wTrue i * Th) / (Th * T)\n      rw [div_sub_div _ _ hTh_ne hT_ne]\n      ring\n    rw [hsub_eq, abs_div, abs_of_pos (mul_pos hTh_pos hTotTrue)]\n    have hden_ge : (1 - ε) * (T * T) ≤ Th * T := by\n      calc (1 - ε) * (T * T) = ((1 - ε) * T) * T := by ring\n        _ ≤ Th * T := mul_le_mul_of_nonneg_right hTh_lo (le_of_lt hTotTrue)\n    calc |wHat i * T - wTrue i * Th| / (Th * T)\n        ≤ ((2 * ε) * (wTrue i * T)) / (Th * T) :=\n          div_le_div_of_nonneg_right hnum_abs (le_of_lt (mul_pos hTh_pos hTotTrue))\n      _ ≤ ((2 * ε) * (wTrue i * T)) / ((1 - ε) * (T * T)) :=\n          div_le_div_of_nonneg_left (mul_nonneg (by linarith) (mul_nonneg hwi (le_of_lt hTotTrue)))\n            (mul_pos h1mε (mul_pos hTotTrue hTotTrue)) hden_ge\n      _ = ((2 * ε) / (1 - ε)) * (wTrue i / T) := by\n          have h1mε_ne : 1 - ε ≠ 0 := ne_of_gt h1mε\n          field_simp [hT_ne, h1mε_ne]\n  have hsum_le : ∑ i ∈ s, wTrue i / T ≤ 1 := by\n    rw [← Finset.sum_div]\n    have hle_T : ∑ i ∈ s, wTrue i ≤ T := by unfold T wcpTotal; linarith\n    exact (div_le_one hTotTrue).mpr hle_T\n  unfold wcpCalL1Slack\n  calc ∑ i ∈ s, |wcpCalMass s wHat wHatTest i - wcpCalMass s wTrue wTrueTest i|\n      ≤ ∑ i ∈ s, ((2 * ε) / (1 - ε)) * (wTrue i / T) := Finset.sum_le_sum hpt\n    _ = ((2 * ε) / (1 - ε)) * ∑ i ∈ s, wTrue i / T := by rw [← Finset.mul_sum]\n    _ ≤ ((2 * ε) / (1 - ε)) * 1 :=\n        mul_le_mul_of_nonneg_left hsum_le (div_nonneg (by linarith) (le_of_lt h1mε))\n    _ = (2 * ε) / (1 - ε) := mul_one _\n\n/-! ### Group 4: Two-Sided Weight Clipping, Bounded-Ratio ESS & Infinite-Interval Elimination -/\n\n/-- **Theorem 13** (short foundational lemma): For `lo ≤ hi`, `clipWeight lo hi x`\n    always lies inside `[lo, hi]`. -/\ntheorem finset_clipWeight_bounds {lo hi : ℝ} (hle : lo ≤ hi) (x : ℝ) :\n    lo ≤ clipWeight lo hi x ∧ clipWeight lo hi x ≤ hi := by\n  unfold clipWeight\n  exact ⟨le_min hle (le_max_left lo x), min_le_left hi _⟩\n\n/-- **Theorem 14** (short foundational lemma): For `lo ≤ hi`, `clipWeight lo hi` is\n    monotone, idempotent, and `1`-Lipschitz on `ℝ`. -/\ntheorem finset_clipWeight_mono_idempotent_lipschitz {lo hi : ℝ} (hle : lo ≤ hi) (x y : ℝ) :\n    (x ≤ y → clipWeight lo hi x ≤ clipWeight lo hi y) ∧\n      clipWeight lo hi (clipWeight lo hi x) = clipWeight lo hi x ∧\n      |clipWeight lo hi x - clipWeight lo hi y| ≤ |x - y| := by\n  have hb := finset_clipWeight_bounds hle x\n  refine ⟨?_, ?_, ?_⟩\n  · intro hxy\n    unfold clipWeight\n    exact min_le_min_left hi (max_le_max_left lo hxy)\n  · change min hi (max lo (clipWeight lo hi x)) = clipWeight lo hi x\n    rw [max_eq_right hb.1, min_eq_right hb.2]\n  · unfold clipWeight\n    have h1 : ∀ a b : ℝ, min hi (max lo a) - min hi (max lo b) ≤ |a - b| := by\n      intro a b\n      by_cases h1a : a ≤ lo\n      · have hmax : max lo a = lo := max_eq_left h1a\n        rw [hmax, min_eq_right hle]\n        have hlo_le : lo ≤ min hi (max lo b) := (finset_clipWeight_bounds hle b).1\n        linarith [abs_nonneg (a - b)]\n      · by_cases h2a : hi ≤ a\n        · have hmax : max lo a = a := max_eq_right (le_trans hle h2a)\n          rw [hmax, min_eq_left h2a]\n          by_cases h2b : hi ≤ b\n          · rw [max_eq_right (le_trans hle h2b), min_eq_left h2b]\n            linarith [abs_nonneg (a - b)]\n          · have hminb : b ≤ min hi (max lo b) := le_min (le_of_not_ge h2b) (le_max_right lo b)\n            have hab : a - b ≤ |a - b| := le_abs_self (a - b)\n            linarith\n        · have hcl_a : min hi (max lo a) = a := by\n            rw [max_eq_right (le_of_not_ge h1a), min_eq_right (le_of_not_ge h2a)]\n          rw [hcl_a]\n          by_cases h2b : hi ≤ b\n          · rw [max_eq_right (le_trans hle h2b), min_eq_left h2b]\n            linarith [abs_nonneg (a - b)]\n          · have hminb : b ≤ min hi (max lo b) := le_min (le_of_not_ge h2b) (le_max_right lo b)\n            have hab : a - b ≤ |a - b| := le_abs_self (a - b)\n            linarith\n    exact abs_le.mpr ⟨by have := h1 y x; rw [abs_sub_comm] at this; linarith, h1 x y⟩\n\n/-- **Theorem 15** (short foundational lemma): Two-sided clipping into `[lo, hi]`\n    sandwiches the `(n + 1)`-point total weight strictly in `[(|s| + 1) * lo, (|s| + 1) * hi]`. -/\ntheorem finset_clipWeight_total_bounds {ι : Type*}\n    (s : Finset ι) (w : ι → ℝ) (wTest lo hi : ℝ) (hle : lo ≤ hi) :\n    ((s.card : ℝ) + 1) * lo ≤\n      wcpTotal s (fun i => clipWeight lo hi (w i)) (clipWeight lo hi wTest) ∧\n    wcpTotal s (fun i => clipWeight lo hi (w i)) (clipWeight lo hi wTest) ≤\n      ((s.card : ℝ) + 1) * hi := by\n  unfold wcpTotal\n  have hsum_lo : (s.card : ℝ) * lo ≤ ∑ i ∈ s, clipWeight lo hi (w i) := by\n    calc (s.card : ℝ) * lo = ∑ _i ∈ s, lo := by rw [Finset.sum_const, nsmul_eq_mul]\n      _ ≤ ∑ i ∈ s, clipWeight lo hi (w i) :=\n          Finset.sum_le_sum (fun i _ => (finset_clipWeight_bounds hle (w i)).1)\n  have hsum_hi : ∑ i ∈ s, clipWeight lo hi (w i) ≤ (s.card : ℝ) * hi := by\n    calc ∑ i ∈ s, clipWeight lo hi (w i)\n        ≤ ∑ _i ∈ s, hi := Finset.sum_le_sum (fun i _ => (finset_clipWeight_bounds hle (w i)).2)\n      _ = (s.card : ℝ) * hi := by rw [Finset.sum_const, nsmul_eq_mul]\n  have hwt_b := finset_clipWeight_bounds hle wTest\n  constructor <;> linarith\n\n/-- **Theorem 16** (short foundational lemma): Under `[lo, hi]` clipping (`0 < lo ≤ hi`),\n    the normalized test-point mass is universally bounded above by `hi / (|s| * lo + hi)`. -/\ntheorem finset_clipped_test_mass_upper_bound {ι : Type*}\n    (s : Finset ι) (w : ι → ℝ) (wTest lo hi : ℝ)\n    (hlo : 0 < lo) (hle : lo ≤ hi) :\n    wcpTestMass s (fun i => clipWeight lo hi (w i)) (clipWeight lo hi wTest) ≤\n      hi / ((s.card : ℝ) * lo + hi) := by\n  set wc := fun i => clipWeight lo hi (w i)\n  set wt := clipWeight lo hi wTest\n  have hS_lo : (s.card : ℝ) * lo ≤ ∑ i ∈ s, wc i := by\n    calc (s.card : ℝ) * lo = ∑ _i ∈ s, lo := by rw [Finset.sum_const, nsmul_eq_mul]\n      _ ≤ ∑ i ∈ s, wc i := Finset.sum_le_sum (fun i _ => (finset_clipWeight_bounds hle (w i)).1)\n  have hwt_b := finset_clipWeight_bounds hle wTest\n  have hS_nonneg : 0 ≤ ∑ i ∈ s, wc i := le_trans (mul_nonneg (Nat.cast_nonneg _) (le_of_lt hlo)) hS_lo\n  have hT_pos : 0 < wcpTotal s wc wt := by unfold wcpTotal; linarith\n  have hden_pos : 0 < (s.card : ℝ) * lo + hi := by\n    have : 0 ≤ (s.card : ℝ) * lo := mul_nonneg (Nat.cast_nonneg _) (le_of_lt hlo)\n    linarith\n  unfold wcpTestMass\n  rw [div_le_div_iff₀ hT_pos hden_pos]\n  unfold wcpTotal\n  have h1 : wt * ((s.card : ℝ) * lo) ≤ hi * ∑ i ∈ s, wc i := by\n    calc wt * ((s.card : ℝ) * lo)\n        ≤ hi * ((s.card : ℝ) * lo) :=\n          mul_le_mul_of_nonneg_right hwt_b.2 (mul_nonneg (Nat.cast_nonneg _) (le_of_lt hlo))\n      _ ≤ hi * ∑ i ∈ s, wc i := mul_le_mul_of_nonneg_left hS_lo (by linarith)\n  nlinarith\n\n/-- **Theorem 17** (substantive_independent): Sufficient clipping-cap criterion securing\n    real CDF threshold attainment: for `0 < lo ≤ hi`, `0 < α < 1`, and `s.Nonempty`, if\n    `hi / lo ≤ (α / (1 - α)) * |s|`, then for EVERY raw weight profile `(w, wTest)` the\n    clipped test-point mass satisfies `wcpTestMass ≤ α` AND there exists a real threshold\n    `q₀ : ℝ` attaining `1 - α ≤ wcpWeightedCDF s (clipWeight lo hi ∘ w) (clipWeight lo hi wTest) score q₀`.\n    Scope (`17-1`): this is purely a `Finset`-sum real-threshold existence theorem over `ℝ`;\n    no conformal prediction interval or measure-theoretic density is defined in Lean. -/\ntheorem finset_clipped_wcp_attains_finite_cdf_threshold {ι : Type*}\n    (s : Finset ι) (hs : s.Nonempty) (w : ι → ℝ) (wTest lo hi α : ℝ) (score : ι → ℝ)\n    (hlo : 0 < lo) (hle : lo ≤ hi) (hα0 : 0 < α) (hα1 : α < 1)\n    (hcap : hi / lo ≤ (α / (1 - α)) * (s.card : ℝ)) :\n    wcpTestMass s (fun i => clipWeight lo hi (w i)) (clipWeight lo hi wTest) ≤ α ∧\n      ∃ q₀ : ℝ, 1 - α ≤\n        wcpWeightedCDF s (fun i => clipWeight lo hi (w i)) (clipWeight lo hi wTest) score q₀ := by\n  have h1mα : 0 < 1 - α := by linarith\n  have hden_pos : 0 < (s.card : ℝ) * lo + hi := by\n    have : 0 < (s.card : ℝ) * lo := mul_pos (by exact_mod_cast hs.card_pos) hlo\n    linarith\n  have hhi_le : (1 - α) * hi ≤ α * ((s.card : ℝ) * lo) := by\n    have hmul : hi ≤ ((α / (1 - α)) * (s.card : ℝ)) * lo := (div_le_iff₀ hlo).mp hcap\n    have h2 : (1 - α) * hi ≤ (1 - α) * (((α / (1 - α)) * (s.card : ℝ)) * lo) :=\n      mul_le_mul_of_nonneg_left hmul (le_of_lt h1mα)\n    have hsimp : (1 - α) * (((α / (1 - α)) * (s.card : ℝ)) * lo) = α * ((s.card : ℝ) * lo) := by\n      have hne : 1 - α ≠ 0 := ne_of_gt h1mα\n      field_simp [hne]\n    linarith\n  have hfrac_le : hi / ((s.card : ℝ) * lo + hi) ≤ α := by\n    rw [div_le_iff₀ hden_pos]\n    linarith\n  have htm_le : wcpTestMass s (fun i => clipWeight lo hi (w i)) (clipWeight lo hi wTest) ≤ α :=\n    le_trans (finset_clipped_test_mass_upper_bound s w wTest lo hi hlo hle) hfrac_le\n  have hwc_nonneg : ∀ i ∈ s, 0 ≤ clipWeight lo hi (w i) :=\n    fun i _ => le_trans (le_of_lt hlo) (finset_clipWeight_bounds hle (w i)).1\n  have hwt_nonneg : 0 ≤ clipWeight lo hi wTest :=\n    le_trans (le_of_lt hlo) (finset_clipWeight_bounds hle wTest).1\n  have hTot_pos : 0 < wcpTotal s (fun i => clipWeight lo hi (w i)) (clipWeight lo hi wTest) := by\n    have hlo_tot := (finset_clipWeight_total_bounds s w wTest lo hi hle).1\n    have hcard_pos : (0 : ℝ) < (s.card : ℝ) + 1 := by\n      have : (0 : ℝ) < (s.card : ℝ) := by exact_mod_cast hs.card_pos\n      linarith\n    linarith [mul_pos hcard_pos hlo]\n  have _ : 0 < α := hα0\n  exact ⟨htm_le, finset_wcp_finite_threshold_attained_of_test_mass_le_alpha\n    s hs (fun i => clipWeight lo hi (w i)) (clipWeight lo hi wTest) α score\n    hwc_nonneg hwt_nonneg hTot_pos htm_le⟩\n\n/-- **Theorem 18** (substantive_independent): Bounded-ratio Kish Effective Sample Size sandwich over\n    `Finset`: if `0 < m ≤ w i ≤ M` on nonempty `s`, then\n    `(m / M)^2 * |s| ≤ (∑ i ∈ s, w i)^2 / (∑ i ∈ s, (w i)^2) ≤ |s|`.\n    Upper bound invokes Mathlib's `sq_sum_le_card_mul_sum_sq` (`Mathlib.Algebra.Order.Chebyshev`);\n    note `(∑ w)^2 / ∑ w^2` matches Module #37's `effDim` while this theorem establishes the\n    new bounded-ratio lower bound `(m / M)^2 * |s|`. -/\ntheorem finset_bounded_weights_ess_sandwich {ι : Type*}\n    (s : Finset ι) (hs : s.Nonempty) (w : ι → ℝ) (m M : ℝ)\n    (hm : 0 < m) (hM : m ≤ M)\n    (hlo : ∀ i ∈ s, m ≤ w i) (hhi : ∀ i ∈ s, w i ≤ M) :\n    (m / M) ^ 2 * (s.card : ℝ) ≤ (∑ i ∈ s, w i) ^ 2 / (∑ i ∈ s, (w i) ^ 2) ∧\n      (∑ i ∈ s, w i) ^ 2 / (∑ i ∈ s, (w i) ^ 2) ≤ (s.card : ℝ) := by\n  have hcard_pos : (0 : ℝ) < (s.card : ℝ) := by exact_mod_cast hs.card_pos\n  have hM_pos : 0 < M := lt_of_lt_of_le hm hM\n  have hsum_lo : (s.card : ℝ) * m ≤ ∑ i ∈ s, w i := by\n    calc (s.card : ℝ) * m = ∑ _i ∈ s, m := by rw [Finset.sum_const, nsmul_eq_mul]\n      _ ≤ ∑ i ∈ s, w i := Finset.sum_le_sum hlo\n  have hsum_sq_lo : (s.card : ℝ) * m ^ 2 ≤ ∑ i ∈ s, (w i) ^ 2 := by\n    calc (s.card : ℝ) * m ^ 2 = ∑ _i ∈ s, m ^ 2 := by rw [Finset.sum_const, nsmul_eq_mul]\n      _ ≤ ∑ i ∈ s, (w i) ^ 2 := by\n          apply Finset.sum_le_sum\n          intro i hi\n          have h1 := hlo i hi\n          nlinarith\n  have hsum_sq_hi : ∑ i ∈ s, (w i) ^ 2 ≤ (s.card : ℝ) * M ^ 2 := by\n    calc ∑ i ∈ s, (w i) ^ 2\n        ≤ ∑ _i ∈ s, M ^ 2 := by\n          apply Finset.sum_le_sum\n          intro i hi\n          have h1 := hlo i hi\n          have h2 := hhi i hi\n          nlinarith\n      _ = (s.card : ℝ) * M ^ 2 := by rw [Finset.sum_const, nsmul_eq_mul]\n  have hden_pos : 0 < ∑ i ∈ s, (w i) ^ 2 := lt_of_lt_of_le (mul_pos hcard_pos (pow_pos hm 2)) hsum_sq_lo\n  constructor\n  · rw [le_div_iff₀ hden_pos]\n    have hnum_ge : ((s.card : ℝ) * m) ^ 2 ≤ (∑ i ∈ s, w i) ^ 2 := by\n      have hpos_l : 0 ≤ (s.card : ℝ) * m := mul_nonneg (le_of_lt hcard_pos) (le_of_lt hm)\n      nlinarith\n    have hprod_le : (m / M) ^ 2 * (s.card : ℝ) * (∑ i ∈ s, (w i) ^ 2) ≤ ((s.card : ℝ) * m) ^ 2 := by\n      calc (m / M) ^ 2 * (s.card : ℝ) * (∑ i ∈ s, (w i) ^ 2)\n          ≤ (m / M) ^ 2 * (s.card : ℝ) * ((s.card : ℝ) * M ^ 2) :=\n            mul_le_mul_of_nonneg_left hsum_sq_hi (mul_nonneg (sq_nonneg _) (le_of_lt hcard_pos))\n        _ = ((s.card : ℝ) * m) ^ 2 := by\n            have hM_ne : M ≠ 0 := ne_of_gt hM_pos\n            field_simp [hM_ne]\n    linarith\n  · rw [div_le_iff₀ hden_pos]\n    simpa [Nat.cast_id] using (sq_sum_le_card_mul_sum_sq (s := s) (f := w))\n\n/-- **Theorem 19** (short corollary of `finset_bounded_weights_ess_sandwich`): Two-sided\n    clipping into `[lo, hi]` (`0 < lo ≤ hi`) universally guarantees Kish effective sample\n    size in `[(lo / hi)^2 * |s|, |s|]` for ANY arbitrary real weight function `w`. -/\ntheorem finset_clipped_weights_ess_guarantee {ι : Type*}\n    (s : Finset ι) (hs : s.Nonempty) (w : ι → ℝ) (lo hi : ℝ)\n    (hlo : 0 < lo) (hle : lo ≤ hi) :\n    (lo / hi) ^ 2 * (s.card : ℝ) ≤\n      (∑ i ∈ s, clipWeight lo hi (w i)) ^ 2 / (∑ i ∈ s, (clipWeight lo hi (w i)) ^ 2) ∧\n    (∑ i ∈ s, clipWeight lo hi (w i)) ^ 2 / (∑ i ∈ s, (clipWeight lo hi (w i)) ^ 2) ≤\n      (s.card : ℝ) :=\n  finset_bounded_weights_ess_sandwich s hs (fun i => clipWeight lo hi (w i)) lo hi hlo hle\n    (fun i _ => (finset_clipWeight_bounds hle (w i)).1)\n    (fun i _ => (finset_clipWeight_bounds hle (w i)).2)\n\n/-- **Theorem 20** (substantive_independent — CROSS-GROUP BRIDGE): Exact variance-dispersion\n    identity for Kish Effective Sample Size AND simultaneous real-threshold attainment + ESS\n    floor under `[lo, hi]` clipping. Establishes:\n    (a) For any positive-sum profile `w` on nonempty `s` with mean `μ = (∑ w) / |s|` and\n        squared coefficient of variation `cvSq = (∑ (w i - μ)^2) / (|s| * μ^2)`,\n        `(∑ i ∈ s, w i)^2 / (∑ i ∈ s, (w i)^2) = (s.card : ℝ) / (1 + cvSq)`; and\n    (b) Under `[lo, hi]` clipping with `hi / lo ≤ (α / (1 - α)) * |s|`, BOTH real-threshold\n        attainment (`∃ q₀ : ℝ, 1 - α ≤ wcpWeightedCDF`) AND the explicit Kish ESS lower floor\n        `(lo / hi)^2 * |s|` hold simultaneously. -/\ntheorem finset_ess_cv_identity_and_clipped_wcp_bridge {ι : Type*}\n    (s : Finset ι) (hs : s.Nonempty) (w : ι → ℝ) (wTest lo hi α : ℝ) (score : ι → ℝ)\n    (hsum_pos : 0 < ∑ i ∈ s, w i)\n    (hlo : 0 < lo) (hle : lo ≤ hi) (hα0 : 0 < α) (hα1 : α < 1)\n    (hcap : hi / lo ≤ (α / (1 - α)) * (s.card : ℝ)) :\n    let μ := (∑ i ∈ s, w i) / (s.card : ℝ)\n    let cvSq := (∑ i ∈ s, (w i - μ) ^ 2) / ((s.card : ℝ) * μ ^ 2)\n    (∑ i ∈ s, w i) ^ 2 / (∑ i ∈ s, (w i) ^ 2) = (s.card : ℝ) / (1 + cvSq) ∧\n      (lo / hi) ^ 2 * (s.card : ℝ) ≤\n        (∑ i ∈ s, clipWeight lo hi (w i)) ^ 2 / (∑ i ∈ s, (clipWeight lo hi (w i)) ^ 2) ∧\n      ∃ q₀ : ℝ, 1 - α ≤\n        wcpWeightedCDF s (fun i => clipWeight lo hi (w i)) (clipWeight lo hi wTest) score q₀ := by\n  intro μ cvSq\n  have hcard_pos : (0 : ℝ) < (s.card : ℝ) := by exact_mod_cast hs.card_pos\n  have hcard_ne : (s.card : ℝ) ≠ 0 := ne_of_gt hcard_pos\n  have hμ_pos : 0 < μ := div_pos hsum_pos hcard_pos\n  have hμ_ne : μ ≠ 0 := ne_of_gt hμ_pos\n  have hsum_eq_nμ : ∑ i ∈ s, w i = (s.card : ℝ) * μ := by\n    dsimp only [μ]\n    field_simp [hcard_ne]\n  have hvar_expand : ∑ i ∈ s, (w i - μ) ^ 2 = (∑ i ∈ s, (w i) ^ 2) - (s.card : ℝ) * μ ^ 2 := by\n    have hterm : ∀ i ∈ s, (w i - μ) ^ 2 = (w i) ^ 2 - 2 * μ * w i + μ ^ 2 := fun i _ => by ring\n    rw [Finset.sum_congr rfl hterm, Finset.sum_add_distrib, Finset.sum_sub_distrib,\n        ← Finset.mul_sum, Finset.sum_const, nsmul_eq_mul, hsum_eq_nμ]\n    ring\n  have hvar_nonneg : 0 ≤ ∑ i ∈ s, (w i - μ) ^ 2 := Finset.sum_nonneg (fun i _ => sq_nonneg _)\n  have hsum_sq_eq : ∑ i ∈ s, (w i) ^ 2 = (s.card : ℝ) * μ ^ 2 * (1 + cvSq) := by\n    dsimp only [cvSq]\n    have hden_ne : (s.card : ℝ) * μ ^ 2 ≠ 0 := ne_of_gt (mul_pos hcard_pos (pow_pos hμ_pos 2))\n    field_simp [hden_ne]\n    linarith\n  have hcv_nonneg : 0 ≤ cvSq := div_nonneg hvar_nonneg (le_of_lt (mul_pos hcard_pos (pow_pos hμ_pos 2)))\n  have h1cv_ne : 1 + cvSq ≠ 0 := ne_of_gt (by linarith)\n  have hid : (∑ i ∈ s, w i) ^ 2 / (∑ i ∈ s, (w i) ^ 2) = (s.card : ℝ) / (1 + cvSq) := by\n    rw [hsum_eq_nμ, hsum_sq_eq]\n    field_simp [hcard_ne, hμ_ne, h1cv_ne]\n  have hess := (finset_clipped_weights_ess_guarantee s hs w lo hi hlo hle).1\n  have hfin := (finset_clipped_wcp_attains_finite_cdf_threshold s hs w wTest lo hi α score hlo hle hα0 hα1 hcap).2\n  exact ⟨hid, hess, hfin⟩\n\nend SocrateAI.FiniteWeightedConformalShift\n"
+  }
+}
