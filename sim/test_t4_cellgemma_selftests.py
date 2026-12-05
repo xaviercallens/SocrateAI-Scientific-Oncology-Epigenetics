@@ -1,0 +1,39 @@
+"""Runs each T4 CellGemma module's own self-test (stand-in model, no GPU, no
+weights) under pytest, each in a fresh isolated interpreter.
+
+Written 2026-12-05 by a language model (Claude). Not human-checked.
+
+These modules need torch; where it is missing (for example a bare `uv run
+pytest` environment) the tests are SKIPPED, not passed.
+"""
+import os
+import subprocess
+import sys
+
+import pytest
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+MODULES = [
+    ("t4_cellgemma_baselines.py", "BASELINE SELF-TEST"),
+    ("t4_cellgemma_runner.py", "SELF-TEST (mock data"),
+    ("t4_cellgemma_fidelity.py", "FIDELITY SELF-TEST"),
+    ("t4_cellgemma_null.py", "NULL-RUNNER SELF-TEST"),
+    ("t4_cellgemma_v3.py", "V3 SELF-TEST"),
+    ("t4_cellgemma_obs.py", "OBS SELF-TEST"),
+    ("t4_cellgemma_obs_cells.py", "OBS-CELLS SELF-TEST"),
+]
+
+
+@pytest.mark.parametrize("module,banner", MODULES, ids=[m for m, _ in MODULES])
+def test_selftest(module, banner):
+    pytest.importorskip("torch")
+    pytest.importorskip("transformers")
+    env = {**os.environ, "CUDA_VISIBLE_DEVICES": ""}
+    p = subprocess.run([sys.executable, "-B", os.path.join(HERE, module), "--selftest"],
+                       capture_output=True, text=True, env=env, timeout=1200)
+    tail = "\n".join(p.stdout.splitlines()[-15:]) + p.stderr[-2000:]
+    assert p.returncode == 0, tail
+    line = next((x for x in p.stdout.splitlines() if banner in x), "")
+    assert line, tail
+    done, total = line.rsplit(" ", 2)[-2].split("/")
+    assert done == total, line
