@@ -1,0 +1,2198 @@
+{
+  "loop_id": "ext/D133-lean4-finite-edge-sheaf-dirichlet-stability",
+  "rule_commit_seen": "3d34e58a22bd2824d3f05e12b77f449178bbf3a6",
+  "status": "not human-checked",
+  "research_only_statement": "These are algebraic facts about a weighted finite sum of squared restriction-map discrepancies over R, not cellular sheaf cohomology or spectral-operator guarantees. Abstract finite-sum formalization in Lean 4 (writer-reported leanprover/lean4:v4.36.0); makes zero empirical, biological, or clinical claims; zero NHANES access.",
+  "prior_modules_note": "All 43 prior .lean modules match merged D129 on origin/main byte-for-byte via SHA-256. Because only Module #44 is embedded verbatim in this branch JSON while SocrateAI.lean imports all 44 modules, a reader must reconstruct the 43 prior files from origin/main before running the root build.",
+  "library_summary": {
+    "toolchain_writer_reported": "leanprover/lean4:v4.36.0",
+    "compile_verification_status": "writer_reported_single_env_v4_36_0_designed_for_v4_34_1_compatibility",
+    "toolchain_inherited_from_packages": [
+      "D17..D129"
+    ],
+    "root_lean_toolchain_on_origin_main": false,
+    "lake_build_exit_code": 0,
+    "lake_build_incremental_seconds_writer_reported": 20.883,
+    "module44_standalone_exit_code": 0,
+    "module44_standalone_seconds_writer_reported": 17.375,
+    "root_imports_count": 44,
+    "prior_43_merged_main_modules_byte_identical": true,
+    "total_modules": 44,
+    "prior_public_theorems_and_lemmas": 670,
+    "module44_public_theorems_and_lemmas": 20,
+    "total_public_theorems_and_lemmas": 690,
+    "total_public_theorems_and_lemmas_checked": 690,
+    "prior_public_definitions": 190,
+    "module44_public_definitions": 7,
+    "total_public_definitions": 197,
+    "module44_public_definition_names": [
+      "edgeRestrDiff",
+      "edgeRestrEnergy",
+      "edgeRestrCross",
+      "edgeWeightL1Diff",
+      "edgeRestrPerturbEnergy",
+      "edgeRescaledWeight",
+      "edgeEndpointQuadNorm"
+    ],
+    "module44_substantive_independent_results": 9,
+    "module44_short_foundational_or_corollaries": 11,
+    "module44_warnings": 0,
+    "module44_errors": 0,
+    "module44_contains_norm_num": false,
+    "module44_contains_sorry_or_admit": false,
+    "module44_contains_private_decl": false,
+    "module44_contains_single_le_sum": false,
+    "module44_contains_forbidden_tokens_in_comments": false,
+    "kernel_controls_passed": "4/4",
+    "tier_a_promotion_note": "Tier [A] promotion requires dual-env sim/lean_gate_file.py verification and owner approval."
+  },
+  "mathlib4_statement_search_13_12": {
+    "mathlib_rev": "mathlib4 v4.36.0 (local .lake/packages/mathlib)",
+    "unimported_mathlib_counterparts": [
+      {
+        "mathlib_decl": "Finset.sum_mul_sq_le_sq_mul_sq",
+        "note": "Reused directly inside finset_edge_restr_cross_sq_le_energy_prod and finset_restr_map_perturb_abs_param instead of hand-reproving finite-sum Cauchy-Schwarz."
+      },
+      {
+        "mathlib_decl": "Finset.abs_sum_le_sum_abs",
+        "note": "Reused directly inside finset_edge_weight_perturb_abs_le_weighted_sq for exact triangle-inequality weight perturbation bounds."
+      },
+      {
+        "mathlib_decl": "Finset.sum_union / Finset.sdiff_union_of_subset",
+        "note": "Reused directly inside finset_edge_partition_additivity and finset_edge_subset_deletion_drop."
+      },
+      {
+        "mathlib_decl": "Mathlib.Topology.Sheaves / Mathlib.LinearAlgebra.QuadraticForm",
+        "note": "General categorical sheaf and abstract module quadratic-form libraries exist in Mathlib4 but are intentionally NOT claimed or equated to this concrete Finset / R two-sided scalar edge-sum formalization."
+      }
+    ],
+    "absent_from_mathlib_v4_36_0": [
+      "No Mathlib4 theorem states edge-weighted two-sided scalar restriction-map discrepancy energy stability (asymmetry decomposition, multiplicative weight stability, parameterized Young-Cauchy signal and restriction-map perturbation bounds, joint weight-signal stability, or subset deletion cap drop) over Finset / R."
+    ]
+  },
+  "prior_diff_and_declaration_audit": {
+    "uniform_inspection_floor_both_columns": 0.4,
+    "selfcheck_statement_lead_threshold": 0.66,
+    "top_k_published_per_column": 3,
+    "n_recoverable_total_on_origin_main": 43,
+    "n_distinct_origin_packages_prior_43": 31,
+    "n_prior_public_theorems_scanned_all_43": 670,
+    "n_prior_public_definitions_all_43": 190,
+    "n_prior_private_helpers_excluded": 3,
+    "d49_comment_only_hash_note": "D49 comment-only SHA-256 note (c3d0f1ac vs b6f60281 on origin/main, zero semantic/declaration impact): all 43 prior modules match merged D129 on origin/main byte-for-byte via SHA-256.",
+    "max_statement_jaccard": 0.8571,
+    "max_skeleton_jaccard": 0.3333,
+    "n_stmt_leads_ge_070": 8,
+    "n_classified_same_statement_restated": 0,
+    "n_classified_genuinely_different": 20,
+    "n_classified_corollary": 0,
+    "statement_leads_ge_066": [
+      {
+        "new_theorem": "finset_edge_restr_energy_nonneg",
+        "prior_theorem": "laplacianQuad_nonneg",
+        "prior_module": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+        "jaccard": 0.8571,
+        "classification_18_4": "genuinely different",
+        "concrete_reading": "Genuinely different operator and index domain: `finset_edge_restr_energy_nonneg` establishes `0 <= ∑ e ∈ E, w e * (rU e * xU e - rV e * xV e)^2` over a single edge set `E` with asymmetric two-sided restriction maps `(rU, rV)`, whereas `laplacianQuad_nonneg` (`GraphLaplacianAndHodgeBoundary.lean`) establishes `0 <= ∑ i ∈ s, ∑ j ∈ s, w i j * (x i - x j)^2` for symmetric vertex-pair differences (both are elementary non-negativity lemmas; classified `short_lemma_or_corollary`)."
+      },
+      {
+        "new_theorem": "finset_edge_restr_energy_eq_zero_of_consistent",
+        "prior_theorem": "convex_diffusion_max_principle",
+        "prior_module": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+        "jaccard": 0.7647,
+        "classification_18_4": "genuinely different",
+        "concrete_reading": "Genuinely different mathematical statement: `finset_edge_restr_energy_eq_zero_of_consistent` shows that edgewise consistency `rU e * xU e = rV e * xV e` forces `edgeRestrEnergy = 0`, whereas the tied merged neighbours in `GraphLaplacianAndHodgeBoundary.lean` are `convex_diffusion_max_principle` (`∑ j ∈ s, K j * x j <= M` for convex weights `∑ K = 1`), `convex_diffusion_min_principle` (`m <= ∑ j ∈ s, K j * x j`), and `discrete_hodge_gradient_divfree_orthogonal` (`∑ i, ∑ j, d0 f i j * g i j = 0` for skew-symmetric divergence-free `g`)."
+      },
+      {
+        "new_theorem": "finset_edge_restr_energy_zero_iff_consistent",
+        "prior_theorem": "sheafEnergy_zero_iff_harmonic_on_pos",
+        "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+        "jaccard": 0.7778,
+        "classification_18_4": "genuinely different",
+        "concrete_reading": "Genuinely different index domain and discrepancy operator: `finset_edge_restr_energy_zero_iff_consistent` characterizes vanishing of the single edge-set sum `∑ e ∈ E, w e * (rU e * xU e - rV e * xV e)^2 = 0` via edgewise two-sided restriction consistency `rU e * xU e = rV e * xV e` under `∀ e ∈ E, 0 < w e`, whereas `sheafEnergy_zero_iff_harmonic_on_pos` (`CellularSheafAndStrictContraction.lean`) characterizes vanishing of the double vertex-pair sum `∑ i ∈ s, ∑ j ∈ s, w i j * (x j - r i j * x i)^2 = 0` via `∀ i ∈ s, ∀ j ∈ s, sheafCoboundary r x i j = 0` under `∀ i ∈ s, ∀ j ∈ s, 0 < w i j`."
+      },
+      {
+        "new_theorem": "finset_edge_restr_energy_asymmetry_decomp",
+        "prior_theorem": "finset_paired_energy_le_twice_sum",
+        "prior_module": "SocrateAI/PairedWilcoxonAndExhaustionBounds.lean",
+        "jaccard": 0.8421,
+        "classification_18_4": "genuinely different",
+        "concrete_reading": "Genuinely different algebraic decomposition: `finset_edge_restr_energy_asymmetry_decomp` splits weighted two-sided restriction discrepancies `w e * (rU e * xU e - rV e * xV e)^2` into twice the weighted symmetric difference `w e * (rU e)^2 * (xU e - xV e)^2` plus twice the weighted restriction-asymmetry term `w e * (rU e - rV e)^2 * (xV e)^2`, whereas `finset_paired_energy_le_twice_sum` (`PairedWilcoxonAndExhaustionBounds.lean`) bounds the unweighted sum `∑ (t i - m i)^2 <= 2 * (∑ (t i)^2 + ∑ (m i)^2)`."
+      },
+      {
+        "new_theorem": "finset_edge_restr_energy_scale_and_mono",
+        "prior_theorem": "laplacianQuad_mono_weights",
+        "prior_module": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+        "jaccard": 0.7333,
+        "classification_18_4": "genuinely different",
+        "concrete_reading": "Genuinely different scaling factor and operator: `finset_edge_restr_energy_scale_and_mono` establishes multiplicative edge-weight domination `w' e <= C * w e -> edgeRestrEnergy E w' ... <= C * edgeRestrEnergy E w ...` for arbitrary real `C` on single-sum two-sided restriction discrepancies, whereas `laplacianQuad_mono_weights` (`GraphLaplacianAndHodgeBoundary.lean`) establishes unit-factor (`C = 1`) monotonicity `w1 i j <= w2 i j -> laplacianQuad s w1 x <= laplacianQuad s w2 x` on double vertex-pair symmetric sums (classified `short_lemma_or_corollary`)."
+      },
+      {
+        "new_theorem": "finset_edge_weight_perturb_abs_le_weighted_sq",
+        "prior_theorem": "finset_paired_energy_le_twice_sum",
+        "prior_module": "SocrateAI/PairedWilcoxonAndExhaustionBounds.lean",
+        "jaccard": 0.6818,
+        "classification_18_4": "genuinely different",
+        "concrete_reading": "Genuinely different statement: `finset_edge_weight_perturb_abs_le_weighted_sq` bounds `|edgeRestrEnergy(w') - edgeRestrEnergy(w)| <= ∑ e ∈ E, |w' e - w e| * (edgeRestrDiff ...)^2` via `Finset.abs_sum_le_sum_abs`, whereas `finset_paired_energy_le_twice_sum` (`PairedWilcoxonAndExhaustionBounds.lean`) bounds unweighted `∑ (t i - m i)^2 <= 2 * (∑ (t i)^2 + ∑ (m i)^2)`."
+      },
+      {
+        "new_theorem": "finset_edge_restr_energy_add_expansion",
+        "prior_theorem": "laplacianQuad_shift_invariant",
+        "prior_module": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+        "jaccard": 0.6667,
+        "classification_18_4": "genuinely different",
+        "concrete_reading": "Genuinely different algebraic identity: `finset_edge_restr_energy_add_expansion` expands `edgeRestrEnergy(x + d) = edgeRestrEnergy(x) + 2 * edgeRestrCross(x, d) + edgeRestrEnergy(d)` with explicit bilinear cross-term, whereas the tied merged neighbours are `laplacianQuad_shift_invariant` (`GraphLaplacianAndHodgeBoundary.lean`: `laplacianQuad s w (x + c) = laplacianQuad s w x` for constant scalar shift `c`) and `quadForm_add` (`SpectralPerturbationAndRKHS.lean`: linearity of `quadForm s (A + E) x = quadForm s A x + quadForm s E x` in the coefficient array)."
+      },
+      {
+        "new_theorem": "finset_edge_restr_cross_sq_le_energy_prod",
+        "prior_theorem": "two_hellingerSq_le_csiszarKL",
+        "prior_module": "SocrateAI/FDivergenceAndLeCamDuality.lean",
+        "jaccard": 0.7,
+        "classification_18_4": "genuinely different",
+        "concrete_reading": "Genuinely different inequality: `finset_edge_restr_cross_sq_le_energy_prod` establishes weighted finite-sum Cauchy-Schwarz `(edgeRestrCross)^2 <= edgeRestrEnergy(x) * edgeRestrEnergy(y)` via `Finset.sum_mul_sq_le_sq_mul_sq` on `Real.sqrt (w e)`-scaled restriction discrepancies, whereas `two_hellingerSq_le_csiszarKL` (`FDivergenceAndLeCamDuality.lean`) bounds `2 * hellingerSq s P Q <= csiszarKL s P Q` for positive distributions."
+      },
+      {
+        "new_theorem": "finset_edge_restr_energy_convex_exact_excess",
+        "prior_theorem": "wLap_linear_comb",
+        "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+        "jaccard": 0.7059,
+        "classification_18_4": "genuinely different",
+        "concrete_reading": "Genuinely different identity: `finset_edge_restr_energy_convex_exact_excess` establishes the exact quadratic strong-convexity / Jensen excess identity `E((1 - α)x + αy) + α(1 - α)E(x - y) = (1 - α)E(x) + αE(y)` for `edgeRestrEnergy`, whereas `wLap_linear_comb` (`CellularSheafAndStrictContraction.lean`) establishes linearity `wLap s w (α*f + β*g) i = α * wLap s w f i + β * wLap s w g i` of the linear vertex operator `wLap`."
+      },
+      {
+        "new_theorem": "finset_edge_restr_energy_convex_comb_le",
+        "prior_theorem": "convex_diffusion_max_principle",
+        "prior_module": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+        "jaccard": 0.6667,
+        "classification_18_4": "genuinely different",
+        "concrete_reading": "Genuinely different inequality: `finset_edge_restr_energy_convex_comb_le` establishes convexity of `edgeRestrEnergy` along endpoint signal interpolation `E((1 - α)x + αy) <= (1 - α)E(x) + αE(y)` for `α ∈ [0, 1]`, whereas the tied merged neighbours in `GraphLaplacianAndHodgeBoundary.lean` are `convex_diffusion_max_principle` (`∑ j ∈ s, K j * x j <= M` for convex weights `∑ K = 1` and `x j <= M`) and `convex_diffusion_min_principle` (`m <= ∑ j ∈ s, K j * x j` from `m <= x j`)."
+      },
+      {
+        "new_theorem": "finset_edge_joint_weight_signal_stability",
+        "prior_theorem": "finset_universal_safety_margin_gt_one",
+        "prior_module": "SocrateAI/HealthyOrganSafetyMarginAndExclusivity.lean",
+        "jaccard": 0.6818,
+        "classification_18_4": "genuinely different",
+        "concrete_reading": "Genuinely different inequality: `finset_edge_joint_weight_signal_stability` composes multiplicative upper weight perturbation `w' e <= (1 + ε) * w e` with parameterized `t > 0` signal perturbation `(x + d)` on `edgeRestrEnergy`, whereas the tied merged neighbours are `finset_universal_safety_margin_gt_one` (`HealthyOrganSafetyMarginAndExclusivity.lean`: `1 < eT / e o`) and `weighted_meta_auroc_lower_bound` (`PairedWilcoxonAndExhaustionBounds.lean`: weighted-average lower bound `b <= (∑ w k * a k) / (∑ w k)`)."
+      },
+      {
+        "new_theorem": "finset_restr_map_perturb_two_factor",
+        "prior_theorem": "two_hellingerSq_le_csiszarKL",
+        "prior_module": "SocrateAI/FDivergenceAndLeCamDuality.lean",
+        "jaccard": 0.6667,
+        "classification_18_4": "genuinely different",
+        "concrete_reading": "Genuinely different inequality: `finset_restr_map_perturb_two_factor` bounds `edgeRestrEnergy` under additive restriction-map perturbation `(rU + drU, rV + drV)` at fixed signals `(xU, xV)` by `2 * E(r, x) + 2 * edgeRestrPerturbEnergy(dr, x)`, whereas `two_hellingerSq_le_csiszarKL` (`FDivergenceAndLeCamDuality.lean`) bounds `2 * hellingerSq s P Q <= csiszarKL s P Q`."
+      },
+      {
+        "new_theorem": "finset_restr_edgewise_rescaling_invariant",
+        "prior_theorem": "finset_ols_collinear_bystander_exact_cancellation",
+        "prior_module": "SocrateAI/ProdrugSelectivityAndPartialCorr.lean",
+        "jaccard": 0.7,
+        "classification_18_4": "genuinely different",
+        "concrete_reading": "Genuinely different invariance identity: `finset_restr_edgewise_rescaling_invariant` establishes exact invariance of `edgeRestrEnergy` when scaling `(rU e, rV e)` by `s e ≠ 0` and dividing `w e` by `(s e)^2`, whereas the tied merged neighbours in `ProdrugSelectivityAndPartialCorr.lean` are `finset_ols_collinear_bystander_exact_cancellation` (`olsResidual s x z i = 0` when `x i = α * z i`) and `finset_ols_residual_cov_shift_invariance` (`olsResidual s (y + c*z) z i = olsResidual s y z i`)."
+      }
+    ],
+    "statement_leads_040_to_065_inspected": [
+      {
+        "new_theorem": "finset_edge_restr_energy_le_two_mul_restr_bound",
+        "prior_theorem": "two_hellingerSq_le_csiszarKL",
+        "prior_module": "SocrateAI/FDivergenceAndLeCamDuality.lean",
+        "jaccard": 0.6364,
+        "classification_18_4": "genuinely different",
+        "concrete_reading": "Genuinely different domain and inequality: `finset_edge_restr_energy_le_two_mul_restr_bound` bounds `edgeRestrEnergy` by `2 * R^2 * edgeEndpointQuadNorm` when `|rU e|, |rV e| <= R`, whereas `two_hellingerSq_le_csiszarKL` (`FDivergenceAndLeCamDuality.lean`) bounds `2 * hellingerSq s P Q <= csiszarKL s P Q` for positive finite distributions `P, Q`."
+      },
+      {
+        "new_theorem": "finset_edge_weight_perturb_cap_l1",
+        "prior_theorem": "finset_paired_energy_le_twice_sum",
+        "prior_module": "SocrateAI/PairedWilcoxonAndExhaustionBounds.lean",
+        "jaccard": 0.6087,
+        "classification_18_4": "genuinely different",
+        "concrete_reading": "Genuinely different statement: `finset_edge_weight_perturb_cap_l1` bounds `|edgeRestrEnergy(w') - edgeRestrEnergy(w)| <= M * edgeWeightL1Diff E w' w` under uniform squared-discrepancy cap `M`, whereas `finset_paired_energy_le_twice_sum` (`PairedWilcoxonAndExhaustionBounds.lean`) bounds unweighted `∑ (t i - m i)^2 <= 2 * (∑ (t i)^2 + ∑ (m i)^2)`."
+      },
+      {
+        "new_theorem": "finset_edge_weight_multiplicative_stability",
+        "prior_theorem": "tvDist_variational_upper_bound",
+        "prior_module": "SocrateAI/FDivergenceAndLeCamDuality.lean",
+        "jaccard": 0.64,
+        "classification_18_4": "genuinely different",
+        "concrete_reading": "Genuinely different statement: `finset_edge_weight_multiplicative_stability` bounds relative energy shift `|E(w') - E(w)| <= ε * E(w)` under two-sided multiplicative edge-weight perturbations `(1 - ε) * w e <= w' e <= (1 + ε) * w e`, whereas `tvDist_variational_upper_bound` (`FDivergenceAndLeCamDuality.lean`) bounds `|∑ (P i - Q i) * g i| <= tvDist s P Q` for equal-mass `P, Q` and `0 <= g i <= 1`."
+      },
+      {
+        "new_theorem": "finset_edge_restr_energy_signal_perturb_abs",
+        "prior_theorem": "finset_universal_safety_margin_gt_one",
+        "prior_module": "SocrateAI/HealthyOrganSafetyMarginAndExclusivity.lean",
+        "jaccard": 0.6522,
+        "classification_18_4": "genuinely different",
+        "concrete_reading": "Genuinely different inequality: `finset_edge_restr_energy_signal_perturb_abs` bounds `|E(x + d) - E(x)| <= t * E(x) + (1 + 1 / t) * E(d)` for any `t > 0` by combining bilinear expansion with weighted Cauchy-Schwarz, whereas the tied merged neighbours are `finset_universal_safety_margin_gt_one` (`HealthyOrganSafetyMarginAndExclusivity.lean`: `1 < eT / e o` from `e o <= e oStar < eT`) and `weighted_meta_auroc_lower_bound` (`PairedWilcoxonAndExhaustionBounds.lean`: `b <= (∑ w k * a k) / (∑ w k)` from `∀ k, b <= a k`)."
+      },
+      {
+        "new_theorem": "finset_restr_map_perturb_abs_param",
+        "prior_theorem": "finset_universal_safety_margin_gt_one",
+        "prior_module": "SocrateAI/HealthyOrganSafetyMarginAndExclusivity.lean",
+        "jaccard": 0.625,
+        "classification_18_4": "genuinely different",
+        "concrete_reading": "Genuinely different inequality: `finset_restr_map_perturb_abs_param` bounds `|E(r + dr, x) - E(r, x)| <= t * E(r, x) + (1 + 1 / t) * edgeRestrPerturbEnergy(dr, x)` for any `t > 0` via square-root weighted Cauchy-Schwarz on restriction-map perturbations, whereas the tied merged neighbours are `finset_universal_safety_margin_gt_one` (`HealthyOrganSafetyMarginAndExclusivity.lean`: `1 < eT / e o`) and `weighted_meta_auroc_lower_bound` (`PairedWilcoxonAndExhaustionBounds.lean`: weighted-average lower bound `b <= (∑ w k * a k) / (∑ w k)`)."
+      },
+      {
+        "new_theorem": "finset_edge_partition_additivity",
+        "prior_theorem": "laplacianQuad_shift_invariant",
+        "prior_module": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+        "jaccard": 0.5625,
+        "classification_18_4": "genuinely different",
+        "concrete_reading": "Genuinely different set-union identity: `finset_edge_partition_additivity` establishes `edgeRestrEnergy (E1 ∪ E2) = edgeRestrEnergy E1 + edgeRestrEnergy E2` for disjoint edge sets `E1, E2` via `Finset.sum_union`, whereas the tied merged neighbours are `laplacianQuad_shift_invariant` (`GraphLaplacianAndHodgeBoundary.lean`: scalar shift invariance `x + c`) and `quadForm_add` (`SpectralPerturbationAndRKHS.lean`: additivity in coefficient matrix `A + E`)."
+      },
+      {
+        "new_theorem": "finset_edge_subset_deletion_drop",
+        "prior_theorem": "leCam_tvDist_sq_le_two_hellingerSq",
+        "prior_module": "SocrateAI/FDivergenceAndLeCamDuality.lean",
+        "jaccard": 0.6429,
+        "classification_18_4": "genuinely different",
+        "concrete_reading": "Genuinely different subset-drop bound: `finset_edge_subset_deletion_drop` bounds the exact energy drop `E(E) - E(E \\ S)` upon deleting an edge subset `S ⊆ E` between `0` and `M * ∑ e ∈ S, w e` under squared-discrepancy cap `M`, whereas `leCam_tvDist_sq_le_two_hellingerSq` (`FDivergenceAndLeCamDuality.lean`) bounds `(tvDist s P Q)^2 <= hellingerSq s P Q * (2 - hellingerSq s P Q)` and `<= 2 * hellingerSq s P Q` for unit-sum distributions."
+      }
+    ],
+    "n_total_stmt_leads_ge_040": 20,
+    "skeleton_leads_ge_040_inspected": [],
+    "n_total_skel_leads_ge_040": 0,
+    "per_declaration_audit_20": [
+      {
+        "name": "finset_edge_restr_energy_nonneg",
+        "classification": "short_lemma_or_corollary",
+        "proof_lines": 6,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "laplacianQuad_nonneg",
+            "prior_module": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+            "jaccard": 0.8571
+          },
+          {
+            "prior_theorem": "leCam_hellingerSq_le_tvDist",
+            "prior_module": "SocrateAI/FDivergenceAndLeCamDuality.lean",
+            "jaccard": 0.8
+          },
+          {
+            "prior_theorem": "laplacianQuad_mono_weights",
+            "prior_module": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+            "jaccard": 0.7857
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "laplacianQuad_nonneg",
+            "prior_module": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+            "jaccard": 0.2667
+          },
+          {
+            "prior_theorem": "opResidualSq_nonneg_and_zero_of_eigenpair",
+            "prior_module": "SocrateAI/SpectralPerturbationAndRKHS.lean",
+            "jaccard": 0.2333
+          },
+          {
+            "prior_theorem": "hellingerSq_nonneg_and_symm",
+            "prior_module": "SocrateAI/FDivergenceAndLeCamDuality.lean",
+            "jaccard": 0.2
+          }
+        ],
+        "neighbour_18_4_verdict": "genuinely different",
+        "neighbour_18_4_concrete_reading": "Genuinely different operator and index domain: `finset_edge_restr_energy_nonneg` establishes `0 <= ∑ e ∈ E, w e * (rU e * xU e - rV e * xV e)^2` over a single edge set `E` with asymmetric two-sided restriction maps `(rU, rV)`, whereas `laplacianQuad_nonneg` (`GraphLaplacianAndHodgeBoundary.lean`) establishes `0 <= ∑ i ∈ s, ∑ j ∈ s, w i j * (x i - x j)^2` for symmetric vertex-pair differences (both are elementary non-negativity lemmas; classified `short_lemma_or_corollary`)."
+      },
+      {
+        "name": "finset_edge_restr_energy_eq_zero_of_consistent",
+        "classification": "short_lemma_or_corollary",
+        "proof_lines": 9,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "convex_diffusion_max_principle",
+            "prior_module": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+            "jaccard": 0.7647
+          },
+          {
+            "prior_theorem": "convex_diffusion_min_principle",
+            "prior_module": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+            "jaccard": 0.7647
+          },
+          {
+            "prior_theorem": "discrete_hodge_gradient_divfree_orthogonal",
+            "prior_module": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+            "jaccard": 0.7647
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "sheafLap_dirichlet_identity",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "jaccard": 0.1613
+          },
+          {
+            "prior_theorem": "variance_matched_diff_antisymmetric",
+            "prior_module": "SocrateAI/VarianceMatchedResidualAndTruncationBounds.lean",
+            "jaccard": 0.14
+          },
+          {
+            "prior_theorem": "wLap_eq_neg_div_weighted_grad",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "jaccard": 0.1395
+          }
+        ],
+        "neighbour_18_4_verdict": "genuinely different",
+        "neighbour_18_4_concrete_reading": "Genuinely different mathematical statement: `finset_edge_restr_energy_eq_zero_of_consistent` shows that edgewise consistency `rU e * xU e = rV e * xV e` forces `edgeRestrEnergy = 0`, whereas the tied merged neighbours in `GraphLaplacianAndHodgeBoundary.lean` are `convex_diffusion_max_principle` (`∑ j ∈ s, K j * x j <= M` for convex weights `∑ K = 1`), `convex_diffusion_min_principle` (`m <= ∑ j ∈ s, K j * x j`), and `discrete_hodge_gradient_divfree_orthogonal` (`∑ i, ∑ j, d0 f i j * g i j = 0` for skew-symmetric divergence-free `g`)."
+      },
+      {
+        "name": "finset_edge_restr_energy_zero_iff_consistent",
+        "classification": "substantive_independent",
+        "proof_lines": 19,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "sheafEnergy_zero_iff_harmonic_on_pos",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "jaccard": 0.7778
+          },
+          {
+            "prior_theorem": "discKL_self_eq_zero",
+            "prior_module": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+            "jaccard": 0.7647
+          },
+          {
+            "prior_theorem": "discKL_eq_zero_iff_eq_on_support",
+            "prior_module": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+            "jaccard": 0.7368
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "ridgeObj_unique_minimizer_of_pos_lam",
+            "prior_module": "SocrateAI/SpectralPerturbationAndRKHS.lean",
+            "jaccard": 0.2184
+          },
+          {
+            "prior_theorem": "sheafEnergy_zero_iff_harmonic_on_pos",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "jaccard": 0.1875
+          },
+          {
+            "prior_theorem": "sheafLap_dirichlet_identity",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "jaccard": 0.1688
+          }
+        ],
+        "neighbour_18_4_verdict": "genuinely different",
+        "neighbour_18_4_concrete_reading": "Genuinely different index domain and discrepancy operator: `finset_edge_restr_energy_zero_iff_consistent` characterizes vanishing of the single edge-set sum `∑ e ∈ E, w e * (rU e * xU e - rV e * xV e)^2 = 0` via edgewise two-sided restriction consistency `rU e * xU e = rV e * xV e` under `∀ e ∈ E, 0 < w e`, whereas `sheafEnergy_zero_iff_harmonic_on_pos` (`CellularSheafAndStrictContraction.lean`) characterizes vanishing of the double vertex-pair sum `∑ i ∈ s, ∑ j ∈ s, w i j * (x j - r i j * x i)^2 = 0` via `∀ i ∈ s, ∀ j ∈ s, sheafCoboundary r x i j = 0` under `∀ i ∈ s, ∀ j ∈ s, 0 < w i j`."
+      },
+      {
+        "name": "finset_edge_restr_energy_le_two_mul_restr_bound",
+        "classification": "substantive_independent",
+        "proof_lines": 29,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "two_hellingerSq_le_csiszarKL",
+            "prior_module": "SocrateAI/FDivergenceAndLeCamDuality.lean",
+            "jaccard": 0.6364
+          },
+          {
+            "prior_theorem": "finset_paired_energy_nonneg",
+            "prior_module": "SocrateAI/PairedWilcoxonAndExhaustionBounds.lean",
+            "jaccard": 0.619
+          },
+          {
+            "prior_theorem": "quadForm_frobenius_cauchy_schwarz_bound",
+            "prior_module": "SocrateAI/SpectralPerturbationAndRKHS.lean",
+            "jaccard": 0.619
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "wLap_dirichlet_bilinear",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "jaccard": 0.1622
+          },
+          {
+            "prior_theorem": "sheafLap_dirichlet_identity",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "jaccard": 0.1566
+          },
+          {
+            "prior_theorem": "leCam_hellingerSq_le_tvDist",
+            "prior_module": "SocrateAI/FDivergenceAndLeCamDuality.lean",
+            "jaccard": 0.1538
+          }
+        ],
+        "neighbour_18_4_verdict": "genuinely different",
+        "neighbour_18_4_concrete_reading": "Genuinely different domain and inequality: `finset_edge_restr_energy_le_two_mul_restr_bound` bounds `edgeRestrEnergy` by `2 * R^2 * edgeEndpointQuadNorm` when `|rU e|, |rV e| <= R`, whereas `two_hellingerSq_le_csiszarKL` (`FDivergenceAndLeCamDuality.lean`) bounds `2 * hellingerSq s P Q <= csiszarKL s P Q` for positive finite distributions `P, Q`."
+      },
+      {
+        "name": "finset_edge_restr_energy_asymmetry_decomp",
+        "classification": "substantive_independent",
+        "proof_lines": 19,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "finset_paired_energy_le_twice_sum",
+            "prior_module": "SocrateAI/PairedWilcoxonAndExhaustionBounds.lean",
+            "jaccard": 0.8421
+          },
+          {
+            "prior_theorem": "finset_paired_strict_variance_reduction",
+            "prior_module": "SocrateAI/PairedWilcoxonAndExhaustionBounds.lean",
+            "jaccard": 0.8
+          },
+          {
+            "prior_theorem": "finset_paired_energy_nonneg",
+            "prior_module": "SocrateAI/PairedWilcoxonAndExhaustionBounds.lean",
+            "jaccard": 0.7895
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "wLap_dirichlet_bilinear",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "jaccard": 0.3023
+          },
+          {
+            "prior_theorem": "sheafLap_dirichlet_identity",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "jaccard": 0.2692
+          },
+          {
+            "prior_theorem": "weighted_meta_auroc_lower_bound",
+            "prior_module": "SocrateAI/PairedWilcoxonAndExhaustionBounds.lean",
+            "jaccard": 0.2632
+          }
+        ],
+        "neighbour_18_4_verdict": "genuinely different",
+        "neighbour_18_4_concrete_reading": "Genuinely different algebraic decomposition: `finset_edge_restr_energy_asymmetry_decomp` splits weighted two-sided restriction discrepancies `w e * (rU e * xU e - rV e * xV e)^2` into twice the weighted symmetric difference `w e * (rU e)^2 * (xU e - xV e)^2` plus twice the weighted restriction-asymmetry term `w e * (rU e - rV e)^2 * (xV e)^2`, whereas `finset_paired_energy_le_twice_sum` (`PairedWilcoxonAndExhaustionBounds.lean`) bounds the unweighted sum `∑ (t i - m i)^2 <= 2 * (∑ (t i)^2 + ∑ (m i)^2)`."
+      },
+      {
+        "name": "finset_edge_restr_energy_scale_and_mono",
+        "classification": "short_lemma_or_corollary",
+        "proof_lines": 9,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "laplacianQuad_mono_weights",
+            "prior_module": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+            "jaccard": 0.7333
+          },
+          {
+            "prior_theorem": "laplacianQuad_nonneg",
+            "prior_module": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+            "jaccard": 0.6875
+          },
+          {
+            "prior_theorem": "convex_diffusion_max_principle",
+            "prior_module": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+            "jaccard": 0.6667
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "weighted_meta_auroc_lower_bound",
+            "prior_module": "SocrateAI/PairedWilcoxonAndExhaustionBounds.lean",
+            "jaccard": 0.2222
+          },
+          {
+            "prior_theorem": "ridgeObj_nonneg_and_mono_in_lam",
+            "prior_module": "SocrateAI/SpectralPerturbationAndRKHS.lean",
+            "jaccard": 0.2
+          },
+          {
+            "prior_theorem": "wLap_dirichlet_bilinear",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "jaccard": 0.1887
+          }
+        ],
+        "neighbour_18_4_verdict": "genuinely different",
+        "neighbour_18_4_concrete_reading": "Genuinely different scaling factor and operator: `finset_edge_restr_energy_scale_and_mono` establishes multiplicative edge-weight domination `w' e <= C * w e -> edgeRestrEnergy E w' ... <= C * edgeRestrEnergy E w ...` for arbitrary real `C` on single-sum two-sided restriction discrepancies, whereas `laplacianQuad_mono_weights` (`GraphLaplacianAndHodgeBoundary.lean`) establishes unit-factor (`C = 1`) monotonicity `w1 i j <= w2 i j -> laplacianQuad s w1 x <= laplacianQuad s w2 x` on double vertex-pair symmetric sums (classified `short_lemma_or_corollary`)."
+      },
+      {
+        "name": "finset_edge_weight_perturb_abs_le_weighted_sq",
+        "classification": "substantive_independent",
+        "proof_lines": 20,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "finset_paired_energy_le_twice_sum",
+            "prior_module": "SocrateAI/PairedWilcoxonAndExhaustionBounds.lean",
+            "jaccard": 0.6818
+          },
+          {
+            "prior_theorem": "finset_paired_energy_nonneg",
+            "prior_module": "SocrateAI/PairedWilcoxonAndExhaustionBounds.lean",
+            "jaccard": 0.6364
+          },
+          {
+            "prior_theorem": "quadForm_frobenius_cauchy_schwarz_bound",
+            "prior_module": "SocrateAI/SpectralPerturbationAndRKHS.lean",
+            "jaccard": 0.6364
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "otCost_cost_lipschitz",
+            "prior_module": "SocrateAI/OptimalTransportBrierAndGPUCB.lean",
+            "jaccard": 0.2885
+          },
+          {
+            "prior_theorem": "quadForm_frobenius_cauchy_schwarz_bound",
+            "prior_module": "SocrateAI/SpectralPerturbationAndRKHS.lean",
+            "jaccard": 0.24
+          },
+          {
+            "prior_theorem": "brier_recalibration_exact_gain",
+            "prior_module": "SocrateAI/OptimalTransportBrierAndGPUCB.lean",
+            "jaccard": 0.2381
+          }
+        ],
+        "neighbour_18_4_verdict": "genuinely different",
+        "neighbour_18_4_concrete_reading": "Genuinely different statement: `finset_edge_weight_perturb_abs_le_weighted_sq` bounds `|edgeRestrEnergy(w') - edgeRestrEnergy(w)| <= ∑ e ∈ E, |w' e - w e| * (edgeRestrDiff ...)^2` via `Finset.abs_sum_le_sum_abs`, whereas `finset_paired_energy_le_twice_sum` (`PairedWilcoxonAndExhaustionBounds.lean`) bounds unweighted `∑ (t i - m i)^2 <= 2 * (∑ (t i)^2 + ∑ (m i)^2)`."
+      },
+      {
+        "name": "finset_edge_weight_perturb_cap_l1",
+        "classification": "short_lemma_or_corollary",
+        "proof_lines": 14,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "finset_paired_energy_le_twice_sum",
+            "prior_module": "SocrateAI/PairedWilcoxonAndExhaustionBounds.lean",
+            "jaccard": 0.6087
+          },
+          {
+            "prior_theorem": "finset_paired_energy_nonneg",
+            "prior_module": "SocrateAI/PairedWilcoxonAndExhaustionBounds.lean",
+            "jaccard": 0.5652
+          },
+          {
+            "prior_theorem": "quadForm_frobenius_cauchy_schwarz_bound",
+            "prior_module": "SocrateAI/SpectralPerturbationAndRKHS.lean",
+            "jaccard": 0.5652
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "sheafLap_dirichlet_identity",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "jaccard": 0.2174
+          },
+          {
+            "prior_theorem": "otCost_kantorovich_weak_duality",
+            "prior_module": "SocrateAI/OptimalTransportBrierAndGPUCB.lean",
+            "jaccard": 0.2162
+          },
+          {
+            "prior_theorem": "wLap_dirichlet_bilinear",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "jaccard": 0.1935
+          }
+        ],
+        "neighbour_18_4_verdict": "genuinely different",
+        "neighbour_18_4_concrete_reading": "Genuinely different statement: `finset_edge_weight_perturb_cap_l1` bounds `|edgeRestrEnergy(w') - edgeRestrEnergy(w)| <= M * edgeWeightL1Diff E w' w` under uniform squared-discrepancy cap `M`, whereas `finset_paired_energy_le_twice_sum` (`PairedWilcoxonAndExhaustionBounds.lean`) bounds unweighted `∑ (t i - m i)^2 <= 2 * (∑ (t i)^2 + ∑ (m i)^2)`."
+      },
+      {
+        "name": "finset_edge_weight_multiplicative_stability",
+        "classification": "substantive_independent",
+        "proof_lines": 18,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "tvDist_variational_upper_bound",
+            "prior_module": "SocrateAI/FDivergenceAndLeCamDuality.lean",
+            "jaccard": 0.64
+          },
+          {
+            "prior_theorem": "convex_diffusion_max_principle",
+            "prior_module": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+            "jaccard": 0.6087
+          },
+          {
+            "prior_theorem": "convex_diffusion_min_principle",
+            "prior_module": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+            "jaccard": 0.6087
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "wLap_dirichlet_bilinear",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "jaccard": 0.2653
+          },
+          {
+            "prior_theorem": "weighted_meta_auroc_lower_bound",
+            "prior_module": "SocrateAI/PairedWilcoxonAndExhaustionBounds.lean",
+            "jaccard": 0.2558
+          },
+          {
+            "prior_theorem": "ridgeObj_nonneg_and_mono_in_lam",
+            "prior_module": "SocrateAI/SpectralPerturbationAndRKHS.lean",
+            "jaccard": 0.2264
+          }
+        ],
+        "neighbour_18_4_verdict": "genuinely different",
+        "neighbour_18_4_concrete_reading": "Genuinely different statement: `finset_edge_weight_multiplicative_stability` bounds relative energy shift `|E(w') - E(w)| <= ε * E(w)` under two-sided multiplicative edge-weight perturbations `(1 - ε) * w e <= w' e <= (1 + ε) * w e`, whereas `tvDist_variational_upper_bound` (`FDivergenceAndLeCamDuality.lean`) bounds `|∑ (P i - Q i) * g i| <= tvDist s P Q` for equal-mass `P, Q` and `0 <= g i <= 1`."
+      },
+      {
+        "name": "finset_edge_restr_energy_add_expansion",
+        "classification": "short_lemma_or_corollary",
+        "proof_lines": 8,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "laplacianQuad_shift_invariant",
+            "prior_module": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+            "jaccard": 0.6667
+          },
+          {
+            "prior_theorem": "quadForm_add",
+            "prior_module": "SocrateAI/SpectralPerturbationAndRKHS.lean",
+            "jaccard": 0.6667
+          },
+          {
+            "prior_theorem": "laplacianQuad_scale",
+            "prior_module": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+            "jaccard": 0.6471
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "wLap_linear_comb",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "jaccard": 0.2632
+          },
+          {
+            "prior_theorem": "quadForm_add",
+            "prior_module": "SocrateAI/SpectralPerturbationAndRKHS.lean",
+            "jaccard": 0.2581
+          },
+          {
+            "prior_theorem": "wLap_eq_neg_div_weighted_grad",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "jaccard": 0.2424
+          }
+        ],
+        "neighbour_18_4_verdict": "genuinely different",
+        "neighbour_18_4_concrete_reading": "Genuinely different algebraic identity: `finset_edge_restr_energy_add_expansion` expands `edgeRestrEnergy(x + d) = edgeRestrEnergy(x) + 2 * edgeRestrCross(x, d) + edgeRestrEnergy(d)` with explicit bilinear cross-term, whereas the tied merged neighbours are `laplacianQuad_shift_invariant` (`GraphLaplacianAndHodgeBoundary.lean`: `laplacianQuad s w (x + c) = laplacianQuad s w x` for constant scalar shift `c`) and `quadForm_add` (`SpectralPerturbationAndRKHS.lean`: linearity of `quadForm s (A + E) x = quadForm s A x + quadForm s E x` in the coefficient array)."
+      },
+      {
+        "name": "finset_edge_restr_cross_sq_le_energy_prod",
+        "classification": "substantive_independent",
+        "proof_lines": 34,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "two_hellingerSq_le_csiszarKL",
+            "prior_module": "SocrateAI/FDivergenceAndLeCamDuality.lean",
+            "jaccard": 0.7
+          },
+          {
+            "prior_theorem": "finset_paired_energy_nonneg",
+            "prior_module": "SocrateAI/PairedWilcoxonAndExhaustionBounds.lean",
+            "jaccard": 0.6842
+          },
+          {
+            "prior_theorem": "quadForm_frobenius_cauchy_schwarz_bound",
+            "prior_module": "SocrateAI/SpectralPerturbationAndRKHS.lean",
+            "jaccard": 0.6842
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "quadForm_frobenius_cauchy_schwarz_bound",
+            "prior_module": "SocrateAI/SpectralPerturbationAndRKHS.lean",
+            "jaccard": 0.1974
+          },
+          {
+            "prior_theorem": "ridgeObj_strict_convex_excess_identity",
+            "prior_module": "SocrateAI/SpectralPerturbationAndRKHS.lean",
+            "jaccard": 0.1954
+          },
+          {
+            "prior_theorem": "rkhs_reproducing_eval_bound",
+            "prior_module": "SocrateAI/SpectralPerturbationAndRKHS.lean",
+            "jaccard": 0.1948
+          }
+        ],
+        "neighbour_18_4_verdict": "genuinely different",
+        "neighbour_18_4_concrete_reading": "Genuinely different inequality: `finset_edge_restr_cross_sq_le_energy_prod` establishes weighted finite-sum Cauchy-Schwarz `(edgeRestrCross)^2 <= edgeRestrEnergy(x) * edgeRestrEnergy(y)` via `Finset.sum_mul_sq_le_sq_mul_sq` on `Real.sqrt (w e)`-scaled restriction discrepancies, whereas `two_hellingerSq_le_csiszarKL` (`FDivergenceAndLeCamDuality.lean`) bounds `2 * hellingerSq s P Q <= csiszarKL s P Q` for positive distributions."
+      },
+      {
+        "name": "finset_edge_restr_energy_signal_perturb_abs",
+        "classification": "substantive_independent",
+        "proof_lines": 32,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "finset_universal_safety_margin_gt_one",
+            "prior_module": "SocrateAI/HealthyOrganSafetyMarginAndExclusivity.lean",
+            "jaccard": 0.6522
+          },
+          {
+            "prior_theorem": "weighted_meta_auroc_lower_bound",
+            "prior_module": "SocrateAI/PairedWilcoxonAndExhaustionBounds.lean",
+            "jaccard": 0.6522
+          },
+          {
+            "prior_theorem": "weightedCoverage_miscoverage_union_bound",
+            "prior_module": "SocrateAI/ConformalAndEffectiveDimension.lean",
+            "jaccard": 0.64
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "variance_matched_diff_signs",
+            "prior_module": "SocrateAI/VarianceMatchedResidualAndTruncationBounds.lean",
+            "jaccard": 0.1806
+          },
+          {
+            "prior_theorem": "ridge_optimal_value_and_norm_mono_in_lam",
+            "prior_module": "SocrateAI/SpectralPerturbationAndRKHS.lean",
+            "jaccard": 0.1667
+          },
+          {
+            "prior_theorem": "subGauss_optimal_chernoff_tail_bound",
+            "prior_module": "SocrateAI/RademacherHoeffdingAndStability.lean",
+            "jaccard": 0.1519
+          }
+        ],
+        "neighbour_18_4_verdict": "genuinely different",
+        "neighbour_18_4_concrete_reading": "Genuinely different inequality: `finset_edge_restr_energy_signal_perturb_abs` bounds `|E(x + d) - E(x)| <= t * E(x) + (1 + 1 / t) * E(d)` for any `t > 0` by combining bilinear expansion with weighted Cauchy-Schwarz, whereas the tied merged neighbours are `finset_universal_safety_margin_gt_one` (`HealthyOrganSafetyMarginAndExclusivity.lean`: `1 < eT / e o` from `e o <= e oStar < eT`) and `weighted_meta_auroc_lower_bound` (`PairedWilcoxonAndExhaustionBounds.lean`: `b <= (∑ w k * a k) / (∑ w k)` from `∀ k, b <= a k`)."
+      },
+      {
+        "name": "finset_edge_restr_energy_convex_exact_excess",
+        "classification": "short_lemma_or_corollary",
+        "proof_lines": 8,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "wLap_linear_comb",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "jaccard": 0.7059
+          },
+          {
+            "prior_theorem": "finset_demeaned_shift_invariant",
+            "prior_module": "SocrateAI/DemeaningAnovaAndFdrBounds.lean",
+            "jaccard": 0.6471
+          },
+          {
+            "prior_theorem": "grad0_linear_comb",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "jaccard": 0.6471
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "quadForm_add",
+            "prior_module": "SocrateAI/SpectralPerturbationAndRKHS.lean",
+            "jaccard": 0.3333
+          },
+          {
+            "prior_theorem": "wLap_linear_comb",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "jaccard": 0.3226
+          },
+          {
+            "prior_theorem": "wLap_eq_neg_div_weighted_grad",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "jaccard": 0.3077
+          }
+        ],
+        "neighbour_18_4_verdict": "genuinely different",
+        "neighbour_18_4_concrete_reading": "Genuinely different identity: `finset_edge_restr_energy_convex_exact_excess` establishes the exact quadratic strong-convexity / Jensen excess identity `E((1 - α)x + αy) + α(1 - α)E(x - y) = (1 - α)E(x) + αE(y)` for `edgeRestrEnergy`, whereas `wLap_linear_comb` (`CellularSheafAndStrictContraction.lean`) establishes linearity `wLap s w (α*f + β*g) i = α * wLap s w f i + β * wLap s w g i` of the linear vertex operator `wLap`."
+      },
+      {
+        "name": "finset_edge_restr_energy_convex_comb_le",
+        "classification": "short_lemma_or_corollary",
+        "proof_lines": 14,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "convex_diffusion_max_principle",
+            "prior_module": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+            "jaccard": 0.6667
+          },
+          {
+            "prior_theorem": "convex_diffusion_min_principle",
+            "prior_module": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+            "jaccard": 0.6667
+          },
+          {
+            "prior_theorem": "convex_diffusion_oscillation_contraction",
+            "prior_module": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+            "jaccard": 0.6522
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "resModifier_ge_one",
+            "prior_module": "SocrateAI/OrgaGemmaGraph.lean",
+            "jaccard": 0.1176
+          },
+          {
+            "prior_theorem": "bulk_mixture_sign_reversal",
+            "prior_module": "SocrateAI/EmpiricalFalsificationBridge.lean",
+            "jaccard": 0.1148
+          },
+          {
+            "prior_theorem": "equal_stratum_weights_forbid_simpson_reversal",
+            "prior_module": "SocrateAI/StratifiedSimpsonAndClockInvariants.lean",
+            "jaccard": 0.1127
+          }
+        ],
+        "neighbour_18_4_verdict": "genuinely different",
+        "neighbour_18_4_concrete_reading": "Genuinely different inequality: `finset_edge_restr_energy_convex_comb_le` establishes convexity of `edgeRestrEnergy` along endpoint signal interpolation `E((1 - α)x + αy) <= (1 - α)E(x) + αE(y)` for `α ∈ [0, 1]`, whereas the tied merged neighbours in `GraphLaplacianAndHodgeBoundary.lean` are `convex_diffusion_max_principle` (`∑ j ∈ s, K j * x j <= M` for convex weights `∑ K = 1` and `x j <= M`) and `convex_diffusion_min_principle` (`m <= ∑ j ∈ s, K j * x j` from `m <= x j`)."
+      },
+      {
+        "name": "finset_edge_joint_weight_signal_stability",
+        "classification": "short_lemma_or_corollary",
+        "proof_lines": 14,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "finset_universal_safety_margin_gt_one",
+            "prior_module": "SocrateAI/HealthyOrganSafetyMarginAndExclusivity.lean",
+            "jaccard": 0.6818
+          },
+          {
+            "prior_theorem": "weighted_meta_auroc_lower_bound",
+            "prior_module": "SocrateAI/PairedWilcoxonAndExhaustionBounds.lean",
+            "jaccard": 0.6818
+          },
+          {
+            "prior_theorem": "finset_minimax_safety_margin_lower_bound",
+            "prior_module": "SocrateAI/HealthyOrganSafetyMarginAndExclusivity.lean",
+            "jaccard": 0.6364
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "subGauss_optimal_chernoff_tail_bound",
+            "prior_module": "SocrateAI/RademacherHoeffdingAndStability.lean",
+            "jaccard": 0.1667
+          },
+          {
+            "prior_theorem": "resModifier_ge_one",
+            "prior_module": "SocrateAI/OrgaGemmaGraph.lean",
+            "jaccard": 0.1429
+          },
+          {
+            "prior_theorem": "chernoff_markov_exp_tail_bound",
+            "prior_module": "SocrateAI/RademacherHoeffdingAndStability.lean",
+            "jaccard": 0.1406
+          }
+        ],
+        "neighbour_18_4_verdict": "genuinely different",
+        "neighbour_18_4_concrete_reading": "Genuinely different inequality: `finset_edge_joint_weight_signal_stability` composes multiplicative upper weight perturbation `w' e <= (1 + ε) * w e` with parameterized `t > 0` signal perturbation `(x + d)` on `edgeRestrEnergy`, whereas the tied merged neighbours are `finset_universal_safety_margin_gt_one` (`HealthyOrganSafetyMarginAndExclusivity.lean`: `1 < eT / e o`) and `weighted_meta_auroc_lower_bound` (`PairedWilcoxonAndExhaustionBounds.lean`: weighted-average lower bound `b <= (∑ w k * a k) / (∑ w k)`)."
+      },
+      {
+        "name": "finset_restr_map_perturb_two_factor",
+        "classification": "short_lemma_or_corollary",
+        "proof_lines": 14,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "two_hellingerSq_le_csiszarKL",
+            "prior_module": "SocrateAI/FDivergenceAndLeCamDuality.lean",
+            "jaccard": 0.6667
+          },
+          {
+            "prior_theorem": "laplacianQuad_nonneg",
+            "prior_module": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+            "jaccard": 0.6316
+          },
+          {
+            "prior_theorem": "convex_diffusion_max_principle",
+            "prior_module": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+            "jaccard": 0.619
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "sheafLap_dirichlet_identity",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "jaccard": 0.2
+          },
+          {
+            "prior_theorem": "quadForm_frobenius_cauchy_schwarz_bound",
+            "prior_module": "SocrateAI/SpectralPerturbationAndRKHS.lean",
+            "jaccard": 0.1714
+          },
+          {
+            "prior_theorem": "wLap_dirichlet_bilinear",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "jaccard": 0.1594
+          }
+        ],
+        "neighbour_18_4_verdict": "genuinely different",
+        "neighbour_18_4_concrete_reading": "Genuinely different inequality: `finset_restr_map_perturb_two_factor` bounds `edgeRestrEnergy` under additive restriction-map perturbation `(rU + drU, rV + drV)` at fixed signals `(xU, xV)` by `2 * E(r, x) + 2 * edgeRestrPerturbEnergy(dr, x)`, whereas `two_hellingerSq_le_csiszarKL` (`FDivergenceAndLeCamDuality.lean`) bounds `2 * hellingerSq s P Q <= csiszarKL s P Q`."
+      },
+      {
+        "name": "finset_restr_map_perturb_abs_param",
+        "classification": "substantive_independent",
+        "proof_lines": 69,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "finset_universal_safety_margin_gt_one",
+            "prior_module": "SocrateAI/HealthyOrganSafetyMarginAndExclusivity.lean",
+            "jaccard": 0.625
+          },
+          {
+            "prior_theorem": "weighted_meta_auroc_lower_bound",
+            "prior_module": "SocrateAI/PairedWilcoxonAndExhaustionBounds.lean",
+            "jaccard": 0.625
+          },
+          {
+            "prior_theorem": "weightedCoverage_miscoverage_union_bound",
+            "prior_module": "SocrateAI/ConformalAndEffectiveDimension.lean",
+            "jaccard": 0.6154
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "leCam_tvDist_sq_le_two_hellingerSq",
+            "prior_module": "SocrateAI/FDivergenceAndLeCamDuality.lean",
+            "jaccard": 0.216
+          },
+          {
+            "prior_theorem": "four_tvDist_sq_le_chiSqDiv",
+            "prior_module": "SocrateAI/FDivergenceAndLeCamDuality.lean",
+            "jaccard": 0.2
+          },
+          {
+            "prior_theorem": "wLap_dirichlet_bilinear",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "jaccard": 0.1881
+          }
+        ],
+        "neighbour_18_4_verdict": "genuinely different",
+        "neighbour_18_4_concrete_reading": "Genuinely different inequality: `finset_restr_map_perturb_abs_param` bounds `|E(r + dr, x) - E(r, x)| <= t * E(r, x) + (1 + 1 / t) * edgeRestrPerturbEnergy(dr, x)` for any `t > 0` via square-root weighted Cauchy-Schwarz on restriction-map perturbations, whereas the tied merged neighbours are `finset_universal_safety_margin_gt_one` (`HealthyOrganSafetyMarginAndExclusivity.lean`: `1 < eT / e o`) and `weighted_meta_auroc_lower_bound` (`PairedWilcoxonAndExhaustionBounds.lean`: weighted-average lower bound `b <= (∑ w k * a k) / (∑ w k)`)."
+      },
+      {
+        "name": "finset_restr_edgewise_rescaling_invariant",
+        "classification": "short_lemma_or_corollary",
+        "proof_lines": 5,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "finset_ols_collinear_bystander_exact_cancellation",
+            "prior_module": "SocrateAI/ProdrugSelectivityAndPartialCorr.lean",
+            "jaccard": 0.7
+          },
+          {
+            "prior_theorem": "finset_ols_residual_cov_shift_invariance",
+            "prior_module": "SocrateAI/ProdrugSelectivityAndPartialCorr.lean",
+            "jaccard": 0.7
+          },
+          {
+            "prior_theorem": "finset_mh_scale_invariant",
+            "prior_module": "SocrateAI/MantelHaenszelAndGlobalFdrBounds.lean",
+            "jaccard": 0.6667
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "finset_anova_pythagorean_decomp",
+            "prior_module": "SocrateAI/DemeaningAnovaAndFdrBounds.lean",
+            "jaccard": 0.2581
+          },
+          {
+            "prior_theorem": "wLap_eq_neg_div_weighted_grad",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "jaccard": 0.25
+          },
+          {
+            "prior_theorem": "wLap_self_adjoint",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "jaccard": 0.2308
+          }
+        ],
+        "neighbour_18_4_verdict": "genuinely different",
+        "neighbour_18_4_concrete_reading": "Genuinely different invariance identity: `finset_restr_edgewise_rescaling_invariant` establishes exact invariance of `edgeRestrEnergy` when scaling `(rU e, rV e)` by `s e ≠ 0` and dividing `w e` by `(s e)^2`, whereas the tied merged neighbours in `ProdrugSelectivityAndPartialCorr.lean` are `finset_ols_collinear_bystander_exact_cancellation` (`olsResidual s x z i = 0` when `x i = α * z i`) and `finset_ols_residual_cov_shift_invariance` (`olsResidual s (y + c*z) z i = olsResidual s y z i`)."
+      },
+      {
+        "name": "finset_edge_partition_additivity",
+        "classification": "short_lemma_or_corollary",
+        "proof_lines": 6,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "laplacianQuad_shift_invariant",
+            "prior_module": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+            "jaccard": 0.5625
+          },
+          {
+            "prior_theorem": "quadForm_add",
+            "prior_module": "SocrateAI/SpectralPerturbationAndRKHS.lean",
+            "jaccard": 0.5625
+          },
+          {
+            "prior_theorem": "finset_demeaned_shift_invariant",
+            "prior_module": "SocrateAI/DemeaningAnovaAndFdrBounds.lean",
+            "jaccard": 0.5
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "michaelis_menten_selectivity_substrate_invariant",
+            "prior_module": "SocrateAI/ProdrugSelectivityAndPartialCorr.lean",
+            "jaccard": 0.1404
+          },
+          {
+            "prior_theorem": "bulk_mixture_sign_reversal",
+            "prior_module": "SocrateAI/EmpiricalFalsificationBridge.lean",
+            "jaccard": 0.1373
+          },
+          {
+            "prior_theorem": "weightedCoverage_bounds",
+            "prior_module": "SocrateAI/ConformalAndEffectiveDimension.lean",
+            "jaccard": 0.1343
+          }
+        ],
+        "neighbour_18_4_verdict": "genuinely different",
+        "neighbour_18_4_concrete_reading": "Genuinely different set-union identity: `finset_edge_partition_additivity` establishes `edgeRestrEnergy (E1 ∪ E2) = edgeRestrEnergy E1 + edgeRestrEnergy E2` for disjoint edge sets `E1, E2` via `Finset.sum_union`, whereas the tied merged neighbours are `laplacianQuad_shift_invariant` (`GraphLaplacianAndHodgeBoundary.lean`: scalar shift invariance `x + c`) and `quadForm_add` (`SpectralPerturbationAndRKHS.lean`: additivity in coefficient matrix `A + E`)."
+      },
+      {
+        "name": "finset_edge_subset_deletion_drop",
+        "classification": "substantive_independent",
+        "proof_lines": 23,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "leCam_tvDist_sq_le_two_hellingerSq",
+            "prior_module": "SocrateAI/FDivergenceAndLeCamDuality.lean",
+            "jaccard": 0.6429
+          },
+          {
+            "prior_theorem": "effDim_ge_one",
+            "prior_module": "SocrateAI/ConformalAndEffectiveDimension.lean",
+            "jaccard": 0.6296
+          },
+          {
+            "prior_theorem": "finset_paired_energy_nonneg",
+            "prior_module": "SocrateAI/PairedWilcoxonAndExhaustionBounds.lean",
+            "jaccard": 0.625
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "weighted_meta_auroc_lower_bound",
+            "prior_module": "SocrateAI/PairedWilcoxonAndExhaustionBounds.lean",
+            "jaccard": 0.2128
+          },
+          {
+            "prior_theorem": "empRad_subadditive_add",
+            "prior_module": "SocrateAI/RademacherHoeffdingAndStability.lean",
+            "jaccard": 0.2037
+          },
+          {
+            "prior_theorem": "wLap_dirichlet_bilinear",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "jaccard": 0.2037
+          }
+        ],
+        "neighbour_18_4_verdict": "genuinely different",
+        "neighbour_18_4_concrete_reading": "Genuinely different subset-drop bound: `finset_edge_subset_deletion_drop` bounds the exact energy drop `E(E) - E(E \\ S)` upon deleting an edge subset `S ⊆ E` between `0` and `M * ∑ e ∈ S, w e` under squared-discrepancy cap `M`, whereas `leCam_tvDist_sq_le_two_hellingerSq` (`FDivergenceAndLeCamDuality.lean`) bounds `(tvDist s P Q)^2 <= hellingerSq s P Q * (2 - hellingerSq s P Q)` and `<= 2 * hellingerSq s P Q` for unit-sum distributions."
+      }
+    ]
+  },
+  "kernel_controls": [
+    {
+      "control_id": "KC1_reject_deliberate_sorry_axiom",
+      "description": "Verify Lean kernel emits sorryAx on a deliberate placeholder proof",
+      "expected": "detects_sorryAx",
+      "observed_exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 6.241
+    },
+    {
+      "control_id": "KC2_reject_reversed_inequality",
+      "description": "Verify Lean kernel rejects reversed inequality on edgeRestrEnergy",
+      "expected": "nonzero_exit",
+      "observed_exit_code": 1,
+      "passed": true,
+      "elapsed_seconds": 4.979
+    },
+    {
+      "control_id": "KC3_reject_missing_nonneg_weight_hyp",
+      "description": "Verify Lean kernel rejects non-negativity claim when weight positivity hypothesis is omitted",
+      "expected": "nonzero_exit",
+      "observed_exit_code": 1,
+      "passed": true,
+      "elapsed_seconds": 5.013
+    },
+    {
+      "control_id": "KC4_accept_true_theorem_standard_axioms",
+      "description": "Verify Lean kernel compiles real Module #44 theorem and prints only standard axioms",
+      "expected": "zero_exit_standard_axioms",
+      "observed_exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 5.106
+    }
+  ],
+  "modules_audit": [
+    {
+      "module_file": "SocrateAI/AgirResponseAndAttribution.lean",
+      "origin_status": "merged_main_d61",
+      "merged_origin_package": "merged_main_d61",
+      "byte_identical_to_prior": true,
+      "sha256": "4f9903778b2ebe46f823c59a8d861c97048f875237a05aa0b513ab87edbfff54",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 2,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 6.043,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/BreakthroughTriadProofs.lean",
+      "origin_status": "merged_main_d45",
+      "merged_origin_package": "merged_main_d45",
+      "byte_identical_to_prior": true,
+      "sha256": "fca9006ad19bfd2a79a45087e60611812022609690b21d668dd43cec1d230467",
+      "public_theorems_and_lemmas_declared": 18,
+      "public_theorems_and_lemmas_checked": 18,
+      "public_definitions_declared": 3,
+      "theorems_declared": 18,
+      "theorems_checked": 18,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.631,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/CEGIS_GateSoundness.lean",
+      "origin_status": "merged_main_d25",
+      "merged_origin_package": "merged_main_d25",
+      "byte_identical_to_prior": true,
+      "sha256": "61318b302af9748c655e4865f0d3e3985024b75287fcdf9b2d0219bc5dfda46d",
+      "public_theorems_and_lemmas_declared": 8,
+      "public_theorems_and_lemmas_checked": 8,
+      "public_definitions_declared": 1,
+      "theorems_declared": 8,
+      "theorems_checked": 8,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.46,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/CellularSheafAndStrictContraction.lean",
+      "origin_status": "merged_main_d101",
+      "merged_origin_package": "merged_main_d101",
+      "byte_identical_to_prior": true,
+      "sha256": "0aaaa270d3d607a14757beb7eb754e87a7a55774d02f7713b08f559e4c360d3d",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 12,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 7.432,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/CompetitiveExclusion.lean",
+      "origin_status": "merged_main_d21",
+      "merged_origin_package": "merged_main_d21",
+      "byte_identical_to_prior": true,
+      "sha256": "396b488686b1534bc7f165f125ea39f432612b9f2a0c0f946ff6a904a84cc2ed",
+      "public_theorems_and_lemmas_declared": 7,
+      "public_theorems_and_lemmas_checked": 7,
+      "public_definitions_declared": 3,
+      "theorems_declared": 7,
+      "theorems_checked": 7,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 1,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.589,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/ConformalAndEffectiveDimension.lean",
+      "origin_status": "merged_main_d105",
+      "merged_origin_package": "merged_main_d105",
+      "byte_identical_to_prior": true,
+      "sha256": "dbb6820e8220d1a1dc0a1219fbbfd89d1ac67f2a267e87af22c1d81398550d97",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 7,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 13.653,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/DemeaningAnovaAndFdrBounds.lean",
+      "origin_status": "merged_main_d69",
+      "merged_origin_package": "merged_main_d69",
+      "byte_identical_to_prior": true,
+      "sha256": "abc15fdec723e49b81cdc433ad50246da5e7bf44d29d7cb046b0f7248459661a",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 1,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.09,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/DisruptiveOncologyFrontiers.lean",
+      "origin_status": "merged_main_d49",
+      "merged_origin_package": "merged_main_d49",
+      "byte_identical_to_prior": true,
+      "sha256": "c3d0f1acb067f1fb748e3b360de94b8ac5ab14d69310fdf0bdad0051f832f144",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 4,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.275,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/EmpiricalFalsificationBridge.lean",
+      "origin_status": "merged_main_d38",
+      "merged_origin_package": "merged_main_d38",
+      "byte_identical_to_prior": true,
+      "sha256": "92418f8df9d8c1b01cbf30aab4d89cbc702c1490b37c841206c8502b10d80c1b",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 5,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.985,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/EpigeneticClonalCoupling.lean",
+      "origin_status": "merged_main_d21",
+      "merged_origin_package": "merged_main_d21",
+      "byte_identical_to_prior": true,
+      "sha256": "130096456ec5a83503dc4a925b28b13d68f989ce9b51a6e4ac046cc372d03ef8",
+      "public_theorems_and_lemmas_declared": 9,
+      "public_theorems_and_lemmas_checked": 9,
+      "public_definitions_declared": 7,
+      "theorems_declared": 9,
+      "theorems_checked": 9,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 8.396,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/F1_NicheDecel.lean",
+      "origin_status": "merged_main_d17",
+      "merged_origin_package": "merged_main_d17",
+      "byte_identical_to_prior": true,
+      "sha256": "b6be23da802b441bdf9052d25bb5f993ec1aaf742c2416147af6b08adda8b23c",
+      "public_theorems_and_lemmas_declared": 7,
+      "public_theorems_and_lemmas_checked": 7,
+      "public_definitions_declared": 3,
+      "theorems_declared": 7,
+      "theorems_checked": 7,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.394,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/F4_PairedMeth.lean",
+      "origin_status": "merged_main_d17",
+      "merged_origin_package": "merged_main_d17",
+      "byte_identical_to_prior": true,
+      "sha256": "073d4a070e2af7a0dba377fa1351d4656e70b65929cae7a80c6595924e389b27",
+      "public_theorems_and_lemmas_declared": 7,
+      "public_theorems_and_lemmas_checked": 7,
+      "public_definitions_declared": 2,
+      "theorems_declared": 7,
+      "theorems_checked": 7,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 4.654,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/F6_WithinStratum.lean",
+      "origin_status": "merged_main_d17",
+      "merged_origin_package": "merged_main_d17",
+      "byte_identical_to_prior": true,
+      "sha256": "588ab6c607368f29e8b9a267b504999c9fa1ecfe8f178ef084017b7654a242cc",
+      "public_theorems_and_lemmas_declared": 8,
+      "public_theorems_and_lemmas_checked": 8,
+      "public_definitions_declared": 2,
+      "theorems_declared": 8,
+      "theorems_checked": 8,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 4.5,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/F7b_AntagonisticCompetition.lean",
+      "origin_status": "merged_main_d17",
+      "merged_origin_package": "merged_main_d17",
+      "byte_identical_to_prior": true,
+      "sha256": "dc671fc500f4d42080c749b3e923bb48059b13ae346cb09e50a4c5125bb96f04",
+      "public_theorems_and_lemmas_declared": 6,
+      "public_theorems_and_lemmas_checked": 6,
+      "public_definitions_declared": 5,
+      "theorems_declared": 6,
+      "theorems_checked": 6,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 1,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 4.411,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/F8_JacobianStability.lean",
+      "origin_status": "merged_main_d25",
+      "merged_origin_package": "merged_main_d25",
+      "byte_identical_to_prior": true,
+      "sha256": "588543c879e2570085176615a8c6965c9af76871755a1b1adcb24e070a164397",
+      "public_theorems_and_lemmas_declared": 14,
+      "public_theorems_and_lemmas_checked": 14,
+      "public_definitions_declared": 23,
+      "theorems_declared": 14,
+      "theorems_checked": 14,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 4.992,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/FDivergenceAndLeCamDuality.lean",
+      "origin_status": "merged_main_d121",
+      "merged_origin_package": "merged_main_d121",
+      "byte_identical_to_prior": true,
+      "sha256": "ab5f61f11652115aa830d11eec7eb0b2043a43df75129899016653593c01587a",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 6,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 15.778,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/FibonacciTop3.lean",
+      "origin_status": "merged_main_d35",
+      "merged_origin_package": "merged_main_d35",
+      "byte_identical_to_prior": true,
+      "sha256": "6c4daee126b31a44cb7cd715ecdc4f79c27a19c37ce2db322f4bfc9fc8311fe4",
+      "public_theorems_and_lemmas_declared": 22,
+      "public_theorems_and_lemmas_checked": 22,
+      "public_definitions_declared": 3,
+      "theorems_declared": 22,
+      "theorems_checked": 22,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 7.44,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/FiniteEdgeSheafDirichletStability.lean",
+      "origin_status": "new_ext_d133",
+      "merged_origin_package": null,
+      "byte_identical_to_prior": null,
+      "sha256": "6cabef24512d82e39bb9c81e01baf694b6a9911aa9fd9946b476d8e989575c9e",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 7,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 17.375,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/FiniteWeightedConformalShift.lean",
+      "origin_status": "merged_main_d129",
+      "merged_origin_package": "merged_main_d129",
+      "byte_identical_to_prior": true,
+      "sha256": "901ef167db7b24da0959a35926f3b3b0573d5f48787972db3f8a16d5fe4bc324",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 6,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 6.645,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/GeneralKStratumMH.lean",
+      "origin_status": "merged_main_d25",
+      "merged_origin_package": "merged_main_d25",
+      "byte_identical_to_prior": true,
+      "sha256": "c02244068dbec1f0b7ec7fe31d921e8cbfa1a248d98b3730a007331c6bcf622d",
+      "public_theorems_and_lemmas_declared": 9,
+      "public_theorems_and_lemmas_checked": 9,
+      "public_definitions_declared": 4,
+      "theorems_declared": 9,
+      "theorems_checked": 9,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 4.709,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/GeneticsAncestryPGx.lean",
+      "origin_status": "merged_main_d31",
+      "merged_origin_package": "merged_main_d31",
+      "byte_identical_to_prior": true,
+      "sha256": "2ecc97284b0cc47c47575830f7ffe40ebbcc6aa01fef4ac91602cf3c599ab75a",
+      "public_theorems_and_lemmas_declared": 12,
+      "public_theorems_and_lemmas_checked": 12,
+      "public_definitions_declared": 1,
+      "theorems_declared": 12,
+      "theorems_checked": 12,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.209,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+      "origin_status": "merged_main_d97",
+      "merged_origin_package": "merged_main_d97",
+      "byte_identical_to_prior": true,
+      "sha256": "04720fdf6226831750afd56e51260951d63005ba053c92be8c800a9ffc83ab65",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 8,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 8.324,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/HealthyOrganSafetyMarginAndExclusivity.lean",
+      "origin_status": "merged_main_d77",
+      "merged_origin_package": "merged_main_d77",
+      "byte_identical_to_prior": true,
+      "sha256": "18e3f3d3db01a7b01c3a4edd3466e33f6da5a80e07f548c1e1763683a7a9bd87",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 0,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 6.451,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/IdentifiabilityCerts.lean",
+      "origin_status": "merged_main_d21",
+      "merged_origin_package": "merged_main_d21",
+      "byte_identical_to_prior": true,
+      "sha256": "4169d6d4b4c9a10529f9be9c55a04ead966f2127928f951dbe6951a70580b9b5",
+      "public_theorems_and_lemmas_declared": 7,
+      "public_theorems_and_lemmas_checked": 7,
+      "public_definitions_declared": 5,
+      "theorems_declared": 7,
+      "theorems_checked": 7,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 2,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 7.037,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/KnownAnswerBenchmarks.lean",
+      "origin_status": "merged_main_d29",
+      "merged_origin_package": "merged_main_d29",
+      "byte_identical_to_prior": true,
+      "sha256": "0a7a3ea64b2b655d520992e08d7ddf0257c6ac70b2dacc8d19f4405ef5740a97",
+      "public_theorems_and_lemmas_declared": 16,
+      "public_theorems_and_lemmas_checked": 16,
+      "public_definitions_declared": 5,
+      "theorems_declared": 16,
+      "theorems_checked": 16,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.835,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/MantelHaenszelAndGlobalFdrBounds.lean",
+      "origin_status": "merged_main_d85",
+      "merged_origin_package": "merged_main_d85",
+      "byte_identical_to_prior": true,
+      "sha256": "1d00ad8426140ae26f8819ddccc891abb4d6f863bdf3a7737ef10b45512efa3d",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 4,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 4.546,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/MultiOrganMetastasis.lean",
+      "origin_status": "merged_main_d31",
+      "merged_origin_package": "merged_main_d31",
+      "byte_identical_to_prior": true,
+      "sha256": "b75598269932a57f4fe959d0a309b80fe2b0dac9a462ec271edabe5fb3f828fe",
+      "public_theorems_and_lemmas_declared": 11,
+      "public_theorems_and_lemmas_checked": 11,
+      "public_definitions_declared": 0,
+      "theorems_declared": 11,
+      "theorems_checked": 11,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.528,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/NonTcgaReplicationAndMetabolic.lean",
+      "origin_status": "merged_main_d53",
+      "merged_origin_package": "merged_main_d53",
+      "byte_identical_to_prior": true,
+      "sha256": "f2a4992893b523470d069bb121acadb699909f5f6d320cee8850f7299b8b899d",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 1,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 6.341,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/OptimalTransportBrierAndGPUCB.lean",
+      "origin_status": "merged_main_d109",
+      "merged_origin_package": "merged_main_d109",
+      "byte_identical_to_prior": true,
+      "sha256": "b28a2715e99aecfededf28d8934ae5c26baad158230ce978cc06d02a499e7133",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 12,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 8.119,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/OrgaGemmaGraph.lean",
+      "origin_status": "merged_main_d26",
+      "merged_origin_package": "merged_main_d26",
+      "byte_identical_to_prior": true,
+      "sha256": "54bf1658b7b70c5fd960d19b1f151f07df5fddbaaf7d1517e5176acfdc19861c",
+      "public_theorems_and_lemmas_declared": 13,
+      "public_theorems_and_lemmas_checked": 13,
+      "public_definitions_declared": 3,
+      "theorems_declared": 13,
+      "theorems_checked": 13,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 4.591,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/PairedWilcoxonAndExhaustionBounds.lean",
+      "origin_status": "merged_main_d81",
+      "merged_origin_package": "merged_main_d81",
+      "byte_identical_to_prior": true,
+      "sha256": "9a31492ff77e712dfac9e429f6dfb1eebb45d219d6eb011be3f0ab8c4ef74c27",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 0,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 4.52,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/PanCancerEpigeneticImmuneCompass.lean",
+      "origin_status": "merged_main_d41",
+      "merged_origin_package": "merged_main_d41",
+      "byte_identical_to_prior": true,
+      "sha256": "a1ea9ca26b4a8ddce070b7e40c978a3ebe4ac5ae469f1bd9234d55ac14bd4bcc",
+      "public_theorems_and_lemmas_declared": 18,
+      "public_theorems_and_lemmas_checked": 18,
+      "public_definitions_declared": 2,
+      "theorems_declared": 18,
+      "theorems_checked": 18,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.957,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+      "origin_status": "merged_main_d113",
+      "merged_origin_package": "merged_main_d113",
+      "byte_identical_to_prior": true,
+      "sha256": "dc8a8bafb6c705429e0304c51664f18948888220801dad3f00226ef3cae1ed31",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 9,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 13.651,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/ProdrugSelectivityAndPartialCorr.lean",
+      "origin_status": "merged_main_d73",
+      "merged_origin_package": "merged_main_d73",
+      "byte_identical_to_prior": true,
+      "sha256": "cd9842b6172c98184453e64667d08b6e316c77268a105fdd980cc0634d845890",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 5,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.127,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/ProteomicsAndLineageStratification.lean",
+      "origin_status": "merged_main_d65",
+      "merged_origin_package": "merged_main_d65",
+      "byte_identical_to_prior": true,
+      "sha256": "e777cb0aaea3f401e9318a33ff3bb3f0db728862059000f5fab2a12579894fee",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 0,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 6.819,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/RademacherHoeffdingAndStability.lean",
+      "origin_status": "merged_main_d117",
+      "merged_origin_package": "merged_main_d117",
+      "byte_identical_to_prior": true,
+      "sha256": "3d8c32500af703c13aa0a4b168c72b69b4c0c8b2694d1b7a371ce5f4bed2aec9",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 8,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 11.794,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/SimplicialFiltrationAndBottleneckBounds.lean",
+      "origin_status": "merged_main_d93",
+      "merged_origin_package": "merged_main_d93",
+      "byte_identical_to_prior": true,
+      "sha256": "8ea0b5f8b4c9487af35668d5ce16604ad3aaa2f5da83185235034ccd12c44551",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 8,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 7.373,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/SimpsonReversal.lean",
+      "origin_status": "merged_main_d21",
+      "merged_origin_package": "merged_main_d21",
+      "byte_identical_to_prior": true,
+      "sha256": "7a00e70c0a5bf9997a899a278b717b1281a57a5e52379fdcf23dd10d12b7d884",
+      "public_theorems_and_lemmas_declared": 7,
+      "public_theorems_and_lemmas_checked": 7,
+      "public_definitions_declared": 4,
+      "theorems_declared": 7,
+      "theorems_checked": 7,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 4,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 6.369,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/SpectralPerturbationAndRKHS.lean",
+      "origin_status": "merged_main_d125",
+      "merged_origin_package": "merged_main_d125",
+      "byte_identical_to_prior": true,
+      "sha256": "cc1f95e6b46a1f2343cb0e0d3875f08b22cbed97b0beb4cc6a7b981a3a26b2fe",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 5,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 7.91,
+      "kernel_checked": true,
+      "public_definition_names": [
+        "quadForm",
+        "rayleighQ",
+        "opResidualSq",
+        "gramKernel",
+        "ridgeObj"
+      ],
+      "theorem_names": [
+        "quadForm_add",
+        "rayleighQ_scale_invariant",
+        "rayleighQ_add_perturbation_bound",
+        "quadForm_frobenius_cauchy_schwarz_bound",
+        "weyl_extremal_rayleigh_stability",
+        "weyl_spectral_gap_preservation",
+        "opResidualSq_nonneg_and_zero_of_eigenpair",
+        "opResidualSq_pythagorean_eigenspace_decomp",
+        "davis_kahan_sin_sq_residual_bound",
+        "davis_kahan_perturbed_operator_transfer",
+        "gramKernel_symm_and_diag_nonneg",
+        "gramKernel_quadForm_eq_sum_sq_nonneg",
+        "gramKernel_cauchy_schwarz",
+        "rkhs_reproducing_eval_bound",
+        "ridgeObj_nonneg_and_mono_in_lam",
+        "ridgeObj_strict_convex_excess_identity",
+        "ridgeObj_unique_minimizer_of_pos_lam",
+        "ridge_shrinkage_norm_and_residual_bounds",
+        "ridge_primal_dual_representer_bridge",
+        "ridge_optimal_value_and_norm_mono_in_lam"
+      ],
+      "axioms_per_theorem": {
+        "SocrateAI.SpectralPerturbationAndRKHS.quadForm_add": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.rayleighQ_scale_invariant": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.rayleighQ_add_perturbation_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.quadForm_frobenius_cauchy_schwarz_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.weyl_extremal_rayleigh_stability": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.weyl_spectral_gap_preservation": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.opResidualSq_nonneg_and_zero_of_eigenpair": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.opResidualSq_pythagorean_eigenspace_decomp": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.davis_kahan_sin_sq_residual_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.davis_kahan_perturbed_operator_transfer": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.gramKernel_symm_and_diag_nonneg": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.gramKernel_quadForm_eq_sum_sq_nonneg": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.gramKernel_cauchy_schwarz": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.rkhs_reproducing_eval_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.ridgeObj_nonneg_and_mono_in_lam": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.ridgeObj_strict_convex_excess_identity": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.ridgeObj_unique_minimizer_of_pos_lam": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.ridge_shrinkage_norm_and_residual_bounds": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.ridge_primal_dual_representer_bridge": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.ridge_optimal_value_and_norm_mono_in_lam": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "contains_norm_num_tactic": false,
+      "contains_sorry_or_admit": false,
+      "contains_private_decl": false,
+      "contains_forbidden_tokens_in_comments": false
+    },
+    {
+      "module_file": "SocrateAI/StratifiedSimpsonAndClockInvariants.lean",
+      "origin_status": "merged_main_d57",
+      "merged_origin_package": "merged_main_d57",
+      "byte_identical_to_prior": true,
+      "sha256": "649c565c98355e688a3fcaec8648fd7752e2c9b259a3db86a60eb3cb4376ef11",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 3,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 6.88,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/U1ab_Clock.lean",
+      "origin_status": "merged_main_d17",
+      "merged_origin_package": "merged_main_d17",
+      "byte_identical_to_prior": true,
+      "sha256": "e3774599d67f26c61cb4a10314bfeb7f55948b8bddf262d95a3fd8b6feea5653",
+      "public_theorems_and_lemmas_declared": 7,
+      "public_theorems_and_lemmas_checked": 7,
+      "public_definitions_declared": 3,
+      "theorems_declared": 7,
+      "theorems_checked": 7,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 1,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.657,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/UnifiedOncologyBridge.lean",
+      "origin_status": "merged_main_d31",
+      "merged_origin_package": "merged_main_d31",
+      "byte_identical_to_prior": true,
+      "sha256": "2a7384087f0aa3241be48063db8537f5e3ac872ba7726a559bed7367292fce3a",
+      "public_theorems_and_lemmas_declared": 10,
+      "public_theorems_and_lemmas_checked": 10,
+      "public_definitions_declared": 2,
+      "theorems_declared": 10,
+      "theorems_checked": 10,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 6.385,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/VarianceMatchedResidualAndTruncationBounds.lean",
+      "origin_status": "merged_main_d89",
+      "merged_origin_package": "merged_main_d89",
+      "byte_identical_to_prior": true,
+      "sha256": "5f5abbb8b691c8b8aac89899234ead0273b70c9d9e951470525ca52297852184",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 3,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.954,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/VerdictArithmetic_Wave5.lean",
+      "origin_status": "merged_main_d21",
+      "merged_origin_package": "merged_main_d21",
+      "byte_identical_to_prior": true,
+      "sha256": "6dc4ceb9ba70defa000aa4771921c7f031f0556a11bc57df2a727cd2d421bff4",
+      "public_theorems_and_lemmas_declared": 14,
+      "public_theorems_and_lemmas_checked": 14,
+      "public_definitions_declared": 0,
+      "theorems_declared": 14,
+      "theorems_checked": 14,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 3.766,
+      "kernel_checked": true
+    }
+  ],
+  "verbatim_files_sha256": {
+    "lakefile.toml": "e2590ca84be61ea88ccdb4735e943573a7ac96c8a432c178016807ce36db8b02",
+    "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+    "SocrateAI.lean": "357c6e135b17d36fad4fe8cb6c14bd92a92782dc8360384f79a9450f2b8f05d2",
+    "SocrateAI/FiniteEdgeSheafDirichletStability.lean": "6cabef24512d82e39bb9c81e01baf694b6a9911aa9fd9946b476d8e989575c9e"
+  },
+  "verbatim_files": {
+    "lakefile.toml": "name = \"socrateai_lean4\"\nversion = \"0.1.0\"\ndefaultTargets = [\"SocrateAI\"]\n\n[[require]]\nname = \"mathlib\"\ngit = \"https://github.com/leanprover-community/mathlib4.git\"\nrev = \"v4.36.0\"\n\n[[lean_lib]]\nname = \"SocrateAI\"\n",
+    "lean-toolchain": "leanprover/lean4:v4.36.0\n",
+    "SocrateAI.lean": "-- Root aggregator for the 44-module composable SocrateAI Lean 4 v4.36.0 library.\nimport SocrateAI.AgirResponseAndAttribution\nimport SocrateAI.BreakthroughTriadProofs\nimport SocrateAI.CEGIS_GateSoundness\nimport SocrateAI.CellularSheafAndStrictContraction\nimport SocrateAI.CompetitiveExclusion\nimport SocrateAI.ConformalAndEffectiveDimension\nimport SocrateAI.DemeaningAnovaAndFdrBounds\nimport SocrateAI.DisruptiveOncologyFrontiers\nimport SocrateAI.EmpiricalFalsificationBridge\nimport SocrateAI.EpigeneticClonalCoupling\nimport SocrateAI.F1_NicheDecel\nimport SocrateAI.F4_PairedMeth\nimport SocrateAI.F6_WithinStratum\nimport SocrateAI.F7b_AntagonisticCompetition\nimport SocrateAI.F8_JacobianStability\nimport SocrateAI.FibonacciTop3\nimport SocrateAI.GeneralKStratumMH\nimport SocrateAI.GeneticsAncestryPGx\nimport SocrateAI.GraphLaplacianAndHodgeBoundary\nimport SocrateAI.HealthyOrganSafetyMarginAndExclusivity\nimport SocrateAI.IdentifiabilityCerts\nimport SocrateAI.KnownAnswerBenchmarks\nimport SocrateAI.MantelHaenszelAndGlobalFdrBounds\nimport SocrateAI.MultiOrganMetastasis\nimport SocrateAI.NonTcgaReplicationAndMetabolic\nimport SocrateAI.OptimalTransportBrierAndGPUCB\nimport SocrateAI.OrgaGemmaGraph\nimport SocrateAI.PairedWilcoxonAndExhaustionBounds\nimport SocrateAI.PanCancerEpigeneticImmuneCompass\nimport SocrateAI.PersistentHomologyAndPACBayes\nimport SocrateAI.ProdrugSelectivityAndPartialCorr\nimport SocrateAI.ProteomicsAndLineageStratification\nimport SocrateAI.SimplicialFiltrationAndBottleneckBounds\nimport SocrateAI.SimpsonReversal\nimport SocrateAI.StratifiedSimpsonAndClockInvariants\nimport SocrateAI.U1ab_Clock\nimport SocrateAI.UnifiedOncologyBridge\nimport SocrateAI.VarianceMatchedResidualAndTruncationBounds\nimport SocrateAI.VerdictArithmetic_Wave5\nimport SocrateAI.RademacherHoeffdingAndStability\nimport SocrateAI.FDivergenceAndLeCamDuality\nimport SocrateAI.SpectralPerturbationAndRKHS\nimport SocrateAI.FiniteWeightedConformalShift\nimport SocrateAI.FiniteEdgeSheafDirichletStability\n",
+    "SocrateAI/FiniteEdgeSheafDirichletStability.lean": "import Mathlib\n\n/-!\n# Finite-Sum (`Finset` / `ℝ`) Edge-Weighted Restriction-Map Discrepancy Energy and Perturbation Bounds\n\nModule #44 of the Organon Biosymbolicum composable Lean 4 library (`ext/D133`).\n\n**Strict `17-1` / `18-4` mathematical scope statement:**\nThese are algebraic facts about a weighted finite sum of squared restriction-map\ndiscrepancies over `ℝ`, not cellular sheaf cohomology or spectral-operator guarantees.\nThe filename and namespace `FiniteEdgeSheafDirichletStability` are a descriptive\nrepository naming convention only; every definition and theorem in this file is strictly\na finite-sum `Finset` / `ℝ` algebraic identity or bound. There are no matrices,\neigenvalues, inner-product spaces, cohomology complexes, or probabilistic assumptions in\nthis file; every object is an explicit `Finset` sum over `ℝ`.\n\n## Public Definitions (7)\n1. `edgeRestrDiff` — two-sided scalar edge restriction discrepancy `rU * xU - rV * xV`\n2. `edgeRestrEnergy` — edge-weighted finite sum `∑ e ∈ E, w e * (edgeRestrDiff ...)^2`\n3. `edgeRestrCross` — weighted finite-sum bilinear cross-form between two endpoint signal pairs\n4. `edgeWeightL1Diff` — finite-sum L1 edge-weight perturbation total `∑ e ∈ E, |w e - w' e|`\n5. `edgeRestrPerturbEnergy` — squared discrepancy energy induced by restriction-map perturbations\n6. `edgeRescaledWeight` — edgewise weight rescaling `w e / (s e)^2`\n7. `edgeEndpointQuadNorm` — weighted finite-sum combined endpoint squared-amplitude energy\n\n## Public Theorems (20: 9 substantive multi-step + 11 short lemmas / corollaries)\n- Group 1 (Core, Consistent-Section Characterization, Endpoint & Asymmetry Bounds): #1–#5\n- Group 2 (Edge-Weight Domination & Perturbation Stability): #6–#9\n- Group 3 (Signal-Perturbation Expansion, Cauchy–Schwarz, Convexity & Joint Stability): #10–#15\n- Group 4 (Restriction-Map Perturbation & Edgewise Rescaling Invariance): #16–#18\n- Group 5 (Edge-Partition Additivity & Subset Deletion Drop): #19–#20\n\nAll proofs use stable core Mathlib lemmas (`Finset.sum_le_sum`, `Finset.sum_nonneg`,\n`Finset.abs_sum_le_sum_abs`, `Finset.sum_union`, `Finset.sum_mul_sq_le_sq_mul_sq`,\n`linarith`, `nlinarith`, `ring`, `field_simp`) designed for cross-toolchain compatibility.\n-/\n\nnamespace SocrateAI.FiniteEdgeSheafDirichletStability\n\nopen Finset\n\n/-! ### Public Definitions (7) -/\n\n/-- Two-sided scalar restriction-map discrepancy along an edge. -/\ndef edgeRestrDiff (rU rV xU xV : ℝ) : ℝ :=\n  rU * xU - rV * xV\n\n/-- Edge-weighted finite sum of squared two-sided restriction-map discrepancies over `E`. -/\ndef edgeRestrEnergy {ι : Type*} (E : Finset ι) (w rU rV xU xV : ι → ℝ) : ℝ :=\n  ∑ e ∈ E, w e * (edgeRestrDiff (rU e) (rV e) (xU e) (xV e)) ^ 2\n\n/-- Weighted finite-sum bilinear cross-form between two endpoint signal pairs on `E`. -/\ndef edgeRestrCross {ι : Type*} (E : Finset ι) (w rU rV xU xV yU yV : ι → ℝ) : ℝ :=\n  ∑ e ∈ E,\n    w e * edgeRestrDiff (rU e) (rV e) (xU e) (xV e) *\n      edgeRestrDiff (rU e) (rV e) (yU e) (yV e)\n\n/-- Finite-sum L1 distance between two edge-weight assignments on `E`. -/\ndef edgeWeightL1Diff {ι : Type*} (E : Finset ι) (w w' : ι → ℝ) : ℝ :=\n  ∑ e ∈ E, |w e - w' e|\n\n/-- Weighted finite sum of squared discrepancies induced by restriction-map perturbations. -/\ndef edgeRestrPerturbEnergy {ι : Type*} (E : Finset ι) (w drU drV xU xV : ι → ℝ) : ℝ :=\n  ∑ e ∈ E, w e * (drU e * xU e - drV e * xV e) ^ 2\n\n/-- Compensating edge weight under edgewise restriction-map scaling `s e`. -/\nnoncomputable def edgeRescaledWeight {ι : Type*} (w s : ι → ℝ) (e : ι) : ℝ :=\n  w e / (s e) ^ 2\n\n/-- Weighted finite-sum combined endpoint squared-amplitude energy over `E`. -/\ndef edgeEndpointQuadNorm {ι : Type*} (E : Finset ι) (w xU xV : ι → ℝ) : ℝ :=\n  ∑ e ∈ E, w e * ((xU e) ^ 2 + (xV e) ^ 2)\n\n/-! ### Group 1: Core Properties, Consistent-Section Characterization, and Asymmetry Bounds -/\n\n/-- (Short) Non-negativity of the edge-weighted finite-sum discrepancy energy when edge weights\nare non-negative. -/\ntheorem finset_edge_restr_energy_nonneg {ι : Type*} (E : Finset ι) (w rU rV xU xV : ι → ℝ)\n    (hw : ∀ e ∈ E, 0 ≤ w e) :\n    0 ≤ edgeRestrEnergy E w rU rV xU xV := by\n  unfold edgeRestrEnergy\n  refine Finset.sum_nonneg ?_\n  intro e he\n  exact mul_nonneg (hw e he) (sq_nonneg _)\n\n/-- (Short) Any endpoint assignment satisfying `rU e * xU e = rV e * xV e` on every edge in `E`\nhas zero finite-sum restriction discrepancy energy. -/\ntheorem finset_edge_restr_energy_eq_zero_of_consistent {ι : Type*} (E : Finset ι)\n    (w rU rV xU xV : ι → ℝ)\n    (hcons : ∀ e ∈ E, rU e * xU e = rV e * xV e) :\n    edgeRestrEnergy E w rU rV xU xV = 0 := by\n  unfold edgeRestrEnergy edgeRestrDiff\n  refine Finset.sum_eq_zero ?_\n  intro e he\n  have h0 : rU e * xU e - rV e * xV e = 0 := sub_eq_zero.mpr (hcons e he)\n  rw [h0]\n  ring\n\n/-- (Substantive) Zero-energy characterization on strictly positive edge weights: the finite-sum\nrestriction discrepancy energy vanishes if and only if every edge in `E` satisfies the scalar\nrestriction consistency equation `rU e * xU e = rV e * xV e`. -/\ntheorem finset_edge_restr_energy_zero_iff_consistent {ι : Type*} (E : Finset ι)\n    (w rU rV xU xV : ι → ℝ)\n    (hw : ∀ e ∈ E, 0 < w e) :\n    edgeRestrEnergy E w rU rV xU xV = 0 ↔ ∀ e ∈ E, rU e * xU e = rV e * xV e := by\n  constructor\n  · intro hE e he\n    have hnonneg : ∀ j ∈ E, 0 ≤ w j * (edgeRestrDiff (rU j) (rV j) (xU j) (xV j)) ^ 2 := by\n      intro j hj\n      exact mul_nonneg (le_of_lt (hw j hj)) (sq_nonneg _)\n    have hall : ∀ j ∈ E, w j * (edgeRestrDiff (rU j) (rV j) (xU j) (xV j)) ^ 2 = 0 :=\n      (Finset.sum_eq_zero_iff_of_nonneg hnonneg).mp hE\n    have hterm := hall e he\n    have hwpos : w e ≠ 0 := ne_of_gt (hw e he)\n    have hsq : (edgeRestrDiff (rU e) (rV e) (xU e) (xV e)) ^ 2 = 0 :=\n      (mul_eq_zero.mp hterm).resolve_left hwpos\n    have hdiff : edgeRestrDiff (rU e) (rV e) (xU e) (xV e) = 0 := sq_eq_zero_iff.mp hsq\n    unfold edgeRestrDiff at hdiff\n    linarith\n  · intro hcons\n    exact finset_edge_restr_energy_eq_zero_of_consistent E w rU rV xU xV hcons\n\n/-- (Substantive) Uniform restriction-magnitude bound: when edge weights are non-negative and\n`|rU e| ≤ R`, `|rV e| ≤ R` on every edge `e ∈ E`, the finite-sum restriction discrepancy energy\nis bounded above by `2 * R ^ 2 * edgeEndpointQuadNorm E w xU xV`. -/\ntheorem finset_edge_restr_energy_le_two_mul_restr_bound {ι : Type*} (E : Finset ι)\n    (w rU rV xU xV : ι → ℝ) (R : ℝ)\n    (hw : ∀ e ∈ E, 0 ≤ w e)\n    (hrU : ∀ e ∈ E, |rU e| ≤ R)\n    (hrV : ∀ e ∈ E, |rV e| ≤ R) :\n    edgeRestrEnergy E w rU rV xU xV ≤ 2 * R ^ 2 * edgeEndpointQuadNorm E w xU xV := by\n  unfold edgeRestrEnergy edgeRestrDiff edgeEndpointQuadNorm\n  rw [Finset.mul_sum]\n  refine Finset.sum_le_sum ?_\n  intro e he\n  have hU_sq : (rU e) ^ 2 ≤ R ^ 2 := by\n    have h1 : |rU e| ^ 2 ≤ R ^ 2 := sq_le_sq' (by linarith [abs_nonneg (rU e), hrU e he]) (hrU e he)\n    simpa [sq_abs] using h1\n  have hV_sq : (rV e) ^ 2 ≤ R ^ 2 := by\n    have h1 : |rV e| ^ 2 ≤ R ^ 2 := sq_le_sq' (by linarith [abs_nonneg (rV e), hrV e he]) (hrV e he)\n    simpa [sq_abs] using h1\n  have hquad :\n      (rU e * xU e - rV e * xV e) ^ 2 ≤ 2 * ((rU e) ^ 2 * (xU e) ^ 2 + (rV e) ^ 2 * (xV e) ^ 2) := by\n    nlinarith [sq_nonneg (rU e * xU e + rV e * xV e)]\n  have hterm :\n      (rU e) ^ 2 * (xU e) ^ 2 + (rV e) ^ 2 * (xV e) ^ 2 ≤ R ^ 2 * ((xU e) ^ 2 + (xV e) ^ 2) := by\n    have h1 : (rU e) ^ 2 * (xU e) ^ 2 ≤ R ^ 2 * (xU e) ^ 2 :=\n      mul_le_mul_of_nonneg_right hU_sq (sq_nonneg _)\n    have h2 : (rV e) ^ 2 * (xV e) ^ 2 ≤ R ^ 2 * (xV e) ^ 2 :=\n      mul_le_mul_of_nonneg_right hV_sq (sq_nonneg _)\n    linarith\n  have hcombined :\n      (rU e * xU e - rV e * xV e) ^ 2 ≤ 2 * R ^ 2 * ((xU e) ^ 2 + (xV e) ^ 2) := by\n    linarith\n  have hmul := mul_le_mul_of_nonneg_left hcombined (hw e he)\n  linarith\n\n/-- (Substantive) Asymmetry decomposition bound separating symmetric endpoint difference\n`(xU e - xV e)^2` from restriction-map mismatch `(rU e - rV e)^2`: under non-negative edge\nweights, `edgeRestrEnergy` is bounded by twice the weighted symmetric-difference energy plus\ntwice the weighted restriction-asymmetry energy. -/\ntheorem finset_edge_restr_energy_asymmetry_decomp {ι : Type*} (E : Finset ι)\n    (w rU rV xU xV : ι → ℝ)\n    (hw : ∀ e ∈ E, 0 ≤ w e) :\n    edgeRestrEnergy E w rU rV xU xV ≤\n      2 * (∑ e ∈ E, w e * (rU e) ^ 2 * (xU e - xV e) ^ 2) +\n        2 * (∑ e ∈ E, w e * (rU e - rV e) ^ 2 * (xV e) ^ 2) := by\n  unfold edgeRestrEnergy edgeRestrDiff\n  rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]\n  refine Finset.sum_le_sum ?_\n  intro e he\n  have hsplit :\n      rU e * xU e - rV e * xV e = rU e * (xU e - xV e) + (rU e - rV e) * xV e := by\n    ring\n  have hsq :\n      (rU e * xU e - rV e * xV e) ^ 2 ≤\n        2 * (rU e * (xU e - xV e)) ^ 2 + 2 * ((rU e - rV e) * xV e) ^ 2 := by\n    rw [hsplit]\n    nlinarith [sq_nonneg (rU e * (xU e - xV e) - (rU e - rV e) * xV e)]\n  have hmul := mul_le_mul_of_nonneg_left hsq (hw e he)\n  have hrhs :\n      w e * (2 * (rU e * (xU e - xV e)) ^ 2 + 2 * ((rU e - rV e) * xV e) ^ 2) =\n        2 * (w e * (rU e) ^ 2 * (xU e - xV e) ^ 2) +\n          2 * (w e * (rU e - rV e) ^ 2 * (xV e) ^ 2) := by\n    ring\n  linarith\n\n/-! ### Group 2: Edge-Weight Domination and Perturbation Stability -/\n\n/-- (Short) Multiplicative edge-weight domination: if `w' e ≤ C * w e` on every edge `e ∈ E`,\nthen `edgeRestrEnergy E w' ... ≤ C * edgeRestrEnergy E w ...`. -/\ntheorem finset_edge_restr_energy_scale_and_mono {ι : Type*} (E : Finset ι)\n    (w w' rU rV xU xV : ι → ℝ) (C : ℝ)\n    (hle : ∀ e ∈ E, w' e ≤ C * w e) :\n    edgeRestrEnergy E w' rU rV xU xV ≤ C * edgeRestrEnergy E w rU rV xU xV := by\n  unfold edgeRestrEnergy\n  rw [Finset.mul_sum]\n  refine Finset.sum_le_sum ?_\n  intro e he\n  have hmul := mul_le_mul_of_nonneg_right (hle e he) (sq_nonneg (edgeRestrDiff (rU e) (rV e) (xU e) (xV e)))\n  linarith\n\n/-- (Substantive) Exact finite-sum edge-weight perturbation bound: changing weights `w ↦ w'`\nperturbs the discrepancy energy by at most the sum of `|w' e - w e|` weighted by each edge's\nsquared restriction discrepancy. -/\ntheorem finset_edge_weight_perturb_abs_le_weighted_sq {ι : Type*} (E : Finset ι)\n    (w w' rU rV xU xV : ι → ℝ) :\n    |edgeRestrEnergy E w' rU rV xU xV - edgeRestrEnergy E w rU rV xU xV| ≤\n      ∑ e ∈ E, |w' e - w e| * (edgeRestrDiff (rU e) (rV e) (xU e) (xV e)) ^ 2 := by\n  unfold edgeRestrEnergy\n  rw [← Finset.sum_sub_distrib]\n  have hrew :\n      (∑ e ∈ E, (w' e * (edgeRestrDiff (rU e) (rV e) (xU e) (xV e)) ^ 2 -\n          w e * (edgeRestrDiff (rU e) (rV e) (xU e) (xV e)) ^ 2)) =\n        ∑ e ∈ E, (w' e - w e) * (edgeRestrDiff (rU e) (rV e) (xU e) (xV e)) ^ 2 := by\n    refine Finset.sum_congr rfl ?_\n    intro e _\n    ring\n  rw [hrew]\n  calc\n    |∑ e ∈ E, (w' e - w e) * (edgeRestrDiff (rU e) (rV e) (xU e) (xV e)) ^ 2|\n        ≤ ∑ e ∈ E, |(w' e - w e) * (edgeRestrDiff (rU e) (rV e) (xU e) (xV e)) ^ 2| :=\n      Finset.abs_sum_le_sum_abs _ _\n    _ = ∑ e ∈ E, |w' e - w e| * (edgeRestrDiff (rU e) (rV e) (xU e) (xV e)) ^ 2 := by\n      refine Finset.sum_congr rfl ?_\n      intro e _\n      rw [abs_mul, abs_of_nonneg (sq_nonneg (edgeRestrDiff (rU e) (rV e) (xU e) (xV e)))]\n\n/-- (Short corollary) Uniformly capped edge-weight L1 stability: if every edge discrepancy squared\nis bounded by `M`, the energy perturbation is bounded by `M * edgeWeightL1Diff E w' w`. -/\ntheorem finset_edge_weight_perturb_cap_l1 {ι : Type*} (E : Finset ι)\n    (w w' rU rV xU xV : ι → ℝ) (M : ℝ)\n    (hM : ∀ e ∈ E, (edgeRestrDiff (rU e) (rV e) (xU e) (xV e)) ^ 2 ≤ M) :\n    |edgeRestrEnergy E w' rU rV xU xV - edgeRestrEnergy E w rU rV xU xV| ≤\n      M * edgeWeightL1Diff E w' w := by\n  have h1 := finset_edge_weight_perturb_abs_le_weighted_sq E w w' rU rV xU xV\n  have h2 :\n      (∑ e ∈ E, |w' e - w e| * (edgeRestrDiff (rU e) (rV e) (xU e) (xV e)) ^ 2) ≤\n        M * edgeWeightL1Diff E w' w := by\n    unfold edgeWeightL1Diff\n    rw [Finset.mul_sum]\n    refine Finset.sum_le_sum ?_\n    intro e he\n    have hmul := mul_le_mul_of_nonneg_left (hM e he) (abs_nonneg (w' e - w e))\n    linarith\n  exact le_trans h1 h2\n\n/-- (Substantive) Multiplicative edge-weight stability: if perturbed edge weights satisfy\n`(1 - ε) * w e ≤ w' e ≤ (1 + ε) * w e` on every edge `e ∈ E` with `w e ≥ 0`, then the\nfinite-sum restriction discrepancy energy changes by at most a relative factor `ε`. -/\ntheorem finset_edge_weight_multiplicative_stability {ι : Type*} (E : Finset ι)\n    (w w' rU rV xU xV : ι → ℝ) (ε : ℝ)\n    (hw : ∀ e ∈ E, 0 ≤ w e)\n    (hlo : ∀ e ∈ E, (1 - ε) * w e ≤ w' e)\n    (hhi : ∀ e ∈ E, w' e ≤ (1 + ε) * w e) :\n    |edgeRestrEnergy E w' rU rV xU xV - edgeRestrEnergy E w rU rV xU xV| ≤\n      ε * edgeRestrEnergy E w rU rV xU xV := by\n  have h1 := finset_edge_weight_perturb_abs_le_weighted_sq E w w' rU rV xU xV\n  have h2 :\n      (∑ e ∈ E, |w' e - w e| * (edgeRestrDiff (rU e) (rV e) (xU e) (xV e)) ^ 2) ≤\n        ε * edgeRestrEnergy E w rU rV xU xV := by\n    unfold edgeRestrEnergy\n    rw [Finset.mul_sum]\n    refine Finset.sum_le_sum ?_\n    intro e he\n    have habs : |w' e - w e| ≤ ε * w e := by\n      refine abs_le.mpr ?_\n      constructor\n      · linarith [hlo e he]\n      · linarith [hhi e he]\n    have hmul :=\n      mul_le_mul_of_nonneg_right habs (sq_nonneg (edgeRestrDiff (rU e) (rV e) (xU e) (xV e)))\n    have hzero : 0 ≤ w e := hw e he\n    linarith\n  exact le_trans h1 h2\n\n/-! ### Group 3: Signal-Perturbation Expansion, Cauchy–Schwarz, Convexity, and Joint Stability -/\n\n/-- (Short) Exact bilinear expansion of the finite-sum edge restriction discrepancy energy\nunder additive endpoint perturbations `(xU + dU, xV + dV)`. -/\ntheorem finset_edge_restr_energy_add_expansion {ι : Type*} (E : Finset ι)\n    (w rU rV xU xV dU dV : ι → ℝ) :\n    edgeRestrEnergy E w rU rV (fun e => xU e + dU e) (fun e => xV e + dV e) =\n      edgeRestrEnergy E w rU rV xU xV +\n        2 * edgeRestrCross E w rU rV xU xV dU dV +\n        edgeRestrEnergy E w rU rV dU dV := by\n  unfold edgeRestrEnergy edgeRestrCross edgeRestrDiff\n  rw [Finset.mul_sum, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]\n  refine Finset.sum_congr rfl ?_\n  intro e _\n  ring\n\n/-- (Substantive) Finite-sum Cauchy–Schwarz inequality for the edge restriction bilinear cross-form\nunder non-negative edge weights, derived via `Finset.sum_mul_sq_le_sq_mul_sq` on square-root\nweighted discrepancies. -/\ntheorem finset_edge_restr_cross_sq_le_energy_prod {ι : Type*} (E : Finset ι)\n    (w rU rV xU xV yU yV : ι → ℝ)\n    (hw : ∀ e ∈ E, 0 ≤ w e) :\n    (edgeRestrCross E w rU rV xU xV yU yV) ^ 2 ≤\n      edgeRestrEnergy E w rU rV xU xV * edgeRestrEnergy E w rU rV yU yV := by\n  let f : ι → ℝ := fun e => Real.sqrt (w e) * edgeRestrDiff (rU e) (rV e) (xU e) (xV e)\n  let g : ι → ℝ := fun e => Real.sqrt (w e) * edgeRestrDiff (rU e) (rV e) (yU e) (yV e)\n  have hcs := Finset.sum_mul_sq_le_sq_mul_sq E f g\n  have hfg : edgeRestrCross E w rU rV xU xV yU yV = ∑ e ∈ E, f e * g e := by\n    unfold edgeRestrCross\n    refine Finset.sum_congr rfl ?_\n    intro e he\n    have hsq : Real.sqrt (w e) * Real.sqrt (w e) = w e := Real.mul_self_sqrt (hw e he)\n    dsimp [f, g]\n    calc\n      w e * edgeRestrDiff (rU e) (rV e) (xU e) (xV e) *\n          edgeRestrDiff (rU e) (rV e) (yU e) (yV e)\n          = (Real.sqrt (w e) * Real.sqrt (w e)) *\n              edgeRestrDiff (rU e) (rV e) (xU e) (xV e) *\n              edgeRestrDiff (rU e) (rV e) (yU e) (yV e) := by rw [hsq]\n      _ = (Real.sqrt (w e) * edgeRestrDiff (rU e) (rV e) (xU e) (xV e)) *\n            (Real.sqrt (w e) * edgeRestrDiff (rU e) (rV e) (yU e) (yV e)) := by ring\n  have hff : edgeRestrEnergy E w rU rV xU xV = ∑ e ∈ E, (f e) ^ 2 := by\n    unfold edgeRestrEnergy\n    refine Finset.sum_congr rfl ?_\n    intro e he\n    dsimp [f]\n    rw [mul_pow, Real.sq_sqrt (hw e he)]\n  have hgg : edgeRestrEnergy E w rU rV yU yV = ∑ e ∈ E, (g e) ^ 2 := by\n    unfold edgeRestrEnergy\n    refine Finset.sum_congr rfl ?_\n    intro e he\n    dsimp [g]\n    rw [mul_pow, Real.sq_sqrt (hw e he)]\n  rw [hfg, hff, hgg]\n  exact hcs\n\n/-- (Substantive) Parameterized relative-plus-additive signal-perturbation stability bound: for any\ntradeoff parameter `t > 0` and non-negative edge weights, the absolute energy shift under adding\n`(dU, dV)` to `(xU, xV)` is bounded by `t * E(x) + (1 + 1 / t) * E(d)`. -/\ntheorem finset_edge_restr_energy_signal_perturb_abs {ι : Type*} (E : Finset ι)\n    (w rU rV xU xV dU dV : ι → ℝ) (t : ℝ)\n    (hw : ∀ e ∈ E, 0 ≤ w e)\n    (ht : 0 < t) :\n    |edgeRestrEnergy E w rU rV (fun e => xU e + dU e) (fun e => xV e + dV e) -\n        edgeRestrEnergy E w rU rV xU xV| ≤\n      t * edgeRestrEnergy E w rU rV xU xV + (1 + 1 / t) * edgeRestrEnergy E w rU rV dU dV := by\n  have hexp := finset_edge_restr_energy_add_expansion E w rU rV xU xV dU dV\n  have hcs := finset_edge_restr_cross_sq_le_energy_prod E w rU rV xU xV dU dV hw\n  have hEx : 0 ≤ edgeRestrEnergy E w rU rV xU xV :=\n    finset_edge_restr_energy_nonneg E w rU rV xU xV hw\n  have hEd : 0 ≤ edgeRestrEnergy E w rU rV dU dV :=\n    finset_edge_restr_energy_nonneg E w rU rV dU dV hw\n  set Ex := edgeRestrEnergy E w rU rV xU xV\n  set Ed := edgeRestrEnergy E w rU rV dU dV\n  set C := edgeRestrCross E w rU rV xU xV dU dV\n  have hdiff : edgeRestrEnergy E w rU rV (fun e => xU e + dU e) (fun e => xV e + dV e) - Ex =\n      2 * C + Ed := by\n    linarith\n  rw [hdiff]\n  have h_amgm : (2 * C) ^ 2 ≤ (t * Ex + (1 / t) * Ed) ^ 2 := by\n    have hprod : 4 * (t * Ex) * ((1 / t) * Ed) = 4 * (Ex * Ed) := by\n      have htne : t ≠ 0 := ne_of_gt ht\n      field_simp [htne]\n    have hsqdiff : 0 ≤ (t * Ex - (1 / t) * Ed) ^ 2 := sq_nonneg _\n    nlinarith\n  have hrhs_nonneg : 0 ≤ t * Ex + (1 / t) * Ed := by\n    have hinv : 0 ≤ 1 / t := le_of_lt (one_div_pos.mpr ht)\n    exact add_nonneg (mul_nonneg (le_of_lt ht) hEx) (mul_nonneg hinv hEd)\n  have h2C : |2 * C| ≤ t * Ex + (1 / t) * Ed := by\n    have hsq_abs : |2 * C| ^ 2 ≤ (t * Ex + (1 / t) * Ed) ^ 2 := by\n      rw [sq_abs]\n      exact h_amgm\n    nlinarith [abs_nonneg (2 * C)]\n  have htri : |2 * C + Ed| ≤ |2 * C| + |Ed| := abs_add_le (2 * C) Ed\n  rw [abs_of_nonneg hEd] at htri\n  linarith\n\n/-- (Short) Exact quadratic convexity identity with explicit Jensen excess along affine signal\ninterpolation `(1 - α) * x + α * y`. -/\ntheorem finset_edge_restr_energy_convex_exact_excess {ι : Type*} (E : Finset ι)\n    (w rU rV xU xV yU yV : ι → ℝ) (α : ℝ) :\n    edgeRestrEnergy E w rU rV\n        (fun e => (1 - α) * xU e + α * yU e) (fun e => (1 - α) * xV e + α * yV e) +\n      α * (1 - α) *\n        edgeRestrEnergy E w rU rV (fun e => xU e - yU e) (fun e => xV e - yV e) =\n      (1 - α) * edgeRestrEnergy E w rU rV xU xV + α * edgeRestrEnergy E w rU rV yU yV := by\n  unfold edgeRestrEnergy edgeRestrDiff\n  rw [Finset.mul_sum, Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib,\n    ← Finset.sum_add_distrib]\n  refine Finset.sum_congr rfl ?_\n  intro e _\n  ring\n\n/-- (Short corollary) Convexity of the finite-sum restriction discrepancy energy in endpoint\nsignals for `α ∈ [0, 1]` and non-negative edge weights. -/\ntheorem finset_edge_restr_energy_convex_comb_le {ι : Type*} (E : Finset ι)\n    (w rU rV xU xV yU yV : ι → ℝ) (α : ℝ)\n    (hw : ∀ e ∈ E, 0 ≤ w e)\n    (hα0 : 0 ≤ α) (hα1 : α ≤ 1) :\n    edgeRestrEnergy E w rU rV\n        (fun e => (1 - α) * xU e + α * yU e) (fun e => (1 - α) * xV e + α * yV e) ≤\n      (1 - α) * edgeRestrEnergy E w rU rV xU xV + α * edgeRestrEnergy E w rU rV yU yV := by\n  have hex := finset_edge_restr_energy_convex_exact_excess E w rU rV xU xV yU yV α\n  have hdiff_nn :\n      0 ≤ edgeRestrEnergy E w rU rV (fun e => xU e - yU e) (fun e => xV e - yV e) :=\n    finset_edge_restr_energy_nonneg E w rU rV (fun e => xU e - yU e) (fun e => xV e - yV e) hw\n  have hcoeff_nn : 0 ≤ α * (1 - α) := mul_nonneg hα0 (sub_nonneg.mpr hα1)\n  have hexcess_nn :\n      0 ≤ α * (1 - α) *\n        edgeRestrEnergy E w rU rV (fun e => xU e - yU e) (fun e => xV e - yV e) :=\n    mul_nonneg hcoeff_nn hdiff_nn\n  linarith\n\n/-- (Short corollary) Simultaneous edge-weight and signal perturbation stability bound: under\nmultiplicative upper weight shift `w' e ≤ (1 + ε) * w e` (`ε ≥ -1`, `w e ≥ 0`) and additive\nsignal perturbation `(xU + dU, xV + dV)` with tradeoff parameter `t > 0`, the perturbed energy is\nbounded by `(1 + ε) * ((1 + t) * E_w(x) + (1 + 1 / t) * E_w(d))`. -/\ntheorem finset_edge_joint_weight_signal_stability {ι : Type*} (E : Finset ι)\n    (w w' rU rV xU xV dU dV : ι → ℝ) (ε t : ℝ)\n    (hw : ∀ e ∈ E, 0 ≤ w e)\n    (hε : 0 ≤ 1 + ε)\n    (ht : 0 < t)\n    (hhi : ∀ e ∈ E, w' e ≤ (1 + ε) * w e) :\n    edgeRestrEnergy E w' rU rV (fun e => xU e + dU e) (fun e => xV e + dV e) ≤\n      (1 + ε) *\n        ((1 + t) * edgeRestrEnergy E w rU rV xU xV +\n          (1 + 1 / t) * edgeRestrEnergy E w rU rV dU dV) := by\n  have hwstep :\n      edgeRestrEnergy E w' rU rV (fun e => xU e + dU e) (fun e => xV e + dV e) ≤\n        (1 + ε) * edgeRestrEnergy E w rU rV (fun e => xU e + dU e) (fun e => xV e + dV e) :=\n    finset_edge_restr_energy_scale_and_mono E w w' rU rV\n      (fun e => xU e + dU e) (fun e => xV e + dV e) (1 + ε) hhi\n  have hsig := finset_edge_restr_energy_signal_perturb_abs E w rU rV xU xV dU dV t hw ht\n  have hsig_upper :\n      edgeRestrEnergy E w rU rV (fun e => xU e + dU e) (fun e => xV e + dV e) ≤\n        (1 + t) * edgeRestrEnergy E w rU rV xU xV +\n          (1 + 1 / t) * edgeRestrEnergy E w rU rV dU dV := by\n    have habs_le := (abs_le.mp hsig).2\n    linarith\n  have hmul := mul_le_mul_of_nonneg_left hsig_upper hε\n  exact le_trans hwstep hmul\n\n/-! ### Group 4: Restriction-Map Perturbation and Edgewise Rescaling Invariance -/\n\n/-- (Short) Two-factor bound under additive perturbation of the edge restriction maps\n`(rU, rV) ↦ (rU + drU, rV + drV)` at fixed endpoint signals `(xU, xV)`. -/\ntheorem finset_restr_map_perturb_two_factor {ι : Type*} (E : Finset ι)\n    (w rU rV drU drV xU xV : ι → ℝ)\n    (hw : ∀ e ∈ E, 0 ≤ w e) :\n    edgeRestrEnergy E w (fun e => rU e + drU e) (fun e => rV e + drV e) xU xV ≤\n      2 * edgeRestrEnergy E w rU rV xU xV + 2 * edgeRestrPerturbEnergy E w drU drV xU xV := by\n  unfold edgeRestrEnergy edgeRestrPerturbEnergy edgeRestrDiff\n  rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]\n  refine Finset.sum_le_sum ?_\n  intro e he\n  have hsq :\n      ((rU e + drU e) * xU e - (rV e + drV e) * xV e) ^ 2 ≤\n        2 * (rU e * xU e - rV e * xV e) ^ 2 + 2 * (drU e * xU e - drV e * xV e) ^ 2 := by\n    nlinarith [sq_nonneg ((rU e * xU e - rV e * xV e) - (drU e * xU e - drV e * xV e))]\n  have hmul := mul_le_mul_of_nonneg_left hsq (hw e he)\n  linarith\n\n/-- (Substantive) Parameterized relative-plus-additive restriction-map perturbation stability\nbound: for any `t > 0` and non-negative edge weights, perturbing `(rU, rV)` by `(drU, drV)` at\nfixed endpoint signals `(xU, xV)` shifts the finite-sum discrepancy energy by at most\n`t * E(r, x) + (1 + 1 / t) * edgeRestrPerturbEnergy(dr, x)`. -/\ntheorem finset_restr_map_perturb_abs_param {ι : Type*} (E : Finset ι)\n    (w rU rV drU drV xU xV : ι → ℝ) (t : ℝ)\n    (hw : ∀ e ∈ E, 0 ≤ w e)\n    (ht : 0 < t) :\n    |edgeRestrEnergy E w (fun e => rU e + drU e) (fun e => rV e + drV e) xU xV -\n        edgeRestrEnergy E w rU rV xU xV| ≤\n      t * edgeRestrEnergy E w rU rV xU xV +\n        (1 + 1 / t) * edgeRestrPerturbEnergy E w drU drV xU xV := by\n  let C : ℝ :=\n    ∑ e ∈ E, w e * edgeRestrDiff (rU e) (rV e) (xU e) (xV e) * (drU e * xU e - drV e * xV e)\n  set Ex := edgeRestrEnergy E w rU rV xU xV\n  set Ep := edgeRestrPerturbEnergy E w drU drV xU xV\n  have hEx : 0 ≤ Ex := finset_edge_restr_energy_nonneg E w rU rV xU xV hw\n  have hEp : 0 ≤ Ep := finset_edge_restr_energy_nonneg E w drU drV xU xV hw\n  have hexp :\n      edgeRestrEnergy E w (fun e => rU e + drU e) (fun e => rV e + drV e) xU xV - Ex =\n        2 * C + Ep := by\n    have hsum :\n        edgeRestrEnergy E w (fun e => rU e + drU e) (fun e => rV e + drV e) xU xV =\n          Ex + 2 * C + Ep := by\n      unfold Ex Ep C edgeRestrEnergy edgeRestrPerturbEnergy edgeRestrDiff\n      rw [Finset.mul_sum, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]\n      refine Finset.sum_congr rfl ?_\n      intro e _\n      ring\n    linarith\n  have hcs : C ^ 2 ≤ Ex * Ep := by\n    let f : ι → ℝ := fun e => Real.sqrt (w e) * edgeRestrDiff (rU e) (rV e) (xU e) (xV e)\n    let g : ι → ℝ := fun e => Real.sqrt (w e) * (drU e * xU e - drV e * xV e)\n    have hbase := Finset.sum_mul_sq_le_sq_mul_sq E f g\n    have hfg : C = ∑ e ∈ E, f e * g e := by\n      refine Finset.sum_congr rfl ?_\n      intro e he\n      have hsq : Real.sqrt (w e) * Real.sqrt (w e) = w e := Real.mul_self_sqrt (hw e he)\n      dsimp [f, g]\n      calc\n        w e * edgeRestrDiff (rU e) (rV e) (xU e) (xV e) * (drU e * xU e - drV e * xV e)\n            = (Real.sqrt (w e) * Real.sqrt (w e)) *\n                edgeRestrDiff (rU e) (rV e) (xU e) (xV e) * (drU e * xU e - drV e * xV e) := by\n              rw [hsq]\n        _ = (Real.sqrt (w e) * edgeRestrDiff (rU e) (rV e) (xU e) (xV e)) *\n              (Real.sqrt (w e) * (drU e * xU e - drV e * xV e)) := by ring\n    have hff : Ex = ∑ e ∈ E, (f e) ^ 2 := by\n      unfold Ex edgeRestrEnergy\n      refine Finset.sum_congr rfl ?_\n      intro e he\n      dsimp [f]\n      rw [mul_pow, Real.sq_sqrt (hw e he)]\n    have hgg : Ep = ∑ e ∈ E, (g e) ^ 2 := by\n      unfold Ep edgeRestrPerturbEnergy\n      refine Finset.sum_congr rfl ?_\n      intro e he\n      dsimp [g]\n      rw [mul_pow, Real.sq_sqrt (hw e he)]\n    rw [hfg, hff, hgg]\n    exact hbase\n  rw [hexp]\n  have h_amgm : (2 * C) ^ 2 ≤ (t * Ex + (1 / t) * Ep) ^ 2 := by\n    have hprod : 4 * (t * Ex) * ((1 / t) * Ep) = 4 * (Ex * Ep) := by\n      have htne : t ≠ 0 := ne_of_gt ht\n      field_simp [htne]\n    have hsqdiff : 0 ≤ (t * Ex - (1 / t) * Ep) ^ 2 := sq_nonneg _\n    nlinarith\n  have hrhs_nonneg : 0 ≤ t * Ex + (1 / t) * Ep := by\n    have hinv : 0 ≤ 1 / t := le_of_lt (one_div_pos.mpr ht)\n    exact add_nonneg (mul_nonneg (le_of_lt ht) hEx) (mul_nonneg hinv hEp)\n  have h2C : |2 * C| ≤ t * Ex + (1 / t) * Ep := by\n    have hsq_abs : |2 * C| ^ 2 ≤ (t * Ex + (1 / t) * Ep) ^ 2 := by\n      rw [sq_abs]\n      exact h_amgm\n    nlinarith [abs_nonneg (2 * C)]\n  have htri : |2 * C + Ep| ≤ |2 * C| + |Ep| := abs_add_le (2 * C) Ep\n  rw [abs_of_nonneg hEp] at htri\n  linarith\n\n/-- (Short) Edgewise restriction-map rescaling invariance: scaling both restriction coefficients\n`rU e, rV e` by a nonzero edge factor `s e` while dividing the edge weight by `(s e)^2` preserves\nthe finite-sum discrepancy energy identically. -/\ntheorem finset_restr_edgewise_rescaling_invariant {ι : Type*} (E : Finset ι)\n    (w s rU rV xU xV : ι → ℝ)\n    (hs : ∀ e ∈ E, s e ≠ 0) :\n    edgeRestrEnergy E (edgeRescaledWeight w s)\n      (fun e => s e * rU e) (fun e => s e * rV e) xU xV =\n      edgeRestrEnergy E w rU rV xU xV := by\n  unfold edgeRestrEnergy edgeRescaledWeight edgeRestrDiff\n  refine Finset.sum_congr rfl ?_\n  intro e he\n  have hne : s e ≠ 0 := hs e he\n  field_simp [hne]\n\n/-! ### Group 5: Edge-Partition Additivity and Subset Deletion Drop -/\n\n/-- (Short) Exact additivity of the finite-sum restriction discrepancy energy across disjoint edge\nsets `E1` and `E2`. -/\ntheorem finset_edge_partition_additivity {ι : Type*} [DecidableEq ι]\n    (E1 E2 : Finset ι) (w rU rV xU xV : ι → ℝ)\n    (hdisj : Disjoint E1 E2) :\n    edgeRestrEnergy (E1 ∪ E2) w rU rV xU xV =\n      edgeRestrEnergy E1 w rU rV xU xV + edgeRestrEnergy E2 w rU rV xU xV := by\n  unfold edgeRestrEnergy\n  exact Finset.sum_union hdisj\n\n/-- (Substantive) Exact edge-subset deletion drop and cap bound: deleting a subset of edges\n`S ⊆ E` reduces the finite-sum discrepancy energy by exactly `edgeRestrEnergy S w rU rV xU xV`,\nwhich is non-negative and bounded above by `M * ∑ e ∈ S, w e` whenever edge weights are\nnon-negative and squared discrepancies on `S` are capped by `M`. -/\ntheorem finset_edge_subset_deletion_drop {ι : Type*} [DecidableEq ι]\n    (E S : Finset ι) (w rU rV xU xV : ι → ℝ) (M : ℝ)\n    (hSE : S ⊆ E)\n    (hw : ∀ e ∈ E, 0 ≤ w e)\n    (hM : ∀ e ∈ S, (edgeRestrDiff (rU e) (rV e) (xU e) (xV e)) ^ 2 ≤ M) :\n    0 ≤ edgeRestrEnergy E w rU rV xU xV - edgeRestrEnergy (E \\ S) w rU rV xU xV ∧\n      edgeRestrEnergy E w rU rV xU xV - edgeRestrEnergy (E \\ S) w rU rV xU xV ≤\n        M * ∑ e ∈ S, w e := by\n  have hunion : (E \\ S) ∪ S = E := Finset.sdiff_union_of_subset hSE\n  have hdisj : Disjoint (E \\ S) S := Finset.sdiff_disjoint\n  have hadd :\n      edgeRestrEnergy E w rU rV xU xV =\n        edgeRestrEnergy (E \\ S) w rU rV xU xV + edgeRestrEnergy S w rU rV xU xV := by\n    have hadd0 := finset_edge_partition_additivity (E \\ S) S w rU rV xU xV hdisj\n    rw [hunion] at hadd0\n    exact hadd0\n  have hdiff :\n      edgeRestrEnergy E w rU rV xU xV - edgeRestrEnergy (E \\ S) w rU rV xU xV =\n        edgeRestrEnergy S w rU rV xU xV := by\n    linarith\n  rw [hdiff]\n  constructor\n  · refine finset_edge_restr_energy_nonneg S w rU rV xU xV ?_\n    intro e he\n    exact hw e (hSE he)\n  · unfold edgeRestrEnergy\n    rw [Finset.mul_sum]\n    refine Finset.sum_le_sum ?_\n    intro e he\n    have hmul := mul_le_mul_of_nonneg_left (hM e he) (hw e (hSE he))\n    linarith\n\nend SocrateAI.FiniteEdgeSheafDirichletStability\n"
+  }
+}
