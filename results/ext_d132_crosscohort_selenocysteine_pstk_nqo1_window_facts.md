@@ -128,3 +128,12 @@
 ## Exploratory
 
 - All outputs in `results/ext_d132_*` are `not human-checked` research-only exploratory outputs (`psv_row_count = 1603`, `library_warnings_captured = 0`, `script_sha256 = 84adde9c4ae2bf7aaec76c34c7f0f77d160ed49a9ab273b6ba3fee758db13088`).
+
+## Corrections after review (2026-12-05)
+
+Re-checked by the main review session (REV-2026-12-05-07) against the live public APIs, the committed JSON payloads and `origin/main`; not human-checked; none of this is a verdict. Where the body above and this section differ, this section holds.
+
+- **Re-checked and exact:** the sha256 of the embedded script matches; the script has no process, file-delete or eval calls and its network addresses are the cBioPortal API and the GTEx v2 API. Live `ccle_broad_2019_protein_quantification`: `PSTK` `0` lines with a value, `SEPSECS` `305`, `SLC7A11` `348`, `NQO1` `375`, all as in the package's availability screen. From the committed `context_baseline_delta_audit` (`24` contrasts from `3` cohorts): `13` positive, `11` not positive, median `+0.0139`, min `-3.47976`, max `+0.34903`; worst cell `CD8A` on `CPTAC_LUAD_zeroshot_110`. All as stated.
+- **Not re-run:** the regressions and conformal arms were not regenerated.
+- **Reading:** `PSTK`, which is in the file name, has no mass-spectrometry data at all (`0/375`); the package says so and routes it to RNA-only and GTEx sub-audits, so nothing in the proteomics axis is about `PSTK`. The `13/24` split is close to even and the median gain is `+0.0139`, so the five-gene block adds little over immune and stromal context; one cell (`-3.47976`) outweighs the rest. With three cohorts the exact permutation floor is `2/6 = 0.333333`, so `alpha = 0.05` is unreachable.
+- **Feedback instructions:** `18-1`, `18-2`, `18-3`, `18-5` and `15-2` are answered, and the cross-package contrast is kept as "a pattern to examine".
