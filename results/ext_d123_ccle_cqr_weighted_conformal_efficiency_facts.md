@@ -99,3 +99,12 @@
 ## Exploratory
 
 - All outputs in `ext_d123_*` are `not human-checked` exploratory analyses of public cBioPortal CCLE cell-line pharmacogenomics (`ccle_broad_2019`). They make no clinical, therapeutic, or safety claim and propose no claim-register status change.
+
+## Corrections after review (2026-12-05)
+
+Re-checked by the main review session (REV-2026-12-05-05) against the live public APIs, the committed JSON payloads and `origin/main`; not human-checked; none of this is a verdict. Where the body above and this section differ, this section holds.
+
+- **Re-checked and exact:** the sha256 of the embedded script matches; the script has no process, file-delete or eval calls and its only network address is the cBioPortal API. Live cBioPortal `ccle_broad_2019`: `clinicalDataType=SAMPLE` returns `40978` rows and `clinicalDataType=PATIENT` returns `5506` rows (response header `total-count`); the study holds `1739` samples. From the summary PSV, Out-of-Lineage: `M2_CQR` beats `M1_Split` on width-to-marginal ratio in `7/10` drugs and on Winkler score in `7/10`; worst drug `Crizotinib` (`1.702786` vs `1.500111`). All as stated.
+- **Not re-run:** the model fits were not regenerated; I checked that the published summary rows reproduce the published counts.
+- **Reading:** the package reports its own failed check (`B1_2`, `3/4` passed) and a minimum per-lineage coverage of `0.1667` under `M2_CQR`. Marginal coverage near `0.90` therefore says little about any single tissue lineage, and `M3_WCP_CQR` is near-marginal in `10/10` drugs (`W/Marg >= 0.90`), so the weighting does not buy efficiency here.
+- **Feedback instructions:** `15-2` and `15-3` are answered, including both `clinicalDataType` scopes beside their row counts.
