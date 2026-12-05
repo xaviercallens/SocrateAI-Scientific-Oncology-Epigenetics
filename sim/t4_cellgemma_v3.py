@@ -56,11 +56,11 @@ TNFRSF10B EVPL OR1A1""".split())
 LEASE_DIR = "/mnt/disks/disk-socrateai-local-1/gpu_lease"
 LEASE_HOLDER = "cellgemma-v3"
 LLAMA_PATTERN = r"llama-server.*--port 8294"
-CAP_MIB, FLOOR_MIB, CONTEXT_MIB = 12000, 1000, 800
+CAP_MIB, FLOOR_MIB, CONTEXT_MIB = 12900, 1000, 800
 LOAD = {"quantise": False, "cap_mib": CAP_MIB, "floor_mib": FLOOR_MIB,
         "floor_suspension_reason": (
             "owner approval 2026-12-05: GPU window 21:00-04:00 UTC, llama-server "
-            "paused inside it, shared lease held; GATES-T4-CELLGEMMA-V3 section 7")}
+            "paused inside it, shared lease held; GATES-T4-CELLGEMMA-V3 section 7, amendments 1-2")}
 
 
 # ---------------------------------------------------------------------- plan
