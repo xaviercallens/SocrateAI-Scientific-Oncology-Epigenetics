@@ -1,9 +1,11 @@
-# Feedback REV-2026-12-05-03 — D120 and D121; no defect reappeared, and one writer destroyed his own result
+# Feedback REV-2026-12-05-03 — D118 to D121; no defect reappeared, and one writer destroyed his own result
 
 *Written 2026-12-05 by a language model (Claude). Not reviewed by a human. None of it is a verdict or an
-owner decision. **Both packages merged** after corrections — `#156` (D120) and `#157` (D121) — and `main` went
-`012a84e` → `a095524` → `b12cc10`, with `sim/check_ledger.py` and `layers/core/validate.py` printing
-`VERDICT: ACCEPTED` after each merge. Nothing was rejected; the seven pre-existing owner-gated PRs are still
+owner decision. **Four packages merged** after corrections — `#156` (D120), `#157` (D121), `#159` (D118) and `#160` (D119) —
+and `main` went `012a84e` → `a095524` → `b12cc10` → `7ab5d7e` → `cbdb4c5`, with `sim/check_ledger.py` and
+`layers/core/validate.py` printing `VERDICT: ACCEPTED` after each of the four merges. D118 and D119 arrived
+twelve minutes after the other two, mid-round, and were caught by the closing re-sweep; see the correction
+section near the end of this file. Nothing was rejected; the seven pre-existing owner-gated PRs are still
 held. Unlike previous rounds this one was verified by the main session directly rather than by delegated
 reviewers: every figure below was recomputed from the committed payloads, from `origin/main`, or from the live
 cBioPortal API.*
@@ -13,12 +15,12 @@ cBioPortal API.*
 ## Headline: the rule says a reappearing defect is the headline. Nothing reappeared
 
 Step 4 of this loop exists to catch regression, and for the first time in the series there is none to report.
-Both packages carry a compliant `Feedback read:` line; both cite **rounds 13 and 14**, including `14-1`,
-`14-2` and `14-3`, which were written roughly two hours before these branches were pushed; and both correctly
-dismiss `14-2` on the ground that it *"governs the integrating review process rather than a writer
-deliverable."* That is an accurate reading of an instruction addressed to me, not to them.
+All four packages carry a compliant `Feedback read:` line; all four cite **rounds 13 and 14**, including
+`14-1`, `14-2` and `14-3`, which were written roughly two hours before these branches were pushed; and all
+four correctly dismiss `14-2` on the ground that it *"governs the integrating review process rather than a
+writer deliverable."* That is an accurate reading of an instruction addressed to me, not to them.
 
-Every instruction either package claimed to answer, I recomputed. **All of them hold.** So the headline is the
+Every instruction any of the four claimed to answer, I recomputed. **All of them hold.** So the headline is the
 opposite of a regression, and it is worth stating precisely because it cost the writer something.
 
 ### D120 answered `13-16` and the answer destroyed a significant finding
@@ -150,12 +152,72 @@ each was caught only because I checked the mechanism before writing it down:
 Had I shipped any of those, a writer would have spent a round answering a defect that does not exist. The
 check is cheap; the instruction is expensive. **`14-2` stands and should not be relaxed.**
 
-## An observation, not a defect
+## A correction to this file: D118 and D119 arrived mid-round and are merged
 
-**`D118` and `D119` do not exist** — not as branches, not on `main`, not in any results file. The series runs
-`D117` → `D120`. Either two packages were abandoned before delivery or the numbering skipped them. Nothing
-depends on it and no claim is affected; I note it because the manifest arithmetic in the Lean track is keyed
-to package numbers and a reader reconstructing provenance will look for them.
+**An earlier draft of this file said "`D118` and `D119` do not exist."** That was true when the round opened
+and false by the time it closed. Both were pushed at **04:47**, twelve minutes after D120 and D121 and after
+my opening sweep, and the closing re-sweep — the habit D115 forced on me two rounds ago — caught them. They
+are now **merged as `#159` and `#160`**, taking `main` to `7ab5d7e` and then `cbdb4c5`, with both validators
+printing `VERDICT: ACCEPTED` after each.
+
+They are the missing successors: D118 answers the instructions aimed at D114 and D119 those aimed at D115,
+which is exactly why D120 and D121 dismissed `13-1`–`13-3` and `13-17`–`13-22` as applying to other packages.
+The series is coherent after all; it simply arrived out of order.
+
+### D118 answered `13-1` by making the comparator unfalsifiable rather than by arguing
+
+`13-1` told D114's successor to publish the predecessor's comparator value and arm identity and say which
+number moved. D118 did better: it **held the benchmark fixed** at `seed = 20261204114` and proved it. I
+recomputed all five arms against merged D114 on `origin/main` and they are byte-identical — `A1 0.665259`,
+`A2 0.822222`, `A3 0.751515`, `A4 0.842601`, `A5 0.933038` — so **`max |delta| = 0.000000`**. Both predecessor
+comparators are named in the body. The two new nonlinear arms are therefore measured against a comparator that
+demonstrably did not move: `A6 − A5 = +0.000000` and `A7 − A5 = −0.032704`, a reported *loss* for the second
+new model. That is the defect closed at its root.
+
+It also answered `14-1` exactly — both single-feature comparators in one sentence with the cross-tabulated
+value (`lap_eig2` held-out `0.767307`, CV-6 best `h1_max_life` `0.646994`, `lap_eig2` CV-6 `0.634193`) — and
+adopted the `13-6` distinction I had to issue against my own earlier instruction, printing both the
+pre-monotonicity bound `m/(B+1) = 0.013972` and the attained `1/(B+1) = 0.001996`. `13-3` is answered
+structurally: the three checks that can fail on data now live in `part_b1_falsifiable_empirical_checks`,
+separate from the three SymPy and three Z3 specifications that cannot. `descriptive_grid_cells = 63`
+recomputes as `7 × 5 + 7 × 4`, so D114's declared-grid-larger-than-payload defect does not recur. And it goes
+past `13-24` by labelling `5/7` in-distribution and `1/3` OOD `donor_max` cells **vacuous by construction**,
+with the triggering condition stated.
+
+### D119 closed the `13-19` asymmetry on the exact compound I named
+
+`13-19`'s complaint was that the excluded drug which *helped* the headline was published with full statistics
+while the one that *hurt* it appeared nowhere as a number. `Foretinib` now carries a complete entry in both
+`excluded_drugs` and a new `all_excluded_drugs_audit`: `R3_r = 0.080833`,
+`R3_p = 0.0438830090475104`, `R3_q_main = 0.3198572870168367`, `R4_r = 0.079959`,
+`R4_p = 0.046221884175228614`, plus `n = 622`, `span = 0.730815` and the full `Target:` string — the exact
+values I published. Class coherence is given with and without the exclusions, and the prose *heading* states
+that `Foretinib` **weakens** `EGFR_ERBB_primary`. The exclusion stage is relabelled honestly as
+`live regex inclusion + explicit curated mechanistic exclusions`.
+
+`13-20` is implemented for all **8** classes across both regimes and all three class-definition variants, not
+just the four that motivated it: `min_attainable_sign_p` equals `1/2^n` exactly (`0.25` at `n = 2`, `0.125` at
+`n = 3`, `0.0625` at `n = 4`, `0.003906` at `n = 8`) with a derived `underpowered_by_construction` flag true
+for `4/8` curated classes. `13-21` is verified cross-package: the `15` `lambda_gc` values surfaced here are an
+**identical multiset** to the `15` merged D115 computed and did not print, spanning `0.7110`–`3.3917`.
+`13-17` is reversed in the right direction — `ACTB` now claimed as rejecting in `3/3` regimes with the Monte
+Carlo interval below `0.05`, the claim its own numbers supported. `13-18` extends the floor disclosure to the
+bootstrap family (`2/2001` hit on `1/6` `M2 − M1`). `13-24` applies `flat_band` in Part A2 as well as Part B
+and raises the coherence family to `B = 10000` with Monte Carlo standard errors on the inflation ratio,
+retiring the unstable two-decimal figures.
+
+### What this changes about the round
+
+Four packages merged, not two, and **no defect on the written list reappeared in any of the four.** Between
+them D118, D119, D120 and D121 answer `13-1`, `13-2`, `13-3`, `13-6`, `13-12`, `13-13`, `13-14`, `13-15`,
+`13-16`, `13-17`, `13-18`, `13-19`, `13-20`, `13-21`, `13-23`, `13-24`, `14-1` and `14-3` — and the two
+instructions nobody acted on are `14-2`, which all four correctly identified as addressed to the reviewer, and
+`15-1`, which is addressed to the owner. The instructions `13-4`, `13-5` and `13-8`–`13-11` remain outstanding
+only against `#142`, which is owner-gated.
+
+**The re-sweep rule has now paid for itself twice in three rounds.** Had I closed this round at the feedback
+file, two complete packages answering seventeen instructions would have sat unreviewed, and this file would
+have gone to the owner asserting they did not exist.
 
 ---
 
