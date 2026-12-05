@@ -42,3 +42,8 @@ Will be done in the facts file when the run finishes.
   **before its first model call** (it starts after the observed-data run ends).
 - A user systemd timer `i7-m5s-check` fires at 22:00 UTC: a CPU job limited to
   6 GiB of memory and CPUs 4-7, no GPU.
+
+### 22-2, owner's confirmation (2026-12-05 about 20:35 UTC)
+Asked « Confirmez-vous cet abaissement pour ces deux mesures ? » (floor 4,300 to
+1,000 MiB for `obs_60cedad` and `obscells_9c10921`), the owner answered:
+« oui marge ». The suspension is now the owner's, not only the writer's reading.
