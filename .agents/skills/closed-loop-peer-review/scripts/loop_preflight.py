@@ -218,6 +218,15 @@ def check_forbidden_and_identity(text: str, label: str) -> Tuple[List[str], List
     return blocks, warns
 
 
+LEAN_OVERCLAIM_RULES = [
+    # (pattern in theorem name or H1 title, required object tokens in Lean code, rule explanation)
+    (r"\b(weyl|eigenvalue|spectral_gap)\b", r"\b(Matrix|IsHermitian|eigenvalues|Module\.End)\b", "Weyl/eigenvalue"),
+    (r"\b(davis_kahan)\b", r"\b(InnerProductSpace|Submodule|orthogonalProjection|Matrix)\b", "Davis-Kahan/subspace"),
+    (r"\b(cohomology)\b", r"\b(HomologicalComplex|CochainComplex|cohomology)\b", "cohomology complex"),
+    (r"\b(bottleneck)\b", r"\b(iInf|sInf|Equiv\.Perm)\b", "bottleneck infimum over matchings"),
+]
+
+
 def audit_lean_source(lean_src: str, facts_text: str, label: str) -> Tuple[List[str], List[str]]:
     blocks: List[str] = []
     warns: List[str] = []
@@ -244,6 +253,19 @@ def audit_lean_source(lean_src: str, facts_text: str, label: str) -> Tuple[List[
             )
     if "reconstruct" not in writer_facts.lower():
         warns.append(f"{label}: missing explicit `origin/main` reconstruction sentence for root build (15-5)")
+
+    # 17-1: Check theorem names and facts H1 title against actual Lean objects defined/imported
+    thm_names = " ".join(re.findall(r"(?m)^\s*(?:theorem|lemma)\s+([A-Za-z0-9_']+)", code_only))
+    h1_line = next((ln for ln in writer_facts.splitlines() if ln.startswith("# ")), "")
+    for name_pat, req_pat, desc in LEAN_OVERCLAIM_RULES:
+        hit_thm = re.search(name_pat, thm_names, flags=re.IGNORECASE)
+        hit_h1 = re.search(name_pat, h1_line, flags=re.IGNORECASE)
+        if (hit_thm or hit_h1) and not re.search(req_pat, code_only):
+            where = f"theorem `{hit_thm.group(0)}`" if hit_thm else f"H1 title `{hit_h1.group(0)}`"
+            warns.append(
+                f"{label}: 17-1 naming overclaim — {where} invokes {desc} without matching object in Lean code; "
+                "use honest finite-sum/Finset naming in both theorem names and title"
+            )
     return blocks, warns
 
 
@@ -419,7 +441,12 @@ def run_selftest() -> int:
     _, w4 = audit_python_source(py_bad, "51528 rows fetched", "py_bad")
     assert len(w4) == 3
 
-    print("SELFTEST: PASS (6/6 check groups verified)")
+    # 7. Lean 17-1 overclaim naming guard (weyl/davis_kahan without Matrix/InnerProductSpace)
+    lean_overclaim = "theorem weyl_perturbation_bound : True := by trivial\n"
+    _, w5 = audit_lean_source(lean_overclaim, "# D125 Weyl bound\nreconstruct from origin/main", "overclaim")
+    assert any("17-1" in w for w in w5)
+
+    print("SELFTEST: PASS (7/7 check groups verified)")
     return 0
 
 

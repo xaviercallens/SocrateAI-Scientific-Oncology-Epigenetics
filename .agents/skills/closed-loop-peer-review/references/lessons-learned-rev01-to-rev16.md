@@ -99,5 +99,17 @@ Synthesized from `program/WRITER-INSTRUCTIONS.md`, `program/REVIEW-ROUNDS.psv`, 
     - *Countermeasure:* Always perform a closing re-sweep of BOTH branch lists AND every open PR's tip SHA before closing a round.
 33. **Binary file crashing text-only selfcheck (`REV-16`, `16-5`):** First `.tar.gz` under `results/` raised `UnicodeDecodeError` in `writer_selfcheck.py`.
     - *Countermeasure:* Detect non-UTF-8/binary payloads explicitly and report them as a structured finding instead of crashing.
-34. **Shared-resource collision & wrong inward diagnosis (`#142`, `16-3`):** Unread GPU lease + unread crontab broke two co-tenant scheduled jobs after resuming on an inward misdiagnosis.
-    - *Countermeasure:* Put shared-lease acquisition and co-tenant schedule inspection into pre-registration; on any resource failure, inspect external processes first before blaming local config.
+34. **Shared-resource collision & wrong inward diagnosis (`#142`, `16-3`, `17-2`):** Unread GPU lease + unread crontab broke two co-tenant scheduled jobs after resuming on an inward misdiagnosis; different host timezone/paths made remote verification impossible.
+    - *Countermeasure:* Put shared-lease acquisition, co-tenant schedule inspection, AND pre-run host evidence (`date -u`, timezone, full `crontab -l`, `import gpu_lease` + `gpu_lease.status()`) into the run log before the first model call (`17-2`).
+
+---
+
+## Round 17 Update (`REV-2026-12-05-05`, `D122`–`D125` merged → `ee93980`)
+
+- **Historic Milestones:**
+  - All `4/4` packages (`D122`, `D123`, `D124`, `D125`) arrived atomically, answered `REV-15`/`REV-16` by number with exact recomputed figures, and merged cleanly in one pass (`PRs #163–#166`).
+  - **Independent Lean 4 compilation achieved (`15-1` breakthrough):** Reviewing host located built Mathlib at pinned `v4.34.1` and independently compiled `D125` Module #42 with exit `0`, `0` errors, and `20/20` clean `[propext, Classical.choice, Quot.sound]` axioms.
+- **Defect 12 Regression (`17-1`) — Theorem/Title Name Claiming More Than Statement Carries:**
+  - `D125` named `Finset`-sum algebraic bounds `weyl_*` and `davis_kahan_*` (and put `Weyl / Davis–Kahan` in the title) despite having no matrix, eigenvalue, or inner-product subspace in the Lean statements.
+  - *Permanent Countermeasure (`17-1`, automated in `loop_preflight.py`):* Name EVERY theorem AND module title strictly for the mathematical objects present in the Lean statement (e.g., `finset_weighted_quantile_*`, `finset_edge_dirichlet_energy_*`). If a theorem is a finite-sum `Finset` form over `ℝ` without matrices/eigenvalues/cohomology complexes, state that explicitly in the **title**, docstring, and facts file — NEVER borrow a classical matrix/operator/cohomology name unless those objects are formalized in the statement!
+

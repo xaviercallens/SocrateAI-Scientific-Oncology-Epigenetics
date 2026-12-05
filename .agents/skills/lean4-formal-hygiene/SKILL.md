@@ -28,7 +28,9 @@ Standardized across Modules #1–#41 (`D85` → `D121`), taking duplicate rates 
 ### Step 3 — Clean Lean 4 Code Hygiene (Zero Forbidden Tactic Tokens Even in Docstrings!)
 - **Zero** numeric-literal `norm_num` theorems, **zero** `sorry`, **zero** `admit`, **zero** `axiom`, **zero** `private` declarations, **zero** compiler warnings, **zero** errors.
 - **Docstring hygiene (`REV-15` near-miss #3):** Do NOT write the literal tokens `sorry`, `admit`, or `norm_num` inside Lean comments/docstrings (report zero-tactic verification counts in JSON and `_facts.md`, not as literal tactic words inside `.lean` comments).
-- If a theorem name says `strict`, its statement MUST carry the strict hypothesis (`D101`). Name every theorem strictly after the mathematical object defined in its statement (`WRITER-INSTRUCTIONS` §4 #12).
+- **Strict Name-vs-Statement Honesty (`17-1`, Defect 12):** Name EVERY theorem AND the module title strictly for the mathematical objects actually defined in the Lean statement. If the Lean code uses `Finset` sums over `ℝ` without matrices, eigenvalues, inner-product spaces, or cohomology complexes, **NEVER** put `Weyl`, `Davis–Kahan`, `eigenvalue`, `RKHS`, `Hilbert`, or `cohomology` in theorem names or the package title — use honest finite-sum names (`finset_weighted_quantile_*`, `finset_edge_dirichlet_energy_*`) and explicitly state in the title and body that it is the finite-sum (`Finset` / `ℝ`) formalization!
+- **Cross-toolchain compatibility (`v4.36.0` ↔ pinned `v4.34.1`):** Independent review compiles modules against pinned `leanprover/lean4:v4.34.1` (`REV-17` confirmed `D125` `20/20` clean on `v4.34.1`). Prefer stable core Mathlib lemmas (`Finset.sum_le_sum`, `linarith`, `nlinarith`, `ring`, `positivity`) and avoid unstable recent-only Mathlib lemma signatures (`single_le_sum` signature drift caught on `D117`).
+- If a theorem name says `strict`, its statement MUST carry the strict hypothesis (`D101`).
 
 ### Step 4 — Compile & Run 4/4 Kernel Axiom Controls
 - Build cleanly with `lake build SocrateAI.<ModuleName>` (`exit_code = 0`, `errors = 0`, `warnings = 0`).
