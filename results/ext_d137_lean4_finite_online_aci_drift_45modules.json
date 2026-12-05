@@ -1,0 +1,2188 @@
+{
+  "loop_id": "ext/D137-lean4-finite-online-aci-drift-bounds",
+  "rule_commit_seen": "d6d36884f189216515ab657145e19e1e7fd95be0",
+  "status": "not human-checked",
+  "scope_statement_17_1_18_4": "These are algebraic facts about a real-valued `ℕ`-indexed recurrence and finite sums over `Finset.range T`, not stochastic conformal coverage guarantees or probability-space theorems; the module filename and namespace `FiniteOnlineACIRecurrenceDrift` are a descriptive repository naming convention only, while every definition and theorem in the file is strictly an algebraic identity, induction invariant, or finite-sum inequality over `ℕ` and `ℝ`.",
+  "research_only_statement": "These are algebraic facts about a real-valued `ℕ`-indexed recurrence and finite sums over `Finset.range T`, not stochastic conformal coverage guarantees or probability-space theorems; the module filename and namespace `FiniteOnlineACIRecurrenceDrift` are a descriptive repository naming convention only, while every definition and theorem in the file is strictly an algebraic identity, induction invariant, or finite-sum inequality over `ℕ` and `ℝ`. Abstract finite-horizon recurrence formalization in Lean 4 (writer-reported leanprover/lean4:v4.36.0); makes zero empirical, biological, or clinical claims; zero NHANES access.",
+  "prior_modules_note": "All 44 prior .lean modules match merged D133 on origin/main byte-for-byte via SHA-256. Because only Module #45 is embedded verbatim in this branch JSON while SocrateAI.lean imports all 45 modules, a reader must reconstruct the 44 prior files from origin/main before running the root build.",
+  "library_summary": {
+    "toolchain_writer_reported": "leanprover/lean4:v4.36.0",
+    "compile_verification_status": "writer_reported_single_env_v4_36_0_designed_for_v4_34_1_compatibility",
+    "toolchain_inherited_from_packages": [
+      "D17..D133"
+    ],
+    "root_lean_toolchain_on_origin_main": false,
+    "lake_build_exit_code": 0,
+    "lake_build_incremental_seconds_writer_reported": 9.086,
+    "module45_standalone_exit_code": 0,
+    "module45_standalone_seconds_writer_reported": 6.053,
+    "root_imports_count": 45,
+    "prior_modules_count": 44,
+    "prior_44_merged_main_modules_byte_identical": true,
+    "total_modules": 45,
+    "prior_public_theorems_and_lemmas": 690,
+    "new_public_theorems_and_lemmas": 20,
+    "cumulative_public_theorems_and_lemmas": 710,
+    "prior_public_definitions": 197,
+    "new_public_definitions": 7,
+    "cumulative_public_definitions": 204,
+    "new_public_definition_names": [
+      "aciStep",
+      "aciTraj",
+      "aciAvgErr",
+      "aciWindowAvgErr",
+      "aciClipStep",
+      "aciClipTraj",
+      "aciTotalAbsMove"
+    ],
+    "new_substantive_independent_count": 8,
+    "new_short_or_corollary_count": 12,
+    "substantive_proof_lines_min": 11,
+    "substantive_proof_lines_max": 39,
+    "new_private_declarations": 0,
+    "contains_sorry_or_admit_or_axiom_or_norm_num_anywhere": false,
+    "contains_single_le_sum": false,
+    "contains_push_neg": false,
+    "axioms_verified_count": 20,
+    "axioms_clean_standard_only": true
+  },
+  "mathlib4_statement_search_13_12": {
+    "mathlib_rev": "mathlib4 v4.36.0 (local .lake/packages/mathlib)",
+    "unimported_mathlib_counterparts": [
+      {
+        "mathlib_decl": "abs_max_sub_max_le_max / abs_min_sub_min_le_max",
+        "note": "Located in Mathlib/Algebra/Order/Group/MinMax.lean and reused directly inside nat_aci_rec_clip_step_nonexpansive (#19) instead of hand-reproving clamping Lipschitz bounds."
+      },
+      {
+        "mathlib_decl": "Finset.abs_sum_le_sum_abs",
+        "note": "Located in Mathlib/Algebra/Order/BigOperators/Group/Finset.lean and reused directly inside nat_aci_rec_stepsize_perturbation_bound (#15) and nat_aci_rec_err_perturbation_l1_bound (#16)."
+      },
+      {
+        "mathlib_decl": "Finset.sum_range_sub",
+        "note": "General finite telescoping sum identity exists in Mathlib4 for arbitrary sequences f (k + 1) - f k; Module #45 specializes telescoping via Finset.sum_range_succ directly to the recursive operator aciTraj."
+      }
+    ],
+    "absent_from_mathlib4_summary": "No Mathlib4 theorem formalizes the additive adaptive threshold recurrence aciTraj, its conditional boundary trap into [-γ, 1 + γ], the finite-horizon / sliding-window (1 + 2γ) / (γ T) average-error drift bounds, joint initial-value / step-size / L1 error-sequence perturbation bounds, or clipped recurrence [lo, hi] stability."
+  },
+  "prior_diff_and_declaration_audit": {
+    "uniform_inspection_floor_both_columns": 0.4,
+    "selfcheck_statement_lead_threshold": 0.66,
+    "top_k_published_per_column": 3,
+    "n_distinct_origin_packages_prior_44": 32,
+    "n_prior_public_theorems_scanned_all_44": 690,
+    "n_prior_public_definitions_all_44": 197,
+    "new_def_name_or_body_collisions": 0,
+    "d49_comment_only_hash_note": "D49 comment-only SHA-256 note (c3d0f1ac vs b6f60281 on origin/main, zero semantic/declaration impact): all 44 prior modules match merged D133 on origin/main byte-for-byte via SHA-256.",
+    "max_statement_jaccard": 0.5625,
+    "max_skeleton_jaccard": 0.375,
+    "n_total_stmt_leads_ge_040": 11,
+    "n_stmt_leads_ge_066": 0,
+    "n_stmt_leads_ge_070": 0,
+    "n_total_skel_leads_ge_040": 0,
+    "n_classified_same_statement_restated": 0,
+    "n_classified_corollary": 1,
+    "n_classified_genuinely_different": 19,
+    "all_inspected_leads_ge_040_and_proactive": [
+      {
+        "theorem": "nat_aci_rec_step_diff",
+        "prior_theorem": "pooledRate_decomp_equal_weights",
+        "prior_module": "SocrateAI/StratifiedSimpsonAndClockInvariants.lean",
+        "statement_jaccard": 0.5,
+        "skeleton_jaccard": 0.1429,
+        "shared_proof_pattern": "definitional unfolding (simp only) followed by ring identity",
+        "verdict_19_1": "genuinely different",
+        "concrete_reading": "Top-1 statement match is `pooledRate_decomp_equal_weights` (`0.5000`, `StratifiedSimpsonAndClockInvariants.lean`), which decomposes a 2-stratum weighted average difference; `nat_aci_rec_step_diff` unfolds the `ℕ`-recursive `aciTraj (t + 1) - aciTraj t = γ * (αTarget - err t)` step increment. Classified `short_lemma_or_corollary` (2 proof lines)."
+      },
+      {
+        "theorem": "nat_aci_rec_zero_step_invariant",
+        "prior_theorem": "well_mixed_indistinguishable_equal_counts",
+        "prior_module": "SocrateAI/OrgaGemmaGraph.lean",
+        "statement_jaccard": 0.4167,
+        "skeleton_jaccard": 0.0,
+        "shared_proof_pattern": "induction on N with base rfl and inductive step simp only + ring",
+        "verdict_19_1": "genuinely different",
+        "concrete_reading": "Top-1 statement match is `well_mixed_indistinguishable_equal_counts` (`0.4167`, `OrgaGemmaGraph.lean`), a 1-line congruence rewrite `rw [h.1, h.2]`, whereas `nat_aci_rec_zero_step_invariant` establishes by `ℕ`-induction that `aciTraj α₀ 0 αTarget err t = α₀` for all `t : ℕ`. Classified `short_lemma_or_corollary`."
+      },
+      {
+        "theorem": "nat_aci_rec_fixed_point_const_err",
+        "prior_theorem": "euler_char_mayer_vietoris_additive",
+        "prior_module": "SocrateAI/SimplicialFiltrationAndBottleneckBounds.lean",
+        "statement_jaccard": 0.4286,
+        "skeleton_jaccard": 0.1,
+        "shared_proof_pattern": "induction on N with base rfl and inductive step simp only + ring",
+        "verdict_19_1": "genuinely different",
+        "concrete_reading": "Top-1 statement match is `euler_char_mayer_vietoris_additive` (`0.4286`, `SimplicialFiltrationAndBottleneckBounds.lean`), an alternating `Finset.range` sum identity, whereas `nat_aci_rec_fixed_point_const_err` establishes by `ℕ`-induction that constant `err k = αTarget` fixes `aciTraj` at `α₀`. Classified `short_lemma_or_corollary`."
+      },
+      {
+        "theorem": "nat_aci_rec_telescope_sum_identity",
+        "prior_theorem": "finset_within_patient_redox_sum_identity",
+        "prior_module": "SocrateAI/PairedWilcoxonAndExhaustionBounds.lean",
+        "statement_jaccard": 0.4211,
+        "skeleton_jaccard": 0.0455,
+        "shared_proof_pattern": "induction on T with Finset.sum_range_succ and additive telescoping split",
+        "verdict_19_1": "genuinely different",
+        "concrete_reading": "Top-1 statement match is `finset_within_patient_redox_sum_identity` (`0.4211`, `PairedWilcoxonAndExhaustionBounds.lean`), a non-inductive `Finset.sum_sub_distrib` identity over paired differences, whereas `nat_aci_rec_telescope_sum_identity` establishes exact `Finset.range T` telescoping `aciTraj T - α₀ = γ * (T * αTarget - ∑ t ∈ Finset.range T, err t)` by `ℕ`-induction."
+      },
+      {
+        "theorem": "nat_aci_rec_window_telescope_identity",
+        "prior_theorem": "finset_paired_energy_expansion",
+        "prior_module": "SocrateAI/PairedWilcoxonAndExhaustionBounds.lean",
+        "statement_jaccard": 0.4545,
+        "skeleton_jaccard": 0.0714,
+        "shared_proof_pattern": "composition of time-shift semigroup (#5) with finite-horizon telescoping (#6)",
+        "verdict_19_1": "genuinely different",
+        "concrete_reading": "Top-1 prior statement match is `finset_paired_energy_expansion` (`0.4545`, `PairedWilcoxonAndExhaustionBounds.lean`), a quadratic sum expansion unrelated to recurrence telescoping; within Module #45 this 3-line theorem is explicitly classified `short_lemma_or_corollary` (direct sliding-window `[t₀, t₀ + W)` corollary of `#5` and `#6`)."
+      },
+      {
+        "theorem": "nat_aci_rec_window_avg_err_drift_identity",
+        "prior_theorem": "f4_ageOnly_nonidentifiable_shift",
+        "prior_module": "SocrateAI/IdentifiabilityCerts.lean",
+        "statement_jaccard": 0.4286,
+        "skeleton_jaccard": 0.1333,
+        "shared_proof_pattern": "field_simp + linarith division of window telescoping identity (#7) by γ * W",
+        "verdict_19_1": "genuinely different",
+        "concrete_reading": "Top-1 prior statement match is `f4_ageOnly_nonidentifiable_shift` (`0.4286`, `IdentifiabilityCerts.lean`), a linear non-identifiability shift unrelated to window averages; within Module #45 this 5-line theorem is explicitly classified `short_lemma_or_corollary` (sliding-window corollary of `#7`)."
+      },
+      {
+        "theorem": "nat_aci_rec_bounded_err_step_trap",
+        "prior_theorem": "notch1_only_equilibrium_iff",
+        "prior_module": "SocrateAI/CompetitiveExclusion.lean",
+        "statement_jaccard": 0.5625,
+        "skeleton_jaccard": 0.2381,
+        "shared_proof_pattern": "3-branch threshold case split (lt_or_ge at 0 and 1) with nlinarith + linarith",
+        "verdict_19_1": "genuinely different",
+        "concrete_reading": "Top-1 statement match is `notch1_only_equilibrium_iff` (`0.5625`, `CompetitiveExclusion.lean`), an ODE equilibrium characterization on the 3-simplex `W + N + P = 1`; `nat_aci_rec_bounded_err_step_trap` establishes the 3-region conditional boundary invariance trap mapping `[-γ, 1 + γ]` into itself under `α < 0 → e = 0` and `1 < α → e = 1`."
+      },
+      {
+        "theorem": "nat_aci_rec_trajectory_invariant_band",
+        "prior_theorem": "euler_char_elementary_collapse_invariant",
+        "prior_module": "SocrateAI/SimplicialFiltrationAndBottleneckBounds.lean",
+        "statement_jaccard": 0.4762,
+        "skeleton_jaccard": 0.0222,
+        "shared_proof_pattern": "induction on N iterating one-step interval trap (#10)",
+        "verdict_19_1": "genuinely different",
+        "concrete_reading": "Top-1 statement match is `euler_char_elementary_collapse_invariant` (`0.4762`, `SimplicialFiltrationAndBottleneckBounds.lean`), an alternating Euler-characteristic collapse identity, whereas `nat_aci_rec_trajectory_invariant_band` propagates `[-γ, 1 + γ]` invariance along `aciTraj` by `ℕ`-induction using `#10`; conservatively classified `short_lemma_or_corollary`."
+      },
+      {
+        "theorem": "nat_aci_rec_avg_err_abs_drift_bound",
+        "prior_theorem": "davis_kahan_perturbed_operator_transfer",
+        "prior_module": "SocrateAI/SpectralPerturbationAndRKHS.lean",
+        "statement_jaccard": 0.4444,
+        "skeleton_jaccard": 0.0909,
+        "shared_proof_pattern": "abs_div + abs_le endpoint band subtraction divided by positive denominator γ * T",
+        "verdict_19_1": "genuinely different",
+        "concrete_reading": "Top-1 statement match is `davis_kahan_perturbed_operator_transfer` (`0.4444`, `SpectralPerturbationAndRKHS.lean`), a symmetric bilinear Rayleigh-quotient residual bound; `nat_aci_rec_avg_err_abs_drift_bound` combines `#8` and `#11` to derive the finite-horizon `(1 + 2γ) / (γ T)` absolute average-error drift bound."
+      },
+      {
+        "theorem": "nat_aci_rec_window_avg_err_abs_drift_bound",
+        "prior_theorem": "davis_kahan_perturbed_operator_transfer",
+        "prior_module": "SocrateAI/SpectralPerturbationAndRKHS.lean",
+        "statement_jaccard": 0.4444,
+        "skeleton_jaccard": 0.0909,
+        "shared_proof_pattern": "abs_div + abs_le window-endpoint band subtraction divided by positive denominator γ * W",
+        "verdict_19_1": "genuinely different",
+        "concrete_reading": "Top-1 prior statement match is `davis_kahan_perturbed_operator_transfer` (`0.4444`, `SpectralPerturbationAndRKHS.lean`), unrelated to sliding-window recurrence drift; within Module #45 explicitly classified `short_lemma_or_corollary` (sliding-window `[t₀, t₀ + W)` corollary of `#9` and `#11`)."
+      },
+      {
+        "theorem": "nat_aci_rec_total_abs_move_bound",
+        "prior_theorem": "convex_diffusion_oscillation_contraction",
+        "prior_module": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+        "statement_jaccard": 0.44,
+        "skeleton_jaccard": 0.0968,
+        "shared_proof_pattern": "Finset.sum_congr + Finset.sum_le_sum + abs_le + Finset.sum_const over Finset.range T",
+        "verdict_19_1": "genuinely different",
+        "concrete_reading": "Top-1 statement match is `convex_diffusion_oscillation_contraction` (`0.4400`, `GraphLaplacianAndHodgeBoundary.lean`), a convex-weight min/max oscillation bound; `nat_aci_rec_total_abs_move_bound` bounds cumulative absolute step variation `aciTotalAbsMove (aciTraj ...) T <= T * (γ * max αTarget (1 - αTarget))`."
+      },
+      {
+        "theorem": "nat_aci_rec_clip_step_nonexpansive",
+        "prior_theorem": "finset_clipWeight_mono_idempotent_lipschitz",
+        "prior_module": "SocrateAI/FiniteWeightedConformalShift.lean",
+        "statement_jaccard": 0.25,
+        "skeleton_jaccard": 0.2045,
+        "shared_proof_pattern": "1-Lipschitz interval-clamping composition (abs_max_sub_max_le_max + abs_min_sub_min_le_max) + abs_add_le triangle inequality",
+        "verdict_19_1": "corollary",
+        "concrete_reading": "Proactively audited under Rule `19-1` against `finset_clipWeight_mono_idempotent_lipschitz` (`FiniteWeightedConformalShift.lean`, skel Jaccard `0.2045`) and Mathlib `abs_max_sub_max_le_max` / `abs_min_sub_min_le_max`: although `aciClipStep` adds a 2-argument affine recurrence step `(α, e)` without requiring `lo <= hi`, the clamping non-expansiveness step is a direct corollary of Mathlib's 1-Lipschitz `max`/`min` inequalities composed with `abs_add_le`; therefore classified `corollary`."
+      }
+    ],
+    "per_declaration_audit_20": [
+      {
+        "name": "nat_aci_rec_step_diff",
+        "classification": "short_lemma_or_corollary",
+        "proof_lines": 2,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "pooledRate_decomp_equal_weights",
+            "prior_module": "SocrateAI/StratifiedSimpsonAndClockInvariants.lean",
+            "jaccard": 0.5
+          },
+          {
+            "prior_theorem": "hw_sum_eq_one",
+            "prior_module": "SocrateAI/GeneticsAncestryPGx.lean",
+            "jaccard": 0.4667
+          },
+          {
+            "prior_theorem": "independence_deficit_eq_cross_product",
+            "prior_module": "SocrateAI/HealthyOrganSafetyMarginAndExclusivity.lean",
+            "jaccard": 0.4615
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "curl1_comp_grad0_eq_zero",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "jaccard": 0.375
+          },
+          {
+            "prior_theorem": "exhaustion_minus_infiltration_isolates_state",
+            "prior_module": "SocrateAI/PairedWilcoxonAndExhaustionBounds.lean",
+            "jaccard": 0.2
+          },
+          {
+            "prior_theorem": "hw_sum_eq_one",
+            "prior_module": "SocrateAI/GeneticsAncestryPGx.lean",
+            "jaccard": 0.2
+          }
+        ],
+        "shared_proof_pattern": "definitional unfolding (simp only) followed by ring identity",
+        "neighbour_19_1_verdict": "genuinely different",
+        "neighbour_19_1_concrete_reading": "Top-1 statement match is `pooledRate_decomp_equal_weights` (`0.5000`, `StratifiedSimpsonAndClockInvariants.lean`), which decomposes a 2-stratum weighted average difference; `nat_aci_rec_step_diff` unfolds the `ℕ`-recursive `aciTraj (t + 1) - aciTraj t = γ * (αTarget - err t)` step increment. Classified `short_lemma_or_corollary` (2 proof lines)."
+      },
+      {
+        "name": "nat_aci_rec_zero_step_invariant",
+        "classification": "short_lemma_or_corollary",
+        "proof_lines": 6,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "well_mixed_indistinguishable_equal_counts",
+            "prior_module": "SocrateAI/OrgaGemmaGraph.lean",
+            "jaccard": 0.4167
+          },
+          {
+            "prior_theorem": "effectiveGrowth_at_zero_eq_baseline",
+            "prior_module": "SocrateAI/F1_NicheDecel.lean",
+            "jaccard": 0.4
+          },
+          {
+            "prior_theorem": "h47_wildtype_eq_t1",
+            "prior_module": "SocrateAI/FibonacciTop3.lean",
+            "jaccard": 0.4
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "gpIterVar_closed_form",
+            "prior_module": "SocrateAI/OptimalTransportBrierAndGPUCB.lean",
+            "jaccard": 0.28
+          },
+          {
+            "prior_theorem": "iterMatVec_const_fixed",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "jaccard": 0.2778
+          },
+          {
+            "prior_theorem": "curl1_comp_grad0_eq_zero",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "jaccard": 0.2308
+          }
+        ],
+        "shared_proof_pattern": "induction on N with base rfl and inductive step simp only + ring",
+        "neighbour_19_1_verdict": "genuinely different",
+        "neighbour_19_1_concrete_reading": "Top-1 statement match is `well_mixed_indistinguishable_equal_counts` (`0.4167`, `OrgaGemmaGraph.lean`), a 1-line congruence rewrite `rw [h.1, h.2]`, whereas `nat_aci_rec_zero_step_invariant` establishes by `ℕ`-induction that `aciTraj α₀ 0 αTarget err t = α₀` for all `t : ℕ`. Classified `short_lemma_or_corollary`."
+      },
+      {
+        "name": "nat_aci_rec_fixed_point_const_err",
+        "classification": "short_lemma_or_corollary",
+        "proof_lines": 6,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "euler_char_mayer_vietoris_additive",
+            "prior_module": "SocrateAI/SimplicialFiltrationAndBottleneckBounds.lean",
+            "jaccard": 0.4286
+          },
+          {
+            "prior_theorem": "well_mixed_indistinguishable_equal_counts",
+            "prior_module": "SocrateAI/OrgaGemmaGraph.lean",
+            "jaccard": 0.3571
+          },
+          {
+            "prior_theorem": "euler_char_elementary_collapse_invariant",
+            "prior_module": "SocrateAI/SimplicialFiltrationAndBottleneckBounds.lean",
+            "jaccard": 0.3333
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "gpIterVar_closed_form",
+            "prior_module": "SocrateAI/OptimalTransportBrierAndGPUCB.lean",
+            "jaccard": 0.28
+          },
+          {
+            "prior_theorem": "iterMatVec_const_fixed",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "jaccard": 0.2778
+          },
+          {
+            "prior_theorem": "curl1_comp_grad0_eq_zero",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "jaccard": 0.2308
+          }
+        ],
+        "shared_proof_pattern": "induction on N with base rfl and inductive step simp only + ring",
+        "neighbour_19_1_verdict": "genuinely different",
+        "neighbour_19_1_concrete_reading": "Top-1 statement match is `euler_char_mayer_vietoris_additive` (`0.4286`, `SimplicialFiltrationAndBottleneckBounds.lean`), an alternating `Finset.range` sum identity, whereas `nat_aci_rec_fixed_point_const_err` establishes by `ℕ`-induction that constant `err k = αTarget` fixes `aciTraj` at `α₀`. Classified `short_lemma_or_corollary`."
+      },
+      {
+        "name": "nat_aci_rec_init_shift_equivariant",
+        "classification": "short_lemma_or_corollary",
+        "proof_lines": 6,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "well_mixed_indistinguishable_equal_counts",
+            "prior_module": "SocrateAI/OrgaGemmaGraph.lean",
+            "jaccard": 0.3846
+          },
+          {
+            "prior_theorem": "interaction_contrast_shift_invariant",
+            "prior_module": "SocrateAI/MantelHaenszelAndGlobalFdrBounds.lean",
+            "jaccard": 0.3636
+          },
+          {
+            "prior_theorem": "paired_diff_cancels_patient_baseline",
+            "prior_module": "SocrateAI/PairedWilcoxonAndExhaustionBounds.lean",
+            "jaccard": 0.3636
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "gpIterVar_closed_form",
+            "prior_module": "SocrateAI/OptimalTransportBrierAndGPUCB.lean",
+            "jaccard": 0.28
+          },
+          {
+            "prior_theorem": "iterMatVec_const_fixed",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "jaccard": 0.2778
+          },
+          {
+            "prior_theorem": "curl1_comp_grad0_eq_zero",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "jaccard": 0.2308
+          }
+        ],
+        "shared_proof_pattern": "induction on N with base rfl and inductive step simp only + ring",
+        "neighbour_19_1_verdict": "genuinely different",
+        "neighbour_19_1_concrete_reading": "Below `0.40` in both columns (top-1 statement `0.3846` vs `well_mixed_indistinguishable_equal_counts`; top-1 skeleton `0.2800` vs `gpIterVar_closed_form`). Establishes additive translation equivariance `aciTraj (α₀ + c) ... t = aciTraj α₀ ... t + c` by `ℕ`-induction; classified `short_lemma_or_corollary`."
+      },
+      {
+        "name": "nat_aci_rec_time_shift_semigroup",
+        "classification": "short_lemma_or_corollary",
+        "proof_lines": 8,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "laplacianQuad_shift_invariant",
+            "prior_module": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+            "jaccard": 0.375
+          },
+          {
+            "prior_theorem": "quadForm_add",
+            "prior_module": "SocrateAI/SpectralPerturbationAndRKHS.lean",
+            "jaccard": 0.375
+          },
+          {
+            "prior_theorem": "well_mixed_indistinguishable_equal_counts",
+            "prior_module": "SocrateAI/OrgaGemmaGraph.lean",
+            "jaccard": 0.3571
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "gpIterVar_closed_form",
+            "prior_module": "SocrateAI/OptimalTransportBrierAndGPUCB.lean",
+            "jaccard": 0.2308
+          },
+          {
+            "prior_theorem": "iterMatVec_const_fixed",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "jaccard": 0.2105
+          },
+          {
+            "prior_theorem": "rowStoch_preserves_weightedCoverage_one",
+            "prior_module": "SocrateAI/ConformalAndEffectiveDimension.lean",
+            "jaccard": 0.1818
+          }
+        ],
+        "shared_proof_pattern": "induction on N using Nat.add_assoc to reindex shifted recurrence",
+        "neighbour_19_1_verdict": "genuinely different",
+        "neighbour_19_1_concrete_reading": "Below `0.40` in both columns (top-1 statement `0.3750` vs `laplacianQuad_shift_invariant`; top-1 skeleton `0.2308` vs `gpIterVar_closed_form`). Establishes discrete-time semigroup composition along `t₀ + k` for `aciTraj`; classified `short_lemma_or_corollary`."
+      },
+      {
+        "name": "nat_aci_rec_telescope_sum_identity",
+        "classification": "substantive_independent",
+        "proof_lines": 14,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "finset_within_patient_redox_sum_identity",
+            "prior_module": "SocrateAI/PairedWilcoxonAndExhaustionBounds.lean",
+            "jaccard": 0.4211
+          },
+          {
+            "prior_theorem": "discrete_hodge_gradient_divfree_orthogonal",
+            "prior_module": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+            "jaccard": 0.4091
+          },
+          {
+            "prior_theorem": "finset_demeaned_orthogonal_const",
+            "prior_module": "SocrateAI/DemeaningAnovaAndFdrBounds.lean",
+            "jaccard": 0.4091
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "gpIterVar_closed_form",
+            "prior_module": "SocrateAI/OptimalTransportBrierAndGPUCB.lean",
+            "jaccard": 0.3
+          },
+          {
+            "prior_theorem": "iterMatVec_const_fixed",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "jaccard": 0.1538
+          },
+          {
+            "prior_theorem": "curl1_comp_grad0_eq_zero",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "jaccard": 0.15
+          }
+        ],
+        "shared_proof_pattern": "induction on T with Finset.sum_range_succ and additive telescoping split",
+        "neighbour_19_1_verdict": "genuinely different",
+        "neighbour_19_1_concrete_reading": "Top-1 statement match is `finset_within_patient_redox_sum_identity` (`0.4211`, `PairedWilcoxonAndExhaustionBounds.lean`), a non-inductive `Finset.sum_sub_distrib` identity over paired differences, whereas `nat_aci_rec_telescope_sum_identity` establishes exact `Finset.range T` telescoping `aciTraj T - α₀ = γ * (T * αTarget - ∑ t ∈ Finset.range T, err t)` by `ℕ`-induction."
+      },
+      {
+        "name": "nat_aci_rec_window_telescope_identity",
+        "classification": "short_lemma_or_corollary",
+        "proof_lines": 3,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "finset_paired_energy_expansion",
+            "prior_module": "SocrateAI/PairedWilcoxonAndExhaustionBounds.lean",
+            "jaccard": 0.4545
+          },
+          {
+            "prior_theorem": "finset_paired_sum_cancels_confounder",
+            "prior_module": "SocrateAI/PairedWilcoxonAndExhaustionBounds.lean",
+            "jaccard": 0.45
+          },
+          {
+            "prior_theorem": "conservative_update_mass_invariant",
+            "prior_module": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+            "jaccard": 0.4286
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "finset_paired_energy_nonneg",
+            "prior_module": "SocrateAI/PairedWilcoxonAndExhaustionBounds.lean",
+            "jaccard": 0.2222
+          },
+          {
+            "prior_theorem": "finset_dot_self_nonneg",
+            "prior_module": "SocrateAI/ProdrugSelectivityAndPartialCorr.lean",
+            "jaccard": 0.1818
+          },
+          {
+            "prior_theorem": "mhDen_pos",
+            "prior_module": "SocrateAI/GeneralKStratumMH.lean",
+            "jaccard": 0.1818
+          }
+        ],
+        "shared_proof_pattern": "composition of time-shift semigroup (#5) with finite-horizon telescoping (#6)",
+        "neighbour_19_1_verdict": "genuinely different",
+        "neighbour_19_1_concrete_reading": "Top-1 prior statement match is `finset_paired_energy_expansion` (`0.4545`, `PairedWilcoxonAndExhaustionBounds.lean`), a quadratic sum expansion unrelated to recurrence telescoping; within Module #45 this 3-line theorem is explicitly classified `short_lemma_or_corollary` (direct sliding-window `[t₀, t₀ + W)` corollary of `#5` and `#6`)."
+      },
+      {
+        "name": "nat_aci_rec_avg_err_drift_identity",
+        "classification": "short_lemma_or_corollary",
+        "proof_lines": 5,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "f4_ageOnly_nonidentifiable_shift",
+            "prior_module": "SocrateAI/IdentifiabilityCerts.lean",
+            "jaccard": 0.381
+          },
+          {
+            "prior_theorem": "mhOddsRatio2_eq_weighted_avg",
+            "prior_module": "SocrateAI/SimpsonReversal.lean",
+            "jaccard": 0.3684
+          },
+          {
+            "prior_theorem": "gpucb_iterated_brier_shrinkage",
+            "prior_module": "SocrateAI/OptimalTransportBrierAndGPUCB.lean",
+            "jaccard": 0.3636
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "organ_simplex_sum_one",
+            "prior_module": "SocrateAI/OrgaGemmaGraph.lean",
+            "jaccard": 0.3
+          },
+          {
+            "prior_theorem": "bh_threshold_tightening_ratio",
+            "prior_module": "SocrateAI/MantelHaenszelAndGlobalFdrBounds.lean",
+            "jaccard": 0.2222
+          },
+          {
+            "prior_theorem": "combinedClockAndStroma_widens_exclusionGap",
+            "prior_module": "SocrateAI/StratifiedSimpsonAndClockInvariants.lean",
+            "jaccard": 0.2222
+          }
+        ],
+        "shared_proof_pattern": "field_simp + linarith division of telescoping identity (#6) by γ * T",
+        "neighbour_19_1_verdict": "genuinely different",
+        "neighbour_19_1_concrete_reading": "Below `0.40` in both columns (top-1 statement `0.3810` vs `f4_ageOnly_nonidentifiable_shift`; top-1 skeleton `0.3000` vs `organ_simplex_sum_one`). Algebraic rearrangement of `#6` dividing by `γ * T ≠ 0`; classified `short_lemma_or_corollary`."
+      },
+      {
+        "name": "nat_aci_rec_window_avg_err_drift_identity",
+        "classification": "short_lemma_or_corollary",
+        "proof_lines": 5,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "f4_ageOnly_nonidentifiable_shift",
+            "prior_module": "SocrateAI/IdentifiabilityCerts.lean",
+            "jaccard": 0.4286
+          },
+          {
+            "prior_theorem": "mhOddsRatio2_eq_weighted_avg",
+            "prior_module": "SocrateAI/SimpsonReversal.lean",
+            "jaccard": 0.4211
+          },
+          {
+            "prior_theorem": "stromal_checkpoint_synergy_excess",
+            "prior_module": "SocrateAI/KnownAnswerBenchmarks.lean",
+            "jaccard": 0.4118
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "organ_simplex_sum_one",
+            "prior_module": "SocrateAI/OrgaGemmaGraph.lean",
+            "jaccard": 0.3
+          },
+          {
+            "prior_theorem": "bh_threshold_tightening_ratio",
+            "prior_module": "SocrateAI/MantelHaenszelAndGlobalFdrBounds.lean",
+            "jaccard": 0.2222
+          },
+          {
+            "prior_theorem": "combinedClockAndStroma_widens_exclusionGap",
+            "prior_module": "SocrateAI/StratifiedSimpsonAndClockInvariants.lean",
+            "jaccard": 0.2222
+          }
+        ],
+        "shared_proof_pattern": "field_simp + linarith division of window telescoping identity (#7) by γ * W",
+        "neighbour_19_1_verdict": "genuinely different",
+        "neighbour_19_1_concrete_reading": "Top-1 prior statement match is `f4_ageOnly_nonidentifiable_shift` (`0.4286`, `IdentifiabilityCerts.lean`), a linear non-identifiability shift unrelated to window averages; within Module #45 this 5-line theorem is explicitly classified `short_lemma_or_corollary` (sliding-window corollary of `#7`)."
+      },
+      {
+        "name": "nat_aci_rec_bounded_err_step_trap",
+        "classification": "substantive_independent",
+        "proof_lines": 16,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "notch1_only_equilibrium_iff",
+            "prior_module": "SocrateAI/CompetitiveExclusion.lean",
+            "jaccard": 0.5625
+          },
+          {
+            "prior_theorem": "ezh2Suppression_lowers_antigen_presentation",
+            "prior_module": "SocrateAI/StratifiedSimpsonAndClockInvariants.lean",
+            "jaccard": 0.5
+          },
+          {
+            "prior_theorem": "suppression_strictAnti_in_N",
+            "prior_module": "SocrateAI/CompetitiveExclusion.lean",
+            "jaccard": 0.4667
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "h64_bounds_unit_interval",
+            "prior_module": "SocrateAI/FibonacciTop3.lean",
+            "jaccard": 0.3077
+          },
+          {
+            "prior_theorem": "combined_carrier_strict_gt_single",
+            "prior_module": "SocrateAI/EmpiricalFalsificationBridge.lean",
+            "jaccard": 0.3
+          },
+          {
+            "prior_theorem": "diluted_mean_in_interval",
+            "prior_module": "SocrateAI/VarianceMatchedResidualAndTruncationBounds.lean",
+            "jaccard": 0.3
+          }
+        ],
+        "shared_proof_pattern": "3-branch threshold case split (lt_or_ge at 0 and 1) with nlinarith + linarith",
+        "neighbour_19_1_verdict": "genuinely different",
+        "neighbour_19_1_concrete_reading": "Top-1 statement match is `notch1_only_equilibrium_iff` (`0.5625`, `CompetitiveExclusion.lean`), an ODE equilibrium characterization on the 3-simplex `W + N + P = 1`; `nat_aci_rec_bounded_err_step_trap` establishes the 3-region conditional boundary invariance trap mapping `[-γ, 1 + γ]` into itself under `α < 0 → e = 0` and `1 < α → e = 1`."
+      },
+      {
+        "name": "nat_aci_rec_trajectory_invariant_band",
+        "classification": "short_lemma_or_corollary",
+        "proof_lines": 10,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "euler_char_elementary_collapse_invariant",
+            "prior_module": "SocrateAI/SimplicialFiltrationAndBottleneckBounds.lean",
+            "jaccard": 0.4762
+          },
+          {
+            "prior_theorem": "notch1_only_equilibrium_iff",
+            "prior_module": "SocrateAI/CompetitiveExclusion.lean",
+            "jaccard": 0.4737
+          },
+          {
+            "prior_theorem": "jsDiv_symm_and_nonneg",
+            "prior_module": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+            "jaccard": 0.44
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "symmetry_implies_non_injective",
+            "prior_module": "SocrateAI/CEGIS_GateSoundness.lean",
+            "jaccard": 0.2667
+          },
+          {
+            "prior_theorem": "iterMatVec_preserves_bounds",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "jaccard": 0.2222
+          },
+          {
+            "prior_theorem": "iterMatVec_const_fixed",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "jaccard": 0.2174
+          }
+        ],
+        "shared_proof_pattern": "induction on N iterating one-step interval trap (#10)",
+        "neighbour_19_1_verdict": "genuinely different",
+        "neighbour_19_1_concrete_reading": "Top-1 statement match is `euler_char_elementary_collapse_invariant` (`0.4762`, `SimplicialFiltrationAndBottleneckBounds.lean`), an alternating Euler-characteristic collapse identity, whereas `nat_aci_rec_trajectory_invariant_band` propagates `[-γ, 1 + γ]` invariance along `aciTraj` by `ℕ`-induction using `#10`; conservatively classified `short_lemma_or_corollary`."
+      },
+      {
+        "name": "nat_aci_rec_avg_err_abs_drift_bound",
+        "classification": "substantive_independent",
+        "proof_lines": 11,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "davis_kahan_perturbed_operator_transfer",
+            "prior_module": "SocrateAI/SpectralPerturbationAndRKHS.lean",
+            "jaccard": 0.4444
+          },
+          {
+            "prior_theorem": "f4_ageOnly_nonidentifiable_shift",
+            "prior_module": "SocrateAI/IdentifiabilityCerts.lean",
+            "jaccard": 0.4444
+          },
+          {
+            "prior_theorem": "ridge_shrinkage_norm_and_residual_bounds",
+            "prior_module": "SocrateAI/SpectralPerturbationAndRKHS.lean",
+            "jaccard": 0.4412
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "empRisk_replace_one_diff_bound",
+            "prior_module": "SocrateAI/RademacherHoeffdingAndStability.lean",
+            "jaccard": 0.1957
+          },
+          {
+            "prior_theorem": "finite_sample_conformal_ceiling",
+            "prior_module": "SocrateAI/ConformalAndEffectiveDimension.lean",
+            "jaccard": 0.1923
+          },
+          {
+            "prior_theorem": "lineageMixture_dilutes_target_effect",
+            "prior_module": "SocrateAI/ProteomicsAndLineageStratification.lean",
+            "jaccard": 0.1905
+          }
+        ],
+        "shared_proof_pattern": "abs_div + abs_le endpoint band subtraction divided by positive denominator γ * T",
+        "neighbour_19_1_verdict": "genuinely different",
+        "neighbour_19_1_concrete_reading": "Top-1 statement match is `davis_kahan_perturbed_operator_transfer` (`0.4444`, `SpectralPerturbationAndRKHS.lean`), a symmetric bilinear Rayleigh-quotient residual bound; `nat_aci_rec_avg_err_abs_drift_bound` combines `#8` and `#11` to derive the finite-horizon `(1 + 2γ) / (γ T)` absolute average-error drift bound."
+      },
+      {
+        "name": "nat_aci_rec_window_avg_err_abs_drift_bound",
+        "classification": "short_lemma_or_corollary",
+        "proof_lines": 13,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "davis_kahan_perturbed_operator_transfer",
+            "prior_module": "SocrateAI/SpectralPerturbationAndRKHS.lean",
+            "jaccard": 0.4444
+          },
+          {
+            "prior_theorem": "f4_ageOnly_nonidentifiable_shift",
+            "prior_module": "SocrateAI/IdentifiabilityCerts.lean",
+            "jaccard": 0.4444
+          },
+          {
+            "prior_theorem": "ridge_shrinkage_norm_and_residual_bounds",
+            "prior_module": "SocrateAI/SpectralPerturbationAndRKHS.lean",
+            "jaccard": 0.4412
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "empRisk_replace_one_diff_bound",
+            "prior_module": "SocrateAI/RademacherHoeffdingAndStability.lean",
+            "jaccard": 0.1957
+          },
+          {
+            "prior_theorem": "finite_sample_conformal_ceiling",
+            "prior_module": "SocrateAI/ConformalAndEffectiveDimension.lean",
+            "jaccard": 0.1923
+          },
+          {
+            "prior_theorem": "lineageMixture_dilutes_target_effect",
+            "prior_module": "SocrateAI/ProteomicsAndLineageStratification.lean",
+            "jaccard": 0.1905
+          }
+        ],
+        "shared_proof_pattern": "abs_div + abs_le window-endpoint band subtraction divided by positive denominator γ * W",
+        "neighbour_19_1_verdict": "genuinely different",
+        "neighbour_19_1_concrete_reading": "Top-1 prior statement match is `davis_kahan_perturbed_operator_transfer` (`0.4444`, `SpectralPerturbationAndRKHS.lean`), unrelated to sliding-window recurrence drift; within Module #45 explicitly classified `short_lemma_or_corollary` (sliding-window `[t₀, t₀ + W)` corollary of `#9` and `#11`)."
+      },
+      {
+        "name": "nat_aci_rec_monotone_in_err_and_init",
+        "classification": "short_lemma_or_corollary",
+        "proof_lines": 8,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "euler_char_mayer_vietoris_additive",
+            "prior_module": "SocrateAI/SimplicialFiltrationAndBottleneckBounds.lean",
+            "jaccard": 0.3333
+          },
+          {
+            "prior_theorem": "finset_edge_restr_energy_nonneg",
+            "prior_module": "SocrateAI/FiniteEdgeSheafDirichletStability.lean",
+            "jaccard": 0.3333
+          },
+          {
+            "prior_theorem": "laplacianQuad_nonneg",
+            "prior_module": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+            "jaccard": 0.3333
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "gpIterVar_closed_form",
+            "prior_module": "SocrateAI/OptimalTransportBrierAndGPUCB.lean",
+            "jaccard": 0.2414
+          },
+          {
+            "prior_theorem": "sublevel_interleaving_inclusion",
+            "prior_module": "SocrateAI/SimplicialFiltrationAndBottleneckBounds.lean",
+            "jaccard": 0.2
+          },
+          {
+            "prior_theorem": "rowStoch_preserves_weightedCoverage_one",
+            "prior_module": "SocrateAI/ConformalAndEffectiveDimension.lean",
+            "jaccard": 0.1944
+          }
+        ],
+        "shared_proof_pattern": "induction on N using mul_nonneg and linarith for pointwise order preservation",
+        "neighbour_19_1_verdict": "genuinely different",
+        "neighbour_19_1_concrete_reading": "Below `0.40` in both columns (top-1 statement `0.3333` vs `euler_char_mayer_vietoris_additive`; top-1 skeleton `0.2414` vs `gpIterVar_closed_form`). Establishes monotonicity in `α₀` and antitonicity in `err` by `ℕ`-induction; classified `short_lemma_or_corollary`."
+      },
+      {
+        "name": "nat_aci_rec_stepsize_perturbation_bound",
+        "classification": "substantive_independent",
+        "proof_lines": 39,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "finset_edge_weight_multiplicative_stability",
+            "prior_module": "SocrateAI/FiniteEdgeSheafDirichletStability.lean",
+            "jaccard": 0.3529
+          },
+          {
+            "prior_theorem": "finset_edge_restr_energy_signal_perturb_abs",
+            "prior_module": "SocrateAI/FiniteEdgeSheafDirichletStability.lean",
+            "jaccard": 0.3429
+          },
+          {
+            "prior_theorem": "rowStoch_strict_dobrushin_iter",
+            "prior_module": "SocrateAI/ConformalAndEffectiveDimension.lean",
+            "jaccard": 0.3421
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "dobrushin_pair_diff_bound",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "jaccard": 0.2973
+          },
+          {
+            "prior_theorem": "pacbayes_abs_persistence_lifetime_shift_bound",
+            "prior_module": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+            "jaccard": 0.2927
+          },
+          {
+            "prior_theorem": "tvDist_variational_upper_bound",
+            "prior_module": "SocrateAI/FDivergenceAndLeCamDuality.lean",
+            "jaccard": 0.2632
+          }
+        ],
+        "shared_proof_pattern": "telescoping difference + abs_add_le + Finset.abs_sum_le_sum_abs + Finset.sum_le_sum + Finset.sum_const",
+        "neighbour_19_1_verdict": "genuinely different",
+        "neighbour_19_1_concrete_reading": "Below `0.40` in both columns (top-1 statement `0.3529` vs `finset_edge_weight_multiplicative_stability`; top-1 skeleton `0.2973` vs `dobrushin_pair_diff_bound`). Multi-step 39-line derivation of joint `(α₀, γ)` perturbation bound `|α₀ - α₀'| + |γ₁ - γ₂| * (T * max αTarget (1 - αTarget))`."
+      },
+      {
+        "name": "nat_aci_rec_err_perturbation_l1_bound",
+        "classification": "substantive_independent",
+        "proof_lines": 18,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "tvDist_variational_upper_bound",
+            "prior_module": "SocrateAI/FDivergenceAndLeCamDuality.lean",
+            "jaccard": 0.3226
+          },
+          {
+            "prior_theorem": "finset_paired_energy_le_twice_sum",
+            "prior_module": "SocrateAI/PairedWilcoxonAndExhaustionBounds.lean",
+            "jaccard": 0.3214
+          },
+          {
+            "prior_theorem": "finset_edge_weight_perturb_abs_le_weighted_sq",
+            "prior_module": "SocrateAI/FiniteEdgeSheafDirichletStability.lean",
+            "jaccard": 0.3125
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "msg_abs_le_one",
+            "prior_module": "SocrateAI/OrgaGemmaGraph.lean",
+            "jaccard": 0.2917
+          },
+          {
+            "prior_theorem": "tvDist_variational_upper_bound",
+            "prior_module": "SocrateAI/FDivergenceAndLeCamDuality.lean",
+            "jaccard": 0.2903
+          },
+          {
+            "prior_theorem": "pacbayes_abs_persistence_lifetime_shift_bound",
+            "prior_module": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+            "jaccard": 0.2857
+          }
+        ],
+        "shared_proof_pattern": "telescoping difference + abs_mul + Finset.abs_sum_le_sum_abs + Finset.sum_congr",
+        "neighbour_19_1_verdict": "genuinely different",
+        "neighbour_19_1_concrete_reading": "Below `0.40` in both columns (top-1 statement `0.3226` vs `tvDist_variational_upper_bound`; top-1 skeleton `0.2917` vs `msg_abs_le_one`). Multi-step 18-line derivation of L1 error-sequence perturbation stability `|aciTraj err₁ T - aciTraj err₂ T| <= |γ| * ∑ t ∈ Finset.range T, |err₁ t - err₂ t|`."
+      },
+      {
+        "name": "nat_aci_rec_total_abs_move_bound",
+        "classification": "substantive_independent",
+        "proof_lines": 21,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "convex_diffusion_oscillation_contraction",
+            "prior_module": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+            "jaccard": 0.44
+          },
+          {
+            "prior_theorem": "f4_ageOnly_nonidentifiable_shift",
+            "prior_module": "SocrateAI/IdentifiabilityCerts.lean",
+            "jaccard": 0.4091
+          },
+          {
+            "prior_theorem": "dobrushin_factor_bounds",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "jaccard": 0.3929
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "dobrushin_pair_diff_bound",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "jaccard": 0.3611
+          },
+          {
+            "prior_theorem": "pacbayes_abs_persistence_lifetime_shift_bound",
+            "prior_module": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+            "jaccard": 0.2857
+          },
+          {
+            "prior_theorem": "rowStoch_strict_dobrushin_step",
+            "prior_module": "SocrateAI/ConformalAndEffectiveDimension.lean",
+            "jaccard": 0.2609
+          }
+        ],
+        "shared_proof_pattern": "Finset.sum_congr + Finset.sum_le_sum + abs_le + Finset.sum_const over Finset.range T",
+        "neighbour_19_1_verdict": "genuinely different",
+        "neighbour_19_1_concrete_reading": "Top-1 statement match is `convex_diffusion_oscillation_contraction` (`0.4400`, `GraphLaplacianAndHodgeBoundary.lean`), a convex-weight min/max oscillation bound; `nat_aci_rec_total_abs_move_bound` bounds cumulative absolute step variation `aciTotalAbsMove (aciTraj ...) T <= T * (γ * max αTarget (1 - αTarget))`."
+      },
+      {
+        "name": "nat_aci_rec_net_displacement_le_total_move",
+        "classification": "substantive_independent",
+        "proof_lines": 11,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "dedup_patients_le_samples_nat",
+            "prior_module": "SocrateAI/DemeaningAnovaAndFdrBounds.lean",
+            "jaccard": 0.3333
+          },
+          {
+            "prior_theorem": "bernoulli_var_le_quarter",
+            "prior_module": "SocrateAI/RademacherHoeffdingAndStability.lean",
+            "jaccard": 0.2857
+          },
+          {
+            "prior_theorem": "carrier_freq_le_half",
+            "prior_module": "SocrateAI/GeneticsAncestryPGx.lean",
+            "jaccard": 0.2857
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "gpIterVar_closed_form",
+            "prior_module": "SocrateAI/OptimalTransportBrierAndGPUCB.lean",
+            "jaccard": 0.2581
+          },
+          {
+            "prior_theorem": "rowStoch_preserves_weightedCoverage_one",
+            "prior_module": "SocrateAI/ConformalAndEffectiveDimension.lean",
+            "jaccard": 0.1795
+          },
+          {
+            "prior_theorem": "iterMatVec_strict_contraction",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "jaccard": 0.1702
+          }
+        ],
+        "shared_proof_pattern": "induction on T with Finset.sum_range_succ and iterative triangle inequality (abs_add_le)",
+        "neighbour_19_1_verdict": "genuinely different",
+        "neighbour_19_1_concrete_reading": "Below `0.40` in both columns (top-1 statement `0.3333` vs `dedup_patients_le_samples_nat`; top-1 skeleton `0.2581` vs `gpIterVar_closed_form`). Establishes discrete total-variation lower bound `|α T - α 0| <= ∑ t ∈ Finset.range T, |α (t + 1) - α t|` for any sequence `α : ℕ → ℝ`."
+      },
+      {
+        "name": "nat_aci_rec_clip_step_nonexpansive",
+        "classification": "short_lemma_or_corollary",
+        "proof_lines": 23,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "jensen_convex_two_point_exp",
+            "prior_module": "SocrateAI/CEGIS_GateSoundness.lean",
+            "jaccard": 0.3
+          },
+          {
+            "prior_theorem": "tent_lipschitz_one",
+            "prior_module": "SocrateAI/SimplicialFiltrationAndBottleneckBounds.lean",
+            "jaccard": 0.3
+          },
+          {
+            "prior_theorem": "independence_deficit_eq_cross_product",
+            "prior_module": "SocrateAI/HealthyOrganSafetyMarginAndExclusivity.lean",
+            "jaccard": 0.2778
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "pacbayes_abs_persistence_lifetime_shift_bound",
+            "prior_module": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+            "jaccard": 0.2143
+          },
+          {
+            "prior_theorem": "tent_bottleneck_stability",
+            "prior_module": "SocrateAI/SimplicialFiltrationAndBottleneckBounds.lean",
+            "jaccard": 0.2105
+          },
+          {
+            "prior_theorem": "finset_clipWeight_mono_idempotent_lipschitz",
+            "prior_module": "SocrateAI/FiniteWeightedConformalShift.lean",
+            "jaccard": 0.2045
+          }
+        ],
+        "shared_proof_pattern": "1-Lipschitz interval-clamping composition (abs_max_sub_max_le_max + abs_min_sub_min_le_max) + abs_add_le triangle inequality",
+        "neighbour_19_1_verdict": "corollary",
+        "neighbour_19_1_concrete_reading": "Proactively audited under Rule `19-1` against `finset_clipWeight_mono_idempotent_lipschitz` (`FiniteWeightedConformalShift.lean`, skel Jaccard `0.2045`) and Mathlib `abs_max_sub_max_le_max` / `abs_min_sub_min_le_max`: although `aciClipStep` adds a 2-argument affine recurrence step `(α, e)` without requiring `lo <= hi`, the clamping non-expansiveness step is a direct corollary of Mathlib's 1-Lipschitz `max`/`min` inequalities composed with `abs_add_le`; therefore classified `corollary`."
+      },
+      {
+        "name": "nat_aci_rec_clip_traj_band_and_stability",
+        "classification": "substantive_independent",
+        "proof_lines": 31,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "finset_paired_energy_le_twice_sum",
+            "prior_module": "SocrateAI/PairedWilcoxonAndExhaustionBounds.lean",
+            "jaccard": 0.3125
+          },
+          {
+            "prior_theorem": "dobrushin_pair_diff_bound",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "jaccard": 0.2973
+          },
+          {
+            "prior_theorem": "rayleighQ_add_perturbation_bound",
+            "prior_module": "SocrateAI/SpectralPerturbationAndRKHS.lean",
+            "jaccard": 0.2895
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "gpIterVar_closed_form",
+            "prior_module": "SocrateAI/OptimalTransportBrierAndGPUCB.lean",
+            "jaccard": 0.1957
+          },
+          {
+            "prior_theorem": "gatedPrior_abs_le_one",
+            "prior_module": "SocrateAI/EpigeneticClonalCoupling.lean",
+            "jaccard": 0.1818
+          },
+          {
+            "prior_theorem": "sublevel_interleaving_inclusion",
+            "prior_module": "SocrateAI/SimplicialFiltrationAndBottleneckBounds.lean",
+            "jaccard": 0.1622
+          }
+        ],
+        "shared_proof_pattern": "joint band-invariance cases split plus induction on T iterating 1-Lipschitz clipped step (#19) with Finset.sum_range_succ",
+        "neighbour_19_1_verdict": "genuinely different",
+        "neighbour_19_1_concrete_reading": "Below `0.40` in both columns (top-1 statement `0.3125` vs `finset_paired_energy_le_twice_sum`; top-1 skeleton `0.1957` vs `gpIterVar_closed_form`). Jointly establishes `[lo, hi]` band invariance and cumulative L1 stability `|aciClipTraj err₁ T - aciClipTraj err₂ T| <= |α₀ - α₀'| + |γ| * ∑ |err₁ t - err₂ t|`."
+      }
+    ]
+  },
+  "kernel_controls": [
+    {
+      "control_id": "KC1_reject_deliberate_sorry_axiom",
+      "description": "Verify Lean kernel emits sorryAx on a deliberate placeholder proof",
+      "expected": "detects_sorryAx",
+      "observed_exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 4.535
+    },
+    {
+      "control_id": "KC2_reject_reversed_inequality",
+      "description": "Verify Lean kernel rejects reversed drift inequality on aciTraj",
+      "expected": "nonzero_exit",
+      "observed_exit_code": 1,
+      "passed": true,
+      "elapsed_seconds": 4.826
+    },
+    {
+      "control_id": "KC3_reject_missing_pos_stepsize_hyp",
+      "description": "Verify Lean kernel rejects step-trap invariance when 0 < γ hypothesis is omitted",
+      "expected": "nonzero_exit",
+      "observed_exit_code": 1,
+      "passed": true,
+      "elapsed_seconds": 4.677
+    },
+    {
+      "control_id": "KC4_accept_true_theorem_standard_axioms",
+      "description": "Verify Lean kernel compiles real Module #45 theorem and prints only standard axioms",
+      "expected": "zero_exit_standard_axioms",
+      "observed_exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 4.651
+    }
+  ],
+  "modules_audit": [
+    {
+      "module_file": "SocrateAI/AgirResponseAndAttribution.lean",
+      "origin_status": "merged_main_d61",
+      "merged_origin_package": "merged_main_d61",
+      "byte_identical_to_prior": true,
+      "sha256": "4f9903778b2ebe46f823c59a8d861c97048f875237a05aa0b513ab87edbfff54",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 2,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 6.043,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/BreakthroughTriadProofs.lean",
+      "origin_status": "merged_main_d45",
+      "merged_origin_package": "merged_main_d45",
+      "byte_identical_to_prior": true,
+      "sha256": "fca9006ad19bfd2a79a45087e60611812022609690b21d668dd43cec1d230467",
+      "public_theorems_and_lemmas_declared": 18,
+      "public_theorems_and_lemmas_checked": 18,
+      "public_definitions_declared": 3,
+      "theorems_declared": 18,
+      "theorems_checked": 18,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.631,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/CEGIS_GateSoundness.lean",
+      "origin_status": "merged_main_d25",
+      "merged_origin_package": "merged_main_d25",
+      "byte_identical_to_prior": true,
+      "sha256": "61318b302af9748c655e4865f0d3e3985024b75287fcdf9b2d0219bc5dfda46d",
+      "public_theorems_and_lemmas_declared": 8,
+      "public_theorems_and_lemmas_checked": 8,
+      "public_definitions_declared": 1,
+      "theorems_declared": 8,
+      "theorems_checked": 8,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.46,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/CellularSheafAndStrictContraction.lean",
+      "origin_status": "merged_main_d101",
+      "merged_origin_package": "merged_main_d101",
+      "byte_identical_to_prior": true,
+      "sha256": "0aaaa270d3d607a14757beb7eb754e87a7a55774d02f7713b08f559e4c360d3d",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 12,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 7.432,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/CompetitiveExclusion.lean",
+      "origin_status": "merged_main_d21",
+      "merged_origin_package": "merged_main_d21",
+      "byte_identical_to_prior": true,
+      "sha256": "396b488686b1534bc7f165f125ea39f432612b9f2a0c0f946ff6a904a84cc2ed",
+      "public_theorems_and_lemmas_declared": 7,
+      "public_theorems_and_lemmas_checked": 7,
+      "public_definitions_declared": 3,
+      "theorems_declared": 7,
+      "theorems_checked": 7,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 1,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.589,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/ConformalAndEffectiveDimension.lean",
+      "origin_status": "merged_main_d105",
+      "merged_origin_package": "merged_main_d105",
+      "byte_identical_to_prior": true,
+      "sha256": "dbb6820e8220d1a1dc0a1219fbbfd89d1ac67f2a267e87af22c1d81398550d97",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 7,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 13.653,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/DemeaningAnovaAndFdrBounds.lean",
+      "origin_status": "merged_main_d69",
+      "merged_origin_package": "merged_main_d69",
+      "byte_identical_to_prior": true,
+      "sha256": "abc15fdec723e49b81cdc433ad50246da5e7bf44d29d7cb046b0f7248459661a",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 1,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.09,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/DisruptiveOncologyFrontiers.lean",
+      "origin_status": "merged_main_d49",
+      "merged_origin_package": "merged_main_d49",
+      "byte_identical_to_prior": true,
+      "sha256": "c3d0f1acb067f1fb748e3b360de94b8ac5ab14d69310fdf0bdad0051f832f144",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 4,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.275,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/EmpiricalFalsificationBridge.lean",
+      "origin_status": "merged_main_d38",
+      "merged_origin_package": "merged_main_d38",
+      "byte_identical_to_prior": true,
+      "sha256": "92418f8df9d8c1b01cbf30aab4d89cbc702c1490b37c841206c8502b10d80c1b",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 5,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.985,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/EpigeneticClonalCoupling.lean",
+      "origin_status": "merged_main_d21",
+      "merged_origin_package": "merged_main_d21",
+      "byte_identical_to_prior": true,
+      "sha256": "130096456ec5a83503dc4a925b28b13d68f989ce9b51a6e4ac046cc372d03ef8",
+      "public_theorems_and_lemmas_declared": 9,
+      "public_theorems_and_lemmas_checked": 9,
+      "public_definitions_declared": 7,
+      "theorems_declared": 9,
+      "theorems_checked": 9,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 8.396,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/F1_NicheDecel.lean",
+      "origin_status": "merged_main_d17",
+      "merged_origin_package": "merged_main_d17",
+      "byte_identical_to_prior": true,
+      "sha256": "b6be23da802b441bdf9052d25bb5f993ec1aaf742c2416147af6b08adda8b23c",
+      "public_theorems_and_lemmas_declared": 7,
+      "public_theorems_and_lemmas_checked": 7,
+      "public_definitions_declared": 3,
+      "theorems_declared": 7,
+      "theorems_checked": 7,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.394,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/F4_PairedMeth.lean",
+      "origin_status": "merged_main_d17",
+      "merged_origin_package": "merged_main_d17",
+      "byte_identical_to_prior": true,
+      "sha256": "073d4a070e2af7a0dba377fa1351d4656e70b65929cae7a80c6595924e389b27",
+      "public_theorems_and_lemmas_declared": 7,
+      "public_theorems_and_lemmas_checked": 7,
+      "public_definitions_declared": 2,
+      "theorems_declared": 7,
+      "theorems_checked": 7,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 4.654,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/F6_WithinStratum.lean",
+      "origin_status": "merged_main_d17",
+      "merged_origin_package": "merged_main_d17",
+      "byte_identical_to_prior": true,
+      "sha256": "588ab6c607368f29e8b9a267b504999c9fa1ecfe8f178ef084017b7654a242cc",
+      "public_theorems_and_lemmas_declared": 8,
+      "public_theorems_and_lemmas_checked": 8,
+      "public_definitions_declared": 2,
+      "theorems_declared": 8,
+      "theorems_checked": 8,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 4.5,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/F7b_AntagonisticCompetition.lean",
+      "origin_status": "merged_main_d17",
+      "merged_origin_package": "merged_main_d17",
+      "byte_identical_to_prior": true,
+      "sha256": "dc671fc500f4d42080c749b3e923bb48059b13ae346cb09e50a4c5125bb96f04",
+      "public_theorems_and_lemmas_declared": 6,
+      "public_theorems_and_lemmas_checked": 6,
+      "public_definitions_declared": 5,
+      "theorems_declared": 6,
+      "theorems_checked": 6,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 1,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 4.411,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/F8_JacobianStability.lean",
+      "origin_status": "merged_main_d25",
+      "merged_origin_package": "merged_main_d25",
+      "byte_identical_to_prior": true,
+      "sha256": "588543c879e2570085176615a8c6965c9af76871755a1b1adcb24e070a164397",
+      "public_theorems_and_lemmas_declared": 14,
+      "public_theorems_and_lemmas_checked": 14,
+      "public_definitions_declared": 23,
+      "theorems_declared": 14,
+      "theorems_checked": 14,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 4.992,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/FDivergenceAndLeCamDuality.lean",
+      "origin_status": "merged_main_d121",
+      "merged_origin_package": "merged_main_d121",
+      "byte_identical_to_prior": true,
+      "sha256": "ab5f61f11652115aa830d11eec7eb0b2043a43df75129899016653593c01587a",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 6,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 15.778,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/FibonacciTop3.lean",
+      "origin_status": "merged_main_d35",
+      "merged_origin_package": "merged_main_d35",
+      "byte_identical_to_prior": true,
+      "sha256": "6c4daee126b31a44cb7cd715ecdc4f79c27a19c37ce2db322f4bfc9fc8311fe4",
+      "public_theorems_and_lemmas_declared": 22,
+      "public_theorems_and_lemmas_checked": 22,
+      "public_definitions_declared": 3,
+      "theorems_declared": 22,
+      "theorems_checked": 22,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 7.44,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/FiniteEdgeSheafDirichletStability.lean",
+      "origin_status": "merged_main_d133",
+      "merged_origin_package": "merged_main_d133",
+      "byte_identical_to_prior": true,
+      "sha256": "6cabef24512d82e39bb9c81e01baf694b6a9911aa9fd9946b476d8e989575c9e",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 7,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 17.375,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/FiniteOnlineACIRecurrenceDrift.lean",
+      "origin_status": "new_ext_d137",
+      "merged_origin_package": null,
+      "byte_identical_to_prior": null,
+      "sha256": "37d675bb579fb435d0e8af3564585283c587ab514e55d027972a070c5a2c9cd8",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 7,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 6.053,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/FiniteWeightedConformalShift.lean",
+      "origin_status": "merged_main_d129",
+      "merged_origin_package": "merged_main_d129",
+      "byte_identical_to_prior": true,
+      "sha256": "901ef167db7b24da0959a35926f3b3b0573d5f48787972db3f8a16d5fe4bc324",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 6,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 6.645,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/GeneralKStratumMH.lean",
+      "origin_status": "merged_main_d25",
+      "merged_origin_package": "merged_main_d25",
+      "byte_identical_to_prior": true,
+      "sha256": "c02244068dbec1f0b7ec7fe31d921e8cbfa1a248d98b3730a007331c6bcf622d",
+      "public_theorems_and_lemmas_declared": 9,
+      "public_theorems_and_lemmas_checked": 9,
+      "public_definitions_declared": 4,
+      "theorems_declared": 9,
+      "theorems_checked": 9,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 4.709,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/GeneticsAncestryPGx.lean",
+      "origin_status": "merged_main_d31",
+      "merged_origin_package": "merged_main_d31",
+      "byte_identical_to_prior": true,
+      "sha256": "2ecc97284b0cc47c47575830f7ffe40ebbcc6aa01fef4ac91602cf3c599ab75a",
+      "public_theorems_and_lemmas_declared": 12,
+      "public_theorems_and_lemmas_checked": 12,
+      "public_definitions_declared": 1,
+      "theorems_declared": 12,
+      "theorems_checked": 12,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.209,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+      "origin_status": "merged_main_d97",
+      "merged_origin_package": "merged_main_d97",
+      "byte_identical_to_prior": true,
+      "sha256": "04720fdf6226831750afd56e51260951d63005ba053c92be8c800a9ffc83ab65",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 8,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 8.324,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/HealthyOrganSafetyMarginAndExclusivity.lean",
+      "origin_status": "merged_main_d77",
+      "merged_origin_package": "merged_main_d77",
+      "byte_identical_to_prior": true,
+      "sha256": "18e3f3d3db01a7b01c3a4edd3466e33f6da5a80e07f548c1e1763683a7a9bd87",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 0,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 6.451,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/IdentifiabilityCerts.lean",
+      "origin_status": "merged_main_d21",
+      "merged_origin_package": "merged_main_d21",
+      "byte_identical_to_prior": true,
+      "sha256": "4169d6d4b4c9a10529f9be9c55a04ead966f2127928f951dbe6951a70580b9b5",
+      "public_theorems_and_lemmas_declared": 7,
+      "public_theorems_and_lemmas_checked": 7,
+      "public_definitions_declared": 5,
+      "theorems_declared": 7,
+      "theorems_checked": 7,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 2,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 7.037,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/KnownAnswerBenchmarks.lean",
+      "origin_status": "merged_main_d29",
+      "merged_origin_package": "merged_main_d29",
+      "byte_identical_to_prior": true,
+      "sha256": "0a7a3ea64b2b655d520992e08d7ddf0257c6ac70b2dacc8d19f4405ef5740a97",
+      "public_theorems_and_lemmas_declared": 16,
+      "public_theorems_and_lemmas_checked": 16,
+      "public_definitions_declared": 5,
+      "theorems_declared": 16,
+      "theorems_checked": 16,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.835,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/MantelHaenszelAndGlobalFdrBounds.lean",
+      "origin_status": "merged_main_d85",
+      "merged_origin_package": "merged_main_d85",
+      "byte_identical_to_prior": true,
+      "sha256": "1d00ad8426140ae26f8819ddccc891abb4d6f863bdf3a7737ef10b45512efa3d",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 4,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 4.546,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/MultiOrganMetastasis.lean",
+      "origin_status": "merged_main_d31",
+      "merged_origin_package": "merged_main_d31",
+      "byte_identical_to_prior": true,
+      "sha256": "b75598269932a57f4fe959d0a309b80fe2b0dac9a462ec271edabe5fb3f828fe",
+      "public_theorems_and_lemmas_declared": 11,
+      "public_theorems_and_lemmas_checked": 11,
+      "public_definitions_declared": 0,
+      "theorems_declared": 11,
+      "theorems_checked": 11,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.528,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/NonTcgaReplicationAndMetabolic.lean",
+      "origin_status": "merged_main_d53",
+      "merged_origin_package": "merged_main_d53",
+      "byte_identical_to_prior": true,
+      "sha256": "f2a4992893b523470d069bb121acadb699909f5f6d320cee8850f7299b8b899d",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 1,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 6.341,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/OptimalTransportBrierAndGPUCB.lean",
+      "origin_status": "merged_main_d109",
+      "merged_origin_package": "merged_main_d109",
+      "byte_identical_to_prior": true,
+      "sha256": "b28a2715e99aecfededf28d8934ae5c26baad158230ce978cc06d02a499e7133",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 12,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 8.119,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/OrgaGemmaGraph.lean",
+      "origin_status": "merged_main_d26",
+      "merged_origin_package": "merged_main_d26",
+      "byte_identical_to_prior": true,
+      "sha256": "54bf1658b7b70c5fd960d19b1f151f07df5fddbaaf7d1517e5176acfdc19861c",
+      "public_theorems_and_lemmas_declared": 13,
+      "public_theorems_and_lemmas_checked": 13,
+      "public_definitions_declared": 3,
+      "theorems_declared": 13,
+      "theorems_checked": 13,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 4.591,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/PairedWilcoxonAndExhaustionBounds.lean",
+      "origin_status": "merged_main_d81",
+      "merged_origin_package": "merged_main_d81",
+      "byte_identical_to_prior": true,
+      "sha256": "9a31492ff77e712dfac9e429f6dfb1eebb45d219d6eb011be3f0ab8c4ef74c27",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 0,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 4.52,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/PanCancerEpigeneticImmuneCompass.lean",
+      "origin_status": "merged_main_d41",
+      "merged_origin_package": "merged_main_d41",
+      "byte_identical_to_prior": true,
+      "sha256": "a1ea9ca26b4a8ddce070b7e40c978a3ebe4ac5ae469f1bd9234d55ac14bd4bcc",
+      "public_theorems_and_lemmas_declared": 18,
+      "public_theorems_and_lemmas_checked": 18,
+      "public_definitions_declared": 2,
+      "theorems_declared": 18,
+      "theorems_checked": 18,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.957,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+      "origin_status": "merged_main_d113",
+      "merged_origin_package": "merged_main_d113",
+      "byte_identical_to_prior": true,
+      "sha256": "dc8a8bafb6c705429e0304c51664f18948888220801dad3f00226ef3cae1ed31",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 9,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 13.651,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/ProdrugSelectivityAndPartialCorr.lean",
+      "origin_status": "merged_main_d73",
+      "merged_origin_package": "merged_main_d73",
+      "byte_identical_to_prior": true,
+      "sha256": "cd9842b6172c98184453e64667d08b6e316c77268a105fdd980cc0634d845890",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 5,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.127,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/ProteomicsAndLineageStratification.lean",
+      "origin_status": "merged_main_d65",
+      "merged_origin_package": "merged_main_d65",
+      "byte_identical_to_prior": true,
+      "sha256": "e777cb0aaea3f401e9318a33ff3bb3f0db728862059000f5fab2a12579894fee",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 0,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 6.819,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/RademacherHoeffdingAndStability.lean",
+      "origin_status": "merged_main_d117",
+      "merged_origin_package": "merged_main_d117",
+      "byte_identical_to_prior": true,
+      "sha256": "3d8c32500af703c13aa0a4b168c72b69b4c0c8b2694d1b7a371ce5f4bed2aec9",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 8,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 11.794,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/SimplicialFiltrationAndBottleneckBounds.lean",
+      "origin_status": "merged_main_d93",
+      "merged_origin_package": "merged_main_d93",
+      "byte_identical_to_prior": true,
+      "sha256": "8ea0b5f8b4c9487af35668d5ce16604ad3aaa2f5da83185235034ccd12c44551",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 8,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 7.373,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/SimpsonReversal.lean",
+      "origin_status": "merged_main_d21",
+      "merged_origin_package": "merged_main_d21",
+      "byte_identical_to_prior": true,
+      "sha256": "7a00e70c0a5bf9997a899a278b717b1281a57a5e52379fdcf23dd10d12b7d884",
+      "public_theorems_and_lemmas_declared": 7,
+      "public_theorems_and_lemmas_checked": 7,
+      "public_definitions_declared": 4,
+      "theorems_declared": 7,
+      "theorems_checked": 7,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 4,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 6.369,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/SpectralPerturbationAndRKHS.lean",
+      "origin_status": "merged_main_d125",
+      "merged_origin_package": "merged_main_d125",
+      "byte_identical_to_prior": true,
+      "sha256": "cc1f95e6b46a1f2343cb0e0d3875f08b22cbed97b0beb4cc6a7b981a3a26b2fe",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 5,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 7.91,
+      "kernel_checked": true,
+      "public_definition_names": [
+        "quadForm",
+        "rayleighQ",
+        "opResidualSq",
+        "gramKernel",
+        "ridgeObj"
+      ],
+      "theorem_names": [
+        "quadForm_add",
+        "rayleighQ_scale_invariant",
+        "rayleighQ_add_perturbation_bound",
+        "quadForm_frobenius_cauchy_schwarz_bound",
+        "weyl_extremal_rayleigh_stability",
+        "weyl_spectral_gap_preservation",
+        "opResidualSq_nonneg_and_zero_of_eigenpair",
+        "opResidualSq_pythagorean_eigenspace_decomp",
+        "davis_kahan_sin_sq_residual_bound",
+        "davis_kahan_perturbed_operator_transfer",
+        "gramKernel_symm_and_diag_nonneg",
+        "gramKernel_quadForm_eq_sum_sq_nonneg",
+        "gramKernel_cauchy_schwarz",
+        "rkhs_reproducing_eval_bound",
+        "ridgeObj_nonneg_and_mono_in_lam",
+        "ridgeObj_strict_convex_excess_identity",
+        "ridgeObj_unique_minimizer_of_pos_lam",
+        "ridge_shrinkage_norm_and_residual_bounds",
+        "ridge_primal_dual_representer_bridge",
+        "ridge_optimal_value_and_norm_mono_in_lam"
+      ],
+      "axioms_per_theorem": {
+        "SocrateAI.SpectralPerturbationAndRKHS.quadForm_add": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.rayleighQ_scale_invariant": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.rayleighQ_add_perturbation_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.quadForm_frobenius_cauchy_schwarz_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.weyl_extremal_rayleigh_stability": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.weyl_spectral_gap_preservation": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.opResidualSq_nonneg_and_zero_of_eigenpair": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.opResidualSq_pythagorean_eigenspace_decomp": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.davis_kahan_sin_sq_residual_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.davis_kahan_perturbed_operator_transfer": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.gramKernel_symm_and_diag_nonneg": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.gramKernel_quadForm_eq_sum_sq_nonneg": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.gramKernel_cauchy_schwarz": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.rkhs_reproducing_eval_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.ridgeObj_nonneg_and_mono_in_lam": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.ridgeObj_strict_convex_excess_identity": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.ridgeObj_unique_minimizer_of_pos_lam": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.ridge_shrinkage_norm_and_residual_bounds": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.ridge_primal_dual_representer_bridge": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.ridge_optimal_value_and_norm_mono_in_lam": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "contains_norm_num_tactic": false,
+      "contains_sorry_or_admit": false,
+      "contains_private_decl": false,
+      "contains_forbidden_tokens_in_comments": false
+    },
+    {
+      "module_file": "SocrateAI/StratifiedSimpsonAndClockInvariants.lean",
+      "origin_status": "merged_main_d57",
+      "merged_origin_package": "merged_main_d57",
+      "byte_identical_to_prior": true,
+      "sha256": "649c565c98355e688a3fcaec8648fd7752e2c9b259a3db86a60eb3cb4376ef11",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 3,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 6.88,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/U1ab_Clock.lean",
+      "origin_status": "merged_main_d17",
+      "merged_origin_package": "merged_main_d17",
+      "byte_identical_to_prior": true,
+      "sha256": "e3774599d67f26c61cb4a10314bfeb7f55948b8bddf262d95a3fd8b6feea5653",
+      "public_theorems_and_lemmas_declared": 7,
+      "public_theorems_and_lemmas_checked": 7,
+      "public_definitions_declared": 3,
+      "theorems_declared": 7,
+      "theorems_checked": 7,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 1,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.657,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/UnifiedOncologyBridge.lean",
+      "origin_status": "merged_main_d31",
+      "merged_origin_package": "merged_main_d31",
+      "byte_identical_to_prior": true,
+      "sha256": "2a7384087f0aa3241be48063db8537f5e3ac872ba7726a559bed7367292fce3a",
+      "public_theorems_and_lemmas_declared": 10,
+      "public_theorems_and_lemmas_checked": 10,
+      "public_definitions_declared": 2,
+      "theorems_declared": 10,
+      "theorems_checked": 10,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 6.385,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/VarianceMatchedResidualAndTruncationBounds.lean",
+      "origin_status": "merged_main_d89",
+      "merged_origin_package": "merged_main_d89",
+      "byte_identical_to_prior": true,
+      "sha256": "5f5abbb8b691c8b8aac89899234ead0273b70c9d9e951470525ca52297852184",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 3,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.954,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/VerdictArithmetic_Wave5.lean",
+      "origin_status": "merged_main_d21",
+      "merged_origin_package": "merged_main_d21",
+      "byte_identical_to_prior": true,
+      "sha256": "6dc4ceb9ba70defa000aa4771921c7f031f0556a11bc57df2a727cd2d421bff4",
+      "public_theorems_and_lemmas_declared": 14,
+      "public_theorems_and_lemmas_checked": 14,
+      "public_definitions_declared": 0,
+      "theorems_declared": 14,
+      "theorems_checked": 14,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 3.766,
+      "kernel_checked": true
+    }
+  ],
+  "verbatim_files_sha256": {
+    "lakefile.toml": "e2590ca84be61ea88ccdb4735e943573a7ac96c8a432c178016807ce36db8b02",
+    "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+    "SocrateAI.lean": "8b21a8b8c9de803b19559b2a141665fe59600efb38ed1d4c5e4e6673c22d7382",
+    "SocrateAI/FiniteOnlineACIRecurrenceDrift.lean": "37d675bb579fb435d0e8af3564585283c587ab514e55d027972a070c5a2c9cd8"
+  },
+  "verbatim_files": {
+    "lakefile.toml": "name = \"socrateai_lean4\"\nversion = \"0.1.0\"\ndefaultTargets = [\"SocrateAI\"]\n\n[[require]]\nname = \"mathlib\"\ngit = \"https://github.com/leanprover-community/mathlib4.git\"\nrev = \"v4.36.0\"\n\n[[lean_lib]]\nname = \"SocrateAI\"\n",
+    "lean-toolchain": "leanprover/lean4:v4.36.0\n",
+    "SocrateAI.lean": "-- Root aggregator for the 45-module composable SocrateAI Lean 4 v4.36.0 library.\nimport SocrateAI.AgirResponseAndAttribution\nimport SocrateAI.BreakthroughTriadProofs\nimport SocrateAI.CEGIS_GateSoundness\nimport SocrateAI.CellularSheafAndStrictContraction\nimport SocrateAI.CompetitiveExclusion\nimport SocrateAI.ConformalAndEffectiveDimension\nimport SocrateAI.DemeaningAnovaAndFdrBounds\nimport SocrateAI.DisruptiveOncologyFrontiers\nimport SocrateAI.EmpiricalFalsificationBridge\nimport SocrateAI.EpigeneticClonalCoupling\nimport SocrateAI.F1_NicheDecel\nimport SocrateAI.F4_PairedMeth\nimport SocrateAI.F6_WithinStratum\nimport SocrateAI.F7b_AntagonisticCompetition\nimport SocrateAI.F8_JacobianStability\nimport SocrateAI.FibonacciTop3\nimport SocrateAI.GeneralKStratumMH\nimport SocrateAI.GeneticsAncestryPGx\nimport SocrateAI.GraphLaplacianAndHodgeBoundary\nimport SocrateAI.HealthyOrganSafetyMarginAndExclusivity\nimport SocrateAI.IdentifiabilityCerts\nimport SocrateAI.KnownAnswerBenchmarks\nimport SocrateAI.MantelHaenszelAndGlobalFdrBounds\nimport SocrateAI.MultiOrganMetastasis\nimport SocrateAI.NonTcgaReplicationAndMetabolic\nimport SocrateAI.OptimalTransportBrierAndGPUCB\nimport SocrateAI.OrgaGemmaGraph\nimport SocrateAI.PairedWilcoxonAndExhaustionBounds\nimport SocrateAI.PanCancerEpigeneticImmuneCompass\nimport SocrateAI.PersistentHomologyAndPACBayes\nimport SocrateAI.ProdrugSelectivityAndPartialCorr\nimport SocrateAI.ProteomicsAndLineageStratification\nimport SocrateAI.SimplicialFiltrationAndBottleneckBounds\nimport SocrateAI.SimpsonReversal\nimport SocrateAI.StratifiedSimpsonAndClockInvariants\nimport SocrateAI.U1ab_Clock\nimport SocrateAI.UnifiedOncologyBridge\nimport SocrateAI.VarianceMatchedResidualAndTruncationBounds\nimport SocrateAI.VerdictArithmetic_Wave5\nimport SocrateAI.RademacherHoeffdingAndStability\nimport SocrateAI.FDivergenceAndLeCamDuality\nimport SocrateAI.SpectralPerturbationAndRKHS\nimport SocrateAI.FiniteWeightedConformalShift\nimport SocrateAI.FiniteEdgeSheafDirichletStability\nimport SocrateAI.FiniteOnlineACIRecurrenceDrift\n",
+    "SocrateAI/FiniteOnlineACIRecurrenceDrift.lean": "import Mathlib\n\n/-!\n# Finite-Horizon (`ℕ` / `Finset.range` / `ℝ`) Online Adaptive Threshold Recurrence and Telescoping Drift Bounds\n\nModule #45 of the Organon Biosymbolicum composable Lean 4 library (`ext/D137`).\n\n**Strict `17-1` / `18-4` mathematical scope statement:**\nThese are algebraic facts about a real-valued `ℕ`-indexed recurrence and finite sums over\n`Finset.range T`, not stochastic conformal coverage guarantees or probability-space theorems.\nThe filename and namespace `FiniteOnlineACIRecurrenceDrift` are a descriptive repository\nnaming convention only; every definition and theorem in this file is strictly an algebraic\nidentity, induction invariant, or finite-sum inequality over `ℕ` and `ℝ`. There are no\nprobability spaces, measurable functions, exchangeability assumptions, or empirical data\nclaims in this file.\n\n## Public Definitions (7)\n1. `aciStep` — one-step additive threshold update `α + γ * (αTarget - e)`\n2. `aciTraj` — `ℕ`-recursive real-valued trajectory driven by `err : ℕ → ℝ`\n3. `aciAvgErr` — finite-horizon average `(∑ t ∈ Finset.range T, err t) / (T : ℝ)`\n4. `aciWindowAvgErr` — sliding-window `[t₀, t₀ + W)` average `(∑ k ∈ Finset.range W, err (t₀ + k)) / (W : ℝ)`\n5. `aciClipStep` — clipped one-step update `max lo (min hi (aciStep γ αTarget α e))`\n6. `aciClipTraj` — `ℕ`-recursive clipped trajectory starting at `max lo (min hi α₀)`\n7. `aciTotalAbsMove` — cumulative step variation `∑ t ∈ Finset.range T, |α (t + 1) - α t|`\n\n## Public Theorems (20: 8 substantive multi-step + 12 short lemmas / corollaries)\n- Group 1 (Step Recursion, Zero-Step, Fixed-Point, Shift & Semigroup Identities): #1–#5\n- Group 2 (Exact Telescoping & Finite-Horizon / Sliding-Window Average Drift Identities): #6–#9\n- Group 3 (Conditional Boundary Trap, Trajectory Invariance & Finite-Horizon Drift Bounds): #10–#13\n- Group 4 (Monotonicity, Step-Size / L1 Error Perturbation & Total Step-Variation Bounds): #14–#18\n- Group 5 (Clipped Recurrence Non-Expansiveness, Band Invariance & L1 Stability): #19–#20\n\nAll proofs use stable core Mathlib lemmas (`Finset.sum_range_succ`, `Finset.sum_le_sum`,\n`Finset.abs_sum_le_sum_abs`, `abs_le`, `linarith`, `nlinarith`, `ring`, `field_simp`)\ndesigned for cross-toolchain compatibility.\n-/\n\nnamespace SocrateAI.FiniteOnlineACIRecurrenceDrift\n\nopen scoped BigOperators\n\n/-- One-step additive adaptive threshold update `α + γ * (αTarget - e)`. -/\ndef aciStep (γ αTarget α e : ℝ) : ℝ :=\n  α + γ * (αTarget - e)\n\n/-- `ℕ`-recursive adaptive threshold trajectory driven by `err : ℕ → ℝ`. -/\ndef aciTraj (α₀ γ αTarget : ℝ) (err : ℕ → ℝ) : ℕ → ℝ\n  | 0 => α₀\n  | t + 1 => aciStep γ αTarget (aciTraj α₀ γ αTarget err t) (err t)\n\n/-- Finite-horizon empirical average over `Finset.range T`. -/\nnoncomputable def aciAvgErr (err : ℕ → ℝ) (T : ℕ) : ℝ :=\n  (∑ t ∈ Finset.range T, err t) / (T : ℝ)\n\n/-- Sliding-window `[t₀, t₀ + W)` empirical average over `Finset.range W`. -/\nnoncomputable def aciWindowAvgErr (err : ℕ → ℝ) (t₀ W : ℕ) : ℝ :=\n  (∑ k ∈ Finset.range W, err (t₀ + k)) / (W : ℝ)\n\n/-- Clipped one-step adaptive threshold update into `[lo, hi]`. -/\ndef aciClipStep (lo hi γ αTarget α e : ℝ) : ℝ :=\n  max lo (min hi (aciStep γ αTarget α e))\n\n/-- `ℕ`-recursive clipped adaptive threshold trajectory initialized in `[lo, hi]`. -/\ndef aciClipTraj (lo hi α₀ γ αTarget : ℝ) (err : ℕ → ℝ) : ℕ → ℝ\n  | 0 => max lo (min hi α₀)\n  | t + 1 => aciClipStep lo hi γ αTarget (aciClipTraj lo hi α₀ γ αTarget err t) (err t)\n\n/-- Cumulative absolute step variation of a real-valued `ℕ`-indexed sequence over `Finset.range T`. -/\nnoncomputable def aciTotalAbsMove (α : ℕ → ℝ) (T : ℕ) : ℝ :=\n  ∑ t ∈ Finset.range T, |α (t + 1) - α t|\n\n/-! ### Group 1: Step Recursion, Zero-Step, Fixed-Point, Shift & Semigroup Identities -/\n\n/-- Theorem 1: Exact one-step increment identity of `aciTraj`. -/\ntheorem nat_aci_rec_step_diff (α₀ γ αTarget : ℝ) (err : ℕ → ℝ) (t : ℕ) :\n    aciTraj α₀ γ αTarget err (t + 1) - aciTraj α₀ γ αTarget err t =\n      γ * (αTarget - err t) := by\n  simp only [aciTraj, aciStep]\n  ring\n\n/-- Theorem 2: Under zero step size `γ = 0`, the trajectory remains constant at `α₀`. -/\ntheorem nat_aci_rec_zero_step_invariant (α₀ αTarget : ℝ) (err : ℕ → ℝ) (t : ℕ) :\n    aciTraj α₀ 0 αTarget err t = α₀ := by\n  induction t with\n  | zero =>\n      rfl\n  | succ n ih =>\n      simp only [aciTraj, aciStep, ih]\n      ring\n\n/-- Theorem 3: If `err k = αTarget` at every step, the trajectory remains fixed at `α₀`. -/\ntheorem nat_aci_rec_fixed_point_const_err (α₀ γ αTarget : ℝ) (err : ℕ → ℝ)\n    (hconst : ∀ k, err k = αTarget) (t : ℕ) :\n    aciTraj α₀ γ αTarget err t = α₀ := by\n  induction t with\n  | zero =>\n      rfl\n  | succ n ih =>\n      simp only [aciTraj, aciStep, ih, hconst n]\n      ring\n\n/-- Theorem 4: Exact translation equivariance with respect to the initial value `α₀`. -/\ntheorem nat_aci_rec_init_shift_equivariant (α₀ c γ αTarget : ℝ) (err : ℕ → ℝ) (t : ℕ) :\n    aciTraj (α₀ + c) γ αTarget err t = aciTraj α₀ γ αTarget err t + c := by\n  induction t with\n  | zero =>\n      rfl\n  | succ n ih =>\n      simp only [aciTraj, aciStep, ih]\n      ring\n\n/-- Theorem 5: Discrete-time semigroup composition along shifted horizons `t₀ + k`. -/\ntheorem nat_aci_rec_time_shift_semigroup (α₀ γ αTarget : ℝ) (err : ℕ → ℝ) (t₀ k : ℕ) :\n    aciTraj α₀ γ αTarget err (t₀ + k) =\n      aciTraj (aciTraj α₀ γ αTarget err t₀) γ αTarget (fun j => err (t₀ + j)) k := by\n  induction k with\n  | zero =>\n      simp only [Nat.add_zero, aciTraj]\n  | succ n ih =>\n      have hidx : t₀ + (n + 1) = (t₀ + n) + 1 := Nat.add_assoc t₀ n 1\n      rw [hidx]\n      simp only [aciTraj, aciStep]\n      rw [ih]\n\n/-! ### Group 2: Exact Telescoping & Finite-Horizon / Sliding-Window Average Drift Identities -/\n\n/-- Theorem 6: Exact finite-horizon telescoping sum identity for `aciTraj` over `Finset.range T`. -/\ntheorem nat_aci_rec_telescope_sum_identity (α₀ γ αTarget : ℝ) (err : ℕ → ℝ) (T : ℕ) :\n    aciTraj α₀ γ αTarget err T - α₀ =\n      γ * ((T : ℝ) * αTarget - ∑ t ∈ Finset.range T, err t) := by\n  induction T with\n  | zero =>\n      simp only [aciTraj, Nat.cast_zero, zero_mul, Finset.range_zero, Finset.sum_empty]\n      ring\n  | succ n ih =>\n      have hstep := nat_aci_rec_step_diff α₀ γ αTarget err n\n      rw [Finset.sum_range_succ, Nat.cast_succ]\n      have hcomb :\n          aciTraj α₀ γ αTarget err (n + 1) - α₀ =\n            (aciTraj α₀ γ αTarget err (n + 1) - aciTraj α₀ γ αTarget err n) +\n              (aciTraj α₀ γ αTarget err n - α₀) := by\n        ring\n      rw [hcomb, hstep, ih]\n      ring\n\n/-- Theorem 7: Exact sliding-window `[t₀, t₀ + W)` telescoping identity. -/\ntheorem nat_aci_rec_window_telescope_identity (α₀ γ αTarget : ℝ) (err : ℕ → ℝ) (t₀ W : ℕ) :\n    aciTraj α₀ γ αTarget err (t₀ + W) - aciTraj α₀ γ αTarget err t₀ =\n      γ * ((W : ℝ) * αTarget - ∑ k ∈ Finset.range W, err (t₀ + k)) := by\n  rw [nat_aci_rec_time_shift_semigroup α₀ γ αTarget err t₀ W]\n  exact nat_aci_rec_telescope_sum_identity\n    (aciTraj α₀ γ αTarget err t₀) γ αTarget (fun j => err (t₀ + j)) W\n\n/-- Theorem 8: Exact finite-horizon average-error drift identity in terms of trajectory endpoints. -/\ntheorem nat_aci_rec_avg_err_drift_identity (α₀ γ αTarget : ℝ) (err : ℕ → ℝ) (T : ℕ)\n    (hγ : γ ≠ 0) (hT : T ≠ 0) :\n    aciAvgErr err T - αTarget =\n      (α₀ - aciTraj α₀ γ αTarget err T) / (γ * (T : ℝ)) := by\n  have hTreal : (T : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hT\n  have htele := nat_aci_rec_telescope_sum_identity α₀ γ αTarget err T\n  unfold aciAvgErr\n  field_simp [hγ, hTreal]\n  linarith\n\n/-- Theorem 9: Exact sliding-window `[t₀, t₀ + W)` average-error drift identity. -/\ntheorem nat_aci_rec_window_avg_err_drift_identity (α₀ γ αTarget : ℝ) (err : ℕ → ℝ) (t₀ W : ℕ)\n    (hγ : γ ≠ 0) (hW : W ≠ 0) :\n    aciWindowAvgErr err t₀ W - αTarget =\n      (aciTraj α₀ γ αTarget err t₀ - aciTraj α₀ γ αTarget err (t₀ + W)) / (γ * (W : ℝ)) := by\n  have hWreal : (W : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hW\n  have htele := nat_aci_rec_window_telescope_identity α₀ γ αTarget err t₀ W\n  unfold aciWindowAvgErr\n  field_simp [hγ, hWreal]\n  linarith\n\n/-! ### Group 3: Conditional Boundary Trap, Trajectory Invariance & Finite-Horizon Drift Bounds -/\n\n/-- Theorem 10: One-step conditional boundary invariant trap into `[-γ, 1 + γ]`. -/\ntheorem nat_aci_rec_bounded_err_step_trap (γ αTarget α e : ℝ)\n    (hγ : 0 < γ) (hαT0 : 0 ≤ αTarget) (hαT1 : αTarget ≤ 1)\n    (hαlo : -γ ≤ α) (hαhi : α ≤ 1 + γ)\n    (he0 : 0 ≤ e) (he1 : e ≤ 1)\n    (hlo : α < 0 → e = 0) (hhi : 1 < α → e = 1) :\n    -γ ≤ aciStep γ αTarget α e ∧ aciStep γ αTarget α e ≤ 1 + γ := by\n  unfold aciStep\n  rcases lt_or_ge α 0 with h1 | h1\n  · have heq : e = 0 := hlo h1\n    rw [heq]\n    have hmul0 : 0 ≤ γ * (αTarget - 0) := by nlinarith\n    have hmul1 : γ * (αTarget - 0) ≤ γ := by nlinarith\n    constructor <;> linarith\n  · rcases lt_or_ge 1 α with h2 | h2\n    · have heq : e = 1 := hhi h2\n      rw [heq]\n      have hmul_lo : -γ ≤ γ * (αTarget - 1) := by nlinarith\n      have hmul_hi : γ * (αTarget - 1) ≤ 0 := by nlinarith\n      constructor <;> linarith\n    · have hmul_lo : -γ ≤ γ * (αTarget - e) := by nlinarith\n      have hmul_hi : γ * (αTarget - e) ≤ γ := by nlinarith\n      constructor <;> linarith\n\n/-- Theorem 11: Exact `ℕ`-induction trajectory invariance inside `[-γ, 1 + γ]`. -/\ntheorem nat_aci_rec_trajectory_invariant_band (α₀ γ αTarget : ℝ) (err : ℕ → ℝ)\n    (hγ : 0 < γ) (hαT0 : 0 ≤ αTarget) (hαT1 : αTarget ≤ 1)\n    (h0lo : -γ ≤ α₀) (h0hi : α₀ ≤ 1 + γ)\n    (herr : ∀ t, 0 ≤ err t ∧ err t ≤ 1)\n    (hlo : ∀ t, aciTraj α₀ γ αTarget err t < 0 → err t = 0)\n    (hhi : ∀ t, 1 < aciTraj α₀ γ αTarget err t → err t = 1) :\n    ∀ t, -γ ≤ aciTraj α₀ γ αTarget err t ∧ aciTraj α₀ γ αTarget err t ≤ 1 + γ := by\n  intro t\n  induction t with\n  | zero =>\n      exact ⟨h0lo, h0hi⟩\n  | succ n ih =>\n      rcases ih with ⟨ihn_lo, ihn_hi⟩\n      rcases herr n with ⟨hen0, hen1⟩\n      exact nat_aci_rec_bounded_err_step_trap γ αTarget\n        (aciTraj α₀ γ αTarget err n) (err n)\n        hγ hαT0 hαT1 ihn_lo ihn_hi hen0 hen1 (hlo n) (hhi n)\n\n/-- Theorem 12: Exact finite-horizon average-error drift bound `(1 + 2γ) / (γ T)`. -/\ntheorem nat_aci_rec_avg_err_abs_drift_bound (α₀ γ αTarget : ℝ) (err : ℕ → ℝ) (T : ℕ)\n    (hγ : 0 < γ) (hT : T ≠ 0) (hαT0 : 0 ≤ αTarget) (hαT1 : αTarget ≤ 1)\n    (h0lo : -γ ≤ α₀) (h0hi : α₀ ≤ 1 + γ)\n    (herr : ∀ t, 0 ≤ err t ∧ err t ≤ 1)\n    (hlo : ∀ t, aciTraj α₀ γ αTarget err t < 0 → err t = 0)\n    (hhi : ∀ t, 1 < aciTraj α₀ γ αTarget err t → err t = 1) :\n    |aciAvgErr err T - αTarget| ≤ (1 + 2 * γ) / (γ * (T : ℝ)) := by\n  have hband := nat_aci_rec_trajectory_invariant_band α₀ γ αTarget err\n    hγ hαT0 hαT1 h0lo h0hi herr hlo hhi T\n  rcases hband with ⟨hTlo, hThi⟩\n  have hTpos : 0 < (T : ℝ) := Nat.cast_pos.mpr (Nat.pos_of_ne_zero hT)\n  have hden_pos : 0 < γ * (T : ℝ) := mul_pos hγ hTpos\n  have hid := nat_aci_rec_avg_err_drift_identity α₀ γ αTarget err T (ne_of_gt hγ) hT\n  rw [hid, abs_div, abs_of_pos hden_pos]\n  have hnum : |α₀ - aciTraj α₀ γ αTarget err T| ≤ 1 + 2 * γ := by\n    rw [abs_le]\n    constructor <;> linarith\n  exact div_le_div_of_nonneg_right hnum (le_of_lt hden_pos)\n\n/-- Theorem 13: Exact sliding-window `[t₀, t₀ + W)` average-error drift bound `(1 + 2γ) / (γ W)`. -/\ntheorem nat_aci_rec_window_avg_err_abs_drift_bound (α₀ γ αTarget : ℝ) (err : ℕ → ℝ) (t₀ W : ℕ)\n    (hγ : 0 < γ) (hW : W ≠ 0) (hαT0 : 0 ≤ αTarget) (hαT1 : αTarget ≤ 1)\n    (h0lo : -γ ≤ α₀) (h0hi : α₀ ≤ 1 + γ)\n    (herr : ∀ t, 0 ≤ err t ∧ err t ≤ 1)\n    (hlo : ∀ t, aciTraj α₀ γ αTarget err t < 0 → err t = 0)\n    (hhi : ∀ t, 1 < aciTraj α₀ γ αTarget err t → err t = 1) :\n    |aciWindowAvgErr err t₀ W - αTarget| ≤ (1 + 2 * γ) / (γ * (W : ℝ)) := by\n  have hall := nat_aci_rec_trajectory_invariant_band α₀ γ αTarget err\n    hγ hαT0 hαT1 h0lo h0hi herr hlo hhi\n  rcases hall t₀ with ⟨h0_lo, h0_hi⟩\n  rcases hall (t₀ + W) with ⟨hW_lo, hW_hi⟩\n  have hWpos : 0 < (W : ℝ) := Nat.cast_pos.mpr (Nat.pos_of_ne_zero hW)\n  have hden_pos : 0 < γ * (W : ℝ) := mul_pos hγ hWpos\n  have hid := nat_aci_rec_window_avg_err_drift_identity α₀ γ αTarget err t₀ W (ne_of_gt hγ) hW\n  rw [hid, abs_div, abs_of_pos hden_pos]\n  have hnum :\n      |aciTraj α₀ γ αTarget err t₀ - aciTraj α₀ γ αTarget err (t₀ + W)| ≤ 1 + 2 * γ := by\n    rw [abs_le]\n    constructor <;> linarith\n  exact div_le_div_of_nonneg_right hnum (le_of_lt hden_pos)\n\n/-! ### Group 4: Monotonicity, Step-Size / L1 Error Perturbation & Total Step-Variation Bounds -/\n\n/-- Theorem 14: Pointwise trajectory monotonicity in initial value and antitonicity in `err`. -/\ntheorem nat_aci_rec_monotone_in_err_and_init (α₀ α₀' γ αTarget : ℝ) (err₁ err₂ : ℕ → ℝ)\n    (hγ : 0 ≤ γ) (hinit : α₀ ≤ α₀') (herr : ∀ k, err₂ k ≤ err₁ k) (t : ℕ) :\n    aciTraj α₀ γ αTarget err₁ t ≤ aciTraj α₀' γ αTarget err₂ t := by\n  induction t with\n  | zero =>\n      exact hinit\n  | succ n ih =>\n      simp only [aciTraj, aciStep]\n      have hdiff : 0 ≤ err₁ n - err₂ n := sub_nonneg.mpr (herr n)\n      have hmul : 0 ≤ γ * (err₁ n - err₂ n) := mul_nonneg hγ hdiff\n      linarith\n\n/-- Theorem 15: Exact joint initial-value and step-size perturbation bound on bounded errors. -/\ntheorem nat_aci_rec_stepsize_perturbation_bound (α₀ α₀' γ₁ γ₂ αTarget : ℝ)\n    (err : ℕ → ℝ) (T : ℕ)\n    (herr : ∀ t, 0 ≤ err t ∧ err t ≤ 1) :\n    |aciTraj α₀ γ₁ αTarget err T - aciTraj α₀' γ₂ αTarget err T| ≤\n      |α₀ - α₀'| + |γ₁ - γ₂| * ((T : ℝ) * max αTarget (1 - αTarget)) := by\n  have ht1 := nat_aci_rec_telescope_sum_identity α₀ γ₁ αTarget err T\n  have ht2 := nat_aci_rec_telescope_sum_identity α₀' γ₂ αTarget err T\n  have hdiff :\n      aciTraj α₀ γ₁ αTarget err T - aciTraj α₀' γ₂ αTarget err T =\n        (α₀ - α₀') + (γ₁ - γ₂) * ∑ t ∈ Finset.range T, (αTarget - err t) := by\n    have hsum :\n        ∑ t ∈ Finset.range T, (αTarget - err t) =\n          (T : ℝ) * αTarget - ∑ t ∈ Finset.range T, err t := by\n      rw [Finset.sum_sub_distrib, Finset.sum_const, Finset.card_range, nsmul_eq_mul]\n    rw [hsum]\n    linarith\n  rw [hdiff]\n  have htri :\n      |(α₀ - α₀') + (γ₁ - γ₂) * ∑ t ∈ Finset.range T, (αTarget - err t)| ≤\n        |α₀ - α₀'| + |(γ₁ - γ₂) * ∑ t ∈ Finset.range T, (αTarget - err t)| :=\n    abs_add_le _ _\n  have hsum_abs :\n      |∑ t ∈ Finset.range T, (αTarget - err t)| ≤ (T : ℝ) * max αTarget (1 - αTarget) := by\n    calc\n      |∑ t ∈ Finset.range T, (αTarget - err t)|\n          ≤ ∑ t ∈ Finset.range T, |αTarget - err t| := Finset.abs_sum_le_sum_abs _ _\n      _ ≤ ∑ _t ∈ Finset.range T, max αTarget (1 - αTarget) := by\n          apply Finset.sum_le_sum\n          intro t _\n          rcases herr t with ⟨he0, he1⟩\n          rw [abs_le]\n          constructor\n          · have hm : 1 - αTarget ≤ max αTarget (1 - αTarget) := le_max_right _ _\n            linarith\n          · have hm : αTarget ≤ max αTarget (1 - αTarget) := le_max_left _ _\n            linarith\n      _ = (T : ℝ) * max αTarget (1 - αTarget) := by\n          rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul]\n  have hprod :\n      |(γ₁ - γ₂) * ∑ t ∈ Finset.range T, (αTarget - err t)| ≤\n        |γ₁ - γ₂| * ((T : ℝ) * max αTarget (1 - αTarget)) := by\n    rw [abs_mul]\n    exact mul_le_mul_of_nonneg_left hsum_abs (abs_nonneg _)\n  linarith\n\n/-- Theorem 16: Exact L1 error-sequence perturbation stability bound for `aciTraj`. -/\ntheorem nat_aci_rec_err_perturbation_l1_bound (α₀ γ αTarget : ℝ) (err₁ err₂ : ℕ → ℝ) (T : ℕ) :\n    |aciTraj α₀ γ αTarget err₁ T - aciTraj α₀ γ αTarget err₂ T| ≤\n      |γ| * ∑ t ∈ Finset.range T, |err₁ t - err₂ t| := by\n  have ht1 := nat_aci_rec_telescope_sum_identity α₀ γ αTarget err₁ T\n  have ht2 := nat_aci_rec_telescope_sum_identity α₀ γ αTarget err₂ T\n  have hdiff :\n      aciTraj α₀ γ αTarget err₁ T - aciTraj α₀ γ αTarget err₂ T =\n        γ * ∑ t ∈ Finset.range T, (err₂ t - err₁ t) := by\n    rw [Finset.sum_sub_distrib]\n    linarith\n  rw [hdiff, abs_mul]\n  have hsum :\n      |∑ t ∈ Finset.range T, (err₂ t - err₁ t)| ≤ ∑ t ∈ Finset.range T, |err₁ t - err₂ t| := by\n    calc\n      |∑ t ∈ Finset.range T, (err₂ t - err₁ t)|\n          ≤ ∑ t ∈ Finset.range T, |err₂ t - err₁ t| := Finset.abs_sum_le_sum_abs _ _\n      _ = ∑ t ∈ Finset.range T, |err₁ t - err₂ t| := by\n          apply Finset.sum_congr rfl\n          intro t _\n          exact abs_sub_comm (err₂ t) (err₁ t)\n  exact mul_le_mul_of_nonneg_left hsum (abs_nonneg γ)\n\n/-- Theorem 17: Upper bound on cumulative absolute step variation `aciTotalAbsMove`. -/\ntheorem nat_aci_rec_total_abs_move_bound (α₀ γ αTarget : ℝ) (err : ℕ → ℝ) (T : ℕ)\n    (hγ : 0 ≤ γ)\n    (herr : ∀ t, 0 ≤ err t ∧ err t ≤ 1) :\n    aciTotalAbsMove (aciTraj α₀ γ αTarget err) T ≤\n      (T : ℝ) * (γ * max αTarget (1 - αTarget)) := by\n  unfold aciTotalAbsMove\n  calc\n    ∑ t ∈ Finset.range T, |aciTraj α₀ γ αTarget err (t + 1) - aciTraj α₀ γ αTarget err t|\n        = ∑ t ∈ Finset.range T, γ * |αTarget - err t| := by\n            apply Finset.sum_congr rfl\n            intro t _\n            rw [nat_aci_rec_step_diff, abs_mul, abs_of_nonneg hγ]\n    _ ≤ ∑ _t ∈ Finset.range T, γ * max αTarget (1 - αTarget) := by\n            apply Finset.sum_le_sum\n            intro t _\n            rcases herr t with ⟨he0, he1⟩\n            have habs : |αTarget - err t| ≤ max αTarget (1 - αTarget) := by\n              rw [abs_le]\n              constructor\n              · have hm : 1 - αTarget ≤ max αTarget (1 - αTarget) := le_max_right _ _\n                linarith\n              · have hm : αTarget ≤ max αTarget (1 - αTarget) := le_max_left _ _\n                linarith\n            exact mul_le_mul_of_nonneg_left habs hγ\n    _ = (T : ℝ) * (γ * max αTarget (1 - αTarget)) := by\n            rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul]\n\n/-- Theorem 18: Net endpoint displacement is bounded by cumulative absolute step variation. -/\ntheorem nat_aci_rec_net_displacement_le_total_move (α : ℕ → ℝ) (T : ℕ) :\n    |α T - α 0| ≤ aciTotalAbsMove α T := by\n  unfold aciTotalAbsMove\n  induction T with\n  | zero =>\n      simp only [sub_self, abs_zero, Finset.range_zero, Finset.sum_empty, le_refl]\n  | succ n ih =>\n      rw [Finset.sum_range_succ]\n      have hsplit : α (n + 1) - α 0 = (α n - α 0) + (α (n + 1) - α n) := by ring\n      rw [hsplit]\n      have htri : |(α n - α 0) + (α (n + 1) - α n)| ≤ |α n - α 0| + |α (n + 1) - α n| :=\n        abs_add_le _ _\n      linarith\n\n/-! ### Group 5: Clipped Recurrence Non-Expansiveness, Band Invariance & L1 Stability -/\n\n/-- Theorem 19: `1`-Lipschitz non-expansiveness of `aciClipStep` in both state and error arguments. -/\ntheorem nat_aci_rec_clip_step_nonexpansive (lo hi γ αTarget α₁ α₂ e₁ e₂ : ℝ) :\n    |aciClipStep lo hi γ αTarget α₁ e₁ - aciClipStep lo hi γ αTarget α₂ e₂| ≤\n      |α₁ - α₂| + |γ| * |e₁ - e₂| := by\n  unfold aciClipStep aciStep\n  set u₁ : ℝ := α₁ + γ * (αTarget - e₁)\n  set u₂ : ℝ := α₂ + γ * (αTarget - e₂)\n  have hclamp : ∀ x y : ℝ, |max lo (min hi x) - max lo (min hi y)| ≤ |x - y| := by\n    intro x y\n    have hmax : |max lo (min hi x) - max lo (min hi y)| ≤ |min hi x - min hi y| := by\n      have h1 := abs_max_sub_max_le_max lo (min hi x) lo (min hi y)\n      simpa only [sub_self, abs_zero, max_eq_right (abs_nonneg (min hi x - min hi y))] using h1\n    have hmin : |min hi x - min hi y| ≤ |x - y| := by\n      have h2 := abs_min_sub_min_le_max hi x hi y\n      simpa only [sub_self, abs_zero, max_eq_right (abs_nonneg (x - y))] using h2\n    exact le_trans hmax hmin\n  have hstep_diff : u₁ - u₂ = (α₁ - α₂) + γ * (e₂ - e₁) := by\n    simp only [u₁, u₂]\n    ring\n  have hu : |u₁ - u₂| ≤ |α₁ - α₂| + |γ| * |e₁ - e₂| := by\n    rw [hstep_diff]\n    calc\n      |(α₁ - α₂) + γ * (e₂ - e₁)|\n          ≤ |α₁ - α₂| + |γ * (e₂ - e₁)| := abs_add_le _ _\n      _ = |α₁ - α₂| + |γ| * |e₁ - e₂| := by\n            rw [abs_mul, abs_sub_comm e₂ e₁]\n  exact le_trans (hclamp u₁ u₂) hu\n\n/-- Theorem 20: Exact `[lo, hi]` band invariance and cumulative L1 perturbation stability of `aciClipTraj`. -/\ntheorem nat_aci_rec_clip_traj_band_and_stability (lo hi α₀ α₀' γ αTarget : ℝ)\n    (err₁ err₂ : ℕ → ℝ) (hband : lo ≤ hi) (T : ℕ) :\n    (lo ≤ aciClipTraj lo hi α₀ γ αTarget err₁ T ∧\n      aciClipTraj lo hi α₀ γ αTarget err₁ T ≤ hi) ∧\n    |aciClipTraj lo hi α₀ γ αTarget err₁ T - aciClipTraj lo hi α₀' γ αTarget err₂ T| ≤\n      |α₀ - α₀'| + |γ| * ∑ t ∈ Finset.range T, |err₁ t - err₂ t| := by\n  have hclamp_in : ∀ x : ℝ, lo ≤ max lo (min hi x) ∧ max lo (min hi x) ≤ hi := by\n    intro x\n    constructor\n    · exact le_max_left lo (min hi x)\n    · exact max_le hband (min_le_left hi x)\n  have hinv :\n      ∀ n, lo ≤ aciClipTraj lo hi α₀ γ αTarget err₁ n ∧\n        aciClipTraj lo hi α₀ γ αTarget err₁ n ≤ hi := by\n    intro n\n    cases n with\n    | zero => exact hclamp_in α₀\n    | succ k => exact hclamp_in _\n  have hstab :\n      ∀ n, |aciClipTraj lo hi α₀ γ αTarget err₁ n - aciClipTraj lo hi α₀' γ αTarget err₂ n| ≤\n        |α₀ - α₀'| + |γ| * ∑ t ∈ Finset.range n, |err₁ t - err₂ t| := by\n    intro n\n    induction n with\n    | zero =>\n        simp only [aciClipTraj, Finset.range_zero, Finset.sum_empty, mul_zero, add_zero]\n        have h0 := nat_aci_rec_clip_step_nonexpansive lo hi 0 αTarget α₀ α₀' 0 0\n        simp only [aciClipStep, aciStep, zero_mul, add_zero, abs_zero, sub_self] at h0\n        exact h0\n    | succ k ih =>\n        simp only [aciClipTraj]\n        have hstep := nat_aci_rec_clip_step_nonexpansive lo hi γ αTarget\n          (aciClipTraj lo hi α₀ γ αTarget err₁ k)\n          (aciClipTraj lo hi α₀' γ αTarget err₂ k)\n          (err₁ k) (err₂ k)\n        rw [Finset.sum_range_succ, mul_add]\n        linarith\n  exact ⟨hinv T, hstab T⟩\n\nend SocrateAI.FiniteOnlineACIRecurrenceDrift\n"
+  }
+}
