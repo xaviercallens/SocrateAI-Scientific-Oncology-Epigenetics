@@ -576,3 +576,9 @@ before the instruction, not after the writer has paid for it** — an instructio
 comparison of two stored numbers should have that arithmetic redone against `origin/main` before it is
 written down. And **an empty round is not a wasted one**: with no delivery to review, the highest-value work
 is verifying that the previous round's merges landed intact and that its own instructions are true.
+
+**Round REV-2026-12-05-05.** All four packages delivered (D122 to D125) opened with a `Feedback read` line and
+acted on numbered instructions of feedback that was on `main` when they started: the first round in which that
+was true of every package. Defect 12 (a theorem name claiming more than its statement carries) came back in D125,
+whose `weyl_*` and `davis_kahan_*` theorems are `Finset`-sum algebra with no eigenvalue or subspace; see `17-1`.
+Name a result for what the statement says, and put the same limit in the title.
