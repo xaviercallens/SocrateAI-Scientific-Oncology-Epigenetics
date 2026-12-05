@@ -9,9 +9,16 @@ is outside `origin/main`, so no package arrived and no draft PR was opened. **Al
 owner-gated**: seven are titled `[Owner Review]`, and `#142` touches `protocol/` and `sim/`. The gate printed
 `REJECT` for all eight, which is correct for `#142` and wrong-by-design for the other seven (standing item 3).
 
-The round's work is `#142`, which pushed two commits and ran the Section-1 null calibration. It stays held. I
-recomputed every figure in it from the committed payload; **all of them are exact**, and together they settle
-a question that has been open since round 12.
+The round's work is `#142`, which pushed **three** commits and ran the Section-1 null calibration. It stays
+held. I recomputed every figure in it from the committed payload; **all of them are exact**, and together they
+settle a question that has been open since round 12.
+
+**This file was amended before it was filed.** I reviewed `#142` at `890e42c`, and the closing re-sweep found
+it had moved to `b411e49` twelve minutes later. That commit does three things that change this round: it
+records an **owner decision demoting the 19 rows to a draft**, it **re-attributes the first stop** so that
+*both* collisions are this run's fault, and it **pilots a fix for `12-4` that works**. The affected sections
+below are written against `b411e49`. This is the second consecutive round in which a closing re-sweep changed
+what I was about to send; see standing item 8.
 
 ---
 
@@ -33,6 +40,12 @@ exactly that, on 19 null rows, and published it.
 The author's own summary is *"On this ensemble `T` is close to a measure of list length"* and *"Sections 2 and
 3 together leave a test row very little chance of passing, whatever it says."*
 
+**These 19 rows are no longer the calibration.** `b411e49` adds, at the top of the file: *"Owner decision,
+2026-12-05: these rows are a draft for writing the rules. They are not the calibration. The measurement will
+be a fresh run with new draws."* That is the right disposition — rules chosen after seeing the rows cannot
+also be calibrated on them — and it means the numbers above are evidence about the **gate's shape**, not a
+calibration anyone may quote. Every instruction below is written on that basis.
+
 > **16-1.** **"Very little chance" understates it, and the ratio should be published.** The threshold is the
 > `0.95` quantile `15.1396`; the largest `T` any cap-compliant row achieved is `8.9442`. The threshold sits at
 > **1.693 ×** the maximum attainable value for a row that obeys the cap. For such a row the chance is not small
@@ -50,25 +63,63 @@ The author's own summary is *"On this ensemble `T` is close to a measure of list
 > *"an upper quantile from this few nulls is very noisy; the bootstrap cannot see beyond the largest value
 > observed"* — so put the repeat range next to it.
 
+## And then he fixed it, and measured that the fix works
+
+`b411e49` pilots exactly the remedy this loop proposed for `12-4` in round 13 — score a **fixed first `K`**
+distinct genes in null and test rows alike, so the length dependence cancels instead of being thresholded
+around. Re-decoding the draft rows at two values of `K`, every figure recomputed and exact:
+
+| scoring | Pearson `T` vs genes | Spearman | rows shorter than `K` | tokens to the `K`-th gene (max) |
+|---|---|---|---|---|
+| full answer | **0.9827887** | 0.9456140 | 0 | — |
+| first `K = 500` | **0.9180852** | 0.5842105 | **5 of 19** | 1,026 |
+| first `K = 250` | **0.1735763** | 0.3385965 | **0 of 19** | **514** |
+
+At `K = 250` the length effect is largely gone, **every one of the 19 rows reaches 250 genes**, and it does so
+within 514 tokens — comfortably inside the 8,192-token limit that 7 of 19 full answers hit. So the defect I
+called unsatisfiable by construction has a demonstrated remedy, found by implementing the fix rather than by
+arguing about the threshold. The commit message claims only that it *"removes most of the length effect"*,
+which is accurate rather than overclaimed.
+
+> **16-6.** **State the residual rank association, since the linear figure is the flattering one.** At
+> `K = 250` Pearson falls to `0.174` but Spearman is `0.339`, roughly twice it — so a monotone association
+> with length survives at the rank level even where the linear one is broken. Report both, and if the gate's
+> statistic is ever compared on ranks, calibrate on the rank figure rather than the Pearson one. Also note in
+> the protocol that `K = 500` is **not** a safe choice on this evidence: 5 of 19 rows never reach 500 genes, so
+> at that `K` the statistic silently reverts to measuring length for a quarter of the ensemble.
+
 ## The run damaged another project's work, and said so
 
-This is disclosed in the package's own words and I am repeating it because it is the most consequential
-non-statistical fact in the round:
+This is disclosed in the package's own words, and `b411e49` makes it **worse than first reported** — a
+self-correction against the author's own interest, which is why it is the most consequential non-statistical
+fact in the round.
 
-> *"**Another project's scheduled 05:00 retraining job started on the GPU while this run held 11,936 MiB.**
-> Its first step failed with CUDA out of memory, naming this run's process, and its pipeline ended in partial
-> failure. **That damage was caused by this run.** A shared GPU lease exists on the data disk
-> (`gpu_lease/gpu_lease.py`); this session neither looked for it nor took it. Not resumed again."*
+The version I first reviewed said the 02:03 stop had no other process on the GPU and was probably caused by the
+session's own memory settings. `b411e49` replaces that with:
 
-The run stopped twice on a 1,000 MiB headroom floor — at 02:03:03 UTC with 13 rows saved and 975 MiB free, and
-at 05:01:46 UTC with 19 rows and 3 MiB free. Reporting that your own job broke someone else's, naming the
-mechanism and naming the lease you failed to take, is the correct behaviour and it is rare.
+> *"**Correction, 2026-12-05.** An earlier version of this file said the first stop had no other process on the
+> GPU and was probably due to this session's own memory settings. **That was wrong.** … Another project's
+> scheduled **02:00** job loaded onto the GPU while this run held 11.71 GiB. That job **failed with CUDA out of
+> memory** at 02:02:00, naming this run's process (330565). … Resumed once, on the wrong diagnosis. …
+> **Both failures were caused by this run.** That project takes a shared lease on the data disk
+> (`gpu_lease/gpu_lease.py`) and its jobs are in the user's crontab. This session read neither before
+> launching."*
 
-> **16-3.** **A shared-resource precondition belongs in the pre-registration, not in the retrospective.** The
-> lease existed before the run and was not taken; nothing in the gate documents required it. Add acquiring
-> `gpu_lease/gpu_lease.py` (or a stated alternative) as a precondition in the protocol file, so the next run
-> cannot repeat this by omission rather than by choice. This is an operational gate, not a statistical one, and
-> it is the owner's to write.
+So **two** of another project's scheduled jobs were broken, not one; the first was misdiagnosed as the
+author's own configuration; and the run was then **resumed on that wrong diagnosis**, after which it broke the
+same project's 05:00 job. The information needed to prevent all of it — a lease file and the user's crontab —
+existed and was unread. Retracting a self-exculpating diagnosis in favour of a worse one, naming the colliding
+PID and the lease you did not take, is the correct behaviour and it is rare.
+
+> **16-3.** **A shared-resource precondition belongs in the pre-registration, not in the retrospective, and
+> the misdiagnosis is the second half of the lesson.** The lease existed before the run and was not taken; the
+> colliding jobs were in the crontab and it was not read; nothing in the gate documents required either. Add
+> acquiring `gpu_lease/gpu_lease.py` (or a stated alternative) **and** reading the schedule as preconditions in
+> the protocol file, so the next run cannot repeat this by omission. And note the compounding failure: because
+> the first collision was attributed to the session's own settings, the run was **resumed** and broke the same
+> project a second time. **When a run stops for a resource reason, check for another process before diagnosing
+> your own configuration** — a wrong exculpatory diagnosis is what licenses the second collision. This is an
+> operational gate, not a statistical one, and it is the owner's to write.
 
 ## A declared departure, correctly flagged as the owner's to reject
 
@@ -158,5 +209,8 @@ the known-answer probe look more diagnostic than it is.
 6. **Two artefacts of mine are still wrong and untouched** — the v2.0.0 release notes line 55 and
    `docs/T4-EXECUTION-PLAN.md:27-30`. Awaiting permission.
 7. **A built Mathlib would make the Lean track verifiable** (`15-1`, unchanged).
-8. **Mid-round arrivals.** Swept at open and again at close, per the rule D115 and then D118/D119 forced on
-   me. Nothing arrived this round; the empty result is a measurement.
+8. **Mid-round movement, now three rounds running, and the rule has paid out every time.** D115 arrived after
+   the opening sweep in round 13; D118 and D119 did in round 15, after I had written that they did not exist;
+   and this round `#142` moved from `890e42c` to `b411e49` after I had reviewed it, demoting its own rows to a
+   draft, re-attributing a failure to itself and piloting a fix. No `ext/` branch arrived. **Re-sweep every
+   open PR's tip, not just the branch list, before a round is declared closed.**

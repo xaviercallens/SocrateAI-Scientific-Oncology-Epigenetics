@@ -395,6 +395,28 @@ was recomputed from the committed payload and is exact.
   magnitude on one input, which is wider than the gap between the cap-compliant maximum and the threshold
   calibrated from 19 rows. A quantile threshold is not interpretable without the repeat variance of the thing
   it thresholds.
+- **The remedy for a length-coupled statistic is a fixed `K`, and it is measurable.** The same package then
+  piloted the fix this document had proposed rather than arguing the threshold further: score the **first `K`
+  distinct items** in null and test rows alike. Re-decoding gave Pearson `T`-versus-length of `0.9827887` on
+  full answers, `0.9180852` at `K = 500`, and **`0.1735763` at `K = 250`**, where every row reaches `K` and
+  does so within `514` tokens. Two cautions that the linear figure hides: at `K = 250` Spearman is `0.3386`,
+  about twice the Pearson value, so a monotone rank association survives; and `K = 500` is unsafe here because
+  `5` of `19` rows never reach `500` items, so the statistic silently reverts to measuring length for a
+  quarter of the ensemble. Choose `K` so that **no** row falls short of it, and report the rank figure
+  alongside the linear one.
+- **When a run stops for a resource reason, look for another process before blaming your own configuration.**
+  The same package first reported its earlier stop as having no other process on the GPU and probably being
+  due to its own memory settings, then retracted that — *"That was wrong."* — on finding that another
+  project's scheduled job had loaded, failed with CUDA out of memory, and named this run's PID. Because the
+  first collision had been attributed inward, the run was **resumed on the wrong diagnosis** and destroyed the
+  same project's next scheduled job. A wrongly self-exculpating diagnosis is what licenses the second
+  collision. Acquiring a documented shared lease and reading the schedule of co-tenants are **preconditions**
+  that belong in the pre-registration, not findings for the retrospective.
+- **Rows used to choose a rule are a draft, not a calibration.** The same package's own disposition, once the
+  rules had been written while looking at the rows: *"these rows are a draft for writing the rules. They are
+  not the calibration. The measurement will be a fresh run with new draws."* That is the correct call and it
+  should be made explicitly, at the top of the file, whenever any threshold or criterion was selected after
+  seeing the data it will be applied to.
 - **Quantify a disclosed weakness instead of leaving it as a caveat — it usually helps you.** The same
   package's abandonment criterion compares a median over `120` null pairs against a median over `6` pairs from
   four draws of a single input, and says so honestly. Bootstrapping the weak side gives a 95% interval of
