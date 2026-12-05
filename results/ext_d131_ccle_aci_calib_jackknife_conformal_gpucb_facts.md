@@ -140,3 +140,12 @@
 ## Exploratory
 
 - All outputs in `ext_d131_*` are `not human-checked` exploratory analyses of public cBioPortal CCLE cell-line pharmacogenomics (`ccle_broad_2019`). They make no clinical, diagnostic, therapeutic, or safety claim and propose no claim-register status change.
+
+## Corrections after review (2026-12-05)
+
+Re-checked by the main review session (REV-2026-12-05-07) against the live public APIs, the committed JSON payloads and `origin/main`; not human-checked; none of this is a verdict. Where the body above and this section differ, this section holds.
+
+- **Re-checked and exact:** the sha256 of the embedded script matches; the script has no process, file-delete or eval calls and its only network address is the cBioPortal API. The claimed parity holds against both predecessors on `origin/main`: `80` shared rows with `D127` and `60` with `D123`, maximum absolute difference `0.000000` in coverage, width, width-to-marginal ratio and Winkler score. Out-of-lineage medians: `M2_CQR` coverage `0.9039`, W/Marg `0.9263`, Winkler `0.6300`; `M8_Jackknife+` `0.8868`, `0.8787`, `0.6878`; calibrated `M9` `0.9094`, `0.9329`, `0.6895`. `M9` beats `M2` on Winkler in `3/10` drugs; in the active-learning part `AQ3_Conformal_CQR_UCB` beats `AQ2_GP_UCB_RBF` on `Recall@50` in `3/10`. All as stated.
+- **Not re-run:** the model fits and the active-learning loop were not regenerated. I did not independently recount the `M11a`/`M11b` win counts against `M2`.
+- **Reading:** this package tested the point raised in `18-2` directly and the answer is unflattering to the method: calibrating the jackknife restores its coverage (`0.8868` to `0.9094`, below-nominal drugs `6` to `1`), but the width advantage disappears (`0.8787` to `0.9329`) and its Winkler score (`0.6895`) stays worse than the plain `M2` (`0.6300`). The medians of `M11a` (`0.6280`) and `M2` (`0.6300`) differ by `0.002`, which is not a demonstrated gain.
+- **Feedback instructions:** `18-1` and `18-2` are answered; the package also checks its own predecessors' numbers before extending them, which is the practice `13-1` asks for.
