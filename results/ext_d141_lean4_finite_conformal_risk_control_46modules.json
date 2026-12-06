@@ -1,0 +1,2306 @@
+{
+  "loop_id": "ext/D141",
+  "rule_commit_seen": "ffe6ea34fa732bcf3b9ea4e512f2f567db518614",
+  "status": "not human-checked",
+  "scope_statement_17_1_18_4": "These are finite-sum algebraic facts over `Finset ι` and `ℝ` formalizing the deterministic `(n + 1)`-point augmentation, threshold monotonicity, feasibility floor, strata pooling, and perturbation-stability step of Conformal Risk Control (Angelopoulos, Bates, Fisch, Lei & Schuster, *ICLR 2024*, Theorem 1 & Section 2) and nested monotone risk families (Bates, Angelopoulos, Lei, Malik & Jordan, *JACM 2021*, Section 2); they are not exchangeable probability-space expectations, stochastic coverage guarantees, or statistical risk-control theorems. The module filename and namespace `FiniteConformalRiskControl` are a descriptive repository naming convention only, while every definition and theorem in the file is strictly an algebraic identity or finite-sum inequality over `Finset ι` and `ℝ`.",
+  "research_only_statement": "Research-only abstract mathematics; makes no empirical, biological, or clinical statements; zero NHANES access.",
+  "prior_modules_note": "45/45 prior modules verified byte-identical to merged D137 on origin/main @ ffe6ea3; Module #46 adds 20 public theorems/lemmas and 6 public definitions.",
+  "library_summary": {
+    "toolchain_writer_reported": "leanprover/lean4:v4.36.0",
+    "compile_verification_status": "writer_reported_single_env_v4_36_0_designed_for_v4_34_1_compatibility",
+    "toolchain_inherited_from_packages": [
+      "D17..D137"
+    ],
+    "root_lean_toolchain_on_origin_main": false,
+    "lake_build_exit_code": 0,
+    "lake_build_incremental_seconds_writer_reported": 33.918,
+    "module46_standalone_exit_code": 0,
+    "module46_standalone_seconds_writer_reported": 17.88,
+    "root_imports_count": 46,
+    "prior_modules_count": 45,
+    "prior_45_merged_main_modules_byte_identical": true,
+    "total_modules": 46,
+    "prior_public_theorems_and_lemmas": 710,
+    "new_public_theorems_and_lemmas": 20,
+    "cumulative_public_theorems_and_lemmas": 730,
+    "prior_public_definitions": 204,
+    "new_public_definitions": 6,
+    "cumulative_public_definitions": 210,
+    "new_public_definition_names": [
+      "crcSumLoss",
+      "crcEmpRisk",
+      "crcAugRisk",
+      "crcExcess",
+      "crcThresholdGap",
+      "crcWeightedLossDiff"
+    ],
+    "new_substantive_independent_count": 13,
+    "new_short_or_corollary_count": 7,
+    "substantive_proof_lines_min": 12,
+    "substantive_proof_lines_max": 37,
+    "new_private_declarations": 0,
+    "contains_sorry_or_admit_or_axiom_or_norm_num_anywhere": false,
+    "contains_single_le_sum": false,
+    "contains_push_neg": false,
+    "axioms_verified_count": 20,
+    "axioms_clean_standard_only": true
+  },
+  "mathlib4_statement_search_13_12": {
+    "mathlib_rev": "mathlib4 v4.36.0 (local .lake/packages/mathlib)",
+    "unimported_mathlib_counterparts": [
+      {
+        "mathlib_decl": "Finset.abs_sum_le_sum_abs",
+        "note": "Located in Mathlib/Algebra/Order/BigOperators/Group/Finset.lean (line 374) and reused directly inside finset_crc_uniform_loss_perturbation_bound (#14) and finset_crc_l1_loss_perturbation_bound (#15)."
+      },
+      {
+        "mathlib_decl": "Finset.sum_le_sum / Finset.sum_nonneg",
+        "note": "Located in Mathlib/Algebra/Order/BigOperators/Group/Finset.lean and reused directly across #2, #7, #8, #10, #14, #19, and #20 instead of hand-reproving finite-sum monotonicity."
+      },
+      {
+        "mathlib_decl": "Finset.sum_union / Finset.sum_erase_add / Finset.sum_insert",
+        "note": "Located in Mathlib/Algebra/BigOperators/Group/Finset/ and reused directly inside #18 (disjoint-strata pooling), #19 (leave-one-out deletion), and #20 (single-point insertion)."
+      }
+    ],
+    "absent_from_mathlib4_summary": "No Mathlib4 theorem formalizes the Conformal Risk Control (n + 1)-point conservative augmented functional crcAugRisk = (∑ i ∈ s, L i lam + B) / (|s| + 1), the exact Angelopoulos et al. (ICLR 2024, Eq. 3) threshold equivalence crcAugRisk <= alpha <-> crcEmpRisk <= alpha - (B - alpha)/|s|, the finite-n minimum calibration size impossibility B / alpha - 1 <= |s|, disjoint-strata pooling savings, or leave-one-out / single-point insertion stability bounds for crcEmpRisk and crcAugRisk."
+  },
+  "prior_diff_and_declaration_audit": {
+    "uniform_inspection_floor_both_columns": 0.4,
+    "selfcheck_statement_lead_threshold": 0.66,
+    "top_k_published_per_column": 3,
+    "n_distinct_origin_packages_prior_45": 33,
+    "n_prior_public_theorems_scanned_all_45": 710,
+    "n_prior_public_definitions_all_45": 204,
+    "new_def_name_or_body_collisions": 0,
+    "d49_comment_only_hash_note": "D49 comment-only SHA-256 note (c3d0f1ac vs b6f60281 on origin/main, zero semantic/declaration impact): all 45 prior modules match merged D137 on origin/main byte-for-byte via SHA-256.",
+    "max_statement_jaccard": 0.7308,
+    "max_skeleton_jaccard": 0.3788,
+    "n_total_stmt_leads_ge_040": 20,
+    "n_stmt_leads_ge_066": 4,
+    "n_stmt_leads_ge_070": 2,
+    "n_total_skel_leads_ge_040": 0,
+    "n_classified_same_statement_restated": 0,
+    "n_classified_corollary": 3,
+    "n_classified_genuinely_different": 17,
+    "all_inspected_leads_ge_040_and_proactive": [
+      {
+        "theorem": "finset_crc_aug_excess_identity",
+        "prior_theorem": "finset_demeaned_shift_invariant",
+        "prior_module": "SocrateAI/DemeaningAnovaAndFdrBounds.lean",
+        "statement_jaccard": 0.6111,
+        "skeleton_jaccard": 0.2273,
+        "shared_proof_pattern": "unfolding crcExcess/crcAugRisk/crcEmpRisk + field_simp on s.card and (s.card + 1) + ring",
+        "neighbour_19_1_verdict": "genuinely different",
+        "concrete_reading": "Top-1 statement match is `finset_demeaned_shift_invariant` (`0.6111`, `DemeaningAnovaAndFdrBounds.lean`, pairwise skel Jaccard `0.2273`), sharing generic `Finset`/inequality quantifier syntax; `finset_crc_aug_excess_identity` (Angelopoulos et al. (ICLR 2024, Sec 2, Eq 3)) Establishes the exact (n + 1)-point conservative augmentation gap (B - crcEmpRisk) / (|s| + 1) from Angelopoulos et al. (ICLR 2024, Eq. 3)."
+      },
+      {
+        "theorem": "finset_crc_aug_risk_bounds_and_dominance",
+        "prior_theorem": "donsker_varadhan_attained_by_gibbs",
+        "prior_module": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+        "statement_jaccard": 0.7059,
+        "skeleton_jaccard": 0.0545,
+        "shared_proof_pattern": "Finset.sum_nonneg + Finset.sum_le_sum + Finset.sum_const + div_le_iff₀ + excess identity (#1)",
+        "neighbour_19_1_verdict": "genuinely different",
+        "concrete_reading": "Top-1 statement match is `donsker_varadhan_attained_by_gibbs` (`0.7059`, `PersistentHomologyAndPACBayes.lean`, pairwise skel Jaccard `0.0545`), sharing generic `Finset`/inequality quantifier syntax; `finset_crc_aug_risk_bounds_and_dominance` (Angelopoulos et al. (ICLR 2024, Sec 2)) Establishes the joint 3-part sandwich 0 <= crcEmpRisk <= crcAugRisk <= B for bounded losses on nonempty Finset s by combining sum bounds with #1."
+      },
+      {
+        "theorem": "finset_crc_aug_excess_bounds",
+        "prior_theorem": "finset_bounded_weights_ess_sandwich",
+        "prior_module": "SocrateAI/FiniteWeightedConformalShift.lean",
+        "statement_jaccard": 0.6667,
+        "skeleton_jaccard": 0.1154,
+        "shared_proof_pattern": "composition of augmentation excess identity (#1) and [0, B] sandwich (#2) with div_le_div_of_nonneg_right",
+        "neighbour_19_1_verdict": "corollary",
+        "concrete_reading": "Top-1 statement match is `finset_bounded_weights_ess_sandwich` (`0.6667`, `FiniteWeightedConformalShift.lean`, pairwise skel Jaccard `0.1154`), sharing generic `Finset`/inequality quantifier syntax; `finset_crc_aug_excess_bounds` (Angelopoulos et al. (ICLR 2024, Sec 2, Eq 3)) Direct corollary composing #1 and #2 to bound crcExcess inside [0, B / (|s| + 1)]."
+      },
+      {
+        "theorem": "finset_crc_new_point_le_aug_risk",
+        "prior_theorem": "finset_clipWeight_total_bounds",
+        "prior_module": "SocrateAI/FiniteWeightedConformalShift.lean",
+        "statement_jaccard": 0.5217,
+        "skeleton_jaccard": 0.1562,
+        "shared_proof_pattern": "unfolding crcAugRisk + field_simp/ring exact slack identity + div_le_div_of_nonneg_right on L_new <= B",
+        "neighbour_19_1_verdict": "genuinely different",
+        "concrete_reading": "Top-1 statement match is `finset_clipWeight_total_bounds` (`0.5217`, `FiniteWeightedConformalShift.lean`, pairwise skel Jaccard `0.1562`), sharing generic `Finset`/inequality quantifier syntax; `finset_crc_new_point_le_aug_risk` (Angelopoulos et al. (ICLR 2024, Thm 1 / Eq 3)) Formalizes the deterministic new-test-point upper-cap bound (sum + L_new)/(|s|+1) <= crcAugRisk and its exact slack (B - L_new)/(|s|+1) (ICLR 2024, Thm 1 / Eq 3)."
+      },
+      {
+        "theorem": "finset_crc_adjusted_emp_threshold_iff",
+        "prior_theorem": "first_landscape_bottleneck_stability",
+        "prior_module": "SocrateAI/SimplicialFiltrationAndBottleneckBounds.lean",
+        "statement_jaccard": 0.4762,
+        "skeleton_jaccard": 0.1,
+        "shared_proof_pattern": "bidirectional iff via div_le_iff₀ + div_le_div_of_nonneg_right + field_simp/ring algebraic equivalence",
+        "neighbour_19_1_verdict": "genuinely different",
+        "concrete_reading": "Top-1 statement match is `first_landscape_bottleneck_stability` (`0.4762`, `SimplicialFiltrationAndBottleneckBounds.lean`, pairwise skel Jaccard `0.1000`), sharing generic `Finset`/inequality quantifier syntax; `finset_crc_adjusted_emp_threshold_iff` (Angelopoulos et al. (ICLR 2024, Thm 1, Eq 3)) Formalizes the exact if-and-only-if equivalence crcAugRisk <= alpha <-> crcEmpRisk <= alpha - (B - alpha)/|s| (Angelopoulos et al., ICLR 2024, Eq 3)."
+      },
+      {
+        "theorem": "finset_crc_emp_threshold_implies_new_point_bound",
+        "prior_theorem": "finset_ess_cv_identity_and_clipped_wcp_bridge",
+        "prior_module": "SocrateAI/FiniteWeightedConformalShift.lean",
+        "statement_jaccard": 0.4815,
+        "skeleton_jaccard": 0.0323,
+        "shared_proof_pattern": "transitivity composition of new-point cap bound (#4) with threshold equivalence (#5)",
+        "neighbour_19_1_verdict": "corollary",
+        "concrete_reading": "Top-1 statement match is `finset_ess_cv_identity_and_clipped_wcp_bridge` (`0.4815`, `FiniteWeightedConformalShift.lean`, pairwise skel Jaccard `0.0323`), sharing generic `Finset`/inequality quantifier syntax; `finset_crc_emp_threshold_implies_new_point_bound` (Angelopoulos et al. (ICLR 2024, Thm 1)) Direct 3-line corollary composing #4 and #5 to deliver the combined deterministic (n + 1)-point step of Angelopoulos et al. (ICLR 2024, Thm 1)."
+      },
+      {
+        "theorem": "finset_crc_vacuous_below_min_calib_size",
+        "prior_theorem": "dobrushin_factor_bounds",
+        "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+        "statement_jaccard": 0.7308,
+        "skeleton_jaccard": 0.1818,
+        "shared_proof_pattern": "Finset.sum_nonneg + lt_div_iff₀ strict impossibility on both crcAugRisk > alpha and negative adjusted threshold",
+        "neighbour_19_1_verdict": "genuinely different",
+        "concrete_reading": "Top-1 statement match is `dobrushin_factor_bounds` (`0.7308`, `CellularSheafAndStrictContraction.lean`, pairwise skel Jaccard `0.1818`), sharing generic `Finset`/inequality quantifier syntax; `finset_crc_vacuous_below_min_calib_size` (Angelopoulos et al. (ICLR 2024, Sec 2, finite-n feasibility floor)) Establishes finite-sample vacuousness: whenever alpha * (|s| + 1) < B, NO non-negative loss family can clear crcAugRisk <= alpha and the adjusted empirical threshold is strictly negative."
+      },
+      {
+        "theorem": "finset_crc_min_calib_size_necessary_for_feasibility",
+        "prior_theorem": "dobrushin_factor_bounds",
+        "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+        "statement_jaccard": 0.6923,
+        "skeleton_jaccard": 0.1538,
+        "shared_proof_pattern": "Finset.sum_nonneg + div_le_iff₀ inversion for B / alpha - 1 <= |s| paired with #5 non-negativity of adjusted threshold",
+        "neighbour_19_1_verdict": "genuinely different",
+        "concrete_reading": "Top-1 statement match is `dobrushin_factor_bounds` (`0.6923`, `CellularSheafAndStrictContraction.lean`, pairwise skel Jaccard `0.1538`), sharing generic `Finset`/inequality quantifier syntax; `finset_crc_min_calib_size_necessary_for_feasibility` (Angelopoulos et al. (ICLR 2024, Sec 2, minimum calibration size)) Establishes the necessary minimum calibration sample size B / alpha - 1 <= |s| and non-negative adjusted threshold required for non-vacuous risk control."
+      },
+      {
+        "theorem": "finset_crc_threshold_gap_antitone_in_n",
+        "prior_theorem": "boundary_inward_W",
+        "prior_module": "SocrateAI/F7b_AntagonisticCompetition.lean",
+        "statement_jaccard": 0.5556,
+        "skeleton_jaccard": 0.125,
+        "shared_proof_pattern": "Nat.cast_pos/Nat.cast_le + div_nonneg + div_le_div_iff₀ + mul_le_mul_of_nonneg_left",
+        "neighbour_19_1_verdict": "genuinely different",
+        "concrete_reading": "Top-1 statement match is `boundary_inward_W` (`0.5556`, `F7b_AntagonisticCompetition.lean`, pairwise skel Jaccard `0.1250`), sharing generic `Finset`/inequality quantifier syntax; `finset_crc_threshold_gap_antitone_in_n` (Angelopoulos et al. (ICLR 2024, Sec 2, Eq 3)) Shows the conservative threshold shrinkage (B - alpha) / n is non-negative and weakly decreasing in calibration sample size n for alpha <= B."
+      },
+      {
+        "theorem": "finset_crc_monotone_nested_risk_gap",
+        "prior_theorem": "convex_diffusion_oscillation_contraction",
+        "prior_module": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+        "statement_jaccard": 0.5769,
+        "skeleton_jaccard": 0.0571,
+        "shared_proof_pattern": "Finset.sum_le_sum + field_simp/ring exact risk difference + div_le_div_of_nonneg_right",
+        "neighbour_19_1_verdict": "genuinely different",
+        "concrete_reading": "Top-1 statement match is `convex_diffusion_oscillation_contraction` (`0.5769`, `GraphLaplacianAndHodgeBoundary.lean`, pairwise skel Jaccard `0.0571`), sharing generic `Finset`/inequality quantifier syntax; `finset_crc_monotone_nested_risk_gap` (Bates et al. (JACM 2021, Sec 2) & Angelopoulos et al. (ICLR 2024, Thm 1)) Formalizes pointwise threshold monotonicity of crcAugRisk along nested non-increasing loss families together with the exact risk-reduction identity."
+      },
+      {
+        "theorem": "finset_crc_feasibility_persistence_monotone",
+        "prior_theorem": "laplacianQuad_mono_weights",
+        "prior_module": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+        "statement_jaccard": 0.6471,
+        "skeleton_jaccard": 0.1765,
+        "shared_proof_pattern": "transitivity composition of nested threshold monotonicity (#10) with feasibility hypothesis",
+        "neighbour_19_1_verdict": "corollary",
+        "concrete_reading": "Top-1 statement match is `laplacianQuad_mono_weights` (`0.6471`, `GraphLaplacianAndHodgeBoundary.lean`, pairwise skel Jaccard `0.1765`), sharing generic `Finset`/inequality quantifier syntax; `finset_crc_feasibility_persistence_monotone` (Bates et al. (JACM 2021, Sec 2) & Angelopoulos et al. (ICLR 2024, Sec 2)) Direct 3-line corollary of #10 establishing that feasibility at lam₁ persists to every larger threshold lam₂ >= lam₁."
+      },
+      {
+        "theorem": "finset_crc_cap_sensitivity_exact",
+        "prior_theorem": "finset_demeaned_shift_invariant",
+        "prior_module": "SocrateAI/DemeaningAnovaAndFdrBounds.lean",
+        "statement_jaccard": 0.55,
+        "skeleton_jaccard": 0.2381,
+        "shared_proof_pattern": "unfolding crcAugRisk/crcThresholdGap + field_simp + ring on denominators (|s| + 1) and |s|",
+        "neighbour_19_1_verdict": "genuinely different",
+        "concrete_reading": "Top-1 statement match is `finset_demeaned_shift_invariant` (`0.5500`, `DemeaningAnovaAndFdrBounds.lean`, pairwise skel Jaccard `0.2381`), sharing generic `Finset`/inequality quantifier syntax; `finset_crc_cap_sensitivity_exact` (original_finite_sum_extension (Angelopoulos et al. ICLR 2024 cap-B sensitivity)) Gives the exact linear sensitivity of both crcAugRisk (slope 1/(|s|+1)) and crcThresholdGap (slope 1/|s|) with respect to the loss cap B."
+      },
+      {
+        "theorem": "finset_crc_affine_scale_equivariance",
+        "prior_theorem": "finset_demeaned_shift_invariant",
+        "prior_module": "SocrateAI/DemeaningAnovaAndFdrBounds.lean",
+        "statement_jaccard": 0.5263,
+        "skeleton_jaccard": 0.1739,
+        "shared_proof_pattern": "Finset.mul_sum + field_simp joint homogeneity of crcAugRisk and crcThresholdGap",
+        "neighbour_19_1_verdict": "genuinely different",
+        "concrete_reading": "Top-1 statement match is `finset_demeaned_shift_invariant` (`0.5263`, `DemeaningAnovaAndFdrBounds.lean`, pairwise skel Jaccard `0.1739`), sharing generic `Finset`/inequality quantifier syntax; `finset_crc_affine_scale_equivariance` (original_finite_sum_extension (scale equivariance of ICLR 2024 Eq 3)) Establishes exact joint scale equivariance of crcAugRisk and crcThresholdGap under simultaneous rescaling (L, B, alpha) -> (c*L, c*B, c*alpha)."
+      },
+      {
+        "theorem": "finset_crc_uniform_loss_perturbation_bound",
+        "prior_theorem": "finset_edge_restr_energy_signal_perturb_abs",
+        "prior_module": "SocrateAI/FiniteEdgeSheafDirichletStability.lean",
+        "statement_jaccard": 0.6538,
+        "skeleton_jaccard": 0.1,
+        "shared_proof_pattern": "Finset.sum_sub_distrib + abs_div + Finset.abs_sum_le_sum_abs + Finset.sum_le_sum + Finset.sum_const",
+        "neighbour_19_1_verdict": "genuinely different",
+        "concrete_reading": "Top-1 statement match is `finset_edge_restr_energy_signal_perturb_abs` (`0.6538`, `FiniteEdgeSheafDirichletStability.lean`, pairwise skel Jaccard `0.1000`), sharing generic `Finset`/inequality quantifier syntax; `finset_crc_uniform_loss_perturbation_bound` (original_finite_sum_extension (uniform pointwise loss stability)) Establishes strict Lipschitz contraction (|s| / (|s| + 1)) * eps for crcAugRisk under uniform pointwise loss perturbations |L₁ - L₂| <= eps."
+      },
+      {
+        "theorem": "finset_crc_l1_loss_perturbation_bound",
+        "prior_theorem": "empRisk_replace_one_diff_bound",
+        "prior_module": "SocrateAI/RademacherHoeffdingAndStability.lean",
+        "statement_jaccard": 0.5185,
+        "skeleton_jaccard": 0.2308,
+        "shared_proof_pattern": "Finset.sum_sub_distrib + abs_div + Finset.abs_sum_le_sum_abs + div_le_div_of_nonneg_right",
+        "neighbour_19_1_verdict": "genuinely different",
+        "concrete_reading": "Top-1 statement match is `empRisk_replace_one_diff_bound` (`0.5185`, `RademacherHoeffdingAndStability.lean`, pairwise skel Jaccard `0.2308`), sharing generic `Finset`/inequality quantifier syntax; `finset_crc_l1_loss_perturbation_bound` (original_finite_sum_extension (L1 calibration-set loss stability)) Bounds |crcAugRisk L₁ - crcAugRisk L₂| by the total L1 loss discrepancy crcWeightedLossDiff / (|s| + 1) across calibration points."
+      },
+      {
+        "theorem": "finset_crc_perturbed_feasibility_transfer",
+        "prior_theorem": "finset_clipWeight_total_bounds",
+        "prior_module": "SocrateAI/FiniteWeightedConformalShift.lean",
+        "statement_jaccard": 0.5,
+        "skeleton_jaccard": 0.1053,
+        "shared_proof_pattern": "abs_sub_comm via Finset.sum_congr + L1 stability (#15) + cap-B exact split + linarith",
+        "neighbour_19_1_verdict": "genuinely different",
+        "concrete_reading": "Top-1 statement match is `finset_clipWeight_total_bounds` (`0.5000`, `FiniteWeightedConformalShift.lean`, pairwise skel Jaccard `0.1053`), sharing generic `Finset`/inequality quantifier syntax; `finset_crc_perturbed_feasibility_transfer` (original_finite_sum_extension (joint (L, B) perturbed risk-control feasibility transfer)) Transfers feasibility crcAugRisk(L₁, B₁) <= alpha to perturbed (L₂, B₂) with explicit additive slack (crcWeightedLossDiff + B₂ - B₁) / (|s| + 1)."
+      },
+      {
+        "theorem": "finset_crc_convex_mixture_feasibility",
+        "prior_theorem": "finset_edge_restr_energy_convex_exact_excess",
+        "prior_module": "SocrateAI/FiniteEdgeSheafDirichletStability.lean",
+        "statement_jaccard": 0.619,
+        "skeleton_jaccard": 0.1429,
+        "shared_proof_pattern": "Finset.sum_add_distrib + Finset.mul_sum + field_simp/ring + mul_le_mul_of_nonneg_left convex combination",
+        "neighbour_19_1_verdict": "genuinely different",
+        "concrete_reading": "Top-1 statement match is `finset_edge_restr_energy_convex_exact_excess` (`0.6190`, `FiniteEdgeSheafDirichletStability.lean`, pairwise skel Jaccard `0.1429`), sharing generic `Finset`/inequality quantifier syntax; `finset_crc_convex_mixture_feasibility` (original_finite_sum_extension (multi-loss convex risk mixture)) Establishes exact linearity and joint risk-target feasibility preservation for convex mixtures t*(L₁, B₁) + (1 - t)*(L₂, B₂) with t in [0, 1]."
+      },
+      {
+        "theorem": "finset_crc_disjoint_strata_aug_pooling_advantage",
+        "prior_theorem": "empRisk_replace_one_diff_bound",
+        "prior_module": "SocrateAI/RademacherHoeffdingAndStability.lean",
+        "statement_jaccard": 0.5862,
+        "skeleton_jaccard": 0.1379,
+        "shared_proof_pattern": "Finset.sum_union + Finset.card_union_of_disjoint + field_simp/ring exact pooling identity + div_le_div_of_nonneg_right",
+        "neighbour_19_1_verdict": "genuinely different",
+        "concrete_reading": "Top-1 statement match is `empRisk_replace_one_diff_bound` (`0.5862`, `RademacherHoeffdingAndStability.lean`, pairwise skel Jaccard `0.1379`), sharing generic `Finset`/inequality quantifier syntax; `finset_crc_disjoint_strata_aug_pooling_advantage` (original_finite_sum_extension (disjoint-strata pooling vs stratified cap overhead)) Shows pooling two disjoint calibration strata s₁, s₂ saves one full cap penalty B / (|s₁| + |s₂| + 1) relative to the (n_k + 1)-weighted stratum average."
+      },
+      {
+        "theorem": "finset_crc_single_point_deletion_emp_bound",
+        "prior_theorem": "empRisk_replace_one_diff_bound",
+        "prior_module": "SocrateAI/RademacherHoeffdingAndStability.lean",
+        "statement_jaccard": 0.6,
+        "skeleton_jaccard": 0.3788,
+        "shared_proof_pattern": "Finset.card_erase_of_mem + Finset.sum_erase_add + field_simp/ring + abs_div + abs_le + nlinarith",
+        "neighbour_19_1_verdict": "genuinely different",
+        "concrete_reading": "Top-1 statement match is `empRisk_replace_one_diff_bound` (`0.6000`, `RademacherHoeffdingAndStability.lean`, pairwise skel Jaccard `0.3788`), sharing generic `Finset`/inequality quantifier syntax; `finset_crc_single_point_deletion_emp_bound` (original_finite_sum_extension (leave-one-out empirical risk stability)) Establishes exact leave-one-out deletion stability |crcEmpRisk (s.erase j) - crcEmpRisk s| <= B / (|s| - 1) for |s| >= 2 and losses in [0, B]."
+      },
+      {
+        "theorem": "finset_crc_single_point_insertion_aug_bound",
+        "prior_theorem": "empRisk_replace_one_coarse_bound",
+        "prior_module": "SocrateAI/RademacherHoeffdingAndStability.lean",
+        "statement_jaccard": 0.5667,
+        "skeleton_jaccard": 0.037,
+        "shared_proof_pattern": "Finset.sum_insert + Finset.card_insert_of_notMem + field_simp/ring + abs_div + abs_le + nlinarith",
+        "neighbour_19_1_verdict": "genuinely different",
+        "concrete_reading": "Top-1 statement match is `empRisk_replace_one_coarse_bound` (`0.5667`, `RademacherHoeffdingAndStability.lean`, pairwise skel Jaccard `0.0370`), sharing generic `Finset`/inequality quantifier syntax; `finset_crc_single_point_insertion_aug_bound` (original_finite_sum_extension (single-point insertion augmented risk stability)) Establishes exact single-point insertion stability |crcAugRisk (insert j s) - crcAugRisk s| <= B / (|s| + 2) for j not in s and losses in [0, B]."
+      }
+    ],
+    "per_declaration_audit_20": [
+      {
+        "name": "finset_crc_aug_excess_identity",
+        "classification": "short_lemma_or_corollary",
+        "proof_lines": 6,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "literature_reference": "Angelopoulos et al. (ICLR 2024, Sec 2, Eq 3)",
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "finset_demeaned_shift_invariant",
+            "prior_module": "SocrateAI/DemeaningAnovaAndFdrBounds.lean",
+            "jaccard": 0.6111
+          },
+          {
+            "prior_theorem": "finset_edge_restr_energy_convex_exact_excess",
+            "prior_module": "SocrateAI/FiniteEdgeSheafDirichletStability.lean",
+            "jaccard": 0.55
+          },
+          {
+            "prior_theorem": "finset_paired_sum_cancels_confounder",
+            "prior_module": "SocrateAI/PairedWilcoxonAndExhaustionBounds.lean",
+            "jaccard": 0.5263
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "mcdiarmid_sum_sq_sensitivity_eq",
+            "prior_module": "SocrateAI/RademacherHoeffdingAndStability.lean",
+            "jaccard": 0.2727
+          },
+          {
+            "prior_theorem": "shannonH_eq_log_card_sub_kl_uniform",
+            "prior_module": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+            "jaccard": 0.2667
+          },
+          {
+            "prior_theorem": "effDim_uniform_eq_card",
+            "prior_module": "SocrateAI/ConformalAndEffectiveDimension.lean",
+            "jaccard": 0.2593
+          }
+        ],
+        "shared_proof_pattern": "unfolding crcExcess/crcAugRisk/crcEmpRisk + field_simp on s.card and (s.card + 1) + ring",
+        "neighbour_19_1_verdict": "genuinely different",
+        "neighbour_19_1_concrete_reading": "Top-1 statement match is `finset_demeaned_shift_invariant` (`0.6111`, `DemeaningAnovaAndFdrBounds.lean`, pairwise skel Jaccard `0.2273`), sharing generic `Finset`/inequality quantifier syntax; `finset_crc_aug_excess_identity` (Angelopoulos et al. (ICLR 2024, Sec 2, Eq 3)) Establishes the exact (n + 1)-point conservative augmentation gap (B - crcEmpRisk) / (|s| + 1) from Angelopoulos et al. (ICLR 2024, Eq. 3)."
+      },
+      {
+        "name": "finset_crc_aug_risk_bounds_and_dominance",
+        "classification": "substantive_independent",
+        "proof_lines": 23,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "literature_reference": "Angelopoulos et al. (ICLR 2024, Sec 2)",
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "donsker_varadhan_attained_by_gibbs",
+            "prior_module": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+            "jaccard": 0.7059
+          },
+          {
+            "prior_theorem": "finset_edge_restr_energy_nonneg",
+            "prior_module": "SocrateAI/FiniteEdgeSheafDirichletStability.lean",
+            "jaccard": 0.7059
+          },
+          {
+            "prior_theorem": "laplacianQuad_nonneg",
+            "prior_module": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+            "jaccard": 0.7059
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "loo_expected_gap_le_stability",
+            "prior_module": "SocrateAI/RademacherHoeffdingAndStability.lean",
+            "jaccard": 0.225
+          },
+          {
+            "prior_theorem": "dobrushin_factor_bounds",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "jaccard": 0.2
+          },
+          {
+            "prior_theorem": "empRisk_replace_one_diff_bound",
+            "prior_module": "SocrateAI/RademacherHoeffdingAndStability.lean",
+            "jaccard": 0.1967
+          }
+        ],
+        "shared_proof_pattern": "Finset.sum_nonneg + Finset.sum_le_sum + Finset.sum_const + div_le_iff₀ + excess identity (#1)",
+        "neighbour_19_1_verdict": "genuinely different",
+        "neighbour_19_1_concrete_reading": "Top-1 statement match is `donsker_varadhan_attained_by_gibbs` (`0.7059`, `PersistentHomologyAndPACBayes.lean`, pairwise skel Jaccard `0.0545`), sharing generic `Finset`/inequality quantifier syntax; `finset_crc_aug_risk_bounds_and_dominance` (Angelopoulos et al. (ICLR 2024, Sec 2)) Establishes the joint 3-part sandwich 0 <= crcEmpRisk <= crcAugRisk <= B for bounded losses on nonempty Finset s by combining sum bounds with #1."
+      },
+      {
+        "name": "finset_crc_aug_excess_bounds",
+        "classification": "short_lemma_or_corollary",
+        "proof_lines": 8,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "literature_reference": "Angelopoulos et al. (ICLR 2024, Sec 2, Eq 3)",
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "finset_bounded_weights_ess_sandwich",
+            "prior_module": "SocrateAI/FiniteWeightedConformalShift.lean",
+            "jaccard": 0.6667
+          },
+          {
+            "prior_theorem": "finset_universal_safety_margin_gt_one",
+            "prior_module": "SocrateAI/HealthyOrganSafetyMarginAndExclusivity.lean",
+            "jaccard": 0.6667
+          },
+          {
+            "prior_theorem": "dobrushin_factor_bounds",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "jaccard": 0.64
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "linearTranslation_preserves_order",
+            "prior_module": "SocrateAI/ProteomicsAndLineageStratification.lean",
+            "jaccard": 0.2381
+          },
+          {
+            "prior_theorem": "affineCalibration_preserves_order",
+            "prior_module": "SocrateAI/NonTcgaReplicationAndMetabolic.lean",
+            "jaccard": 0.2273
+          },
+          {
+            "prior_theorem": "f4_ageOnly_nonidentifiable_shift",
+            "prior_module": "SocrateAI/IdentifiabilityCerts.lean",
+            "jaccard": 0.2083
+          }
+        ],
+        "shared_proof_pattern": "composition of augmentation excess identity (#1) and [0, B] sandwich (#2) with div_le_div_of_nonneg_right",
+        "neighbour_19_1_verdict": "corollary",
+        "neighbour_19_1_concrete_reading": "Top-1 statement match is `finset_bounded_weights_ess_sandwich` (`0.6667`, `FiniteWeightedConformalShift.lean`, pairwise skel Jaccard `0.1154`), sharing generic `Finset`/inequality quantifier syntax; `finset_crc_aug_excess_bounds` (Angelopoulos et al. (ICLR 2024, Sec 2, Eq 3)) Direct corollary composing #1 and #2 to bound crcExcess inside [0, B / (|s| + 1)]."
+      },
+      {
+        "name": "finset_crc_new_point_le_aug_risk",
+        "classification": "substantive_independent",
+        "proof_lines": 12,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "literature_reference": "Angelopoulos et al. (ICLR 2024, Thm 1 / Eq 3)",
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "finset_clipWeight_total_bounds",
+            "prior_module": "SocrateAI/FiniteWeightedConformalShift.lean",
+            "jaccard": 0.5217
+          },
+          {
+            "prior_theorem": "finset_edge_restr_energy_convex_exact_excess",
+            "prior_module": "SocrateAI/FiniteEdgeSheafDirichletStability.lean",
+            "jaccard": 0.5
+          },
+          {
+            "prior_theorem": "hellingerSq_nonneg_and_symm",
+            "prior_module": "SocrateAI/FDivergenceAndLeCamDuality.lean",
+            "jaccard": 0.5
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "bh_threshold_ge_bonferroni",
+            "prior_module": "SocrateAI/DemeaningAnovaAndFdrBounds.lean",
+            "jaccard": 0.2174
+          },
+          {
+            "prior_theorem": "finite_sample_conformal_ceiling",
+            "prior_module": "SocrateAI/ConformalAndEffectiveDimension.lean",
+            "jaccard": 0.2143
+          },
+          {
+            "prior_theorem": "f4_ageOnly_nonidentifiable_shift",
+            "prior_module": "SocrateAI/IdentifiabilityCerts.lean",
+            "jaccard": 0.2
+          }
+        ],
+        "shared_proof_pattern": "unfolding crcAugRisk + field_simp/ring exact slack identity + div_le_div_of_nonneg_right on L_new <= B",
+        "neighbour_19_1_verdict": "genuinely different",
+        "neighbour_19_1_concrete_reading": "Top-1 statement match is `finset_clipWeight_total_bounds` (`0.5217`, `FiniteWeightedConformalShift.lean`, pairwise skel Jaccard `0.1562`), sharing generic `Finset`/inequality quantifier syntax; `finset_crc_new_point_le_aug_risk` (Angelopoulos et al. (ICLR 2024, Thm 1 / Eq 3)) Formalizes the deterministic new-test-point upper-cap bound (sum + L_new)/(|s|+1) <= crcAugRisk and its exact slack (B - L_new)/(|s|+1) (ICLR 2024, Thm 1 / Eq 3)."
+      },
+      {
+        "name": "finset_crc_adjusted_emp_threshold_iff",
+        "classification": "substantive_independent",
+        "proof_lines": 24,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "literature_reference": "Angelopoulos et al. (ICLR 2024, Thm 1, Eq 3)",
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "first_landscape_bottleneck_stability",
+            "prior_module": "SocrateAI/SimplicialFiltrationAndBottleneckBounds.lean",
+            "jaccard": 0.4762
+          },
+          {
+            "prior_theorem": "finset_anova_ssb_le_sst",
+            "prior_module": "SocrateAI/DemeaningAnovaAndFdrBounds.lean",
+            "jaccard": 0.4583
+          },
+          {
+            "prior_theorem": "finset_demeaned_shift_invariant",
+            "prior_module": "SocrateAI/DemeaningAnovaAndFdrBounds.lean",
+            "jaccard": 0.45
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "finite_sample_conformal_ceiling",
+            "prior_module": "SocrateAI/ConformalAndEffectiveDimension.lean",
+            "jaccard": 0.2812
+          },
+          {
+            "prior_theorem": "bh_threshold_bounds_unit_rank",
+            "prior_module": "SocrateAI/DemeaningAnovaAndFdrBounds.lean",
+            "jaccard": 0.2581
+          },
+          {
+            "prior_theorem": "shannonH_eq_log_card_sub_kl_uniform",
+            "prior_module": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+            "jaccard": 0.2564
+          }
+        ],
+        "shared_proof_pattern": "bidirectional iff via div_le_iff₀ + div_le_div_of_nonneg_right + field_simp/ring algebraic equivalence",
+        "neighbour_19_1_verdict": "genuinely different",
+        "neighbour_19_1_concrete_reading": "Top-1 statement match is `first_landscape_bottleneck_stability` (`0.4762`, `SimplicialFiltrationAndBottleneckBounds.lean`, pairwise skel Jaccard `0.1000`), sharing generic `Finset`/inequality quantifier syntax; `finset_crc_adjusted_emp_threshold_iff` (Angelopoulos et al. (ICLR 2024, Thm 1, Eq 3)) Formalizes the exact if-and-only-if equivalence crcAugRisk <= alpha <-> crcEmpRisk <= alpha - (B - alpha)/|s| (Angelopoulos et al., ICLR 2024, Eq 3)."
+      },
+      {
+        "name": "finset_crc_emp_threshold_implies_new_point_bound",
+        "classification": "short_lemma_or_corollary",
+        "proof_lines": 3,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "literature_reference": "Angelopoulos et al. (ICLR 2024, Thm 1)",
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "finset_ess_cv_identity_and_clipped_wcp_bridge",
+            "prior_module": "SocrateAI/FiniteWeightedConformalShift.lean",
+            "jaccard": 0.4815
+          },
+          {
+            "prior_theorem": "finset_demeaned_shift_invariant",
+            "prior_module": "SocrateAI/DemeaningAnovaAndFdrBounds.lean",
+            "jaccard": 0.4545
+          },
+          {
+            "prior_theorem": "finset_clipWeight_total_bounds",
+            "prior_module": "SocrateAI/FiniteWeightedConformalShift.lean",
+            "jaccard": 0.44
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "notch1_threshold_in_unit_interval",
+            "prior_module": "SocrateAI/CompetitiveExclusion.lean",
+            "jaccard": 0.15
+          },
+          {
+            "prior_theorem": "sublevel_mono_in_threshold",
+            "prior_module": "SocrateAI/SimplicialFiltrationAndBottleneckBounds.lean",
+            "jaccard": 0.15
+          },
+          {
+            "prior_theorem": "coupledGrowth_strictMono",
+            "prior_module": "SocrateAI/EpigeneticClonalCoupling.lean",
+            "jaccard": 0.1429
+          }
+        ],
+        "shared_proof_pattern": "transitivity composition of new-point cap bound (#4) with threshold equivalence (#5)",
+        "neighbour_19_1_verdict": "corollary",
+        "neighbour_19_1_concrete_reading": "Top-1 statement match is `finset_ess_cv_identity_and_clipped_wcp_bridge` (`0.4815`, `FiniteWeightedConformalShift.lean`, pairwise skel Jaccard `0.0323`), sharing generic `Finset`/inequality quantifier syntax; `finset_crc_emp_threshold_implies_new_point_bound` (Angelopoulos et al. (ICLR 2024, Thm 1)) Direct 3-line corollary composing #4 and #5 to deliver the combined deterministic (n + 1)-point step of Angelopoulos et al. (ICLR 2024, Thm 1)."
+      },
+      {
+        "name": "finset_crc_vacuous_below_min_calib_size",
+        "classification": "substantive_independent",
+        "proof_lines": 13,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "literature_reference": "Angelopoulos et al. (ICLR 2024, Sec 2, finite-n feasibility floor)",
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "dobrushin_factor_bounds",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "jaccard": 0.7308
+          },
+          {
+            "prior_theorem": "mhOR_convex_hull",
+            "prior_module": "SocrateAI/GeneralKStratumMH.lean",
+            "jaccard": 0.64
+          },
+          {
+            "prior_theorem": "finset_bounded_weights_ess_sandwich",
+            "prior_module": "SocrateAI/FiniteWeightedConformalShift.lean",
+            "jaccard": 0.6296
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "dP_antagonistic_decomposition",
+            "prior_module": "SocrateAI/F7b_AntagonisticCompetition.lean",
+            "jaccard": 0.1923
+          },
+          {
+            "prior_theorem": "notch1_armor_negative_drift_above_threshold",
+            "prior_module": "SocrateAI/KnownAnswerBenchmarks.lean",
+            "jaccard": 0.1923
+          },
+          {
+            "prior_theorem": "lactateExhaustionIndex_strict_mono_in_export",
+            "prior_module": "SocrateAI/NonTcgaReplicationAndMetabolic.lean",
+            "jaccard": 0.1852
+          }
+        ],
+        "shared_proof_pattern": "Finset.sum_nonneg + lt_div_iff₀ strict impossibility on both crcAugRisk > alpha and negative adjusted threshold",
+        "neighbour_19_1_verdict": "genuinely different",
+        "neighbour_19_1_concrete_reading": "Top-1 statement match is `dobrushin_factor_bounds` (`0.7308`, `CellularSheafAndStrictContraction.lean`, pairwise skel Jaccard `0.1818`), sharing generic `Finset`/inequality quantifier syntax; `finset_crc_vacuous_below_min_calib_size` (Angelopoulos et al. (ICLR 2024, Sec 2, finite-n feasibility floor)) Establishes finite-sample vacuousness: whenever alpha * (|s| + 1) < B, NO non-negative loss family can clear crcAugRisk <= alpha and the adjusted empirical threshold is strictly negative."
+      },
+      {
+        "name": "finset_crc_min_calib_size_necessary_for_feasibility",
+        "classification": "substantive_independent",
+        "proof_lines": 13,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "literature_reference": "Angelopoulos et al. (ICLR 2024, Sec 2, minimum calibration size)",
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "dobrushin_factor_bounds",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "jaccard": 0.6923
+          },
+          {
+            "prior_theorem": "finset_bounded_weights_ess_sandwich",
+            "prior_module": "SocrateAI/FiniteWeightedConformalShift.lean",
+            "jaccard": 0.6538
+          },
+          {
+            "prior_theorem": "finset_ess_cv_identity_and_clipped_wcp_bridge",
+            "prior_module": "SocrateAI/FiniteWeightedConformalShift.lean",
+            "jaccard": 0.6538
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "empRisk_replace_one_coarse_bound",
+            "prior_module": "SocrateAI/RademacherHoeffdingAndStability.lean",
+            "jaccard": 0.1842
+          },
+          {
+            "prior_theorem": "coupledGrowth_strictMono",
+            "prior_module": "SocrateAI/EpigeneticClonalCoupling.lean",
+            "jaccard": 0.1818
+          },
+          {
+            "prior_theorem": "finset_clipped_wcp_attains_finite_cdf_threshold",
+            "prior_module": "SocrateAI/FiniteWeightedConformalShift.lean",
+            "jaccard": 0.1754
+          }
+        ],
+        "shared_proof_pattern": "Finset.sum_nonneg + div_le_iff₀ inversion for B / alpha - 1 <= |s| paired with #5 non-negativity of adjusted threshold",
+        "neighbour_19_1_verdict": "genuinely different",
+        "neighbour_19_1_concrete_reading": "Top-1 statement match is `dobrushin_factor_bounds` (`0.6923`, `CellularSheafAndStrictContraction.lean`, pairwise skel Jaccard `0.1538`), sharing generic `Finset`/inequality quantifier syntax; `finset_crc_min_calib_size_necessary_for_feasibility` (Angelopoulos et al. (ICLR 2024, Sec 2, minimum calibration size)) Establishes the necessary minimum calibration sample size B / alpha - 1 <= |s| and non-negative adjusted threshold required for non-vacuous risk control."
+      },
+      {
+        "name": "finset_crc_threshold_gap_antitone_in_n",
+        "classification": "short_lemma_or_corollary",
+        "proof_lines": 9,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "literature_reference": "Angelopoulos et al. (ICLR 2024, Sec 2, Eq 3)",
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "boundary_inward_W",
+            "prior_module": "SocrateAI/F7b_AntagonisticCompetition.lean",
+            "jaccard": 0.5556
+          },
+          {
+            "prior_theorem": "zero_wildtype_edge_exclusion",
+            "prior_module": "SocrateAI/CompetitiveExclusion.lean",
+            "jaccard": 0.5556
+          },
+          {
+            "prior_theorem": "missingPanelGene_underestimates_joint_rate",
+            "prior_module": "SocrateAI/NonTcgaReplicationAndMetabolic.lean",
+            "jaccard": 0.5455
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "metaAuroc_twoCohort_convex_bounds",
+            "prior_module": "SocrateAI/ProteomicsAndLineageStratification.lean",
+            "jaccard": 0.2174
+          },
+          {
+            "prior_theorem": "organ_share_bounds",
+            "prior_module": "SocrateAI/OrgaGemmaGraph.lean",
+            "jaccard": 0.2174
+          },
+          {
+            "prior_theorem": "pooledCrossConsortium_pos_and_bounded",
+            "prior_module": "SocrateAI/NonTcgaReplicationAndMetabolic.lean",
+            "jaccard": 0.1923
+          }
+        ],
+        "shared_proof_pattern": "Nat.cast_pos/Nat.cast_le + div_nonneg + div_le_div_iff₀ + mul_le_mul_of_nonneg_left",
+        "neighbour_19_1_verdict": "genuinely different",
+        "neighbour_19_1_concrete_reading": "Top-1 statement match is `boundary_inward_W` (`0.5556`, `F7b_AntagonisticCompetition.lean`, pairwise skel Jaccard `0.1250`), sharing generic `Finset`/inequality quantifier syntax; `finset_crc_threshold_gap_antitone_in_n` (Angelopoulos et al. (ICLR 2024, Sec 2, Eq 3)) Shows the conservative threshold shrinkage (B - alpha) / n is non-negative and weakly decreasing in calibration sample size n for alpha <= B."
+      },
+      {
+        "name": "finset_crc_monotone_nested_risk_gap",
+        "classification": "substantive_independent",
+        "proof_lines": 13,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "literature_reference": "Bates et al. (JACM 2021, Sec 2) & Angelopoulos et al. (ICLR 2024, Thm 1)",
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "convex_diffusion_oscillation_contraction",
+            "prior_module": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+            "jaccard": 0.5769
+          },
+          {
+            "prior_theorem": "dobrushin_factor_bounds",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "jaccard": 0.5714
+          },
+          {
+            "prior_theorem": "dobrushin_pair_diff_bound",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "jaccard": 0.5714
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "gpPostVar_precision_additivity",
+            "prior_module": "SocrateAI/OptimalTransportBrierAndGPUCB.lean",
+            "jaccard": 0.2222
+          },
+          {
+            "prior_theorem": "csiszarKL_fenchel_variational_bound",
+            "prior_module": "SocrateAI/FDivergenceAndLeCamDuality.lean",
+            "jaccard": 0.2051
+          },
+          {
+            "prior_theorem": "weightedCoverage_miscoverage_union_bound",
+            "prior_module": "SocrateAI/ConformalAndEffectiveDimension.lean",
+            "jaccard": 0.2051
+          }
+        ],
+        "shared_proof_pattern": "Finset.sum_le_sum + field_simp/ring exact risk difference + div_le_div_of_nonneg_right",
+        "neighbour_19_1_verdict": "genuinely different",
+        "neighbour_19_1_concrete_reading": "Top-1 statement match is `convex_diffusion_oscillation_contraction` (`0.5769`, `GraphLaplacianAndHodgeBoundary.lean`, pairwise skel Jaccard `0.0571`), sharing generic `Finset`/inequality quantifier syntax; `finset_crc_monotone_nested_risk_gap` (Bates et al. (JACM 2021, Sec 2) & Angelopoulos et al. (ICLR 2024, Thm 1)) Formalizes pointwise threshold monotonicity of crcAugRisk along nested non-increasing loss families together with the exact risk-reduction identity."
+      },
+      {
+        "name": "finset_crc_feasibility_persistence_monotone",
+        "classification": "short_lemma_or_corollary",
+        "proof_lines": 3,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "literature_reference": "Bates et al. (JACM 2021, Sec 2) & Angelopoulos et al. (ICLR 2024, Sec 2)",
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "laplacianQuad_mono_weights",
+            "prior_module": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+            "jaccard": 0.6471
+          },
+          {
+            "prior_theorem": "finset_edge_restr_energy_nonneg",
+            "prior_module": "SocrateAI/FiniteEdgeSheafDirichletStability.lean",
+            "jaccard": 0.6111
+          },
+          {
+            "prior_theorem": "laplacianQuad_nonneg",
+            "prior_module": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+            "jaccard": 0.6111
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "organotropism_simplex_dest_flux_bounds",
+            "prior_module": "SocrateAI/MultiOrganMetastasis.lean",
+            "jaccard": 0.2105
+          },
+          {
+            "prior_theorem": "laplacianQuad_mono_weights",
+            "prior_module": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+            "jaccard": 0.1765
+          },
+          {
+            "prior_theorem": "finset_edge_joint_weight_signal_stability",
+            "prior_module": "SocrateAI/FiniteEdgeSheafDirichletStability.lean",
+            "jaccard": 0.1739
+          }
+        ],
+        "shared_proof_pattern": "transitivity composition of nested threshold monotonicity (#10) with feasibility hypothesis",
+        "neighbour_19_1_verdict": "corollary",
+        "neighbour_19_1_concrete_reading": "Top-1 statement match is `laplacianQuad_mono_weights` (`0.6471`, `GraphLaplacianAndHodgeBoundary.lean`, pairwise skel Jaccard `0.1765`), sharing generic `Finset`/inequality quantifier syntax; `finset_crc_feasibility_persistence_monotone` (Bates et al. (JACM 2021, Sec 2) & Angelopoulos et al. (ICLR 2024, Sec 2)) Direct 3-line corollary of #10 establishing that feasibility at lam₁ persists to every larger threshold lam₂ >= lam₁."
+      },
+      {
+        "name": "finset_crc_cap_sensitivity_exact",
+        "classification": "short_lemma_or_corollary",
+        "proof_lines": 8,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "literature_reference": "original_finite_sum_extension (Angelopoulos et al. ICLR 2024 cap-B sensitivity)",
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "finset_demeaned_shift_invariant",
+            "prior_module": "SocrateAI/DemeaningAnovaAndFdrBounds.lean",
+            "jaccard": 0.55
+          },
+          {
+            "prior_theorem": "finset_edge_restr_energy_convex_exact_excess",
+            "prior_module": "SocrateAI/FiniteEdgeSheafDirichletStability.lean",
+            "jaccard": 0.5
+          },
+          {
+            "prior_theorem": "dobrushin_factor_bounds",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "jaccard": 0.4815
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "mcdiarmid_sum_sq_sensitivity_eq",
+            "prior_module": "SocrateAI/RademacherHoeffdingAndStability.lean",
+            "jaccard": 0.2857
+          },
+          {
+            "prior_theorem": "bistable_growth_gap_attractors_exact",
+            "prior_module": "SocrateAI/F8_JacobianStability.lean",
+            "jaccard": 0.2778
+          },
+          {
+            "prior_theorem": "bistable_growth_gap_exact",
+            "prior_module": "SocrateAI/F8_JacobianStability.lean",
+            "jaccard": 0.2778
+          }
+        ],
+        "shared_proof_pattern": "unfolding crcAugRisk/crcThresholdGap + field_simp + ring on denominators (|s| + 1) and |s|",
+        "neighbour_19_1_verdict": "genuinely different",
+        "neighbour_19_1_concrete_reading": "Top-1 statement match is `finset_demeaned_shift_invariant` (`0.5500`, `DemeaningAnovaAndFdrBounds.lean`, pairwise skel Jaccard `0.2381`), sharing generic `Finset`/inequality quantifier syntax; `finset_crc_cap_sensitivity_exact` (original_finite_sum_extension (Angelopoulos et al. ICLR 2024 cap-B sensitivity)) Gives the exact linear sensitivity of both crcAugRisk (slope 1/(|s|+1)) and crcThresholdGap (slope 1/|s|) with respect to the loss cap B."
+      },
+      {
+        "name": "finset_crc_affine_scale_equivariance",
+        "classification": "short_lemma_or_corollary",
+        "proof_lines": 7,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "literature_reference": "original_finite_sum_extension (scale equivariance of ICLR 2024 Eq 3)",
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "finset_demeaned_shift_invariant",
+            "prior_module": "SocrateAI/DemeaningAnovaAndFdrBounds.lean",
+            "jaccard": 0.5263
+          },
+          {
+            "prior_theorem": "finset_mh_scale_invariant",
+            "prior_module": "SocrateAI/MantelHaenszelAndGlobalFdrBounds.lean",
+            "jaccard": 0.5263
+          },
+          {
+            "prior_theorem": "finset_clipWeight_total_bounds",
+            "prior_module": "SocrateAI/FiniteWeightedConformalShift.lean",
+            "jaccard": 0.5
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "mcdiarmid_sum_sq_sensitivity_eq",
+            "prior_module": "SocrateAI/RademacherHoeffdingAndStability.lean",
+            "jaccard": 0.2727
+          },
+          {
+            "prior_theorem": "effDim_uniform_eq_card",
+            "prior_module": "SocrateAI/ConformalAndEffectiveDimension.lean",
+            "jaccard": 0.2143
+          },
+          {
+            "prior_theorem": "bistable_growth_gap_attractors_exact",
+            "prior_module": "SocrateAI/F8_JacobianStability.lean",
+            "jaccard": 0.2
+          }
+        ],
+        "shared_proof_pattern": "Finset.mul_sum + field_simp joint homogeneity of crcAugRisk and crcThresholdGap",
+        "neighbour_19_1_verdict": "genuinely different",
+        "neighbour_19_1_concrete_reading": "Top-1 statement match is `finset_demeaned_shift_invariant` (`0.5263`, `DemeaningAnovaAndFdrBounds.lean`, pairwise skel Jaccard `0.1739`), sharing generic `Finset`/inequality quantifier syntax; `finset_crc_affine_scale_equivariance` (original_finite_sum_extension (scale equivariance of ICLR 2024 Eq 3)) Establishes exact joint scale equivariance of crcAugRisk and crcThresholdGap under simultaneous rescaling (L, B, alpha) -> (c*L, c*B, c*alpha)."
+      },
+      {
+        "name": "finset_crc_uniform_loss_perturbation_bound",
+        "classification": "substantive_independent",
+        "proof_lines": 21,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "literature_reference": "original_finite_sum_extension (uniform pointwise loss stability)",
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "finset_edge_restr_energy_signal_perturb_abs",
+            "prior_module": "SocrateAI/FiniteEdgeSheafDirichletStability.lean",
+            "jaccard": 0.6538
+          },
+          {
+            "prior_theorem": "finset_restr_map_perturb_abs_param",
+            "prior_module": "SocrateAI/FiniteEdgeSheafDirichletStability.lean",
+            "jaccard": 0.6296
+          },
+          {
+            "prior_theorem": "finset_edge_weight_multiplicative_stability",
+            "prior_module": "SocrateAI/FiniteEdgeSheafDirichletStability.lean",
+            "jaccard": 0.6154
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "empRisk_replace_one_diff_bound",
+            "prior_module": "SocrateAI/RademacherHoeffdingAndStability.lean",
+            "jaccard": 0.2857
+          },
+          {
+            "prior_theorem": "finset_demeaned_sum_zero",
+            "prior_module": "SocrateAI/DemeaningAnovaAndFdrBounds.lean",
+            "jaccard": 0.2353
+          },
+          {
+            "prior_theorem": "mcdiarmid_sum_sq_sensitivity_eq",
+            "prior_module": "SocrateAI/RademacherHoeffdingAndStability.lean",
+            "jaccard": 0.2286
+          }
+        ],
+        "shared_proof_pattern": "Finset.sum_sub_distrib + abs_div + Finset.abs_sum_le_sum_abs + Finset.sum_le_sum + Finset.sum_const",
+        "neighbour_19_1_verdict": "genuinely different",
+        "neighbour_19_1_concrete_reading": "Top-1 statement match is `finset_edge_restr_energy_signal_perturb_abs` (`0.6538`, `FiniteEdgeSheafDirichletStability.lean`, pairwise skel Jaccard `0.1000`), sharing generic `Finset`/inequality quantifier syntax; `finset_crc_uniform_loss_perturbation_bound` (original_finite_sum_extension (uniform pointwise loss stability)) Establishes strict Lipschitz contraction (|s| / (|s| + 1)) * eps for crcAugRisk under uniform pointwise loss perturbations |L₁ - L₂| <= eps."
+      },
+      {
+        "name": "finset_crc_l1_loss_perturbation_bound",
+        "classification": "substantive_independent",
+        "proof_lines": 13,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "literature_reference": "original_finite_sum_extension (L1 calibration-set loss stability)",
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "empRisk_replace_one_diff_bound",
+            "prior_module": "SocrateAI/RademacherHoeffdingAndStability.lean",
+            "jaccard": 0.5185
+          },
+          {
+            "prior_theorem": "empRisk_replace_one_coarse_bound",
+            "prior_module": "SocrateAI/RademacherHoeffdingAndStability.lean",
+            "jaccard": 0.5
+          },
+          {
+            "prior_theorem": "finset_edge_restr_energy_signal_perturb_abs",
+            "prior_module": "SocrateAI/FiniteEdgeSheafDirichletStability.lean",
+            "jaccard": 0.5
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "empRisk_replace_one_diff_bound",
+            "prior_module": "SocrateAI/RademacherHoeffdingAndStability.lean",
+            "jaccard": 0.2308
+          },
+          {
+            "prior_theorem": "finset_demeaned_sum_zero",
+            "prior_module": "SocrateAI/DemeaningAnovaAndFdrBounds.lean",
+            "jaccard": 0.2143
+          },
+          {
+            "prior_theorem": "csiszarKL_eq_discKL_of_equal_mass",
+            "prior_module": "SocrateAI/FDivergenceAndLeCamDuality.lean",
+            "jaccard": 0.2059
+          }
+        ],
+        "shared_proof_pattern": "Finset.sum_sub_distrib + abs_div + Finset.abs_sum_le_sum_abs + div_le_div_of_nonneg_right",
+        "neighbour_19_1_verdict": "genuinely different",
+        "neighbour_19_1_concrete_reading": "Top-1 statement match is `empRisk_replace_one_diff_bound` (`0.5185`, `RademacherHoeffdingAndStability.lean`, pairwise skel Jaccard `0.2308`), sharing generic `Finset`/inequality quantifier syntax; `finset_crc_l1_loss_perturbation_bound` (original_finite_sum_extension (L1 calibration-set loss stability)) Bounds |crcAugRisk L₁ - crcAugRisk L₂| by the total L1 loss discrepancy crcWeightedLossDiff / (|s| + 1) across calibration points."
+      },
+      {
+        "name": "finset_crc_perturbed_feasibility_transfer",
+        "classification": "substantive_independent",
+        "proof_lines": 21,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "literature_reference": "original_finite_sum_extension (joint (L, B) perturbed risk-control feasibility transfer)",
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "finset_clipWeight_total_bounds",
+            "prior_module": "SocrateAI/FiniteWeightedConformalShift.lean",
+            "jaccard": 0.5
+          },
+          {
+            "prior_theorem": "empRisk_replace_one_diff_bound",
+            "prior_module": "SocrateAI/RademacherHoeffdingAndStability.lean",
+            "jaccard": 0.4815
+          },
+          {
+            "prior_theorem": "finset_ess_cv_identity_and_clipped_wcp_bridge",
+            "prior_module": "SocrateAI/FiniteWeightedConformalShift.lean",
+            "jaccard": 0.48
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "wLap_dirichlet_bilinear",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "jaccard": 0.2667
+          },
+          {
+            "prior_theorem": "dirichlet_energy_eq_half_laplacianQuad",
+            "prior_module": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+            "jaccard": 0.2581
+          },
+          {
+            "prior_theorem": "ols_residual_orthogonality_iff",
+            "prior_module": "SocrateAI/VarianceMatchedResidualAndTruncationBounds.lean",
+            "jaccard": 0.2581
+          }
+        ],
+        "shared_proof_pattern": "abs_sub_comm via Finset.sum_congr + L1 stability (#15) + cap-B exact split + linarith",
+        "neighbour_19_1_verdict": "genuinely different",
+        "neighbour_19_1_concrete_reading": "Top-1 statement match is `finset_clipWeight_total_bounds` (`0.5000`, `FiniteWeightedConformalShift.lean`, pairwise skel Jaccard `0.1053`), sharing generic `Finset`/inequality quantifier syntax; `finset_crc_perturbed_feasibility_transfer` (original_finite_sum_extension (joint (L, B) perturbed risk-control feasibility transfer)) Transfers feasibility crcAugRisk(L₁, B₁) <= alpha to perturbed (L₂, B₂) with explicit additive slack (crcWeightedLossDiff + B₂ - B₁) / (|s| + 1)."
+      },
+      {
+        "name": "finset_crc_convex_mixture_feasibility",
+        "classification": "substantive_independent",
+        "proof_lines": 16,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "literature_reference": "original_finite_sum_extension (multi-loss convex risk mixture)",
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "finset_edge_restr_energy_convex_exact_excess",
+            "prior_module": "SocrateAI/FiniteEdgeSheafDirichletStability.lean",
+            "jaccard": 0.619
+          },
+          {
+            "prior_theorem": "variance_matched_diff_signs",
+            "prior_module": "SocrateAI/VarianceMatchedResidualAndTruncationBounds.lean",
+            "jaccard": 0.619
+          },
+          {
+            "prior_theorem": "convex_diffusion_oscillation_contraction",
+            "prior_module": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+            "jaccard": 0.5833
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "finset_paired_energy_le_twice_sum",
+            "prior_module": "SocrateAI/PairedWilcoxonAndExhaustionBounds.lean",
+            "jaccard": 0.25
+          },
+          {
+            "prior_theorem": "dirichlet_energy_eq_half_laplacianQuad",
+            "prior_module": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+            "jaccard": 0.2333
+          },
+          {
+            "prior_theorem": "ridge_primal_dual_representer_bridge",
+            "prior_module": "SocrateAI/SpectralPerturbationAndRKHS.lean",
+            "jaccard": 0.225
+          }
+        ],
+        "shared_proof_pattern": "Finset.sum_add_distrib + Finset.mul_sum + field_simp/ring + mul_le_mul_of_nonneg_left convex combination",
+        "neighbour_19_1_verdict": "genuinely different",
+        "neighbour_19_1_concrete_reading": "Top-1 statement match is `finset_edge_restr_energy_convex_exact_excess` (`0.6190`, `FiniteEdgeSheafDirichletStability.lean`, pairwise skel Jaccard `0.1429`), sharing generic `Finset`/inequality quantifier syntax; `finset_crc_convex_mixture_feasibility` (original_finite_sum_extension (multi-loss convex risk mixture)) Establishes exact linearity and joint risk-target feasibility preservation for convex mixtures t*(L₁, B₁) + (1 - t)*(L₂, B₂) with t in [0, 1]."
+      },
+      {
+        "name": "finset_crc_disjoint_strata_aug_pooling_advantage",
+        "classification": "substantive_independent",
+        "proof_lines": 22,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "literature_reference": "original_finite_sum_extension (disjoint-strata pooling vs stratified cap overhead)",
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "empRisk_replace_one_diff_bound",
+            "prior_module": "SocrateAI/RademacherHoeffdingAndStability.lean",
+            "jaccard": 0.5862
+          },
+          {
+            "prior_theorem": "finset_edge_partition_additivity",
+            "prior_module": "SocrateAI/FiniteEdgeSheafDirichletStability.lean",
+            "jaccard": 0.5652
+          },
+          {
+            "prior_theorem": "convex_diffusion_oscillation_contraction",
+            "prior_module": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+            "jaccard": 0.5185
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "ezh2Suppression_lowers_antigen_presentation",
+            "prior_module": "SocrateAI/StratifiedSimpsonAndClockInvariants.lean",
+            "jaccard": 0.2069
+          },
+          {
+            "prior_theorem": "enpp1_cgamp_degradation_lowers_sting_signal",
+            "prior_module": "SocrateAI/DisruptiveOncologyFrontiers.lean",
+            "jaccard": 0.2
+          },
+          {
+            "prior_theorem": "h64_strict_mono_in_x",
+            "prior_module": "SocrateAI/FibonacciTop3.lean",
+            "jaccard": 0.1935
+          }
+        ],
+        "shared_proof_pattern": "Finset.sum_union + Finset.card_union_of_disjoint + field_simp/ring exact pooling identity + div_le_div_of_nonneg_right",
+        "neighbour_19_1_verdict": "genuinely different",
+        "neighbour_19_1_concrete_reading": "Top-1 statement match is `empRisk_replace_one_diff_bound` (`0.5862`, `RademacherHoeffdingAndStability.lean`, pairwise skel Jaccard `0.1379`), sharing generic `Finset`/inequality quantifier syntax; `finset_crc_disjoint_strata_aug_pooling_advantage` (original_finite_sum_extension (disjoint-strata pooling vs stratified cap overhead)) Shows pooling two disjoint calibration strata s₁, s₂ saves one full cap penalty B / (|s₁| + |s₂| + 1) relative to the (n_k + 1)-weighted stratum average."
+      },
+      {
+        "name": "finset_crc_single_point_deletion_emp_bound",
+        "classification": "substantive_independent",
+        "proof_lines": 37,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "literature_reference": "original_finite_sum_extension (leave-one-out empirical risk stability)",
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "empRisk_replace_one_diff_bound",
+            "prior_module": "SocrateAI/RademacherHoeffdingAndStability.lean",
+            "jaccard": 0.6
+          },
+          {
+            "prior_theorem": "empRisk_replace_one_coarse_bound",
+            "prior_module": "SocrateAI/RademacherHoeffdingAndStability.lean",
+            "jaccard": 0.5862
+          },
+          {
+            "prior_theorem": "effDim_ge_one",
+            "prior_module": "SocrateAI/ConformalAndEffectiveDimension.lean",
+            "jaccard": 0.5714
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "empRisk_replace_one_diff_bound",
+            "prior_module": "SocrateAI/RademacherHoeffdingAndStability.lean",
+            "jaccard": 0.3788
+          },
+          {
+            "prior_theorem": "finset_bounded_weights_ess_sandwich",
+            "prior_module": "SocrateAI/FiniteWeightedConformalShift.lean",
+            "jaccard": 0.1867
+          },
+          {
+            "prior_theorem": "gpucb_cumulative_regret_sq_bound",
+            "prior_module": "SocrateAI/OptimalTransportBrierAndGPUCB.lean",
+            "jaccard": 0.1791
+          }
+        ],
+        "shared_proof_pattern": "Finset.card_erase_of_mem + Finset.sum_erase_add + field_simp/ring + abs_div + abs_le + nlinarith",
+        "neighbour_19_1_verdict": "genuinely different",
+        "neighbour_19_1_concrete_reading": "Top-1 statement match is `empRisk_replace_one_diff_bound` (`0.6000`, `RademacherHoeffdingAndStability.lean`, pairwise skel Jaccard `0.3788`), sharing generic `Finset`/inequality quantifier syntax; `finset_crc_single_point_deletion_emp_bound` (original_finite_sum_extension (leave-one-out empirical risk stability)) Establishes exact leave-one-out deletion stability |crcEmpRisk (s.erase j) - crcEmpRisk s| <= B / (|s| - 1) for |s| >= 2 and losses in [0, B]."
+      },
+      {
+        "name": "finset_crc_single_point_insertion_aug_bound",
+        "classification": "substantive_independent",
+        "proof_lines": 32,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "literature_reference": "original_finite_sum_extension (single-point insertion augmented risk stability)",
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "empRisk_replace_one_coarse_bound",
+            "prior_module": "SocrateAI/RademacherHoeffdingAndStability.lean",
+            "jaccard": 0.5667
+          },
+          {
+            "prior_theorem": "finset_bounded_weights_ess_sandwich",
+            "prior_module": "SocrateAI/FiniteWeightedConformalShift.lean",
+            "jaccard": 0.5333
+          },
+          {
+            "prior_theorem": "empRisk_replace_one_diff_bound",
+            "prior_module": "SocrateAI/RademacherHoeffdingAndStability.lean",
+            "jaccard": 0.5312
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "empRisk_replace_one_diff_bound",
+            "prior_module": "SocrateAI/RademacherHoeffdingAndStability.lean",
+            "jaccard": 0.2857
+          },
+          {
+            "prior_theorem": "finset_wcp_uniform_weights_reduction",
+            "prior_module": "SocrateAI/FiniteWeightedConformalShift.lean",
+            "jaccard": 0.2
+          },
+          {
+            "prior_theorem": "gpucb_cumulative_regret_sq_bound",
+            "prior_module": "SocrateAI/OptimalTransportBrierAndGPUCB.lean",
+            "jaccard": 0.1897
+          }
+        ],
+        "shared_proof_pattern": "Finset.sum_insert + Finset.card_insert_of_notMem + field_simp/ring + abs_div + abs_le + nlinarith",
+        "neighbour_19_1_verdict": "genuinely different",
+        "neighbour_19_1_concrete_reading": "Top-1 statement match is `empRisk_replace_one_coarse_bound` (`0.5667`, `RademacherHoeffdingAndStability.lean`, pairwise skel Jaccard `0.0370`), sharing generic `Finset`/inequality quantifier syntax; `finset_crc_single_point_insertion_aug_bound` (original_finite_sum_extension (single-point insertion augmented risk stability)) Establishes exact single-point insertion stability |crcAugRisk (insert j s) - crcAugRisk s| <= B / (|s| + 2) for j not in s and losses in [0, B]."
+      }
+    ]
+  },
+  "kernel_controls": [
+    {
+      "control_id": "KC1_reject_deliberate_sorry_axiom",
+      "description": "Verify Lean kernel emits sorryAx on a deliberate placeholder proof",
+      "expected": "detects_sorryAx",
+      "observed_exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 12.649
+    },
+    {
+      "control_id": "KC2_reject_reversed_inequality",
+      "description": "Verify Lean kernel rejects reversed new-point risk inequality on crcAugRisk",
+      "expected": "nonzero_exit",
+      "observed_exit_code": 1,
+      "passed": true,
+      "elapsed_seconds": 12.371
+    },
+    {
+      "control_id": "KC3_reject_missing_pos_alpha_hyp",
+      "description": "Verify Lean kernel rejects minimum calibration size bound when 0 < alpha is omitted",
+      "expected": "nonzero_exit",
+      "observed_exit_code": 1,
+      "passed": true,
+      "elapsed_seconds": 12.336
+    },
+    {
+      "control_id": "KC4_accept_true_theorem_standard_axioms",
+      "description": "Verify Lean kernel compiles real Module #46 theorem and prints only standard axioms",
+      "expected": "zero_exit_standard_axioms",
+      "observed_exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 11.377
+    }
+  ],
+  "modules_audit": [
+    {
+      "module_file": "SocrateAI/AgirResponseAndAttribution.lean",
+      "origin_status": "merged_main_d61",
+      "merged_origin_package": "merged_main_d61",
+      "byte_identical_to_prior": true,
+      "sha256": "4f9903778b2ebe46f823c59a8d861c97048f875237a05aa0b513ab87edbfff54",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 2,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 6.043,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/BreakthroughTriadProofs.lean",
+      "origin_status": "merged_main_d45",
+      "merged_origin_package": "merged_main_d45",
+      "byte_identical_to_prior": true,
+      "sha256": "fca9006ad19bfd2a79a45087e60611812022609690b21d668dd43cec1d230467",
+      "public_theorems_and_lemmas_declared": 18,
+      "public_theorems_and_lemmas_checked": 18,
+      "public_definitions_declared": 3,
+      "theorems_declared": 18,
+      "theorems_checked": 18,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.631,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/CEGIS_GateSoundness.lean",
+      "origin_status": "merged_main_d25",
+      "merged_origin_package": "merged_main_d25",
+      "byte_identical_to_prior": true,
+      "sha256": "61318b302af9748c655e4865f0d3e3985024b75287fcdf9b2d0219bc5dfda46d",
+      "public_theorems_and_lemmas_declared": 8,
+      "public_theorems_and_lemmas_checked": 8,
+      "public_definitions_declared": 1,
+      "theorems_declared": 8,
+      "theorems_checked": 8,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.46,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/CellularSheafAndStrictContraction.lean",
+      "origin_status": "merged_main_d101",
+      "merged_origin_package": "merged_main_d101",
+      "byte_identical_to_prior": true,
+      "sha256": "0aaaa270d3d607a14757beb7eb754e87a7a55774d02f7713b08f559e4c360d3d",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 12,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 7.432,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/CompetitiveExclusion.lean",
+      "origin_status": "merged_main_d21",
+      "merged_origin_package": "merged_main_d21",
+      "byte_identical_to_prior": true,
+      "sha256": "396b488686b1534bc7f165f125ea39f432612b9f2a0c0f946ff6a904a84cc2ed",
+      "public_theorems_and_lemmas_declared": 7,
+      "public_theorems_and_lemmas_checked": 7,
+      "public_definitions_declared": 3,
+      "theorems_declared": 7,
+      "theorems_checked": 7,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 1,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.589,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/ConformalAndEffectiveDimension.lean",
+      "origin_status": "merged_main_d105",
+      "merged_origin_package": "merged_main_d105",
+      "byte_identical_to_prior": true,
+      "sha256": "dbb6820e8220d1a1dc0a1219fbbfd89d1ac67f2a267e87af22c1d81398550d97",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 7,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 13.653,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/DemeaningAnovaAndFdrBounds.lean",
+      "origin_status": "merged_main_d69",
+      "merged_origin_package": "merged_main_d69",
+      "byte_identical_to_prior": true,
+      "sha256": "abc15fdec723e49b81cdc433ad50246da5e7bf44d29d7cb046b0f7248459661a",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 1,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.09,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/DisruptiveOncologyFrontiers.lean",
+      "origin_status": "merged_main_d49",
+      "merged_origin_package": "merged_main_d49",
+      "byte_identical_to_prior": true,
+      "sha256": "c3d0f1acb067f1fb748e3b360de94b8ac5ab14d69310fdf0bdad0051f832f144",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 4,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.275,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/EmpiricalFalsificationBridge.lean",
+      "origin_status": "merged_main_d38",
+      "merged_origin_package": "merged_main_d38",
+      "byte_identical_to_prior": true,
+      "sha256": "92418f8df9d8c1b01cbf30aab4d89cbc702c1490b37c841206c8502b10d80c1b",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 5,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.985,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/EpigeneticClonalCoupling.lean",
+      "origin_status": "merged_main_d21",
+      "merged_origin_package": "merged_main_d21",
+      "byte_identical_to_prior": true,
+      "sha256": "130096456ec5a83503dc4a925b28b13d68f989ce9b51a6e4ac046cc372d03ef8",
+      "public_theorems_and_lemmas_declared": 9,
+      "public_theorems_and_lemmas_checked": 9,
+      "public_definitions_declared": 7,
+      "theorems_declared": 9,
+      "theorems_checked": 9,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 8.396,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/F1_NicheDecel.lean",
+      "origin_status": "merged_main_d17",
+      "merged_origin_package": "merged_main_d17",
+      "byte_identical_to_prior": true,
+      "sha256": "b6be23da802b441bdf9052d25bb5f993ec1aaf742c2416147af6b08adda8b23c",
+      "public_theorems_and_lemmas_declared": 7,
+      "public_theorems_and_lemmas_checked": 7,
+      "public_definitions_declared": 3,
+      "theorems_declared": 7,
+      "theorems_checked": 7,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.394,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/F4_PairedMeth.lean",
+      "origin_status": "merged_main_d17",
+      "merged_origin_package": "merged_main_d17",
+      "byte_identical_to_prior": true,
+      "sha256": "073d4a070e2af7a0dba377fa1351d4656e70b65929cae7a80c6595924e389b27",
+      "public_theorems_and_lemmas_declared": 7,
+      "public_theorems_and_lemmas_checked": 7,
+      "public_definitions_declared": 2,
+      "theorems_declared": 7,
+      "theorems_checked": 7,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 4.654,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/F6_WithinStratum.lean",
+      "origin_status": "merged_main_d17",
+      "merged_origin_package": "merged_main_d17",
+      "byte_identical_to_prior": true,
+      "sha256": "588ab6c607368f29e8b9a267b504999c9fa1ecfe8f178ef084017b7654a242cc",
+      "public_theorems_and_lemmas_declared": 8,
+      "public_theorems_and_lemmas_checked": 8,
+      "public_definitions_declared": 2,
+      "theorems_declared": 8,
+      "theorems_checked": 8,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 4.5,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/F7b_AntagonisticCompetition.lean",
+      "origin_status": "merged_main_d17",
+      "merged_origin_package": "merged_main_d17",
+      "byte_identical_to_prior": true,
+      "sha256": "dc671fc500f4d42080c749b3e923bb48059b13ae346cb09e50a4c5125bb96f04",
+      "public_theorems_and_lemmas_declared": 6,
+      "public_theorems_and_lemmas_checked": 6,
+      "public_definitions_declared": 5,
+      "theorems_declared": 6,
+      "theorems_checked": 6,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 1,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 4.411,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/F8_JacobianStability.lean",
+      "origin_status": "merged_main_d25",
+      "merged_origin_package": "merged_main_d25",
+      "byte_identical_to_prior": true,
+      "sha256": "588543c879e2570085176615a8c6965c9af76871755a1b1adcb24e070a164397",
+      "public_theorems_and_lemmas_declared": 14,
+      "public_theorems_and_lemmas_checked": 14,
+      "public_definitions_declared": 23,
+      "theorems_declared": 14,
+      "theorems_checked": 14,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 4.992,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/FDivergenceAndLeCamDuality.lean",
+      "origin_status": "merged_main_d121",
+      "merged_origin_package": "merged_main_d121",
+      "byte_identical_to_prior": true,
+      "sha256": "ab5f61f11652115aa830d11eec7eb0b2043a43df75129899016653593c01587a",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 6,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 15.778,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/FibonacciTop3.lean",
+      "origin_status": "merged_main_d35",
+      "merged_origin_package": "merged_main_d35",
+      "byte_identical_to_prior": true,
+      "sha256": "6c4daee126b31a44cb7cd715ecdc4f79c27a19c37ce2db322f4bfc9fc8311fe4",
+      "public_theorems_and_lemmas_declared": 22,
+      "public_theorems_and_lemmas_checked": 22,
+      "public_definitions_declared": 3,
+      "theorems_declared": 22,
+      "theorems_checked": 22,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 7.44,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/FiniteConformalRiskControl.lean",
+      "origin_status": "new_d141",
+      "merged_origin_package": null,
+      "byte_identical_to_prior": null,
+      "sha256": "bfa8e2507f64e33f598839eba8da7dea39648b91ba47bc9c3a3fd981f7f59606",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 6,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": [],
+      "compile_seconds": 17.88,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/FiniteEdgeSheafDirichletStability.lean",
+      "origin_status": "merged_main_d133",
+      "merged_origin_package": "merged_main_d133",
+      "byte_identical_to_prior": true,
+      "sha256": "6cabef24512d82e39bb9c81e01baf694b6a9911aa9fd9946b476d8e989575c9e",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 7,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 17.375,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/FiniteOnlineACIRecurrenceDrift.lean",
+      "origin_status": "merged_main_d137",
+      "merged_origin_package": "merged_main_d137",
+      "byte_identical_to_prior": true,
+      "sha256": "37d675bb579fb435d0e8af3564585283c587ab514e55d027972a070c5a2c9cd8",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 7,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 6.053,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/FiniteWeightedConformalShift.lean",
+      "origin_status": "merged_main_d129",
+      "merged_origin_package": "merged_main_d129",
+      "byte_identical_to_prior": true,
+      "sha256": "901ef167db7b24da0959a35926f3b3b0573d5f48787972db3f8a16d5fe4bc324",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 6,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 6.645,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/GeneralKStratumMH.lean",
+      "origin_status": "merged_main_d25",
+      "merged_origin_package": "merged_main_d25",
+      "byte_identical_to_prior": true,
+      "sha256": "c02244068dbec1f0b7ec7fe31d921e8cbfa1a248d98b3730a007331c6bcf622d",
+      "public_theorems_and_lemmas_declared": 9,
+      "public_theorems_and_lemmas_checked": 9,
+      "public_definitions_declared": 4,
+      "theorems_declared": 9,
+      "theorems_checked": 9,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 4.709,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/GeneticsAncestryPGx.lean",
+      "origin_status": "merged_main_d31",
+      "merged_origin_package": "merged_main_d31",
+      "byte_identical_to_prior": true,
+      "sha256": "2ecc97284b0cc47c47575830f7ffe40ebbcc6aa01fef4ac91602cf3c599ab75a",
+      "public_theorems_and_lemmas_declared": 12,
+      "public_theorems_and_lemmas_checked": 12,
+      "public_definitions_declared": 1,
+      "theorems_declared": 12,
+      "theorems_checked": 12,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.209,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+      "origin_status": "merged_main_d97",
+      "merged_origin_package": "merged_main_d97",
+      "byte_identical_to_prior": true,
+      "sha256": "04720fdf6226831750afd56e51260951d63005ba053c92be8c800a9ffc83ab65",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 8,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 8.324,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/HealthyOrganSafetyMarginAndExclusivity.lean",
+      "origin_status": "merged_main_d77",
+      "merged_origin_package": "merged_main_d77",
+      "byte_identical_to_prior": true,
+      "sha256": "18e3f3d3db01a7b01c3a4edd3466e33f6da5a80e07f548c1e1763683a7a9bd87",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 0,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 6.451,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/IdentifiabilityCerts.lean",
+      "origin_status": "merged_main_d21",
+      "merged_origin_package": "merged_main_d21",
+      "byte_identical_to_prior": true,
+      "sha256": "4169d6d4b4c9a10529f9be9c55a04ead966f2127928f951dbe6951a70580b9b5",
+      "public_theorems_and_lemmas_declared": 7,
+      "public_theorems_and_lemmas_checked": 7,
+      "public_definitions_declared": 5,
+      "theorems_declared": 7,
+      "theorems_checked": 7,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 2,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 7.037,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/KnownAnswerBenchmarks.lean",
+      "origin_status": "merged_main_d29",
+      "merged_origin_package": "merged_main_d29",
+      "byte_identical_to_prior": true,
+      "sha256": "0a7a3ea64b2b655d520992e08d7ddf0257c6ac70b2dacc8d19f4405ef5740a97",
+      "public_theorems_and_lemmas_declared": 16,
+      "public_theorems_and_lemmas_checked": 16,
+      "public_definitions_declared": 5,
+      "theorems_declared": 16,
+      "theorems_checked": 16,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.835,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/MantelHaenszelAndGlobalFdrBounds.lean",
+      "origin_status": "merged_main_d85",
+      "merged_origin_package": "merged_main_d85",
+      "byte_identical_to_prior": true,
+      "sha256": "1d00ad8426140ae26f8819ddccc891abb4d6f863bdf3a7737ef10b45512efa3d",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 4,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 4.546,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/MultiOrganMetastasis.lean",
+      "origin_status": "merged_main_d31",
+      "merged_origin_package": "merged_main_d31",
+      "byte_identical_to_prior": true,
+      "sha256": "b75598269932a57f4fe959d0a309b80fe2b0dac9a462ec271edabe5fb3f828fe",
+      "public_theorems_and_lemmas_declared": 11,
+      "public_theorems_and_lemmas_checked": 11,
+      "public_definitions_declared": 0,
+      "theorems_declared": 11,
+      "theorems_checked": 11,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.528,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/NonTcgaReplicationAndMetabolic.lean",
+      "origin_status": "merged_main_d53",
+      "merged_origin_package": "merged_main_d53",
+      "byte_identical_to_prior": true,
+      "sha256": "f2a4992893b523470d069bb121acadb699909f5f6d320cee8850f7299b8b899d",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 1,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 6.341,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/OptimalTransportBrierAndGPUCB.lean",
+      "origin_status": "merged_main_d109",
+      "merged_origin_package": "merged_main_d109",
+      "byte_identical_to_prior": true,
+      "sha256": "b28a2715e99aecfededf28d8934ae5c26baad158230ce978cc06d02a499e7133",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 12,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 8.119,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/OrgaGemmaGraph.lean",
+      "origin_status": "merged_main_d26",
+      "merged_origin_package": "merged_main_d26",
+      "byte_identical_to_prior": true,
+      "sha256": "54bf1658b7b70c5fd960d19b1f151f07df5fddbaaf7d1517e5176acfdc19861c",
+      "public_theorems_and_lemmas_declared": 13,
+      "public_theorems_and_lemmas_checked": 13,
+      "public_definitions_declared": 3,
+      "theorems_declared": 13,
+      "theorems_checked": 13,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 4.591,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/PairedWilcoxonAndExhaustionBounds.lean",
+      "origin_status": "merged_main_d81",
+      "merged_origin_package": "merged_main_d81",
+      "byte_identical_to_prior": true,
+      "sha256": "9a31492ff77e712dfac9e429f6dfb1eebb45d219d6eb011be3f0ab8c4ef74c27",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 0,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 4.52,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/PanCancerEpigeneticImmuneCompass.lean",
+      "origin_status": "merged_main_d41",
+      "merged_origin_package": "merged_main_d41",
+      "byte_identical_to_prior": true,
+      "sha256": "a1ea9ca26b4a8ddce070b7e40c978a3ebe4ac5ae469f1bd9234d55ac14bd4bcc",
+      "public_theorems_and_lemmas_declared": 18,
+      "public_theorems_and_lemmas_checked": 18,
+      "public_definitions_declared": 2,
+      "theorems_declared": 18,
+      "theorems_checked": 18,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.957,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+      "origin_status": "merged_main_d113",
+      "merged_origin_package": "merged_main_d113",
+      "byte_identical_to_prior": true,
+      "sha256": "dc8a8bafb6c705429e0304c51664f18948888220801dad3f00226ef3cae1ed31",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 9,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 13.651,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/ProdrugSelectivityAndPartialCorr.lean",
+      "origin_status": "merged_main_d73",
+      "merged_origin_package": "merged_main_d73",
+      "byte_identical_to_prior": true,
+      "sha256": "cd9842b6172c98184453e64667d08b6e316c77268a105fdd980cc0634d845890",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 5,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.127,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/ProteomicsAndLineageStratification.lean",
+      "origin_status": "merged_main_d65",
+      "merged_origin_package": "merged_main_d65",
+      "byte_identical_to_prior": true,
+      "sha256": "e777cb0aaea3f401e9318a33ff3bb3f0db728862059000f5fab2a12579894fee",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 0,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 6.819,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/RademacherHoeffdingAndStability.lean",
+      "origin_status": "merged_main_d117",
+      "merged_origin_package": "merged_main_d117",
+      "byte_identical_to_prior": true,
+      "sha256": "3d8c32500af703c13aa0a4b168c72b69b4c0c8b2694d1b7a371ce5f4bed2aec9",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 8,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 11.794,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/SimplicialFiltrationAndBottleneckBounds.lean",
+      "origin_status": "merged_main_d93",
+      "merged_origin_package": "merged_main_d93",
+      "byte_identical_to_prior": true,
+      "sha256": "8ea0b5f8b4c9487af35668d5ce16604ad3aaa2f5da83185235034ccd12c44551",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 8,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 7.373,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/SimpsonReversal.lean",
+      "origin_status": "merged_main_d21",
+      "merged_origin_package": "merged_main_d21",
+      "byte_identical_to_prior": true,
+      "sha256": "7a00e70c0a5bf9997a899a278b717b1281a57a5e52379fdcf23dd10d12b7d884",
+      "public_theorems_and_lemmas_declared": 7,
+      "public_theorems_and_lemmas_checked": 7,
+      "public_definitions_declared": 4,
+      "theorems_declared": 7,
+      "theorems_checked": 7,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 4,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 6.369,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/SpectralPerturbationAndRKHS.lean",
+      "origin_status": "merged_main_d125",
+      "merged_origin_package": "merged_main_d125",
+      "byte_identical_to_prior": true,
+      "sha256": "cc1f95e6b46a1f2343cb0e0d3875f08b22cbed97b0beb4cc6a7b981a3a26b2fe",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 5,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 7.91,
+      "kernel_checked": true,
+      "public_definition_names": [
+        "quadForm",
+        "rayleighQ",
+        "opResidualSq",
+        "gramKernel",
+        "ridgeObj"
+      ],
+      "theorem_names": [
+        "quadForm_add",
+        "rayleighQ_scale_invariant",
+        "rayleighQ_add_perturbation_bound",
+        "quadForm_frobenius_cauchy_schwarz_bound",
+        "weyl_extremal_rayleigh_stability",
+        "weyl_spectral_gap_preservation",
+        "opResidualSq_nonneg_and_zero_of_eigenpair",
+        "opResidualSq_pythagorean_eigenspace_decomp",
+        "davis_kahan_sin_sq_residual_bound",
+        "davis_kahan_perturbed_operator_transfer",
+        "gramKernel_symm_and_diag_nonneg",
+        "gramKernel_quadForm_eq_sum_sq_nonneg",
+        "gramKernel_cauchy_schwarz",
+        "rkhs_reproducing_eval_bound",
+        "ridgeObj_nonneg_and_mono_in_lam",
+        "ridgeObj_strict_convex_excess_identity",
+        "ridgeObj_unique_minimizer_of_pos_lam",
+        "ridge_shrinkage_norm_and_residual_bounds",
+        "ridge_primal_dual_representer_bridge",
+        "ridge_optimal_value_and_norm_mono_in_lam"
+      ],
+      "axioms_per_theorem": {
+        "SocrateAI.SpectralPerturbationAndRKHS.quadForm_add": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.rayleighQ_scale_invariant": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.rayleighQ_add_perturbation_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.quadForm_frobenius_cauchy_schwarz_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.weyl_extremal_rayleigh_stability": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.weyl_spectral_gap_preservation": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.opResidualSq_nonneg_and_zero_of_eigenpair": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.opResidualSq_pythagorean_eigenspace_decomp": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.davis_kahan_sin_sq_residual_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.davis_kahan_perturbed_operator_transfer": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.gramKernel_symm_and_diag_nonneg": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.gramKernel_quadForm_eq_sum_sq_nonneg": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.gramKernel_cauchy_schwarz": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.rkhs_reproducing_eval_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.ridgeObj_nonneg_and_mono_in_lam": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.ridgeObj_strict_convex_excess_identity": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.ridgeObj_unique_minimizer_of_pos_lam": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.ridge_shrinkage_norm_and_residual_bounds": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.ridge_primal_dual_representer_bridge": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.ridge_optimal_value_and_norm_mono_in_lam": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "contains_norm_num_tactic": false,
+      "contains_sorry_or_admit": false,
+      "contains_private_decl": false,
+      "contains_forbidden_tokens_in_comments": false
+    },
+    {
+      "module_file": "SocrateAI/StratifiedSimpsonAndClockInvariants.lean",
+      "origin_status": "merged_main_d57",
+      "merged_origin_package": "merged_main_d57",
+      "byte_identical_to_prior": true,
+      "sha256": "649c565c98355e688a3fcaec8648fd7752e2c9b259a3db86a60eb3cb4376ef11",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 3,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 6.88,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/U1ab_Clock.lean",
+      "origin_status": "merged_main_d17",
+      "merged_origin_package": "merged_main_d17",
+      "byte_identical_to_prior": true,
+      "sha256": "e3774599d67f26c61cb4a10314bfeb7f55948b8bddf262d95a3fd8b6feea5653",
+      "public_theorems_and_lemmas_declared": 7,
+      "public_theorems_and_lemmas_checked": 7,
+      "public_definitions_declared": 3,
+      "theorems_declared": 7,
+      "theorems_checked": 7,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 1,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.657,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/UnifiedOncologyBridge.lean",
+      "origin_status": "merged_main_d31",
+      "merged_origin_package": "merged_main_d31",
+      "byte_identical_to_prior": true,
+      "sha256": "2a7384087f0aa3241be48063db8537f5e3ac872ba7726a559bed7367292fce3a",
+      "public_theorems_and_lemmas_declared": 10,
+      "public_theorems_and_lemmas_checked": 10,
+      "public_definitions_declared": 2,
+      "theorems_declared": 10,
+      "theorems_checked": 10,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 6.385,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/VarianceMatchedResidualAndTruncationBounds.lean",
+      "origin_status": "merged_main_d89",
+      "merged_origin_package": "merged_main_d89",
+      "byte_identical_to_prior": true,
+      "sha256": "5f5abbb8b691c8b8aac89899234ead0273b70c9d9e951470525ca52297852184",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 3,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.954,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/VerdictArithmetic_Wave5.lean",
+      "origin_status": "merged_main_d21",
+      "merged_origin_package": "merged_main_d21",
+      "byte_identical_to_prior": true,
+      "sha256": "6dc4ceb9ba70defa000aa4771921c7f031f0556a11bc57df2a727cd2d421bff4",
+      "public_theorems_and_lemmas_declared": 14,
+      "public_theorems_and_lemmas_checked": 14,
+      "public_definitions_declared": 0,
+      "theorems_declared": 14,
+      "theorems_checked": 14,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 3.766,
+      "kernel_checked": true
+    }
+  ],
+  "verbatim_files_sha256": {
+    "lakefile.toml": "e2590ca84be61ea88ccdb4735e943573a7ac96c8a432c178016807ce36db8b02",
+    "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+    "SocrateAI.lean": "d1a9fc23277b08f1d0fec435cbef12c6a2e770946bd461035e8cbbde03d53af4",
+    "SocrateAI/FiniteConformalRiskControl.lean": "bfa8e2507f64e33f598839eba8da7dea39648b91ba47bc9c3a3fd981f7f59606"
+  },
+  "verbatim_files": {
+    "lakefile.toml": "name = \"socrateai_lean4\"\nversion = \"0.1.0\"\ndefaultTargets = [\"SocrateAI\"]\n\n[[require]]\nname = \"mathlib\"\ngit = \"https://github.com/leanprover-community/mathlib4.git\"\nrev = \"v4.36.0\"\n\n[[lean_lib]]\nname = \"SocrateAI\"\n",
+    "lean-toolchain": "leanprover/lean4:v4.36.0\n",
+    "SocrateAI.lean": "-- Root aggregator for the 45-module composable SocrateAI Lean 4 v4.36.0 library.\nimport SocrateAI.AgirResponseAndAttribution\nimport SocrateAI.BreakthroughTriadProofs\nimport SocrateAI.CEGIS_GateSoundness\nimport SocrateAI.CellularSheafAndStrictContraction\nimport SocrateAI.CompetitiveExclusion\nimport SocrateAI.ConformalAndEffectiveDimension\nimport SocrateAI.DemeaningAnovaAndFdrBounds\nimport SocrateAI.DisruptiveOncologyFrontiers\nimport SocrateAI.EmpiricalFalsificationBridge\nimport SocrateAI.EpigeneticClonalCoupling\nimport SocrateAI.F1_NicheDecel\nimport SocrateAI.F4_PairedMeth\nimport SocrateAI.F6_WithinStratum\nimport SocrateAI.F7b_AntagonisticCompetition\nimport SocrateAI.F8_JacobianStability\nimport SocrateAI.FibonacciTop3\nimport SocrateAI.GeneralKStratumMH\nimport SocrateAI.GeneticsAncestryPGx\nimport SocrateAI.GraphLaplacianAndHodgeBoundary\nimport SocrateAI.HealthyOrganSafetyMarginAndExclusivity\nimport SocrateAI.IdentifiabilityCerts\nimport SocrateAI.KnownAnswerBenchmarks\nimport SocrateAI.MantelHaenszelAndGlobalFdrBounds\nimport SocrateAI.MultiOrganMetastasis\nimport SocrateAI.NonTcgaReplicationAndMetabolic\nimport SocrateAI.OptimalTransportBrierAndGPUCB\nimport SocrateAI.OrgaGemmaGraph\nimport SocrateAI.PairedWilcoxonAndExhaustionBounds\nimport SocrateAI.PanCancerEpigeneticImmuneCompass\nimport SocrateAI.PersistentHomologyAndPACBayes\nimport SocrateAI.ProdrugSelectivityAndPartialCorr\nimport SocrateAI.ProteomicsAndLineageStratification\nimport SocrateAI.SimplicialFiltrationAndBottleneckBounds\nimport SocrateAI.SimpsonReversal\nimport SocrateAI.StratifiedSimpsonAndClockInvariants\nimport SocrateAI.U1ab_Clock\nimport SocrateAI.UnifiedOncologyBridge\nimport SocrateAI.VarianceMatchedResidualAndTruncationBounds\nimport SocrateAI.VerdictArithmetic_Wave5\nimport SocrateAI.RademacherHoeffdingAndStability\nimport SocrateAI.FDivergenceAndLeCamDuality\nimport SocrateAI.SpectralPerturbationAndRKHS\nimport SocrateAI.FiniteWeightedConformalShift\nimport SocrateAI.FiniteEdgeSheafDirichletStability\nimport SocrateAI.FiniteOnlineACIRecurrenceDrift\nimport SocrateAI.FiniteConformalRiskControl\n",
+    "SocrateAI/FiniteConformalRiskControl.lean": "import Mathlib\n\n/-!\n# SocrateAI.FiniteConformalRiskControl\n\n## Scope Statement (17-1 / 18-4)\nThese are finite-sum algebraic facts over `Finset ι` and `ℝ` formalizing the\ndeterministic `(n + 1)`-point augmentation, threshold monotonicity, feasibility\nfloor, strata pooling, and perturbation-stability step of Conformal Risk Control\n(Angelopoulos, Bates, Fisch, Lei & Schuster, *ICLR 2024*, Theorem 1 & Section 2)\nand nested monotone risk families (Bates, Angelopoulos, Lei, Malik & Jordan,\n*JACM 2021*, Section 2); they are not exchangeable probability-space\nexpectations, stochastic coverage guarantees, or statistical risk-control\ntheorems. The module filename and namespace `FiniteConformalRiskControl` are a\ndescriptive repository naming convention only, while every definition and\nproposition in this file is strictly an algebraic identity or finite-sum\ninequality over `Finset ι` and `ℝ`.\n\n## Public Definitions (6)\n1. `crcSumLoss` — finite sum `∑ i ∈ s, L i lam`\n2. `crcEmpRisk` — empirical average `crcSumLoss s L lam / (s.card : ℝ)`\n3. `crcAugRisk` — conservative `(n + 1)`-point augmented average `(crcSumLoss s L lam + B) / ((s.card : ℝ) + 1)`\n4. `crcExcess` — conservative augmentation gap `crcAugRisk s L B lam - crcEmpRisk s L lam`\n5. `crcThresholdGap` — finite-sample threshold shrinkage `(B - alpha) / (n : ℝ)`\n6. `crcWeightedLossDiff` — finite `L1` loss discrepancy `∑ i ∈ s, |L₁ i lam - L₂ i lam|`\n\n## Public Theorems and Lemmas (20)\nAll twenty declarations are prefixed `finset_crc_` to reflect their exact\nfinite-sum `Finset ι` / `ℝ` domain.\n-/\n\nnamespace SocrateAI.FiniteConformalRiskControl\n\nopen scoped BigOperators\n\nsection Definitions\n\n/-- Sum of bounded loss values `L i lam` over a finite calibration index set `s`. -/\nnoncomputable def crcSumLoss {ι : Type*} (s : Finset ι) (L : ι → ℝ → ℝ) (lam : ℝ) : ℝ :=\n  ∑ i ∈ s, L i lam\n\n/-- Empirical mean loss over a finite calibration index set `s` at threshold `lam`. -/\nnoncomputable def crcEmpRisk {ι : Type*} (s : Finset ι) (L : ι → ℝ → ℝ) (lam : ℝ) : ℝ :=\n  crcSumLoss s L lam / (s.card : ℝ)\n\n/-- Conservative `(n + 1)`-point augmented risk `(∑ i ∈ s, L i lam + B) / (|s| + 1)`\n    (Angelopoulos et al., ICLR 2024, Eq. 3). -/\nnoncomputable def crcAugRisk {ι : Type*} (s : Finset ι) (L : ι → ℝ → ℝ) (B lam : ℝ) : ℝ :=\n  (crcSumLoss s L lam + B) / ((s.card : ℝ) + 1)\n\n/-- Conservative augmentation excess `crcAugRisk s L B lam - crcEmpRisk s L lam`. -/\nnoncomputable def crcExcess {ι : Type*} (s : Finset ι) (L : ι → ℝ → ℝ) (B lam : ℝ) : ℝ :=\n  crcAugRisk s L B lam - crcEmpRisk s L lam\n\n/-- Finite-sample threshold shrinkage `(B - alpha) / n` in Angelopoulos et al. (ICLR 2024, Eq. 3). -/\nnoncomputable def crcThresholdGap (n : ℕ) (B alpha : ℝ) : ℝ :=\n  (B - alpha) / (n : ℝ)\n\n/-- Total absolute loss difference `∑ i ∈ s, |L₁ i lam - L₂ i lam|` across `s`. -/\nnoncomputable def crcWeightedLossDiff {ι : Type*} (s : Finset ι)\n    (L₁ L₂ : ι → ℝ → ℝ) (lam : ℝ) : ℝ :=\n  ∑ i ∈ s, |L₁ i lam - L₂ i lam|\n\nend Definitions\n\nsection Theorems\n\n/-- 1. Exact `(n + 1)`-point conservative augmentation excess identity:\n    `crcExcess s L B lam = (B - crcEmpRisk s L lam) / (|s| + 1)`\n    (Angelopoulos et al., ICLR 2024, Sec. 2, Eq. 3). -/\ntheorem finset_crc_aug_excess_identity {ι : Type*} (s : Finset ι) (L : ι → ℝ → ℝ) (B lam : ℝ)\n    (hs : s.Nonempty) :\n    crcExcess s L B lam = (B - crcEmpRisk s L lam) / ((s.card : ℝ) + 1) := by\n  unfold crcExcess crcAugRisk crcEmpRisk\n  have hcard_pos : (0 : ℝ) < (s.card : ℝ) := Nat.cast_pos.mpr (Finset.card_pos.mpr hs)\n  have hcard_ne : (s.card : ℝ) ≠ 0 := ne_of_gt hcard_pos\n  have hden_ne : (s.card : ℝ) + 1 ≠ 0 := by linarith\n  field_simp [hcard_ne, hden_ne]\n  ring\n\n/-- 2. Joint `[0, B]` sandwich and conservative dominance: when `s` is nonempty and every\n    calibration loss lies in `[0, B]`, we have `0 ≤ crcEmpRisk ≤ crcAugRisk ≤ B`\n    (Angelopoulos et al., ICLR 2024, Sec. 2). -/\ntheorem finset_crc_aug_risk_bounds_and_dominance {ι : Type*} (s : Finset ι) (L : ι → ℝ → ℝ)\n    (B lam : ℝ) (hs : s.Nonempty) (hL : ∀ i ∈ s, 0 ≤ L i lam ∧ L i lam ≤ B) :\n    0 ≤ crcEmpRisk s L lam ∧ crcEmpRisk s L lam ≤ crcAugRisk s L B lam ∧\n      crcAugRisk s L B lam ≤ B := by\n  have hcard_pos : (0 : ℝ) < (s.card : ℝ) := Nat.cast_pos.mpr (Finset.card_pos.mpr hs)\n  have hden_pos : (0 : ℝ) < (s.card : ℝ) + 1 := by linarith\n  have hsum_nonneg : 0 ≤ crcSumLoss s L lam := Finset.sum_nonneg (fun i hi => (hL i hi).1)\n  have hsum_le : crcSumLoss s L lam ≤ (s.card : ℝ) * B := by\n    unfold crcSumLoss\n    have h1 : ∑ i ∈ s, L i lam ≤ ∑ _i ∈ s, B := Finset.sum_le_sum (fun i hi => (hL i hi).2)\n    rw [Finset.sum_const, nsmul_eq_mul] at h1\n    exact h1\n  have hemp_nonneg : 0 ≤ crcEmpRisk s L lam :=\n    div_nonneg hsum_nonneg (le_of_lt hcard_pos)\n  have hemp_le_B : crcEmpRisk s L lam ≤ B := by\n    unfold crcEmpRisk\n    rw [div_le_iff₀ hcard_pos]\n    linarith\n  have hex := finset_crc_aug_excess_identity s L B lam hs\n  unfold crcExcess at hex\n  have hgap_nonneg : 0 ≤ (B - crcEmpRisk s L lam) / ((s.card : ℝ) + 1) :=\n    div_nonneg (sub_nonneg.mpr hemp_le_B) (le_of_lt hden_pos)\n  have haug_le_B : crcAugRisk s L B lam ≤ B := by\n    unfold crcAugRisk\n    rw [div_le_iff₀ hden_pos]\n    linarith\n  exact ⟨hemp_nonneg, by linarith, haug_le_B⟩\n\n/-- 3. Two-sided conservative augmentation gap bound: when `s` is nonempty and every\n    calibration loss lies in `[0, B]`, the excess `crcExcess s L B lam` lies in\n    `[0, B / (|s| + 1)]` (Angelopoulos et al., ICLR 2024, Sec. 2, Eq. 3). -/\ntheorem finset_crc_aug_excess_bounds {ι : Type*} (s : Finset ι) (L : ι → ℝ → ℝ)\n    (B lam : ℝ) (hs : s.Nonempty) (hL : ∀ i ∈ s, 0 ≤ L i lam ∧ L i lam ≤ B) :\n    0 ≤ crcExcess s L B lam ∧ crcExcess s L B lam ≤ B / ((s.card : ℝ) + 1) := by\n  have hbounds := finset_crc_aug_risk_bounds_and_dominance s L B lam hs hL\n  have hex := finset_crc_aug_excess_identity s L B lam hs\n  have hden_pos : (0 : ℝ) < (s.card : ℝ) + 1 := by positivity\n  constructor\n  · unfold crcExcess\n    linarith [hbounds.2.1]\n  · rw [hex]\n    exact div_le_div_of_nonneg_right (by linarith [hbounds.1]) (le_of_lt hden_pos)\n\n/-- 4. Deterministic new-point upper-cap identity and bound\n    (Angelopoulos et al., ICLR 2024, Thm. 1 / Eq. 3): for any test-point loss `L_new ≤ B`,\n    the `(n + 1)`-point combined average is bounded above by `crcAugRisk s L B lam` with\n    exact slack `(B - L_new) / (|s| + 1)`. -/\ntheorem finset_crc_new_point_le_aug_risk {ι : Type*} (s : Finset ι) (L : ι → ℝ → ℝ)\n    (B lam L_new : ℝ) (hnew : L_new ≤ B) :\n    crcAugRisk s L B lam - (crcSumLoss s L lam + L_new) / ((s.card : ℝ) + 1) =\n      (B - L_new) / ((s.card : ℝ) + 1) ∧\n      (crcSumLoss s L lam + L_new) / ((s.card : ℝ) + 1) ≤ crcAugRisk s L B lam := by\n  unfold crcAugRisk\n  have hden_pos : (0 : ℝ) < (s.card : ℝ) + 1 := by positivity\n  have hden_ne : (s.card : ℝ) + 1 ≠ 0 := ne_of_gt hden_pos\n  have hid : (crcSumLoss s L lam + B) / ((s.card : ℝ) + 1) -\n      (crcSumLoss s L lam + L_new) / ((s.card : ℝ) + 1) =\n      (B - L_new) / ((s.card : ℝ) + 1) := by\n    field_simp [hden_ne]\n    ring\n  have hle : (crcSumLoss s L lam + L_new) / ((s.card : ℝ) + 1) ≤\n      (crcSumLoss s L lam + B) / ((s.card : ℝ) + 1) :=\n    div_le_div_of_nonneg_right (by linarith) (le_of_lt hden_pos)\n  exact ⟨hid, hle⟩\n\n/-- 5. Exact Angelopoulos et al. (ICLR 2024, Thm. 1, Eq. 3) threshold equivalence:\n    `crcAugRisk s L B lam ≤ alpha` holds if and only if\n    `crcEmpRisk s L lam ≤ alpha - crcThresholdGap s.card B alpha`. -/\ntheorem finset_crc_adjusted_emp_threshold_iff {ι : Type*} (s : Finset ι) (L : ι → ℝ → ℝ)\n    (B lam alpha : ℝ) (hs : s.Nonempty) :\n    crcAugRisk s L B lam ≤ alpha ↔\n      crcEmpRisk s L lam ≤ alpha - crcThresholdGap s.card B alpha := by\n  unfold crcAugRisk crcEmpRisk crcThresholdGap\n  have hcard_pos : (0 : ℝ) < (s.card : ℝ) := Nat.cast_pos.mpr (Finset.card_pos.mpr hs)\n  have hden_pos : (0 : ℝ) < (s.card : ℝ) + 1 := by linarith\n  have hcard_ne : (s.card : ℝ) ≠ 0 := ne_of_gt hcard_pos\n  constructor\n  · intro h\n    rw [div_le_iff₀ hden_pos] at h\n    have hmul : crcSumLoss s L lam ≤ (s.card : ℝ) * alpha - (B - alpha) := by linarith\n    have hdiv : crcSumLoss s L lam / (s.card : ℝ) ≤\n        ((s.card : ℝ) * alpha - (B - alpha)) / (s.card : ℝ) :=\n      div_le_div_of_nonneg_right hmul (le_of_lt hcard_pos)\n    have hrhs : ((s.card : ℝ) * alpha - (B - alpha)) / (s.card : ℝ) =\n        alpha - (B - alpha) / (s.card : ℝ) := by\n      field_simp [hcard_ne]\n    linarith\n  · intro h\n    rw [div_le_iff₀ hden_pos]\n    have hmul : crcSumLoss s L lam ≤ (alpha - (B - alpha) / (s.card : ℝ)) * (s.card : ℝ) :=\n      (div_le_iff₀ hcard_pos).mp h\n    have hrhs : (alpha - (B - alpha) / (s.card : ℝ)) * (s.card : ℝ) =\n        alpha * ((s.card : ℝ) + 1) - B := by\n      field_simp [hcard_ne]\n      ring\n    linarith\n\n/-- 6. Combined deterministic finite-sample step of Angelopoulos et al. (ICLR 2024, Thm. 1):\n    if the empirical calibration risk clears `alpha - crcThresholdGap s.card B alpha` and\n    the new point satisfies `L_new ≤ B`, then the `(n + 1)`-point combined average is at\n    most `alpha`. -/\ntheorem finset_crc_emp_threshold_implies_new_point_bound {ι : Type*} (s : Finset ι)\n    (L : ι → ℝ → ℝ) (B lam alpha L_new : ℝ) (hs : s.Nonempty)\n    (hnew : L_new ≤ B)\n    (hemp : crcEmpRisk s L lam ≤ alpha - crcThresholdGap s.card B alpha) :\n    (crcSumLoss s L lam + L_new) / ((s.card : ℝ) + 1) ≤ alpha := by\n  have haug : crcAugRisk s L B lam ≤ alpha :=\n    (finset_crc_adjusted_emp_threshold_iff s L B lam alpha hs).mpr hemp\n  exact le_trans (finset_crc_new_point_le_aug_risk s L B lam L_new hnew).2 haug\n\n/-- 7. Finite-sample vacuousness impossibility (Angelopoulos et al., ICLR 2024, Sec. 2):\n    whenever `alpha * (|s| + 1) < B`, NO non-negative loss family can attain\n    `crcAugRisk s L B lam ≤ alpha`, and for nonempty `s` the adjusted empirical threshold\n    `alpha - crcThresholdGap s.card B alpha` is strictly negative. -/\ntheorem finset_crc_vacuous_below_min_calib_size {ι : Type*} (s : Finset ι) (L : ι → ℝ → ℝ)\n    (B lam alpha : ℝ) (hs : s.Nonempty) (hL : ∀ i ∈ s, 0 ≤ L i lam)\n    (hsmall : alpha * ((s.card : ℝ) + 1) < B) :\n    alpha < crcAugRisk s L B lam ∧ alpha - crcThresholdGap s.card B alpha < 0 := by\n  have hcard_pos : (0 : ℝ) < (s.card : ℝ) := Nat.cast_pos.mpr (Finset.card_pos.mpr hs)\n  have hden_pos : (0 : ℝ) < (s.card : ℝ) + 1 := by linarith\n  have hsum : 0 ≤ crcSumLoss s L lam := Finset.sum_nonneg hL\n  have haug : alpha < crcAugRisk s L B lam := by\n    unfold crcAugRisk\n    rw [lt_div_iff₀ hden_pos]\n    linarith\n  have hneg : alpha - crcThresholdGap s.card B alpha < 0 := by\n    unfold crcThresholdGap\n    have hgt : alpha * (s.card : ℝ) < B - alpha := by linarith\n    have hdiv : alpha < (B - alpha) / (s.card : ℝ) := (lt_div_iff₀ hcard_pos).mpr hgt\n    linarith\n  exact ⟨haug, hneg⟩\n\n/-- 8. Necessary minimum calibration size for non-vacuous feasibility\n    (Angelopoulos et al., ICLR 2024, Sec. 2): attaining `crcAugRisk s L B lam ≤ alpha`\n    with non-negative losses, nonempty `s`, and `0 < alpha` forces BOTH\n    `B / alpha - 1 ≤ |s|` AND `0 ≤ alpha - crcThresholdGap s.card B alpha`. -/\ntheorem finset_crc_min_calib_size_necessary_for_feasibility {ι : Type*} (s : Finset ι)\n    (L : ι → ℝ → ℝ) (B lam alpha : ℝ) (hs : s.Nonempty)\n    (hL : ∀ i ∈ s, 0 ≤ L i lam) (halpha : 0 < alpha)\n    (hfeas : crcAugRisk s L B lam ≤ alpha) :\n    B / alpha - 1 ≤ (s.card : ℝ) ∧ 0 ≤ alpha - crcThresholdGap s.card B alpha := by\n  have hcard_pos : (0 : ℝ) < (s.card : ℝ) := Nat.cast_pos.mpr (Finset.card_pos.mpr hs)\n  have hden_pos : (0 : ℝ) < (s.card : ℝ) + 1 := by linarith\n  have hsum : 0 ≤ crcSumLoss s L lam := Finset.sum_nonneg hL\n  have hmul : crcSumLoss s L lam + B ≤ alpha * ((s.card : ℝ) + 1) := by\n    unfold crcAugRisk at hfeas\n    exact (div_le_iff₀ hden_pos).mp hfeas\n  have hB_le : B ≤ alpha * ((s.card : ℝ) + 1) := by linarith\n  have hdiv : B / alpha ≤ (s.card : ℝ) + 1 := by\n    rw [div_le_iff₀ halpha]\n    linarith\n  have hemp_nonneg : 0 ≤ crcEmpRisk s L lam := div_nonneg hsum (le_of_lt hcard_pos)\n  have hthr := (finset_crc_adjusted_emp_threshold_iff s L B lam alpha hs).mp hfeas\n  exact ⟨by linarith, le_trans hemp_nonneg hthr⟩\n\n/-- 9. Antitonicity of the finite-sample threshold shrinkage `crcThresholdGap n B alpha`\n    in calibration size `n`: for `1 ≤ n₁ ≤ n₂` and `alpha ≤ B`, larger calibration sets\n    strictly shrink (weakly decrease) the conservative gap while keeping it non-negative\n    (Angelopoulos et al., ICLR 2024, Sec. 2, Eq. 3). -/\ntheorem finset_crc_threshold_gap_antitone_in_n (n₁ n₂ : ℕ) (B alpha : ℝ)\n    (hn1 : 0 < n₁) (hle : n₁ ≤ n₂) (hBa : alpha ≤ B) :\n    0 ≤ crcThresholdGap n₂ B alpha ∧\n      crcThresholdGap n₂ B alpha ≤ crcThresholdGap n₁ B alpha := by\n  unfold crcThresholdGap\n  have h1 : (0 : ℝ) < (n₁ : ℝ) := Nat.cast_pos.mpr hn1\n  have h12 : (n₁ : ℝ) ≤ (n₂ : ℝ) := Nat.cast_le.mpr hle\n  have h2 : (0 : ℝ) < (n₂ : ℝ) := lt_of_lt_of_le h1 h12\n  have hnum : 0 ≤ B - alpha := sub_nonneg.mpr hBa\n  constructor\n  · exact div_nonneg hnum (le_of_lt h2)\n  · rw [div_le_div_iff₀ h2 h1]\n    exact mul_le_mul_of_nonneg_left h12 hnum\n\n/-- 10. Exact risk reduction and pointwise monotonicity of `crcAugRisk` along nested\n    monotone threshold families (Bates et al., JACM 2021, Sec. 2; Angelopoulos et al.,\n    ICLR 2024, Thm. 1). -/\ntheorem finset_crc_monotone_nested_risk_gap {ι : Type*} (s : Finset ι) (L : ι → ℝ → ℝ)\n    (B lam₁ lam₂ : ℝ) (hmono : ∀ i ∈ s, L i lam₂ ≤ L i lam₁) :\n    crcAugRisk s L B lam₁ - crcAugRisk s L B lam₂ =\n      (crcSumLoss s L lam₁ - crcSumLoss s L lam₂) / ((s.card : ℝ) + 1) ∧\n      crcAugRisk s L B lam₂ ≤ crcAugRisk s L B lam₁ := by\n  unfold crcAugRisk crcSumLoss\n  have hden_pos : (0 : ℝ) < (s.card : ℝ) + 1 := by positivity\n  have hden_ne : (s.card : ℝ) + 1 ≠ 0 := ne_of_gt hden_pos\n  have hid : (∑ i ∈ s, L i lam₁ + B) / ((s.card : ℝ) + 1) -\n      (∑ i ∈ s, L i lam₂ + B) / ((s.card : ℝ) + 1) =\n      (∑ i ∈ s, L i lam₁ - ∑ i ∈ s, L i lam₂) / ((s.card : ℝ) + 1) := by\n    field_simp [hden_ne]\n    ring\n  have hsum : ∑ i ∈ s, L i lam₂ ≤ ∑ i ∈ s, L i lam₁ := Finset.sum_le_sum hmono\n  have hle : (∑ i ∈ s, L i lam₂ + B) / ((s.card : ℝ) + 1) ≤\n      (∑ i ∈ s, L i lam₁ + B) / ((s.card : ℝ) + 1) :=\n    div_le_div_of_nonneg_right (by linarith) (le_of_lt hden_pos)\n  exact ⟨hid, hle⟩\n\n/-- 11. Threshold feasibility persistence for non-increasing nested risk families\n    (Bates et al., JACM 2021, Sec. 2; Angelopoulos et al., ICLR 2024, Sec. 2):\n    if `lam₁` clears the conservative risk level `alpha`, then every `lam₂ ≥ lam₁` also\n    clears `alpha`. -/\ntheorem finset_crc_feasibility_persistence_monotone {ι : Type*} (s : Finset ι) (L : ι → ℝ → ℝ)\n    (B alpha lam₁ lam₂ : ℝ)\n    (hdec : ∀ i ∈ s, ∀ a b : ℝ, a ≤ b → L i b ≤ L i a)\n    (hfeas : crcAugRisk s L B lam₁ ≤ alpha) (hle : lam₁ ≤ lam₂) :\n    crcAugRisk s L B lam₂ ≤ alpha := by\n  have hstep : crcAugRisk s L B lam₂ ≤ crcAugRisk s L B lam₁ :=\n    (finset_crc_monotone_nested_risk_gap s L B lam₁ lam₂ (fun i hi => hdec i hi lam₁ lam₂ hle)).2\n  exact le_trans hstep hfeas\n\n/-- 12. Exact sensitivity of BOTH `crcAugRisk` and `crcThresholdGap` to changing the\n    upper loss cap from `B₁` to `B₂` (finite-sum extension of Angelopoulos et al.,\n    ICLR 2024, Eq. 3). -/\ntheorem finset_crc_cap_sensitivity_exact {ι : Type*} (s : Finset ι) (L : ι → ℝ → ℝ)\n    (B₁ B₂ lam alpha : ℝ) (hs : s.Nonempty) :\n    crcAugRisk s L B₂ lam - crcAugRisk s L B₁ lam = (B₂ - B₁) / ((s.card : ℝ) + 1) ∧\n      crcThresholdGap s.card B₂ alpha - crcThresholdGap s.card B₁ alpha =\n        (B₂ - B₁) / (s.card : ℝ) := by\n  unfold crcAugRisk crcThresholdGap\n  have hcard_ne : (s.card : ℝ) ≠ 0 := ne_of_gt (Nat.cast_pos.mpr (Finset.card_pos.mpr hs))\n  have hden_ne : (s.card : ℝ) + 1 ≠ 0 := by positivity\n  constructor\n  · field_simp [hden_ne]\n    ring\n  · field_simp [hcard_ne]\n    ring\n\n/-- 13. Exact joint scale equivariance of `crcAugRisk` and `crcThresholdGap` under\n    simultaneous rescaling `(L, B, alpha) ↦ (c * L, c * B, c * alpha)`. -/\ntheorem finset_crc_affine_scale_equivariance {ι : Type*} (s : Finset ι) (L : ι → ℝ → ℝ)\n    (B lam alpha c : ℝ) (hs : s.Nonempty) :\n    crcAugRisk s (fun i r => c * L i r) (c * B) lam = c * crcAugRisk s L B lam ∧\n      crcThresholdGap s.card (c * B) (c * alpha) = c * crcThresholdGap s.card B alpha := by\n  unfold crcAugRisk crcSumLoss crcThresholdGap\n  rw [← Finset.mul_sum]\n  have hcard_ne : (s.card : ℝ) ≠ 0 := ne_of_gt (Nat.cast_pos.mpr (Finset.card_pos.mpr hs))\n  have hden_ne : (s.card : ℝ) + 1 ≠ 0 := by positivity\n  constructor\n  · field_simp [hden_ne]\n  · field_simp [hcard_ne]\n\n/-- 14. Uniform pointwise loss-perturbation Lipschitz contraction: if two loss functions\n    differ by at most `eps` on every calibration point in `s`, then `crcAugRisk` differs\n    by at most `(|s| / (|s| + 1)) * eps`. -/\ntheorem finset_crc_uniform_loss_perturbation_bound {ι : Type*} (s : Finset ι)\n    (L₁ L₂ : ι → ℝ → ℝ) (B lam eps : ℝ)\n    (hdiff : ∀ i ∈ s, |L₁ i lam - L₂ i lam| ≤ eps) :\n    |crcAugRisk s L₁ B lam - crcAugRisk s L₂ B lam| ≤\n      ((s.card : ℝ) / ((s.card : ℝ) + 1)) * eps := by\n  unfold crcAugRisk crcSumLoss\n  have hden_pos : (0 : ℝ) < (s.card : ℝ) + 1 := by positivity\n  have hsub :\n      (∑ i ∈ s, L₁ i lam + B) / ((s.card : ℝ) + 1) -\n        (∑ i ∈ s, L₂ i lam + B) / ((s.card : ℝ) + 1) =\n      (∑ i ∈ s, (L₁ i lam - L₂ i lam)) / ((s.card : ℝ) + 1) := by\n    rw [Finset.sum_sub_distrib]\n    have hden_ne : (s.card : ℝ) + 1 ≠ 0 := ne_of_gt hden_pos\n    field_simp [hden_ne]\n    ring\n  rw [hsub, abs_div, abs_of_pos hden_pos]\n  have habs : |∑ i ∈ s, (L₁ i lam - L₂ i lam)| ≤ ∑ i ∈ s, |L₁ i lam - L₂ i lam| :=\n    Finset.abs_sum_le_sum_abs (fun i => L₁ i lam - L₂ i lam) s\n  have hbound : ∑ i ∈ s, |L₁ i lam - L₂ i lam| ≤ ∑ _i ∈ s, eps := Finset.sum_le_sum hdiff\n  rw [Finset.sum_const, nsmul_eq_mul] at hbound\n  have hnum : |∑ i ∈ s, (L₁ i lam - L₂ i lam)| ≤ (s.card : ℝ) * eps := le_trans habs hbound\n  calc\n    |∑ i ∈ s, (L₁ i lam - L₂ i lam)| / ((s.card : ℝ) + 1)\n        ≤ ((s.card : ℝ) * eps) / ((s.card : ℝ) + 1) :=\n          div_le_div_of_nonneg_right hnum (le_of_lt hden_pos)\n    _ = ((s.card : ℝ) / ((s.card : ℝ) + 1)) * eps := by ring\n\n/-- 15. Exact `L1` calibration-set perturbation bound: the change in `crcAugRisk` between\n    two loss functions `L₁, L₂` is bounded by `crcWeightedLossDiff s L₁ L₂ lam / (|s| + 1)`. -/\ntheorem finset_crc_l1_loss_perturbation_bound {ι : Type*} (s : Finset ι)\n    (L₁ L₂ : ι → ℝ → ℝ) (B lam : ℝ) :\n    |crcAugRisk s L₁ B lam - crcAugRisk s L₂ B lam| ≤\n      crcWeightedLossDiff s L₁ L₂ lam / ((s.card : ℝ) + 1) := by\n  unfold crcAugRisk crcSumLoss crcWeightedLossDiff\n  have hden_pos : (0 : ℝ) < (s.card : ℝ) + 1 := by positivity\n  have hsub :\n      (∑ i ∈ s, L₁ i lam + B) / ((s.card : ℝ) + 1) -\n        (∑ i ∈ s, L₂ i lam + B) / ((s.card : ℝ) + 1) =\n      (∑ i ∈ s, (L₁ i lam - L₂ i lam)) / ((s.card : ℝ) + 1) := by\n    rw [Finset.sum_sub_distrib]\n    have hden_ne : (s.card : ℝ) + 1 ≠ 0 := ne_of_gt hden_pos\n    field_simp [hden_ne]\n    ring\n  rw [hsub, abs_div, abs_of_pos hden_pos]\n  exact div_le_div_of_nonneg_right\n    (Finset.abs_sum_le_sum_abs (fun i => L₁ i lam - L₂ i lam) s) (le_of_lt hden_pos)\n\n/-- 16. Joint `(L, B)` perturbed feasibility transfer: if `(L₁, B₁)` clears `alpha` at\n    threshold `lam` and `B₁ ≤ B₂`, then the perturbed pair `(L₂, B₂)` clears\n    `alpha + (crcWeightedLossDiff s L₁ L₂ lam + (B₂ - B₁)) / (|s| + 1)`. -/\ntheorem finset_crc_perturbed_feasibility_transfer {ι : Type*} (s : Finset ι)\n    (L₁ L₂ : ι → ℝ → ℝ) (B₁ B₂ lam alpha : ℝ)\n    (hfeas : crcAugRisk s L₁ B₁ lam ≤ alpha) :\n    crcAugRisk s L₂ B₂ lam ≤\n      alpha + (crcWeightedLossDiff s L₁ L₂ lam + (B₂ - B₁)) / ((s.card : ℝ) + 1) := by\n  have hl1 := finset_crc_l1_loss_perturbation_bound s L₂ L₁ B₁ lam\n  have hsym : crcWeightedLossDiff s L₂ L₁ lam = crcWeightedLossDiff s L₁ L₂ lam := by\n    unfold crcWeightedLossDiff\n    refine Finset.sum_congr rfl ?_\n    intro i _\n    exact abs_sub_comm (L₂ i lam) (L₁ i lam)\n  rw [hsym] at hl1\n  have hstep1 : crcAugRisk s L₂ B₁ lam - crcAugRisk s L₁ B₁ lam ≤\n      crcWeightedLossDiff s L₁ L₂ lam / ((s.card : ℝ) + 1) :=\n    (abs_le.mp hl1).2\n  have hcap : crcAugRisk s L₂ B₂ lam - crcAugRisk s L₂ B₁ lam =\n      (B₂ - B₁) / ((s.card : ℝ) + 1) := by\n    unfold crcAugRisk\n    have hden_ne : (s.card : ℝ) + 1 ≠ 0 := by positivity\n    field_simp [hden_ne]\n    ring\n  have hden_ne : (s.card : ℝ) + 1 ≠ 0 := by positivity\n  have hadd : (crcWeightedLossDiff s L₁ L₂ lam + (B₂ - B₁)) / ((s.card : ℝ) + 1) =\n      crcWeightedLossDiff s L₁ L₂ lam / ((s.card : ℝ) + 1) + (B₂ - B₁) / ((s.card : ℝ) + 1) := by\n    field_simp [hden_ne]\n  linarith\n\n/-- 17. Multi-loss convex mixture identity and joint feasibility preservation: forming a\n    convex mixture `t * (L₁, B₁) + (1 - t) * (L₂, B₂)` with `t ∈ [0, 1]` preserves exact\n    linearity of `crcAugRisk` and propagates separate risk targets `(alpha₁, alpha₂)` to\n    `t * alpha₁ + (1 - t) * alpha₂`. -/\ntheorem finset_crc_convex_mixture_feasibility {ι : Type*} (s : Finset ι)\n    (L₁ L₂ : ι → ℝ → ℝ) (B₁ B₂ lam alpha₁ alpha₂ t : ℝ)\n    (ht0 : 0 ≤ t) (ht1 : t ≤ 1)\n    (h1 : crcAugRisk s L₁ B₁ lam ≤ alpha₁) (h2 : crcAugRisk s L₂ B₂ lam ≤ alpha₂) :\n    crcAugRisk s (fun i r => t * L₁ i r + (1 - t) * L₂ i r)\n      (t * B₁ + (1 - t) * B₂) lam =\n      t * crcAugRisk s L₁ B₁ lam + (1 - t) * crcAugRisk s L₂ B₂ lam ∧\n      crcAugRisk s (fun i r => t * L₁ i r + (1 - t) * L₂ i r)\n        (t * B₁ + (1 - t) * B₂) lam ≤ t * alpha₁ + (1 - t) * alpha₂ := by\n  have hid :\n      crcAugRisk s (fun i r => t * L₁ i r + (1 - t) * L₂ i r)\n        (t * B₁ + (1 - t) * B₂) lam =\n      t * crcAugRisk s L₁ B₁ lam + (1 - t) * crcAugRisk s L₂ B₂ lam := by\n    unfold crcAugRisk crcSumLoss\n    rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum]\n    have hden_ne : (s.card : ℝ) + 1 ≠ 0 := by positivity\n    field_simp [hden_ne]\n    ring\n  have hcomb : t * crcAugRisk s L₁ B₁ lam + (1 - t) * crcAugRisk s L₂ B₂ lam ≤\n      t * alpha₁ + (1 - t) * alpha₂ := by\n    have ha : t * crcAugRisk s L₁ B₁ lam ≤ t * alpha₁ := mul_le_mul_of_nonneg_left h1 ht0\n    have hb : (1 - t) * crcAugRisk s L₂ B₂ lam ≤ (1 - t) * alpha₂ :=\n      mul_le_mul_of_nonneg_left h2 (sub_nonneg.mpr ht1)\n    linarith\n  exact ⟨hid, by linarith⟩\n\n/-- 18. Exact disjoint-strata pooling identity and strict conservative pooling advantage:\n    pooling two disjoint calibration strata `s₁, s₂` saves one full cap penalty\n    `B / (|s₁| + |s₂| + 1)` relative to the `(n_k + 1)`-weighted combination of stratum\n    augmented risks. -/\ntheorem finset_crc_disjoint_strata_aug_pooling_advantage {ι : Type*} [DecidableEq ι]\n    (s₁ s₂ : Finset ι) (L : ι → ℝ → ℝ) (B lam : ℝ)\n    (hdisj : Disjoint s₁ s₂) (hB : 0 ≤ B) :\n    crcAugRisk (s₁ ∪ s₂) L B lam =\n      (((s₁.card : ℝ) + 1) * crcAugRisk s₁ L B lam +\n        ((s₂.card : ℝ) + 1) * crcAugRisk s₂ L B lam - B) /\n        ((s₁.card : ℝ) + (s₂.card : ℝ) + 1) ∧\n      crcAugRisk (s₁ ∪ s₂) L B lam ≤\n        (((s₁.card : ℝ) + 1) * crcAugRisk s₁ L B lam +\n          ((s₂.card : ℝ) + 1) * crcAugRisk s₂ L B lam) /\n          ((s₁.card : ℝ) + (s₂.card : ℝ) + 1) := by\n  have hd12_pos : (0 : ℝ) < (s₁.card : ℝ) + (s₂.card : ℝ) + 1 := by positivity\n  have hid :\n      crcAugRisk (s₁ ∪ s₂) L B lam =\n      (((s₁.card : ℝ) + 1) * crcAugRisk s₁ L B lam +\n        ((s₂.card : ℝ) + 1) * crcAugRisk s₂ L B lam - B) /\n        ((s₁.card : ℝ) + (s₂.card : ℝ) + 1) := by\n    unfold crcAugRisk crcSumLoss\n    rw [Finset.sum_union hdisj, Finset.card_union_of_disjoint hdisj, Nat.cast_add]\n    have hd1 : (s₁.card : ℝ) + 1 ≠ 0 := by positivity\n    have hd2 : (s₂.card : ℝ) + 1 ≠ 0 := by positivity\n    have hd12 : (s₁.card : ℝ) + (s₂.card : ℝ) + 1 ≠ 0 := ne_of_gt hd12_pos\n    field_simp [hd1, hd2, hd12]\n    ring\n  have hle :\n      (((s₁.card : ℝ) + 1) * crcAugRisk s₁ L B lam +\n        ((s₂.card : ℝ) + 1) * crcAugRisk s₂ L B lam - B) /\n        ((s₁.card : ℝ) + (s₂.card : ℝ) + 1) ≤\n      (((s₁.card : ℝ) + 1) * crcAugRisk s₁ L B lam +\n        ((s₂.card : ℝ) + 1) * crcAugRisk s₂ L B lam) /\n        ((s₁.card : ℝ) + (s₂.card : ℝ) + 1) :=\n    div_le_div_of_nonneg_right (by linarith) (le_of_lt hd12_pos)\n  exact ⟨hid, by linarith⟩\n\n/-- 19. Exact leave-one-out deletion stability of `crcEmpRisk`: removing a single element\n    `j ∈ s` from a calibration set of cardinality `|s| ≥ 2` with losses in `[0, B]` perturbs\n    the empirical risk by at most `B / (|s| - 1)`. -/\ntheorem finset_crc_single_point_deletion_emp_bound {ι : Type*} [DecidableEq ι]\n    (s : Finset ι) (j : ι) (L : ι → ℝ → ℝ) (B lam : ℝ)\n    (hj : j ∈ s) (hcard : 2 ≤ s.card)\n    (hL : ∀ i ∈ s, 0 ≤ L i lam ∧ L i lam ≤ B) :\n    |crcEmpRisk (s.erase j) L lam - crcEmpRisk s L lam| ≤ B / ((s.card : ℝ) - 1) := by\n  unfold crcEmpRisk crcSumLoss\n  have hcard_er : ((s.erase j).card : ℝ) = (s.card : ℝ) - 1 := by\n    rw [Finset.card_erase_of_mem hj]\n    have h1 : 1 ≤ s.card := le_trans (by decide : 1 ≤ 2) hcard\n    rw [Nat.cast_sub h1, Nat.cast_one]\n  rw [hcard_er]\n  have hs_ge2 : (2 : ℝ) ≤ (s.card : ℝ) := by exact_mod_cast hcard\n  have hm1_pos : (0 : ℝ) < (s.card : ℝ) - 1 := by linarith\n  have hs_pos : (0 : ℝ) < (s.card : ℝ) := by linarith\n  have hm1_ne : (s.card : ℝ) - 1 ≠ 0 := ne_of_gt hm1_pos\n  have hs_ne : (s.card : ℝ) ≠ 0 := ne_of_gt hs_pos\n  have hsum_split : ∑ i ∈ s.erase j, L i lam + L j lam = ∑ i ∈ s, L i lam :=\n    Finset.sum_erase_add s (fun i => L i lam) hj\n  have hdiff_id :\n      (∑ i ∈ s.erase j, L i lam) / ((s.card : ℝ) - 1) - (∑ i ∈ s, L i lam) / (s.card : ℝ) =\n      (∑ i ∈ s, L i lam - (s.card : ℝ) * L j lam) / ((s.card : ℝ) * ((s.card : ℝ) - 1)) := by\n    have her : ∑ i ∈ s.erase j, L i lam = ∑ i ∈ s, L i lam - L j lam := by linarith\n    rw [her]\n    field_simp [hm1_ne, hs_ne]\n    ring\n  rw [hdiff_id, abs_div, abs_of_pos (mul_pos hs_pos hm1_pos)]\n  have hsum_nonneg : 0 ≤ ∑ i ∈ s, L i lam := Finset.sum_nonneg (fun i hi => (hL i hi).1)\n  have hsum_le : ∑ i ∈ s, L i lam ≤ (s.card : ℝ) * B := by\n    have h1 : ∑ i ∈ s, L i lam ≤ ∑ _i ∈ s, B := Finset.sum_le_sum (fun i hi => (hL i hi).2)\n    rw [Finset.sum_const, nsmul_eq_mul] at h1\n    exact h1\n  have hLj0 : 0 ≤ L j lam := (hL j hj).1\n  have hLjB : L j lam ≤ B := (hL j hj).2\n  have habs_num : |∑ i ∈ s, L i lam - (s.card : ℝ) * L j lam| ≤ (s.card : ℝ) * B := by\n    rw [abs_le]\n    constructor <;> nlinarith\n  calc\n    |∑ i ∈ s, L i lam - (s.card : ℝ) * L j lam| / ((s.card : ℝ) * ((s.card : ℝ) - 1))\n        ≤ ((s.card : ℝ) * B) / ((s.card : ℝ) * ((s.card : ℝ) - 1)) :=\n          div_le_div_of_nonneg_right habs_num (le_of_lt (mul_pos hs_pos hm1_pos))\n    _ = B / ((s.card : ℝ) - 1) := by\n          field_simp [hs_ne, hm1_ne]\n\n/-- 20. Exact single-point insertion stability of `crcAugRisk`: inserting a fresh element\n    `j ∉ s` with `L j lam ∈ [0, B]` into a calibration set whose losses lie in `[0, B]`\n    perturbs `crcAugRisk` by at most `B / (|s| + 2)`. -/\ntheorem finset_crc_single_point_insertion_aug_bound {ι : Type*} [DecidableEq ι]\n    (s : Finset ι) (j : ι) (L : ι → ℝ → ℝ) (B lam : ℝ)\n    (hj : j ∉ s) (hB : 0 ≤ B)\n    (hL : ∀ i ∈ s, 0 ≤ L i lam ∧ L i lam ≤ B)\n    (hLj : 0 ≤ L j lam ∧ L j lam ≤ B) :\n    |crcAugRisk (insert j s) L B lam - crcAugRisk s L B lam| ≤ B / ((s.card : ℝ) + 2) := by\n  unfold crcAugRisk crcSumLoss\n  rw [Finset.sum_insert hj, Finset.card_insert_of_notMem hj, Nat.cast_add, Nat.cast_one]\n  have hd1_pos : (0 : ℝ) < (s.card : ℝ) + 1 := by positivity\n  have hd2_pos : (0 : ℝ) < (s.card : ℝ) + 2 := by positivity\n  have hd1_ne : (s.card : ℝ) + 1 ≠ 0 := ne_of_gt hd1_pos\n  have hd2_ne : (s.card : ℝ) + 2 ≠ 0 := ne_of_gt hd2_pos\n  have hdiff_id :\n      (L j lam + ∑ i ∈ s, L i lam + B) / ((s.card : ℝ) + 1 + 1) -\n        (∑ i ∈ s, L i lam + B) / ((s.card : ℝ) + 1) =\n      (((s.card : ℝ) + 1) * L j lam - (∑ i ∈ s, L i lam + B)) /\n        (((s.card : ℝ) + 1) * ((s.card : ℝ) + 2)) := by\n    have h2 : (s.card : ℝ) + 1 + 1 = (s.card : ℝ) + 2 := by ring\n    rw [h2]\n    field_simp [hd1_ne, hd2_ne]\n    ring\n  rw [hdiff_id, abs_div, abs_of_pos (mul_pos hd1_pos hd2_pos)]\n  have hsum_nonneg : 0 ≤ ∑ i ∈ s, L i lam := Finset.sum_nonneg (fun i hi => (hL i hi).1)\n  have hsum_le : ∑ i ∈ s, L i lam ≤ (s.card : ℝ) * B := by\n    have h1 : ∑ i ∈ s, L i lam ≤ ∑ _i ∈ s, B := Finset.sum_le_sum (fun i hi => (hL i hi).2)\n    rw [Finset.sum_const, nsmul_eq_mul] at h1\n    exact h1\n  have habs_num : |((s.card : ℝ) + 1) * L j lam - (∑ i ∈ s, L i lam + B)| ≤\n      ((s.card : ℝ) + 1) * B := by\n    rw [abs_le]\n    constructor <;> nlinarith [hLj.1, hLj.2]\n  calc\n    |((s.card : ℝ) + 1) * L j lam - (∑ i ∈ s, L i lam + B)| /\n        (((s.card : ℝ) + 1) * ((s.card : ℝ) + 2))\n        ≤ (((s.card : ℝ) + 1) * B) / (((s.card : ℝ) + 1) * ((s.card : ℝ) + 2)) :=\n          div_le_div_of_nonneg_right habs_num (le_of_lt (mul_pos hd1_pos hd2_pos))\n    _ = B / ((s.card : ℝ) + 2) := by\n          field_simp [hd1_ne, hd2_ne]\n\nend Theorems\n\nend SocrateAI.FiniteConformalRiskControl\n"
+  }
+}
