@@ -143,3 +143,12 @@
 ## Exploratory
 
 - All outputs in `results/ext_d140_*` are `not human-checked` research-only exploratory outputs (`psv_row_count = 1323`, `psv_control_row_count_21_3 = 152`, `psv_non_control_row_count_21_3 = 1171`, `library_warnings_captured = 0`, `script_sha256 = cb434a8c26a968673311e7ce1e106e5c3a35f3596791ec876b876904f569d346`).
+
+## Corrections after review
+
+*Added by the review session (a language model, Claude), round REV-2026-12-06-01. Not human-checked.*
+
+- **`21-1` answered, and recomputed exact.** From the `24` rows of `context_baseline_delta_audit`: `14/24` wins, mean `+0.21938`, median `+0.00278`; without the largest absolute delta `+0.10893`; on the cells where at least one model has `R² > 0`, `11/18` wins and mean `+0.01676`. All six figures are in this file as written.
+- **The largest delta is again a `RidgeCV` zero-shot cell far below zero:** `CD8A` on `CPTAC_LUAD_zeroshot_110` with `RidgeCV`, `R²` from `-3.14669` to `-0.38693`. The same kind of cell carries the mean in D136, D140, D144, D145, D148 and D149. That is a property of the ridge transfer to CPTAC in this pipeline, not of this gene axis; the median is the number to read (see instruction `23-1`).
+- **Live values confirmed** in `ccle_broad_2019_protein_quantification` (non-null lines): `TFRC`, `FTH1`, `FTL`, `FECH`, `ALAS1` each `375` of `375`; `SLC40A1` `0` of `375`, as the title says; GTEx v8 `TFRC` median TPM `12.3717` in liver.
+- The embedded script (sha256 verified) was read for file writes, subprocess and network use: it only reads from `www.cbioportal.org` and `gtexportal.org`.
