@@ -74,13 +74,36 @@ def load_rows():
     return og, msk, pooled / pooled.sum()
 
 
+SELF = {"Liver": "Liver_Met", "Lung": "Lung_Met"}
+MASK = None  # None: all 6 sinks. "registered": no lymph node, own-organ sink dropped.
+METRIC = "spearman"  # or "tv": total variation distance on profiles renormalised over kept sinks
+
+
+def tv(a, b):
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    a, b = a / max(a.sum(), 1e-12), b / max(b.sum(), 1e-12)
+    return 0.5 * float(np.abs(a - b).sum())
+
+
+def score(model, truth):
+    """Higher is better for both metrics."""
+    return spearman(model, truth) if METRIC == "spearman" else -tv(model, truth)
+
+
+def keep(p):
+    if MASK != "registered":
+        return list(range(len(S)))
+    return [i for i, s in enumerate(S) if s != "Lymph_Node_Met" and s != SELF.get(p)]
+
+
 def decide(og, src, rng):
     """src: dict primary -> observed profile (includes OURS, maybe more)."""
     d = []
     for p in OURS:
+        k = keep(p)
         others = [src[q] for q in src if q != p]
         loo = np.mean(others, axis=0)
-        d.append(spearman(og[p], src[p]) - spearman(loo, src[p]))
+        d.append(score(og[p][k], src[p][k]) - score(loo[k], src[p][k]))
     return boot_lower(d, rng) > 0, float(np.mean(d))
 
 
@@ -94,6 +117,11 @@ def simulate(og, msk, pooled, world, c, K, rng):
 
 
 def run(out, arm="v1"):
+    global MASK, METRIC
+    if arm.endswith("-tv"):
+        METRIC, arm = "tv", arm[: -len("-tv")]
+    if arm.endswith("-registered"):
+        MASK, arm = "registered", arm[: -len("-registered")]
     og, msk, pooled = load_rows()
     if arm == "v2":
         # Candidate OrgaGemma v2 metastatic layer: the full 6-sink MSK-MET row of each
@@ -101,7 +129,7 @@ def run(out, arm="v1"):
         og = {p: msk[p].copy() for p in OURS}
     rng = np.random.default_rng(SEED)
     res = {"label": "P0 PREFLIGHT; simulated worlds only; no independent-source data read",
-           "arm": arm,
+           "arm": arm, "mask": MASK, "metric": METRIC,
            "worlds_per_cell": WORLDS, "boot_draws_in_preflight": BOOT, "seed": SEED,
            "rows_orgagemma": {p: og[p].round(4).tolist() for p in OURS},
            "cells": []}
@@ -143,6 +171,8 @@ def selftest():
     same.update({q: msk[q] for q in msk if q not in OURS})
     passed, md = decide(og, same, np.random.default_rng(1))
     ck("a source identical to OrgaGemma's rows gives positive mean d", md > 0)
+    ck("total variation of identical profiles is 0, of disjoint ones is 1",
+       tv([1, 1, 0], [2, 2, 0]) == 0 and abs(tv([1, 0], [0, 1]) - 1) < 1e-12)
     print(f"\nORGAGEMMA PREFLIGHT SELF-TEST: {sum(ok)}/{len(ok)} pass")
     return 0 if all(ok) else 1
 
