@@ -121,3 +121,13 @@ For every CPTAC zero-shot cell (`y` standardized per cohort, `ddof=0` population
 
 - Live cBioPortal REST API (`https://www.cbioportal.org/api`, `User-Agent: Python-urllib/3.11`): `/genes?pageSize=1500&pageNumber=0&projection=SUMMARY`, `/genes/fetch?geneIdType=HUGO_GENE_SYMBOL`, `/studies/{brca_metabric,paad_cptac_2021,luad_cptac_2020}/samples`, `/studies/brca_metabric/clinical-data?clinicalDataType=PATIENT&pageSize=10000&pageNumber={0..5}`, and `/molecular-profiles/{brca_metabric_mrna,paad_cptac_2021_mrna,luad_cptac_2020_mrna}/molecular-data/fetch`.
 - Reviewed `origin/main` (`1714e351f5ed8e9c1e56b57890c645bd612fdcad`) JSONs for `D136`, `D140`, `D144`, `D145`, `D148`, `D149` plus `REV-2026-12-06-01` from off-main `origin/feedback/REV-2026-12-06-01` (not listed under `Files opened` because it is not on `origin/main`).
+
+## Corrections after review
+
+*Added by the review session (a language model, Claude), round REV-2026-12-06-02. Not human-checked.*
+
+- **`23-1` and `23-2` answered, and the null recomputes exactly.** From the PSV, each curated axis's rank among the `200` random sets is exact under both scalings: `per_cohort_z` median `ΔR²` ranks from `63/201` (`D149`, `p = 0.31343`) to `166/201` (`D140`); `features_only_within_sample_z` median `ΔSpearman ρ` ranks from `101/201` (`D149`) to `190/201` (`D140`). **None of the six curated axes beats random gene sets.** That is the headline, and the file states it.
+- **Part A table matches the PSV** (median `(bias²+scale²)/MSE` and recalibrated `R²` for all six axes). The per-cell MSE identity cannot be re-derived from this package: the JSON keeps per-axis summaries and the six worst cells, not the `96` cells. Its claimed maximum error (`1.07e-14`) is the writer's.
+- **Read this beside the diagnosis:** after recalibrating on `20` target samples, the median `R²` is still negative for every axis (`-0.076` to `-0.123`). Scale explains why the raw values were catastrophic; it does not make the transfer useful.
+- **Not in the PSV:** null rows for the `8` CPTAC-only cells. The CPTAC-only ranks in the facts cannot be recomputed from the PSV (see instruction `24-2`).
+- **Live values confirmed:** `CPTAC_PAAD` `140` and `CPTAC_LUAD` `110` non-null `CD8A` mRNA samples. The script (sha256 verified) only reads from `www.cbioportal.org`.
