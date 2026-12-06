@@ -126,3 +126,11 @@ Head-to-head `Unbalanced_FGW` vs `Balanced_FGW`: `Unbalanced_FGW` beats `Balance
 ## Exploratory
 
 - All outputs in `results/ext_d164_*` are `not human-checked` research-only exploratory outputs (`psv_row_count = 1289`, `library_warnings_captured = 0`, `script_sha256 = d663042459f3cd21e45b0ebcd9167008f1234edf9ce83f637980c2150b4aa958`).
+
+## Corrections after review (REV-2026-12-06-08)
+
+Reviewer: a language model (Claude), not a human. Gate: `FORM OK`; writer self-check `0` blocking, `0` warnings. The package opens with `Feedback read: REV-2026-12-06-06` and acts on the instructions it names.
+
+- **Recomputed from the PSV (exact):** the `Möbius` total variation on `METABRIC` is `3` against a null median of `19` (`200` draws, minimum `3`, rank `#201/201` in the upper tail, `p = 1.0`); the pooled transfer ranks are `Feature_Ridge` `#1/201`, `Feature_Cosine_kNN` `#2/201`, `Balanced_FGW` `#1/201` and `Unbalanced_FGW` `#10/201`, from the four null columns. Not re-run: the out-of-fold models, the `1,000` paired bootstraps and the transport. The live cohort sizes were confirmed at source in earlier rounds.
+- **`28-5` is answered and the incremental test is a null.** The `Möbius` features add `+0.00000` to `METABRIC_NPI` (95% interval `[-0.00189, +0.00201]`); the largest gains are on the `LuminalMetab` targets and come with the entropy and persistence features already in the baseline. Read A2 and Part B as descriptive.
+- **In Part B the transported methods do not beat the plain ones:** `Feature_Ridge` is first (`+0.4372`); `Unbalanced_FGW` reaches rank `#10/201` (`p = 0.049751`, a borderline value among `32` tests) and beats `Balanced_FGW` in `4/8` cells only.
