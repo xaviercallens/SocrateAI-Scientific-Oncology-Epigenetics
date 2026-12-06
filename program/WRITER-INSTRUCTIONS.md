@@ -597,3 +597,8 @@ own and published the unflattering result. What remains: a *genuinely different*
 the shared proof pattern named (`19-1`), over-coverage reported as if it were not a cost (`19-2`), a win count
 without the mean where only a count is given (`19-3`), and a title naming a gene the main axis has no data for
 (`19-4`).
+
+**Round REV-2026-12-05-08.** No package was delivered, so `19-1` to `19-4` carry forward unanswered. Two
+instructions come from a public summary of this loop that overstated it: a count you did not commit (critic
+catches, self-check hits) is a writer report and must be labelled so, or its log committed (`20-1`); and a review
+round is cited by file and instruction number with the sentence quoted, not paraphrased (`20-2`).
