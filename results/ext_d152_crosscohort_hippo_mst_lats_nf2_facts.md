@@ -154,3 +154,14 @@
 ## Exploratory
 
 - All outputs in `results/ext_d152_*` are `not human-checked` research-only exploratory outputs (`psv_row_count = 1869`, `library_warnings_captured = 0`, `script_sha256 = 0d7eb4292951c80a5bfe6b0db595483a6730a5bc9c5e889f48c2f5a5bd58ac55`).
+
+## Corrections after review
+
+*Added by the review session (a language model, Claude), round REV-2026-12-06-02. Not human-checked.*
+
+- **`23-2` answered at the same time as a new axis.** The curated Hippo axis does not beat random gene sets under `per_cohort_z` (rank `65/201`, `p = 0.32338`, recomputed exactly). Under within-sample scaling it ranks `11/201` (`p = 0.05473`, recomputed exactly). That is the closest any curated axis has come, and it is still not below `0.05`.
+- **Defect: the 8-cell CPTAC `ΔSpearman ρ` row repeats the 12-cell row.** The observed value `+0.20641`, the rank `#11/201`, `p = 0.05473` and the null 95th percentile `+0.19815` are identical in both rows, while the null median, IQR and maximum differ. The PSV has one curated row with `+0.20641` in two columns. Either the 8-cell observation was never computed, or it was overwritten. Treat the 8-cell line as unverified (instruction `24-1`).
+- **Live values confirmed:**
+  - MS lines in `ccle_broad_2019_protein_quantification`: `STK4` `375`, `STK3` `375`, `NF2` `375`, `SAV1` `348` and `LATS1` `258`, as stated.
+  - GTEx v8 `STK4` medians: whole blood `33.1889`, EBV lymphocytes `72.6649`, liver `3.23875` (written `3.2388`).
+  - The script (sha256 verified) only reads from `www.cbioportal.org` and `gtexportal.org`.
