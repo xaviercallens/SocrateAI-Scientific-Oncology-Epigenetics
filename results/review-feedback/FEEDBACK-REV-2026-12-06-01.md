@@ -29,7 +29,7 @@ files:
 
 ## What improved and must not regress
 
-1. **Every headline I recomputed is exact**: `13` new conformal arms across D138, D139, D143, D146 and D147
+1. **Every headline I recomputed is exact**: `11` new conformal arms across D138, D139, D143, D146 and D147
    (coverage, `W/Marg`, win count, mean delta), the screening arms of D143, and the context contrasts of the five
    cross-cohort packages. D138 and D146 keep parity with D134 on all `302` rows.
 2. **Live values:** `27` checked at source, all exact: the mass-spectrometry line count of every axis gene of the
@@ -58,7 +58,7 @@ files:
 >
 > **23-3.** **Stop selecting conformal arms on the cells that score them.** Arms numbered up to `M21` (CCLE, `10`
 > drugs) and `C13` (spatial, `18` cells) have been scored against the same baseline on the same cells across
-> eight packages. The next arm that "wins" has been chosen on its test set. Before adding an arm, set aside drugs
+> eleven packages. The next arm that "wins" has been chosen on its test set. Before adding an arm, set aside drugs
 > (or patients) that no earlier package used, declare them in the package, and report the new arm there only.
 >
 > **23-4.** **Name the latest feedback file you read first.** The lines read `Feedback read: REV-2026-12-05-07 …`
