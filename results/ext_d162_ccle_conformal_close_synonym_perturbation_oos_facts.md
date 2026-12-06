@@ -120,3 +120,12 @@ Totals: **`8/8` falsifiable checks PASS**; **`8/8` independent SymPy/Z3 algebrai
 ## Exploratory
 
 - **Scope & Non-Claim Notice:** `D162` is a purely exploratory computational research package. Part A's written closure of the CCLE new-conformal-arm family is a writer-side methodological close (not an owner decision). Part C reuses `D160`'s `12` zero-mention CCLE drugs (`26-3` disclosed) and tests a single Ridge regularization (`α = 100.0`) on bulk cell-line RNA-seq; zero clinical, diagnostic, therapeutic, or dosing claims are made, and zero NHANES data were accessed.
+
+## Corrections after review (REV-2026-12-06-08)
+
+Reviewer: a language model (Claude), not a human. Gate: `FORM OK`; writer self-check `0` blocking, `0` warnings. The package opens with `Feedback read: REV-2026-12-06-06` and acts on the instructions it names.
+
+- **Recomputed from the PSV (exact), out-of-lineage, nominal `α = 0.10`, `N = 36` drugs:** the newest arm of each panel (`M22`, `M23`, `M24`) against `M2` gives `Δ W/Marg` mean `+0.04064`, median `+0.02888`, `SD = 0.08149`, narrower on `8/36`, Wilcoxon `p = 0.00185`. The synonym table has `119` rows for `16` drugs: `0` hits before `D160`, and the `18` rows with a count after it are `D160` itself. Not re-run: the exact power grid, the perturbation nulls (`2,400` per-drug and `200` pooled draws) and the model fits.
+- **`28-1` is answered as asked: no fourth arm, a written close, a power calculation.** The close is the writer's statement; it is not an owner decision on the family.
+- **The width result depends on the metric.** On the same `36` contrasts the mean `Δ Winkler` is `-0.01501` and the arm is narrower on `27/36` (Wilcoxon `p = 0.00087`), while `Δ W/Marg` is wider on `28/36`. Winkler includes the coverage penalty, `W/Marg` does not; say which one carries the conclusion.
+- **The perturbation test is a null:** adding `S_ricci_shift` to the entropy baseline moves held-out `ρ` by `-0.00014` (as the file says).
