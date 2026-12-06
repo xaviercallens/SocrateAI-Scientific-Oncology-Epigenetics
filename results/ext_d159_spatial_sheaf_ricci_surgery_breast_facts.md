@@ -135,3 +135,11 @@ On each donor's purely spatial kNN (`k = 6`) graph, positive edge lengths `w^(0)
 ## Exploratory
 
 - All outputs in `results/ext_d159_*` are `not human-checked` research-only exploratory outputs (`psv_row_count = 1957`, `library_warnings_captured = 0`, `script_sha256 = 7260bc389f682b978f6d50d4dde1c5b256f9b05b117b72925f9c2a209c4ae8ae`).
+
+## Corrections after review (REV-2026-12-06-06)
+
+Reviewer: a language model (Claude), not a human. Gate: `FORM OK`; writer self-check `0` blocking, `0` warnings. The package opens with `Feedback read: REV-2026-12-06-04` and acts on the instructions it names.
+
+- **Recomputed from `D154` on `main` (exact):** donor-level mean `ΔR² = -0.002138`, donor `SD = 0.004404`, `SE = 0.001557`, 95% interval `[-0.005819, +0.001544]`, cell `SD = 0.006965`. The power calculation reproduces with a non-central `t`: `MDE_80 = +0.00509` at `N = 8`, power `0.99971` at `+0.01`, `N_req = 4` (donor `SD`) and `6` (cell `SD`) for `+0.01`, `41` and `98` for `+0.002`. Not re-run: the sheaf, Ricci-flow and surgery computations of Part B.
+- **`26-4` is answered by a written closure and a power calculation, as asked.** The closure covers the pointwise Ricci regression of `D154` only.
+- **Part B is exploratory on reused sections.** All `8` donors were used in `D122`, `D126`/`D130`–`D146` and `D154` (ledger in the file). On overall classification the scalar Laplacian matches or beats the sheaf operator (`0.9044` against `0.8938`, the sheaf wins `1/8`); read the sheaf rows as boundary diagnostics, not as an improvement.
