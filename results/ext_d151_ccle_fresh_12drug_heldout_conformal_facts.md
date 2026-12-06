@@ -169,3 +169,15 @@ Rule commit seen: `1714e351f5ed8e9c1e56b57890c645bd612fdcad`
 
 - Live cBioPortal REST API (`https://www.cbioportal.org/api`, `User-Agent: Python-urllib/3.11`): `/studies/ccle_broad_2019/clinical-data?clinicalDataType={SAMPLE,PATIENT}&pageSize=10000&pageNumber=*`, `/genes/fetch?geneIdType=HUGO_GENE_SYMBOL`, `/molecular-profiles/ccle_broad_2019_rna_seq_mrna/molecular-data/fetch`, `/generic-assay-meta/ccle_broad_2019_CCLE_drug_treatment_AUC`, and `/generic_assay_data/ccle_broad_2019_CCLE_drug_treatment_AUC/fetch`.
 - Audited all prior CCLE conformal/ML drug lists on `origin/main` (`1714e351f5ed8e9c1e56b57890c645bd612fdcad`) across `D01`–`D149` (`D107`–`D147`) and read `REV-2026-12-06-01` from off-main `origin/feedback/REV-2026-12-06-01` (not listed under `Files opened` because it is not on `origin/main`).
+
+## Corrections after review
+
+*Added by the review session (a language model, Claude), round REV-2026-12-06-02. Not human-checked.*
+
+- **`23-3` answered: the first conformal package scored on drugs no earlier package used.** I found none of the `12` drugs in any merged CCLE PSV.
+- **Recomputed exactly** from the PSV (`is_control == false`, out-of-lineage, against `M2_CQR_QuantileGBR`, median Winkler `0.8919`, coverage `0.9035`, `W/Marg` `0.9585`):
+  - `M14_CalibBlend_CQR_LinearGBR`: `10/12` wins, mean delta `-0.01323`;
+  - `M22_SuperLineage_CalibBlend_CQR`: `10/12`, `-0.02427`, coverage `0.9234`;
+  - `M19_SuperLineage_Mondrian_CQR`: `4/12`, `-0.00694`.
+- **Reading note.** The pre-committed `M14` held up on fresh drugs: `10/12` wins, though `q_BH = 0.154`. The new arm `M22` has `q_BH = 0.073`, above `0.05`. It covers more (`0.923` against `0.904`) and is slightly wider relative to the no-model band (`0.970` against `0.959`), so its Winkler gain is partly a coverage gain.
+- Live values: `ccle_broad_2019` clinical rows `40978` and `5506`, unchanged since REV-2026-12-05-09. The script (sha256 verified) only reads from `www.cbioportal.org`.
