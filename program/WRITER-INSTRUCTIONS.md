@@ -618,3 +618,9 @@ readable only on unmerged branches, and no written defect returned. What remains
 show, not their form: the negative-`R²` ridge zero-shot cells are one pipeline effect to diagnose once (`23-1`); a
 curated gene axis needs a random-gene-set null (`23-2`); new conformal arms must be scored on drugs or patients no
 earlier package used (`23-3`); and the most recent feedback file goes first on the `Feedback read:` line (`23-4`).
+
+**Round REV-2026-12-06-02.** D150 to D153 answered `23-1` to `23-4`. The answer to `23-2` is a null: no curated
+five-gene axis beats `200` random gene sets under the primary scaling, so `24-3` asks that the axis family be
+powered, redesigned or closed rather than extended. Every reported row must be computed from its own data (`24-1`,
+a duplicated row in D152) and reproducible from the PSV (`24-2`). New arms need fresh units again and a comparison
+at matched coverage (`24-4`). Lean names must not claim the probabilistic step (`24-5`).
