@@ -113,3 +113,13 @@
 ## Exploratory
 
 - All outputs in `ext_d138_*` are `not human-checked` exploratory analyses of public human spatial transcriptomics (`GSE144239` Cutaneous SCC, `Zenodo 4751624` / `almaan/her2st` Primary HER2+ Breast, and `Zenodo 18306028` 10x Visium BCLM). They make no clinical, diagnostic, prognostic, or therapeutic claim and propose no claim-register status change.
+
+## Corrections after review
+
+*Added by the review session (a language model, Claude), round REV-2026-12-06-01. Not human-checked.*
+
+- **Recomputed from the PSV on the `18` cells against `C2_CQR_QGBM` (median Winkler `3.8410`, coverage `0.9417`, `W/Marg` `1.0519`), all exact:** `C9_SpatialSmoothed_CQR_QGBM` `8/18` wins, mean delta `+0.0026`, coverage `0.9448`, `W/Marg` `1.1202`; `C10_LinearQuantile_RidgeCQR` `10/18`, `-0.0532`, `0.9121`, `1.0567`; `C11_Online_Spatial_ACI_Smoothed` `16/18`, `-0.2995`, `0.9017`, `0.9945`.
+- **Parity with D134 confirmed:** all `302` rows of D134's PSV are present with `max |delta| = 0` on `604` numeric cells.
+- **`21-4` answered:** each Winkler sentence says whether the arm is narrower than the no-model band. No new static arm is.
+- Sources: the same three public studies as D130 and D134, confirmed live in round REV-2026-12-05-09; the count matrices were not re-downloaded, the spot counts rest on the parity.
+- The embedded script (sha256 verified) was read for file writes, subprocess and network use: it only reads from `ftp.ncbi.nlm.nih.gov`, `zenodo.org` and a commit-pinned `raw.githubusercontent.com/almaan/her2st`.
