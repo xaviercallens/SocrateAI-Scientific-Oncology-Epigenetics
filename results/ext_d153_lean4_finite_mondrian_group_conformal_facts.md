@@ -106,3 +106,11 @@
 ## Exploratory
 
 - All outputs in `results/ext_d153_*` are `not human-checked` research-only abstract mathematical formalization artifacts (`47` modules, `750` cumulative public theorems and lemmas, `219` cumulative public definitions).
+
+## Corrections after review
+
+*Added by the review session (a language model, Claude), round REV-2026-12-06-02. Not human-checked.*
+
+- **Compiled independently on `leanprover/lean4:v4.34.1`:** the embedded `FiniteMondrianGroupConformal.lean` (sha256 matches the JSON) compiles with exit code `0`, no error and no warning; `#print axioms` gives exactly `[propext, Classical.choice, Quot.sound]` for all `20` theorems. Seventh module in a row to compile first time there.
+- **Scope of the Bonferroni theorems.** `finset_mondrian_bonferroni_union_fwer_bound` proves that per-arm errors each at most `α/K` sum to at most `α`. The probabilistic step, `P(∪ events) ≤ Σ P(event)`, is not in the file. The scope statement says the module is deterministic, but the theorem's name says `fwer`. Read it as the arithmetic of the Bonferroni budget.
+- **`21-2` answered:** the papers are named. The build of all `47` modules is not reproducible from this branch (only module `#47` is embedded), and the file says so.
