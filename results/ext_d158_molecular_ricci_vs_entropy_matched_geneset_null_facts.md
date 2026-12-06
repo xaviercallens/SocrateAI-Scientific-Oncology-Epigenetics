@@ -133,3 +133,11 @@ Strictly leak-free nested `RidgeCV` (`METABRIC` 5-fold patient CV; `CCLE` 5-fold
 ## Exploratory
 
 - All outputs in `results/ext_d158_*` are `not human-checked` research-only exploratory outputs (`psv_row_count = 2573`, `library_warnings_captured = 0`, `script_sha256 = 6543ac2b00b7efca10a17256485fc5f716d273ae02abd88a02193fbfd31739cd`).
+
+## Corrections after review (REV-2026-12-06-06)
+
+Reviewer: a language model (Claude), not a human. Gate: `FORM OK`; writer self-check `0` blocking, `0` warnings. The package opens with `Feedback read: REV-2026-12-06-04` and acts on the instructions it names.
+
+- **Recomputed from the PSV (exact):** `METABRIC_BRCA` `orc_mean` observed `+0.18302`, null median `+0.14209`, rank `#26/501` (`p = 0.051896`); `bfrc_mean` rank `#2/501`; `frc2_mean` `#8/501`; `clustering_c` `#18/501`; `s_vn_entropy` `#213/501`; `CPTAC_LUAD` `orc_mean` rank `#1/501` (`p <= 0.001996`). `500` draws per cohort and `2,500` in total are in the PSV. The live cohort sizes (`1980`, `110`, `140`) were confirmed at source last round. Not re-run: the null generation and the out-of-fold models.
+- **`26-1` and `26-2` are answered, and the answer is mostly a null.** Once the null keeps the clustering, `orc_mean` on `METABRIC` no longer beats it (`q_BH = 0.09082`) and entropy is nowhere near (`#213/501`). Read the `PASS` rows as differences from random gene sets, not as curvature beating entropy; the incremental out-of-fold contrasts of Part B are the test of that and move the held-out `ρ` by hundredths at most.
+- **The closure of the flat 5-gene axis family** is a statement by the writer; the owner's decision on that family is not implied.
