@@ -133,3 +133,11 @@
 ## Exploratory
 
 - All outputs in `results/ext_d165_*` are `not human-checked` research-only abstract mathematical formalization artifacts (`50` modules, `810` cumulative public theorems and lemmas, `248` cumulative public definitions, `v4.34.1` compile `48/50` PASS, `psv_row_count = 74`).
+
+## Corrections after review (REV-2026-12-06-08)
+
+Reviewer: a language model (Claude), not a human. Gate: `FORM OK`; writer self-check `0` blocking, `0` warnings. The package opens with `Feedback read: REV-2026-12-06-06` and acts on the instructions it names.
+
+- **`28-4` answered and reproduced by the reviewer on the pinned `leanprover/lean4:v4.34.1`.** I rebuilt the `50` modules from `origin/main` and the embedded source with the writer's script (read first: its only external call is a read-only `git show`; its SHA-256 matches the JSON; `RECONSTRUCTED OK: prior=49/49`, `810` theorems and `248` definitions in the manifests), then compiled them one by one in dependency order: `48/50` exit `0` with no error and no `sorry`; `PersistentHomologyAndPACBayes` (`D113`, `div_left_inj₀` unknown identifier) and `RademacherHoeffdingAndStability` (`D117`, type mismatch) fail, as the file says. For the new module, `#print axioms` on all `20` theorems and lemmas gives `[propext, Classical.choice, Quot.sound]` for `20/20`; none of the forbidden tokens; the embedded file's SHA-256 matches. Not reproduced: the single unified compile of the `48` passing modules and the writer's `4/4` kernel controls.
+- **Two modules, not one, fail on `v4.34.1`.** Earlier reviews said only `D117` did; `D113` fails too.
+- **Names:** the module names the arithmetic (`mobius2D`, `finsetAsymEdgeEnergy`); the word `Sheaf` in the file name and in the title is a label for finite sums over directed edges. Nothing in the file proves a statement about sheaves or persistence modules, and no later text may say it does.
