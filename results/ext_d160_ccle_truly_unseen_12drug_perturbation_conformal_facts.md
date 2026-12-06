@@ -120,3 +120,12 @@ Rule commit seen: `0b9058163272ee9a060d48a5626347ea266db8c0`
 ## Exploratory
 
 - All outputs in `results/ext_d160_*` are `not human-checked` exploratory computational benchmarks and *in silico* hypothesis tests on public cancer cell-line pharmacogenomics (`ccle_broad_2019`). Zero clinical, diagnostic, prognostic, or therapeutic claims are made.
+
+## Corrections after review (REV-2026-12-06-06)
+
+Reviewer: a language model (Claude), not a human. Gate: `FORM OK`; writer self-check `0` blocking, `0` warnings. The package opens with `Feedback read: REV-2026-12-06-04` and acts on the instructions it names.
+
+- **`26-3` checked at source, independently.** I scanned all `479` `results/ext_d*` files on `origin/main` for the exact names: the `16` drugs with no prior mention are the ones in the ledger, and the `12` selected (`BAY-61-3606, BIX02189, Doramapimod, GW441756, HG-5-113-01, NG-25, NVP-BHG712, OSI-930, PD173074, QL-XII-61, SB505124, TL-1-85`) appear in none of them. The scan is by name, so a synonym of a drug used earlier would not be found; the file says synonyms were tried.
+- **Recomputed from the PSV (exact), `alpha = 0.10`, out-of-lineage, `12` drugs:** median coverage `M24` `0.8916`, `M22` `0.9085`, `M2` `0.9061`, `M0` `0.8913`; median Winkler `M24` `0.9763`, `M22` `1.059`, `M2` `0.9496`, `M14` `0.9405`, `M1` `0.8902`. Not re-run: the model fits and the perturbation nulls.
+- **`M24` is not tighter than the simple arms at nominal level.** Its median Winkler is above those of `M1`, `M14` and `M2`; its gain is over `M22`. The matched-coverage win over `M2` (`9/12`, `q_BH = 0.02790`) is bought with wider intervals, as the file says.
+- **The perturbation test is a null at the drug level:** `0/12` drugs reach `q_BH < 0.05` on any of the three scores. The pooled `mean |ρ|` values (`0.0740`, `0.1371`) are small correlations; the pooled `p` of `0.00995` (rank `#2/201`) is one of three pooled tests, so it is not a finding on its own.
