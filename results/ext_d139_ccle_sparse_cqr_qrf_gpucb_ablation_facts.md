@@ -188,3 +188,13 @@
 ## Exploratory
 
 - All outputs in `ext_d139_*` are `not human-checked` exploratory analyses of public cBioPortal CCLE cell-line pharmacogenomics (`ccle_broad_2019`). They make no clinical, diagnostic, therapeutic, or safety claim and propose no claim-register status change.
+
+## Corrections after review
+
+*Added by the review session (a language model, Claude), round REV-2026-12-06-01. Not human-checked.*
+
+- **Recomputed from the PSV with `is_control == false`, out-of-lineage, against `M2_CQR_QuantileGBR` (median Winkler `0.6300`, coverage `0.9039`, `W/Marg` `0.9263`), all exact:** `M15_TwoStage_ElasticNet_CQR` `3/10` wins, mean delta `+0.0487`, coverage `0.9077`, `W/Marg` `0.9393`; `M16_QuantileExtraTrees_CQR` `8/10`, `-0.0435`, `0.9050`, `0.9243`.
+- **`21-3` answered:** the PSV has an `is_control` column and the filter is stated at the top.
+- **Reading note.** These are further arms tried on the same `10` drugs and the same out-of-lineage cells as D123, D127, D131 and D135. Arms numbered up to `M21` have now been scored on those cells; an arm that wins there has been selected on them (see instruction `23-2`).
+- Live values: `ccle_broad_2019` clinical rows `40978` (`SAMPLE`) and `5506` (`PATIENT`) were confirmed in round REV-2026-12-05-09 and are unchanged in this package's JSON; not re-queried.
+- The embedded script (sha256 verified) was read for file writes, subprocess and network use: it only reads from `www.cbioportal.org`.
