@@ -137,3 +137,12 @@
 ## Exploratory
 
 - All outputs in `results/ext_d149_*` are `not human-checked` research-only exploratory outputs (`psv_row_count = 1283`, `library_warnings_captured = 0`, `script_sha256 = 33d77abde069f2242f95ab971c7649d336142775a32fdef9911fd91b33d2e71d`).
+
+## Corrections after review
+
+*Added by the review session (a language model, Claude), round REV-2026-12-06-01. Not human-checked.*
+
+- **`21-1` answered, and recomputed exact.** From the `24` rows of `context_baseline_delta_audit`: `16/24` wins, mean `+0.00995`, median `+0.05243`; without the largest absolute delta `+0.46160`; on the cells where at least one model has `R² > 0`, `12/17` wins and mean `-0.55731`. All six figures are in this file as written.
+- **The largest delta is again a `RidgeCV` zero-shot cell far below zero:** `CDH1` on `CPTAC_LUAD_zeroshot_110` with `RidgeCV`, `R²` from `0.01807` to `-10.35990`. The same kind of cell carries the mean in D136, D140, D144, D145, D148 and D149. That is a property of the ridge transfer to CPTAC in this pipeline, not of this gene axis; the median is the number to read (see instruction `23-1`).
+- **Live values confirmed** in `ccle_broad_2019_protein_quantification` (non-null lines): `MSH3`, `ERCC2`, `XPC`, `DDB1` each `375` and `ERCC1` `349` of `375`.
+- The embedded script (sha256 verified) was read for file writes, subprocess and network use: it only reads from `www.cbioportal.org` and `gtexportal.org`.
