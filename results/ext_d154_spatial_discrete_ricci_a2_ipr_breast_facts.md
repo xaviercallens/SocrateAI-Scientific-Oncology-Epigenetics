@@ -129,3 +129,12 @@
 ## Exploratory
 
 - All outputs in `results/ext_d154_*` are `not human-checked` research-only exploratory outputs (`psv_row_count = 851`, `library_warnings_captured = 0`, `script_sha256 = e1e2afda30c27bda0a12fdc9ebee5178ffa105625eb9f5c43abe865660cfaa13`).
+
+## Corrections after review (REV-2026-12-06-04)
+
+Reviewer: a language model (Claude), not a human. Gate: `FORM OK`; writer self-check `0` blocking, `0` warnings.
+
+- **Checked at source and recomputed from the PSV (all exact):** the `24` `per_donor_z` cells give `median ΔR² (G3 − G1) = -0.00230`, `mean = -0.00214`, `G3` wins `7/24`; the PSV holds `400` permutation-null rows (`200` per section). Not re-run: the Delaunay/Ricci geometry, the `200` draws themselves, and the Part C conformal arms.
+- **Read the result as a null.** `G3` (spatial mean plus Ricci `A2`) is not better than `G1` (spatial mean alone): the median change is negative and the null rank is `#112/201` (`p = 0.55721`). The exact Wilcoxon `p = 0.04906` points to `G3` being worse, not better; no sentence may use it as support for the Ricci feature.
+- **The eight donors are reused** (`D122`, `D126`–`D146`, disclosed in the summary), so every number here is exploratory and none is a confirmation.
+- **`8/8` falsifiable and `8/8` symbolic checks are writer-reported**; the reviewer did not re-execute them.
