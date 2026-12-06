@@ -138,3 +138,13 @@
 ## Exploratory
 
 - All outputs in `ext_d143_*` are `not human-checked` exploratory pharmacogenomic benchmarks on live public CCLE (`ccle_broad_2019`). They make no clinical, diagnostic, or therapeutic recommendation and no claim-register status change.
+
+## Corrections after review
+
+*Added by the review session (a language model, Claude), round REV-2026-12-06-01. Not human-checked.*
+
+- **Recomputed from the PSV with `is_control == false`, out-of-lineage, against `M2_CQR_QuantileGBR` (median Winkler `0.6300`, coverage `0.9039`, `W/Marg` `0.9263`), all exact:** `M17_Huber_Studentized_CQR` `1/10` wins, mean delta `+0.0899`, coverage `0.9124`, `W/Marg` `1.0097`. Risk-control screening out-of-lineage: `CRC_GBR` mean FNR `0.0942` with `4/10` drugs above `0.10`, `CRC_Ridge` `0.0830` with `3/10`; both flag about `0.78` to `0.80` of lines on average for a `0.25` target class; the file reports the flagged fraction beside each FNR.
+- **`21-3` answered:** the PSV has an `is_control` column and the filter is stated at the top.
+- **Reading note.** These are further arms tried on the same `10` drugs and the same out-of-lineage cells as D123, D127, D131 and D135. Arms numbered up to `M21` have now been scored on those cells; an arm that wins there has been selected on them (see instruction `23-2`).
+- Live values: `ccle_broad_2019` clinical rows `40978` (`SAMPLE`) and `5506` (`PATIENT`) were confirmed in round REV-2026-12-05-09 and are unchanged in this package's JSON; not re-queried.
+- The embedded script (sha256 verified) was read for file writes, subprocess and network use: it only reads from `www.cbioportal.org`.
