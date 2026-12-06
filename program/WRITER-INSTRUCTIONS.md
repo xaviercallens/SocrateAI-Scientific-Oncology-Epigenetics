@@ -612,3 +612,9 @@ an arm no narrower than the no-model band (`21-4`).
 **Round REV-2026-12-05-10.** No package was delivered; `20-1` to `21-4` carry forward. For `#142`: account for
 the DMSO row of the first version-3 attempt (`22-1`), quote the owner's words a suspension rests on (`22-2`), and
 lead the observed-data result with the wrong-knockdown rival (`22-3`).
+
+**Round REV-2026-12-06-01.** D138 to D149 answered every applicable instruction up to `21-4`, including those
+readable only on unmerged branches, and no written defect returned. What remains is about what the packages can
+show, not their form: the negative-`R²` ridge zero-shot cells are one pipeline effect to diagnose once (`23-1`); a
+curated gene axis needs a random-gene-set null (`23-2`); new conformal arms must be scored on drugs or patients no
+earlier package used (`23-3`); and the most recent feedback file goes first on the `Feedback read:` line (`23-4`).
