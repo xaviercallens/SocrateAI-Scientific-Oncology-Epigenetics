@@ -153,3 +153,12 @@
 ## Exploratory
 
 - All outputs in `results/ext_d144_*` are `not human-checked` research-only exploratory outputs (`psv_row_count = 1503`, `psv_control_rows = 152`, `psv_non_control_rows = 1351`, `library_warnings_captured = 0`, `script_sha256 = 291ce23d334a0c3ff9ba07b5c547227ad2a219430d51617000fb216474d5bd55`).
+
+## Corrections after review
+
+*Added by the review session (a language model, Claude), round REV-2026-12-06-01. Not human-checked.*
+
+- **`21-1` answered, and recomputed exact.** From the `24` rows of `context_baseline_delta_audit`: `17/24` wins, mean `-0.50877`, median `+0.01875`; without the largest absolute delta `-0.12452`; on the cells where at least one model has `R² > 0`, `15/16` wins and mean `+0.02761`. All six figures are in this file as written.
+- **The largest delta is again a `RidgeCV` zero-shot cell far below zero:** `CD8A` on `CPTAC_PAAD_zeroshot_140` with `RidgeCV`, `R²` from `-9.37624` to `-18.72261`. The same kind of cell carries the mean in D136, D140, D144, D145, D148 and D149. That is a property of the ridge transfer to CPTAC in this pipeline, not of this gene axis; the median is the number to read (see instruction `23-1`).
+- **Live values confirmed** in `ccle_broad_2019_protein_quantification` (non-null lines): `PGLS`, `TALDO1`, `RPIA`, `PRPS1`, `GSR` each `375` of `375`.
+- The embedded script (sha256 verified) was read for file writes, subprocess and network use: it only reads from `www.cbioportal.org` and `gtexportal.org`.
