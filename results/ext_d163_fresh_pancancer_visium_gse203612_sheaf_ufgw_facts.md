@@ -111,3 +111,12 @@ Totals: **`8/8` falsifiable checks PASS**; **`8/8` independent SymPy/Z3 algebrai
 ## Exploratory
 
 - **Scope & Non-Claim Notice:** `D163` is a purely exploratory computational benchmark on public human 10x Visium spatial transcriptomics (`NCBI GEO GSE203612`, Barkley et al. 2022, *Nature Genetics*). Part A's written closure of reused `her2st` donors `A1`–`H1` is a writer-side methodological close (not an owner decision). Zero clinical, diagnostic, therapeutic, or dosing claims are made, and zero NHANES data were accessed.
+
+## Corrections after review (REV-2026-12-06-08)
+
+Reviewer: a language model (Claude), not a human. Gate: `FORM OK`; writer self-check `0` blocking, `0` warnings. The package opens with `Feedback read: REV-2026-12-06-06` and acts on the instructions it names.
+
+- **Checked at source (GEO, exact):** `GSE203612` is the Barkley et al. series (`PubMed 35931863`); the three samples I opened (`GSM6177599` breast, `GSM6177609` stomach (GIST), `GSM6177623` endometrium) match the file's names and organs, all `10x Genomics Visium`. A search of `origin/main` finds no earlier mention of `GSE203612`. The spot counts in the table sum to `19934`. **Recomputed from the PSV (exact):** `LOPO` `S1` against `S0` `mean Δρ = +0.04108`, `8/10`, `p = 0.02734`; `S3` against `S1` `-0.00066`, `4/10`, `p = 0.92188`; `S2` against `S1` `-0.02528`, `2/10`, `p = 0.03711`; cross-organ pairs: `UFGW` `0.51252`, `BFGW` `0.39186`, feature-only `0.52587` (`UFGW` higher on `18/40`, `p = 0.35409`). Not re-run: the fits, the transport and the `200` spatial nulls. Not checked: that the `10` sections come from `10` different patients, which `LOPO` assumes.
+- **The sheaf does not beat the scalar Laplacian** on fresh data either (`S3` ties, `S2` is worse). The gain over raw `PCA` belongs to the spatial smoothing, not to the sheaf.
+- **`UFGW` against balanced `FGW` (`+0.12066`) is a win over a weak comparator.** Against the strongest one, feature-only cosine, it is a tie (`-0.01335`, `q_BH = 0.35409`), as the file says.
+- **The `A_2` invariants are properties of the array.** A Visium slide is a hexagonal lattice by design, so `max |B1 @ B2| = 0` and `|ψ_6| ≈ 0.9997` follow from the grid and the boundary operators; they say nothing about the tissue.
