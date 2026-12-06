@@ -1,0 +1,2144 @@
+{
+  "loop_id": "ext/D153-lean4-finite-mondrian-group-conformal-bounds",
+  "rule_commit_seen": "1714e351f5ed8e9c1e56b57890c645bd612fdcad",
+  "status": "not human-checked",
+  "scope_statement_17_1_18_4": "These are finite-sum algebraic facts over `Finset G`, `Finset ι`, `ℝ`, and `ℕ` formalizing the deterministic stratum quantile-rank non-vacuity floor, upper coverage excess ceiling, weighted convex-mixture marginalization, worst-stratum miscoverage and group-equalization gap, small-stratum fallback mixture degradation, and `K`-arm Bonferroni / union-bound fresh held-out selection step of Mondrian group-conditional conformal prediction (Vovk, Gammerman & Shafer 2005, Ch. 4.5 & Prop. 4.1; Lei et al., *JASA* 2018, Thm. 2.2; Romano, Barber, Sabatti & Candès, *Harvard Data Science Review* 2020 (2(2)), Thm. 1 & Sec. 2; Gibbs, Cherian & Candès, *JRSS-B* 2025 (87(2)); Bonferroni 1936; Dunn 1961); they are not exchangeable probability-space expectations, stochastic conditional coverage guarantees, or statistical hypothesis tests. The module filename and namespace `FiniteMondrianGroupConformal` are a descriptive repository naming convention only, while every definition and theorem in the file is strictly an algebraic identity or finite-sum inequality over `Finset`, `ℝ`, and `ℕ`.",
+  "research_only_statement": "Abstract finite-sum Lean 4 mathematical formalization extending Organon Biosymbolicum to 47 modules (750 public theorems & lemmas, 219 public definitions). Not human-checked; research-only; no empirical, biological, or clinical claims; zero NHANES access.",
+  "prior_modules_note": "All 46 prior .lean modules (D17..D141) match merged D141 on origin/main @ 1714e35 byte-for-byte via SHA-256. Only Module #47 (SocrateAI/FiniteMondrianGroupConformal.lean) is embedded verbatim in this branch JSON; SocrateAI.lean imports all 47 modules and requires reconstructing the 46 prior .lean files from origin/main before running a full root build.",
+  "library_summary": {
+    "toolchain_writer_reported": "leanprover/lean4:v4.36.0",
+    "compile_verification_status": "writer_reported_single_env_v4_36_0_designed_for_v4_34_1_compatibility",
+    "toolchain_inherited_from_packages": [
+      "D17..D141"
+    ],
+    "root_lean_toolchain_on_origin_main": false,
+    "lake_build_exit_code": 0,
+    "lake_build_incremental_seconds_writer_reported": 22.129,
+    "module47_standalone_exit_code": 0,
+    "module47_standalone_seconds_writer_reported": 6.366,
+    "root_imports_count": 47,
+    "prior_modules_count": 46,
+    "prior_46_merged_main_modules_byte_identical": true,
+    "total_modules": 47,
+    "prior_public_theorems_and_lemmas": 730,
+    "new_public_theorems_and_lemmas": 20,
+    "cumulative_public_theorems_and_lemmas": 750,
+    "prior_public_definitions": 210,
+    "new_public_definitions": 9,
+    "cumulative_public_definitions": 219,
+    "new_public_definition_names": [
+      "mondrianQuantileRank",
+      "mondrianLowerCov",
+      "mondrianUpperCov",
+      "mondrianMixtureCov",
+      "mondrianMiscovGap",
+      "mondrianStratumSpread",
+      "mondrianFallbackCov",
+      "mondrianBonfAlpha",
+      "mondrianUnionError"
+    ],
+    "new_substantive_independent_count": 13,
+    "new_short_or_corollary_count": 7,
+    "substantive_proof_lines_min": 10,
+    "substantive_proof_lines_max": 36,
+    "new_private_declarations": 0,
+    "contains_sorry_or_admit_or_axiom_or_norm_num_anywhere": false,
+    "contains_single_le_sum": false,
+    "contains_push_neg": false,
+    "axioms_verified_count": 20,
+    "axioms_clean_standard_only": true
+  },
+  "mathlib4_statement_search_13_12": {
+    "mathlib_revision_searched": "mathlib4 v4.36.0 (local .lake/packages/mathlib)",
+    "reused_mathlib_building_blocks": [
+      {
+        "lemma": "Nat.ceil_le / Nat.lt_ceil / Nat.le_ceil / Nat.ceil_lt_add_one / Nat.ceil_mono",
+        "location_and_usage": "Located in Mathlib/Algebra/Order/Floor/Defs.lean and Mathlib/Algebra/Order/Floor/Ring.lean; reused directly across #1, #2, #3, #5, #6, and #19 for exact finite-sample quantile rank bounds."
+      },
+      {
+        "lemma": "Finset.sup'_le / Finset.le_sup' / Finset.inf'_le / Finset.le_inf' / Finset.exists_mem_eq_inf'",
+        "location_and_usage": "Located in Mathlib/Data/Finset/Lattice/Fold.lean; reused directly across #7, #11, #12, #13, and #14 for worst-stratum shortfall and equalization gap bounds."
+      },
+      {
+        "lemma": "Finset.sum_le_sum / Finset.sum_add_distrib / Finset.sum_sub_distrib / Finset.sum_union / Finset.add_sum_erase / Finset.sum_const",
+        "location_and_usage": "Located in Mathlib/Algebra/BigOperators/Group/Finset/; reused directly across #7–#10, #13, #16, #18, and #20 instead of hand-reproving finite-sum identities."
+      }
+    ],
+    "absent_from_mathlib4": "No Mathlib4 theorem formalizes the finite-sample Mondrian conformal quantile rank non-vacuity equivalence ceil((n+1)(1-alpha)) <= n <-> 1/alpha - 1 <= n, vacuity rank n+1 below floor, two-sided coverage sandwich [1 - alpha, 1 - alpha + 1/(n+1)), worst-stratum pooling mask witness, equalization gap <= 1/(m_min + 1), disjoint calibrated-vs-fallback partition degradation, or K-arm Bonferroni fresh held-out minimum sample size K/alpha - 1 <= n_eval."
+  },
+  "prior_diff_and_declaration_audit": {
+    "uniform_inspection_floor_both_columns": 0.4,
+    "selfcheck_statement_lead_threshold": 0.66,
+    "top_k_published_per_column": 3,
+    "n_distinct_origin_packages_prior_46": 34,
+    "n_prior_public_theorems_scanned_all_46": 730,
+    "n_prior_public_definitions_all_46": 210,
+    "new_def_name_or_body_collisions": 0,
+    "d49_comment_only_hash_note": "D49 comment-only SHA-256 note (c3d0f1ac vs b6f60281 on origin/main, zero semantic/declaration impact): all 46 prior modules match merged D141 on origin/main @ 1714e35 byte-for-byte via SHA-256.",
+    "max_statement_jaccard": 0.6364,
+    "max_skeleton_jaccard": 0.3571,
+    "n_total_stmt_leads_ge_040": 20,
+    "n_stmt_leads_ge_066": 0,
+    "n_stmt_leads_ge_070": 0,
+    "n_total_skel_leads_ge_040": 0,
+    "n_classified_same_statement_restated": 0,
+    "n_classified_corollary": 7,
+    "n_classified_genuinely_different": 13,
+    "all_inspected_leads_ge_040_and_proactive": true,
+    "per_declaration_audit_20": [
+      {
+        "name": "finset_mondrian_rank_nonvacuous_iff",
+        "classification": "substantive_independent",
+        "proof_lines": 10,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "literature_reference": "Vovk, Gammerman & Shafer (2005, Prop 4.1) & Lei et al. (JASA 2018, Thm 2.2)",
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "bh_threshold_ge_bonferroni",
+            "prior_module": "SocrateAI/DemeaningAnovaAndFdrBounds.lean",
+            "jaccard": 0.5385
+          },
+          {
+            "prior_theorem": "fisher_cross_product_or_gt_one",
+            "prior_module": "SocrateAI/StratifiedSimpsonAndClockInvariants.lean",
+            "jaccard": 0.5385
+          },
+          {
+            "prior_theorem": "auroc_excess_over_chance_bounds",
+            "prior_module": "SocrateAI/PanCancerEpigeneticImmuneCompass.lean",
+            "jaccard": 0.5
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "global_bh_raw_q_le_bonferroni",
+            "prior_module": "SocrateAI/MantelHaenszelAndGlobalFdrBounds.lean",
+            "jaccard": 0.3571
+          },
+          {
+            "prior_theorem": "h64_bounds_unit_interval",
+            "prior_module": "SocrateAI/FibonacciTop3.lean",
+            "jaccard": 0.3529
+          },
+          {
+            "prior_theorem": "exact_additivity_iff_interaction_zero",
+            "prior_module": "SocrateAI/MantelHaenszelAndGlobalFdrBounds.lean",
+            "jaccard": 0.3333
+          }
+        ],
+        "pairwise_top1_stmt_skel_jaccard": 0.1111,
+        "shared_proof_pattern": "Nat.ceil_le + div_le_iff₀ + bidirectional algebraic equivalence on alpha*(n+1) >= 1",
+        "neighbour_19_1_verdict": "genuinely different",
+        "neighbour_19_1_concrete_reading": "Top-1 statement match is `bh_threshold_ge_bonferroni` (`0.5385`, `DemeaningAnovaAndFdrBounds.lean`, pairwise skel Jaccard `0.1111`), sharing generic `Finset`/real-inequality syntax; `finset_mondrian_rank_nonvacuous_iff` (Vovk, Gammerman & Shafer (2005, Prop 4.1) & Lei et al. (JASA 2018, Thm 2.2)) establishes exact finite-sample Mondrian stratum non-vacuity iff ceil((n+1)(1-alpha)) <= n <-> 1/alpha - 1 <= n."
+      },
+      {
+        "name": "finset_mondrian_rank_vacuous_below_floor",
+        "classification": "substantive_independent",
+        "proof_lines": 21,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "literature_reference": "Lei et al. (JASA 2018, Thm 2.2) & Romano et al. (HDSR 2020 (2(2)), Sec 2)",
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "notch1_threshold_in_unit_interval",
+            "prior_module": "SocrateAI/CompetitiveExclusion.lean",
+            "jaccard": 0.5333
+          },
+          {
+            "prior_theorem": "simplex_invasion_threshold",
+            "prior_module": "SocrateAI/CompetitiveExclusion.lean",
+            "jaccard": 0.5333
+          },
+          {
+            "prior_theorem": "f2v2_excess_share_pos_and_le_one",
+            "prior_module": "SocrateAI/CEGIS_GateSoundness.lean",
+            "jaccard": 0.5
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "combined_carrier_ge_each",
+            "prior_module": "SocrateAI/EmpiricalFalsificationBridge.lean",
+            "jaccard": 0.1875
+          },
+          {
+            "prior_theorem": "finset_crc_new_point_le_aug_risk",
+            "prior_module": "SocrateAI/FiniteConformalRiskControl.lean",
+            "jaccard": 0.1667
+          },
+          {
+            "prior_theorem": "ridgeObj_nonneg_and_mono_in_lam",
+            "prior_module": "SocrateAI/SpectralPerturbationAndRKHS.lean",
+            "jaccard": 0.1628
+          }
+        ],
+        "pairwise_top1_stmt_skel_jaccard": 0.0811,
+        "shared_proof_pattern": "lt_div_iff₀ + Nat.lt_ceil + Nat.ceil_le + le_antisymm exact rank = n+1 and lowerCov = 1",
+        "neighbour_19_1_verdict": "genuinely different",
+        "neighbour_19_1_concrete_reading": "Top-1 statement match is `notch1_threshold_in_unit_interval` (`0.5333`, `CompetitiveExclusion.lean`, pairwise skel Jaccard `0.0811`), sharing generic `Finset`/real-inequality syntax; `finset_mondrian_rank_vacuous_below_floor` (Lei et al. (JASA 2018, Thm 2.2) & Romano et al. (HDSR 2020 (2(2)), Sec 2)) shows strata strictly below 1/alpha - 1 force rank n+1 and vacuous coverage ratio 1."
+      },
+      {
+        "name": "finset_mondrian_quantile_coverage_sandwich",
+        "classification": "substantive_independent",
+        "proof_lines": 19,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "literature_reference": "Vovk, Gammerman & Shafer (2005, Prop 4.1) & Lei et al. (JASA 2018, Thm 2.2)",
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "finset_crc_threshold_gap_antitone_in_n",
+            "prior_module": "SocrateAI/FiniteConformalRiskControl.lean",
+            "jaccard": 0.5385
+          },
+          {
+            "prior_theorem": "auroc_excess_over_chance_bounds",
+            "prior_module": "SocrateAI/PanCancerEpigeneticImmuneCompass.lean",
+            "jaccard": 0.4375
+          },
+          {
+            "prior_theorem": "f2v2_excess_share_pos_and_le_one",
+            "prior_module": "SocrateAI/CEGIS_GateSoundness.lean",
+            "jaccard": 0.4375
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "finset_crc_new_point_le_aug_risk",
+            "prior_module": "SocrateAI/FiniteConformalRiskControl.lean",
+            "jaccard": 0.2941
+          },
+          {
+            "prior_theorem": "finset_crc_monotone_nested_risk_gap",
+            "prior_module": "SocrateAI/FiniteConformalRiskControl.lean",
+            "jaccard": 0.2778
+          },
+          {
+            "prior_theorem": "finset_crc_adjusted_emp_threshold_iff",
+            "prior_module": "SocrateAI/FiniteConformalRiskControl.lean",
+            "jaccard": 0.2439
+          }
+        ],
+        "pairwise_top1_stmt_skel_jaccard": 0.1579,
+        "shared_proof_pattern": "Nat.le_ceil + Nat.ceil_lt_add_one + le_div_iff₀ + div_lt_div_of_pos_right",
+        "neighbour_19_1_verdict": "genuinely different",
+        "neighbour_19_1_concrete_reading": "Top-1 statement match is `finset_crc_threshold_gap_antitone_in_n` (`0.5385`, `FiniteConformalRiskControl.lean`, pairwise skel Jaccard `0.1579`), sharing generic `Finset`/real-inequality syntax; `finset_mondrian_quantile_coverage_sandwich` (Vovk, Gammerman & Shafer (2005, Prop 4.1) & Lei et al. (JASA 2018, Thm 2.2)) derives exact two-sided finite-sample Mondrian coverage sandwich 1 - alpha <= mondrianLowerCov < 1 - alpha + 1/(n+1)."
+      },
+      {
+        "name": "finset_mondrian_coverage_excess_decay",
+        "classification": "short_lemma_or_corollary",
+        "proof_lines": 7,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "literature_reference": "Lei et al. (JASA 2018, Thm 2.2)",
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "notch1_threshold_in_unit_interval",
+            "prior_module": "SocrateAI/CompetitiveExclusion.lean",
+            "jaccard": 0.5714
+          },
+          {
+            "prior_theorem": "bh_threshold_bounds_unit_rank",
+            "prior_module": "SocrateAI/DemeaningAnovaAndFdrBounds.lean",
+            "jaccard": 0.5333
+          },
+          {
+            "prior_theorem": "finset_crc_threshold_gap_antitone_in_n",
+            "prior_module": "SocrateAI/FiniteConformalRiskControl.lean",
+            "jaccard": 0.5333
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "coupledGrowth_strictMono",
+            "prior_module": "SocrateAI/EpigeneticClonalCoupling.lean",
+            "jaccard": 0.2174
+          },
+          {
+            "prior_theorem": "boundary_inward_W",
+            "prior_module": "SocrateAI/F7b_AntagonisticCompetition.lean",
+            "jaccard": 0.1905
+          },
+          {
+            "prior_theorem": "cirrhosis_hysteresis_residual_risk",
+            "prior_module": "SocrateAI/KnownAnswerBenchmarks.lean",
+            "jaccard": 0.1852
+          }
+        ],
+        "pairwise_top1_stmt_skel_jaccard": 0.125,
+        "shared_proof_pattern": "composition of coverage sandwich (#3) with one_div_lt_one_div_of_lt strict decay",
+        "neighbour_19_1_verdict": "corollary",
+        "neighbour_19_1_concrete_reading": "Top-1 statement match is `notch1_threshold_in_unit_interval` (`0.5714`, `CompetitiveExclusion.lean`, pairwise skel Jaccard `0.1250`), sharing generic `Finset`/real-inequality syntax; `finset_mondrian_coverage_excess_decay` (Lei et al. (JASA 2018, Thm 2.2)) direct corollary bounding over-coverage excess in [0, 1/(n+1)) and strict decay of upper ceiling in n."
+      },
+      {
+        "name": "finset_mondrian_rank_monotone_in_alpha",
+        "classification": "short_lemma_or_corollary",
+        "proof_lines": 9,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "literature_reference": "Vovk, Gammerman & Shafer (2005, Ch 4.5)",
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "bh_step_down_monotone_cap",
+            "prior_module": "SocrateAI/DemeaningAnovaAndFdrBounds.lean",
+            "jaccard": 0.4
+          },
+          {
+            "prior_theorem": "finset_crc_threshold_gap_antitone_in_n",
+            "prior_module": "SocrateAI/FiniteConformalRiskControl.lean",
+            "jaccard": 0.3846
+          },
+          {
+            "prior_theorem": "brier_bounded_unit_interval",
+            "prior_module": "SocrateAI/OptimalTransportBrierAndGPUCB.lean",
+            "jaccard": 0.3333
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "finset_crc_aug_excess_bounds",
+            "prior_module": "SocrateAI/FiniteConformalRiskControl.lean",
+            "jaccard": 0.2963
+          },
+          {
+            "prior_theorem": "finset_crc_new_point_le_aug_risk",
+            "prior_module": "SocrateAI/FiniteConformalRiskControl.lean",
+            "jaccard": 0.2857
+          },
+          {
+            "prior_theorem": "global_bh_raw_q_ge_subscan",
+            "prior_module": "SocrateAI/MantelHaenszelAndGlobalFdrBounds.lean",
+            "jaccard": 0.2778
+          }
+        ],
+        "pairwise_top1_stmt_skel_jaccard": 0.0,
+        "shared_proof_pattern": "Nat.ceil_mono + div_le_div_of_nonneg_right antitonicity in alpha",
+        "neighbour_19_1_verdict": "corollary",
+        "neighbour_19_1_concrete_reading": "Top-1 statement match is `bh_step_down_monotone_cap` (`0.4000`, `DemeaningAnovaAndFdrBounds.lean`, pairwise skel Jaccard `0.0000`), sharing generic `Finset`/real-inequality syntax; `finset_mondrian_rank_monotone_in_alpha` (Vovk, Gammerman & Shafer (2005, Ch 4.5)) establishes antitonicity of Mondrian quantile rank and lower coverage fraction in target miscoverage level alpha."
+      },
+      {
+        "name": "finset_mondrian_stratum_min_size_nat_ceil",
+        "classification": "substantive_independent",
+        "proof_lines": 12,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "literature_reference": "Romano, Barber, Sabatti & Candes (HDSR 2020 (2(2)), Sec 2)",
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "bh_threshold_ge_bonferroni",
+            "prior_module": "SocrateAI/DemeaningAnovaAndFdrBounds.lean",
+            "jaccard": 0.5385
+          },
+          {
+            "prior_theorem": "auroc_excess_over_chance_bounds",
+            "prior_module": "SocrateAI/PanCancerEpigeneticImmuneCompass.lean",
+            "jaccard": 0.5
+          },
+          {
+            "prior_theorem": "bh_threshold_bounds_unit_rank",
+            "prior_module": "SocrateAI/DemeaningAnovaAndFdrBounds.lean",
+            "jaccard": 0.5
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "cirrhosis_hysteresis_expansion_ratio_gt_one",
+            "prior_module": "SocrateAI/KnownAnswerBenchmarks.lean",
+            "jaccard": 0.2
+          },
+          {
+            "prior_theorem": "loxl2_stiffening_widens_exclusion_gap",
+            "prior_module": "SocrateAI/DisruptiveOncologyFrontiers.lean",
+            "jaccard": 0.1538
+          },
+          {
+            "prior_theorem": "coupledGrowth_strictMono",
+            "prior_module": "SocrateAI/EpigeneticClonalCoupling.lean",
+            "jaccard": 0.1379
+          }
+        ],
+        "pairwise_top1_stmt_skel_jaccard": 0.069,
+        "shared_proof_pattern": "composition of non-vacuity iff (#1) with integer Nat.ceil(1/alpha) - 1 <= n via Nat.lt_ceil and omega",
+        "neighbour_19_1_verdict": "genuinely different",
+        "neighbour_19_1_concrete_reading": "Top-1 statement match is `bh_threshold_ge_bonferroni` (`0.5385`, `DemeaningAnovaAndFdrBounds.lean`, pairwise skel Jaccard `0.0690`), sharing generic `Finset`/real-inequality syntax; `finset_mondrian_stratum_min_size_nat_ceil` (Romano, Barber, Sabatti & Candes (HDSR 2020 (2(2)), Sec 2)) derives exact integer minimum stratum size ceil(1/alpha) - 1 <= n sufficiency for non-vacuous Mondrian rank."
+      },
+      {
+        "name": "finset_mondrian_mixture_cov_sandwich",
+        "classification": "short_lemma_or_corollary",
+        "proof_lines": 12,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "literature_reference": "Vovk, Gammerman & Shafer (2005, Ch 4.5) & Romano et al. (HDSR 2020, 2(2), Thm 1)",
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "iterMatVec_preserves_bounds",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "jaccard": 0.6364
+          },
+          {
+            "prior_theorem": "jsDiv_symm_and_nonneg",
+            "prior_module": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+            "jaccard": 0.6364
+          },
+          {
+            "prior_theorem": "bhattCoeff_le_one",
+            "prior_module": "SocrateAI/FDivergenceAndLeCamDuality.lean",
+            "jaccard": 0.619
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "empRad_monotone_subset",
+            "prior_module": "SocrateAI/RademacherHoeffdingAndStability.lean",
+            "jaccard": 0.2727
+          },
+          {
+            "prior_theorem": "convex_diffusion_min_principle",
+            "prior_module": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+            "jaccard": 0.2609
+          },
+          {
+            "prior_theorem": "empRad_subadditive_add",
+            "prior_module": "SocrateAI/RademacherHoeffdingAndStability.lean",
+            "jaccard": 0.2593
+          }
+        ],
+        "pairwise_top1_stmt_skel_jaccard": 0.2188,
+        "shared_proof_pattern": "Finset.inf'_le / Finset.le_sup' + Finset.sum_le_sum + Finset.sum_mul convex-hull sandwich (same simplex min/max principle as D97 GraphLaplacianAndHodgeBoundary.lean convex_diffusion_min_principle / convex_diffusion_max_principle on a Mondrian stratum index set)",
+        "neighbour_19_1_verdict": "corollary",
+        "neighbour_19_1_concrete_reading": "Top-1 statement match is `iterMatVec_preserves_bounds` (`0.6364`, `CellularSheafAndStrictContraction.lean`, pairwise skel Jaccard `0.2188`), sharing generic `Finset`/real-inequality syntax; `finset_mondrian_mixture_cov_sandwich` (Vovk, Gammerman & Shafer (2005, Ch 4.5) & Romano et al. (HDSR 2020, 2(2), Thm 1)) classified as corollary of the simplex convex-hull min/max principle (cf. merged D97 GraphLaplacianAndHodgeBoundary.lean convex_diffusion_min_principle / convex_diffusion_max_principle), sandwiching simplex-weighted marginal coverage between worst-stratum inf' and best-stratum sup'."
+      },
+      {
+        "name": "finset_mondrian_marginal_from_stratum_bounds",
+        "classification": "substantive_independent",
+        "proof_lines": 18,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "literature_reference": "Romano et al. (HDSR 2020 (2(2)), Thm 1) & Gibbs, Cherian & Candes (JRSS-B 2025 (87(2)))",
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "convex_diffusion_oscillation_contraction",
+            "prior_module": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+            "jaccard": 0.5769
+          },
+          {
+            "prior_theorem": "hellingerSq_eq_one_sub_bhatt",
+            "prior_module": "SocrateAI/FDivergenceAndLeCamDuality.lean",
+            "jaccard": 0.5385
+          },
+          {
+            "prior_theorem": "iterMatVec_preserves_bounds",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "jaccard": 0.5385
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "quadForm_frobenius_cauchy_schwarz_bound",
+            "prior_module": "SocrateAI/SpectralPerturbationAndRKHS.lean",
+            "jaccard": 0.3235
+          },
+          {
+            "prior_theorem": "otCost_cost_lipschitz",
+            "prior_module": "SocrateAI/OptimalTransportBrierAndGPUCB.lean",
+            "jaccard": 0.3143
+          },
+          {
+            "prior_theorem": "matVec_eq_sub_wLap",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "jaccard": 0.3103
+          }
+        ],
+        "pairwise_top1_stmt_skel_jaccard": 0.0714,
+        "shared_proof_pattern": "Finset.sum_le_sum + Finset.sum_add_distrib + Finset.sum_mul aggregation of per-stratum lower/upper bounds",
+        "neighbour_19_1_verdict": "genuinely different",
+        "neighbour_19_1_concrete_reading": "Top-1 statement match is `convex_diffusion_oscillation_contraction` (`0.5769`, `GraphLaplacianAndHodgeBoundary.lean`, pairwise skel Jaccard `0.0714`), sharing generic `Finset`/real-inequality syntax; `finset_mondrian_marginal_from_stratum_bounds` (Romano et al. (HDSR 2020 (2(2)), Thm 1) & Gibbs, Cherian & Candes (JRSS-B 2025 (87(2)))) aggregates per-stratum Mondrian bounds into weighted marginal lower 1-alpha and upper excess sum w_g/(n_g+1)."
+      },
+      {
+        "name": "finset_mondrian_marginal_shortfall_exact_decomp",
+        "classification": "substantive_independent",
+        "proof_lines": 17,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "literature_reference": "Gibbs, Cherian & Candes (JRSS-B 2025 (87(2)), Sec 2)",
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "convex_diffusion_oscillation_contraction",
+            "prior_module": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+            "jaccard": 0.5556
+          },
+          {
+            "prior_theorem": "organotropism_simplex_dest_flux_bounds",
+            "prior_module": "SocrateAI/MultiOrganMetastasis.lean",
+            "jaccard": 0.5172
+          },
+          {
+            "prior_theorem": "convex_diffusion_max_principle",
+            "prior_module": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+            "jaccard": 0.5
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "matVec_eq_sub_wLap",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "jaccard": 0.2903
+          },
+          {
+            "prior_theorem": "ols_residual_orthogonality_iff",
+            "prior_module": "SocrateAI/VarianceMatchedResidualAndTruncationBounds.lean",
+            "jaccard": 0.2812
+          },
+          {
+            "prior_theorem": "variance_matched_diff_antisymmetric",
+            "prior_module": "SocrateAI/VarianceMatchedResidualAndTruncationBounds.lean",
+            "jaccard": 0.2667
+          }
+        ],
+        "pairwise_top1_stmt_skel_jaccard": 0.0682,
+        "shared_proof_pattern": "Finset.sum_sub_distrib + Finset.sum_congr + Finset.sum_nonpos linear shortfall decomposition",
+        "neighbour_19_1_verdict": "genuinely different",
+        "neighbour_19_1_concrete_reading": "Top-1 statement match is `convex_diffusion_oscillation_contraction` (`0.5556`, `GraphLaplacianAndHodgeBoundary.lean`, pairwise skel Jaccard `0.0682`), sharing generic `Finset`/real-inequality syntax; `finset_mondrian_marginal_shortfall_exact_decomp` (Gibbs, Cherian & Candes (JRSS-B 2025 (87(2)), Sec 2)) decomposes marginal miscoverage shortfall linearly into weighted stratum shortfalls and preserves non-positive shortfall."
+      },
+      {
+        "name": "finset_mondrian_uniform_upper_excess_by_min_stratum",
+        "classification": "short_lemma_or_corollary",
+        "proof_lines": 16,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "literature_reference": "Romano, Barber, Sabatti & Candes (HDSR 2020 (2(2)), Thm 1)",
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "hellingerSq_eq_one_sub_bhatt",
+            "prior_module": "SocrateAI/FDivergenceAndLeCamDuality.lean",
+            "jaccard": 0.5833
+          },
+          {
+            "prior_theorem": "bhattCoeff_le_one",
+            "prior_module": "SocrateAI/FDivergenceAndLeCamDuality.lean",
+            "jaccard": 0.5652
+          },
+          {
+            "prior_theorem": "convex_diffusion_max_principle",
+            "prior_module": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+            "jaccard": 0.5652
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "otCost_kantorovich_weak_duality",
+            "prior_module": "SocrateAI/OptimalTransportBrierAndGPUCB.lean",
+            "jaccard": 0.2195
+          },
+          {
+            "prior_theorem": "convex_diffusion_min_principle",
+            "prior_module": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+            "jaccard": 0.2059
+          },
+          {
+            "prior_theorem": "tvDist_variational_upper_bound",
+            "prior_module": "SocrateAI/FDivergenceAndLeCamDuality.lean",
+            "jaccard": 0.1923
+          }
+        ],
+        "pairwise_top1_stmt_skel_jaccard": 0.1277,
+        "shared_proof_pattern": "composition of marginal aggregation (#8) with one_div_le_one_div_of_le at minimum stratum m_min",
+        "neighbour_19_1_verdict": "corollary",
+        "neighbour_19_1_concrete_reading": "Top-1 statement match is `hellingerSq_eq_one_sub_bhatt` (`0.5833`, `FDivergenceAndLeCamDuality.lean`, pairwise skel Jaccard `0.1277`), sharing generic `Finset`/real-inequality syntax; `finset_mondrian_uniform_upper_excess_by_min_stratum` (Romano, Barber, Sabatti & Candes (HDSR 2020 (2(2)), Thm 1)) direct corollary bounding marginal over-coverage ceiling uniformly by 1 - alpha + 1/(m_min + 1)."
+      },
+      {
+        "name": "finset_mondrian_worst_gap_vs_marginal_gap",
+        "classification": "substantive_independent",
+        "proof_lines": 15,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "literature_reference": "Romano et al. (HDSR 2020 (2(2)), Sec 2) & Gibbs, Cherian & Candes (JRSS-B 2025 (87(2)))",
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "iterMatVec_preserves_bounds",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "jaccard": 0.56
+          },
+          {
+            "prior_theorem": "jsDiv_symm_and_nonneg",
+            "prior_module": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+            "jaccard": 0.56
+          },
+          {
+            "prior_theorem": "bhattCoeff_le_one",
+            "prior_module": "SocrateAI/FDivergenceAndLeCamDuality.lean",
+            "jaccard": 0.5417
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "empRad_scale_nonneg_eq",
+            "prior_module": "SocrateAI/RademacherHoeffdingAndStability.lean",
+            "jaccard": 0.2857
+          },
+          {
+            "prior_theorem": "empRad_shift_invariant_eq",
+            "prior_module": "SocrateAI/RademacherHoeffdingAndStability.lean",
+            "jaccard": 0.25
+          },
+          {
+            "prior_theorem": "empRad_monotone_subset",
+            "prior_module": "SocrateAI/RademacherHoeffdingAndStability.lean",
+            "jaccard": 0.2069
+          }
+        ],
+        "pairwise_top1_stmt_skel_jaccard": 0.0698,
+        "shared_proof_pattern": "Finset.sup'_le + Finset.exists_mem_eq_inf' + mixture sandwich (#7) worst-stratum dominance",
+        "neighbour_19_1_verdict": "genuinely different",
+        "neighbour_19_1_concrete_reading": "Top-1 statement match is `iterMatVec_preserves_bounds` (`0.5600`, `CellularSheafAndStrictContraction.lean`, pairwise skel Jaccard `0.0698`), sharing generic `Finset`/real-inequality syntax; `finset_mondrian_worst_gap_vs_marginal_gap` (Romano et al. (HDSR 2020 (2(2)), Sec 2) & Gibbs, Cherian & Candes (JRSS-B 2025 (87(2)))) establishes exact worst-stratum shortfall identity sup'(1-alpha-c_g) = 1-alpha-inf'(c_g) dominating marginal shortfall."
+      },
+      {
+        "name": "finset_mondrian_equalization_gap_bound",
+        "classification": "substantive_independent",
+        "proof_lines": 19,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "literature_reference": "Romano, Barber, Sabatti & Candes (HDSR 2020 (2(2)), Thm 1)",
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "finset_crc_aug_excess_bounds",
+            "prior_module": "SocrateAI/FiniteConformalRiskControl.lean",
+            "jaccard": 0.5769
+          },
+          {
+            "prior_theorem": "finset_crc_min_calib_size_necessary_for_feasibility",
+            "prior_module": "SocrateAI/FiniteConformalRiskControl.lean",
+            "jaccard": 0.5714
+          },
+          {
+            "prior_theorem": "finset_crc_vacuous_below_min_calib_size",
+            "prior_module": "SocrateAI/FiniteConformalRiskControl.lean",
+            "jaccard": 0.5517
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "empRad_subadditive_add",
+            "prior_module": "SocrateAI/RademacherHoeffdingAndStability.lean",
+            "jaccard": 0.1667
+          },
+          {
+            "prior_theorem": "empRad_monotone_subset",
+            "prior_module": "SocrateAI/RademacherHoeffdingAndStability.lean",
+            "jaccard": 0.1622
+          },
+          {
+            "prior_theorem": "empRad_scale_nonneg_eq",
+            "prior_module": "SocrateAI/RademacherHoeffdingAndStability.lean",
+            "jaccard": 0.1522
+          }
+        ],
+        "pairwise_top1_stmt_skel_jaccard": 0.1087,
+        "shared_proof_pattern": "Finset.le_inf' + Finset.sup'_le + one_div_le_one_div_of_le compression of sup' - inf'",
+        "neighbour_19_1_verdict": "genuinely different",
+        "neighbour_19_1_concrete_reading": "Top-1 statement match is `finset_crc_aug_excess_bounds` (`0.5769`, `FiniteConformalRiskControl.lean`, pairwise skel Jaccard `0.1087`), sharing generic `Finset`/real-inequality syntax; `finset_mondrian_equalization_gap_bound` (Romano, Barber, Sabatti & Candes (HDSR 2020 (2(2)), Thm 1)) bounds the Mondrian group-coverage equalization gap sup' c_g - inf' c_g inside [0, 1/(m_min + 1)]."
+      },
+      {
+        "name": "finset_mondrian_pooling_hides_worst_stratum_gap",
+        "classification": "substantive_independent",
+        "proof_lines": 36,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "literature_reference": "Romano et al. (HDSR 2020 (2(2)), Sec 1) & Gibbs, Cherian & Candes (JRSS-B 2025 (87(2)))",
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "dobrushin_factor_bounds",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "jaccard": 0.5312
+          },
+          {
+            "prior_theorem": "finset_crc_vacuous_below_min_calib_size",
+            "prior_module": "SocrateAI/FiniteConformalRiskControl.lean",
+            "jaccard": 0.5152
+          },
+          {
+            "prior_theorem": "pacbayes_scaled_linear_bound",
+            "prior_module": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+            "jaccard": 0.5143
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "finset_crc_perturbed_feasibility_transfer",
+            "prior_module": "SocrateAI/FiniteConformalRiskControl.lean",
+            "jaccard": 0.193
+          },
+          {
+            "prior_theorem": "effDim_ge_one",
+            "prior_module": "SocrateAI/ConformalAndEffectiveDimension.lean",
+            "jaccard": 0.1897
+          },
+          {
+            "prior_theorem": "empRad_scale_nonneg_eq",
+            "prior_module": "SocrateAI/RademacherHoeffdingAndStability.lean",
+            "jaccard": 0.1852
+          }
+        ],
+        "pairwise_top1_stmt_skel_jaccard": 0.0339,
+        "shared_proof_pattern": "Finset.add_sum_erase + field_simp/ring + Finset.inf'_le/le_sup' pooling mask witness",
+        "neighbour_19_1_verdict": "genuinely different",
+        "neighbour_19_1_concrete_reading": "Top-1 statement match is `dobrushin_factor_bounds` (`0.5312`, `CellularSheafAndStrictContraction.lean`, pairwise skel Jaccard `0.0339`), sharing generic `Finset`/real-inequality syntax; `finset_mondrian_pooling_hides_worst_stratum_gap` (Romano et al. (HDSR 2020 (2(2)), Sec 1) & Gibbs, Cherian & Candes (JRSS-B 2025 (87(2)))) constructs exact algebraic witness where global marginal coverage equals 1-alpha while minority stratum drops by delta and spread >= delta/(1-w_g0)."
+      },
+      {
+        "name": "finset_mondrian_spread_bounds_stratum_deviation",
+        "classification": "short_lemma_or_corollary",
+        "proof_lines": 6,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "literature_reference": "original_finite_sum_extension (Romano et al., HDSR 2020 (2(2)), Thm 1 spread corollary)",
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "tvDist_variational_upper_bound",
+            "prior_module": "SocrateAI/FDivergenceAndLeCamDuality.lean",
+            "jaccard": 0.6
+          },
+          {
+            "prior_theorem": "hellingerSq_eq_one_sub_bhatt",
+            "prior_module": "SocrateAI/FDivergenceAndLeCamDuality.lean",
+            "jaccard": 0.5833
+          },
+          {
+            "prior_theorem": "bhattCoeff_le_one",
+            "prior_module": "SocrateAI/FDivergenceAndLeCamDuality.lean",
+            "jaccard": 0.5652
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "notch1_armor_negative_drift_above_threshold",
+            "prior_module": "SocrateAI/KnownAnswerBenchmarks.lean",
+            "jaccard": 0.1739
+          },
+          {
+            "prior_theorem": "michaelis_menten_activation_monotone",
+            "prior_module": "SocrateAI/ProdrugSelectivityAndPartialCorr.lean",
+            "jaccard": 0.1667
+          },
+          {
+            "prior_theorem": "coupledGrowth_strictMono",
+            "prior_module": "SocrateAI/EpigeneticClonalCoupling.lean",
+            "jaccard": 0.16
+          }
+        ],
+        "pairwise_top1_stmt_skel_jaccard": 0.1111,
+        "shared_proof_pattern": "composition of mixture sandwich (#7) with Finset.inf'_le/le_sup' and abs_le",
+        "neighbour_19_1_verdict": "corollary",
+        "neighbour_19_1_concrete_reading": "Top-1 statement match is `tvDist_variational_upper_bound` (`0.6000`, `FDivergenceAndLeCamDuality.lean`, pairwise skel Jaccard `0.1111`), sharing generic `Finset`/real-inequality syntax; `finset_mondrian_spread_bounds_stratum_deviation` (original_finite_sum_extension (Romano et al., HDSR 2020 (2(2)), Thm 1 spread corollary)) direct corollary bounding every stratum's deviation |c_g - mixtureCov| by mondrianStratumSpread."
+      },
+      {
+        "name": "finset_mondrian_fallback_marginal_degradation",
+        "classification": "substantive_independent",
+        "proof_lines": 11,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "literature_reference": "original_finite_sum_extension (small-stratum fallback to global calibration, Romano et al., HDSR 2020 (2(2)))",
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "pooledRate_decomp_equal_weights",
+            "prior_module": "SocrateAI/StratifiedSimpsonAndClockInvariants.lean",
+            "jaccard": 0.4667
+          },
+          {
+            "prior_theorem": "hw_sum_eq_one",
+            "prior_module": "SocrateAI/GeneticsAncestryPGx.lean",
+            "jaccard": 0.4375
+          },
+          {
+            "prior_theorem": "jensen_convex_two_point_exp",
+            "prior_module": "SocrateAI/CEGIS_GateSoundness.lean",
+            "jaccard": 0.4375
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "boundary_inward_W",
+            "prior_module": "SocrateAI/F7b_AntagonisticCompetition.lean",
+            "jaccard": 0.2778
+          },
+          {
+            "prior_theorem": "finset_crc_convex_mixture_feasibility",
+            "prior_module": "SocrateAI/FiniteConformalRiskControl.lean",
+            "jaccard": 0.2759
+          },
+          {
+            "prior_theorem": "dP_antagonistic_decomposition",
+            "prior_module": "SocrateAI/F7b_AntagonisticCompetition.lean",
+            "jaccard": 0.2632
+          }
+        ],
+        "pairwise_top1_stmt_skel_jaccard": 0.125,
+        "shared_proof_pattern": "unfolding mondrianMiscovGap/mondrianFallbackCov + ring + mul_nonpos_of_nonneg_of_nonpos",
+        "neighbour_19_1_verdict": "genuinely different",
+        "neighbour_19_1_concrete_reading": "Top-1 statement match is `pooledRate_decomp_equal_weights` (`0.4667`, `StratifiedSimpsonAndClockInvariants.lean`, pairwise skel Jaccard `0.1250`), sharing generic `Finset`/real-inequality syntax; `finset_mondrian_fallback_marginal_degradation` (original_finite_sum_extension (small-stratum fallback to global calibration, Romano et al., HDSR 2020 (2(2)))) establishes exact fallback mixture shortfall identity and linear degradation <= lam * gap_global."
+      },
+      {
+        "name": "finset_mondrian_fallback_partition_marginal_bound",
+        "classification": "substantive_independent",
+        "proof_lines": 18,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "literature_reference": "original_finite_sum_extension (disjoint calibrated vs fallback stratum partition bound)",
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "convex_diffusion_oscillation_contraction",
+            "prior_module": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+            "jaccard": 0.4516
+          },
+          {
+            "prior_theorem": "convex_diffusion_max_principle",
+            "prior_module": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+            "jaccard": 0.4483
+          },
+          {
+            "prior_theorem": "convex_diffusion_min_principle",
+            "prior_module": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+            "jaccard": 0.4483
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "otCost_kantorovich_weak_duality",
+            "prior_module": "SocrateAI/OptimalTransportBrierAndGPUCB.lean",
+            "jaccard": 0.2051
+          },
+          {
+            "prior_theorem": "finset_edge_weight_perturb_cap_l1",
+            "prior_module": "SocrateAI/FiniteEdgeSheafDirichletStability.lean",
+            "jaccard": 0.2
+          },
+          {
+            "prior_theorem": "quadForm_frobenius_cauchy_schwarz_bound",
+            "prior_module": "SocrateAI/SpectralPerturbationAndRKHS.lean",
+            "jaccard": 0.2
+          }
+        ],
+        "pairwise_top1_stmt_skel_jaccard": 0.0667,
+        "shared_proof_pattern": "Finset.sum_union + Finset.sum_mul + Finset.sum_le_sum + linear_combination partition floor",
+        "neighbour_19_1_verdict": "genuinely different",
+        "neighbour_19_1_concrete_reading": "Top-1 statement match is `convex_diffusion_oscillation_contraction` (`0.4516`, `GraphLaplacianAndHodgeBoundary.lean`, pairwise skel Jaccard `0.0667`), sharing generic `Finset`/real-inequality syntax; `finset_mondrian_fallback_partition_marginal_bound` (original_finite_sum_extension (disjoint calibrated vs fallback stratum partition bound)) bounds marginal coverage under disjoint calibrated/fallback partition by 1 - alpha - W_fb * delta_fb."
+      },
+      {
+        "name": "finset_mondrian_fallback_worst_group_preservation",
+        "classification": "short_lemma_or_corollary",
+        "proof_lines": 18,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "literature_reference": "original_finite_sum_extension (fallback convex mixture range and shift distance)",
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "f2v2_excess_share_pos_and_le_one",
+            "prior_module": "SocrateAI/CEGIS_GateSoundness.lean",
+            "jaccard": 0.4211
+          },
+          {
+            "prior_theorem": "bh_threshold_bounds_unit_rank",
+            "prior_module": "SocrateAI/DemeaningAnovaAndFdrBounds.lean",
+            "jaccard": 0.4118
+          },
+          {
+            "prior_theorem": "jensen_convex_two_point_exp",
+            "prior_module": "SocrateAI/CEGIS_GateSoundness.lean",
+            "jaccard": 0.4118
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "fgwCost_interval_bounds",
+            "prior_module": "SocrateAI/OptimalTransportBrierAndGPUCB.lean",
+            "jaccard": 0.2857
+          },
+          {
+            "prior_theorem": "abs_min_sub_min_le",
+            "prior_module": "SocrateAI/SimplicialFiltrationAndBottleneckBounds.lean",
+            "jaccard": 0.2727
+          },
+          {
+            "prior_theorem": "nat_aci_rec_total_abs_move_bound",
+            "prior_module": "SocrateAI/FiniteOnlineACIRecurrenceDrift.lean",
+            "jaccard": 0.2444
+          }
+        ],
+        "pairwise_top1_stmt_skel_jaccard": 0.1515,
+        "shared_proof_pattern": "min_le_left/right + le_max_left/right + abs_mul convex range enclosure",
+        "neighbour_19_1_verdict": "corollary",
+        "neighbour_19_1_concrete_reading": "Top-1 statement match is `f2v2_excess_share_pos_and_le_one` (`0.4211`, `CEGIS_GateSoundness.lean`, pairwise skel Jaccard `0.1515`), sharing generic `Finset`/real-inequality syntax; `finset_mondrian_fallback_worst_group_preservation` (original_finite_sum_extension (fallback convex mixture range and shift distance)) encloses fallback mixture inside [min c_loc c_glob, max c_loc c_glob] with exact shift lam * |c_glob - c_loc|."
+      },
+      {
+        "name": "finset_mondrian_bonferroni_union_fwer_bound",
+        "classification": "substantive_independent",
+        "proof_lines": 13,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "literature_reference": "Bonferroni (1936) & Dunn (1961)",
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "convex_diffusion_oscillation_contraction",
+            "prior_module": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+            "jaccard": 0.5556
+          },
+          {
+            "prior_theorem": "hellingerSq_eq_one_sub_bhatt",
+            "prior_module": "SocrateAI/FDivergenceAndLeCamDuality.lean",
+            "jaccard": 0.5185
+          },
+          {
+            "prior_theorem": "iterMatVec_preserves_bounds",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "jaccard": 0.5185
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "effDim_uniform_eq_card",
+            "prior_module": "SocrateAI/ConformalAndEffectiveDimension.lean",
+            "jaccard": 0.2857
+          },
+          {
+            "prior_theorem": "finset_crc_aug_excess_identity",
+            "prior_module": "SocrateAI/FiniteConformalRiskControl.lean",
+            "jaccard": 0.2812
+          },
+          {
+            "prior_theorem": "finset_crc_aug_risk_bounds_and_dominance",
+            "prior_module": "SocrateAI/FiniteConformalRiskControl.lean",
+            "jaccard": 0.2667
+          }
+        ],
+        "pairwise_top1_stmt_skel_jaccard": 0.0682,
+        "shared_proof_pattern": "Finset.sum_const + Finset.sum_sub_distrib + Finset.sum_nonneg exact Bonferroni slack and finite Finset/R budget sum bound (distinct from D105 effDim_vif_weightedConformal_union_bound probability-space event union bound)",
+        "neighbour_19_1_verdict": "genuinely different",
+        "neighbour_19_1_concrete_reading": "Top-1 statement match is `convex_diffusion_oscillation_contraction` (`0.5556`, `GraphLaplacianAndHodgeBoundary.lean`, pairwise skel Jaccard `0.0682`), sharing generic `Finset`/real-inequality syntax; `finset_mondrian_bonferroni_union_fwer_bound` (Bonferroni (1936) & Dunn (1961)) derives the deterministic finite Finset/R Bonferroni slack identity and error-budget sum bound 1 - alpha <= 1 - sum e_a (whereas the probability-space event union bound is formalized in merged D105 effDim_vif_weightedConformal_union_bound)."
+      },
+      {
+        "name": "finset_mondrian_heldout_bonferroni_min_size",
+        "classification": "short_lemma_or_corollary",
+        "proof_lines": 9,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "literature_reference": "Vovk et al. (2005, Prop 4.1) & Bonferroni (1936) / Dunn (1961)",
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "bh_threshold_ge_bonferroni",
+            "prior_module": "SocrateAI/DemeaningAnovaAndFdrBounds.lean",
+            "jaccard": 0.4667
+          },
+          {
+            "prior_theorem": "fisher_cross_product_or_gt_one",
+            "prior_module": "SocrateAI/StratifiedSimpsonAndClockInvariants.lean",
+            "jaccard": 0.4667
+          },
+          {
+            "prior_theorem": "auroc_excess_over_chance_bounds",
+            "prior_module": "SocrateAI/PanCancerEpigeneticImmuneCompass.lean",
+            "jaccard": 0.4444
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "finset_crc_cap_sensitivity_exact",
+            "prior_module": "SocrateAI/FiniteConformalRiskControl.lean",
+            "jaccard": 0.2
+          },
+          {
+            "prior_theorem": "finset_crc_affine_scale_equivariance",
+            "prior_module": "SocrateAI/FiniteConformalRiskControl.lean",
+            "jaccard": 0.1923
+          },
+          {
+            "prior_theorem": "finset_crc_aug_excess_identity",
+            "prior_module": "SocrateAI/FiniteConformalRiskControl.lean",
+            "jaccard": 0.1923
+          }
+        ],
+        "pairwise_top1_stmt_skel_jaccard": 0.0417,
+        "shared_proof_pattern": "9-line direct corollary of Theorem #1 (finset_mondrian_rank_nonvacuous_iff) evaluated at alpha / K with field_simp inversion 1/(alpha/K) = K/alpha",
+        "neighbour_19_1_verdict": "corollary",
+        "neighbour_19_1_concrete_reading": "Top-1 statement match is `bh_threshold_ge_bonferroni` (`0.4667`, `DemeaningAnovaAndFdrBounds.lean`, pairwise skel Jaccard `0.0417`), sharing generic `Finset`/real-inequality syntax; `finset_mondrian_heldout_bonferroni_min_size` (Vovk et al. (2005, Prop 4.1) & Bonferroni (1936) / Dunn (1961)) direct 9-line corollary of Theorem #1 (finset_mondrian_rank_nonvacuous_iff at alpha / K), establishing exact fresh held-out minimum sample size equivalence K/alpha - 1 <= n_eval for K-arm Bonferroni calibration."
+      },
+      {
+        "name": "finset_mondrian_heldout_adaptive_selection_penalty",
+        "classification": "substantive_independent",
+        "proof_lines": 16,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "literature_reference": "Bonferroni (1936), Dunn (1961) & Lei et al. (JASA 2018, Thm 2.2)",
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "dobrushin_factor_bounds",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "jaccard": 0.6071
+          },
+          {
+            "prior_theorem": "convex_diffusion_oscillation_contraction",
+            "prior_module": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+            "jaccard": 0.5556
+          },
+          {
+            "prior_theorem": "dobrushin_pair_diff_bound",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "jaccard": 0.5517
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "effDim_uniform_eq_card",
+            "prior_module": "SocrateAI/ConformalAndEffectiveDimension.lean",
+            "jaccard": 0.2727
+          },
+          {
+            "prior_theorem": "finset_crc_aug_excess_identity",
+            "prior_module": "SocrateAI/FiniteConformalRiskControl.lean",
+            "jaccard": 0.2667
+          },
+          {
+            "prior_theorem": "finset_crc_adjusted_emp_threshold_iff",
+            "prior_module": "SocrateAI/FiniteConformalRiskControl.lean",
+            "jaccard": 0.2564
+          }
+        ],
+        "pairwise_top1_stmt_skel_jaccard": 0.1429,
+        "shared_proof_pattern": "Finset.sum_const + field_simp exact (K-1)*alpha gap + sandwich (#3) per-arm floor at alpha/K",
+        "neighbour_19_1_verdict": "genuinely different",
+        "neighbour_19_1_concrete_reading": "Top-1 statement match is `dobrushin_factor_bounds` (`0.6071`, `CellularSheafAndStrictContraction.lean`, pairwise skel Jaccard `0.1429`), sharing generic `Finset`/real-inequality syntax; `finset_mondrian_heldout_adaptive_selection_penalty` (Bonferroni (1936), Dunn (1961) & Lei et al. (JASA 2018, Thm 2.2)) quantifies exact (K-1)*alpha error-budget inflation of unadjusted K-arm selection alongside per-arm 1 - alpha/K lower bound."
+      }
+    ]
+  },
+  "kernel_controls": [
+    {
+      "control_id": "KC1_reject_deliberate_sorry_axiom",
+      "description": "Verify Lean kernel emits sorryAx on a deliberate placeholder proof",
+      "expected": "detects_sorryAx",
+      "observed_exit_code": 0,
+      "passed": true
+    },
+    {
+      "control_id": "KC2_reject_reversed_inequality",
+      "description": "Verify Lean kernel rejects reversed Mondrian quantile lower bound",
+      "expected": "nonzero_exit",
+      "observed_exit_code": 1,
+      "passed": true
+    },
+    {
+      "control_id": "KC3_reject_missing_pos_alpha_hyp",
+      "description": "Verify Lean kernel rejects non-vacuity floor iff when 0 < alpha is omitted",
+      "expected": "nonzero_exit",
+      "observed_exit_code": 1,
+      "passed": true
+    },
+    {
+      "control_id": "KC4_accept_true_theorem_standard_axioms",
+      "description": "Verify Lean kernel compiles real Module #47 theorem and prints only standard axioms",
+      "expected": "zero_exit_standard_axioms",
+      "observed_exit_code": 0,
+      "passed": true
+    }
+  ],
+  "modules_audit": [
+    {
+      "module_file": "SocrateAI/AgirResponseAndAttribution.lean",
+      "origin_status": "merged_main_d61",
+      "merged_origin_package": "merged_main_d61",
+      "byte_identical_to_prior": true,
+      "sha256": "4f9903778b2ebe46f823c59a8d861c97048f875237a05aa0b513ab87edbfff54",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 2,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 6.043,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/BreakthroughTriadProofs.lean",
+      "origin_status": "merged_main_d45",
+      "merged_origin_package": "merged_main_d45",
+      "byte_identical_to_prior": true,
+      "sha256": "fca9006ad19bfd2a79a45087e60611812022609690b21d668dd43cec1d230467",
+      "public_theorems_and_lemmas_declared": 18,
+      "public_theorems_and_lemmas_checked": 18,
+      "public_definitions_declared": 3,
+      "theorems_declared": 18,
+      "theorems_checked": 18,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.631,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/CEGIS_GateSoundness.lean",
+      "origin_status": "merged_main_d25",
+      "merged_origin_package": "merged_main_d25",
+      "byte_identical_to_prior": true,
+      "sha256": "61318b302af9748c655e4865f0d3e3985024b75287fcdf9b2d0219bc5dfda46d",
+      "public_theorems_and_lemmas_declared": 8,
+      "public_theorems_and_lemmas_checked": 8,
+      "public_definitions_declared": 1,
+      "theorems_declared": 8,
+      "theorems_checked": 8,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.46,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/CellularSheafAndStrictContraction.lean",
+      "origin_status": "merged_main_d101",
+      "merged_origin_package": "merged_main_d101",
+      "byte_identical_to_prior": true,
+      "sha256": "0aaaa270d3d607a14757beb7eb754e87a7a55774d02f7713b08f559e4c360d3d",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 12,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 7.432,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/CompetitiveExclusion.lean",
+      "origin_status": "merged_main_d21",
+      "merged_origin_package": "merged_main_d21",
+      "byte_identical_to_prior": true,
+      "sha256": "396b488686b1534bc7f165f125ea39f432612b9f2a0c0f946ff6a904a84cc2ed",
+      "public_theorems_and_lemmas_declared": 7,
+      "public_theorems_and_lemmas_checked": 7,
+      "public_definitions_declared": 3,
+      "theorems_declared": 7,
+      "theorems_checked": 7,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 1,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.589,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/ConformalAndEffectiveDimension.lean",
+      "origin_status": "merged_main_d105",
+      "merged_origin_package": "merged_main_d105",
+      "byte_identical_to_prior": true,
+      "sha256": "dbb6820e8220d1a1dc0a1219fbbfd89d1ac67f2a267e87af22c1d81398550d97",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 7,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 13.653,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/DemeaningAnovaAndFdrBounds.lean",
+      "origin_status": "merged_main_d69",
+      "merged_origin_package": "merged_main_d69",
+      "byte_identical_to_prior": true,
+      "sha256": "abc15fdec723e49b81cdc433ad50246da5e7bf44d29d7cb046b0f7248459661a",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 1,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.09,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/DisruptiveOncologyFrontiers.lean",
+      "origin_status": "merged_main_d49",
+      "merged_origin_package": "merged_main_d49",
+      "byte_identical_to_prior": true,
+      "sha256": "c3d0f1acb067f1fb748e3b360de94b8ac5ab14d69310fdf0bdad0051f832f144",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 4,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.275,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/EmpiricalFalsificationBridge.lean",
+      "origin_status": "merged_main_d38",
+      "merged_origin_package": "merged_main_d38",
+      "byte_identical_to_prior": true,
+      "sha256": "92418f8df9d8c1b01cbf30aab4d89cbc702c1490b37c841206c8502b10d80c1b",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 5,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.985,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/EpigeneticClonalCoupling.lean",
+      "origin_status": "merged_main_d21",
+      "merged_origin_package": "merged_main_d21",
+      "byte_identical_to_prior": true,
+      "sha256": "130096456ec5a83503dc4a925b28b13d68f989ce9b51a6e4ac046cc372d03ef8",
+      "public_theorems_and_lemmas_declared": 9,
+      "public_theorems_and_lemmas_checked": 9,
+      "public_definitions_declared": 7,
+      "theorems_declared": 9,
+      "theorems_checked": 9,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 8.396,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/F1_NicheDecel.lean",
+      "origin_status": "merged_main_d17",
+      "merged_origin_package": "merged_main_d17",
+      "byte_identical_to_prior": true,
+      "sha256": "b6be23da802b441bdf9052d25bb5f993ec1aaf742c2416147af6b08adda8b23c",
+      "public_theorems_and_lemmas_declared": 7,
+      "public_theorems_and_lemmas_checked": 7,
+      "public_definitions_declared": 3,
+      "theorems_declared": 7,
+      "theorems_checked": 7,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.394,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/F4_PairedMeth.lean",
+      "origin_status": "merged_main_d17",
+      "merged_origin_package": "merged_main_d17",
+      "byte_identical_to_prior": true,
+      "sha256": "073d4a070e2af7a0dba377fa1351d4656e70b65929cae7a80c6595924e389b27",
+      "public_theorems_and_lemmas_declared": 7,
+      "public_theorems_and_lemmas_checked": 7,
+      "public_definitions_declared": 2,
+      "theorems_declared": 7,
+      "theorems_checked": 7,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 4.654,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/F6_WithinStratum.lean",
+      "origin_status": "merged_main_d17",
+      "merged_origin_package": "merged_main_d17",
+      "byte_identical_to_prior": true,
+      "sha256": "588ab6c607368f29e8b9a267b504999c9fa1ecfe8f178ef084017b7654a242cc",
+      "public_theorems_and_lemmas_declared": 8,
+      "public_theorems_and_lemmas_checked": 8,
+      "public_definitions_declared": 2,
+      "theorems_declared": 8,
+      "theorems_checked": 8,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 4.5,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/F7b_AntagonisticCompetition.lean",
+      "origin_status": "merged_main_d17",
+      "merged_origin_package": "merged_main_d17",
+      "byte_identical_to_prior": true,
+      "sha256": "dc671fc500f4d42080c749b3e923bb48059b13ae346cb09e50a4c5125bb96f04",
+      "public_theorems_and_lemmas_declared": 6,
+      "public_theorems_and_lemmas_checked": 6,
+      "public_definitions_declared": 5,
+      "theorems_declared": 6,
+      "theorems_checked": 6,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 1,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 4.411,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/F8_JacobianStability.lean",
+      "origin_status": "merged_main_d25",
+      "merged_origin_package": "merged_main_d25",
+      "byte_identical_to_prior": true,
+      "sha256": "588543c879e2570085176615a8c6965c9af76871755a1b1adcb24e070a164397",
+      "public_theorems_and_lemmas_declared": 14,
+      "public_theorems_and_lemmas_checked": 14,
+      "public_definitions_declared": 23,
+      "theorems_declared": 14,
+      "theorems_checked": 14,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 4.992,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/FDivergenceAndLeCamDuality.lean",
+      "origin_status": "merged_main_d121",
+      "merged_origin_package": "merged_main_d121",
+      "byte_identical_to_prior": true,
+      "sha256": "ab5f61f11652115aa830d11eec7eb0b2043a43df75129899016653593c01587a",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 6,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 15.778,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/FibonacciTop3.lean",
+      "origin_status": "merged_main_d35",
+      "merged_origin_package": "merged_main_d35",
+      "byte_identical_to_prior": true,
+      "sha256": "6c4daee126b31a44cb7cd715ecdc4f79c27a19c37ce2db322f4bfc9fc8311fe4",
+      "public_theorems_and_lemmas_declared": 22,
+      "public_theorems_and_lemmas_checked": 22,
+      "public_definitions_declared": 3,
+      "theorems_declared": 22,
+      "theorems_checked": 22,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 7.44,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/FiniteConformalRiskControl.lean",
+      "origin_status": "merged_main_d141",
+      "merged_origin_package": "merged_main_d141",
+      "byte_identical_to_prior": true,
+      "sha256": "bfa8e2507f64e33f598839eba8da7dea39648b91ba47bc9c3a3fd981f7f59606",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 6,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": [],
+      "compile_seconds": 17.88,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/FiniteEdgeSheafDirichletStability.lean",
+      "origin_status": "merged_main_d133",
+      "merged_origin_package": "merged_main_d133",
+      "byte_identical_to_prior": true,
+      "sha256": "6cabef24512d82e39bb9c81e01baf694b6a9911aa9fd9946b476d8e989575c9e",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 7,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 17.375,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/FiniteMondrianGroupConformal.lean",
+      "origin_status": "new_d153",
+      "merged_origin_package": null,
+      "byte_identical_to_prior": null,
+      "sha256": "8f9a29f89e9e93f69ba77be163a286a30babe7905cd7d3ec164178b54318b01c",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 9,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 6.366,
+      "kernel_checked": true,
+      "shared_proof_pattern_summary": "13 genuinely different + 7 corollaries (Nat.ceil_le/lt_ceil, Finset.inf'/sup', Finset.sum_union, Bonferroni sum_const/sub)"
+    },
+    {
+      "module_file": "SocrateAI/FiniteOnlineACIRecurrenceDrift.lean",
+      "origin_status": "merged_main_d137",
+      "merged_origin_package": "merged_main_d137",
+      "byte_identical_to_prior": true,
+      "sha256": "37d675bb579fb435d0e8af3564585283c587ab514e55d027972a070c5a2c9cd8",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 7,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 6.053,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/FiniteWeightedConformalShift.lean",
+      "origin_status": "merged_main_d129",
+      "merged_origin_package": "merged_main_d129",
+      "byte_identical_to_prior": true,
+      "sha256": "901ef167db7b24da0959a35926f3b3b0573d5f48787972db3f8a16d5fe4bc324",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 6,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 6.645,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/GeneralKStratumMH.lean",
+      "origin_status": "merged_main_d25",
+      "merged_origin_package": "merged_main_d25",
+      "byte_identical_to_prior": true,
+      "sha256": "c02244068dbec1f0b7ec7fe31d921e8cbfa1a248d98b3730a007331c6bcf622d",
+      "public_theorems_and_lemmas_declared": 9,
+      "public_theorems_and_lemmas_checked": 9,
+      "public_definitions_declared": 4,
+      "theorems_declared": 9,
+      "theorems_checked": 9,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 4.709,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/GeneticsAncestryPGx.lean",
+      "origin_status": "merged_main_d31",
+      "merged_origin_package": "merged_main_d31",
+      "byte_identical_to_prior": true,
+      "sha256": "2ecc97284b0cc47c47575830f7ffe40ebbcc6aa01fef4ac91602cf3c599ab75a",
+      "public_theorems_and_lemmas_declared": 12,
+      "public_theorems_and_lemmas_checked": 12,
+      "public_definitions_declared": 1,
+      "theorems_declared": 12,
+      "theorems_checked": 12,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.209,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+      "origin_status": "merged_main_d97",
+      "merged_origin_package": "merged_main_d97",
+      "byte_identical_to_prior": true,
+      "sha256": "04720fdf6226831750afd56e51260951d63005ba053c92be8c800a9ffc83ab65",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 8,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 8.324,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/HealthyOrganSafetyMarginAndExclusivity.lean",
+      "origin_status": "merged_main_d77",
+      "merged_origin_package": "merged_main_d77",
+      "byte_identical_to_prior": true,
+      "sha256": "18e3f3d3db01a7b01c3a4edd3466e33f6da5a80e07f548c1e1763683a7a9bd87",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 0,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 6.451,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/IdentifiabilityCerts.lean",
+      "origin_status": "merged_main_d21",
+      "merged_origin_package": "merged_main_d21",
+      "byte_identical_to_prior": true,
+      "sha256": "4169d6d4b4c9a10529f9be9c55a04ead966f2127928f951dbe6951a70580b9b5",
+      "public_theorems_and_lemmas_declared": 7,
+      "public_theorems_and_lemmas_checked": 7,
+      "public_definitions_declared": 5,
+      "theorems_declared": 7,
+      "theorems_checked": 7,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 2,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 7.037,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/KnownAnswerBenchmarks.lean",
+      "origin_status": "merged_main_d29",
+      "merged_origin_package": "merged_main_d29",
+      "byte_identical_to_prior": true,
+      "sha256": "0a7a3ea64b2b655d520992e08d7ddf0257c6ac70b2dacc8d19f4405ef5740a97",
+      "public_theorems_and_lemmas_declared": 16,
+      "public_theorems_and_lemmas_checked": 16,
+      "public_definitions_declared": 5,
+      "theorems_declared": 16,
+      "theorems_checked": 16,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.835,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/MantelHaenszelAndGlobalFdrBounds.lean",
+      "origin_status": "merged_main_d85",
+      "merged_origin_package": "merged_main_d85",
+      "byte_identical_to_prior": true,
+      "sha256": "1d00ad8426140ae26f8819ddccc891abb4d6f863bdf3a7737ef10b45512efa3d",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 4,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 4.546,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/MultiOrganMetastasis.lean",
+      "origin_status": "merged_main_d31",
+      "merged_origin_package": "merged_main_d31",
+      "byte_identical_to_prior": true,
+      "sha256": "b75598269932a57f4fe959d0a309b80fe2b0dac9a462ec271edabe5fb3f828fe",
+      "public_theorems_and_lemmas_declared": 11,
+      "public_theorems_and_lemmas_checked": 11,
+      "public_definitions_declared": 0,
+      "theorems_declared": 11,
+      "theorems_checked": 11,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.528,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/NonTcgaReplicationAndMetabolic.lean",
+      "origin_status": "merged_main_d53",
+      "merged_origin_package": "merged_main_d53",
+      "byte_identical_to_prior": true,
+      "sha256": "f2a4992893b523470d069bb121acadb699909f5f6d320cee8850f7299b8b899d",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 1,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 6.341,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/OptimalTransportBrierAndGPUCB.lean",
+      "origin_status": "merged_main_d109",
+      "merged_origin_package": "merged_main_d109",
+      "byte_identical_to_prior": true,
+      "sha256": "b28a2715e99aecfededf28d8934ae5c26baad158230ce978cc06d02a499e7133",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 12,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 8.119,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/OrgaGemmaGraph.lean",
+      "origin_status": "merged_main_d26",
+      "merged_origin_package": "merged_main_d26",
+      "byte_identical_to_prior": true,
+      "sha256": "54bf1658b7b70c5fd960d19b1f151f07df5fddbaaf7d1517e5176acfdc19861c",
+      "public_theorems_and_lemmas_declared": 13,
+      "public_theorems_and_lemmas_checked": 13,
+      "public_definitions_declared": 3,
+      "theorems_declared": 13,
+      "theorems_checked": 13,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 4.591,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/PairedWilcoxonAndExhaustionBounds.lean",
+      "origin_status": "merged_main_d81",
+      "merged_origin_package": "merged_main_d81",
+      "byte_identical_to_prior": true,
+      "sha256": "9a31492ff77e712dfac9e429f6dfb1eebb45d219d6eb011be3f0ab8c4ef74c27",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 0,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 4.52,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/PanCancerEpigeneticImmuneCompass.lean",
+      "origin_status": "merged_main_d41",
+      "merged_origin_package": "merged_main_d41",
+      "byte_identical_to_prior": true,
+      "sha256": "a1ea9ca26b4a8ddce070b7e40c978a3ebe4ac5ae469f1bd9234d55ac14bd4bcc",
+      "public_theorems_and_lemmas_declared": 18,
+      "public_theorems_and_lemmas_checked": 18,
+      "public_definitions_declared": 2,
+      "theorems_declared": 18,
+      "theorems_checked": 18,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.957,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+      "origin_status": "merged_main_d113",
+      "merged_origin_package": "merged_main_d113",
+      "byte_identical_to_prior": true,
+      "sha256": "dc8a8bafb6c705429e0304c51664f18948888220801dad3f00226ef3cae1ed31",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 9,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 13.651,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/ProdrugSelectivityAndPartialCorr.lean",
+      "origin_status": "merged_main_d73",
+      "merged_origin_package": "merged_main_d73",
+      "byte_identical_to_prior": true,
+      "sha256": "cd9842b6172c98184453e64667d08b6e316c77268a105fdd980cc0634d845890",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 5,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.127,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/ProteomicsAndLineageStratification.lean",
+      "origin_status": "merged_main_d65",
+      "merged_origin_package": "merged_main_d65",
+      "byte_identical_to_prior": true,
+      "sha256": "e777cb0aaea3f401e9318a33ff3bb3f0db728862059000f5fab2a12579894fee",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 0,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 6.819,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/RademacherHoeffdingAndStability.lean",
+      "origin_status": "merged_main_d117",
+      "merged_origin_package": "merged_main_d117",
+      "byte_identical_to_prior": true,
+      "sha256": "3d8c32500af703c13aa0a4b168c72b69b4c0c8b2694d1b7a371ce5f4bed2aec9",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 8,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 11.794,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/SimplicialFiltrationAndBottleneckBounds.lean",
+      "origin_status": "merged_main_d93",
+      "merged_origin_package": "merged_main_d93",
+      "byte_identical_to_prior": true,
+      "sha256": "8ea0b5f8b4c9487af35668d5ce16604ad3aaa2f5da83185235034ccd12c44551",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 8,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 7.373,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/SimpsonReversal.lean",
+      "origin_status": "merged_main_d21",
+      "merged_origin_package": "merged_main_d21",
+      "byte_identical_to_prior": true,
+      "sha256": "7a00e70c0a5bf9997a899a278b717b1281a57a5e52379fdcf23dd10d12b7d884",
+      "public_theorems_and_lemmas_declared": 7,
+      "public_theorems_and_lemmas_checked": 7,
+      "public_definitions_declared": 4,
+      "theorems_declared": 7,
+      "theorems_checked": 7,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 4,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 6.369,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/SpectralPerturbationAndRKHS.lean",
+      "origin_status": "merged_main_d125",
+      "merged_origin_package": "merged_main_d125",
+      "byte_identical_to_prior": true,
+      "sha256": "cc1f95e6b46a1f2343cb0e0d3875f08b22cbed97b0beb4cc6a7b981a3a26b2fe",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 5,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 7.91,
+      "kernel_checked": true,
+      "public_definition_names": [
+        "quadForm",
+        "rayleighQ",
+        "opResidualSq",
+        "gramKernel",
+        "ridgeObj"
+      ],
+      "theorem_names": [
+        "quadForm_add",
+        "rayleighQ_scale_invariant",
+        "rayleighQ_add_perturbation_bound",
+        "quadForm_frobenius_cauchy_schwarz_bound",
+        "weyl_extremal_rayleigh_stability",
+        "weyl_spectral_gap_preservation",
+        "opResidualSq_nonneg_and_zero_of_eigenpair",
+        "opResidualSq_pythagorean_eigenspace_decomp",
+        "davis_kahan_sin_sq_residual_bound",
+        "davis_kahan_perturbed_operator_transfer",
+        "gramKernel_symm_and_diag_nonneg",
+        "gramKernel_quadForm_eq_sum_sq_nonneg",
+        "gramKernel_cauchy_schwarz",
+        "rkhs_reproducing_eval_bound",
+        "ridgeObj_nonneg_and_mono_in_lam",
+        "ridgeObj_strict_convex_excess_identity",
+        "ridgeObj_unique_minimizer_of_pos_lam",
+        "ridge_shrinkage_norm_and_residual_bounds",
+        "ridge_primal_dual_representer_bridge",
+        "ridge_optimal_value_and_norm_mono_in_lam"
+      ],
+      "axioms_per_theorem": {
+        "SocrateAI.SpectralPerturbationAndRKHS.quadForm_add": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.rayleighQ_scale_invariant": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.rayleighQ_add_perturbation_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.quadForm_frobenius_cauchy_schwarz_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.weyl_extremal_rayleigh_stability": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.weyl_spectral_gap_preservation": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.opResidualSq_nonneg_and_zero_of_eigenpair": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.opResidualSq_pythagorean_eigenspace_decomp": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.davis_kahan_sin_sq_residual_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.davis_kahan_perturbed_operator_transfer": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.gramKernel_symm_and_diag_nonneg": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.gramKernel_quadForm_eq_sum_sq_nonneg": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.gramKernel_cauchy_schwarz": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.rkhs_reproducing_eval_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.ridgeObj_nonneg_and_mono_in_lam": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.ridgeObj_strict_convex_excess_identity": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.ridgeObj_unique_minimizer_of_pos_lam": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.ridge_shrinkage_norm_and_residual_bounds": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.ridge_primal_dual_representer_bridge": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.ridge_optimal_value_and_norm_mono_in_lam": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "contains_norm_num_tactic": false,
+      "contains_sorry_or_admit": false,
+      "contains_private_decl": false,
+      "contains_forbidden_tokens_in_comments": false
+    },
+    {
+      "module_file": "SocrateAI/StratifiedSimpsonAndClockInvariants.lean",
+      "origin_status": "merged_main_d57",
+      "merged_origin_package": "merged_main_d57",
+      "byte_identical_to_prior": true,
+      "sha256": "649c565c98355e688a3fcaec8648fd7752e2c9b259a3db86a60eb3cb4376ef11",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 3,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 6.88,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/U1ab_Clock.lean",
+      "origin_status": "merged_main_d17",
+      "merged_origin_package": "merged_main_d17",
+      "byte_identical_to_prior": true,
+      "sha256": "e3774599d67f26c61cb4a10314bfeb7f55948b8bddf262d95a3fd8b6feea5653",
+      "public_theorems_and_lemmas_declared": 7,
+      "public_theorems_and_lemmas_checked": 7,
+      "public_definitions_declared": 3,
+      "theorems_declared": 7,
+      "theorems_checked": 7,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 1,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.657,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/UnifiedOncologyBridge.lean",
+      "origin_status": "merged_main_d31",
+      "merged_origin_package": "merged_main_d31",
+      "byte_identical_to_prior": true,
+      "sha256": "2a7384087f0aa3241be48063db8537f5e3ac872ba7726a559bed7367292fce3a",
+      "public_theorems_and_lemmas_declared": 10,
+      "public_theorems_and_lemmas_checked": 10,
+      "public_definitions_declared": 2,
+      "theorems_declared": 10,
+      "theorems_checked": 10,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 6.385,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/VarianceMatchedResidualAndTruncationBounds.lean",
+      "origin_status": "merged_main_d89",
+      "merged_origin_package": "merged_main_d89",
+      "byte_identical_to_prior": true,
+      "sha256": "5f5abbb8b691c8b8aac89899234ead0273b70c9d9e951470525ca52297852184",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 3,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.954,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/VerdictArithmetic_Wave5.lean",
+      "origin_status": "merged_main_d21",
+      "merged_origin_package": "merged_main_d21",
+      "byte_identical_to_prior": true,
+      "sha256": "6dc4ceb9ba70defa000aa4771921c7f031f0556a11bc57df2a727cd2d421bff4",
+      "public_theorems_and_lemmas_declared": 14,
+      "public_theorems_and_lemmas_checked": 14,
+      "public_definitions_declared": 0,
+      "theorems_declared": 14,
+      "theorems_checked": 14,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 3.766,
+      "kernel_checked": true
+    }
+  ],
+  "verbatim_files_sha256": {
+    "lakefile.toml": "e2590ca84be61ea88ccdb4735e943573a7ac96c8a432c178016807ce36db8b02",
+    "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+    "SocrateAI.lean": "79ec0ed0c94381c0fd2c2e904af920693b5d97eb86ab476e2e05b8184ba2da33",
+    "SocrateAI/FiniteMondrianGroupConformal.lean": "8f9a29f89e9e93f69ba77be163a286a30babe7905cd7d3ec164178b54318b01c"
+  },
+  "verbatim_files": {
+    "lakefile.toml": "name = \"socrateai_lean4\"\nversion = \"0.1.0\"\ndefaultTargets = [\"SocrateAI\"]\n\n[[require]]\nname = \"mathlib\"\ngit = \"https://github.com/leanprover-community/mathlib4.git\"\nrev = \"v4.36.0\"\n\n[[lean_lib]]\nname = \"SocrateAI\"\n",
+    "lean-toolchain": "leanprover/lean4:v4.36.0\n",
+    "SocrateAI.lean": "-- Root aggregator for the 45-module composable SocrateAI Lean 4 v4.36.0 library.\nimport SocrateAI.AgirResponseAndAttribution\nimport SocrateAI.BreakthroughTriadProofs\nimport SocrateAI.CEGIS_GateSoundness\nimport SocrateAI.CellularSheafAndStrictContraction\nimport SocrateAI.CompetitiveExclusion\nimport SocrateAI.ConformalAndEffectiveDimension\nimport SocrateAI.DemeaningAnovaAndFdrBounds\nimport SocrateAI.DisruptiveOncologyFrontiers\nimport SocrateAI.EmpiricalFalsificationBridge\nimport SocrateAI.EpigeneticClonalCoupling\nimport SocrateAI.F1_NicheDecel\nimport SocrateAI.F4_PairedMeth\nimport SocrateAI.F6_WithinStratum\nimport SocrateAI.F7b_AntagonisticCompetition\nimport SocrateAI.F8_JacobianStability\nimport SocrateAI.FibonacciTop3\nimport SocrateAI.GeneralKStratumMH\nimport SocrateAI.GeneticsAncestryPGx\nimport SocrateAI.GraphLaplacianAndHodgeBoundary\nimport SocrateAI.HealthyOrganSafetyMarginAndExclusivity\nimport SocrateAI.IdentifiabilityCerts\nimport SocrateAI.KnownAnswerBenchmarks\nimport SocrateAI.MantelHaenszelAndGlobalFdrBounds\nimport SocrateAI.MultiOrganMetastasis\nimport SocrateAI.NonTcgaReplicationAndMetabolic\nimport SocrateAI.OptimalTransportBrierAndGPUCB\nimport SocrateAI.OrgaGemmaGraph\nimport SocrateAI.PairedWilcoxonAndExhaustionBounds\nimport SocrateAI.PanCancerEpigeneticImmuneCompass\nimport SocrateAI.PersistentHomologyAndPACBayes\nimport SocrateAI.ProdrugSelectivityAndPartialCorr\nimport SocrateAI.ProteomicsAndLineageStratification\nimport SocrateAI.SimplicialFiltrationAndBottleneckBounds\nimport SocrateAI.SimpsonReversal\nimport SocrateAI.StratifiedSimpsonAndClockInvariants\nimport SocrateAI.U1ab_Clock\nimport SocrateAI.UnifiedOncologyBridge\nimport SocrateAI.VarianceMatchedResidualAndTruncationBounds\nimport SocrateAI.VerdictArithmetic_Wave5\nimport SocrateAI.RademacherHoeffdingAndStability\nimport SocrateAI.FDivergenceAndLeCamDuality\nimport SocrateAI.SpectralPerturbationAndRKHS\nimport SocrateAI.FiniteWeightedConformalShift\nimport SocrateAI.FiniteEdgeSheafDirichletStability\nimport SocrateAI.FiniteOnlineACIRecurrenceDrift\nimport SocrateAI.FiniteConformalRiskControl\nimport SocrateAI.FiniteMondrianGroupConformal\n",
+    "SocrateAI/FiniteMondrianGroupConformal.lean": "import Mathlib\n\n/-!\n# SocrateAI.FiniteMondrianGroupConformal\n\n## Scope Statement (17-1 / 18-4 / 21-2)\nThese are finite-sum algebraic facts over `Finset G`, `Finset ι`, `ℝ`, and `ℕ` formalizing\nthe deterministic stratum quantile-rank non-vacuity floor, upper coverage excess ceiling,\nweighted convex-mixture marginalization, worst-stratum miscoverage and group-equalization\ngap, small-stratum fallback mixture degradation, and `K`-arm Bonferroni / union-bound\nfresh-held-out selection step of Mondrian group-conditional conformal prediction:\n- Vovk, Gammerman & Shafer (2005), *Algorithmic Learning in a Random World*, Ch. 4.5 & Prop. 4.1;\n- Lei, G'Sell, Rinaldo, Tibshirani & Wasserman (*JASA* 2018), Theorem 2.2;\n- Romano, Barber, Sabatti & Candès (*Harvard Data Science Review* 2020, 2(2), *With Malice Toward None*), Theorem 1 & Sec. 2;\n- Gibbs, Cherian & Candès (*Journal of the Royal Statistical Society Series B* 2025, 87(2)), finite-sample group-conditional coverage analysis;\n- Bonferroni (1936) & Dunn (1961), finite-family union bound for multi-arm held-out evaluation.\n\nThey are strictly algebraic identities and finite-sum inequalities over `Finset`, `ℝ`, and `ℕ`;\nthey are not exchangeable probability-space expectations, stochastic conditional coverage\nguarantees, or statistical hypothesis tests. The module filename and namespace\n`FiniteMondrianGroupConformal` are a descriptive repository naming convention only.\n\n## Public Definitions (9)\n1. `mondrianQuantileRank` — finite-sample quantile rank `Nat.ceil (((n : ℝ) + 1) * (1 - alpha))`\n2. `mondrianLowerCov` — finite-sample coverage lower ratio `(mondrianQuantileRank n alpha : ℝ) / ((n : ℝ) + 1)`\n3. `mondrianUpperCov` — finite-sample coverage upper ceiling `1 - alpha + 1 / ((n : ℝ) + 1)`\n4. `mondrianMixtureCov` — simplex-weighted marginal coverage `∑ g ∈ S, w g * c g`\n5. `mondrianMiscovGap` — signed miscoverage shortfall `1 - alpha - c`\n6. `mondrianStratumSpread` — inter-stratum coverage equalization gap `S.sup' hS c - S.inf' hS c`\n7. `mondrianFallbackCov` — small-stratum fallback mixture `(1 - lam) * c_local + lam * c_global`\n8. `mondrianBonfAlpha` — `K`-arm Bonferroni miscoverage allocation `alpha / (K : ℝ)`\n9. `mondrianUnionError` — finite-family union-bound error sum `∑ a ∈ A, e a`\n\n## Public Theorems and Lemmas (20)\nAll twenty declarations are prefixed `finset_mondrian_` to reflect their exact\nfinite-sum `Finset` / `ℝ` / `ℕ` domain.\n-/\n\nnamespace SocrateAI.FiniteMondrianGroupConformal\n\nopen scoped BigOperators\n\nsection Definitions\n\n/-- Finite-sample conformal quantile order statistic rank `⌈(n + 1)(1 - α)⌉`\n    (Vovk et al., 2005, Prop. 4.1; Lei et al., JASA 2018, Thm. 2.2). -/\nnoncomputable def mondrianQuantileRank (n : ℕ) (alpha : ℝ) : ℕ :=\n  Nat.ceil (((n : ℝ) + 1) * (1 - alpha))\n\n/-- Finite-sample lower coverage fraction `⌈(n + 1)(1 - α)⌉ / (n + 1)`. -/\nnoncomputable def mondrianLowerCov (n : ℕ) (alpha : ℝ) : ℝ :=\n  (mondrianQuantileRank n alpha : ℝ) / ((n : ℝ) + 1)\n\n/-- Finite-sample upper coverage ceiling `1 - α + 1 / (n + 1)` under continuous scores\n    (Lei et al., JASA 2018, Thm. 2.2). -/\nnoncomputable def mondrianUpperCov (n : ℕ) (alpha : ℝ) : ℝ :=\n  1 - alpha + 1 / ((n : ℝ) + 1)\n\n/-- Weighted mixture marginal coverage `∑ g ∈ S, w g * c g` across strata `S`\n    (Romano et al., HDSR 2020, Thm. 1). -/\nnoncomputable def mondrianMixtureCov {G : Type*} (S : Finset G) (w c : G → ℝ) : ℝ :=\n  ∑ g ∈ S, w g * c g\n\n/-- Signed miscoverage shortfall `1 - α - c` below nominal target `1 - α`. -/\nnoncomputable def mondrianMiscovGap (alpha c : ℝ) : ℝ :=\n  1 - alpha - c\n\n/-- Inter-stratum coverage equalization gap `max_{g ∈ S} c_g - min_{g ∈ S} c_g`\n    across a nonempty finite stratum set `S`. -/\nnoncomputable def mondrianStratumSpread {G : Type*} (S : Finset G) (hS : S.Nonempty)\n    (c : G → ℝ) : ℝ :=\n  S.sup' hS c - S.inf' hS c\n\n/-- Convex mixture coverage `(1 - λ) * c_local + λ * c_global` when a mass fraction `λ`\n    of small strata falls back from Mondrian local calibration to global pooling. -/\nnoncomputable def mondrianFallbackCov (lam c_local c_global : ℝ) : ℝ :=\n  (1 - lam) * c_local + lam * c_global\n\n/-- Per-arm Bonferroni miscoverage allocation `α / K` across `K` declared candidate arms\n    evaluated on an independent fresh held-out set (Bonferroni, 1936; Dunn, 1961). -/\nnoncomputable def mondrianBonfAlpha (alpha : ℝ) (K : ℕ) : ℝ :=\n  alpha / (K : ℝ)\n\n/-- Finite-family union-bound total error `∑ a ∈ A, e a` across declared arms `A`\n    (Bonferroni, 1936; Dunn, 1961). -/\nnoncomputable def mondrianUnionError {ι : Type*} (A : Finset ι) (e : ι → ℝ) : ℝ :=\n  ∑ a ∈ A, e a\n\nend Definitions\n\nsection Theorems\n\n/-- 1. Exact finite-sample Mondrian stratum non-vacuity equivalence\n    (Vovk et al., 2005, Prop. 4.1; Lei et al., JASA 2018, Thm. 2.2):\n    for `α ∈ (0, 1]`, the quantile rank satisfies `⌈(n + 1)(1 - α)⌉ ≤ n` if and only if\n    the stratum calibration size meets `1 / α - 1 ≤ n`. -/\ntheorem finset_mondrian_rank_nonvacuous_iff (n : ℕ) (alpha : ℝ)\n    (halpha_pos : 0 < alpha) :\n    mondrianQuantileRank n alpha ≤ n ↔ 1 / alpha - 1 ≤ (n : ℝ) := by\n  unfold mondrianQuantileRank\n  rw [Nat.ceil_le]\n  have h1 : ((n : ℝ) + 1) * (1 - alpha) ≤ (n : ℝ) ↔ 1 ≤ alpha * ((n : ℝ) + 1) := by\n    constructor <;> intro h <;> nlinarith\n  have h2 : 1 / alpha - 1 ≤ (n : ℝ) ↔ 1 / alpha ≤ (n : ℝ) + 1 := by\n    constructor <;> intro h <;> linarith\n  have h3 : 1 / alpha ≤ (n : ℝ) + 1 ↔ 1 ≤ ((n : ℝ) + 1) * alpha :=\n    div_le_iff₀ halpha_pos\n  rw [h1, h2, h3]\n  constructor <;> intro h <;> linarith\n\n/-- 2. Exact finite-sample vacuity below the stratum floor\n    (Lei et al., JASA 2018, Thm. 2.2; Romano et al., HDSR 2020, Sec. 2):\n    for `α ∈ (0, 1]` and `n < 1 / α - 1`, the quantile rank equals `n + 1` exactly\n    (forcing infinite prediction bands). -/\ntheorem finset_mondrian_rank_vacuous_below_floor (stratum_n : ℕ) (alpha_level : ℝ)\n    (halpha_pos : 0 < alpha_level)\n    (hsmall : (stratum_n : ℝ) < 1 / alpha_level - 1) :\n    mondrianQuantileRank stratum_n alpha_level = stratum_n + 1 ∧\n      mondrianLowerCov stratum_n alpha_level = 1 := by\n  unfold mondrianLowerCov mondrianQuantileRank\n  have hprod_lt : alpha_level * ((stratum_n : ℝ) + 1) < 1 := by\n    have hlt : (stratum_n : ℝ) + 1 < 1 / alpha_level := by linarith\n    have hmul := (lt_div_iff₀ halpha_pos).mp hlt\n    linarith\n  have hgt_n : (stratum_n : ℝ) < ((stratum_n : ℝ) + 1) * (1 - alpha_level) := by nlinarith\n  have hle_n1 : ((stratum_n : ℝ) + 1) * (1 - alpha_level) ≤ ((stratum_n + 1 : ℕ) : ℝ) := by\n    push_cast\n    have hnn : (0 : ℝ) ≤ (stratum_n : ℝ) + 1 := by positivity\n    nlinarith\n  have hge : stratum_n + 1 ≤ Nat.ceil (((stratum_n : ℝ) + 1) * (1 - alpha_level)) :=\n    Nat.succ_le_of_lt (Nat.lt_ceil.mpr hgt_n)\n  have hle : Nat.ceil (((stratum_n : ℝ) + 1) * (1 - alpha_level)) ≤ stratum_n + 1 :=\n    Nat.ceil_le.mpr hle_n1\n  have hrank : Nat.ceil (((stratum_n : ℝ) + 1) * (1 - alpha_level)) = stratum_n + 1 :=\n    le_antisymm hle hge\n  have hden_ne : (stratum_n : ℝ) + 1 ≠ 0 := by positivity\n  refine ⟨hrank, ?_⟩\n  rw [hrank]\n  push_cast\n  exact div_self hden_ne\n\n/-- 3. Two-sided finite-sample Mondrian coverage sandwich\n    (Vovk et al., 2005, Prop. 4.1; Lei et al., JASA 2018, Thm. 2.2):\n    for `α ∈ [0, 1]`, the discrete quantile ratio `mondrianLowerCov n alpha` lies in\n    `[1 - α, 1 - α + 1 / (n + 1))`. -/\ntheorem finset_mondrian_quantile_coverage_sandwich (n : ℕ) (alpha : ℝ)\n    (halpha_le : alpha ≤ 1) :\n    1 - alpha ≤ mondrianLowerCov n alpha ∧\n      mondrianLowerCov n alpha < mondrianUpperCov n alpha := by\n  unfold mondrianLowerCov mondrianUpperCov mondrianQuantileRank\n  have hden_pos : (0 : ℝ) < (n : ℝ) + 1 := by positivity\n  have harg_nonneg : 0 ≤ ((n : ℝ) + 1) * (1 - alpha) :=\n    mul_nonneg (le_of_lt hden_pos) (by linarith)\n  have hle_ceil : ((n : ℝ) + 1) * (1 - alpha) ≤\n      (Nat.ceil (((n : ℝ) + 1) * (1 - alpha)) : ℝ) :=\n    Nat.le_ceil _\n  have hceil_lt : (Nat.ceil (((n : ℝ) + 1) * (1 - alpha)) : ℝ) <\n      ((n : ℝ) + 1) * (1 - alpha) + 1 :=\n    Nat.ceil_lt_add_one harg_nonneg\n  constructor\n  · rw [le_div_iff₀ hden_pos]\n    linarith\n  · have hden_ne : (n : ℝ) + 1 ≠ 0 := ne_of_gt hden_pos\n    have hrhs : 1 - alpha + 1 / ((n : ℝ) + 1) =\n        (((n : ℝ) + 1) * (1 - alpha) + 1) / ((n : ℝ) + 1) := by\n      field_simp [hden_ne]\n    rw [hrhs]\n    exact div_lt_div_of_pos_right hceil_lt hden_pos\n\n/-- 4. Finite-sample over-coverage excess bound and strict decay of the upper ceiling\n    in calibration stratum size (Lei et al., JASA 2018, Thm. 2.2). -/\ntheorem finset_mondrian_coverage_excess_decay (n₁ n₂ : ℕ) (alpha : ℝ)\n    (halpha_le : alpha ≤ 1) (hn : n₁ < n₂) :\n    0 ≤ mondrianLowerCov n₁ alpha - (1 - alpha) ∧\n      mondrianLowerCov n₁ alpha - (1 - alpha) < 1 / ((n₁ : ℝ) + 1) ∧\n      mondrianUpperCov n₂ alpha < mondrianUpperCov n₁ alpha := by\n  have hsand := finset_mondrian_quantile_coverage_sandwich n₁ alpha halpha_le\n  unfold mondrianUpperCov at hsand ⊢\n  have h1_pos : (0 : ℝ) < (n₁ : ℝ) + 1 := by positivity\n  have hcast : (n₁ : ℝ) < (n₂ : ℝ) := Nat.cast_lt.mpr hn\n  have hinv : 1 / ((n₂ : ℝ) + 1) < 1 / ((n₁ : ℝ) + 1) :=\n    one_div_lt_one_div_of_lt h1_pos (by linarith)\n  exact ⟨by linarith [hsand.1], by linarith [hsand.2], by linarith⟩\n\n/-- 5. Antitonicity of Mondrian quantile rank and lower coverage fraction in target\n    miscoverage level `α` (Vovk et al., 2005, Ch. 4.5). -/\ntheorem finset_mondrian_rank_monotone_in_alpha (n : ℕ) (alpha₁ alpha₂ : ℝ)\n    (hle : alpha₁ ≤ alpha₂) :\n    mondrianQuantileRank n alpha₂ ≤ mondrianQuantileRank n alpha₁ ∧\n      mondrianLowerCov n alpha₂ ≤ mondrianLowerCov n alpha₁ := by\n  have hden_pos : (0 : ℝ) < (n : ℝ) + 1 := by positivity\n  have harg : ((n : ℝ) + 1) * (1 - alpha₂) ≤ ((n : ℝ) + 1) * (1 - alpha₁) :=\n    mul_le_mul_of_nonneg_left (by linarith) (le_of_lt hden_pos)\n  have hrank : mondrianQuantileRank n alpha₂ ≤ mondrianQuantileRank n alpha₁ :=\n    Nat.ceil_mono harg\n  have hcov : mondrianLowerCov n alpha₂ ≤ mondrianLowerCov n alpha₁ := by\n    unfold mondrianLowerCov\n    exact div_le_div_of_nonneg_right (Nat.cast_le.mpr hrank) (le_of_lt hden_pos)\n  exact ⟨hrank, hcov⟩\n\n/-- 6. Integer ceiling minimum stratum size sufficiency\n    (Romano et al., HDSR 2020, Sec. 2):\n    for `0 < α ≤ 1`, any stratum with `⌈1 / α⌉ - 1 ≤ n` achieves non-vacuous rank\n    `mondrianQuantileRank n alpha ≤ n`. -/\ntheorem finset_mondrian_stratum_min_size_nat_ceil (n : ℕ) (alpha : ℝ)\n    (halpha_pos : 0 < alpha) (halpha_le : alpha ≤ 1)\n    (hmin : Nat.ceil (1 / alpha) - 1 ≤ n) :\n    mondrianQuantileRank n alpha ≤ n := by\n  rw [finset_mondrian_rank_nonvacuous_iff n alpha halpha_pos]\n  have hone_le_inv : (1 : ℝ) ≤ 1 / alpha := by\n    rw [le_div_iff₀ halpha_pos]\n    linarith\n  have hceil_ge_one : 1 ≤ Nat.ceil (1 / alpha) := by\n    have hpos : (0 : ℝ) < 1 / alpha := by positivity\n    exact Nat.succ_le_of_lt (Nat.lt_ceil.mpr (by simpa using hpos))\n  have hnat : Nat.ceil (1 / alpha) ≤ n + 1 := by omega\n  have hreal : (Nat.ceil (1 / alpha) : ℝ) ≤ (n : ℝ) + 1 := by\n    exact_mod_cast hnat\n  have hinv_le : 1 / alpha ≤ (Nat.ceil (1 / alpha) : ℝ) := Nat.le_ceil _\n  linarith\n\n/-- 7. Convex-hull sandwich for simplex-weighted Mondrian marginal coverage\n    (Vovk et al., 2005, Ch. 4.5; Romano et al., HDSR 2020, Thm. 1):\n    for nonempty strata `S` and simplex mixture weights `w`, marginal coverage lies\n    between the worst-stratum coverage `S.inf' hS c` and best-stratum coverage `S.sup' hS c`. -/\ntheorem finset_mondrian_mixture_cov_sandwich {G : Type*} (S : Finset G) (hS : S.Nonempty)\n    (w c : G → ℝ) (hw_nonneg : ∀ g ∈ S, 0 ≤ w g) (hw_sum : ∑ g ∈ S, w g = 1) :\n    S.inf' hS c ≤ mondrianMixtureCov S w c ∧ mondrianMixtureCov S w c ≤ S.sup' hS c := by\n  unfold mondrianMixtureCov\n  constructor\n  · have hlow : ∑ g ∈ S, w g * S.inf' hS c ≤ ∑ g ∈ S, w g * c g :=\n      Finset.sum_le_sum (fun g hg =>\n        mul_le_mul_of_nonneg_left (Finset.inf'_le c hg) (hw_nonneg g hg))\n    rw [← Finset.sum_mul, hw_sum, one_mul] at hlow\n    exact hlow\n  · have hhi : ∑ g ∈ S, w g * c g ≤ ∑ g ∈ S, w g * S.sup' hS c :=\n      Finset.sum_le_sum (fun g hg =>\n        mul_le_mul_of_nonneg_left (Finset.le_sup' c hg) (hw_nonneg g hg))\n    rw [← Finset.sum_mul, hw_sum, one_mul] at hhi\n    exact hhi\n\n/-- 8. Weighted finite-sample marginal lower and upper coverage bounds aggregated from\n    stratum-conditional Mondrian guarantees\n    (Romano et al., HDSR 2020, Thm. 1; Gibbs, Cherian & Candès, JRSS-B 2025):\n    if each stratum `g ∈ S` satisfies `1 - α ≤ c g ≤ 1 - α + 1 / (n_g + 1)`, then\n    `1 - α ≤ mondrianMixtureCov S w c ≤ 1 - α + ∑ g ∈ S, w g / (n_g + 1)`. -/\ntheorem finset_mondrian_marginal_from_stratum_bounds {G : Type*} (S : Finset G)\n    (w c : G → ℝ) (n : G → ℕ) (alpha : ℝ)\n    (hw_nonneg : ∀ g ∈ S, 0 ≤ w g) (hw_sum : ∑ g ∈ S, w g = 1)\n    (hc_lo : ∀ g ∈ S, 1 - alpha ≤ c g)\n    (hc_hi : ∀ g ∈ S, c g ≤ mondrianUpperCov (n g) alpha) :\n    1 - alpha ≤ mondrianMixtureCov S w c ∧\n      mondrianMixtureCov S w c ≤ 1 - alpha + ∑ g ∈ S, w g / ((n g : ℝ) + 1) := by\n  unfold mondrianMixtureCov\n  constructor\n  · have hlow : ∑ g ∈ S, w g * (1 - alpha) ≤ ∑ g ∈ S, w g * c g :=\n      Finset.sum_le_sum (fun g hg =>\n        mul_le_mul_of_nonneg_left (hc_lo g hg) (hw_nonneg g hg))\n    rw [← Finset.sum_mul, hw_sum, one_mul] at hlow\n    exact hlow\n  · have hhi : ∑ g ∈ S, w g * c g ≤ ∑ g ∈ S, w g * mondrianUpperCov (n g) alpha :=\n      Finset.sum_le_sum (fun g hg =>\n        mul_le_mul_of_nonneg_left (hc_hi g hg) (hw_nonneg g hg))\n    have hsplit : ∑ g ∈ S, w g * mondrianUpperCov (n g) alpha =\n        (∑ g ∈ S, w g * (1 - alpha)) + ∑ g ∈ S, w g / ((n g : ℝ) + 1) := by\n      unfold mondrianUpperCov\n      rw [← Finset.sum_add_distrib]\n      refine Finset.sum_congr rfl (fun g _ => ?_)\n      ring\n    rw [hsplit, ← Finset.sum_mul, hw_sum, one_mul] at hhi\n    exact hhi\n\n/-- 9. Exact weighted linear decomposition of marginal miscoverage shortfall across strata\n    and zero-shortfall preservation under per-stratum nominal coverage\n    (Gibbs, Cherian & Candès, JRSS-B 2025, Sec. 2):\n    `1 - α - ∑ w_g c_g = ∑ w_g (1 - α - c_g)` whenever `∑ w_g = 1`, and if every stratum\n    satisfies `c g ≥ 1 - α` with `w g ≥ 0`, then `mondrianMiscovGap alpha (mondrianMixtureCov S w c) ≤ 0`. -/\ntheorem finset_mondrian_marginal_shortfall_exact_decomp {G : Type*} (strata : Finset G)\n    (stratum_w stratum_c : G → ℝ) (alpha_level : ℝ)\n    (hw_nonneg : ∀ g ∈ strata, 0 ≤ stratum_w g)\n    (hw_sum : ∑ g ∈ strata, stratum_w g = 1)\n    (hc_nom : ∀ g ∈ strata, 1 - alpha_level ≤ stratum_c g) :\n    mondrianMiscovGap alpha_level (mondrianMixtureCov strata stratum_w stratum_c) =\n        ∑ g ∈ strata, stratum_w g * mondrianMiscovGap alpha_level (stratum_c g) ∧\n      mondrianMiscovGap alpha_level (mondrianMixtureCov strata stratum_w stratum_c) ≤ 0 := by\n  have hdecomp : mondrianMiscovGap alpha_level (mondrianMixtureCov strata stratum_w stratum_c) =\n      ∑ g ∈ strata, stratum_w g * mondrianMiscovGap alpha_level (stratum_c g) := by\n    unfold mondrianMiscovGap mondrianMixtureCov\n    have h1 : ∑ g ∈ strata, stratum_w g * (1 - alpha_level - stratum_c g) =\n        (∑ g ∈ strata, stratum_w g * (1 - alpha_level)) -\n          ∑ g ∈ strata, stratum_w g * stratum_c g := by\n      rw [← Finset.sum_sub_distrib]\n      refine Finset.sum_congr rfl (fun g _ => ?_)\n      ring\n    rw [h1, ← Finset.sum_mul, hw_sum, one_mul]\n  have hnonpos : ∑ g ∈ strata, stratum_w g * mondrianMiscovGap alpha_level (stratum_c g) ≤ 0 := by\n    refine Finset.sum_nonpos (fun g hg => ?_)\n    have hgap : mondrianMiscovGap alpha_level (stratum_c g) ≤ 0 := by\n      unfold mondrianMiscovGap\n      linarith [hc_nom g hg]\n    exact mul_nonpos_of_nonneg_of_nonpos (hw_nonneg g hg) hgap\n  exact ⟨hdecomp, by rw [hdecomp]; exact hnonpos⟩\n\n/-- 10. Uniform marginal upper coverage excess controlled by the smallest stratum size\n    `m_min` (Romano et al., HDSR 2020, Thm. 1). -/\ntheorem finset_mondrian_uniform_upper_excess_by_min_stratum {G : Type*} (S : Finset G)\n    (w c : G → ℝ) (n : G → ℕ) (m_min : ℕ) (alpha : ℝ)\n    (hw_nonneg : ∀ g ∈ S, 0 ≤ w g) (hw_sum : ∑ g ∈ S, w g = 1)\n    (hc_lo : ∀ g ∈ S, 1 - alpha ≤ c g)\n    (hc_hi : ∀ g ∈ S, c g ≤ mondrianUpperCov (n g) alpha)\n    (hmin : ∀ g ∈ S, m_min ≤ n g) :\n    mondrianMixtureCov S w c ≤ mondrianUpperCov m_min alpha := by\n  have hbound := (finset_mondrian_marginal_from_stratum_bounds S w c n alpha\n    hw_nonneg hw_sum hc_lo hc_hi).2\n  have hden_min_pos : (0 : ℝ) < (m_min : ℝ) + 1 := by positivity\n  have hterm : ∑ g ∈ S, w g / ((n g : ℝ) + 1) ≤\n      ∑ g ∈ S, w g * (1 / ((m_min : ℝ) + 1)) := by\n    refine Finset.sum_le_sum (fun g hg => ?_)\n    have hng : (m_min : ℝ) + 1 ≤ (n g : ℝ) + 1 := by\n      have hcast : (m_min : ℝ) ≤ (n g : ℝ) := Nat.cast_le.mpr (hmin g hg)\n      linarith\n    have hinv : 1 / ((n g : ℝ) + 1) ≤ 1 / ((m_min : ℝ) + 1) :=\n      one_div_le_one_div_of_le hden_min_pos hng\n    have hmul := mul_le_mul_of_nonneg_left hinv (hw_nonneg g hg)\n    linarith [show w g / ((n g : ℝ) + 1) = w g * (1 / ((n g : ℝ) + 1)) by ring]\n  rw [← Finset.sum_mul, hw_sum, one_mul] at hterm\n  unfold mondrianUpperCov\n  linarith\n\n/-- 11. Worst-stratum miscoverage shortfall identity and dominance over marginal shortfall\n    (Romano et al., HDSR 2020, Sec. 2; Gibbs, Cherian & Candès, JRSS-B 2025):\n    the worst-stratum shortfall `sup_{g ∈ S} (1 - α - c_g)` equals `1 - α - inf_{g ∈ S} c_g`\n    and dominates the marginal shortfall `1 - α - ∑ w_g c_g`. -/\ntheorem finset_mondrian_worst_gap_vs_marginal_gap {G : Type*} (S : Finset G) (hS : S.Nonempty)\n    (w c : G → ℝ) (alpha : ℝ) (hw_nonneg : ∀ g ∈ S, 0 ≤ w g) (hw_sum : ∑ g ∈ S, w g = 1) :\n    S.sup' hS (fun g => mondrianMiscovGap alpha (c g)) =\n        mondrianMiscovGap alpha (S.inf' hS c) ∧\n      mondrianMiscovGap alpha (mondrianMixtureCov S w c) ≤\n        S.sup' hS (fun g => mondrianMiscovGap alpha (c g)) := by\n  have hid : S.sup' hS (fun g => mondrianMiscovGap alpha (c g)) =\n      mondrianMiscovGap alpha (S.inf' hS c) := by\n    apply le_antisymm\n    · refine Finset.sup'_le hS _ (fun g hg => ?_)\n      unfold mondrianMiscovGap\n      linarith [Finset.inf'_le c hg]\n    · obtain ⟨g₀, hg₀, hmin⟩ := Finset.exists_mem_eq_inf' hS c\n      rw [hmin]\n      exact Finset.le_sup' (fun g => mondrianMiscovGap alpha (c g)) hg₀\n  have hsand := (finset_mondrian_mixture_cov_sandwich S hS w c hw_nonneg hw_sum).1\n  have hdom : mondrianMiscovGap alpha (mondrianMixtureCov S w c) ≤\n      mondrianMiscovGap alpha (S.inf' hS c) := by\n    unfold mondrianMiscovGap\n    linarith\n  exact ⟨hid, by rw [hid]; exact hdom⟩\n\n/-- 12. Group-coverage equalization gap bound under Mondrian finite-sample calibration\n    (Romano et al., HDSR 2020, Thm. 1):\n    when every stratum `g ∈ S` satisfies `1 - α ≤ c g ≤ 1 - α + 1 / (n_g + 1)` with\n    `m_min ≤ n_g`, the inter-stratum coverage spread `max c_g - min c_g` is compressed\n    into `[0, 1 / (m_min + 1)]`. -/\ntheorem finset_mondrian_equalization_gap_bound {G : Type*} (S : Finset G) (hS : S.Nonempty)\n    (c : G → ℝ) (n : G → ℕ) (m_min : ℕ) (alpha : ℝ)\n    (hc_lo : ∀ g ∈ S, 1 - alpha ≤ c g)\n    (hc_hi : ∀ g ∈ S, c g ≤ mondrianUpperCov (n g) alpha)\n    (hmin : ∀ g ∈ S, m_min ≤ n g) :\n    0 ≤ mondrianStratumSpread S hS c ∧\n      mondrianStratumSpread S hS c ≤ 1 / ((m_min : ℝ) + 1) := by\n  unfold mondrianStratumSpread\n  have hden_min_pos : (0 : ℝ) < (m_min : ℝ) + 1 := by positivity\n  have ⟨g_any, hg_any⟩ := hS\n  have hinf_le_sup : S.inf' hS c ≤ S.sup' hS c :=\n    le_trans (Finset.inf'_le c hg_any) (Finset.le_sup' c hg_any)\n  have hlo_inf : 1 - alpha ≤ S.inf' hS c :=\n    Finset.le_inf' hS _ (fun g hg => hc_lo g hg)\n  have hhi_sup : S.sup' hS c ≤ mondrianUpperCov m_min alpha := by\n    refine Finset.sup'_le hS _ (fun g hg => ?_)\n    have hng : (m_min : ℝ) + 1 ≤ (n g : ℝ) + 1 := by\n      have hcast : (m_min : ℝ) ≤ (n g : ℝ) := Nat.cast_le.mpr (hmin g hg)\n      linarith\n    have hinv : 1 / ((n g : ℝ) + 1) ≤ 1 / ((m_min : ℝ) + 1) :=\n      one_div_le_one_div_of_le hden_min_pos hng\n    have hcg := hc_hi g hg\n    unfold mondrianUpperCov at hcg ⊢\n    linarith\n  unfold mondrianUpperCov at hhi_sup\n  exact ⟨by linarith, by linarith⟩\n\n/-- 13. Exact algebraic pooling mask: global marginal coverage `1 - α` hides severe\n    minority-stratum under-coverage (Romano et al., HDSR 2020, Sec. 1;\n    Gibbs, Cherian & Candès, JRSS-B 2025). When minority stratum `g₀ ∈ S` has weight\n    `w g₀ ∈ (0, 1)` and under-covers by `δ > 0` while every complementary stratum\n    `g ≠ g₀` over-covers by `(w g₀ / (1 - w g₀)) * δ`, marginal coverage equals `1 - α`\n    exactly while the inter-stratum spread equals `δ / (1 - w g₀)`. -/\ntheorem finset_mondrian_pooling_hides_worst_stratum_gap {G : Type*} [DecidableEq G]\n    (S : Finset G) (hS : S.Nonempty) (g₀ : G) (hg₀ : g₀ ∈ S)\n    (w c : G → ℝ) (alpha delta : ℝ)\n    (hw_sum : ∑ g ∈ S, w g = 1)\n    (hw0_lt : w g₀ < 1)\n    (hc0 : c g₀ = 1 - alpha - delta)\n    (hrest : ∀ g ∈ S, g ≠ g₀ → c g = 1 - alpha + (w g₀ / (1 - w g₀)) * delta) :\n    mondrianMixtureCov S w c = 1 - alpha ∧\n      delta / (1 - w g₀) ≤ mondrianStratumSpread S hS c := by\n  have h1m_pos : 0 < 1 - w g₀ := by linarith\n  have h1m_ne : 1 - w g₀ ≠ 0 := ne_of_gt h1m_pos\n  have hsum_erase : ∑ g ∈ S.erase g₀, w g = 1 - w g₀ := by\n    have hadd := Finset.add_sum_erase S w hg₀\n    linarith\n  have hmix : mondrianMixtureCov S w c = 1 - alpha := by\n    unfold mondrianMixtureCov\n    rw [← Finset.add_sum_erase S (fun g => w g * c g) hg₀]\n    have herase : ∑ g ∈ S.erase g₀, w g * c g =\n        ∑ g ∈ S.erase g₀, w g * (1 - alpha + (w g₀ / (1 - w g₀)) * delta) := by\n      refine Finset.sum_congr rfl (fun g hg => ?_)\n      rw [hrest g (Finset.mem_of_mem_erase hg) (Finset.ne_of_mem_erase hg)]\n    rw [herase, ← Finset.sum_mul, hsum_erase, hc0]\n    field_simp [h1m_ne]\n    ring\n  have hother_exists : ∃ g₁ ∈ S, g₁ ≠ g₀ := by\n    by_contra hnone\n    have hsub : S.erase g₀ = ∅ := by\n      rw [Finset.eq_empty_iff_forall_notMem]\n      intro g hg\n      exact hnone ⟨g, Finset.mem_of_mem_erase hg, Finset.ne_of_mem_erase hg⟩\n    rw [hsub, Finset.sum_empty] at hsum_erase\n    linarith\n  obtain ⟨g₁, hg₁, hne₁⟩ := hother_exists\n  have hinf_le : S.inf' hS c ≤ 1 - alpha - delta := by\n    rw [← hc0]\n    exact Finset.inf'_le c hg₀\n  have hle_sup : 1 - alpha + (w g₀ / (1 - w g₀)) * delta ≤ S.sup' hS c := by\n    rw [← hrest g₁ hg₁ hne₁]\n    exact Finset.le_sup' c hg₁\n  have hspread_eq : (1 - alpha + (w g₀ / (1 - w g₀)) * delta) - (1 - alpha - delta) =\n      delta / (1 - w g₀) := by\n    field_simp [h1m_ne]\n    ring\n  unfold mondrianStratumSpread\n  exact ⟨hmix, by linarith⟩\n\n/-- 14. Every individual stratum's deviation from the mixture marginal coverage is bounded\n    by the equalization gap `mondrianStratumSpread S hS c`\n    (original finite-sum extension of Romano et al., HDSR 2020, Thm. 1). -/\ntheorem finset_mondrian_spread_bounds_stratum_deviation {G : Type*} (S : Finset G)\n    (hS : S.Nonempty) (w c : G → ℝ) (hw_nonneg : ∀ g ∈ S, 0 ≤ w g)\n    (hw_sum : ∑ g ∈ S, w g = 1) (g : G) (hg : g ∈ S) :\n    |c g - mondrianMixtureCov S w c| ≤ mondrianStratumSpread S hS c := by\n  have hsand := finset_mondrian_mixture_cov_sandwich S hS w c hw_nonneg hw_sum\n  have hcg_lo : S.inf' hS c ≤ c g := Finset.inf'_le c hg\n  have hcg_hi : c g ≤ S.sup' hS c := Finset.le_sup' c hg\n  unfold mondrianStratumSpread\n  rw [abs_le]\n  exact ⟨by linarith [hsand.2], by linarith [hsand.1]⟩\n\n/-- 15. Exact small-stratum fallback mixture shortfall identity and linear degradation bound\n    (original finite-sum extension motivated by Romano et al., HDSR 2020 small-stratum\n    fallback to global calibration): when fallback weight `λ ∈ [0, 1]` and locally calibrated\n    strata satisfy `c_local ≥ 1 - α`, the combined miscoverage shortfall is bounded above by\n    `λ * mondrianMiscovGap alpha c_global`. -/\ntheorem finset_mondrian_fallback_marginal_degradation (lam c_local c_global alpha : ℝ)\n    (hlam_hi : lam ≤ 1) (hloc : 1 - alpha ≤ c_local) :\n    mondrianMiscovGap alpha (mondrianFallbackCov lam c_local c_global) =\n        (1 - lam) * mondrianMiscovGap alpha c_local +\n          lam * mondrianMiscovGap alpha c_global ∧\n      mondrianMiscovGap alpha (mondrianFallbackCov lam c_local c_global) ≤\n        lam * mondrianMiscovGap alpha c_global := by\n  have hid : mondrianMiscovGap alpha (mondrianFallbackCov lam c_local c_global) =\n      (1 - lam) * mondrianMiscovGap alpha c_local +\n        lam * mondrianMiscovGap alpha c_global := by\n    unfold mondrianMiscovGap mondrianFallbackCov\n    ring\n  have hgap_loc : mondrianMiscovGap alpha c_local ≤ 0 := by\n    unfold mondrianMiscovGap\n    linarith\n  have hterm_le : (1 - lam) * mondrianMiscovGap alpha c_local ≤ 0 :=\n    mul_nonpos_of_nonneg_of_nonpos (by linarith) hgap_loc\n  exact ⟨hid, by linarith⟩\n\n/-- 16. Partitioned Mondrian + fallback-stratum marginal coverage floor\n    (original finite-sum extension): when strata split disjointly into calibrated strata\n    `S_ok` (`c g ≥ 1 - α`) and fallback strata `S_fb` (`c g ≥ 1 - α - δ_fb`) with total\n    weight `1`, the pooled marginal coverage satisfies\n    `mondrianMixtureCov (S_ok ∪ S_fb) w c ≥ 1 - α - (∑ g ∈ S_fb, w g) * δ_fb`. -/\ntheorem finset_mondrian_fallback_partition_marginal_bound {G : Type*} [DecidableEq G]\n    (S_ok S_fb : Finset G) (w c : G → ℝ) (alpha delta_fb : ℝ)\n    (hdisj : Disjoint S_ok S_fb)\n    (hw_nonneg : ∀ g ∈ S_ok ∪ S_fb, 0 ≤ w g)\n    (hw_sum : ∑ g ∈ S_ok ∪ S_fb, w g = 1)\n    (hok : ∀ g ∈ S_ok, 1 - alpha ≤ c g)\n    (hfb : ∀ g ∈ S_fb, 1 - alpha - delta_fb ≤ c g) :\n    1 - alpha - (∑ g ∈ S_fb, w g) * delta_fb ≤\n      mondrianMixtureCov (S_ok ∪ S_fb) w c := by\n  unfold mondrianMixtureCov\n  rw [Finset.sum_union hdisj]\n  have hw_split : (∑ g ∈ S_ok, w g) + ∑ g ∈ S_fb, w g = 1 := by\n    rw [← Finset.sum_union hdisj]\n    exact hw_sum\n  have hsum_ok : (∑ g ∈ S_ok, w g) * (1 - alpha) ≤ ∑ g ∈ S_ok, w g * c g := by\n    rw [Finset.sum_mul]\n    refine Finset.sum_le_sum (fun g hg =>\n      mul_le_mul_of_nonneg_left (hok g hg) (hw_nonneg g (Finset.mem_union_left S_fb hg)))\n  have hsum_fb : (∑ g ∈ S_fb, w g) * (1 - alpha - delta_fb) ≤ ∑ g ∈ S_fb, w g * c g := by\n    rw [Finset.sum_mul]\n    refine Finset.sum_le_sum (fun g hg =>\n      mul_le_mul_of_nonneg_left (hfb g hg) (hw_nonneg g (Finset.mem_union_right S_ok hg)))\n  have hident : (∑ g ∈ S_ok, w g) * (1 - alpha) +\n      (∑ g ∈ S_fb, w g) * (1 - alpha - delta_fb) =\n      1 - alpha - (∑ g ∈ S_fb, w g) * delta_fb := by\n    linear_combination (1 - alpha) * hw_split\n  linarith\n\n/-- 17. Fallback convex-mixture range enclosure and exact shift distance from local coverage\n    (original finite-sum extension): for `λ ∈ [0, 1]`, `mondrianFallbackCov` stays inside\n    `[min c_local c_global, max c_local c_global]` and shifts from `c_local` by exactly\n    `λ * |c_global - c_local|`. -/\ntheorem finset_mondrian_fallback_worst_group_preservation (lam c_local c_global : ℝ)\n    (hlam_lo : 0 ≤ lam) (hlam_hi : lam ≤ 1) :\n    min c_local c_global ≤ mondrianFallbackCov lam c_local c_global ∧\n      mondrianFallbackCov lam c_local c_global ≤ max c_local c_global ∧\n      |mondrianFallbackCov lam c_local c_global - c_local| = lam * |c_global - c_local| := by\n  unfold mondrianFallbackCov\n  have hdiff : (1 - lam) * c_local + lam * c_global - c_local = lam * (c_global - c_local) := by\n    ring\n  have habs : |(1 - lam) * c_local + lam * c_global - c_local| = lam * |c_global - c_local| := by\n    rw [hdiff, abs_mul, abs_of_nonneg hlam_lo]\n  have hlo : min c_local c_global ≤ (1 - lam) * c_local + lam * c_global := by\n    have h1 : (1 - lam) * min c_local c_global ≤ (1 - lam) * c_local :=\n      mul_le_mul_of_nonneg_left (min_le_left _ _) (by linarith)\n    have h2 : lam * min c_local c_global ≤ lam * c_global :=\n      mul_le_mul_of_nonneg_left (min_le_right _ _) hlam_lo\n    linarith\n  have hhi : (1 - lam) * c_local + lam * c_global ≤ max c_local c_global := by\n    have h1 : (1 - lam) * c_local ≤ (1 - lam) * max c_local c_global :=\n      mul_le_mul_of_nonneg_left (le_max_left _ _) (by linarith)\n    have h2 : lam * c_global ≤ lam * max c_local c_global :=\n      mul_le_mul_of_nonneg_left (le_max_right _ _) hlam_lo\n    linarith\n  exact ⟨hlo, hhi, habs⟩\n\n/-- 18. Finite-family Bonferroni union-bound familywise error control and exact slack\n    across `K` declared candidate arms (Bonferroni, 1936; Dunn, 1961):\n    when `A` has cardinality `K ≥ 1` and each arm's miscoverage error satisfies\n    `e a ≤ mondrianBonfAlpha alpha K`, the exact slack `alpha - mondrianUnionError A e`\n    equals `∑ a ∈ A, (mondrianBonfAlpha alpha K - e a)`, the union-bound error is at most\n    `alpha`, and simultaneous validity `1 - mondrianUnionError A e` is at least `1 - alpha`. -/\ntheorem finset_mondrian_bonferroni_union_fwer_bound {ι : Type*} (arms : Finset ι)\n    (arm_err : ι → ℝ) (alpha_level : ℝ) (harms : arms.Nonempty)\n    (he : ∀ a ∈ arms, arm_err a ≤ mondrianBonfAlpha alpha_level arms.card) :\n    alpha_level - mondrianUnionError arms arm_err =\n        ∑ a ∈ arms, (mondrianBonfAlpha alpha_level arms.card - arm_err a) ∧\n      mondrianUnionError arms arm_err ≤ alpha_level ∧\n      1 - alpha_level ≤ 1 - mondrianUnionError arms arm_err := by\n  have hcard_pos : (0 : ℝ) < (arms.card : ℝ) := Nat.cast_pos.mpr (Finset.card_pos.mpr harms)\n  have hcard_ne : (arms.card : ℝ) ≠ 0 := ne_of_gt hcard_pos\n  have hconst : ∑ _a ∈ arms, mondrianBonfAlpha alpha_level arms.card = alpha_level := by\n    rw [Finset.sum_const, nsmul_eq_mul]\n    unfold mondrianBonfAlpha\n    field_simp [hcard_ne]\n  have hslack : alpha_level - mondrianUnionError arms arm_err =\n      ∑ a ∈ arms, (mondrianBonfAlpha alpha_level arms.card - arm_err a) := by\n    unfold mondrianUnionError\n    rw [Finset.sum_sub_distrib, hconst]\n  have hslack_nn : 0 ≤ ∑ a ∈ arms, (mondrianBonfAlpha alpha_level arms.card - arm_err a) :=\n    Finset.sum_nonneg (fun a ha => sub_nonneg.mpr (he a ha))\n  exact ⟨hslack, by linarith, by linarith⟩\n\n/-- 19. Fresh held-out Bonferroni minimum sample size equivalence\n    (Vovk et al., 2005, Prop. 4.1; Bonferroni, 1936; Dunn, 1961):\n    evaluating `K ≥ 1` declared candidate arms at Bonferroni-adjusted level\n    `mondrianBonfAlpha alpha K = α / K` on an independent fresh held-out set of size\n    `n_eval` yields a non-vacuous conformal quantile rank if and only if\n    `K / α - 1 ≤ n_eval` (linear sample-size scaling in the number of candidate arms `K`). -/\ntheorem finset_mondrian_heldout_bonferroni_min_size (n_eval K : ℕ) (alpha : ℝ)\n    (hK : 0 < K) (halpha_pos : 0 < alpha) :\n    mondrianQuantileRank n_eval (mondrianBonfAlpha alpha K) ≤ n_eval ↔\n      (K : ℝ) / alpha - 1 ≤ (n_eval : ℝ) := by\n  have hK_pos : (0 : ℝ) < (K : ℝ) := Nat.cast_pos.mpr hK\n  have hbonf_pos : 0 < mondrianBonfAlpha alpha K := div_pos halpha_pos hK_pos\n  rw [finset_mondrian_rank_nonvacuous_iff n_eval (mondrianBonfAlpha alpha K) hbonf_pos]\n  unfold mondrianBonfAlpha\n  have hinv : 1 / (alpha / (K : ℝ)) = (K : ℝ) / alpha := by\n    have ha_ne : alpha ≠ 0 := ne_of_gt halpha_pos\n    have hK_ne : (K : ℝ) ≠ 0 := ne_of_gt hK_pos\n    field_simp [ha_ne, hK_ne]\n  rw [hinv]\n\n/-- 20. Exact `K`-arm unadjusted vs Bonferroni-adjusted fresh held-out error gap and\n    per-arm finite-sample coverage floor\n    (Bonferroni, 1936; Dunn, 1961; Lei et al., JASA 2018, Thm. 2.2):\n    across `K = |A| ≥ 1` candidate arms with `α ≤ 1`, skipping multiplicity adjustment\n    inflates the union-bound error budget by exactly `(K - 1) * α`, whereas Bonferroni\n    calibration ensures per-arm lower coverage `≥ 1 - α / K`. -/\ntheorem finset_mondrian_heldout_adaptive_selection_penalty {ι : Type*} (A : Finset ι)\n    (n_eval : ℕ) (alpha : ℝ) (hA : A.Nonempty)\n    (halpha_le : alpha ≤ 1) :\n    (∑ _a ∈ A, alpha) - (∑ _a ∈ A, mondrianBonfAlpha alpha A.card) =\n        ((A.card : ℝ) - 1) * alpha ∧\n      1 - mondrianBonfAlpha alpha A.card ≤\n        mondrianLowerCov n_eval (mondrianBonfAlpha alpha A.card) := by\n  have hcard_ge_one : (1 : ℝ) ≤ (A.card : ℝ) := by\n    exact_mod_cast (Finset.card_pos.mpr hA)\n  have hcard_pos : (0 : ℝ) < (A.card : ℝ) := by linarith\n  have hcard_ne : (A.card : ℝ) ≠ 0 := ne_of_gt hcard_pos\n  have hgap : (∑ _a ∈ A, alpha) - (∑ _a ∈ A, mondrianBonfAlpha alpha A.card) =\n      ((A.card : ℝ) - 1) * alpha := by\n    rw [Finset.sum_const, Finset.sum_const, nsmul_eq_mul, nsmul_eq_mul]\n    unfold mondrianBonfAlpha\n    field_simp [hcard_ne]\n  have hbonf_le_one : mondrianBonfAlpha alpha A.card ≤ 1 := by\n    unfold mondrianBonfAlpha\n    rw [div_le_iff₀ hcard_pos]\n    nlinarith\n  have hcov := (finset_mondrian_quantile_coverage_sandwich n_eval\n    (mondrianBonfAlpha alpha A.card) hbonf_le_one).1\n  exact ⟨hgap, hcov⟩\n\nend Theorems\n\nend SocrateAI.FiniteMondrianGroupConformal\n"
+  }
+}
