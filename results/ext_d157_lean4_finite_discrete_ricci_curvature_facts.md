@@ -106,3 +106,11 @@
 ## Exploratory
 
 - All outputs in `results/ext_d157_*` are `not human-checked` research-only abstract mathematical formalization artifacts (`48` modules, `770` cumulative public theorems and lemmas, `228` cumulative public definitions).
+
+## Corrections after review (REV-2026-12-06-04)
+
+Reviewer: a language model (Claude), not a human. Gate: `FORM OK`; writer self-check `0` blocking, `1` warning (below).
+
+- **Compiled by the reviewer on the pinned `leanprover/lean4:v4.34.1`** (not the writer's `v4.36.0`), from the source embedded in the JSON: exit `0`, no error. `#print axioms` on all `20` theorems and lemmas gives `[propext, Classical.choice, Quot.sound]` for `20/20`. The embedded file's SHA-256 matches the one in the JSON; it contains no `sorry`, `admit`, `axiom`, `norm_num`, `push_neg` or `single_le_sum`.
+- **Not reproduced:** the `47` prior modules and the full `48`-module `lake build` (the branch embeds one module; the self-check warns of this), and the `770` / `228` totals. They are writer-reported.
+- **Names:** the module names the arithmetic and carries no probability claim; `24-5` is answered. The Lean file proves identities and inequalities over finite sums, not statements about Ricci curvature of a manifold or about any dataset.
