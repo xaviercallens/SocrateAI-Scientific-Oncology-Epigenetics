@@ -24,6 +24,7 @@ MODULES = [
     ("t4_obs_exploratory.py", "EXPLORATORY SELF-TEST"),
     ("orgagemma_indep_preflight.py", "ORGAGEMMA PREFLIGHT SELF-TEST"),
     ("orgagemma_indep_sites.py", "INDEPENDENT-SITES SELF-TEST"),
+    ("cellgemma_next_preflight.py", "CELLGEMMA NEXT PREFLIGHT SELF-TEST"),
 ]
 
 
