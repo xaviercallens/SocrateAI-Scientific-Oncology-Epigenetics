@@ -107,3 +107,11 @@ Rule commit seen: `0b9058163272ee9a060d48a5626347ea266db8c0`
 ## Exploratory
 
 - All outputs in `results/ext_d161_*` are `not human-checked` research-only abstract mathematical formalization artifacts (`49` modules, `790` cumulative public theorems and lemmas, `238` cumulative public definitions).
+
+## Corrections after review (REV-2026-12-06-06)
+
+Reviewer: a language model (Claude), not a human. Gate: `FORM OK`; writer self-check `0` blocking, `0` warnings. The package opens with `Feedback read: REV-2026-12-06-04` and acts on the instructions it names.
+
+- **`26-5` answered and reproduced.** I compiled the embedded module on the pinned `leanprover/lean4:v4.34.1` (the writer's was `v4.36.0`): exit `0`, no error or warning, `#print axioms` on all `20` theorems and lemmas gives `[propext, Classical.choice, Quot.sound]` for `20/20`; none of the forbidden tokens; the embedded file's SHA-256 matches the JSON. I read the reconstruction script (`112` lines; its only external call is a read-only `git show`, the SHA-256 matches the one in the JSON) and ran it into a scratch folder: `RECONSTRUCTED OK: prior=48/48`, `49` module files, `790` theorems and `238` definitions in the manifests.
+- **Not reproduced:** the compile of the `48` prior modules together with the new one (they were rebuilt from `main` and hash-checked, not compiled by me), and the writer's `4/4` kernel controls.
+- **Names:** the module names the arithmetic. `finsetSO2SheafEnergy` and similar definitions carry the word `Sheaf` for a finite sum over rotations and reflections; nothing in the file proves a statement about sheaves, and the paper-side wording must not say it does.
