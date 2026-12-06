@@ -182,3 +182,11 @@ a été perdu avec sa session ; celui-ci est une reconstruction.
 - 100 mondes nuls et 60 mondes alternatifs (kappa 2,03 avant 50 ans) sur le plan NHANES regroupé, résultat jamais lu. Seuil T 4,19 ; erreur de type I 0,050 ; **puissance 0,983** ; aucun rapport négatif.
 - **Décision par la règle fixée avant le calcul : enregistrable** (journal `results/agegrowth_preflight_log.txt`). Le test n'est pas encore enregistré : pré-enregistrement, script avec auto-test de fautes plantées (lacunes relevées par l'audit B3), audit indépendant, puis une seule exécution.
 - Rappel : l'effet n'a pas été reproduit sur la seconde cohorte tenue à l'écart (C-098) ; ce préflight dit seulement que NHANES peut le détecter. Aucune affirmation clinique.
+
+## 13. Préflight OrgaGemma contre une source indépendante de sites de métastases (6 décembre 2026)
+
+- Script `sim/orgagemma_indep_preflight.py` (auto-test 8/8), journaux `results/orgagemma_indep_preflight*_20261206_log.txt`. Aucune donnée de la source indépendante lue ; mondes simulés à partir des profils MSK-MET déjà dans le dépôt.
+- Règle simulée (forme du seuil fixé par le propriétaire pour CellGemma, appliquée ici par lecture du rédacteur) : par cancer primaire, Spearman(ligne du modèle, source) moins Spearman(moyenne des autres primaires de la source, source) ; réussite si l'intervalle à 95 % de la moyenne sur les 5 primaires est au-dessus de 0.
+- **OrgaGemma v1 (D27) : non enregistrable.** Même quand la source égale exactement MSK-MET, la règle ne passe pas : sur le foie (péritoine omis) et l'œsophage (ordre fixé à la main, sans source citée), la ligne v1 fait moins bien que la moyenne sans modèle (0,82 contre 1,00 ; 0,33 contre 0,89). Puissance au plus 0,10.
+- **Candidat v2 (ligne MSK-MET complète à 6 sites, aucun poids inventé) : enregistrable.** Faux succès au plus 0,019 ; puissance 0,92 à c = 100, 0,99 à c = 300 (c ≈ patients par primaire dans la source).
+- Limite : un succès de v2 montrerait que la spécificité par primaire de MSK-MET se retrouve ailleurs ; il ne teste pas le score d'« échappement » d'OrgaGemma, qui ne changeait déjà rien au classement (audit du 4 décembre).
