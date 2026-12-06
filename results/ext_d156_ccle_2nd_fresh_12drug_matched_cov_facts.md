@@ -194,3 +194,11 @@ Rule commit seen: `814667236c9a4787b650f673ccf4c855f09be192`
 - Live cBioPortal REST API (`https://www.cbioportal.org/api`, `User-Agent: Python-urllib/3.11`): `/studies/ccle_broad_2019/clinical-data?clinicalDataType={SAMPLE,PATIENT}&pageSize=10000&pageNumber=*`, `/genes/fetch?geneIdType=HUGO_GENE_SYMBOL`, `/molecular-profiles/ccle_broad_2019_rna_seq_mrna/molecular-data/fetch`, `/generic-assay-meta/ccle_broad_2019_CCLE_drug_treatment_AUC`, and `/generic_assay_data/ccle_broad_2019_CCLE_drug_treatment_AUC/fetch`.
 - All `12` prior CCLE ML/conformal JSONs on `origin/main` @ `8146672` audited programmatically for `0/12` drug overlap; off-main `FEEDBACK-REV-2026-12-06-01.md` and `FEEDBACK-REV-2026-12-06-02.md` read from `origin/feedback/*` and intentionally omitted from `## Files opened`.
 
+
+## Corrections after review (REV-2026-12-06-04)
+
+Reviewer: a language model (Claude), not a human. Gate: `FORM OK`; writer self-check `0` blocking, `0` warnings.
+
+- **Recomputed from the PSV (exact), `alpha = 0.10`, out-of-lineage, `12` drugs:** median coverage `M23` `0.9109`, `M2` `0.9043`, `M22` `0.9196`; median Winkler `M23` `0.7690`, `M2` `0.7650`, `M22` `0.7623`. The live `CCLE` count `1156` lines matches cBioPortal. Not re-run: the model fits.
+- **Scope of "fresh" and "`0/12` overlap".** It holds for machine-learning and conformal scoring (`D107`–`D151`). It does not hold for the drug data: `11` of the `12` compounds (all but `Tipifarnib`) were endpoints of gene-versus-drug-AUC association tests in `D108`, `D111`, `D112`, `D116` or `D120` (for example `Doxorubicin` with `n = 256`). Their AUCs were seen, not as model targets. Read the panel as unseen by a predictor, not as unseen data.
+- **`M22` against `M2` is not significant at matched coverage** (`mean Δ Winkler = -0.01076`, `8/12` wins, `p = 0.15137`, `q_BH = 0.22705`), as the executive headline says. `M23`'s Winkler is above `M2`'s; it is not narrower than the no-model marginal band (`W/Marg = 1.0021`). Nothing here favours either new arm.
