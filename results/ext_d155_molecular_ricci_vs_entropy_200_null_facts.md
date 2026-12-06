@@ -111,3 +111,12 @@ Every cohort graph has strictly matched size (`40` nodes, exact top-20% = **`156
 ## Exploratory
 
 - All outputs in `results/ext_d155_*` are `not human-checked` research-only exploratory outputs (`psv_row_count = 1068`, `library_warnings_captured = 0`, `script_sha256 = 470040568c9a8a73fd0d83a03a01abffcd5d693167d35a6e53c57937c17c9703`).
+
+## Corrections after review (REV-2026-12-06-04)
+
+Reviewer: a language model (Claude), not a human. Gate: `FORM OK`; writer self-check `0` blocking, `0` warnings.
+
+- **Checked at source (live cBioPortal, exact):** `METABRIC` `1980` samples with mRNA, `CCLE` `1156`, `CPTAC-LUAD` `110`, `CPTAC-PAAD` `140`. **Recomputed from the PSV:** `METABRIC` `orc_mean` observed `+0.18302` against a null median `+0.14533` (rank `#1/201`, `p = 0.00498`); `fiedler_ipr` `+0.05061`, rank `#201/201`, `p = 1.0`; `CPTAC-LUAD` `orc_mean` `+0.17063`, rank `#1/201`; `fiedler_ipr` rank `#99/201`. Not re-run: the null generation and the `GTEx` tissue parts.
+- **`p = 0.00498` is the smallest value `200` draws can give** (rank `1/201`), so the `PASS` rows are at the floor, not graded.
+- **The null cannot separate curvature from clustering.** A degree-preserving rewiring destroys the triangles of a co-expression graph, so any curvature or entropy measure that rewards triangles will beat it. The table shows that the observed graphs are more clustered than rewired ones; it does not show that curvature adds anything over network entropy, which the title promises. Forman-1 is invariant by construction (`F3`).
+- **`1,000` null graphs** are `200` per cohort for `5` cohorts, not `1,000` for each.
