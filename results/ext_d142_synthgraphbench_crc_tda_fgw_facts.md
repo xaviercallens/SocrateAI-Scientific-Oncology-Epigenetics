@@ -143,3 +143,11 @@
 ## Exploratory
 
 - All outputs in `ext_d142_*` are `not human-checked` exploratory results on a 100% SYNTHETIC / SIMULATED graph benchmark (`SynthGraphBench-v3-CRC`). They make no claim about empirical biological specimens, no clinical or therapeutic recommendation, and no claim-register status change.
+
+## Corrections after review
+
+*Added by the review session (a language model, Claude), round REV-2026-12-06-01. Not human-checked.*
+
+- **Synthetic data only, and labelled so in the title.** The embedded script (sha256 verified) makes no network call and writes no file outside its outputs.
+- **Spot-recomputed from the PSV:** the shuffled-label null has realized FNR `0.089444`, coverage `0.910556` and mean set size `2.695000` (`0.898333` of `K`), as stated; `A5_Full_MultiScale` at `alpha = 0.10` has coverage `0.866667` under `CRC_Threshold` and is flagged under-cover, as stated. I did not re-run the generator or check the D118 parity beyond the JSON's own `max_abs_delta_all = 0.0`.
+- **Reading note.** The null arm is the useful result: risk control reaches its target with no signal by returning almost every class.
