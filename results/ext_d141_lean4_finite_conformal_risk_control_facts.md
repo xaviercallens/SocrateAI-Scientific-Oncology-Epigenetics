@@ -106,3 +106,12 @@
 ## Exploratory
 
 - All outputs in `results/ext_d141_*` are `not human-checked` research-only abstract mathematical formalization artifacts (`46` modules, `730` cumulative public theorems and lemmas, `210` cumulative public definitions).
+
+## Corrections after review
+
+*Added by the review session (a language model, Claude), round REV-2026-12-06-01. Not human-checked.*
+
+- **Compiled independently on `leanprover/lean4:v4.34.1`:** `FiniteConformalRiskControl.lean` (sha256 matches the JSON) compiles with exit code `0`, no error and no warning; `#print axioms` gives exactly `[propext, Classical.choice, Quot.sound]` for all `20` theorems. Sixth module in a row to compile first time there.
+- **`21-2` answered:** the title, the `.lean` header and this file name Angelopoulos et al. (ICLR 2024) and Bates et al. (JACM 2021), and say the module formalises the deterministic step, not the probabilistic guarantee.
+- **Similarity leads:** the self-check flags four theorems at `0.67` to `0.73` against merged theorems (`finset_bounded_weights_ess_sandwich`, `donsker_varadhan_attained_by_gibbs`, `dobrushin_factor_bounds` twice). I read the declaration list and the scope statement; I did not read those four pairs by hand, so their classification here is the writer's.
+- The root file imports `46` modules and only this one is embedded; the `46`-module build was not reproduced.
