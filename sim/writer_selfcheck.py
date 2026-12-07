@@ -24,6 +24,13 @@ FORBIDDEN = ("validated", "validation", "frozen", "pre-registered", "pre-registr
 DANGEROUS_LEAN = ("#eval", "run_cmd", "IO ", "unsafe ", "extern", "implemented_by", "elab ", "macro ",
                   "syntax ", "initialize", "set_option", "native_decide", "axiom ", "sorry", "admit")
 NET = ("requests", "urllib", "http.client", "httpx", "socket", "cbioportal", "urlopen")
+# Threshold of the Lean similarity screen, set from measurement rather than taste, and weak enough that the
+# docstring says so. Flags raised at 0.66, against what full manual review of the same module found:
+#   D89  10 of 20 flagged, 11 real duplicates      D93  2 of 20 flagged, 0 real
+#   D97  12 of 20 flagged, 2 real (both flagged, at 0.78; at a 0.80 threshold both were missed)
+# So: poor precision, useful recall only once the threshold is this low, and a flag list that can reach half
+# the module. It ranks what to read first; it never shows that a module is free of duplicates.
+SIMILARITY_LEAD = 0.66
 
 
 def sh(args):
@@ -196,9 +203,10 @@ def check_lean(key, src):
                 j = jaccard(st, ps)
                 if j > best:
                     best, who = j, pn
-            if best >= 0.80:
-                warn.append(f"Lean theorem {nm} is {best:.2f} similar to {who}, already merged on main: "
-                            "a renamed restatement is a duplicate")
+            if best >= SIMILARITY_LEAD:
+                warn.append(f"Lean theorem {nm} resembles {who} ({best:.2f}), already merged on main: a lead to "
+                            "read by hand, not a duplicate. Measured on D85 to D97 this screen has poor "
+                            "precision and partial recall: read the nearest prior modules yourself.")
     if names:
         dup = [n for n in names if n in prior]
         for n in dup:
@@ -336,7 +344,16 @@ def main():
     if a.selftest:
         return 0 if selftest() else 1
     texts = {}
+    binaries = []   # (path, size) of non-text files: reported, never decoded
     if a.branch:
+        # accept a plain branch name as well as origin/<name>: a writer who has just pushed
+        # often has no local ref, and two reviewers of round 07 lost time to this.
+        ref = a.branch
+        if sh(["git", "rev-parse", "--verify", "--quiet", f"{ref}^{{commit}}"]).returncode != 0:
+            if sh(["git", "rev-parse", "--verify", "--quiet", f"origin/{ref}^{{commit}}"]).returncode == 0:
+                ref = f"origin/{ref}"
+                print(f"note: no local ref {a.branch}; using {ref}")
+        a.branch = ref
         r = sh(["git", "diff", "--name-only", f"origin/main...{a.branch}"])
         if r.returncode != 0:
             print("cannot read branch:", r.stderr.strip())
@@ -346,9 +363,17 @@ def main():
             r = sh(["git", "diff", "--name-only", f"{a.branch}~1", a.branch])
             names = r.stdout.split() if r.returncode == 0 else []
         for p in names:
-            t = sh(["git", "show", f"{a.branch}:{p}"])
-            if t.returncode == 0:
-                texts[p] = t.stdout
+            # read bytes, not text: a committed archive or image under results/ (first seen in round 16, a
+            # .tar.gz whose second byte 0x8b is not valid UTF-8) used to crash this script instead of being reported
+            t = subprocess.run(["git", "show", f"{a.branch}:{p}"], cwd=ROOT, capture_output=True, timeout=60)
+            if t.returncode != 0:
+                continue
+            try:
+                if b"\x00" in t.stdout:
+                    raise UnicodeDecodeError("utf-8", b"", 0, 1, "NUL byte")
+                texts[p] = t.stdout.decode("utf-8")
+            except UnicodeDecodeError:
+                binaries.append((p, len(t.stdout)))
     else:
         for f in a.files:
             p = Path(f).resolve()
@@ -357,6 +382,9 @@ def main():
         print("no files to check")
         return 1
     bad, warn = run(texts)
+    for p, size in binaries:
+        warn.append(f"{p}: binary file ({size} bytes), not checked here. A reviewer must list it by hand and "
+                    "extract nothing from it unread; say in the facts file what it holds and why it is binary")
     for b in bad:
         print("BLOCKING:", b)
     for w in warn:

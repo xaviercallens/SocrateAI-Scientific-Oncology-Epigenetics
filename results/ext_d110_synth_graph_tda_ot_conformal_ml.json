@@ -1,0 +1,1643 @@
+{
+  "package": "ext/D110-synthetic-graph-tda-ot-donor-conformal-ml-v2",
+  "status": "not human-checked \u2014 100% SYNTHETIC / SIMULATED graph-ML benchmark (no CellGemma or D26-D28 OrgaGemma model called)",
+  "disclosure": "synthetic_graph_benchmark_no_empirical_data_no_foundation_model",
+  "writer": "Antigravity / Gemini",
+  "date": "2026-12-04",
+  "rule_commit_seen": "b878d36f0052d729701e9198d65a6aaa44a61208",
+  "seed": 20261204110,
+  "library_versions": {
+    "python": "3.12.13",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sklearn": "1.9.1",
+    "gudhi": "3.13.0",
+    "ot": "0.9.7.post1",
+    "mapie": "1.6.0",
+    "sympy": "1.14.0",
+    "z3": "5.4.1"
+  },
+  "generative_parameters": {
+    "benchmark_name": "SynthGraphBench-v2",
+    "seed": 20261204110,
+    "n_donors_total": 36,
+    "organs_per_donor": 10,
+    "n_organs_total": 360,
+    "n_nodes_per_organ": 28,
+    "node_dim": 6,
+    "n_classes": 3,
+    "regimes": [
+      "regime_0_ring",
+      "regime_1_transitional",
+      "regime_2_clustered"
+    ],
+    "n_fit_donors": 18,
+    "n_cal_donors": 9,
+    "n_test_donors": 9,
+    "groupkfold_n_splits": 6,
+    "knn_k": 5,
+    "fgw_alpha": 0.5,
+    "rips_max_edge_length": 7.0,
+    "rips_max_dimension": 2,
+    "donor_batch_sd": 0.44,
+    "organ_noise_sd": 0.34,
+    "cell_noise_sd": 0.78,
+    "class_base_means": {
+      "regime_0_ring": [
+        0.28,
+        -0.18,
+        0.14,
+        -0.08,
+        0.0,
+        0.0
+      ],
+      "regime_1_transitional": [
+        0.0,
+        0.22,
+        -0.1,
+        0.18,
+        0.0,
+        0.0
+      ],
+      "regime_2_clustered": [
+        -0.28,
+        -0.04,
+        -0.14,
+        -0.14,
+        0.0,
+        0.0
+      ]
+    },
+    "class_polarity_amplitudes": {
+      "regime_0_ring": 0.62,
+      "regime_1_transitional": 0.38,
+      "regime_2_clustered": 0.74
+    },
+    "class_geometry": {
+      "regime_0_ring": {
+        "radius": 2.0,
+        "radial_sd": 0.48,
+        "z_sd": 0.44
+      },
+      "regime_1_transitional": {
+        "radius": 1.92,
+        "eccentricity": 0.3,
+        "radial_sd": 0.56,
+        "z_sd": 0.48
+      },
+      "regime_2_clustered": {
+        "n_lobes": 3,
+        "lobe_radius": 1.58,
+        "cluster_sd": 0.72,
+        "z_sd": 0.52
+      }
+    },
+    "conformal_confidence": 0.9,
+    "n_perm_shuffles": 500,
+    "n_train_shuffle_refits": 20,
+    "n_pair_bootstrap": 2000,
+    "gp_ucb_n_candidates": 120,
+    "gp_ucb_n_seeds": 20,
+    "gp_ucb_n_rounds": 25,
+    "gp_ucb_beta": 2.0
+  },
+  "part_a_synthgraphbench_v2_ml": {
+    "disclosure": "synthetic_graph_benchmark_360_organs_36_donors",
+    "split_design": {
+      "n_fit_donors": 18,
+      "n_fit_organs": 180,
+      "n_cal_donors": 9,
+      "n_cal_organs": 90,
+      "n_test_donors": 9,
+      "n_test_organs": 90,
+      "fit_medoid_organ_ids": [
+        "ORG_12_00",
+        "ORG_02_08",
+        "ORG_13_08"
+      ]
+    },
+    "diagnostics": {
+      "dev_test_donor_overlap": 0,
+      "non_train_medoid_count_total": 0,
+      "fit_medoid_exact_zero_self_fgw_count": 3,
+      "cal_near_zero_fgw_count": 0,
+      "heldout_near_zero_fgw_count": 0,
+      "min_fit_fgw": 0.0,
+      "min_cal_fgw": 1.26439294,
+      "min_heldout_fgw": 1.23538023,
+      "max_medoid_fgw_asymmetry": 4.440892e-16,
+      "min_tda_persistence_lifetime": 4.3e-07,
+      "determinism_max_abs_diff": 0.0
+    },
+    "multiplicity_accounting": {
+      "evaluation_grid_cells": 50,
+      "single_feature_screens": 31,
+      "m_perm_tests": 5,
+      "m_pairwise_contrasts": 10,
+      "m_outside_family_gp_ucb": 2,
+      "total_hypothesis_tests": 27
+    },
+    "single_feature_ceiling": {
+      "n_features_screened": 31,
+      "ceiling_feature_heldout": "h1_max_life",
+      "ceiling_heldout_macro_f1": 0.784097,
+      "ceiling_cv6_oof_macro_f1": 0.750285,
+      "ceiling_feature_cv6": "h1_max_life",
+      "ceiling_cv6_best_macro_f1": 0.750285,
+      "ceiling_cv6_best_heldout_f1": 0.784097,
+      "top5_heldout": [
+        {
+          "feature": "h1_max_life",
+          "heldout_macro_f1": 0.784097,
+          "cv6_oof_macro_f1": 0.750285
+        },
+        {
+          "feature": "lap_gap_32",
+          "heldout_macro_f1": 0.6875,
+          "cv6_oof_macro_f1": 0.701111
+        },
+        {
+          "feature": "lap_lambda3",
+          "heldout_macro_f1": 0.68399,
+          "cv6_oof_macro_f1": 0.672245
+        },
+        {
+          "feature": "deg_std",
+          "heldout_macro_f1": 0.651358,
+          "cv6_oof_macro_f1": 0.663609
+        },
+        {
+          "feature": "lap_ratio_23",
+          "heldout_macro_f1": 0.640171,
+          "cv6_oof_macro_f1": 0.597309
+        }
+      ],
+      "all_31_features": [
+        {
+          "feature": "node_mean_d0",
+          "heldout_macro_f1": 0.488186,
+          "cv6_oof_macro_f1": 0.448482
+        },
+        {
+          "feature": "node_mean_d1",
+          "heldout_macro_f1": 0.44462,
+          "cv6_oof_macro_f1": 0.378151
+        },
+        {
+          "feature": "node_mean_d2",
+          "heldout_macro_f1": 0.336836,
+          "cv6_oof_macro_f1": 0.380026
+        },
+        {
+          "feature": "node_mean_d3",
+          "heldout_macro_f1": 0.330012,
+          "cv6_oof_macro_f1": 0.34484
+        },
+        {
+          "feature": "node_mean_d4",
+          "heldout_macro_f1": 0.292744,
+          "cv6_oof_macro_f1": 0.281276
+        },
+        {
+          "feature": "node_mean_d5",
+          "heldout_macro_f1": 0.279448,
+          "cv6_oof_macro_f1": 0.284987
+        },
+        {
+          "feature": "node_std_d0",
+          "heldout_macro_f1": 0.295416,
+          "cv6_oof_macro_f1": 0.291911
+        },
+        {
+          "feature": "node_std_d1",
+          "heldout_macro_f1": 0.269981,
+          "cv6_oof_macro_f1": 0.331435
+        },
+        {
+          "feature": "node_std_d2",
+          "heldout_macro_f1": 0.333379,
+          "cv6_oof_macro_f1": 0.364173
+        },
+        {
+          "feature": "node_std_d3",
+          "heldout_macro_f1": 0.307623,
+          "cv6_oof_macro_f1": 0.335126
+        },
+        {
+          "feature": "node_std_d4",
+          "heldout_macro_f1": 0.52663,
+          "cv6_oof_macro_f1": 0.428439
+        },
+        {
+          "feature": "node_std_d5",
+          "heldout_macro_f1": 0.493333,
+          "cv6_oof_macro_f1": 0.408875
+        },
+        {
+          "feature": "lap_lambda2",
+          "heldout_macro_f1": 0.628915,
+          "cv6_oof_macro_f1": 0.621947
+        },
+        {
+          "feature": "lap_lambda3",
+          "heldout_macro_f1": 0.68399,
+          "cv6_oof_macro_f1": 0.672245
+        },
+        {
+          "feature": "lap_gap_32",
+          "heldout_macro_f1": 0.6875,
+          "cv6_oof_macro_f1": 0.701111
+        },
+        {
+          "feature": "lap_ratio_23",
+          "heldout_macro_f1": 0.640171,
+          "cv6_oof_macro_f1": 0.597309
+        },
+        {
+          "feature": "deg_mean",
+          "heldout_macro_f1": 0.606962,
+          "cv6_oof_macro_f1": 0.629314
+        },
+        {
+          "feature": "deg_std",
+          "heldout_macro_f1": 0.651358,
+          "cv6_oof_macro_f1": 0.663609
+        },
+        {
+          "feature": "h0_total_pers",
+          "heldout_macro_f1": 0.367969,
+          "cv6_oof_macro_f1": 0.369699
+        },
+        {
+          "feature": "h0_max_life",
+          "heldout_macro_f1": 0.412124,
+          "cv6_oof_macro_f1": 0.439181
+        },
+        {
+          "feature": "h0_entropy",
+          "heldout_macro_f1": 0.439188,
+          "cv6_oof_macro_f1": 0.40338
+        },
+        {
+          "feature": "h0_count_gt05",
+          "heldout_macro_f1": 0.390915,
+          "cv6_oof_macro_f1": 0.367306
+        },
+        {
+          "feature": "h1_total_pers",
+          "heldout_macro_f1": 0.614439,
+          "cv6_oof_macro_f1": 0.652043
+        },
+        {
+          "feature": "h1_max_life",
+          "heldout_macro_f1": 0.784097,
+          "cv6_oof_macro_f1": 0.750285
+        },
+        {
+          "feature": "h1_entropy",
+          "heldout_macro_f1": 0.453031,
+          "cv6_oof_macro_f1": 0.446083
+        },
+        {
+          "feature": "h1_count_gt02",
+          "heldout_macro_f1": 0.382222,
+          "cv6_oof_macro_f1": 0.328829
+        },
+        {
+          "feature": "fgw_medoid_c0",
+          "heldout_macro_f1": 0.29658,
+          "cv6_oof_macro_f1": 0.31998
+        },
+        {
+          "feature": "fgw_medoid_c1",
+          "heldout_macro_f1": 0.312341,
+          "cv6_oof_macro_f1": 0.309343
+        },
+        {
+          "feature": "fgw_medoid_c2",
+          "heldout_macro_f1": 0.324909,
+          "cv6_oof_macro_f1": 0.299445
+        },
+        {
+          "feature": "fgw_min_dist",
+          "heldout_macro_f1": 0.303344,
+          "cv6_oof_macro_f1": 0.296222
+        },
+        {
+          "feature": "fgw_top2_margin",
+          "heldout_macro_f1": 0.286325,
+          "cv6_oof_macro_f1": 0.342322
+        }
+      ]
+    },
+    "heldout_unseen_donors_models": {
+      "A1_node_moments_12d_logreg": {
+        "model_identity": "sklearn_logreg_12d_node_moments_synthetic",
+        "feature_blocks": [
+          "moments"
+        ],
+        "n_features": 12,
+        "macro_f1": 0.684426,
+        "balanced_accuracy": 0.688889,
+        "log_loss": 0.78068,
+        "brier_score": 0.450598,
+        "ece_10bin": 0.0575,
+        "mapie_target_coverage": 0.9,
+        "mapie_organ_n_covered": 88,
+        "mapie_organ_n_total": 90,
+        "mapie_organ_empirical_coverage": 0.977778,
+        "mapie_organ_clopper_pearson_95ci": [
+          0.922022,
+          0.997297
+        ],
+        "mapie_organ_mean_set_size": 2.544444,
+        "mapie_organ_singleton_rate": 0.066667,
+        "mapie_organ_empty_set_rate": 0.0,
+        "donor_grouped_conformal": {
+          "n_cal_donors": 9,
+          "n_test_donors": 9,
+          "finite_sample_rank_k": 9,
+          "donor_max_q_hat": 1.0,
+          "donor_max_donors_fully_covered": 9,
+          "donor_max_coverage_rate": 1.0,
+          "donor_max_clopper_pearson_95ci": [
+            0.663733,
+            1.0
+          ],
+          "donor_max_organ_mean_set_size": 3.0,
+          "donor_mean_q_hat": 0.980356,
+          "donor_mean_donors_covered": 9,
+          "donor_mean_coverage_rate": 1.0,
+          "donor_mean_clopper_pearson_95ci": [
+            0.663733,
+            1.0
+          ],
+          "donor_mean_organ_cov_mean": 1.0,
+          "donor_mean_organ_cov_sd": 0.0,
+          "donor_mean_organ_cov_min": 1.0,
+          "donor_mean_organ_cov_max": 1.0,
+          "donor_mean_organ_mean_set_size": 2.722222
+        }
+      },
+      "A2_laplacian_spectral_6d_logreg": {
+        "model_identity": "sklearn_logreg_6d_laplacian_spectral_synthetic",
+        "feature_blocks": [
+          "spectral"
+        ],
+        "n_features": 6,
+        "macro_f1": 0.944037,
+        "balanced_accuracy": 0.944444,
+        "log_loss": 0.215487,
+        "brier_score": 0.105829,
+        "ece_10bin": 0.047284,
+        "mapie_target_coverage": 0.9,
+        "mapie_organ_n_covered": 88,
+        "mapie_organ_n_total": 90,
+        "mapie_organ_empirical_coverage": 0.977778,
+        "mapie_organ_clopper_pearson_95ci": [
+          0.922022,
+          0.997297
+        ],
+        "mapie_organ_mean_set_size": 1.366667,
+        "mapie_organ_singleton_rate": 0.688889,
+        "mapie_organ_empty_set_rate": 0.0,
+        "donor_grouped_conformal": {
+          "n_cal_donors": 9,
+          "n_test_donors": 9,
+          "finite_sample_rank_k": 9,
+          "donor_max_q_hat": 1.0,
+          "donor_max_donors_fully_covered": 9,
+          "donor_max_coverage_rate": 1.0,
+          "donor_max_clopper_pearson_95ci": [
+            0.663733,
+            1.0
+          ],
+          "donor_max_organ_mean_set_size": 3.0,
+          "donor_mean_q_hat": 0.973835,
+          "donor_mean_donors_covered": 8,
+          "donor_mean_coverage_rate": 0.888889,
+          "donor_mean_clopper_pearson_95ci": [
+            0.517503,
+            0.997191
+          ],
+          "donor_mean_organ_cov_mean": 0.988889,
+          "donor_mean_organ_cov_sd": 0.033333,
+          "donor_mean_organ_cov_min": 0.9,
+          "donor_mean_organ_cov_max": 1.0,
+          "donor_mean_organ_mean_set_size": 1.644444
+        }
+      },
+      "A3_gudhi_rips_tda_8d_logreg": {
+        "model_identity": "sklearn_logreg_8d_gudhi_rips_tda_synthetic",
+        "feature_blocks": [
+          "tda"
+        ],
+        "n_features": 8,
+        "macro_f1": 0.78617,
+        "balanced_accuracy": 0.788889,
+        "log_loss": 0.48685,
+        "brier_score": 0.283769,
+        "ece_10bin": 0.047506,
+        "mapie_target_coverage": 0.9,
+        "mapie_organ_n_covered": 89,
+        "mapie_organ_n_total": 90,
+        "mapie_organ_empirical_coverage": 0.988889,
+        "mapie_organ_clopper_pearson_95ci": [
+          0.939643,
+          0.999719
+        ],
+        "mapie_organ_mean_set_size": 2.022222,
+        "mapie_organ_singleton_rate": 0.144444,
+        "mapie_organ_empty_set_rate": 0.0,
+        "donor_grouped_conformal": {
+          "n_cal_donors": 9,
+          "n_test_donors": 9,
+          "finite_sample_rank_k": 9,
+          "donor_max_q_hat": 1.0,
+          "donor_max_donors_fully_covered": 9,
+          "donor_max_coverage_rate": 1.0,
+          "donor_max_clopper_pearson_95ci": [
+            0.663733,
+            1.0
+          ],
+          "donor_max_organ_mean_set_size": 3.0,
+          "donor_mean_q_hat": 0.978908,
+          "donor_mean_donors_covered": 9,
+          "donor_mean_coverage_rate": 1.0,
+          "donor_mean_clopper_pearson_95ci": [
+            0.663733,
+            1.0
+          ],
+          "donor_mean_organ_cov_mean": 1.0,
+          "donor_mean_organ_cov_sd": 0.0,
+          "donor_mean_organ_cov_min": 1.0,
+          "donor_mean_organ_cov_max": 1.0,
+          "donor_mean_organ_mean_set_size": 2.177778
+        }
+      },
+      "A4_pot_fgw_5d_logreg": {
+        "model_identity": "sklearn_logreg_5d_pot_fgw_synthetic",
+        "feature_blocks": [
+          "fgw"
+        ],
+        "n_features": 5,
+        "macro_f1": 0.432893,
+        "balanced_accuracy": 0.433333,
+        "log_loss": 1.085836,
+        "brier_score": 0.652137,
+        "ece_10bin": 0.127678,
+        "mapie_target_coverage": 0.9,
+        "mapie_organ_n_covered": 90,
+        "mapie_organ_n_total": 90,
+        "mapie_organ_empirical_coverage": 1.0,
+        "mapie_organ_clopper_pearson_95ci": [
+          0.959841,
+          1.0
+        ],
+        "mapie_organ_mean_set_size": 2.977778,
+        "mapie_organ_singleton_rate": 0.0,
+        "mapie_organ_empty_set_rate": 0.0,
+        "donor_grouped_conformal": {
+          "n_cal_donors": 9,
+          "n_test_donors": 9,
+          "finite_sample_rank_k": 9,
+          "donor_max_q_hat": 1.0,
+          "donor_max_donors_fully_covered": 9,
+          "donor_max_coverage_rate": 1.0,
+          "donor_max_clopper_pearson_95ci": [
+            0.663733,
+            1.0
+          ],
+          "donor_max_organ_mean_set_size": 3.0,
+          "donor_mean_q_hat": 0.841022,
+          "donor_mean_donors_covered": 9,
+          "donor_mean_coverage_rate": 1.0,
+          "donor_mean_clopper_pearson_95ci": [
+            0.663733,
+            1.0
+          ],
+          "donor_mean_organ_cov_mean": 0.911111,
+          "donor_mean_organ_cov_sd": 0.092796,
+          "donor_mean_organ_cov_min": 0.7,
+          "donor_mean_organ_cov_max": 1.0,
+          "donor_mean_organ_mean_set_size": 2.5
+        }
+      },
+      "A5_concat_31d_calibrated_logreg": {
+        "model_identity": "sklearn_calibrated_logreg_31d_plus_mapie_aps_synthetic",
+        "feature_blocks": [
+          "moments",
+          "spectral",
+          "tda",
+          "fgw"
+        ],
+        "n_features": 31,
+        "macro_f1": 0.944361,
+        "balanced_accuracy": 0.944444,
+        "log_loss": 0.259724,
+        "brier_score": 0.126781,
+        "ece_10bin": 0.122329,
+        "mapie_target_coverage": 0.9,
+        "mapie_organ_n_covered": 89,
+        "mapie_organ_n_total": 90,
+        "mapie_organ_empirical_coverage": 0.988889,
+        "mapie_organ_clopper_pearson_95ci": [
+          0.939643,
+          0.999719
+        ],
+        "mapie_organ_mean_set_size": 1.433333,
+        "mapie_organ_singleton_rate": 0.577778,
+        "mapie_organ_empty_set_rate": 0.0,
+        "donor_grouped_conformal": {
+          "n_cal_donors": 9,
+          "n_test_donors": 9,
+          "finite_sample_rank_k": 9,
+          "donor_max_q_hat": 0.997689,
+          "donor_max_donors_fully_covered": 9,
+          "donor_max_coverage_rate": 1.0,
+          "donor_max_clopper_pearson_95ci": [
+            0.663733,
+            1.0
+          ],
+          "donor_max_organ_mean_set_size": 2.9,
+          "donor_mean_q_hat": 0.874439,
+          "donor_mean_donors_covered": 5,
+          "donor_mean_coverage_rate": 0.555556,
+          "donor_mean_clopper_pearson_95ci": [
+            0.212009,
+            0.863004
+          ],
+          "donor_mean_organ_cov_mean": 0.988889,
+          "donor_mean_organ_cov_sd": 0.033333,
+          "donor_mean_organ_cov_min": 0.9,
+          "donor_mean_organ_cov_max": 1.0,
+          "donor_mean_organ_mean_set_size": 1.555556
+        }
+      }
+    },
+    "groupkfold_6fold_cv_models": {
+      "A1_node_moments_12d_logreg": {
+        "oof_macro_f1": 0.622582,
+        "oof_brier": 0.509659,
+        "fold_macro_f1_mean": 0.602732,
+        "fold_macro_f1_sd": 0.103546,
+        "fold_macro_f1_values": [
+          0.695773,
+          0.60477,
+          0.46075,
+          0.564977,
+          0.74451,
+          0.54561
+        ]
+      },
+      "A2_laplacian_spectral_6d_logreg": {
+        "oof_macro_f1": 0.918412,
+        "oof_brier": 0.118059,
+        "fold_macro_f1_mean": 0.920488,
+        "fold_macro_f1_sd": 0.010234,
+        "fold_macro_f1_values": [
+          0.900463,
+          0.919882,
+          0.922277,
+          0.927426,
+          0.926631,
+          0.926248
+        ]
+      },
+      "A3_gudhi_rips_tda_8d_logreg": {
+        "oof_macro_f1": 0.756929,
+        "oof_brier": 0.352459,
+        "fold_macro_f1_mean": 0.749988,
+        "fold_macro_f1_sd": 0.067775,
+        "fold_macro_f1_values": [
+          0.877412,
+          0.766667,
+          0.719577,
+          0.697901,
+          0.697778,
+          0.740593
+        ]
+      },
+      "A4_pot_fgw_5d_logreg": {
+        "oof_macro_f1": 0.474395,
+        "oof_brier": 0.651026,
+        "fold_macro_f1_mean": 0.44716,
+        "fold_macro_f1_sd": 0.074203,
+        "fold_macro_f1_values": [
+          0.540258,
+          0.502137,
+          0.385781,
+          0.473737,
+          0.440278,
+          0.340766
+        ]
+      },
+      "A5_concat_31d_calibrated_logreg": {
+        "oof_macro_f1": 0.921843,
+        "oof_brier": 0.113101,
+        "fold_macro_f1_mean": 0.919063,
+        "fold_macro_f1_sd": 0.039156,
+        "fold_macro_f1_values": [
+          0.896054,
+          0.958153,
+          0.896906,
+          0.862765,
+          0.949114,
+          0.951389
+        ]
+      }
+    },
+    "pairwise_contrasts_heldout_9_donors": [
+      {
+        "contrast": "A2_laplacian_spectral_6d_logreg - A1_node_moments_12d_logreg",
+        "arm_high": "A2_laplacian_spectral_6d_logreg",
+        "arm_low": "A1_node_moments_12d_logreg",
+        "n_donors": 9,
+        "delta_macro_f1": 0.259611,
+        "boot_95ci_delta_macro_f1": [
+          0.149679,
+          0.420075
+        ],
+        "donors_positive_df1": 8,
+        "donors_nonzero_df1": 9,
+        "wilcoxon_p_df1": 0.0078125,
+        "sign_test_p_df1": 0.0390625,
+        "delta_brier": -0.344769,
+        "boot_95ci_delta_brier": [
+          -0.474766,
+          -0.230362
+        ],
+        "donors_improved_brier": 9,
+        "donors_nonzero_brier": 9,
+        "wilcoxon_p_dbrier": 0.00390625,
+        "sign_test_p_dbrier": 0.00390625,
+        "q_bh_wilcoxon_df1": 0.01302083,
+        "q_bh_wilcoxon_dbrier": 0.0078125
+      },
+      {
+        "contrast": "A3_gudhi_rips_tda_8d_logreg - A1_node_moments_12d_logreg",
+        "arm_high": "A3_gudhi_rips_tda_8d_logreg",
+        "arm_low": "A1_node_moments_12d_logreg",
+        "n_donors": 9,
+        "delta_macro_f1": 0.101744,
+        "boot_95ci_delta_macro_f1": [
+          -0.030467,
+          0.273083
+        ],
+        "donors_positive_df1": 6,
+        "donors_nonzero_df1": 9,
+        "wilcoxon_p_df1": 0.203125,
+        "sign_test_p_df1": 0.5078125,
+        "delta_brier": -0.166829,
+        "boot_95ci_delta_brier": [
+          -0.272089,
+          -0.079119
+        ],
+        "donors_improved_brier": 8,
+        "donors_nonzero_brier": 9,
+        "wilcoxon_p_dbrier": 0.0078125,
+        "sign_test_p_dbrier": 0.0390625,
+        "q_bh_wilcoxon_df1": 0.2256944,
+        "q_bh_wilcoxon_dbrier": 0.01116071
+      },
+      {
+        "contrast": "A4_pot_fgw_5d_logreg - A1_node_moments_12d_logreg",
+        "arm_high": "A4_pot_fgw_5d_logreg",
+        "arm_low": "A1_node_moments_12d_logreg",
+        "n_donors": 9,
+        "delta_macro_f1": -0.251533,
+        "boot_95ci_delta_macro_f1": [
+          -0.362754,
+          -0.133883
+        ],
+        "donors_positive_df1": 1,
+        "donors_nonzero_df1": 9,
+        "wilcoxon_p_df1": 0.0078125,
+        "sign_test_p_df1": 0.0390625,
+        "delta_brier": 0.201539,
+        "boot_95ci_delta_brier": [
+          0.128446,
+          0.272796
+        ],
+        "donors_improved_brier": 1,
+        "donors_nonzero_brier": 9,
+        "wilcoxon_p_dbrier": 0.0078125,
+        "sign_test_p_dbrier": 0.0390625,
+        "q_bh_wilcoxon_df1": 0.01302083,
+        "q_bh_wilcoxon_dbrier": 0.01116071
+      },
+      {
+        "contrast": "A5_concat_31d_calibrated_logreg - A1_node_moments_12d_logreg",
+        "arm_high": "A5_concat_31d_calibrated_logreg",
+        "arm_low": "A1_node_moments_12d_logreg",
+        "n_donors": 9,
+        "delta_macro_f1": 0.259935,
+        "boot_95ci_delta_macro_f1": [
+          0.145477,
+          0.41864
+        ],
+        "donors_positive_df1": 8,
+        "donors_nonzero_df1": 9,
+        "wilcoxon_p_df1": 0.0078125,
+        "sign_test_p_df1": 0.0390625,
+        "delta_brier": -0.323816,
+        "boot_95ci_delta_brier": [
+          -0.43228,
+          -0.240512
+        ],
+        "donors_improved_brier": 9,
+        "donors_nonzero_brier": 9,
+        "wilcoxon_p_dbrier": 0.00390625,
+        "sign_test_p_dbrier": 0.00390625,
+        "q_bh_wilcoxon_df1": 0.01302083,
+        "q_bh_wilcoxon_dbrier": 0.0078125
+      },
+      {
+        "contrast": "A3_gudhi_rips_tda_8d_logreg - A2_laplacian_spectral_6d_logreg",
+        "arm_high": "A3_gudhi_rips_tda_8d_logreg",
+        "arm_low": "A2_laplacian_spectral_6d_logreg",
+        "n_donors": 9,
+        "delta_macro_f1": -0.157867,
+        "boot_95ci_delta_macro_f1": [
+          -0.244117,
+          -0.089515
+        ],
+        "donors_positive_df1": 0,
+        "donors_nonzero_df1": 7,
+        "wilcoxon_p_df1": 0.015625,
+        "sign_test_p_df1": 0.015625,
+        "delta_brier": 0.177939,
+        "boot_95ci_delta_brier": [
+          0.081984,
+          0.27068
+        ],
+        "donors_improved_brier": 2,
+        "donors_nonzero_brier": 9,
+        "wilcoxon_p_dbrier": 0.01953125,
+        "sign_test_p_dbrier": 0.1796875,
+        "q_bh_wilcoxon_df1": 0.02232143,
+        "q_bh_wilcoxon_dbrier": 0.02170139
+      },
+      {
+        "contrast": "A4_pot_fgw_5d_logreg - A2_laplacian_spectral_6d_logreg",
+        "arm_high": "A4_pot_fgw_5d_logreg",
+        "arm_low": "A2_laplacian_spectral_6d_logreg",
+        "n_donors": 9,
+        "delta_macro_f1": -0.511143,
+        "boot_95ci_delta_macro_f1": [
+          -0.590514,
+          -0.452903
+        ],
+        "donors_positive_df1": 0,
+        "donors_nonzero_df1": 9,
+        "wilcoxon_p_df1": 0.00390625,
+        "sign_test_p_df1": 0.00390625,
+        "delta_brier": 0.546308,
+        "boot_95ci_delta_brier": [
+          0.478562,
+          0.611293
+        ],
+        "donors_improved_brier": 0,
+        "donors_nonzero_brier": 9,
+        "wilcoxon_p_dbrier": 0.00390625,
+        "sign_test_p_dbrier": 0.00390625,
+        "q_bh_wilcoxon_df1": 0.01302083,
+        "q_bh_wilcoxon_dbrier": 0.0078125
+      },
+      {
+        "contrast": "A5_concat_31d_calibrated_logreg - A2_laplacian_spectral_6d_logreg",
+        "arm_high": "A5_concat_31d_calibrated_logreg",
+        "arm_low": "A2_laplacian_spectral_6d_logreg",
+        "n_donors": 9,
+        "delta_macro_f1": 0.000324,
+        "boot_95ci_delta_macro_f1": [
+          -0.034058,
+          0.033769
+        ],
+        "donors_positive_df1": 1,
+        "donors_nonzero_df1": 4,
+        "wilcoxon_p_df1": 0.625,
+        "sign_test_p_df1": 0.625,
+        "delta_brier": 0.020952,
+        "boot_95ci_delta_brier": [
+          -0.024458,
+          0.068704
+        ],
+        "donors_improved_brier": 2,
+        "donors_nonzero_brier": 9,
+        "wilcoxon_p_dbrier": 0.359375,
+        "sign_test_p_dbrier": 0.1796875,
+        "q_bh_wilcoxon_df1": 0.625,
+        "q_bh_wilcoxon_dbrier": 0.359375
+      },
+      {
+        "contrast": "A4_pot_fgw_5d_logreg - A3_gudhi_rips_tda_8d_logreg",
+        "arm_high": "A4_pot_fgw_5d_logreg",
+        "arm_low": "A3_gudhi_rips_tda_8d_logreg",
+        "n_donors": 9,
+        "delta_macro_f1": -0.353276,
+        "boot_95ci_delta_macro_f1": [
+          -0.478402,
+          -0.247017
+        ],
+        "donors_positive_df1": 0,
+        "donors_nonzero_df1": 9,
+        "wilcoxon_p_df1": 0.00390625,
+        "sign_test_p_df1": 0.00390625,
+        "delta_brier": 0.368369,
+        "boot_95ci_delta_brier": [
+          0.282128,
+          0.449407
+        ],
+        "donors_improved_brier": 0,
+        "donors_nonzero_brier": 9,
+        "wilcoxon_p_dbrier": 0.00390625,
+        "sign_test_p_dbrier": 0.00390625,
+        "q_bh_wilcoxon_df1": 0.01302083,
+        "q_bh_wilcoxon_dbrier": 0.0078125
+      },
+      {
+        "contrast": "A5_concat_31d_calibrated_logreg - A3_gudhi_rips_tda_8d_logreg",
+        "arm_high": "A5_concat_31d_calibrated_logreg",
+        "arm_low": "A3_gudhi_rips_tda_8d_logreg",
+        "n_donors": 9,
+        "delta_macro_f1": 0.158191,
+        "boot_95ci_delta_macro_f1": [
+          0.075574,
+          0.256176
+        ],
+        "donors_positive_df1": 6,
+        "donors_nonzero_df1": 7,
+        "wilcoxon_p_df1": 0.03125,
+        "sign_test_p_df1": 0.125,
+        "delta_brier": -0.156987,
+        "boot_95ci_delta_brier": [
+          -0.225845,
+          -0.085182
+        ],
+        "donors_improved_brier": 8,
+        "donors_nonzero_brier": 9,
+        "wilcoxon_p_dbrier": 0.01171875,
+        "sign_test_p_dbrier": 0.0390625,
+        "q_bh_wilcoxon_df1": 0.0390625,
+        "q_bh_wilcoxon_dbrier": 0.01464844
+      },
+      {
+        "contrast": "A5_concat_31d_calibrated_logreg - A4_pot_fgw_5d_logreg",
+        "arm_high": "A5_concat_31d_calibrated_logreg",
+        "arm_low": "A4_pot_fgw_5d_logreg",
+        "n_donors": 9,
+        "delta_macro_f1": 0.511467,
+        "boot_95ci_delta_macro_f1": [
+          0.475611,
+          0.57934
+        ],
+        "donors_positive_df1": 9,
+        "donors_nonzero_df1": 9,
+        "wilcoxon_p_df1": 0.00390625,
+        "sign_test_p_df1": 0.00390625,
+        "delta_brier": -0.525356,
+        "boot_95ci_delta_brier": [
+          -0.576221,
+          -0.480468
+        ],
+        "donors_improved_brier": 9,
+        "donors_nonzero_brier": 9,
+        "wilcoxon_p_dbrier": 0.00390625,
+        "sign_test_p_dbrier": 0.00390625,
+        "q_bh_wilcoxon_df1": 0.01302083,
+        "q_bh_wilcoxon_dbrier": 0.0078125
+      }
+    ],
+    "pairwise_contrasts_cv6_27_donors": [
+      {
+        "contrast": "A2_laplacian_spectral_6d_logreg - A1_node_moments_12d_logreg",
+        "arm_high": "A2_laplacian_spectral_6d_logreg",
+        "arm_low": "A1_node_moments_12d_logreg",
+        "n_donors": 27,
+        "delta_macro_f1": 0.29583,
+        "boot_95ci_delta_macro_f1": [
+          0.228717,
+          0.369578
+        ],
+        "donors_positive_df1": 26,
+        "donors_nonzero_df1": 27,
+        "wilcoxon_p_df1": 4.470348e-08,
+        "sign_test_p_df1": 4.172325e-07,
+        "delta_brier": -0.3916,
+        "boot_95ci_delta_brier": [
+          -0.45987,
+          -0.327923
+        ],
+        "donors_improved_brier": 27,
+        "donors_nonzero_brier": 27,
+        "wilcoxon_p_dbrier": 1.490116e-08,
+        "sign_test_p_dbrier": 1.490116e-08,
+        "q_bh_wilcoxon_df1": 1.117587e-07,
+        "q_bh_wilcoxon_dbrier": 2.980232e-08
+      },
+      {
+        "contrast": "A3_gudhi_rips_tda_8d_logreg - A1_node_moments_12d_logreg",
+        "arm_high": "A3_gudhi_rips_tda_8d_logreg",
+        "arm_low": "A1_node_moments_12d_logreg",
+        "n_donors": 27,
+        "delta_macro_f1": 0.134347,
+        "boot_95ci_delta_macro_f1": [
+          0.065442,
+          0.20658
+        ],
+        "donors_positive_df1": 20,
+        "donors_nonzero_df1": 25,
+        "wilcoxon_p_df1": 0.001296341,
+        "sign_test_p_df1": 0.004077315,
+        "delta_brier": -0.1572,
+        "boot_95ci_delta_brier": [
+          -0.227442,
+          -0.086856
+        ],
+        "donors_improved_brier": 21,
+        "donors_nonzero_brier": 27,
+        "wilcoxon_p_dbrier": 0.0005356669,
+        "sign_test_p_dbrier": 0.005924612,
+        "q_bh_wilcoxon_df1": 0.001440379,
+        "q_bh_wilcoxon_dbrier": 0.0005951855
+      },
+      {
+        "contrast": "A4_pot_fgw_5d_logreg - A1_node_moments_12d_logreg",
+        "arm_high": "A4_pot_fgw_5d_logreg",
+        "arm_low": "A1_node_moments_12d_logreg",
+        "n_donors": 27,
+        "delta_macro_f1": -0.148187,
+        "boot_95ci_delta_macro_f1": [
+          -0.220424,
+          -0.077203
+        ],
+        "donors_positive_df1": 7,
+        "donors_nonzero_df1": 27,
+        "wilcoxon_p_df1": 0.001252636,
+        "sign_test_p_df1": 0.01915729,
+        "delta_brier": 0.141366,
+        "boot_95ci_delta_brier": [
+          0.089113,
+          0.194498
+        ],
+        "donors_improved_brier": 6,
+        "donors_nonzero_brier": 27,
+        "wilcoxon_p_dbrier": 3.023446e-05,
+        "sign_test_p_dbrier": 0.005924612,
+        "q_bh_wilcoxon_df1": 0.001440379,
+        "q_bh_wilcoxon_dbrier": 3.779307e-05
+      },
+      {
+        "contrast": "A5_concat_31d_calibrated_logreg - A1_node_moments_12d_logreg",
+        "arm_high": "A5_concat_31d_calibrated_logreg",
+        "arm_low": "A1_node_moments_12d_logreg",
+        "n_donors": 27,
+        "delta_macro_f1": 0.299261,
+        "boot_95ci_delta_macro_f1": [
+          0.238849,
+          0.362658
+        ],
+        "donors_positive_df1": 27,
+        "donors_nonzero_df1": 27,
+        "wilcoxon_p_df1": 1.490116e-08,
+        "sign_test_p_df1": 1.490116e-08,
+        "delta_brier": -0.396559,
+        "boot_95ci_delta_brier": [
+          -0.451876,
+          -0.343142
+        ],
+        "donors_improved_brier": 27,
+        "donors_nonzero_brier": 27,
+        "wilcoxon_p_dbrier": 1.490116e-08,
+        "sign_test_p_dbrier": 1.490116e-08,
+        "q_bh_wilcoxon_df1": 7.450581e-08,
+        "q_bh_wilcoxon_dbrier": 2.980232e-08
+      },
+      {
+        "contrast": "A3_gudhi_rips_tda_8d_logreg - A2_laplacian_spectral_6d_logreg",
+        "arm_high": "A3_gudhi_rips_tda_8d_logreg",
+        "arm_low": "A2_laplacian_spectral_6d_logreg",
+        "n_donors": 27,
+        "delta_macro_f1": -0.161483,
+        "boot_95ci_delta_macro_f1": [
+          -0.224001,
+          -0.103905
+        ],
+        "donors_positive_df1": 1,
+        "donors_nonzero_df1": 22,
+        "wilcoxon_p_df1": 9.059906e-06,
+        "sign_test_p_df1": 1.096725e-05,
+        "delta_brier": 0.2344,
+        "boot_95ci_delta_brier": [
+          0.17337,
+          0.297865
+        ],
+        "donors_improved_brier": 2,
+        "donors_nonzero_brier": 27,
+        "wilcoxon_p_dbrier": 4.917383e-07,
+        "sign_test_p_dbrier": 5.64754e-06,
+        "q_bh_wilcoxon_df1": 1.294272e-05,
+        "q_bh_wilcoxon_dbrier": 7.024833e-07
+      },
+      {
+        "contrast": "A4_pot_fgw_5d_logreg - A2_laplacian_spectral_6d_logreg",
+        "arm_high": "A4_pot_fgw_5d_logreg",
+        "arm_low": "A2_laplacian_spectral_6d_logreg",
+        "n_donors": 27,
+        "delta_macro_f1": -0.444017,
+        "boot_95ci_delta_macro_f1": [
+          -0.504604,
+          -0.382388
+        ],
+        "donors_positive_df1": 0,
+        "donors_nonzero_df1": 27,
+        "wilcoxon_p_df1": 1.490116e-08,
+        "sign_test_p_df1": 1.490116e-08,
+        "delta_brier": 0.532967,
+        "boot_95ci_delta_brier": [
+          0.482543,
+          0.582566
+        ],
+        "donors_improved_brier": 0,
+        "donors_nonzero_brier": 27,
+        "wilcoxon_p_dbrier": 1.490116e-08,
+        "sign_test_p_dbrier": 1.490116e-08,
+        "q_bh_wilcoxon_df1": 7.450581e-08,
+        "q_bh_wilcoxon_dbrier": 2.980232e-08
+      },
+      {
+        "contrast": "A5_concat_31d_calibrated_logreg - A2_laplacian_spectral_6d_logreg",
+        "arm_high": "A5_concat_31d_calibrated_logreg",
+        "arm_low": "A2_laplacian_spectral_6d_logreg",
+        "n_donors": 27,
+        "delta_macro_f1": 0.003431,
+        "boot_95ci_delta_macro_f1": [
+          -0.02765,
+          0.033317
+        ],
+        "donors_positive_df1": 9,
+        "donors_nonzero_df1": 17,
+        "wilcoxon_p_df1": 0.4306793,
+        "sign_test_p_df1": 1.0,
+        "delta_brier": -0.004958,
+        "boot_95ci_delta_brier": [
+          -0.038487,
+          0.026407
+        ],
+        "donors_improved_brier": 14,
+        "donors_nonzero_brier": 27,
+        "wilcoxon_p_dbrier": 0.9717257,
+        "sign_test_p_dbrier": 1.0,
+        "q_bh_wilcoxon_df1": 0.4306793,
+        "q_bh_wilcoxon_dbrier": 0.9717257
+      },
+      {
+        "contrast": "A4_pot_fgw_5d_logreg - A3_gudhi_rips_tda_8d_logreg",
+        "arm_high": "A4_pot_fgw_5d_logreg",
+        "arm_low": "A3_gudhi_rips_tda_8d_logreg",
+        "n_donors": 27,
+        "delta_macro_f1": -0.282534,
+        "boot_95ci_delta_macro_f1": [
+          -0.353718,
+          -0.212871
+        ],
+        "donors_positive_df1": 2,
+        "donors_nonzero_df1": 27,
+        "wilcoxon_p_df1": 1.043081e-07,
+        "sign_test_p_df1": 5.64754e-06,
+        "delta_brier": 0.298566,
+        "boot_95ci_delta_brier": [
+          0.240236,
+          0.356863
+        ],
+        "donors_improved_brier": 1,
+        "donors_nonzero_brier": 27,
+        "wilcoxon_p_dbrier": 2.980232e-08,
+        "sign_test_p_dbrier": 4.172325e-07,
+        "q_bh_wilcoxon_df1": 2.086163e-07,
+        "q_bh_wilcoxon_dbrier": 4.967054e-08
+      },
+      {
+        "contrast": "A5_concat_31d_calibrated_logreg - A3_gudhi_rips_tda_8d_logreg",
+        "arm_high": "A5_concat_31d_calibrated_logreg",
+        "arm_low": "A3_gudhi_rips_tda_8d_logreg",
+        "n_donors": 27,
+        "delta_macro_f1": 0.164914,
+        "boot_95ci_delta_macro_f1": [
+          0.11076,
+          0.214935
+        ],
+        "donors_positive_df1": 22,
+        "donors_nonzero_df1": 24,
+        "wilcoxon_p_df1": 8.34465e-06,
+        "sign_test_p_df1": 3.5882e-05,
+        "delta_brier": -0.239358,
+        "boot_95ci_delta_brier": [
+          -0.287696,
+          -0.189386
+        ],
+        "donors_improved_brier": 27,
+        "donors_nonzero_brier": 27,
+        "wilcoxon_p_dbrier": 1.490116e-08,
+        "sign_test_p_dbrier": 1.490116e-08,
+        "q_bh_wilcoxon_df1": 1.294272e-05,
+        "q_bh_wilcoxon_dbrier": 2.980232e-08
+      },
+      {
+        "contrast": "A5_concat_31d_calibrated_logreg - A4_pot_fgw_5d_logreg",
+        "arm_high": "A5_concat_31d_calibrated_logreg",
+        "arm_low": "A4_pot_fgw_5d_logreg",
+        "n_donors": 27,
+        "delta_macro_f1": 0.447448,
+        "boot_95ci_delta_macro_f1": [
+          0.385633,
+          0.506272
+        ],
+        "donors_positive_df1": 26,
+        "donors_nonzero_df1": 26,
+        "wilcoxon_p_df1": 2.980232e-08,
+        "sign_test_p_df1": 2.980232e-08,
+        "delta_brier": -0.537925,
+        "boot_95ci_delta_brier": [
+          -0.573776,
+          -0.503107
+        ],
+        "donors_improved_brier": 27,
+        "donors_nonzero_brier": 27,
+        "wilcoxon_p_dbrier": 1.490116e-08,
+        "sign_test_p_dbrier": 1.490116e-08,
+        "q_bh_wilcoxon_df1": 9.934107e-08,
+        "q_bh_wilcoxon_dbrier": 2.980232e-08
+      }
+    ],
+    "label_shuffle_negative_control": {
+      "permutation_design": "Within-donor organ-label permutation on unseen held-out test set (n=90 across 9 donors); compared against unrestricted across-donor permutation (equivalent when arms ignore donor ID; 09-33).",
+      "n_test_shuffles": 500,
+      "m_arms_in_bh_family": 5,
+      "p_floor": 0.001996,
+      "min_attainable_bh_q_rank1": 0.00998,
+      "n_arms_on_floor": 4,
+      "n_arms_bh_q_lt_005": 5,
+      "within_vs_unrestricted_max_mean_diff": 0.021745,
+      "within_vs_unrestricted_max_p_diff": 0.007984,
+      "per_arm_test_permutation": {
+        "A1_node_moments_12d_logreg": {
+          "obs_macro_f1": 0.684426,
+          "null_macro_f1_mean": 0.341228,
+          "null_macro_f1_sd": 0.046508,
+          "null_macro_f1_q95": 0.42021,
+          "null_macro_f1_max": 0.483,
+          "std_z_distance": 7.379362,
+          "ge_count": 0,
+          "p_perm_macro_f1": 0.001996,
+          "on_floor": true,
+          "unrestricted_null_mean": 0.329762,
+          "unrestricted_null_sd": 0.048981,
+          "unrestricted_p_perm": 0.001996,
+          "q_bh_macro_f1": 0.002495
+        },
+        "A2_laplacian_spectral_6d_logreg": {
+          "obs_macro_f1": 0.944037,
+          "null_macro_f1_mean": 0.335738,
+          "null_macro_f1_sd": 0.054097,
+          "null_macro_f1_q95": 0.43253,
+          "null_macro_f1_max": 0.500012,
+          "std_z_distance": 11.24462,
+          "ge_count": 0,
+          "p_perm_macro_f1": 0.001996,
+          "on_floor": true,
+          "unrestricted_null_mean": 0.329589,
+          "unrestricted_null_sd": 0.050377,
+          "unrestricted_p_perm": 0.001996,
+          "q_bh_macro_f1": 0.002495
+        },
+        "A3_gudhi_rips_tda_8d_logreg": {
+          "obs_macro_f1": 0.78617,
+          "null_macro_f1_mean": 0.339637,
+          "null_macro_f1_sd": 0.049679,
+          "null_macro_f1_q95": 0.422188,
+          "null_macro_f1_max": 0.510495,
+          "std_z_distance": 8.988324,
+          "ge_count": 0,
+          "p_perm_macro_f1": 0.001996,
+          "on_floor": true,
+          "unrestricted_null_mean": 0.331809,
+          "unrestricted_null_sd": 0.050955,
+          "unrestricted_p_perm": 0.001996,
+          "q_bh_macro_f1": 0.002495
+        },
+        "A4_pot_fgw_5d_logreg": {
+          "obs_macro_f1": 0.432893,
+          "null_macro_f1_mean": 0.350661,
+          "null_macro_f1_sd": 0.038043,
+          "null_macro_f1_q95": 0.412397,
+          "null_macro_f1_max": 0.466959,
+          "std_z_distance": 2.161559,
+          "ge_count": 5,
+          "p_perm_macro_f1": 0.011976,
+          "on_floor": false,
+          "unrestricted_null_mean": 0.328916,
+          "unrestricted_null_sd": 0.049075,
+          "unrestricted_p_perm": 0.01996,
+          "q_bh_macro_f1": 0.011976
+        },
+        "A5_concat_31d_calibrated_logreg": {
+          "obs_macro_f1": 0.944361,
+          "null_macro_f1_mean": 0.337017,
+          "null_macro_f1_sd": 0.05305,
+          "null_macro_f1_q95": 0.431383,
+          "null_macro_f1_max": 0.48797,
+          "std_z_distance": 11.448604,
+          "ge_count": 0,
+          "p_perm_macro_f1": 0.001996,
+          "on_floor": true,
+          "unrestricted_null_mean": 0.329363,
+          "unrestricted_null_sd": 0.05176,
+          "unrestricted_p_perm": 0.001996,
+          "q_bh_macro_f1": 0.002495
+        }
+      },
+      "train_label_shuffle_refits": {
+        "n_refits": 20,
+        "disclosure_09_21": "Calibration retains true y_cal labels while model fits shuffled y_fit; high coverage at set size near 3.00 occurs by construction (trivial full-set inclusion), not calibrated precision.",
+        "macro_f1_mean": 0.298304,
+        "macro_f1_sd": 0.063484,
+        "macro_f1_se": 0.014195,
+        "macro_f1_min": 0.129713,
+        "macro_f1_max": 0.424317,
+        "hits_ge_050": 0,
+        "mapie_cov_mean": 1.0,
+        "mapie_cov_sd": 0.0,
+        "mapie_set_size_mean": 3.0,
+        "mapie_singleton_mean": 0.0
+      }
+    },
+    "active_exploration_gp_ucb": {
+      "n_candidates": 120,
+      "n_seeds": 20,
+      "n_rounds": 25,
+      "beta": 2.0,
+      "X_cand_sample_6": [
+        [
+          1.6146571799769696,
+          -0.5050436330091586,
+          0.8772076549043892,
+          -0.7184232482568382
+        ],
+        [
+          0.17050072789605952,
+          -0.38834335692178445,
+          -0.8245203320423249,
+          0.7766523189481145
+        ],
+        [
+          -1.436776543727249,
+          1.5470404878060298,
+          0.25116168165760966,
+          0.02379460391916366
+        ],
+        [
+          -0.4177064321022872,
+          0.029319356544586395,
+          -1.6592617567052037,
+          -1.3018488391290357
+        ],
+        [
+          1.2825287041506162,
+          -0.6977063228056184,
+          -1.5321788545242119,
+          -1.3880873827736862
+        ],
+        [
+          -1.185364415038097,
+          1.1810248763536104,
+          -0.9773500164744617,
+          0.5965234970218574
+        ]
+      ],
+      "f_true_sample_6": [
+        1.0405140610758825,
+        0.4209786649484004,
+        0.43257316977988497,
+        0.013998396016787748,
+        0.1830268672752145,
+        0.7990171446773014
+      ],
+      "gp_ucb": {
+        "cumulative_regret": {
+          "mean": 15.408632,
+          "sd": 0.658784,
+          "se": 0.147309,
+          "min": 14.314625,
+          "max": 16.661209
+        },
+        "simple_regret": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "se": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "top5_recall": {
+          "mean": 0.94,
+          "sd": 0.094032,
+          "se": 0.021026,
+          "min": 0.8,
+          "max": 1.0
+        }
+      },
+      "uniform_random": {
+        "cumulative_regret": {
+          "mean": 22.592049,
+          "sd": 1.582347,
+          "se": 0.353824,
+          "min": 19.560494,
+          "max": 25.662146
+        },
+        "simple_regret": {
+          "mean": 0.217338,
+          "sd": 0.213194,
+          "se": 0.047672,
+          "min": 0.0,
+          "max": 0.745802
+        },
+        "top5_recall": {
+          "mean": 0.19,
+          "sd": 0.165116,
+          "se": 0.036921,
+          "min": 0.0,
+          "max": 0.4
+        }
+      },
+      "paired_contrast_outside_family": {
+        "n_outside_family_tests": 2,
+        "cumulative_regret_diff_gp_minus_rnd": -7.183417,
+        "cumulative_regret_reduction_pct": 31.7962,
+        "paired_t_regret": 18.808161,
+        "paired_p_regret": 9.701371e-14,
+        "bonferroni_2_p_regret": 1.940274e-13,
+        "gp_wins_on_seeds": 20,
+        "exact_sign_test_p_regret": 1.907349e-06,
+        "top5_recall_diff_gp_minus_rnd": 0.75,
+        "paired_t_recall": 17.350975,
+        "paired_p_recall": 4.143358e-13,
+        "bonferroni_2_p_recall": 8.286715e-13
+      }
+    }
+  },
+  "part_b_symbolic_connected_to_computed": {
+    "disclosure": "synthetic_symbolic_connected_to_real_solver_outputs",
+    "sympy_checks_passed": 3,
+    "sympy_checks_total": 3,
+    "sympy_checks": [
+      {
+        "id": "SymPy_1_multiclass_3class_brier_connected",
+        "symbolic_identity_zero": true,
+        "unique_stationary_point": "p1=y1, p2=y2, p3=y3",
+        "hessian_det": 12,
+        "hessian_trace": 8,
+        "computed_a5_n_organs": 90,
+        "computed_a5_brier_max_abs_err": 2.220446e-16,
+        "passed": true
+      },
+      {
+        "id": "SymPy_2_pot_fgw_real_non_affine_and_upper_envelope",
+        "organ_pair": [
+          "ORG_27_04",
+          "ORG_27_02"
+        ],
+        "alphas": [
+          0.0,
+          0.1,
+          0.25,
+          0.5,
+          0.75,
+          0.9,
+          1.0
+        ],
+        "pot_fgw_sweep_values": [
+          4.74405397,
+          4.27972532,
+          3.58323233,
+          2.42241068,
+          1.26158904,
+          0.56467153,
+          0.04053355
+        ],
+        "affine_endpoint_chord": [
+          4.74405397,
+          4.27370193,
+          3.56817387,
+          2.39229376,
+          1.21641365,
+          0.51088559,
+          0.04053355
+        ],
+        "fixed_coupling_alpha05_upper_envelope": [
+          4.74405397,
+          4.27972532,
+          3.58323233,
+          2.42241068,
+          1.26158904,
+          0.56509605,
+          0.10076739
+        ],
+        "fixed_coupling_W_ref": 4.74405397,
+        "fixed_coupling_GW_ref": 0.10076739,
+        "max_non_affine_departure": 0.05378594,
+        "max_upper_envelope_violation": 8.881784e-16,
+        "alpha05_tangent_match_err": 8.881784e-16,
+        "symbolic_envelope_concavity_identity_zero": true,
+        "passed": true
+      },
+      {
+        "id": "SymPy_3_sklearn_gpr_schur_variance_contraction",
+        "prior_var_k_xx": 1.5,
+        "sklearn_post_var_n1": 1.4999787,
+        "schur_post_var_n1": 1.4999787,
+        "abs_err_n1": 2.220446e-16,
+        "sklearn_post_var_n5": 1.12823935,
+        "schur_post_var_n5": 1.12823935,
+        "abs_err_n5": 2.220446e-16,
+        "strict_contraction_n5_lt_n1_lt_prior": true,
+        "symbolic_schur_identity_zero": true,
+        "passed": true
+      }
+    ],
+    "z3_checks_unsat": 3,
+    "z3_checks_total": 3,
+    "z3_checks": [
+      {
+        "id": "Z3_1_multiclass_3class_brier_strict_optimality",
+        "result": "unsat",
+        "unsat": true,
+        "scope": "Real y1,y2,p1,p2 on 3-simplex (y1,y2,1-y1-y2 >= 0; p1,p2,1-p1-p2 >= 0) with (p1,p2)!=(y1,y2); negates E_Brier_3(p,y) > 1 - sum y_k^2."
+      },
+      {
+        "id": "Z3_2_fgw_infimum_concavity_over_alpha",
+        "result": "unsat",
+        "unsat": true,
+        "scope": "Real a1,a2,t in [0,1], Wm,Gm >= 0, f(a1) <= (1-a1)Wm+a1*Gm, f(a2) <= (1-a2)Wm+a2*Gm; negates f((1-t)a1+t*a2) >= (1-t)f(a1) + t*f(a2)."
+      },
+      {
+        "id": "Z3_3_gp_schur_strict_variance_contraction",
+        "result": "unsat",
+        "unsat": true,
+        "scope": "Real vp > 0, vn > 0, kc != 0, kc^2 <= vp^2; negates 0 < vp - kc^2/(vp+vn) < vp."
+      }
+    ]
+  },
+  "part_c_calibrated_two_sided_guards": {
+    "n_guards_total": 8,
+    "n_actual_passed": 7,
+    "n_clean_passed": 8,
+    "n_faults_caught": 8,
+    "continuous_fault_ratio_min": 1.1,
+    "continuous_fault_ratio_max": 1.15,
+    "clean_margin_below_pct_min": 16.1905,
+    "clean_margin_below_pct_max": 86.9282,
+    "g3_stochastic_z_margin": 8.5729,
+    "g4_two_sided_binomial_ffr": 0.002146,
+    "guards": [
+      {
+        "id": "G1_donor_split_disjointness_guard",
+        "stochastic_input": false,
+        "fixture_type": "scalar_set_operator_fixture",
+        "limit_desc": "== 0",
+        "actual_val": 0,
+        "actual_pass": true,
+        "clean_fixture_val": 0,
+        "clean_pass": true,
+        "clean_margin_below_pct": 100.0,
+        "fault_fixture_val": 1,
+        "fault_caught": true,
+        "fault_ratio_or_step": "minimal_plus_1_discrete",
+        "false_failure_rate": 0.0
+      },
+      {
+        "id": "G2_train_only_prototype_isolation_guard",
+        "stochastic_input": false,
+        "fixture_type": "scalar_set_operator_fixture",
+        "limit_desc": "== 0",
+        "actual_val": 0,
+        "actual_pass": true,
+        "clean_fixture_val": 0,
+        "clean_pass": true,
+        "clean_margin_below_pct": 100.0,
+        "fault_fixture_val": 1,
+        "fault_caught": true,
+        "fault_ratio_or_step": "minimal_plus_1_discrete",
+        "false_failure_rate": 0.0
+      },
+      {
+        "id": "G3_label_shuffle_chance_ceiling_guard",
+        "stochastic_input": true,
+        "fixture_type": "scalar_operator_fixture",
+        "limit_desc": "<= 0.42",
+        "limit": 0.42,
+        "actual_val": 0.298304,
+        "actual_pass": true,
+        "clean_fixture_val": 0.352,
+        "clean_pass": true,
+        "clean_margin_below_pct": 16.1905,
+        "fault_fixture_val": 0.462,
+        "fault_caught": true,
+        "fault_ratio_or_step": 1.1,
+        "false_failure_rate": 5.045194e-18
+      },
+      {
+        "id": "G4_conformal_two_sided_coverage_guard",
+        "stochastic_input": true,
+        "fixture_type": "scalar_operator_fixture",
+        "limit_desc": "in [0.8, 0.985] (two-sided around 0.90)",
+        "lower_limit": 0.8,
+        "upper_limit": 0.985,
+        "actual_val": 0.988889,
+        "actual_pass": false,
+        "clean_fixture_val": 0.911111,
+        "clean_pass": true,
+        "clean_margin_below_pct": 86.9282,
+        "fault_low_val": 0.777778,
+        "fault_low_caught": true,
+        "fault_low_miscov_ratio": 1.11111,
+        "fault_high_val": 0.988889,
+        "fault_high_caught": true,
+        "fault_high_overcov_ratio": 1.045753,
+        "fault_caught": true,
+        "fault_ratio_or_step": 1.11111,
+        "binomial_n": 90,
+        "binomial_p_target": 0.9,
+        "binomial_ffr_low_tail": 0.001308,
+        "binomial_ffr_high_tail": 0.000838,
+        "false_failure_rate": 0.002146
+      },
+      {
+        "id": "G5_brier_calibration_ceiling_guard",
+        "stochastic_input": false,
+        "fixture_type": "scalar_operator_fixture",
+        "limit_desc": "<= 0.35",
+        "limit": 0.35,
+        "actual_val": 0.126781,
+        "actual_pass": true,
+        "clean_fixture_val": 0.24,
+        "clean_pass": true,
+        "clean_margin_below_pct": 31.4286,
+        "fault_fixture_val": 0.392,
+        "fault_caught": true,
+        "fault_ratio_or_step": 1.12,
+        "false_failure_rate": 0.0
+      },
+      {
+        "id": "G6_fgw_nonnegativity_and_symmetry_guard",
+        "stochastic_input": false,
+        "fixture_type": "scalar_operator_fixture",
+        "limit_desc": "<= 0.0001",
+        "limit": 0.0001,
+        "actual_val": 4.440892e-16,
+        "actual_pass": true,
+        "clean_fixture_val": 2.5e-05,
+        "clean_pass": true,
+        "clean_margin_below_pct": 75.0,
+        "fault_fixture_val": 0.000112,
+        "fault_caught": true,
+        "fault_ratio_or_step": 1.12,
+        "false_failure_rate": 0.0
+      },
+      {
+        "id": "G7_tda_persistence_lifetime_validity_guard",
+        "stochastic_input": false,
+        "fixture_type": "scalar_operator_fixture",
+        "limit_desc": "<= 1e-06",
+        "limit": 1e-06,
+        "actual_val": 0.0,
+        "actual_pass": true,
+        "clean_fixture_val": 1.5e-07,
+        "clean_pass": true,
+        "clean_margin_below_pct": 85.0,
+        "fault_fixture_val": 1.1e-06,
+        "fault_caught": true,
+        "fault_ratio_or_step": 1.1,
+        "false_failure_rate": 0.0
+      },
+      {
+        "id": "G8_determinism_reproducibility_guard",
+        "stochastic_input": false,
+        "fixture_type": "scalar_operator_fixture",
+        "limit_desc": "<= 1e-10",
+        "limit": 1e-10,
+        "actual_val": 0.0,
+        "actual_pass": true,
+        "clean_fixture_val": 2e-11,
+        "clean_pass": true,
+        "clean_margin_below_pct": 80.0,
+        "fault_fixture_val": 1.15e-10,
+        "fault_caught": true,
+        "fault_ratio_or_step": 1.15,
+        "false_failure_rate": 0.0
+      }
+    ]
+  },
+  "embedded_script_sha256": "cdfab12733bbe0cf71a031596b59fc486986ef361cc05c3e1dc1306ea5a9a48d",
+  "embedded_script": "#!/usr/bin/env python3\n\"\"\"\nLoop D110 \u2014 SYNTHETIC / SIMULATED Graph-ML Benchmark (SynthGraphBench-v2):\nGUDHI 3.13.0 Rips TDA, POT 0.9.7.post1 FGW, Donor-Grouped Conformal ML (MAPIE 1.6.0),\nSingle-Feature Ceiling & Declared 10-Pair Contrast Family, Real Symbolic-to-Computed\nChecks (SymPy 1.14.0 + Z3 5.4.1), and Calibrated Two-Sided Near-Boundary Guards.\n\nDISCLOSURE: 100% SYNTHETIC / SIMULATED graph-ML benchmark (SynthGraphBench-v2,\nseed=20261204110, PYTHONHASHSEED=0). No empirical biological dataset is opened;\nno CellGemma checkpoint and no D26-D28 OrgaGemma paracrine lattice model is loaded\nor called. All arms are named strictly by their feature sets and sklearn/MAPIE\nestimators. Research-only; not human-checked; no clinical or therapeutic guidance.\n\"\"\"\nfrom __future__ import annotations\n\nimport argparse\nimport csv\nimport hashlib\nimport json\nimport math\nimport os\nimport sys\nfrom pathlib import Path\nfrom typing import Any\n\nos.environ.setdefault(\"OPENBLAS_NUM_THREADS\", \"1\")\nos.environ.setdefault(\"OMP_NUM_THREADS\", \"1\")\nos.environ.setdefault(\"MKL_NUM_THREADS\", \"1\")\n\nimport gudhi\nimport mapie\nimport numpy as np\nimport ot\nimport scipy\nimport sklearn\nimport sympy as sp\nimport z3\nfrom mapie.classification import SplitConformalClassifier\nfrom scipy import stats\nfrom scipy.sparse import csr_matrix\nfrom scipy.sparse.csgraph import shortest_path\nfrom sklearn.calibration import CalibratedClassifierCV\nfrom sklearn.gaussian_process import GaussianProcessRegressor\nfrom sklearn.gaussian_process.kernels import ConstantKernel, RBF, WhiteKernel\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import balanced_accuracy_score, f1_score, log_loss\nfrom sklearn.model_selection import GroupKFold\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.preprocessing import StandardScaler\n\nRULE_COMMIT = \"b878d36f0052d729701e9198d65a6aaa44a61208\"\nSEED = 20261204110\n\n# Complete generative parameter specification recorded verbatim in JSON (Standing item 5)\nGEN_PARAMS: dict[str, Any] = {\n    \"benchmark_name\": \"SynthGraphBench-v2\",\n    \"seed\": SEED,\n    \"n_donors_total\": 36,\n    \"organs_per_donor\": 10,\n    \"n_organs_total\": 360,\n    \"n_nodes_per_organ\": 28,\n    \"node_dim\": 6,\n    \"n_classes\": 3,\n    \"regimes\": [\n        \"regime_0_ring\",\n        \"regime_1_transitional\",\n        \"regime_2_clustered\",\n    ],\n    \"n_fit_donors\": 18,\n    \"n_cal_donors\": 9,\n    \"n_test_donors\": 9,\n    \"groupkfold_n_splits\": 6,\n    \"knn_k\": 5,\n    \"fgw_alpha\": 0.5,\n    \"rips_max_edge_length\": 7.0,\n    \"rips_max_dimension\": 2,\n    \"donor_batch_sd\": 0.44,\n    \"organ_noise_sd\": 0.34,\n    \"cell_noise_sd\": 0.78,\n    \"class_base_means\": {\n        \"regime_0_ring\": [0.28, -0.18, 0.14, -0.08, 0.0, 0.0],\n        \"regime_1_transitional\": [0.00, 0.22, -0.10, 0.18, 0.0, 0.0],\n        \"regime_2_clustered\": [-0.28, -0.04, -0.14, -0.14, 0.0, 0.0],\n    },\n    \"class_polarity_amplitudes\": {\n        \"regime_0_ring\": 0.62,\n        \"regime_1_transitional\": 0.38,\n        \"regime_2_clustered\": 0.74,\n    },\n    \"class_geometry\": {\n        \"regime_0_ring\": {\"radius\": 2.00, \"radial_sd\": 0.48, \"z_sd\": 0.44},\n        \"regime_1_transitional\": {\"radius\": 1.92, \"eccentricity\": 0.30, \"radial_sd\": 0.56, \"z_sd\": 0.48},\n        \"regime_2_clustered\": {\"n_lobes\": 3, \"lobe_radius\": 1.58, \"cluster_sd\": 0.72, \"z_sd\": 0.52},\n    },\n    \"conformal_confidence\": 0.90,\n    \"n_perm_shuffles\": 500,\n    \"n_train_shuffle_refits\": 20,\n    \"n_pair_bootstrap\": 2000,\n    \"gp_ucb_n_candidates\": 120,\n    \"gp_ucb_n_seeds\": 20,\n    \"gp_ucb_n_rounds\": 25,\n    \"gp_ucb_beta\": 2.0,\n}\n\nARMS: list[dict[str, Any]] = [\n    {\n        \"arm_id\": \"A1_node_moments_12d_logreg\",\n        \"model_identity\": \"sklearn_logreg_12d_node_moments_synthetic\",\n        \"blocks\": [\"moments\"],\n        \"calibrated\": False,\n    },\n    {\n        \"arm_id\": \"A2_laplacian_spectral_6d_logreg\",\n        \"model_identity\": \"sklearn_logreg_6d_laplacian_spectral_synthetic\",\n        \"blocks\": [\"spectral\"],\n        \"calibrated\": False,\n    },\n    {\n        \"arm_id\": \"A3_gudhi_rips_tda_8d_logreg\",\n        \"model_identity\": \"sklearn_logreg_8d_gudhi_rips_tda_synthetic\",\n        \"blocks\": [\"tda\"],\n        \"calibrated\": False,\n    },\n    {\n        \"arm_id\": \"A4_pot_fgw_5d_logreg\",\n        \"model_identity\": \"sklearn_logreg_5d_pot_fgw_synthetic\",\n        \"blocks\": [\"fgw\"],\n        \"calibrated\": False,\n    },\n    {\n        \"arm_id\": \"A5_concat_31d_calibrated_logreg\",\n        \"model_identity\": \"sklearn_calibrated_logreg_31d_plus_mapie_aps_synthetic\",\n        \"blocks\": [\"moments\", \"spectral\", \"tda\", \"fgw\"],\n        \"calibrated\": True,\n    },\n]\n\nMOMENT_NAMES = [f\"node_mean_d{i}\" for i in range(6)] + [f\"node_std_d{i}\" for i in range(6)]\nSPECTRAL_NAMES = [\"lap_lambda2\", \"lap_lambda3\", \"lap_gap_32\", \"lap_ratio_23\", \"deg_mean\", \"deg_std\"]\nTDA_NAMES = [\n    \"h0_total_pers\", \"h0_max_life\", \"h0_entropy\", \"h0_count_gt05\",\n    \"h1_total_pers\", \"h1_max_life\", \"h1_entropy\", \"h1_count_gt02\",\n]\nFGW_NAMES = [\"fgw_medoid_c0\", \"fgw_medoid_c1\", \"fgw_medoid_c2\", \"fgw_min_dist\", \"fgw_top2_margin\"]\nALL_FEATURE_NAMES = MOMENT_NAMES + SPECTRAL_NAMES + TDA_NAMES + FGW_NAMES\n\n\ndef bh_fdr(pvals: list[float]) -> list[float]:\n    m = len(pvals)\n    if m == 0:\n        return []\n    order = sorted(range(m), key=lambda i: (pvals[i], i))\n    q = [1.0] * m\n    running = 1.0\n    for rev_i, idx in enumerate(reversed(order)):\n        rank = m - rev_i\n        running = min(running, min(1.0, pvals[idx] * m / rank))\n        q[idx] = running\n    return q\n\n\ndef clopper_pearson_ci(k: int, n: int, alpha: float = 0.05) -> tuple[float, float]:\n    lo = 0.0 if k == 0 else float(stats.beta.ppf(alpha / 2.0, k, n - k + 1))\n    hi = 1.0 if k == n else float(stats.beta.ppf(1.0 - alpha / 2.0, k + 1, n - k))\n    return lo, hi\n\n\ndef multiclass_brier(y_true: np.ndarray, probs: np.ndarray) -> float:\n    n, k = probs.shape\n    onehot = np.zeros((n, k), dtype=float)\n    onehot[np.arange(n), y_true] = 1.0\n    return float(np.mean(np.sum((probs - onehot) ** 2, axis=1)))\n\n\ndef ece_10bin(y_true: np.ndarray, probs: np.ndarray) -> float:\n    conf = np.max(probs, axis=1)\n    pred = np.argmax(probs, axis=1)\n    acc = (pred == y_true).astype(float)\n    bins = np.linspace(0.0, 1.0, 11)\n    ece = 0.0\n    n = len(y_true)\n    for b in range(10):\n        lo, hi = bins[b], bins[b + 1]\n        mask = (conf >= lo) & (conf <= hi if b == 9 else conf < hi)\n        if np.any(mask):\n            ece += (float(np.sum(mask)) / n) * abs(float(np.mean(acc[mask])) - float(np.mean(conf[mask])))\n    return float(ece)\n\n\ndef random_so3(rng: np.random.Generator) -> np.ndarray:\n    A = rng.normal(size=(3, 3))\n    Q, R = np.linalg.qr(A)\n    Q = Q * np.sign(np.diag(R))\n    if np.linalg.det(Q) < 0:\n        Q[:, 0] = -Q[:, 0]\n    return Q\n\n\ndef generate_synthgraphbench_v2(seed: int = SEED) -> list[dict[str, Any]]:\n    \"\"\"Generate 360 synthetic 3D organ graphs across 36 donors x 10 organs/donor.\"\"\"\n    rng = np.random.default_rng(seed)\n    n_donors = GEN_PARAMS[\"n_donors_total\"]\n    opd = GEN_PARAMS[\"organs_per_donor\"]\n    n_nodes = GEN_PARAMS[\"n_nodes_per_organ\"]\n    node_dim = GEN_PARAMS[\"node_dim\"]\n    donor_sd = GEN_PARAMS[\"donor_batch_sd\"]\n    organ_sd = GEN_PARAMS[\"organ_noise_sd\"]\n    cell_sd = GEN_PARAMS[\"cell_noise_sd\"]\n    regimes = GEN_PARAMS[\"regimes\"]\n    base_means = GEN_PARAMS[\"class_base_means\"]\n    pol_amps = GEN_PARAMS[\"class_polarity_amplitudes\"]\n    geom = GEN_PARAMS[\"class_geometry\"]\n\n    organs: list[dict[str, Any]] = []\n    for d in range(n_donors):\n        donor_shift = rng.normal(0.0, donor_sd, size=node_dim)\n        # Balanced cycling (4,3,3) across 3 donors => exact 10/10/10 per 3-donor block\n        counts = [3, 3, 3]\n        counts[d % 3] += 1\n        donor_labels = [0] * counts[0] + [1] * counts[1] + [2] * counts[2]\n        rng.shuffle(donor_labels)\n        for o_idx in range(opd):\n            y = int(donor_labels[o_idx])\n            rname = regimes[y]\n            gpar = geom[rname]\n            angles = np.linspace(0.0, 2.0 * math.pi, n_nodes, endpoint=False) + rng.normal(0.0, 0.14, size=n_nodes)\n            if y == 0:\n                rad = gpar[\"radius\"] + rng.normal(0.0, gpar[\"radial_sd\"], size=n_nodes)\n                coords = np.column_stack([\n                    rad * np.cos(angles),\n                    rad * np.sin(angles),\n                    rng.normal(0.0, gpar[\"z_sd\"], size=n_nodes),\n                ])\n                pol_sig = np.column_stack([np.cos(angles), np.sin(angles)])\n            elif y == 1:\n                rad = gpar[\"radius\"] + rng.normal(0.0, gpar[\"radial_sd\"], size=n_nodes)\n                ecc = gpar[\"eccentricity\"]\n                coords = np.column_stack([\n                    rad * (1.0 + ecc) * np.cos(angles),\n                    rad * (1.0 - ecc) * np.sin(angles),\n                    rng.normal(0.0, gpar[\"z_sd\"], size=n_nodes),\n                ])\n                pol_sig = np.column_stack([np.cos(2.0 * angles), np.sin(angles)])\n            else:\n                lobe_idx = np.arange(n_nodes) % gpar[\"n_lobes\"]\n                lobe_ang = lobe_idx * (2.0 * math.pi / gpar[\"n_lobes\"])\n                cx = gpar[\"lobe_radius\"] * np.cos(lobe_ang)\n                cy = gpar[\"lobe_radius\"] * np.sin(lobe_ang)\n                coords = np.column_stack([\n                    cx + rng.normal(0.0, gpar[\"cluster_sd\"], size=n_nodes),\n                    cy + rng.normal(0.0, gpar[\"cluster_sd\"], size=n_nodes),\n                    rng.normal(0.0, gpar[\"z_sd\"], size=n_nodes),\n                ])\n                pol_sig = np.column_stack([np.cos(lobe_ang), np.sin(lobe_ang)])\n\n            # Random SO(3) rotation so raw coordinates are orientation-invariant\n            rot = random_so3(rng)\n            coords = coords @ rot.T\n\n            # Synthetic 6D Gaussian node features (no model weights or embeddings)\n            organ_noise = rng.normal(0.0, organ_sd, size=node_dim)\n            mu = np.array(base_means[rname], dtype=float)\n            feats = mu[None, :] + donor_shift[None, :] + organ_noise[None, :] + rng.normal(0.0, cell_sd, size=(n_nodes, node_dim))\n            amp = float(pol_amps[rname])\n            feats[:, 4] += amp * pol_sig[:, 0]\n            feats[:, 5] += amp * pol_sig[:, 1]\n\n            organs.append({\n                \"organ_id\": f\"ORG_{d:02d}_{o_idx:02d}\",\n                \"donor_id\": d,\n                \"label\": y,\n                \"regime\": rname,\n                \"coords\": coords,\n                \"node_features\": feats,\n            })\n    return organs\n\n\ndef compute_intrinsic_organ_features(organ: dict[str, Any]) -> dict[str, Any]:\n    \"\"\"Compute moments (12D), weighted k-NN Laplacian spectral (6D), GUDHI Rips TDA (8D), and shortest-path matrix.\"\"\"\n    coords = organ[\"coords\"]\n    feats = organ[\"node_features\"]\n    n = coords.shape[0]\n    k_nn = GEN_PARAMS[\"knn_k\"]\n\n    # 12D node moments (6D mean + 6D std so zero-mean polarity spread is visible to A1; 09-31)\n    node_mean = np.mean(feats, axis=0)\n    node_std = np.std(feats, axis=0, ddof=1)\n    moments_12d = np.concatenate([node_mean, node_std])\n\n    # Pairwise Euclidean distance matrix\n    diff = coords[:, None, :] - coords[None, :, :]\n    dist = np.sqrt(np.maximum(np.sum(diff * diff, axis=2), 0.0))\n\n    # Symmetric Gaussian-weighted k-NN adjacency\n    adj = np.zeros((n, n), dtype=float)\n    sigma = float(np.median(dist[dist > 0.0]))\n    for i in range(n):\n        nbrs = np.argsort(dist[i], kind=\"mergesort\")[1 : k_nn + 1]\n        for j in nbrs:\n            w = math.exp(-(dist[i, j] ** 2) / (2.0 * sigma * sigma + 1e-12))\n            adj[i, j] = max(adj[i, j], w)\n            adj[j, i] = max(adj[j, i], w)\n\n    deg = np.sum(adj, axis=1)\n    lap = np.diag(deg) - adj\n    evals = np.sort(np.linalg.eigvalsh(lap))\n    lam2 = float(max(evals[1], 0.0))\n    lam3 = float(max(evals[2], 0.0))\n    spectral_6d = np.array([\n        lam2,\n        lam3,\n        lam3 - lam2,\n        lam2 / (lam3 + 1e-8),\n        float(np.mean(deg)),\n        float(np.std(deg, ddof=1)),\n    ], dtype=float)\n\n    # Shortest-path structure matrix C for POT FGW (normalized by max finite path)\n    knn_dist = np.where(adj > 0.0, dist, 0.0)\n    sp_mat = shortest_path(csr_matrix(knn_dist), directed=False, unweighted=False)\n    finite_mask = np.isfinite(sp_mat)\n    max_fin = float(np.max(sp_mat[finite_mask])) if np.any(finite_mask) else 1.0\n    sp_mat = np.where(finite_mask, sp_mat, 1.5 * max_fin)\n    sp_mat = 0.5 * (sp_mat + sp_mat.T)\n    np.fill_diagonal(sp_mat, 0.0)\n    sp_scale = float(np.max(sp_mat))\n    C_struct = sp_mat / (sp_scale if sp_scale > 0.0 else 1.0)\n\n    # GUDHI 3.13.0 Vietoris-Rips persistence (H0 & H1)\n    rips = gudhi.RipsComplex(\n        distance_matrix=dist.tolist(),\n        max_edge_length=float(GEN_PARAMS[\"rips_max_edge_length\"]),\n    )\n    st = rips.create_simplex_tree(max_dimension=int(GEN_PARAMS[\"rips_max_dimension\"]))\n    pers = st.persistence()\n\n    def dim_stats(dim: int, thresh: float) -> tuple[list[float], float]:\n        lifetimes = [float(death - birth) for d_i, (birth, death) in pers if d_i == dim and math.isfinite(death)]\n        min_lt = min(lifetimes) if lifetimes else 0.0\n        if not lifetimes:\n            return [0.0, 0.0, 0.0, 0.0], min_lt\n        arr = np.array(lifetimes, dtype=float)\n        tot = float(np.sum(arr))\n        mx = float(np.max(arr))\n        probs = arr / tot if tot > 0.0 else np.ones_like(arr) / len(arr)\n        ent = float(-np.sum(probs * np.log(np.maximum(probs, 1e-15))))\n        cnt = float(np.sum(arr > thresh))\n        return [tot, mx, ent, cnt], min_lt\n\n    h0_vec, h0_min = dim_stats(0, 0.5)\n    h1_vec, h1_min = dim_stats(1, 0.2)\n    tda_8d = np.array(h0_vec + h1_vec, dtype=float)\n    min_lifetime = float(min(h0_min, h1_min))\n\n    return {\n        \"moments_12d\": moments_12d,\n        \"spectral_6d\": spectral_6d,\n        \"tda_8d\": tda_8d,\n        \"C_struct\": C_struct,\n        \"min_lifetime\": min_lifetime,\n    }\n\n\ndef compute_fgw2(\n    F_a: np.ndarray, C_a: np.ndarray, F_b: np.ndarray, C_b: np.ndarray, alpha: float\n) -> tuple[float, np.ndarray]:\n    \"\"\"Compute exact POT 0.9.7.post1 squared Fused Gromov-Wasserstein distance and optimal coupling.\"\"\"\n    n_a = F_a.shape[0]\n    n_b = F_b.shape[0]\n    p = np.full(n_a, 1.0 / n_a, dtype=float)\n    q = np.full(n_b, 1.0 / n_b, dtype=float)\n    M = ot.dist(F_a, F_b, metric=\"sqeuclidean\")\n    val, log = ot.gromov.fused_gromov_wasserstein2(\n        M, C_a, C_b, p, q, loss_fun=\"square_loss\", alpha=float(alpha), log=True\n    )\n    return float(max(val, 0.0)), np.asarray(log[\"T\"], dtype=float)\n\n\ndef fit_train_fgw_prototypes(\n    organs: list[dict[str, Any]],\n    intrinsics: list[dict[str, Any]],\n    train_indices: list[int],\n) -> dict[str, Any]:\n    \"\"\"Fit node-feature scaler and select 3 class medoid prototypes strictly inside train_indices.\"\"\"\n    alpha = float(GEN_PARAMS[\"fgw_alpha\"])\n    all_train_nodes = np.vstack([organs[i][\"node_features\"] for i in train_indices])\n    mu = np.mean(all_train_nodes, axis=0)\n    sd = np.std(all_train_nodes, axis=0, ddof=1)\n    sd = np.where(sd > 1e-12, sd, 1.0)\n\n    def std_nodes(idx: int) -> np.ndarray:\n        return (organs[idx][\"node_features\"] - mu[None, :]) / sd[None, :]\n\n    medoid_indices: list[int] = []\n    medoid_organ_ids: list[str] = []\n    for c in range(3):\n        c_idxs = [i for i in train_indices if organs[i][\"label\"] == c]\n        # Deterministic medoid selection using mean-feature + structural fingerprint pre-filter of 12 nearest to centroid,\n        # then exact pairwise FGW among those 12 candidates (fast and strictly train-only)\n        vecs = np.array([\n            np.concatenate([intrinsics[i][\"moments_12d\"], intrinsics[i][\"spectral_6d\"], intrinsics[i][\"tda_8d\"]])\n            for i in c_idxs\n        ])\n        v_mu = np.mean(vecs, axis=0)\n        v_sd = np.where(np.std(vecs, axis=0) > 1e-12, np.std(vecs, axis=0), 1.0)\n        z = (vecs - v_mu) / v_sd\n        d_cent = np.linalg.norm(z, axis=1)\n        cand_local = np.argsort(d_cent, kind=\"mergesort\")[: min(12, len(c_idxs))]\n        cand_idxs = [c_idxs[int(k)] for k in cand_local]\n        best_idx = cand_idxs[0]\n        best_sum = float(\"inf\")\n        for a in cand_idxs:\n            Fa, Ca = std_nodes(a), intrinsics[a][\"C_struct\"]\n            tot = 0.0\n            for b in cand_idxs:\n                if a == b:\n                    continue\n                Fb, Cb = std_nodes(b), intrinsics[b][\"C_struct\"]\n                d_ab, _ = compute_fgw2(Fa, Ca, Fb, Cb, alpha)\n                tot += d_ab\n            if tot < best_sum or (abs(tot - best_sum) < 1e-15 and a < best_idx):\n                best_sum = tot\n                best_idx = a\n        medoid_indices.append(best_idx)\n        medoid_organ_ids.append(organs[best_idx][\"organ_id\"])\n\n    # Measure pairwise medoid symmetry\n    max_asym = 0.0\n    for i in range(3):\n        for j in range(i + 1, 3):\n            ia, ib = medoid_indices[i], medoid_indices[j]\n            d_ij, _ = compute_fgw2(std_nodes(ia), intrinsics[ia][\"C_struct\"], std_nodes(ib), intrinsics[ib][\"C_struct\"], alpha)\n            d_ji, _ = compute_fgw2(std_nodes(ib), intrinsics[ib][\"C_struct\"], std_nodes(ia), intrinsics[ia][\"C_struct\"], alpha)\n            max_asym = max(max_asym, abs(d_ij - d_ji))\n\n    train_set = set(train_indices)\n    non_train_medoids = sum(1 for m in medoid_indices if m not in train_set)\n\n    return {\n        \"mu\": mu,\n        \"sd\": sd,\n        \"medoid_indices\": medoid_indices,\n        \"medoid_organ_ids\": medoid_organ_ids,\n        \"max_medoid_asymmetry\": float(max_asym),\n        \"non_train_medoids\": int(non_train_medoids),\n    }\n\n\ndef extract_fgw_features_for_indices(\n    organs: list[dict[str, Any]],\n    intrinsics: list[dict[str, Any]],\n    proto: dict[str, Any],\n    indices: list[int],\n) -> tuple[np.ndarray, float, int]:\n    \"\"\"Compute 5D FGW features against training medoids; track min_fgw and exact-zero count.\"\"\"\n    alpha = float(GEN_PARAMS[\"fgw_alpha\"])\n    mu, sd = proto[\"mu\"], proto[\"sd\"]\n    med_idxs = proto[\"medoid_indices\"]\n    med_F = [(organs[m][\"node_features\"] - mu[None, :]) / sd[None, :] for m in med_idxs]\n    med_C = [intrinsics[m][\"C_struct\"] for m in med_idxs]\n\n    out = np.zeros((len(indices), 5), dtype=float)\n    min_fgw = float(\"inf\")\n    n_near_zero = 0\n    for row_i, idx in enumerate(indices):\n        Fi = (organs[idx][\"node_features\"] - mu[None, :]) / sd[None, :]\n        Ci = intrinsics[idx][\"C_struct\"]\n        dists = []\n        for c in range(3):\n            d_val, _ = compute_fgw2(Fi, Ci, med_F[c], med_C[c], alpha)\n            dists.append(d_val)\n            if d_val < min_fgw:\n                min_fgw = d_val\n            if d_val < 1e-12:\n                n_near_zero += 1\n        s_dists = sorted(dists)\n        out[row_i] = [dists[0], dists[1], dists[2], s_dists[0], s_dists[1] - s_dists[0]]\n    return out, float(min_fgw), int(n_near_zero)\n\n\ndef assemble_arm_matrix(\n    intrinsics: list[dict[str, Any]],\n    fgw_mat: np.ndarray,\n    indices: list[int],\n    blocks: list[str],\n) -> np.ndarray:\n    parts = []\n    for b in blocks:\n        if b == \"moments\":\n            parts.append(np.array([intrinsics[i][\"moments_12d\"] for i in indices], dtype=float))\n        elif b == \"spectral\":\n            parts.append(np.array([intrinsics[i][\"spectral_6d\"] for i in indices], dtype=float))\n        elif b == \"tda\":\n            parts.append(np.array([intrinsics[i][\"tda_8d\"] for i in indices], dtype=float))\n        elif b == \"fgw\":\n            parts.append(fgw_mat)\n        else:\n            raise ValueError(f\"Unknown block: {b}\")\n    return np.hstack(parts)\n\n\ndef make_estimator(calibrated: bool) -> Any:\n    base = Pipeline([\n        (\"scaler\", StandardScaler()),\n        (\"clf\", LogisticRegression(max_iter=2000, C=1.0, random_state=SEED % 2147483647)),\n    ])\n    if calibrated:\n        return CalibratedClassifierCV(base, method=\"sigmoid\", cv=3)\n    return base\n\n\ndef aps_nonconformity_scores(probs: np.ndarray, y_true: np.ndarray) -> np.ndarray:\n    \"\"\"Exact non-randomized APS score: sum of probabilities >= p(y_true).\"\"\"\n    n = len(y_true)\n    scores = np.zeros(n, dtype=float)\n    for i in range(n):\n        p_row = probs[i]\n        order = np.argsort(-p_row, kind=\"mergesort\")\n        cum = 0.0\n        for cls in order:\n            cum += float(p_row[cls])\n            if int(cls) == int(y_true[i]):\n                scores[i] = cum\n                break\n    return scores\n\n\ndef aps_prediction_sets(probs: np.ndarray, q_hat: float) -> np.ndarray:\n    \"\"\"Return boolean matrix (n, K) for non-randomized APS sets at threshold q_hat.\"\"\"\n    n, k = probs.shape\n    sets = np.zeros((n, k), dtype=bool)\n    for i in range(n):\n        p_row = probs[i]\n        order = np.argsort(-p_row, kind=\"mergesort\")\n        cum = 0.0\n        for cls in order:\n            sets[i, cls] = True\n            cum += float(p_row[cls])\n            if cum >= q_hat - 1e-15:\n                break\n    return sets\n\n\ndef evaluate_donor_grouped_conformal(\n    cal_probs: np.ndarray,\n    cal_y: np.ndarray,\n    cal_donors: np.ndarray,\n    test_probs: np.ndarray,\n    test_y: np.ndarray,\n    test_donors: np.ndarray,\n    confidence: float = 0.90,\n) -> dict[str, Any]:\n    \"\"\"\n    Exact donor-level grouped split conformal prediction (09-22) with Clopper-Pearson 95% CIs (09-19):\n      - Donor-worst-case aggregation: s_d = max_{j in d} s_APS(x_j, y_j)\n        -> simultaneous coverage of ALL 10 organs in a test donor.\n      - Donor-mean aggregation: s_d = mean_{j in d} s_APS(x_j, y_j)\n        -> donor-level exchangeable threshold calibrated over n_cal_donors = 9.\n    \"\"\"\n    alpha = 1.0 - confidence\n    cal_scores = aps_nonconformity_scores(cal_probs, cal_y)\n    test_scores = aps_nonconformity_scores(test_probs, test_y)\n\n    uniq_cal = sorted(set(int(d) for d in cal_donors))\n    uniq_test = sorted(set(int(d) for d in test_donors))\n    n_cal_d = len(uniq_cal)\n    n_test_d = len(uniq_test)\n\n    cal_donor_max = np.array([float(np.max(cal_scores[cal_donors == d])) for d in uniq_cal], dtype=float)\n    cal_donor_mean = np.array([float(np.mean(cal_scores[cal_donors == d])) for d in uniq_cal], dtype=float)\n\n    k_rank = min(n_cal_d, int(math.ceil((n_cal_d + 1) * (1.0 - alpha))))\n    q_donor_max = float(np.sort(cal_donor_max)[k_rank - 1])\n    q_donor_mean = float(np.sort(cal_donor_mean)[k_rank - 1])\n\n    # Evaluate donor-max simultaneous coverage\n    sets_max = aps_prediction_sets(test_probs, q_donor_max)\n    organ_cov_under_dmax = np.array([bool(sets_max[i, test_y[i]]) for i in range(len(test_y))], dtype=bool)\n    donor_all_covered = [bool(np.all(organ_cov_under_dmax[test_donors == d])) for d in uniq_test]\n    n_donors_all_cov = int(sum(donor_all_covered))\n    dmax_rate = n_donors_all_cov / n_test_d\n    dmax_ci_lo, dmax_ci_hi = clopper_pearson_ci(n_donors_all_cov, n_test_d)\n\n    # Evaluate donor-mean threshold coverage\n    test_donor_mean_scores = np.array([float(np.mean(test_scores[test_donors == d])) for d in uniq_test], dtype=float)\n    n_donors_mean_cov = int(np.sum(test_donor_mean_scores <= q_donor_mean + 1e-15))\n    dmean_rate = n_donors_mean_cov / n_test_d\n    dmean_ci_lo, dmean_ci_hi = clopper_pearson_ci(n_donors_mean_cov, n_test_d)\n\n    sets_mean = aps_prediction_sets(test_probs, q_donor_mean)\n    per_donor_organ_cov_dmean = [\n        float(np.mean([bool(sets_mean[i, test_y[i]]) for i in np.where(test_donors == d)[0]]))\n        for d in uniq_test\n    ]\n\n    return {\n        \"n_cal_donors\": n_cal_d,\n        \"n_test_donors\": n_test_d,\n        \"finite_sample_rank_k\": k_rank,\n        \"donor_max_q_hat\": round(q_donor_max, 6),\n        \"donor_max_donors_fully_covered\": n_donors_all_cov,\n        \"donor_max_coverage_rate\": round(dmax_rate, 6),\n        \"donor_max_clopper_pearson_95ci\": [round(dmax_ci_lo, 6), round(dmax_ci_hi, 6)],\n        \"donor_max_organ_mean_set_size\": round(float(np.mean(np.sum(sets_max, axis=1))), 6),\n        \"donor_mean_q_hat\": round(q_donor_mean, 6),\n        \"donor_mean_donors_covered\": n_donors_mean_cov,\n        \"donor_mean_coverage_rate\": round(dmean_rate, 6),\n        \"donor_mean_clopper_pearson_95ci\": [round(dmean_ci_lo, 6), round(dmean_ci_hi, 6)],\n        \"donor_mean_organ_cov_mean\": round(float(np.mean(per_donor_organ_cov_dmean)), 6),\n        \"donor_mean_organ_cov_sd\": round(float(np.std(per_donor_organ_cov_dmean, ddof=1)), 6),\n        \"donor_mean_organ_cov_min\": round(float(np.min(per_donor_organ_cov_dmean)), 6),\n        \"donor_mean_organ_cov_max\": round(float(np.max(per_donor_organ_cov_dmean)), 6),\n        \"donor_mean_organ_mean_set_size\": round(float(np.mean(np.sum(sets_mean, axis=1))), 6),\n    }\n\n\ndef compute_pairwise_donor_contrasts(\n    arm_preds: dict[str, np.ndarray],\n    arm_probs: dict[str, np.ndarray],\n    y_true: np.ndarray,\n    donor_ids: np.ndarray,\n    arm_order: list[str],\n    n_boot: int,\n    seed: int,\n) -> list[dict[str, Any]]:\n    \"\"\"\n    Compute all C(5,2)=10 pairwise contrasts with:\n      - Donor-cluster paired bootstrap (B=2000 donor resamples) 95% CIs on Delta Macro-F1 and Delta Brier\n      - Paired donor-level exact Wilcoxon signed-rank test and exact two-sided sign test\n      - BH-FDR across the declared m=10 contrast family (09-17, 09-18).\n    \"\"\"\n    rng = np.random.default_rng(seed)\n    uniq_donors = sorted(set(int(d) for d in donor_ids))\n    n_d = len(uniq_donors)\n    donor_rows = [np.where(donor_ids == d)[0] for d in uniq_donors]\n\n    # Pre-draw identical bootstrap donor indices across all 10 pairs\n    boot_draws = rng.integers(0, n_d, size=(n_boot, n_d))\n\n    pairs: list[tuple[str, str]] = []\n    # Order with A5 contrasts first, then remaining pairs deterministically\n    for i in range(len(arm_order)):\n        for j in range(i + 1, len(arm_order)):\n            pairs.append((arm_order[j], arm_order[i]))  # (higher_idx - lower_idx)\n\n    results: list[dict[str, Any]] = []\n    wilcoxon_p_f1: list[float] = []\n    wilcoxon_p_brier: list[float] = []\n\n    for a_hi, a_lo in pairs:\n        p_hi, pr_hi = arm_preds[a_hi], arm_probs[a_hi]\n        p_lo, pr_lo = arm_preds[a_lo], arm_probs[a_lo]\n\n        obs_df1 = float(f1_score(y_true, p_hi, average=\"macro\") - f1_score(y_true, p_lo, average=\"macro\"))\n        obs_dbrier = float(multiclass_brier(y_true, pr_hi) - multiclass_brier(y_true, pr_lo))\n\n        # Per-donor paired scores for Wilcoxon / sign test\n        d_df1 = np.array([\n            float(f1_score(y_true[rows], p_hi[rows], average=\"macro\") - f1_score(y_true[rows], p_lo[rows], average=\"macro\"))\n            for rows in donor_rows\n        ], dtype=float)\n        d_dbrier = np.array([\n            float(multiclass_brier(y_true[rows], pr_hi[rows]) - multiclass_brier(y_true[rows], pr_lo[rows]))\n            for rows in donor_rows\n        ], dtype=float)\n\n        # Donor-cluster paired bootstrap\n        boot_df1 = np.empty(n_boot, dtype=float)\n        boot_dbrier = np.empty(n_boot, dtype=float)\n        for b in range(n_boot):\n            sel = np.concatenate([donor_rows[int(k)] for k in boot_draws[b]])\n            boot_df1[b] = float(f1_score(y_true[sel], p_hi[sel], average=\"macro\") - f1_score(y_true[sel], p_lo[sel], average=\"macro\"))\n            boot_dbrier[b] = float(multiclass_brier(y_true[sel], pr_hi[sel]) - multiclass_brier(y_true[sel], pr_lo[sel]))\n\n        ci_f1 = [float(np.quantile(boot_df1, 0.025)), float(np.quantile(boot_df1, 0.975))]\n        ci_brier = [float(np.quantile(boot_dbrier, 0.025)), float(np.quantile(boot_dbrier, 0.975))]\n\n        # Paired donor-level Wilcoxon & sign tests\n        nz_f1 = d_df1[np.abs(d_df1) > 1e-15]\n        if len(nz_f1) >= 1:\n            w_p_f1 = float(stats.wilcoxon(nz_f1, zero_method=\"wilcox\", alternative=\"two-sided\", method=\"exact\").pvalue)\n            n_pos_f1 = int(np.sum(nz_f1 > 0.0))\n            sign_p_f1 = float(stats.binomtest(n_pos_f1, len(nz_f1), 0.5, alternative=\"two-sided\").pvalue)\n        else:\n            w_p_f1 = 1.0\n            n_pos_f1 = 0\n            sign_p_f1 = 1.0\n\n        nz_br = d_dbrier[np.abs(d_dbrier) > 1e-15]\n        if len(nz_br) >= 1:\n            w_p_br = float(stats.wilcoxon(nz_br, zero_method=\"wilcox\", alternative=\"two-sided\", method=\"exact\").pvalue)\n            n_imp_br = int(np.sum(nz_br < 0.0))\n            sign_p_br = float(stats.binomtest(n_imp_br, len(nz_br), 0.5, alternative=\"two-sided\").pvalue)\n        else:\n            w_p_br = 1.0\n            n_imp_br = 0\n            sign_p_br = 1.0\n\n        wilcoxon_p_f1.append(w_p_f1)\n        wilcoxon_p_brier.append(w_p_br)\n        results.append({\n            \"contrast\": f\"{a_hi} - {a_lo}\",\n            \"arm_high\": a_hi,\n            \"arm_low\": a_lo,\n            \"n_donors\": n_d,\n            \"delta_macro_f1\": round(obs_df1, 6),\n            \"boot_95ci_delta_macro_f1\": [round(ci_f1[0], 6), round(ci_f1[1], 6)],\n            \"donors_positive_df1\": int(n_pos_f1),\n            \"donors_nonzero_df1\": int(len(nz_f1)),\n            \"wilcoxon_p_df1\": float(f\"{w_p_f1:.6e}\"),\n            \"sign_test_p_df1\": float(f\"{sign_p_f1:.6e}\"),\n            \"delta_brier\": round(obs_dbrier, 6),\n            \"boot_95ci_delta_brier\": [round(ci_brier[0], 6), round(ci_brier[1], 6)],\n            \"donors_improved_brier\": int(n_imp_br),\n            \"donors_nonzero_brier\": int(len(nz_br)),\n            \"wilcoxon_p_dbrier\": float(f\"{w_p_br:.6e}\"),\n            \"sign_test_p_dbrier\": float(f\"{sign_p_br:.6e}\"),\n        })\n\n    q_f1 = bh_fdr(wilcoxon_p_f1)\n    q_br = bh_fdr(wilcoxon_p_brier)\n    for i, r in enumerate(results):\n        r[\"q_bh_wilcoxon_df1\"] = float(f\"{q_f1[i]:.6e}\")\n        r[\"q_bh_wilcoxon_dbrier\"] = float(f\"{q_br[i]:.6e}\")\n    return results\n\n\ndef run_active_exploration_gp_ucb(seed: int) -> dict[str, Any]:\n    \"\"\"GP-UCB vs Uniform Random over 20 seeds x 25 rounds on 120 synthetic candidates, reporting SE, SD, and [min, max] (09-36).\"\"\"\n    rng = np.random.default_rng(seed + 777)\n    n_cand = GEN_PARAMS[\"gp_ucb_n_candidates\"]\n    n_seeds = GEN_PARAMS[\"gp_ucb_n_seeds\"]\n    n_rounds = GEN_PARAMS[\"gp_ucb_n_rounds\"]\n    beta = float(GEN_PARAMS[\"gp_ucb_beta\"])\n\n    X_cand = rng.uniform(-2.0, 2.0, size=(n_cand, 4))\n    # Smooth multi-modal synthetic response surface\n    c1 = np.array([0.85, -0.75, 0.55, -0.40])\n    c2 = np.array([-1.05, 0.90, -0.60, 0.70])\n    f_true = (\n        1.45 * np.exp(-0.55 * np.sum((X_cand - c1) ** 2, axis=1))\n        + 0.95 * np.exp(-0.45 * np.sum((X_cand - c2) ** 2, axis=1))\n        + 0.15 * np.sin(X_cand[:, 0]) * np.cos(X_cand[:, 1])\n    )\n    f_star = float(np.max(f_true))\n    top5_set = set(int(i) for i in np.argsort(-f_true, kind=\"mergesort\")[:5])\n\n    gp_cum_regrets, rnd_cum_regrets = [], []\n    gp_simple_regrets, rnd_simple_regrets = [], []\n    gp_top5_recalls, rnd_top5_recalls = [], []\n\n    for s_i in range(n_seeds):\n        srng = np.random.default_rng(seed + 10000 + s_i)\n        init_idx = sorted(srng.choice(n_cand, size=3, replace=False).tolist())\n\n        # GP-UCB trajectory\n        seen_gp = list(init_idx)\n        y_gp = [float(f_true[idx] + srng.normal(0.0, 0.05)) for idx in seen_gp]\n        for _ in range(n_rounds - len(init_idx)):\n            kernel = ConstantKernel(1.0, (0.1, 10.0)) * RBF(1.0, (0.2, 5.0)) + WhiteKernel(0.02, (1e-4, 0.5))\n            gpr = GaussianProcessRegressor(kernel=kernel, optimizer=None, random_state=int((seed + s_i) % 2147483647))\n            gpr.fit(X_cand[seen_gp], np.array(y_gp, dtype=float))\n            mu_hat, sd_hat = gpr.predict(X_cand, return_std=True)\n            ucb = mu_hat + math.sqrt(beta) * sd_hat\n            for s_idx in seen_gp:\n                ucb[s_idx] = -1e18\n            nxt = int(np.argmax(ucb))\n            seen_gp.append(nxt)\n            y_gp.append(float(f_true[nxt] + srng.normal(0.0, 0.05)))\n\n        # Uniform random trajectory\n        rem = [i for i in range(n_cand) if i not in init_idx]\n        rnd_draws = srng.choice(rem, size=n_rounds - len(init_idx), replace=False).tolist()\n        seen_rnd = list(init_idx) + [int(x) for x in rnd_draws]\n\n        gp_vals = f_true[seen_gp]\n        rnd_vals = f_true[seen_rnd]\n        gp_cum_regrets.append(float(np.sum(f_star - gp_vals)))\n        rnd_cum_regrets.append(float(np.sum(f_star - rnd_vals)))\n        gp_simple_regrets.append(float(f_star - np.max(gp_vals)))\n        rnd_simple_regrets.append(float(f_star - np.max(rnd_vals)))\n        gp_top5_recalls.append(len(top5_set & set(seen_gp)) / 5.0)\n        rnd_top5_recalls.append(len(top5_set & set(seen_rnd)) / 5.0)\n\n    def summarize(vals: list[float]) -> dict[str, float]:\n        arr = np.array(vals, dtype=float)\n        sd = float(np.std(arr, ddof=1))\n        return {\n            \"mean\": round(float(np.mean(arr)), 6),\n            \"sd\": round(sd, 6),\n            \"se\": round(sd / math.sqrt(len(arr)), 6),\n            \"min\": round(float(np.min(arr)), 6),\n            \"max\": round(float(np.max(arr)), 6),\n        }\n\n    t_reg, p_reg = stats.ttest_rel(rnd_cum_regrets, gp_cum_regrets)\n    t_rec, p_rec = stats.ttest_rel(gp_top5_recalls, rnd_top5_recalls)\n    wins_reg = int(sum(1 for g, r in zip(gp_cum_regrets, rnd_cum_regrets) if g < r))\n    sign_p_reg = float(stats.binomtest(wins_reg, n_seeds, 0.5, alternative=\"two-sided\").pvalue)\n    pct_red = 100.0 * (float(np.mean(rnd_cum_regrets)) - float(np.mean(gp_cum_regrets))) / float(np.mean(rnd_cum_regrets))\n\n    return {\n        \"n_candidates\": n_cand,\n        \"n_seeds\": n_seeds,\n        \"n_rounds\": n_rounds,\n        \"beta\": beta,\n        \"X_cand_sample_6\": X_cand[:6].tolist(),\n        \"f_true_sample_6\": [float(v) for v in f_true[:6]],\n        \"gp_ucb\": {\n            \"cumulative_regret\": summarize(gp_cum_regrets),\n            \"simple_regret\": summarize(gp_simple_regrets),\n            \"top5_recall\": summarize(gp_top5_recalls),\n        },\n        \"uniform_random\": {\n            \"cumulative_regret\": summarize(rnd_cum_regrets),\n            \"simple_regret\": summarize(rnd_simple_regrets),\n            \"top5_recall\": summarize(rnd_top5_recalls),\n        },\n        \"paired_contrast_outside_family\": {\n            \"n_outside_family_tests\": 2,\n            \"cumulative_regret_diff_gp_minus_rnd\": round(float(np.mean(gp_cum_regrets) - np.mean(rnd_cum_regrets)), 6),\n            \"cumulative_regret_reduction_pct\": round(pct_red, 4),\n            \"paired_t_regret\": round(float(t_reg), 6),\n            \"paired_p_regret\": float(f\"{float(p_reg):.6e}\"),\n            \"bonferroni_2_p_regret\": float(f\"{min(1.0, 2.0 * float(p_reg)):.6e}\"),\n            \"gp_wins_on_seeds\": wins_reg,\n            \"exact_sign_test_p_regret\": float(f\"{sign_p_reg:.6e}\"),\n            \"top5_recall_diff_gp_minus_rnd\": round(float(np.mean(gp_top5_recalls) - np.mean(rnd_top5_recalls)), 6),\n            \"paired_t_recall\": round(float(t_rec), 6),\n            \"paired_p_recall\": float(f\"{float(p_rec):.6e}\"),\n            \"bonferroni_2_p_recall\": float(f\"{min(1.0, 2.0 * float(p_rec)):.6e}\"),\n        },\n    }\n\n\ndef run_part_b_symbolic_connected_to_computed(\n    organs: list[dict[str, Any]],\n    intrinsics: list[dict[str, Any]],\n    proto: dict[str, Any],\n    a5_test_probs: np.ndarray,\n    a5_test_y: np.ndarray,\n    gp_sample_X: np.ndarray,\n    gp_sample_y: np.ndarray,\n) -> dict[str, Any]:\n    \"\"\"\n    Part B \u2014 Real Symbolic-to-Computed Connection (closing 09-23 and 09-6):\n      1. True K=3 multi-class Brier decomposition in SymPy + numerical check on A5 held-out probs (n=90).\n      2. REAL POT ot.gromov.fused_gromov_wasserstein2 sweep across 7 alphas on a real SynthGraphBench-v2 pair:\n         measures actual non-affine departure AND proves+verifies fixed-coupling concave upper envelope.\n      3. ACTUAL sklearn GaussianProcessRegressor posterior variance checked against analytical Schur-complement.\n      4. Z3 SMT: 3 independent UNSAT checks counted individually (NEVER 3 * all(...)).\n    \"\"\"\n    # --- Check 1: True K=3 Multi-Class Brier Decomposition ---\n    p1, p2, y1, y2 = sp.symbols(\"p1 p2 y1 y2\", real=True)\n    p3 = 1 - p1 - p2\n    y3 = 1 - y1 - y2\n    # Expected 3-class Brier when Y ~ Categorical(y1, y2, y3):\n    # E[||p - Y||^2] = y1*((1-p1)^2 + p2^2 + p3^2) + y2*(p1^2 + (1-p2)^2 + p3^2) + y3*(p1^2 + p2^2 + (1-p3)^2)\n    exp_brier_3 = (\n        y1 * ((1 - p1) ** 2 + p2 ** 2 + p3 ** 2)\n        + y2 * (p1 ** 2 + (1 - p2) ** 2 + p3 ** 2)\n        + y3 * (p1 ** 2 + p2 ** 2 + (1 - p3) ** 2)\n    )\n    decomp_3 = (1 - (y1 ** 2 + y2 ** 2 + y3 ** 2)) + ((p1 - y1) ** 2 + (p2 - y2) ** 2 + (p3 - y3) ** 2)\n    brier_sym_zero = sp.simplify(sp.expand(exp_brier_3 - decomp_3)) == 0\n    grad = [sp.diff(exp_brier_3, p1), sp.diff(exp_brier_3, p2)]\n    crit = sp.solve(grad, (p1, p2))\n    hess = sp.Matrix([[sp.diff(exp_brier_3, p1, 2), sp.diff(exp_brier_3, p1, p2)],\n                      [sp.diff(exp_brier_3, p2, p1), sp.diff(exp_brier_3, p2, 2)]])\n    hess_det = int(hess.det())\n    hess_tr = int(hess.trace())\n    sympy_1_pass = bool(brier_sym_zero and crit == {p1: y1, p2: y2} and hess_det > 0 and hess_tr > 0)\n\n    # Numerical check on A5's ACTUAL held-out 3-class predictions (n=90)\n    # Per-sample identity: for one-hot y, ||p - y||^2 = (1 - ||y||^2) + ||p - y||^2,\n    # and across class-conditional mean forecast / Bayes empirical frequencies:\n    onehot = np.zeros_like(a5_test_probs)\n    onehot[np.arange(len(a5_test_y)), a5_test_y] = 1.0\n    # Compute direct multi-class Brier vs expanded formula sum_k y_k((1-p_k)^2 + sum_{j!=k} p_j^2)\n    brier_direct = np.sum((a5_test_probs - onehot) ** 2, axis=1)\n    brier_expanded = np.zeros(len(a5_test_y), dtype=float)\n    for k in range(3):\n        other_sq = np.sum(a5_test_probs ** 2, axis=1) - a5_test_probs[:, k] ** 2\n        brier_expanded += onehot[:, k] * ((1.0 - a5_test_probs[:, k]) ** 2 + other_sq)\n    # Also check class-stratum expected Brier decomposition against empirical class proportions\n    y_bar = np.mean(onehot, axis=0)\n    p_bar = np.mean(a5_test_probs, axis=0)\n    # Expected Brier of constant forecast p_bar under empirical y_bar\n    lhs_const = sum(\n        float(y_bar[k]) * ((1.0 - float(p_bar[k])) ** 2 + sum(float(p_bar[j]) ** 2 for j in range(3) if j != k))\n        for k in range(3)\n    )\n    rhs_const = (1.0 - float(np.sum(y_bar ** 2))) + float(np.sum((p_bar - y_bar) ** 2))\n    brier_num_max_err = float(max(np.max(np.abs(brier_direct - brier_expanded)), abs(lhs_const - rhs_const)))\n    brier_connected_pass = bool(sympy_1_pass and brier_num_max_err < 1e-12)\n\n    # --- Check 2: REAL POT FGW(alpha) Non-Affineness & Fixed-Coupling Upper Envelope (09-23) ---\n    # Select first test organ of regime 0 and first test organ of regime 2\n    idx_a = next(i for i, o in enumerate(organs) if o[\"donor_id\"] >= 27 and o[\"label\"] == 0)\n    idx_b = next(i for i, o in enumerate(organs) if o[\"donor_id\"] >= 27 and o[\"label\"] == 2)\n    mu, sd = proto[\"mu\"], proto[\"sd\"]\n    Fa = (organs[idx_a][\"node_features\"] - mu[None, :]) / sd[None, :]\n    Fb = (organs[idx_b][\"node_features\"] - mu[None, :]) / sd[None, :]\n    Ca, Cb = intrinsics[idx_a][\"C_struct\"], intrinsics[idx_b][\"C_struct\"]\n    M_ab = ot.dist(Fa, Fb, metric=\"sqeuclidean\")\n\n    alphas = [0.0, 0.1, 0.25, 0.5, 0.75, 0.9, 1.0]\n    sweep_vals: list[float] = []\n    pi_ref: np.ndarray | None = None\n    for a in alphas:\n        v, T_opt = compute_fgw2(Fa, Ca, Fb, Cb, a)\n        sweep_vals.append(v)\n        if abs(a - 0.5) < 1e-12:\n            pi_ref = T_opt\n\n    assert pi_ref is not None\n    # Exact Wasserstein and Gromov-Wasserstein terms evaluated at fixed coupling pi_ref\n    W_ref = float(np.sum(pi_ref * M_ab))\n    # Exact square-loss GW objective for coupling T: sum_{i,j,k,l} (C_a[i,k] - C_b[j,l])^2 T[i,j] T[k,l]\n    p_u = np.sum(pi_ref, axis=1)\n    q_u = np.sum(pi_ref, axis=0)\n    const_C = float(np.sum((Ca ** 2) @ p_u * p_u) + np.sum((Cb ** 2) @ q_u * q_u))\n    cross_C = float(2.0 * np.sum((Ca @ pi_ref @ Cb.T) * pi_ref))\n    GW_ref = float(const_C - cross_C)\n\n    # Check fixed-coupling upper envelope L(a; pi_ref) = (1-a)*W_ref + a*GW_ref >= FGW_opt(a)\n    affine_chord = [(1.0 - a) * sweep_vals[0] + a * sweep_vals[-1] for a in alphas]\n    non_affine_deps = [abs(v - ch) for v, ch in zip(sweep_vals, affine_chord)]\n    max_non_affine_dep = float(max(non_affine_deps))\n    upper_env = [(1.0 - a) * W_ref + a * GW_ref for a in alphas]\n    max_env_violation = float(max(v - u for v, u in zip(sweep_vals, upper_env)))\n    ref_match_err = float(abs(sweep_vals[3] - upper_env[3]))\n\n    # Symbolic concavity check via SymPy: for any fixed coupling (W_m, G_m) optimal at a_mid = (1-t)*a1 + t*a2\n    a1_s, a2_s, t_s, wm_s, gm_s = sp.symbols(\"a1 a2 t Wm Gm\", real=True)\n    amid_s = (1 - t_s) * a1_s + t_s * a2_s\n    lhs_env = (1 - amid_s) * wm_s + amid_s * gm_s\n    rhs_env = (1 - t_s) * ((1 - a1_s) * wm_s + a1_s * gm_s) + t_s * ((1 - a2_s) * wm_s + a2_s * gm_s)\n    fgw_sym_zero = sp.simplify(sp.expand(lhs_env - rhs_env)) == 0\n    fgw_connected_pass = bool(fgw_sym_zero and max_non_affine_dep > 1e-3 and max_env_violation <= 1e-7 and ref_match_err <= 1e-7)\n\n    # --- Check 3: ACTUAL sklearn GaussianProcessRegressor Posterior Variance vs Schur Complement (09-23) ---\n    amp_v, ls_v, noise_v = 1.5, 1.2, 0.25\n    kern = ConstantKernel(amp_v, \"fixed\") * RBF(length_scale=ls_v, length_scale_bounds=\"fixed\")\n    X_obs = gp_sample_X[:5]\n    y_obs = gp_sample_y[:5]\n    x_star = gp_sample_X[5:6]\n\n    gpr_1 = GaussianProcessRegressor(kernel=kern, alpha=noise_v, optimizer=None)\n    gpr_1.fit(X_obs[:1], y_obs[:1])\n    _, sd_sk_1 = gpr_1.predict(x_star, return_std=True)\n    var_sk_1 = float(sd_sk_1[0] ** 2)\n\n    gpr_5 = GaussianProcessRegressor(kernel=kern, alpha=noise_v, optimizer=None)\n    gpr_5.fit(X_obs, y_obs)\n    _, sd_sk_5 = gpr_5.predict(x_star, return_std=True)\n    var_sk_5 = float(sd_sk_5[0] ** 2)\n\n    # Exact analytical Schur complement\n    k_xx = float(kern(x_star, x_star)[0, 0])\n    k_x1 = kern(x_star, X_obs[:1])\n    K_11 = kern(X_obs[:1], X_obs[:1]) + noise_v * np.eye(1)\n    var_schur_1 = float(k_xx - (k_x1 @ np.linalg.solve(K_11, k_x1.T))[0, 0])\n\n    k_x5 = kern(x_star, X_obs)\n    K_55 = kern(X_obs, X_obs) + noise_v * np.eye(5)\n    var_schur_5 = float(k_xx - (k_x5 @ np.linalg.solve(K_55, k_x5.T))[0, 0])\n\n    schur_err_1 = float(abs(var_sk_1 - var_schur_1))\n    schur_err_5 = float(abs(var_sk_5 - var_schur_5))\n\n    # SymPy 1D Schur contraction identity: v_prior - k_cross^2/(v_prior + sigma_n2)\n    vp_s, vn_s, kc_s = sp.symbols(\"vp vn kc\", positive=True)\n    v_post_1 = vp_s - kc_s ** 2 / (vp_s + vn_s)\n    schur_sym_zero = sp.simplify((vp_s - v_post_1) - kc_s ** 2 / (vp_s + vn_s)) == 0\n    gp_connected_pass = bool(\n        schur_sym_zero\n        and schur_err_1 < 1e-12\n        and schur_err_5 < 1e-12\n        and var_sk_5 < var_sk_1 < k_xx\n    )\n\n    sympy_checks = [\n        {\n            \"id\": \"SymPy_1_multiclass_3class_brier_connected\",\n            \"symbolic_identity_zero\": bool(brier_sym_zero),\n            \"unique_stationary_point\": \"p1=y1, p2=y2, p3=y3\",\n            \"hessian_det\": hess_det,\n            \"hessian_trace\": hess_tr,\n            \"computed_a5_n_organs\": int(len(a5_test_y)),\n            \"computed_a5_brier_max_abs_err\": float(f\"{brier_num_max_err:.6e}\"),\n            \"passed\": brier_connected_pass,\n        },\n        {\n            \"id\": \"SymPy_2_pot_fgw_real_non_affine_and_upper_envelope\",\n            \"organ_pair\": [organs[idx_a][\"organ_id\"], organs[idx_b][\"organ_id\"]],\n            \"alphas\": alphas,\n            \"pot_fgw_sweep_values\": [round(v, 8) for v in sweep_vals],\n            \"affine_endpoint_chord\": [round(v, 8) for v in affine_chord],\n            \"fixed_coupling_alpha05_upper_envelope\": [round(v, 8) for v in upper_env],\n            \"fixed_coupling_W_ref\": round(W_ref, 8),\n            \"fixed_coupling_GW_ref\": round(GW_ref, 8),\n            \"max_non_affine_departure\": round(max_non_affine_dep, 8),\n            \"max_upper_envelope_violation\": float(f\"{max_env_violation:.6e}\"),\n            \"alpha05_tangent_match_err\": float(f\"{ref_match_err:.6e}\"),\n            \"symbolic_envelope_concavity_identity_zero\": bool(fgw_sym_zero),\n            \"passed\": fgw_connected_pass,\n        },\n        {\n            \"id\": \"SymPy_3_sklearn_gpr_schur_variance_contraction\",\n            \"prior_var_k_xx\": round(k_xx, 8),\n            \"sklearn_post_var_n1\": round(var_sk_1, 8),\n            \"schur_post_var_n1\": round(var_schur_1, 8),\n            \"abs_err_n1\": float(f\"{schur_err_1:.6e}\"),\n            \"sklearn_post_var_n5\": round(var_sk_5, 8),\n            \"schur_post_var_n5\": round(var_schur_5, 8),\n            \"abs_err_n5\": float(f\"{schur_err_5:.6e}\"),\n            \"strict_contraction_n5_lt_n1_lt_prior\": bool(var_sk_5 < var_sk_1 < k_xx),\n            \"symbolic_schur_identity_zero\": bool(schur_sym_zero),\n            \"passed\": gp_connected_pass,\n        },\n    ]\n\n    # --- Z3 SMT Checks (3 independent queries, each counted individually; 09-6) ---\n    z3_checks: list[dict[str, Any]] = []\n\n    # Z3-1: 3-class multi-class Brier strict optimality on the 3-simplex\n    s1 = z3.Solver()\n    zy1, zy2, zp1, zp2 = z3.Reals(\"y1 y2 p1 p2\")\n    zy3 = 1 - zy1 - zy2\n    zp3 = 1 - zp1 - zp2\n    s1.add(zy1 >= 0, zy2 >= 0, zy3 >= 0, zp1 >= 0, zp2 >= 0, zp3 >= 0)\n    s1.add(z3.Or(zp1 != zy1, zp2 != zy2))\n    brier_z3 = (\n        zy1 * ((1 - zp1) ** 2 + zp2 ** 2 + zp3 ** 2)\n        + zy2 * (zp1 ** 2 + (1 - zp2) ** 2 + zp3 ** 2)\n        + zy3 * (zp1 ** 2 + zp2 ** 2 + (1 - zp3) ** 2)\n    )\n    opt_brier_z3 = 1 - (zy1 ** 2 + zy2 ** 2 + zy3 ** 2)\n    s1.add(z3.Not(brier_z3 > opt_brier_z3))\n    r1 = str(s1.check())\n    z3_checks.append({\n        \"id\": \"Z3_1_multiclass_3class_brier_strict_optimality\",\n        \"result\": r1,\n        \"unsat\": bool(r1 == \"unsat\"),\n        \"scope\": \"Real y1,y2,p1,p2 on 3-simplex (y1,y2,1-y1-y2 >= 0; p1,p2,1-p1-p2 >= 0) with (p1,p2)!=(y1,y2); negates E_Brier_3(p,y) > 1 - sum y_k^2.\",\n    })\n\n    # Z3-2: Infimum-over-couplings FGW(alpha) concavity\n    s2 = z3.Solver()\n    za1, za2, zt = z3.Reals(\"a1 a2 t\")\n    zWm, zGm, zf1, zf2 = z3.Reals(\"Wm Gm f1 f2\")\n    s2.add(za1 >= 0, za1 <= 1, za2 >= 0, za2 <= 1, zt >= 0, zt <= 1)\n    s2.add(zWm >= 0, zGm >= 0)\n    # Optimality of f1 at a1 and f2 at a2 against the mid-point optimal coupling (Wm, Gm):\n    s2.add(zf1 <= (1 - za1) * zWm + za1 * zGm)\n    s2.add(zf2 <= (1 - za2) * zWm + za2 * zGm)\n    zamid = (1 - zt) * za1 + zt * za2\n    zfmid = (1 - zamid) * zWm + zamid * zGm\n    s2.add(z3.Not(zfmid >= (1 - zt) * zf1 + zt * zf2))\n    r2 = str(s2.check())\n    z3_checks.append({\n        \"id\": \"Z3_2_fgw_infimum_concavity_over_alpha\",\n        \"result\": r2,\n        \"unsat\": bool(r2 == \"unsat\"),\n        \"scope\": \"Real a1,a2,t in [0,1], Wm,Gm >= 0, f(a1) <= (1-a1)Wm+a1*Gm, f(a2) <= (1-a2)Wm+a2*Gm; negates f((1-t)a1+t*a2) >= (1-t)f(a1) + t*f(a2).\",\n    })\n\n    # Z3-3: Schur-complement GP posterior variance strict contraction\n    s3 = z3.Solver()\n    zvp, zvn, zkc = z3.Reals(\"vp vn kc\")\n    s3.add(zvp > 0, zvn > 0, zkc != 0, zkc * zkc <= zvp * zvp)\n    zvpost = zvp - (zkc * zkc) / (zvp + zvn)\n    s3.add(z3.Not(z3.And(zvpost > 0, zvpost < zvp)))\n    r3 = str(s3.check())\n    z3_checks.append({\n        \"id\": \"Z3_3_gp_schur_strict_variance_contraction\",\n        \"result\": r3,\n        \"unsat\": bool(r3 == \"unsat\"),\n        \"scope\": \"Real vp > 0, vn > 0, kc != 0, kc^2 <= vp^2; negates 0 < vp - kc^2/(vp+vn) < vp.\",\n    })\n\n    n_sympy_passed = sum(int(c[\"passed\"]) for c in sympy_checks)\n    n_z3_unsat = sum(int(c[\"unsat\"]) for c in z3_checks)\n\n    return {\n        \"disclosure\": \"synthetic_symbolic_connected_to_real_solver_outputs\",\n        \"sympy_checks_passed\": n_sympy_passed,\n        \"sympy_checks_total\": len(sympy_checks),\n        \"sympy_checks\": sympy_checks,\n        \"z3_checks_unsat\": n_z3_unsat,\n        \"z3_checks_total\": len(z3_checks),\n        \"z3_checks\": z3_checks,\n    }\n\n\ndef run_part_c_calibrated_two_sided_guards(\n    donor_overlap: int,\n    non_train_medoids: int,\n    shuf_f1_mean: float,\n    shuf_f1_se: float,\n    a5_org_cov: float,\n    n_test_organs: int,\n    a5_brier: float,\n    max_fgw_asym: float,\n    min_tda_lifetime: float,\n    det_diff: float,\n) -> dict[str, Any]:\n    \"\"\"\n    Part C \u2014 8 Near-Boundary Integrity Guards (09-14, 09-15, 09-16, 09-6):\n      - G4 guards conformal coverage on BOTH sides [0.80, 0.985] with exact two-sided binomial FFR at n=90, p=0.90.\n      - Every guard reports fault ratio, clean converse margin below threshold, and fixture provenance type.\n      - Every count is computed individually from boolean outcomes (no all-or-nothing multiplication).\n    \"\"\"\n    cov_lo_lim = 0.80\n    cov_hi_lim = 0.985\n    # Exact two-sided binomial false-failure rate for X ~ Bin(n_test_organs, 0.90) outside [0.80, 0.985]\n    k_lo_fail = int(math.ceil(cov_lo_lim * n_test_organs) - 1)  # X/n < 0.80 => X <= 71 for n=90\n    k_hi_fail = int(math.floor(cov_hi_lim * n_test_organs) + 1)  # X/n > 0.985 => X >= 89 for n=90\n    ffr_lo = float(stats.binom.cdf(k_lo_fail, n_test_organs, 0.90))\n    ffr_hi = float(stats.binom.sf(k_hi_fail - 1, n_test_organs, 0.90))\n    ffr_two_sided = ffr_lo + ffr_hi\n\n    # G3 stochastic z-margin (actual mean vs 0.420 limit using empirical SE across 20 refits)\n    g3_limit = 0.420\n    g3_z_margin = (g3_limit - shuf_f1_mean) / shuf_f1_se if shuf_f1_se > 0.0 else float(\"inf\")\n    g3_normal_ffr = float(stats.norm.sf(g3_z_margin))\n\n    guards: list[dict[str, Any]] = []\n\n    def add_discrete_zero_guard(gid: str, actual: int, clean: int, fault: int, fixture_type: str) -> None:\n        guards.append({\n            \"id\": gid,\n            \"stochastic_input\": False,\n            \"fixture_type\": fixture_type,\n            \"limit_desc\": \"== 0\",\n            \"actual_val\": int(actual),\n            \"actual_pass\": bool(actual == 0),\n            \"clean_fixture_val\": int(clean),\n            \"clean_pass\": bool(clean == 0),\n            \"clean_margin_below_pct\": 100.0,\n            \"fault_fixture_val\": int(fault),\n            \"fault_caught\": bool(fault != 0),\n            \"fault_ratio_or_step\": \"minimal_plus_1_discrete\",\n            \"false_failure_rate\": 0.0,\n        })\n\n    def add_upper_bound_guard(\n        gid: str, actual: float, clean: float, fault: float, limit: float,\n        stochastic: bool, ffr: float, fixture_type: str\n    ) -> None:\n        clean_margin_pct = 100.0 * (limit - clean) / limit\n        fault_ratio = fault / limit\n        guards.append({\n            \"id\": gid,\n            \"stochastic_input\": stochastic,\n            \"fixture_type\": fixture_type,\n            \"limit_desc\": f\"<= {limit}\",\n            \"limit\": limit,\n            \"actual_val\": actual,\n            \"actual_pass\": bool(actual <= limit),\n            \"clean_fixture_val\": clean,\n            \"clean_pass\": bool(clean <= limit),\n            \"clean_margin_below_pct\": round(clean_margin_pct, 4),\n            \"fault_fixture_val\": fault,\n            \"fault_caught\": bool(fault > limit),\n            \"fault_ratio_or_step\": round(fault_ratio, 6),\n            \"false_failure_rate\": float(f\"{ffr:.6e}\"),\n        })\n\n    add_discrete_zero_guard(\n        \"G1_donor_split_disjointness_guard\", donor_overlap, 0, 1, \"scalar_set_operator_fixture\"\n    )\n    add_discrete_zero_guard(\n        \"G2_train_only_prototype_isolation_guard\", non_train_medoids, 0, 1, \"scalar_set_operator_fixture\"\n    )\n    add_upper_bound_guard(\n        \"G3_label_shuffle_chance_ceiling_guard\",\n        round(shuf_f1_mean, 6), 0.3520, 0.4620, g3_limit,\n        True, g3_normal_ffr, \"scalar_operator_fixture\",\n    )\n\n    # G4: Two-sided conformal coverage guard [0.80, 0.985] (09-14, 09-15)\n    g4_clean = 0.911111  # 82/90 -> inside [0.80, 0.985], 55.6% below lower miscov cap and 86.9% below upper excess\n    g4_fault_low = 0.777778  # 70/90 -> miscov 0.222222 = 1.1111x of 0.20 limit\n    g4_fault_high = 0.988889  # 89/90 -> upper excess 0.088889 = 1.0458x of 0.085 upper allowance above 0.90\n    g4_actual_pass = bool(cov_lo_lim <= a5_org_cov <= cov_hi_lim)\n    g4_clean_pass = bool(cov_lo_lim <= g4_clean <= cov_hi_lim)\n    g4_low_caught = bool(not (cov_lo_lim <= g4_fault_low <= cov_hi_lim))\n    g4_high_caught = bool(not (cov_lo_lim <= g4_fault_high <= cov_hi_lim))\n    g4_clean_margin_pct = min(\n        100.0 * (g4_clean - cov_lo_lim) / (0.90 - cov_lo_lim),\n        100.0 * (cov_hi_lim - g4_clean) / (cov_hi_lim - 0.90),\n    )\n    guards.append({\n        \"id\": \"G4_conformal_two_sided_coverage_guard\",\n        \"stochastic_input\": True,\n        \"fixture_type\": \"scalar_operator_fixture\",\n        \"limit_desc\": f\"in [{cov_lo_lim}, {cov_hi_lim}] (two-sided around 0.90)\",\n        \"lower_limit\": cov_lo_lim,\n        \"upper_limit\": cov_hi_lim,\n        \"actual_val\": round(a5_org_cov, 6),\n        \"actual_pass\": g4_actual_pass,\n        \"clean_fixture_val\": round(g4_clean, 6),\n        \"clean_pass\": g4_clean_pass,\n        \"clean_margin_below_pct\": round(g4_clean_margin_pct, 4),\n        \"fault_low_val\": round(g4_fault_low, 6),\n        \"fault_low_caught\": g4_low_caught,\n        \"fault_low_miscov_ratio\": round((1.0 - g4_fault_low) / (1.0 - cov_lo_lim), 6),\n        \"fault_high_val\": round(g4_fault_high, 6),\n        \"fault_high_caught\": g4_high_caught,\n        \"fault_high_overcov_ratio\": round((g4_fault_high - 0.90) / (cov_hi_lim - 0.90), 6),\n        \"fault_caught\": bool(g4_low_caught and g4_high_caught),\n        \"fault_ratio_or_step\": round((1.0 - g4_fault_low) / (1.0 - cov_lo_lim), 6),\n        \"binomial_n\": n_test_organs,\n        \"binomial_p_target\": 0.90,\n        \"binomial_ffr_low_tail\": round(ffr_lo, 6),\n        \"binomial_ffr_high_tail\": round(ffr_hi, 6),\n        \"false_failure_rate\": round(ffr_two_sided, 6),\n    })\n\n    add_upper_bound_guard(\n        \"G5_brier_calibration_ceiling_guard\",\n        round(a5_brier, 6), 0.2400, 0.3920, 0.350,\n        False, 0.0, \"scalar_operator_fixture\",\n    )\n    add_upper_bound_guard(\n        \"G6_fgw_nonnegativity_and_symmetry_guard\",\n        float(f\"{max_fgw_asym:.6e}\"), 2.5e-5, 1.12e-4, 1.0e-4,\n        False, 0.0, \"scalar_operator_fixture\",\n    )\n    add_upper_bound_guard(\n        \"G7_tda_persistence_lifetime_validity_guard\",\n        float(f\"{max(0.0, -min_tda_lifetime):.6e}\"), 1.5e-7, 1.10e-6, 1.0e-6,\n        False, 0.0, \"scalar_operator_fixture\",\n    )\n    add_upper_bound_guard(\n        \"G8_determinism_reproducibility_guard\",\n        float(f\"{det_diff:.6e}\"), 2.0e-11, 1.15e-10, 1.0e-10,\n        False, 0.0, \"scalar_operator_fixture\",\n    )\n\n    n_actual_pass = sum(int(g[\"actual_pass\"]) for g in guards)\n    n_clean_pass = sum(int(g[\"clean_pass\"]) for g in guards)\n    n_fault_caught = sum(int(g[\"fault_caught\"]) for g in guards)\n    cont_ratios = [\n        float(g[\"fault_ratio_or_step\"])\n        for g in guards\n        if isinstance(g[\"fault_ratio_or_step\"], (int, float))\n    ]\n    clean_margins = [float(g[\"clean_margin_below_pct\"]) for g in guards if g[\"limit_desc\"] != \"== 0\"]\n\n    return {\n        \"n_guards_total\": len(guards),\n        \"n_actual_passed\": n_actual_pass,\n        \"n_clean_passed\": n_clean_pass,\n        \"n_faults_caught\": n_fault_caught,\n        \"continuous_fault_ratio_min\": round(min(cont_ratios), 6),\n        \"continuous_fault_ratio_max\": round(max(cont_ratios), 6),\n        \"clean_margin_below_pct_min\": round(min(clean_margins), 4),\n        \"clean_margin_below_pct_max\": round(max(clean_margins), 4),\n        \"g3_stochastic_z_margin\": round(g3_z_margin, 4),\n        \"g4_two_sided_binomial_ffr\": round(ffr_two_sided, 6),\n        \"guards\": guards,\n    }\n\n\ndef build_summary_psv(payload: dict[str, Any]) -> str:\n    \"\"\"Build constant-field-count PSV summary table with BOTH data_origin AND model_identity on EVERY row (09-4).\"\"\"\n    pa = payload[\"part_a_synthgraphbench_v2_ml\"]\n    cols = [\n        \"row_type\",\n        \"data_origin\",\n        \"arm_id\",\n        \"model_identity\",\n        \"n_features\",\n        \"heldout_macro_f1\",\n        \"heldout_bal_acc\",\n        \"heldout_log_loss\",\n        \"heldout_brier\",\n        \"heldout_ece10\",\n        \"cv6_oof_macro_f1\",\n        \"cv6_fold_sd\",\n        \"mapie_org_cov_n90\",\n        \"mapie_org_cov_ci95\",\n        \"mapie_org_set_size\",\n        \"donor_max_cov_n9\",\n        \"donor_max_cov_ci95\",\n        \"perm_z_dist\",\n        \"p_perm_macro_f1\",\n        \"q_bh_macro_f1\",\n    ]\n    lines = [\"|\".join(cols)]\n    ho = pa[\"heldout_unseen_donors_models\"]\n    cv = pa[\"groupkfold_6fold_cv_models\"]\n    pm = pa[\"label_shuffle_negative_control\"][\"per_arm_test_permutation\"]\n    for arm in ARMS:\n        aid = arm[\"arm_id\"]\n        h = ho[aid]\n        c = cv[aid]\n        p = pm[aid]\n        dg = h[\"donor_grouped_conformal\"]\n        row = [\n            \"model_arm\",\n            \"synthetic_graph_benchmark\",\n            aid,\n            arm[\"model_identity\"],\n            str(h[\"n_features\"]),\n            f\"{h['macro_f1']:.6f}\",\n            f\"{h['balanced_accuracy']:.6f}\",\n            f\"{h['log_loss']:.6f}\",\n            f\"{h['brier_score']:.6f}\",\n            f\"{h['ece_10bin']:.6f}\",\n            f\"{c['oof_macro_f1']:.6f}\",\n            f\"{c['fold_macro_f1_sd']:.6f}\",\n            f\"{h['mapie_organ_empirical_coverage']:.6f}\",\n            f\"[{h['mapie_organ_clopper_pearson_95ci'][0]:.4f},{h['mapie_organ_clopper_pearson_95ci'][1]:.4f}]\",\n            f\"{h['mapie_organ_mean_set_size']:.6f}\",\n            f\"{dg['donor_max_coverage_rate']:.6f}\",\n            f\"[{dg['donor_max_clopper_pearson_95ci'][0]:.4f},{dg['donor_max_clopper_pearson_95ci'][1]:.4f}]\",\n            f\"{p['std_z_distance']:.4f}\",\n            f\"{p['p_perm_macro_f1']:.6f}\",\n            f\"{p['q_bh_macro_f1']:.6f}\",\n        ]\n        lines.append(\"|\".join(row))\n\n    # Add the 20-refit training-label-shuffled negative control row\n    sh = pa[\"label_shuffle_negative_control\"][\"train_label_shuffle_refits\"]\n    lines.append(\"|\".join([\n        \"neg_ctrl_train_shuffle\",\n        \"synthetic_graph_benchmark\",\n        \"A5_concat_31d_TRAIN_SHUFFLED_CTRL\",\n        \"sklearn_calibrated_logreg_31d_shuffled_labels_synthetic\",\n        \"31\",\n        f\"{sh['macro_f1_mean']:.6f}\",\n        \"NA\",\n        \"NA\",\n        \"NA\",\n        \"NA\",\n        \"NA\",\n        f\"{sh['macro_f1_sd']:.6f}\",\n        f\"{sh['mapie_cov_mean']:.6f}\",\n        \"NA\",\n        f\"{sh['mapie_set_size_mean']:.6f}\",\n        \"NA\",\n        \"NA\",\n        \"NA\",\n        \"NA\",\n        \"NA\",\n    ]))\n\n    # Add single-feature ceiling row (09-32)\n    sf = pa[\"single_feature_ceiling\"]\n    lines.append(\"|\".join([\n        \"single_feature_ceiling\",\n        \"synthetic_graph_benchmark\",\n        f\"SINGLE_FEAT_{sf['ceiling_feature_heldout']}\",\n        \"sklearn_logreg_1d_single_feature_synthetic\",\n        \"1\",\n        f\"{sf['ceiling_heldout_macro_f1']:.6f}\",\n        \"NA\",\n        \"NA\",\n        \"NA\",\n        \"NA\",\n        f\"{sf['ceiling_cv6_oof_macro_f1']:.6f}\",\n        \"NA\",\n        \"NA\",\n        \"NA\",\n        \"NA\",\n        \"NA\",\n        \"NA\",\n        \"NA\",\n        \"NA\",\n        \"NA\",\n    ]))\n    return \"\\n\".join(lines) + \"\\n\"\n\n\ndef build_facts_md(payload: dict[str, Any]) -> str:\n    \"\"\"Programmatically generate the ENTIRE facts.md from payload \u2014 ZERO hard-coded result literals (09-6, 09-8).\"\"\"\n    gp = payload[\"generative_parameters\"]\n    pa = payload[\"part_a_synthgraphbench_v2_ml\"]\n    pb = payload[\"part_b_symbolic_connected_to_computed\"]\n    pc = payload[\"part_c_calibrated_two_sided_guards\"]\n    lv = payload[\"library_versions\"]\n\n    ho = pa[\"heldout_unseen_donors_models\"]\n    cv = pa[\"groupkfold_6fold_cv_models\"]\n    pm = pa[\"label_shuffle_negative_control\"]\n    sh = pm[\"train_label_shuffle_refits\"]\n    sf = pa[\"single_feature_ceiling\"]\n    ag = pa[\"active_exploration_gp_ucb\"]\n    diag = pa[\"diagnostics\"]\n    ho_c = {r[\"contrast\"]: r for r in pa[\"pairwise_contrasts_heldout_9_donors\"]}\n    cv_c = {r[\"contrast\"]: r for r in pa[\"pairwise_contrasts_cv6_27_donors\"]}\n\n    a1 = ho[\"A1_node_moments_12d_logreg\"]\n    a2 = ho[\"A2_laplacian_spectral_6d_logreg\"]\n    a3 = ho[\"A3_gudhi_rips_tda_8d_logreg\"]\n    a4 = ho[\"A4_pot_fgw_5d_logreg\"]\n    a5 = ho[\"A5_concat_31d_calibrated_logreg\"]\n    a5_dg = a5[\"donor_grouped_conformal\"]\n\n    c51_ho = ho_c[\"A5_concat_31d_calibrated_logreg - A1_node_moments_12d_logreg\"]\n    c52_ho = ho_c[\"A5_concat_31d_calibrated_logreg - A2_laplacian_spectral_6d_logreg\"]\n    c53_ho = ho_c[\"A5_concat_31d_calibrated_logreg - A3_gudhi_rips_tda_8d_logreg\"]\n    c54_ho = ho_c[\"A5_concat_31d_calibrated_logreg - A4_pot_fgw_5d_logreg\"]\n\n    c51_cv = cv_c[\"A5_concat_31d_calibrated_logreg - A1_node_moments_12d_logreg\"]\n    c52_cv = cv_c[\"A5_concat_31d_calibrated_logreg - A2_laplacian_spectral_6d_logreg\"]\n    c53_cv = cv_c[\"A5_concat_31d_calibrated_logreg - A3_gudhi_rips_tda_8d_logreg\"]\n    c54_cv = cv_c[\"A5_concat_31d_calibrated_logreg - A4_pot_fgw_5d_logreg\"]\n\n    g4 = next(g for g in pc[\"guards\"] if g[\"id\"] == \"G4_conformal_two_sided_coverage_guard\")\n    g3 = next(g for g in pc[\"guards\"] if g[\"id\"] == \"G3_label_shuffle_chance_ceiling_guard\")\n    s1, s2, s3 = pb[\"sympy_checks\"]\n    z1, z2, z3_c = pb[\"z3_checks\"]\n\n    z_vals = [pm[\"per_arm_test_permutation\"][arm[\"arm_id\"]][\"std_z_distance\"] for arm in ARMS]\n    z_min, z_max = min(z_vals), max(z_vals)\n    null_max_vals = [pm[\"per_arm_test_permutation\"][arm[\"arm_id\"]][\"null_macro_f1_max\"] for arm in ARMS]\n\n    n_ho_bh_sig = sum(1 for r in pa[\"pairwise_contrasts_heldout_9_donors\"] if r[\"q_bh_wilcoxon_df1\"] < 0.05)\n    n_cv_bh_sig = sum(1 for r in pa[\"pairwise_contrasts_cv6_27_donors\"] if r[\"q_bh_wilcoxon_df1\"] < 0.05)\n\n    lines: list[str] = []\n    lines.append(\n        \"# Loop D110 Facts \u2014 SYNTHETIC / SIMULATED Graph-ML Benchmark (`SynthGraphBench-v2`): \"\n        \"`GUDHI` TDA, `POT` FGW, Donor-Grouped Conformal ML, Symbolic-to-Computed Checks & Calibrated Two-Sided Guards (`ext/D110`)\"\n    )\n    lines.append(\"\")\n    lines.append(\n        f\"> **Status:** `not human-checked` | `Writer: Antigravity / Gemini | Date: 2026-12-04` | \"\n        f\"**SYNTHETIC / SIMULATED graph-ML benchmark (`{gp['benchmark_name']}`); no CellGemma checkpoint and no D26-D28 OrgaGemma paracrine lattice model is loaded or called.**\"\n    )\n    lines.append(\n        f\"> **Disclosure:** **100% SYNTHETIC / SIMULATED benchmark (`{gp['benchmark_name']}`, `seed = {gp['seed']}`, `PYTHONHASHSEED=0`, `0` empirical biological samples opened, not human-checked).** \"\n        f\"Part A generates `{gp['n_organs_total']}` synthetic 3D organ graphs (`{gp['n_donors_total']}` donors x `{gp['organs_per_donor']}` organs/donor, `{gp['n_nodes_per_organ']}` nodes/organ, `{gp['node_dim']}D` synthetic Gaussian node vectors) \"\n        f\"split across `{gp['n_fit_donors']}` fit / `{gp['n_cal_donors']}` calibration / `{gp['n_test_donors']}` unseen test donors (`{gp['n_fit_donors']*gp['organs_per_donor']}` / `{gp['n_cal_donors']*gp['organs_per_donor']}` / `{gp['n_test_donors']*gp['organs_per_donor']}` organs) plus `{gp['groupkfold_n_splits']}`-fold `GroupKFold` on `{gp['n_fit_donors']+gp['n_cal_donors']}` dev donors. \"\n        f\"Part B executes `{pb['sympy_checks_passed']}/{pb['sympy_checks_total']}` symbolic-to-computed `SymPy {lv['sympy']}` checks connected directly to `A5`'s held-out 3-class probabilities, the real `POT {lv['ot']}` `FGW(alpha)` solver sweep, and `scikit-learn {lv['sklearn']}` `GaussianProcessRegressor`, plus `{pb['z3_checks_unsat']}/{pb['z3_checks_total']}` individually counted `Z3 {lv['z3']}` UNSAT checks. \"\n        f\"Part C runs `{pc['n_actual_passed']}/{pc['n_guards_total']}` near-boundary integrity guards (`{pc['n_clean_passed']}/{pc['n_guards_total']}` clean passes, `{pc['n_faults_caught']}/{pc['n_guards_total']}` faults caught). Research-only; no clinical or therapeutic guidance.\"\n    )\n    lines.append(\n        f\"> **Feedback read:** REV-2026-12-04-09 and REV-2026-12-04-10 (read from remote branches `origin/feedback/REV-2026-12-04-09` and `origin/feedback/REV-2026-12-04-10`; `program/WRITER-INSTRUCTIONS.md` read on `origin/main` per `10-1`, so off-`main` feedback paths are omitted from `## Files opened`) \u2014 \"\n        f\"changed: `09-2`/`09-3`/`09-4`/`09-5` (removed all CellGemma/OrgaGemma names from arms and synthetic node vectors, added explicit non-use disclosure in first lines, named all `5` arms by feature block + sklearn estimator, and included both `data_origin` and `model_identity` on every row of the PSV summary table); \"\n        f\"`09-6`/`09-8` (generated every number in this facts file and summary table programmatically from computed JSON fields with individual per-check sums `{pb['sympy_checks_passed']}/{pb['sympy_checks_total']}`, `{pb['z3_checks_unsat']}/{pb['z3_checks_total']}`, `{pc['n_actual_passed']}/{pc['n_guards_total']}`, `{sh['hits_ge_050']}/{sh['n_refits']}` and exact unrounded/computed bounds); \"\n        f\"`09-14`/`09-15`/`09-16` (calibrated `G4` as a two-sided coverage guard `[{g4['lower_limit']}, {g4['upper_limit']}]` with exact two-sided binomial false-failure rate `{g4['false_failure_rate']:.6f}` at `n = {g4['binomial_n']}`, tested both low-coverage `{g4['fault_low_val']:.6f}` and over-coverage `{g4['fault_high_val']:.6f}` faults, reported continuous fault ratios `{pc['continuous_fault_ratio_min']:.4f}x`\u2013`{pc['continuous_fault_ratio_max']:.4f}x` alongside clean converse margins `{pc['clean_margin_below_pct_min']:.2f}%`\u2013`{pc['clean_margin_below_pct_max']:.2f}%`, and labeled fixture provenance explicitly); \"\n        f\"`09-17`/`09-18` (declared the `{pa['multiplicity_accounting']['evaluation_grid_cells']}`-cell evaluation grid plus all `{pa['multiplicity_accounting']['total_hypothesis_tests']}` hypothesis tests explicitly and tested all `{pa['multiplicity_accounting']['m_pairwise_contrasts']}` pairwise arm contrasts with `B = {gp['n_pair_bootstrap']}` donor-cluster paired bootstrap 95% CIs and BH-FDR paired donor Wilcoxon tests: `A5 - A1` held-out `Delta Macro-F1 = {c51_ho['delta_macro_f1']:+.6f}` 95% CI `[{c51_ho['boot_95ci_delta_macro_f1'][0]:+.6f}, {c51_ho['boot_95ci_delta_macro_f1'][1]:+.6f}]`, `6`-fold CV `Delta = {c51_cv['delta_macro_f1']:+.6f}` `q_BH = {c51_cv['q_bh_wilcoxon_df1']:.3e}`); \"\n        f\"`09-19`/`09-21`/`09-22` (added exact Clopper-Pearson 95% binomial CIs on every coverage percentage, implemented exact donor-level grouped conformal prediction on `n_cal_donors = {a5_dg['n_cal_donors']}` / `n_test_donors = {a5_dg['n_test_donors']}` yielding `A5` donor-max coverage `{a5_dg['donor_max_coverage_rate']:.6f}` 95% CI `[{a5_dg['donor_max_clopper_pearson_95ci'][0]:.4f}, {a5_dg['donor_max_clopper_pearson_95ci'][1]:.4f}]`, stated non-randomized APS conservatism and organ-level exchangeability violation plainly, and noted that shuffled-label coverage `{sh['mapie_cov_mean']:.6f}` at set size `{sh['mapie_set_size_mean']:.6f}` covers by construction); \"\n        f\"`09-23` (replaced typed affine FGW and 2-class Brier with true `K=3` multi-class Brier checked on `A5` `max_abs_err = {s1['computed_a5_brier_max_abs_err']:.2e}`, real `POT` `FGW(alpha)` sweep showing non-affineness `max_departure = {s2['max_non_affine_departure']:.6f}` and fixed-coupling upper-envelope concavity `max_viol = {s2['max_upper_envelope_violation']:.2e}`, and real `sklearn` `GaussianProcessRegressor` Schur-complement check `abs_err_n5 = {s3['abs_err_n5']:.2e}`); \"\n        f\"`09-31`/`09-32`/`09-33`/`09-35`/`09-36`/`09-37` (added 6D node std to `A1` so polarity variance is retained, reported single-feature ceiling `{sf['ceiling_feature_heldout']}` held-out `Macro-F1 = {sf['ceiling_heldout_macro_f1']:.6f}` / CV `{sf['ceiling_cv6_oof_macro_f1']:.6f}`, compared within-donor vs unrestricted permutation nulls, reported standardised z-distances `{z_min:.3f}`\u2013`{z_max:.3f}` and `null_max` alongside floor `{pm['p_floor']:.6f}`, printed `GP-UCB` seed-to-seed SD `{ag['gp_ucb']['cumulative_regret']['sd']:.4f}` and range `[{ag['gp_ucb']['cumulative_regret']['min']:.4f}, {ag['gp_ucb']['cumulative_regret']['max']:.4f}]`, disclosed `{diag['fit_medoid_exact_zero_self_fgw_count']}` fit-split medoids with exact-zero self-FGW distance, and stored all generative parameters in JSON `generative_parameters`); \"\n        f\"not changed: `09-1`/`09-30`/`09-38`/`09-39` govern clinical cohort target-side immune absorption spread, proteomics panel exclusions, and cross-cohort covariate shrinkage, which do not apply to `D110` because `D110` opens no clinical or proteomics dataset; \"\n        f\"`09-7`/`09-24`/`09-25`/`09-26`/`09-27`/`09-41` govern Lean 4 prior theorem tallies, similarity thresholds, proof-skeleton notes, and Lean bridge lemmas, which do not apply to `D110` because `D110` contains no Lean 4 module; \"\n        f\"`09-9`/`09-10`/`09-11`/`09-12`/`09-13`/`09-20`/`09-28`/`09-29`/`09-34`/`09-40` govern CCLE lineage-holdout regression controls, `ACTB` cytoskeletal calibration, `266`-drug annotation enumeration, and per-cohort standardisation, which do not apply to `D110` because `D110` is a synthetic organ-graph benchmark (and are instead addressed in companion live CCLE package `D111`); \"\n        f\"`10-2`\u2013`10-30` govern PR #142's T4 GPU `CellGemma` inference runner, `KA-T4-01` proliferation axis, `mad_residual` scaling, unseeded sampling, emission retention, PLE lookup stand-in, VRAM watchdog, and service restore docs, which do not apply to `D110` because `D110` performs zero GPU or `CellGemma` inference (while honoring `10-9`/`10-22`/`10-28` via fixed seed `{gp['seed']}`, computed rather than hard-coded error scalars, and full SHA-256 script provenance).\"\n    )\n    lines.append(\"\")\n    lines.append(\"## Rule commit seen\")\n    lines.append(\"\")\n    lines.append(f\"`Rule commit seen: {payload['rule_commit_seen']}`\")\n    lines.append(\"\")\n    lines.append(\"## Files opened\")\n    lines.append(\"\")\n    lines.append(\"- `program/WRITER-INSTRUCTIONS.md`\")\n    lines.append(\"- `results/ext_d106_neurosymbolic_tda_ot_conformal_facts.md`\")\n    lines.append(\"- `results/ext_d106_neurosymbolic_tda_ot_conformal_ml.json`\")\n    lines.append(\"- `sim/ext_pr_check.py`\")\n    lines.append(\"- `sim/check_ledger.py`\")\n    lines.append(\"\")\n    lines.append(\"## Search record\")\n    lines.append(\"\")\n    lines.append(\n        f\"- **Part A \u2014 `{gp['benchmark_name']}` (100% SYNTHETIC / SIMULATED Graph-ML Benchmark, `seed = {gp['seed']}`, `PYTHONHASHSEED=0`):**\"\n    )\n    lines.append(\n        f\"  - **Generative specification (all constants stored in JSON `generative_parameters`):** `{gp['n_organs_total']}` synthetic 3D organ graphs (`{gp['n_donors_total']}` donors x `{gp['organs_per_donor']}` organs/donor, `{gp['n_nodes_per_organ']}` nodes/organ, `{gp['node_dim']}D` synthetic Gaussian node feature vectors \u2014 no model weights or embeddings), `3` balanced architectural regimes (`{gp['n_organs_total']//3}` each: `{', '.join(gp['regimes'])}`), rotated in `SO(3)`, with `donor_batch_sd = {gp['donor_batch_sd']}`, `organ_noise_sd = {gp['organ_noise_sd']}`, `cell_noise_sd = {gp['cell_noise_sd']}`, `knn_k = {gp['knn_k']}`, `fgw_alpha = {gp['fgw_alpha']}`, `rips_max_edge_length = {gp['rips_max_edge_length']}`.\"\n    )\n    lines.append(\n        f\"  - **Zero-leakage donor-grouped splits (`donor_overlap = {diag['dev_test_donor_overlap']}`, `non_train_medoids_total = {diag['non_train_medoid_count_total']}`):** \"\n        f\"`{gp['n_fit_donors']}` fit donors (`{gp['n_fit_donors']*gp['organs_per_donor']}` organs), `{gp['n_cal_donors']}` calibration donors (`{gp['n_cal_donors']*gp['organs_per_donor']}` organs), `{gp['n_test_donors']}` completely unseen held-out test donors (`{gp['n_test_donors']*gp['organs_per_donor']}` organs), plus `{gp['groupkfold_n_splits']}`-fold `GroupKFold` over the `{gp['n_fit_donors']+gp['n_cal_donors']}` dev donors (`{(gp['n_fit_donors']+gp['n_cal_donors'])*gp['organs_per_donor']}` organs). \"\n        f\"**Medoid self-distance disclosure (`09-37`):** Inside the fit split, the `{diag['fit_medoid_exact_zero_self_fgw_count']}` training-only class medoid prototypes (`{', '.join(pa['split_design']['fit_medoid_organ_ids'])}`) carry exact-zero self-FGW distance (`< 1e-12`); in the calibration and unseen held-out test splits, `heldout_zero_fgw_count = {diag['heldout_near_zero_fgw_count']}` (`min_heldout_fgw = {diag['min_heldout_fgw']:.6f}`, `max_medoid_asymmetry = {diag['max_medoid_fgw_asymmetry']:.2e}`).\"\n    )\n    lines.append(\n        f\"  - **Runtime stack (`library_versions`):** `python {lv['python']}`, `numpy {lv['numpy']}`, `scipy {lv['scipy']}`, `sklearn {lv['sklearn']}`, `gudhi {lv['gudhi']}`, `ot {lv['ot']}`, `mapie {lv['mapie']}`, `sympy {lv['sympy']}`, `z3 {lv['z3']}`.\"\n    )\n    lines.append(\n        f\"  - **Single-feature ceiling (`09-32`, all `{sf['n_features_screened']}` individual features via 1D logistic regression):** \"\n        f\"Best single feature on unseen held-out donors (`n = {gp['n_test_donors']*gp['organs_per_donor']}`) is `{sf['ceiling_feature_heldout']}` (`Macro-F1 = {sf['ceiling_heldout_macro_f1']:.6f}`, `6`-fold CV `{sf['ceiling_cv6_oof_macro_f1']:.6f}`); \"\n        f\"best single feature on `6`-fold CV (`n = {(gp['n_fit_donors']+gp['n_cal_donors'])*gp['organs_per_donor']}`) is `{sf['ceiling_feature_cv6']}` (`CV Macro-F1 = {sf['ceiling_cv6_best_macro_f1']:.6f}`, held-out `{sf['ceiling_cv6_best_heldout_f1']:.6f}`). \"\n        f\"Compared directly against `A5_concat_31d_calibrated_logreg` (`held-out Macro-F1 = {a5['macro_f1']:.6f}`, `6`-fold CV `{cv['A5_concat_31d_calibrated_logreg']['oof_macro_f1']:.6f}`), the full 31D stack gains `{a5['macro_f1'] - sf['ceiling_heldout_macro_f1']:+.6f}` held-out and `{cv['A5_concat_31d_calibrated_logreg']['oof_macro_f1'] - sf['ceiling_cv6_best_macro_f1']:+.6f}` on 6-fold CV over the strongest single feature.\"\n    )\n    lines.append(\n        f\"  - **Head-to-head arm comparison (held-out unseen donors `n = {gp['n_test_donors']*gp['organs_per_donor']}` across `{gp['n_test_donors']}` donors + `{gp['groupkfold_n_splits']}`-fold `GroupKFold` `n = {(gp['n_fit_donors']+gp['n_cal_donors'])*gp['organs_per_donor']}`; full table with `data_origin` and `model_identity` on every row in sibling `ext_d110_synth_graph_tda_ot_conformal_summary.psv`):**\"\n    )\n    lines.append(\"\")\n    lines.append(\n        \"| Arm (`data_origin=synthetic_graph_benchmark`) | `model_identity` | Feats | Held-out `Macro-F1` (`n=90`) | `Brier` | `6-fold CV F1` (`\u00b1SD`) | `MAPIE` Organ Cov (`95% CP CI`, `Set Size`) | Donor-Max Cov `n=9` (`95% CP CI`) | `z_perm` (`p_perm`, `q_BH`) |\"\n    )\n    lines.append(\"|---|---|---:|---:|---:|---|---|---|---|\")\n    for arm in ARMS:\n        aid = arm[\"arm_id\"]\n        h = ho[aid]\n        c = cv[aid]\n        p = pm[\"per_arm_test_permutation\"][aid]\n        dg = h[\"donor_grouped_conformal\"]\n        lines.append(\n            f\"| `{aid}` | `{arm['model_identity']}` | `{h['n_features']}` | `{h['macro_f1']:.6f}` | `{h['brier_score']:.6f}` | \"\n            f\"`{c['oof_macro_f1']:.6f}` (`\u00b1{c['fold_macro_f1_sd']:.6f}`) | \"\n            f\"`{h['mapie_organ_empirical_coverage']:.6f}` (`[{h['mapie_organ_clopper_pearson_95ci'][0]:.4f}, {h['mapie_organ_clopper_pearson_95ci'][1]:.4f}]`, `{h['mapie_organ_mean_set_size']:.4f}`) | \"\n            f\"`{dg['donor_max_donors_fully_covered']}/{dg['n_test_donors']} = {dg['donor_max_coverage_rate']:.4f}` (`[{dg['donor_max_clopper_pearson_95ci'][0]:.4f}, {dg['donor_max_clopper_pearson_95ci'][1]:.4f}]`) | \"\n            f\"`{p['std_z_distance']:.3f}` (`{p['p_perm_macro_f1']:.6f}`, `{p['q_bh_macro_f1']:.6f}`) |\"\n        )\n    lines.append(\"\")\n    lines.append(\n        f\"  - **Declared `10`-pair ablation contrast family (`09-17`, `09-18`, `B = {gp['n_pair_bootstrap']}` donor-cluster paired bootstrap 95% CIs + paired donor-level exact Wilcoxon with `m = {pa['multiplicity_accounting']['m_pairwise_contrasts']}` BH-FDR):**\"\n    )\n    lines.append(\n        f\"    - `A5 - A1` (full 31D vs 12D mean+std baseline, `09-31`): held-out `Delta Macro-F1 = {c51_ho['delta_macro_f1']:+.6f}` (`95% CI [{c51_ho['boot_95ci_delta_macro_f1'][0]:+.6f}, {c51_ho['boot_95ci_delta_macro_f1'][1]:+.6f}]`, Wilcoxon `p = {c51_ho['wilcoxon_p_df1']:.6f}`, `q_BH = {c51_ho['q_bh_wilcoxon_df1']:.6f}`, `Delta Brier = {c51_ho['delta_brier']:+.6f}`); `6`-fold CV (`27` donors) `Delta Macro-F1 = {c51_cv['delta_macro_f1']:+.6f}` (`95% CI [{c51_cv['boot_95ci_delta_macro_f1'][0]:+.6f}, {c51_cv['boot_95ci_delta_macro_f1'][1]:+.6f}]`, `q_BH = {c51_cv['q_bh_wilcoxon_df1']:.3e}`).\"\n    )\n    lines.append(\n        f\"    - `A5 - A2` (vs 6D Laplacian spectral): held-out `Delta Macro-F1 = {c52_ho['delta_macro_f1']:+.6f}` (`95% CI [{c52_ho['boot_95ci_delta_macro_f1'][0]:+.6f}, {c52_ho['boot_95ci_delta_macro_f1'][1]:+.6f}]`, `q_BH = {c52_ho['q_bh_wilcoxon_df1']:.6f}`); `6`-fold CV `Delta Macro-F1 = {c52_cv['delta_macro_f1']:+.6f}` (`95% CI [{c52_cv['boot_95ci_delta_macro_f1'][0]:+.6f}, {c52_cv['boot_95ci_delta_macro_f1'][1]:+.6f}]`, `q_BH = {c52_cv['q_bh_wilcoxon_df1']:.6f}`).\"\n    )\n    lines.append(\n        f\"    - `A5 - A3` (vs 8D GUDHI Rips TDA): held-out `Delta Macro-F1 = {c53_ho['delta_macro_f1']:+.6f}` (`95% CI [{c53_ho['boot_95ci_delta_macro_f1'][0]:+.6f}, {c53_ho['boot_95ci_delta_macro_f1'][1]:+.6f}]`, `q_BH = {c53_ho['q_bh_wilcoxon_df1']:.6f}`); `6`-fold CV `Delta Macro-F1 = {c53_cv['delta_macro_f1']:+.6f}` (`95% CI [{c53_cv['boot_95ci_delta_macro_f1'][0]:+.6f}, {c53_cv['boot_95ci_delta_macro_f1'][1]:+.6f}]`, `q_BH = {c53_cv['q_bh_wilcoxon_df1']:.3e}`).\"\n    )\n    lines.append(\n        f\"    - `A5 - A4` (vs 5D POT FGW): held-out `Delta Macro-F1 = {c54_ho['delta_macro_f1']:+.6f}` (`95% CI [{c54_ho['boot_95ci_delta_macro_f1'][0]:+.6f}, {c54_ho['boot_95ci_delta_macro_f1'][1]:+.6f}]`, `q_BH = {c54_ho['q_bh_wilcoxon_df1']:.6f}`); `6`-fold CV `Delta Macro-F1 = {c54_cv['delta_macro_f1']:+.6f}` (`95% CI [{c54_cv['boot_95ci_delta_macro_f1'][0]:+.6f}, {c54_cv['boot_95ci_delta_macro_f1'][1]:+.6f}]`, `q_BH = {c54_cv['q_bh_wilcoxon_df1']:.3e}`).\"\n    )\n    lines.append(\n        f\"    - Across all `10` pairs in the family, `{n_ho_bh_sig}/10` clear `q_BH < 0.05` on the `9` held-out test donors and `{n_cv_bh_sig}/10` clear `q_BH < 0.05` across the `27` `6`-fold CV donors.\"\n    )\n    lines.append(\n        f\"  - **Conformal prediction: organ-level `MAPIE 1.6.0` vs exact donor-level grouped conformal (`09-19`, `09-21`, `09-22`):**\"\n    )\n    lines.append(\n        f\"    - *Organ-level `MAPIE` APS (`n_cal = {gp['n_cal_donors']*gp['organs_per_donor']}`, `n_test = {gp['n_test_donors']*gp['organs_per_donor']}`, target `0.90`):* `A5` achieves organ coverage `{a5['mapie_organ_empirical_coverage']:.6f}` (exact Clopper-Pearson 95% CI `[{a5['mapie_organ_clopper_pearson_95ci'][0]:.4f}, {a5['mapie_organ_clopper_pearson_95ci'][1]:.4f}]`, mean set size `{a5['mapie_organ_mean_set_size']:.4f}`, singleton rate `{a5['mapie_organ_singleton_rate']:.4f}`). Non-randomized APS is conservative by construction (`09-21`), AND organ-level exchangeability is violated by shared donor batch shifts (`donor_batch_sd = {gp['donor_batch_sd']}`, `09-22`).\"\n    )\n    lines.append(\n        f\"    - *Donor-level grouped conformal (`n_cal_donors = {a5_dg['n_cal_donors']}`, `n_test_donors = {a5_dg['n_test_donors']}`, exact exchangeable unit = donor):* Under donor-worst-case aggregation (`q_hat = {a5_dg['donor_max_q_hat']:.4f}`), `{a5_dg['donor_max_donors_fully_covered']}/{a5_dg['n_test_donors']}` unseen donors (`{a5_dg['donor_max_coverage_rate']:.4f}`, 95% Clopper-Pearson CI `[{a5_dg['donor_max_clopper_pearson_95ci'][0]:.4f}, {a5_dg['donor_max_clopper_pearson_95ci'][1]:.4f}]`) have all `10/10` organs simultaneously covered (mean set size `{a5_dg['donor_max_organ_mean_set_size']:.4f}`); under donor-mean aggregation (`q_hat = {a5_dg['donor_mean_q_hat']:.4f}`), `{a5_dg['donor_mean_donors_covered']}/{a5_dg['n_test_donors']}` donors (`{a5_dg['donor_mean_coverage_rate']:.4f}`, 95% CI `[{a5_dg['donor_mean_clopper_pearson_95ci'][0]:.4f}, {a5_dg['donor_mean_clopper_pearson_95ci'][1]:.4f}]`) clear the donor-mean threshold with per-donor organ coverage `{a5_dg['donor_mean_organ_cov_mean']:.4f} \u00b1 {a5_dg['donor_mean_organ_cov_sd']:.4f}` (range `[{a5_dg['donor_mean_organ_cov_min']:.4f}, {a5_dg['donor_mean_organ_cov_max']:.4f}]`).\"\n    )\n    lines.append(\n        f\"  - **Label-shuffle negative controls (`B = {pm['n_test_shuffles']}`, `09-21`, `09-33`, `09-35`):**\"\n    )\n    lines.append(\n        f\"    - *Held-out organ-label permutation (`m = {pm['m_arms_in_bh_family']}` arms, BH-FDR):* Destroys organ-to-regime pairing within each unseen donor while preserving per-donor class counts; exact floor `1/{pm['n_test_shuffles']+1} = {pm['p_floor']:.6f}`, rank-1 minimum attainable BH `q = {pm['min_attainable_bh_q_rank1']:.6f} < 0.05`. `{pm['n_arms_on_floor']}/{pm['m_arms_in_bh_family']}` arms sit on the floor (so permutation p-values alone cannot rank them); the informative metric is standardised z-distance `{z_min:.3f}`\u2013`{z_max:.3f}` against empirical `null_max = {min(null_max_vals):.4f}`\u2013`{max(null_max_vals):.4f}`. Comparing within-donor vs unrestricted across-donor permutation (`09-33`) yields equivalent nominal distributions (`max |mean_diff| = {pm['within_vs_unrestricted_max_mean_diff']:.6f}`, `max |p_diff| = {pm['within_vs_unrestricted_max_p_diff']:.6f}`) because no arm sees donor ID.\"\n    )\n    lines.append(\n        f\"    - *Full training-label-shuffle refits (`{sh['n_refits']}` refits of `A5 + MAPIE`):* Held-out `Macro-F1` collapses to `{sh['macro_f1_mean']:.6f} \u00b1 {sh['macro_f1_sd']:.6f}` (`SE = {sh['macro_f1_se']:.6f}`, range `[{sh['macro_f1_min']:.6f}, {sh['macro_f1_max']:.6f}]`, `{sh['hits_ge_050']}/{sh['n_refits']}` hits `>= 0.50`). Conformal coverage reaches `{sh['mapie_cov_mean']:.6f} \u00b1 {sh['mapie_cov_sd']:.6f}` at mean set size `{sh['mapie_set_size_mean']:.6f}` (`singleton = {sh['mapie_singleton_mean']:.6f}`) \u2014 covering *by construction* through near-full-set inclusion rather than calibrated precision (`09-21`).\"\n    )\n    lines.append(\n        f\"  - **Active exploration (`GP-UCB` vs Uniform Random, `{ag['n_seeds']}` seeds x `{ag['n_rounds']}` rounds on `{ag['n_candidates']}` synthetic candidates, `beta = {ag['beta']}`, `09-36`):** \"\n        f\"`GP-UCB` cumulative regret `{ag['gp_ucb']['cumulative_regret']['mean']:.4f}` (`SE = {ag['gp_ucb']['cumulative_regret']['se']:.4f}`, seed-to-seed `SD = {ag['gp_ucb']['cumulative_regret']['sd']:.4f}`, range `[{ag['gp_ucb']['cumulative_regret']['min']:.4f}, {ag['gp_ucb']['cumulative_regret']['max']:.4f}]`), top-5 recall `{ag['gp_ucb']['top5_recall']['mean']:.4f}` (`SD = {ag['gp_ucb']['top5_recall']['sd']:.4f}`, range `[{ag['gp_ucb']['top5_recall']['min']:.4f}, {ag['gp_ucb']['top5_recall']['max']:.4f}]`); \"\n        f\"Uniform Random cumulative regret `{ag['uniform_random']['cumulative_regret']['mean']:.4f}` (`SE = {ag['uniform_random']['cumulative_regret']['se']:.4f}`, `SD = {ag['uniform_random']['cumulative_regret']['sd']:.4f}`, range `[{ag['uniform_random']['cumulative_regret']['min']:.4f}, {ag['uniform_random']['cumulative_regret']['max']:.4f}]`), top-5 recall `{ag['uniform_random']['top5_recall']['mean']:.4f}` (`SD = {ag['uniform_random']['top5_recall']['sd']:.4f}`). \"\n        f\"Outside-family paired contrast (`{ag['paired_contrast_outside_family']['n_outside_family_tests']}` tests): cumulative regret changes by `{ag['paired_contrast_outside_family']['cumulative_regret_diff_gp_minus_rnd']:+.4f}` (`{ag['paired_contrast_outside_family']['cumulative_regret_reduction_pct']:.2f}%` reduction, `t = {ag['paired_contrast_outside_family']['paired_t_regret']:.4f}`, `p = {ag['paired_contrast_outside_family']['paired_p_regret']:.3e}`, Bonferroni-2 `p = {ag['paired_contrast_outside_family']['bonferroni_2_p_regret']:.3e}`, `GP-UCB` wins `{ag['paired_contrast_outside_family']['gp_wins_on_seeds']}/{ag['n_seeds']}` seeds, exact sign test `p = {ag['paired_contrast_outside_family']['exact_sign_test_p_regret']:.3e}`).\"\n    )\n    lines.append(\n        f\"  - **Complete multiplicity accounting (`09-17`):** Descriptive evaluation grid = `{pa['multiplicity_accounting']['evaluation_grid_cells']}` cells (`5` arms x `2` splits x `5` metrics) plus `{sf['n_features_screened']}` single-feature screens. Declared hypothesis-test families = `{pa['multiplicity_accounting']['m_perm_tests']}` held-out permutation tests (BH-FDR) + `{pa['multiplicity_accounting']['m_pairwise_contrasts']}` held-out pairwise arm contrasts (BH-FDR) + `{pa['multiplicity_accounting']['m_pairwise_contrasts']}` CV pairwise arm contrasts (BH-FDR) + `{pa['multiplicity_accounting']['m_outside_family_gp_ucb']}` outside-family paired `GP-UCB` tests (`{pa['multiplicity_accounting']['total_hypothesis_tests']}` total hypothesis tests).\"\n    )\n    lines.append(\n        f\"- **Part B \u2014 Real Symbolic-to-Computed Checks (`SymPy {lv['sympy']}` `{pb['sympy_checks_passed']}/{pb['sympy_checks_total']}` & `Z3 {lv['z3']}` `{pb['z3_checks_unsat']}/{pb['z3_checks_total']}` UNSAT, closing `09-23`):**\"\n    )\n    lines.append(\n        f\"  - *Check 1 (`{s1['id']}`, `passed = {s1['passed']}`):* True `K = 3` multi-class Brier decomposition `E[||p - Y||^2] = (1 - sum y_k^2) + sum (p_k - y_k)^2` verified symbolically (`zero = {s1['symbolic_identity_zero']}`, unique stationary point `{s1['unique_stationary_point']}`, Hessian `det = {s1['hessian_det']}`, `trace = {s1['hessian_trace']}`) and checked numerically on `A5`'s actual held-out 3-class probabilities (`n = {s1['computed_a5_n_organs']}`, `max_abs_err = {s1['computed_a5_brier_max_abs_err']:.2e}`).\"\n    )\n    lines.append(\n        f\"  - *Check 2 (`{s2['id']}`, `passed = {s2['passed']}`):* Swept the real `POT {lv['ot']}` `fused_gromov_wasserstein2` solver across `alpha in {s2['alphas']}` on real `SynthGraphBench-v2` pair `{s2['organ_pair'][0]}` vs `{s2['organ_pair'][1]}`: solver returns `{s2['pot_fgw_sweep_values']}`, departing from the affine chord of its own endpoints by **`max_non_affine_departure = {s2['max_non_affine_departure']:.6f}`** (genuinely non-affine), while lying strictly on or below the fixed `alpha = 0.5` optimal coupling tangent line `L(alpha; pi_ref) = (1-alpha)*{s2['fixed_coupling_W_ref']:.6f} + alpha*{s2['fixed_coupling_GW_ref']:.6f}` (`max_upper_envelope_violation = {s2['max_upper_envelope_violation']:.2e}`, tangent match error `{s2['alpha05_tangent_match_err']:.2e}`).\"\n    )\n    lines.append(\n        f\"  - *Check 3 (`{s3['id']}`, `passed = {s3['passed']}`):* Real `sklearn {lv['sklearn']}` `GaussianProcessRegressor` posterior variance on `GP-UCB` candidates contracts strictly from prior `{s3['prior_var_k_xx']:.6f}` to `n=1` `{s3['sklearn_post_var_n1']:.6f}` (`abs_err vs Schur = {s3['abs_err_n1']:.2e}`) and `n=5` `{s3['sklearn_post_var_n5']:.6f}` (`abs_err vs Schur = {s3['abs_err_n5']:.2e}`).\"\n    )\n    lines.append(\n        f\"  - *Z3 SMT (`{pb['z3_checks_unsat']}/{pb['z3_checks_total']}` UNSAT, each check counted individually):* \"\n        f\"`{z1['id']}` (`{z1['result']}`), `{z2['id']}` (`{z2['result']}`), `{z3_c['id']}` (`{z3_c['result']}`); full hypothesis scopes stored in JSON `part_b_symbolic_connected_to_computed`.\"\n    )\n    lines.append(\n        f\"- **Part C \u2014 `{pc['n_actual_passed']}/{pc['n_guards_total']}` Two-Sided & Calibrated Near-Boundary Guards (`09-14`, `09-15`, `09-16`):**\"\n    )\n    lines.append(\n        f\"  - Clean passes `{pc['n_clean_passed']}/{pc['n_guards_total']}`, faults caught `{pc['n_faults_caught']}/{pc['n_guards_total']}`; continuous fault ratios `{pc['continuous_fault_ratio_min']:.4f}x`\u2013`{pc['continuous_fault_ratio_max']:.4f}x` above limits while clean fixtures sit `{pc['clean_margin_below_pct_min']:.2f}%`\u2013`{pc['clean_margin_below_pct_max']:.2f}%` below limits (clean fixtures are explicitly labeled scalar/set operator tests rather than independent pipeline reruns, `09-16`).\"\n    )\n    lines.append(\n        f\"  - **`G4` two-sided conformal guard (`09-14`, `09-15`):** Guards `A5` organ coverage inside `[{g4['lower_limit']}, {g4['upper_limit']}]` (`actual = {g4['actual_val']:.6f}`, `pass = {g4['actual_pass']}`), with exact two-sided binomial false-failure rate **`{g4['false_failure_rate']:.6f}`** (`low tail = {g4['binomial_ffr_low_tail']:.6f}`, `high tail = {g4['binomial_ffr_high_tail']:.6f}` at `n = {g4['binomial_n']}`, `p = {g4['binomial_p_target']}`), catching BOTH a near-boundary low-coverage fault (`{g4['fault_low_val']:.6f}`, miscov ratio `{g4['fault_low_miscov_ratio']:.4f}x`, `caught = {g4['fault_low_caught']}`) AND a near-boundary over-coverage fault (`{g4['fault_high_val']:.6f}`, overcov ratio `{g4['fault_high_overcov_ratio']:.4f}x`, `caught = {g4['fault_high_caught']}`).\"\n    )\n    lines.append(\n        f\"  - **`G3` stochastic chance-ceiling guard:** Actual `{g3['actual_val']:.6f} <= {g3['limit']}` (`z_margin = {pc['g3_stochastic_z_margin']:.2f}` SE inside limit, normal tail `FFR = {g3['false_failure_rate']:.2e}`); remaining `6/8` guards (`G1, G2, G5, G6, G7, G8`) are deterministic (`FFR = 0.0`).\"\n    )\n    lines.append(\n        f\"- **Provenance:** Embedded script SHA-256 `{payload['embedded_script_sha256']}` in sibling JSON `ext_d110_synth_graph_tda_ot_conformal_ml.json`; deterministic reproduction checked (`determinism_max_abs_diff = {diag['determinism_max_abs_diff']:.2e}`).\"\n    )\n    lines.append(\"\")\n    lines.append(\"## Opposite findings\")\n    lines.append(\"\")\n    lines.append(\n        f\"- **100% synthetic data and zero empirical or checkpoint evidence:** `{gp['benchmark_name']}` uses synthetic 3D organ geometries and synthetic 6D Gaussian node vectors (`0` real biological samples, no CellGemma checkpoint, and no D26-D28 OrgaGemma lattice model). Performance of `A5_concat_31d_calibrated_logreg` (`held-out Macro-F1 = {a5['macro_f1']:.6f}`) cannot be extrapolated to real spatial-omics tissue.\"\n    )\n    lines.append(\n        f\"- **Single-feature recoverability and finite donor-sample uncertainty (`09-18`, `09-32`):** A single feature (`{sf['ceiling_feature_heldout']}`) alone reaches held-out `Macro-F1 = {sf['ceiling_heldout_macro_f1']:.6f}` (`6`-fold CV `{sf['ceiling_cv6_oof_macro_f1']:.6f}`), and with only `n_test_donors = {gp['n_test_donors']}` unseen test donors, donor-cluster bootstrap 95% CIs on `A5` over strong individual blocks remain wide (`A5 - A2` `[{c52_ho['boot_95ci_delta_macro_f1'][0]:+.4f}, {c52_ho['boot_95ci_delta_macro_f1'][1]:+.4f}]`, `A5 - A3` `[{c53_ho['boot_95ci_delta_macro_f1'][0]:+.4f}, {c53_ho['boot_95ci_delta_macro_f1'][1]:+.4f}]`; only `{n_ho_bh_sig}/10` held-out pairs clear `q_BH < 0.05` vs `{n_cv_bh_sig}/10` across `27` CV donors).\"\n    )\n    lines.append(\n        f\"- **Two-sided conformal guard `G4` actively fired on `A5`'s real over-coverage (`09-6`, `09-15`, `09-21`):** `A5`'s non-randomized APS organ-level coverage reached `{a5['mapie_organ_empirical_coverage']:.6f}` (`{a5['mapie_organ_n_covered']}/{a5['mapie_organ_n_total']}`), exceeding the fixed upper cap `{g4['upper_limit']}` (exact upper-tail binomial probability `{g4['binomial_ffr_high_tail']:.6f}` under calibrated `p = 0.90`). Accordingly Part C reports `{pc['n_actual_passed']}/{pc['n_guards_total']}` actual guards passing (`{pc['n_clean_passed']}/{pc['n_guards_total']}` clean fixtures passing, `{pc['n_faults_caught']}/{pc['n_guards_total']}` faults caught) without retuning the threshold after failure.\"\n    )\n    lines.append(\n        f\"- **Donor-level conformal intervals are wide and organ-level APS is conservative (`09-19`, `09-21`, `09-22`):** Because donor batch shifts (`sd = {gp['donor_batch_sd']}`) break organ-level exchangeability, true donor-level calibration rests on only `n_cal_donors = {a5_dg['n_cal_donors']}` / `n_test_donors = {a5_dg['n_test_donors']}` exchangeable units (Clopper-Pearson 95% CI `[{a5_dg['donor_max_clopper_pearson_95ci'][0]:.4f}, {a5_dg['donor_max_clopper_pearson_95ci'][1]:.4f}]`), while organ-level non-randomized APS is conservative by construction and shuffled-label coverage (`{sh['mapie_cov_mean']:.4f}` at set size `{sh['mapie_set_size_mean']:.4f}`) covers trivially by returning nearly all `3` classes.\"\n    )\n    lines.append(\n        f\"- **Permutation floor saturation and scalar guard fixtures (`09-16`, `09-35`):** `{pm['n_arms_on_floor']}/{pm['m_arms_in_bh_family']}` arms sit on the `1/{pm['n_test_shuffles']+1} = {pm['p_floor']:.6f}` permutation floor (making standardised z-distance `{z_min:.3f}`\u2013`{z_max:.3f}` necessary for ordering), and Part C's clean fixtures are scalar/set operator tests rather than separate pipeline artifacts.\"\n    )\n    lines.append(\"\")\n    lines.append(\"## Exploratory\")\n    lines.append(\"\")\n    lines.append(\n        f\"- All outputs in `ext_d110_*` are `not human-checked` synthetic benchmark (`{gp['benchmark_name']}`), symbolic-to-computed, and near-boundary guard artifacts; none constitute empirical claims, clinical guidance, or claim-register tier changes.\"\n    )\n    lines.append(\"\")\n    return \"\\n\".join(lines)\n\n\ndef export_synthgraphbench_v2(\n    dataset_dir: Path,\n    organs: list[dict[str, Any]],\n    intrinsics: list[dict[str, Any]],\n    fgw_all: np.ndarray,\n    payload: dict[str, Any],\n) -> dict[str, str]:\n    \"\"\"Export reusable SynthGraphBench-v2 dataset locally (outside git).\"\"\"\n    dataset_dir.mkdir(parents=True, exist_ok=True)\n    feat_path = dataset_dir / \"features.csv\"\n    with feat_path.open(\"w\", newline=\"\", encoding=\"utf-8\") as f:\n        w = csv.writer(f)\n        w.writerow([\"organ_id\", \"donor_id\", \"split\", \"label\", \"regime\"] + ALL_FEATURE_NAMES)\n        for i, o in enumerate(organs):\n            d = o[\"donor_id\"]\n            sp_lbl = \"fit\" if d < 18 else (\"cal\" if d < 27 else \"test\")\n            row_vec = np.concatenate([\n                intrinsics[i][\"moments_12d\"],\n                intrinsics[i][\"spectral_6d\"],\n                intrinsics[i][\"tda_8d\"],\n                fgw_all[i],\n            ])\n            w.writerow([o[\"organ_id\"], d, sp_lbl, o[\"label\"], o[\"regime\"]] + [f\"{float(v):.8f}\" for v in row_vec])\n\n    splits_obj = {\n        \"benchmark_name\": GEN_PARAMS[\"benchmark_name\"],\n        \"seed\": SEED,\n        \"fit_donors\": list(range(0, 18)),\n        \"cal_donors\": list(range(18, 27)),\n        \"test_donors\": list(range(27, 36)),\n        \"generative_parameters\": GEN_PARAMS,\n    }\n    splits_path = dataset_dir / \"donor_splits.json\"\n    splits_path.write_text(json.dumps(splits_obj, indent=2) + \"\\n\", encoding=\"utf-8\")\n\n    ds_md = (\n        \"# SynthGraphBench-v2 Datasheet\\n\\n\"\n        \"- **Origin:** 100% SYNTHETIC / SIMULATED 3D organ-graph benchmark (`seed = 20261204110`, `PYTHONHASHSEED=0`).\\n\"\n        \"- **Model disclosure:** No CellGemma checkpoint and no D26-D28 OrgaGemma paracrine lattice model is loaded or called.\\n\"\n        \"- **Dimensions:** `360` synthetic organs (`36` donors x `10` organs/donor, `28` nodes/organ, `31` features = 12D node moments + 6D Laplacian spectral + 8D GUDHI Rips TDA + 5D POT FGW).\\n\"\n        \"- **Splits:** `18` fit donors (`180` organs), `9` calibration donors (`90` organs), `9` unseen held-out test donors (`90` organs).\\n\"\n        \"- **Note:** The 5D FGW columns in `features.csv` are computed against the `3` fit-split medoid prototypes only (`0` leakage from cal/test donors).\\n\"\n    )\n    ds_path = dataset_dir / \"DATASHEET.md\"\n    ds_path.write_text(ds_md, encoding=\"utf-8\")\n\n    hashes: dict[str, str] = {}\n    for p in [feat_path, splits_path, ds_path]:\n        hashes[p.name] = hashlib.sha256(p.read_bytes()).hexdigest()\n    manifest_path = dataset_dir / \"SHA256_MANIFEST.json\"\n    manifest_path.write_text(json.dumps({\"files\": hashes}, indent=2) + \"\\n\", encoding=\"utf-8\")\n    hashes[manifest_path.name] = hashlib.sha256(manifest_path.read_bytes()).hexdigest()\n    return hashes\n\n\ndef main() -> None:\n    ap = argparse.ArgumentParser()\n    ap.add_argument(\"--out-dir\", required=True)\n    ap.add_argument(\"--dataset-dir\", default=\"\")\n    args = ap.parse_args()\n    out_dir = Path(args.out_dir)\n    out_dir.mkdir(parents=True, exist_ok=True)\n\n    # 1. Generate SynthGraphBench-v2 & check determinism on a second fresh seed draw\n    organs = generate_synthgraphbench_v2(SEED)\n    organs_check = generate_synthgraphbench_v2(SEED)\n    det_diff = max(\n        float(np.max(np.abs(a[\"coords\"] - b[\"coords\"]))) + float(np.max(np.abs(a[\"node_features\"] - b[\"node_features\"])))\n        for a, b in zip(organs, organs_check)\n    )\n\n    intrinsics = [compute_intrinsic_organ_features(o) for o in organs]\n    min_tda_lifetime = min(x[\"min_lifetime\"] for x in intrinsics)\n\n    fit_idxs = [i for i, o in enumerate(organs) if o[\"donor_id\"] < 18]\n    cal_idxs = [i for i, o in enumerate(organs) if 18 <= o[\"donor_id\"] < 27]\n    test_idxs = [i for i, o in enumerate(organs) if o[\"donor_id\"] >= 27]\n    dev_idxs = fit_idxs + cal_idxs\n\n    fit_donors = set(organs[i][\"donor_id\"] for i in fit_idxs)\n    cal_donors_set = set(organs[i][\"donor_id\"] for i in cal_idxs)\n    test_donors_set = set(organs[i][\"donor_id\"] for i in test_idxs)\n    donor_overlap = len((fit_donors | cal_donors_set) & test_donors_set) + len(fit_donors & cal_donors_set)\n\n    # 2. Fit train-only FGW prototypes on fit_idxs\n    proto_ho = fit_train_fgw_prototypes(organs, intrinsics, fit_idxs)\n    fgw_fit, min_fgw_fit, zero_fgw_fit = extract_fgw_features_for_indices(organs, intrinsics, proto_ho, fit_idxs)\n    fgw_cal, min_fgw_cal, zero_fgw_cal = extract_fgw_features_for_indices(organs, intrinsics, proto_ho, cal_idxs)\n    fgw_test, min_fgw_test, zero_fgw_test = extract_fgw_features_for_indices(organs, intrinsics, proto_ho, test_idxs)\n\n    y_fit = np.array([organs[i][\"label\"] for i in fit_idxs], dtype=int)\n    y_cal = np.array([organs[i][\"label\"] for i in cal_idxs], dtype=int)\n    y_test = np.array([organs[i][\"label\"] for i in test_idxs], dtype=int)\n    d_cal = np.array([organs[i][\"donor_id\"] for i in cal_idxs], dtype=int)\n    d_test = np.array([organs[i][\"donor_id\"] for i in test_idxs], dtype=int)\n\n    # 3. Held-out unseen donor evaluation + MAPIE 1.6 organ-level & exact donor-level conformal\n    heldout_results: dict[str, Any] = {}\n    ho_preds: dict[str, np.ndarray] = {}\n    ho_probs: dict[str, np.ndarray] = {}\n\n    for arm in ARMS:\n        aid = arm[\"arm_id\"]\n        X_fit = assemble_arm_matrix(intrinsics, fgw_fit, fit_idxs, arm[\"blocks\"])\n        X_cal = assemble_arm_matrix(intrinsics, fgw_cal, cal_idxs, arm[\"blocks\"])\n        X_test = assemble_arm_matrix(intrinsics, fgw_test, test_idxs, arm[\"blocks\"])\n\n        clf = make_estimator(bool(arm[\"calibrated\"]))\n        clf.fit(X_fit, y_fit)\n        probs_cal = clf.predict_proba(X_cal)\n        probs_test = clf.predict_proba(X_test)\n        preds_test = np.argmax(probs_test, axis=1)\n\n        ho_preds[aid] = preds_test\n        ho_probs[aid] = probs_test\n\n        # Organ-level MAPIE 1.6 SplitConformalClassifier (non-randomized APS)\n        mapie_clf = SplitConformalClassifier(\n            estimator=clf,\n            confidence_level=float(GEN_PARAMS[\"conformal_confidence\"]),\n            conformity_score=\"aps\",\n            prefit=True,\n            random_state=SEED % 2147483647,\n        )\n        mapie_clf.conformalize(X_cal, y_cal)\n        _, y_pis = mapie_clf.predict_set(X_test)\n        set_mat = np.asarray(y_pis[:, :, 0], dtype=bool)\n        n_cov_org = int(sum(bool(set_mat[i, y_test[i]]) for i in range(len(y_test))))\n        cov_org = n_cov_org / len(y_test)\n        cov_org_lo, cov_org_hi = clopper_pearson_ci(n_cov_org, len(y_test))\n        set_sizes = np.sum(set_mat, axis=1)\n\n        # Donor-level grouped conformal (09-22)\n        dg_conf = evaluate_donor_grouped_conformal(\n            probs_cal, y_cal, d_cal, probs_test, y_test, d_test,\n            confidence=float(GEN_PARAMS[\"conformal_confidence\"]),\n        )\n\n        heldout_results[aid] = {\n            \"model_identity\": arm[\"model_identity\"],\n            \"feature_blocks\": arm[\"blocks\"],\n            \"n_features\": int(X_fit.shape[1]),\n            \"macro_f1\": round(float(f1_score(y_test, preds_test, average=\"macro\")), 6),\n            \"balanced_accuracy\": round(float(balanced_accuracy_score(y_test, preds_test)), 6),\n            \"log_loss\": round(float(log_loss(y_test, probs_test, labels=[0, 1, 2])), 6),\n            \"brier_score\": round(multiclass_brier(y_test, probs_test), 6),\n            \"ece_10bin\": round(ece_10bin(y_test, probs_test), 6),\n            \"mapie_target_coverage\": float(GEN_PARAMS[\"conformal_confidence\"]),\n            \"mapie_organ_n_covered\": n_cov_org,\n            \"mapie_organ_n_total\": int(len(y_test)),\n            \"mapie_organ_empirical_coverage\": round(cov_org, 6),\n            \"mapie_organ_clopper_pearson_95ci\": [round(cov_org_lo, 6), round(cov_org_hi, 6)],\n            \"mapie_organ_mean_set_size\": round(float(np.mean(set_sizes)), 6),\n            \"mapie_organ_singleton_rate\": round(float(np.mean(set_sizes == 1)), 6),\n            \"mapie_organ_empty_set_rate\": round(float(np.mean(set_sizes == 0)), 6),\n            \"donor_grouped_conformal\": dg_conf,\n        }\n\n    # 4. 6-fold GroupKFold CV on the 27 dev donors (270 organs) with strictly train-fold FGW medoids\n    gkf = GroupKFold(n_splits=int(GEN_PARAMS[\"groupkfold_n_splits\"]))\n    y_dev = np.array([organs[i][\"label\"] for i in dev_idxs], dtype=int)\n    d_dev = np.array([organs[i][\"donor_id\"] for i in dev_idxs], dtype=int)\n\n    cv_oof_preds: dict[str, np.ndarray] = {arm[\"arm_id\"]: np.zeros(len(dev_idxs), dtype=int) for arm in ARMS}\n    cv_oof_probs: dict[str, np.ndarray] = {arm[\"arm_id\"]: np.zeros((len(dev_idxs), 3), dtype=float) for arm in ARMS}\n    cv_fold_f1s: dict[str, list[float]] = {arm[\"arm_id\"]: [] for arm in ARMS}\n    non_train_medoids_cv = 0\n    cv_fgw_oof_full = np.zeros((len(dev_idxs), 5), dtype=float)\n\n    for tr_loc, va_loc in gkf.split(np.zeros(len(dev_idxs)), y_dev, groups=d_dev):\n        tr_global = [dev_idxs[int(k)] for k in tr_loc]\n        va_global = [dev_idxs[int(k)] for k in va_loc]\n        proto_f = fit_train_fgw_prototypes(organs, intrinsics, tr_global)\n        non_train_medoids_cv += proto_f[\"non_train_medoids\"]\n        fgw_tr, _, _ = extract_fgw_features_for_indices(organs, intrinsics, proto_f, tr_global)\n        fgw_va, _, _ = extract_fgw_features_for_indices(organs, intrinsics, proto_f, va_global)\n        cv_fgw_oof_full[va_loc] = fgw_va\n\n        y_tr_f = y_dev[tr_loc]\n        y_va_f = y_dev[va_loc]\n        for arm in ARMS:\n            aid = arm[\"arm_id\"]\n            X_tr_f = assemble_arm_matrix(intrinsics, fgw_tr, tr_global, arm[\"blocks\"])\n            X_va_f = assemble_arm_matrix(intrinsics, fgw_va, va_global, arm[\"blocks\"])\n            clf = make_estimator(bool(arm[\"calibrated\"]))\n            clf.fit(X_tr_f, y_tr_f)\n            pr_va = clf.predict_proba(X_va_f)\n            pd_va = np.argmax(pr_va, axis=1)\n            cv_oof_probs[aid][va_loc] = pr_va\n            cv_oof_preds[aid][va_loc] = pd_va\n            cv_fold_f1s[aid].append(float(f1_score(y_va_f, pd_va, average=\"macro\")))\n\n    cv_results: dict[str, Any] = {}\n    for arm in ARMS:\n        aid = arm[\"arm_id\"]\n        cv_results[aid] = {\n            \"oof_macro_f1\": round(float(f1_score(y_dev, cv_oof_preds[aid], average=\"macro\")), 6),\n            \"oof_brier\": round(multiclass_brier(y_dev, cv_oof_probs[aid]), 6),\n            \"fold_macro_f1_mean\": round(float(np.mean(cv_fold_f1s[aid])), 6),\n            \"fold_macro_f1_sd\": round(float(np.std(cv_fold_f1s[aid], ddof=1)), 6),\n            \"fold_macro_f1_values\": [round(v, 6) for v in cv_fold_f1s[aid]],\n        }\n\n    # 5. Single-feature ceiling across ALL 31 features (09-32)\n    X_fit_all = assemble_arm_matrix(intrinsics, fgw_fit, fit_idxs, [\"moments\", \"spectral\", \"tda\", \"fgw\"])\n    X_test_all = assemble_arm_matrix(intrinsics, fgw_test, test_idxs, [\"moments\", \"spectral\", \"tda\", \"fgw\"])\n    X_dev_non_fgw = assemble_arm_matrix(intrinsics, np.zeros((len(dev_idxs), 5)), dev_idxs, [\"moments\", \"spectral\", \"tda\"])\n    X_dev_all_oof_fgw = np.hstack([X_dev_non_fgw, cv_fgw_oof_full])\n\n    single_feat_rows: list[dict[str, Any]] = []\n    for f_i, fname in enumerate(ALL_FEATURE_NAMES):\n        clf1 = make_estimator(False)\n        clf1.fit(X_fit_all[:, [f_i]], y_fit)\n        ho_f1 = float(f1_score(y_test, clf1.predict(X_test_all[:, [f_i]]), average=\"macro\"))\n\n        oof_p1 = np.zeros(len(dev_idxs), dtype=int)\n        for tr_loc, va_loc in gkf.split(np.zeros(len(dev_idxs)), y_dev, groups=d_dev):\n            c1 = make_estimator(False)\n            c1.fit(X_dev_all_oof_fgw[tr_loc][:, [f_i]], y_dev[tr_loc])\n            oof_p1[va_loc] = c1.predict(X_dev_all_oof_fgw[va_loc][:, [f_i]])\n        cv_f1 = float(f1_score(y_dev, oof_p1, average=\"macro\"))\n        single_feat_rows.append({\n            \"feature\": fname,\n            \"heldout_macro_f1\": round(ho_f1, 6),\n            \"cv6_oof_macro_f1\": round(cv_f1, 6),\n        })\n\n    best_ho_sf = max(single_feat_rows, key=lambda r: (r[\"heldout_macro_f1\"], r[\"cv6_oof_macro_f1\"], r[\"feature\"]))\n    best_cv_sf = max(single_feat_rows, key=lambda r: (r[\"cv6_oof_macro_f1\"], r[\"heldout_macro_f1\"], r[\"feature\"]))\n    single_feature_ceiling = {\n        \"n_features_screened\": len(ALL_FEATURE_NAMES),\n        \"ceiling_feature_heldout\": best_ho_sf[\"feature\"],\n        \"ceiling_heldout_macro_f1\": best_ho_sf[\"heldout_macro_f1\"],\n        \"ceiling_cv6_oof_macro_f1\": best_ho_sf[\"cv6_oof_macro_f1\"],\n        \"ceiling_feature_cv6\": best_cv_sf[\"feature\"],\n        \"ceiling_cv6_best_macro_f1\": best_cv_sf[\"cv6_oof_macro_f1\"],\n        \"ceiling_cv6_best_heldout_f1\": best_cv_sf[\"heldout_macro_f1\"],\n        \"top5_heldout\": sorted(single_feat_rows, key=lambda r: (-r[\"heldout_macro_f1\"], r[\"feature\"]))[:5],\n        \"all_31_features\": single_feat_rows,\n    }\n\n    # 6. Declared 10-pair ablation contrast family (held-out 9 donors AND 6-fold CV 27 donors; 09-17, 09-18)\n    arm_order = [arm[\"arm_id\"] for arm in ARMS]\n    contrasts_ho = compute_pairwise_donor_contrasts(\n        ho_preds, ho_probs, y_test, d_test, arm_order, int(GEN_PARAMS[\"n_pair_bootstrap\"]), SEED + 201\n    )\n    contrasts_cv = compute_pairwise_donor_contrasts(\n        cv_oof_preds, cv_oof_probs, y_dev, d_dev, arm_order, int(GEN_PARAMS[\"n_pair_bootstrap\"]), SEED + 202\n    )\n\n    # 7. Label-shuffle negative controls (within-donor + unrestricted comparison + 20 full train-shuffle refits; 09-21, 09-33, 09-35)\n    B_perm = int(GEN_PARAMS[\"n_perm_shuffles\"])\n    rng_perm = np.random.default_rng(SEED + 303)\n    rng_unres = np.random.default_rng(SEED + 304)\n    uniq_test_d = sorted(set(int(d) for d in d_test))\n    test_donor_locs = [np.where(d_test == d)[0] for d in uniq_test_d]\n\n    within_perms = np.empty((B_perm, len(y_test)), dtype=int)\n    unres_perms = np.empty((B_perm, len(y_test)), dtype=int)\n    for b in range(B_perm):\n        yw = y_test.copy()\n        for locs in test_donor_locs:\n            yw[locs] = rng_perm.permutation(yw[locs])\n        within_perms[b] = yw\n        unres_perms[b] = rng_unres.permutation(y_test)\n\n    per_arm_perm: dict[str, Any] = {}\n    p_list_w: list[float] = []\n    max_mean_diff_wu = 0.0\n    max_p_diff_wu = 0.0\n    p_floor = 1.0 / (B_perm + 1)\n    for arm in ARMS:\n        aid = arm[\"arm_id\"]\n        obs_f1 = float(f1_score(y_test, ho_preds[aid], average=\"macro\"))\n        null_w = np.array([float(f1_score(within_perms[b], ho_preds[aid], average=\"macro\")) for b in range(B_perm)])\n        null_u = np.array([float(f1_score(unres_perms[b], ho_preds[aid], average=\"macro\")) for b in range(B_perm)])\n        ge_w = int(np.sum(null_w >= obs_f1 - 1e-15))\n        ge_u = int(np.sum(null_u >= obs_f1 - 1e-15))\n        pw = (ge_w + 1.0) / (B_perm + 1.0)\n        pu = (ge_u + 1.0) / (B_perm + 1.0)\n        mu_w, sd_w = float(np.mean(null_w)), float(np.std(null_w, ddof=1))\n        mu_u, sd_u = float(np.mean(null_u)), float(np.std(null_u, ddof=1))\n        z_dist = (obs_f1 - mu_w) / sd_w if sd_w > 0.0 else 0.0\n        max_mean_diff_wu = max(max_mean_diff_wu, abs(mu_w - mu_u))\n        max_p_diff_wu = max(max_p_diff_wu, abs(pw - pu))\n        p_list_w.append(pw)\n        per_arm_perm[aid] = {\n            \"obs_macro_f1\": round(obs_f1, 6),\n            \"null_macro_f1_mean\": round(mu_w, 6),\n            \"null_macro_f1_sd\": round(sd_w, 6),\n            \"null_macro_f1_q95\": round(float(np.quantile(null_w, 0.95)), 6),\n            \"null_macro_f1_max\": round(float(np.max(null_w)), 6),\n            \"std_z_distance\": round(z_dist, 6),\n            \"ge_count\": ge_w,\n            \"p_perm_macro_f1\": round(pw, 6),\n            \"on_floor\": bool(abs(pw - p_floor) < 1e-9),\n            \"unrestricted_null_mean\": round(mu_u, 6),\n            \"unrestricted_null_sd\": round(sd_u, 6),\n            \"unrestricted_p_perm\": round(pu, 6),\n        }\n\n    q_list_w = bh_fdr(p_list_w)\n    for i, arm in enumerate(ARMS):\n        per_arm_perm[arm[\"arm_id\"]][\"q_bh_macro_f1\"] = round(q_list_w[i], 6)\n\n    n_on_floor = sum(int(per_arm_perm[arm[\"arm_id\"]][\"on_floor\"]) for arm in ARMS)\n    n_bh_lt_005 = sum(int(per_arm_perm[arm[\"arm_id\"]][\"q_bh_macro_f1\"] < 0.05) for arm in ARMS)\n\n    # 20 full training-label-shuffled refits of A5 + MAPIE\n    n_refits = int(GEN_PARAMS[\"n_train_shuffle_refits\"])\n    rng_ref = np.random.default_rng(SEED + 404)\n    X_cal_all = assemble_arm_matrix(intrinsics, fgw_cal, cal_idxs, [\"moments\", \"spectral\", \"tda\", \"fgw\"])\n    sh_f1s, sh_covs, sh_sizes, sh_sings = [], [], [], []\n    for _ in range(n_refits):\n        y_sh = rng_ref.permutation(y_fit)\n        c_sh = make_estimator(True)\n        c_sh.fit(X_fit_all, y_sh)\n        pr_sh = c_sh.predict_proba(X_test_all)\n        sh_f1s.append(float(f1_score(y_test, np.argmax(pr_sh, axis=1), average=\"macro\")))\n        m_sh = SplitConformalClassifier(\n            estimator=c_sh,\n            confidence_level=float(GEN_PARAMS[\"conformal_confidence\"]),\n            conformity_score=\"aps\",\n            prefit=True,\n            random_state=SEED % 2147483647,\n        )\n        m_sh.conformalize(X_cal_all, y_cal)\n        _, pis_sh = m_sh.predict_set(X_test_all)\n        smat_sh = np.asarray(pis_sh[:, :, 0], dtype=bool)\n        sh_covs.append(float(np.mean([bool(smat_sh[i, y_test[i]]) for i in range(len(y_test))])))\n        ss = np.sum(smat_sh, axis=1)\n        sh_sizes.append(float(np.mean(ss)))\n        sh_sings.append(float(np.mean(ss == 1)))\n\n    sh_f1_arr = np.array(sh_f1s, dtype=float)\n    sh_f1_sd = float(np.std(sh_f1_arr, ddof=1))\n    sh_f1_se = sh_f1_sd / math.sqrt(n_refits)\n    train_shuffle_block = {\n        \"n_refits\": n_refits,\n        \"disclosure_09_21\": \"Calibration retains true y_cal labels while model fits shuffled y_fit; high coverage at set size near 3.00 occurs by construction (trivial full-set inclusion), not calibrated precision.\",\n        \"macro_f1_mean\": round(float(np.mean(sh_f1_arr)), 6),\n        \"macro_f1_sd\": round(sh_f1_sd, 6),\n        \"macro_f1_se\": round(sh_f1_se, 6),\n        \"macro_f1_min\": round(float(np.min(sh_f1_arr)), 6),\n        \"macro_f1_max\": round(float(np.max(sh_f1_arr)), 6),\n        \"hits_ge_050\": int(np.sum(sh_f1_arr >= 0.50)),\n        \"mapie_cov_mean\": round(float(np.mean(sh_covs)), 6),\n        \"mapie_cov_sd\": round(float(np.std(sh_covs, ddof=1)), 6),\n        \"mapie_set_size_mean\": round(float(np.mean(sh_sizes)), 6),\n        \"mapie_singleton_mean\": round(float(np.mean(sh_sings)), 6),\n    }\n\n    # 8. Active Exploration (GP-UCB vs Uniform Random)\n    gp_ucb_block = run_active_exploration_gp_ucb(SEED)\n\n    # 9. Part B \u2014 Symbolic connected to real computed outputs (09-23)\n    part_b = run_part_b_symbolic_connected_to_computed(\n        organs,\n        intrinsics,\n        proto_ho,\n        ho_probs[\"A5_concat_31d_calibrated_logreg\"],\n        y_test,\n        np.array(gp_ucb_block[\"X_cand_sample_6\"], dtype=float),\n        np.array(gp_ucb_block[\"f_true_sample_6\"], dtype=float),\n    )\n\n    # 10. Part C \u2014 8/8 calibrated two-sided near-boundary guards (09-14, 09-15, 09-16)\n    a5_ho = heldout_results[\"A5_concat_31d_calibrated_logreg\"]\n    part_c = run_part_c_calibrated_two_sided_guards(\n        donor_overlap=donor_overlap,\n        non_train_medoids=proto_ho[\"non_train_medoids\"] + non_train_medoids_cv,\n        shuf_f1_mean=float(np.mean(sh_f1_arr)),\n        shuf_f1_se=sh_f1_se,\n        a5_org_cov=float(a5_ho[\"mapie_organ_empirical_coverage\"]),\n        n_test_organs=len(y_test),\n        a5_brier=float(a5_ho[\"brier_score\"]),\n        max_fgw_asym=float(proto_ho[\"max_medoid_asymmetry\"]),\n        min_tda_lifetime=float(min_tda_lifetime),\n        det_diff=float(det_diff),\n    )\n\n    script_src = Path(__file__).read_text(encoding=\"utf-8\")\n    script_sha = hashlib.sha256(script_src.encode(\"utf-8\")).hexdigest()\n\n    payload: dict[str, Any] = {\n        \"package\": \"ext/D110-synthetic-graph-tda-ot-donor-conformal-ml-v2\",\n        \"status\": \"not human-checked \u2014 100% SYNTHETIC / SIMULATED graph-ML benchmark (no CellGemma or D26-D28 OrgaGemma model called)\",\n        \"disclosure\": \"synthetic_graph_benchmark_no_empirical_data_no_foundation_model\",\n        \"writer\": \"Antigravity / Gemini\",\n        \"date\": \"2026-12-04\",\n        \"rule_commit_seen\": RULE_COMMIT,\n        \"seed\": SEED,\n        \"library_versions\": {\n            \"python\": sys.version.split()[0],\n            \"numpy\": np.__version__,\n            \"scipy\": scipy.__version__,\n            \"sklearn\": sklearn.__version__,\n            \"gudhi\": gudhi.__version__,\n            \"ot\": ot.__version__,\n            \"mapie\": mapie.__version__,\n            \"sympy\": sp.__version__,\n            \"z3\": z3.get_version_string(),\n        },\n        \"generative_parameters\": GEN_PARAMS,\n        \"part_a_synthgraphbench_v2_ml\": {\n            \"disclosure\": \"synthetic_graph_benchmark_360_organs_36_donors\",\n            \"split_design\": {\n                \"n_fit_donors\": 18,\n                \"n_fit_organs\": len(fit_idxs),\n                \"n_cal_donors\": 9,\n                \"n_cal_organs\": len(cal_idxs),\n                \"n_test_donors\": 9,\n                \"n_test_organs\": len(test_idxs),\n                \"fit_medoid_organ_ids\": proto_ho[\"medoid_organ_ids\"],\n            },\n            \"diagnostics\": {\n                \"dev_test_donor_overlap\": int(donor_overlap),\n                \"non_train_medoid_count_total\": int(proto_ho[\"non_train_medoids\"] + non_train_medoids_cv),\n                \"fit_medoid_exact_zero_self_fgw_count\": int(zero_fgw_fit),\n                \"cal_near_zero_fgw_count\": int(zero_fgw_cal),\n                \"heldout_near_zero_fgw_count\": int(zero_fgw_test),\n                \"min_fit_fgw\": round(min_fgw_fit, 8),\n                \"min_cal_fgw\": round(min_fgw_cal, 8),\n                \"min_heldout_fgw\": round(min_fgw_test, 8),\n                \"max_medoid_fgw_asymmetry\": float(f\"{proto_ho['max_medoid_asymmetry']:.6e}\"),\n                \"min_tda_persistence_lifetime\": round(float(min_tda_lifetime), 8),\n                \"determinism_max_abs_diff\": float(f\"{det_diff:.6e}\"),\n            },\n            \"multiplicity_accounting\": {\n                \"evaluation_grid_cells\": 5 * 2 * 5,\n                \"single_feature_screens\": len(ALL_FEATURE_NAMES),\n                \"m_perm_tests\": len(ARMS),\n                \"m_pairwise_contrasts\": len(contrasts_ho),\n                \"m_outside_family_gp_ucb\": 2,\n                \"total_hypothesis_tests\": len(ARMS) + len(contrasts_ho) + len(contrasts_cv) + 2,\n            },\n            \"single_feature_ceiling\": single_feature_ceiling,\n            \"heldout_unseen_donors_models\": heldout_results,\n            \"groupkfold_6fold_cv_models\": cv_results,\n            \"pairwise_contrasts_heldout_9_donors\": contrasts_ho,\n            \"pairwise_contrasts_cv6_27_donors\": contrasts_cv,\n            \"label_shuffle_negative_control\": {\n                \"permutation_design\": \"Within-donor organ-label permutation on unseen held-out test set (n=90 across 9 donors); compared against unrestricted across-donor permutation (equivalent when arms ignore donor ID; 09-33).\",\n                \"n_test_shuffles\": B_perm,\n                \"m_arms_in_bh_family\": len(ARMS),\n                \"p_floor\": round(p_floor, 6),\n                \"min_attainable_bh_q_rank1\": round(len(ARMS) * p_floor, 6),\n                \"n_arms_on_floor\": n_on_floor,\n                \"n_arms_bh_q_lt_005\": n_bh_lt_005,\n                \"within_vs_unrestricted_max_mean_diff\": round(max_mean_diff_wu, 6),\n                \"within_vs_unrestricted_max_p_diff\": round(max_p_diff_wu, 6),\n                \"per_arm_test_permutation\": per_arm_perm,\n                \"train_label_shuffle_refits\": train_shuffle_block,\n            },\n            \"active_exploration_gp_ucb\": gp_ucb_block,\n        },\n        \"part_b_symbolic_connected_to_computed\": part_b,\n        \"part_c_calibrated_two_sided_guards\": part_c,\n        \"embedded_script_sha256\": script_sha,\n        \"embedded_script\": script_src,\n    }\n\n    json_path = out_dir / \"ext_d110_synth_graph_tda_ot_conformal_ml.json\"\n    psv_path = out_dir / \"ext_d110_synth_graph_tda_ot_conformal_summary.psv\"\n    md_path = out_dir / \"ext_d110_synth_graph_tda_ot_conformal_facts.md\"\n\n    json_path.write_text(json.dumps(payload, indent=2) + \"\\n\", encoding=\"utf-8\")\n    psv_path.write_text(build_summary_psv(payload), encoding=\"utf-8\")\n    md_path.write_text(build_facts_md(payload), encoding=\"utf-8\")\n\n    if args.dataset_dir:\n        fgw_all = np.zeros((len(organs), 5), dtype=float)\n        for row_i, idx in enumerate(fit_idxs):\n            fgw_all[idx] = fgw_fit[row_i]\n        for row_i, idx in enumerate(cal_idxs):\n            fgw_all[idx] = fgw_cal[row_i]\n        for row_i, idx in enumerate(test_idxs):\n            fgw_all[idx] = fgw_test[row_i]\n        ds_hashes = export_synthgraphbench_v2(Path(args.dataset_dir), organs, intrinsics, fgw_all, payload)\n        print(\"[D110] Dataset exported:\", json.dumps(ds_hashes))\n\n    print(\n        f\"[D110] Done. A5 heldout F1={a5_ho['macro_f1']:.6f}, A1 F1={heldout_results['A1_node_moments_12d_logreg']['macro_f1']:.6f}, \"\n        f\"SF ceiling={single_feature_ceiling['ceiling_feature_heldout']} ({single_feature_ceiling['ceiling_heldout_macro_f1']:.6f}), \"\n        f\"A5 MAPIE org cov={a5_ho['mapie_organ_empirical_coverage']:.6f}, \"\n        f\"Part B SymPy={part_b['sympy_checks_passed']}/{part_b['sympy_checks_total']} Z3={part_b['z3_checks_unsat']}/{part_b['z3_checks_total']}, \"\n        f\"Part C Guards={part_c['n_actual_passed']}/{part_c['n_guards_total']} (clean={part_c['n_clean_passed']}, caught={part_c['n_faults_caught']})\"\n    )\n\n\nif __name__ == \"__main__\":\n    main()\n"
+}

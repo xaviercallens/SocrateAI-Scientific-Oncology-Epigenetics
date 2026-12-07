@@ -1,0 +1,2165 @@
+{
+  "loop_id": "ext/D157-lean4-finite-discrete-ricci-curvature-bounds",
+  "rule_commit_seen": "814667236c9a4787b650f673ccf4c855f09be192",
+  "status": "not human-checked",
+  "scope_statement_17_1_18_4": "These are finite-sum algebraic facts over `Finset ι`, `Finset τ`, `ℝ`, `ℕ`, and `ℤ` formalizing the deterministic Ollivier curvature ratio and iterative contraction inequality, discrete Ricci flow contraction/stretching/normalization identities, 2D triangle-augmented and directed Forman curvature thresholds, triangle-part Balanced Forman curvature (Def. 1 algebraic evaluations at degrees 6, 5, and 7), elementary combinatorial 5–6–7 degree-defect partition balance, dual-index sum-of-squares energy, 2D Möbius inclusion-exclusion cell reconstruction, and non-negative finite-sum pointwise difference excess (Ollivier 2009, *Journal of Functional Analysis* 256(3), 810–864; Sreejith et al. 2016, *JSTAT* 2016(6), 063206; Sreejith, Jost, Saucan & Samal 2017, *Chaos, Solitons & Fractals* / *arXiv:1605.04662*; Samal, Sreejith, Gu, Liu, Saucan & Jost 2018, *Scientific Reports* 8, 8650; Ni et al. 2019, *Scientific Reports* 9, 9984; Topping et al. 2022, *ICLR 2022* Def. 1; Loiseaux, Scoccola, Carrière, Botnan & Oudot 2023, *NeurIPS 2023* / *arXiv:2306.03801*; Baptista et al. 2024, *Nature Communications* 15, 2258); they are not probability-space Markov kernels, Wasserstein optimal-transport couplings on metric spaces, Hodge cohomology operators, or smooth Riemannian manifolds. The module filename and namespace `FiniteDiscreteRicciCurvatureBounds` are a descriptive repository naming convention only, while every definition and theorem in the file is strictly a deterministic algebraic identity or inequality over `Finset`, `ℝ`, `ℕ`, and `ℤ`.",
+  "research_only_statement": "Abstract finite-sum Lean 4 mathematical formalization extending Organon Biosymbolicum to 48 modules (770 public theorems & lemmas, 228 public definitions). Not human-checked; research-only; no empirical, biological, or clinical claims; no external human-cohort data.",
+  "prior_modules_note": "All 47 prior .lean modules (D17..D153) match merged D153 on origin/main @ 8146672 byte-for-byte via SHA-256. Only Module #48 (SocrateAI/FiniteDiscreteRicciCurvatureBounds.lean) is embedded verbatim in this branch JSON; SocrateAI.lean imports all 48 modules and requires reconstructing the 47 prior .lean files from origin/main before running a full root build.",
+  "library_summary": {
+    "toolchain_writer_reported": "leanprover/lean4:v4.36.0",
+    "compile_verification_status": "writer_reported_single_env_v4_36_0_designed_for_v4_34_1_compatibility",
+    "toolchain_inherited_from_packages": [
+      "D17..D153"
+    ],
+    "root_lean_toolchain_on_origin_main": false,
+    "lake_build_exit_code": 0,
+    "lake_build_incremental_seconds_writer_reported": 14.184,
+    "module48_standalone_exit_code": 0,
+    "module48_standalone_seconds_writer_reported": 3.471,
+    "root_imports_count": 48,
+    "prior_modules_count": 47,
+    "prior_47_merged_main_modules_byte_identical": true,
+    "total_modules": 48,
+    "prior_public_theorems_and_lemmas": 750,
+    "new_public_theorems_and_lemmas": 20,
+    "cumulative_public_theorems_and_lemmas": 770,
+    "prior_public_definitions": 219,
+    "new_public_definitions": 9,
+    "cumulative_public_definitions": 228,
+    "new_public_definition_names": [
+      "ollivierKappa",
+      "ricciFlowUpdate",
+      "ricciFlowNormWeight",
+      "augmentedForman2D",
+      "directedForman",
+      "balancedFormanTri",
+      "dualSumSqEnergy",
+      "mobiusCell2D",
+      "finsetDiffExcess"
+    ],
+    "new_substantive_independent_count": 13,
+    "new_short_or_corollary_count": 7,
+    "substantive_proof_lines_min": 12,
+    "substantive_proof_lines_max": 31,
+    "new_private_declarations": 0,
+    "contains_sorry_or_admit_or_axiom_or_norm_num_anywhere": false,
+    "contains_single_le_sum": false,
+    "contains_push_neg": false,
+    "axioms_verified_count": 20,
+    "axioms_clean_standard_only": true
+  },
+  "mathlib4_statement_search_13_12": {
+    "mathlib_revision_searched": "mathlib4 v4.36.0 (local .lake/packages/mathlib)",
+    "reused_mathlib_building_blocks": [
+      {
+        "lemma": "div_le_iff₀ / div_lt_iff₀ / lt_div_iff₀ / div_le_one / div_lt_div_of_pos_left",
+        "location_and_usage": "Located in Mathlib/Algebra/Order/Field/Basic.lean; reused directly across #1, #2, #3, #12, and #14 for Ollivier ratio sign trichotomy, contraction equivalence, and Balanced Forman degree antitonicity."
+      },
+      {
+        "lemma": "Finset.sum_range_succ / Finset.sum_union / Finset.add_sum_erase / Finset.sum_eq_zero_iff_of_nonneg",
+        "location_and_usage": "Located in Mathlib/Algebra/BigOperators/Group/Finset/; reused directly across #1, #8–#10, #16, and #18–#20 for 2D Mobius double telescoping, 5-6-7 partition balance, and sum-of-squares/difference rigidity."
+      },
+      {
+        "lemma": "Real.sq_sqrt / sq_nonneg / sq_pos_of_ne_zero / mul_pow / max_self / min_self",
+        "location_and_usage": "Located in Mathlib/Analysis/Real/Sqrt.lean and Mathlib/Algebra/Order/Ring/Abs.lean; reused across #13–#15 and #17–#18."
+      }
+    ],
+    "absent_from_mathlib4": "No Mathlib4 theorem formalizes the finite-sum discrete Ollivier ratio contraction iteration, discrete Ricci flow community-bridge separation and volume normalization, 2D triangle-augmented and directed Forman curvature bounds, triangle-part Balanced Forman Def. 1 evaluations (-1/3 at degree 6 and strict degree-5/7 ordering), combinatorial 5-6-7 degree-defect partition balance, or 2D Mobius signed-barcode cell reconstruction."
+  },
+  "prior_diff_and_declaration_audit": {
+    "uniform_inspection_floor_both_columns": 0.4,
+    "selfcheck_statement_lead_threshold": 0.66,
+    "top_k_published_per_column": 3,
+    "n_distinct_origin_packages_prior_47": 35,
+    "d153_module47_sha256_verified": "8f9a29f89e9e93f69ba77be163a286a30babe7905cd7d3ec164178b54318b01c",
+    "n_prior_public_theorems_scanned_all_47": 750,
+    "n_prior_public_definitions_all_47": 219,
+    "new_def_name_or_body_collisions": 0,
+    "d49_comment_only_hash_note": "D49 comment-only SHA-256 note (c3d0f1ac vs b6f60281 on origin/main, zero semantic/declaration impact): all 47 prior modules match merged D153 on origin/main @ 8146672 byte-for-byte via SHA-256.",
+    "max_statement_jaccard": 0.6429,
+    "max_skeleton_jaccard": 0.3889,
+    "n_total_stmt_leads_ge_040": 18,
+    "n_stmt_leads_ge_066": 0,
+    "n_stmt_leads_ge_070": 0,
+    "n_total_skel_leads_ge_040": 0,
+    "n_classified_same_statement_restated": 0,
+    "n_classified_corollary": 7,
+    "n_classified_genuinely_different": 13,
+    "all_inspected_leads_ge_040_and_proactive": true,
+    "per_declaration_audit_20": [
+      {
+        "name": "finset_ollivier_ratio_le_one",
+        "classification": "substantive_independent",
+        "proof_lines": 31,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "literature_reference": "Ollivier, Y. (2009), Journal of Functional Analysis 256(3), 810-864",
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "jsDiv_symm_and_nonneg",
+            "prior_module": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+            "jaccard": 0.5714
+          },
+          {
+            "prior_theorem": "convex_diffusion_oscillation_contraction",
+            "prior_module": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+            "jaccard": 0.5517
+          },
+          {
+            "prior_theorem": "dobrushin_factor_bounds",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "jaccard": 0.5484
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "dobrushin_factor_bounds",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "jaccard": 0.1875
+          },
+          {
+            "prior_theorem": "massart_finite_class_mgf_bound",
+            "prior_module": "SocrateAI/RademacherHoeffdingAndStability.lean",
+            "jaccard": 0.1875
+          },
+          {
+            "prior_theorem": "finset_clipWeight_total_bounds",
+            "prior_module": "SocrateAI/FiniteWeightedConformalShift.lean",
+            "jaccard": 0.1837
+          }
+        ],
+        "pairwise_top1_stmt_skel_jaccard": 0.0847,
+        "shared_proof_pattern": "div_nonneg + div_eq_zero_iff + div_le_div_of_nonneg_right + Finset.sum_le_sum edge-set ceiling",
+        "neighbour_19_1_verdict": "genuinely different",
+        "neighbour_19_1_concrete_reading": "Top-1 statement match is `jsDiv_symm_and_nonneg` (`0.5714`, `PersistentHomologyAndPACBayes.lean`, pairwise skel Jaccard `0.0847`), sharing generic `Finset`/real-inequality syntax; `finset_ollivier_ratio_le_one` (Ollivier, Y. (2009), Journal of Functional Analysis 256(3), 810-864) establishes pointwise ceiling ollivierKappa <= 1, zero-transport equality iff, transport-cap lower bound 1 - upperCap/d, and finite-sum mean ceiling <= 1."
+      },
+      {
+        "name": "finset_ollivier_ratio_pos_iff_lt",
+        "classification": "substantive_independent",
+        "proof_lines": 28,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "literature_reference": "Ollivier, Y. (2009), Journal of Functional Analysis 256(3), 810-864",
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "notch1_only_equilibrium_iff",
+            "prior_module": "SocrateAI/CompetitiveExclusion.lean",
+            "jaccard": 0.6364
+          },
+          {
+            "prior_theorem": "zero_wildtype_edge_exclusion",
+            "prior_module": "SocrateAI/CompetitiveExclusion.lean",
+            "jaccard": 0.625
+          },
+          {
+            "prior_theorem": "predictiveInteraction_strict_iff_treated_gap_gt_control_gap",
+            "prior_module": "SocrateAI/AgirResponseAndAttribution.lean",
+            "jaccard": 0.5556
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "finset_wcp_cdf_threshold_unattainable_iff",
+            "prior_module": "SocrateAI/FiniteWeightedConformalShift.lean",
+            "jaccard": 0.3529
+          },
+          {
+            "prior_theorem": "effDim_rank_one_eq_one",
+            "prior_module": "SocrateAI/ConformalAndEffectiveDimension.lean",
+            "jaccard": 0.2759
+          },
+          {
+            "prior_theorem": "finset_crc_vacuous_below_min_calib_size",
+            "prior_module": "SocrateAI/FiniteConformalRiskControl.lean",
+            "jaccard": 0.2647
+          }
+        ],
+        "pairwise_top1_stmt_skel_jaccard": 0.119,
+        "shared_proof_pattern": "div_lt_iff₀ + div_eq_iff + lt_div_iff₀ exact three-way sign trichotomy on 1 - w/d",
+        "neighbour_19_1_verdict": "genuinely different",
+        "neighbour_19_1_concrete_reading": "Top-1 statement match is `notch1_only_equilibrium_iff` (`0.6364`, `CompetitiveExclusion.lean`, pairwise skel Jaccard `0.1190`), sharing generic `Finset`/real-inequality syntax; `finset_ollivier_ratio_pos_iff_lt` (Ollivier, Y. (2009), Journal of Functional Analysis 256(3), 810-864) establishes exact three-way sign trichotomy for ollivierKappa (positive iff w < d, zero iff w = d, negative iff d < w)."
+      },
+      {
+        "name": "finset_ollivier_ratio_contraction_mul",
+        "classification": "substantive_independent",
+        "proof_lines": 14,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "literature_reference": "Ollivier, Y. (2009), Journal of Functional Analysis 256(3), 810-864",
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "notch1_only_equilibrium_iff",
+            "prior_module": "SocrateAI/CompetitiveExclusion.lean",
+            "jaccard": 0.6429
+          },
+          {
+            "prior_theorem": "fenchel_young_kl_ineq",
+            "prior_module": "SocrateAI/FDivergenceAndLeCamDuality.lean",
+            "jaccard": 0.6111
+          },
+          {
+            "prior_theorem": "bh_threshold_bounds_unit_rank",
+            "prior_module": "SocrateAI/DemeaningAnovaAndFdrBounds.lean",
+            "jaccard": 0.5714
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "dualModel_nonidentifiable_exists_distinct",
+            "prior_module": "SocrateAI/IdentifiabilityCerts.lean",
+            "jaccard": 0.35
+          },
+          {
+            "prior_theorem": "finset_crc_adjusted_emp_threshold_iff",
+            "prior_module": "SocrateAI/FiniteConformalRiskControl.lean",
+            "jaccard": 0.3125
+          },
+          {
+            "prior_theorem": "finset_mondrian_rank_nonvacuous_iff",
+            "prior_module": "SocrateAI/FiniteMondrianGroupConformal.lean",
+            "jaccard": 0.2857
+          }
+        ],
+        "pairwise_top1_stmt_skel_jaccard": 0.1667,
+        "shared_proof_pattern": "div_le_iff₀ + field_simp/ring bidirectional contraction equivalence and exact residual gap",
+        "neighbour_19_1_verdict": "genuinely different",
+        "neighbour_19_1_concrete_reading": "Top-1 statement match is `notch1_only_equilibrium_iff` (`0.6429`, `CompetitiveExclusion.lean`, pairwise skel Jaccard `0.1667`), sharing generic `Finset`/real-inequality syntax; `finset_ollivier_ratio_contraction_mul` (Ollivier, Y. (2009), Journal of Functional Analysis 256(3), 810-864) establishes exact equivalence kappa <= ollivierKappa w d <-> w <= (1 - kappa) * d with exact gap identity d * (ollivierKappa w d - kappa)."
+      },
+      {
+        "name": "finset_ollivier_ratio_iter_contraction",
+        "classification": "substantive_independent",
+        "proof_lines": 15,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "literature_reference": "Ollivier, Y. (2009), Journal of Functional Analysis 256(3), 810-864 (Prop. 20)",
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "nat_aci_rec_total_abs_move_bound",
+            "prior_module": "SocrateAI/FiniteOnlineACIRecurrenceDrift.lean",
+            "jaccard": 0.4783
+          },
+          {
+            "prior_theorem": "ridge_shrinkage_norm_and_residual_bounds",
+            "prior_module": "SocrateAI/SpectralPerturbationAndRKHS.lean",
+            "jaccard": 0.4643
+          },
+          {
+            "prior_theorem": "nat_aci_rec_trajectory_invariant_band",
+            "prior_module": "SocrateAI/FiniteOnlineACIRecurrenceDrift.lean",
+            "jaccard": 0.4583
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "nat_aci_rec_telescope_sum_identity",
+            "prior_module": "SocrateAI/FiniteOnlineACIRecurrenceDrift.lean",
+            "jaccard": 0.2
+          },
+          {
+            "prior_theorem": "nat_aci_rec_init_shift_equivariant",
+            "prior_module": "SocrateAI/FiniteOnlineACIRecurrenceDrift.lean",
+            "jaccard": 0.1875
+          },
+          {
+            "prior_theorem": "nat_aci_rec_zero_step_invariant",
+            "prior_module": "SocrateAI/FiniteOnlineACIRecurrenceDrift.lean",
+            "jaccard": 0.1875
+          }
+        ],
+        "pairwise_top1_stmt_skel_jaccard": 0.0893,
+        "shared_proof_pattern": "Nat induction + composition with contraction equivalence (#3) + pow_succ' geometric decay",
+        "neighbour_19_1_verdict": "genuinely different",
+        "neighbour_19_1_concrete_reading": "Top-1 statement match is `nat_aci_rec_total_abs_move_bound` (`0.4783`, `FiniteOnlineACIRecurrenceDrift.lean`, pairwise skel Jaccard `0.0893`), sharing generic `Finset`/real-inequality syntax; `finset_ollivier_ratio_iter_contraction` (Ollivier, Y. (2009), Journal of Functional Analysis 256(3), 810-864 (Prop. 20)) establishes iterative geometric contraction u n <= (1 - kappa)^n * u 0 by induction on n : Nat from per-step Ollivier ratio lower bounds."
+      },
+      {
+        "name": "finset_ricci_flow_update_shrinks_of_pos",
+        "classification": "substantive_independent",
+        "proof_lines": 12,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "literature_reference": "Ni et al. (2019), Scientific Reports 9, 9984; Baptista et al. (2024), Nature Communications 15, 2258",
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "lineageMixture_dilutes_target_effect",
+            "prior_module": "SocrateAI/ProteomicsAndLineageStratification.lean",
+            "jaccard": 0.5833
+          },
+          {
+            "prior_theorem": "bayesPosteriorOdds_strict_gt_prior_of_lr_gt_one",
+            "prior_module": "SocrateAI/AgirResponseAndAttribution.lean",
+            "jaccard": 0.5
+          },
+          {
+            "prior_theorem": "bh_threshold_bounds_unit_rank",
+            "prior_module": "SocrateAI/DemeaningAnovaAndFdrBounds.lean",
+            "jaccard": 0.5
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "embryonic_purifying_selection_reduces_freq",
+            "prior_module": "SocrateAI/GeneticsAncestryPGx.lean",
+            "jaccard": 0.3889
+          },
+          {
+            "prior_theorem": "f2v2_convex_lower_bound",
+            "prior_module": "SocrateAI/CEGIS_GateSoundness.lean",
+            "jaccard": 0.375
+          },
+          {
+            "prior_theorem": "suppression_strictAnti_in_N",
+            "prior_module": "SocrateAI/CompetitiveExclusion.lean",
+            "jaccard": 0.375
+          }
+        ],
+        "pairwise_top1_stmt_skel_jaccard": 0.2667,
+        "shared_proof_pattern": "mul_pos + nlinarith + ring strict contraction with positivity preservation under eta * kappa < 1",
+        "neighbour_19_1_verdict": "genuinely different",
+        "neighbour_19_1_concrete_reading": "Top-1 statement match is `lineageMixture_dilutes_target_effect` (`0.5833`, `ProteomicsAndLineageStratification.lean`, pairwise skel Jaccard `0.2667`), sharing generic `Finset`/real-inequality syntax; `finset_ricci_flow_update_shrinks_of_pos` (Ni et al. (2019), Scientific Reports 9, 9984; Baptista et al. (2024), Nature Communications 15, 2258) shows positive curvature strictly contracts positive edge lengths under discrete Ricci flow while preserving strict positivity."
+      },
+      {
+        "name": "finset_ricci_flow_update_stretches_of_neg",
+        "classification": "short_lemma_or_corollary",
+        "proof_lines": 8,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "literature_reference": "Ni et al. (2019), Scientific Reports 9, 9984; Baptista et al. (2024), Nature Communications 15, 2258",
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "lineageMixture_dilutes_target_effect",
+            "prior_module": "SocrateAI/ProteomicsAndLineageStratification.lean",
+            "jaccard": 0.4615
+          },
+          {
+            "prior_theorem": "bonferroni_scaled_sum_eq_alpha",
+            "prior_module": "SocrateAI/DemeaningAnovaAndFdrBounds.lean",
+            "jaccard": 0.4286
+          },
+          {
+            "prior_theorem": "stromal_checkpoint_synergy_excess",
+            "prior_module": "SocrateAI/KnownAnswerBenchmarks.lean",
+            "jaccard": 0.4286
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "embryonic_purifying_selection_reduces_freq",
+            "prior_module": "SocrateAI/GeneticsAncestryPGx.lean",
+            "jaccard": 0.2941
+          },
+          {
+            "prior_theorem": "h47_pos",
+            "prior_module": "SocrateAI/FibonacciTop3.lean",
+            "jaccard": 0.2857
+          },
+          {
+            "prior_theorem": "h73_pos",
+            "prior_module": "SocrateAI/FibonacciTop3.lean",
+            "jaccard": 0.2857
+          }
+        ],
+        "pairwise_top1_stmt_skel_jaccard": 0.1429,
+        "shared_proof_pattern": "8-line sign-dual corollary of #5 via mul_neg_of_pos_of_neg + nlinarith + ring",
+        "neighbour_19_1_verdict": "corollary",
+        "neighbour_19_1_concrete_reading": "Top-1 statement match is `lineageMixture_dilutes_target_effect` (`0.4615`, `ProteomicsAndLineageStratification.lean`, pairwise skel Jaccard `0.1429`), sharing generic `Finset`/real-inequality syntax; `finset_ricci_flow_update_stretches_of_neg` (Ni et al. (2019), Scientific Reports 9, 9984; Baptista et al. (2024), Nature Communications 15, 2258) 8-line sign-dual corollary showing negative curvature strictly stretches positive edge lengths by eta * (-kappa) * d."
+      },
+      {
+        "name": "finset_ricci_flow_gap_expansion",
+        "classification": "substantive_independent",
+        "proof_lines": 16,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "literature_reference": "Ni et al. (2019), Scientific Reports 9, 9984; Baptista et al. (2024), Nature Communications 15, 2258",
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "metaAuroc_twoCohort_convex_bounds",
+            "prior_module": "SocrateAI/ProteomicsAndLineageStratification.lean",
+            "jaccard": 0.5
+          },
+          {
+            "prior_theorem": "pooledCrossConsortium_pos_and_bounded",
+            "prior_module": "SocrateAI/NonTcgaReplicationAndMetabolic.lean",
+            "jaccard": 0.5
+          },
+          {
+            "prior_theorem": "ezh2Suppression_lowers_antigen_presentation",
+            "prior_module": "SocrateAI/StratifiedSimpsonAndClockInvariants.lean",
+            "jaccard": 0.4211
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "invasion_barrier_suppression",
+            "prior_module": "SocrateAI/CompetitiveExclusion.lean",
+            "jaccard": 0.2381
+          },
+          {
+            "prior_theorem": "suppression_strictAnti_in_N",
+            "prior_module": "SocrateAI/CompetitiveExclusion.lean",
+            "jaccard": 0.2273
+          },
+          {
+            "prior_theorem": "burdenClock_pos",
+            "prior_module": "SocrateAI/U1ab_Clock.lean",
+            "jaccard": 0.2174
+          }
+        ],
+        "pairwise_top1_stmt_skel_jaccard": 0.08,
+        "shared_proof_pattern": "exact algebraic gap decomposition + mul_nonneg showing strict bridge-vs-community separation increment",
+        "neighbour_19_1_verdict": "genuinely different",
+        "neighbour_19_1_concrete_reading": "Top-1 statement match is `metaAuroc_twoCohort_convex_bounds` (`0.5000`, `ProteomicsAndLineageStratification.lean`, pairwise skel Jaccard `0.0800`), sharing generic `Finset`/real-inequality syntax; `finset_ricci_flow_gap_expansion` (Ni et al. (2019), Scientific Reports 9, 9984; Baptista et al. (2024), Nature Communications 15, 2258) establishes strict community-bridge gap expansion >= d_pos * eta * (kappa_pos - kappa_neg) > 0 under one Ricci flow step."
+      },
+      {
+        "name": "finset_ricci_flow_normalized_mean_eq_one",
+        "classification": "substantive_independent",
+        "proof_lines": 24,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "literature_reference": "Ni et al. (2019), Scientific Reports 9, 9984",
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "csiszarKL_eq_discKL_of_equal_mass",
+            "prior_module": "SocrateAI/FDivergenceAndLeCamDuality.lean",
+            "jaccard": 0.5172
+          },
+          {
+            "prior_theorem": "jsDiv_symm_and_nonneg",
+            "prior_module": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+            "jaccard": 0.5172
+          },
+          {
+            "prior_theorem": "convex_diffusion_max_principle",
+            "prior_module": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+            "jaccard": 0.5
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "finset_wcp_scale_invariance",
+            "prior_module": "SocrateAI/FiniteWeightedConformalShift.lean",
+            "jaccard": 0.2308
+          },
+          {
+            "prior_theorem": "effDim_uniform_eq_card",
+            "prior_module": "SocrateAI/ConformalAndEffectiveDimension.lean",
+            "jaccard": 0.22
+          },
+          {
+            "prior_theorem": "finset_wcp_uniform_weights_reduction",
+            "prior_module": "SocrateAI/FiniteWeightedConformalShift.lean",
+            "jaccard": 0.2097
+          }
+        ],
+        "pairwise_top1_stmt_skel_jaccard": 0.1509,
+        "shared_proof_pattern": "div_eq_mul_inv + Finset.sum_mul + Finset.mul_sum + mul_inv_cancel₀ volume conservation & positive scale invariance",
+        "neighbour_19_1_verdict": "genuinely different",
+        "neighbour_19_1_concrete_reading": "Top-1 statement match is `csiszarKL_eq_discKL_of_equal_mass` (`0.5172`, `FDivergenceAndLeCamDuality.lean`, pairwise skel Jaccard `0.1509`), sharing generic `Finset`/real-inequality syntax; `finset_ricci_flow_normalized_mean_eq_one` (Ni et al. (2019), Scientific Reports 9, 9984) establishes exact total weight |E|, unit arithmetic mean 1, and positive rescaling invariance for normalized discrete Ricci flow."
+      },
+      {
+        "name": "finset_augmented_forman_neg_iff",
+        "classification": "substantive_independent",
+        "proof_lines": 16,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "literature_reference": "Samal, Sreejith, Gu, Liu, Saucan & Jost (2018), Scientific Reports 8, 8650 (1D base: Sreejith et al. 2016, JSTAT 2016(6), 063206)",
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "ridgeObj_unique_minimizer_of_pos_lam",
+            "prior_module": "SocrateAI/SpectralPerturbationAndRKHS.lean",
+            "jaccard": 0.5625
+          },
+          {
+            "prior_theorem": "ridge_shrinkage_norm_and_residual_bounds",
+            "prior_module": "SocrateAI/SpectralPerturbationAndRKHS.lean",
+            "jaccard": 0.5
+          },
+          {
+            "prior_theorem": "ridge_optimal_value_and_norm_mono_in_lam",
+            "prior_module": "SocrateAI/SpectralPerturbationAndRKHS.lean",
+            "jaccard": 0.4857
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "ols_residual_orthogonality_iff",
+            "prior_module": "SocrateAI/VarianceMatchedResidualAndTruncationBounds.lean",
+            "jaccard": 0.2581
+          },
+          {
+            "prior_theorem": "dualModel_nonidentifiable_exists_distinct",
+            "prior_module": "SocrateAI/IdentifiabilityCerts.lean",
+            "jaccard": 0.25
+          },
+          {
+            "prior_theorem": "sublevel_interleaving_inclusion",
+            "prior_module": "SocrateAI/SimplicialFiltrationAndBottleneckBounds.lean",
+            "jaccard": 0.2414
+          }
+        ],
+        "pairwise_top1_stmt_skel_jaccard": 0.1071,
+        "shared_proof_pattern": "linear threshold equivalence + Finset.sum_add_distrib / sum_sub_distrib / sum_const edge-set decomposition",
+        "neighbour_19_1_verdict": "genuinely different",
+        "neighbour_19_1_concrete_reading": "Top-1 statement match is `ridgeObj_unique_minimizer_of_pos_lam` (`0.5625`, `SpectralPerturbationAndRKHS.lean`, pairwise skel Jaccard `0.1071`), sharing generic `Finset`/real-inequality syntax; `finset_augmented_forman_neg_iff` (Samal, Sreejith, Gu, Liu, Saucan & Jost (2018), Scientific Reports 8, 8650 (1D base: Sreejith et al. 2016, JSTAT 2016(6), 063206)) establishes exact negativity/non-negativity threshold 4 + 3*tri < d_u + d_v and finite-sum total 2D triangle-augmented Forman decomposition."
+      },
+      {
+        "name": "finset_augmented_forman_triangle_shift",
+        "classification": "substantive_independent",
+        "proof_lines": 24,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "literature_reference": "Samal, Sreejith, Gu, Liu, Saucan & Jost (2018), Scientific Reports 8, 8650 (1D base: Sreejith et al. 2016, JSTAT 2016(6), 063206)",
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "convex_diffusion_oscillation_contraction",
+            "prior_module": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+            "jaccard": 0.5714
+          },
+          {
+            "prior_theorem": "ridgeObj_unique_minimizer_of_pos_lam",
+            "prior_module": "SocrateAI/SpectralPerturbationAndRKHS.lean",
+            "jaccard": 0.5484
+          },
+          {
+            "prior_theorem": "opResidualSq_nonneg_and_zero_of_eigenpair",
+            "prior_module": "SocrateAI/SpectralPerturbationAndRKHS.lean",
+            "jaccard": 0.5357
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "variance_matched_zero_iff_norm_zero",
+            "prior_module": "SocrateAI/VarianceMatchedResidualAndTruncationBounds.lean",
+            "jaccard": 0.3333
+          },
+          {
+            "prior_theorem": "ols_residual_orthogonality_iff",
+            "prior_module": "SocrateAI/VarianceMatchedResidualAndTruncationBounds.lean",
+            "jaccard": 0.3226
+          },
+          {
+            "prior_theorem": "finset_paired_energy_expansion",
+            "prior_module": "SocrateAI/PairedWilcoxonAndExhaustionBounds.lean",
+            "jaccard": 0.3077
+          }
+        ],
+        "pairwise_top1_stmt_skel_jaccard": 0.0682,
+        "shared_proof_pattern": "Finset.sum_congr + Finset.sum_add_distrib + Finset.sum_sub_distrib + Finset.mul_sum triangle-augmentation shift",
+        "neighbour_19_1_verdict": "genuinely different",
+        "neighbour_19_1_concrete_reading": "Top-1 statement match is `convex_diffusion_oscillation_contraction` (`0.5714`, `GraphLaplacianAndHodgeBoundary.lean`, pairwise skel Jaccard `0.0682`), sharing generic `Finset`/real-inequality syntax; `finset_augmented_forman_triangle_shift` (Samal, Sreejith, Gu, Liu, Saucan & Jost (2018), Scientific Reports 8, 8650 (1D base: Sreejith et al. 2016, JSTAT 2016(6), 063206)) establishes exact +3 * sum(addTri) triangle-augmentation shift and exact excess 3 * sum(tri) over 1D triangle-free Forman curvature."
+      },
+      {
+        "name": "finset_directed_forman_nonpos_iff",
+        "classification": "short_lemma_or_corollary",
+        "proof_lines": 10,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "literature_reference": "Sreejith, R. P., Jost, J., Saucan, E., & Samal, A. (2017), Chaos, Solitons & Fractals / arXiv:1605.04662",
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "notch1_only_equilibrium_iff",
+            "prior_module": "SocrateAI/CompetitiveExclusion.lean",
+            "jaccard": 0.6
+          },
+          {
+            "prior_theorem": "nat_aci_rec_bounded_err_step_trap",
+            "prior_module": "SocrateAI/FiniteOnlineACIRecurrenceDrift.lean",
+            "jaccard": 0.45
+          },
+          {
+            "prior_theorem": "fenchel_young_kl_ineq",
+            "prior_module": "SocrateAI/FDivergenceAndLeCamDuality.lean",
+            "jaccard": 0.4286
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "opResidualSq_nonneg_and_zero_of_eigenpair",
+            "prior_module": "SocrateAI/SpectralPerturbationAndRKHS.lean",
+            "jaccard": 0.2143
+          },
+          {
+            "prior_theorem": "ols_residual_orthogonality_iff",
+            "prior_module": "SocrateAI/VarianceMatchedResidualAndTruncationBounds.lean",
+            "jaccard": 0.2069
+          },
+          {
+            "prior_theorem": "dualModel_nonidentifiable_exists_distinct",
+            "prior_module": "SocrateAI/IdentifiabilityCerts.lean",
+            "jaccard": 0.1923
+          }
+        ],
+        "pairwise_top1_stmt_skel_jaccard": 0.15,
+        "shared_proof_pattern": "10-line linear inequality equivalence on 2 - in_u - out_v with chain-edge zero iff (in_u = 1 and out_v = 1)",
+        "neighbour_19_1_verdict": "corollary",
+        "neighbour_19_1_concrete_reading": "Top-1 statement match is `notch1_only_equilibrium_iff` (`0.6000`, `CompetitiveExclusion.lean`, pairwise skel Jaccard `0.1500`), sharing generic `Finset`/real-inequality syntax; `finset_directed_forman_nonpos_iff` (Sreejith, R. P., Jost, J., Saucan, E., & Samal, A. (2017), Chaos, Solitons & Fractals / arXiv:1605.04662) 10-line linear characterization of directed Forman non-positivity (2 <= in_u + out_v) and zero-curvature directed chain edges."
+      },
+      {
+        "name": "finset_balanced_forman_zero_tri_nonpos",
+        "classification": "substantive_independent",
+        "proof_lines": 27,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "literature_reference": "Topping et al. (2022), ICLR 2022 (Def. 1)",
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "crossModality_min_le_avg_le_max",
+            "prior_module": "SocrateAI/ProteomicsAndLineageStratification.lean",
+            "jaccard": 0.5833
+          },
+          {
+            "prior_theorem": "notch1_only_equilibrium_iff",
+            "prior_module": "SocrateAI/CompetitiveExclusion.lean",
+            "jaccard": 0.5714
+          },
+          {
+            "prior_theorem": "exact_additivity_iff_interaction_zero",
+            "prior_module": "SocrateAI/MantelHaenszelAndGlobalFdrBounds.lean",
+            "jaccard": 0.5385
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "dualModel_nonidentifiable_exists_distinct",
+            "prior_module": "SocrateAI/IdentifiabilityCerts.lean",
+            "jaccard": 0.2424
+          },
+          {
+            "prior_theorem": "bh_threshold_bounds_unit_rank",
+            "prior_module": "SocrateAI/DemeaningAnovaAndFdrBounds.lean",
+            "jaccard": 0.2286
+          },
+          {
+            "prior_theorem": "finset_wcp_cdf_threshold_unattainable_iff",
+            "prior_module": "SocrateAI/FiniteWeightedConformalShift.lean",
+            "jaccard": 0.1957
+          }
+        ],
+        "pairwise_top1_stmt_skel_jaccard": 0.0526,
+        "shared_proof_pattern": "div_le_one + div_eq_iff exact non-positivity and zero-equality iff (d_u = 2 and d_v = 2) for triangle-free Balanced Forman",
+        "neighbour_19_1_verdict": "genuinely different",
+        "neighbour_19_1_concrete_reading": "Top-1 statement match is `crossModality_min_le_avg_le_max` (`0.5833`, `ProteomicsAndLineageStratification.lean`, pairwise skel Jaccard `0.0526`), sharing generic `Finset`/real-inequality syntax; `finset_balanced_forman_zero_tri_nonpos` (Topping et al. (2022), ICLR 2022 (Def. 1)) establishes non-positivity of triangle-free Balanced Forman curvature (Def. 1) for d_u, d_v >= 2 with exact zero characterization at (2, 2)."
+      },
+      {
+        "name": "finset_balanced_forman_deg6_tri2_eq_neg_third",
+        "classification": "short_lemma_or_corollary",
+        "proof_lines": 11,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "literature_reference": "Topping et al. (2022), ICLR 2022 (Def. 1) — algebraic evaluation of Def. 1",
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "bistable_growth_gap_exact",
+            "prior_module": "SocrateAI/F8_JacobianStability.lean",
+            "jaccard": 0.4348
+          },
+          {
+            "prior_theorem": "dualModel_nonidentifiable_scaling",
+            "prior_module": "SocrateAI/IdentifiabilityCerts.lean",
+            "jaccard": 0.4348
+          },
+          {
+            "prior_theorem": "nat_aci_rec_avg_err_abs_drift_bound",
+            "prior_module": "SocrateAI/FiniteOnlineACIRecurrenceDrift.lean",
+            "jaccard": 0.4333
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "dualModel_nonidentifiable_exists_distinct",
+            "prior_module": "SocrateAI/IdentifiabilityCerts.lean",
+            "jaccard": 0.3158
+          },
+          {
+            "prior_theorem": "finset_crc_new_point_le_aug_risk",
+            "prior_module": "SocrateAI/FiniteConformalRiskControl.lean",
+            "jaccard": 0.2692
+          },
+          {
+            "prior_theorem": "finset_crc_aug_excess_identity",
+            "prior_module": "SocrateAI/FiniteConformalRiskControl.lean",
+            "jaccard": 0.2609
+          }
+        ],
+        "pairwise_top1_stmt_skel_jaccard": 0.15,
+        "shared_proof_pattern": "11-line direct algebraic simplification (max_self + min_self + field_simp/ring) of Def. 1 to (4 + 3*t)/d - 2 and evaluation at (6, 6, 2) = -1/3 (conservatively classified corollary)",
+        "neighbour_19_1_verdict": "corollary",
+        "neighbour_19_1_concrete_reading": "Top-1 statement match is `bistable_growth_gap_exact` (`0.4348`, `F8_JacobianStability.lean`, pairwise skel Jaccard `0.1500`), sharing generic `Finset`/real-inequality syntax; `finset_balanced_forman_deg6_tri2_eq_neg_third` (Topping et al. (2022), ICLR 2022 (Def. 1) — algebraic evaluation of Def. 1) conservatively classified corollary simplifying equal-degree Def. 1 to (4 + 3*t)/d - 2 and evaluating balancedFormanTri 6 6 2 = -1/3."
+      },
+      {
+        "name": "finset_balanced_forman_deg5_gt_deg6",
+        "classification": "substantive_independent",
+        "proof_lines": 23,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "literature_reference": "Topping et al. (2022), ICLR 2022 (Def. 1) — algebraic evaluation of Def. 1",
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "h47_bounds_on_genotype_domain",
+            "prior_module": "SocrateAI/FibonacciTop3.lean",
+            "jaccard": 0.3529
+          },
+          {
+            "prior_theorem": "auroc_excess_over_chance_bounds",
+            "prior_module": "SocrateAI/PanCancerEpigeneticImmuneCompass.lean",
+            "jaccard": 0.3333
+          },
+          {
+            "prior_theorem": "h38_michaelis_strict_mono_and_bounded",
+            "prior_module": "SocrateAI/EmpiricalFalsificationBridge.lean",
+            "jaccard": 0.3333
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "nat_aci_rec_clip_step_nonexpansive",
+            "prior_module": "SocrateAI/FiniteOnlineACIRecurrenceDrift.lean",
+            "jaccard": 0.2174
+          },
+          {
+            "prior_theorem": "dualModel_nonidentifiable_exists_distinct",
+            "prior_module": "SocrateAI/IdentifiabilityCerts.lean",
+            "jaccard": 0.1935
+          },
+          {
+            "prior_theorem": "lactateExhaustionIndex_strict_anti_in_cytotoxic",
+            "prior_module": "SocrateAI/NonTcgaReplicationAndMetabolic.lean",
+            "jaccard": 0.1935
+          }
+        ],
+        "pairwise_top1_stmt_skel_jaccard": 0.0645,
+        "shared_proof_pattern": "div_lt_div_of_pos_left strict degree-antitonicity + max_eq_right/min_eq_left mixed (5, 6) evaluation -1/5 > -1/3",
+        "neighbour_19_1_verdict": "genuinely different",
+        "neighbour_19_1_concrete_reading": "Top-1 statement match is `h47_bounds_on_genotype_domain` (`0.3529`, `FibonacciTop3.lean`, pairwise skel Jaccard `0.0645`), sharing generic `Finset`/real-inequality syntax; `finset_balanced_forman_deg5_gt_deg6` (Topping et al. (2022), ICLR 2022 (Def. 1) — algebraic evaluation of Def. 1) establishes strict degree-antitonicity of equal-degree Def. 1 curvature and strict ordering (5, 5) > (6, 6) and (5, 6) > (6, 6) at tri = 2."
+      },
+      {
+        "name": "finset_balanced_forman_deg7_lt_deg6",
+        "classification": "short_lemma_or_corollary",
+        "proof_lines": 13,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "literature_reference": "Topping et al. (2022), ICLR 2022 (Def. 1) — algebraic evaluation of Def. 1",
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "d43_gdc_pilot_sept9_rescued_vs_flat_actb",
+            "prior_module": "SocrateAI/BreakthroughTriadProofs.lean",
+            "jaccard": 0.3529
+          },
+          {
+            "prior_theorem": "bistable_growth_gap_exact",
+            "prior_module": "SocrateAI/F8_JacobianStability.lean",
+            "jaccard": 0.3333
+          },
+          {
+            "prior_theorem": "d40_breast_stroma_parity_honest_gap_lt_tenth",
+            "prior_module": "SocrateAI/PanCancerEpigeneticImmuneCompass.lean",
+            "jaccard": 0.3333
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "nat_aci_rec_clip_step_nonexpansive",
+            "prior_module": "SocrateAI/FiniteOnlineACIRecurrenceDrift.lean",
+            "jaccard": 0.1538
+          },
+          {
+            "prior_theorem": "finset_mondrian_fallback_worst_group_preservation",
+            "prior_module": "SocrateAI/FiniteMondrianGroupConformal.lean",
+            "jaccard": 0.1522
+          },
+          {
+            "prior_theorem": "finset_clipWeight_mono_idempotent_lipschitz",
+            "prior_module": "SocrateAI/FiniteWeightedConformalShift.lean",
+            "jaccard": 0.15
+          }
+        ],
+        "pairwise_top1_stmt_skel_jaccard": 0.0,
+        "shared_proof_pattern": "corollary of #13 (equal-degree closed form) + max_eq_left/min_eq_right evaluating (7, 7) = -4/7 and (7, 6) = -10/21 < -1/3",
+        "neighbour_19_1_verdict": "corollary",
+        "neighbour_19_1_concrete_reading": "Top-1 statement match is `d43_gdc_pilot_sept9_rescued_vs_flat_actb` (`0.3529`, `BreakthroughTriadProofs.lean`, pairwise skel Jaccard `0.0000`), sharing generic `Finset`/real-inequality syntax; `finset_balanced_forman_deg7_lt_deg6` (Topping et al. (2022), ICLR 2022 (Def. 1) — algebraic evaluation of Def. 1) corollary of #13 computing exact degree-7 Balanced Forman evaluations -4/7 and -10/21 strictly below (6, 6, 2) = -1/3."
+      },
+      {
+        "name": "finset_degree_defect_partition_sum_balance",
+        "classification": "substantive_independent",
+        "proof_lines": 21,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "literature_reference": "original_finite_sum_extension (elementary combinatorial 5-6-7 degree-defect partition balance)",
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "skew_flux_total_zero",
+            "prior_module": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+            "jaccard": 0.5833
+          },
+          {
+            "prior_theorem": "discrete_hodge_gradient_divfree_orthogonal",
+            "prior_module": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+            "jaccard": 0.5385
+          },
+          {
+            "prior_theorem": "convex_diffusion_oscillation_contraction",
+            "prior_module": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+            "jaccard": 0.5357
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "within_stratum_pure_confounder_contrast_zero",
+            "prior_module": "SocrateAI/SimplicialFiltrationAndBottleneckBounds.lean",
+            "jaccard": 0.2143
+          },
+          {
+            "prior_theorem": "finset_anova_pythagorean_decomp",
+            "prior_module": "SocrateAI/DemeaningAnovaAndFdrBounds.lean",
+            "jaccard": 0.1892
+          },
+          {
+            "prior_theorem": "finset_wcp_uniform_weights_reduction",
+            "prior_module": "SocrateAI/FiniteWeightedConformalShift.lean",
+            "jaccard": 0.1698
+          }
+        ],
+        "pairwise_top1_stmt_skel_jaccard": 0.1053,
+        "shared_proof_pattern": "Finset.disjoint_union_left + Finset.sum_union + Finset.sum_const + Nat.cast_inj 3-way partition balance",
+        "neighbour_19_1_verdict": "genuinely different",
+        "neighbour_19_1_concrete_reading": "Top-1 statement match is `skew_flux_total_zero` (`0.5833`, `GraphLaplacianAndHodgeBoundary.lean`, pairwise skel Jaccard `0.1053`), sharing generic `Finset`/real-inequality syntax; `finset_degree_defect_partition_sum_balance` (original_finite_sum_extension (elementary combinatorial 5-6-7 degree-defect partition balance)) establishes exact partition sum of (6 - deg v) = |V5| - |V7| over disjoint degree-5/6/7 subsets and zero-sum balance iff |V5| = |V7|."
+      },
+      {
+        "name": "finset_dual_sum_sq_energy_nonneg",
+        "classification": "short_lemma_or_corollary",
+        "proof_lines": 23,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "literature_reference": "original_finite_sum_extension (dual-index finite sum-of-squares energy)",
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "gramKernel_quadForm_eq_sum_sq_nonneg",
+            "prior_module": "SocrateAI/SpectralPerturbationAndRKHS.lean",
+            "jaccard": 0.5
+          },
+          {
+            "prior_theorem": "leCam_tvDist_sq_le_two_hellingerSq",
+            "prior_module": "SocrateAI/FDivergenceAndLeCamDuality.lean",
+            "jaccard": 0.4848
+          },
+          {
+            "prior_theorem": "ridge_shrinkage_norm_and_residual_bounds",
+            "prior_module": "SocrateAI/SpectralPerturbationAndRKHS.lean",
+            "jaccard": 0.4571
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "finset_paired_energy_le_twice_sum",
+            "prior_module": "SocrateAI/PairedWilcoxonAndExhaustionBounds.lean",
+            "jaccard": 0.2432
+          },
+          {
+            "prior_theorem": "gramKernel_quadForm_eq_sum_sq_nonneg",
+            "prior_module": "SocrateAI/SpectralPerturbationAndRKHS.lean",
+            "jaccard": 0.2286
+          },
+          {
+            "prior_theorem": "ols_residual_orthogonality_iff",
+            "prior_module": "SocrateAI/VarianceMatchedResidualAndTruncationBounds.lean",
+            "jaccard": 0.2121
+          }
+        ],
+        "pairwise_top1_stmt_skel_jaccard": 0.2286,
+        "shared_proof_pattern": "sum of non-negative squares (Finset.sum_nonneg + sq_nonneg + mul_pow + Real.sq_sqrt) on dual finite index sets (classified corollary under 19-1)",
+        "neighbour_19_1_verdict": "corollary",
+        "neighbour_19_1_concrete_reading": "Top-1 statement match is `gramKernel_quadForm_eq_sum_sq_nonneg` (`0.5000`, `SpectralPerturbationAndRKHS.lean`, pairwise skel Jaccard `0.2286`), sharing generic `Finset`/real-inequality syntax; `finset_dual_sum_sq_energy_nonneg` (original_finite_sum_extension (dual-index finite sum-of-squares energy)) conservatively classified corollary under 19-1 establishing non-negativity, sqrt recovery, component domination, and quadratic scaling of dualSumSqEnergy."
+      },
+      {
+        "name": "finset_dual_sum_sq_energy_zero_iff",
+        "classification": "short_lemma_or_corollary",
+        "proof_lines": 42,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "literature_reference": "original_finite_sum_extension (dual-index finite sum-of-squares zero characterization)",
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "effDim_rank_one_eq_one",
+            "prior_module": "SocrateAI/ConformalAndEffectiveDimension.lean",
+            "jaccard": 0.4839
+          },
+          {
+            "prior_theorem": "finset_edge_restr_energy_zero_iff_consistent",
+            "prior_module": "SocrateAI/FiniteEdgeSheafDirichletStability.lean",
+            "jaccard": 0.4194
+          },
+          {
+            "prior_theorem": "sheafEnergy_zero_iff_harmonic_on_pos",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "jaccard": 0.4194
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "ridgeObj_unique_minimizer_of_pos_lam",
+            "prior_module": "SocrateAI/SpectralPerturbationAndRKHS.lean",
+            "jaccard": 0.1967
+          },
+          {
+            "prior_theorem": "opResidualSq_nonneg_and_zero_of_eigenpair",
+            "prior_module": "SocrateAI/SpectralPerturbationAndRKHS.lean",
+            "jaccard": 0.1951
+          },
+          {
+            "prior_theorem": "finset_edge_restr_energy_zero_iff_consistent",
+            "prior_module": "SocrateAI/FiniteEdgeSheafDirichletStability.lean",
+            "jaccard": 0.1837
+          }
+        ],
+        "pairwise_top1_stmt_skel_jaccard": 0.1087,
+        "shared_proof_pattern": "sum of non-negative squares zero-iff (Finset.sum_eq_zero_iff_of_nonneg + sq_eq_zero_iff + Finset.add_sum_erase) on dual finite index sets (classified corollary under 19-1)",
+        "neighbour_19_1_verdict": "corollary",
+        "neighbour_19_1_concrete_reading": "Top-1 statement match is `effDim_rank_one_eq_one` (`0.4839`, `ConformalAndEffectiveDimension.lean`, pairwise skel Jaccard `0.1087`), sharing generic `Finset`/real-inequality syntax; `finset_dual_sum_sq_energy_zero_iff` (original_finite_sum_extension (dual-index finite sum-of-squares zero characterization)) conservatively classified corollary under 19-1 characterizing zero dualSumSqEnergy iff both functions vanish on their Finset domains with strict witness positivity."
+      },
+      {
+        "name": "finset_mobius_2d_cell_reconstruction",
+        "classification": "substantive_independent",
+        "proof_lines": 26,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "literature_reference": "Loiseaux, D., Scoccola, L., Carriere, M., Botnan, M. B., & Oudot, S. (2023), NeurIPS 2023 (arXiv:2306.03801)",
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "skew_flux_total_zero",
+            "prior_module": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+            "jaccard": 0.4762
+          },
+          {
+            "prior_theorem": "hellingerSq_eq_one_sub_bhatt",
+            "prior_module": "SocrateAI/FDivergenceAndLeCamDuality.lean",
+            "jaccard": 0.4583
+          },
+          {
+            "prior_theorem": "iterMatVec_preserves_bounds",
+            "prior_module": "SocrateAI/CellularSheafAndStrictContraction.lean",
+            "jaccard": 0.4583
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "alternating_boundary_telescope",
+            "prior_module": "SocrateAI/SimplicialFiltrationAndBottleneckBounds.lean",
+            "jaccard": 0.2941
+          },
+          {
+            "prior_theorem": "nat_aci_rec_init_shift_equivariant",
+            "prior_module": "SocrateAI/FiniteOnlineACIRecurrenceDrift.lean",
+            "jaccard": 0.2857
+          },
+          {
+            "prior_theorem": "nat_aci_rec_zero_step_invariant",
+            "prior_module": "SocrateAI/FiniteOnlineACIRecurrenceDrift.lean",
+            "jaccard": 0.2857
+          }
+        ],
+        "pairwise_top1_stmt_skel_jaccard": 0.0714,
+        "shared_proof_pattern": "nested Nat double induction + Finset.sum_range_succ + push_cast 2D discrete Mobius inclusion-exclusion telescoping",
+        "neighbour_19_1_verdict": "genuinely different",
+        "neighbour_19_1_concrete_reading": "Top-1 statement match is `skew_flux_total_zero` (`0.4762`, `GraphLaplacianAndHodgeBoundary.lean`, pairwise skel Jaccard `0.0714`), sharing generic `Finset`/real-inequality syntax; `finset_mobius_2d_cell_reconstruction` (Loiseaux, D., Scoccola, L., Carriere, M., Botnan, M. B., & Oudot, S. (2023), NeurIPS 2023 (arXiv:2306.03801)) establishes exact 2D discrete Mobius signed-barcode reconstruction over Finset.range m x Finset.range n via nested double induction."
+      },
+      {
+        "name": "finset_nonneg_diff_excess_sum",
+        "classification": "short_lemma_or_corollary",
+        "proof_lines": 20,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "literature_reference": "original_finite_sum_extension (non-negative finite-sum pointwise difference excess)",
+        "top3_statement_matches": [
+          {
+            "prior_theorem": "effDim_rank_one_eq_one",
+            "prior_module": "SocrateAI/ConformalAndEffectiveDimension.lean",
+            "jaccard": 0.625
+          },
+          {
+            "prior_theorem": "jsDiv_symm_and_nonneg",
+            "prior_module": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+            "jaccard": 0.625
+          },
+          {
+            "prior_theorem": "finset_edge_restr_energy_zero_iff_consistent",
+            "prior_module": "SocrateAI/FiniteEdgeSheafDirichletStability.lean",
+            "jaccard": 0.6087
+          }
+        ],
+        "top3_skeleton_matches": [
+          {
+            "prior_theorem": "effDim_ge_one",
+            "prior_module": "SocrateAI/ConformalAndEffectiveDimension.lean",
+            "jaccard": 0.2973
+          },
+          {
+            "prior_theorem": "finset_edge_restr_energy_zero_iff_consistent",
+            "prior_module": "SocrateAI/FiniteEdgeSheafDirichletStability.lean",
+            "jaccard": 0.2432
+          },
+          {
+            "prior_theorem": "dualModel_nonidentifiable_exists_distinct",
+            "prior_module": "SocrateAI/IdentifiabilityCerts.lean",
+            "jaccard": 0.2143
+          }
+        ],
+        "pairwise_top1_stmt_skel_jaccard": 0.1471,
+        "shared_proof_pattern": "sum of non-negative terms (Finset.sum_nonneg + Finset.sum_eq_zero_iff_of_nonneg + Finset.add_sum_erase) on finite index set (classified corollary under 19-1)",
+        "neighbour_19_1_verdict": "corollary",
+        "neighbour_19_1_concrete_reading": "Top-1 statement match is `effDim_rank_one_eq_one` (`0.6250`, `ConformalAndEffectiveDimension.lean`, pairwise skel Jaccard `0.1471`), sharing generic `Finset`/real-inequality syntax; `finset_nonneg_diff_excess_sum` (original_finite_sum_extension (non-negative finite-sum pointwise difference excess)) conservatively classified corollary under 19-1 establishing non-negativity, zero-excess rigidity, and strict positivity on any strict-excess site for finsetDiffExcess."
+      }
+    ]
+  },
+  "kernel_controls": [
+    {
+      "control_id": "KC1_reject_deliberate_sorry_axiom",
+      "description": "Verify Lean kernel emits sorryAx on a deliberate placeholder proof",
+      "expected": "detects_sorryAx",
+      "observed_exit_code": 0,
+      "passed": true
+    },
+    {
+      "control_id": "KC2_reject_reversed_balanced_forman_deg5",
+      "description": "Verify Lean kernel rejects reversed inequality on Balanced Forman Def. 1 degree-5 vs degree-6 evaluation",
+      "expected": "nonzero_exit",
+      "observed_exit_code": 1,
+      "passed": true
+    },
+    {
+      "control_id": "KC3_reject_missing_pos_edge_length_hyp",
+      "description": "Verify Lean kernel rejects Ollivier contraction equivalence when 0 < d is omitted",
+      "expected": "nonzero_exit",
+      "observed_exit_code": 1,
+      "passed": true
+    },
+    {
+      "control_id": "KC4_accept_true_theorem_standard_axioms",
+      "description": "Verify Lean kernel compiles real Module #48 theorem and prints only standard axioms",
+      "expected": "zero_exit_standard_axioms",
+      "observed_exit_code": 0,
+      "passed": true
+    }
+  ],
+  "modules_audit": [
+    {
+      "module_file": "SocrateAI/AgirResponseAndAttribution.lean",
+      "origin_status": "merged_main_d61",
+      "merged_origin_package": "merged_main_d61",
+      "byte_identical_to_prior": true,
+      "sha256": "4f9903778b2ebe46f823c59a8d861c97048f875237a05aa0b513ab87edbfff54",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 2,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 6.043,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/BreakthroughTriadProofs.lean",
+      "origin_status": "merged_main_d45",
+      "merged_origin_package": "merged_main_d45",
+      "byte_identical_to_prior": true,
+      "sha256": "fca9006ad19bfd2a79a45087e60611812022609690b21d668dd43cec1d230467",
+      "public_theorems_and_lemmas_declared": 18,
+      "public_theorems_and_lemmas_checked": 18,
+      "public_definitions_declared": 3,
+      "theorems_declared": 18,
+      "theorems_checked": 18,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.631,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/CEGIS_GateSoundness.lean",
+      "origin_status": "merged_main_d25",
+      "merged_origin_package": "merged_main_d25",
+      "byte_identical_to_prior": true,
+      "sha256": "61318b302af9748c655e4865f0d3e3985024b75287fcdf9b2d0219bc5dfda46d",
+      "public_theorems_and_lemmas_declared": 8,
+      "public_theorems_and_lemmas_checked": 8,
+      "public_definitions_declared": 1,
+      "theorems_declared": 8,
+      "theorems_checked": 8,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.46,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/CellularSheafAndStrictContraction.lean",
+      "origin_status": "merged_main_d101",
+      "merged_origin_package": "merged_main_d101",
+      "byte_identical_to_prior": true,
+      "sha256": "0aaaa270d3d607a14757beb7eb754e87a7a55774d02f7713b08f559e4c360d3d",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 12,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 7.432,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/CompetitiveExclusion.lean",
+      "origin_status": "merged_main_d21",
+      "merged_origin_package": "merged_main_d21",
+      "byte_identical_to_prior": true,
+      "sha256": "396b488686b1534bc7f165f125ea39f432612b9f2a0c0f946ff6a904a84cc2ed",
+      "public_theorems_and_lemmas_declared": 7,
+      "public_theorems_and_lemmas_checked": 7,
+      "public_definitions_declared": 3,
+      "theorems_declared": 7,
+      "theorems_checked": 7,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 1,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.589,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/ConformalAndEffectiveDimension.lean",
+      "origin_status": "merged_main_d105",
+      "merged_origin_package": "merged_main_d105",
+      "byte_identical_to_prior": true,
+      "sha256": "dbb6820e8220d1a1dc0a1219fbbfd89d1ac67f2a267e87af22c1d81398550d97",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 7,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 13.653,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/DemeaningAnovaAndFdrBounds.lean",
+      "origin_status": "merged_main_d69",
+      "merged_origin_package": "merged_main_d69",
+      "byte_identical_to_prior": true,
+      "sha256": "abc15fdec723e49b81cdc433ad50246da5e7bf44d29d7cb046b0f7248459661a",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 1,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.09,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/DisruptiveOncologyFrontiers.lean",
+      "origin_status": "merged_main_d49",
+      "merged_origin_package": "merged_main_d49",
+      "byte_identical_to_prior": true,
+      "sha256": "c3d0f1acb067f1fb748e3b360de94b8ac5ab14d69310fdf0bdad0051f832f144",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 4,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.275,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/EmpiricalFalsificationBridge.lean",
+      "origin_status": "merged_main_d38",
+      "merged_origin_package": "merged_main_d38",
+      "byte_identical_to_prior": true,
+      "sha256": "92418f8df9d8c1b01cbf30aab4d89cbc702c1490b37c841206c8502b10d80c1b",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 5,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.985,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/EpigeneticClonalCoupling.lean",
+      "origin_status": "merged_main_d21",
+      "merged_origin_package": "merged_main_d21",
+      "byte_identical_to_prior": true,
+      "sha256": "130096456ec5a83503dc4a925b28b13d68f989ce9b51a6e4ac046cc372d03ef8",
+      "public_theorems_and_lemmas_declared": 9,
+      "public_theorems_and_lemmas_checked": 9,
+      "public_definitions_declared": 7,
+      "theorems_declared": 9,
+      "theorems_checked": 9,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 8.396,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/F1_NicheDecel.lean",
+      "origin_status": "merged_main_d17",
+      "merged_origin_package": "merged_main_d17",
+      "byte_identical_to_prior": true,
+      "sha256": "b6be23da802b441bdf9052d25bb5f993ec1aaf742c2416147af6b08adda8b23c",
+      "public_theorems_and_lemmas_declared": 7,
+      "public_theorems_and_lemmas_checked": 7,
+      "public_definitions_declared": 3,
+      "theorems_declared": 7,
+      "theorems_checked": 7,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.394,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/F4_PairedMeth.lean",
+      "origin_status": "merged_main_d17",
+      "merged_origin_package": "merged_main_d17",
+      "byte_identical_to_prior": true,
+      "sha256": "073d4a070e2af7a0dba377fa1351d4656e70b65929cae7a80c6595924e389b27",
+      "public_theorems_and_lemmas_declared": 7,
+      "public_theorems_and_lemmas_checked": 7,
+      "public_definitions_declared": 2,
+      "theorems_declared": 7,
+      "theorems_checked": 7,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 4.654,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/F6_WithinStratum.lean",
+      "origin_status": "merged_main_d17",
+      "merged_origin_package": "merged_main_d17",
+      "byte_identical_to_prior": true,
+      "sha256": "588ab6c607368f29e8b9a267b504999c9fa1ecfe8f178ef084017b7654a242cc",
+      "public_theorems_and_lemmas_declared": 8,
+      "public_theorems_and_lemmas_checked": 8,
+      "public_definitions_declared": 2,
+      "theorems_declared": 8,
+      "theorems_checked": 8,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 4.5,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/F7b_AntagonisticCompetition.lean",
+      "origin_status": "merged_main_d17",
+      "merged_origin_package": "merged_main_d17",
+      "byte_identical_to_prior": true,
+      "sha256": "dc671fc500f4d42080c749b3e923bb48059b13ae346cb09e50a4c5125bb96f04",
+      "public_theorems_and_lemmas_declared": 6,
+      "public_theorems_and_lemmas_checked": 6,
+      "public_definitions_declared": 5,
+      "theorems_declared": 6,
+      "theorems_checked": 6,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 1,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 4.411,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/F8_JacobianStability.lean",
+      "origin_status": "merged_main_d25",
+      "merged_origin_package": "merged_main_d25",
+      "byte_identical_to_prior": true,
+      "sha256": "588543c879e2570085176615a8c6965c9af76871755a1b1adcb24e070a164397",
+      "public_theorems_and_lemmas_declared": 14,
+      "public_theorems_and_lemmas_checked": 14,
+      "public_definitions_declared": 23,
+      "theorems_declared": 14,
+      "theorems_checked": 14,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 4.992,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/FDivergenceAndLeCamDuality.lean",
+      "origin_status": "merged_main_d121",
+      "merged_origin_package": "merged_main_d121",
+      "byte_identical_to_prior": true,
+      "sha256": "ab5f61f11652115aa830d11eec7eb0b2043a43df75129899016653593c01587a",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 6,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 15.778,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/FibonacciTop3.lean",
+      "origin_status": "merged_main_d35",
+      "merged_origin_package": "merged_main_d35",
+      "byte_identical_to_prior": true,
+      "sha256": "6c4daee126b31a44cb7cd715ecdc4f79c27a19c37ce2db322f4bfc9fc8311fe4",
+      "public_theorems_and_lemmas_declared": 22,
+      "public_theorems_and_lemmas_checked": 22,
+      "public_definitions_declared": 3,
+      "theorems_declared": 22,
+      "theorems_checked": 22,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 7.44,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/FiniteConformalRiskControl.lean",
+      "origin_status": "merged_main_d141",
+      "merged_origin_package": "merged_main_d141",
+      "byte_identical_to_prior": true,
+      "sha256": "bfa8e2507f64e33f598839eba8da7dea39648b91ba47bc9c3a3fd981f7f59606",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 6,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": [],
+      "compile_seconds": 17.88,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/FiniteDiscreteRicciCurvatureBounds.lean",
+      "origin_status": "new_d157",
+      "merged_origin_package": null,
+      "byte_identical_to_prior": null,
+      "sha256": "8a7486ec6156d07a1aa78c755a10342e0584952f5e970c2d94a0453ba67caef9",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 9,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 3.471,
+      "kernel_checked": true,
+      "shared_proof_pattern_summary": "13 genuinely different + 7 corollaries (Ollivier ratio/Nat induction, Ricci flow update/norm, 2D/Balanced Forman Def. 1, 5-6-7 partition union, 2D Mobius double induction)"
+    },
+    {
+      "module_file": "SocrateAI/FiniteEdgeSheafDirichletStability.lean",
+      "origin_status": "merged_main_d133",
+      "merged_origin_package": "merged_main_d133",
+      "byte_identical_to_prior": true,
+      "sha256": "6cabef24512d82e39bb9c81e01baf694b6a9911aa9fd9946b476d8e989575c9e",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 7,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 17.375,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/FiniteMondrianGroupConformal.lean",
+      "origin_status": "merged_main_d153",
+      "merged_origin_package": "merged_main_d153",
+      "byte_identical_to_prior": true,
+      "sha256": "8f9a29f89e9e93f69ba77be163a286a30babe7905cd7d3ec164178b54318b01c",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 9,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 6.366,
+      "kernel_checked": true,
+      "shared_proof_pattern_summary": "13 genuinely different + 7 corollaries (Nat.ceil_le/lt_ceil, Finset.inf'/sup', Finset.sum_union, Bonferroni sum_const/sub)"
+    },
+    {
+      "module_file": "SocrateAI/FiniteOnlineACIRecurrenceDrift.lean",
+      "origin_status": "merged_main_d137",
+      "merged_origin_package": "merged_main_d137",
+      "byte_identical_to_prior": true,
+      "sha256": "37d675bb579fb435d0e8af3564585283c587ab514e55d027972a070c5a2c9cd8",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 7,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 6.053,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/FiniteWeightedConformalShift.lean",
+      "origin_status": "merged_main_d129",
+      "merged_origin_package": "merged_main_d129",
+      "byte_identical_to_prior": true,
+      "sha256": "901ef167db7b24da0959a35926f3b3b0573d5f48787972db3f8a16d5fe4bc324",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 6,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 6.645,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/GeneralKStratumMH.lean",
+      "origin_status": "merged_main_d25",
+      "merged_origin_package": "merged_main_d25",
+      "byte_identical_to_prior": true,
+      "sha256": "c02244068dbec1f0b7ec7fe31d921e8cbfa1a248d98b3730a007331c6bcf622d",
+      "public_theorems_and_lemmas_declared": 9,
+      "public_theorems_and_lemmas_checked": 9,
+      "public_definitions_declared": 4,
+      "theorems_declared": 9,
+      "theorems_checked": 9,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 4.709,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/GeneticsAncestryPGx.lean",
+      "origin_status": "merged_main_d31",
+      "merged_origin_package": "merged_main_d31",
+      "byte_identical_to_prior": true,
+      "sha256": "2ecc97284b0cc47c47575830f7ffe40ebbcc6aa01fef4ac91602cf3c599ab75a",
+      "public_theorems_and_lemmas_declared": 12,
+      "public_theorems_and_lemmas_checked": 12,
+      "public_definitions_declared": 1,
+      "theorems_declared": 12,
+      "theorems_checked": 12,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.209,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/GraphLaplacianAndHodgeBoundary.lean",
+      "origin_status": "merged_main_d97",
+      "merged_origin_package": "merged_main_d97",
+      "byte_identical_to_prior": true,
+      "sha256": "04720fdf6226831750afd56e51260951d63005ba053c92be8c800a9ffc83ab65",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 8,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 8.324,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/HealthyOrganSafetyMarginAndExclusivity.lean",
+      "origin_status": "merged_main_d77",
+      "merged_origin_package": "merged_main_d77",
+      "byte_identical_to_prior": true,
+      "sha256": "18e3f3d3db01a7b01c3a4edd3466e33f6da5a80e07f548c1e1763683a7a9bd87",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 0,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 6.451,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/IdentifiabilityCerts.lean",
+      "origin_status": "merged_main_d21",
+      "merged_origin_package": "merged_main_d21",
+      "byte_identical_to_prior": true,
+      "sha256": "4169d6d4b4c9a10529f9be9c55a04ead966f2127928f951dbe6951a70580b9b5",
+      "public_theorems_and_lemmas_declared": 7,
+      "public_theorems_and_lemmas_checked": 7,
+      "public_definitions_declared": 5,
+      "theorems_declared": 7,
+      "theorems_checked": 7,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 2,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 7.037,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/KnownAnswerBenchmarks.lean",
+      "origin_status": "merged_main_d29",
+      "merged_origin_package": "merged_main_d29",
+      "byte_identical_to_prior": true,
+      "sha256": "0a7a3ea64b2b655d520992e08d7ddf0257c6ac70b2dacc8d19f4405ef5740a97",
+      "public_theorems_and_lemmas_declared": 16,
+      "public_theorems_and_lemmas_checked": 16,
+      "public_definitions_declared": 5,
+      "theorems_declared": 16,
+      "theorems_checked": 16,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.835,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/MantelHaenszelAndGlobalFdrBounds.lean",
+      "origin_status": "merged_main_d85",
+      "merged_origin_package": "merged_main_d85",
+      "byte_identical_to_prior": true,
+      "sha256": "1d00ad8426140ae26f8819ddccc891abb4d6f863bdf3a7737ef10b45512efa3d",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 4,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 4.546,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/MultiOrganMetastasis.lean",
+      "origin_status": "merged_main_d31",
+      "merged_origin_package": "merged_main_d31",
+      "byte_identical_to_prior": true,
+      "sha256": "b75598269932a57f4fe959d0a309b80fe2b0dac9a462ec271edabe5fb3f828fe",
+      "public_theorems_and_lemmas_declared": 11,
+      "public_theorems_and_lemmas_checked": 11,
+      "public_definitions_declared": 0,
+      "theorems_declared": 11,
+      "theorems_checked": 11,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.528,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/NonTcgaReplicationAndMetabolic.lean",
+      "origin_status": "merged_main_d53",
+      "merged_origin_package": "merged_main_d53",
+      "byte_identical_to_prior": true,
+      "sha256": "f2a4992893b523470d069bb121acadb699909f5f6d320cee8850f7299b8b899d",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 1,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 6.341,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/OptimalTransportBrierAndGPUCB.lean",
+      "origin_status": "merged_main_d109",
+      "merged_origin_package": "merged_main_d109",
+      "byte_identical_to_prior": true,
+      "sha256": "b28a2715e99aecfededf28d8934ae5c26baad158230ce978cc06d02a499e7133",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 12,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 8.119,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/OrgaGemmaGraph.lean",
+      "origin_status": "merged_main_d26",
+      "merged_origin_package": "merged_main_d26",
+      "byte_identical_to_prior": true,
+      "sha256": "54bf1658b7b70c5fd960d19b1f151f07df5fddbaaf7d1517e5176acfdc19861c",
+      "public_theorems_and_lemmas_declared": 13,
+      "public_theorems_and_lemmas_checked": 13,
+      "public_definitions_declared": 3,
+      "theorems_declared": 13,
+      "theorems_checked": 13,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 4.591,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/PairedWilcoxonAndExhaustionBounds.lean",
+      "origin_status": "merged_main_d81",
+      "merged_origin_package": "merged_main_d81",
+      "byte_identical_to_prior": true,
+      "sha256": "9a31492ff77e712dfac9e429f6dfb1eebb45d219d6eb011be3f0ab8c4ef74c27",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 0,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 4.52,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/PanCancerEpigeneticImmuneCompass.lean",
+      "origin_status": "merged_main_d41",
+      "merged_origin_package": "merged_main_d41",
+      "byte_identical_to_prior": true,
+      "sha256": "a1ea9ca26b4a8ddce070b7e40c978a3ebe4ac5ae469f1bd9234d55ac14bd4bcc",
+      "public_theorems_and_lemmas_declared": 18,
+      "public_theorems_and_lemmas_checked": 18,
+      "public_definitions_declared": 2,
+      "theorems_declared": 18,
+      "theorems_checked": 18,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.957,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/PersistentHomologyAndPACBayes.lean",
+      "origin_status": "merged_main_d113",
+      "merged_origin_package": "merged_main_d113",
+      "byte_identical_to_prior": true,
+      "sha256": "dc8a8bafb6c705429e0304c51664f18948888220801dad3f00226ef3cae1ed31",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 9,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 13.651,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/ProdrugSelectivityAndPartialCorr.lean",
+      "origin_status": "merged_main_d73",
+      "merged_origin_package": "merged_main_d73",
+      "byte_identical_to_prior": true,
+      "sha256": "cd9842b6172c98184453e64667d08b6e316c77268a105fdd980cc0634d845890",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 5,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.127,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/ProteomicsAndLineageStratification.lean",
+      "origin_status": "merged_main_d65",
+      "merged_origin_package": "merged_main_d65",
+      "byte_identical_to_prior": true,
+      "sha256": "e777cb0aaea3f401e9318a33ff3bb3f0db728862059000f5fab2a12579894fee",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 0,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 6.819,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/RademacherHoeffdingAndStability.lean",
+      "origin_status": "merged_main_d117",
+      "merged_origin_package": "merged_main_d117",
+      "byte_identical_to_prior": true,
+      "sha256": "3d8c32500af703c13aa0a4b168c72b69b4c0c8b2694d1b7a371ce5f4bed2aec9",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 8,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 11.794,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/SimplicialFiltrationAndBottleneckBounds.lean",
+      "origin_status": "merged_main_d93",
+      "merged_origin_package": "merged_main_d93",
+      "byte_identical_to_prior": true,
+      "sha256": "8ea0b5f8b4c9487af35668d5ce16604ad3aaa2f5da83185235034ccd12c44551",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 8,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 7.373,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/SimpsonReversal.lean",
+      "origin_status": "merged_main_d21",
+      "merged_origin_package": "merged_main_d21",
+      "byte_identical_to_prior": true,
+      "sha256": "7a00e70c0a5bf9997a899a278b717b1281a57a5e52379fdcf23dd10d12b7d884",
+      "public_theorems_and_lemmas_declared": 7,
+      "public_theorems_and_lemmas_checked": 7,
+      "public_definitions_declared": 4,
+      "theorems_declared": 7,
+      "theorems_checked": 7,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 4,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 6.369,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/SpectralPerturbationAndRKHS.lean",
+      "origin_status": "merged_main_d125",
+      "merged_origin_package": "merged_main_d125",
+      "byte_identical_to_prior": true,
+      "sha256": "cc1f95e6b46a1f2343cb0e0d3875f08b22cbed97b0beb4cc6a7b981a3a26b2fe",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 5,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 7.91,
+      "kernel_checked": true,
+      "public_definition_names": [
+        "quadForm",
+        "rayleighQ",
+        "opResidualSq",
+        "gramKernel",
+        "ridgeObj"
+      ],
+      "theorem_names": [
+        "quadForm_add",
+        "rayleighQ_scale_invariant",
+        "rayleighQ_add_perturbation_bound",
+        "quadForm_frobenius_cauchy_schwarz_bound",
+        "weyl_extremal_rayleigh_stability",
+        "weyl_spectral_gap_preservation",
+        "opResidualSq_nonneg_and_zero_of_eigenpair",
+        "opResidualSq_pythagorean_eigenspace_decomp",
+        "davis_kahan_sin_sq_residual_bound",
+        "davis_kahan_perturbed_operator_transfer",
+        "gramKernel_symm_and_diag_nonneg",
+        "gramKernel_quadForm_eq_sum_sq_nonneg",
+        "gramKernel_cauchy_schwarz",
+        "rkhs_reproducing_eval_bound",
+        "ridgeObj_nonneg_and_mono_in_lam",
+        "ridgeObj_strict_convex_excess_identity",
+        "ridgeObj_unique_minimizer_of_pos_lam",
+        "ridge_shrinkage_norm_and_residual_bounds",
+        "ridge_primal_dual_representer_bridge",
+        "ridge_optimal_value_and_norm_mono_in_lam"
+      ],
+      "axioms_per_theorem": {
+        "SocrateAI.SpectralPerturbationAndRKHS.quadForm_add": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.rayleighQ_scale_invariant": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.rayleighQ_add_perturbation_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.quadForm_frobenius_cauchy_schwarz_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.weyl_extremal_rayleigh_stability": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.weyl_spectral_gap_preservation": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.opResidualSq_nonneg_and_zero_of_eigenpair": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.opResidualSq_pythagorean_eigenspace_decomp": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.davis_kahan_sin_sq_residual_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.davis_kahan_perturbed_operator_transfer": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.gramKernel_symm_and_diag_nonneg": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.gramKernel_quadForm_eq_sum_sq_nonneg": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.gramKernel_cauchy_schwarz": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.rkhs_reproducing_eval_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.ridgeObj_nonneg_and_mono_in_lam": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.ridgeObj_strict_convex_excess_identity": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.ridgeObj_unique_minimizer_of_pos_lam": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.ridge_shrinkage_norm_and_residual_bounds": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.ridge_primal_dual_representer_bridge": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SocrateAI.SpectralPerturbationAndRKHS.ridge_optimal_value_and_norm_mono_in_lam": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "contains_norm_num_tactic": false,
+      "contains_sorry_or_admit": false,
+      "contains_private_decl": false,
+      "contains_forbidden_tokens_in_comments": false
+    },
+    {
+      "module_file": "SocrateAI/StratifiedSimpsonAndClockInvariants.lean",
+      "origin_status": "merged_main_d57",
+      "merged_origin_package": "merged_main_d57",
+      "byte_identical_to_prior": true,
+      "sha256": "649c565c98355e688a3fcaec8648fd7752e2c9b259a3db86a60eb3cb4376ef11",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 3,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 6.88,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/U1ab_Clock.lean",
+      "origin_status": "merged_main_d17",
+      "merged_origin_package": "merged_main_d17",
+      "byte_identical_to_prior": true,
+      "sha256": "e3774599d67f26c61cb4a10314bfeb7f55948b8bddf262d95a3fd8b6feea5653",
+      "public_theorems_and_lemmas_declared": 7,
+      "public_theorems_and_lemmas_checked": 7,
+      "public_definitions_declared": 3,
+      "theorems_declared": 7,
+      "theorems_checked": 7,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 1,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.657,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/UnifiedOncologyBridge.lean",
+      "origin_status": "merged_main_d31",
+      "merged_origin_package": "merged_main_d31",
+      "byte_identical_to_prior": true,
+      "sha256": "2a7384087f0aa3241be48063db8537f5e3ac872ba7726a559bed7367292fce3a",
+      "public_theorems_and_lemmas_declared": 10,
+      "public_theorems_and_lemmas_checked": 10,
+      "public_definitions_declared": 2,
+      "theorems_declared": 10,
+      "theorems_checked": 10,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 6.385,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/VarianceMatchedResidualAndTruncationBounds.lean",
+      "origin_status": "merged_main_d89",
+      "merged_origin_package": "merged_main_d89",
+      "byte_identical_to_prior": true,
+      "sha256": "5f5abbb8b691c8b8aac89899234ead0273b70c9d9e951470525ca52297852184",
+      "public_theorems_and_lemmas_declared": 20,
+      "public_theorems_and_lemmas_checked": 20,
+      "public_definitions_declared": 3,
+      "theorems_declared": 20,
+      "theorems_checked": 20,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 5.954,
+      "kernel_checked": true
+    },
+    {
+      "module_file": "SocrateAI/VerdictArithmetic_Wave5.lean",
+      "origin_status": "merged_main_d21",
+      "merged_origin_package": "merged_main_d21",
+      "byte_identical_to_prior": true,
+      "sha256": "6dc4ceb9ba70defa000aa4771921c7f031f0556a11bc57df2a727cd2d421bff4",
+      "public_theorems_and_lemmas_declared": 14,
+      "public_theorems_and_lemmas_checked": 14,
+      "public_definitions_declared": 0,
+      "theorems_declared": 14,
+      "theorems_checked": 14,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "has_sorry_axiom": false,
+      "disallowed_axioms": {},
+      "compile_seconds": 3.766,
+      "kernel_checked": true
+    }
+  ],
+  "verbatim_files_sha256": {
+    "lakefile.toml": "e2590ca84be61ea88ccdb4735e943573a7ac96c8a432c178016807ce36db8b02",
+    "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+    "SocrateAI.lean": "d6c7fd3624295d955df665c7491960fb44344d317185e36318c75ae46883bc96",
+    "SocrateAI/FiniteDiscreteRicciCurvatureBounds.lean": "8a7486ec6156d07a1aa78c755a10342e0584952f5e970c2d94a0453ba67caef9"
+  },
+  "verbatim_files": {
+    "lakefile.toml": "name = \"socrateai_lean4\"\nversion = \"0.1.0\"\ndefaultTargets = [\"SocrateAI\"]\n\n[[require]]\nname = \"mathlib\"\ngit = \"https://github.com/leanprover-community/mathlib4.git\"\nrev = \"v4.36.0\"\n\n[[lean_lib]]\nname = \"SocrateAI\"\n",
+    "lean-toolchain": "leanprover/lean4:v4.36.0\n",
+    "SocrateAI.lean": "-- Root aggregator for the 48-module composable SocrateAI Lean 4 v4.36.0 library.\nimport SocrateAI.AgirResponseAndAttribution\nimport SocrateAI.BreakthroughTriadProofs\nimport SocrateAI.CEGIS_GateSoundness\nimport SocrateAI.CellularSheafAndStrictContraction\nimport SocrateAI.CompetitiveExclusion\nimport SocrateAI.ConformalAndEffectiveDimension\nimport SocrateAI.DemeaningAnovaAndFdrBounds\nimport SocrateAI.DisruptiveOncologyFrontiers\nimport SocrateAI.EmpiricalFalsificationBridge\nimport SocrateAI.EpigeneticClonalCoupling\nimport SocrateAI.F1_NicheDecel\nimport SocrateAI.F4_PairedMeth\nimport SocrateAI.F6_WithinStratum\nimport SocrateAI.F7b_AntagonisticCompetition\nimport SocrateAI.F8_JacobianStability\nimport SocrateAI.FibonacciTop3\nimport SocrateAI.GeneralKStratumMH\nimport SocrateAI.GeneticsAncestryPGx\nimport SocrateAI.GraphLaplacianAndHodgeBoundary\nimport SocrateAI.HealthyOrganSafetyMarginAndExclusivity\nimport SocrateAI.IdentifiabilityCerts\nimport SocrateAI.KnownAnswerBenchmarks\nimport SocrateAI.MantelHaenszelAndGlobalFdrBounds\nimport SocrateAI.MultiOrganMetastasis\nimport SocrateAI.NonTcgaReplicationAndMetabolic\nimport SocrateAI.OptimalTransportBrierAndGPUCB\nimport SocrateAI.OrgaGemmaGraph\nimport SocrateAI.PairedWilcoxonAndExhaustionBounds\nimport SocrateAI.PanCancerEpigeneticImmuneCompass\nimport SocrateAI.PersistentHomologyAndPACBayes\nimport SocrateAI.ProdrugSelectivityAndPartialCorr\nimport SocrateAI.ProteomicsAndLineageStratification\nimport SocrateAI.SimplicialFiltrationAndBottleneckBounds\nimport SocrateAI.SimpsonReversal\nimport SocrateAI.StratifiedSimpsonAndClockInvariants\nimport SocrateAI.U1ab_Clock\nimport SocrateAI.UnifiedOncologyBridge\nimport SocrateAI.VarianceMatchedResidualAndTruncationBounds\nimport SocrateAI.VerdictArithmetic_Wave5\nimport SocrateAI.RademacherHoeffdingAndStability\nimport SocrateAI.FDivergenceAndLeCamDuality\nimport SocrateAI.SpectralPerturbationAndRKHS\nimport SocrateAI.FiniteWeightedConformalShift\nimport SocrateAI.FiniteEdgeSheafDirichletStability\nimport SocrateAI.FiniteOnlineACIRecurrenceDrift\nimport SocrateAI.FiniteConformalRiskControl\nimport SocrateAI.FiniteMondrianGroupConformal\nimport SocrateAI.FiniteDiscreteRicciCurvatureBounds\n",
+    "SocrateAI/FiniteDiscreteRicciCurvatureBounds.lean": "/-\n  SocrateAI/FiniteDiscreteRicciCurvatureBounds.lean\n\n  Finite-sum (`Finset` / `ℝ` / `ℕ` / `ℤ`) algebraic formalization of deterministic\n  discrete Ricci curvature ratios, normalized discrete Ricci flow, 2D triangle-augmented\n  and directed Forman curvature, triangle-part Balanced Forman curvature (Def. 1\n  evaluations at degrees 6, 5, and 7), combinatorial 5-6-7 degree-defect partition\n  balance, dual-complex sum-of-squares energy, 2D Mobius signed-barcode cell\n  reconstruction, and non-negative finite-sum difference excess.\n\n  Literature attribution (`21-2`):\n    - Ollivier, Y. (2009), Journal of Functional Analysis 256(3), 810-864\n    - Sreejith, R. P., Mohanraj, K., Jost, J., Saucan, E., & Samal, A. (2016),\n      Journal of Statistical Mechanics: Theory and Experiment (JSTAT) 2016(6), 063206\n    - Sreejith, R. P., Jost, J., Saucan, E., & Samal, A. (2017),\n      Chaos, Solitons & Fractals / arXiv:1605.04662\n    - Samal, A., Sreejith, R. P., Gu, J., Liu, S., Saucan, E., & Jost, J. (2018),\n      Scientific Reports 8, 8650\n    - Ni, C.-C., Lin, Y.-Y., Luo, F., & Gao, J. (2019), Scientific Reports 9, 9984\n    - Topping, J., Di Giovanni, F., Chamberlain, B. P., Dong, X., & Bronstein, M. M. (2022),\n      ICLR 2022 (Def. 1)\n    - Loiseaux, D., Scoccola, L., Carriere, M., Botnan, M. B., & Oudot, S. (2023),\n      NeurIPS 2023 (arXiv:2306.03801)\n    - Baptista, A., MacArthur, B. D., & Banerji, C. R. S. (2024), Nature Communications 15, 2258\n\n  Strict `17-1` / `18-4` / `24-5` scope boundary:\n    Every definition and theorem in this file is a purely deterministic algebraic\n    identity or inequality over `Finset`, `ℝ`, `ℕ`, and `ℤ`. No probability space,\n    stochastic process, Riemannian smooth structure, or empirical claim is formalized here.\n-/\nimport Mathlib.Algebra.Order.BigOperators.Group.Finset\nimport Mathlib.Algebra.Order.BigOperators.Ring.Finset\nimport Mathlib.Analysis.Real.Sqrt\nimport Mathlib.Tactic.FieldSimp\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.Ring\n\nnamespace SocrateAI.FiniteDiscreteRicciCurvatureBounds\n\nopen Finset\n\n/-! ### Public Definitions (9 deterministic algebraic operators) -/\n\n/-- Deterministic Ollivier curvature ratio `1 - w / d` (Ollivier 2009, JFA 256(3), 810-864). -/\nnoncomputable def ollivierKappa (w d : ℝ) : ℝ :=\n  1 - w / d\n\n/-- Discrete Ricci flow edge-length update `d * (1 - eta * kappa)` (Ni et al. 2019, Sci. Rep.;\n    Baptista et al. 2024, Nat. Commun.). -/\ndef ricciFlowUpdate (d κ η : ℝ) : ℝ :=\n  d * (1 - η * κ)\n\n/-- Volume-normalized Ricci flow edge weight `|E| * d(e) / sum_{x in E} d(x)` (Ni et al. 2019). -/\nnoncomputable def ricciFlowNormWeight {ι : Type*} (E : Finset ι) (d : ι → ℝ) (e : ι) : ℝ :=\n  (E.card : ℝ) * d e / (∑ x ∈ E, d x)\n\n/-- 2D triangle-augmented Forman curvature `4 - d_u - d_v + 3 * tri`\n    (Samal et al. 2018, Sci. Rep. 8, 8650; 1D base Sreejith et al. 2016, JSTAT). -/\ndef augmentedForman2D (d_u d_v tri : ℝ) : ℝ :=\n  4 - d_u - d_v + 3 * tri\n\n/-- Directed Forman curvature `2 - in_u - out_v`\n    (Sreejith, Jost, Saucan & Samal 2017, Chaos, Solitons & Fractals / arXiv:1605.04662). -/\ndef directedForman (in_u out_v : ℝ) : ℝ :=\n  2 - in_u - out_v\n\n/-- Triangle-part Balanced Forman curvature (Topping et al., ICLR 2022, Def. 1 with zero 4-cycles):\n    `2 / d_u + 2 / d_v - 2 + 2 * tri / max d_u d_v + tri / min d_u d_v`. -/\nnoncomputable def balancedFormanTri (d_u d_v tri : ℝ) : ℝ :=\n  2 / d_u + 2 / d_v - 2 + 2 * tri / max d_u d_v + tri / min d_u d_v\n\n/-- Combined finite-sum squared energy over two finite index sets `E` and `T`. -/\ndef dualSumSqEnergy {ι τ : Type*} (E : Finset ι) (T : Finset τ)\n    (g : ι → ℝ) (c : τ → ℝ) : ℝ :=\n  (∑ e ∈ E, (g e) ^ 2) + (∑ t ∈ T, (c t) ^ 2)\n\n/-- 2D discrete Mobius inclusion-exclusion cell mass on `ℤ × ℤ`\n    (Loiseaux, Scoccola, Carriere, Botnan & Oudot 2023, NeurIPS 2023 / arXiv:2306.03801). -/\ndef mobiusCell2D (r : ℤ → ℤ → ℝ) (i j : ℤ) : ℝ :=\n  r i j - r (i - 1) j - r i (j - 1) + r (i - 1) (j - 1)\n\n/-- Finite-sum pointwise difference excess `∑ x ∈ E, (e_obs x - e_ref x)`. -/\ndef finsetDiffExcess {ι : Type*} (E : Finset ι) (e_obs e_ref : ι → ℝ) : ℝ :=\n  ∑ x ∈ E, (e_obs x - e_ref x)\n\n/-! ### Part 1: Ollivier Ratio Bounds and Iterative Contraction (Ollivier 2009, JFA) -/\n\n/-- Theorem #1: Upper ceiling `ollivierKappa ≤ 1`, equality iff transport distance vanishes,\n    transport-cap lower bound `1 - upperCap / edgeLen ≤ ollivierKappa`, and average-curvature\n    ceiling over a nonempty finite edge set `edgeSet`. -/\ntheorem finset_ollivier_ratio_le_one {ι : Type*} (edgeSet : Finset ι)\n    (transDist edgeLen : ι → ℝ) (upperCap : ℝ)\n    (hE : edgeSet.Nonempty)\n    (hw : ∀ e ∈ edgeSet, 0 ≤ transDist e)\n    (hd : ∀ e ∈ edgeSet, 0 < edgeLen e)\n    (hwM : ∀ e ∈ edgeSet, transDist e ≤ upperCap) :\n    (∀ e ∈ edgeSet, ollivierKappa (transDist e) (edgeLen e) ≤ 1) ∧\n      (∀ e ∈ edgeSet, ollivierKappa (transDist e) (edgeLen e) = 1 ↔ transDist e = 0) ∧\n      (∀ e ∈ edgeSet, 1 - upperCap / edgeLen e ≤ ollivierKappa (transDist e) (edgeLen e)) ∧\n      (∑ e ∈ edgeSet, ollivierKappa (transDist e) (edgeLen e)) / (edgeSet.card : ℝ) ≤ 1 := by\n  have hle : ∀ e ∈ edgeSet, ollivierKappa (transDist e) (edgeLen e) ≤ 1 := by\n    intro e he\n    have hwd_nonneg : 0 ≤ transDist e / edgeLen e := div_nonneg (hw e he) (hd e he).le\n    unfold ollivierKappa\n    linarith\n  have heq : ∀ e ∈ edgeSet, ollivierKappa (transDist e) (edgeLen e) = 1 ↔ transDist e = 0 := by\n    intro e he\n    constructor\n    · intro h\n      unfold ollivierKappa at h\n      have hdiv0 : transDist e / edgeLen e = 0 := by linarith\n      exact (div_eq_zero_iff.mp hdiv0).resolve_right (ne_of_gt (hd e he))\n    · intro hw0\n      unfold ollivierKappa\n      rw [hw0, zero_div, sub_zero]\n  have hlow : ∀ e ∈ edgeSet, 1 - upperCap / edgeLen e ≤ ollivierKappa (transDist e) (edgeLen e) := by\n    intro e he\n    unfold ollivierKappa\n    have hdiv : transDist e / edgeLen e ≤ upperCap / edgeLen e :=\n      div_le_div_of_nonneg_right (hwM e he) (hd e he).le\n    linarith\n  have havg : (∑ e ∈ edgeSet, ollivierKappa (transDist e) (edgeLen e)) / (edgeSet.card : ℝ) ≤ 1 := by\n    have hcard_pos : (0 : ℝ) < (edgeSet.card : ℝ) := by\n      exact_mod_cast Finset.Nonempty.card_pos hE\n    have hsum : (∑ e ∈ edgeSet, ollivierKappa (transDist e) (edgeLen e)) ≤ (edgeSet.card : ℝ) := by\n      have hbd : (∑ e ∈ edgeSet, ollivierKappa (transDist e) (edgeLen e)) ≤ ∑ _e ∈ edgeSet, (1 : ℝ) :=\n        Finset.sum_le_sum fun e he => hle e he\n      rw [Finset.sum_const, nsmul_eq_mul, mul_one] at hbd\n      exact hbd\n    exact (div_le_one hcard_pos).mpr hsum\n  exact ⟨hle, heq, hlow, havg⟩\n\n/-- Theorem #2: Exact three-way sign trichotomy for the Ollivier ratio: strictly positive iff\n    `w < d`, zero iff `w = d`, and strictly negative iff `d < w`. -/\ntheorem finset_ollivier_ratio_pos_iff_lt (w d : ℝ) (hd : 0 < d) :\n    (0 < ollivierKappa w d ↔ w < d) ∧\n      (ollivierKappa w d = 0 ↔ w = d) ∧\n      (ollivierKappa w d < 0 ↔ d < w) := by\n  have hpos : 0 < ollivierKappa w d ↔ w < d := by\n    unfold ollivierKappa\n    constructor\n    · intro h\n      have hmul : w < 1 * d := (div_lt_iff₀ hd).mp (by linarith)\n      linarith\n    · intro h\n      have hlt : w / d < 1 := (div_lt_iff₀ hd).mpr (by linarith)\n      linarith\n  have hzero : ollivierKappa w d = 0 ↔ w = d := by\n    unfold ollivierKappa\n    constructor\n    · intro h\n      have hdiv : w / d = 1 := by linarith\n      have hmul := (div_eq_iff (ne_of_gt hd)).mp hdiv\n      linarith\n    · intro h\n      rw [h, div_self (ne_of_gt hd), sub_self]\n  have hneg : ollivierKappa w d < 0 ↔ d < w := by\n    unfold ollivierKappa\n    constructor\n    · intro h\n      have hmul : 1 * d < w := (lt_div_iff₀ hd).mp (by linarith)\n      linarith\n    · intro h\n      have hgt : 1 < w / d := (lt_div_iff₀ hd).mpr (by linarith)\n      linarith\n  exact ⟨hpos, hzero, hneg⟩\n\n/-- Theorem #3: Exact multiplicative contraction equivalence: `κ ≤ ollivierKappa w d` iff\n    `w ≤ (1 - κ) * d`, with additive contraction gap `(1 - κ) * d - w = d * (ollivierKappa w d - κ)`. -/\ntheorem finset_ollivier_ratio_contraction_mul (w d κ : ℝ) (hd : 0 < d) :\n    (κ ≤ ollivierKappa w d ↔ w ≤ (1 - κ) * d) ∧\n      (1 - κ) * d - w = d * (ollivierKappa w d - κ) := by\n  have hiff : κ ≤ ollivierKappa w d ↔ w ≤ (1 - κ) * d := by\n    unfold ollivierKappa\n    constructor\n    · intro h\n      exact (div_le_iff₀ hd).mp (by linarith)\n    · intro h\n      have hdiv : w / d ≤ 1 - κ := (div_le_iff₀ hd).mpr h\n      linarith\n  have hgap : (1 - κ) * d - w = d * (ollivierKappa w d - κ) := by\n    unfold ollivierKappa\n    have hd_ne : d ≠ 0 := ne_of_gt hd\n    field_simp [hd_ne]\n    ring\n  exact ⟨hiff, hgap⟩\n\n/-- Theorem #4: Iterative contraction bound along a positive sequence `u : ℕ → ℝ` whose\n    one-step Ollivier ratios stay bounded below by `κ ≤ 1`: `u n ≤ (1 - κ) ^ n * u 0`. -/\ntheorem finset_ollivier_ratio_iter_contraction (u : ℕ → ℝ) (κ : ℝ)\n    (hκ : κ ≤ 1)\n    (hu_pos : ∀ k, 0 < u k)\n    (hstep : ∀ k, κ ≤ ollivierKappa (u (k + 1)) (u k)) :\n    ∀ n : ℕ, u n ≤ (1 - κ) ^ n * u 0 := by\n  have hfac : 0 ≤ 1 - κ := by linarith\n  intro n\n  induction n with\n  | zero =>\n    simp [pow_zero]\n  | succ m ih =>\n    have hmul_step : u (m + 1) ≤ (1 - κ) * u m :=\n      ((finset_ollivier_ratio_contraction_mul (u (m + 1)) (u m) κ (hu_pos m)).1).mp (hstep m)\n    have hmul_ih : (1 - κ) * u m ≤ (1 - κ) * ((1 - κ) ^ m * u 0) :=\n      mul_le_mul_of_nonneg_left ih hfac\n    have hpow : (1 - κ) * ((1 - κ) ^ m * u 0) = (1 - κ) ^ (m + 1) * u 0 := by\n      rw [pow_succ']\n      ring\n    linarith\n\n/-! ### Part 2: Discrete Ricci Flow Updates and Normalization (Ni et al. 2019; Baptista et al. 2024) -/\n\n/-- Theorem #5: Positive curvature strictly contracts positive edge lengths under discrete\n    Ricci flow while preserving strict positivity when `η * κ < 1`. -/\ntheorem finset_ricci_flow_update_shrinks_of_pos (d κ η : ℝ)\n    (hd : 0 < d) (hη : 0 < η) (hκ : 0 < κ) (hstep : η * κ < 1) :\n    0 < ricciFlowUpdate d κ η ∧\n      ricciFlowUpdate d κ η < d ∧\n      d - ricciFlowUpdate d κ η = η * κ * d := by\n  have hpos_fac : 0 < 1 - η * κ := by linarith\n  have hpos_upd : 0 < ricciFlowUpdate d κ η := by\n    unfold ricciFlowUpdate\n    exact mul_pos hd hpos_fac\n  have hprod : 0 < η * κ := mul_pos hη hκ\n  have hshrink : ricciFlowUpdate d κ η < d := by\n    unfold ricciFlowUpdate\n    nlinarith\n  have hdiff : d - ricciFlowUpdate d κ η = η * κ * d := by\n    unfold ricciFlowUpdate\n    ring\n  exact ⟨hpos_upd, hshrink, hdiff⟩\n\n/-- Theorem #6: Negative curvature strictly stretches positive edge lengths under discrete\n    Ricci flow with exact expansion increment `η * (-κ) * d`. -/\ntheorem finset_ricci_flow_update_stretches_of_neg (d κ η : ℝ)\n    (hd : 0 < d) (hη : 0 < η) (hκ : κ < 0) :\n    d < ricciFlowUpdate d κ η ∧\n      ricciFlowUpdate d κ η - d = η * (-κ) * d := by\n  have hneg_prod : η * κ < 0 := mul_neg_of_pos_of_neg hη hκ\n  have hstretch : d < ricciFlowUpdate d κ η := by\n    unfold ricciFlowUpdate\n    nlinarith\n  have hdiff : ricciFlowUpdate d κ η - d = η * (-κ) * d := by\n    unfold ricciFlowUpdate\n    ring\n  exact ⟨hstretch, hdiff⟩\n\n/-- Theorem #7: Community-bridge separation expansion under one discrete Ricci flow step:\n    a negatively curved bridge edge `d_neg ≥ d_pos > 0` separates from a positively curved\n    intra-community edge by at least `d_pos * η * (κ_pos - κ_neg) > 0` beyond its initial gap. -/\ntheorem finset_ricci_flow_gap_expansion (d_pos d_neg κ_pos κ_neg η : ℝ)\n    (hd_pos : 0 < d_pos) (hd_ord : d_pos ≤ d_neg) (hη : 0 < η)\n    (hκ_neg : κ_neg < 0) (hκ_pos : 0 < κ_pos) :\n    (d_neg - d_pos) + d_pos * η * (κ_pos - κ_neg) ≤\n        ricciFlowUpdate d_neg κ_neg η - ricciFlowUpdate d_pos κ_pos η ∧\n      0 < d_pos * η * (κ_pos - κ_neg) := by\n  have hκ_diff : 0 < κ_pos - κ_neg := by linarith\n  have hinc_pos : 0 < d_pos * η * (κ_pos - κ_neg) :=\n    mul_pos (mul_pos hd_pos hη) hκ_diff\n  have hextra : 0 ≤ (d_neg - d_pos) * (η * (-κ_neg)) :=\n    mul_nonneg (by linarith) (mul_nonneg hη.le (by linarith))\n  have hdecomp :\n      ricciFlowUpdate d_neg κ_neg η - ricciFlowUpdate d_pos κ_pos η -\n          ((d_neg - d_pos) + d_pos * η * (κ_pos - κ_neg)) =\n        (d_neg - d_pos) * (η * (-κ_neg)) := by\n    unfold ricciFlowUpdate\n    ring\n  have hbound :\n      (d_neg - d_pos) + d_pos * η * (κ_pos - κ_neg) ≤\n        ricciFlowUpdate d_neg κ_neg η - ricciFlowUpdate d_pos κ_pos η := by\n    linarith\n  exact ⟨hbound, hinc_pos⟩\n\n/-- Theorem #8: Exact volume conservation and positive scale invariance of normalized\n    discrete Ricci flow over a nonempty finite edge set `edgeSet` with positive total edge length. -/\ntheorem finset_ricci_flow_normalized_mean_eq_one {ι : Type*} (edgeSet : Finset ι)\n    (edgeLen : ι → ℝ) (scaleFac : ℝ)\n    (hE : edgeSet.Nonempty) (hsum : 0 < ∑ x ∈ edgeSet, edgeLen x) (hc : 0 < scaleFac) :\n    (∑ e ∈ edgeSet, ricciFlowNormWeight edgeSet edgeLen e) = (edgeSet.card : ℝ) ∧\n      (∑ e ∈ edgeSet, ricciFlowNormWeight edgeSet edgeLen e) / (edgeSet.card : ℝ) = 1 ∧\n      ∀ e : ι, ricciFlowNormWeight edgeSet (fun x => scaleFac * edgeLen x) e =\n        ricciFlowNormWeight edgeSet edgeLen e := by\n  have hsum_ne : (∑ x ∈ edgeSet, edgeLen x) ≠ 0 := ne_of_gt hsum\n  have hcard_pos : (0 : ℝ) < (edgeSet.card : ℝ) := by\n    exact_mod_cast Finset.Nonempty.card_pos hE\n  have hcard_ne : (edgeSet.card : ℝ) ≠ 0 := ne_of_gt hcard_pos\n  have htot : (∑ e ∈ edgeSet, ricciFlowNormWeight edgeSet edgeLen e) = (edgeSet.card : ℝ) := by\n    unfold ricciFlowNormWeight\n    have hrew : (∑ e ∈ edgeSet, (edgeSet.card : ℝ) * edgeLen e / (∑ x ∈ edgeSet, edgeLen x)) =\n        (∑ e ∈ edgeSet, ((edgeSet.card : ℝ) * edgeLen e) * (∑ x ∈ edgeSet, edgeLen x)⁻¹) := by\n      refine Finset.sum_congr rfl fun e _ => ?_\n      rw [div_eq_mul_inv]\n    rw [hrew, ← Finset.sum_mul, ← Finset.mul_sum]\n    rw [mul_assoc, mul_inv_cancel₀ hsum_ne, mul_one]\n  have hmean : (∑ e ∈ edgeSet, ricciFlowNormWeight edgeSet edgeLen e) / (edgeSet.card : ℝ) = 1 := by\n    rw [htot, div_self hcard_ne]\n  have hscale : ∀ e : ι,\n      ricciFlowNormWeight edgeSet (fun x => scaleFac * edgeLen x) e =\n        ricciFlowNormWeight edgeSet edgeLen e := by\n    intro e\n    unfold ricciFlowNormWeight\n    rw [← Finset.mul_sum]\n    have hc_ne : scaleFac ≠ 0 := ne_of_gt hc\n    field_simp [hc_ne, hsum_ne]\n  exact ⟨htot, hmean, hscale⟩\n\n/-! ### Part 3: 2D Augmented and Directed Forman Curvature (Samal et al. 2018; Sreejith et al. 2016, 2017) -/\n\n/-- Theorem #9: Exact negativity and non-negativity thresholds for 2D triangle-augmented Forman\n    curvature `4 - degU - degV + 3 * triCount`, plus total augmented Forman identity on `edgeSet`. -/\ntheorem finset_augmented_forman_neg_iff {ι : Type*} (edgeSet : Finset ι)\n    (degU degV triCount : ι → ℝ) (edge0 : ι) :\n    (augmentedForman2D (degU edge0) (degV edge0) (triCount edge0) < 0 ↔\n        4 + 3 * triCount edge0 < degU edge0 + degV edge0) ∧\n      (0 ≤ augmentedForman2D (degU edge0) (degV edge0) (triCount edge0) ↔\n        degU edge0 + degV edge0 ≤ 4 + 3 * triCount edge0) ∧\n      (∑ e ∈ edgeSet, augmentedForman2D (degU e) (degV e) (triCount e)) =\n        4 * (edgeSet.card : ℝ) - (∑ e ∈ edgeSet, degU e) - (∑ e ∈ edgeSet, degV e) +\n          3 * (∑ e ∈ edgeSet, triCount e) := by\n  have hneg : augmentedForman2D (degU edge0) (degV edge0) (triCount edge0) < 0 ↔\n      4 + 3 * triCount edge0 < degU edge0 + degV edge0 := by\n    unfold augmentedForman2D\n    constructor <;> intro h <;> linarith\n  have hnonneg : 0 ≤ augmentedForman2D (degU edge0) (degV edge0) (triCount edge0) ↔\n      degU edge0 + degV edge0 ≤ 4 + 3 * triCount edge0 := by\n    unfold augmentedForman2D\n    constructor <;> intro h <;> linarith\n  have htot : (∑ e ∈ edgeSet, augmentedForman2D (degU e) (degV e) (triCount e)) =\n      4 * (edgeSet.card : ℝ) - (∑ e ∈ edgeSet, degU e) - (∑ e ∈ edgeSet, degV e) +\n        3 * (∑ e ∈ edgeSet, triCount e) := by\n    unfold augmentedForman2D\n    simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib, Finset.sum_const, nsmul_eq_mul,\n      ← Finset.mul_sum]\n    ring\n  exact ⟨hneg, hnonneg, htot⟩\n\n/-- Theorem #10: Exact finite-sum triangle-augmentation shift (`+3 * ∑ addTri`) and excess over\n    the triangle-free 1D Forman curvature `4 - degU - degV`. -/\ntheorem finset_augmented_forman_triangle_shift {ι : Type*} (edgeSet : Finset ι)\n    (degU degV triCount addTri : ι → ℝ)\n    (htri : ∀ e ∈ edgeSet, 0 ≤ triCount e)\n    (hk : ∀ e ∈ edgeSet, 0 ≤ addTri e) :\n    (∑ e ∈ edgeSet, augmentedForman2D (degU e) (degV e) (triCount e + addTri e)) =\n        (∑ e ∈ edgeSet, augmentedForman2D (degU e) (degV e) (triCount e)) +\n          3 * (∑ e ∈ edgeSet, addTri e) ∧\n      (∑ e ∈ edgeSet, augmentedForman2D (degU e) (degV e) (triCount e)) -\n          (∑ e ∈ edgeSet, (4 - degU e - degV e)) =\n        3 * (∑ e ∈ edgeSet, triCount e) ∧\n      0 ≤ 3 * (∑ e ∈ edgeSet, addTri e) ∧\n      0 ≤ 3 * (∑ e ∈ edgeSet, triCount e) := by\n  have hshift :\n      (∑ e ∈ edgeSet, augmentedForman2D (degU e) (degV e) (triCount e + addTri e)) =\n        (∑ e ∈ edgeSet, augmentedForman2D (degU e) (degV e) (triCount e)) +\n          3 * (∑ e ∈ edgeSet, addTri e) := by\n    have hrew : (∑ e ∈ edgeSet, augmentedForman2D (degU e) (degV e) (triCount e + addTri e)) =\n        (∑ e ∈ edgeSet, (augmentedForman2D (degU e) (degV e) (triCount e) + 3 * addTri e)) := by\n      refine Finset.sum_congr rfl fun e _ => ?_\n      unfold augmentedForman2D\n      ring\n    rw [hrew, Finset.sum_add_distrib, ← Finset.mul_sum]\n  have hgap :\n      (∑ e ∈ edgeSet, augmentedForman2D (degU e) (degV e) (triCount e)) -\n          (∑ e ∈ edgeSet, (4 - degU e - degV e)) =\n        3 * (∑ e ∈ edgeSet, triCount e) := by\n    rw [← Finset.sum_sub_distrib]\n    have hrew : (∑ e ∈ edgeSet, (augmentedForman2D (degU e) (degV e) (triCount e) - (4 - degU e - degV e))) =\n        (∑ e ∈ edgeSet, 3 * triCount e) := by\n      refine Finset.sum_congr rfl fun e _ => ?_\n      unfold augmentedForman2D\n      ring\n    rw [hrew, ← Finset.mul_sum]\n  have hk_sum : 0 ≤ 3 * (∑ e ∈ edgeSet, addTri e) := mul_nonneg (by linarith) (Finset.sum_nonneg hk)\n  have ht_sum : 0 ≤ 3 * (∑ e ∈ edgeSet, triCount e) := mul_nonneg (by linarith) (Finset.sum_nonneg htri)\n  exact ⟨hshift, hgap, hk_sum, ht_sum⟩\n\n/-- Theorem #11: Exact non-positivity characterization of directed Forman curvature\n    `2 - in_u - out_v`, together with the chain-edge zero characterization for `in_u, out_v ≥ 1`. -/\ntheorem finset_directed_forman_nonpos_iff (in_u out_v : ℝ) :\n    (directedForman in_u out_v ≤ 0 ↔ 2 ≤ in_u + out_v) ∧\n      (1 ≤ in_u → 1 ≤ out_v →\n        directedForman in_u out_v ≤ 0 ∧\n          (directedForman in_u out_v = 0 ↔ in_u = 1 ∧ out_v = 1)) := by\n  unfold directedForman\n  refine ⟨⟨fun h => by linarith, fun h => by linarith⟩, ?_⟩\n  intro hin hout\n  refine ⟨by linarith, ?_⟩\n  constructor\n  · intro h0\n    exact ⟨by linarith, by linarith⟩\n  · rintro ⟨h1, h2⟩\n    linarith\n\n/-! ### Part 4: Balanced Forman Curvature Def. 1 Evaluations (Topping et al., ICLR 2022, Def. 1) -/\n\n/-- Theorem #12: Triangle-free Balanced Forman curvature is non-positive whenever both\n    endpoint degrees satisfy `d_u ≥ 2` and `d_v ≥ 2`, vanishing iff `d_u = 2 ∧ d_v = 2`. -/\ntheorem finset_balanced_forman_zero_tri_nonpos (d_u d_v : ℝ)\n    (hdu : 2 ≤ d_u) (hdv : 2 ≤ d_v) :\n    balancedFormanTri d_u d_v 0 = 2 / d_u + 2 / d_v - 2 ∧\n      balancedFormanTri d_u d_v 0 ≤ 0 ∧\n      (balancedFormanTri d_u d_v 0 = 0 ↔ d_u = 2 ∧ d_v = 2) := by\n  have hdu_pos : 0 < d_u := by linarith\n  have hdv_pos : 0 < d_v := by linarith\n  have hform : balancedFormanTri d_u d_v 0 = 2 / d_u + 2 / d_v - 2 := by\n    unfold balancedFormanTri\n    simp\n  have h1 : 2 / d_u ≤ 1 := (div_le_one hdu_pos).mpr hdu\n  have h2 : 2 / d_v ≤ 1 := (div_le_one hdv_pos).mpr hdv\n  have hnonpos : balancedFormanTri d_u d_v 0 ≤ 0 := by\n    rw [hform]\n    linarith\n  have heq : balancedFormanTri d_u d_v 0 = 0 ↔ d_u = 2 ∧ d_v = 2 := by\n    rw [hform]\n    constructor\n    · intro h0\n      have h1eq : 2 / d_u = 1 := by linarith\n      have h2eq : 2 / d_v = 1 := by linarith\n      have hdu_eq : d_u = 2 := by\n        have hmul := (div_eq_iff (ne_of_gt hdu_pos)).mp h1eq\n        linarith\n      have hdv_eq : d_v = 2 := by\n        have hmul := (div_eq_iff (ne_of_gt hdv_pos)).mp h2eq\n        linarith\n      exact ⟨hdu_eq, hdv_eq⟩\n    · rintro ⟨rfl, rfl⟩\n      field_simp\n      ring\n  exact ⟨hform, hnonpos, heq⟩\n\n/-- Theorem #13: Closed-form equal-degree Balanced Forman identity `(4 + 3 * t) / d - 2`\n    and exact evaluation `-1 / 3` at `d_u = d_v = 6, tri = 2` (Topping et al., ICLR 2022, Def. 1). -/\ntheorem finset_balanced_forman_deg6_tri2_eq_neg_third :\n    (∀ d t : ℝ, 0 < d → balancedFormanTri d d t = (4 + 3 * t) / d - 2) ∧\n      balancedFormanTri 6 6 2 = -(1 / 3) := by\n  have hreg : ∀ d t : ℝ, 0 < d → balancedFormanTri d d t = (4 + 3 * t) / d - 2 := by\n    intro d t hd\n    unfold balancedFormanTri\n    rw [max_self, min_self]\n    have hd_ne : d ≠ 0 := ne_of_gt hd\n    field_simp [hd_ne]\n    ring\n  have h66 : balancedFormanTri 6 6 2 = -(1 / 3) := by\n    rw [hreg 6 2 (by linarith)]\n    ring\n  exact ⟨hreg, h66⟩\n\n/-- Theorem #14: Strict monotone decay of equal-degree Balanced Forman curvature in degree `d`\n    (for `t ≥ 0`), and strict ordering `balancedFormanTri 6 6 2 < balancedFormanTri 5 5 2`\n    and `balancedFormanTri 6 6 2 < balancedFormanTri 5 6 2` (Topping et al., ICLR 2022, Def. 1). -/\ntheorem finset_balanced_forman_deg5_gt_deg6 :\n    (∀ d₁ d₂ t : ℝ, 0 < d₁ → d₁ < d₂ → 0 ≤ t →\n        balancedFormanTri d₂ d₂ t < balancedFormanTri d₁ d₁ t) ∧\n      balancedFormanTri 6 6 2 < balancedFormanTri 5 5 2 ∧\n      balancedFormanTri 6 6 2 < balancedFormanTri 5 6 2 := by\n  have hreg := finset_balanced_forman_deg6_tri2_eq_neg_third.1\n  have hmono : ∀ d₁ d₂ t : ℝ, 0 < d₁ → d₁ < d₂ → 0 ≤ t →\n      balancedFormanTri d₂ d₂ t < balancedFormanTri d₁ d₁ t := by\n    intro d₁ d₂ t hd₁ hlt ht\n    have hd₂ : 0 < d₂ := lt_trans hd₁ hlt\n    rw [hreg d₁ t hd₁, hreg d₂ t hd₂]\n    have hnum : 0 < 4 + 3 * t := by linarith\n    have hdiv : (4 + 3 * t) / d₂ < (4 + 3 * t) / d₁ :=\n      div_lt_div_of_pos_left hnum hd₁ hlt\n    linarith\n  have h55 : balancedFormanTri 6 6 2 < balancedFormanTri 5 5 2 :=\n    hmono 5 6 2 (by linarith) (by linarith) (by linarith)\n  have h56 : balancedFormanTri 6 6 2 < balancedFormanTri 5 6 2 := by\n    have h66 : balancedFormanTri 6 6 2 = -(1 / 3) :=\n      finset_balanced_forman_deg6_tri2_eq_neg_third.2\n    have hval56 : balancedFormanTri 5 6 2 = -(1 / 5) := by\n      unfold balancedFormanTri\n      have hmax : max (5 : ℝ) 6 = 6 := max_eq_right (by linarith)\n      have hmin : min (5 : ℝ) 6 = 5 := min_eq_left (by linarith)\n      rw [hmax, hmin]\n      ring\n    linarith\n  exact ⟨hmono, h55, h56⟩\n\n/-- Theorem #15: Strict ordering `balancedFormanTri 7 7 2 < balancedFormanTri 6 6 2` and\n    `balancedFormanTri 7 6 2 < balancedFormanTri 6 6 2` with exact values `-4 / 7` and `-10 / 21`\n    (Topping et al., ICLR 2022, Def. 1). -/\ntheorem finset_balanced_forman_deg7_lt_deg6 :\n    balancedFormanTri 7 7 2 < balancedFormanTri 6 6 2 ∧\n      balancedFormanTri 7 6 2 < balancedFormanTri 6 6 2 ∧\n      balancedFormanTri 7 7 2 = -(4 / 7) ∧\n      balancedFormanTri 7 6 2 = -(10 / 21) := by\n  have hreg := finset_balanced_forman_deg6_tri2_eq_neg_third.1\n  have h66 := finset_balanced_forman_deg6_tri2_eq_neg_third.2\n  have h77_val : balancedFormanTri 7 7 2 = -(4 / 7) := by\n    rw [hreg 7 2 (by linarith)]\n    ring\n  have h76_val : balancedFormanTri 7 6 2 = -(10 / 21) := by\n    unfold balancedFormanTri\n    have hmax : max (7 : ℝ) 6 = 7 := max_eq_left (by linarith)\n    have hmin : min (7 : ℝ) 6 = 6 := min_eq_right (by linarith)\n    rw [hmax, hmin]\n    ring\n  exact ⟨by linarith, by linarith, h77_val, h76_val⟩\n\n/-! ### Part 5: Degree-Defect Partition Balance, Dual Sum-of-Squares Energy, 2D Mobius & Difference Excess -/\n\n/-- Theorem #16: Exact degree-defect partition sum over a finite set partitioned into disjoint\n    degree-5, degree-6, and degree-7 subsets: total sum of `(6 - deg v)` equals `|V₅| - |V₇|`\n    and vanishes iff `|V₅| = |V₇|`. -/\ntheorem finset_degree_defect_partition_sum_balance {ι : Type*} [DecidableEq ι]\n    (V₅ V₆ V₇ : Finset ι) (deg : ι → ℝ)\n    (h56 : Disjoint V₅ V₆) (h57 : Disjoint V₅ V₇) (h67 : Disjoint V₆ V₇)\n    (hd5 : ∀ v ∈ V₅, deg v = 5)\n    (hd6 : ∀ v ∈ V₆, deg v = 6)\n    (hd7 : ∀ v ∈ V₇, deg v = 7) :\n    (∑ v ∈ (V₅ ∪ V₆) ∪ V₇, (6 - deg v)) = (V₅.card : ℝ) - (V₇.card : ℝ) ∧\n      ((∑ v ∈ (V₅ ∪ V₆) ∪ V₇, (6 - deg v)) = 0 ↔ V₅.card = V₇.card) := by\n  have h56_7 : Disjoint (V₅ ∪ V₆) V₇ := Finset.disjoint_union_left.mpr ⟨h57, h67⟩\n  have hsum5 : (∑ v ∈ V₅, (6 - deg v)) = (V₅.card : ℝ) := by\n    have hc : ∑ v ∈ V₅, (6 - deg v) = ∑ _v ∈ V₅, (1 : ℝ) :=\n      Finset.sum_congr rfl fun v hv => by rw [hd5 v hv]; ring\n    rw [hc, Finset.sum_const, nsmul_eq_mul, mul_one]\n  have hsum6 : (∑ v ∈ V₆, (6 - deg v)) = 0 := by\n    have hc : ∑ v ∈ V₆, (6 - deg v) = ∑ _v ∈ V₆, (0 : ℝ) :=\n      Finset.sum_congr rfl fun v hv => by rw [hd6 v hv]; ring\n    rw [hc, Finset.sum_const_zero]\n  have hsum7 : (∑ v ∈ V₇, (6 - deg v)) = -(V₇.card : ℝ) := by\n    have hc : ∑ v ∈ V₇, (6 - deg v) = ∑ _v ∈ V₇, (-1 : ℝ) :=\n      Finset.sum_congr rfl fun v hv => by rw [hd7 v hv]; ring\n    rw [hc, Finset.sum_const, nsmul_eq_mul]\n    ring\n  have htot : (∑ v ∈ (V₅ ∪ V₆) ∪ V₇, (6 - deg v)) = (V₅.card : ℝ) - (V₇.card : ℝ) := by\n    rw [Finset.sum_union h56_7, Finset.sum_union h56, hsum5, hsum6, hsum7]\n    ring\n  have hbal : (∑ v ∈ (V₅ ∪ V₆) ∪ V₇, (6 - deg v)) = 0 ↔ V₅.card = V₇.card := by\n    rw [htot, sub_eq_zero]\n    exact Nat.cast_inj\n  exact ⟨htot, hbal⟩\n\n/-- Theorem #17: Non-negativity, square-root recovery `(√E)^2 = E`, component domination,\n    and quadratic scaling of combined dual-index sum-of-squares energy. -/\ntheorem finset_dual_sum_sq_energy_nonneg {ι τ : Type*}\n    (edgeSet : Finset ι) (triSet : Finset τ) (gradVal : ι → ℝ) (curlVal : τ → ℝ) (scaleFac : ℝ) :\n    0 ≤ dualSumSqEnergy edgeSet triSet gradVal curlVal ∧\n      (Real.sqrt (dualSumSqEnergy edgeSet triSet gradVal curlVal)) ^ 2 =\n        dualSumSqEnergy edgeSet triSet gradVal curlVal ∧\n      (∑ e ∈ edgeSet, (gradVal e) ^ 2) ≤ dualSumSqEnergy edgeSet triSet gradVal curlVal ∧\n      (∑ t ∈ triSet, (curlVal t) ^ 2) ≤ dualSumSqEnergy edgeSet triSet gradVal curlVal ∧\n      dualSumSqEnergy edgeSet triSet (fun e => scaleFac * gradVal e) (fun t => scaleFac * curlVal t) =\n        scaleFac ^ 2 * dualSumSqEnergy edgeSet triSet gradVal curlVal := by\n  have hg : 0 ≤ ∑ e ∈ edgeSet, (gradVal e) ^ 2 := Finset.sum_nonneg fun e _ => sq_nonneg (gradVal e)\n  have hc : 0 ≤ ∑ t ∈ triSet, (curlVal t) ^ 2 := Finset.sum_nonneg fun t _ => sq_nonneg (curlVal t)\n  have hnn : 0 ≤ dualSumSqEnergy edgeSet triSet gradVal curlVal := by\n    unfold dualSumSqEnergy\n    linarith\n  have hsqrt : (Real.sqrt (dualSumSqEnergy edgeSet triSet gradVal curlVal)) ^ 2 =\n      dualSumSqEnergy edgeSet triSet gradVal curlVal :=\n    Real.sq_sqrt hnn\n  have hscale :\n      dualSumSqEnergy edgeSet triSet (fun e => scaleFac * gradVal e) (fun t => scaleFac * curlVal t) =\n        scaleFac ^ 2 * dualSumSqEnergy edgeSet triSet gradVal curlVal := by\n    unfold dualSumSqEnergy\n    have hsg : (∑ e ∈ edgeSet, (scaleFac * gradVal e) ^ 2) =\n        scaleFac ^ 2 * (∑ e ∈ edgeSet, (gradVal e) ^ 2) := by\n      simp only [mul_pow, ← Finset.mul_sum]\n    have hsc : (∑ t ∈ triSet, (scaleFac * curlVal t) ^ 2) =\n        scaleFac ^ 2 * (∑ t ∈ triSet, (curlVal t) ^ 2) := by\n      simp only [mul_pow, ← Finset.mul_sum]\n    rw [hsg, hsc]\n    ring\n  refine ⟨hnn, hsqrt, ?_, ?_, hscale⟩\n  · unfold dualSumSqEnergy; linarith\n  · unfold dualSumSqEnergy; linarith\n\n/-- Theorem #18: Exact zero-energy characterization: combined dual-index sum-of-squares energy\n    vanishes iff `gradVal` vanishes on `edgeSet` and `curlVal` vanishes on `triSet`, and is\n    strictly positive whenever a witness element `edge0 ∈ edgeSet` or `tri0 ∈ triSet` is nonzero. -/\ntheorem finset_dual_sum_sq_energy_zero_iff {ι τ : Type*} [DecidableEq ι] [DecidableEq τ]\n    (edgeSet : Finset ι) (triSet : Finset τ) (gradVal : ι → ℝ) (curlVal : τ → ℝ)\n    (edge0 : ι) (tri0 : τ) :\n    (dualSumSqEnergy edgeSet triSet gradVal curlVal = 0 ↔\n        (∀ e ∈ edgeSet, gradVal e = 0) ∧ (∀ t ∈ triSet, curlVal t = 0)) ∧\n      (edge0 ∈ edgeSet → gradVal edge0 ≠ 0 → 0 < dualSumSqEnergy edgeSet triSet gradVal curlVal) ∧\n      (tri0 ∈ triSet → curlVal tri0 ≠ 0 → 0 < dualSumSqEnergy edgeSet triSet gradVal curlVal) := by\n  have hg : 0 ≤ ∑ e ∈ edgeSet, (gradVal e) ^ 2 := Finset.sum_nonneg fun e _ => sq_nonneg (gradVal e)\n  have hc : 0 ≤ ∑ t ∈ triSet, (curlVal t) ^ 2 := Finset.sum_nonneg fun t _ => sq_nonneg (curlVal t)\n  have hiff : dualSumSqEnergy edgeSet triSet gradVal curlVal = 0 ↔\n      (∀ e ∈ edgeSet, gradVal e = 0) ∧ (∀ t ∈ triSet, curlVal t = 0) := by\n    constructor\n    · intro h0\n      unfold dualSumSqEnergy at h0\n      have hg0 : (∑ e ∈ edgeSet, (gradVal e) ^ 2) = 0 := by linarith\n      have hc0 : (∑ t ∈ triSet, (curlVal t) ^ 2) = 0 := by linarith\n      have hge : ∀ e ∈ edgeSet, gradVal e = 0 := by\n        intro e he\n        exact sq_eq_zero_iff.mp ((Finset.sum_eq_zero_iff_of_nonneg fun x _ => sq_nonneg (gradVal x)).mp hg0 e he)\n      have hct : ∀ t ∈ triSet, curlVal t = 0 := by\n        intro t ht\n        exact sq_eq_zero_iff.mp ((Finset.sum_eq_zero_iff_of_nonneg fun x _ => sq_nonneg (curlVal x)).mp hc0 t ht)\n      exact ⟨hge, hct⟩\n    · rintro ⟨hge, hct⟩\n      unfold dualSumSqEnergy\n      have hg0 : (∑ e ∈ edgeSet, (gradVal e) ^ 2) = 0 :=\n        Finset.sum_eq_zero fun e he => by rw [hge e he]; ring\n      have hc0 : (∑ t ∈ triSet, (curlVal t) ^ 2) = 0 :=\n        Finset.sum_eq_zero fun t ht => by rw [hct t ht]; ring\n      linarith\n  have hpos_e : edge0 ∈ edgeSet → gradVal edge0 ≠ 0 →\n      0 < dualSumSqEnergy edgeSet triSet gradVal curlVal := by\n    intro he₀ hne\n    unfold dualSumSqEnergy\n    rw [← Finset.add_sum_erase _ _ he₀]\n    have hsq_pos : 0 < (gradVal edge0) ^ 2 := sq_pos_of_ne_zero hne\n    have hrest : 0 ≤ ∑ e ∈ edgeSet.erase edge0, (gradVal e) ^ 2 :=\n      Finset.sum_nonneg fun e _ => sq_nonneg (gradVal e)\n    linarith\n  have hpos_t : tri0 ∈ triSet → curlVal tri0 ≠ 0 →\n      0 < dualSumSqEnergy edgeSet triSet gradVal curlVal := by\n    intro ht₀ hne\n    unfold dualSumSqEnergy\n    rw [← Finset.add_sum_erase _ _ ht₀]\n    have hsq_pos : 0 < (curlVal tri0) ^ 2 := sq_pos_of_ne_zero hne\n    have hrest : 0 ≤ ∑ t ∈ triSet.erase tri0, (curlVal t) ^ 2 :=\n      Finset.sum_nonneg fun t _ => sq_nonneg (curlVal t)\n    linarith\n  exact ⟨hiff, hpos_e, hpos_t⟩\n\n/-- Theorem #19: Exact 2D discrete Mobius inversion / signed-barcode cell reconstruction\n    over `Finset.range m × Finset.range n`\n    (Loiseaux, Scoccola, Carriere, Botnan & Oudot 2023, NeurIPS 2023 / arXiv:2306.03801):\n    when `r` vanishes on the `(-1)` coordinate boundaries, the double sum of 2D Mobius\n    cell masses telescopes exactly to `r (m - 1) (n - 1)`. -/\ntheorem finset_mobius_2d_cell_reconstruction (r : ℤ → ℤ → ℝ)\n    (hrow : ∀ j : ℤ, r (-1) j = 0)\n    (hcol : ∀ i : ℤ, r i (-1) = 0) :\n    ∀ m n : ℕ,\n      (∑ i ∈ Finset.range m, ∑ j ∈ Finset.range n, mobiusCell2D r (i : ℤ) (j : ℤ)) =\n        r ((m : ℤ) - 1) ((n : ℤ) - 1) := by\n  have hinner : ∀ (i : ℤ) (n : ℕ),\n      (∑ j ∈ Finset.range n, mobiusCell2D r i (j : ℤ)) =\n        r i ((n : ℤ) - 1) - r (i - 1) ((n : ℤ) - 1) := by\n    intro i n\n    induction n with\n    | zero =>\n      simp [hcol]\n    | succ k ih =>\n      rw [Finset.sum_range_succ, ih]\n      unfold mobiusCell2D\n      have hcast : ((k + 1 : ℕ) : ℤ) - 1 = (k : ℤ) := by\n        push_cast\n        ring\n      rw [hcast]\n      ring\n  intro m n\n  induction m with\n  | zero =>\n    simp [hrow]\n  | succ p ih =>\n    rw [Finset.sum_range_succ, ih, hinner (p : ℤ) n]\n    have hcast : ((p + 1 : ℕ) : ℤ) - 1 = (p : ℤ) := by\n      push_cast\n      ring\n    rw [hcast]\n    ring\n\n/-- Theorem #20: Non-negativity, zero-excess rigidity, and strict positivity on any\n    strict-excess site of the finite-sum pointwise difference excess `finsetDiffExcess`.\n    Uses `Finset.add_sum_erase` for `v4.34.1` safety. -/\ntheorem finset_nonneg_diff_excess_sum {ι : Type*} [DecidableEq ι]\n    (E : Finset ι) (e_obs e_ref : ι → ℝ)\n    (hopt : ∀ x ∈ E, e_ref x ≤ e_obs x) :\n    0 ≤ finsetDiffExcess E e_obs e_ref ∧\n      (finsetDiffExcess E e_obs e_ref = 0 ↔ ∀ x ∈ E, e_obs x = e_ref x) ∧\n      (∀ x₀ ∈ E, e_ref x₀ < e_obs x₀ → 0 < finsetDiffExcess E e_obs e_ref) := by\n  have hterm : ∀ x ∈ E, 0 ≤ e_obs x - e_ref x := fun x hx => sub_nonneg.mpr (hopt x hx)\n  have hnonneg : 0 ≤ finsetDiffExcess E e_obs e_ref := by\n    unfold finsetDiffExcess\n    exact Finset.sum_nonneg hterm\n  have hzero : finsetDiffExcess E e_obs e_ref = 0 ↔ ∀ x ∈ E, e_obs x = e_ref x := by\n    unfold finsetDiffExcess\n    rw [Finset.sum_eq_zero_iff_of_nonneg hterm]\n    constructor\n    · intro h x hx\n      linarith [h x hx]\n    · intro h x hx\n      linarith [h x hx]\n  have hstrict : ∀ x₀ ∈ E, e_ref x₀ < e_obs x₀ → 0 < finsetDiffExcess E e_obs e_ref := by\n    intro x₀ hx₀ hlt\n    unfold finsetDiffExcess\n    rw [← Finset.add_sum_erase _ _ hx₀]\n    have hrest : 0 ≤ ∑ x ∈ E.erase x₀, (e_obs x - e_ref x) :=\n      Finset.sum_nonneg fun x hx => hterm x (Finset.mem_of_mem_erase hx)\n    linarith\n  exact ⟨hnonneg, hzero, hstrict⟩\n\nend SocrateAI.FiniteDiscreteRicciCurvatureBounds\n"
+  }
+}

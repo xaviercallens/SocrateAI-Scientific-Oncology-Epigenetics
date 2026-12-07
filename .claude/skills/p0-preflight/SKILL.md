@@ -47,4 +47,4 @@ Time one null and one alternative world **under the load of the real run** befor
 - Resample the earlier run's per-unit gains (the alternative) and the same gains centred at 0 (the null) up to the
   planned size, and apply the frozen decision rule.
 - Report power at the observed effect and at half of it. Example: `sim/cellgemma_replicate_preflight.py`.
-- Choose the metric by preflight before the outcome source is downloaded (LL-16).
+- Choose the metric by preflight before the outcome source is downloaded (LL-20).

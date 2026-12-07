@@ -5,13 +5,13 @@ description: Plan, launch, monitor and report a CellGemma (google/cellgemma-e4b)
 
 # CellGemma on the local T4: measurement procedure
 
-Lessons behind this skill: `LL.md` LL-13 to LL-16. Owner threshold: `protocol/OWNER-THRESHOLD-OBSERVED-DATA.md`.
+Lessons behind this skill: `LL.md` LL-17 to LL-20. Owner threshold: `protocol/OWNER-THRESHOLD-OBSERVED-DATA.md`.
 
 ## Reuse before you compute
 - Stored predictions: `sim/cellgemma_signature_bank.py`.
   - Bank v1 is commit `d840ec3`: 180 K562 knockdowns, 620 decodes.
   - Its manifest is `results/cellgemma_signature_bank_v1_manifest.json`.
-- Use `prediction(bank, gene)`: it averages at least 3 decodes. One decode does not beat the mean shift (LL-13).
+- Use `prediction(bank, gene)`: it averages at least 3 decodes. One decode does not beat the mean shift (LL-17).
 - Label every use "MODEL PREDICTION; probably in training".
 
 ## Before any GPU hour
@@ -38,7 +38,7 @@ Lessons behind this skill: `LL.md` LL-13 to LL-16. Owner threshold: `protocol/OW
 
 ## During the run (Spot VM)
 - Checkpoint every row with a fingerprint.
-- Add an `@reboot` resume line to the crontab; remove it at the end (LL-14).
+- Add an `@reboot` resume line to the crontab; remove it at the end (LL-18).
 - Read progress every hour and report it in simple French, with UTC and Paris times:
   - rows done and complete knockdowns;
   - seconds per row and ETA;
@@ -54,7 +54,7 @@ Lessons behind this skill: `LL.md` LL-13 to LL-16. Owner threshold: `protocol/OW
 
 ## Plugging into OrgaGemma / OrgaCell
 - Pre-register before downloading.
-- Always include a random-signature arm with the same weights, permuted (LL-15).
+- Always include a random-signature arm with the same weights, permuted (LL-19).
 - Bridge code: `sim/orgacell_cellgemma_bridge.py`. The OrgaCell primitives are vendored from Organon `aea878f`
   (MIT licence).
 - OrgaGemma v2 rows: `sim/orgagemma_v2.py` and `results/orgagemma_v2_metastatic_rows.psv`.
