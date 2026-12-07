@@ -106,3 +106,7 @@ Totals: **`8/8` falsifiable checks PASS**; **`8/8` independent SymPy/Z3 algebrai
 ## Exploratory
 
 - **Scope & Research-Only Notice:** `D188` is a `not human-checked`, strictly exploratory computational research benchmark on fresh unique human `laml_tcga_pub` (`n = 163` complete 4-way unique patients; `0` prior `ext_d*` mentions on `origin/main @ 9518dbd`). Zero clinical, diagnostic, prognostic, therapeutic, or dosing claims are made, and zero NHANES data were accessed. Runtime: `225.01s`.
+
+## Corrections after review
+
+Round REV-2026-12-07-12 recomputed from the PSV: Part A matched-null ranks M3_Iso-M0_CNA 133/201 (32g, null mean 0.38965) and 197/201 (64g, null mean 0.42825); M4_Iso-M1_Meth 184/201 and 171/201 (match). Cohort size at cBioPortal: laml_tcga_pub 200 samples; 163 complete patients is the writer's subset. Reading: adding mRNA to copy-number or methylation does not beat matched random gene sets; Part B (methylation-mRNA anti-correlation in 42 silencing genes) passes the matched null at |V| = 600 (p = 0.0249, rank 5/201, narrow) and at 1200 (p = 0.005), but the two-sided MWU flips between universes, so the narrow-universe pass is fragile.
