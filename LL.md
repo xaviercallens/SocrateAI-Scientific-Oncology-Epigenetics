@@ -102,3 +102,23 @@ change the rule to pass.
 
 **What happened (2026-11-29).** Units U5 and U9 froze "at most one step against the trend, of at most 10 %" with decade bands in mind; the data came in five-year bands of percentages and the rule failed on noise while the direction was clear. The rule was applied as written.
 **Rule.** A frozen shape rule states the band width it applies to (re-banding rule included) or uses a trend statistic with its uncertainty, and names the sex or subgroup split beforehand.
+
+## LL-13. Stacked feedback pull requests collide on the registry; carry the older rounds into the newest branch
+
+**What happened (2026-12-07).** Rounds `REV-2026-12-07-01` to `-04` each opened an owner-gated feedback pull request, and each appended its row to the end of `program/REVIEW-ROUNDS.psv`. Merging any one of them after another would conflict on that last line. Nothing was merged between rounds, so `#222`, `#227`, `#232` and `#233` all branched from different `main` commits.
+**Rule.** When an earlier feedback pull request is still open, branch the new round from `origin/main`, cherry-pick the earlier rounds' commits (`git cherry-pick -x`), then add the new row. The newest pull request carries every round, the owner merges one, and the older ones are redundant (close them, with a comment). The older pull requests turn `CONFLICTING` after the merge; that is expected, not a defect.
+
+## LL-14. A gate test in the shell must match the gate's real output, or it refuses good packages
+
+**What happened (2026-12-07).** My merge loop required `FORM OK, READY FOR VALUE SPOT-CHECK` and `blocking: 0` on the same line of `ext_pr_check.py` output. The two are on different lines, so all four passing pull requests were reported `NOT MERGED`. No bad merge happened; the error was in my test.
+**Rule.** Read the gate's output once, then test for the exact success line and for the absence of `OWNER GATE`. A pull request that the test refuses while the gate says `FORM OK` is a bug in the test: print the gate's last lines before concluding.
+
+## LL-15. `scipy.stats.nct` returns NaN for large non-centrality; bracket the minimum detectable effect
+
+**What happened (2026-12-07).** Recomputing `MDE_80` for a paired design (`D166`, `D171`) with `brentq` over a wide interval failed with "function value is NaN": `nct.cdf` is unreliable beyond a non-centrality of about 6.
+**Rule.** For `MDE_80`, with `k = sqrt(n)/sd`, bracket `delta` between `0.5/k` and `5.5/k` (non-centrality 0.5 to 5.5); 80 % power at two-sided 0.05 sits near 3 to 4. Recomputed values then agree with the writers' to the last digit. If the root is outside the bracket the design has an unusual `n` or `sd`: check them before widening.
+
+## LL-16. An "X adds over Y" result needs the random same-size set in its first sentence
+
+**What happened (2026-12-07).** Four packages (`D168`, `D170`, `D172`, `D171`) reported that adding RNA, protein or mutations lifts held-out `ρ`. Each also ran `B = 200` random same-size gene sets. In `D170` the random `40`-gene sets lifted `+0.0725` against `+0.0967` for the named panel; in `D172` random `32`-gene panels beat the named one. The null sat in the second or third paragraph; the headline read as a gain of the panel.
+**Rule.** In any ablation, the first sentence of the result states the gain of the named set and the gain of random sets of the same size. If the random sets match or beat the named one, the finding is "this modality helps", not "this panel helps". Instruction `03-4` of round `REV-2026-12-07-03` states it for writers.
