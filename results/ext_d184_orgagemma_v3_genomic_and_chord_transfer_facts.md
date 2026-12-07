@@ -113,3 +113,7 @@ Totals: **`8/8` falsifiable checks PASS**; **`8/8` independent SymPy/Z3 algebrai
 ## Exploratory
 
 - **Scope & Research-Only Notice:** `D184` is a `not human-checked`, strictly exploratory computational research benchmark evaluating `v3-Genomic` linear-probability macro-organotropism (`FineSubtype + 15 Drivers + FGA + TMB`) within reused reference `msk_met_2021` (`n = 19991`) and strictly out-of-sample on `2358` unique metastatic patients from the `11935` strictly disjoint `msk_chord_2024`-only cohort (`0` patient overlap). Zero clinical, diagnostic, prognostic, therapeutic, or dosing claims are made, and zero NHANES data were accessed. Runtime: `105.76s`.
+
+## Corrections after review
+
+Round REV-2026-12-07-10 recomputed from the PSV: Part A contrast C3 (+0.01226 AUROC) against Null 1 (frequency-matched non-driver genes) mean 0.01167, SD 0.00030, rank 9/201 (p = 0.0448, q_4 = 0.0896, so it does not pass BH-FDR, as the writer says); against Null 2 (within-subtype shuffle) mean 0.00025, rank 1/201; Part B external delta +0.0322, rank 1/201. Cohort sizes checked at cBioPortal (msk_chord_2024 25040 samples). Reading: the 15 canonical drivers add about 0.0006 AUROC over 15 matched random genes; the +0.012 gain comes almost entirely from having 15 genes at all. The stronger Part B result is vs a fine-subtype baseline, not vs matched random genes.
