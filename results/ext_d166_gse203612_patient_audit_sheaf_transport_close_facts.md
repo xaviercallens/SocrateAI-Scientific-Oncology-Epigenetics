@@ -98,3 +98,12 @@ Totals: **`8/8` falsifiable checks PASS**; **`8/8` independent SymPy/Z3 algebrai
 ## Exploratory
 
 - **Scope & Non-Claim Notice:** `D166` is a purely exploratory computational provenance audit, power analysis, and writer-side methodological closure (not an owner decision) built from public NCBI GEO/BioSample/PMC records, *Nature Genetics* ESM `TableS1`/`TableS2`, and existing `origin/main` PSVs (`D159`, `D163`, `D164`). Zero new sheaf, FGW, or 2D-Möbius operators were added; zero clinical, diagnostic, therapeutic, or dosing claims are made; zero NHANES data were accessed.
+
+## Corrections after review
+
+*Round REV-2026-12-07-02, written by a language model (Claude); not a human review.*
+
+- **Checked at source and correct:** the ten GSMs map to ten distinct `SAMN*` BioSample accessions on live GEO (`SAMN28600487` to `SAMN28600511`, titles `NYU_BRCA0` to `NYU_UCEC3`); the quoted sentence "From the 10 tumors (OVCA NYU1, OVCA NYU3, ...)" and "10 indicated patient tumors" are in the PMC9886402 full text (NCBI efetch); the `MDE_80 = 0.00485` (n = 10, SD 0.00487, two-sided 0.05) recomputes from the noncentral t; the `D163` `S3` vs `S1` contrast recomputed from the `D163` PSV on `main` gives mean `-0.000664`, SD `0.00487`, wins `4/10`, Wilcoxon `p = 0.921875`.
+- **What this settles and what it does not (`30-2`):** the paper's own wording supports "ten tumours, one section each". No public file gives an explicit `patient_id`; the package says so. Treat "ten distinct patients" as supported by the paper's text, not as an identifier the owner can look up.
+- **Not re-run:** the live `Table S1` spreadsheet download and the Visium marker counts; they are the writer's own and were not recomputed.
+- **Closure (`30-4`):** the sheaf and transport family is closed in writing with a power table. That is the writer's close, not an owner decision.
