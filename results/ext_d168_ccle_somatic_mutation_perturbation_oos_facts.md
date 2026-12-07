@@ -79,3 +79,12 @@ Totals: **`8/8` falsifiable checks PASS**; **`8/8` independent SymPy/Z3 algebrai
 ## Exploratory
 
 - **Scope & Research-Only Notice:** `D168` is a `not human-checked`, strictly exploratory computational research package evaluating somatic coding-mutation perturbation features (`ccle_broad_2019_mutations`) on top of bulk cell-line RNA-seq (`ccle_broad_2019_rna_seq_mrna`) for `8` canonical CCLE drug AUC assays. Zero clinical, diagnostic, therapeutic, or dosing claims are made, and zero NHANES data were accessed. Runtime: `816.82s`.
+
+## Corrections after review
+
+*Round REV-2026-12-07-02, written by a language model (Claude); not a human review.*
+
+- **Checked at source and correct:** the live cBioPortal sample lists (`1570`, `1156`, `1065`) and the `688`-line four-way intersection with `CANCER_TYPE` reproduce; from the PSV the pooled `M2 - M0` contrast recomputes to mean `+0.07928`, SD `0.04941`, `7/8` drugs, exact Wilcoxon `p = 0.01562`, and `M3 - M2` to `+0.01599`, `7/8`, `p = 0.02344`; the `200` pooled null draws give mean `-0.00939`, max `+0.00588`, rank `1`.
+- **Small difference:** mutation counts recomputed with a narrower coding filter give `102`, `129` and `494` lines for `BRAF`, `KRAS` and `TP53`; the package's `103`, `130` and `498` come from "any non-Silent" variants. The package states its definition; the gap is at most `4` lines in `688` and does not change a headline.
+- **Reading:** all `8` drugs were already used in earlier packages (`26-3`, disclosed by the writer). This is an ablation on known drugs, not a screen of unseen drugs. The lift is lineage-held-out but the `8` drugs are driver-linked by construction, so a gain from driver mutations is the expected direction; do not read it as a new mechanism.
+- **Not re-run:** the ridge fits were not recomputed from the raw expression matrices.
