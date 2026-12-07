@@ -97,3 +97,12 @@ Totals: **`8/8` falsifiable checks PASS**; **`8/8` independent SymPy/Z3 algebrai
 ## Exploratory
 
 - **Scope & Research-Only Notice:** `D179` is a `not human-checked`, strictly exploratory computational research package evaluating live fresh unique `TCGA-KIRP` (`kirp_tcga_pan_can_atlas_2018`, `n = 207`) 3-layer multi-modal ablation and pre-declared Chr 7 / Chr 17 trisomy graph curvature (`05-2`, `05-4`). Zero clinical, diagnostic, prognostic, therapeutic, or dosing claims are made, and zero NHANES data were accessed. Runtime: `63.34s`.
+
+## Corrections after review
+
+*Round REV-2026-12-07-07, written by a language model (Claude); not a human review.*
+
+- **Checked at source and correct:** `kirp_tcga_pan_can_atlas_2018` has `283` samples with CNA and mRNA, `268` with HM450, `209` with RPPA, and `207` in the four-way intersection on cBioPortal; no earlier `ext_d*` file mentions it; the six pooled contrasts recompute from the PSV (`C1 +0.16454`, `C2 +0.20169`, `C3 -0.03034`, `C4 -0.01822`, `C6 -0.01981`; wins `4/4`, `4/4`, `0/4`, `0/4`, `1/4`) with the null means and ranks stated.
+- **Part A is a null:** the named panel adds as much as random `32`-gene sets in both reverse ablations (`p = 0.15`, `0.14`); forward ablations are below random.
+- **Part B is expected by construction.** Genes on chromosomes `7` and `17` gain or lose copies together on a whole arm, so their copy-number graph is dense and strongly curved; the null draws `49` genes from the whole genome, not from one chromosome. The upper-tail pass shows that same-arm genes co-vary in copy number. A chromosome-matched null would be needed to say more. The membership of the `49` genes on chromosomes `7` and `17` was not rechecked.
+- **Not re-run:** the ridge fits and the graphs from the raw matrices.
