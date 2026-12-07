@@ -149,3 +149,11 @@
 ## Exploratory
 
 - All outputs in `ext_d181_lean4_v4341_54module_kernel_number_checks.*` are `not human-checked` research-only abstract mathematical formalization artifacts (`54` modules, `890` cumulative public theorems and lemmas, `288` cumulative public definitions, unpatched `v4.34.1` `52/54` PASS, with 2 compat patches `v4.34.1` `54/54` PASS, `psv_row_count = 78`, build runtime `161.16s`).
+
+## Corrections after review
+
+*Round REV-2026-12-07-07, written by a language model (Claude); not a human review.*
+
+- **Checked by building it (`05-1`, `15-1`):** the reconstruction script was rewritten from the one I reviewed (`115` changed lines); I read it in full: it runs `git show` on the repository, writes only under the output folder, and its `verbatim_files` keys contain no path escape. Reconstructed `54` modules and compiled them in dependency order on `leanprover/lean4:v4.34.1` with the two patches: `54/54` exit `0`, `0` errors, no `sorry` warning. `#print axioms` on the new module `KernelInstantiatedMergedNumberChecks` (`18` theorems on `propext`, `Classical.choice`, `Quot.sound`; `2` on no axiom) and on both patched modules: no `sorryAx`. The new module has no `sorry`, `admit`, `axiom`, `norm_num`, `private`, `single_le_sum` or `native_decide`.
+- **`05-1` answered in substance:** the theorems are stated at literal rationals (for example `m3Prop - m2Iso = 15987/1000000` with `m2Iso = 302382/1000000`, `m3Prop = 318369/1000000`), so the kernel does check that the arithmetic of those numbers holds. Three of the literals (`0.302382`, `0.316395`, `0.318369`) match `D168` and `D170` on `main`.
+- **What it still does not do:** the kernel checks that the written numbers add up; it does not check that the numbers were transcribed correctly from the PSV. A mistyped literal that is internally consistent would be proved. Transcription remains the reviewer's check; I read three values.
