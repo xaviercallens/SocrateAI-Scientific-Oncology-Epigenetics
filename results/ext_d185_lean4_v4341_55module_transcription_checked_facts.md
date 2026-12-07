@@ -154,3 +154,7 @@
 ## Exploratory
 
 - All outputs in `ext_d185_lean4_v4341_55module_transcription_checked.*` are `not human-checked` research-only abstract mathematical formalization artifacts (`55` modules, `910` cumulative public theorems and lemmas, `298` cumulative public definitions, unpatched `v4.34.1` `53/55` PASS, with 2 compat patches `v4.34.1` `55/55` PASS, mechanical `07-3` transcription audit `130/130` matched, `psv_row_count = 209`, build runtime `284.79s`).
+
+## Corrections after review
+
+Round REV-2026-12-07-10 reconstructed all 55 modules with the package's script (hash matches, patches applied in place 2/2) and compiled them in dependency order on leanprover/lean4:v4.34.1: 55/55 exit 0, no sorry; all 20 module-55 theorems depend only on propext, Classical.choice, Quot.sound (checked with #print axioms). Read and ran verify_lean_literals_against_main.py (it reads git show origin/main, two Lean files, writes one JSON): 130/130 matched (M54 47/47, M55 83/83); largest difference 4.6e-05, always within half a unit of the last printed digit (15 rows above 1e-6, tolerance 5.1e-05). Reading: the check compares Lean literals with merged JSON values; it does not check the JSON values themselves, and the tolerance is set per row by the writer. The 54/54 count includes the two compatibility patches that are not applied to lean/ on main.
