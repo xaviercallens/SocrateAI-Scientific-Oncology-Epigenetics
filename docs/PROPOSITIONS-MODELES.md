@@ -227,7 +227,7 @@ Il n'existe pas de données spatiales de sang liquide ni de greffe de K562 ; la 
   - si tous les vrais ensembles passent sans différence entre lignées : comparer à des ensembles de gènes connus (modules), car l'information ne vient pas de la lignée ;
   - si rien ne passe, même pour les signatures mesurées : arrêter cette forme de pont. Deux échecs de suite sur tissu assorti ferment la piste.
 
-**État au 7 décembre 2026, 19 h 30 UTC.**
+**État au 7 décembre 2026, 19 h 15 UTC.**
 - Données téléchargées, empreintes sha256 notées (GEO n'en fournit pas) ; tailles lues ; aucun ajustement sur coupe réelle.
 - Cellule témoin HepG2 reconstruite depuis les comptes bruts (`sim/hepg2_controls.py`) : somme de 3 cellules non modifiées, 6 100 gènes détectés (témoins K562 fournis avec le modèle : 5 900).
 - Contrôle préalable du calcul GPU, sans sortie du modèle : décalage moyen r = 0,330 ; moyenne mesurée des autres gènes r = 0,345 (écart +0,0147 [+0,0105 ; +0,0187]). Calcul prêt, essai à blanc réussi ; il attend le « oui marge » du propriétaire.

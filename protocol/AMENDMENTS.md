@@ -2562,10 +2562,10 @@ Written by a language model (Claude), not human-checked. Script `sim/orgacell_ti
 - **Expected wall time:** one world is about 17 CPU-minutes (timed: 72 s on 7 cores for 99 sets); 20 worlds on 7 processes, about 50 to 90 minutes.
 - **Command:** `OMP_NUM_THREADS=1 python3 -I -B sim/orgacell_tissue_match_preflight.py <bank.npz> results/orgacell_tissue_match_preflight_20261207.json`
 
-## Tissue-matched preflight: first launch stopped for memory, no world finished (2026-12-07, about 18:25 UTC)
+## Tissue-matched preflight: first launch stopped for memory, no world finished (2026-12-07, launched about 18:25 UTC, stopped before 18:33 UTC)
 
 Written by a language model (Claude), not human-checked.
-- **What happened:** the launch of 18:05 UTC (commit `d5dbccb`) was stopped by the session's memory guard. The log is empty: no world finished, no p-value was produced or seen.
+- **What happened:** the launch that followed commit `d5dbccb` (made at 18:25 UTC) was stopped by the session's memory guard. An earlier wording of this entry gave 18:05 UTC for the launch; that was an error, corrected here from the commit time and the log file's time stamp. The log is empty: no world finished, no p-value was produced or seen.
 - **Cause (the script's own):** the engine kept 200 full relabelled copies of the signature matrix per section (about 5 GB per world); 7 worlds in parallel exceeded the machine's 29 GB.
 - **Change (memory only, no rule changed):** null sets are stored as gene indices; set j is `W[:, idx_j]`, with the same permutations as before (`default_rng(seed + j).permutation`). A new self-test line checks that projections and weights equal the explicit relabelled matrices (engine self-test 8/8). The preflight pool uses one fresh process per world.
 - **Measured after the change:** one world of real size holds 948 MiB at peak before fitting (probe seed 987654, outside the registered seeds; no fit, no p-value). Seven in parallel: about 7 GB.
