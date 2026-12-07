@@ -2551,3 +2551,13 @@ Run finished 2026-11-30 11:51 (exit 0, 23.8 h wall, 100 null and 60 alternative 
 - **Decision by the rule frozen before the run: REGISTRABLE on the pooled NHANES sample (threshold 4.19).** No pre-registration is written in this entry.
 - External audit B3 (PR 11, not human-checked) found self-test gaps in the script (outcome-column leak into `design()`, seed/checkpoint key, `kappa` bounds not exercised; scalar-T NaN path not used in the run). The run is not invalidated per that audit; the gaps must be closed in the registered script (planted-fault self-test) before the one registered run.
 - Next: prereg alone, then script + self-test + independent audit, pre-run amendment, one run (skill registered-test).
+
+## Tissue-matched signature test (OrgaCell x CellGemma loops 3+): preflight rule, before the run (2026-12-07)
+
+Written by a language model (Claude), not human-checked. Script `sim/orgacell_tissue_match_preflight.py`, engine `sim/orgacell_tissue_match.py`.
+- **What is read:** only the signature bank v1 (observed K562 deltas, already reported). No spatial data. Tissue expression is simulated (two sections of 1,200 and 1,900 spots, 15 smooth spatial factors).
+- **Worlds:** 5 per level of f (0, 0.01, 0.03, 0.10), seeds 1000·level + 0..4; f is the share of each target gene's variance that is linear in one real signature's score. No published value of f exists, so the preflight reports a minimal detectable f, not the power at a cited effect.
+- **Test simulated:** exact permutation p from 199 gene-relabelled sets (one permutation per set), 10 rule-chosen targets, both directions (20 cells). Pass at p ≤ 0.05/3 (three primary matched pairs), also reported at 0.05.
+- **Decision:** REGISTRABLE if the null level passes in at most 1 of 5 worlds and the f = 0.10 level passes in at least 4 of 5 (power bar 0.80). The smallest f with at least 4 of 5 passes is recorded as the minimal detectable share. Otherwise NOT REGISTRABLE and the design changes first.
+- **Expected wall time:** one world is about 17 CPU-minutes (timed: 72 s on 7 cores for 99 sets); 20 worlds on 7 processes, about 50 to 90 minutes.
+- **Command:** `OMP_NUM_THREADS=1 python3 -I -B sim/orgacell_tissue_match_preflight.py <bank.npz> results/orgacell_tissue_match_preflight_20261207.json`
