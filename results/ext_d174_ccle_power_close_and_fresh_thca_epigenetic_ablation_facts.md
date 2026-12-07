@@ -99,3 +99,11 @@ Totals: **`8/8` falsifiable checks PASS**; **`8/8` independent SymPy/Z3 algebrai
 ## Exploratory
 
 - **Scope & Research-Only Notice:** `D174` is a `not human-checked`, strictly exploratory computational research package providing a writer-side power closure of `D168`/`D170` (`03-1`) and a live fresh human `TCGA-THCA` (`thca_tcga_pan_can_atlas_2018`) promoter DNA methylation vs mRNA vs somatic-driver OOS benchmark. Zero clinical, diagnostic, prognostic, therapeutic, or dosing claims are made, and zero NHANES data were accessed. Runtime: `55.85s`.
+
+## Corrections after review
+
+*Round REV-2026-12-07-05, written by a language model (Claude); not a human review.*
+
+- **Checked at source and correct:** the `MDE_80` values for `N = 8` (`±0.17810` raw, `±0.04277` panel excess) recompute from the noncentral t with the `LL-15` bracket; the panel excess over the random `40`-gene RNA null recomputes from the `D170` PSV on `main` (`canonical_8` mean `+0.02419`, SD `0.03700`, Wilcoxon `p = 0.14844`; pooled `N = 12` mean `-0.00668`). Part B: `thca_tcga_pan_can_atlas_2018` has no earlier hit among the `ext_d*` files on `main`; live cBioPortal gives `500` samples, a four-way intersection (RPPA, mRNA, HM450, sequenced) of `361` patients, and `BRAF` mutated in `203` of them, as in the PSV; the pooled contrasts in the PSV match the text (`M3_Iso - M0_Meth = +0.28032`, null `+0.26730`, rank `82/201`; `M3_Iso - M1_RNA = +0.00228`).
+- **Reading:** `03-1` is closed in writing by the writer (not an owner decision): with `8` drugs the panel excess cannot be detected unless it exceeds `0.043`. In `TCGA-THCA` the lift from adding methylation under mRNA, or mRNA onto methylation, is a modality effect: random `32`-gene sets lift as much (`p = 0.41` and `0.22`). RPPA targets are `4` proteins, so the Wilcoxon floor at `N = 4` is `0.125`.
+- **Not re-run:** the ridge fits from the raw matrices.
