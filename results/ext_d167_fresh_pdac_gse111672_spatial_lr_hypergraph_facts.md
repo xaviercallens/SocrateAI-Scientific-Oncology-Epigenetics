@@ -101,3 +101,11 @@ Totals: **`8/8` falsifiable checks PASS**; **`8/8` independent SymPy/Z3 algebrai
 ## Exploratory
 
 - **Scope & Non-Claim Notice:** `D167` is a purely exploratory computational spatial-transcriptomics benchmark on public primary human PDAC tissue sections (`NCBI GEO GSE111672`, Moncada et al. 2020, *Nature Biotechnology*, `PMID 31932730`). Zero sheaf, FGW, or 2D-Möbius operators were added (`30-4`); zero clinical, diagnostic, therapeutic, or dosing claims are made; zero NHANES data were accessed.
+
+## Corrections after review
+
+*Round REV-2026-12-07-02, written by a language model (Claude); not a human review.*
+
+- **Checked at source and correct:** the section titles and `SAMN*` accessions of `GSM3036911`, `GSM4100721` and the excluded `GSM4100727` (`PDAC-F ST1`) match live GEO; the `200` null draws in the PSV give mean `0.16357`, SD `0.00936`, rank `63/201`, `p = 0.31343`, as stated; `GSE111672` has no earlier hit among the `ext_d*` files on `main`.
+- **Reading:** the result is a null. The cognate ligand-receptor hyperedge `M2` (`+0.16747`) does not beat the neighbour-receptor smooth baseline `M1` (`+0.18296`, `Δρ = -0.0155`, wins `0/5` patients) nor the matched random-gene null. Only five patients; do not turn this into a claim about paracrine signalling.
+- **Not re-run:** the model fits (`LOPO` folds) were not recomputed from the raw matrices; the check is from the delivered PSV.
