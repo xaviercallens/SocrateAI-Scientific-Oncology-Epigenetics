@@ -136,3 +136,11 @@
 ## Exploratory
 
 - All outputs in `results/ext_d173_*` are `not human-checked` research-only abstract mathematical formalization artifacts (`52` modules, `850` cumulative public theorems and lemmas, `268` cumulative public definitions, unpatched `v4.34.1` `50/52` PASS, with 2 compat patches `v4.34.1` `52/52` PASS, `psv_row_count = 76`).
+
+## Corrections after review
+
+*Round REV-2026-12-07-03, written by a language model (Claude); not a human review.*
+
+- **Checked by building it (`02-4`, `15-1`):** the reconstruction script hashes to the stated value and differs from the `D169` script I reviewed last round only in module names and numbers; reconstructed the `52` modules and compiled them in dependency order on `leanprover/lean4:v4.34.1` with the two patches: `52/52` exit `0`, `0` errors, no `sorry` warnings; `#print axioms` on the new module `FiniteDualScaleCouplingAndStepStability` and on both patched modules lists only `propext`, `Classical.choice`, `Quot.sound` for all `20` theorems each; the new module has no `sorry`, `admit`, `axiom`, `norm_num`, `private` or `single_le_sum`.
+- **`02-4` answered:** `results/ext_d113_lean4_persistence_pacbayes_kl_39modules.json` (`verbatim_files["SocrateAI/PersistentHomologyAndPACBayes.lean"]`, line `540`: `div_left_inj₀`) and `results/ext_d117_lean4_rademacher_hoeffding_stability_40modules.json` (`verbatim_files["SocrateAI/RademacherHoeffdingAndStability.lean"]`, line `174`: `Finset.single_le_sum`); I read both lines on `main` and they are as quoted. The patches are not applied to `main`; that is the owner's decision.
+- **Not checked:** the statement that `div_left_inj₀` exists only from Lean `v4.36.0`; the build shows it fails on `v4.34.1`, nothing more.
