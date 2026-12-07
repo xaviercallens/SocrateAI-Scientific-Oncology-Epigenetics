@@ -183,7 +183,7 @@ a été perdu avec sa session ; celui-ci est une reconstruction.
 - **Décision par la règle fixée avant le calcul : enregistrable** (journal `results/agegrowth_preflight_log.txt`). Le test n'est pas encore enregistré : pré-enregistrement, script avec auto-test de fautes plantées (lacunes relevées par l'audit B3), audit indépendant, puis une seule exécution.
 - Rappel : l'effet n'a pas été reproduit sur la seconde cohorte tenue à l'écart (C-098) ; ce préflight dit seulement que NHANES peut le détecter. Aucune affirmation clinique.
 
-## 13. Préflight CellGemma comme a priori : mélange avec la moyenne observée (7 décembre 2026)
+## 14. Préflight CellGemma comme a priori : mélange avec la moyenne observée (7 décembre 2026)
 
 - Question du propriétaire : utiliser le résultat CellGemma. Test proposé : r(mélange w·CellGemma + (1−w)·moyenne observée hors-un) > r(moyenne observée hors-un) sur des knockdowns K562 frais, w fixé d'avance. Le modèle seul est sous cette moyenne (−0,0078, écart-type 0,0285 sur 64 knockdowns ; #142, non fusionnée).
 - Le préflight lit seulement les r par knockdown du résultat de réplication. **Le gain du mélange n'est pas estimable avec ces r** (les vecteurs sont sur la machine GPU) : il est un scénario. Faux positif à g = 0 : 0,026. Avec w = 0,5 (écart-type 0,0143) : 80 % de puissance demande n = 64 pour g = 0,005, 178 pour 0,003, 400 pour 0,002, 1600 pour 0,001 ; avec w = 1 (prudent), le double environ à quatre fois plus.
