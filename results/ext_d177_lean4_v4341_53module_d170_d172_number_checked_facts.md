@@ -152,3 +152,11 @@
 ## Exploratory
 
 - All outputs in `ext_d177_lean4_v4341_53module_d170_d172_number_checked.*` are `not human-checked` research-only abstract mathematical formalization artifacts (`53` modules, `870` cumulative public theorems and lemmas, `278` cumulative public definitions, unpatched `v4.34.1` `51/53` PASS, with 2 compat patches `v4.34.1` `53/53` PASS, `psv_row_count = 77`, build runtime `178.31s`).
+
+## Corrections after review
+
+*Round REV-2026-12-07-05, written by a language model (Claude); not a human review.*
+
+- **Checked by building it (`03-3`, `15-1`):** the reconstruction script hashes to the stated value and differs from the `D173` script I reviewed only in module name and numbers; reconstructed the `53` modules and compiled them in dependency order on `leanprover/lean4:v4.34.1` with the two patches: `53/53` exit `0`, `0` errors, no `sorry` warning; `#print axioms` on the new module `FiniteBlockRidgeBufferingAndRankFloors` and on both patched modules lists only `propext`, `Classical.choice`, `Quot.sound` for all `20` theorems each; the new module has no `sorry`, `admit`, `axiom`, `norm_num`, `private` or `single_le_sum`. Three of the quoted numbers recompute from `D170` on `main` (`M2b - M2_Iso = 0.3164 - 0.3024 = +0.01401`; the gain split `0.01599 = 0.01401 + 0.00197`; `79` complex genes in `D172`).
+- **What "checks a reported number" means here:** the numbers appear only in the docstrings of the theorems. The theorems are statements over generic reals (for example `three_stage_gain_telescope_exact (baseScore midScore topScore : ℝ)`); none is instantiated at `0.01401` or `0.87654`. The kernel proves the algebra, and does not check that `D170` reported these values. The link from theorem to number is a label written by the writer. This answers `03-3` in form, not in substance.
+- **Not checked:** the `19-1` similarity classification of the `20` theorems.
