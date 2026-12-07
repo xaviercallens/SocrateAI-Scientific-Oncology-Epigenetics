@@ -2597,3 +2597,21 @@ Written by a language model (Claude), not human-checked. Run launched 20:03 UTC,
 - In every world the rule selected the designated targets. In null worlds the real set still adds R² (mean gain +0.030 to +0.042): any 180 projections help, which is why the test compares with relabelled copies and not with zero.
 - Limits: 5 worlds per level is coarse (5 of 5 has a 95 % lower bound near 0.57). The worlds use 180 signatures on 7,631 genes and two sections of 1,200 and 1,900 spots; the registered run uses 152 signatures on 6,449 genes and sections of 759 to 4,991 spots, with 60 cells in marrow. The planted programme is the most favourable alternative (exactly along one signature).
 - Next: pre-registration alone, then one run.
+
+## Loop 5 preflight (knockdown signatures against known gene modules): rule before the run (2026-12-07, about 22:25 UTC)
+
+Written by a language model (Claude), not human-checked.
+
+- **Why.** Loop 3 (`results/orgacell_tissue_match_20261207_facts.md`) read "generic": measured signature sets beat their gene-relabelled copies in spleen and liver, with no advantage for the matched cell line. The proposal's rule for that case is to compare with known gene modules. The new test adds the scores of the 50 MSigDB Hallmark gene sets (release 2023.2.Hs, CC BY 4.0, file sha256 `8ff1f036…`) to the baseline of every fit, for the real set and for its copies alike, and asks whether the real set still beats its copies.
+- **Engine change.** `run_tissue` takes an optional `extra_baseline=(M, genes)`; `None` changes nothing (engine self-test 10/10, with a new line: the planted signature placed in the baseline removes the real set's lead, unrelated scores do not). The engine used by loop 3 (sha256 `aa0b593c…`) is kept in a frozen copy of commit `c375742` for the loop 4 call that was registered with it.
+- **Script.** `sim/orgacell_modules_preflight.py` (self-test 6/6) and `sim/gene_modules.py` (4/4). Read: the measured K562 signatures of the 3-line file (152 × 6,449) and the Hallmark file. No spatial dataset is read; tissue is simulated as in the first preflight (two sections of 1,200 and 1,900 spots, 15 smooth factors, ten designated targets), with the 2,476 Hallmark genes outside the signature genes added to the world.
+- **Worlds.** Four kinds, five worlds each, seeds 50000 + {0, 1000, 2000} + 0..4, 199 relabelled copies:
+  - `null`: no programme; module scores in the baseline.
+  - `signature`: 10 % of each target's variance along one real signature; module scores in the baseline.
+  - `module`: 10 % of each target's variance along one Hallmark module score; module scores in the baseline.
+  - `module_plain`: the same worlds as `module`, plain baseline. Descriptive only: it shows whether a module programme alone makes the real signature set beat its copies.
+- **Decision rule, fixed now.** At p ≤ 0.05 / 3 = 0.0167: **REGISTRABLE** if `null` passes in at most 1 world of 5, `module` in at most 1 of 5, and `signature` in at least 4 of 5. Otherwise the module question is **not registered**; the plain replication on fresh sections stays covered by the first preflight (same test) and may be registered alone.
+- **Sizes read (rule P0, no fit).** Fresh myelofibrosis spleen sections of GSE332563, never read before: MPN3 4,866 usable spots (median 1,972 genes per spot), MPN4 4,968 (636), MPN5 4,860 (1,554), MPN6 4,989 (1,130), MPN7 4,660 (1,402). 6,129 of the 6,449 signature genes and 4,182 of the 4,384 Hallmark genes are present in every one.
+- **Section rule, fixed now.** The run uses the first three fresh sections, in GEO order, with a median of at least 1,000 genes per usable spot: **MPN3, MPN5, MPN6**. MPN4 is too thin (loop 3's marrow sections, 420 to 790 genes per spot, gave a baseline R² of 0.02). MPN7 and CTRL3 stay unread as a reserve.
+- **Cost.** 3 processes at low priority: another session's computation holds 4 of the 8 cores and the HepG2 GPU run one. About 2 hours expected (the first preflight ran 20 worlds of the same size in 55 minutes with 6 processes); about 1.2 GB per process. The number of processes does not enter any result (every world has its own seed).
+- **Command:** `OMP_NUM_THREADS=1 python3 -I -B sim/orgacell_modules_preflight.py <signatures_3lines_v1.npz> <h.all.v2023.2.Hs.symbols.gmt> results/orgacell_modules_preflight_20261207.json 3`

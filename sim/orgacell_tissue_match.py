@@ -190,6 +190,9 @@ def _cell(args):
         H = b1.zscore(sec["X"][:, [sec["gi"][g] for g in hvg]])
         blocks.append(np.hstack([H, b1.zscore(b1.laplacian_smooth(sec["A"], H))]))
     Bs, Bd = blocks
+    if _G.get("extra"):                                # optional extra baseline block (loop 5: gene modules)
+        Bs = np.hstack([Bs, scores_without_target(src, _G["extra"][si], 0, target)])
+        Bd = np.hstack([Bd, scores_without_target(dst, _G["extra"][di], 0, target)])
     base = b1.r2(yd, ridge_cv_predict(Bs, ys, Bd)[0])
     out = {"cell": f"{target}:{src['name']}->{dst['name']}", "base_r2z": base, "gain": {}}
     for name in _G["proj"][si]:
@@ -217,12 +220,17 @@ def summarise(cells, name):
                         else "no evidence beyond gene-relabelled signatures")}
 
 
-def run_tissue(secs, sources, k=K_TARGETS, n_random=N_RANDOM, seed=SEED_BASE, workers=7, pairs=None):
-    """secs: list from prep_section. sources: {name: (W, sig_genes)}. Returns cells and summaries."""
+def run_tissue(secs, sources, k=K_TARGETS, n_random=N_RANDOM, seed=SEED_BASE, workers=7, pairs=None,
+               extra_baseline=None):
+    """secs: list from prep_section. sources: {name: (W, sig_genes)}. Returns cells and summaries.
+
+    extra_baseline: optional (M, genes). The scores of the rows of M (target gene removed) join the
+    baseline features of every cell, for the real set and its copies alike. None changes nothing."""
     proj = []
     for sec in secs:
         proj.append({name: projections(sec, sg, W, n_random, seed) for name, (W, sg) in sources.items()})
-    _G.update(secs=secs, proj=proj)
+    extra = [projections(sec, extra_baseline[1], extra_baseline[0]) for sec in secs] if extra_baseline else None
+    _G.update(secs=secs, proj=proj, extra=extra)
     pairs = pairs or [(0, 1), (1, 0)]
     jobs, targets = [], {}
     for si, di in pairs:
@@ -327,6 +335,18 @@ def selftest() -> int:
     ck("reader: spots under tissue with enough counts, gene-expression rows, upper-case symbols, CP10k log",
        info["under_tissue"] == 3 and info["kept"] == 2 and gr == ["ALB", "MT-CO1"] and Xr.shape == (2, 2)
        and np.allclose(Xr[0], np.log1p([7500.0, 2500.0])) and np.allclose(cr, [[0, 0], [0, 2]]), (info, gr))
+    # extra baseline (loop 5): the planted signature itself in the baseline takes the real set's lead away
+    secs, src = world(True, 1)
+    plain = run_tissue(secs, src, k=4, n_random=19, workers=1)["summary"]["real"]
+    held = run_tissue(secs, src, k=4, n_random=19, workers=1,
+                      extra_baseline=(src["real"][0][:1], src["real"][1]))["summary"]["real"]
+    other = run_tissue(secs, src, k=4, n_random=19, workers=1,
+                       extra_baseline=(np.random.default_rng(5).normal(size=(3, 220)), src["real"][1]))["summary"]["real"]
+    ck("extra baseline: the planted signature in the baseline removes the lead; unrelated scores do not",
+       plain["mean_gain_real"] == res["summary"]["real"]["mean_gain_real"] and plain["p_perm"] == 0.05
+       and held["mean_gain_real"] < 0.2 * plain["mean_gain_real"] and held["p_perm"] > 0.05
+       and other["p_perm"] == 0.05,
+       (plain["mean_gain_real"], held["mean_gain_real"], held["p_perm"], other["p_perm"]))
     fake = [{"gain": {"x": [0.05] + [0.0] * 99}}, {"gain": {"x": [0.03] + [0.01] * 99}}]
     s = summarise(fake, "x")
     ck("summary: p = 1/100 when the real set tops 99 null sets", s["p_perm"] == 0.01 and s["n_cells"] == 2)
