@@ -88,3 +88,7 @@ Totals: **`8/8` falsifiable checks PASS**; **`8/8` independent SymPy/Z3 algebrai
 ## Exploratory
 
 - **Scope & Research-Only Notice:** `D182` is a `not human-checked`, strictly exploratory computational research package closing the `4`-package unstratified curvature family in writing (`07-2`, writer-side close) and re-auditing reused `TCGA-CESC` (`cesc_tcga_pan_can_atlas_2018`) and `TCGA-KIRP` (`kirp_tcga_pan_can_atlas_2018`) under structure-matched nulls (`07-1`). Zero clinical, diagnostic, prognostic, therapeutic, or dosing claims are made, and zero NHANES data were accessed. Runtime: `106.12s`.
+
+## Corrections after review
+
+Round REV-2026-12-07-10 recomputed from the PSV: both 200-draw nulls (CESC module null mean +12.1451, SD 13.5862, range [-12.3087, +30.3513]; KIRP chromosome null mean +44.2545, SD 7.0312, range [+29.4414, +61.9681]); the observed values rank first of 201 in both, so p = 1/201 = 0.00498 is the floor, not a measured p. Gene chromosomes checked at HGNC (ACTB 7p22.1, MET 7q31.2, TP53 17p13.1). Reading: the ribosome module and the chr 7/17 set still beat nulls that share their co-expression or chromosome structure, but the KIRP null at |V| = 1420 is not significant (p = 0.348, writer's own sensitivity row), so the chr 7/17 result depends on the gene universe. The family close in Part A is the writer's, not an owner decision.
