@@ -2571,3 +2571,4 @@ Written by a language model (Claude), not human-checked.
 - **Measured after the change:** one world of real size holds 948 MiB at peak before fitting (probe seed 987654, outside the registered seeds; no fit, no p-value). Seven in parallel: about 7 GB.
 - **Decision rule, worlds, seeds, levels, thresholds:** unchanged from the entry above.
 - **Relaunch:** not done by the writer; it waits for the owner's word, because the memory guard asks for it.
+- **Later the same day (commit `0617e66`):** a reader of gzipped Visium folders (`read_visium`, spots under tissue with at least 100 counts) was added to the engine, with its own self-test line (9/9). No function used by the preflight changed. Sizes of the real sections were read (spots, genes, depth); no fit on a real section was run.

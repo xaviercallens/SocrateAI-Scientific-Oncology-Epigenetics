@@ -152,3 +152,13 @@ No preemption happened; a restart would have cost one row. Separately, a `pkill 
 
 **What happened (2026-12-06).** The OrgaGemma independent test was first planned with Spearman over 4–5 metastatic sites. The preflight gave power of only 0.34–0.79, so the metric was switched to total-variation distance (power ≥ 0.93). The switch was documented, all before the Riihimäki tables were downloaded. The test then failed narrowly, and that result stands.
 **Rule.** If a metric has few ranks per unit, check its power before any outcome data is read. Do not change the metric after download.
+
+## LL-21. A random control for a set of signatures must keep the set's structure: relabel genes once per set
+
+**What happened (2026-12-07).** Loops 1 and 2 of the OrgaCell × CellGemma bridge built "random signatures" by permuting each signature's weights separately. Real knockdown signatures resemble each other, so 180 of them span few directions; permuted one by one they become nearly independent and give a regression more to work with. The random arm was favoured, and "CellGemma does not beat random" was read against too hard a control.
+**Rule.** A null set is the real set with gene names permuted **once for the whole set** (`sim/orgacell_tissue_match.py`). This keeps the Gram matrix and every weight distribution and removes only gene identity. Report an exact permutation p from many such sets. Then compare with a real set from a mismatched source, because real sets share generic gene modules.
+
+## LL-22. Before launching parallel worlds, measure one world's memory and multiply by the number of processes
+
+**What happened (2026-12-07).** A preflight of 20 simulated worlds on 7 processes was stopped by the session's memory guard: each world held 200 full relabelled copies of a 180 × 7,631 matrix per section, about 5 GB, on a 29 GB machine. No world had finished. Storing the permutation indices instead of the copies brought one world to 0.95 GB with identical numbers.
+**Rule.** Time and measure **one** world first (peak memory, under a `ulimit -v` cap), multiply by the worker count, and write both in the amendment. Store indices or seeds, not copies. Give each world a fresh process (`maxtasksperchild=1`). After a memory stop, do not relaunch without the owner's word.

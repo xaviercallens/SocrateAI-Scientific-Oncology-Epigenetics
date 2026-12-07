@@ -191,3 +191,46 @@ a été perdu avec sa session ; celui-ci est une reconstruction.
 - **Candidat v2 (ligne MSK-MET complète à 6 sites, aucun poids inventé) : enregistrable.** Faux succès au plus 0,019 ; puissance 0,92 à c = 100, 0,99 à c = 300 (c ≈ patients par primaire dans la source).
 - Limite : un succès de v2 montrerait que la spécificité par primaire de MSK-MET se retrouve ailleurs ; il ne teste pas le score d'« échappement » d'OrgaGemma, qui ne changeait déjà rien au classement (audit du 4 décembre).
 - Complément, même jour, avant tout téléchargement : dans la configuration réelle de la source choisie (sans ganglions, site propre de l'organe retiré), le Spearman sur 4-5 sites devient trop grossier (puissance v2 0,34 à 0,79 avec 10 primaires). Avec la distance de variation totale : v2 faux succès au plus 0,005, puissance au moins 0,93 dès c = 30 ; v1 puissance ~0. **Le test est enregistré avec la variation totale** (`protocol/ORGAGEMMA-INDEPENDENT-SITES-PREREG.md`).
+
+## 14. Proposition : signatures et tissus assortis, avec une boucle d'améliorations (7 décembre 2026)
+
+Rédigé par un modèle de langage (Claude), non vérifié par un humain. Recherche seulement. Demande du propriétaire : « Fais les 3 : des données spatiales de sang et de moelle osseuse, proches de K562, et des signatures CellGemma recalculées pour des cellules du foie […] commence par CPU. Fais une proposition et une boucle d'améliorations. »
+
+**Point de départ.** Les boucles 1 et 2 du pont OrgaCell × CellGemma ont projeté des signatures de K562 (leucémie) sur des coupes de métastase du foie : aucun transfert, ni pour les signatures prédites par CellGemma, ni pour les signatures mesurées. Le tissu ne correspondait pas à la lignée.
+
+**Défaut trouvé dans le témoin « au hasard » des boucles 1 et 2.** Chaque signature y était mélangée séparément. Les 180 signatures réelles se ressemblent beaucoup entre elles ; mélangées une à une, elles deviennent presque indépendantes, donc plus riches comme simples variables. Le témoin était ainsi avantagé. Nouveau témoin : on échange les noms des gènes **une seule fois par ensemble**, ce qui garde les ressemblances entre signatures et n'enlève que l'identité des gènes. Les lectures des boucles 1 et 2 (« pas de preuve de transfert ») ne sont pas renversées, mais elles reposaient sur un témoin trop sévère.
+
+**Les trois pistes, avec les données retenues.**
+
+| piste | données | taille utile | lignée assortie |
+|---|---|---|---|
+| moelle osseuse | GEO GSE269875, 3 coupes saines (hHBM1 à 3), Visium FFPE | 1 157, 759 et 805 points (au moins 100 molécules) ; coupes pauvres | K562 |
+| tissu sanguin | GEO GSE332563, rate : 2 myélofibroses (MPN1, MPN2, sang fabriqué dans la rate) et 2 témoins | 4 500 à 5 000 points par coupe | K562 (MPN), Jurkat (témoins) |
+| foie | métastase du foie déjà sur disque (Zenodo 18306028, 2 coupes) | 1 182 et 1 814 points | HepG2 |
+
+Il n'existe pas de données spatiales de sang liquide ni de greffe de K562 ; la rate et la moelle sont les tissus les plus proches. 7 285 des 7 631 gènes des signatures sont présents dans toutes les coupes.
+
+**Signatures, une seule formule pour trois lignées** (`sim/perturb_signatures.py`) : K562 (Replogle 2022), HepG2 et Jurkat (Nadig 2025, copies scPerturb). 152 gènes éteints communs (au moins 25 cellules dans chaque lignée) sur 6 449 gènes communs. Pour un même gène éteint, les signatures de deux lignées ne se ressemblent que peu (corrélation moyenne 0,16 à 0,22) : il y a donc de la place pour un effet propre à la lignée. Les signatures K562 prédites par CellGemma ressemblent à peine plus aux mesures K562 (0,21) qu'aux mesures HepG2 (0,19).
+
+**Questions, dans l'ordre.**
+1. Le vrai ensemble de signatures aide-t-il plus que ses 199 copies aux gènes ré-étiquetés ? (une valeur p exacte par couple source × tissu)
+2. La lignée assortie au tissu aide-t-elle plus que les lignées non assorties ? Sans cela, un succès à la question 1 peut venir de modules de gènes communs à tous les tissus.
+3. Les signatures prédites par CellGemma font-elles aussi bien que les signatures mesurées ?
+
+**Tests principaux (3), seuil 0,05 / 3 :** K562 mesuré dans la moelle ; K562 mesuré dans la rate MPN ; HepG2 mesuré dans le foie. Cibles choisies par règle : les 10 gènes les plus variables de la coupe source, dans les deux sens (6 sens pour la moelle).
+
+**Boucle d'améliorations.**
+- **Boucle 3 (processeur).** Préflight de puissance sur mondes simulés, pré-enregistrement, puis une exécution : 4 sources × 4 tissus (`sim/orgacell_tissue_match_run.py`).
+- **Boucle 4 (GPU).** CellGemma avec le décodeur `hepg2`, 152 gènes × 3 tirages, environ 14 heures (`protocol/HEPG2-T4-CELLGEMMA-SIGNATURES.md`). Verdict par le seuil du propriétaire contre les mesures HepG2, puis la source « HepG2 prédit » est ajoutée au test sur le foie.
+- **Boucle 5, selon les résultats, règle écrite avant :**
+  - si une lignée assortie passe et bat les non assorties : refaire sur des coupes neuves (moelle GSE271150, foie fœtal CELLxGENE) ;
+  - si tous les vrais ensembles passent sans différence entre lignées : comparer à des ensembles de gènes connus (modules), car l'information ne vient pas de la lignée ;
+  - si rien ne passe, même pour les signatures mesurées : arrêter cette forme de pont. Deux échecs de suite sur tissu assorti ferment la piste.
+
+**État au 7 décembre 2026, 19 h 30 UTC.**
+- Données téléchargées, empreintes sha256 notées (GEO n'en fournit pas) ; tailles lues ; aucun ajustement sur coupe réelle.
+- Cellule témoin HepG2 reconstruite depuis les comptes bruts (`sim/hepg2_controls.py`) : somme de 3 cellules non modifiées, 6 100 gènes détectés (témoins K562 fournis avec le modèle : 5 900).
+- Contrôle préalable du calcul GPU, sans sortie du modèle : décalage moyen r = 0,330 ; moyenne mesurée des autres gènes r = 0,345 (écart +0,0147 [+0,0105 ; +0,0187]). Calcul prêt, essai à blanc réussi ; il attend le « oui marge » du propriétaire.
+- Préflight du test sur tissu : premier lancement arrêté par le garde-mémoire, aucun monde terminé. Cause : 200 copies complètes des signatures par coupe, environ 5 Go par monde. Corrigé (indices au lieu de copies, 0,95 Go par monde, mêmes nombres à l'auto-test). La relance attend le mot du propriétaire.
+
+**Licences et limites.** GEO n'affiche pas de licence explicite pour GSE269875 et GSE332563 (usage local, rien n'est redistribué). scPerturb et Zenodo : CC BY 4.0. HGNC : CC0. Les prédictions de CellGemma portent sur des données très probablement vues à l'entraînement. Les coupes de moelle sont pauvres (environ 420 à 790 gènes par point). Aucune affirmation clinique.
