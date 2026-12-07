@@ -151,3 +151,7 @@
 ## Exploratory
 
 - All outputs in `ext_d193_lean4_v4341_57module_cohort_count_verifier.*` are `not human-checked` research-only abstract mathematical formalization artifacts (`57` modules, `950` cumulative public theorems and lemmas, `318` cumulative public definitions, unpatched `v4.34.1` `55/57` PASS, with 2 compat patches `57/57` PASS, four-stage `12-3` verifier `355/355`, `psv_row_count = 439`, build runtime `207.24s`). Zero clinical, diagnostic, prognostic, therapeutic, or dosing claims; zero NHANES access.
+
+## Corrections after review
+
+Round REV-2026-12-08-01 reconstructed 57 modules with the package script (hash matches, patches applied in place 2/2) and compiled them in dependency order on leanprover/lean4:v4.34.1: 57/57 exit 0, no sorry; the 20 module-57 theorems depend on the three standard axioms (17), on propext and Quot.sound only (2), or on none (1). I read the embedded verifier (git show read-only, file reads, one JSON write) and ran it: Stage 0 cohort counts 16/16, Stage 1 PSV to JSON 66/66, Stage 2 JSON to Lean 273/273 (M54 47, M55 83, M56 81, M57 62). Reading: Stage 0 rebuilds the counts from committed PSV and JSON rows, not from the cBioPortal source; I checked the source totals separately (cBioPortal: 379, 182, 200, 672, 25775 samples as stated). The compile uses the two compatibility patches that are not applied to lean/ on main.
