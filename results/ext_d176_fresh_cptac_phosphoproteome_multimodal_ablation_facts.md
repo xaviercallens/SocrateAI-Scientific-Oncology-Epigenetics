@@ -91,3 +91,12 @@ Totals: **`8/8` falsifiable checks PASS**; **`8/8` independent SymPy/Z3 algebrai
 ## Exploratory
 
 - **Scope & Research-Only Notice:** `D176` is a `not human-checked`, strictly exploratory computational research package analyzing live public human `CPTAC-BRCA` (`brca_cptac_2020`, `n = 122`) and `CPTAC-GBM` (`gbm_cptac_2021`, `n = 99`) 3-layer (`mRNA`, `Total MS Protein`, `MS Phosphoproteome`) profiles. Zero clinical, diagnostic, prognostic, therapeutic, or dosing claims are made, and zero NHANES data were accessed. Runtime: `220.10s`.
+
+## Corrections after review
+
+*Round REV-2026-12-07-05, written by a language model (Claude); not a human review.*
+
+- **Checked at source and correct:** the pooled contrasts recompute from the PSV (`C1` `+0.06786`, `4/4`, rank `75/201`, `p = 0.373`; `C2` `+0.02415`, `3/4`, rank `20/201`; `C3` `-0.00732`, `0/4`; `C4` `+0.00689`, `2/4`, rank `40/201`) and the `200` pooled null draws are in the PSV; the cohort sizes `122` (`brca_cptac_2020`) and `99` (`gbm_cptac_2021`) match cBioPortal; neither cohort appears in an `ext_d*` file on `main`.
+- **Reading:** nothing beats the random `32`-gene sets; the strongest single modality (total protein, `ρ = +0.738`) is below its own random-gene null (`+0.773`). Phosphoproteome adds little over protein. A null on four tasks and two cohorts.
+- **Gene availability:** `n` is the cohort size. Per-gene availability is smaller (for `EGFR`, protein is present in `115` of `122` `brca` samples and phospho in `94` of `99` `gbm`); the package restricts to genes complete in all three layers, and I did not recompute that restriction.
+- **Not re-run:** the ridge fits from the raw matrices.
