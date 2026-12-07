@@ -141,3 +141,11 @@
 ## Exploratory
 
 - All outputs in `results/ext_d169_*` are `not human-checked` research-only abstract mathematical formalization artifacts (`51` modules, `830` cumulative public theorems and lemmas, `258` cumulative public definitions, unpatched `v4.34.1` `49/51` PASS, with 2 compat patches `v4.34.1` `51/51` PASS, `psv_row_count = 75`).
+
+## Corrections after review
+
+*Round REV-2026-12-07-02, written by a language model (Claude); not a human review.*
+
+- **Checked by building it (`30-5`, `15-1`):** the reconstruction script (hash matches, reads `git` and writes only to the output folder) rebuilt the `51` modules; compiled in dependency order on `leanprover/lean4:v4.34.1` with the two patches applied: `51/51` modules exit `0`, `0` errors, no `sorry`; `#print axioms` on the new module `FiniteA2LatticeDefectAndCurvatureSum` and on the two patched modules `PersistentHomologyAndPACBayes` and `RademacherHoeffdingAndStability` lists only `propext`, `Classical.choice`, `Quot.sound` for all `20` theorems each; the new module has no `sorry`, `admit`, `axiom`, `norm_num` or `single_le_sum`.
+- **What it changes and what it does not:** the two patches replace one proof step each (`div_left_inj₀`; `Finset.single_le_sum`); statements are unchanged. They are delivered as patches inside this package and are **not applied to `lean/`**, which is owner-gated. `D113` and `D117` as stored on `main` still fail on `v4.34.1` until the owner applies them.
+- **Closes `30-5`:** the two modules that failed are now repaired in the package, and the count is `49/51` unpatched, `51/51` patched.
