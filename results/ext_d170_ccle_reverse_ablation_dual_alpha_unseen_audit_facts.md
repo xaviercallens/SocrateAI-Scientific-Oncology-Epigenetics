@@ -107,3 +107,12 @@ Totals: **`8/8` falsifiable checks PASS**; **`8/8` independent SymPy/Z3 algebrai
 ## Exploratory
 
 - **Scope & Research-Only Notice:** `D170` is a `not human-checked`, strictly exploratory computational research package evaluating reverse multi-modal ablation (`RNA40` over `DriverMut12`), dual-alpha block-regularized Ridge (`α_rna`, `α_mut`), and CCLE drug-pool saturation on live `ccle_broad_2019`. Zero clinical, diagnostic, therapeutic, or dosing claims are made, and zero NHANES data were accessed. Runtime: `162.50s`.
+
+## Corrections after review
+
+*Round REV-2026-12-07-03, written by a language model (Claude); not a human review.*
+
+- **Checked at source and correct:** `515` `ext_d*` files on `main`; the four "never modelled" drugs (`Imatinib`, `NVP-TAE684`, `BMS-509744`, `KIN001-260`) appear only in `D160` and `D162` files; the live AUC profile holds `266` drugs; the per-drug contrasts in the PSV recompute to the stated means, medians, SDs, wins and exact Wilcoxon `p` (`never_modeled_4`: `+0.01844`, `2/4`, `p = 1.0`; `canonical_8`: `+0.09672`, `6/8`, `p = 0.07812`; dual-alpha `+0.11073`, `7/8`, `p = 0.03906`), and the `200`-draw nulls recompute (`never_modeled_4` mean `+0.08686`, `canonical_8` mean `+0.07253`).
+- **Reading (`02-1`):** RNA adding over mutations on the `canonical_8` drugs is not specific to the signalling panel: random `40`-gene RNA sets add `+0.0725` on average against `+0.0967` observed (`p = 0.0796`, `0/8` drugs at `q < 0.05`), and on the four unseen drugs the observed panel is below the random null (`p = 0.98`). The honest sentence is "RNA helps, any `40` genes help about as much".
+- **Answer to `02-1`:** no CCLE drug is absent from every earlier file; the package says so and uses the four never-modelled ones. Four drugs, `0/12` at `q < 0.05`: nothing to conclude.
+- **Not re-run:** the ridge fits from the raw matrices.
