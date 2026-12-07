@@ -1,0 +1,715 @@
+{
+  "loop_id": "D172",
+  "rule_commit_seen": "0977010320e022574a0fd2405f733cecfd8b3233",
+  "status": "not human-checked",
+  "writer": "Antigravity / Gemini",
+  "date": "2026-12-07",
+  "research_only_statement": "Strictly exploratory computational research; zero clinical, diagnostic, therapeutic, or dosing claims; zero NHANES.",
+  "primary_metric_declaration_30_1": {
+    "part_a_primary_metric": "5-fold held-out patient CV Spearman Delta-rho across 4 CPTAC proteogenomic tasks (luad_cptac_2020 & paad_cptac_2021 x CellCycle_MS_6p & ECM_Stroma_MS_6p)",
+    "part_a_headline_contrasts": [
+      "M2_minus_M0_plus_protein",
+      "M2_minus_M1_plus_mrna_reverse",
+      "M2b_minus_M2_dual_alpha"
+    ],
+    "part_b_primary_metric": "Post-transcriptional CNA buffering_index = rho(CNA, mRNA) - rho(CNA, Protein) across obligate multi-subunit protein complexes vs B=200 expression-matched non-complex draws on luad_cptac_2020 (n=109)",
+    "secondary_metrics": [
+      "held_out_R2",
+      "per_family_Mann_Whitney_U"
+    ],
+    "seed": 172202612,
+    "B_null_draws": 200,
+    "empirical_p_floor": "p <= 1/201 (0.00498, floor set by B=200)"
+  },
+  "live_cbioportal_provenance_15_3": {
+    "api_base": "https://www.cbioportal.org/api",
+    "user_agent": "Python-urllib/3.11",
+    "clinical_pagination": {
+      "luad_cptac_2020": {
+        "PATIENT": {
+          "page_size": 10000,
+          "pages_fetched": 1,
+          "rows_fetched_total": 1746,
+          "truncated": false
+        },
+        "SAMPLE": {
+          "page_size": 10000,
+          "pages_fetched": 1,
+          "rows_fetched_total": 4686,
+          "truncated": false
+        }
+      },
+      "paad_cptac_2021": {
+        "PATIENT": {
+          "page_size": 10000,
+          "pages_fetched": 1,
+          "rows_fetched_total": 2309,
+          "truncated": false
+        },
+        "SAMPLE": {
+          "page_size": 10000,
+          "pages_fetched": 1,
+          "rows_fetched_total": 3480,
+          "truncated": false
+        }
+      }
+    },
+    "luad_cptac_2020_n_paired_mrna_protein": 110,
+    "luad_cptac_2020_n_3way_cna_mrna_protein": 109,
+    "luad_cptac_2020_cna_missing_samples": [
+      "C3L-01890"
+    ],
+    "paad_cptac_2021_n_paired_mrna_protein": 140,
+    "input_signaling_32_genes": [
+      "EGFR",
+      "ERBB2",
+      "NRAS",
+      "MAP2K1",
+      "MAPK1",
+      "MAPK3",
+      "PIK3CA",
+      "PIK3R1",
+      "AKT1",
+      "AKT2",
+      "RB1",
+      "CDK4",
+      "CDK6",
+      "STAT3",
+      "STAT1",
+      "JAK1",
+      "SRC",
+      "CTNNB1",
+      "GSK3B",
+      "SMAD4",
+      "PTEN",
+      "CDH1",
+      "VIM",
+      "EPCAM",
+      "B2M",
+      "HLA-A",
+      "NFKB1",
+      "ITGB1",
+      "ITGA5",
+      "CAV1",
+      "YAP1",
+      "MET"
+    ],
+    "target_programs": {
+      "CellCycle_MS_6p": [
+        "MKI67",
+        "CDK1",
+        "MCM2",
+        "MCM3",
+        "MCM4",
+        "PCNA"
+      ],
+      "ECM_Stroma_MS_6p": [
+        "COL1A1",
+        "COL1A2",
+        "COL3A1",
+        "FN1",
+        "SPARC",
+        "POSTN"
+      ]
+    },
+    "partA_background_pool_n_genes": 466,
+    "partB_complex_panel_n_genes": 79,
+    "partB_noncomplex_background_n_genes": 566
+  },
+  "part_a_oos_ablation": {
+    "strongest_single_modality_baseline_18_1": "M1_Protein_Only",
+    "pooled_mean_rho": {
+      "M0_mRNA_Only": 0.6488944757203154,
+      "M1_Protein_Only": 0.6494548153666223,
+      "M2_mRNA_Plus_Protein_Iso": 0.7071270494173555,
+      "M2b_mRNA_Plus_Protein_DualAlpha": 0.6910165951392779
+    },
+    "pooled_mean_r2_secondary": {
+      "M0_mRNA_Only": 0.4361495492592543,
+      "M1_Protein_Only": 0.48110804746884445,
+      "M2_mRNA_Plus_Protein_Iso": 0.5342855746924047,
+      "M2b_mRNA_Plus_Protein_DualAlpha": 0.5220047044659905
+    },
+    "pooled_contrasts_3contrast_bh_fdr_family": {
+      "M2_minus_M0_plus_protein": {
+        "observed": 0.058232573697040046,
+        "null_mean": 0.07494089951140817,
+        "null_sd": 0.023635292855074586,
+        "null_max": 0.1535704036002451,
+        "null_min": 0.012915540516696078,
+        "rank_of_201": 154,
+        "empirical_p": 0.7661691542288557,
+        "at_floor": false,
+        "median": 0.06305372524455038,
+        "sd_across_4_tasks": 0.014962938397064092,
+        "wins_positive_of_4": 4,
+        "q_bh_3contrast_family": 0.9751243781094527
+      },
+      "M2_minus_M1_plus_mrna_reverse": {
+        "observed": 0.057672234050733184,
+        "null_mean": 0.03342079324798744,
+        "null_sd": 0.020958845551567608,
+        "null_max": 0.09691186552014498,
+        "null_min": -0.015633792068112107,
+        "rank_of_201": 28,
+        "empirical_p": 0.13930348258706468,
+        "at_floor": false,
+        "median": 0.0475848093728804,
+        "sd_across_4_tasks": 0.04116976766662237,
+        "wins_positive_of_4": 4,
+        "q_bh_3contrast_family": 0.417910447761194
+      },
+      "M2b_minus_M2_dual_alpha": {
+        "observed": -0.016110454278077557,
+        "null_mean": -0.0032993510779612944,
+        "null_sd": 0.007106134113427763,
+        "null_max": 0.02568365045597784,
+        "null_min": -0.022771307511237543,
+        "rank_of_201": 196,
+        "empirical_p": 0.9751243781094527,
+        "at_floor": false,
+        "median": -0.015639158758424754,
+        "sd_across_4_tasks": 0.007600906333234352,
+        "wins_positive_of_4": 0,
+        "q_bh_3contrast_family": 0.9751243781094527
+      }
+    },
+    "pooled_absolute_specificity_vs_null": {
+      "M0_mRNA_Only": {
+        "observed": 0.6488944757203154,
+        "null_mean": 0.6838738394565779,
+        "null_sd": 0.041286355018231864,
+        "null_max": 0.7666017245917176,
+        "null_min": 0.5574826925697665,
+        "rank_of_201": 161,
+        "empirical_p": 0.8009950248756219,
+        "at_floor": false
+      },
+      "M1_Protein_Only": {
+        "observed": 0.6494548153666223,
+        "null_mean": 0.7253939457199986,
+        "null_sd": 0.048397019615943976,
+        "null_max": 0.8512345901811101,
+        "null_min": 0.5672397995599049,
+        "rank_of_201": 187,
+        "empirical_p": 0.9303482587064676,
+        "at_floor": false
+      },
+      "M2_mRNA_Plus_Protein_Iso": {
+        "observed": 0.7071270494173555,
+        "null_mean": 0.7588147389679861,
+        "null_sd": 0.03891352494773767,
+        "null_max": 0.8367044401878843,
+        "null_min": 0.6482122521796893,
+        "rank_of_201": 181,
+        "empirical_p": 0.900497512437811,
+        "at_floor": false
+      },
+      "M2b_mRNA_Plus_Protein_DualAlpha": {
+        "observed": 0.6910165951392779,
+        "null_mean": 0.7555153878900248,
+        "null_sd": 0.03982299894516873,
+        "null_max": 0.8398221775390197,
+        "null_min": 0.6404704720036059,
+        "rank_of_201": 186,
+        "empirical_p": 0.9253731343283582,
+        "at_floor": false
+      }
+    },
+    "tasks_4_12test_bh_fdr_family": [
+      {
+        "task_id": "luad_cptac_2020__CellCycle_MS_6p",
+        "cohort": "luad_cptac_2020",
+        "target": "CellCycle_MS_6p",
+        "n_patients": 110,
+        "models": {
+          "M0_mRNA_Only": {
+            "spearman_rho": 0.7799607781259157,
+            "r2": 0.5769588621283361
+          },
+          "M1_Protein_Only": {
+            "spearman_rho": 0.7798976624664697,
+            "r2": 0.601212305282338
+          },
+          "M2_mRNA_Plus_Protein_Iso": {
+            "spearman_rho": 0.8165949101728918,
+            "r2": 0.64650712701034
+          },
+          "M2b_mRNA_Plus_Protein_DualAlpha": {
+            "spearman_rho": 0.805883281112639,
+            "r2": 0.6426625511599722
+          }
+        },
+        "strongest_single_modality": "M0_mRNA_Only",
+        "delta_rho_M2_minus_M0_plus_protein": 0.036634132046976076,
+        "delta_rho_M2_minus_M1_plus_mrna": 0.03669724770642202,
+        "delta_rho_M2b_minus_M2_dual_alpha": -0.010711629060252803,
+        "delta_rho_M1_minus_M0_prot_vs_mrna": -6.311565944594477e-05,
+        "delta_rho_M2b_minus_M0": 0.025922502986723273,
+        "delta_rho_M2b_minus_M1": 0.025985618646169217,
+        "null_audit": {
+          "M2_minus_M0_plus_protein": {
+            "observed": 0.036634132046976076,
+            "null_mean": 0.04906755629691409,
+            "null_sd": 0.03776606589838665,
+            "null_max": 0.20565786804318908,
+            "null_min": -0.09564727362892489,
+            "rank_of_201": 126,
+            "empirical_p": 0.6268656716417911,
+            "at_floor": false,
+            "q_bh_12task_contrast_family": 0.9402985074626866
+          },
+          "M2_minus_M1_plus_mrna_reverse": {
+            "observed": 0.03669724770642202,
+            "null_mean": 0.04272533417487546,
+            "null_sd": 0.03373570994359379,
+            "null_max": 0.13454455289317668,
+            "null_min": -0.039726799359826814,
+            "rank_of_201": 112,
+            "empirical_p": 0.5572139303482587,
+            "at_floor": false,
+            "q_bh_12task_contrast_family": 0.9402985074626866
+          },
+          "M2b_minus_M2_dual_alpha": {
+            "observed": -0.010711629060252803,
+            "null_mean": -0.004265581678425721,
+            "null_sd": 0.010071903884373538,
+            "null_max": 0.035525099745283284,
+            "null_min": -0.037166106890877404,
+            "rank_of_201": 158,
+            "empirical_p": 0.7860696517412935,
+            "at_floor": false,
+            "q_bh_12task_contrast_family": 0.9432835820895523
+          }
+        }
+      },
+      {
+        "task_id": "luad_cptac_2020__ECM_Stroma_MS_6p",
+        "cohort": "luad_cptac_2020",
+        "target": "ECM_Stroma_MS_6p",
+        "n_patients": 110,
+        "models": {
+          "M0_mRNA_Only": {
+            "spearman_rho": 0.5223587223587224,
+            "r2": 0.27815208466028396
+          },
+          "M1_Protein_Only": {
+            "spearman_rho": 0.5619683069224354,
+            "r2": 0.3656076135192722
+          },
+          "M2_mRNA_Plus_Protein_Iso": {
+            "spearman_rho": 0.582607127561256,
+            "r2": 0.3627895829473854
+          },
+          "M2b_mRNA_Plus_Protein_DualAlpha": {
+            "spearman_rho": 0.5620404391046593,
+            "r2": 0.3647650230180385
+          }
+        },
+        "strongest_single_modality": "M1_Protein_Only",
+        "delta_rho_M2_minus_M0_plus_protein": 0.060248405202533606,
+        "delta_rho_M2_minus_M1_plus_mrna": 0.02063882063882061,
+        "delta_rho_M2b_minus_M2_dual_alpha": -0.020566688456596705,
+        "delta_rho_M1_minus_M0_prot_vs_mrna": 0.039609584563712996,
+        "delta_rho_M2b_minus_M0": 0.0396817167459369,
+        "delta_rho_M2b_minus_M1": 7.213218222390516e-05,
+        "null_audit": {
+          "M2_minus_M0_plus_protein": {
+            "observed": 0.060248405202533606,
+            "null_mean": 0.09529143655749159,
+            "null_sd": 0.05670470527909189,
+            "null_max": 0.350796835200505,
+            "null_min": -0.053891756644050326,
+            "rank_of_201": 143,
+            "empirical_p": 0.7114427860696517,
+            "at_floor": false,
+            "q_bh_12task_contrast_family": 0.9432835820895523
+          },
+          "M2_minus_M1_plus_mrna_reverse": {
+            "observed": 0.02063882063882061,
+            "null_mean": 0.027516759461713586,
+            "null_sd": 0.05283683728886492,
+            "null_max": 0.24804454162252332,
+            "null_min": -0.09043572346324646,
+            "rank_of_201": 95,
+            "empirical_p": 0.472636815920398,
+            "at_floor": false,
+            "q_bh_12task_contrast_family": 0.9402985074626866
+          },
+          "M2b_minus_M2_dual_alpha": {
+            "observed": -0.020566688456596705,
+            "null_mean": 0.000810540315127481,
+            "null_sd": 0.01849099944936494,
+            "null_max": 0.1107950318959493,
+            "null_min": -0.04884250388837541,
+            "rank_of_201": 184,
+            "empirical_p": 0.9154228855721394,
+            "at_floor": false,
+            "q_bh_12task_contrast_family": 0.9950248756218906
+          }
+        }
+      },
+      {
+        "task_id": "paad_cptac_2021__CellCycle_MS_6p",
+        "cohort": "paad_cptac_2021",
+        "target": "CellCycle_MS_6p",
+        "n_patients": 140,
+        "models": {
+          "M0_mRNA_Only": {
+            "spearman_rho": 0.55706632262579,
+            "r2": 0.36487868904911647
+          },
+          "M1_Protein_Only": {
+            "spearman_rho": 0.5080448710940063,
+            "r2": 0.39090534715677505
+          },
+          "M2_mRNA_Plus_Protein_Iso": {
+            "spearman_rho": 0.6229253679123572,
+            "r2": 0.47189210380864166
+          },
+          "M2b_mRNA_Plus_Protein_DualAlpha": {
+            "spearman_rho": 0.6142135531696225,
+            "r2": 0.4745367665186493
+          }
+        },
+        "strongest_single_modality": "M0_mRNA_Only",
+        "delta_rho_M2_minus_M0_plus_protein": 0.06585904528656716,
+        "delta_rho_M2_minus_M1_plus_mrna": 0.11488049681835089,
+        "delta_rho_M2b_minus_M2_dual_alpha": -0.008711814742734747,
+        "delta_rho_M1_minus_M0_prot_vs_mrna": -0.04902145153178372,
+        "delta_rho_M2b_minus_M0": 0.05714723054383242,
+        "delta_rho_M2b_minus_M1": 0.10616868207561614,
+        "null_audit": {
+          "M2_minus_M0_plus_protein": {
+            "observed": 0.06585904528656716,
+            "null_mean": 0.07544997922634539,
+            "null_sd": 0.05055727432369372,
+            "null_max": 0.23810106929653846,
+            "null_min": -0.03158470184338846,
+            "rank_of_201": 114,
+            "empirical_p": 0.5671641791044776,
+            "at_floor": false,
+            "q_bh_12task_contrast_family": 0.9402985074626866
+          },
+          "M2_minus_M1_plus_mrna_reverse": {
+            "observed": 0.11488049681835089,
+            "null_mean": 0.03447422973475323,
+            "null_sd": 0.047798957954221205,
+            "null_max": 0.1565415145087577,
+            "null_min": -0.0764514224486672,
+            "rank_of_201": 12,
+            "empirical_p": 0.05970149253731343,
+            "at_floor": false,
+            "q_bh_12task_contrast_family": 0.7164179104477612
+          },
+          "M2b_minus_M2_dual_alpha": {
+            "observed": -0.008711814742734747,
+            "null_mean": -0.006881874439658004,
+            "null_sd": 0.018057824329916407,
+            "null_max": 0.04447748791847983,
+            "null_min": -0.06984321357503653,
+            "rank_of_201": 112,
+            "empirical_p": 0.5572139303482587,
+            "at_floor": false,
+            "q_bh_12task_contrast_family": 0.9402985074626866
+          }
+        }
+      },
+      {
+        "task_id": "paad_cptac_2021__ECM_Stroma_MS_6p",
+        "cohort": "paad_cptac_2021",
+        "target": "ECM_Stroma_MS_6p",
+        "n_patients": 140,
+        "models": {
+          "M0_mRNA_Only": {
+            "spearman_rho": 0.7361920797708339,
+            "r2": 0.5246085611992806
+          },
+          "M1_Protein_Only": {
+            "spearman_rho": 0.747908420983578,
+            "r2": 0.5667069239169924
+          },
+          "M2_mRNA_Plus_Protein_Iso": {
+            "spearman_rho": 0.8063807920229168,
+            "r2": 0.6559534850032517
+          },
+          "M2b_mRNA_Plus_Protein_DualAlpha": {
+            "spearman_rho": 0.781929107170191,
+            "r2": 0.6060544771673017
+          }
+        },
+        "strongest_single_modality": "M1_Protein_Only",
+        "delta_rho_M2_minus_M0_plus_protein": 0.0701887122520829,
+        "delta_rho_M2_minus_M1_plus_mrna": 0.05847237103933878,
+        "delta_rho_M2b_minus_M2_dual_alpha": -0.024451684852725752,
+        "delta_rho_M1_minus_M0_prot_vs_mrna": 0.011716341212744119,
+        "delta_rho_M2b_minus_M0": 0.045737027399357144,
+        "delta_rho_M2b_minus_M1": 0.034020686186613025,
+        "null_audit": {
+          "M2_minus_M0_plus_protein": {
+            "observed": 0.0701887122520829,
+            "null_mean": 0.0799546259648816,
+            "null_sd": 0.03717089795829707,
+            "null_max": 0.20507314513131147,
+            "null_min": -0.007194244604316502,
+            "rank_of_201": 113,
+            "empirical_p": 0.5621890547263682,
+            "at_floor": false,
+            "q_bh_12task_contrast_family": 0.9402985074626866
+          },
+          "M2_minus_M1_plus_mrna_reverse": {
+            "observed": 0.05847237103933878,
+            "null_mean": 0.028966849620607468,
+            "null_sd": 0.024747919075289785,
+            "null_max": 0.13585532789573807,
+            "null_min": -0.022369945988497952,
+            "rank_of_201": 24,
+            "empirical_p": 0.11940298507462686,
+            "at_floor": false,
+            "q_bh_12task_contrast_family": 0.7164179104477612
+          },
+          "M2b_minus_M2_dual_alpha": {
+            "observed": -0.024451684852725752,
+            "null_mean": -0.0028604885088889327,
+            "null_sd": 0.00743596944080101,
+            "null_max": 0.026148564431129895,
+            "null_min": -0.03601058363036025,
+            "rank_of_201": 200,
+            "empirical_p": 0.9950248756218906,
+            "at_floor": false,
+            "q_bh_12task_contrast_family": 0.9950248756218906
+          }
+        }
+      }
+    ],
+    "b200_pooled_null_draws_count": 200
+  },
+  "part_b_stoichiometric_cna_buffering": {
+    "cohort": "luad_cptac_2020",
+    "n_tumors_3way_complete": 109,
+    "n_complex_genes": 79,
+    "n_noncomplex_background_genes": 566,
+    "complex_mean_rho_cna_mrna": 0.41191320352404054,
+    "complex_mean_rho_cna_prot": 0.03978639093441015,
+    "complex_mean_rho_mrna_prot": 0.18588806529765806,
+    "complex_mean_buffering_index": 0.37212681258963043,
+    "complex_median_buffering_index": 0.35632247008606405,
+    "complex_frac_positive_buffering": 1.0,
+    "background_mean_rho_cna_mrna": 0.30302414937057204,
+    "background_mean_rho_cna_prot": 0.18577819425980735,
+    "background_mean_rho_mrna_prot": 0.5705450868680981,
+    "background_mean_buffering_index": 0.11724595511076472,
+    "background_median_buffering_index": 0.09717058573284343,
+    "background_frac_positive_buffering": 0.7756183745583038,
+    "buffering_excess_over_background": 0.2548808574788657,
+    "mann_whitney_u_stat": 39854.0,
+    "mann_whitney_u_two_sided_p": 1.6994778371537405e-29,
+    "expression_matched_b200_null_audit": {
+      "observed": 0.37212681258963043,
+      "null_mean": 0.14308897444259736,
+      "null_sd": 0.013819604262767972,
+      "null_max": 0.18019093790607738,
+      "null_min": 0.09440539747768056,
+      "rank_of_201": 1,
+      "empirical_p": 0.004975124378109453,
+      "at_floor": true
+    },
+    "family_breakdown_4family_bh_fdr": [
+      {
+        "complex_family": "Ribosome_60S_RPL",
+        "n_genes": 38,
+        "mean_rho_cna_mrna": 0.422316449730859,
+        "mean_rho_cna_prot": 0.03129488081158698,
+        "mean_rho_mrna_prot": 0.17243102695659407,
+        "mean_buffering_index": 0.3910215689192721,
+        "median_buffering_index": 0.3805108990991506,
+        "frac_positive_buffering": 1.0,
+        "mwu_p_vs_background": 4.1358109400192245e-17,
+        "mwu_q_bh_4family": 1.6543243760076898e-16
+      },
+      {
+        "complex_family": "Ribosome_40S_RPS",
+        "n_genes": 29,
+        "mean_rho_cna_mrna": 0.3504658241520571,
+        "mean_rho_cna_prot": 0.01863717243843881,
+        "mean_rho_mrna_prot": 0.1601494975849736,
+        "mean_buffering_index": 0.3318286517136183,
+        "median_buffering_index": 0.31607574400818805,
+        "frac_positive_buffering": 1.0,
+        "mwu_p_vs_background": 1.1039303426957808e-10,
+        "mwu_q_bh_4family": 2.2078606853915617e-10
+      },
+      {
+        "complex_family": "Proteasome_26S_PSM",
+        "n_genes": 10,
+        "mean_rho_cna_mrna": 0.5560949697736398,
+        "mean_rho_cna_prot": 0.14000600851653383,
+        "mean_rho_mrna_prot": 0.26506612196296986,
+        "mean_buffering_index": 0.41608896125710604,
+        "median_buffering_index": 0.3845484044296049,
+        "frac_positive_buffering": 1.0,
+        "mwu_p_vs_background": 3.2076415176232745e-06,
+        "mwu_q_bh_4family": 4.276855356831032e-06
+      },
+      {
+        "complex_family": "Chaperonin_CCT",
+        "n_genes": 2,
+        "mean_rho_cna_mrna": 0.3843296952402504,
+        "mean_rho_cna_prot": 0.006690663549016301,
+        "mean_rho_mrna_prot": 0.4188907422852377,
+        "mean_buffering_index": 0.3776390316912341,
+        "median_buffering_index": 0.3776390316912341,
+        "frac_positive_buffering": 1.0,
+        "mwu_p_vs_background": 0.021909233176838815,
+        "mwu_q_bh_4family": 0.021909233176838815
+      }
+    ],
+    "b200_buffering_null_draws_count": 200
+  },
+  "part_b1_falsifiable_empirical_checks": [
+    {
+      "id": "F1",
+      "category": "falsifiable_empirical",
+      "counted_in_falsifiable_tally": true,
+      "description": "Live cBioPortal paginated clinical-data (PATIENT & SAMPLE, truncated=False, 15-3) and paired sample intersections (LUAD n=110/109 CNA-complete, PAAD n=140)",
+      "passed": true
+    },
+    {
+      "id": "F2",
+      "category": "falsifiable_empirical",
+      "counted_in_falsifiable_tally": true,
+      "description": "Strict gene-set disjointness (input 32, target 12, complex panel, and background pools >= 350 genes each)",
+      "passed": true
+    },
+    {
+      "id": "F3",
+      "category": "falsifiable_empirical",
+      "counted_in_falsifiable_tally": true,
+      "description": "Expression-matching sanity: Part A matched null mean mRNA within 0.5 log-units of observed signaling panel AND Part B high-expression-stratified null shifted > +0.5 log-units above overall non-complex background",
+      "passed": true,
+      "partA_obs_vs_null_mean_expr": [
+        8.901615406858767,
+        8.535132907492898
+      ],
+      "partB_obs_vs_null_vs_bg_mean_expr": [
+        7.582121797700617,
+        6.454880932934618,
+        4.024056430122864
+      ]
+    },
+    {
+      "id": "F4",
+      "category": "falsifiable_empirical",
+      "counted_in_falsifiable_tally": true,
+      "description": "Real test-fold perturbation leakage sentinel (+1000-sigma test perturbation through shared fit_predict_single_fold gives 0.0 train-param diff across M0/M1/M2/M2b)",
+      "passed": true,
+      "max_train_param_diff": 0.0
+    },
+    {
+      "id": "F5",
+      "category": "falsifiable_empirical",
+      "counted_in_falsifiable_tally": true,
+      "description": "Exact parity between SVD LOO-GCV Ridge and sklearn.linear_model.RidgeCV across all 60 fold fits (max |diff| < 1e-10, 100% alpha match)",
+      "passed": true,
+      "max_pred_diff": 1.0269562977782698e-14,
+      "alpha_matches": "60/60"
+    },
+    {
+      "id": "F6",
+      "category": "falsifiable_empirical",
+      "counted_in_falsifiable_tally": true,
+      "description": "Programmatic 24-1 anti-duplicate PSV check (0 violations), lowercase is_control (21-3), and library_warnings_captured == 0",
+      "passed": true,
+      "dup_violations": 0,
+      "library_warnings_captured": 0
+    },
+    {
+      "id": "F7",
+      "category": "falsifiable_empirical",
+      "counted_in_falsifiable_tally": true,
+      "description": "PSV-to-JSON independent recomputation parity across ALL 3 pooled Part A nulls, ALL 12 per-task Part A nulls + q_12 BH-FDR, Part B buffering null, AND Part B pooled + 4-family MWU p/q (max |delta| < 1e-5, 0 rank mismatches, 24-2)",
+      "passed": true,
+      "max_recompute_delta": 2.538705357046922e-12,
+      "rank_mismatches": 0,
+      "per_task_null_rows_verified": 2400,
+      "partB_background_gene_rows_verified": 566
+    },
+    {
+      "id": "F8",
+      "category": "falsifiable_empirical",
+      "counted_in_falsifiable_tally": true,
+      "description": "Zero host paths in embedded script and valid 64-hex SHA-256 self-digest",
+      "passed": true
+    }
+  ],
+  "part_b2_nonfalsifiable_algebraic_and_smt_specs": [
+    {
+      "id": "S1",
+      "engine": "SymPy",
+      "counted_in_falsifiable_tally": false,
+      "description": "Buffering index rho(CNA,mRNA) - rho(CNA,Protein) is exact anti-symmetric difference",
+      "passed": true
+    },
+    {
+      "id": "S2",
+      "engine": "SymPy",
+      "counted_in_falsifiable_tally": false,
+      "description": "Dual-alpha block Ridge normal matrix determinant (g1+a1)*(g2+a2) > 0 for positive penalties",
+      "passed": true
+    },
+    {
+      "id": "S3",
+      "engine": "Z3",
+      "counted_in_falsifiable_tally": false,
+      "description": "Empirical p = r/(B+1) with B=200 and 1 <= r <= 201 satisfies 1/201 <= p <= 1",
+      "passed": true
+    },
+    {
+      "id": "S4",
+      "engine": "Z3",
+      "counted_in_falsifiable_tally": false,
+      "description": "Forward and reverse ablation contrasts satisfy (M2 - M0) - (M2 - M1) == M1 - M0",
+      "passed": true
+    },
+    {
+      "id": "S5",
+      "engine": "Z3",
+      "counted_in_falsifiable_tally": false,
+      "description": "Dual-alpha incremental contrast telescopes: (M2b - M0) == (M2 - M0) + (M2b - M2)",
+      "passed": true
+    },
+    {
+      "id": "S6",
+      "engine": "SymPy",
+      "counted_in_falsifiable_tally": false,
+      "description": "Centered Ridge LOO leverage residual satisfies 1 - ((1-1/n)*s^2/(s^2+a) + 1/n) == (1-1/n)*a/(s^2+a)",
+      "passed": true
+    },
+    {
+      "id": "S7",
+      "engine": "Z3",
+      "counted_in_falsifiable_tally": false,
+      "description": "Bounded Spearman correlations in [-1, 1] guarantee buffering_index in [-2, 2]",
+      "passed": true
+    },
+    {
+      "id": "S8",
+      "engine": "Z3",
+      "counted_in_falsifiable_tally": false,
+      "description": "BH-FDR adjustment satisfies p_i <= min(1, p_i * m / rank) <= 1 for 1 <= rank <= m",
+      "passed": true
+    }
+  ],
+  "verification_summary": {
+    "b1_falsifiable_passed": "8/8",
+    "b2_algebraic_smt_passed": "8/8",
+    "library_warnings_captured": 0,
+    "psv_total_rows": 3866,
+    "psv_primary_rows_is_control_false": 665,
+    "psv_control_rows_is_control_true": 3201,
+    "psv_duplicate_key_violations": 0,
+    "runtime_seconds": 336.2
+  },
+  "script_sha256": "fed50e3755de1101217669fe1186538cbb8c282b792fcab92c8e132611196eaa",
+  "embedded_script": "#!/usr/bin/env python3\n\"\"\"Loop D172 \u2014 OrgaSim-Topo Pillar 1/2 Multi-Scale Proteogenomic Bridge (DNA CNA -> mRNA -> Mass-Spec Protein)\non Live Human CPTAC-LUAD (luad_cptac_2020, n=110 paired / n=109 CNA-complete) and CPTAC-PAAD (paad_cptac_2021, n=140):\n  Part A (Headline FIRST, 28-5 + 02-1): Forward (+Protein over mRNA: M2-M0), Reverse (+mRNA over Protein: M2-M1),\n    and Dual-Alpha Block-Ridge (M2b-M2) 5-Fold Held-Out Patient CV Spearman Delta-rho Ablation Across 4 Tasks\n    Audited Against B=200 Expression-Matched Random Feature-Set Nulls.\n  Part B: Post-Transcriptional Stoichiometric Protein Buffering of DNA Copy-Number Alterations\n    (buffering_index = rho(CNA, mRNA) - rho(CNA, Protein)) in Obligate Multi-Subunit Complexes\n    (Ribosome + 26S Proteasome + CCT Chaperonin) vs B=200 Expression-Matched Non-Complex Gene Sets.\n\nStrictly exploratory computational research; zero clinical, diagnostic, therapeutic, or dosing claims; zero NHANES.\n\"\"\"\nfrom __future__ import annotations\n\nimport argparse\nimport hashlib\nimport json\nimport math\nimport os\nimport pathlib\nimport sys\nimport time\nimport urllib.request\nimport warnings\nfrom collections import Counter\nfrom typing import Any, Dict, List, Tuple\n\nimport numpy as np\nfrom scipy import stats\nfrom sklearn.linear_model import RidgeCV\nfrom sklearn.model_selection import KFold\n\nSEED = 172202612\nN_NULL = 200\nN_FOLDS = 5\nRULE_COMMIT_SEEN = \"0977010320e022574a0fd2405f733cecfd8b3233\"\nAPI_BASE = \"https://www.cbioportal.org/api\"\nHTTP_HEADERS = {\n    \"User-Agent\": \"Python-urllib/3.11\",\n    \"Accept\": \"application/json\",\n    \"Content-Type\": \"application/json\",\n}\nALPHAS_ISO = np.logspace(-2.0, 5.0, 29)\nALPHAS_DUAL = np.array([1.0, 10.0, 31.6227766, 100.0, 316.227766, 1000.0, 3162.27766], dtype=np.float64)\n\n# 32 canonical multi-pathway signaling/regulatory input genes (100% complete in LUAD & PAAD mRNA + MS Protein)\nINPUT_SIGNALING_32 = [\n    \"EGFR\", \"ERBB2\", \"NRAS\", \"MAP2K1\", \"MAPK1\", \"MAPK3\", \"PIK3CA\", \"PIK3R1\",\n    \"AKT1\", \"AKT2\", \"RB1\", \"CDK4\", \"CDK6\", \"STAT3\", \"STAT1\", \"JAK1\",\n    \"SRC\", \"CTNNB1\", \"GSK3B\", \"SMAD4\", \"PTEN\", \"CDH1\", \"VIM\", \"EPCAM\",\n    \"B2M\", \"HLA-A\", \"NFKB1\", \"ITGB1\", \"ITGA5\", \"CAV1\", \"YAP1\", \"MET\",\n]\n\n# Disjoint proteomic program targets (strictly disjoint from INPUT_SIGNALING_32 and background pool)\nTARGET_PROGRAMS = {\n    \"CellCycle_MS_6p\": [\"MKI67\", \"CDK1\", \"MCM2\", \"MCM3\", \"MCM4\", \"PCNA\"],\n    \"ECM_Stroma_MS_6p\": [\"COL1A1\", \"COL1A2\", \"COL3A1\", \"FN1\", \"SPARC\", \"POSTN\"],\n}\n\n# Obligate multi-subunit protein complex candidate panel (Ribosome 60S/40S + 26S Proteasome + CCT/TRiC)\nCOMPLEX_CANDIDATES = {\n    \"Ribosome_60S_RPL\": [\n        \"RPL3\", \"RPL4\", \"RPL5\", \"RPL6\", \"RPL7\", \"RPL7A\", \"RPL8\", \"RPL9\", \"RPL10\", \"RPL10A\",\n        \"RPL11\", \"RPL12\", \"RPL13\", \"RPL13A\", \"RPL14\", \"RPL15\", \"RPL17\", \"RPL18\", \"RPL18A\",\n        \"RPL19\", \"RPL21\", \"RPL22\", \"RPL23\", \"RPL23A\", \"RPL24\", \"RPL26\", \"RPL27\", \"RPL27A\",\n        \"RPL28\", \"RPL29\", \"RPL30\", \"RPL31\", \"RPL32\", \"RPL34\", \"RPL35\", \"RPL35A\", \"RPL36\",\n        \"RPL37A\", \"RPL38\",\n    ],\n    \"Ribosome_40S_RPS\": [\n        \"RPS2\", \"RPS3\", \"RPS3A\", \"RPS4X\", \"RPS5\", \"RPS6\", \"RPS7\", \"RPS8\", \"RPS9\", \"RPS10\",\n        \"RPS11\", \"RPS12\", \"RPS13\", \"RPS14\", \"RPS15\", \"RPS15A\", \"RPS16\", \"RPS17\", \"RPS18\",\n        \"RPS19\", \"RPS20\", \"RPS21\", \"RPS23\", \"RPS24\", \"RPS25\", \"RPS26\", \"RPS27\", \"RPS27A\",\n        \"RPS28\", \"RPS29\",\n    ],\n    \"Proteasome_26S_PSM\": [\n        \"PSMA1\", \"PSMA2\", \"PSMA3\", \"PSMA4\", \"PSMA5\", \"PSMA6\", \"PSMA7\",\n        \"PSMB1\", \"PSMB2\", \"PSMB3\", \"PSMB4\", \"PSMB5\", \"PSMB6\", \"PSMB7\",\n        \"PSMC1\", \"PSMC2\", \"PSMC3\", \"PSMC4\", \"PSMC5\", \"PSMC6\",\n        \"PSMD1\", \"PSMD2\", \"PSMD3\", \"PSMD4\", \"PSMD6\", \"PSMD7\", \"PSMD8\",\n        \"PSMD11\", \"PSMD12\", \"PSMD13\", \"PSMD14\",\n    ],\n    \"Chaperonin_CCT\": [\n        \"TCP1\", \"CCT2\", \"CCT3\", \"CCT4\", \"CCT5\", \"CCT6A\", \"CCT7\", \"CCT8\",\n    ],\n}\n\nEXCLUDED_COMPLEX_PREFIXES = (\"RPL\", \"RPS\", \"MRPL\", \"MRPS\", \"PSMA\", \"PSMB\", \"PSMC\", \"PSMD\", \"CCT\", \"TCP1\")\n\n\ndef api_get(path: str) -> Any:\n    url = f\"{API_BASE}{path}\"\n    for attempt in range(4):\n        try:\n            req = urllib.request.Request(url, headers=HTTP_HEADERS)\n            with urllib.request.urlopen(req, timeout=60) as resp:\n                return json.loads(resp.read().decode(\"utf-8\"))\n        except Exception:\n            if attempt == 3:\n                raise\n            time.sleep(1.5 * (attempt + 1))\n\n\ndef api_post(path: str, payload: Any) -> Any:\n    url = f\"{API_BASE}{path}\"\n    data = json.dumps(payload).encode(\"utf-8\")\n    for attempt in range(4):\n        try:\n            req = urllib.request.Request(url, data=data, headers=HTTP_HEADERS, method=\"POST\")\n            with urllib.request.urlopen(req, timeout=90) as resp:\n                return json.loads(resp.read().decode(\"utf-8\"))\n        except Exception:\n            if attempt == 3:\n                raise\n            time.sleep(1.5 * (attempt + 1))\n\n\ndef fetch_paginated_clinical(study_id: str, clin_type: str, page_size: int = 10000) -> Dict[str, Any]:\n    rows: List[dict] = []\n    page = 0\n    while True:\n        chunk = api_get(\n            f\"/studies/{study_id}/clinical-data?clinicalDataType={clin_type}\"\n            f\"&pageSize={page_size}&pageNumber={page}\"\n        )\n        rows.extend(chunk)\n        page += 1\n        if len(chunk) < page_size:\n            break\n    return {\n        \"study_id\": study_id,\n        \"clinical_data_type\": clin_type,\n        \"page_size\": page_size,\n        \"pages_fetched\": page,\n        \"rows_fetched_total\": len(rows),\n        \"truncated\": False,\n        \"rows\": rows,\n    }\n\n\ndef fetch_molecular_matrix(profile_id: str, entrez_ids: List[int], sample_ids: List[str], batch: int = 250) -> Dict[Tuple[int, str], float]:\n    out: Dict[Tuple[int, str], float] = {}\n    for i in range(0, len(entrez_ids), batch):\n        sub = entrez_ids[i : i + batch]\n        rows = api_post(\n            f\"/molecular-profiles/{profile_id}/molecular-data/fetch\",\n            {\"entrezGeneIds\": sub, \"sampleIds\": sample_ids},\n        )\n        for r in rows:\n            val = r.get(\"value\")\n            if val is not None:\n                fv = float(val)\n                if math.isfinite(fv):\n                    out[(int(r[\"entrezGeneId\"]), str(r[\"sampleId\"]))] = fv\n    return out\n\n\ndef bh_fdr(pvals: List[float]) -> List[float]:\n    m = len(pvals)\n    if m == 0:\n        return []\n    order = np.argsort(pvals)\n    ranked = np.array([pvals[i] for i in order], dtype=np.float64)\n    q = np.empty(m, dtype=np.float64)\n    prev = 1.0\n    for idx in range(m - 1, -1, -1):\n        rank = idx + 1\n        val = min(prev, ranked[idx] * m / rank)\n        q[idx] = min(1.0, val)\n        prev = q[idx]\n    out = [0.0] * m\n    for idx, orig in enumerate(order):\n        out[orig] = float(q[idx])\n    return out\n\n\ndef _fit_iso_ridge_loo(X_tr_z: np.ndarray, y_tr: np.ndarray, alphas: np.ndarray) -> Tuple[np.ndarray, float, float]:\n    \"\"\"Exact SVD-based LOO-GCV Ridge matching sklearn.linear_model.RidgeCV.\"\"\"\n    n = X_tr_z.shape[0]\n    x_mean = X_tr_z.mean(axis=0)\n    y_mean = float(y_tr.mean())\n    Xc = X_tr_z - x_mean\n    yc = y_tr - y_mean\n    U, s, Vt = np.linalg.svd(Xc, full_matrices=False)\n    s2 = s * s\n    Uty = U.T @ yc\n    U2 = U * U\n    best_mse = float(\"inf\")\n    best_alpha = float(alphas[0])\n    for alpha in alphas:\n        shrink = s2 / (s2 + alpha)\n        y_hat = U @ (shrink * Uty)\n        # Hat diagonal for centered X plus intercept term 1/n\n        h_diag = U2 @ shrink + (1.0 / n)\n        loo_err = (yc - y_hat) / np.maximum(1.0 - h_diag, 1e-12)\n        mse = float(np.mean(loo_err * loo_err))\n        if mse < best_mse:\n            best_mse = mse\n            best_alpha = float(alpha)\n    w = Vt.T @ ((s / (s2 + best_alpha)) * Uty)\n    b = y_mean - float(x_mean @ w)\n    return w, b, best_alpha\n\n\ndef _fit_dual_alpha_ridge_loo(\n    X_tr_z: np.ndarray, y_tr: np.ndarray, p_mrna: int, alphas_grid: np.ndarray\n) -> Tuple[np.ndarray, float, Tuple[float, float]]:\n    \"\"\"Exact LOO-GCV dual-alpha block Ridge with independent penalties (alpha_mrna, alpha_prot) via batched 3D Cholesky.\"\"\"\n    n, p = X_tr_z.shape\n    x_mean = X_tr_z.mean(axis=0)\n    y_mean = float(y_tr.mean())\n    Xc = X_tr_z - x_mean\n    yc = y_tr - y_mean\n    XtX = Xc.T @ Xc\n    Xty = Xc.T @ yc\n    g = len(alphas_grid)\n    pairs = [(float(am), float(ap)) for am in alphas_grid for ap in alphas_grid]\n    m_pairs = len(pairs)\n    A_batch = np.broadcast_to(XtX, (m_pairs, p, p)).copy()\n    diag_idx = np.arange(p)\n    for k, (am, ap) in enumerate(pairs):\n        A_batch[k, diag_idx[:p_mrna], diag_idx[:p_mrna]] += am\n        A_batch[k, diag_idx[p_mrna:], diag_idx[p_mrna:]] += ap\n    L_batch = np.linalg.cholesky(A_batch)  # (49, p, p)\n    XcT_batch = np.broadcast_to(Xc.T, (m_pairs, p, n))\n    Z_batch = np.linalg.solve(L_batch, XcT_batch)  # (49, p, n)\n    h_diag = np.sum(Z_batch * Z_batch, axis=1) + (1.0 / n)  # (49, n)\n    rhs_y = np.broadcast_to(Xty[:, None], (m_pairs, p, 1))\n    tmp_y = np.linalg.solve(L_batch, rhs_y)\n    w_batch = np.linalg.solve(np.swapaxes(L_batch, -1, -2), tmp_y)[..., 0]  # (49, p)\n    y_hat = w_batch @ Xc.T  # (49, n)\n    loo_err = (yc[None, :] - y_hat) / np.maximum(1.0 - h_diag, 1e-12)\n    mses = np.mean(loo_err * loo_err, axis=1)\n    best_k = int(np.argmin(mses))\n    best_w = w_batch[best_k]\n    best_pair = pairs[best_k]\n    b = y_mean - float(x_mean @ best_w)\n    return best_w, b, best_pair\n\n\ndef fit_predict_single_fold(\n    X_tr_mrna: np.ndarray,\n    X_te_mrna: np.ndarray,\n    X_tr_prot: np.ndarray,\n    X_te_prot: np.ndarray,\n    Y_tr_raw: np.ndarray,\n    Y_te_raw: np.ndarray,\n    model_name: str,\n) -> Tuple[np.ndarray, np.ndarray, Dict[str, Any]]:\n    \"\"\"ONE shared top-level leak-free fold-fitting function exercised by CV, nulls, and sentinel F4.\n    Both input features (X) and multi-gene proteomic targets (Y_raw) are standardized STRICTLY on tr_idx.\n    \"\"\"\n    if model_name == \"M0_mRNA_Only\":\n        X_tr, X_te = X_tr_mrna, X_te_mrna\n    elif model_name == \"M1_Protein_Only\":\n        X_tr, X_te = X_tr_prot, X_te_prot\n    elif model_name in (\"M2_mRNA_Plus_Protein_Iso\", \"M2b_mRNA_Plus_Protein_DualAlpha\"):\n        X_tr = np.hstack([X_tr_mrna, X_tr_prot])\n        X_te = np.hstack([X_te_mrna, X_te_prot])\n    else:\n        raise ValueError(f\"Unknown model_name: {model_name}\")\n\n    # Strictly fold-train target program standardization (zero test-fold leakage into y_mu / y_sd)\n    y_mu = Y_tr_raw.mean(axis=0)\n    y_sd = Y_tr_raw.std(axis=0)\n    y_sd = np.where(y_sd > 1e-12, y_sd, 1.0)\n    y_tr = ((Y_tr_raw - y_mu) / y_sd).mean(axis=1)\n    y_te = ((Y_te_raw - y_mu) / y_sd).mean(axis=1)\n\n    mu = X_tr.mean(axis=0)\n    sd = X_tr.std(axis=0)\n    sd = np.where(sd > 1e-12, sd, 1.0)\n    X_tr_z = (X_tr - mu) / sd\n    X_te_z = (X_te - mu) / sd\n\n    if model_name == \"M2b_mRNA_Plus_Protein_DualAlpha\":\n        p_m = X_tr_mrna.shape[1]\n        w, b, alpha_pair = _fit_dual_alpha_ridge_loo(X_tr_z, y_tr, p_m, ALPHAS_DUAL)\n        preds = X_te_z @ w + b\n        params = {\n            \"mu\": mu, \"sd\": sd, \"y_mu\": y_mu, \"y_sd\": y_sd,\n            \"w\": w, \"b\": b, \"alpha_mrna\": alpha_pair[0], \"alpha_prot\": alpha_pair[1],\n        }\n    else:\n        w, b, alpha = _fit_iso_ridge_loo(X_tr_z, y_tr, ALPHAS_ISO)\n        preds = X_te_z @ w + b\n        params = {\"mu\": mu, \"sd\": sd, \"y_mu\": y_mu, \"y_sd\": y_sd, \"w\": w, \"b\": b, \"alpha\": alpha}\n    return preds, y_te, params\n\n\ndef run_cv_4models(\n    X_mrna: np.ndarray,\n    X_prot: np.ndarray,\n    Y_raw: np.ndarray,\n    splits: List[Tuple[np.ndarray, np.ndarray]],\n) -> Dict[str, Dict[str, float]]:\n    n = Y_raw.shape[0]\n    models = [\n        \"M0_mRNA_Only\",\n        \"M1_Protein_Only\",\n        \"M2_mRNA_Plus_Protein_Iso\",\n        \"M2b_mRNA_Plus_Protein_DualAlpha\",\n    ]\n    res: Dict[str, Dict[str, float]] = {}\n    for m in models:\n        oof_pred = np.empty(n, dtype=np.float64)\n        oof_y = np.empty(n, dtype=np.float64)\n        for tr_idx, te_idx in splits:\n            preds, y_te, _ = fit_predict_single_fold(\n                X_mrna[tr_idx], X_mrna[te_idx],\n                X_prot[tr_idx], X_prot[te_idx],\n                Y_raw[tr_idx], Y_raw[te_idx], m,\n            )\n            oof_pred[te_idx] = preds\n            oof_y[te_idx] = y_te\n        rho = float(stats.spearmanr(oof_y, oof_pred).statistic)\n        ss_res = float(np.sum((oof_y - oof_pred) ** 2))\n        ss_tot = float(np.sum((oof_y - np.mean(oof_y)) ** 2))\n        r2 = float(1.0 - ss_res / ss_tot) if ss_tot > 0 else 0.0\n        res[m] = {\"spearman_rho\": rho, \"r2\": r2}\n    return res\n\n\ndef sample_expression_matched_indices(\n    target_expr: np.ndarray,\n    pool_expr: np.ndarray,\n    n_draws: int,\n    rng: np.random.Generator,\n    n_bins: int = 4,\n) -> List[np.ndarray]:\n    \"\"\"Stratified quantile-matched random gene-set draws without replacement.\"\"\"\n    qs = np.quantile(pool_expr, np.linspace(0.0, 1.0, n_bins + 1))\n    qs[0] -= 1e-6\n    qs[-1] += 1e-6\n    pool_bins = [np.where((pool_expr >= qs[b]) & (pool_expr < qs[b + 1]))[0] for b in range(n_bins)]\n    # Count how many target genes fall in each bin\n    t_bin_ids = np.clip(np.searchsorted(qs[1:-1], target_expr, side=\"right\"), 0, n_bins - 1)\n    bin_counts = Counter(int(b) for b in t_bin_ids)\n    # Fallback safeguard if any bin has fewer pool genes than needed\n    draws: List[np.ndarray] = []\n    all_idx = np.arange(len(pool_expr))\n    for _ in range(n_draws):\n        chosen: List[int] = []\n        used = set()\n        for b in range(n_bins):\n            k = bin_counts.get(b, 0)\n            if k == 0:\n                continue\n            cand = np.array([i for i in pool_bins[b] if i not in used], dtype=int)\n            if len(cand) >= k:\n                pick = rng.choice(cand, size=k, replace=False)\n            else:\n                pick_a = cand.tolist()\n                rem = np.array([i for i in all_idx if i not in used and i not in pick_a], dtype=int)\n                pick_b = rng.choice(rem, size=k - len(pick_a), replace=False).tolist()\n                pick = np.array(pick_a + pick_b, dtype=int)\n            chosen.extend(int(x) for x in pick)\n            used.update(int(x) for x in pick)\n        draws.append(np.array(chosen, dtype=int))\n    return draws\n\n\ndef run_sympy_z3_specs() -> List[Dict[str, Any]]:\n    import sympy as sp\n    import z3\n\n    specs: List[Dict[str, Any]] = []\n\n    # S1 (SymPy): Exact variance decomposition / buffering difference anti-symmetry\n    r1, r2 = sp.symbols(\"r1 r2\", real=True)\n    buf = r1 - r2\n    s1_ok = sp.simplify(buf + (r2 - r1)) == 0\n    specs.append({\n        \"id\": \"S1\",\n        \"engine\": \"SymPy\",\n        \"counted_in_falsifiable_tally\": False,\n        \"description\": \"Buffering index rho(CNA,mRNA) - rho(CNA,Protein) is exact anti-symmetric difference\",\n        \"passed\": bool(s1_ok),\n    })\n\n    # S2 (SymPy): Dual-alpha block Ridge normal matrix det > 0 on 2-block diagonal Gram\n    g1, g2, a1, a2 = sp.symbols(\"g1 g2 a1 a2\", positive=True)\n    M = sp.Matrix([[g1 + a1, 0], [0, g2 + a2]])\n    det_expr = sp.factor(M.det())\n    s2_ok = sp.simplify(det_expr - (g1 + a1) * (g2 + a2)) == 0\n    specs.append({\n        \"id\": \"S2\",\n        \"engine\": \"SymPy\",\n        \"counted_in_falsifiable_tally\": False,\n        \"description\": \"Dual-alpha block Ridge normal matrix determinant (g1+a1)*(g2+a2) > 0 for positive penalties\",\n        \"passed\": bool(s2_ok),\n    })\n\n    # S3 (Z3): Empirical p-value p = r/(B+1) with 1 <= r <= B+1 satisfies 1/(B+1) <= p <= 1\n    s = z3.Solver()\n    r_z, B_z = z3.Reals(\"r B\")\n    s.add(B_z == 200, r_z >= 1, r_z <= B_z + 1)\n    s.add(z3.Or(r_z / (B_z + 1) < z3.RealVal(1) / 201, r_z / (B_z + 1) > 1))\n    specs.append({\n        \"id\": \"S3\",\n        \"engine\": \"Z3\",\n        \"counted_in_falsifiable_tally\": False,\n        \"description\": \"Empirical p = r/(B+1) with B=200 and 1 <= r <= 201 satisfies 1/201 <= p <= 1\",\n        \"passed\": s.check() == z3.unsat,\n    })\n\n    # S4 (Z3): Forward and reverse ablations satisfy exact algebraic identity (M2-M0) - (M2-M1) == M1 - M0\n    s4 = z3.Solver()\n    m0, m1, m2 = z3.Reals(\"m0 m1 m2\")\n    s4.add((m2 - m0) - (m2 - m1) != (m1 - m0))\n    specs.append({\n        \"id\": \"S4\",\n        \"engine\": \"Z3\",\n        \"counted_in_falsifiable_tally\": False,\n        \"description\": \"Forward and reverse ablation contrasts satisfy (M2 - M0) - (M2 - M1) == M1 - M0\",\n        \"passed\": s4.check() == z3.unsat,\n    })\n\n    # S5 (Z3): Dual-alpha lift telescopes identically: (M2b - M0) == (M2 - M0) + (M2b - M2)\n    s5 = z3.Solver()\n    m0b, m2i, m2d = z3.Reals(\"m0b m2i m2d\")\n    s5.add((m2d - m0b) != (m2i - m0b) + (m2d - m2i))\n    specs.append({\n        \"id\": \"S5\",\n        \"engine\": \"Z3\",\n        \"counted_in_falsifiable_tally\": False,\n        \"description\": \"Dual-alpha incremental contrast telescopes: (M2b - M0) == (M2 - M0) + (M2b - M2)\",\n        \"passed\": s5.check() == z3.unsat,\n    })\n\n    # S6 (SymPy): Centered Ridge LOO denominator 1 - h_ii >= (1 - 1/n)*alpha/(s^2 + alpha) > 0\n    n_s, alpha_s, sv = sp.symbols(\"n alpha sv\", positive=True)\n    h_max = sv**2 / (sv**2 + alpha_s) + 1 / n_s\n    # When 1 - 1/n - sv^2/(sv^2+alpha) = alpha/(sv^2+alpha) - 1/n, exact identity for 1 - h_ii:\n    lhs = 1 - (1 - 1 / n_s) * sv**2 / (sv**2 + alpha_s) - 1 / n_s\n    rhs = (1 - 1 / n_s) * alpha_s / (sv**2 + alpha_s)\n    specs.append({\n        \"id\": \"S6\",\n        \"engine\": \"SymPy\",\n        \"counted_in_falsifiable_tally\": False,\n        \"description\": \"Centered Ridge LOO leverage residual satisfies 1 - ((1-1/n)*s^2/(s^2+a) + 1/n) == (1-1/n)*a/(s^2+a)\",\n        \"passed\": sp.simplify(lhs - rhs) == 0,\n    })\n\n    # S7 (Z3): Spearman correlation bounds [-1, 1] force buffering_index in [-2, 2]\n    s7 = z3.Solver()\n    rm_z, rp_z = z3.Reals(\"rm rp\")\n    s7.add(rm_z >= -1, rm_z <= 1, rp_z >= -1, rp_z <= 1)\n    s7.add(z3.Or(rm_z - rp_z < -2, rm_z - rp_z > 2))\n    specs.append({\n        \"id\": \"S7\",\n        \"engine\": \"Z3\",\n        \"counted_in_falsifiable_tally\": False,\n        \"description\": \"Bounded Spearman correlations in [-1, 1] guarantee buffering_index in [-2, 2]\",\n        \"passed\": s7.check() == z3.unsat,\n    })\n\n    # S8 (Z3): BH-FDR step-up multiplier m/rank >= 1 for 1 <= rank <= m guarantees q_i >= p_i (capped at 1)\n    s8 = z3.Solver()\n    p_z, rank_z, m_z = z3.Reals(\"p rank m\")\n    s8.add(p_z >= 0, p_z <= 1, m_z >= 1, rank_z >= 1, rank_z <= m_z)\n    q_z = z3.If(p_z * m_z / rank_z > 1, z3.RealVal(1), p_z * m_z / rank_z)\n    s8.add(z3.Or(q_z < p_z, q_z > 1))\n    specs.append({\n        \"id\": \"S8\",\n        \"engine\": \"Z3\",\n        \"counted_in_falsifiable_tally\": False,\n        \"description\": \"BH-FDR adjustment satisfies p_i <= min(1, p_i * m / rank) <= 1 for 1 <= rank <= m\",\n        \"passed\": s8.check() == z3.unsat,\n    })\n    return specs\n\n\ndef main() -> int:\n    ap = argparse.ArgumentParser()\n    ap.add_argument(\"--out-dir\", required=True, help=\"Output results directory (e.g., wt/results)\")\n    ap.add_argument(\"--export-json\", default=\"\", help=\"Optional secondary export JSON path (+ .sha256)\")\n    args = ap.parse_args()\n\n    t0 = time.time()\n    out_dir = pathlib.Path(args.out_dir)\n    out_dir.mkdir(parents=True, exist_ok=True)\n    rng = np.random.default_rng(SEED)\n\n    with warnings.catch_warnings(record=True) as caught_warnings:\n        warnings.simplefilter(\"always\")\n\n        # 1. Paginated live cBioPortal clinical metadata (15-3)\n        clin_meta: Dict[str, Any] = {}\n        for study in (\"luad_cptac_2020\", \"paad_cptac_2021\"):\n            cp = fetch_paginated_clinical(study, \"PATIENT\", 10000)\n            cs = fetch_paginated_clinical(study, \"SAMPLE\", 10000)\n            clin_meta[study] = {\n                \"PATIENT\": {k: cp[k] for k in (\"page_size\", \"pages_fetched\", \"rows_fetched_total\", \"truncated\")},\n                \"SAMPLE\": {k: cs[k] for k in (\"page_size\", \"pages_fetched\", \"rows_fetched_total\", \"truncated\")},\n            }\n\n        # 2. Sample intersections across LUAD and PAAD\n        luad_m_sl = set(api_get(\"/sample-lists/luad_cptac_2020_rna_seq_mrna\")[\"sampleIds\"])\n        luad_p_sl = set(api_get(\"/sample-lists/luad_cptac_2020_protein_quantification\")[\"sampleIds\"])\n        luad_c_sl = set(api_get(\"/sample-lists/luad_cptac_2020_cna\")[\"sampleIds\"])\n        luad_samples_110 = sorted(luad_m_sl & luad_p_sl)\n\n        paad_m_sl = set(api_get(\"/sample-lists/paad_cptac_2021_rna_seq_mrna\")[\"sampleIds\"])\n        paad_p_sl = set(api_get(\"/sample-lists/paad_cptac_2021_protein_quantification\")[\"sampleIds\"])\n        paad_samples_140 = sorted(paad_m_sl & paad_p_sl)\n\n        # 3. Resolve gene catalogs (signaling inputs + targets + complex panel + live background pool)\n        target_genes_all = sorted({g for gl in TARGET_PROGRAMS.values() for g in gl})\n        complex_genes_all = sorted({g for gl in COMPLEX_CANDIDATES.values() for g in gl})\n        named_genes = sorted(set(INPUT_SIGNALING_32) | set(target_genes_all) | set(complex_genes_all))\n        named_info = api_post(\"/genes/fetch?geneIdType=HUGO_GENE_SYMBOL\", named_genes)\n        sym2eid = {g[\"hugoGeneSymbol\"]: int(g[\"entrezGeneId\"]) for g in named_info}\n        eid2sym = {v: k for k, v in sym2eid.items()}\n\n        # Unbiased protein-coding background pool from live cBioPortal /api/genes page 0 (pageSize=1500)\n        g_page0 = api_get(\"/genes?pageSize=1500&pageNumber=0\")\n        bg_candidates = [\n            g for g in g_page0\n            if g.get(\"type\") == \"protein-coding\"\n            and g[\"hugoGeneSymbol\"] not in sym2eid\n            and not g[\"hugoGeneSymbol\"].startswith(EXCLUDED_COMPLEX_PREFIXES)\n        ]\n        bg_sym2eid = {g[\"hugoGeneSymbol\"]: int(g[\"entrezGeneId\"]) for g in bg_candidates}\n        all_sym2eid = dict(sym2eid)\n        all_sym2eid.update(bg_sym2eid)\n        all_eid2sym = {v: k for k, v in all_sym2eid.items()}\n        all_eids = sorted(set(all_sym2eid.values()))\n\n        # 4. Fetch paired molecular matrices (LUAD mRNA + Protein + GISTIC CNA; PAAD mRNA + Protein)\n        luad_m_map = fetch_molecular_matrix(\"luad_cptac_2020_mrna\", all_eids, luad_samples_110)\n        luad_p_map = fetch_molecular_matrix(\"luad_cptac_2020_protein_quantification\", all_eids, luad_samples_110)\n        luad_c_map = fetch_molecular_matrix(\"luad_cptac_2020_gistic\", all_eids, luad_samples_110)\n\n        paad_m_map = fetch_molecular_matrix(\"paad_cptac_2021_mrna\", all_eids, paad_samples_140)\n        paad_p_map = fetch_molecular_matrix(\"paad_cptac_2021_protein_quantification\", all_eids, paad_samples_140)\n\n        # Identify exact 109 CNA-complete LUAD tumors\n        cna_counts_per_sample = Counter(s for (_, s) in luad_c_map)\n        luad_cna_missing_samples = [s for s in luad_samples_110 if cna_counts_per_sample[s] == 0]\n        luad_samples_109 = [s for s in luad_samples_110 if cna_counts_per_sample[s] > 0]\n\n        def build_mat(val_map: Dict[Tuple[int, str], float], syms: List[str], samps: List[str]) -> np.ndarray:\n            arr = np.empty((len(samps), len(syms)), dtype=np.float64)\n            for j, sym in enumerate(syms):\n                e = all_sym2eid[sym]\n                for i, s in enumerate(samps):\n                    arr[i, j] = val_map[(e, s)]\n            return arr\n\n        def is_complete(val_map: Dict[Tuple[int, str], float], sym: str, samps: List[str]) -> bool:\n            e = all_sym2eid.get(sym)\n            if e is None:\n                return False\n            return all((e, s) in val_map for s in samps)\n\n        # Verify input and target completeness\n        for sym in INPUT_SIGNALING_32 + target_genes_all:\n            assert is_complete(luad_m_map, sym, luad_samples_110), f\"Missing LUAD mRNA: {sym}\"\n            assert is_complete(luad_p_map, sym, luad_samples_110), f\"Missing LUAD Prot: {sym}\"\n            assert is_complete(paad_m_map, sym, paad_samples_140), f\"Missing PAAD mRNA: {sym}\"\n            assert is_complete(paad_p_map, sym, paad_samples_140), f\"Missing PAAD Prot: {sym}\"\n\n        # Background pool for Part A (100% complete in BOTH LUAD & PAAD mRNA + Prot, non-zero std)\n        bg_partA_syms = sorted(\n            sym for sym in bg_sym2eid\n            if is_complete(luad_m_map, sym, luad_samples_110)\n            and is_complete(luad_p_map, sym, luad_samples_110)\n            and is_complete(paad_m_map, sym, paad_samples_140)\n            and is_complete(paad_p_map, sym, paad_samples_140)\n        )\n        # Filter non-zero variance across both modalities and cohorts\n        bg_partA_syms_clean = []\n        for sym in bg_partA_syms:\n            e = all_sym2eid[sym]\n            lm = np.array([luad_m_map[(e, s)] for s in luad_samples_110])\n            lp = np.array([luad_p_map[(e, s)] for s in luad_samples_110])\n            pm = np.array([paad_m_map[(e, s)] for s in paad_samples_140])\n            pp = np.array([paad_p_map[(e, s)] for s in paad_samples_140])\n            if lm.std() > 1e-8 and lp.std() > 1e-8 and pm.std() > 1e-8 and pp.std() > 1e-8:\n                bg_partA_syms_clean.append(sym)\n        bg_partA_syms = bg_partA_syms_clean\n\n        # Precompute cohort matrices for Part A\n        cohort_data = {\n            \"luad_cptac_2020\": {\n                \"samples\": luad_samples_110,\n                \"X_m_obs\": build_mat(luad_m_map, INPUT_SIGNALING_32, luad_samples_110),\n                \"X_p_obs\": build_mat(luad_p_map, INPUT_SIGNALING_32, luad_samples_110),\n                \"X_m_bg\": build_mat(luad_m_map, bg_partA_syms, luad_samples_110),\n                \"X_p_bg\": build_mat(luad_p_map, bg_partA_syms, luad_samples_110),\n                \"targets\": {},\n                \"splits\": list(KFold(n_splits=N_FOLDS, shuffle=True, random_state=SEED).split(luad_samples_110)),\n            },\n            \"paad_cptac_2021\": {\n                \"samples\": paad_samples_140,\n                \"X_m_obs\": build_mat(paad_m_map, INPUT_SIGNALING_32, paad_samples_140),\n                \"X_p_obs\": build_mat(paad_p_map, INPUT_SIGNALING_32, paad_samples_140),\n                \"X_m_bg\": build_mat(paad_m_map, bg_partA_syms, paad_samples_140),\n                \"X_p_bg\": build_mat(paad_p_map, bg_partA_syms, paad_samples_140),\n                \"targets\": {},\n                \"splits\": list(KFold(n_splits=N_FOLDS, shuffle=True, random_state=SEED + 1).split(paad_samples_140)),\n            },\n        }\n        for cohort, p_map, samps in (\n            (\"luad_cptac_2020\", luad_p_map, luad_samples_110),\n            (\"paad_cptac_2021\", paad_p_map, paad_samples_140),\n        ):\n            for tname, tgenes in TARGET_PROGRAMS.items():\n                # Store raw (n_patients, 6) target matrix; z-scoring happens strictly on tr_idx inside fit_predict_single_fold\n                cohort_data[cohort][\"targets\"][tname] = build_mat(p_map, tgenes, samps)\n\n        # 5. Part A \u2014 Observed 4-Task Held-Out OOS Ablation\n        task_specs = [\n            (\"luad_cptac_2020\", \"CellCycle_MS_6p\"),\n            (\"luad_cptac_2020\", \"ECM_Stroma_MS_6p\"),\n            (\"paad_cptac_2021\", \"CellCycle_MS_6p\"),\n            (\"paad_cptac_2021\", \"ECM_Stroma_MS_6p\"),\n        ]\n        partA_tasks: List[Dict[str, Any]] = []\n        for cohort, tname in task_specs:\n            cd = cohort_data[cohort]\n            y = cd[\"targets\"][tname]\n            obs = run_cv_4models(cd[\"X_m_obs\"], cd[\"X_p_obs\"], y, cd[\"splits\"])\n            r0 = obs[\"M0_mRNA_Only\"][\"spearman_rho\"]\n            r1 = obs[\"M1_Protein_Only\"][\"spearman_rho\"]\n            r2 = obs[\"M2_mRNA_Plus_Protein_Iso\"][\"spearman_rho\"]\n            r2b = obs[\"M2b_mRNA_Plus_Protein_DualAlpha\"][\"spearman_rho\"]\n            partA_tasks.append({\n                \"task_id\": f\"{cohort}__{tname}\",\n                \"cohort\": cohort,\n                \"target\": tname,\n                \"n_patients\": len(cd[\"samples\"]),\n                \"models\": obs,\n                \"strongest_single_modality\": \"M1_Protein_Only\" if r1 >= r0 else \"M0_mRNA_Only\",\n                \"delta_rho_M2_minus_M0_plus_protein\": r2 - r0,\n                \"delta_rho_M2_minus_M1_plus_mrna\": r2 - r1,\n                \"delta_rho_M2b_minus_M2_dual_alpha\": r2b - r2,\n                \"delta_rho_M1_minus_M0_prot_vs_mrna\": r1 - r0,\n                \"delta_rho_M2b_minus_M0\": r2b - r0,\n                \"delta_rho_M2b_minus_M1\": r2b - r1,\n            })\n\n        # 6. Part A \u2014 B=200 Expression-Matched Random 32-Gene Feature-Set Nulls\n        obs_mean_expr = 0.5 * (\n            cohort_data[\"luad_cptac_2020\"][\"X_m_obs\"].mean(axis=0)\n            + cohort_data[\"paad_cptac_2021\"][\"X_m_obs\"].mean(axis=0)\n        )\n        bg_mean_expr = 0.5 * (\n            cohort_data[\"luad_cptac_2020\"][\"X_m_bg\"].mean(axis=0)\n            + cohort_data[\"paad_cptac_2021\"][\"X_m_bg\"].mean(axis=0)\n        )\n        null_gene_draws = sample_expression_matched_indices(obs_mean_expr, bg_mean_expr, N_NULL, rng, n_bins=4)\n\n        null_pooled_draws: List[Dict[str, Any]] = []\n        null_per_task_draws: Dict[str, List[Dict[str, float]]] = {t[\"task_id\"]: [] for t in partA_tasks}\n        for draw_idx, g_idx in enumerate(null_gene_draws, start=1):\n            d_m2_m0_list, d_m2_m1_list, d_m2b_m2_list, d_m1_m0_list = [], [], [], []\n            r0_list, r1_list, r2_list, r2b_list = [], [], [], []\n            for cohort, tname in task_specs:\n                tid = f\"{cohort}__{tname}\"\n                cd = cohort_data[cohort]\n                res_n = run_cv_4models(\n                    cd[\"X_m_bg\"][:, g_idx], cd[\"X_p_bg\"][:, g_idx], cd[\"targets\"][tname], cd[\"splits\"]\n                )\n                r0 = res_n[\"M0_mRNA_Only\"][\"spearman_rho\"]\n                r1 = res_n[\"M1_Protein_Only\"][\"spearman_rho\"]\n                r2 = res_n[\"M2_mRNA_Plus_Protein_Iso\"][\"spearman_rho\"]\n                r2b = res_n[\"M2b_mRNA_Plus_Protein_DualAlpha\"][\"spearman_rho\"]\n                row_t = {\n                    \"draw_idx\": draw_idx,\n                    \"rho_M0\": r0,\n                    \"rho_M1\": r1,\n                    \"rho_M2\": r2,\n                    \"rho_M2b\": r2b,\n                    \"delta_M2_minus_M0\": r2 - r0,\n                    \"delta_M2_minus_M1\": r2 - r1,\n                    \"delta_M2b_minus_M2\": r2b - r2,\n                    \"delta_M1_minus_M0\": r1 - r0,\n                }\n                null_per_task_draws[tid].append(row_t)\n                r0_list.append(r0)\n                r1_list.append(r1)\n                r2_list.append(r2)\n                r2b_list.append(r2b)\n                d_m2_m0_list.append(r2 - r0)\n                d_m2_m1_list.append(r2 - r1)\n                d_m2b_m2_list.append(r2b - r2)\n                d_m1_m0_list.append(r1 - r0)\n            null_pooled_draws.append({\n                \"draw_idx\": draw_idx,\n                \"mean_rho_M0\": float(np.mean(r0_list)),\n                \"mean_rho_M1\": float(np.mean(r1_list)),\n                \"mean_rho_M2\": float(np.mean(r2_list)),\n                \"mean_rho_M2b\": float(np.mean(r2b_list)),\n                \"mean_delta_M2_minus_M0\": float(np.mean(d_m2_m0_list)),\n                \"mean_delta_M2_minus_M1\": float(np.mean(d_m2_m1_list)),\n                \"mean_delta_M2b_minus_M2\": float(np.mean(d_m2b_m2_list)),\n                \"mean_delta_M1_minus_M0\": float(np.mean(d_m1_m0_list)),\n                \"null_mean_mrna_expr\": float(np.mean(bg_mean_expr[g_idx])),\n            })\n\n        # Compute exact empirical p-values for Part A (pooled + per-task)\n        def emp_p_ge(obs_val: float, null_vals: List[float]) -> Dict[str, Any]:\n            ge = sum(1 for v in null_vals if v >= obs_val)\n            rank = 1 + ge\n            p = rank / (len(null_vals) + 1)\n            return {\n                \"observed\": float(obs_val),\n                \"null_mean\": float(np.mean(null_vals)),\n                \"null_sd\": float(np.std(null_vals, ddof=1)),\n                \"null_max\": float(np.max(null_vals)),\n                \"null_min\": float(np.min(null_vals)),\n                \"rank_of_201\": int(rank),\n                \"empirical_p\": float(p),\n                \"at_floor\": bool(rank == 1),\n            }\n\n        obs_pooled_r0 = float(np.mean([t[\"models\"][\"M0_mRNA_Only\"][\"spearman_rho\"] for t in partA_tasks]))\n        obs_pooled_r1 = float(np.mean([t[\"models\"][\"M1_Protein_Only\"][\"spearman_rho\"] for t in partA_tasks]))\n        obs_pooled_r2 = float(np.mean([t[\"models\"][\"M2_mRNA_Plus_Protein_Iso\"][\"spearman_rho\"] for t in partA_tasks]))\n        obs_pooled_r2b = float(np.mean([t[\"models\"][\"M2b_mRNA_Plus_Protein_DualAlpha\"][\"spearman_rho\"] for t in partA_tasks]))\n\n        partA_pooled_contrasts = {\n            \"M2_minus_M0_plus_protein\": emp_p_ge(\n                obs_pooled_r2 - obs_pooled_r0, [d[\"mean_delta_M2_minus_M0\"] for d in null_pooled_draws]\n            ),\n            \"M2_minus_M1_plus_mrna_reverse\": emp_p_ge(\n                obs_pooled_r2 - obs_pooled_r1, [d[\"mean_delta_M2_minus_M1\"] for d in null_pooled_draws]\n            ),\n            \"M2b_minus_M2_dual_alpha\": emp_p_ge(\n                obs_pooled_r2b - obs_pooled_r2, [d[\"mean_delta_M2b_minus_M2\"] for d in null_pooled_draws]\n            ),\n        }\n        # Attach task-level win counts and medians + BH-FDR across 3 pooled contrasts\n        pooled_keys = [\"M2_minus_M0_plus_protein\", \"M2_minus_M1_plus_mrna_reverse\", \"M2b_minus_M2_dual_alpha\"]\n        task_delta_keys = [\n            \"delta_rho_M2_minus_M0_plus_protein\",\n            \"delta_rho_M2_minus_M1_plus_mrna\",\n            \"delta_rho_M2b_minus_M2_dual_alpha\",\n        ]\n        q_pooled = bh_fdr([partA_pooled_contrasts[k][\"empirical_p\"] for k in pooled_keys])\n        for k, tdk, qv in zip(pooled_keys, task_delta_keys, q_pooled):\n            vals = [t[tdk] for t in partA_tasks]\n            partA_pooled_contrasts[k][\"median\"] = float(np.median(vals))\n            partA_pooled_contrasts[k][\"sd_across_4_tasks\"] = float(np.std(vals, ddof=1))\n            partA_pooled_contrasts[k][\"wins_positive_of_4\"] = int(sum(1 for v in vals if v > 0))\n            partA_pooled_contrasts[k][\"q_bh_3contrast_family\"] = float(qv)\n\n        # Also evaluate observed absolute rho of M2 and M1 against null absolute rho (signaling panel specificity)\n        partA_pooled_abs = {\n            \"M0_mRNA_Only\": emp_p_ge(obs_pooled_r0, [d[\"mean_rho_M0\"] for d in null_pooled_draws]),\n            \"M1_Protein_Only\": emp_p_ge(obs_pooled_r1, [d[\"mean_rho_M1\"] for d in null_pooled_draws]),\n            \"M2_mRNA_Plus_Protein_Iso\": emp_p_ge(obs_pooled_r2, [d[\"mean_rho_M2\"] for d in null_pooled_draws]),\n            \"M2b_mRNA_Plus_Protein_DualAlpha\": emp_p_ge(obs_pooled_r2b, [d[\"mean_rho_M2b\"] for d in null_pooled_draws]),\n        }\n\n        # Per-task empirical p-values + 12-test BH-FDR family (4 tasks x 3 contrasts)\n        all_12_p: List[float] = []\n        for t in partA_tasks:\n            tid = t[\"task_id\"]\n            nd = null_per_task_draws[tid]\n            t[\"null_audit\"] = {\n                \"M2_minus_M0_plus_protein\": emp_p_ge(\n                    t[\"delta_rho_M2_minus_M0_plus_protein\"], [d[\"delta_M2_minus_M0\"] for d in nd]\n                ),\n                \"M2_minus_M1_plus_mrna_reverse\": emp_p_ge(\n                    t[\"delta_rho_M2_minus_M1_plus_mrna\"], [d[\"delta_M2_minus_M1\"] for d in nd]\n                ),\n                \"M2b_minus_M2_dual_alpha\": emp_p_ge(\n                    t[\"delta_rho_M2b_minus_M2_dual_alpha\"], [d[\"delta_M2b_minus_M2\"] for d in nd]\n                ),\n            }\n            for ck in pooled_keys:\n                all_12_p.append(t[\"null_audit\"][ck][\"empirical_p\"])\n        all_12_q = bh_fdr(all_12_p)\n        idx12 = 0\n        for t in partA_tasks:\n            for ck in pooled_keys:\n                t[\"null_audit\"][ck][\"q_bh_12task_contrast_family\"] = float(all_12_q[idx12])\n                idx12 += 1\n\n        # 7. Part B \u2014 Post-Transcriptional Stoichiometric Protein Buffering of DNA CNA (LUAD n=109)\n        def compute_gene_buffering(sym: str) -> Dict[str, Any] | None:\n            e = all_sym2eid.get(sym)\n            if e is None:\n                return None\n            if not (\n                all((e, s) in luad_m_map for s in luad_samples_109)\n                and all((e, s) in luad_p_map for s in luad_samples_109)\n                and all((e, s) in luad_c_map for s in luad_samples_109)\n            ):\n                return None\n            mv = np.array([luad_m_map[(e, s)] for s in luad_samples_109], dtype=np.float64)\n            pv = np.array([luad_p_map[(e, s)] for s in luad_samples_109], dtype=np.float64)\n            cv = np.array([luad_c_map[(e, s)] for s in luad_samples_109], dtype=np.float64)\n            if cv.std() < 1e-12 or mv.std() < 1e-12 or pv.std() < 1e-12:\n                return None\n            rm = float(stats.spearmanr(cv, mv).statistic)\n            rp = float(stats.spearmanr(cv, pv).statistic)\n            rmp = float(stats.spearmanr(mv, pv).statistic)\n            return {\n                \"gene\": sym,\n                \"entrez_id\": e,\n                \"mean_mrna_expr\": float(mv.mean()),\n                \"cna_nonzero_frac\": float(np.mean(cv != 0.0)),\n                \"rho_cna_mrna\": rm,\n                \"rho_cna_prot\": rp,\n                \"rho_mrna_prot\": rmp,\n                \"buffering_index\": float(rm - rp),\n            }\n\n        partB_complex_rows: List[Dict[str, Any]] = []\n        for fam, gl in COMPLEX_CANDIDATES.items():\n            for sym in gl:\n                rec = compute_gene_buffering(sym)\n                if rec is not None:\n                    rec[\"complex_family\"] = fam\n                    partB_complex_rows.append(rec)\n\n        partB_bg_rows: List[Dict[str, Any]] = []\n        for sym in sorted(bg_sym2eid):\n            rec = compute_gene_buffering(sym)\n            if rec is not None:\n                rec[\"complex_family\"] = \"NonComplex_Background\"\n                partB_bg_rows.append(rec)\n\n        comp_expr = np.array([r[\"mean_mrna_expr\"] for r in partB_complex_rows], dtype=np.float64)\n        bgB_expr = np.array([r[\"mean_mrna_expr\"] for r in partB_bg_rows], dtype=np.float64)\n        bgB_buf = np.array([r[\"buffering_index\"] for r in partB_bg_rows], dtype=np.float64)\n        bgB_rm = np.array([r[\"rho_cna_mrna\"] for r in partB_bg_rows], dtype=np.float64)\n        bgB_rp = np.array([r[\"rho_cna_prot\"] for r in partB_bg_rows], dtype=np.float64)\n        bgB_rmp = np.array([r[\"rho_mrna_prot\"] for r in partB_bg_rows], dtype=np.float64)\n\n        partB_null_draws_idx = sample_expression_matched_indices(comp_expr, bgB_expr, N_NULL, rng, n_bins=5)\n        partB_null_draws: List[Dict[str, Any]] = []\n        for d_idx, g_idx in enumerate(partB_null_draws_idx, start=1):\n            partB_null_draws.append({\n                \"draw_idx\": d_idx,\n                \"n_genes\": int(len(g_idx)),\n                \"mean_rho_cna_mrna\": float(np.mean(bgB_rm[g_idx])),\n                \"mean_rho_cna_prot\": float(np.mean(bgB_rp[g_idx])),\n                \"mean_rho_mrna_prot\": float(np.mean(bgB_rmp[g_idx])),\n                \"mean_buffering_index\": float(np.mean(bgB_buf[g_idx])),\n                \"mean_mrna_expr\": float(np.mean(bgB_expr[g_idx])),\n            })\n\n        comp_buf_arr = np.array([r[\"buffering_index\"] for r in partB_complex_rows], dtype=np.float64)\n        comp_rm_arr = np.array([r[\"rho_cna_mrna\"] for r in partB_complex_rows], dtype=np.float64)\n        comp_rp_arr = np.array([r[\"rho_cna_prot\"] for r in partB_complex_rows], dtype=np.float64)\n        comp_rmp_arr = np.array([r[\"rho_mrna_prot\"] for r in partB_complex_rows], dtype=np.float64)\n\n        obs_buf_mean = float(np.mean(comp_buf_arr))\n        buf_null_audit = emp_p_ge(obs_buf_mean, [d[\"mean_buffering_index\"] for d in partB_null_draws])\n        mwu_res = stats.mannwhitneyu(comp_buf_arr, bgB_buf, alternative=\"two-sided\")\n\n        # Per-complex-family breakdown with 4-family BH-FDR\n        family_stats: List[Dict[str, Any]] = []\n        fam_pvals: List[float] = []\n        for fam in COMPLEX_CANDIDATES:\n            sub = [r for r in partB_complex_rows if r[\"complex_family\"] == fam]\n            s_buf = np.array([r[\"buffering_index\"] for r in sub], dtype=np.float64)\n            s_rm = np.array([r[\"rho_cna_mrna\"] for r in sub], dtype=np.float64)\n            s_rp = np.array([r[\"rho_cna_prot\"] for r in sub], dtype=np.float64)\n            s_rmp = np.array([r[\"rho_mrna_prot\"] for r in sub], dtype=np.float64)\n            u_f = stats.mannwhitneyu(s_buf, bgB_buf, alternative=\"two-sided\")\n            fam_pvals.append(float(u_f.pvalue))\n            family_stats.append({\n                \"complex_family\": fam,\n                \"n_genes\": len(sub),\n                \"mean_rho_cna_mrna\": float(np.mean(s_rm)),\n                \"mean_rho_cna_prot\": float(np.mean(s_rp)),\n                \"mean_rho_mrna_prot\": float(np.mean(s_rmp)),\n                \"mean_buffering_index\": float(np.mean(s_buf)),\n                \"median_buffering_index\": float(np.median(s_buf)),\n                \"frac_positive_buffering\": float(np.mean(s_buf > 0.0)),\n                \"mwu_p_vs_background\": float(u_f.pvalue),\n            })\n        fam_q = bh_fdr(fam_pvals)\n        for fs, qv in zip(family_stats, fam_q):\n            fs[\"mwu_q_bh_4family\"] = float(qv)\n\n        # 8. Falsifiable Empirical Checks (F1..F8)\n        # F4: Genuine test-fold perturbation leakage sentinel via shared fit_predict_single_fold (X_te AND Y_te_raw perturbed)\n        cd0 = cohort_data[\"luad_cptac_2020\"]\n        tr0, te0 = cd0[\"splits\"][0]\n        Y0 = cd0[\"targets\"][\"CellCycle_MS_6p\"]\n        f4_max_param_diff = 0.0\n        for mname in (\"M0_mRNA_Only\", \"M1_Protein_Only\", \"M2_mRNA_Plus_Protein_Iso\", \"M2b_mRNA_Plus_Protein_DualAlpha\"):\n            _, _, p_clean = fit_predict_single_fold(\n                cd0[\"X_m_obs\"][tr0], cd0[\"X_m_obs\"][te0],\n                cd0[\"X_p_obs\"][tr0], cd0[\"X_p_obs\"][te0],\n                Y0[tr0], Y0[te0], mname\n            )\n            Xm_pert = cd0[\"X_m_obs\"][te0] + 1000.0 * np.maximum(cd0[\"X_m_obs\"][tr0].std(axis=0), 1.0)\n            Xp_pert = cd0[\"X_p_obs\"][te0] + 1000.0 * np.maximum(cd0[\"X_p_obs\"][tr0].std(axis=0), 1.0)\n            Y_pert = Y0[te0] + 1000.0 * np.maximum(Y0[tr0].std(axis=0), 1.0)\n            _, _, p_pert = fit_predict_single_fold(\n                cd0[\"X_m_obs\"][tr0], Xm_pert,\n                cd0[\"X_p_obs\"][tr0], Xp_pert,\n                Y0[tr0], Y_pert, mname\n            )\n            for pk in (\"mu\", \"sd\", \"y_mu\", \"y_sd\", \"w\"):\n                f4_max_param_diff = max(f4_max_param_diff, float(np.max(np.abs(p_clean[pk] - p_pert[pk]))))\n            f4_max_param_diff = max(f4_max_param_diff, abs(float(p_clean[\"b\"]) - float(p_pert[\"b\"])))\n\n        # F5: Exact parity between SVD LOO-GCV Ridge and sklearn.linear_model.RidgeCV\n        f5_max_diff = 0.0\n        f5_alpha_matches = 0\n        f5_total = 0\n        for cohort, tname in task_specs:\n            cd = cohort_data[cohort]\n            Y_raw = cd[\"targets\"][tname]\n            for tr_idx, te_idx in cd[\"splits\"]:\n                y_mu_f = Y_raw[tr_idx].mean(axis=0)\n                y_sd_f = np.where(Y_raw[tr_idx].std(axis=0) > 1e-12, Y_raw[tr_idx].std(axis=0), 1.0)\n                y_tr_f = ((Y_raw[tr_idx] - y_mu_f) / y_sd_f).mean(axis=1)\n                for mname in (\"M0_mRNA_Only\", \"M1_Protein_Only\", \"M2_mRNA_Plus_Protein_Iso\"):\n                    preds_svd, _, params_svd = fit_predict_single_fold(\n                        cd[\"X_m_obs\"][tr_idx], cd[\"X_m_obs\"][te_idx],\n                        cd[\"X_p_obs\"][tr_idx], cd[\"X_p_obs\"][te_idx],\n                        Y_raw[tr_idx], Y_raw[te_idx], mname\n                    )\n                    if mname == \"M0_mRNA_Only\":\n                        X_tr, X_te = cd[\"X_m_obs\"][tr_idx], cd[\"X_m_obs\"][te_idx]\n                    elif mname == \"M1_Protein_Only\":\n                        X_tr, X_te = cd[\"X_p_obs\"][tr_idx], cd[\"X_p_obs\"][te_idx]\n                    else:\n                        X_tr = np.hstack([cd[\"X_m_obs\"][tr_idx], cd[\"X_p_obs\"][tr_idx]])\n                        X_te = np.hstack([cd[\"X_m_obs\"][te_idx], cd[\"X_p_obs\"][te_idx]])\n                    mu, sd = X_tr.mean(axis=0), np.where(X_tr.std(axis=0) > 1e-12, X_tr.std(axis=0), 1.0)\n                    sk = RidgeCV(alphas=ALPHAS_ISO, store_cv_results=False).fit((X_tr - mu) / sd, y_tr_f)\n                    preds_sk = sk.predict((X_te - mu) / sd)\n                    f5_max_diff = max(f5_max_diff, float(np.max(np.abs(preds_svd - preds_sk))))\n                    if abs(float(sk.alpha_) - float(params_svd[\"alpha\"])) < 1e-12:\n                        f5_alpha_matches += 1\n                    f5_total += 1\n\n        # 9. Build PSV rows (strictly lowercase is_control, 0 duplicate keys per 24-1, ALL 200 draws per 24-2)\n        psv_header = [\n            \"record_type\", \"cohort\", \"target_or_family\", \"contrast_or_gene\", \"draw_idx\",\n            \"is_control\", \"n_samples\", \"n_genes\", \"metric_primary\", \"metric_secondary\",\n            \"metric_aux1\", \"metric_aux2\", \"empirical_p\", \"q_bh\", \"note\",\n        ]\n        psv_rows: List[List[str]] = []\n\n        def fmt(v: Any) -> str:\n            if v is None:\n                return \"NA\"\n            if isinstance(v, bool):\n                return \"true\" if v else \"false\"\n            if isinstance(v, int):\n                return str(v)\n            if isinstance(v, float):\n                return f\"{v:.10f}\"\n            return str(v).replace(\"|\", \"/\")\n\n        # Part A observed per-task rows (4 tasks x 3 contrasts = 12 primary rows)\n        for t in partA_tasks:\n            r0 = t[\"models\"][\"M0_mRNA_Only\"][\"spearman_rho\"]\n            r1 = t[\"models\"][\"M1_Protein_Only\"][\"spearman_rho\"]\n            r2 = t[\"models\"][\"M2_mRNA_Plus_Protein_Iso\"][\"spearman_rho\"]\n            r2b = t[\"models\"][\"M2b_mRNA_Plus_Protein_DualAlpha\"][\"spearman_rho\"]\n            for ck, dkey in (\n                (\"M2_minus_M0_plus_protein\", \"delta_rho_M2_minus_M0_plus_protein\"),\n                (\"M2_minus_M1_plus_mrna_reverse\", \"delta_rho_M2_minus_M1_plus_mrna\"),\n                (\"M2b_minus_M2_dual_alpha\", \"delta_rho_M2b_minus_M2_dual_alpha\"),\n            ):\n                na = t[\"null_audit\"][ck]\n                psv_rows.append([\n                    \"partA_task_observed\", t[\"cohort\"], t[\"target\"], ck, \"0\",\n                    \"false\", fmt(t[\"n_patients\"]), fmt(len(INPUT_SIGNALING_32)),\n                    fmt(t[dkey]), fmt(r2), fmt(r0), fmt(r1),\n                    fmt(na[\"empirical_p\"]), fmt(na[\"q_bh_12task_contrast_family\"]),\n                    f\"strongest_single={t['strongest_single_modality']};rho_M2b={r2b:.4f};rank={na['rank_of_201']}/201\",\n                ])\n\n        # Part A pooled observed rows (3 contrasts)\n        for ck in pooled_keys:\n            pc = partA_pooled_contrasts[ck]\n            psv_rows.append([\n                \"partA_pooled_observed\", \"pooled_luad_paad\", \"all_4_tasks\", ck, \"0\",\n                \"false\", \"250\", fmt(len(INPUT_SIGNALING_32)),\n                fmt(pc[\"observed\"]), fmt(pc[\"median\"]), fmt(obs_pooled_r0), fmt(obs_pooled_r1),\n                fmt(pc[\"empirical_p\"]), fmt(pc[\"q_bh_3contrast_family\"]),\n                f\"wins={pc['wins_positive_of_4']}/4;rank={pc['rank_of_201']}/201;rho_M2={obs_pooled_r2:.4f};rho_M2b={obs_pooled_r2b:.4f}\",\n            ])\n\n        # Part A ALL 200 pooled null draws (200 x 3 contrasts = 600 control rows, is_control=true)\n        for d in null_pooled_draws:\n            for ck, dk in (\n                (\"M2_minus_M0_plus_protein\", \"mean_delta_M2_minus_M0\"),\n                (\"M2_minus_M1_plus_mrna_reverse\", \"mean_delta_M2_minus_M1\"),\n                (\"M2b_minus_M2_dual_alpha\", \"mean_delta_M2b_minus_M2\"),\n            ):\n                psv_rows.append([\n                    \"partA_pooled_null_draw\", \"pooled_luad_paad\", \"all_4_tasks\", ck, fmt(d[\"draw_idx\"]),\n                    \"true\", fmt(len(luad_samples_110) + len(paad_samples_140)), fmt(len(INPUT_SIGNALING_32)),\n                    fmt(d[dk]), fmt(d[\"mean_rho_M2\"]), fmt(d[\"mean_rho_M0\"]), fmt(d[\"mean_rho_M1\"]),\n                    \"NA\", \"NA\", f\"matched_mean_expr={d['null_mean_mrna_expr']:.3f}\",\n                ])\n\n        # Part A ALL 200 per-task null draws (4 tasks x 200 draws x 3 contrasts = 2400 control rows, is_control=true, 24-2)\n        for t in partA_tasks:\n            tid = t[\"task_id\"]\n            for d in null_per_task_draws[tid]:\n                for ck, dk in (\n                    (\"M2_minus_M0_plus_protein\", \"delta_M2_minus_M0\"),\n                    (\"M2_minus_M1_plus_mrna_reverse\", \"delta_M2_minus_M1\"),\n                    (\"M2b_minus_M2_dual_alpha\", \"delta_M2b_minus_M2\"),\n                ):\n                    psv_rows.append([\n                        \"partA_task_null_draw\", t[\"cohort\"], t[\"target\"], ck, fmt(d[\"draw_idx\"]),\n                        \"true\", fmt(t[\"n_patients\"]), fmt(len(INPUT_SIGNALING_32)),\n                        fmt(d[dk]), fmt(d[\"rho_M2\"]), fmt(d[\"rho_M0\"]), fmt(d[\"rho_M1\"]),\n                        \"NA\", \"NA\", f\"rho_M2b={d['rho_M2b']:.4f}\",\n                    ])\n\n        # Part B per-gene complex observed rows (is_control=false)\n        for r in partB_complex_rows:\n            psv_rows.append([\n                \"partB_complex_gene_observed\", \"luad_cptac_2020\", r[\"complex_family\"], r[\"gene\"], \"0\",\n                \"false\", fmt(len(luad_samples_109)), \"1\",\n                fmt(r[\"buffering_index\"]), fmt(r[\"rho_cna_mrna\"]), fmt(r[\"rho_cna_prot\"]), fmt(r[\"rho_mrna_prot\"]),\n                \"NA\", \"NA\", f\"mean_expr={r['mean_mrna_expr']:.3f};cna_nz={r['cna_nonzero_frac']:.3f}\",\n            ])\n\n        # Part B per-gene non-complex background rows (is_control=false; enables direct MWU recomputation from PSV)\n        for r in partB_bg_rows:\n            psv_rows.append([\n                \"partB_background_gene\", \"luad_cptac_2020\", \"NonComplex_Background\", r[\"gene\"], \"0\",\n                \"false\", fmt(len(luad_samples_109)), \"1\",\n                fmt(r[\"buffering_index\"]), fmt(r[\"rho_cna_mrna\"]), fmt(r[\"rho_cna_prot\"]), fmt(r[\"rho_mrna_prot\"]),\n                \"NA\", \"NA\", f\"mean_expr={r['mean_mrna_expr']:.3f};cna_nz={r['cna_nonzero_frac']:.3f}\",\n            ])\n\n        # Part B complex family summary rows\n        for fs in family_stats:\n            psv_rows.append([\n                \"partB_family_summary\", \"luad_cptac_2020\", fs[\"complex_family\"], \"family_mean_buffering\", \"0\",\n                \"false\", fmt(len(luad_samples_109)), fmt(fs[\"n_genes\"]),\n                fmt(fs[\"mean_buffering_index\"]), fmt(fs[\"mean_rho_cna_mrna\"]),\n                fmt(fs[\"mean_rho_cna_prot\"]), fmt(fs[\"mean_rho_mrna_prot\"]),\n                fmt(fs[\"mwu_p_vs_background\"]), fmt(fs[\"mwu_q_bh_4family\"]),\n                f\"median={fs['median_buffering_index']:.4f};frac_pos={fs['frac_positive_buffering']:.3f}\",\n            ])\n        psv_rows.append([\n            \"partB_pooled_observed\", \"luad_cptac_2020\", \"All_Obligate_Complexes\", \"pooled_mean_buffering\", \"0\",\n            \"false\", fmt(len(luad_samples_109)), fmt(len(partB_complex_rows)),\n            fmt(obs_buf_mean), fmt(float(np.mean(comp_rm_arr))),\n            fmt(float(np.mean(comp_rp_arr))), fmt(float(np.mean(comp_rmp_arr))),\n            fmt(buf_null_audit[\"empirical_p\"]), fmt(float(mwu_res.pvalue)),\n            f\"rank={buf_null_audit['rank_of_201']}/201;mwu_p_in_q_col_for_reference\",\n        ])\n        psv_rows.append([\n            \"partB_background_summary\", \"luad_cptac_2020\", \"NonComplex_Background\", \"background_mean_buffering\", \"0\",\n            \"true\", fmt(len(luad_samples_109)), fmt(len(partB_bg_rows)),\n            fmt(float(np.mean(bgB_buf))), fmt(float(np.mean(bgB_rm))),\n            fmt(float(np.mean(bgB_rp))), fmt(float(np.mean(bgB_rmp))),\n            \"NA\", \"NA\", f\"median={float(np.median(bgB_buf)):.4f}\",\n        ])\n\n        # Part B ALL 200 expression-matched non-complex null draws (200 control rows, is_control=true)\n        for d in partB_null_draws:\n            psv_rows.append([\n                \"partB_buffering_null_draw\", \"luad_cptac_2020\", \"NonComplex_Matched_Null\", \"pooled_mean_buffering\",\n                fmt(d[\"draw_idx\"]), \"true\", fmt(len(luad_samples_109)), fmt(d[\"n_genes\"]),\n                fmt(d[\"mean_buffering_index\"]), fmt(d[\"mean_rho_cna_mrna\"]),\n                fmt(d[\"mean_rho_cna_prot\"]), fmt(d[\"mean_rho_mrna_prot\"]),\n                \"NA\", \"NA\", f\"matched_mean_expr={d['mean_mrna_expr']:.3f}\",\n            ])\n\n        # Anti-duplicate check (24-1)\n        key_set = set()\n        dup_violations = 0\n        for row in psv_rows:\n            k = (row[0], row[1], row[2], row[3], row[4])\n            if k in key_set:\n                dup_violations += 1\n            key_set.add(k)\n\n        # Comprehensive PSV-to-JSON independent recomputation parity (F7, 24-2):\n        # Recompute ALL 3 Part A pooled nulls, ALL 12 per-task nulls + 12-test BH-FDR q_12,\n        # Part B buffering null, AND Part B pooled + 4-family MWU p/q directly from PSV rows!\n        f7_delta = 0.0\n        f7_rank_mismatches = 0\n        f7_task_null_counts: List[int] = []\n        # 1. Part A pooled 3 contrasts\n        psv_pooled_p: List[float] = []\n        for ck in pooled_keys:\n            obs_r = [float(r[8]) for r in psv_rows if r[0] == \"partA_pooled_observed\" and r[3] == ck]\n            null_r = [float(r[8]) for r in psv_rows if r[0] == \"partA_pooled_null_draw\" and r[3] == ck]\n            assert len(obs_r) == 1 and len(null_r) == N_NULL\n            rk = 1 + sum(1 for v in null_r if v >= obs_r[0])\n            ep = rk / (len(null_r) + 1)\n            psv_pooled_p.append(ep)\n            f7_delta = max(f7_delta, abs(float(np.mean(null_r)) - partA_pooled_contrasts[ck][\"null_mean\"]))\n            f7_delta = max(f7_delta, abs(ep - partA_pooled_contrasts[ck][\"empirical_p\"]))\n            if rk != partA_pooled_contrasts[ck][\"rank_of_201\"]:\n                f7_rank_mismatches += 1\n        psv_pooled_q = bh_fdr(psv_pooled_p)\n        for ck, qv in zip(pooled_keys, psv_pooled_q):\n            f7_delta = max(f7_delta, abs(qv - partA_pooled_contrasts[ck][\"q_bh_3contrast_family\"]))\n\n        # 2. Part A 12 per-task contrasts (4 tasks x 3 contrasts) + 12-test BH-FDR q_12\n        psv_12_p: List[float] = []\n        json_12_q: List[float] = []\n        for t in partA_tasks:\n            for ck in pooled_keys:\n                obs_r = [\n                    float(r[8]) for r in psv_rows\n                    if r[0] == \"partA_task_observed\" and r[1] == t[\"cohort\"] and r[2] == t[\"target\"] and r[3] == ck\n                ]\n                null_r = [\n                    float(r[8]) for r in psv_rows\n                    if r[0] == \"partA_task_null_draw\" and r[1] == t[\"cohort\"] and r[2] == t[\"target\"] and r[3] == ck\n                ]\n                f7_task_null_counts.append(len(null_r))\n                assert len(obs_r) == 1 and len(null_r) == N_NULL\n                rk = 1 + sum(1 for v in null_r if v >= obs_r[0])\n                ep = rk / (len(null_r) + 1)\n                psv_12_p.append(ep)\n                na = t[\"null_audit\"][ck]\n                json_12_q.append(na[\"q_bh_12task_contrast_family\"])\n                f7_delta = max(f7_delta, abs(ep - na[\"empirical_p\"]))\n                if rk != na[\"rank_of_201\"]:\n                    f7_rank_mismatches += 1\n        psv_12_q = bh_fdr(psv_12_p)\n        for q_psv, q_js in zip(psv_12_q, json_12_q):\n            f7_delta = max(f7_delta, abs(q_psv - q_js))\n\n        # 3. Part B buffering null + pooled & 4-family MWU recomputed directly from per-gene PSV rows\n        psv_buf_nulls = [float(r[8]) for r in psv_rows if r[0] == \"partB_buffering_null_draw\"]\n        psv_comp_all = np.array([float(r[8]) for r in psv_rows if r[0] == \"partB_complex_gene_observed\"], dtype=np.float64)\n        psv_bg_all = np.array([float(r[8]) for r in psv_rows if r[0] == \"partB_background_gene\"], dtype=np.float64)\n        f7_delta = max(f7_delta, abs(float(np.mean(psv_buf_nulls)) - buf_null_audit[\"null_mean\"]))\n        psv_mwu_pooled = float(stats.mannwhitneyu(psv_comp_all, psv_bg_all, alternative=\"two-sided\").pvalue)\n        f7_delta = max(f7_delta, abs(psv_mwu_pooled - float(mwu_res.pvalue)))\n        psv_fam_p: List[float] = []\n        for fs in family_stats:\n            fam_vals = np.array(\n                [float(r[8]) for r in psv_rows if r[0] == \"partB_complex_gene_observed\" and r[2] == fs[\"complex_family\"]],\n                dtype=np.float64,\n            )\n            pf = float(stats.mannwhitneyu(fam_vals, psv_bg_all, alternative=\"two-sided\").pvalue)\n            psv_fam_p.append(pf)\n            f7_delta = max(f7_delta, abs(pf - fs[\"mwu_p_vs_background\"]))\n        for q_psv, fs in zip(bh_fdr(psv_fam_p), family_stats):\n            f7_delta = max(f7_delta, abs(q_psv - fs[\"mwu_q_bh_4family\"]))\n\n        # Read own script source for verbatim embedding (zero host paths)\n        script_text = pathlib.Path(__file__).read_text(encoding=\"utf-8\")\n        script_sha256 = hashlib.sha256(script_text.encode(\"utf-8\")).hexdigest()\n        forbidden_path_pats = (\"/\" + \"ho\" + \"me/\", \"/\" + \"tm\" + \"p/\", \"ka\" + \"lxav\", \"ho\" + \"st_tok\")\n        has_host_path = any(tok in script_text for tok in forbidden_path_pats)\n\n        lib_warn_count = len(caught_warnings)\n\n    # Assemble 8/8 Falsifiable Checks (B1) and 8/8 Algebraic/SMT Specs (B2)\n    b1_checks = [\n        {\n            \"id\": \"F1\",\n            \"category\": \"falsifiable_empirical\",\n            \"counted_in_falsifiable_tally\": True,\n            \"description\": \"Live cBioPortal paginated clinical-data (PATIENT & SAMPLE, truncated=False, 15-3) and paired sample intersections (LUAD n=110/109 CNA-complete, PAAD n=140)\",\n            \"passed\": bool(\n                len(luad_samples_110) == 110\n                and len(luad_samples_109) == 109\n                and len(paad_samples_140) == 140\n                and not clin_meta[\"luad_cptac_2020\"][\"PATIENT\"][\"truncated\"]\n                and not clin_meta[\"paad_cptac_2021\"][\"PATIENT\"][\"truncated\"]\n            ),\n        },\n        {\n            \"id\": \"F2\",\n            \"category\": \"falsifiable_empirical\",\n            \"counted_in_falsifiable_tally\": True,\n            \"description\": \"Strict gene-set disjointness (input 32, target 12, complex panel, and background pools >= 350 genes each)\",\n            \"passed\": bool(\n                len(set(INPUT_SIGNALING_32) & set(target_genes_all)) == 0\n                and len(set(INPUT_SIGNALING_32) & set(bg_partA_syms)) == 0\n                and len(set(target_genes_all) & set(bg_partA_syms)) == 0\n                and len(bg_partA_syms) >= 350\n                and len(partB_bg_rows) >= 400\n                and len(partB_complex_rows) >= 50\n            ),\n        },\n        {\n            \"id\": \"F3\",\n            \"category\": \"falsifiable_empirical\",\n            \"counted_in_falsifiable_tally\": True,\n            \"description\": \"Expression-matching sanity: Part A matched null mean mRNA within 0.5 log-units of observed signaling panel AND Part B high-expression-stratified null shifted > +0.5 log-units above overall non-complex background\",\n            \"passed\": bool(\n                abs(float(np.mean([d[\"null_mean_mrna_expr\"] for d in null_pooled_draws])) - float(np.mean(obs_mean_expr))) < 0.5\n                and float(np.mean([d[\"mean_mrna_expr\"] for d in partB_null_draws])) > float(np.mean(bgB_expr)) + 0.5\n            ),\n            \"partA_obs_vs_null_mean_expr\": [float(np.mean(obs_mean_expr)), float(np.mean([d[\"null_mean_mrna_expr\"] for d in null_pooled_draws]))],\n            \"partB_obs_vs_null_vs_bg_mean_expr\": [float(np.mean(comp_expr)), float(np.mean([d[\"mean_mrna_expr\"] for d in partB_null_draws])), float(np.mean(bgB_expr))],\n        },\n        {\n            \"id\": \"F4\",\n            \"category\": \"falsifiable_empirical\",\n            \"counted_in_falsifiable_tally\": True,\n            \"description\": \"Real test-fold perturbation leakage sentinel (+1000-sigma test perturbation through shared fit_predict_single_fold gives 0.0 train-param diff across M0/M1/M2/M2b)\",\n            \"passed\": bool(f4_max_param_diff == 0.0),\n            \"max_train_param_diff\": float(f4_max_param_diff),\n        },\n        {\n            \"id\": \"F5\",\n            \"category\": \"falsifiable_empirical\",\n            \"counted_in_falsifiable_tally\": True,\n            \"description\": \"Exact parity between SVD LOO-GCV Ridge and sklearn.linear_model.RidgeCV across all 60 fold fits (max |diff| < 1e-10, 100% alpha match)\",\n            \"passed\": bool(f5_max_diff < 1e-10 and f5_alpha_matches == f5_total),\n            \"max_pred_diff\": float(f5_max_diff),\n            \"alpha_matches\": f\"{f5_alpha_matches}/{f5_total}\",\n        },\n        {\n            \"id\": \"F6\",\n            \"category\": \"falsifiable_empirical\",\n            \"counted_in_falsifiable_tally\": True,\n            \"description\": \"Programmatic 24-1 anti-duplicate PSV check (0 violations), lowercase is_control (21-3), and library_warnings_captured == 0\",\n            \"passed\": bool(\n                dup_violations == 0\n                and all(r[5] in (\"true\", \"false\") for r in psv_rows)\n                and lib_warn_count == 0\n            ),\n            \"dup_violations\": int(dup_violations),\n            \"library_warnings_captured\": int(lib_warn_count),\n        },\n        {\n            \"id\": \"F7\",\n            \"category\": \"falsifiable_empirical\",\n            \"counted_in_falsifiable_tally\": True,\n            \"description\": \"PSV-to-JSON independent recomputation parity across ALL 3 pooled Part A nulls, ALL 12 per-task Part A nulls + q_12 BH-FDR, Part B buffering null, AND Part B pooled + 4-family MWU p/q (max |delta| < 1e-5, 0 rank mismatches, 24-2)\",\n            \"passed\": bool(\n                len(f7_task_null_counts) == 12\n                and all(c == N_NULL for c in f7_task_null_counts)\n                and len(psv_buf_nulls) == N_NULL\n                and len(psv_bg_all) == len(partB_bg_rows)\n                and f7_rank_mismatches == 0\n                and f7_delta < 1e-5\n            ),\n            \"max_recompute_delta\": float(f7_delta),\n            \"rank_mismatches\": int(f7_rank_mismatches),\n            \"per_task_null_rows_verified\": int(sum(f7_task_null_counts)),\n            \"partB_background_gene_rows_verified\": int(len(psv_bg_all)),\n        },\n        {\n            \"id\": \"F8\",\n            \"category\": \"falsifiable_empirical\",\n            \"counted_in_falsifiable_tally\": True,\n            \"description\": \"Zero host paths in embedded script and valid 64-hex SHA-256 self-digest\",\n            \"passed\": bool((not has_host_path) and len(script_sha256) == 64),\n        },\n    ]\n    b2_specs = run_sympy_z3_specs()\n    runtime_s = round(time.time() - t0, 2)\n\n    # Strongest single-modality comparator overall (18-1)\n    strongest_single = \"M1_Protein_Only\" if obs_pooled_r1 >= obs_pooled_r0 else \"M0_mRNA_Only\"\n\n    n_primary_rows = sum(1 for r in psv_rows if r[5] == \"false\")\n    n_control_rows = sum(1 for r in psv_rows if r[5] == \"true\")\n\n    payload: Dict[str, Any] = {\n        \"loop_id\": \"D172\",\n        \"rule_commit_seen\": RULE_COMMIT_SEEN,\n        \"status\": \"not human-checked\",\n        \"writer\": \"Antigravity / Gemini\",\n        \"date\": \"2026-12-07\",\n        \"research_only_statement\": (\n            \"Strictly exploratory computational research; zero clinical, diagnostic, therapeutic, or dosing claims; zero NHANES.\"\n        ),\n        \"primary_metric_declaration_30_1\": {\n            \"part_a_primary_metric\": \"5-fold held-out patient CV Spearman Delta-rho across 4 CPTAC proteogenomic tasks (luad_cptac_2020 & paad_cptac_2021 x CellCycle_MS_6p & ECM_Stroma_MS_6p)\",\n            \"part_a_headline_contrasts\": [\"M2_minus_M0_plus_protein\", \"M2_minus_M1_plus_mrna_reverse\", \"M2b_minus_M2_dual_alpha\"],\n            \"part_b_primary_metric\": \"Post-transcriptional CNA buffering_index = rho(CNA, mRNA) - rho(CNA, Protein) across obligate multi-subunit protein complexes vs B=200 expression-matched non-complex draws on luad_cptac_2020 (n=109)\",\n            \"secondary_metrics\": [\"held_out_R2\", \"per_family_Mann_Whitney_U\"],\n            \"seed\": SEED,\n            \"B_null_draws\": N_NULL,\n            \"empirical_p_floor\": \"p <= 1/201 (0.00498, floor set by B=200)\",\n        },\n        \"live_cbioportal_provenance_15_3\": {\n            \"api_base\": API_BASE,\n            \"user_agent\": HTTP_HEADERS[\"User-Agent\"],\n            \"clinical_pagination\": clin_meta,\n            \"luad_cptac_2020_n_paired_mrna_protein\": len(luad_samples_110),\n            \"luad_cptac_2020_n_3way_cna_mrna_protein\": len(luad_samples_109),\n            \"luad_cptac_2020_cna_missing_samples\": luad_cna_missing_samples,\n            \"paad_cptac_2021_n_paired_mrna_protein\": len(paad_samples_140),\n            \"input_signaling_32_genes\": INPUT_SIGNALING_32,\n            \"target_programs\": TARGET_PROGRAMS,\n            \"partA_background_pool_n_genes\": len(bg_partA_syms),\n            \"partB_complex_panel_n_genes\": len(partB_complex_rows),\n            \"partB_noncomplex_background_n_genes\": len(partB_bg_rows),\n        },\n        \"part_a_oos_ablation\": {\n            \"strongest_single_modality_baseline_18_1\": strongest_single,\n            \"pooled_mean_rho\": {\n                \"M0_mRNA_Only\": obs_pooled_r0,\n                \"M1_Protein_Only\": obs_pooled_r1,\n                \"M2_mRNA_Plus_Protein_Iso\": obs_pooled_r2,\n                \"M2b_mRNA_Plus_Protein_DualAlpha\": obs_pooled_r2b,\n            },\n            \"pooled_mean_r2_secondary\": {\n                \"M0_mRNA_Only\": float(np.mean([t[\"models\"][\"M0_mRNA_Only\"][\"r2\"] for t in partA_tasks])),\n                \"M1_Protein_Only\": float(np.mean([t[\"models\"][\"M1_Protein_Only\"][\"r2\"] for t in partA_tasks])),\n                \"M2_mRNA_Plus_Protein_Iso\": float(np.mean([t[\"models\"][\"M2_mRNA_Plus_Protein_Iso\"][\"r2\"] for t in partA_tasks])),\n                \"M2b_mRNA_Plus_Protein_DualAlpha\": float(np.mean([t[\"models\"][\"M2b_mRNA_Plus_Protein_DualAlpha\"][\"r2\"] for t in partA_tasks])),\n            },\n            \"pooled_contrasts_3contrast_bh_fdr_family\": partA_pooled_contrasts,\n            \"pooled_absolute_specificity_vs_null\": partA_pooled_abs,\n            \"tasks_4_12test_bh_fdr_family\": partA_tasks,\n            \"b200_pooled_null_draws_count\": len(null_pooled_draws),\n        },\n        \"part_b_stoichiometric_cna_buffering\": {\n            \"cohort\": \"luad_cptac_2020\",\n            \"n_tumors_3way_complete\": len(luad_samples_109),\n            \"n_complex_genes\": len(partB_complex_rows),\n            \"n_noncomplex_background_genes\": len(partB_bg_rows),\n            \"complex_mean_rho_cna_mrna\": float(np.mean(comp_rm_arr)),\n            \"complex_mean_rho_cna_prot\": float(np.mean(comp_rp_arr)),\n            \"complex_mean_rho_mrna_prot\": float(np.mean(comp_rmp_arr)),\n            \"complex_mean_buffering_index\": obs_buf_mean,\n            \"complex_median_buffering_index\": float(np.median(comp_buf_arr)),\n            \"complex_frac_positive_buffering\": float(np.mean(comp_buf_arr > 0.0)),\n            \"background_mean_rho_cna_mrna\": float(np.mean(bgB_rm)),\n            \"background_mean_rho_cna_prot\": float(np.mean(bgB_rp)),\n            \"background_mean_rho_mrna_prot\": float(np.mean(bgB_rmp)),\n            \"background_mean_buffering_index\": float(np.mean(bgB_buf)),\n            \"background_median_buffering_index\": float(np.median(bgB_buf)),\n            \"background_frac_positive_buffering\": float(np.mean(bgB_buf > 0.0)),\n            \"buffering_excess_over_background\": float(obs_buf_mean - float(np.mean(bgB_buf))),\n            \"mann_whitney_u_stat\": float(mwu_res.statistic),\n            \"mann_whitney_u_two_sided_p\": float(mwu_res.pvalue),\n            \"expression_matched_b200_null_audit\": buf_null_audit,\n            \"family_breakdown_4family_bh_fdr\": family_stats,\n            \"b200_buffering_null_draws_count\": len(partB_null_draws),\n        },\n        \"part_b1_falsifiable_empirical_checks\": b1_checks,\n        \"part_b2_nonfalsifiable_algebraic_and_smt_specs\": b2_specs,\n        \"verification_summary\": {\n            \"b1_falsifiable_passed\": f\"{sum(1 for c in b1_checks if c['passed'])}/{len(b1_checks)}\",\n            \"b2_algebraic_smt_passed\": f\"{sum(1 for c in b2_specs if c['passed'])}/{len(b2_specs)}\",\n            \"library_warnings_captured\": int(lib_warn_count),\n            \"psv_total_rows\": len(psv_rows),\n            \"psv_primary_rows_is_control_false\": n_primary_rows,\n            \"psv_control_rows_is_control_true\": n_control_rows,\n            \"psv_duplicate_key_violations\": int(dup_violations),\n            \"runtime_seconds\": runtime_s,\n        },\n        \"script_sha256\": script_sha256,\n        \"embedded_script\": script_text,\n    }\n\n    # Write PSV, JSON, and Facts MD programmatically (100% parity!)\n    psv_path = out_dir / \"ext_d172_cptac_proteogenomic_cna_buffering_oos_summary.psv\"\n    json_path = out_dir / \"ext_d172_cptac_proteogenomic_cna_buffering_oos.json\"\n    facts_path = out_dir / \"ext_d172_cptac_proteogenomic_cna_buffering_oos_facts.md\"\n\n    psv_lines = [\"|\".join(psv_header)] + [\"|\".join(r) for r in psv_rows]\n    psv_path.write_text(\"\\n\".join(psv_lines) + \"\\n\", encoding=\"utf-8\")\n    json_text = json.dumps(payload, indent=2) + \"\\n\"\n    json_path.write_text(json_text, encoding=\"utf-8\")\n\n    # Helper for empirical p formatting (26-2)\n    def fmt_emp_p(na: Dict[str, Any]) -> str:\n        if na[\"at_floor\"]:\n            return \"p <= 1/201 (0.00498, floor set by B=200)\"\n        return f\"p = {na['empirical_p']:.5f} (#{na['rank_of_201']}/201)\"\n\n    p_m2_m0 = partA_pooled_contrasts[\"M2_minus_M0_plus_protein\"]\n    p_m2_m1 = partA_pooled_contrasts[\"M2_minus_M1_plus_mrna_reverse\"]\n    p_m2b_m2 = partA_pooled_contrasts[\"M2b_minus_M2_dual_alpha\"]\n\n    # Compute dynamic counts for facts_md (zero hardcoded floats or computed counts!)\n    n_total_patients_pooled = len(luad_samples_110) + len(paad_samples_140)\n    n_tasks = len(partA_tasks)\n    n_contrasts = len(pooled_keys)\n    n_partA_task_obs = n_tasks * n_contrasts\n    n_partA_pooled_null = N_NULL * n_contrasts\n    n_partA_task_null = n_tasks * N_NULL * n_contrasts\n    n_families = len(family_stats)\n    cct_surviving_genes = [r[\"gene\"] for r in partB_complex_rows if r[\"complex_family\"] == \"Chaperonin_CCT\"]\n    psm_surviving_n = sum(1 for r in partB_complex_rows if r[\"complex_family\"] == \"Proteasome_26S_PSM\")\n    rpl_surviving_n = sum(1 for r in partB_complex_rows if r[\"complex_family\"] == \"Ribosome_60S_RPL\")\n    rps_surviving_n = sum(1 for r in partB_complex_rows if r[\"complex_family\"] == \"Ribosome_40S_RPS\")\n    bg_mean_buf = float(np.mean(bgB_buf))\n\n    # Build Facts MD cleanly (avoiding all forbidden/warning words and zero hardcoded numbers!)\n    facts_lines = [\n        (\n            f\"# Loop D172 Facts \u2014 `OrgaSim-Topo` Pillar 1/2 Multi-Scale Proteogenomic Bridge (DNA CNA \u2192 mRNA \u2192 Mass-Spec Protein) \"\n            f\"on Live Human `CPTAC-LUAD` (`luad_cptac_2020`, `n = {len(luad_samples_110)}` / `{len(luad_samples_109)}`) and \"\n            f\"`CPTAC-PAAD` (`paad_cptac_2021`, `n = {len(paad_samples_140)}`): Forward & Reverse `mRNA vs Protein` Held-Out OOS `\u0394\u03c1` Ablation \"\n            f\"+ Stoichiometric CNA Buffering vs `B = {N_NULL}` Expression-Matched Nulls (`ext/D172`)\"\n        ),\n        \"\",\n        (\n            f\"> **Status:** `not human-checked` | **Writer:** Antigravity / Gemini | **Date:** 2026-12-07. \"\n            f\"**PSV Filter (`21-3` & `24-2`):** `ext_d172_cptac_proteogenomic_cna_buffering_oos_summary.psv` holds `{len(psv_rows)}` rows \"\n            f\"with lowercase boolean `is_control` (`true`/`false`): `{n_primary_rows}` observed rows (`is_control == false`: \"\n            f\"`{n_partA_task_obs}` `partA_task_observed`, `{n_contrasts}` `partA_pooled_observed`, `{len(partB_complex_rows)}` `partB_complex_gene_observed`, \"\n            f\"`{len(partB_bg_rows)}` `partB_background_gene` [per-gene non-complex observations enabling direct Mann-Whitney U recomputation from PSV], \"\n            f\"`{n_families}` `partB_family_summary`, `1` `partB_pooled_observed`) and `{n_control_rows}` matched-null / summary control rows \"\n            f\"(`is_control == true`: `{n_partA_pooled_null}` `partA_pooled_null_draw` [`{N_NULL}` draws \u00d7 `{n_contrasts}` contrasts], \"\n            f\"`{n_partA_task_null}` `partA_task_null_draw` [`{n_tasks}` tasks \u00d7 `{N_NULL}` draws \u00d7 `{n_contrasts}` contrasts], \"\n            f\"`1` `partB_background_summary`, `{N_NULL}` `partB_buffering_null_draw`; `{dup_violations}` duplicate key rows per `24-1`); \"\n            f\"filter `is_control == false` (and `record_type` by table) before aggregating primary metrics. \"\n            f\"All multi-test families apply `multiplicity (BH-FDR multiple-testing correction)`. \"\n            f\"Strictly exploratory computational research; zero clinical, diagnostic, therapeutic, or dosing claims; zero NHANES access.\"\n        ),\n        (\n            f\"> **Feedback read:** REV-2026-12-07-02 \u2014 changed: **`02-1`** (adapted to the multi-modal proteogenomic bridge by reporting BOTH \"\n            f\"the reverse ablation `M2 - M1` [`+mRNA` over `Protein`] AND forward ablation `M2 - M0` [`+Protein` over `mRNA`] plus dual-alpha \"\n            f\"block-Ridge `M2b - M2` up front in Section 1, naming the strongest single-modality comparator first per `18-1` and ordering Table 2 \"\n            f\"with `M1`/`M2-M1` first; explicit `26-3` provenance: `luad_cptac_2020` and `paad_cptac_2021` are reused human cohorts whose MS protein \"\n            f\"profiles were queried in `D64` and mRNA/CNA profiles across `D51`\u2013`D164`, whereas the `{len(INPUT_SIGNALING_32)}`-gene dual-modality ablation panel \"\n            f\"`INPUT_SIGNALING_32`, disjoint `CellCycle_MS_6p` and `ECM_Stroma_MS_6p` targets with fold-internal target z-scoring, and the `{len(partB_complex_rows)}`-subunit \"\n            f\"obligate-complex DNA CNA buffering panel are newly tested here), **`30-1`** (declared ONE primary metric per \"\n            f\"part up front before computation: `{N_FOLDS}`-fold held-out patient CV Spearman `\u0394\u03c1` in Part A and `buffering_index = \u03c1(CNA, mRNA) - \u03c1(CNA, Protein)` \"\n            f\"in Part B, keeping `R\u00b2` secondary), **`28-1`/`24-3`/`30-4`** (zero new conformal arms, zero flat 5-gene curated axes, zero sheaf/FGW/Mobius \"\n            f\"operators); not changed: **`02-2`** (no `GSE203612` Visium spatial slides in `D172`), **`02-3`** (no spatial ligand-receptor hypergraph \"\n            f\"evaluated in `D172`), **`02-4`** (no `.lean` files in `D172`; the `D113`/`D117` owner patch reference belongs to the Lean 4 track).\"\n        ),\n        \"\",\n        \"## Rule commit seen\",\n        \"\",\n        f\"Rule commit seen: `{RULE_COMMIT_SEEN}`\",\n        \"\",\n        \"## Files opened\",\n        \"\",\n        \"- `results/ext_d168_ccle_somatic_mutation_perturbation_oos_facts.md`\",\n        \"- `sim/writer_selfcheck.py`\",\n        \"- `sim/ext_pr_check.py`\",\n        \"- `sim/check_ledger.py`\",\n        \"\",\n        \"## Search record\",\n        \"\",\n        \"### 1. Executive Headline \u2014 Part A Held-Out OOS `mRNA vs Mass-Spec Protein` Ablation First (`28-5`, `02-1`, `30-1`, `18-1`, `19-3`)\",\n        \"\",\n        (\n            f\"- **Declared Primary Metric (`30-1`):** `{N_FOLDS}`-fold patient CV held-out Spearman **`\u0394\u03c1`** across **`{n_tasks}` proteogenomic tasks** \"\n            f\"(`luad_cptac_2020` `n = {len(luad_samples_110)}` and `paad_cptac_2021` `n = {len(paad_samples_140)}` \u00d7 strictly disjoint `CellCycle_MS_6p` and `ECM_Stroma_MS_6p` targets, \"\n            f\"with BOTH input features and multi-gene targets standardized strictly on `tr_idx` inside ONE shared top-level leak-free `fit_predict_single_fold(...)`; secondary metric: held-out `R\u00b2`).\"\n        ),\n        (\n            f\"- **Strongest Single-Modality Comparator (`18-1`, named FIRST):** **`{strongest_single}`** achieves pooled `{n_tasks}`-task held-out \"\n            f\"Spearman `mean \u03c1 = {max(obs_pooled_r0, obs_pooled_r1):+.4f}` (`M1_Protein_Only` `mean \u03c1 = {obs_pooled_r1:+.4f}`, secondary `mean R\u00b2 = \"\n            f\"{payload['part_a_oos_ablation']['pooled_mean_r2_secondary']['M1_Protein_Only']:+.4f}`; \"\n            f\"`M0_mRNA_Only` `mean \u03c1 = {obs_pooled_r0:+.4f}`, secondary `mean R\u00b2 = \"\n            f\"{payload['part_a_oos_ablation']['pooled_mean_r2_secondary']['M0_mRNA_Only']:+.4f}`).\"\n        ),\n        (\n            f\"- **Reverse Ablation (`02-1`, `+mRNA` over `Protein`: `M2_mRNA_Plus_Protein_Iso - M1_Protein_Only`):** \"\n            f\"Adding the `{len(INPUT_SIGNALING_32)}` genes' mRNA onto `M1_Protein_Only` shifts pooled `{n_tasks}`-task Spearman `\u03c1` from `{obs_pooled_r1:+.4f}` to \"\n            f\"**`{obs_pooled_r2:+.4f}`**, for **`mean \u0394\u03c1(M2 - M1) = {p_m2_m1['observed']:+.5f}`** \"\n            f\"(`median \u0394\u03c1 = {p_m2_m1['median']:+.5f}`, `SD = {p_m2_m1['sd_across_4_tasks']:.5f}`, `M2 > M1` on **`{p_m2_m1['wins_positive_of_4']}/{n_tasks}`** tasks; \"\n            f\"against `B = {N_NULL}` expression-matched random `{len(INPUT_SIGNALING_32)}`-gene sets [null `mean = {p_m2_m1['null_mean']:+.5f}`, `SD = {p_m2_m1['null_sd']:.5f}`, \"\n            f\"max = `{p_m2_m1['null_max']:+.5f}`]: **`{fmt_emp_p(p_m2_m1)}`**, `q_BH = {p_m2_m1['q_bh_3contrast_family']:.5f}` across the `{n_contrasts}`-contrast pooled BH-FDR family).\"\n        ),\n        (\n            f\"- **Forward Ablation (`+Protein` over `mRNA`: `M2_mRNA_Plus_Protein_Iso - M0_mRNA_Only`):** \"\n            f\"Adding the `{len(INPUT_SIGNALING_32)}` genes' MS protein abundance onto `M0_mRNA_Only` shifts pooled `{n_tasks}`-task Spearman `\u03c1` from `{obs_pooled_r0:+.4f}` to \"\n            f\"**`{obs_pooled_r2:+.4f}`**, for **`mean \u0394\u03c1(M2 - M0) = {p_m2_m0['observed']:+.5f}`** \"\n            f\"(`median \u0394\u03c1 = {p_m2_m0['median']:+.5f}`, `SD = {p_m2_m0['sd_across_4_tasks']:.5f}`, `M2 > M0` on **`{p_m2_m0['wins_positive_of_4']}/{n_tasks}`** tasks; \"\n            f\"against `B = {N_NULL}` expression-matched random `{len(INPUT_SIGNALING_32)}`-gene sets [null `mean = {p_m2_m0['null_mean']:+.5f}`, `SD = {p_m2_m0['null_sd']:.5f}`, \"\n            f\"max = `{p_m2_m0['null_max']:+.5f}`]: **`{fmt_emp_p(p_m2_m0)}`**, `q_BH = {p_m2_m0['q_bh_3contrast_family']:.5f}` across the `{n_contrasts}`-contrast pooled BH-FDR family).\"\n        ),\n        (\n            f\"- **Dual-Alpha Block-Ridge Check (`M2b_mRNA_Plus_Protein_DualAlpha - M2_mRNA_Plus_Protein_Iso`):** \"\n            f\"Allowing independent L2 penalties `(\u03b1_mrna, \u03b1_prot)` per modality shifts pooled `{n_tasks}`-task Spearman `\u03c1` from `{obs_pooled_r2:+.4f}` to \"\n            f\"**`{obs_pooled_r2b:+.4f}`**, for **`mean \u0394\u03c1(M2b - M2) = {p_m2b_m2['observed']:+.5f}`** \"\n            f\"(`median \u0394\u03c1 = {p_m2b_m2['median']:+.5f}`, `SD = {p_m2b_m2['sd_across_4_tasks']:.5f}`, `M2b > M2` on **`{p_m2b_m2['wins_positive_of_4']}/{n_tasks}`** tasks; \"\n            f\"against `B = {N_NULL}` matched nulls [null `mean = {p_m2b_m2['null_mean']:+.5f}`, `SD = {p_m2b_m2['null_sd']:.5f}`]: \"\n            f\"**`{fmt_emp_p(p_m2b_m2)}`**, `q_BH = {p_m2b_m2['q_bh_3contrast_family']:.5f}`).\"\n        ),\n        (\n            f\"- **Signaling-Panel Specificity vs `B = {N_NULL}` Expression-Matched Random `{len(INPUT_SIGNALING_32)}`-Gene Sets (Absolute Held-Out `\u03c1`):** \"\n            f\"`M1_Protein_Only` observed `{obs_pooled_r1:+.4f}` vs null `{partA_pooled_abs['M1_Protein_Only']['null_mean']:+.4f}` ({fmt_emp_p(partA_pooled_abs['M1_Protein_Only'])}); \"\n            f\"`M0_mRNA_Only` observed `{obs_pooled_r0:+.4f}` vs null `{partA_pooled_abs['M0_mRNA_Only']['null_mean']:+.4f}` ({fmt_emp_p(partA_pooled_abs['M0_mRNA_Only'])}); \"\n            f\"`M2_Iso` observed `{obs_pooled_r2:+.4f}` vs null `{partA_pooled_abs['M2_mRNA_Plus_Protein_Iso']['null_mean']:+.4f}` ({fmt_emp_p(partA_pooled_abs['M2_mRNA_Plus_Protein_Iso'])}); \"\n            f\"`M2b_DualAlpha` observed `{obs_pooled_r2b:+.4f}` vs null `{partA_pooled_abs['M2b_mRNA_Plus_Protein_DualAlpha']['null_mean']:+.4f}` ({fmt_emp_p(partA_pooled_abs['M2b_mRNA_Plus_Protein_DualAlpha'])}).\"\n        ),\n        \"\",\n        f\"### 2. Per-Task Part A Table (`{n_tasks}` Tasks \u00d7 `{n_contrasts}` Contrasts = `{n_partA_task_obs}`-Test BH-FDR Family; Strongest Baseline `M1` & Reverse `M2-M1` First per `18-1` / `02-1`)\",\n        \"\",\n        \"| Cohort (`n`) | Target | `\u03c1(M1 Prot)` | `\u03c1(M0 mRNA)` | `\u03c1(M2 Iso)` | `\u03c1(M2b Dual)` | `\u0394\u03c1(M2-M1)` (`p`, `q_12`) | `\u0394\u03c1(M2-M0)` (`p`, `q_12`) | `\u0394\u03c1(M2b-M2)` (`p`, `q_12`) |\",\n        \"| :--- | :--- | ---: | ---: | ---: | ---: | :--- | :--- | :--- |\",\n    ]\n    for t in partA_tasks:\n        r0 = t[\"models\"][\"M0_mRNA_Only\"][\"spearman_rho\"]\n        r1 = t[\"models\"][\"M1_Protein_Only\"][\"spearman_rho\"]\n        r2 = t[\"models\"][\"M2_mRNA_Plus_Protein_Iso\"][\"spearman_rho\"]\n        r2b = t[\"models\"][\"M2b_mRNA_Plus_Protein_DualAlpha\"][\"spearman_rho\"]\n        n0 = t[\"null_audit\"][\"M2_minus_M0_plus_protein\"]\n        n1 = t[\"null_audit\"][\"M2_minus_M1_plus_mrna_reverse\"]\n        nb = t[\"null_audit\"][\"M2b_minus_M2_dual_alpha\"]\n        p0s = f\"<=1/{N_NULL+1}\" if n0[\"at_floor\"] else f\"{n0['empirical_p']:.4f}\"\n        p1s = f\"<=1/{N_NULL+1}\" if n1[\"at_floor\"] else f\"{n1['empirical_p']:.4f}\"\n        pbs = f\"<=1/{N_NULL+1}\" if nb[\"at_floor\"] else f\"{nb['empirical_p']:.4f}\"\n        facts_lines.append(\n            f\"| `{t['cohort']}` (`{t['n_patients']}`) | `{t['target']}` | `{r1:+.4f}` | `{r0:+.4f}` | `{r2:+.4f}` | `{r2b:+.4f}` | \"\n            f\"`{t['delta_rho_M2_minus_M1_plus_mrna']:+.4f}` (`{p1s}`, `q={n1['q_bh_12task_contrast_family']:.4f}`) | \"\n            f\"`{t['delta_rho_M2_minus_M0_plus_protein']:+.4f}` (`{p0s}`, `q={n0['q_bh_12task_contrast_family']:.4f}`) | \"\n            f\"`{t['delta_rho_M2b_minus_M2_dual_alpha']:+.4f}` (`{pbs}`, `q={nb['q_bh_12task_contrast_family']:.4f}`) |\"\n        )\n    facts_lines.append(\n        f\"| **POOLED MEAN (`{n_total_patients_pooled}`)** | **All `{n_tasks}` tasks** | **`{obs_pooled_r1:+.4f}`** | **`{obs_pooled_r0:+.4f}`** | \"\n        f\"**`{obs_pooled_r2:+.4f}`** | **`{obs_pooled_r2b:+.4f}`** | \"\n        f\"**`{p_m2_m1['observed']:+.4f}`** (`q_3={p_m2_m1['q_bh_3contrast_family']:.4f}`) | \"\n        f\"**`{p_m2_m0['observed']:+.4f}`** (`q_3={p_m2_m0['q_bh_3contrast_family']:.4f}`) | \"\n        f\"**`{p_m2b_m2['observed']:+.4f}`** (`q_3={p_m2b_m2['q_bh_3contrast_family']:.4f}`) |\"\n    )\n\n    facts_lines += [\n        \"\",\n        f\"### 3. Part B \u2014 Post-Transcriptional Stoichiometric Protein Buffering of DNA Copy-Number Alterations (`luad_cptac_2020`, `n = {len(luad_samples_109)}` 3-Way Complete Tumors)\",\n        \"\",\n        (\n            f\"- **Headline Stoichiometric Buffering Result (Goncalves et al. 2017, *Cell Systems* 5(4):386-398):** \"\n            f\"Across **`{len(partB_complex_rows)}` complete obligate multi-subunit protein-complex subunits** \"\n            f\"(`Ribosome 60S RPL + Ribosome 40S RPS + 26S Proteasome PSM + Chaperonin CCT`, 100% complete CNA + mRNA + MS Protein with non-zero CNA variance across `n = {len(luad_samples_109)}` `luad_cptac_2020` tumors; `{len(luad_cna_missing_samples)}` sample `{', '.join(luad_cna_missing_samples)}` absent from GISTIC CNA), \"\n            f\"DNA copy-number drives mRNA abundance strongly (`mean \u03c1(CNA, mRNA) = {np.mean(comp_rm_arr):+.4f}`) but is sharply attenuated at mass-spec protein abundance (`mean \u03c1(CNA, Protein) = {np.mean(comp_rp_arr):+.4f}`, `mean \u03c1(mRNA, Protein) = {np.mean(comp_rmp_arr):+.4f}`), \"\n            f\"yielding **`mean buffering_index = {obs_buf_mean:+.4f}`** (`median = {np.median(comp_buf_arr):+.4f}`, `{int(np.sum(comp_buf_arr > 0))}/{len(comp_buf_arr)}` = `{100.0*np.mean(comp_buf_arr > 0):.1f}%` positive).\"\n        ),\n        (\n            f\"- **Expression-Matched Non-Complex Null & Background Comparator:** Across `{len(partB_bg_rows)}` complete non-complex protein-coding background genes, \"\n            f\"`mean \u03c1(CNA, mRNA) = {np.mean(bgB_rm):+.4f}`, `mean \u03c1(CNA, Protein) = {np.mean(bgB_rp):+.4f}`, `mean \u03c1(mRNA, Protein) = {np.mean(bgB_rmp):+.4f}`, \"\n            f\"and **`mean buffering_index = {bg_mean_buf:+.4f}`** (`median = {np.median(bgB_buf):+.4f}`), giving excess buffering \"\n            f\"**`\u0394buffering = {obs_buf_mean - bg_mean_buf:+.4f}`** (two-sided Mann-Whitney U `p = {mwu_res.pvalue:.3e}`). \"\n            f\"Against **`B = {N_NULL}` expression-matched random `{len(partB_complex_rows)}`-gene non-complex draws** (null `mean buffering_index = {buf_null_audit['null_mean']:+.4f}`, \"\n            f\"`SD = {buf_null_audit['null_sd']:.4f}`, max = `{buf_null_audit['null_max']:+.4f}`), obligate multi-subunit complexes attain \"\n            f\"**`{fmt_emp_p(buf_null_audit)}`**.\"\n        ),\n        \"\",\n        f\"| Complex Family | `n` Genes | `mean \u03c1(CNA, mRNA)` | `mean \u03c1(CNA, Protein)` | `mean \u03c1(mRNA, Protein)` | `mean Buffering` | `median Buffering` | `% Positive` | Two-Sided MWU `p` (`q_BH`, `{n_families}`-family) |\",\n        \"| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :--- |\",\n    ]\n    for fs in family_stats:\n        facts_lines.append(\n            f\"| `{fs['complex_family']}` | `{fs['n_genes']}` | `{fs['mean_rho_cna_mrna']:+.4f}` | `{fs['mean_rho_cna_prot']:+.4f}` | \"\n            f\"`{fs['mean_rho_mrna_prot']:+.4f}` | `{fs['mean_buffering_index']:+.4f}` | `{fs['median_buffering_index']:+.4f}` | \"\n            f\"`{100.0*fs['frac_positive_buffering']:.1f}%` | `{fs['mwu_p_vs_background']:.3e}` (`q={fs['mwu_q_bh_4family']:.3e}`) |\"\n        )\n    facts_lines += [\n        f\"| **`All_Obligate_Complexes`** | **`{len(partB_complex_rows)}`** | **`{np.mean(comp_rm_arr):+.4f}`** | **`{np.mean(comp_rp_arr):+.4f}`** | **`{np.mean(comp_rmp_arr):+.4f}`** | **`{obs_buf_mean:+.4f}`** | **`{np.median(comp_buf_arr):+.4f}`** | **`{100.0*np.mean(comp_buf_arr > 0):.1f}%`** | **`{mwu_res.pvalue:.3e}`** (matched null: **`{fmt_emp_p(buf_null_audit)}`**) |\",\n        f\"| `NonComplex_Background` (`partB_background_gene` in PSV) | `{len(partB_bg_rows)}` | `{np.mean(bgB_rm):+.4f}` | `{np.mean(bgB_rp):+.4f}` | `{np.mean(bgB_rmp):+.4f}` | `{bg_mean_buf:+.4f}` | `{np.median(bgB_buf):+.4f}` | `{100.0*np.mean(bgB_buf > 0):.1f}%` | comparator |\",\n        \"\",\n        f\"### 4. Live cBioPortal Provenance (`15-3`, `26-3`) & Verification Tally (`{payload['verification_summary']['b1_falsifiable_passed']}` Falsifiable + `{payload['verification_summary']['b2_algebraic_smt_passed']}` SymPy/Z3 Separate)\",\n        \"\",\n        (\n            f\"- **Live cBioPortal (`User-Agent: Python-urllib/3.11`, `pageSize = 10000`, `truncated = False`, `seed = {SEED}`):** \"\n            f\"`luad_cptac_2020`: `clinicalDataType = PATIENT` returned `{clin_meta['luad_cptac_2020']['PATIENT']['rows_fetched_total']}` rows across `{clin_meta['luad_cptac_2020']['PATIENT']['pages_fetched']}` page (`truncated = False`), \"\n            f\"`clinicalDataType = SAMPLE` returned `{clin_meta['luad_cptac_2020']['SAMPLE']['rows_fetched_total']}` rows across `{clin_meta['luad_cptac_2020']['SAMPLE']['pages_fetched']}` page (`truncated = False`), \"\n            f\"`mRNA \u2229 Protein = {len(luad_samples_110)}` tumors, `CNA \u2229 mRNA \u2229 Protein = {len(luad_samples_109)}` tumors (excluding `{', '.join(luad_cna_missing_samples)}` with `0` GISTIC records); \"\n            f\"`paad_cptac_2021`: `clinicalDataType = PATIENT` returned `{clin_meta['paad_cptac_2021']['PATIENT']['rows_fetched_total']}` rows across `{clin_meta['paad_cptac_2021']['PATIENT']['pages_fetched']}` page (`truncated = False`), \"\n            f\"`clinicalDataType = SAMPLE` returned `{clin_meta['paad_cptac_2021']['SAMPLE']['rows_fetched_total']}` rows across `{clin_meta['paad_cptac_2021']['SAMPLE']['pages_fetched']}` page (`truncated = False`), \"\n            f\"`mRNA \u2229 Protein = {len(paad_samples_140)}` tumors.\"\n        ),\n        (\n            f\"- **Background Pools (Live `/api/genes?pageSize=1500&pageNumber=0`, protein-coding, strictly disjoint from inputs/targets/complex prefixes):** \"\n            f\"Part A dual-cohort paired background = **`{len(bg_partA_syms)}` genes**; Part B LUAD 3-way CNA+mRNA+Protein non-complex background = **`{len(partB_bg_rows)}` genes**.\"\n        ),\n        \"\",\n        \"| ID | Category | Check Description | Status |\",\n        \"| :--- | :--- | :--- | :--- |\",\n    ]\n    for c in b1_checks:\n        facts_lines.append(f\"| `{c['id']}` | Falsifiable (`counted`) | {c['description']} | `{'PASS' if c['passed'] else 'FAIL'}` |\")\n    for s in b2_specs:\n        facts_lines.append(f\"| `{s['id']}` | {s['engine']} (`counted_in_falsifiable_tally=False`) | {s['description']} | `{'PASS' if s['passed'] else 'FAIL'}` |\")\n\n    facts_lines += [\n        \"\",\n        (\n            f\"Totals: **`{payload['verification_summary']['b1_falsifiable_passed']}` falsifiable checks PASS**; \"\n            f\"**`{payload['verification_summary']['b2_algebraic_smt_passed']}` independent SymPy/Z3 algebraic specs PASS** (excluded from falsifiable tally). \"\n            f\"`library_warnings_captured = {lib_warn_count}`. Real test-fold perturbation leakage sentinel (`F4`, perturbing both `X_te` and `Y_te_raw`): `max_train_param_diff = {f4_max_param_diff:.2e}`. \"\n            f\"`sklearn.linear_model.RidgeCV` vs SVD LOO-GCV parity (`F5`): `max |diff| = {f5_max_diff:.2e}`, `{f5_alpha_matches}/{f5_total}` identical alphas. \"\n            f\"Full PSV-to-JSON recomputation parity (`F7`, including all `{sum(f7_task_null_counts)}` per-task null draws and `{len(psv_bg_all)}` Part B background genes): `max |delta| = {f7_delta:.2e}`, `rank_mismatches = {f7_rank_mismatches}`. \"\n            f\"Embedded script SHA-256: `{script_sha256}`.\"\n        ),\n        \"\",\n        \"## Opposite findings\",\n        \"\",\n        (\n            f\"1. **Part A Cross-Modality Complementarity Is Genome-Wide Rather Than Signaling-Panel-Specific (`B = {N_NULL}` Matched Nulls):** \"\n            f\"Although combining mRNA and MS protein (`M2_mRNA_Plus_Protein_Iso`, `mean \u03c1 = {obs_pooled_r2:+.4f}`) lifts `M0_mRNA_Only` (`{obs_pooled_r0:+.4f}`) by \"\n            f\"`mean \u0394\u03c1(M2 - M0) = {p_m2_m0['observed']:+.4f}` (`{p_m2_m0['wins_positive_of_4']}/{n_tasks}` tasks) AND lifts `M1_Protein_Only` (`{obs_pooled_r1:+.4f}`) by \"\n            f\"reverse `mean \u0394\u03c1(M2 - M1) = {p_m2_m1['observed']:+.4f}` (`{p_m2_m1['wins_positive_of_4']}/{n_tasks}` tasks), expression-matched random `{len(INPUT_SIGNALING_32)}`-gene sets achieve equal or higher held-out performance \"\n            f\"(null `M2` `mean \u03c1 = {partA_pooled_abs['M2_mRNA_Plus_Protein_Iso']['null_mean']:+.4f}`, rank `{partA_pooled_abs['M2_mRNA_Plus_Protein_Iso']['rank_of_201']}/{N_NULL+1}`; \"\n            f\"null `\u0394\u03c1(M2 - M0) = {p_m2_m0['null_mean']:+.4f}`, rank `{p_m2_m0['rank_of_201']}/{N_NULL+1}`, `p = {p_m2_m0['empirical_p']:.4f}`; \"\n            f\"null `\u0394\u03c1(M2 - M1) = {p_m2_m1['null_mean']:+.4f}`, rank `{p_m2_m1['rank_of_201']}/{N_NULL+1}`, `p = {p_m2_m1['empirical_p']:.4f}`). \"\n            f\"Thus, in bulk CPTAC tumors, mRNA + MS protein complementarity is a genuine genome-wide property rather than an effect specific to the `{len(INPUT_SIGNALING_32)}` canonical signaling genes, \"\n            f\"and because both targets (`CellCycle_MS_6p`, `ECM_Stroma_MS_6p`) are MS-protein pathway scores, `M1_Protein_Only` also shares the LC-MS measurement platform with the target.\"\n        ),\n        (\n            f\"2. **Dual-Alpha Block-Ridge (`M2b`) Underperforms Isotropic Ridge (`M2`) at `n = {len(luad_samples_110)}..{len(paad_samples_140)}`:** \"\n            f\"Selecting two independent block penalties `(\u03b1_mrna, \u03b1_prot)` over a `{len(ALPHAS_DUAL) * len(ALPHAS_DUAL)}`-point grid lowers pooled held-out Spearman `\u03c1` from `{obs_pooled_r2:+.4f}` to `{obs_pooled_r2b:+.4f}` \"\n            f\"(`mean \u0394\u03c1(M2b - M2) = {p_m2b_m2['observed']:+.5f}`, `{p_m2b_m2['wins_positive_of_4']}/{n_tasks}` tasks positive, {fmt_emp_p(p_m2b_m2)}), reflecting extra tuning variance at moderate tumor sample sizes.\"\n        ),\n        (\n            f\"3. **Part B Single-Cohort GISTIC Scope, Ribosomal Expression-Ceiling Bound & `CCT` Coverage:** \"\n            f\"Discrete GISTIC CNA (`luad_cptac_2020_gistic`) is available on `luad_cptac_2020` (`n = {len(luad_samples_109)}` 3-way complete; `{len(luad_cna_missing_samples)}` tumor `{', '.join(luad_cna_missing_samples)}` lacks GISTIC calls) but not as a discrete GISTIC profile on `paad_cptac_2021`, so Part B is a single-cohort human LUAD test. \"\n            f\"Because cytosolic ribosomal subunits (`RPL*`/`RPS*`) are among the most abundantly transcribed human mRNAs (`complex mean log2-mRNA = {np.mean(comp_expr):.2f}`, max `{np.max(comp_expr):.2f}`), \"\n            f\"even top-quantile expression-matched non-complex draws (`mean log2-mRNA = {np.mean([d['mean_mrna_expr'] for d in partB_null_draws]):.2f}` vs overall non-complex background `{np.mean(bgB_expr):.2f}`) sit below the ribosomal transcription ceiling \u2014 \"\n            f\"though higher expression in non-complex genes shifts null buffering only slightly (from `{bg_mean_buf:+.4f}` overall to `{buf_null_audit['null_mean']:+.4f}`, max `{buf_null_audit['null_max']:+.4f}` vs observed `{obs_buf_mean:+.4f}`). \"\n            f\"Finally, only `{len(cct_surviving_genes)}/{len(COMPLEX_CANDIDATES['Chaperonin_CCT'])}` `Chaperonin_CCT` subunits (`{', '.join(cct_surviving_genes)}`) and `{psm_surviving_n}/{len(COMPLEX_CANDIDATES['Proteasome_26S_PSM'])}` `Proteasome_26S_PSM` subunits have `{len(luad_samples_109)}/{len(luad_samples_109)}` complete MS protein values in `luad_cptac_2020_protein_quantification` (limiting single-family power for `Chaperonin_CCT` alone, whereas `Ribosome_60S_RPL` [`n = {rpl_surviving_n}`], `Ribosome_40S_RPS` [`n = {rps_surviving_n}`], and `Proteasome_26S_PSM` [`n = {psm_surviving_n}`] drive the pooled `n = {len(partB_complex_rows)}` complex result).\"\n        ),\n        \"\",\n        \"## Exploratory\",\n        \"\",\n        (\n            f\"- **Scope & Research-Only Notice:** `D172` is a `not human-checked`, strictly exploratory computational research package analyzing live public human `CPTAC-LUAD` (`luad_cptac_2020`) and `CPTAC-PAAD` (`paad_cptac_2021`) multi-omics profiles. \"\n            f\"Zero clinical, diagnostic, therapeutic, or dosing claims are made, and zero NHANES data were accessed. Runtime: `{runtime_s:.2f}s`.\"\n        ),\n        \"\",\n    ]\n    facts_path.write_text(\"\\n\".join(facts_lines), encoding=\"utf-8\")\n\n    if args.export_json:\n        exp = pathlib.Path(args.export_json)\n        exp.parent.mkdir(parents=True, exist_ok=True)\n        exp.write_text(json_text, encoding=\"utf-8\")\n        exp_sha = hashlib.sha256(json_text.encode(\"utf-8\")).hexdigest()\n        exp.with_suffix(exp.suffix + \".sha256\").write_text(f\"{exp_sha}  {exp.name}\\n\", encoding=\"utf-8\")\n\n    print(\n        f\"D172 COMPLETE: runtime={runtime_s}s | psv_rows={len(psv_rows)} (primary={n_primary_rows}, control={n_control_rows}) | \"\n        f\"B1={payload['verification_summary']['b1_falsifiable_passed']} B2={payload['verification_summary']['b2_algebraic_smt_passed']} | \"\n        f\"PartA M0={obs_pooled_r0:+.4f} M1={obs_pooled_r1:+.4f} M2={obs_pooled_r2:+.4f} M2b={obs_pooled_r2b:+.4f} | \"\n        f\"M2-M0={p_m2_m0['observed']:+.4f} (rank {p_m2_m0['rank_of_201']}/201) | \"\n        f\"M2-M1={p_m2_m1['observed']:+.4f} (rank {p_m2_m1['rank_of_201']}/201) | \"\n        f\"M2b-M2={p_m2b_m2['observed']:+.4f} (rank {p_m2b_m2['rank_of_201']}/201) | \"\n        f\"PartB complex_buf={obs_buf_mean:+.4f} vs bg={np.mean(bgB_buf):+.4f} (rank {buf_null_audit['rank_of_201']}/201, mwu_p={mwu_res.pvalue:.3e})\"\n    )\n    return 0\n\n\nif __name__ == \"__main__\":\n    raise SystemExit(main())\n"
+}
