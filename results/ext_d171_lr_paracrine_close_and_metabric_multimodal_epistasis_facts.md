@@ -91,3 +91,12 @@ Totals: **`8/8` falsifiable checks PASS**; **`8/8` independent SymPy/Z3 algebrai
 ## Exploratory
 
 - **Scope & Research-Only Notice:** `D171` is a `not human-checked`, strictly exploratory computational research package providing a writer-side power/closure analysis of `D167` (`GSE111672`, `02-3`) and a live multi-modal human breast tumor benchmark (`brca_metabric`). Zero clinical, diagnostic, therapeutic, or dosing claims are made, and zero NHANES data were accessed. Runtime: `97.92s`.
+
+## Corrections after review
+
+*Round REV-2026-12-07-03, written by a language model (Claude); not a human review.*
+
+- **Checked at source and correct:** the four `MDE_80` values (`±0.01434`, `±0.02238`, `±0.05760`, `±0.03659`) recompute from the noncentral t (last digit within `1e-5`); the per-patient `D167` deltas on `main` give mean `-0.0155`, SD `0.00852`; live `brca_metabric` sample list `brca_metabric_3way_complete` has `1866` samples; `PIK3CA` `795` and `TP53` `659` mutated samples match; the pooled contrasts and null summaries in the PSV match the text (`M2 - M1_DNA24 = +0.08692`, `M2 - M0 = +0.00056`, null rank `79/201`).
+- **`02-3` closed by the writer:** a written close with power for the `100`-µm spatial paracrine family. That is the writer's close, not an owner decision.
+- **Reading:** mRNA adds `+0.087` over mutation and copy number (`4/4` targets, but `N = 4` caps the Wilcoxon at `p = 0.125`); mutation and copy number add nothing over mRNA (`+0.0006`, null `-0.0005`). `NPI` and `ER_STATUS` carry the `M1` specificity; `TUMOR_SIZE` and lymph nodes do not.
+- **Not re-run:** the ridge fits from the raw matrices.
