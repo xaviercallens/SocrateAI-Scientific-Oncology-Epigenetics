@@ -17,7 +17,7 @@ Decision rule simulated: exact permutation p from 199 gene-relabelled sets; pass
 (three primary matched pairs, Bonferroni), also reported at 0.05.
 
     python3 -I -B sim/orgacell_tissue_match_preflight.py --selftest
-    python3 -I -B sim/orgacell_tissue_match_preflight.py BANK.npz OUT.json
+    python3 -I -B sim/orgacell_tissue_match_preflight.py BANK.npz OUT.json [processes, default 7]
 """
 from __future__ import annotations
 
@@ -124,4 +124,4 @@ def selftest() -> int:
 if __name__ == "__main__":
     if sys.argv[1:2] == ["--selftest"]:
         sys.exit(selftest())
-    run(sys.argv[1], sys.argv[2])
+    run(sys.argv[1], sys.argv[2], procs=int(sys.argv[3]) if len(sys.argv) > 3 else 7)

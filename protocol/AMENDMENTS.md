@@ -2572,3 +2572,12 @@ Written by a language model (Claude), not human-checked.
 - **Decision rule, worlds, seeds, levels, thresholds:** unchanged from the entry above.
 - **Relaunch:** not done by the writer; it waits for the owner's word, because the memory guard asks for it.
 - **Later the same day (commit `0617e66`):** a reader of gzipped Visium folders (`read_visium`, spots under tissue with at least 100 counts) was added to the engine, with its own self-test line (9/9). No function used by the preflight changed. Sizes of the real sections were read (spots, genes, depth); no fit on a real section was run.
+
+## Tissue-matched preflight: relaunch on the owner's word (2026-12-07, about 20:05 UTC)
+
+Written by a language model (Claude), not human-checked.
+- The owner answered « fait les 2 » (about 19:53 UTC) to the request to relaunch this preflight and to start the HepG2 GPU run.
+- Worlds, seeds, levels, null sets, thresholds and the decision rule are unchanged from the first entry.
+- Only change: 6 worker processes instead of 7, because the HepG2 GPU run started at 19:54 UTC and needs a core. The number of processes does not enter any result (every world has its own seed). The script takes it as an optional third argument.
+- Memory at launch: 23.9 GB available; expected use about 6 GB. Expected wall time about 60 to 100 minutes.
+- **Command:** `OMP_NUM_THREADS=1 python3 -I -B sim/orgacell_tissue_match_preflight.py <bank.npz> results/orgacell_tissue_match_preflight_20261207.json 6`
