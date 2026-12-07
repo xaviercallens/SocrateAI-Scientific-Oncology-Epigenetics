@@ -95,3 +95,13 @@ Totals: **`8/8` falsifiable checks PASS**; **`8/8` independent SymPy/Z3 algebrai
 ## Exploratory
 
 - **Scope & Research-Only Notice:** `D175` is a `not human-checked`, strictly exploratory computational research package analyzing three live public human CPTAC proteogenomic cohorts (`brca_cptac_2020`, `gbm_cptac_2021`, `brain_cptac_2020`). Zero clinical, diagnostic, prognostic, therapeutic, or dosing claims are made, and zero NHANES data were accessed. Runtime: `131.91s`.
+
+## Corrections after review
+
+*Round REV-2026-12-07-05, written by a language model (Claude); not a human review.*
+
+- **Checked at source and correct:** none of `brca_cptac_2020`, `gbm_cptac_2021` or `brain_cptac_2020` appears in any `ext_d*` file on `main`; cohort sizes at cBioPortal (`brca` `122`, `gbm` `98` with log2CNA, mRNA and protein for `CCT2`, `brain` `173` with CNA, mRNA and protein); Part A recomputes from the `314` gene rows to a pooled gene buffering mean `+0.2477` (median `+0.2205`, `293/314` positive), per-cohort means `+0.3242`, `+0.3050`, `+0.1349`, background mean `+0.0829` over `2205` genes, and `+0.2547` is the mean of the three cohort means.
+- **Part A is a recovery, as the package says:** a published association (obligate-complex protein buffering) reproduced in three more organs. It adds a cohort count, not a mechanism.
+- **Part B is a null in the opposite direction, and "does not exceed" understates it.** The observed shift of Forman-Ricci curvature (`-8.79`) is below the random-set mean (`+4.90`) and below all `200` draws (`rank 201/201`) in `2` of `3` cohorts. The pre-declared direction (complexes above random) is not met; a lower-tail result was not pre-declared, so it is a description, not a finding. Not tested at the other tail.
+- **Cohort overlap inside this round:** `D176` uses `brca_cptac_2020` and `gbm_cptac_2021` too; the "fresh" claim is true against `main`, not against each other.
+- **Not re-run:** the curvature graphs and the `600` matched null draws from the raw matrices.
