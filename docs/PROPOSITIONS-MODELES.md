@@ -245,3 +245,11 @@ Il n'existe pas de données spatiales de sang liquide ni de greffe de K562 ; la 
 - Signatures mesurées : 7 couples source × tissu sur 12 à p ≤ 0,05 (le hasard en donnerait environ 0,6). Signatures K562 prédites par CellGemma : aucun signal (p = 0,93 ; 0,63 ; 0,95 ; 0,11).
 - Tailles : dans le foie, les vraies signatures ajoutent 0,011 à 0,028 de R² de plus que leurs copies ; dans la rate, environ 0,002, négligeable en pratique ; dans la moelle, la tâche elle-même ne marche presque pas (coupes pauvres).
 - Suite par la règle écrite avant : comparer à des modules de gènes connus (boucle 5), et ajouter les signatures HepG2 prédites par CellGemma quand le calcul GPU sera fini (boucle 4).
+
+**Boucle 5, préparation, 7 décembre 2026, 23 h 55 UTC.** Branche de la règle écrite avant : « comparer à des modules de gènes connus ».
+- Deux questions, dans l'ordre, sur trois coupes de rate (myélofibrose) jamais lues, MPN3, MPN5 et MPN6 :
+  1. le petit signal de la boucle 3 se retrouve-t-il (les trois signatures mesurées, seuil 0,05 / 3) ?
+  2. seulement pour une source qui passe : reste-t-il quand les 50 modules Hallmark (MSigDB 2023.2, CC BY 4.0) sont déjà donnés au modèle ?
+- Règle de choix des coupes, fixée sur les tailles seules : les trois premières coupes neuves avec au moins 1 000 gènes par point. MPN4 est trop pauvre (636). MPN7 et CTRL3 restent en réserve, non lues.
+- Préflight (20 mondes simulés, `results/orgacell_modules_preflight_20261207_log.txt`) : aucun faux succès sur 5 mondes sans effet ; aucun sur 5 mondes où l'effet suit un module déjà donné au modèle ; 5 détections sur 5 quand l'effet suit une signature. **Décision par la règle fixée avant : enregistrable.**
+- En plus, à titre de description : les modules Hallmark eux-mêmes comme source (repère), les signatures K562 prédites par CellGemma, et la question des modules sur les deux coupes de foie déjà utilisées.

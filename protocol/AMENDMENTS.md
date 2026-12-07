@@ -2615,3 +2615,21 @@ Written by a language model (Claude), not human-checked.
 - **Section rule, fixed now.** The run uses the first three fresh sections, in GEO order, with a median of at least 1,000 genes per usable spot: **MPN3, MPN5, MPN6**. MPN4 is too thin (loop 3's marrow sections, 420 to 790 genes per spot, gave a baseline R² of 0.02). MPN7 and CTRL3 stay unread as a reserve.
 - **Cost.** 3 processes at low priority: another session's computation holds 4 of the 8 cores and the HepG2 GPU run one. About 2 hours expected (the first preflight ran 20 worlds of the same size in 55 minutes with 6 processes); about 1.2 GB per process. The number of processes does not enter any result (every world has its own seed).
 - **Command:** `OMP_NUM_THREADS=1 python3 -I -B sim/orgacell_modules_preflight.py <signatures_3lines_v1.npz> <h.all.v2023.2.Hs.symbols.gmt> results/orgacell_modules_preflight_20261207.json 3`
+
+## Loop 5 preflight: after the run (2026-12-07, 23:52 UTC)
+
+Written by a language model (Claude), not human-checked. Launched 22:24 UTC at commit `98aac50`, exit 0, 20 worlds, 3 processes at low priority, 88 minutes (about 14 minutes per world with module scores in the baseline, 10 without); about 0.9 GB per process. Log `results/orgacell_modules_preflight_20261207_log.txt`, result `results/orgacell_modules_preflight_20261207.json`. Rule unchanged since the entry above.
+
+| kind of world | baseline | worlds passing at p ≤ 0.0167 | at p ≤ 0.05 | median p | median z |
+|---|---|---|---|---|---|
+| `null` (no programme) | with modules | 0 of 5 | 0 of 5 | 0.645 | −0.45 |
+| `signature` (10 % along one real signature) | with modules | 5 of 5 | 5 of 5 | 0.005 | +6.83 |
+| `module` (10 % along one Hallmark score) | with modules | 0 of 5 | 0 of 5 | 0.61 | −0.29 |
+| `module_plain` (the same worlds) | plain | 0 of 5 | 0 of 5 | 0.655 | −0.37 |
+
+- **Decision by the rule fixed before the run: REGISTRABLE.** `null` 0 of 5 (at most 1 allowed), `module` 0 of 5 (at most 1 allowed), `signature` 5 of 5 (at least 4 required).
+- With module scores in the baseline, a programme along one signature stands out more clearly than in the first preflight (median z +6.8 against +2.7): the module scores take up shared variation that the copies otherwise fit.
+- Descriptive, `module_plain`: in these simulated worlds a programme along one Hallmark score does **not** make the K562 signature set beat its copies. So Hallmark membership alone, in tissue without real gene-gene co-expression, would not produce loop 3's pattern. Real tissue has co-expression that the simulation lacks; this line does not settle the question the run asks.
+- In every world the rule selected the designated targets.
+- Limits: 5 worlds per kind (5 of 5 has a 95 % lower bound near 0.57; 0 of 5 an upper bound near 0.43). Two simulated sections of 1,200 and 1,900 spots against three real sections of about 4,900. The planted programmes are the most favourable cases (exactly along one signature, or exactly one module score).
+- Next: pre-registration alone, then one run.
