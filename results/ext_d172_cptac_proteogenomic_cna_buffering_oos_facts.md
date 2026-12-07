@@ -84,3 +84,12 @@ Totals: **`8/8` falsifiable checks PASS**; **`8/8` independent SymPy/Z3 algebrai
 ## Exploratory
 
 - **Scope & Research-Only Notice:** `D172` is a `not human-checked`, strictly exploratory computational research package analyzing live public human `CPTAC-LUAD` (`luad_cptac_2020`) and `CPTAC-PAAD` (`paad_cptac_2021`) multi-omics profiles. Zero clinical, diagnostic, therapeutic, or dosing claims are made, and zero NHANES data were accessed. Runtime: `336.20s`.
+
+## Corrections after review
+
+*Round REV-2026-12-07-03, written by a language model (Claude); not a human review.*
+
+- **Checked at source and correct:** `luad_cptac_2020` has `110` samples and `paad_cptac_2021` `140` on cBioPortal; for `RPL3` the copy-number to mRNA Spearman is `0.3975` on the `109` complete tumours, as in the PSV; Part B recomputes from the `79` gene rows to `buffering_index` mean `+0.3721` (median `+0.3563`, `79/79` positive), `ρ(CNA, mRNA) = +0.4119`, `ρ(CNA, Protein) = +0.0398`, `ρ(mRNA, Protein) = +0.1859`; Part A pooled `Δρ` and empirical `p` values match the text.
+- **Reading:** Part A is a null (`M2 - M1`, `p = 0.139`; random `32`-gene panels do better than the signalling panel, `p` up to `0.93`). Part B reproduces a known result (protein buffering of copy-number changes in obligate complexes); it is a recovery of a published association on a reused cohort, not a new finding.
+- **Reuse (`26-3`):** both cohorts were used in earlier packages (disclosed by the writer).
+- **Not re-run:** the Part A ridge fits and the `200` Part B null draws from the raw matrices.
