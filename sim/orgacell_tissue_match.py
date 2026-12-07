@@ -87,26 +87,38 @@ def choose_targets(src, dst, k=K_TARGETS):
     return [shared[i] for i in order[:k]], [shared[i] for i in order]
 
 
-def projections(sec, sig_genes, sets):
-    """Per set: unnormalised projection P (spots x signatures), restricted W, and squared norms."""
+def set_index(g, n=N_RANDOM, seed=SEED_BASE):
+    """Gene index of every set: entry 0 is the identity (the real set), entry j + 1 is the
+    permutation that relabelled_sets uses for null set j."""
+    return [np.arange(g)] + [np.random.default_rng(seed + j).permutation(g) for j in range(n)]
+
+
+def projections(sec, sig_genes, W, n_random=0, seed=SEED_BASE):
+    """Per set: unnormalised projection P (spots x signatures), gene index, squared norms.
+
+    The relabelled matrices are never stored: set j is W[:, idx_j]. Keeping 200 full copies per
+    section cost about 5 GB per simulated world and exhausted the machine's memory (2026-12-07).
+    """
     pairs = [(sec["gi"][g], j) for j, g in enumerate(sig_genes) if g in sec["gi"]]
     a = np.array([p for p, _ in pairs])
     b = np.array([q for _, q in pairs])
     Za = sec["Z"][:, a]
+    W32 = np.asarray(W, np.float32)
     out = []
-    for W in sets:
-        Wb = np.asarray(W[:, b], np.float32)
-        out.append((Za @ Wb.T, Wb, (Wb.astype(np.float64) ** 2).sum(1)))
-    return {"pos": {sig_genes[q]: i for i, q in enumerate(b)}, "a": a, "sets": out}
+    for idx in set_index(W32.shape[1], n_random, seed):
+        cols = idx[b].astype(np.int32)
+        Wb = W32[:, cols]
+        out.append((Za @ Wb.T, cols, (Wb.astype(np.float64) ** 2).sum(1)))
+    return {"pos": {sig_genes[q]: i for i, q in enumerate(b)}, "a": a, "W": W32, "sets": out}
 
 
 def scores_without_target(sec, proj, j, target):
     """Signature scores of set j with the target gene removed from every signature."""
-    P, Wb, n2 = proj["sets"][j]
+    P, cols, n2 = proj["sets"][j]
     P = P.astype(np.float64)
     i = proj["pos"].get(target)
     if i is not None:
-        w = Wb[:, i].astype(np.float64)
+        w = proj["W"][:, cols[i]].astype(np.float64)
         P = P - np.outer(sec["Z"][:, proj["a"][i]].astype(np.float64), w)
         n2 = n2 - w ** 2
     return b1.zscore(P / np.sqrt(np.maximum(n2, 1e-300)))
@@ -158,8 +170,7 @@ def run_tissue(secs, sources, k=K_TARGETS, n_random=N_RANDOM, seed=SEED_BASE, wo
     """secs: list from prep_section. sources: {name: (W, sig_genes)}. Returns cells and summaries."""
     proj = []
     for sec in secs:
-        proj.append({name: projections(sec, sg, [W] + relabelled_sets(W, n_random, seed))
-                     for name, (W, sg) in sources.items()})
+        proj.append({name: projections(sec, sg, W, n_random, seed) for name, (W, sg) in sources.items()})
     _G.update(secs=secs, proj=proj)
     pairs = pairs or [(0, 1), (1, 0)]
     jobs, targets = [], {}
@@ -172,6 +183,7 @@ def run_tissue(secs, sources, k=K_TARGETS, n_random=N_RANDOM, seed=SEED_BASE, wo
             cells = pool.map(_cell, jobs)
     else:
         cells = [_cell(j) for j in jobs]
+    _G.clear()                                         # do not keep a finished tissue in memory
     return {"targets": targets, "cells": cells,
             "summary": {name: summarise(cells, name) for name in sources}}
 
@@ -230,12 +242,23 @@ def selftest() -> int:
         p0.append(run_tissue(secs0, src0, k=3, n_random=19, workers=1)["summary"]["real"]["p_perm"])
     ck("no programme: at most 1 of 5 null worlds reaches p = 0.05", sum(p <= 0.05 for p in p0) <= 1, p0)
     # leakage: the destination target never enters a destination feature
-    pj = projections(secs[1], src["real"][1], [src["real"][0]])
+    pj = projections(secs[1], src["real"][1], src["real"][0])
     s1 = scores_without_target(secs[1], pj, 0, "g0")
     alt = {**secs[1], "Z": secs[1]["Z"].copy()}
     alt["Z"][:, 0] = 7.0
-    s2 = scores_without_target(alt, projections(alt, src["real"][1], [src["real"][0]]), 0, "g0")
+    s2 = scores_without_target(alt, projections(alt, src["real"][1], src["real"][0]), 0, "g0")
     ck("signature scores do not change when the target gene's values change", np.allclose(s1, s2, atol=1e-5))
+    # memory change of 2026-12-07: index-based sets must equal the explicit relabelled matrices
+    Wt, sg = src["real"]
+    sub = sg[5:150][::-1]                              # signature genes in another order than the section
+    Wsub = Wt[:, [sg.index(g) for g in sub]]
+    pn = projections(secs[0], sub, Wsub, 6, 77)
+    R6 = relabelled_sets(Wsub, 6, 77)
+    Zs = secs[0]["Z"][:, pn["a"]]
+    same = all(np.allclose(pn["sets"][j + 1][0], Zs @ np.asarray(R6[j], np.float32).T, atol=1e-4)
+               and np.allclose(pn["W"][:, pn["sets"][j + 1][1]], R6[j], atol=1e-6) for j in range(6))
+    ck("index-based null sets equal the explicit relabelled matrices (projections and weights)",
+       same and np.allclose(pn["sets"][0][0], Zs @ np.asarray(Wsub, np.float32).T, atol=1e-4))
     fake = [{"gain": {"x": [0.05] + [0.0] * 99}}, {"gain": {"x": [0.03] + [0.01] * 99}}]
     s = summarise(fake, "x")
     ck("summary: p = 1/100 when the real set tops 99 null sets", s["p_perm"] == 0.01 and s["n_cells"] == 2)

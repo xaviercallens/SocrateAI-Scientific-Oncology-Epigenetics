@@ -88,7 +88,7 @@ def run(bank_path, out, levels=LEVELS, worlds=WORLDS, n_null=N_NULL_SETS, procs=
         _W["W"] = z["observed_delta"].astype(np.float64)
         _W["genes"] = [str(g) for g in z["decoder_genes"][z["scored_gene_index"]]]
     jobs = [(f, 1000 * i + j, n_null) for i, f in enumerate(levels) for j in range(worlds)]
-    with Pool(procs) as pool:
+    with Pool(procs, maxtasksperchild=1) as pool:      # a fresh process per world frees its memory
         rows = []
         for r in pool.imap_unordered(_one, jobs):
             rows.append(r)
