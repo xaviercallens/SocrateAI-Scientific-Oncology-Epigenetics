@@ -100,3 +100,12 @@ Totals: **`8/8` falsifiable checks PASS**; **`8/8` independent SymPy/Z3 algebrai
 ## Exploratory
 
 - **Scope & Research-Only Notice:** `D178` is a `not human-checked`, strictly exploratory computational research package closing the `5`-cohort CPTAC buffering/ablation family in writing (`05-3`, writer-side close) and testing pre-declared directional topology and epigenetic-silencing hypotheses on fresh unique `TCGA-CESC` (`cesc_tcga_pan_can_atlas_2018`, `05-2`, `05-4`). Zero clinical, diagnostic, prognostic, therapeutic, or dosing claims are made, and zero NHANES data were accessed. Runtime: `49.19s`.
+
+## Corrections after review
+
+*Round REV-2026-12-07-07, written by a language model (Claude); not a human review.*
+
+- **Checked at source and correct:** Part A recomputes from `D172`, `D175`, `D176` on `main` (cohort means `+0.3721`, `+0.3242`, `+0.3050`, `+0.1349` give `+0.2841`; `79 + 314 = 393` complex-gene rows, `293 + 79 = 372` positive). Part B: `cesc_tcga_pan_can_atlas_2018` has `297` samples and `290` in the CNA ∩ mRNA ∩ HM450 intersection on cBioPortal; no earlier `ext_d*` file mentions it; `|E| = 20544` is `5 %` of `C(907,2)`; the gene rows recompute to the stated Test 1 (`+71.1905`, `63/66` positive, null `+2.6491 ± 3.2937`) and Test 2 (`-0.1922`, `36/44` negative, null `-0.0876 ± 0.0269`).
+- **Reading (`05-3` close):** the close of the `CPTAC` family is the writer's, not an owner decision.
+- **Part B is two known facts, not two findings.** Ribosomal genes are one co-regulated module: their mRNA graph has more triangles than their methylation graph by construction, and an expression-matched random set is not a co-regulated module. Promoter methylation anticorrelating with expression in silenced genes is established biology. Both pass their pre-declared tails; read them as recoveries.
+- **Not re-run:** the curvature graphs and the `400` matched null draws from the raw matrices.
