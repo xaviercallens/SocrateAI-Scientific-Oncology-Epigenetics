@@ -238,3 +238,10 @@ Il n'existe pas de données spatiales de sang liquide ni de greffe de K562 ; la 
 **Suite, 7 décembre 2026, 21 h UTC.** Le propriétaire a répondu « fait les 2 ».
 - Préflight du test sur tissu relancé et terminé (20 mondes simulés) : aucun faux succès sur 5 mondes sans effet ; 5 détections sur 5 quand un programme explique 10 % de la variance d'un gène cible ; 3 sur 5 à 3 % ; 0 sur 5 à 1 %. **Décision par la règle fixée avant : enregistrable. Plus petit effet détectable : environ 10 %.** Journal `results/orgacell_tissue_match_preflight_20261207_log.txt`.
 - Calcul GPU foie lancé à 19 h 54 UTC (`cellgemma_runs/hepg2_0617e66`), 456 lignes.
+
+**Résultat de la boucle 3, 7 décembre 2026, 22 h 06 UTC** (`results/orgacell_tissue_match_20261207_facts.md`, règles `protocol/ORGACELL-TISSUE-MATCH-PREREG.md`, une seule exécution).
+- Tests principaux : **1 sur 3 passe.** K562 mesuré dans la moelle : p = 0,83. K562 mesuré dans la rate MPN : p = 0,020 (échec de peu, seuil 0,0167). HepG2 mesuré dans le foie : p = 0,015 (succès de peu).
+- Lecture fixée avant : **« générique », pas « propre au tissu ».** Dans le foie, K562 mesuré fait mieux (p = 0,005) que HepG2. Dans les deux rates, HepG2 passe aussi (0,010 et 0,020). La lignée assortie n'est jamais devant.
+- Signatures mesurées : 7 couples source × tissu sur 12 à p ≤ 0,05 (le hasard en donnerait environ 0,6). Signatures K562 prédites par CellGemma : aucun signal (p = 0,93 ; 0,63 ; 0,95 ; 0,11).
+- Tailles : dans le foie, les vraies signatures ajoutent 0,011 à 0,028 de R² de plus que leurs copies ; dans la rate, environ 0,002, négligeable en pratique ; dans la moelle, la tâche elle-même ne marche presque pas (coupes pauvres).
+- Suite par la règle écrite avant : comparer à des modules de gènes connus (boucle 5), et ajouter les signatures HepG2 prédites par CellGemma quand le calcul GPU sera fini (boucle 4).
