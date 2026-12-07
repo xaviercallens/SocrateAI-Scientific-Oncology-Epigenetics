@@ -126,3 +126,7 @@ Totals: **`8/8` falsifiable checks PASS**; **`8/8` independent SymPy/Z3 algebrai
 ## Exploratory
 
 - **Scope & Research-Only Notice:** `D192` is a `not human-checked`, strictly exploratory computational research benchmark on fresh unique human `esca_tcga_pan_can_atlas_2018` (`n = 181` complete 3-way unique patients: `94` ESCC + `87` EAC; `0` prior `ext_d*` mentions on `origin/main @ c0370d3`). Zero clinical, diagnostic, prognostic, therapeutic, or dosing claims are made, and zero NHANES data were accessed. Runtime: `260.09s`.
+
+## Corrections after review
+
+Round REV-2026-12-08-01 recomputed from the PSV: M3-M0 32g obs +0.06359, null +0.11555 (SD 0.03702), rank 186/201; 64g +0.05742 vs +0.09389, rank 184/201; M4-M2 32g +0.20642 vs +0.06252, rank 1/201; 64g +0.07018 vs +0.05156, rank 44/201 (match). Cohort size at cBioPortal: esca_tcga_pan_can_atlas_2018 has 182 samples (matches); 181 complete is the writer's subset. Reading: adding mRNA to copy number does not beat matched random gene sets; the one pass (methylation added to mRNA) holds at 32 genes only and does not at 64; the DualScale increment is negative. Part B (Riesz exponents on Delaunay and kNN graphs) shows no vertex or edge effect in the summary rows read.
