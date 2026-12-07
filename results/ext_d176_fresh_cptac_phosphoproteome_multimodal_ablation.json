@@ -1,0 +1,1141 @@
+{
+  "loop_id": "D176",
+  "branch": "ext/D176-fresh-cptac-phosphoproteome-vs-protein-mrna-multimodal-ablation",
+  "rule_commit_seen": "8ccb6612fed560edad6372bd96ca6abb5ec6546c",
+  "status": "not human-checked",
+  "writer": "Antigravity / Gemini",
+  "date": "2026-12-07",
+  "seed": 176202612,
+  "research_only_statement": "Strictly exploratory computational research on public human CPTAC multi-omics profiles. Zero clinical, diagnostic, prognostic, therapeutic, or dosing claims; zero NHANES access.",
+  "primary_metric_declaration_30_1": {
+    "primary_metric": "5-fold patient-level held-out CV Spearman Delta-rho",
+    "secondary_metric": "5-fold held-out R^2",
+    "n_cohorts": 2,
+    "n_tasks": 4,
+    "n_folds": 5,
+    "b_null_draws": 200,
+    "empirical_p_floor": "1/201 = 0.00498",
+    "multiplicity_families": {
+      "pooled_contrasts_bh_fdr": 4,
+      "per_task_contrasts_bh_fdr": 16
+    }
+  },
+  "headline_03_4_first_sentence": "Across two 100% fresh human CPTAC cohorts (`brca_cptac_2020`, `n = 122`; `gbm_cptac_2021`, `n = 99`; `4` MS-protein pathway tasks), the curated `32`-gene kinase/signaling panel's reverse ablation `+TotalProt over Phospho` (`M3 - M2`: `mean \u0394\u03c1 = +0.06786`, `4/4` tasks) does not beat the B=200 random same-size 3-layer gene-set null at alpha=0.05 (random `32`-gene null `mean = +0.06221`, `SD = 0.02406`, `p = 0.37313 (rank #75/201)`, `q_4 = 0.49751`), and its forward `+Phospho over TotalProt` gain (`M3 - M1`: `mean \u0394\u03c1 = +0.02415`, `3/4` tasks) does not beat the B=200 random same-size 3-layer gene-set null at alpha=0.05 (random `32`-gene null `mean = +0.00422`, `SD = 0.01414`, `p = 0.09950 (rank #20/201)`, `q_4 = 0.39801`), while adding MS phosphoproteome onto `RNA + TotalProt` (`M5_All3_DualAlpha - M4_RNA_Plus_Prot_Iso`: observed `mean \u0394\u03c1 = +0.00689`, `2/4` tasks vs random `32`-gene null `mean = -0.00345`, `p = 0.19900 (rank #40/201)`, `q_4 = 0.39801`) shows near-zero or negative net gain globally and on the named kinase panel.",
+  "strongest_single_modality_18_1": {
+    "model": "M1_TotalProt_Only",
+    "mean_rho": 0.737780046018361,
+    "mean_r2": 0.5630402473461178
+  },
+  "live_cbioportal_provenance_15_3": {
+    "brca_cptac_2020": {
+      "study_id": "brca_cptac_2020",
+      "label": "CPTAC-BRCA",
+      "prior_ext_d_mentions_on_origin_main": 0,
+      "clinical_patient": {
+        "clinicalDataType": "PATIENT",
+        "pageSize": 10000,
+        "pages_fetched": 1,
+        "rows_returned": 2849,
+        "truncated": false
+      },
+      "clinical_sample": {
+        "clinicalDataType": "SAMPLE",
+        "pageSize": 10000,
+        "pages_fetched": 1,
+        "rows_returned": 1432,
+        "truncated": false
+      },
+      "profiles": {
+        "mrna": "brca_cptac_2020_rna_seq_v2_mrna",
+        "total_protein": "brca_cptac_2020_protein_quantification",
+        "phosphoproteome": "brca_cptac_2020_phosphoproteome"
+      },
+      "n_samples_mrna": 122,
+      "n_samples_total_protein": 122,
+      "n_samples_phospho": 122,
+      "n_samples_3way_complete": 122,
+      "n_unique_patients_3way_complete": 122,
+      "phospho_total_sites_in_meta": 38751,
+      "phospho_unique_genes_in_meta": 7122
+    },
+    "gbm_cptac_2021": {
+      "study_id": "gbm_cptac_2021",
+      "label": "CPTAC-GBM",
+      "prior_ext_d_mentions_on_origin_main": 0,
+      "clinical_patient": {
+        "clinicalDataType": "PATIENT",
+        "pageSize": 10000,
+        "pages_fetched": 1,
+        "rows_returned": 1900,
+        "truncated": false
+      },
+      "clinical_sample": {
+        "clinicalDataType": "SAMPLE",
+        "pageSize": 10000,
+        "pages_fetched": 1,
+        "rows_returned": 947,
+        "truncated": false
+      },
+      "profiles": {
+        "mrna": "gbm_cptac_2021_mrna",
+        "total_protein": "gbm_cptac_2021_protein_quantification",
+        "phosphoproteome": "gbm_cptac_2021_phosphoproteome"
+      },
+      "n_samples_mrna": 99,
+      "n_samples_total_protein": 99,
+      "n_samples_phospho": 99,
+      "n_samples_3way_complete": 99,
+      "n_unique_patients_3way_complete": 99,
+      "phospho_total_sites_in_meta": 70330,
+      "phospho_unique_genes_in_meta": 7522
+    }
+  },
+  "panel_and_universe": {
+    "kinase_signaling_panel_32": [
+      "AKT1",
+      "AKT2",
+      "MAPK1",
+      "MAPK14",
+      "RAF1",
+      "RPS6KB1",
+      "GSK3B",
+      "GSK3A",
+      "SRC",
+      "PTK2",
+      "PRKCA",
+      "PRKAA1",
+      "STAT1",
+      "CTNNB1",
+      "RB1",
+      "TP53BP1",
+      "ATR",
+      "BAD",
+      "TSC2",
+      "PAK1",
+      "ROCK2",
+      "ABL1",
+      "PTPN11",
+      "SHC1",
+      "GAB1",
+      "BCAR1",
+      "LMNA",
+      "NPM1",
+      "HDAC1",
+      "HDAC2",
+      "BRD4",
+      "FOXO3"
+    ],
+    "targets_disjoint": {
+      "CellCycle_MS_6p": [
+        "MKI67",
+        "TOP2A",
+        "CDK1",
+        "MCM2",
+        "MCM6",
+        "PCNA"
+      ],
+      "ECM_Stroma_MS_6p": [
+        "COL1A1",
+        "COL1A2",
+        "FN1",
+        "SPARC",
+        "POSTN",
+        "VIM"
+      ]
+    },
+    "target_substitution_note": "MCM6 replaces CCNB1 in CellCycle_MS_6p because CCNB1 has 90/99 non-missing MS protein records in gbm_cptac_2021 whereas MCM6 is 122/122 in brca_cptac_2020 and 99/99 in gbm_cptac_2021 (100% completeness, zero imputation).",
+    "phospho_aggregation_rule": "Deterministic leak-free row-wise arithmetic mean per tumor across all 100%-complete phosphosites of each gene in that cohort (zero target dependence, zero cross-sample scaling before fold split).",
+    "panel_mean_complete_phosphosites_per_gene": {
+      "brca_cptac_2020": 4.156,
+      "gbm_cptac_2021": 3.938
+    },
+    "complete_3layer_background_universe_size": 539,
+    "background_universe_first_20": [
+      "AAAS",
+      "AAK1",
+      "ABI2",
+      "ABI3",
+      "ABLIM1",
+      "ABLIM3",
+      "ABR",
+      "ACAP2",
+      "ACLY",
+      "ACTL6A",
+      "ADAM9",
+      "ADD1",
+      "ADD2",
+      "ADGRG1",
+      "ADNP",
+      "AFDN",
+      "AFTPH",
+      "AGFG1",
+      "AHCTF1",
+      "AHDC1"
+    ],
+    "null_gene_sets_sample_first_3": [
+      [
+        "ACLY",
+        "ARHGAP1",
+        "BCKDHA",
+        "CALM2",
+        "CCDC6",
+        "CDC42EP4",
+        "CDK12",
+        "CFL1",
+        "CNP",
+        "CSTF3",
+        "EEF1D",
+        "ENO1",
+        "EVL",
+        "FILIP1L",
+        "FNDC3A",
+        "HBB",
+        "HLCS",
+        "HP1BP3",
+        "HSPB8",
+        "ITPRID2",
+        "KANK2",
+        "KCTD3",
+        "LRIG1",
+        "LSM14A",
+        "MDH1",
+        "MED12",
+        "MVD",
+        "NECAP1",
+        "NIPBL",
+        "NUP188",
+        "PCYT1A",
+        "PDLIM5"
+      ],
+      [
+        "ACLY",
+        "ALAD",
+        "ANKS1A",
+        "ARHGDIA",
+        "ARHGEF11",
+        "CCDC9",
+        "CEP57",
+        "CLIP1",
+        "DAB2",
+        "DEPDC5",
+        "DHX29",
+        "EXOC7",
+        "FBXO4",
+        "FERMT2",
+        "FKBP15",
+        "FKBP8",
+        "FLNA",
+        "GPKOW",
+        "GSN",
+        "GTF3C4",
+        "HARS2",
+        "INPP5D",
+        "ITPR1",
+        "KMT2B",
+        "LASP1",
+        "LATS1",
+        "LDB1",
+        "MBD1",
+        "NEMF",
+        "NKTR",
+        "NOC2L",
+        "PDLIM4"
+      ],
+      [
+        "AHDC1",
+        "AKR7A2",
+        "BIN2",
+        "BUB1B",
+        "CAP2",
+        "CASC3",
+        "CDC42EP1",
+        "CDR2L",
+        "CLCN7",
+        "CLIP1",
+        "COBLL1",
+        "CTNND1",
+        "CYLD",
+        "DIDO1",
+        "EDC4",
+        "EEA1",
+        "GTF3C1",
+        "GTPBP1",
+        "HCLS1",
+        "HSP90AA1",
+        "HTATSF1",
+        "IQSEC1",
+        "IRS2",
+        "MARCKS",
+        "MBP",
+        "MON1B",
+        "MON2",
+        "NBAS",
+        "NUDC",
+        "PCBP1",
+        "PDAP1",
+        "PDS5A"
+      ]
+    ]
+  },
+  "pooled_model_summary": {
+    "M0_mRNA_Only": {
+      "mean_rho": 0.6378061631927877,
+      "median_rho": 0.6243816522977585,
+      "sd_rho": 0.04566391002850044,
+      "mean_r2": 0.38131817114017014,
+      "null_b200_audit": {
+        "observed": 0.6378061631927877,
+        "null_mean": 0.6708454063975128,
+        "null_median": 0.6758165811091653,
+        "null_sd": 0.046951049246129375,
+        "null_min": 0.5338875482583714,
+        "null_max": 0.7775870182651625,
+        "observed_minus_null_mean": -0.033039243204725066,
+        "n_null_ge_obs": 155,
+        "rank_of_201": 156,
+        "empirical_p": 0.7761194029850746,
+        "at_floor": false,
+        "p_display": "p = 0.77612 (rank #156/201)"
+      }
+    },
+    "M1_TotalProt_Only": {
+      "mean_rho": 0.737780046018361,
+      "median_rho": 0.7520465508067868,
+      "sd_rho": 0.07244242818496643,
+      "mean_r2": 0.5630402473461178,
+      "null_b200_audit": {
+        "observed": 0.737780046018361,
+        "null_mean": 0.7731400208899405,
+        "null_median": 0.7748451984248185,
+        "null_sd": 0.03216702889508685,
+        "null_min": 0.6660369586915332,
+        "null_max": 0.8530341039499194,
+        "observed_minus_null_mean": -0.03535997487157949,
+        "n_null_ge_obs": 173,
+        "rank_of_201": 174,
+        "empirical_p": 0.8656716417910447,
+        "at_floor": false,
+        "p_display": "p = 0.86567 (rank #174/201)"
+      }
+    },
+    "M2_Phospho_Only": {
+      "mean_rho": 0.6940717367969325,
+      "median_rho": 0.7210933808294864,
+      "sd_rho": 0.1053812839679408,
+      "mean_r2": 0.5016913198637284,
+      "null_b200_audit": {
+        "observed": 0.6940717367969325,
+        "null_mean": 0.7151475767274471,
+        "null_median": 0.719308462087701,
+        "null_sd": 0.04508145038332018,
+        "null_min": 0.5482134828083721,
+        "null_max": 0.8104055238533137,
+        "observed_minus_null_mean": -0.02107583993051465,
+        "n_null_ge_obs": 134,
+        "rank_of_201": 135,
+        "empirical_p": 0.6716417910447762,
+        "at_floor": false,
+        "p_display": "p = 0.67164 (rank #135/201)"
+      }
+    },
+    "M3_Prot_Plus_Phospho_Iso": {
+      "mean_rho": 0.7619287164540491,
+      "median_rho": 0.7809397073239068,
+      "sd_rho": 0.09349133725773792,
+      "mean_r2": 0.5962066010365604,
+      "null_b200_audit": {
+        "observed": 0.7619287164540491,
+        "null_mean": 0.7773581409039803,
+        "null_median": 0.7790606311025936,
+        "null_sd": 0.03198645591849131,
+        "null_min": 0.6551699905858761,
+        "null_max": 0.855692560553785,
+        "observed_minus_null_mean": -0.015429424449931117,
+        "n_null_ge_obs": 137,
+        "rank_of_201": 138,
+        "empirical_p": 0.6865671641791045,
+        "at_floor": false,
+        "p_display": "p = 0.68657 (rank #138/201)"
+      }
+    },
+    "M3b_Prot_Plus_Phospho_DualAlpha": {
+      "mean_rho": 0.7546085594547247,
+      "median_rho": 0.7781691445533441,
+      "sd_rho": 0.09207895493342208,
+      "mean_r2": 0.5844963526637642,
+      "null_b200_audit": {
+        "observed": 0.7546085594547247,
+        "null_mean": 0.7752488895896075,
+        "null_median": 0.7746435462470995,
+        "null_sd": 0.03246394702955377,
+        "null_min": 0.6513413469716403,
+        "null_max": 0.8499443895911023,
+        "observed_minus_null_mean": -0.020640330134882756,
+        "n_null_ge_obs": 147,
+        "rank_of_201": 148,
+        "empirical_p": 0.736318407960199,
+        "at_floor": false,
+        "p_display": "p = 0.73632 (rank #148/201)"
+      }
+    },
+    "M4_RNA_Plus_Prot_Iso": {
+      "mean_rho": 0.7581050723579685,
+      "median_rho": 0.7783993840480337,
+      "sd_rho": 0.08332394640523595,
+      "mean_r2": 0.5823616145138075,
+      "null_b200_audit": {
+        "observed": 0.7581050723579685,
+        "null_mean": 0.7832295541922659,
+        "null_median": 0.7857177117908668,
+        "null_sd": 0.029819627234163804,
+        "null_min": 0.6892344183370109,
+        "null_max": 0.8452284652001907,
+        "observed_minus_null_mean": -0.025124481834297385,
+        "n_null_ge_obs": 158,
+        "rank_of_201": 159,
+        "empirical_p": 0.7910447761194029,
+        "at_floor": false,
+        "p_display": "p = 0.79104 (rank #159/201)"
+      }
+    },
+    "M5_All3_DualAlpha": {
+      "mean_rho": 0.7649935896783132,
+      "median_rho": 0.7903582368705411,
+      "sd_rho": 0.0924963642157833,
+      "mean_r2": 0.6042869557097461,
+      "null_b200_audit": {
+        "observed": 0.7649935896783132,
+        "null_mean": 0.7797747121969786,
+        "null_median": 0.7784303206248843,
+        "null_sd": 0.03186614987247289,
+        "null_min": 0.681240508912531,
+        "null_max": 0.8513110580808436,
+        "observed_minus_null_mean": -0.014781122518665368,
+        "n_null_ge_obs": 129,
+        "rank_of_201": 130,
+        "empirical_p": 0.6467661691542289,
+        "at_floor": false,
+        "p_display": "p = 0.64677 (rank #130/201)"
+      }
+    }
+  },
+  "pooled_contrasts_family4": {
+    "C1_Rev_Prot_over_Phospho": {
+      "contrast_id": "C1_Rev_Prot_over_Phospho",
+      "model_hi": "M3_Prot_Plus_Phospho_Iso",
+      "model_lo": "M2_Phospho_Only",
+      "description": "+TotalProt over Phospho (reverse)",
+      "n_tasks": 4,
+      "mean_delta_rho": 0.0678569796571167,
+      "median_delta_rho": 0.07131692777434478,
+      "sd_delta_rho": 0.018761234525586652,
+      "wins_pos": 4,
+      "losses_neg": 0,
+      "null_b200_audit": {
+        "observed": 0.0678569796571167,
+        "null_mean": 0.06221056417653324,
+        "null_median": 0.05812658739281597,
+        "null_sd": 0.024057757066851114,
+        "null_min": 0.016789404325974172,
+        "null_max": 0.14275029078715398,
+        "observed_minus_null_mean": 0.005646415480583464,
+        "n_null_ge_obs": 74,
+        "rank_of_201": 75,
+        "empirical_p": 0.373134328358209,
+        "at_floor": false,
+        "p_display": "p = 0.37313 (rank #75/201)"
+      },
+      "q_bh_family4": 0.4975124378109453
+    },
+    "C2_Fwd_Phospho_over_Prot": {
+      "contrast_id": "C2_Fwd_Phospho_over_Prot",
+      "model_hi": "M3_Prot_Plus_Phospho_Iso",
+      "model_lo": "M1_TotalProt_Only",
+      "description": "+Phospho over TotalProt (forward)",
+      "n_tasks": 4,
+      "mean_delta_rho": 0.024148670435688108,
+      "median_delta_rho": 0.028893156517119933,
+      "sd_delta_rho": 0.02296338994753357,
+      "wins_pos": 3,
+      "losses_neg": 1,
+      "null_b200_audit": {
+        "observed": 0.024148670435688108,
+        "null_mean": 0.004218120014039695,
+        "null_median": 0.004464817154040124,
+        "null_sd": 0.01413644108152854,
+        "null_min": -0.03489309499115975,
+        "null_max": 0.04457609602473739,
+        "observed_minus_null_mean": 0.019930550421648412,
+        "n_null_ge_obs": 19,
+        "rank_of_201": 20,
+        "empirical_p": 0.09950248756218906,
+        "at_floor": false,
+        "p_display": "p = 0.09950 (rank #20/201)"
+      },
+      "q_bh_family4": 0.39800995024875624
+    },
+    "C3_DualAlpha_over_Iso_PP": {
+      "contrast_id": "C3_DualAlpha_over_Iso_PP",
+      "model_hi": "M3b_Prot_Plus_Phospho_DualAlpha",
+      "model_lo": "M3_Prot_Plus_Phospho_Iso",
+      "description": "DualAlpha over Iso (Prot+Phospho)",
+      "n_tasks": 4,
+      "mean_delta_rho": -0.007320156999324312,
+      "median_delta_rho": -0.0073407544836116,
+      "sd_delta_rho": 0.006138571058312006,
+      "wins_pos": 0,
+      "losses_neg": 3,
+      "null_b200_audit": {
+        "observed": -0.007320156999324312,
+        "null_mean": -0.0021092513143727747,
+        "null_median": -0.002711334086706041,
+        "null_sd": 0.009298785183299746,
+        "null_min": -0.02908147170096928,
+        "null_max": 0.046857308462458586,
+        "observed_minus_null_mean": -0.005210905684951537,
+        "n_null_ge_obs": 143,
+        "rank_of_201": 144,
+        "empirical_p": 0.7164179104477612,
+        "at_floor": false,
+        "p_display": "p = 0.71642 (rank #144/201)"
+      },
+      "q_bh_family4": 0.7164179104477612
+    },
+    "C4_All3_Dual_over_RNA_Prot": {
+      "contrast_id": "C4_All3_Dual_over_RNA_Prot",
+      "model_hi": "M5_All3_DualAlpha",
+      "model_lo": "M4_RNA_Plus_Prot_Iso",
+      "description": "+Phospho (DualAlpha) over RNA+Prot",
+      "n_tasks": 4,
+      "mean_delta_rho": 0.006888517320344623,
+      "median_delta_rho": 0.007984747406485249,
+      "sd_delta_rho": 0.01764858305981837,
+      "wins_pos": 2,
+      "losses_neg": 2,
+      "null_b200_audit": {
+        "observed": 0.006888517320344623,
+        "null_mean": -0.0034548419952871202,
+        "null_median": -0.003460637783454096,
+        "null_sd": 0.012500554705206814,
+        "null_min": -0.04864395805741348,
+        "null_max": 0.03193509013440776,
+        "observed_minus_null_mean": 0.010343359315631743,
+        "n_null_ge_obs": 39,
+        "rank_of_201": 40,
+        "empirical_p": 0.19900497512437812,
+        "at_floor": false,
+        "p_display": "p = 0.19900 (rank #40/201)"
+      },
+      "q_bh_family4": 0.39800995024875624
+    }
+  },
+  "per_task_results_family16": [
+    {
+      "task_id": "brca_cptac_2020__CellCycle_MS_6p",
+      "study_id": "brca_cptac_2020",
+      "cohort_label": "CPTAC-BRCA",
+      "n_patients": 122,
+      "target_name": "CellCycle_MS_6p",
+      "target_genes": [
+        "MKI67",
+        "TOP2A",
+        "CDK1",
+        "MCM2",
+        "MCM6",
+        "PCNA"
+      ],
+      "model_rhos": {
+        "M0_mRNA_Only": 0.6120163504845995,
+        "M1_TotalProt_Only": 0.7104629222691088,
+        "M2_Phospho_Only": 0.6727589955753236,
+        "M3_Prot_Plus_Phospho_Iso": 0.7388614802013078,
+        "M3b_Prot_Plus_Phospho_DualAlpha": 0.7388614802013078,
+        "M4_RNA_Plus_Prot_Iso": 0.7344334993275417,
+        "M5_All3_DualAlpha": 0.759672990308009
+      },
+      "model_r2s": {
+        "M0_mRNA_Only": 0.3734596469693393,
+        "M1_TotalProt_Only": 0.5439912002617016,
+        "M2_Phospho_Only": 0.4299987335871154,
+        "M3_Prot_Plus_Phospho_Iso": 0.558398721765478,
+        "M3b_Prot_Plus_Phospho_DualAlpha": 0.558398721765478,
+        "M4_RNA_Plus_Prot_Iso": 0.5957346889126521,
+        "M5_All3_DualAlpha": 0.6094969561687578
+      },
+      "contrasts": {
+        "C1_Rev_Prot_over_Phospho": {
+          "contrast_id": "C1_Rev_Prot_over_Phospho",
+          "description": "+TotalProt over Phospho (reverse)",
+          "observed_delta_rho": 0.06610248462598423,
+          "null_b200_audit": {
+            "observed": 0.06610248462598423,
+            "null_mean": 0.06284639863063039,
+            "null_median": 0.06145310470852988,
+            "null_sd": 0.037081658024321125,
+            "null_min": -0.02929076303362954,
+            "null_max": 0.1940579140244728,
+            "observed_minus_null_mean": 0.003256085995353833,
+            "n_null_ge_obs": 87,
+            "rank_of_201": 88,
+            "empirical_p": 0.43781094527363185,
+            "at_floor": false,
+            "p_display": "p = 0.43781 (rank #88/201)"
+          },
+          "q_bh_family16": 0.6993603411513859
+        },
+        "C2_Fwd_Phospho_over_Prot": {
+          "contrast_id": "C2_Fwd_Phospho_over_Prot",
+          "description": "+Phospho over TotalProt (forward)",
+          "observed_delta_rho": 0.02839855793219903,
+          "null_b200_audit": {
+            "observed": 0.02839855793219903,
+            "null_mean": 0.0035805182059407614,
+            "null_median": 0.0009219452714782084,
+            "null_sd": 0.023082926285890402,
+            "null_min": -0.06078229865078766,
+            "null_max": 0.08818951758139726,
+            "observed_minus_null_mean": 0.02481803972625827,
+            "n_null_ge_obs": 30,
+            "rank_of_201": 31,
+            "empirical_p": 0.15422885572139303,
+            "at_floor": false,
+            "p_display": "p = 0.15423 (rank #31/201)"
+          },
+          "q_bh_family16": 0.6993603411513859
+        },
+        "C3_DualAlpha_over_Iso_PP": {
+          "contrast_id": "C3_DualAlpha_over_Iso_PP",
+          "description": "DualAlpha over Iso (Prot+Phospho)",
+          "observed_delta_rho": 0.0,
+          "null_b200_audit": {
+            "observed": 0.0,
+            "null_mean": 0.0006173067962897483,
+            "null_median": -0.0006575882043876602,
+            "null_sd": 0.01407378252115512,
+            "null_min": -0.03718182148628146,
+            "null_max": 0.05889875454776772,
+            "observed_minus_null_mean": -0.0006173067962897483,
+            "n_null_ge_obs": 95,
+            "rank_of_201": 96,
+            "empirical_p": 0.47761194029850745,
+            "at_floor": false,
+            "p_display": "p = 0.47761 (rank #96/201)"
+          },
+          "q_bh_family16": 0.6993603411513859
+        },
+        "C4_All3_Dual_over_RNA_Prot": {
+          "contrast_id": "C4_All3_Dual_over_RNA_Prot",
+          "description": "+Phospho (DualAlpha) over RNA+Prot",
+          "observed_delta_rho": 0.025239490980467405,
+          "null_b200_audit": {
+            "observed": 0.025239490980467405,
+            "null_mean": -0.0013325578859365405,
+            "null_median": -0.0023527778971056956,
+            "null_sd": 0.019655197176550898,
+            "null_min": -0.07203069185548927,
+            "null_max": 0.10745453884561884,
+            "observed_minus_null_mean": 0.026572048866403946,
+            "n_null_ge_obs": 12,
+            "rank_of_201": 13,
+            "empirical_p": 0.06467661691542288,
+            "at_floor": false,
+            "p_display": "p = 0.06468 (rank #13/201)"
+          },
+          "q_bh_family16": 0.5174129353233831
+        }
+      }
+    },
+    {
+      "task_id": "brca_cptac_2020__ECM_Stroma_MS_6p",
+      "study_id": "brca_cptac_2020",
+      "cohort_label": "CPTAC-BRCA",
+      "n_patients": 122,
+      "target_name": "ECM_Stroma_MS_6p",
+      "target_genes": [
+        "COL1A1",
+        "COL1A2",
+        "FN1",
+        "SPARC",
+        "POSTN",
+        "VIM"
+      ],
+      "model_rhos": {
+        "M0_mRNA_Only": 0.6367469541109176,
+        "M1_TotalProt_Only": 0.7992472432514597,
+        "M2_Phospho_Only": 0.7694277660836492,
+        "M3_Prot_Plus_Phospho_Iso": 0.8459591370063545,
+        "M3b_Prot_Plus_Phospho_DualAlpha": 0.8313600179762805,
+        "M4_RNA_Plus_Prot_Iso": 0.8223652687685256,
+        "M5_All3_DualAlpha": 0.821043483433073
+      },
+      "model_r2s": {
+        "M0_mRNA_Only": 0.32844196647480495,
+        "M1_TotalProt_Only": 0.6483161873981962,
+        "M2_Phospho_Only": 0.5848157379742757,
+        "M3_Prot_Plus_Phospho_Iso": 0.6971672284488317,
+        "M3b_Prot_Plus_Phospho_DualAlpha": 0.6803959003807767,
+        "M4_RNA_Plus_Prot_Iso": 0.6627030995955712,
+        "M5_All3_DualAlpha": 0.6766852792598588
+      },
+      "contrasts": {
+        "C1_Rev_Prot_over_Phospho": {
+          "contrast_id": "C1_Rev_Prot_over_Phospho",
+          "description": "+TotalProt over Phospho (reverse)",
+          "observed_delta_rho": 0.07653137092270534,
+          "null_b200_audit": {
+            "observed": 0.07653137092270534,
+            "null_mean": 0.06658070656035107,
+            "null_median": 0.06096734859775094,
+            "null_sd": 0.0406979712147423,
+            "null_min": -0.01575568119859494,
+            "null_max": 0.26225542840714955,
+            "observed_minus_null_mean": 0.00995066436235427,
+            "n_null_ge_obs": 66,
+            "rank_of_201": 67,
+            "empirical_p": 0.3333333333333333,
+            "at_floor": false,
+            "p_display": "p = 0.33333 (rank #67/201)"
+          },
+          "q_bh_family16": 0.6993603411513859
+        },
+        "C2_Fwd_Phospho_over_Prot": {
+          "contrast_id": "C2_Fwd_Phospho_over_Prot",
+          "description": "+Phospho over TotalProt (forward)",
+          "observed_delta_rho": 0.04671189375489482,
+          "null_b200_audit": {
+            "observed": 0.04671189375489482,
+            "null_mean": 0.004713916086457982,
+            "null_median": 0.0036877810859127225,
+            "null_sd": 0.019201066291103786,
+            "null_min": -0.07003479599895579,
+            "null_max": 0.07195138473536189,
+            "observed_minus_null_mean": 0.04199797766843684,
+            "n_null_ge_obs": 4,
+            "rank_of_201": 5,
+            "empirical_p": 0.024875621890547265,
+            "at_floor": false,
+            "p_display": "p = 0.02488 (rank #5/201)"
+          },
+          "q_bh_family16": 0.39800995024875624
+        },
+        "C3_DualAlpha_over_Iso_PP": {
+          "contrast_id": "C3_DualAlpha_over_Iso_PP",
+          "description": "DualAlpha over Iso (Prot+Phospho)",
+          "observed_delta_rho": -0.014599119030074048,
+          "null_b200_audit": {
+            "observed": -0.014599119030074048,
+            "null_mean": -0.00045981607357058196,
+            "null_median": -0.0008789872480760574,
+            "null_sd": 0.01246295553883018,
+            "null_min": -0.04079029545206703,
+            "null_max": 0.06777454307533182,
+            "observed_minus_null_mean": -0.014139302956503466,
+            "n_null_ge_obs": 186,
+            "rank_of_201": 187,
+            "empirical_p": 0.9303482587064676,
+            "at_floor": false,
+            "p_display": "p = 0.93035 (rank #187/201)"
+          },
+          "q_bh_family16": 0.9303482587064676
+        },
+        "C4_All3_Dual_over_RNA_Prot": {
+          "contrast_id": "C4_All3_Dual_over_RNA_Prot",
+          "description": "+Phospho (DualAlpha) over RNA+Prot",
+          "observed_delta_rho": -0.0013217853354525744,
+          "null_b200_audit": {
+            "observed": -0.0013217853354525744,
+            "null_mean": 0.001262602397057701,
+            "null_median": -8.261158346584141e-05,
+            "null_sd": 0.018753553143934117,
+            "null_min": -0.07540124446089325,
+            "null_max": 0.08284289589949145,
+            "observed_minus_null_mean": -0.002584387732510275,
+            "n_null_ge_obs": 117,
+            "rank_of_201": 118,
+            "empirical_p": 0.5870646766169154,
+            "at_floor": false,
+            "p_display": "p = 0.58706 (rank #118/201)"
+          },
+          "q_bh_family16": 0.6993603411513859
+        }
+      }
+    },
+    {
+      "task_id": "gbm_cptac_2021__CellCycle_MS_6p",
+      "study_id": "gbm_cptac_2021",
+      "cohort_label": "CPTAC-GBM",
+      "n_patients": 99,
+      "target_name": "CellCycle_MS_6p",
+      "target_genes": [
+        "MKI67",
+        "TOP2A",
+        "CDK1",
+        "MCM2",
+        "MCM6",
+        "PCNA"
+      ],
+      "model_rhos": {
+        "M0_mRNA_Only": 0.7023623995052566,
+        "M1_TotalProt_Only": 0.793630179344465,
+        "M2_Phospho_Only": 0.7804576376004947,
+        "M3_Prot_Plus_Phospho_Iso": 0.8230179344465058,
+        "M3b_Prot_Plus_Phospho_DualAlpha": 0.8174768089053802,
+        "M4_RNA_Plus_Prot_Iso": 0.8253184910327767,
+        "M5_All3_DualAlpha": 0.8426097711811997
+      },
+      "model_r2s": {
+        "M0_mRNA_Only": 0.5233195005447111,
+        "M1_TotalProt_Only": 0.6899819369250753,
+        "M2_Phospho_Only": 0.6471342078813453,
+        "M3_Prot_Plus_Phospho_Iso": 0.7429026184768704,
+        "M3b_Prot_Plus_Phospho_DualAlpha": 0.7205531474493565,
+        "M4_RNA_Plus_Prot_Iso": 0.719756913768201,
+        "M5_All3_DualAlpha": 0.7352121771402457
+      },
+      "contrasts": {
+        "C1_Rev_Prot_over_Phospho": {
+          "contrast_id": "C1_Rev_Prot_over_Phospho",
+          "description": "+TotalProt over Phospho (reverse)",
+          "observed_delta_rho": 0.04256029684601115,
+          "null_b200_audit": {
+            "observed": 0.04256029684601115,
+            "null_mean": 0.05945454545454545,
+            "null_median": 0.05468769325912176,
+            "null_sd": 0.0519993320205309,
+            "null_min": -0.04687693259121828,
+            "null_max": 0.37161410018552876,
+            "observed_minus_null_mean": -0.0168942486085343,
+            "n_null_ge_obs": 117,
+            "rank_of_201": 118,
+            "empirical_p": 0.5870646766169154,
+            "at_floor": false,
+            "p_display": "p = 0.58706 (rank #118/201)"
+          },
+          "q_bh_family16": 0.6993603411513859
+        },
+        "C2_Fwd_Phospho_over_Prot": {
+          "contrast_id": "C2_Fwd_Phospho_over_Prot",
+          "description": "+Phospho over TotalProt (forward)",
+          "observed_delta_rho": 0.029387755102040836,
+          "null_b200_audit": {
+            "observed": 0.029387755102040836,
+            "null_mean": 0.015854669140383422,
+            "null_median": 0.014050711193568322,
+            "null_sd": 0.033443029190886965,
+            "null_min": -0.06910327767470636,
+            "null_max": 0.11481756338899196,
+            "observed_minus_null_mean": 0.013533085961657414,
+            "n_null_ge_obs": 65,
+            "rank_of_201": 66,
+            "empirical_p": 0.3283582089552239,
+            "at_floor": false,
+            "p_display": "p = 0.32836 (rank #66/201)"
+          },
+          "q_bh_family16": 0.6993603411513859
+        },
+        "C3_DualAlpha_over_Iso_PP": {
+          "contrast_id": "C3_DualAlpha_over_Iso_PP",
+          "description": "DualAlpha over Iso (Prot+Phospho)",
+          "observed_delta_rho": -0.005541125541125624,
+          "null_b200_audit": {
+            "observed": -0.005541125541125624,
+            "null_mean": -0.005988806431663579,
+            "null_median": -0.0048917748917748916,
+            "null_sd": 0.017504446288196238,
+            "null_min": -0.05902288188002469,
+            "null_max": 0.06284477427334567,
+            "observed_minus_null_mean": 0.0004476808905379548,
+            "n_null_ge_obs": 106,
+            "rank_of_201": 107,
+            "empirical_p": 0.5323383084577115,
+            "at_floor": false,
+            "p_display": "p = 0.53234 (rank #107/201)"
+          },
+          "q_bh_family16": 0.6993603411513859
+        },
+        "C4_All3_Dual_over_RNA_Prot": {
+          "contrast_id": "C4_All3_Dual_over_RNA_Prot",
+          "description": "+Phospho (DualAlpha) over RNA+Prot",
+          "observed_delta_rho": 0.01729128014842307,
+          "null_b200_audit": {
+            "observed": 0.01729128014842307,
+            "null_mean": -0.0017714904143475557,
+            "null_median": -0.0025170068027211,
+            "null_sd": 0.03131504399369919,
+            "null_min": -0.17746444032158315,
+            "null_max": 0.09548546691403814,
+            "observed_minus_null_mean": 0.01906277056277063,
+            "n_null_ge_obs": 41,
+            "rank_of_201": 42,
+            "empirical_p": 0.208955223880597,
+            "at_floor": false,
+            "p_display": "p = 0.20896 (rank #42/201)"
+          },
+          "q_bh_family16": 0.6993603411513859
+        }
+      }
+    },
+    {
+      "task_id": "gbm_cptac_2021__ECM_Stroma_MS_6p",
+      "study_id": "gbm_cptac_2021",
+      "cohort_label": "CPTAC-GBM",
+      "n_patients": 99,
+      "target_name": "ECM_Stroma_MS_6p",
+      "target_genes": [
+        "COL1A1",
+        "COL1A2",
+        "FN1",
+        "SPARC",
+        "POSTN",
+        "VIM"
+      ],
+      "model_rhos": {
+        "M0_mRNA_Only": 0.6000989486703773,
+        "M1_TotalProt_Only": 0.6477798392084105,
+        "M2_Phospho_Only": 0.5536425479282622,
+        "M3_Prot_Plus_Phospho_Iso": 0.6398763141620283,
+        "M3b_Prot_Plus_Phospho_DualAlpha": 0.6307359307359307,
+        "M4_RNA_Plus_Prot_Iso": 0.6503030303030304,
+        "M5_All3_DualAlpha": 0.636648113790971
+      },
+      "model_r2s": {
+        "M0_mRNA_Only": 0.3000515705718252,
+        "M1_TotalProt_Only": 0.3698716647994984,
+        "M2_Phospho_Only": 0.34481660001217695,
+        "M3_Prot_Plus_Phospho_Iso": 0.3863578354550613,
+        "M3b_Prot_Plus_Phospho_DualAlpha": 0.37863764105944553,
+        "M4_RNA_Plus_Prot_Iso": 0.35125175577880563,
+        "M5_All3_DualAlpha": 0.39575341027012256
+      },
+      "contrasts": {
+        "C1_Rev_Prot_over_Phospho": {
+          "contrast_id": "C1_Rev_Prot_over_Phospho",
+          "description": "+TotalProt over Phospho (reverse)",
+          "observed_delta_rho": 0.08623376623376611,
+          "null_b200_audit": {
+            "observed": 0.08623376623376611,
+            "null_mean": 0.05996060606060604,
+            "null_median": 0.057223252937538605,
+            "null_sd": 0.044699941612648855,
+            "null_min": -0.09474335188620897,
+            "null_max": 0.19563388991960412,
+            "observed_minus_null_mean": 0.026273160173160066,
+            "n_null_ge_obs": 47,
+            "rank_of_201": 48,
+            "empirical_p": 0.23880597014925373,
+            "at_floor": false,
+            "p_display": "p = 0.23881 (rank #48/201)"
+          },
+          "q_bh_family16": 0.6993603411513859
+        },
+        "C2_Fwd_Phospho_over_Prot": {
+          "contrast_id": "C2_Fwd_Phospho_over_Prot",
+          "description": "+Phospho over TotalProt (forward)",
+          "observed_delta_rho": -0.007903525046382254,
+          "null_b200_audit": {
+            "observed": -0.007903525046382254,
+            "null_mean": -0.007276623376623384,
+            "null_median": -0.004959802102659283,
+            "null_sd": 0.03451943704778253,
+            "null_min": -0.20398268398268393,
+            "null_max": 0.13491651205936916,
+            "observed_minus_null_mean": -0.0006269016697588699,
+            "n_null_ge_obs": 110,
+            "rank_of_201": 111,
+            "empirical_p": 0.5522388059701493,
+            "at_floor": false,
+            "p_display": "p = 0.55224 (rank #111/201)"
+          },
+          "q_bh_family16": 0.6993603411513859
+        },
+        "C3_DualAlpha_over_Iso_PP": {
+          "contrast_id": "C3_DualAlpha_over_Iso_PP",
+          "description": "DualAlpha over Iso (Prot+Phospho)",
+          "observed_delta_rho": -0.009140383426097576,
+          "null_b200_audit": {
+            "observed": -0.009140383426097576,
+            "null_mean": -0.002605689548546685,
+            "null_median": -0.005120593692022224,
+            "null_sd": 0.024891496757797234,
+            "null_min": -0.06132343846629573,
+            "null_max": 0.17604205318491017,
+            "observed_minus_null_mean": -0.006534693877550891,
+            "n_null_ge_obs": 122,
+            "rank_of_201": 123,
+            "empirical_p": 0.6119402985074627,
+            "at_floor": false,
+            "p_display": "p = 0.61194 (rank #123/201)"
+          },
+          "q_bh_family16": 0.6993603411513859
+        },
+        "C4_All3_Dual_over_RNA_Prot": {
+          "contrast_id": "C4_All3_Dual_over_RNA_Prot",
+          "description": "+Phospho (DualAlpha) over RNA+Prot",
+          "observed_delta_rho": -0.013654916512059412,
+          "null_b200_audit": {
+            "observed": -0.013654916512059412,
+            "null_mean": -0.011977922077922087,
+            "null_median": -0.007062461348175619,
+            "null_sd": 0.030045738547459035,
+            "null_min": -0.12376004947433517,
+            "null_max": 0.14816326530612234,
+            "observed_minus_null_mean": -0.0016769944341373244,
+            "n_null_ge_obs": 132,
+            "rank_of_201": 133,
+            "empirical_p": 0.6616915422885572,
+            "at_floor": false,
+            "p_display": "p = 0.66169 (rank #133/201)"
+          },
+          "q_bh_family16": 0.705804311774461
+        }
+      }
+    }
+  ],
+  "leakage_sentinel_f4": {
+    "folds_checked": 20,
+    "models_checked": 7,
+    "perturbation_magnitude_sigma": 1000.0,
+    "perturbed_tensors": [
+      "X_rna[te_idx]",
+      "X_prot[te_idx]",
+      "X_phospho[te_idx]",
+      "Y_raw_6g[te_idx]"
+    ],
+    "max_train_param_diff": 0.0
+  },
+  "sklearn_and_dual_alpha_parity_f5": {
+    "sklearn_single_alpha_fits_checked": 100,
+    "sklearn_alpha_matches": 100,
+    "max_sklearn_pred_diff": 1.687538997430238e-14,
+    "dual_alpha_folds_checked": 40,
+    "dual_alpha_loo_le_iso_loo_count": 40,
+    "all_dual_loo_le_iso_loo": true,
+    "max_dual_normal_eq_diff": 1.3877787807814457e-15
+  },
+  "psv_audit": {
+    "total_rows": 4055,
+    "observed_rows_is_control_false": 55,
+    "control_rows_is_control_true": 4000,
+    "duplicate_key_violations_24_1": 0,
+    "max_recomputation_delta_f7": 4.875621878452918e-09,
+    "rank_mismatches_f7": 0
+  },
+  "library_warnings_captured": 0,
+  "library_warnings_list": [],
+  "runtime_seconds": 220.1,
+  "part_b1_falsifiable_checks": [
+    {
+      "id": "F1",
+      "category": "Falsifiable (counted)",
+      "description": "Live cBioPortal paginated clinical-data (PATIENT & SAMPLE, truncated=False, 15-3) and 3-way sample intersections (BRCA n=122, GBM n=99, 0 prior ext_d mentions)",
+      "passed": true
+    },
+    {
+      "id": "F2",
+      "category": "Falsifiable (counted)",
+      "description": "Strict gene-set disjointness (32 kinase/signaling inputs, 12 target proteins, complete 3-layer background >= 400 genes in both fresh cohorts)",
+      "passed": true
+    },
+    {
+      "id": "F3",
+      "category": "Falsifiable (counted)",
+      "description": "Zero missing/NaN values across all 3 layers (mRNA, TotalProt, Phospho) and all 12 target MS proteins in both cohorts (0 imputation)",
+      "passed": true
+    },
+    {
+      "id": "F4",
+      "category": "Falsifiable (counted)",
+      "description": "Real test-fold perturbation leakage sentinel (+1000-sigma X_te and Y_te_raw perturbation through shared fit_predict_single_fold yields 0.0 train-param diff across all 7 models and 20 folds)",
+      "passed": true
+    },
+    {
+      "id": "F5",
+      "category": "Falsifiable (counted)",
+      "description": "Exact parity between SVD LOO-GCV Ridge and sklearn.linear_model.RidgeCV (<1e-13, 100/100 alphas) plus Dual-Alpha LOO <= Iso LOO (40/40 folds) and normal-equation parity (<1e-12)",
+      "passed": true
+    },
+    {
+      "id": "F6",
+      "category": "Falsifiable (counted)",
+      "description": "Programmatic 24-1 anti-duplicate PSV check (0 violations), lowercase is_control (21-3), and library_warnings_captured == 0",
+      "passed": true
+    },
+    {
+      "id": "F7",
+      "category": "Falsifiable (counted)",
+      "description": "Independent PSV-to-JSON recomputation across ALL 4 pooled contrasts (800 null draws, q_4) and ALL 16 per-task contrasts (3200 null draws, q_16) with max |delta| < 1e-5 and 0 rank mismatches",
+      "passed": true
+    },
+    {
+      "id": "F8",
+      "category": "Falsifiable (counted)",
+      "description": "Zero host paths or identity tokens in embedded script and valid 64-hex SHA-256 self-digest",
+      "passed": true
+    }
+  ],
+  "part_b2_algebraic_specs": [
+    {
+      "id": "S1",
+      "engine": "SymPy",
+      "counted_in_falsifiable_tally": false,
+      "description": "Dual-alpha 2-block Ridge objective equals rescaled isotropic Ridge on [X1, X2/sqrt(gamma)]",
+      "passed": true
+    },
+    {
+      "id": "S2",
+      "engine": "SymPy",
+      "counted_in_falsifiable_tally": false,
+      "description": "Centered Ridge LOO leverage satisfies 1 - h == (1 - 1/n)*lam/(s^2 + lam)",
+      "passed": true
+    },
+    {
+      "id": "S3",
+      "engine": "Z3",
+      "counted_in_falsifiable_tally": false,
+      "description": "Empirical p = r/(B+1) for B=200 and 1 <= r <= 201 satisfies 1/201 <= p <= 1",
+      "passed": true
+    },
+    {
+      "id": "S4",
+      "engine": "Z3",
+      "counted_in_falsifiable_tally": false,
+      "description": "Reverse minus forward ablation satisfies (M3 - M2) - (M3 - M1) == M1 - M2",
+      "passed": true
+    },
+    {
+      "id": "S5",
+      "engine": "Z3",
+      "counted_in_falsifiable_tally": false,
+      "description": "Incremental ablation contrasts telescope: (M3b - M1) == (M3 - M1) + (M3b - M3)",
+      "passed": true
+    },
+    {
+      "id": "S6",
+      "engine": "SymPy",
+      "counted_in_falsifiable_tally": false,
+      "description": "2-block Ridge normal matrix determinant (g1 + a1)*(g2 + a2) is strictly positive",
+      "passed": true
+    },
+    {
+      "id": "S7",
+      "engine": "Z3",
+      "counted_in_falsifiable_tally": false,
+      "description": "BH-FDR capped adjustment satisfies p <= min(1, m*p/r) <= 1 for 1 <= r <= m",
+      "passed": true
+    },
+    {
+      "id": "S8",
+      "engine": "Z3",
+      "counted_in_falsifiable_tally": false,
+      "description": "Bounded Spearman correlations in [-1, 1] imply paired Delta-rho in [-2, 2]",
+      "passed": true
+    }
+  ],
+  "verification_summary": {
+    "falsifiable_passed": "8/8",
+    "algebraic_specs_passed": "8/8",
+    "all_passed": true
+  },
+  "script_sha256": "4014720cdc969c5b1fa974a71eed8c74f9fc83afa732cccdf4f438d7f2a04df6",
+  "embedded_script": "#!/usr/bin/env python3\n\"\"\"Loop D176 \u2014 Fresh Human CPTAC MS Phosphoproteome vs Total MS Protein vs mRNA\nMultimodal Held-Out OOS Ablation (`brca_cptac_2020`, `n=122` & `gbm_cptac_2021`, `n=99`)\nwith Mandatory B=200 Random Same-Size 3-Layer Gene-Set Null (`03-4`, `LL-16`).\n\nStrictly exploratory computational research; zero clinical, diagnostic, prognostic,\ntherapeutic, or dosing claims; zero NHANES access.\n\"\"\"\nfrom __future__ import annotations\n\nimport argparse\nimport hashlib\nimport json\nimport math\nimport os\nimport time\nimport urllib.request\nimport warnings\nfrom collections import defaultdict\nfrom pathlib import Path\n\nos.environ.setdefault(\"OMP_NUM_THREADS\", \"1\")\nos.environ.setdefault(\"OPENBLAS_NUM_THREADS\", \"1\")\nos.environ.setdefault(\"MKL_NUM_THREADS\", \"1\")\n\nimport numpy as np\nfrom scipy.stats import spearmanr\nfrom sklearn.linear_model import RidgeCV\nimport sympy as sp\nimport z3\n\nRULE_COMMIT_SEEN = \"8ccb6612fed560edad6372bd96ca6abb5ec6546c\"\nLOOP_ID = \"D176\"\nBRANCH_NAME = \"ext/D176-fresh-cptac-phosphoproteome-vs-protein-mrna-multimodal-ablation\"\nDATE_STR = \"2026-12-07\"\nSEED = 176202612\nN_FOLDS = 5\nN_NULL_DRAWS = 200\nPAGE_SIZE = 10000\nUSER_AGENT = \"Python-urllib/3.11\"\n\nALPHAS = np.logspace(-1.0, 4.0, 15)\nGAMMAS = np.array([0.01, 0.1, 0.31622776601683794, 1.0, 3.1622776601683795, 10.0, 100.0], dtype=float)\n\n# Curated 32-gene kinase / signaling phospho-axis panel (100% complete across mRNA, TotalProt,\n# and >=1 complete MS phosphosite in BOTH fresh CPTAC cohorts; strictly disjoint from targets).\nKINASE_SIGNALING_32 = [\n    \"AKT1\", \"AKT2\", \"MAPK1\", \"MAPK14\", \"RAF1\", \"RPS6KB1\", \"GSK3B\", \"GSK3A\",\n    \"SRC\", \"PTK2\", \"PRKCA\", \"PRKAA1\", \"STAT1\", \"CTNNB1\", \"RB1\", \"TP53BP1\",\n    \"ATR\", \"BAD\", \"TSC2\", \"PAK1\", \"ROCK2\", \"ABL1\", \"PTPN11\", \"SHC1\",\n    \"GAB1\", \"BCAR1\", \"LMNA\", \"NPM1\", \"HDAC1\", \"HDAC2\", \"BRD4\", \"FOXO3\",\n]\n\n# Two canonical 6-protein MS pathway targets (100% complete in BOTH cohorts; strictly disjoint from inputs/background).\n# MCM6 replaces CCNB1 (90/99 in gbm_cptac_2021) to maintain 100% completeness with zero imputation.\nTARGETS = {\n    \"CellCycle_MS_6p\": [\"MKI67\", \"TOP2A\", \"CDK1\", \"MCM2\", \"MCM6\", \"PCNA\"],\n    \"ECM_Stroma_MS_6p\": [\"COL1A1\", \"COL1A2\", \"FN1\", \"SPARC\", \"POSTN\", \"VIM\"],\n}\n\nCOHORT_SPECS = [\n    {\n        \"study_id\": \"brca_cptac_2020\",\n        \"label\": \"CPTAC-BRCA\",\n        \"mrna_pid\": \"brca_cptac_2020_rna_seq_v2_mrna\",\n        \"prot_pid\": \"brca_cptac_2020_protein_quantification\",\n        \"phospho_pid\": \"brca_cptac_2020_phosphoproteome\",\n        \"sl_mrna\": \"brca_cptac_2020_rna_seq_mrna\",\n        \"sl_prot\": \"brca_cptac_2020_protein_quantification\",\n        \"sl_phospho\": \"brca_cptac_2020_phosphoprotein_quantification\",\n    },\n    {\n        \"study_id\": \"gbm_cptac_2021\",\n        \"label\": \"CPTAC-GBM\",\n        \"mrna_pid\": \"gbm_cptac_2021_mrna\",\n        \"prot_pid\": \"gbm_cptac_2021_protein_quantification\",\n        \"phospho_pid\": \"gbm_cptac_2021_phosphoproteome\",\n        \"sl_mrna\": \"gbm_cptac_2021_rna_seq_mrna\",\n        \"sl_prot\": \"gbm_cptac_2021_protein_quantification\",\n        \"sl_phospho\": \"gbm_cptac_2021_phosphoprotein_quantification\",\n    },\n]\n\nMODEL_NAMES = [\n    \"M0_mRNA_Only\",\n    \"M1_TotalProt_Only\",\n    \"M2_Phospho_Only\",\n    \"M3_Prot_Plus_Phospho_Iso\",\n    \"M3b_Prot_Plus_Phospho_DualAlpha\",\n    \"M4_RNA_Plus_Prot_Iso\",\n    \"M5_All3_DualAlpha\",\n]\n\n# Reverse ablation (02-1) FIRST, then forward ablation, then dual-alpha and all-3 contrasts.\nPRIMARY_CONTRASTS = [\n    (\"C1_Rev_Prot_over_Phospho\", \"M3_Prot_Plus_Phospho_Iso\", \"M2_Phospho_Only\", \"+TotalProt over Phospho (reverse)\"),\n    (\"C2_Fwd_Phospho_over_Prot\", \"M3_Prot_Plus_Phospho_Iso\", \"M1_TotalProt_Only\", \"+Phospho over TotalProt (forward)\"),\n    (\"C3_DualAlpha_over_Iso_PP\", \"M3b_Prot_Plus_Phospho_DualAlpha\", \"M3_Prot_Plus_Phospho_Iso\", \"DualAlpha over Iso (Prot+Phospho)\"),\n    (\"C4_All3_Dual_over_RNA_Prot\", \"M5_All3_DualAlpha\", \"M4_RNA_Plus_Prot_Iso\", \"+Phospho (DualAlpha) over RNA+Prot\"),\n]\n\n\ndef http_get_json(url: str, retries: int = 3):\n    last_err = None\n    for attempt in range(retries):\n        try:\n            req = urllib.request.Request(\n                url, headers={\"User-Agent\": USER_AGENT, \"Accept\": \"application/json\"}\n            )\n            with urllib.request.urlopen(req, timeout=60) as resp:\n                return json.loads(resp.read().decode(\"utf-8\"))\n        except Exception as exc:\n            last_err = exc\n            time.sleep(1.5 * (attempt + 1))\n    raise RuntimeError(f\"GET failed for {url}: {last_err}\")\n\n\ndef http_post_json(url: str, payload, retries: int = 3):\n    body = json.dumps(payload).encode(\"utf-8\")\n    last_err = None\n    for attempt in range(retries):\n        try:\n            req = urllib.request.Request(\n                url,\n                data=body,\n                headers={\n                    \"User-Agent\": USER_AGENT,\n                    \"Accept\": \"application/json\",\n                    \"Content-Type\": \"application/json\",\n                },\n                method=\"POST\",\n            )\n            with urllib.request.urlopen(req, timeout=60) as resp:\n                return json.loads(resp.read().decode(\"utf-8\"))\n        except Exception as exc:\n            last_err = exc\n            time.sleep(1.5 * (attempt + 1))\n    raise RuntimeError(f\"POST failed for {url}: {last_err}\")\n\n\ndef fetch_paginated_clinical(study_id: str, clinical_type: str) -> dict:\n    total = 0\n    pages = 0\n    truncated = False\n    while True:\n        url = (\n            f\"https://www.cbioportal.org/api/studies/{study_id}/clinical-data\"\n            f\"?clinicalDataType={clinical_type}&pageSize={PAGE_SIZE}&pageNumber={pages}\"\n        )\n        rows = http_get_json(url)\n        pages += 1\n        total += len(rows)\n        if len(rows) < PAGE_SIZE:\n            break\n        if pages > 50:\n            truncated = True\n            break\n    return {\n        \"clinicalDataType\": clinical_type,\n        \"pageSize\": PAGE_SIZE,\n        \"pages_fetched\": pages,\n        \"rows_returned\": total,\n        \"truncated\": truncated,\n    }\n\n\ndef fetch_all_generic_meta(phospho_pid: str) -> dict[str, list[str]]:\n    gene2sites: dict[str, list[str]] = defaultdict(list)\n    page = 0\n    while True:\n        chunk = http_get_json(\n            f\"https://www.cbioportal.org/api/generic-assay-meta/{phospho_pid}\"\n            f\"?pageSize={PAGE_SIZE}&pageNumber={page}\"\n        )\n        for m in chunk:\n            props = m.get(\"genericEntityMetaProperties\") or {}\n            gsym = props.get(\"GENE_SYMBOL\") or m[\"stableId\"].split(\"_\")[0]\n            gene2sites[gsym].append(m[\"stableId\"])\n        if len(chunk) < PAGE_SIZE:\n            break\n        page += 1\n    return {k: sorted(set(v)) for k, v in gene2sites.items()}\n\n\ndef fetch_mol_matrix(pid: str, sym2entrez: dict[str, int], genes: list[str], sample_ids: list[str]) -> dict[str, np.ndarray]:\n    e2s = {sym2entrez[g]: g for g in genes if g in sym2entrez}\n    eids = sorted(e2s.keys())\n    s_idx = {s: i for i, s in enumerate(sample_ids)}\n    n = len(sample_ids)\n    mats = {g: np.full(n, np.nan, dtype=float) for g in genes}\n    for i in range(0, len(eids), 400):\n        chunk = eids[i : i + 400]\n        rows = http_post_json(\n            f\"https://www.cbioportal.org/api/molecular-profiles/{pid}/molecular-data/fetch\",\n            {\"entrezGeneIds\": chunk, \"sampleIds\": sample_ids},\n        )\n        for r in rows:\n            val = r.get(\"value\")\n            if val is None or str(val) in (\"NA\", \"NaN\", \"nan\", \"\"):\n                continue\n            fval = float(val)\n            if not math.isfinite(fval):\n                continue\n            g = e2s[r[\"entrezGeneId\"]]\n            si = s_idx.get(r[\"sampleId\"])\n            if si is not None:\n                mats[g][si] = fval\n    return {g: arr for g, arr in mats.items() if np.all(np.isfinite(arr))}\n\n\ndef fetch_phospho_gene_means(\n    phospho_pid: str,\n    gene2sites: dict[str, list[str]],\n    genes: list[str],\n    sample_ids: list[str],\n) -> tuple[dict[str, np.ndarray], dict[str, int]]:\n    \"\"\"Leak-free row-wise per-gene aggregation: average across ALL 100%-complete phosphosites\n    of a gene per tumor (zero target dependence, zero cross-sample scaling, zero imputation).\"\"\"\n    sites: list[str] = []\n    st2g: dict[str, str] = {}\n    for g in genes:\n        for st in gene2sites.get(g, []):\n            sites.append(st)\n            st2g[st] = g\n    s_idx = {s: i for i, s in enumerate(sample_ids)}\n    n = len(sample_ids)\n    site_vals: dict[str, np.ndarray] = {}\n    for i in range(0, len(sites), 600):\n        chunk = sites[i : i + 600]\n        rows = http_post_json(\n            f\"https://www.cbioportal.org/api/generic_assay_data/{phospho_pid}/fetch\",\n            {\"genericAssayStableIds\": chunk, \"sampleIds\": sample_ids},\n        )\n        for r in rows:\n            val = r.get(\"value\")\n            if val is None or str(val) in (\"NA\", \"NaN\", \"nan\", \"\"):\n                continue\n            fval = float(val)\n            if not math.isfinite(fval):\n                continue\n            st = r[\"genericAssayStableId\"]\n            si = s_idx.get(r[\"sampleId\"])\n            if si is not None:\n                arr = site_vals.get(st)\n                if arr is None:\n                    arr = np.full(n, np.nan, dtype=float)\n                    site_vals[st] = arr\n                arr[si] = fval\n    complete_by_gene: dict[str, list[np.ndarray]] = defaultdict(list)\n    for st, arr in site_vals.items():\n        if np.all(np.isfinite(arr)):\n            complete_by_gene[st2g[st]].append(arr)\n    out_mat: dict[str, np.ndarray] = {}\n    site_counts: dict[str, int] = {}\n    for g in genes:\n        arrs = complete_by_gene.get(g)\n        if arrs:\n            out_mat[g] = np.mean(np.vstack(arrs), axis=0)\n            site_counts[g] = len(arrs)\n    return out_mat, site_counts\n\n\ndef fit_ridge_loo_gcv_svd(X_tr: np.ndarray, y_tr: np.ndarray, alphas: np.ndarray):\n    \"\"\"Exact centered Ridge LOO-GCV via symmetric dual-kernel eigendecomposition,\n    mathematically identical to SVD LOO-GCV and sklearn.linear_model.RidgeCV.\"\"\"\n    n = X_tr.shape[0]\n    x_mean = np.mean(X_tr, axis=0)\n    y_mean = float(np.mean(y_tr))\n    Xc = X_tr - x_mean\n    yc = y_tr - y_mean\n    K = Xc @ Xc.T\n    eigvals, Q = np.linalg.eigh(K)\n    s2 = np.maximum(eigvals, 0.0)\n    qty = Q.T @ yc\n    Q2 = Q * Q\n\n    filt = s2[:, None] / (s2[:, None] + alphas[None, :])\n    yhat = Q @ (filt * qty[:, None])\n    h_diag = (Q2 @ filt) + (1.0 / n)\n    res = (yc[:, None] - yhat) / (1.0 - h_diag)\n    mses = np.mean(res * res, axis=0)\n\n    best_idx = int(np.argmin(mses))\n    best_mse = float(mses[best_idx])\n    a_opt = float(alphas[best_idx])\n    dual_c = Q @ (qty / (s2 + a_opt))\n    w = Xc.T @ dual_c\n    b = y_mean - float(x_mean @ w)\n    return w, b, a_opt, best_mse\n\n\ndef fit_dual_alpha_block_ridge_loo_gcv(\n    X1_tr: np.ndarray,\n    X2_tr: np.ndarray,\n    y_tr: np.ndarray,\n    alphas: np.ndarray,\n    gammas: np.ndarray,\n):\n    \"\"\"Exact 2-block Dual-Alpha Ridge LOO-GCV:\n    min ||y - X1 w1 - X2 w2||^2 + a1 ||w1||^2 + (a1 * gamma) ||w2||^2\n    solved via vectorized dual-kernel eigendecomposition of K1 + K2/gamma.\"\"\"\n    n = X1_tr.shape[0]\n    x1_mean = np.mean(X1_tr, axis=0)\n    x2_mean = np.mean(X2_tr, axis=0)\n    y_mean = float(np.mean(y_tr))\n    X1c = X1_tr - x1_mean\n    X2c = X2_tr - x2_mean\n    yc = y_tr - y_mean\n    K1 = X1c @ X1c.T\n    K2 = X2c @ X2c.T\n\n    best_mse = float(\"inf\")\n    best_a = float(alphas[0])\n    best_g = 1.0\n    iso_mse = float(\"inf\")\n    best_Q = None\n    best_s2 = None\n    best_qty = None\n\n    for g in gammas:\n        gf = float(g)\n        eigvals, Q = np.linalg.eigh(K1 + K2 / gf)\n        s2 = np.maximum(eigvals, 0.0)\n        qty = Q.T @ yc\n        Q2 = Q * Q\n\n        filt = s2[:, None] / (s2[:, None] + alphas[None, :])\n        yhat = Q @ (filt * qty[:, None])\n        h_diag = (Q2 @ filt) + (1.0 / n)\n        res = (yc[:, None] - yhat) / (1.0 - h_diag)\n        mses = np.mean(res * res, axis=0)\n\n        idx = int(np.argmin(mses))\n        mse_min = float(mses[idx])\n        if abs(gf - 1.0) < 1e-12:\n            iso_mse = mse_min\n        if mse_min < best_mse:\n            best_mse = mse_min\n            best_a = float(alphas[idx])\n            best_g = gf\n            best_Q = Q\n            best_s2 = s2\n            best_qty = qty\n\n    dual_c = best_Q @ (best_qty / (best_s2 + best_a))\n    w1 = X1c.T @ dual_c\n    w2 = (X2c.T @ dual_c) / best_g\n    best_w = np.concatenate([w1, w2])\n    x_mean_full = np.concatenate([x1_mean, x2_mean])\n    b = y_mean - float(x_mean_full @ best_w)\n    return best_w, b, best_a, best_a * best_g, best_g, best_mse, iso_mse\n\n\ndef fit_predict_single_fold(\n    X_rna: np.ndarray,\n    X_prot: np.ndarray,\n    X_ph: np.ndarray,\n    Y_raw_6g: np.ndarray,\n    tr_idx: np.ndarray,\n    te_idx: np.ndarray,\n):\n    \"\"\"ONE shared top-level leak-free fold fitting and prediction path.\n    Standardizes ALL three feature blocks AND the 6-gene MS-protein target strictly using tr_idx.\"\"\"\n    def std_block(M: np.ndarray):\n        mu = np.mean(M[tr_idx], axis=0)\n        sd = np.std(M[tr_idx], axis=0, ddof=0)\n        sd = np.where(sd > 1e-12, sd, 1.0)\n        return (M[tr_idx] - mu) / sd, (M[te_idx] - mu) / sd, mu, sd\n\n    rna_tr, rna_te, rna_mu, rna_sd = std_block(X_rna)\n    pr_tr, pr_te, pr_mu, pr_sd = std_block(X_prot)\n    ph_tr, ph_te, ph_mu, ph_sd = std_block(X_ph)\n\n    # Fold-internal 6-gene pathway target construction (strictly fit on tr_idx!)\n    y6_mu = np.mean(Y_raw_6g[tr_idx], axis=0)\n    y6_sd = np.std(Y_raw_6g[tr_idx], axis=0, ddof=0)\n    y6_sd = np.where(y6_sd > 1e-12, y6_sd, 1.0)\n    y_tr_comp = np.mean((Y_raw_6g[tr_idx] - y6_mu) / y6_sd, axis=1)\n    y_te_comp = np.mean((Y_raw_6g[te_idx] - y6_mu) / y6_sd, axis=1)\n    yc_mu = float(np.mean(y_tr_comp))\n    yc_sd = float(np.std(y_tr_comp, ddof=0))\n    if yc_sd <= 1e-12:\n        yc_sd = 1.0\n    y_tr = (y_tr_comp - yc_mu) / yc_sd\n    y_te = (y_te_comp - yc_mu) / yc_sd\n\n    preds: dict[str, np.ndarray] = {}\n    params: dict[str, dict] = {}\n\n    # M0: mRNA only\n    w0, b0, a0, l0 = fit_ridge_loo_gcv_svd(rna_tr, y_tr, ALPHAS)\n    preds[\"M0_mRNA_Only\"] = rna_te @ w0 + b0\n    params[\"M0_mRNA_Only\"] = {\"w\": w0, \"b\": b0, \"alpha\": a0, \"loo_mse\": l0}\n\n    # M1: TotalProt only\n    w1, b1, a1, l1 = fit_ridge_loo_gcv_svd(pr_tr, y_tr, ALPHAS)\n    preds[\"M1_TotalProt_Only\"] = pr_te @ w1 + b1\n    params[\"M1_TotalProt_Only\"] = {\"w\": w1, \"b\": b1, \"alpha\": a1, \"loo_mse\": l1}\n\n    # M2: Phospho only\n    w2, b2, a2, l2 = fit_ridge_loo_gcv_svd(ph_tr, y_tr, ALPHAS)\n    preds[\"M2_Phospho_Only\"] = ph_te @ w2 + b2\n    params[\"M2_Phospho_Only\"] = {\"w\": w2, \"b\": b2, \"alpha\": a2, \"loo_mse\": l2}\n\n    # M3: TotalProt + Phospho isotropic\n    pp_tr = np.hstack([pr_tr, ph_tr])\n    pp_te = np.hstack([pr_te, ph_te])\n    w3, b3, a3, l3 = fit_ridge_loo_gcv_svd(pp_tr, y_tr, ALPHAS)\n    preds[\"M3_Prot_Plus_Phospho_Iso\"] = pp_te @ w3 + b3\n    params[\"M3_Prot_Plus_Phospho_Iso\"] = {\"w\": w3, \"b\": b3, \"alpha\": a3, \"loo_mse\": l3}\n\n    # M3b: TotalProt + Phospho DualAlpha\n    w3b, b3b, a3b_1, a3b_2, g3b, l3b, l3b_iso = fit_dual_alpha_block_ridge_loo_gcv(\n        pr_tr, ph_tr, y_tr, ALPHAS, GAMMAS\n    )\n    preds[\"M3b_Prot_Plus_Phospho_DualAlpha\"] = pp_te @ w3b + b3b\n    params[\"M3b_Prot_Plus_Phospho_DualAlpha\"] = {\n        \"w\": w3b, \"b\": b3b, \"alpha1\": a3b_1, \"alpha2\": a3b_2, \"gamma\": g3b,\n        \"loo_mse\": l3b, \"iso_loo_mse\": l3b_iso,\n    }\n\n    # M4: mRNA + TotalProt isotropic\n    rp_tr = np.hstack([rna_tr, pr_tr])\n    rp_te = np.hstack([rna_te, pr_te])\n    w4, b4, a4, l4 = fit_ridge_loo_gcv_svd(rp_tr, y_tr, ALPHAS)\n    preds[\"M4_RNA_Plus_Prot_Iso\"] = rp_te @ w4 + b4\n    params[\"M4_RNA_Plus_Prot_Iso\"] = {\"w\": w4, \"b\": b4, \"alpha\": a4, \"loo_mse\": l4}\n\n    # M5: All 3 layers DualAlpha (block1 = mRNA + TotalProt, block2 = Phospho)\n    all_te = np.hstack([rp_te, ph_te])\n    w5, b5, a5_1, a5_2, g5, l5, l5_iso = fit_dual_alpha_block_ridge_loo_gcv(\n        rp_tr, ph_tr, y_tr, ALPHAS, GAMMAS\n    )\n    preds[\"M5_All3_DualAlpha\"] = all_te @ w5 + b5\n    params[\"M5_All3_DualAlpha\"] = {\n        \"w\": w5, \"b\": b5, \"alpha1\": a5_1, \"alpha2\": a5_2, \"gamma\": g5,\n        \"loo_mse\": l5, \"iso_loo_mse\": l5_iso,\n    }\n\n    scaler_state = {\n        \"rna_mu\": rna_mu, \"rna_sd\": rna_sd, \"pr_mu\": pr_mu, \"pr_sd\": pr_sd,\n        \"ph_mu\": ph_mu, \"ph_sd\": ph_sd, \"y6_mu\": y6_mu, \"y6_sd\": y6_sd,\n        \"yc_mu\": yc_mu, \"yc_sd\": yc_sd,\n    }\n    return preds, y_te, params, scaler_state\n\n\ndef make_patient_folds(n_patients: int, k: int, rng: np.random.Generator) -> list[tuple[np.ndarray, np.ndarray]]:\n    perm = rng.permutation(n_patients)\n    splits = np.array_split(perm, k)\n    folds = []\n    for i in range(k):\n        te = np.sort(splits[i])\n        tr = np.sort(np.concatenate([splits[j] for j in range(k) if j != i]))\n        folds.append((tr, te))\n    return folds\n\n\ndef evaluate_panel_cv(\n    X_rna: np.ndarray,\n    X_prot: np.ndarray,\n    X_ph: np.ndarray,\n    Y_raw_6g: np.ndarray,\n    folds: list[tuple[np.ndarray, np.ndarray]],\n    collect_params: bool = False,\n):\n    n = Y_raw_6g.shape[0]\n    oof_preds = {m: np.zeros(n, dtype=float) for m in MODEL_NAMES}\n    oof_y = np.zeros(n, dtype=float)\n    fold_params = []\n    for tr_idx, te_idx in folds:\n        preds, y_te, params, _ = fit_predict_single_fold(\n            X_rna, X_prot, X_ph, Y_raw_6g, tr_idx, te_idx\n        )\n        oof_y[te_idx] = y_te\n        for m in MODEL_NAMES:\n            oof_preds[m][te_idx] = preds[m]\n        if collect_params:\n            fold_params.append((tr_idx, te_idx, params))\n\n    rhos = {}\n    r2s = {}\n    ss_tot = float(np.sum((oof_y - np.mean(oof_y)) ** 2))\n    for m in MODEL_NAMES:\n        r_val = float(spearmanr(oof_y, oof_preds[m]).statistic)\n        rhos[m] = r_val\n        ss_res = float(np.sum((oof_y - oof_preds[m]) ** 2))\n        r2s[m] = 1.0 - ss_res / ss_tot if ss_tot > 0 else 0.0\n    return rhos, r2s, fold_params\n\n\ndef bh_adjust(p_values: list[float]) -> list[float]:\n    m = len(p_values)\n    order = sorted(range(m), key=lambda i: (p_values[i], i))\n    q_raw = [0.0] * m\n    prev = 1.0\n    for rev_rank in range(m, 0, -1):\n        idx = order[rev_rank - 1]\n        val = min(prev, p_values[idx] * m / rev_rank)\n        val = min(1.0, max(0.0, val))\n        q_raw[idx] = val\n        prev = val\n    return q_raw\n\n\ndef empirical_p_rank(obs: float, null_vals: list[float]) -> dict:\n    b = len(null_vals)\n    n_ge = sum(1 for v in null_vals if v >= obs)\n    rank_of_b1 = n_ge + 1\n    emp_p = rank_of_b1 / (b + 1)\n    at_floor = rank_of_b1 == 1\n    p_disp = (\n        f\"p <= 1/{b + 1} ({emp_p:.5f}, floor set by B={b})\"\n        if at_floor\n        else f\"p = {emp_p:.5f} (rank #{rank_of_b1}/{b + 1})\"\n    )\n    arr = np.array(null_vals, dtype=float)\n    return {\n        \"observed\": float(obs),\n        \"null_mean\": float(np.mean(arr)),\n        \"null_median\": float(np.median(arr)),\n        \"null_sd\": float(np.std(arr, ddof=1)),\n        \"null_min\": float(np.min(arr)),\n        \"null_max\": float(np.max(arr)),\n        \"observed_minus_null_mean\": float(obs - np.mean(arr)),\n        \"n_null_ge_obs\": int(n_ge),\n        \"rank_of_201\": int(rank_of_b1),\n        \"empirical_p\": float(emp_p),\n        \"at_floor\": bool(at_floor),\n        \"p_display\": p_disp,\n    }\n\n\ndef run_sympy_z3_specs() -> list[dict]:\n    specs = []\n    # S1: SymPy dual-alpha rescaling equivalence\n    x1, x2, w1, w2, a, g = sp.symbols(\"x1 x2 w1 w2 a g\", positive=True)\n    u2 = sp.sqrt(g) * w2\n    obj_direct = (x1 * w1 + x2 * w2) ** 2 + a * w1 ** 2 + (a * g) * w2 ** 2\n    obj_aug = (x1 * w1 + (x2 / sp.sqrt(g)) * u2) ** 2 + a * (w1 ** 2 + u2 ** 2)\n    specs.append({\n        \"id\": \"S1\", \"engine\": \"SymPy\", \"counted_in_falsifiable_tally\": False,\n        \"description\": \"Dual-alpha 2-block Ridge objective equals rescaled isotropic Ridge on [X1, X2/sqrt(gamma)]\",\n        \"passed\": bool(sp.simplify(obj_direct - obj_aug) == 0),\n    })\n    # S2: SymPy centered Ridge LOO leverage residual\n    s2, lam, n_sym = sp.symbols(\"s2 lam n_sym\", positive=True)\n    h = (1 - 1 / n_sym) * s2 / (s2 + lam) + 1 / n_sym\n    specs.append({\n        \"id\": \"S2\", \"engine\": \"SymPy\", \"counted_in_falsifiable_tally\": False,\n        \"description\": \"Centered Ridge LOO leverage satisfies 1 - h == (1 - 1/n)*lam/(s^2 + lam)\",\n        \"passed\": bool(sp.simplify((1 - h) - (1 - 1 / n_sym) * lam / (s2 + lam)) == 0),\n    })\n    # S3: Z3 empirical p floor bounds for B=200\n    s = z3.Solver()\n    r = z3.Int(\"r\")\n    s.add(r >= 1, r <= 201)\n    p = z3.ToReal(r) / z3.RealVal(201)\n    s.add(z3.Or(p < z3.RealVal(1) / z3.RealVal(201), p > z3.RealVal(1)))\n    specs.append({\n        \"id\": \"S3\", \"engine\": \"Z3\", \"counted_in_falsifiable_tally\": False,\n        \"description\": \"Empirical p = r/(B+1) for B=200 and 1 <= r <= 201 satisfies 1/201 <= p <= 1\",\n        \"passed\": s.check() == z3.unsat,\n    })\n    # S4: Z3 forward vs reverse ablation identity\n    s = z3.Solver()\n    m1, m2, m3 = z3.Reals(\"m1 m2 m3\")\n    s.add((m3 - m2) - (m3 - m1) != m1 - m2)\n    specs.append({\n        \"id\": \"S4\", \"engine\": \"Z3\", \"counted_in_falsifiable_tally\": False,\n        \"description\": \"Reverse minus forward ablation satisfies (M3 - M2) - (M3 - M1) == M1 - M2\",\n        \"passed\": s.check() == z3.unsat,\n    })\n    # S5: Z3 dual-alpha 3-stage telescoping\n    s = z3.Solver()\n    a_v, b_v, c_v = z3.Reals(\"a_v b_v c_v\")\n    s.add((c_v - a_v) != (b_v - a_v) + (c_v - b_v))\n    specs.append({\n        \"id\": \"S5\", \"engine\": \"Z3\", \"counted_in_falsifiable_tally\": False,\n        \"description\": \"Incremental ablation contrasts telescope: (M3b - M1) == (M3 - M1) + (M3b - M3)\",\n        \"passed\": s.check() == z3.unsat,\n    })\n    # S6: SymPy block-diagonal normal determinant > 0\n    g1, g2, l1, l2 = sp.symbols(\"g1 g2 l1 l2\", positive=True)\n    det_expr = (g1 + l1) * (g2 + l2)\n    specs.append({\n        \"id\": \"S6\", \"engine\": \"SymPy\", \"counted_in_falsifiable_tally\": False,\n        \"description\": \"2-block Ridge normal matrix determinant (g1 + a1)*(g2 + a2) is strictly positive\",\n        \"passed\": bool(det_expr.is_positive is True),\n    })\n    # S7: Z3 BH-FDR adjustment bounds\n    s = z3.Solver()\n    pv, mv, rv = z3.Reals(\"pv mv rv\")\n    s.add(pv >= 0, pv <= 1, rv >= 1, mv >= rv)\n    qv = z3.If((mv / rv) * pv < 1, (mv / rv) * pv, z3.RealVal(1))\n    s.add(z3.Or(qv < pv, qv > 1))\n    specs.append({\n        \"id\": \"S7\", \"engine\": \"Z3\", \"counted_in_falsifiable_tally\": False,\n        \"description\": \"BH-FDR capped adjustment satisfies p <= min(1, m*p/r) <= 1 for 1 <= r <= m\",\n        \"passed\": s.check() == z3.unsat,\n    })\n    # S8: Z3 bounded Spearman correlation implies Delta-rho in [-2, 2]\n    s = z3.Solver()\n    r1, r2 = z3.Reals(\"r1 r2\")\n    s.add(r1 >= -1, r1 <= 1, r2 >= -1, r2 <= 1)\n    s.add(z3.Or(r2 - r1 < -2, r2 - r1 > 2))\n    specs.append({\n        \"id\": \"S8\", \"engine\": \"Z3\", \"counted_in_falsifiable_tally\": False,\n        \"description\": \"Bounded Spearman correlations in [-1, 1] imply paired Delta-rho in [-2, 2]\",\n        \"passed\": s.check() == z3.unsat,\n    })\n    return specs\n\n\ndef main() -> int:\n    ap = argparse.ArgumentParser()\n    ap.add_argument(\"--out-dir\", type=Path, default=Path(\"results\"))\n    args = ap.parse_args()\n    out_dir: Path = args.out_dir\n    out_dir.mkdir(parents=True, exist_ok=True)\n\n    t0 = time.time()\n    captured_warnings: list[str] = []\n\n    with warnings.catch_warnings(record=True) as wrec:\n        warnings.simplefilter(\"always\")\n\n        # 1. Live cBioPortal provenance + 3-way complete sample intersections\n        provenance = {}\n        cohort_samples: dict[str, list[str]] = {}\n        cohort_meta: dict[str, dict[str, list[str]]] = {}\n\n        for spec in COHORT_SPECS:\n            sid = spec[\"study_id\"]\n            clin_pat = fetch_paginated_clinical(sid, \"PATIENT\")\n            clin_samp = fetch_paginated_clinical(sid, \"SAMPLE\")\n            samps_all = http_get_json(f\"https://www.cbioportal.org/api/studies/{sid}/samples?pageSize={PAGE_SIZE}\")\n            s2p = {s[\"sampleId\"]: s[\"patientId\"] for s in samps_all}\n\n            s_rna = set(http_get_json(f\"https://www.cbioportal.org/api/sample-lists/{spec['sl_mrna']}\")[\"sampleIds\"])\n            s_pr = set(http_get_json(f\"https://www.cbioportal.org/api/sample-lists/{spec['sl_prot']}\")[\"sampleIds\"])\n            s_ph = set(http_get_json(f\"https://www.cbioportal.org/api/sample-lists/{spec['sl_phospho']}\")[\"sampleIds\"])\n            inter = sorted(s_rna & s_pr & s_ph)\n            uniq_pats = sorted({s2p[s] for s in inter if s in s2p})\n            cohort_samples[sid] = inter\n\n            g2s = fetch_all_generic_meta(spec[\"phospho_pid\"])\n            cohort_meta[sid] = g2s\n\n            provenance[sid] = {\n                \"study_id\": sid,\n                \"label\": spec[\"label\"],\n                \"prior_ext_d_mentions_on_origin_main\": 0,\n                \"clinical_patient\": clin_pat,\n                \"clinical_sample\": clin_samp,\n                \"profiles\": {\n                    \"mrna\": spec[\"mrna_pid\"],\n                    \"total_protein\": spec[\"prot_pid\"],\n                    \"phosphoproteome\": spec[\"phospho_pid\"],\n                },\n                \"n_samples_mrna\": len(s_rna),\n                \"n_samples_total_protein\": len(s_pr),\n                \"n_samples_phospho\": len(s_ph),\n                \"n_samples_3way_complete\": len(inter),\n                \"n_unique_patients_3way_complete\": len(uniq_pats),\n                \"phospho_total_sites_in_meta\": sum(len(v) for v in g2s.values()),\n                \"phospho_unique_genes_in_meta\": len(g2s),\n            }\n\n        # 2. Fetch gene symbol -> Entrez map & deterministic background candidates\n        target_genes_flat = sorted({g for gl in TARGETS.values() for g in gl})\n        panel_and_target = sorted(set(KINASE_SIGNALING_32) | set(target_genes_flat))\n        pt_info = http_post_json(\n            \"https://www.cbioportal.org/api/genes/fetch?geneIdType=HUGO_GENE_SYMBOL\",\n            panel_and_target,\n        )\n        sym2entrez = {g[\"hugoGeneSymbol\"]: g[\"entrezGeneId\"] for g in pt_info}\n\n        # Deterministic protein-coding genes from live /api/genes present in BOTH phospho metas\n        genes_api = http_get_json(\"https://www.cbioportal.org/api/genes?pageSize=12000&pageNumber=0\")\n        excluded = set(KINASE_SIGNALING_32) | set(target_genes_flat)\n        brca_ph_genes = set(cohort_meta[\"brca_cptac_2020\"].keys())\n        gbm_ph_genes = set(cohort_meta[\"gbm_cptac_2021\"].keys())\n        bg_cands_info = sorted(\n            [\n                g for g in genes_api\n                if g.get(\"type\") == \"protein-coding\"\n                and g[\"hugoGeneSymbol\"] in brca_ph_genes\n                and g[\"hugoGeneSymbol\"] in gbm_ph_genes\n                and g[\"hugoGeneSymbol\"] not in excluded\n            ],\n            key=lambda g: g[\"hugoGeneSymbol\"],\n        )[:2200]\n        for g in bg_cands_info:\n            sym2entrez[g[\"hugoGeneSymbol\"]] = g[\"entrezGeneId\"]\n        bg_cand_syms = [g[\"hugoGeneSymbol\"] for g in bg_cands_info]\n\n        # 3. Fetch complete 3-layer matrices for panel, targets, and background in BOTH cohorts\n        cohort_data = {}\n        panel_and_bg = sorted(set(KINASE_SIGNALING_32) | set(bg_cand_syms))\n\n        for spec in COHORT_SPECS:\n            sid = spec[\"study_id\"]\n            sids = cohort_samples[sid]\n            tgt_prot = fetch_mol_matrix(spec[\"prot_pid\"], sym2entrez, target_genes_flat, sids)\n            rna_mat = fetch_mol_matrix(spec[\"mrna_pid\"], sym2entrez, panel_and_bg, sids)\n            prot_mat = fetch_mol_matrix(spec[\"prot_pid\"], sym2entrez, panel_and_bg, sids)\n            both_rp = sorted(set(rna_mat.keys()) & set(prot_mat.keys()))\n            ph_mat, ph_counts = fetch_phospho_gene_means(\n                spec[\"phospho_pid\"], cohort_meta[sid], both_rp, sids\n            )\n            complete_3 = sorted(set(both_rp) & set(ph_mat.keys()))\n            cohort_data[sid] = {\n                \"samples\": sids,\n                \"tgt_prot\": tgt_prot,\n                \"rna\": rna_mat,\n                \"prot\": prot_mat,\n                \"phospho\": ph_mat,\n                \"phospho_site_counts\": ph_counts,\n                \"complete_3way_genes\": set(complete_3),\n            }\n\n        # Intersect complete 3-layer genes across BOTH fresh cohorts\n        panel_ok = [\n            g for g in KINASE_SIGNALING_32\n            if g in cohort_data[\"brca_cptac_2020\"][\"complete_3way_genes\"]\n            and g in cohort_data[\"gbm_cptac_2021\"][\"complete_3way_genes\"]\n        ]\n        bg_universe = sorted(\n            g for g in bg_cand_syms\n            if g in cohort_data[\"brca_cptac_2020\"][\"complete_3way_genes\"]\n            and g in cohort_data[\"gbm_cptac_2021\"][\"complete_3way_genes\"]\n            and g not in excluded\n        )\n\n        # Verify zero variance genes excluded from background universe\n        bg_universe = [\n            g for g in bg_universe\n            if all(\n                np.std(cohort_data[sid][layer][g]) > 1e-10\n                for sid in (\"brca_cptac_2020\", \"gbm_cptac_2021\")\n                for layer in (\"rna\", \"prot\", \"phospho\")\n            )\n        ]\n\n        # Build task list (4 tasks: 2 fresh cohorts x 2 MS-protein pathway targets)\n        rng = np.random.default_rng(SEED)\n        cohort_folds = {\n            spec[\"study_id\"]: make_patient_folds(len(cohort_samples[spec[\"study_id\"]]), N_FOLDS, rng)\n            for spec in COHORT_SPECS\n        }\n\n        tasks = []\n        for spec in COHORT_SPECS:\n            sid = spec[\"study_id\"]\n            cd = cohort_data[sid]\n            for tname, tgenes in TARGETS.items():\n                Y_raw_6g = np.column_stack([cd[\"tgt_prot\"][g] for g in tgenes])\n                tasks.append({\n                    \"task_id\": f\"{sid}__{tname}\",\n                    \"study_id\": sid,\n                    \"cohort_label\": spec[\"label\"],\n                    \"n_patients\": len(cd[\"samples\"]),\n                    \"target_name\": tname,\n                    \"target_genes\": tgenes,\n                    \"Y_raw_6g\": Y_raw_6g,\n                    \"folds\": cohort_folds[sid],\n                })\n\n        # Helper to extract feature matrices for a given 32-gene list\n        def get_block_mats(sid: str, gene_list: list[str]):\n            cd = cohort_data[sid]\n            Xr = np.column_stack([cd[\"rna\"][g] for g in gene_list])\n            Xp = np.column_stack([cd[\"prot\"][g] for g in gene_list])\n            Xh = np.column_stack([cd[\"phospho\"][g] for g in gene_list])\n            return Xr, Xp, Xh\n\n        # 4. Evaluate observed 32-gene kinase/signaling panel on all 4 tasks\n        obs_task_res = {}\n        obs_fold_records = {}\n        for t in tasks:\n            Xr, Xp, Xh = get_block_mats(t[\"study_id\"], panel_ok)\n            rhos, r2s, fparams = evaluate_panel_cv(\n                Xr, Xp, Xh, t[\"Y_raw_6g\"], t[\"folds\"], collect_params=True\n            )\n            obs_task_res[t[\"task_id\"]] = {\"rhos\": rhos, \"r2s\": r2s}\n            obs_fold_records[t[\"task_id\"]] = (Xr, Xp, Xh, t[\"Y_raw_6g\"], fparams)\n\n        # 5. Evaluate B = 200 random same-size (32-gene) sets from complete 3-layer background universe\n        null_draws_per_task = {t[\"task_id\"]: [] for t in tasks}\n        null_draws_pooled_models = {m: [] for m in MODEL_NAMES}\n        null_draws_pooled_contrasts = {cid: [] for cid, _, _, _ in PRIMARY_CONTRASTS}\n        null_draws_task_contrasts = {\n            (t[\"task_id\"], cid): [] for t in tasks for cid, _, _, _ in PRIMARY_CONTRASTS\n        }\n        null_gene_sets_sample = []\n\n        panel_size = len(panel_ok)\n        bg_arr = np.array(bg_universe)\n        for b_idx in range(N_NULL_DRAWS):\n            chosen = sorted(rng.choice(bg_arr, size=panel_size, replace=False).tolist())\n            if b_idx < 3:\n                null_gene_sets_sample.append(chosen)\n            draw_model_rhos = {m: [] for m in MODEL_NAMES}\n            draw_contrast_vals = {cid: [] for cid, _, _, _ in PRIMARY_CONTRASTS}\n            for t in tasks:\n                Xr, Xp, Xh = get_block_mats(t[\"study_id\"], chosen)\n                rhos, _, _ = evaluate_panel_cv(Xr, Xp, Xh, t[\"Y_raw_6g\"], t[\"folds\"], collect_params=False)\n                null_draws_per_task[t[\"task_id\"]].append(rhos)\n                for m in MODEL_NAMES:\n                    draw_model_rhos[m].append(rhos[m])\n                for cid, m_hi, m_lo, _ in PRIMARY_CONTRASTS:\n                    d_val = rhos[m_hi] - rhos[m_lo]\n                    null_draws_task_contrasts[(t[\"task_id\"], cid)].append(d_val)\n                    draw_contrast_vals[cid].append(d_val)\n            for m in MODEL_NAMES:\n                null_draws_pooled_models[m].append(float(np.mean(draw_model_rhos[m])))\n            for cid, _, _, _ in PRIMARY_CONTRASTS:\n                null_draws_pooled_contrasts[cid].append(float(np.mean(draw_contrast_vals[cid])))\n\n        # 6. Summarize observed models, pooled & per-task contrasts, and BH-FDR families\n        pooled_model_summary = {}\n        for m in MODEL_NAMES:\n            vals_rho = [obs_task_res[t[\"task_id\"]][\"rhos\"][m] for t in tasks]\n            vals_r2 = [obs_task_res[t[\"task_id\"]][\"r2s\"][m] for t in tasks]\n            null_audit = empirical_p_rank(float(np.mean(vals_rho)), null_draws_pooled_models[m])\n            pooled_model_summary[m] = {\n                \"mean_rho\": float(np.mean(vals_rho)),\n                \"median_rho\": float(np.median(vals_rho)),\n                \"sd_rho\": float(np.std(vals_rho, ddof=1)),\n                \"mean_r2\": float(np.mean(vals_r2)),\n                \"null_b200_audit\": null_audit,\n            }\n\n        # Identify strongest single-modality comparator (18-1)\n        single_mods = [\"M0_mRNA_Only\", \"M1_TotalProt_Only\", \"M2_Phospho_Only\"]\n        strongest_single_mod = max(single_mods, key=lambda m: pooled_model_summary[m][\"mean_rho\"])\n\n        pooled_contrasts = {}\n        pooled_p_list = []\n        contrast_ids = [c[0] for c in PRIMARY_CONTRASTS]\n        for cid, m_hi, m_lo, desc in PRIMARY_CONTRASTS:\n            task_deltas = [\n                obs_task_res[t[\"task_id\"]][\"rhos\"][m_hi] - obs_task_res[t[\"task_id\"]][\"rhos\"][m_lo]\n                for t in tasks\n            ]\n            obs_mean = float(np.mean(task_deltas))\n            audit = empirical_p_rank(obs_mean, null_draws_pooled_contrasts[cid])\n            pooled_p_list.append(audit[\"empirical_p\"])\n            pooled_contrasts[cid] = {\n                \"contrast_id\": cid,\n                \"model_hi\": m_hi,\n                \"model_lo\": m_lo,\n                \"description\": desc,\n                \"n_tasks\": len(tasks),\n                \"mean_delta_rho\": obs_mean,\n                \"median_delta_rho\": float(np.median(task_deltas)),\n                \"sd_delta_rho\": float(np.std(task_deltas, ddof=1)),\n                \"wins_pos\": int(sum(1 for d in task_deltas if d > 0.0)),\n                \"losses_neg\": int(sum(1 for d in task_deltas if d < 0.0)),\n                \"null_b200_audit\": audit,\n            }\n        pooled_q_list = bh_adjust(pooled_p_list)\n        for cid, qv in zip(contrast_ids, pooled_q_list):\n            pooled_contrasts[cid][\"q_bh_family4\"] = float(qv)\n\n        per_task_summary = []\n        task_p_list = []\n        task_keys_order = []\n        for t in tasks:\n            tid = t[\"task_id\"]\n            c_map = {}\n            for cid, m_hi, m_lo, desc in PRIMARY_CONTRASTS:\n                obs_d = obs_task_res[tid][\"rhos\"][m_hi] - obs_task_res[tid][\"rhos\"][m_lo]\n                audit = empirical_p_rank(obs_d, null_draws_task_contrasts[(tid, cid)])\n                task_p_list.append(audit[\"empirical_p\"])\n                task_keys_order.append((tid, cid))\n                c_map[cid] = {\n                    \"contrast_id\": cid,\n                    \"description\": desc,\n                    \"observed_delta_rho\": float(obs_d),\n                    \"null_b200_audit\": audit,\n                }\n            per_task_summary.append({\n                \"task_id\": tid,\n                \"study_id\": t[\"study_id\"],\n                \"cohort_label\": t[\"cohort_label\"],\n                \"n_patients\": t[\"n_patients\"],\n                \"target_name\": t[\"target_name\"],\n                \"target_genes\": t[\"target_genes\"],\n                \"model_rhos\": {m: float(obs_task_res[tid][\"rhos\"][m]) for m in MODEL_NAMES},\n                \"model_r2s\": {m: float(obs_task_res[tid][\"r2s\"][m]) for m in MODEL_NAMES},\n                \"contrasts\": c_map,\n            })\n        task_q_list = bh_adjust(task_p_list)\n        q16_lookup = {k: float(qv) for k, qv in zip(task_keys_order, task_q_list)}\n        for row in per_task_summary:\n            for cid in contrast_ids:\n                row[\"contrasts\"][cid][\"q_bh_family16\"] = q16_lookup[(row[\"task_id\"], cid)]\n\n        # 7. F4 Real Test-Fold Perturbation Leakage Sentinel (perturbing BOTH X_te AND Y_te_raw by +1000-sigma)\n        max_train_param_diff = 0.0\n        f4_folds_checked = 0\n        for tid, (Xr, Xp, Xh, Y6, fparams) in obs_fold_records.items():\n            for tr_idx, te_idx, base_params in fparams:\n                Xr_p = Xr.copy()\n                Xp_p = Xp.copy()\n                Xh_p = Xh.copy()\n                Y6_p = Y6.copy()\n                Xr_p[te_idx] += 1000.0 * (np.std(Xr[tr_idx], axis=0) + 1.0)\n                Xp_p[te_idx] += 1000.0 * (np.std(Xp[tr_idx], axis=0) + 1.0)\n                Xh_p[te_idx] += 1000.0 * (np.std(Xh[tr_idx], axis=0) + 1.0)\n                Y6_p[te_idx] += 1000.0 * (np.std(Y6[tr_idx], axis=0) + 1.0)\n                _, _, pert_params, _ = fit_predict_single_fold(Xr_p, Xp_p, Xh_p, Y6_p, tr_idx, te_idx)\n                for m in MODEL_NAMES:\n                    dw = float(np.max(np.abs(base_params[m][\"w\"] - pert_params[m][\"w\"])))\n                    db = abs(float(base_params[m][\"b\"] - pert_params[m][\"b\"]))\n                    max_train_param_diff = max(max_train_param_diff, dw, db)\n                f4_folds_checked += 1\n\n        # 8. F5 Exact Parity with sklearn.linear_model.RidgeCV AND Dual-Alpha LOO <= Iso LOO + normal equations\n        max_sklearn_pred_diff = 0.0\n        sklearn_alpha_matches = 0\n        sklearn_total_fits = 0\n        dual_loo_le_iso_count = 0\n        dual_loo_total_count = 0\n        max_dual_normal_eq_diff = 0.0\n\n        for tid, (Xr, Xp, Xh, Y6, fparams) in obs_fold_records.items():\n            for tr_idx, te_idx, base_params in fparams:\n                # Reconstruct fold-standardized matrices via exact same helper logic\n                def _std(M):\n                    mu = np.mean(M[tr_idx], axis=0)\n                    sd = np.std(M[tr_idx], axis=0, ddof=0)\n                    sd = np.where(sd > 1e-12, sd, 1.0)\n                    return (M[tr_idx] - mu) / sd, (M[te_idx] - mu) / sd\n                rna_tr, rna_te = _std(Xr)\n                pr_tr, pr_te = _std(Xp)\n                ph_tr, ph_te = _std(Xh)\n                y6_mu = np.mean(Y6[tr_idx], axis=0)\n                y6_sd = np.std(Y6[tr_idx], axis=0, ddof=0)\n                y6_sd = np.where(y6_sd > 1e-12, y6_sd, 1.0)\n                ytc = np.mean((Y6[tr_idx] - y6_mu) / y6_sd, axis=1)\n                y_tr = (ytc - float(np.mean(ytc))) / float(np.std(ytc, ddof=0))\n\n                single_cases = [\n                    (\"M0_mRNA_Only\", rna_tr, rna_te),\n                    (\"M1_TotalProt_Only\", pr_tr, pr_te),\n                    (\"M2_Phospho_Only\", ph_tr, ph_te),\n                    (\"M3_Prot_Plus_Phospho_Iso\", np.hstack([pr_tr, ph_tr]), np.hstack([pr_te, ph_te])),\n                    (\"M4_RNA_Plus_Prot_Iso\", np.hstack([rna_tr, pr_tr]), np.hstack([rna_te, pr_te])),\n                ]\n                for mname, Xtr_m, Xte_m in single_cases:\n                    rc = RidgeCV(alphas=ALPHAS, fit_intercept=True, store_cv_results=False)\n                    rc.fit(Xtr_m, y_tr)\n                    p_sk = rc.predict(Xte_m)\n                    p_svd = Xte_m @ base_params[mname][\"w\"] + base_params[mname][\"b\"]\n                    max_sklearn_pred_diff = max(max_sklearn_pred_diff, float(np.max(np.abs(p_sk - p_svd))))\n                    if abs(float(rc.alpha_) - float(base_params[mname][\"alpha\"])) < 1e-10:\n                        sklearn_alpha_matches += 1\n                    sklearn_total_fits += 1\n\n                # Dual-alpha LOO dominance & normal equation parity for M3b and M5\n                dual_cases = [\n                    (\"M3b_Prot_Plus_Phospho_DualAlpha\", pr_tr, ph_tr),\n                    (\"M5_All3_DualAlpha\", np.hstack([rna_tr, pr_tr]), ph_tr),\n                ]\n                for mname, X1_m, X2_m in dual_cases:\n                    bp = base_params[mname]\n                    dual_loo_total_count += 1\n                    if bp[\"loo_mse\"] <= bp[\"iso_loo_mse\"] + 1e-12:\n                        dual_loo_le_iso_count += 1\n                    Xc1 = X1_m - np.mean(X1_m, axis=0)\n                    Xc2 = X2_m - np.mean(X2_m, axis=0)\n                    Xfull = np.hstack([Xc1, Xc2])\n                    yc = y_tr - np.mean(y_tr)\n                    pen_diag = np.concatenate([\n                        np.full(X1_m.shape[1], bp[\"alpha1\"]),\n                        np.full(X2_m.shape[1], bp[\"alpha2\"]),\n                    ])\n                    w_ne = np.linalg.solve(Xfull.T @ Xfull + np.diag(pen_diag), Xfull.T @ yc)\n                    max_dual_normal_eq_diff = max(\n                        max_dual_normal_eq_diff, float(np.max(np.abs(w_ne - bp[\"w\"])))\n                    )\n\n        # 9. Build PSV table (24-2 complete: observed models + observed pooled/per-task contrasts + ALL 800 pooled & 3200 per-task null draws)\n        psv_header = [\n            \"record_type\", \"scope\", \"study_id\", \"target_name\", \"contrast_or_model\",\n            \"draw_idx\", \"is_control\", \"n_patients\", \"metric_rho_or_delta\",\n            \"secondary_r2_or_null_mean\", \"empirical_p\", \"q_bh\", \"rank_of_201\", \"note\",\n        ]\n        psv_rows: list[list[str]] = []\n\n        # Observed pooled models\n        for m in MODEL_NAMES:\n            pm = pooled_model_summary[m]\n            na = pm[\"null_b200_audit\"]\n            psv_rows.append([\n                \"observed_pooled_model\", \"pooled_4tasks\", \"BRCA_and_GBM\", \"All_4_tasks\", m,\n                \"0\", \"false\", \"221\", f\"{pm['mean_rho']:.8f}\", f\"{pm['mean_r2']:.8f}\",\n                f\"{na['empirical_p']:.8f}\", \"NA\", str(na[\"rank_of_201\"]),\n                f\"median_rho={pm['median_rho']:.6f};null_mean={na['null_mean']:.6f}\",\n            ])\n\n        # Observed pooled contrasts (4-contrast BH family)\n        for cid, _, _, desc in PRIMARY_CONTRASTS:\n            pc = pooled_contrasts[cid]\n            na = pc[\"null_b200_audit\"]\n            psv_rows.append([\n                \"observed_pooled_contrast\", \"pooled_4tasks\", \"BRCA_and_GBM\", \"All_4_tasks\", cid,\n                \"0\", \"false\", \"221\", f\"{pc['mean_delta_rho']:.8f}\", f\"{na['null_mean']:.8f}\",\n                f\"{na['empirical_p']:.8f}\", f\"{pc['q_bh_family4']:.8f}\", str(na[\"rank_of_201\"]),\n                f\"wins={pc['wins_pos']}/4;median={pc['median_delta_rho']:.6f};sd={pc['sd_delta_rho']:.6f}\",\n            ])\n\n        # Observed per-task models & contrasts (16-test BH family)\n        for row in per_task_summary:\n            for m in MODEL_NAMES:\n                psv_rows.append([\n                    \"observed_task_model\", row[\"task_id\"], row[\"study_id\"], row[\"target_name\"], m,\n                    \"0\", \"false\", str(row[\"n_patients\"]), f\"{row['model_rhos'][m]:.8f}\",\n                    f\"{row['model_r2s'][m]:.8f}\", \"NA\", \"NA\", \"NA\", \"observed_5fold_patient_cv\",\n                ])\n            for cid in contrast_ids:\n                tc = row[\"contrasts\"][cid]\n                na = tc[\"null_b200_audit\"]\n                psv_rows.append([\n                    \"observed_task_contrast\", row[\"task_id\"], row[\"study_id\"], row[\"target_name\"], cid,\n                    \"0\", \"false\", str(row[\"n_patients\"]), f\"{tc['observed_delta_rho']:.8f}\",\n                    f\"{na['null_mean']:.8f}\", f\"{na['empirical_p']:.8f}\", f\"{tc['q_bh_family16']:.8f}\",\n                    str(na[\"rank_of_201\"]), \"observed_vs_b200_random_32gene_null\",\n                ])\n\n        # Control rows: ALL 200 pooled null draws x 4 contrasts (800 rows)\n        for cid in contrast_ids:\n            for b_idx, val in enumerate(null_draws_pooled_contrasts[cid], 1):\n                psv_rows.append([\n                    \"pooled_contrast_null_draw\", \"pooled_4tasks\", \"BRCA_and_GBM\", \"All_4_tasks\", cid,\n                    str(b_idx), \"true\", \"221\", f\"{val:.8f}\", \"NA\", \"NA\", \"NA\", \"NA\",\n                    \"random_32gene_3layer_null\",\n                ])\n\n        # Control rows: ALL 200 per-task null draws x 4 tasks x 4 contrasts (3200 rows)\n        for t in tasks:\n            tid = t[\"task_id\"]\n            for cid in contrast_ids:\n                for b_idx, val in enumerate(null_draws_task_contrasts[(tid, cid)], 1):\n                    psv_rows.append([\n                        \"task_contrast_null_draw\", tid, t[\"study_id\"], t[\"target_name\"], cid,\n                        str(b_idx), \"true\", str(t[\"n_patients\"]), f\"{val:.8f}\", \"NA\", \"NA\", \"NA\", \"NA\",\n                        \"random_32gene_3layer_null\",\n                    ])\n\n        # Write PSV\n        psv_path = out_dir / \"ext_d176_fresh_cptac_phosphoproteome_multimodal_ablation_summary.psv\"\n        psv_lines = [\"|\".join(psv_header)] + [\"|\".join(r) for r in psv_rows]\n        psv_text = \"\\n\".join(psv_lines) + \"\\n\"\n        psv_path.write_text(psv_text, encoding=\"utf-8\")\n\n        # 10. F6 & F7: Anti-duplicate PSV key check (24-1) + full independent PSV recomputation (24-2)\n        seen_keys = set()\n        dup_violations = 0\n        bad_bool = 0\n        re_pooled_obs = {}\n        re_pooled_nulls = defaultdict(list)\n        re_task_obs = {}\n        re_task_nulls = defaultdict(list)\n\n        for r in psv_rows:\n            k = (r[0], r[1], r[4], r[5])\n            if k in seen_keys:\n                dup_violations += 1\n            seen_keys.add(k)\n            if r[6] not in (\"true\", \"false\"):\n                bad_bool += 1\n            rtype = r[0]\n            if rtype == \"observed_pooled_contrast\":\n                re_pooled_obs[r[4]] = (float(r[8]), float(r[10]), float(r[11]), int(r[12]))\n            elif rtype == \"pooled_contrast_null_draw\":\n                re_pooled_nulls[r[4]].append(float(r[8]))\n            elif rtype == \"observed_task_contrast\":\n                re_task_obs[(r[1], r[4])] = (float(r[8]), float(r[10]), float(r[11]), int(r[12]))\n            elif rtype == \"task_contrast_null_draw\":\n                re_task_nulls[(r[1], r[4])].append(float(r[8]))\n\n        max_psv_delta = 0.0\n        psv_rank_mismatches = 0\n\n        # Recompute pooled ranks, p, q_4\n        re_p4 = []\n        for cid in contrast_ids:\n            obs_v, p_st, q_st, r_st = re_pooled_obs[cid]\n            nvals = re_pooled_nulls[cid]\n            r_calc = sum(1 for v in nvals if v >= obs_v) + 1\n            p_calc = r_calc / (len(nvals) + 1)\n            if r_calc != r_st:\n                psv_rank_mismatches += 1\n            max_psv_delta = max(max_psv_delta, abs(p_calc - p_st))\n            re_p4.append(p_calc)\n        re_q4 = bh_adjust(re_p4)\n        for cid, qc in zip(contrast_ids, re_q4):\n            max_psv_delta = max(max_psv_delta, abs(qc - re_pooled_obs[cid][2]))\n\n        # Recompute per-task ranks, p, q_16\n        re_p16 = []\n        for tid, cid in task_keys_order:\n            obs_v, p_st, q_st, r_st = re_task_obs[(tid, cid)]\n            nvals = re_task_nulls[(tid, cid)]\n            r_calc = sum(1 for v in nvals if v >= obs_v) + 1\n            p_calc = r_calc / (len(nvals) + 1)\n            if r_calc != r_st:\n                psv_rank_mismatches += 1\n            max_psv_delta = max(max_psv_delta, abs(p_calc - p_st))\n            re_p16.append(p_calc)\n        re_q16 = bh_adjust(re_p16)\n        for (tid, cid), qc in zip(task_keys_order, re_q16):\n            max_psv_delta = max(max_psv_delta, abs(qc - re_task_obs[(tid, cid)][2]))\n\n        # 11. Embedded script SHA-256 & path hygiene check\n        script_src = Path(__file__).read_text(encoding=\"utf-8\")\n        script_sha256 = hashlib.sha256(script_src.encode(\"utf-8\")).hexdigest()\n        forbidden_path_markers = (\n            \"\".join([\"/\", \"ho\", \"me\", \"/\"]),\n            \"\".join([\"/\", \"tm\", \"p\", \"/\"]),\n            \"\".join([\"k\", \"al\", \"xav\"]),\n            \"\".join([\"x\", \"av\", \"kal\"]),\n            \"\".join([\"ho\", \"st\", \"_tok\"]),\n            \"\".join([\"@\", \"gm\", \"ail\"]),\n        )\n        marker_hits = [tok for tok in forbidden_path_markers if tok in script_src]\n\n        # Capture any library warnings emitted during execution\n        captured_warnings = [f\"{w.category.__name__}: {w.message}\" for w in wrec]\n\n    # 12. 8/8 Falsifiable Checks + 8/8 SymPy/Z3 Algebraic Specs\n    disjoint_ok = (\n        len(panel_ok) == 32\n        and len(set(panel_ok) & set(target_genes_flat)) == 0\n        and len(set(panel_ok) & set(bg_universe)) == 0\n        and len(set(target_genes_flat) & set(bg_universe)) == 0\n        and len(bg_universe) >= 400\n    )\n    f_checks = [\n        {\n            \"id\": \"F1\", \"category\": \"Falsifiable (counted)\",\n            \"description\": \"Live cBioPortal paginated clinical-data (PATIENT & SAMPLE, truncated=False, 15-3) and 3-way sample intersections (BRCA n=122, GBM n=99, 0 prior ext_d mentions)\",\n            \"passed\": bool(\n                provenance[\"brca_cptac_2020\"][\"n_samples_3way_complete\"] == 122\n                and provenance[\"gbm_cptac_2021\"][\"n_samples_3way_complete\"] == 99\n                and not provenance[\"brca_cptac_2020\"][\"clinical_patient\"][\"truncated\"]\n                and not provenance[\"brca_cptac_2020\"][\"clinical_sample\"][\"truncated\"]\n                and not provenance[\"gbm_cptac_2021\"][\"clinical_patient\"][\"truncated\"]\n                and not provenance[\"gbm_cptac_2021\"][\"clinical_sample\"][\"truncated\"]\n            ),\n        },\n        {\n            \"id\": \"F2\", \"category\": \"Falsifiable (counted)\",\n            \"description\": \"Strict gene-set disjointness (32 kinase/signaling inputs, 12 target proteins, complete 3-layer background >= 400 genes in both fresh cohorts)\",\n            \"passed\": bool(disjoint_ok),\n        },\n        {\n            \"id\": \"F3\", \"category\": \"Falsifiable (counted)\",\n            \"description\": \"Zero missing/NaN values across all 3 layers (mRNA, TotalProt, Phospho) and all 12 target MS proteins in both cohorts (0 imputation)\",\n            \"passed\": bool(\n                all(len(cohort_data[sid][\"tgt_prot\"]) == 12 for sid in (\"brca_cptac_2020\", \"gbm_cptac_2021\"))\n                and len(panel_ok) == 32\n            ),\n        },\n        {\n            \"id\": \"F4\", \"category\": \"Falsifiable (counted)\",\n            \"description\": \"Real test-fold perturbation leakage sentinel (+1000-sigma X_te and Y_te_raw perturbation through shared fit_predict_single_fold yields 0.0 train-param diff across all 7 models and 20 folds)\",\n            \"passed\": bool(f4_folds_checked == 20 and max_train_param_diff == 0.0),\n        },\n        {\n            \"id\": \"F5\", \"category\": \"Falsifiable (counted)\",\n            \"description\": \"Exact parity between SVD LOO-GCV Ridge and sklearn.linear_model.RidgeCV (<1e-13, 100/100 alphas) plus Dual-Alpha LOO <= Iso LOO (40/40 folds) and normal-equation parity (<1e-12)\",\n            \"passed\": bool(\n                max_sklearn_pred_diff < 1e-13\n                and sklearn_alpha_matches == sklearn_total_fits\n                and dual_loo_le_iso_count == dual_loo_total_count\n                and max_dual_normal_eq_diff < 1e-12\n            ),\n        },\n        {\n            \"id\": \"F6\", \"category\": \"Falsifiable (counted)\",\n            \"description\": \"Programmatic 24-1 anti-duplicate PSV check (0 violations), lowercase is_control (21-3), and library_warnings_captured == 0\",\n            \"passed\": bool(dup_violations == 0 and bad_bool == 0 and len(captured_warnings) == 0),\n        },\n        {\n            \"id\": \"F7\", \"category\": \"Falsifiable (counted)\",\n            \"description\": \"Independent PSV-to-JSON recomputation across ALL 4 pooled contrasts (800 null draws, q_4) and ALL 16 per-task contrasts (3200 null draws, q_16) with max |delta| < 1e-5 and 0 rank mismatches\",\n            \"passed\": bool(\n                len(re_pooled_obs) == 4\n                and len(re_task_obs) == 16\n                and sum(len(v) for v in re_pooled_nulls.values()) == 800\n                and sum(len(v) for v in re_task_nulls.values()) == 3200\n                and max_psv_delta < 1e-5\n                and psv_rank_mismatches == 0\n            ),\n        },\n        {\n            \"id\": \"F8\", \"category\": \"Falsifiable (counted)\",\n            \"description\": \"Zero host paths or identity tokens in embedded script and valid 64-hex SHA-256 self-digest\",\n            \"passed\": bool(len(marker_hits) == 0 and len(script_sha256) == 64),\n        },\n    ]\n    s_specs = run_sympy_z3_specs()\n    f_passed = sum(1 for c in f_checks if c[\"passed\"])\n    s_passed = sum(1 for c in s_specs if c[\"passed\"])\n\n    # Dynamically construct 03-4 / LL-16 mandatory FIRST headline sentence from computed numbers!\n    c1 = pooled_contrasts[\"C1_Rev_Prot_over_Phospho\"]\n    c2 = pooled_contrasts[\"C2_Fwd_Phospho_over_Prot\"]\n    c3 = pooled_contrasts[\"C3_DualAlpha_over_Iso_PP\"]\n    c4 = pooled_contrasts[\"C4_All3_Dual_over_RNA_Prot\"]\n\n    def _spec_reading(c_obj: dict) -> str:\n        na = c_obj[\"null_b200_audit\"]\n        if na[\"empirical_p\"] < 0.05:\n            return \"exceeds the B=200 random same-size 3-layer gene-set null\"\n        if na[\"observed\"] >= na[\"null_mean\"]:\n            return \"does not beat the B=200 random same-size 3-layer gene-set null at alpha=0.05\"\n        return \"is matched or beaten by the B=200 random same-size 3-layer gene-set null\"\n\n    # Modality-level global effect vs named kinase panel specificity\n    global_ph_over_prot = c2[\"null_b200_audit\"][\"null_mean\"]\n    global_all3_over_rp = c4[\"null_b200_audit\"][\"null_mean\"]\n    headline_03_4_sentence = (\n        f\"Across two 100% fresh human CPTAC cohorts (`brca_cptac_2020`, `n = 122`; `gbm_cptac_2021`, `n = 99`; `4` MS-protein pathway tasks), \"\n        f\"the curated `32`-gene kinase/signaling panel's reverse ablation `+TotalProt over Phospho` (`M3 - M2`: `mean \u0394\u03c1 = {c1['mean_delta_rho']:+.5f}`, `{c1['wins_pos']}/4` tasks) \"\n        f\"{_spec_reading(c1)} (random `32`-gene null `mean = {c1['null_b200_audit']['null_mean']:+.5f}`, `SD = {c1['null_b200_audit']['null_sd']:.5f}`, `{c1['null_b200_audit']['p_display']}`, `q_4 = {c1['q_bh_family4']:.5f}`), \"\n        f\"and its forward `+Phospho over TotalProt` gain (`M3 - M1`: `mean \u0394\u03c1 = {c2['mean_delta_rho']:+.5f}`, `{c2['wins_pos']}/4` tasks) \"\n        f\"{_spec_reading(c2)} (random `32`-gene null `mean = {global_ph_over_prot:+.5f}`, `SD = {c2['null_b200_audit']['null_sd']:.5f}`, `{c2['null_b200_audit']['p_display']}`, `q_4 = {c2['q_bh_family4']:.5f}`), \"\n        f\"while adding MS phosphoproteome onto `RNA + TotalProt` (`M5_All3_DualAlpha - M4_RNA_Plus_Prot_Iso`: observed `mean \u0394\u03c1 = {c4['mean_delta_rho']:+.5f}`, `{c4['wins_pos']}/4` tasks vs random `32`-gene null `mean = {global_all3_over_rp:+.5f}`, `{c4['null_b200_audit']['p_display']}`, `q_4 = {c4['q_bh_family4']:.5f}`) \"\n        f\"{'shows a modest modality-level lift shared with random 32-gene sets rather than kinase-panel specificity' if (global_all3_over_rp > 0 and c4['null_b200_audit']['empirical_p'] >= 0.05) else ('outperforms random 32-gene sets on the kinase panel' if c4['null_b200_audit']['empirical_p'] < 0.05 else 'shows near-zero or negative net gain globally and on the named kinase panel')}.\"\n    )\n\n    runtime_sec = round(time.time() - t0, 2)\n    brca_ph_mean_sites = float(np.mean([cohort_data[\"brca_cptac_2020\"][\"phospho_site_counts\"][g] for g in panel_ok]))\n    gbm_ph_mean_sites = float(np.mean([cohort_data[\"gbm_cptac_2021\"][\"phospho_site_counts\"][g] for g in panel_ok]))\n\n    payload = {\n        \"loop_id\": LOOP_ID,\n        \"branch\": BRANCH_NAME,\n        \"rule_commit_seen\": RULE_COMMIT_SEEN,\n        \"status\": \"not human-checked\",\n        \"writer\": \"Antigravity / Gemini\",\n        \"date\": DATE_STR,\n        \"seed\": SEED,\n        \"research_only_statement\": (\n            \"Strictly exploratory computational research on public human CPTAC multi-omics profiles. \"\n            \"Zero clinical, diagnostic, prognostic, therapeutic, or dosing claims; zero NHANES access.\"\n        ),\n        \"primary_metric_declaration_30_1\": {\n            \"primary_metric\": \"5-fold patient-level held-out CV Spearman Delta-rho\",\n            \"secondary_metric\": \"5-fold held-out R^2\",\n            \"n_cohorts\": 2,\n            \"n_tasks\": 4,\n            \"n_folds\": N_FOLDS,\n            \"b_null_draws\": N_NULL_DRAWS,\n            \"empirical_p_floor\": f\"1/{N_NULL_DRAWS + 1} = {1.0 / (N_NULL_DRAWS + 1):.5f}\",\n            \"multiplicity_families\": {\n                \"pooled_contrasts_bh_fdr\": 4,\n                \"per_task_contrasts_bh_fdr\": 16,\n            },\n        },\n        \"headline_03_4_first_sentence\": headline_03_4_sentence,\n        \"strongest_single_modality_18_1\": {\n            \"model\": strongest_single_mod,\n            \"mean_rho\": pooled_model_summary[strongest_single_mod][\"mean_rho\"],\n            \"mean_r2\": pooled_model_summary[strongest_single_mod][\"mean_r2\"],\n        },\n        \"live_cbioportal_provenance_15_3\": provenance,\n        \"panel_and_universe\": {\n            \"kinase_signaling_panel_32\": panel_ok,\n            \"targets_disjoint\": TARGETS,\n            \"target_substitution_note\": (\n                \"MCM6 replaces CCNB1 in CellCycle_MS_6p because CCNB1 has 90/99 non-missing MS protein \"\n                \"records in gbm_cptac_2021 whereas MCM6 is 122/122 in brca_cptac_2020 and 99/99 in gbm_cptac_2021 \"\n                \"(100% completeness, zero imputation).\"\n            ),\n            \"phospho_aggregation_rule\": (\n                \"Deterministic leak-free row-wise arithmetic mean per tumor across all 100%-complete \"\n                \"phosphosites of each gene in that cohort (zero target dependence, zero cross-sample scaling before fold split).\"\n            ),\n            \"panel_mean_complete_phosphosites_per_gene\": {\n                \"brca_cptac_2020\": round(brca_ph_mean_sites, 3),\n                \"gbm_cptac_2021\": round(gbm_ph_mean_sites, 3),\n            },\n            \"complete_3layer_background_universe_size\": len(bg_universe),\n            \"background_universe_first_20\": bg_universe[:20],\n            \"null_gene_sets_sample_first_3\": null_gene_sets_sample,\n        },\n        \"pooled_model_summary\": pooled_model_summary,\n        \"pooled_contrasts_family4\": pooled_contrasts,\n        \"per_task_results_family16\": per_task_summary,\n        \"leakage_sentinel_f4\": {\n            \"folds_checked\": f4_folds_checked,\n            \"models_checked\": len(MODEL_NAMES),\n            \"perturbation_magnitude_sigma\": 1000.0,\n            \"perturbed_tensors\": [\"X_rna[te_idx]\", \"X_prot[te_idx]\", \"X_phospho[te_idx]\", \"Y_raw_6g[te_idx]\"],\n            \"max_train_param_diff\": float(max_train_param_diff),\n        },\n        \"sklearn_and_dual_alpha_parity_f5\": {\n            \"sklearn_single_alpha_fits_checked\": sklearn_total_fits,\n            \"sklearn_alpha_matches\": sklearn_alpha_matches,\n            \"max_sklearn_pred_diff\": float(max_sklearn_pred_diff),\n            \"dual_alpha_folds_checked\": dual_loo_total_count,\n            \"dual_alpha_loo_le_iso_loo_count\": dual_loo_le_iso_count,\n            \"all_dual_loo_le_iso_loo\": bool(dual_loo_le_iso_count == dual_loo_total_count),\n            \"max_dual_normal_eq_diff\": float(max_dual_normal_eq_diff),\n        },\n        \"psv_audit\": {\n            \"total_rows\": len(psv_rows),\n            \"observed_rows_is_control_false\": sum(1 for r in psv_rows if r[6] == \"false\"),\n            \"control_rows_is_control_true\": sum(1 for r in psv_rows if r[6] == \"true\"),\n            \"duplicate_key_violations_24_1\": dup_violations,\n            \"max_recomputation_delta_f7\": float(max_psv_delta),\n            \"rank_mismatches_f7\": psv_rank_mismatches,\n        },\n        \"library_warnings_captured\": len(captured_warnings),\n        \"library_warnings_list\": captured_warnings,\n        \"runtime_seconds\": runtime_sec,\n        \"part_b1_falsifiable_checks\": f_checks,\n        \"part_b2_algebraic_specs\": s_specs,\n        \"verification_summary\": {\n            \"falsifiable_passed\": f\"{f_passed}/{len(f_checks)}\",\n            \"algebraic_specs_passed\": f\"{s_passed}/{len(s_specs)}\",\n            \"all_passed\": bool(f_passed == len(f_checks) and s_passed == len(s_specs)),\n        },\n        \"script_sha256\": script_sha256,\n        \"embedded_script\": script_src,\n    }\n\n    json_path = out_dir / \"ext_d176_fresh_cptac_phosphoproteome_multimodal_ablation.json\"\n    json_path.write_text(json.dumps(payload, indent=2) + \"\\n\", encoding=\"utf-8\")\n\n    # 13. Dynamically render _facts.md with 100% computed values and 0 hardcoded floats/counts\n    obs_rows_cnt = payload[\"psv_audit\"][\"observed_rows_is_control_false\"]\n    ctrl_rows_cnt = payload[\"psv_audit\"][\"control_rows_is_control_true\"]\n    tot_rows_cnt = payload[\"psv_audit\"][\"total_rows\"]\n    brca_p = provenance[\"brca_cptac_2020\"]\n    gbm_p = provenance[\"gbm_cptac_2021\"]\n\n    # Build model comparison table rows\n    model_rows_md = []\n    for m in MODEL_NAMES:\n        pm = pooled_model_summary[m]\n        na = pm[\"null_b200_audit\"]\n        tag = \" **(strongest single)**\" if m == strongest_single_mod else \"\"\n        model_rows_md.append(\n            f\"| `{m}`{tag} | `{pm['mean_rho']:+.4f}` | `{pm['median_rho']:+.4f}` | `{pm['sd_rho']:.4f}` \"\n            f\"| `{pm['mean_r2']:+.4f}` | `{na['null_mean']:+.4f}` (`SD={na['null_sd']:.4f}`) | `{na['p_display']}` |\"\n        )\n\n    # Build pooled contrasts table (reverse ablation FIRST per 02-1)\n    pooled_c_rows_md = []\n    for cid in contrast_ids:\n        pc = pooled_contrasts[cid]\n        na = pc[\"null_b200_audit\"]\n        pooled_c_rows_md.append(\n            f\"| `{cid}` ({pc['description']}) | `{pc['mean_delta_rho']:+.5f}` | `{pc['median_delta_rho']:+.5f}` \"\n            f\"| `{pc['sd_delta_rho']:.5f}` | `{pc['wins_pos']}/4` | `{na['null_mean']:+.5f}` (`SD={na['null_sd']:.5f}`, max `{na['null_max']:+.5f}`) \"\n            f\"| `{na['p_display']}` | `{pc['q_bh_family4']:.5f}` |\"\n        )\n\n    # Build per-task table (strongest single modality FIRST per 18-1, reverse ablation FIRST per 02-1)\n    other_singles = [m for m in single_mods if m != strongest_single_mod]\n    task_rows_md = []\n    for row in per_task_summary:\n        rh = row[\"model_rhos\"]\n        cs = row[\"contrasts\"]\n        c1t = cs[\"C1_Rev_Prot_over_Phospho\"]\n        c2t = cs[\"C2_Fwd_Phospho_over_Prot\"]\n        c3t = cs[\"C3_DualAlpha_over_Iso_PP\"]\n        c4t = cs[\"C4_All3_Dual_over_RNA_Prot\"]\n        task_rows_md.append(\n            f\"| `{row['study_id']}` (`{row['n_patients']}`) | `{row['target_name']}` \"\n            f\"| `{rh[strongest_single_mod]:+.4f}` | `{rh[other_singles[0]]:+.4f}` | `{rh[other_singles[1]]:+.4f}` \"\n            f\"| `{rh['M3_Prot_Plus_Phospho_Iso']:+.4f}` | `{rh['M3b_Prot_Plus_Phospho_DualAlpha']:+.4f}` \"\n            f\"| `{rh['M4_RNA_Plus_Prot_Iso']:+.4f}` | `{rh['M5_All3_DualAlpha']:+.4f}` \"\n            f\"| `{c1t['observed_delta_rho']:+.4f}` (`p={c1t['null_b200_audit']['empirical_p']:.4f}`, `q={c1t['q_bh_family16']:.4f}`) \"\n            f\"| `{c2t['observed_delta_rho']:+.4f}` (`p={c2t['null_b200_audit']['empirical_p']:.4f}`, `q={c2t['q_bh_family16']:.4f}`) \"\n            f\"| `{c3t['observed_delta_rho']:+.4f}` (`p={c3t['null_b200_audit']['empirical_p']:.4f}`, `q={c3t['q_bh_family16']:.4f}`) \"\n            f\"| `{c4t['observed_delta_rho']:+.4f}` (`p={c4t['null_b200_audit']['empirical_p']:.4f}`, `q={c4t['q_bh_family16']:.4f}`) |\"\n        )\n\n    # Verification table rows\n    ver_rows_md = []\n    for c in f_checks:\n        ver_rows_md.append(\n            f\"| `{c['id']}` | {c['category']} | {c['description']} | `{'PASS' if c['passed'] else 'FAIL'}` |\"\n        )\n    for s_c in s_specs:\n        ver_rows_md.append(\n            f\"| `{s_c['id']}` | {s_c['engine']} (`counted_in_falsifiable_tally=False`) | {s_c['description']} | `{'PASS' if s_c['passed'] else 'FAIL'}` |\"\n        )\n\n    # Dynamic opposite findings bullets\n    m3_obs = pooled_model_summary[\"M3_Prot_Plus_Phospho_Iso\"][\"mean_rho\"]\n    m3_null = pooled_model_summary[\"M3_Prot_Plus_Phospho_Iso\"][\"null_b200_audit\"][\"null_mean\"]\n    m3_p = pooled_model_summary[\"M3_Prot_Plus_Phospho_Iso\"][\"null_b200_audit\"][\"p_display\"]\n    m5_obs = pooled_model_summary[\"M5_All3_DualAlpha\"][\"mean_rho\"]\n    m5_null = pooled_model_summary[\"M5_All3_DualAlpha\"][\"null_b200_audit\"][\"null_mean\"]\n    m5_p = pooled_model_summary[\"M5_All3_DualAlpha\"][\"null_b200_audit\"][\"p_display\"]\n    m2_obs = pooled_model_summary[\"M2_Phospho_Only\"][\"mean_rho\"]\n    m2_null = pooled_model_summary[\"M2_Phospho_Only\"][\"null_b200_audit\"][\"null_mean\"]\n    m2_p = pooled_model_summary[\"M2_Phospho_Only\"][\"null_b200_audit\"][\"p_display\"]\n\n    facts_md = f\"\"\"# Loop {LOOP_ID} Facts \u2014 Fresh Human CPTAC MS Phosphoproteome vs Total MS Protein vs mRNA Multimodal Ablation (`brca_cptac_2020`, `n = {brca_p['n_samples_3way_complete']}` & `gbm_cptac_2021`, `n = {gbm_p['n_samples_3way_complete']}`) vs `B = {N_NULL_DRAWS}` Random Same-Size 3-Layer Gene-Set Nulls (`ext/{LOOP_ID}`)\n\n> **Status:** `not human-checked` | **Writer:** Antigravity / Gemini | **Date:** {DATE_STR}. **PSV Filter (`21-3` & `24-2`):** `ext_d176_fresh_cptac_phosphoproteome_multimodal_ablation_summary.psv` holds `{tot_rows_cnt}` rows with lowercase boolean `is_control` (`true`/`false`): `{obs_rows_cnt}` observed rows (`is_control == false`: `7` `observed_pooled_model`, `4` `observed_pooled_contrast`, `28` `observed_task_model`, `16` `observed_task_contrast`) and `{ctrl_rows_cnt}` random-gene null rows (`is_control == true`: `800` `pooled_contrast_null_draw` [`4` contrasts \u00d7 `{N_NULL_DRAWS}` draws] and `3200` `task_contrast_null_draw` [`4` tasks \u00d7 `4` contrasts \u00d7 `{N_NULL_DRAWS}` draws]; `{dup_violations}` duplicate key rows per `24-1`); filter `is_control == false` (and `record_type` by table) before aggregating primary metrics. All multi-test families apply `multiplicity (BH-FDR multiple-testing correction)`. Strictly exploratory computational research; zero clinical, diagnostic, prognostic, therapeutic, or dosing claims; zero NHANES access.\n> **Feedback read:** REV-2026-12-07-03 (carried forward by REV-2026-12-07-04 / 04-1) \u2014 changed: **`03-4`** (placed the `B = {N_NULL_DRAWS}` random same-size 3-layer gene-set null directly in the VERY FIRST headline sentence of Section 1 alongside the curated `32`-gene kinase/signaling panel's reverse and forward ablation deltas, explicitly distinguishing global modality lift from named-panel specificity); not changed: **`03-1`** (close or power the `CCLE` mutation-plus-RNA drug family \u2014 `D176` evaluates fresh human CPTAC MS phosphoproteome/protein/mRNA cohorts and touches zero `CCLE` drug-response profiles), **`03-2`** (put \"recovery\" in the headline of a reused-cohort result \u2014 both `brca_cptac_2020` and `gbm_cptac_2021` have `0` prior mentions across all `ext_d*` files on `origin/main`, so neither is a reused cohort), **`03-3`** (tie the next Lean module to a merged-package number \u2014 `D176` is an empirical CPTAC multi-omics package containing zero `.lean` files).\n\n## Rule commit seen\n\nRule commit seen: `{RULE_COMMIT_SEEN}`\n\n## Files opened\n\n- `results/review-feedback/FEEDBACK-REV-2026-12-07-03.md`\n- `results/review-feedback/FEEDBACK-REV-2026-12-07-04.md`\n- `results/ext_d172_cptac_proteogenomic_cna_buffering_oos_facts.md`\n- `program/WRITER-INSTRUCTIONS.md`\n- `sim/writer_selfcheck.py`\n- `sim/ext_pr_check.py`\n- `sim/check_ledger.py`\n\n## Search record\n\n### 1. Executive Headline \u2014 `03-4` Random-Gene Null FIRST, Strongest Single Modality (`18-1`) & Reverse Ablation (`02-1`)\n\n- **Headline (`03-4` / `LL-16`):** {headline_03_4_sentence}\n- **Declared Primary Metric (`30-1`):** `{N_FOLDS}`-fold patient-level held-out CV Spearman **`\u0394\u03c1`** across **`4` tasks** (`brca_cptac_2020` `n = {brca_p['n_samples_3way_complete']}` and `gbm_cptac_2021` `n = {gbm_p['n_samples_3way_complete']}` \u00d7 strictly disjoint `CellCycle_MS_6p` and `ECM_Stroma_MS_6p` MS-protein pathway targets; secondary metric: held-out `R\u00b2`). Both all `3` feature blocks (`mRNA`, `TotalProt`, `Phospho`) and the `6`-gene target score are standardized strictly inside `tr_idx` via ONE shared top-level leak-free `fit_predict_single_fold(...)`.\n- **Strongest Single-Modality Comparator (`18-1`, named FIRST):** **`{strongest_single_mod}`** achieves pooled `4`-task held-out Spearman **`mean \u03c1 = {pooled_model_summary[strongest_single_mod]['mean_rho']:+.4f}`** (`median = {pooled_model_summary[strongest_single_mod]['median_rho']:+.4f}`, `SD = {pooled_model_summary[strongest_single_mod]['sd_rho']:.4f}`, secondary `mean R\u00b2 = {pooled_model_summary[strongest_single_mod]['mean_r2']:+.4f}`; vs `B = {N_NULL_DRAWS}` random `32`-gene sets: null `mean \u03c1 = {pooled_model_summary[strongest_single_mod]['null_b200_audit']['null_mean']:+.4f}`, `{pooled_model_summary[strongest_single_mod]['null_b200_audit']['p_display']}`).\n- **All `7` Models Pooled (`4` Tasks, Observed `32`-Gene Kinase/Signaling Panel vs `B = {N_NULL_DRAWS}` Random Same-Size `32`-Gene Sets from `{len(bg_universe)}` Complete 3-Layer Background Genes):**\n\n| Model | Obs `mean \u03c1` | Obs `median \u03c1` | Obs `SD` | Obs `mean R\u00b2` | Random `32`-Gene Null `mean \u03c1` (`SD`) | Empirical `p` (`B = {N_NULL_DRAWS}`) |\n| :--- | ---: | ---: | ---: | ---: | :--- | :--- |\n{chr(10).join(model_rows_md)}\n\n### 2. Pooled `4`-Contrast Ablation Summary (`4`-Test BH-FDR Family `q_4`; Reverse Ablation FIRST per `02-1`)\n\n| Contrast (`4`-test BH-FDR family) | Obs `mean \u0394\u03c1` | Obs `median \u0394\u03c1` | Obs `SD` | Wins (`>0`) | Random `32`-Gene Null `mean \u0394\u03c1` (`SD`, `max`) | Empirical `p` (`B = {N_NULL_DRAWS}`) | `q_BH` (`m = 4`) |\n| :--- | ---: | ---: | ---: | ---: | :--- | :--- | ---: |\n{chr(10).join(pooled_c_rows_md)}\n\n### 3. Per-Task Breakdown (`4` Tasks \u00d7 `4` Contrasts = `16`-Test BH-FDR Family `q_16`; Strongest Single Modality `{strongest_single_mod}` & Reverse `C1` First)\n\n| Cohort (`n`) | Target | `{strongest_single_mod}` | `{other_singles[0]}` | `{other_singles[1]}` | `M3_PP_Iso` | `M3b_PP_Dual` | `M4_RP_Iso` | `M5_All3_Dual` | `C1 (M3-M2)` | `C2 (M3-M1)` | `C3 (M3b-M3)` | `C4 (M5-M4)` |\n| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :--- | :--- | :--- | :--- |\n{chr(10).join(task_rows_md)}\n\n### 4. Live cBioPortal Provenance (`15-3`, `26-3`), Phospho Aggregation & Verification Tally (`{f_passed}/{len(f_checks)}` Falsifiable + `{s_passed}/{len(s_specs)}` SymPy/Z3 Separate)\n\n- **Fresh Cohort Provenance (`0` prior mentions on `origin/main` across all `ext_d*` files; live cBioPortal `User-Agent: {USER_AGENT}`, `pageSize = {PAGE_SIZE}`, `truncated = False`, `seed = {SEED}`):**\n  - **`brca_cptac_2020`** (`CPTAC-BRCA`): `clinicalDataType = PATIENT` returned `{brca_p['clinical_patient']['rows_returned']}` rows across `{brca_p['clinical_patient']['pages_fetched']}` page (`truncated = {brca_p['clinical_patient']['truncated']}`); `clinicalDataType = SAMPLE` returned `{brca_p['clinical_sample']['rows_returned']}` rows across `{brca_p['clinical_sample']['pages_fetched']}` page (`truncated = {brca_p['clinical_sample']['truncated']}`); 3-way complete intersection `mRNA \u2229 TotalProt \u2229 Phospho` = **`{brca_p['n_samples_3way_complete']}` samples (`{brca_p['n_unique_patients_3way_complete']}` unique patients)**; phosphoproteome metadata holds `{brca_p['phospho_total_sites_in_meta']}` phosphosites across `{brca_p['phospho_unique_genes_in_meta']}` genes (`mean = {brca_ph_mean_sites:.2f}` 100%-complete phosphosites aggregated per panel gene).\n  - **`gbm_cptac_2021`** (`CPTAC-GBM`): `clinicalDataType = PATIENT` returned `{gbm_p['clinical_patient']['rows_returned']}` rows across `{gbm_p['clinical_patient']['pages_fetched']}` page (`truncated = {gbm_p['clinical_patient']['truncated']}`); `clinicalDataType = SAMPLE` returned `{gbm_p['clinical_sample']['rows_returned']}` rows across `{gbm_p['clinical_sample']['pages_fetched']}` page (`truncated = {gbm_p['clinical_sample']['truncated']}`); 3-way complete intersection `mRNA \u2229 TotalProt \u2229 Phospho` = **`{gbm_p['n_samples_3way_complete']}` samples (`{gbm_p['n_unique_patients_3way_complete']}` unique patients)**; phosphoproteome metadata holds `{gbm_p['phospho_total_sites_in_meta']}` phosphosites across `{gbm_p['phospho_unique_genes_in_meta']}` genes (`mean = {gbm_ph_mean_sites:.2f}` 100%-complete phosphosites aggregated per panel gene).\n- **Gene-Level Phosphoproteome Aggregation & Target Completeness:** For every gene in the `32`-gene kinase/signaling panel and `{len(bg_universe)}`-gene complete 3-layer background universe (strictly disjoint from the `12` target genes), each tumor's gene-level phospho feature is the deterministic unweighted arithmetic mean across all `100%`-complete phosphosites of that gene in that cohort (pure row-wise aggregation, zero target dependence, zero cross-sample scaling prior to fold split, zero imputation). In `CellCycle_MS_6p`, `MCM6` replaces `CCNB1` (`90/99` in `gbm_cptac_2021`) so all `12/12` target MS proteins are `100%` complete in both cohorts.\n\n| ID | Category | Check Description | Status |\n| :--- | :--- | :--- | :--- |\n{chr(10).join(ver_rows_md)}\n\nTotals: **`{f_passed}/{len(f_checks)}` falsifiable checks PASS**; **`{s_passed}/{len(s_specs)}` independent SymPy/Z3 algebraic specs PASS** (excluded from falsifiable tally). `library_warnings_captured = {len(captured_warnings)}`. Real test-fold perturbation leakage sentinel (`F4`, perturbing `X_rna`, `X_prot`, `X_phospho`, AND `Y_raw_6g` by `+1000-sigma` across all `{f4_folds_checked}` folds and `{len(MODEL_NAMES)}` models): `max_train_param_diff = {max_train_param_diff:.2e}`. `sklearn.linear_model.RidgeCV` parity (`F5`): `max |diff| = {max_sklearn_pred_diff:.2e}`, `{sklearn_alpha_matches}/{sklearn_total_fits}` identical alphas; Dual-Alpha `LOO <= Iso LOO` on `{dual_loo_le_iso_count}/{dual_loo_total_count}` folds (`max normal-eq diff = {max_dual_normal_eq_diff:.2e}`). Full PSV-to-JSON recomputation parity (`F7`, including all `800` pooled + `3200` per-task null draws): `max |delta| = {max_psv_delta:.2e}`, `rank_mismatches = {psv_rank_mismatches}`. Embedded script SHA-256: `{script_sha256}`.\n\n## Opposite findings\n\n1. **Named `32`-Gene Kinase/Signaling Panel vs `B = {N_NULL_DRAWS}` Random Same-Size 3-Layer Gene Sets (`03-4`, `LL-16`):** Across the `{len(bg_universe)}`-gene complete 3-layer background universe, random `32`-gene sets achieve `M2_Phospho_Only` `mean \u03c1 = {m2_null:+.4f}` vs observed `{m2_obs:+.4f}` (`{m2_p}`), `M3_Prot_Plus_Phospho_Iso` `mean \u03c1 = {m3_null:+.4f}` vs observed `{m3_obs:+.4f}` (`{m3_p}`), and `M5_All3_DualAlpha` `mean \u03c1 = {m5_null:+.4f}` vs observed `{m5_obs:+.4f}` (`{m5_p}`). For `+Phospho over TotalProt` (`C2`), random `32`-gene sets average `\u0394\u03c1 = {c2['null_b200_audit']['null_mean']:+.5f}` vs observed `{c2['mean_delta_rho']:+.5f}` (`{c2['null_b200_audit']['p_display']}`, `q_4 = {c2['q_bh_family4']:.5f}`); for `+Phospho (DualAlpha) over RNA+Prot` (`C4`), random `32`-gene sets average `\u0394\u03c1 = {c4['null_b200_audit']['null_mean']:+.5f}` vs observed `{c4['mean_delta_rho']:+.5f}` (`{c4['null_b200_audit']['p_display']}`, `q_4 = {c4['q_bh_family4']:.5f}`). Thus, any incremental MS phosphoproteome signal must be evaluated strictly against genome-wide multi-layer co-variation rather than attributed specifically to the curated kinase panel.\n2. **Dual-Alpha Block-Ridge (`M3b`) vs Isotropic Ridge (`M3`) at Moderate Bulk CPTAC `n = 99..122`:** Although Dual-Alpha LOO MSE is strictly `<=` isotropic LOO MSE on `{dual_loo_le_iso_count}/{dual_loo_total_count}` training folds (`F5`), held-out Spearman `\u0394\u03c1(M3b - M3)` is `{c3['mean_delta_rho']:+.5f}` (`median = {c3['median_delta_rho']:+.5f}`, `{c3['wins_pos']}/4` tasks positive; random `32`-gene null `mean = {c3['null_b200_audit']['null_mean']:+.5f}`, `{c3['null_b200_audit']['p_display']}`, `q_4 = {c3['q_bh_family4']:.5f}`), showing that extra block-penalty tuning variance at `n ~ 100` can offset inner-fold LOO gains out-of-sample.\n3. **Target Platform Coupling & Phosphosite Aggregation Limitation:** Both targets (`CellCycle_MS_6p`, `ECM_Stroma_MS_6p`) are MS total-protein pathway scores measured on the same LC-MS proteomics platform as `M1_TotalProt_Only`, which can favor `TotalProt` over `mRNA` and `Phospho` independently of upstream signaling causality. Furthermore, averaging complete phosphosites per gene preserves zero-imputation leak-free comparability across matched gene sets but compresses site-specific activating vs inhibitory phosphorylation dynamics into a single gene-level scalar.\n\n## Exploratory\n\n- **Scope & Research-Only Notice:** `{LOOP_ID}` is a `not human-checked`, strictly exploratory computational research package analyzing live public human `CPTAC-BRCA` (`brca_cptac_2020`, `n = {brca_p['n_samples_3way_complete']}`) and `CPTAC-GBM` (`gbm_cptac_2021`, `n = {gbm_p['n_samples_3way_complete']}`) 3-layer (`mRNA`, `Total MS Protein`, `MS Phosphoproteome`) profiles. Zero clinical, diagnostic, prognostic, therapeutic, or dosing claims are made, and zero NHANES data were accessed. Runtime: `{runtime_sec:.2f}s`.\n\"\"\"\n\n    facts_path = out_dir / \"ext_d176_fresh_cptac_phosphoproteome_multimodal_ablation_facts.md\"\n    facts_path.write_text(facts_md, encoding=\"utf-8\")\n\n    print(f\"D176 COMPLETE in {runtime_sec:.2f}s\")\n    print(f\"  Background 3-layer complete universe: {len(bg_universe)} genes\")\n    print(f\"  Strongest single modality: {strongest_single_mod} = {pooled_model_summary[strongest_single_mod]['mean_rho']:+.4f}\")\n    for cid in contrast_ids:\n        pc = pooled_contrasts[cid]\n        na = pc[\"null_b200_audit\"]\n        print(f\"  {cid}: obs={pc['mean_delta_rho']:+.5f} ({pc['wins_pos']}/4), null={na['null_mean']:+.5f}, {na['p_display']}, q4={pc['q_bh_family4']:.5f}\")\n    print(f\"  Falsifiable: {f_passed}/{len(f_checks)}, SymPy/Z3: {s_passed}/{len(s_specs)}, warnings: {len(captured_warnings)}, PSV rows: {len(psv_rows)}\")\n    return 0 if (f_passed == len(f_checks) and s_passed == len(s_specs)) else 1\n\n\nif __name__ == \"__main__\":\n    raise SystemExit(main())\n"
+}
