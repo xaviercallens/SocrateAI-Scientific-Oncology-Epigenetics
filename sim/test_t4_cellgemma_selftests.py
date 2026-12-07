@@ -28,6 +28,7 @@ MODULES = [
     ("t4_cellgemma_confirm.py", "CONFIRM SELF-TEST"),
     ("cellgemma_signature_bank.py", "SIGNATURE BANK SELF-TEST"),
     ("orgagemma_v2.py", "ORGAGEMMA V2 SELF-TEST"),
+    ("orgacell_cellgemma_bridge.py", "BRIDGE SELF-TEST"),
 ]
 
 
