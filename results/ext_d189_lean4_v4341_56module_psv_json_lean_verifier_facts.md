@@ -130,3 +130,7 @@
 ## Exploratory
 
 - All outputs in `ext_d189_lean4_v4341_56module_psv_json_lean_verifier.*` are `not human-checked` research-only abstract mathematical formalization artifacts (`56` modules, `930` cumulative public theorems and lemmas, `308` cumulative public definitions, unpatched `v4.34.1` `54/56` PASS, with 2 compat patches `v4.34.1` `56/56` PASS, mechanical `10-3` two-stage verifier `48/48` PSV->JSON + `211/211` JSON->Lean, `psv_row_count = 339`, build runtime `160.80s`). Zero clinical, diagnostic, prognostic, therapeutic, or dosing claims; zero NHANES access.
+
+## Corrections after review
+
+Round REV-2026-12-07-12 reconstructed 56 modules with the package script (hash matches, patches applied in place 2/2) and compiled them in dependency order on leanprover/lean4:v4.34.1: 56/56 exit 0, no sorry; the 20 module-56 theorems depend on the three standard axioms (18) or on none (2). I read the embedded verifier (git show read-only, file reads, one JSON write) and ran it: Stage 1 PSV to JSON 48/48, Stage 2 JSON to Lean 211/211 (M54 47, M55 83, M56 81). I separately recomputed the D182 to D184 values from their PSV rows in the previous round. Reading: this closes instruction 10-3 for six packages only (D178-D184), and the tolerances are set per row by the writer; the compile uses the two compatibility patches that are not applied to lean/ on main.
