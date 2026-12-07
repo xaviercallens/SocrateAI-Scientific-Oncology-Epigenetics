@@ -39,6 +39,7 @@ MODULES = [
     ("t4_cellgemma_hepg2.py", "HEPG2 SELF-TEST"),
     ("gene_modules.py", "GENE MODULES SELF-TEST"),
     ("orgacell_modules_preflight.py", "MODULES PREFLIGHT SELF-TEST"),
+    ("orgacell_modules_run.py", "MODULES RUN SELF-TEST"),
 ]
 
 
