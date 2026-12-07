@@ -234,3 +234,7 @@ Il n'existe pas de données spatiales de sang liquide ni de greffe de K562 ; la 
 - Préflight du test sur tissu : premier lancement arrêté par le garde-mémoire, aucun monde terminé. Cause : 200 copies complètes des signatures par coupe, environ 5 Go par monde. Corrigé (indices au lieu de copies, 0,95 Go par monde, mêmes nombres à l'auto-test). La relance attend le mot du propriétaire.
 
 **Licences et limites.** GEO n'affiche pas de licence explicite pour GSE269875 et GSE332563 (usage local, rien n'est redistribué). scPerturb et Zenodo : CC BY 4.0. HGNC : CC0. Les prédictions de CellGemma portent sur des données très probablement vues à l'entraînement. Les coupes de moelle sont pauvres (environ 420 à 790 gènes par point). Aucune affirmation clinique.
+
+**Suite, 7 décembre 2026, 21 h UTC.** Le propriétaire a répondu « fait les 2 ».
+- Préflight du test sur tissu relancé et terminé (20 mondes simulés) : aucun faux succès sur 5 mondes sans effet ; 5 détections sur 5 quand un programme explique 10 % de la variance d'un gène cible ; 3 sur 5 à 3 % ; 0 sur 5 à 1 %. **Décision par la règle fixée avant : enregistrable. Plus petit effet détectable : environ 10 %.** Journal `results/orgacell_tissue_match_preflight_20261207_log.txt`.
+- Calcul GPU foie lancé à 19 h 54 UTC (`cellgemma_runs/hepg2_0617e66`), 456 lignes.

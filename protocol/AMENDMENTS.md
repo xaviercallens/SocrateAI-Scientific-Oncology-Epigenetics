@@ -2581,3 +2581,19 @@ Written by a language model (Claude), not human-checked.
 - Only change: 6 worker processes instead of 7, because the HepG2 GPU run started at 19:54 UTC and needs a core. The number of processes does not enter any result (every world has its own seed). The script takes it as an optional third argument.
 - Memory at launch: 23.9 GB available; expected use about 6 GB. Expected wall time about 60 to 100 minutes.
 - **Command:** `OMP_NUM_THREADS=1 python3 -I -B sim/orgacell_tissue_match_preflight.py <bank.npz> results/orgacell_tissue_match_preflight_20261207.json 6`
+
+## Tissue-matched preflight: after the run (2026-12-07, 20:58 UTC)
+
+Written by a language model (Claude), not human-checked. Run launched 20:03 UTC, exit 0, 20 worlds, 6 processes at low priority beside the HepG2 GPU run; log `results/orgacell_tissue_match_preflight_20261207_log.txt`, result `results/orgacell_tissue_match_preflight_20261207.json`. Peak memory 1,146 MiB per process. Rule unchanged since the first entry.
+
+| share f of a target's variance along one signature | worlds passing at p ≤ 0.0167 | at p ≤ 0.05 | median p | median z |
+|---|---|---|---|---|
+| 0 (null) | 0 of 5 | 0 of 5 | 0.64 | −0.36 |
+| 0.01 | 0 of 5 | 1 of 5 | 0.23 | +0.79 |
+| 0.03 | 3 of 5 | 4 of 5 | 0.005 | +3.60 |
+| 0.10 | 5 of 5 | 5 of 5 | 0.005 | +2.70 |
+
+- **Decision by the rule fixed before the run: REGISTRABLE.** Null passes 0 of 5 (at most 1 allowed); f = 0.10 passes 5 of 5 (at least 4 required). **Minimal detectable share: 0.10** (0.03 reaches 3 of 5 only).
+- In every world the rule selected the designated targets. In null worlds the real set still adds R² (mean gain +0.030 to +0.042): any 180 projections help, which is why the test compares with relabelled copies and not with zero.
+- Limits: 5 worlds per level is coarse (5 of 5 has a 95 % lower bound near 0.57). The worlds use 180 signatures on 7,631 genes and two sections of 1,200 and 1,900 spots; the registered run uses 152 signatures on 6,449 genes and sections of 759 to 4,991 spots, with 60 cells in marrow. The planted programme is the most favourable alternative (exactly along one signature).
+- Next: pre-registration alone, then one run.
