@@ -136,3 +136,7 @@ Totals: **`8/8` falsifiable checks PASS**; **`8/8` independent SymPy/Z3 algebrai
 ## Exploratory
 
 - **Scope & Research-Only Notice:** `D183` is a `not human-checked`, strictly exploratory computational research package evaluating `OrgaGemma v3-Core` (`v3-Biop` vs `v3-Clin` vs `v2-Coarse`) trained strictly on reused `msk_met_2021` and transferred out-of-institution to fresh unique `MET500` (`metastatic_solid_tumors_mich_2017`) and `POG570` (`pog570_bcgsc_2020`) with `0` overlapping MSK patients (`0` overlapping MET500/POG570 patients) and zero fitting on external data. Zero clinical, diagnostic, prognostic, therapeutic, or dosing claims are made, and zero NHANES data were accessed. Runtime: `23.83s`.
+
+## Corrections after review
+
+Round REV-2026-12-07-10 recomputed from the PSV: 14 evaluation units, mean TV 0.3017 (model) vs 0.3706 (no-model leave-one-out), gain +0.0688, median +0.0802, wins 9/14; Null 1 mean -0.1888 (SD 0.0266), Null 2 mean -0.0084 (SD 0.0270). Cohort sizes checked at cBioPortal (msk_met_2021 25775, MET500 500, POG570 570). Reading: the gain over the no-model comparator is real against the label-permutation null, but my own exact Wilcoxon on the 14 gains is p = 0.135 (not reported by the writer), and the fine-over-coarse ontology gain (+0.0126) is a null against its within-coarse-organ null (p = 0.219). Null 1 is a weak control: it breaks the link between label and site, so any model beats it.
