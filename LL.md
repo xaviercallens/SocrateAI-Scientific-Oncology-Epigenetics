@@ -102,3 +102,33 @@ change the rule to pass.
 
 **What happened (2026-11-29).** Units U5 and U9 froze "at most one step against the trend, of at most 10 %" with decade bands in mind; the data came in five-year bands of percentages and the rule failed on noise while the direction was clear. The rule was applied as written.
 **Rule.** A frozen shape rule states the band width it applies to (re-banding rule included) or uses a trend statistic with its uncertainty, and names the sex or subgroup split beforehand.
+
+## LL-13. One sampled answer of a generative model is not its prediction; average several, and test where the gain comes from
+
+**What happened (2026-12-06/07).** CellGemma was decoded once per knockdown at temperature 0.7, and that single answer did not beat the mean shift: −0.004 on 150 knockdowns, and −0.0006 on cell 0 in the confirm run. The average of 3 decodes did beat it: +0.0108 [+0.0074, +0.0142] on 180 knockdowns. A pre-registered separating arm then compared 3 decodes on the same cell (+0.0112) with 3 different cells (+0.0111). They gain the same, so the gain comes from averaging, not from cell context.
+**Rule.** For a sampled model, the unit of prediction is the mean of k ≥ 3 decodes; `sim/cellgemma_signature_bank.py` refuses k < 3 unless asked. When a design changes two things at once (cells and number of samples), add an arm that separates them.
+
+## LL-14. A run of many hours on a Spot VM: checkpoint per row, resume at boot, frozen code, hourly reading
+
+**What happened (2026-12-06/07).** The 620-row confirm run lasted 19.5 h on a preemptible VM.
+- Each row was written to `out/rows/*.raw.json` with a fingerprint of its inputs and code.
+- An `@reboot` crontab line relaunched the launcher, which skipped finished rows.
+- The code ran from a `git archive` copy whose sha was checked.
+
+No preemption happened; a restart would have cost one row. Separately, a `pkill -f <pattern>` matched the writer's own shell and killed it (exit 144).
+**Rule.**
+1. Checkpoint per row with a fingerprint and skip finished rows.
+2. Add the `@reboot` resume line before launching, and remove it when the launcher prints "finished".
+3. Run frozen code.
+4. Read progress hourly: speed, ETA, free memory, resumes.
+5. Stop processes by pid file, never with `pkill -f` on a pattern your own shell matches.
+
+## LL-15. A signature feature must beat random signatures of the same weights
+
+**What happened (2026-12-07).** In the first OrgaCell × CellGemma loop, adding 180 signature scores raised ERBB2's Spearman from about 0.47 to 0.49–0.59. But random permutations of the same weights did as well as CellGemma's signatures or the observed Replogle ones. Without the random arm this would have read as "CellGemma helps".
+**Rule.** Any arm that adds projections onto gene signatures is compared first with the same number of random-signature projections (weights permuted, seed fixed). A claim is made only on that contrast.
+
+## LL-16. Run the power preflight on the metric you will use, before downloading the test source
+
+**What happened (2026-12-06).** The OrgaGemma independent test was first planned with Spearman over 4–5 metastatic sites. The preflight gave power of only 0.34–0.79, so the metric was switched to total-variation distance (power ≥ 0.93). The switch was documented, all before the Riihimäki tables were downloaded. The test then failed narrowly, and that result stands.
+**Rule.** If a metric has few ranks per unit, check its power before any outcome data is read. Do not change the metric after download.
