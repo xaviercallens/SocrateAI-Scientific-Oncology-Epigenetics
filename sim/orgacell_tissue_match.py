@@ -72,6 +72,57 @@ def zt(y):
     return (y - y.mean()) / (sd if sd > 0 else 1.0)
 
 
+# ---------- reading 10x Visium filtered matrices (gzipped MatrixMarket) ----------
+MIN_UMI = 100          # spots under tissue with fewer counts are dropped (fixed before any fit)
+
+
+def read_visium(data_dir, prefix, min_umi=MIN_UMI):
+    """Spots under tissue with >= min_umi counts; log1p of counts per 10,000; symbols in upper case.
+
+    Files: {prefix}_barcodes.tsv.gz, _features.tsv.gz, _matrix.mtx.gz and _tissue_positions.csv
+    (gzipped or not, with or without a header). Duplicate symbols: the first is kept, as in loop 1.
+    Returns X (spots x genes), genes, coords (array row, array col), and the counts read.
+    """
+    import csv
+    import gzip
+    import scipy.io
+
+    def op(name):
+        path = os.path.join(data_dir, f"{prefix}_{name}")
+        return gzip.open(path + ".gz", "rt") if os.path.exists(path + ".gz") else open(path)
+
+    with op("features.tsv") as fh:
+        feats = [l.rstrip("\n").split("\t") for l in fh]
+    with op("barcodes.tsv") as fh:
+        bcs = [l.strip() for l in fh]
+    with gzip.open(os.path.join(data_dir, f"{prefix}_matrix.mtx.gz")) as fh:
+        M = scipy.io.mmread(fh).tocsc()                        # genes x spots
+    if M.shape != (len(feats), len(bcs)):
+        raise ValueError(f"matrix {M.shape} does not match {len(feats)} features x {len(bcs)} barcodes")
+    pos = {}
+    with op("tissue_positions.csv") as fh:
+        for row in csv.reader(fh):
+            if row and row[0] != "barcode":
+                pos[row[0]] = (int(row[1]), int(row[2]), int(row[3]))   # in_tissue, array_row, array_col
+    rows = [i for i, f in enumerate(feats) if len(f) < 3 or f[2] == "Gene Expression"]
+    M = M[rows]
+    sym = [(feats[i][1] if len(feats[i]) > 1 else feats[i][0]).upper() for i in rows]
+    tot = np.asarray(M.sum(0)).ravel()
+    under = [j for j, b in enumerate(bcs) if b in pos and pos[b][0] == 1]
+    keep = [j for j in under if tot[j] >= min_umi]
+    first = {}
+    for i, g in enumerate(sym):
+        first.setdefault(g, i)
+    cols = sorted(first.values())
+    Mk = M[:, keep][cols]
+    X = np.log1p(np.asarray(Mk.multiply(1e4 / tot[keep]).todense()).T)
+    coords = np.array([[pos[bcs[j]][1], pos[bcs[j]][2]] for j in keep], float)
+    info = {"barcodes": len(bcs), "under_tissue": len(under), "kept": len(keep), "genes": len(cols),
+            "median_umi_kept": float(np.median(tot[keep])) if keep else 0.0,
+            "median_genes_kept": float(np.median(np.asarray((Mk > 0).sum(0)).ravel())) if keep else 0.0}
+    return X, [sym[i] for i in cols], coords, info
+
+
 # ---------- sections ----------
 def prep_section(name, X, genes, coords):
     X = np.asarray(X, np.float64)
@@ -259,6 +310,23 @@ def selftest() -> int:
                and np.allclose(pn["W"][:, pn["sets"][j + 1][1]], R6[j], atol=1e-6) for j in range(6))
     ck("index-based null sets equal the explicit relabelled matrices (projections and weights)",
        same and np.allclose(pn["sets"][0][0], Zs @ np.asarray(Wsub, np.float32).T, atol=1e-4))
+    # reader: a tiny gzipped Visium folder, positions without a header, one spot off tissue, one too poor
+    import gzip
+    import tempfile
+    with tempfile.TemporaryDirectory() as td:
+        def wr(name, text):
+            with gzip.open(os.path.join(td, f"S_{name}.gz"), "wt") as fh:
+                fh.write(text)
+        wr("features.tsv", "E1\tAlb\tGene Expression\nE2\tMT-CO1\tGene Expression\nE3\tALB\tGene Expression\n"
+                           "E4\tAb1\tAntibody Capture\n")
+        wr("barcodes.tsv", "b1\nb2\nb3\nb4\n")
+        wr("matrix.mtx", "%%MatrixMarket matrix coordinate integer general\n4 4 6\n1 1 150\n2 1 50\n1 2 300\n"
+                         "3 2 100\n1 3 20\n1 4 500\n")
+        wr("tissue_positions.csv", "b1,1,0,0,10,10\nb2,1,0,2,10,30\nb3,1,1,1,20,20\nb4,0,5,5,60,60\n")
+        Xr, gr, cr, info = read_visium(td, "S")
+    ck("reader: spots under tissue with enough counts, gene-expression rows, upper-case symbols, CP10k log",
+       info["under_tissue"] == 3 and info["kept"] == 2 and gr == ["ALB", "MT-CO1"] and Xr.shape == (2, 2)
+       and np.allclose(Xr[0], np.log1p([7500.0, 2500.0])) and np.allclose(cr, [[0, 0], [0, 2]]), (info, gr))
     fake = [{"gain": {"x": [0.05] + [0.0] * 99}}, {"gain": {"x": [0.03] + [0.01] * 99}}]
     s = summarise(fake, "x")
     ck("summary: p = 1/100 when the real set tops 99 null sets", s["p_perm"] == 0.01 and s["n_cells"] == 2)

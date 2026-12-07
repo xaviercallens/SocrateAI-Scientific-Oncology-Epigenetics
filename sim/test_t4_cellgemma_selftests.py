@@ -31,6 +31,11 @@ MODULES = [
     ("orgacell_cellgemma_bridge.py", "BRIDGE SELF-TEST"),
     ("orgacell_cellgemma_bridge_loop2.py", "LOOP2 SELF-TEST"),
     ("t4_cellgemma_replicate.py", "REPLICATE SELF-TEST"),
+    ("orgacell_tissue_match.py", "TISSUE MATCH SELF-TEST"),
+    ("orgacell_tissue_match_preflight.py", "TISSUE MATCH PREFLIGHT SELF-TEST"),
+    ("perturb_signatures.py", "PERTURB SIGNATURES SELF-TEST"),
+    ("hepg2_controls.py", "HEPG2 CONTROLS SELF-TEST"),
+    ("t4_cellgemma_hepg2.py", "HEPG2 SELF-TEST"),
 ]
 
 
