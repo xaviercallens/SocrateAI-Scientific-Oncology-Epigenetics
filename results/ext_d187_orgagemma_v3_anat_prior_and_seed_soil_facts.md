@@ -169,3 +169,7 @@ Totals: **`8/8` falsifiable checks PASS**; **`8/8` independent SymPy/Z3 algebrai
 ## Exploratory
 
 - **Scope & Research-Only Notice:** `D187` is a `not human-checked`, strictly exploratory computational audit evaluating a zero-parameter human anatomical-vascular prior `A_{o->j}`, seed-and-soil residuals `S_{h->j}`, and nested-CV `OrgaGemma_v3_PhysBlend` across `MSK-MET` (`n = 25775`), `MET500` (`n = 500`), `POG570` (`n = 570`), and strictly disjoint `MSK-CHORD 2024`-only (`n = 11935`). Zero clinical, diagnostic, prognostic, therapeutic, or dosing claims are made, and zero NHANES data were accessed. Runtime: `60.16s`.
+
+## Corrections after review
+
+Round REV-2026-12-07-12 recomputed from the PSV: AnatPrior mean TV 0.20459, LOO 0.25618; coarse-block null mean -0.08727 (SD 0.02462, 200 draws); CHORD min_n 50 LOO minus PhysBlend +0.25652, 8/8 wins, Wilcoxon p = 0.00781; MET500+POG570 min_n 8 LOO gain +0.06885, p = 0.13525 (match). My Wilcoxon for the v2-Coarse contrast at min_n 8 is 0.463 (scipy, ties) against the writer's 0.497; the conclusion does not change. Reading: (1) the tuned lambda is 1.00, so PhysBlend equals the biopsy model on the external cohorts and the anatomical prior is not tested there; (2) the coarse-block null has mean -0.087, so any sensible prior beats it: it is the weak-control pattern of instruction 10-1 again, not a structure-matched control.
