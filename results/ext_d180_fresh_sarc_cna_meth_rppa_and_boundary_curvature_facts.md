@@ -94,3 +94,11 @@ Totals: **`8/8` falsifiable checks PASS**; **`8/8` independent SymPy/Z3 algebrai
 ## Exploratory
 
 - **Scope & Research-Only Notice:** `D180` is a `not human-checked`, strictly exploratory computational research package analyzing the live, round-unique human `TCGA-SARC` (`sarc_tcga_pan_can_atlas_2018`, `n = 215`) cohort across `log2CNA`, `HM450` methylation, `mRNA`, and `RPPA` protein layers plus unsupervised patient-graph Forman–Ricci 2-simplex subtype-boundary curvature. Zero clinical, diagnostic, prognostic, therapeutic, or dosing claims are made, and zero NHANES data were accessed. Runtime: `174.78s`.
+
+## Corrections after review
+
+*Round REV-2026-12-07-07, written by a language model (Claude); not a human review.*
+
+- **Checked at source and correct:** `sarc_tcga_pan_can_atlas_2018` has `253` samples with CNA and mRNA, `255` with HM450, `218` with RPPA, and `215` in the four-way intersection on cBioPortal; no earlier `ext_d*` file mentions it; the nine pooled contrasts match the PSV (`M3_Iso - M0_CNA +0.28011`, null `+0.19526`, `p = 0.0547`; `M4_Iso - M1_Meth +0.17670`, null `+0.17888`); Part B recomputes from the `200` permutation draws per graph: `G_CNA` null mean `+0.0041`, SD `0.5868`, min `-1.6333`, observed `-1.6789`, lower-tail `p = 0.00498`; `G_mRNA` observed `-0.5610`, `p = 0.169`.
+- **Reading:** Part A: mRNA over CNA is above the random-set mean but not past it (`p = 0.055`, `q = 0.16`); mRNA over methylation equals random sets. Part B passes on the copy-number graph by `0.045` below the smallest of `200` draws, and fails on the mRNA graph. Sarcoma histological subtypes are partly defined by copy-number pattern, so a copy-number graph that separates them is weak independent evidence. `4` RPPA targets: the Wilcoxon floor is `0.125`.
+- **Not re-run:** the ridge fits and the `k`-NN graphs from the raw matrices.
