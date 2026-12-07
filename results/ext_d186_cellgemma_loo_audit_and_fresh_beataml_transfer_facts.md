@@ -118,3 +118,7 @@ Totals: **`8/8` falsifiable checks PASS**; **`8/8` independent SymPy/Z3 algebrai
 ## Exploratory
 
 - **Scope & Research-Only Notice:** `D186` is a `not human-checked`, strictly exploratory computational audit combining merged `#142` K562 CellGemma runs from `origin/main @ 9518dbd` (`N = 244` unique knockdowns) with a fresh matching-tissue BeatAML (`aml_ohsu_2018`, `n = 225` unique patients) 5-fold CV benchmark against `B = 200` expression- and variance-matched non-K562 random gene sets. Zero clinical, diagnostic, prognostic, therapeutic, or dosing claims are made, and zero NHANES data were accessed. Runtime: `91.25s`.
+
+## Corrections after review
+
+Round REV-2026-12-07-12 recomputed from the merged result files on main: CellGemma minus the leave-one-out observed mean is -0.00468 (180 knockdowns, 68 wins), -0.00776 (64, 22 wins), pooled 244: -0.00549, SD 0.03212, 90 wins, Wilcoxon p = 1.07e-03; minus the mean shift pooled +0.01027, 158 wins, p = 9.2e-10 (all match). Part B nulls from the PSV: Top32 null mean 0.2238 (SD 0.03258), Top64 0.28316 (SD 0.0261). Cohort size at cBioPortal: aml_ohsu_2018 has 672 samples; the 225 patients are the writer's complete-data subset (not recomputed). Reading: the K562 panels do no better than expression-matched random gene sets in AML (Top32 p = 0.408, Top64 trails, 0/6 wins), and the model stays below the leave-one-out mean in every stratum. The Wilcoxon p = 0.03125 for Top64 is in the wrong direction (the panel is worse).
