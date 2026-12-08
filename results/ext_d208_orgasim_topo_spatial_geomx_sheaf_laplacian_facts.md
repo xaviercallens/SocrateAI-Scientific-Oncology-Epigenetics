@@ -118,3 +118,7 @@ Patient-grouped 5-fold outer CV (`34` patients, `0` same-patient ROI leakage); s
 ## Exploratory Scope & Limitations
 
 This analysis is strictly **Exploratory** computational graph-topology and cellular-sheaf research on publicly available GeoMx spatial transcriptomics ROI Z-scores (`ovary_geomx_gray_foundation_2024`, `n = 567` ROIs, `34` patients). Because the public cBioPortal release provides per-ROI expression profiles and compartment labels rather than physical slide `(x, y)` micrometer coordinates, the `OrgaComplex` graph represents transcriptional niche geometry rather than physical Euclidean tissue adjacency. Zero clinical, diagnostic, prognostic, therapeutic, or dosing claims are made.
+
+## Corrections after review
+
+Round REV-2026-12-08-09 read the embedded 64-line verifier (hash matches; urllib GET only) and ran it live: PASS (1/1 live study total, GeoMx 567 ROIs, Epithelial 407, Stroma 160, 197 feature genes and 24 target genes with no overlap, PSV to JSON difference 3e-07). Reading: a mixed result stated as such. Pillar 1: the exact Ollivier-Ricci curvature of the 161 cross-compartment edges is lower than that of same-compartment edges, with the matched label permutations (200) taking 15.8% to 17.2% of the shift; the Balanced Forman version fails BH-FDR (q = 0.0597). Pillar 2: 0/3 targets beat the scalar Laplacian after BH-FDR. One cohort, 34 patients with 567 ROIs from the same tissue sections, so ROIs are not independent; the within-patient permutation is the one to read. Not replicated elsewhere.
