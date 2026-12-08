@@ -375,3 +375,11 @@ Rappel : la v2 a manqué de 0,008 (gain +0,112, intervalle de −0,008 à +0,231
 - **Le réglage de départ reste le réglage des trois ponts**, figé pour les tests enregistrés.
 - Dans la moelle saine, les signatures K562 mesurées n'ont pas de signal (z −0,95) : le pont « sang » n'a pas de base pour l'instant. Dans la métastase hépatique, CellGemma atteint 27 % du plafond mesuré.
 - Seule piste à reprendre : H1 (z le plus haut et le plus régulier), avec une règle qui pèse autrement le gain brut.
+
+**Boucle 8, les ponts spécialisés sur des coupes neuves, 8 décembre 2026, 7 h 34 à 10 h 14 UTC** (`results/orgacell_bridges_20261208_facts.md`, règles `protocol/ORGACELL-BRIDGES-PREREG.md`, une seule exécution, réglage de départ figé).
+- **Pont lymphocyte T (thymus sain, 8 coupes) : passe.** Signatures Jurkat mesurées : z +12,0, p = 0,005 (0 copie sur 199 au-dessus). C'est la première fois que la lignée « du tissu » arrive en tête (HepG2 +8,4 ; K562 +6,3). Son avance sur K562 est nette (intervalle au-dessus de 0), pas celle sur HepG2. Lecture fixée avant : **« générique »**.
+- **Pont foie (cancer du foie, 6 patients) : passe.** Signatures HepG2 mesurées : z +8,9, p = 0,005. Les trois lignées sont au même niveau (K562 +8,1 ; Jurkat +6,8). Lecture : **« générique »**.
+- **Pont sang : non testé**, faute de coupes neuves de moelle de qualité suffisante. C'est un manque, pas un résultat.
+- **CellGemma (signatures K562 prédites, ligne secondaire) :** 34 % du plafond dans le cancer du foie (z +3,5, p = 0,005) ; rien dans le thymus (z −1,5). Sur l'ensemble des boucles : foie sain 56 %, cancer du foie 34 %, métastase hépatique 27 %, rate environ un tiers, thymus et moelle rien.
+- **En clair :** le plafond des ponts existe sur des donneurs jamais lus, mais il reste générique ; CellGemma en atteint entre un quart et la moitié dans le foie, et rien dans le tissu lymphoïde. Les gains restent petits (environ un point de R²).
+- **Suite fixée avant :** les ponts sont gardés comme plafonds ; la partie B du pont foie (signatures HepG2 prédites) se lit sur ces mêmes coupes dès la fin du run GPU.
