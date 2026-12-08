@@ -115,3 +115,7 @@ Strictly descriptive exploratory inspection of the Top-12 largest-magnitude lear
 | `11` | `Esophageal Adenocarcinoma` | `TP53` | `Peritoneum_Abdom` | `-0.4935` |
 | `12` | `Cutaneous Melanoma` | `TP53` | `Brain` | `-0.4730` |
 
+
+## Corrections after review
+
+Round REV-2026-12-08-03 recomputed from the PSV: Null_2 (frequency-matched non-driver epistasis) 200 draws, Brier mean 0.64901 (SD 0.00096), AUROC 0.78267; Null_1 (within-subtype shuffle) Brier 0.69001 (SD 0.00333), AUROC 0.72058; the H0 Brier is 0.65483 and H4 0.64370 (match). Reading: the non-driver epistasis null alone lowers the Brier from 0.65483 to 0.64901 (-0.0058), about half of the -0.0111 that H4 gains, so about half of the interaction gain is generic extra degrees of freedom; H4 beats that null (rank 1/201) but the paired patient Wilcoxon against the null mean is p = 0.100. On the BRCA clinical cohort the gain is nil (Delta Brier -0.0016, p = 0.87; -0.0007, p = 0.92). The embedded 1,971-line script reads cBioPortal and writes four files; hash matches; I read it for risky calls and did NOT run it. It is an analysis pipeline, not a short audit script (instruction 01-2). The MSK-MET prior is the analyst's choice fixed in D187, as the package says in its first sentence.
