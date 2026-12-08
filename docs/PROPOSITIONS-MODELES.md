@@ -271,3 +271,65 @@ Il n'existe pas de données spatiales de sang liquide ni de greffe de K562 ; la 
 - **Jurkat au-delà des modules : non confirmé**, p = 0,225. La question 2 de la boucle 5 se lit donc « pas de preuve au-delà des modules Hallmark » pour les trois lignées.
 - Jurkat mesuré, sans les modules : p = 0,005 ; l'avance des signatures mesurées a été vue trois fois dans la rate, toujours de 0,002 à 0,003 de R².
 - **Bilan pour la rate :** un petit signal réel et répété, sans utilité pratique, que les modules connus donnent déjà ; la lignée assortie (K562) n'a jamais été devant. Plus de nouveau regard sur la rate. Suite : le foie sain neuf (boucle 7).
+
+## 15. Proposition : OrgaGemma v3 et v4, cinq hypothèses pour le pont, trois ponts spécialisés (8 décembre 2026)
+
+Écrit par un modèle de langage (Claude), non vérifié par un humain. Recherche seulement. Demande du propriétaire, 8 décembre 2026 : améliorer OrgaGemma après l'échec de peu de la v2, prévoir des boucles v3 et v4 avec un but réaliste même modeste ; garder le pont CellGemma → tissu même si le signal est faible aujourd'hui, parce que CellGemma va s'améliorer ; cinq hypothèses testées « en mode autoresearch » ; trois ponts spécialisés.
+
+### 15.1 Idée directrice : régler l'instrument sur le mesuré, puis lire le modèle
+- Un pont utile est un instrument qui **voit** l'information quand elle existe. On le règle donc sur les signatures **mesurées** (ce qu'un CellGemma parfait donnerait : le plafond).
+- CellGemma est ensuite lu avec ce même instrument, en **part du plafond** : avance des signatures prédites divisée par l'avance des signatures mesurées de la même lignée.
+- Aujourd'hui, dans la rate (boucles 5 et 6) : avance de 0,0009 de R² pour CellGemma contre 0,002 à 0,003 pour le mesuré, soit environ un tiers du plafond. Quand une nouvelle version de CellGemma sortira, on refait la même lecture et on voit si la part monte.
+- On ne règle jamais l'instrument sur les sorties de CellGemma : sinon on fabriquerait le résultat.
+
+### 15.2 Cinq hypothèses pour le pont, testées en mode autoresearch
+Mode autoresearch (d'après la boucle « autoresearch » de Karpathy) : une seule mesure, un budget fixe par essai, un changement à la fois, on garde ou on jette selon une règle écrite avant, et tous les essais sont notés, gardés ou non. Règle : `protocol/AMENDMENTS.md`, 8 décembre 2026, « autoresearch round 1 ». Code : `sim/orgacell_autoresearch.py` (auto-test 12/12).
+
+| | hypothèse, en mots simples | changement testé |
+|---|---|---|
+| H1 | 152 scores, c'est trop : l'information tient dans quelques axes | garder les 10 premiers axes des signatures (puis 30) |
+| H2 | un point de tissu seul est bruité : ses voisins aident | ajouter les scores lissés sur les voisins (opérateur d'OrgaCell) |
+| H3 | l'effet commun à tous les knockdowns cache la part propre à chacun | retirer la signature moyenne |
+| H4 | les knockdowns faibles ajoutent du bruit | garder les 30 knockdowns les plus forts (puis 60) |
+| H5 | une lignée parle de son propre type de cellule | ne garder que la moitié des points les plus riches en cellules assorties (puis le tiers) |
+
+- Mesure : z moyen des trois jeux mesurés sur deux tissus déjà lus (moelle saine, métastase du foie), 99 copies aux gènes réétiquetés, mêmes graines à chaque essai.
+- On garde un changement s'il fait monter cette mesure d'au moins 1,0 sans faire baisser le gain réel de plus de 0,0005 de R².
+- **C'est de l'exploration.** Régler sur deux tissus peut suivre leur bruit. Le réglage gardé n'est pas un résultat : il gagne **un** test enregistré sur des coupes jamais lues, à côté du moteur inchangé.
+- Non lus ici : la rate (fermée par la boucle 6) et le foie sain de la boucle 7.
+
+### 15.3 Trois ponts spécialisés
+
+| pont | lignée | tissu | cellules assorties (MSigDB C8) | signatures CellGemma |
+|---|---|---|---|---|
+| foie | HepG2 | foie : métastase (déjà lu), foie sain (boucle 7), cancer du foie (GSE238264, à venir) | hépatocytes | run GPU en cours |
+| sang | K562 | moelle osseuse (la rate est fermée) | érythroblastes | prêtes (152 knockdowns) |
+| lymphocyte T | Jurkat | ganglion ou amygdale (données à trouver, au moins deux coupes) | lymphocytes T | à calculer : un run GPU d'environ 14 h |
+
+- Chaque pont rend trois nombres : le plafond (jeu mesuré de sa lignée), la part du plafond atteinte par CellGemma, et l'écart entre sa lignée et les deux autres (le pont est-il vraiment spécialisé ?).
+- Jusqu'ici la lignée assortie n'a jamais été devant les autres. H5 est le test direct de la spécialisation : si elle ne passe pas, les trois ponts restent trois réglages du même pont générique, et on le dit.
+
+### 15.4 OrgaGemma v3 : compter la même chose que la source
+Rappel : la v2 a manqué de 0,008 (gain +0,112, intervalle de −0,008 à +0,231, 4 primaires sur 5 ; l'œsophage perd, parce que la ligne MSK-MET mélange œsophage et estomac). Deux paquets exploratoires d'une autre session (D183, D184, non enregistrés ici, non vérifiés) donnent des pistes : dans MSK-MET, compter les sites **des biopsies** ou les sites **des patients** donne des lignes très différentes (écart moyen 0,32 ; l'os est sous-compté par les biopsies) ; les sous-types fins ne font pas mieux que les grands types sur deux cohortes de biopsies (p = 0,22).
+
+| | changement, fixé avant de voir la source | pourquoi |
+|---|---|---|
+| 1 | lignes comptées **par patient** (colonnes « métastase à tel site » de MSK-MET) au lieu des sites de biopsie | un registre ou une série d'autopsies compte des patients |
+| 2 | œsophage sans l'estomac, foie sans les voies biliaires, quand la source les sépare | c'est la seule perte de la v2 |
+| 3 | les 10 primaires de la v2 dans le test, pas 5 | intervalle plus étroit |
+
+- **But modeste de la v3 :** sur une source neuve, être plus proche que le profil sans modèle, intervalle à 95 % au-dessus de 0. Même règle que pour la v2. But secondaire, rapporté : faire mieux que la v2 sur la même source.
+- **Boucle v3 :** choisir la source neuve (recherche en cours, sans lire aucune fréquence) → préflight simulé (faux succès au plus 0,05, puissance au moins 0,80) → règles écrites avant téléchargement → un seul test → fiche de faits. En cas d'échec, pas de retouche sur cette source.
+
+### 15.5 OrgaGemma v4 : un cran plus fin, par patient
+- Une seule information de plus que le cancer primaire : un gène moteur (piste du paquet D184 : +0,03 d'AUROC, exploratoire) ou le sous-type.
+- **But modeste de la v4 :** prédire « ce patient aura-t-il une métastase à tel site » un peu mieux que le primaire seul : +0,01 d'AUROC en moyenne sur les sites, intervalle au-dessus de 0, sur des patients jamais utilisés.
+- **Boucle v4 :** seulement si la v3 réussit. Il faut une cohorte neuve avec les sites par patient ; MSK-CHORD a déjà été lue par D184 et ne peut servir que pour explorer.
+- Plus tard seulement : un terme venant de CellGemma dans une ligne d'OrgaGemma, quand un pont aura montré un gain réel positif.
+
+### 15.6 Ordre
+1. Boucle 7 partie A (foie sain, en cours), puis autoresearch tour 1 (lancement automatique après).
+2. Fin du run GPU HepG2 → analyse unique → boucle 7 partie B → pont foie complet.
+3. Pont spécialisé = réglage gardé + compartiment ; un test enregistré sur coupes neuves.
+4. OrgaGemma v3 : source neuve, préflight, enregistrement, test.
+5. Pont lymphocyte T : données de ganglion, et run GPU Jurkat si le propriétaire donne la marge mémoire.
