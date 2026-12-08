@@ -333,3 +333,10 @@ Rappel : la v2 a manqué de 0,008 (gain +0,112, intervalle de −0,008 à +0,231
 3. Pont spécialisé = réglage gardé + compartiment ; un test enregistré sur coupes neuves.
 4. OrgaGemma v3 : source neuve, préflight, enregistrement, test.
 5. Pont lymphocyte T : données de ganglion, et run GPU Jurkat si le propriétaire donne la marge mémoire.
+
+**Résultat de la boucle 7, partie A, 8 décembre 2026, 6 h 15 UTC** (`results/orgacell_liver_a_20261208_facts.md`, règles `protocol/ORGACELL-LIVER-PREREG.md`, une seule exécution, trois coupes neuves de foie sain d'un même donneur).
+- **Question A1 : 3 sur 3.** Les trois jeux mesurés passent (p = 0,005 chacun, z de 11 à 12). Le gain réel est positif cette fois : environ 0,004 de R² ; l'avance sur les copies (0,012) est quatre à six fois celle de la rate.
+- **Question A2 : 3 sur 3.** Ils passent encore avec les modules Hallmark dans la base (76 à 88 % de l'avance gardée) : « information au-delà des modules ». Dans la rate, c'était « pas de preuve au-delà ».
+- **Pas de spécificité de tissu.** HepG2 n'est pas devant K562 ni Jurkat (écarts +0,0005 et +0,0014, intervalles autour de 0) : lecture « générique ».
+- **CellGemma (ligne secondaire, non corrigée) :** les signatures K562 prédites passent aussi (p = 0,005, z = +7,4) et atteignent 56 % de l'avance du jeu K562 mesuré. Dans la rate, c'était environ un tiers.
+- **Limite principale : un seul donneur.** Suite fixée avant : la coupe de réserve et des coupes d'autres patients, enregistrées avant tout regard.
