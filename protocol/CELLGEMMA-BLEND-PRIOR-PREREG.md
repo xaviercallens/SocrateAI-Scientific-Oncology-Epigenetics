@@ -40,6 +40,12 @@ in r, SD 0.0155 (`results/cellgemma_blend_gain_20261207.json`).
   knockdown of the 450-row set replaces `model` (B = 200 random pairings, seed 0). Reported as the share of the gain a
   prediction that carries no information about the knockdown already gives. Not part of the verdict.
 
+## Plan check (2026-12-08, CPU only, no model output, no observed value read)
+`python3 -I -B sim/t4_cellgemma_blend.py --plan` on the T4 VM: 450 rows, 150 knockdowns, first HNRNPK, EIF3D, last UROD;
+the population has at least 150 fresh targets, so no rule has to be relaxed. Self-test: 13/13 pass (arithmetic of the
+blend, the matched null and the verdict; the model path is not exercised, as for the other run scripts it reuses the
+code of `sim/t4_cellgemma_confirm.py` and `sim/t4_cellgemma_hepg2.py`).
+
 ## Power (from `sim/cellgemma_blend_preflight.py`, log `results/cellgemma_blend_preflight_20261207_log.txt`)
 At n = 150 and SD 0.0155: power 0.81 for a true gain of +0.0036; false pass rate 0.026 under no gain (two-sided
 interval above 0, simulated and noncentral-t agree); minimum detectable gain at 80% power +0.0036. A true gain of
