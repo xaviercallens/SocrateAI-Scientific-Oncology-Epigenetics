@@ -2747,7 +2747,7 @@ Written by a language model (Claude), not human-checked. Run at commit `baa65ef`
 - On the Swedish registry the v3 rows alone would have been above 0 with 12 primaries. That source was used for the v2 test: this is a description, not a pass.
 - Limits: the calibration was thought of after seeing the failed test's profiles; both sources had been seen. Only a fresh source can test it.
 
-## OrgaGemma v3.1 preflight: rule fixed before the run (2026-12-08, 06:53 UTC)
+## OrgaGemma v3.1 preflight: rule fixed before the run (2026-12-08, 06:51 UTC)
 
 Written by a language model (Claude), not human-checked. Rule P0 (`protocol/POWER-PREFLIGHT.md`).
 
@@ -2759,3 +2759,25 @@ Written by a language model (Claude), not human-checked. Rule P0 (`protocol/POWE
 - **Decision rule.** REGISTRABLE if, with 13 primaries, every null passes in at most 5 % of worlds and the alternative passes in at least 80 %. The smallest number of primaries that gives a verdict is 10 if the 10-primary design meets the same two bars, otherwise 13. If not registrable, the test is not run as a confirmatory test and that is said.
 - **Cost.** 0.005 s per world timed under the load of the moment; about 5 minutes expected.
 - **Command:** `python3 -I -B sim/orgagemma_v31_preflight.py --run results/orgagemma_v31_preflight_20261208.json`
+
+## OrgaGemma v3.1 preflight: after the run (2026-12-08, 06:53 UTC)
+
+Written by a language model (Claude), not human-checked. Run at commit `ab8b81a`, 06:51:40 to 06:53:14 UTC. Result `results/orgagemma_v31_preflight_20261208.json`, log beside it. Simulation only; no value of the new source read.
+
+| share of 2,000 worlds in which the test passes | 13 primaries | 10 primaries |
+|---|---|---|
+| null: zero-centred gains, normal | 0.036 | 0.040 |
+| null: zero-centred gains, resampled from a used source | 0.038 | 0.034 |
+| null: the source has one common row | 0.000 | 0.000 |
+| null: source rows swapped between primaries | 0.000 | 0.000 |
+| null: the model has one common row | 0.000 | 0.001 |
+| alternative: the source follows the model, own site levels, disagreement as on the used sources | **0.907** | **0.803** |
+| 1.5 times that disagreement | 0.646 | 0.545 |
+| twice that disagreement | 0.439 | 0.359 |
+| three primaries answering to another primary's row | 0.344 | 0.184 |
+
+- **Decision by the rule fixed before the run: REGISTRABLE.** With 13 primaries the nulls pass in at most 3.8 % of worlds and the alternative in 90.7 %. The 10-primary design meets both bars too (4.0 %, 80.3 %), so 10 is the smallest number of primaries that gives a verdict.
+- Inputs taken from the two used sources cut to four sites: residual distance after calibration 0.095 (autopsy registry, 12 primaries) and 0.115 (Swedish registry, 12 primaries), the larger used; spread of the site levels 0.64 and 0.16 (sd of the mean log factors), the larger used; fitted disagreement 0.37.
+- **What the 0.907 does not say.** The simulated alternative has a mean gain of about +0.10. On four sites the two used sources gave +0.035 (autopsy registry, interval [+0.001, +0.071], 8 of 12) and +0.16 (Swedish registry, [+0.103, +0.219], 11 of 12); neither figure is a test. A source that behaves like the autopsy registry would pass well under 90 % of the time: the rows "1.5 times", "twice" and "three primaries" (0.34 to 0.65) are the honest range for that case.
+- The 0.001 in "the model has one common row" comes from rounding noise around an exact 0 (values near 1e-17).
+- The heading of the rule above first said 06:53 UTC; its commit time is 06:51:34 UTC and the heading was corrected. No rule changed.
