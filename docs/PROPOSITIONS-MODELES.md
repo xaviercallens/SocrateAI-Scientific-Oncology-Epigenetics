@@ -383,3 +383,10 @@ Rappel : la v2 a manqué de 0,008 (gain +0,112, intervalle de −0,008 à +0,231
 - **CellGemma (signatures K562 prédites, ligne secondaire) :** 34 % du plafond dans le cancer du foie (z +3,5, p = 0,005) ; rien dans le thymus (z −1,5). Sur l'ensemble des boucles : foie sain 56 %, cancer du foie 34 %, métastase hépatique 27 %, rate environ un tiers, thymus et moelle rien.
 - **En clair :** le plafond des ponts existe sur des donneurs jamais lus, mais il reste générique ; CellGemma en atteint entre un quart et la moitié dans le foie, et rien dans le tissu lymphoïde. Les gains restent petits (environ un point de R²).
 - **Suite fixée avant :** les ponts sont gardés comme plafonds ; la partie B du pont foie (signatures HepG2 prédites) se lit sur ces mêmes coupes dès la fin du run GPU.
+
+**CellGemma sur une lignée de foie (HepG2), 7–8 décembre 2026** (`results/hepg2_cellgemma_20261208_facts.md`, règles `protocol/HEPG2-T4-CELLGEMMA-SIGNATURES.md`, une seule analyse).
+- 456 lignes décodées (152 gènes × 3 essais), malgré deux redémarrages du serveur ; reprise depuis les sauvegardes.
+- **Verdict : échec par ton seuil.** Le modèle fait à peine mieux que le décalage moyen fourni : +0,0019, intervalle de −0,0011 à +0,0050 (il fallait rester au-dessus de 0). En K562 le même plan avait réussi deux fois (+0,011 et +0,009).
+- Le modèle reconnaît bien quel gène est éteint (il bat nettement l'attribution au mauvais gène : +0,015) et moyenner plusieurs essais aide, mais pour HepG2 il n'apporte presque rien de plus que la moyenne.
+- Les signatures prédites sont gardées et testées dans les tissus, avec l'étiquette « non validées ».
+
