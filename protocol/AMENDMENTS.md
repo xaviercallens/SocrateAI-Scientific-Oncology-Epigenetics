@@ -2648,3 +2648,19 @@ Written by a language model (Claude), not human-checked.
 - **Cost.** 20 worlds, 3 processes at low priority (another session's computation still holds 4 cores, the HepG2 GPU run one); about 80 minutes; about 0.9 GB per process.
 - **Change to committed code.** `sim/orgacell_modules_run.py` will take an optional list of section pairs per tissue (loop 5 used every ordered pair; its run is finished and its result does not change). The version that ran loop 5 is commit `eed40b2` (sha256 `05b2c766…`).
 - **Command:** `OMP_NUM_THREADS=1 python3 -I -B sim/orgacell_reserve_preflight.py <signatures_3lines_v1.npz> <h.all.v2023.2.Hs.symbols.gmt> results/orgacell_reserve_preflight_20261208.json 3`
+
+## Loop 6 preflight: after the run (2026-12-08, 04:29 UTC)
+
+Written by a language model (Claude), not human-checked. Launched 03:23 UTC at commit `0cfdd39`, exit 0, 20 worlds, 3 processes at low priority, 66 minutes. Log `results/orgacell_reserve_preflight_20261208_log.txt`, result `results/orgacell_reserve_preflight_20261208.json`. Rule unchanged since the entry above.
+
+| line | kind of world | worlds passing at p ≤ 0.025 | at p ≤ 0.05 | median p | median z |
+|---|---|---|---|---|---|
+| `jurkat_obs`, modules in the baseline | no programme | 0 of 5 | 0 of 5 | 0.615 | −0.33 |
+| | 10 % along one Jurkat signature | 5 of 5 | 5 of 5 | 0.005 | +4.14 |
+| `k562_cellgemma`, plain baseline | no programme | 0 of 5 | 1 of 5 | 0.88 | −1.10 |
+| | 10 % along one predicted signature | 5 of 5 | 5 of 5 | 0.005 | +7.08 |
+
+- **Decision by the rule fixed before the run: both lines REGISTRABLE.**
+- One Jurkat world passes exactly at the threshold (p = 0.025). In every world the rule selected the designated targets.
+- Limits: 5 worlds per kind; simulated worlds of 20 cells against 60 in the registered design; the planted programme is the most favourable case.
+- Next: pre-registration alone, then one run.
