@@ -2782,7 +2782,7 @@ Written by a language model (Claude), not human-checked. Run at commit `ab8b81a`
 - The 0.001 in "the model has one common row" comes from rounding noise around an exact 0 (values near 1e-17).
 - The heading of the rule above first said 06:53 UTC; its commit time is 06:51:34 UTC and the heading was corrected. No rule changed.
 
-## OrgaGemma v4 preflight: rule fixed before the run (2026-12-08, 07:03 UTC)
+## OrgaGemma v4 preflight: rule fixed before the run (2026-12-08, 07:02 UTC)
 
 Written by a language model (Claude), not human-checked. Rule P0 (`protocol/POWER-PREFLIGHT.md`). The v4 loop was opened by the registered pass of v3.1 (`results/orgagemma_v31_seer_20261208_facts.md`).
 
@@ -2795,3 +2795,20 @@ Written by a language model (Claude), not human-checked. Rule P0 (`protocol/POWE
 - **Decision rule.** REGISTRABLE if the null passes in at most 5 % of worlds and tau = 0.35 passes in at least 80 %. If not registrable, the test is not run as a confirmatory test and that is said.
 - **Cost.** 0.22 s per world timed under the load of the moment; about 10 minutes expected.
 - **Command:** `python3 -I -B sim/orgagemma_v4_preflight.py --run <data_clinical_sample.txt> results/orgagemma_v4_preflight_20261208.json`
+
+## OrgaGemma v4 preflight: after the run (2026-12-08, 07:12 UTC)
+
+Written by a language model (Claude), not human-checked. Run at commit `fffae1b`, 07:02:24 to 07:12:22 UTC. Result `results/orgagemma_v4_preflight_20261208.json`, log beside it. Simulation only: 15,330 patients, 4,675 in the test set, 41 primary-subtype pairs, 13 primaries with several subtypes, no patient meeting two primary rules. No metastatic site of a patient read.
+
+| subtype effect (tau) | worlds | test passes | mean AUROC gain (all primaries together) | gain at least +0.01 | interval above 0 |
+|---|---|---|---|---|---|
+| 0 (null) | 1,000 | 0.000 | −0.0006 | 0.000 | 0.001 |
+| 0.15 | 400 | 0.000 | +0.0006 | 0.000 | 0.21 |
+| 0.25 | 400 | 0.000 | +0.0022 | 0.000 | 0.82 |
+| 0.35 (the bar) | 400 | 0.000 | +0.0044 | 0.000 | 0.995 |
+| 0.5 | 400 | 0.155 | +0.0082 | 0.155 | 1.000 |
+
+- **Decision by the rule fixed before the run: NOT REGISTRABLE.** The test is not run in this form.
+- **Why.** With all primaries together, most of the AUROC comes from the primary itself (prostate against pancreas). A subtype effect of the assumed size moves the pooled AUROC by +0.004, never by +0.01. A gain would be detected (interval above 0 in 99.5 % of worlds) but the goal of +0.01 is out of reach by construction. The goal was written in the v3 and v3.1 pre-registrations before any design work; it is not changed here.
+- **One second design, and no third.** The question "does the subtype tell which patient" is asked inside a primary, where the primary alone says nothing (AUROC 0.5 exactly). A second form of the test measures AUROC over pairs of patients of the same primary, with the same goal of +0.01 over "primary alone", and gets its own preflight with its rule fixed before the run. The pooled gain against the earlier goal stays in the report, as "reached" or "not reached". If the second design is not registrable either, v4 is not run and the choice goes to the owner.
+- The heading of the rule above first said 07:03 UTC; its commit time is 07:02:17 UTC and the heading was corrected. No rule changed.
