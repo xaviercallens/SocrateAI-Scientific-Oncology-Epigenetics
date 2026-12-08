@@ -2664,3 +2664,27 @@ Written by a language model (Claude), not human-checked. Launched 03:23 UTC at c
 - One Jurkat world passes exactly at the threshold (p = 0.025). In every world the rule selected the designated targets.
 - Limits: 5 worlds per kind; simulated worlds of 20 cells against 60 in the registered design; the planted programme is the most favourable case.
 - Next: pre-registration alone, then one run.
+
+## Autoresearch round 1 for the cell-to-tissue bridge: rule fixed before the first experiment (2026-12-08, 05:40 UTC)
+
+Written by a language model (Claude), not human-checked. Asked by the owner on 2026-12-08: improvements built on five hypotheses, tested "in autoresearch mode" (one fixed measure, one fixed budget, one change at a time, keep or discard, every experiment logged), and three specialised bridges. **This round is exploratory. It is not a test and gives no result about tissue.** It tunes the instrument; the setting it keeps earns one registered test on sections never read.
+
+- **Script.** `sim/orgacell_autoresearch.py` (self-test 12/12). Engine and null unchanged: `sim/orgacell_tissue_match.py`, gene-relabelled copies. Every change below commutes with relabelling genes (checked in the self-test), so the copies stay a fair null.
+- **Sections read.** Only sections already used in loops 1 to 5: healthy marrow GSE269875 (hHBM1, hHBM2, hHBM3; 6 ordered pairs, 60 cells) and liver metastasis Zenodo 18306028 (A, B; 2 pairs, 20 cells). **Not read:** spleen (closed by the loop 6 pre-registration) and the healthy liver sections of loop 7 (A1, B1, C1 in use, D1 in reserve).
+- **Measure, fixed.** Per (tissue, measured source): z of the real set against 99 gene-relabelled copies (seeds 20261208 + j, the same in every experiment), 10 targets per pair, plain baseline. Dev score = mean z over the 6 pairs (2 tissues × the measured K562, HepG2 and Jurkat sets). Reported with it: mean real gain and mean lead, in R².
+- **The instrument is tuned on measured signatures only.** They are the ceiling a perfect model would reach. CellGemma's predicted K562 set enters no keep-or-discard decision. It is read twice, with the starting setting and with the final one, as a share of the ceiling (its lead over the measured K562 set's lead, same tissue, same setting).
+- **Five hypotheses, one change each, values fixed now.**
+
+| | hypothesis | change | second value if kept |
+|---|---|---|---|
+| H1 | 152 scores are too many; the information sits in a few axes | top 10 axes of the signature matrix (SVD) | 30 |
+| H2 | spot-level scores are noisy; neighbours help | spatially smoothed scores added (OrgaCell operator, target gene removed first) | smoothed scores only |
+| H3 | the effect common to all knockdowns hides the specific part | mean signature removed | none |
+| H4 | weak knockdowns add noise | the 30 knockdowns with the largest effect (row norm) | 60 |
+| H5 | signatures of a cell line speak about its own cell type | the half of the spots with the highest score for the matched cell type's markers (marrow: `HAY_BONE_MARROW_ERYTHROBLAST`; liver: `AIZARANI_LIVER_C11_HEPATOCYTES_1`; MSigDB C8 v2023.2, sha256 `3fb5ee65…`, sets chosen by name before any fit) | the top third |
+
+- **Keep rule, fixed now.** A change is kept if the dev score rises by at least 1.0 over the starting setting and the mean real gain does not fall by more than 0.0005 of R². Each kept hypothesis gets its second value; the better of the two stands. If two or more hypotheses are kept, their combination is run once; it is the final setting if its score is within 0.5 of the best single change, otherwise that single change is. Nothing kept: the starting setting stays. At most 11 experiments. The script applies the rule by itself; no experiment is added or dropped by hand.
+- **Cost.** About 5 to 10 minutes per experiment with 6 processes at low priority (estimate, not timed); launched when the loop 7 part A run has ended.
+- **What this round cannot show.** Tuning on two tissues can fit their noise: a higher dev score is a reason to test, not a finding. H5 changes the spots, so its score is compared with the others with that caveat.
+- **After the round.** Ledger and result are committed whatever they show. The final setting is frozen in the three specialised bridges (liver with HepG2, blood with K562, T cell with Jurkat) and goes to one registered test on fresh sections, with the unchanged engine beside it.
+- **Command:** `nice -n 19 env OMP_NUM_THREADS=1 python3 -I -B sim/orgacell_autoresearch.py --run <out dir> 6`

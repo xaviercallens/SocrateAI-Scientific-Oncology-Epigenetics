@@ -43,6 +43,7 @@ MODULES = [
     ("orgacell_reserve_preflight.py", "RESERVE PREFLIGHT SELF-TEST"),
     ("orgacell_reserve_run.py", "RESERVE RUN SELF-TEST"),
     ("orgacell_liver_run.py", "LIVER RUN SELF-TEST"),
+    ("orgacell_autoresearch.py", "AUTORESEARCH SELF-TEST"),
 ]
 
 
