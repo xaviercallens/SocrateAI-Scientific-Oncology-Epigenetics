@@ -74,3 +74,10 @@ Not tested: no fresh marrow or blood section of sufficient quality. A gap, not a
 - One relabelling scheme (gene labels permuted); 199 copies, so p cannot go under 0.005.
 - No new preflight was run for this loop; the earlier one had 5 worlds per kind.
 - A pass does not say that any knockdown happens in the tissue, nor anything clinical.
+
+## Multiplicity (added after review, REV-2026-12-08-08)
+- Two primary lines per bridge test, so the threshold is 0.05 / 2 = 0.025 (Bonferroni, as registered). Everything else
+  (shares of the measured lead, comparisons between lines, the three-line reading) is a secondary line and not corrected.
+- The null is the label permutation of the engine (199 copies, p floor 0.005); the verdict "generic" is a reading rule,
+  not a test.
+
