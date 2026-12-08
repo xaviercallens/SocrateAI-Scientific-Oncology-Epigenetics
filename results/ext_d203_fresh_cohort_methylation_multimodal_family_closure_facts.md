@@ -170,3 +170,7 @@ Rule commit seen: `029fa99fc78a0467816f243a5415301e2eea4786`
 ## Exploratory
 
 - All outputs in `ext_d203_fresh_cohort_methylation_multimodal_family_closure.{json,_facts.md,_summary.psv}` are `not human-checked`, strictly exploratory computational research artifacts closing the `6`-package TCGA methylation/multimodal family in writing (`writer-side methodological close, not an owner decision`). Zero clinical, diagnostic, prognostic, therapeutic, or dosing claims; zero modifications to `main`, `lean/`, or `program/`. Runtime: `5.19s`.
+
+## Corrections after review
+
+Round REV-2026-12-08-07 read the embedded 152-line verifier (json, math, itertools, urllib; hash matches) and ran it against the six merged source packages from main: PASS (1450 rows, 6/6 sources with difference 0, 10/10 TCGA totals live, ESCA 95 ESCC + 87 EAC = 182). Reading: (1) the written close of the family is accepted as the writer's, with the null-share inventory (median 83.7%) as its strongest content. (2) The bimodal-versus-continuous pooled result (exact rank 2/84, p = 0.024, q = 0.045) groups the cohorts after seeing them and includes ESCA, whose curvature used a formula that the package itself says was corrected later (D192 against D195-D200); on the consistent 8-cohort set the separation is not significant (exact p = 0.071). Treat the pooled p as exploratory. (3) The disclosure that D192's ESCA Balanced Forman values were computed with the pre-fix formula is the most useful finding for earlier work: D192 Part B is not comparable with D195-D200.
