@@ -253,3 +253,11 @@ Il n'existe pas de données spatiales de sang liquide ni de greffe de K562 ; la 
 - Règle de choix des coupes, fixée sur les tailles seules : les trois premières coupes neuves avec au moins 1 000 gènes par point. MPN4 est trop pauvre (636). MPN7 et CTRL3 restent en réserve, non lues.
 - Préflight (20 mondes simulés, `results/orgacell_modules_preflight_20261207_log.txt`) : aucun faux succès sur 5 mondes sans effet ; aucun sur 5 mondes où l'effet suit un module déjà donné au modèle ; 5 détections sur 5 quand l'effet suit une signature. **Décision par la règle fixée avant : enregistrable.**
 - En plus, à titre de description : les modules Hallmark eux-mêmes comme source (repère), les signatures K562 prédites par CellGemma, et la question des modules sur les deux coupes de foie déjà utilisées.
+
+**Résultat de la boucle 5, 8 décembre 2026, 3 h 17 UTC** (`results/orgacell_modules_20261208_facts.md`, règles `protocol/ORGACELL-MODULES-PREREG.md`, une seule exécution).
+- **Question 1, confirmation sur trois coupes de rate jamais lues : oui, 3 sources sur 3.** K562 p = 0,005 ; HepG2 p = 0,005 ; Jurkat p = 0,010 (seuil 0,0167). L'avance sur les copies a la même taille qu'à la boucle 3 (0,002 à 0,003 de R²).
+- **Question 2, une fois les 50 modules Hallmark donnés au modèle : 1 source sur 3, lecture « mixte ».** K562 p = 0,12 et HepG2 p = 0,065 : les trois quarts de leur avance disparaissent. Jurkat p = 0,010 : garde 81 % de son avance, de peu.
+- Tailles : très petites. Sans les modules, aucune signature mesurée n'améliore la prévision (gain légèrement négatif) ; elle abîme seulement moins que ses copies.
+- Repère : les 50 modules Hallmark seuls font mieux (z = 12, avance double, gain positif).
+- Description, sans valeur de test : signatures K562 prédites par CellGemma dans la rate neuve p = 0,035 (un seul test, non corrigé : un indice). Dans le foie (coupes déjà utilisées), environ la moitié de l'avance reste avec les modules, et K562 mesuré reste au plancher du test (p = 0,005).
+- Suite : pour K562 et HepG2 dans la rate, les modules connus suffisent. Pour Jurkat, un dernier regard sur la coupe de réserve MPN7 avant de conclure. Le foie est le seul tissu où l'avance compte ; il faut des coupes de foie neuves. Les signatures HepG2 prédites par CellGemma (boucle 4) passeront les deux mêmes questions à la fin du calcul GPU.
