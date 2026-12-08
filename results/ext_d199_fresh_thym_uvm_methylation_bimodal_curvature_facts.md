@@ -156,3 +156,7 @@ Rule commit seen: `6ac035c2a1d3b173628ad56e5cbb24735b6c59a0`
 ## Exploratory
 
 - All outputs in `ext_d199_fresh_thym_uvm_methylation_bimodal_curvature.{json,_facts.md,_summary.psv}` are `not human-checked` purely exploratory computational research artifacts. Zero clinical, diagnostic, prognostic, therapeutic, or dosing claims; zero NHANES access; zero modifications to `main`, `lean/`, or `program/`.
+
+## Corrections after review
+
+Round REV-2026-12-08-05 read the embedded 173-line verifier (json, math, collections, numpy and scipy only; hash matches) and ran it: PASS (16976 rows, 84 scopes, PSV to JSON difference 5e-07). Source totals at cBioPortal: thym 123, uvm 80 (match the PSV). Reading: 0 of 12 headline tests sit on the p = 1/201 floor and the matched-null share is reported beside each gain; the verifier checks internal consistency, not the source cohorts.
