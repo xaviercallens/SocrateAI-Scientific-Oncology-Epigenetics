@@ -51,10 +51,11 @@ K_TARGETS = 10
 SEED = tm.SEED_BASE
 
 
-def all_sources(sigs, gmt):
+def all_sources(sigs, gmt, extra=None):
     """The four signature sources of the 3-line file, plus the Hallmark sets as a source; and the
-    module block (M, genes) that joins the baseline in 'modules' steps."""
-    src, symbols = tr.load_sources(sigs)
+    module block (M, genes) that joins the baseline in 'modules' steps. With an extra signature
+    file, every signature source is cut to its knockdowns and its sources are added (loop 7)."""
+    src, symbols = tr.load_sources(sigs, extra)
     M, mgenes, names = gm.module_matrix(gm.read_gmt(gmt))
     src["hallmark"] = (M.astype(np.float64), mgenes)
     return src, symbols, (M, mgenes), names
@@ -69,9 +70,9 @@ def cell_lead(rec):
     return G[:, 0] - np.median(G[:, 1:], axis=1)
 
 
-def readings(table):
+def readings(table, primary=PRIMARY_TISSUE):
     """table[tissue]["source|baseline"] = step record with 'summary' and 'gains' (cells x sets)."""
-    row = table[PRIMARY_TISSUE]
+    row = table[primary]
     rep = {}
     for s in MEASURED:
         p = row[f"{s}|plain"]["summary"]["p_perm"]
@@ -108,17 +109,19 @@ def readings(table):
 
 
 def run(out_dir, workers=6, tissues=None, plan=None, sigs=tr.SIGS, sigs_sha=tr.SIGS_SHA, gmt=gm.HALLMARK,
-        gmt_sha=gm.HALLMARK_SHA, n_random=N_RANDOM, k_targets=K_TARGETS):
+        gmt_sha=gm.HALLMARK_SHA, n_random=N_RANDOM, k_targets=K_TARGETS, extra=None, primary=PRIMARY_TISSUE):
     tissues, plan = tissues or TISSUES, plan or PLAN
     if sigs_sha and tr.sha256(sigs) != sigs_sha:
         raise SystemExit("signature file differs from the pinned one")
     if gmt_sha and tr.sha256(gmt) != gmt_sha:
         raise SystemExit("module file differs from the pinned one")
-    sources, symbols, modules, names = all_sources(sigs, gmt)
+    sources, symbols, modules, names = all_sources(sigs, gmt, extra)
     os.makedirs(out_dir, exist_ok=True)
     meta = {"script": "sim/orgacell_modules_run.py", "engine": tr.sha256(os.path.join(HERE, "orgacell_tissue_match.py")),
             "signatures": tr.sha256(sigs), "modules": tr.sha256(gmt), "n_random": n_random, "k_targets": k_targets,
             "seed": SEED, "plan": {t: [list(x) for x in plan[t]] for t in tissues}}
+    if extra:
+        meta["extra"] = tr.sha256(extra)
     if any(spec.get("pairs") for spec in tissues.values()):
         meta["pairs"] = {t: [list(x) for x in spec["pairs"]] for t, spec in tissues.items() if spec.get("pairs")}
     ck = Checkpoint(os.path.join(out_dir, "steps.jsonl"), meta=meta)
@@ -159,7 +162,8 @@ def run(out_dir, workers=6, tissues=None, plan=None, sigs=tr.SIGS, sigs_sha=tr.S
               "n_random": n_random, "k_targets": k_targets, "seed": SEED, "meta": meta, "inputs": inputs,
               "table": {t: {k: {kk: vv for kk, vv in v.items() if kk != "gains"} for k, v in r.items()}
                         for t, r in table.items()},
-              "readings": readings(table) if PRIMARY_TISSUE in table else None,
+              "readings": (readings(table, primary) if primary in table and all(
+                  f"{s}|{b}" in table[primary] for s in MEASURED for b in ("plain", "modules")) else None),
               "intermediate_npz": npz, "intermediate_sha256": tr.sha256(npz)}
     with open(os.path.join(out_dir, "modules_result.json"), "w") as fh:
         json.dump(result, fh, indent=1)
