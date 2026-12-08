@@ -2703,3 +2703,23 @@ Written by a language model (Claude), not human-checked. Asked by the owner on 2
 - **Limits known now.** The source counts direct invasion with metastasis, at autopsy, in Japan (oesophageal cancer there is mostly squamous; MSK-MET's is adenocarcinoma). The simulated disagreement is random; a systematic one (for example every bone count too low) is only partly covered by the "three broken primaries" world.
 - **Cost.** One process, a few minutes.
 - **Command:** `python3 -I -B sim/orgagemma_v3_preflight.py --run results/orgagemma_v3_preflight_20261208.json`
+
+## OrgaGemma v3 preflight: after the run (2026-12-08, 06:15 UTC)
+
+Written by a language model (Claude), not human-checked. Launched 06:12 UTC at commit `2fbb141`, exit 0, one process, about 3 minutes. Log `results/orgagemma_v3_preflight_20261208_log.txt`, result `results/orgagemma_v3_preflight_20261208.json`. Reference taken from the v2 test: mean distance between a v2 row and its Riihimäki row 0.168; calibrated disagreement sigma 0.51.
+
+| world (2,000 each) | 15 primaries: pass rate | mean gain | 17 primaries: pass rate |
+|---|---|---|---|
+| null, zero-mean normal gains | 0.042 | −0.001 | 0.039 |
+| null, the five v2 gains centred and resampled | 0.034 | 0.000 | 0.032 |
+| null, one common source row | 0.000 | −0.094 | 0.000 |
+| null, source rows swapped between primaries | 0.000 | −0.064 | 0.001 |
+| source agrees up to the calibrated disagreement | 0.989 | +0.118 | 0.991 |
+| 1.5 times the disagreement | 0.840 | +0.092 | 0.858 |
+| 2 times the disagreement | 0.627 | +0.075 | 0.675 |
+| three primaries answer to another primary's row | 0.568 | +0.079 | 0.669 |
+
+- **Decision by the rule fixed before the run: REGISTRABLE** (every null at most 0.042; power 0.989 with 15 primaries).
+- The simulated mean gain at the calibrated disagreement (+0.118) is close to what v2 showed against Riihimäki (+0.112): the calibration is coherent.
+- Limits: power falls to 0.63 if the new source disagrees twice as much as the Swedish registry did, and to 0.57 if three of fifteen primaries do not answer to the same disease (the oesophagus is a candidate: squamous in Japan, adenocarcinoma at MSK). The disagreement is simulated as random, not systematic.
+- Next: pre-registration alone, then download, then one run.
