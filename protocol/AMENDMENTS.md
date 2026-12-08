@@ -2827,7 +2827,7 @@ Written by a language model (Claude), not human-checked. Rule P0. The first desi
 - **Command:** `python3 -I -B sim/orgagemma_v4_within_preflight.py --run <data_clinical_sample.txt> results/orgagemma_v4_within_preflight_20261208.json`
 - The heading of the entry above ("after the run") first said 07:12 UTC, the end of the run; its commit time is 07:13:50 UTC and the heading was corrected. No rule changed.
 
-## OrgaGemma v4, second design: preflight after the run (2026-12-08, 07:26 UTC)
+## OrgaGemma v4, second design: preflight after the run (2026-12-08, 07:25 UTC)
 
 Written by a language model (Claude), not human-checked. Run at commit `2a3e59e`, 07:15:22 to 07:24:05 UTC. Result `results/orgagemma_v4_within_preflight_20261208.json`, log beside it. Simulation only; no metastatic site of a patient read.
 
