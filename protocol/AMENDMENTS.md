@@ -2746,3 +2746,16 @@ Written by a language model (Claude), not human-checked. Run at commit `baa65ef`
 - **By what was stated before the run:** the calibrated gain has its interval above 0 on both used sources, so a calibrated version ("v3.1") is proposed for one registered test on a third, fresh source. Nothing here changes the registered v3 verdict (FAIL).
 - On the Swedish registry the v3 rows alone would have been above 0 with 12 primaries. That source was used for the v2 test: this is a description, not a pass.
 - Limits: the calibration was thought of after seeing the failed test's profiles; both sources had been seen. Only a fresh source can test it.
+
+## OrgaGemma v3.1 preflight: rule fixed before the run (2026-12-08, 06:53 UTC)
+
+Written by a language model (Claude), not human-checked. Rule P0 (`protocol/POWER-PREFLIGHT.md`).
+
+- **What v3.1 is.** The frozen v3 rows, plus one calibration step per source: the level of each site is learnt on the other primaries of the source (leave one primary out), as the no-model profile is. Proposed after the exploratory look of 06:20 UTC on two used sources.
+- **Test under study.** `sim/orgagemma_v31_sites.py` (self-test 10/10) against US SEER data at diagnosis (Hudock et al., Commun Med 2023;3:76, CC BY 4.0, Supplementary Data 3): 13 primaries expected, four sites (liver, lung, bone, brain), own organ dropped. The file is not downloaded. A screening agent reported its layout and its list of primaries, and no site value.
+- **Verdict form, stricter than for v3.** PASS only if two 95 % percentile-bootstrap intervals of the mean gain are above 0: (1) calibrated v3 row against the no-model profile (mean of the other primaries' source rows, as before); (2) calibrated v3 row against the same calibration applied to a row common to all primaries. The second condition is there so that the calibration alone cannot pass.
+- **Read by the preflight.** The frozen v3 rows and the two used sources cut to the four sites (residual distance after calibration, spread of the site levels). Nothing of the new source.
+- **Simulation.** `sim/orgagemma_v31_preflight.py` (self-test 9/9). 2,000 worlds per kind, 2,000 bootstrap draws, seed 20261208, 500 records per simulated source row. Nulls: zero-centred gains (normal, and resampled from a used source), a source with one common row, source rows swapped between primaries, a model with one common row. Alternatives: the source follows the model with its own site levels and a disagreement set to the less favourable of the two used sources; the same with 1.5 and 2 times that disagreement; three primaries answering to another primary's row.
+- **Decision rule.** REGISTRABLE if, with 13 primaries, every null passes in at most 5 % of worlds and the alternative passes in at least 80 %. The smallest number of primaries that gives a verdict is 10 if the 10-primary design meets the same two bars, otherwise 13. If not registrable, the test is not run as a confirmatory test and that is said.
+- **Cost.** 0.005 s per world timed under the load of the moment; about 5 minutes expected.
+- **Command:** `python3 -I -B sim/orgagemma_v31_preflight.py --run results/orgagemma_v31_preflight_20261208.json`

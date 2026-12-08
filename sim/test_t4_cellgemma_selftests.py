@@ -49,6 +49,8 @@ MODULES = [
     ("orgagemma_v3_preflight.py", "ORGAGEMMA V3 PREFLIGHT SELF-TEST"),
     ("orgagemma_v3_sites.py", "ORGAGEMMA V3 SITES SELF-TEST"),
     ("orgagemma_v3_calibrated.py", "ORGAGEMMA V3 CALIBRATED SELF-TEST"),
+    ("orgagemma_v31_sites.py", "ORGAGEMMA V31 SITES SELF-TEST"),
+    ("orgagemma_v31_preflight.py", "ORGAGEMMA V31 PREFLIGHT SELF-TEST"),
 ]
 
 
