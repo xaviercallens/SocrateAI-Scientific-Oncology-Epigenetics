@@ -120,3 +120,7 @@ Totals: **`8/8` falsifiable checks PASS**; **`6/6` independent SymPy/Z3 algebrai
 ## Exploratory
 
 - **Scope & Research-Only Notice:** `D196` is a `not human-checked`, strictly exploratory computational research benchmark on fresh unique human `acc_tcga_pan_can_atlas_2018` (source `92` -> `n = 76`) and `meso_tcga_pan_can_atlas_2018` (source `87` -> `n = 87`; `0` prior `ext_d*` mentions on `origin/main @ 52ea9b3`). Zero clinical, diagnostic, prognostic, therapeutic, or dosing claims are made, and zero NHANES data were accessed. Runtime: `76.04s`.
+
+## Corrections after review
+
+Round REV-2026-12-08-03 reading of the PSV and source totals: cBioPortal sample counts acc 92, meso 87 (match; 76 and 87 complete patients are the writer's filter). The pre-declared methylation-silencing panel does NOT beat the CpG-SD-matched null in either organ at either universe (ACC p = 0.88 and 0.70; MESO p = 0.41 and 0.21), so the D188 AML result does not carry to these two cohorts. The Riesz and Balanced-Forman results are null (ranks 16 to 201 of 201). Honest, negative package; no value changed by this review.
