@@ -2869,3 +2869,18 @@ Written by a language model (Claude). No rule of either pre-registration is chan
 - Jurkat (`protocol/JURKAT-T4-CELLGEMMA-SIGNATURES.md`, `8ecaa06`; code `1c60281`): frozen copy and a night
   launcher in `cellgemma_runs/jurkat_1c60281/`. The launcher never analyses; it refuses rather than stopping any
   service. Nights: 2026-12-08 and 2026-12-09, 21:00 to 03:50 UTC. One analysis, by hand, after night 2.
+
+## Jurkat run: night 1 starts when the HepG2 run frees the GPU, with the best time estimates (2026-12-08, 17:12 UTC)
+Written by a language model (Claude) before any Jurkat output. The verdict rule, the inputs and the single analysis
+after the last night are unchanged. Owner, 2026-12-08: « Continue le travail sur gpu », then « Adapt avec les
+meilleures estimations ».
+- Measured on the HepG2 run: 154 s per row overall (429 rows), 161 s over the last 20 (other projects' processor
+  jobs run beside it), about 115 s on a quiet machine; the model loads in about 6 minutes.
+- With the windows of the pre-registration (21:00 to 03:50 UTC, two nights, about 13.5 hours) that gives about
+  300 rows (100 knockdowns) at 161 s, short of the 456 planned.
+- Change: night 1 opens as soon as the HepG2 run frees the GPU (not before 18:00 UTC; the launcher retries every
+  5 minutes while the card or the lease is held) and no row starts after 2026-12-09 05:30 UTC; the process is
+  stopped at 05:50 UTC. That stays inside the owner's two-day GPU grant, which ends near 05:56 UTC (the HepG2 run
+  had the same limits). Night 2 is unchanged: 2026-12-09 21:00 to 2026-12-10 03:50 UTC.
+- Expected at 161 s per row: about 245 rows on night 1 and 150 on night 2, about 395 rows (131 knockdowns); all 456
+  if the machine is quiet. Knockdowns left incomplete are not scored, as before.
