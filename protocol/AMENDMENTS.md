@@ -2813,7 +2813,7 @@ Written by a language model (Claude), not human-checked. Run at commit `fffae1b`
 - **One second design, and no third.** The question "does the subtype tell which patient" is asked inside a primary, where the primary alone says nothing (AUROC 0.5 exactly). A second form of the test measures AUROC over pairs of patients of the same primary, with the same goal of +0.01 over "primary alone", and gets its own preflight with its rule fixed before the run. The pooled gain against the earlier goal stays in the report, as "reached" or "not reached". If the second design is not registrable either, v4 is not run and the choice goes to the owner.
 - The heading of the rule above first said 07:03 UTC; its commit time is 07:02:17 UTC and the heading was corrected. No rule changed.
 
-## OrgaGemma v4, second design (within the primary): preflight rule fixed before the run (2026-12-08, 07:16 UTC)
+## OrgaGemma v4, second design (within the primary): preflight rule fixed before the run (2026-12-08, 07:15 UTC)
 
 Written by a language model (Claude), not human-checked. Rule P0. The first design was not registrable (entry above). This is the one second design announced there; there will be no third.
 
@@ -2826,3 +2826,20 @@ Written by a language model (Claude), not human-checked. Rule P0. The first desi
 - **Cost.** About 10 to 12 minutes expected (0.22 s per world for the first design, a little more here).
 - **Command:** `python3 -I -B sim/orgagemma_v4_within_preflight.py --run <data_clinical_sample.txt> results/orgagemma_v4_within_preflight_20261208.json`
 - The heading of the entry above ("after the run") first said 07:12 UTC, the end of the run; its commit time is 07:13:50 UTC and the heading was corrected. No rule changed.
+
+## OrgaGemma v4, second design: preflight after the run (2026-12-08, 07:26 UTC)
+
+Written by a language model (Claude), not human-checked. Run at commit `2a3e59e`, 07:15:22 to 07:24:05 UTC. Result `results/orgagemma_v4_within_preflight_20261208.json`, log beside it. Simulation only; no metastatic site of a patient read.
+
+| subtype effect (tau) | worlds | test passes | mean gain within the primary | interval above 0 | pooled gain, for comparison |
+|---|---|---|---|---|---|
+| 0 (null) | 1,000 | 0.000 | −0.0001 | 0.023 | −0.0006 |
+| 0.15 | 400 | 0.380 | +0.0087 | 0.735 | +0.0006 |
+| 0.25 | 400 | 0.968 | +0.0179 | 0.995 | +0.0024 |
+| 0.35 (the bar) | 400 | 1.000 | +0.0261 | 1.000 | +0.0042 |
+| 0.5 | 400 | 1.000 | +0.0390 | 1.000 | +0.0080 |
+
+- **Decision by the rule fixed before the run: REGISTRABLE.** The null never passes; the assumed effect passes in every world; half of it (tau 0.15 to 0.25) passes in 38 % to 97 %.
+- What the test can and cannot say: a pass says that, inside a primary, the subtype ranks patients for a site at least 0.01 of AUROC better than chance on patients never fitted. It does not say the pooled goal of +0.01 is reached; the simulation says it will not be.
+- The effect size is an assumption (see the first rule). A weak real effect (tau near 0.15) would fail most of the time.
+- The heading of the rule above first said 07:16 UTC; its commit time is 07:15:14 UTC and the heading was corrected. No rule changed.

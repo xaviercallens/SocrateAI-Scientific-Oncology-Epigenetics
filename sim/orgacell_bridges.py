@@ -32,7 +32,8 @@ BRIDGES = {   # marker sets: MSigDB C8 v2023.2 (ar.C8, sha256 ar.C8_SHA), chosen
     "blood": {"line": "k562", "tissue": "bone marrow", "markers": "HAY_BONE_MARROW_ERYTHROBLAST"},
     "tcell": {"line": "jurkat", "tissue": "thymus", "markers": "HAY_BONE_MARROW_NAIVE_T_CELL"},
 }
-SETTING = dict(ar.BASE)   # the instrument setting; the starting one until autoresearch round 1 has ended
+SETTING = dict(ar.BASE)   # frozen 2026-12-08: autoresearch round 1 kept none of its five changes
+#                           (results/orgacell_autoresearch1_20261208_facts.md); used by the registered tests
 
 
 def read_bridge(bridge, raw, sources, marker_sets, setting=None, n_random=199, workers=6, pairs=None,
