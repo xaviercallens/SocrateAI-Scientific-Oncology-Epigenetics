@@ -82,3 +82,10 @@ No primary loses. All 13 expected primaries were testable.
 - A screening agent saw some result sentences of the source's article before the rules were written; it relayed
   none.
 - A pass does not test OrgaGemma's "escape" score or any mechanism.
+
+## Multiplicity and null (added after review, REV-2026-12-08-08)
+- One registered primary verdict (the gain over the comparator across the 13 primaries); no correction applies to a
+  single verdict. The 13 per-primary gains and the comparison with plain v3 are descriptive and not corrected.
+- The AUROC reference is the comparator named above (mean of the 12 other primaries' rows), not a random-row null. No
+  shuffled-row control was run, so how much of the +0.147 any set of rows drawn from other primaries would give is
+  measured only by that comparator.

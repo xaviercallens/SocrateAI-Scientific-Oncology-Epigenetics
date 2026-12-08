@@ -64,8 +64,9 @@ at before the test.
 
 ## What follows, by the pre-registration
 - The v4 rows (41 primary-subtype pairs), refitted on all patients with the same rule, are added:
-  `results/orgagemma_v4_subtype_rows.psv` (sha256 `0aba3f80…`). Label to carry each time: **validated on held-out
-  patients of the same centre; not tested on another source**; gain within the primary +0.042; pooled gain +0.009.
+  `results/orgagemma_v4_subtype_rows.psv` (sha256 `0aba3f80…`). Label to carry each time: **tested on held-out
+  patients of the same centre (internal hold-out); not validated on another source** (wording changed after review of
+  round REV-2026-12-08-08: the pre-registration text says "validated", which overstates an internal hold-out); gain within the primary +0.042; pooled gain +0.009.
 - Next loop: the subtype rows against a fresh source that records histology, registered before any look.
 
 ## Limits
@@ -78,3 +79,11 @@ at before the test.
   beforehand and not tuned.
 - The effect size of the preflight was an assumption; the observed gain (+0.042) is above what the assumed effect
   gave in simulation (+0.026).
+
+## Multiplicity and null (added after review, REV-2026-12-08-08)
+- One registered primary test: the mean gain within the primary against the goal +0.01, with its interval above 0.
+  There is no multiplicity correction because there is one verdict. The six per-site AUROCs, the pooled +0.009 and the
+  per-primary readings are descriptive and not corrected.
+- The reference for the AUROC is "primary alone", which gives exactly 0.5 by construction. No shuffled-subtype or
+  random-feature null was run, so the share of the +0.042 that any added categorical label would give is not measured.
+  A shuffled-subtype control within each primary would measure it; it is not done.
