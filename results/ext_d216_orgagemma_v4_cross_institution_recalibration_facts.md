@@ -165,3 +165,7 @@ Across all `12` contrasts vs `v4_Gated_Support_Mod`, `0/12` achieve significant 
 ## Exploratory
 
 All outputs in `ext_d216_orgagemma_v4_cross_institution_recalibration.json`, `ext_d216_orgagemma_v4_cross_institution_recalibration_summary.psv`, and `ext_d216_orgagemma_v4_cross_institution_recalibration_facts.md` are `not human-checked` and strictly exploratory computational research artifacts. Zero clinical, diagnostic, prognostic, therapeutic, or dosing claims; zero NHANES data; zero modifications to `main`, `lean/`, `program/`, `sim/`, or `layers/`. 100% CPU-only runtime: `74.78s`.
+
+## Corrections after review
+
+Round REV-2026-12-09-01 read the embedded 65-line verifier (json, math, urllib GET only; hash matches) and ran it live: PASS (12190 rows, 56 control blocks, 11200 control rows, 5/5 live study totals, PSV to JSON difference 5e-09). The pooled Brier of Base_Simple_Fine (0.64965) and of v4_Gated_Support_Mod (0.65131) match the Track B figures of merged D206. Reading: a null, stated as such: 0 of 3 recalibration arms beat the zero-genomics baseline after BH-FDR, and the same-data genomic-shuffle null retains 184.8% of the best arm's Brier reduction. It answers 12-4 by naming where a null was and was not run (none on the MSK hold-out of #285). Every arm is evaluated on the same 1,088 patients that D206 and D212 used, so the three packages are not independent evidence.
