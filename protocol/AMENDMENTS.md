@@ -2723,3 +2723,12 @@ Written by a language model (Claude), not human-checked. Launched 06:12 UTC at c
 - The simulated mean gain at the calibrated disagreement (+0.118) is close to what v2 showed against Riihimäki (+0.112): the calibration is coherent.
 - Limits: power falls to 0.63 if the new source disagrees twice as much as the Swedish registry did, and to 0.57 if three of fifteen primaries do not answer to the same disease (the oesophagus is a candidate: squamous in Japan, adenocarcinoma at MSK). The disagreement is simulated as random, not systematic.
 - Next: pre-registration alone, then download, then one run.
+
+## OrgaGemma after the v3 failure: one exploratory look at a calibration step, stated before it is run (2026-12-08, 06:22 UTC)
+
+Written by a language model (Claude), not human-checked. The registered v3 test failed (`results/orgagemma_v3_sites_20261208_facts.md`); by its pre-registration v3 is not retouched on that source and v4 does not open. The owner asked for improvement loops with modest goals, so the next version is prepared, on sources already used only.
+
+- **Idea.** The model brings what is specific to a primary; the level of each site in a source is learnt on the other primaries of that source (leave one primary out), exactly as the no-model profile is. `sim/orgagemma_v3_calibrated.py` (self-test 6/6).
+- **What is read.** Hara 2025 through the result file of the registered test, and Riihimäki 2018 through the v2 result file. Both are used sources. **This is exploration, not a test, and it cannot rescue v3.**
+- **Stated before the run.** If the calibrated gain has its 95 % interval above 0 on both used sources, a calibrated version ("v3.1") is proposed for one registered test on a third, fresh source. If not, the calibration idea is dropped and said so. Either way the numbers are committed.
+- **Command:** `python3 -I -B sim/orgagemma_v3_calibrated.py --explore results/orgagemma_v3_calibrated_explore_20261208.json`
