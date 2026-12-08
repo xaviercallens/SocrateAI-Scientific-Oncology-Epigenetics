@@ -62,7 +62,10 @@ MODULES = [
 def test_selftest(module, banner):
     pytest.importorskip("torch")
     pytest.importorskip("transformers")
-    env = {**os.environ, "CUDA_VISIBLE_DEVICES": ""}
+    # One computation thread, as in the documented run commands: with the default the engine's worker
+    # processes and the BLAS threads oversubscribe the cores (a 70 s self-test then exceeds 1,200 s).
+    env = {**os.environ, "CUDA_VISIBLE_DEVICES": "", "OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1",
+           "MKL_NUM_THREADS": "1"}
     p = subprocess.run([sys.executable, "-B", os.path.join(HERE, module), "--selftest"],
                        capture_output=True, text=True, env=env, timeout=1200)
     tail = "\n".join(p.stdout.splitlines()[-15:]) + p.stderr[-2000:]

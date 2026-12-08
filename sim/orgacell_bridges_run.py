@@ -13,8 +13,13 @@ The blood bridge is not tested: no fresh marrow or blood section of sufficient q
 For each bridge the three measured signature sets and CellGemma's predicted K562 set are read against 199
 gene-relabelled copies, on a ring of section pairs (each section fitted once and scored once).
 
+Part B of the liver bridge (described in the pre-registration, added to this file after the run of part A,
+before the predicted HepG2 signatures existed): CellGemma's predicted HepG2 set on the same liver cancer
+sections and the same pairs, beside the measured sets cut to the same knockdowns. Reported, not a gate.
+
     python3 -I -B sim/orgacell_bridges_run.py --selftest
     python3 -I -B sim/orgacell_bridges_run.py --run OUT_DIR [workers, default 6]
+    python3 -I -B sim/orgacell_bridges_run.py --run-b OUT_DIR hepg2_cellgemma_signatures.npz [workers]
 """
 from __future__ import annotations
 
@@ -100,6 +105,56 @@ def run_bridge(bridge, sources, markers, out_dir, workers):
     return out
 
 
+def part_b(res):
+    """The reported reading of part B from a bridge result that holds the predicted set of the bridge's line."""
+    m, pr = f"{res['line']}_obs", f"{res['line']}_cellgemma"
+    src = res["sources"]
+    top = src[m]["lead"]
+    return {"measured_same_knockdowns": {k: src[m][k] for k in ("z", "p", "gain", "lead")},
+            "predicted": {k: src[pr][k] for k in ("z", "p", "gain", "lead")},
+            "share_of_ceiling": float(src[pr]["lead"] / top) if top > 0 else None,
+            "predicted_minus_measured_per_cell": tr.boot_ci(np.asarray(src[pr]["cell_gains"])[:, 0]
+                                                            - np.asarray(src[m]["cell_gains"])[:, 0])}
+
+
+def run_b(out_dir, extra_npz, workers=6):
+    os.makedirs(out_dir, exist_ok=True)
+    if tr.sha256(tr.SIGS) != tr.SIGS_SHA:
+        raise SystemExit("signature file differs from the pinned one")
+    sets = gm.read_gmt(ar.C8)
+    markers = {spec["markers"]: sets[spec["markers"]] for spec in br.BRIDGES.values()}
+    sources, _ = tr.load_sources(tr.SIGS, extra=extra_npz)
+    if "hepg2_cellgemma" not in sources:
+        raise SystemExit("the extra file holds no hepg2_cellgemma source")
+    spec = TESTS["liver"]
+    raw, infos = [], []
+    for pre in spec["sections"]:
+        X, genes, coords, info = tm.read_visium(spec["dir"], pre)
+        raw.append((pre, X, genes, coords))
+        infos.append(info)
+    keep = usable(infos)
+    raw = [raw[i] for i in keep]
+    res = br.read_bridge("liver", raw, sources, markers, n_random=N_COPIES, workers=workers, pairs=ring(len(raw)))
+    rep = part_b(res)
+    np.savez_compressed(os.path.join(out_dir, "bridge_liver_b_cell_gains.npz"),
+                        **{k: np.asarray(v["cell_gains"], np.float32) for k, v in res["sources"].items()})
+    for v in res["sources"].values():
+        v.pop("cell_gains")
+        v["copies_at_or_above_real"] = int((np.asarray(v["set_means"][1:]) >= v["set_means"][0]).sum())
+        v.pop("set_means")
+    out = {"label": "Loop 8 part B, liver bridge: CellGemma's predicted HepG2 signatures on the liver cancer sections; "
+                    "described in the pre-registration; reported, not a gate; written by a language model, not human-checked",
+           "gate_file": "protocol/ORGACELL-BRIDGES-PREREG.md", "extra_sha256": tr.sha256(extra_npz),
+           "knockdowns": int(sources["hepg2_cellgemma"][0].shape[0]), "sections_used": [spec["sections"][i] for i in keep],
+           **res, "part_b": rep}
+    with open(os.path.join(out_dir, "bridge_liver_b.json"), "w") as fh:
+        json.dump(out, fh, indent=1)
+    s = res["sources"]
+    print("liver part B |", " ".join("%s z %+.2f p %.3f" % (n, s[n]["z"], s[n]["p"]) for n in s),
+          "| share of the ceiling", rep["share_of_ceiling"], flush=True)
+    return 0
+
+
 def run(out_dir, workers=6):
     os.makedirs(out_dir, exist_ok=True)
     if tr.sha256(tr.SIGS) != tr.SIGS_SHA:
@@ -152,6 +207,14 @@ def selftest() -> int:
        reading(fake(0.025, 0.03, 0.03))["passed"] and not reading(fake(0.03, 0.03, 0.03))["passed"] and abs(ALPHA - 0.025) < 1e-12)
     ck("the setting is the frozen starting one; the blood bridge is not among the tests",
        br.SETTING == ar.BASE and set(TESTS) == {"tcell", "liver"} and all(b in br.BRIDGES for b in TESTS))
+    g = {n: np.column_stack([rng.normal(0, 0.01, 60)] * 2) for n in ("hepg2_obs", "hepg2_cellgemma")}
+    g["hepg2_obs"][:, 0] += 0.05
+    g["hepg2_cellgemma"][:, 0] += 0.02
+    pb = part_b({"line": "hepg2", "sources": {"hepg2_obs": {"z": 5.0, "p": 0.005, "gain": 0.012, "lead": 0.010, "cell_gains": g["hepg2_obs"]},
+                                              "hepg2_cellgemma": {"z": 2.0, "p": 0.03, "gain": 0.006, "lead": 0.004,
+                                                                  "cell_gains": g["hepg2_cellgemma"]}}})
+    ck("part B: share of the ceiling is the predicted lead over the measured lead; the per-cell difference is negative here",
+       abs(pb["share_of_ceiling"] - 0.4) < 1e-12 and pb["predicted_minus_measured_per_cell"]["ci95"][1] < 0, pb)
     for b, spec in TESTS.items():
         if os.path.isdir(spec["dir"]):
             miss = [p for p in spec["sections"] if not os.path.exists(os.path.join(spec["dir"], p + "_matrix.mtx.gz"))]
@@ -166,4 +229,7 @@ if __name__ == "__main__":
     if "--run" in sys.argv:
         i = sys.argv.index("--run")
         sys.exit(run(sys.argv[i + 1], int(sys.argv[i + 2]) if len(sys.argv) > i + 2 else 6))
+    if "--run-b" in sys.argv:
+        i = sys.argv.index("--run-b")
+        sys.exit(run_b(sys.argv[i + 1], sys.argv[i + 2], int(sys.argv[i + 3]) if len(sys.argv) > i + 3 else 6))
     print(__doc__)
