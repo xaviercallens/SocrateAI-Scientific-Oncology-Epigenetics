@@ -152,3 +152,7 @@ Totals: **`8/8` falsifiable checks PASS**; **`4/4` independent SymPy/Z3 specs PA
 ## Exploratory
 
 - All outputs in `ext/D200` (`KICH` `n = 65`, `UCS` `n = 56`, `psv_rows = 13680`, read-only `verifier_script` `120` lines `<= 180` per `03-1`, runtime `80.89s`) are `not human-checked` exploratory computational multi-omics and discrete-geometry analyses. Zero clinical, diagnostic, prognostic, therapeutic, or dosing claims; zero NHANES access.
+
+## Corrections after review
+
+Round REV-2026-12-08-05 read the embedded 120-line verifier (csv, hashlib, json, math and pathlib only; hash matches) and ran it: PASS (68 scopes, rank mismatches 0, BH q error 0). Source totals at cBioPortal: kich 65, ucs 57 (match the PSV). Reading: this package tests the D195 PCPG lead (RNA plus copy number) in two fresh cohorts and it does not hold in either (KICH ranks 109 and 193 of 201, UCS ranks 180 and 201), so the PCPG pass stays a one-cohort lead. Several methylation gains are 95% to 178% matched-null share: no more than random gene panels.
