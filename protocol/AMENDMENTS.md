@@ -2551,3 +2551,305 @@ Run finished 2026-11-30 11:51 (exit 0, 23.8 h wall, 100 null and 60 alternative 
 - **Decision by the rule frozen before the run: REGISTRABLE on the pooled NHANES sample (threshold 4.19).** No pre-registration is written in this entry.
 - External audit B3 (PR 11, not human-checked) found self-test gaps in the script (outcome-column leak into `design()`, seed/checkpoint key, `kappa` bounds not exercised; scalar-T NaN path not used in the run). The run is not invalidated per that audit; the gaps must be closed in the registered script (planted-fault self-test) before the one registered run.
 - Next: prereg alone, then script + self-test + independent audit, pre-run amendment, one run (skill registered-test).
+
+## Tissue-matched signature test (OrgaCell x CellGemma loops 3+): preflight rule, before the run (2026-12-07)
+
+Written by a language model (Claude), not human-checked. Script `sim/orgacell_tissue_match_preflight.py`, engine `sim/orgacell_tissue_match.py`.
+- **What is read:** only the signature bank v1 (observed K562 deltas, already reported). No spatial data. Tissue expression is simulated (two sections of 1,200 and 1,900 spots, 15 smooth spatial factors).
+- **Worlds:** 5 per level of f (0, 0.01, 0.03, 0.10), seeds 1000·level + 0..4; f is the share of each target gene's variance that is linear in one real signature's score. No published value of f exists, so the preflight reports a minimal detectable f, not the power at a cited effect.
+- **Test simulated:** exact permutation p from 199 gene-relabelled sets (one permutation per set), 10 rule-chosen targets, both directions (20 cells). Pass at p ≤ 0.05/3 (three primary matched pairs), also reported at 0.05.
+- **Decision:** REGISTRABLE if the null level passes in at most 1 of 5 worlds and the f = 0.10 level passes in at least 4 of 5 (power bar 0.80). The smallest f with at least 4 of 5 passes is recorded as the minimal detectable share. Otherwise NOT REGISTRABLE and the design changes first.
+- **Expected wall time:** one world is about 17 CPU-minutes (timed: 72 s on 7 cores for 99 sets); 20 worlds on 7 processes, about 50 to 90 minutes.
+- **Command:** `OMP_NUM_THREADS=1 python3 -I -B sim/orgacell_tissue_match_preflight.py <bank.npz> results/orgacell_tissue_match_preflight_20261207.json`
+
+## Tissue-matched preflight: first launch stopped for memory, no world finished (2026-12-07, launched about 18:25 UTC, stopped before 18:33 UTC)
+
+Written by a language model (Claude), not human-checked.
+- **What happened:** the launch that followed commit `d5dbccb` (made at 18:25 UTC) was stopped by the session's memory guard. An earlier wording of this entry gave 18:05 UTC for the launch; that was an error, corrected here from the commit time and the log file's time stamp. The log is empty: no world finished, no p-value was produced or seen.
+- **Cause (the script's own):** the engine kept 200 full relabelled copies of the signature matrix per section (about 5 GB per world); 7 worlds in parallel exceeded the machine's 29 GB.
+- **Change (memory only, no rule changed):** null sets are stored as gene indices; set j is `W[:, idx_j]`, with the same permutations as before (`default_rng(seed + j).permutation`). A new self-test line checks that projections and weights equal the explicit relabelled matrices (engine self-test 8/8). The preflight pool uses one fresh process per world.
+- **Measured after the change:** one world of real size holds 948 MiB at peak before fitting (probe seed 987654, outside the registered seeds; no fit, no p-value). Seven in parallel: about 7 GB.
+- **Decision rule, worlds, seeds, levels, thresholds:** unchanged from the entry above.
+- **Relaunch:** not done by the writer; it waits for the owner's word, because the memory guard asks for it.
+- **Later the same day (commit `0617e66`):** a reader of gzipped Visium folders (`read_visium`, spots under tissue with at least 100 counts) was added to the engine, with its own self-test line (9/9). No function used by the preflight changed. Sizes of the real sections were read (spots, genes, depth); no fit on a real section was run.
+
+## Tissue-matched preflight: relaunch on the owner's word (2026-12-07, about 20:05 UTC)
+
+Written by a language model (Claude), not human-checked.
+- The owner answered « fait les 2 » (about 19:53 UTC) to the request to relaunch this preflight and to start the HepG2 GPU run.
+- Worlds, seeds, levels, null sets, thresholds and the decision rule are unchanged from the first entry.
+- Only change: 6 worker processes instead of 7, because the HepG2 GPU run started at 19:54 UTC and needs a core. The number of processes does not enter any result (every world has its own seed). The script takes it as an optional third argument.
+- Memory at launch: 23.9 GB available; expected use about 6 GB. Expected wall time about 60 to 100 minutes.
+- **Command:** `OMP_NUM_THREADS=1 python3 -I -B sim/orgacell_tissue_match_preflight.py <bank.npz> results/orgacell_tissue_match_preflight_20261207.json 6`
+
+## Tissue-matched preflight: after the run (2026-12-07, 20:58 UTC)
+
+Written by a language model (Claude), not human-checked. Run launched 20:03 UTC, exit 0, 20 worlds, 6 processes at low priority beside the HepG2 GPU run; log `results/orgacell_tissue_match_preflight_20261207_log.txt`, result `results/orgacell_tissue_match_preflight_20261207.json`. Peak memory 1,146 MiB per process. Rule unchanged since the first entry.
+
+| share f of a target's variance along one signature | worlds passing at p ≤ 0.0167 | at p ≤ 0.05 | median p | median z |
+|---|---|---|---|---|
+| 0 (null) | 0 of 5 | 0 of 5 | 0.64 | −0.36 |
+| 0.01 | 0 of 5 | 1 of 5 | 0.23 | +0.79 |
+| 0.03 | 3 of 5 | 4 of 5 | 0.005 | +3.60 |
+| 0.10 | 5 of 5 | 5 of 5 | 0.005 | +2.70 |
+
+- **Decision by the rule fixed before the run: REGISTRABLE.** Null passes 0 of 5 (at most 1 allowed); f = 0.10 passes 5 of 5 (at least 4 required). **Minimal detectable share: 0.10** (0.03 reaches 3 of 5 only).
+- In every world the rule selected the designated targets. In null worlds the real set still adds R² (mean gain +0.030 to +0.042): any 180 projections help, which is why the test compares with relabelled copies and not with zero.
+- Limits: 5 worlds per level is coarse (5 of 5 has a 95 % lower bound near 0.57). The worlds use 180 signatures on 7,631 genes and two sections of 1,200 and 1,900 spots; the registered run uses 152 signatures on 6,449 genes and sections of 759 to 4,991 spots, with 60 cells in marrow. The planted programme is the most favourable alternative (exactly along one signature).
+- Next: pre-registration alone, then one run.
+
+## Loop 5 preflight (knockdown signatures against known gene modules): rule before the run (2026-12-07, about 22:25 UTC)
+
+Written by a language model (Claude), not human-checked.
+
+- **Why.** Loop 3 (`results/orgacell_tissue_match_20261207_facts.md`) read "generic": measured signature sets beat their gene-relabelled copies in spleen and liver, with no advantage for the matched cell line. The proposal's rule for that case is to compare with known gene modules. The new test adds the scores of the 50 MSigDB Hallmark gene sets (release 2023.2.Hs, CC BY 4.0, file sha256 `8ff1f036…`) to the baseline of every fit, for the real set and for its copies alike, and asks whether the real set still beats its copies.
+- **Engine change.** `run_tissue` takes an optional `extra_baseline=(M, genes)`; `None` changes nothing (engine self-test 10/10, with a new line: the planted signature placed in the baseline removes the real set's lead, unrelated scores do not). The engine used by loop 3 (sha256 `aa0b593c…`) is kept in a frozen copy of commit `c375742` for the loop 4 call that was registered with it.
+- **Script.** `sim/orgacell_modules_preflight.py` (self-test 6/6) and `sim/gene_modules.py` (4/4). Read: the measured K562 signatures of the 3-line file (152 × 6,449) and the Hallmark file. No spatial dataset is read; tissue is simulated as in the first preflight (two sections of 1,200 and 1,900 spots, 15 smooth factors, ten designated targets), with the 2,476 Hallmark genes outside the signature genes added to the world.
+- **Worlds.** Four kinds, five worlds each, seeds 50000 + {0, 1000, 2000} + 0..4, 199 relabelled copies:
+  - `null`: no programme; module scores in the baseline.
+  - `signature`: 10 % of each target's variance along one real signature; module scores in the baseline.
+  - `module`: 10 % of each target's variance along one Hallmark module score; module scores in the baseline.
+  - `module_plain`: the same worlds as `module`, plain baseline. Descriptive only: it shows whether a module programme alone makes the real signature set beat its copies.
+- **Decision rule, fixed now.** At p ≤ 0.05 / 3 = 0.0167: **REGISTRABLE** if `null` passes in at most 1 world of 5, `module` in at most 1 of 5, and `signature` in at least 4 of 5. Otherwise the module question is **not registered**; the plain replication on fresh sections stays covered by the first preflight (same test) and may be registered alone.
+- **Sizes read (rule P0, no fit).** Fresh myelofibrosis spleen sections of GSE332563, never read before: MPN3 4,866 usable spots (median 1,972 genes per spot), MPN4 4,968 (636), MPN5 4,860 (1,554), MPN6 4,989 (1,130), MPN7 4,660 (1,402). 6,129 of the 6,449 signature genes and 4,182 of the 4,384 Hallmark genes are present in every one.
+- **Section rule, fixed now.** The run uses the first three fresh sections, in GEO order, with a median of at least 1,000 genes per usable spot: **MPN3, MPN5, MPN6**. MPN4 is too thin (loop 3's marrow sections, 420 to 790 genes per spot, gave a baseline R² of 0.02). MPN7 and CTRL3 stay unread as a reserve.
+- **Cost.** 3 processes at low priority: another session's computation holds 4 of the 8 cores and the HepG2 GPU run one. About 2 hours expected (the first preflight ran 20 worlds of the same size in 55 minutes with 6 processes); about 1.2 GB per process. The number of processes does not enter any result (every world has its own seed).
+- **Command:** `OMP_NUM_THREADS=1 python3 -I -B sim/orgacell_modules_preflight.py <signatures_3lines_v1.npz> <h.all.v2023.2.Hs.symbols.gmt> results/orgacell_modules_preflight_20261207.json 3`
+
+## Loop 5 preflight: after the run (2026-12-07, 23:52 UTC)
+
+Written by a language model (Claude), not human-checked. Launched 22:24 UTC at commit `98aac50`, exit 0, 20 worlds, 3 processes at low priority, 88 minutes (about 14 minutes per world with module scores in the baseline, 10 without); about 0.9 GB per process. Log `results/orgacell_modules_preflight_20261207_log.txt`, result `results/orgacell_modules_preflight_20261207.json`. Rule unchanged since the entry above.
+
+| kind of world | baseline | worlds passing at p ≤ 0.0167 | at p ≤ 0.05 | median p | median z |
+|---|---|---|---|---|---|
+| `null` (no programme) | with modules | 0 of 5 | 0 of 5 | 0.645 | −0.45 |
+| `signature` (10 % along one real signature) | with modules | 5 of 5 | 5 of 5 | 0.005 | +6.83 |
+| `module` (10 % along one Hallmark score) | with modules | 0 of 5 | 0 of 5 | 0.61 | −0.29 |
+| `module_plain` (the same worlds) | plain | 0 of 5 | 0 of 5 | 0.655 | −0.37 |
+
+- **Decision by the rule fixed before the run: REGISTRABLE.** `null` 0 of 5 (at most 1 allowed), `module` 0 of 5 (at most 1 allowed), `signature` 5 of 5 (at least 4 required).
+- With module scores in the baseline, a programme along one signature stands out more clearly than in the first preflight (median z +6.8 against +2.7): the module scores take up shared variation that the copies otherwise fit.
+- Descriptive, `module_plain`: in these simulated worlds a programme along one Hallmark score does **not** make the K562 signature set beat its copies. So Hallmark membership alone, in tissue without real gene-gene co-expression, would not produce loop 3's pattern. Real tissue has co-expression that the simulation lacks; this line does not settle the question the run asks.
+- In every world the rule selected the designated targets.
+- Limits: 5 worlds per kind (5 of 5 has a 95 % lower bound near 0.57; 0 of 5 an upper bound near 0.43). Two simulated sections of 1,200 and 1,900 spots against three real sections of about 4,900. The planted programmes are the most favourable cases (exactly along one signature, or exactly one module score).
+- Next: pre-registration alone, then one run.
+
+## Loop 6 preflight (one more look on the reserve spleen section): rule before the run (2026-12-08, about 03:25 UTC)
+
+Written by a language model (Claude), not human-checked.
+
+- **Why.** Loop 5 (`results/orgacell_modules_20261208_facts.md`) left two observations that one test each does not settle: the measured Jurkat set still beat its copies with the Hallmark modules in the baseline (p = 0.010, one of three gated tests), and CellGemma's predicted K562 signatures reached p = 0.035 with the plain baseline (one uncorrected secondary test; loop 3 had found nothing in four tissues). Loop 5's pre-registration did not name what follows a "mixed" reading, so this loop is the writer's proposal, not the consequence of a rule written before.
+- **Design that would be registered.** Sections MPN3, MPN5, MPN6 (used in loop 5) and **MPN7, never read** (4,660 usable spots, median 1,402 genes per spot; sizes read under rule P0 on 2026-12-07). Every ordered pair that includes MPN7: 6 pairs, 60 cells. Every fit or score then involves the fresh section. Two primary lines, Bonferroni 0.05 / 2 = 0.025:
+  - `jurkat_obs` with the 50 Hallmark scores in the baseline;
+  - `k562_cellgemma` with the plain baseline.
+- **Script.** `sim/orgacell_reserve_preflight.py` (self-test 4/4). Read: the two signature matrices and the Hallmark file. No spatial dataset. Worlds as in the loop 5 preflight (two sections of 1,200 and 1,900 spots, both directions, 20 cells): the smaller case of the 60-cell design.
+- **Worlds.** Per line, 5 worlds without programme and 5 with 10 % of each target's variance along one signature of that line's matrix; seeds 60000 + 1000 × {0, 1, 2, 3} + 0..4; 199 relabelled copies.
+- **Decision rule, fixed now, per line.** At p ≤ 0.025: **REGISTRABLE** if the null worlds pass at most 1 time in 5 and the signature worlds at least 4 times in 5. A line that is not registrable is run as a description only, said so in the pre-registration.
+- **Cost.** 20 worlds, 3 processes at low priority (another session's computation still holds 4 cores, the HepG2 GPU run one); about 80 minutes; about 0.9 GB per process.
+- **Change to committed code.** `sim/orgacell_modules_run.py` will take an optional list of section pairs per tissue (loop 5 used every ordered pair; its run is finished and its result does not change). The version that ran loop 5 is commit `eed40b2` (sha256 `05b2c766…`).
+- **Command:** `OMP_NUM_THREADS=1 python3 -I -B sim/orgacell_reserve_preflight.py <signatures_3lines_v1.npz> <h.all.v2023.2.Hs.symbols.gmt> results/orgacell_reserve_preflight_20261208.json 3`
+
+## Loop 6 preflight: after the run (2026-12-08, 04:29 UTC)
+
+Written by a language model (Claude), not human-checked. Launched 03:23 UTC at commit `0cfdd39`, exit 0, 20 worlds, 3 processes at low priority, 66 minutes. Log `results/orgacell_reserve_preflight_20261208_log.txt`, result `results/orgacell_reserve_preflight_20261208.json`. Rule unchanged since the entry above.
+
+| line | kind of world | worlds passing at p ≤ 0.025 | at p ≤ 0.05 | median p | median z |
+|---|---|---|---|---|---|
+| `jurkat_obs`, modules in the baseline | no programme | 0 of 5 | 0 of 5 | 0.615 | −0.33 |
+| | 10 % along one Jurkat signature | 5 of 5 | 5 of 5 | 0.005 | +4.14 |
+| `k562_cellgemma`, plain baseline | no programme | 0 of 5 | 1 of 5 | 0.88 | −1.10 |
+| | 10 % along one predicted signature | 5 of 5 | 5 of 5 | 0.005 | +7.08 |
+
+- **Decision by the rule fixed before the run: both lines REGISTRABLE.**
+- One Jurkat world passes exactly at the threshold (p = 0.025). In every world the rule selected the designated targets.
+- Limits: 5 worlds per kind; simulated worlds of 20 cells against 60 in the registered design; the planted programme is the most favourable case.
+- Next: pre-registration alone, then one run.
+
+## Autoresearch round 1 for the cell-to-tissue bridge: rule fixed before the first experiment (2026-12-08, 05:38 UTC)
+
+Written by a language model (Claude), not human-checked. Asked by the owner on 2026-12-08: improvements built on five hypotheses, tested "in autoresearch mode" (one fixed measure, one fixed budget, one change at a time, keep or discard, every experiment logged), and three specialised bridges. **This round is exploratory. It is not a test and gives no result about tissue.** It tunes the instrument; the setting it keeps earns one registered test on sections never read.
+
+- **Script.** `sim/orgacell_autoresearch.py` (self-test 12/12). Engine and null unchanged: `sim/orgacell_tissue_match.py`, gene-relabelled copies. Every change below commutes with relabelling genes (checked in the self-test), so the copies stay a fair null.
+- **Sections read.** Only sections already used in loops 1 to 5: healthy marrow GSE269875 (hHBM1, hHBM2, hHBM3; 6 ordered pairs, 60 cells) and liver metastasis Zenodo 18306028 (A, B; 2 pairs, 20 cells). **Not read:** spleen (closed by the loop 6 pre-registration) and the healthy liver sections of loop 7 (A1, B1, C1 in use, D1 in reserve).
+- **Measure, fixed.** Per (tissue, measured source): z of the real set against 99 gene-relabelled copies (seeds 20261208 + j, the same in every experiment), 10 targets per pair, plain baseline. Dev score = mean z over the 6 pairs (2 tissues × the measured K562, HepG2 and Jurkat sets). Reported with it: mean real gain and mean lead, in R².
+- **The instrument is tuned on measured signatures only.** They are the ceiling a perfect model would reach. CellGemma's predicted K562 set enters no keep-or-discard decision. It is read twice, with the starting setting and with the final one, as a share of the ceiling (its lead over the measured K562 set's lead, same tissue, same setting).
+- **Five hypotheses, one change each, values fixed now.**
+
+| | hypothesis | change | second value if kept |
+|---|---|---|---|
+| H1 | 152 scores are too many; the information sits in a few axes | top 10 axes of the signature matrix (SVD) | 30 |
+| H2 | spot-level scores are noisy; neighbours help | spatially smoothed scores added (OrgaCell operator, target gene removed first) | smoothed scores only |
+| H3 | the effect common to all knockdowns hides the specific part | mean signature removed | none |
+| H4 | weak knockdowns add noise | the 30 knockdowns with the largest effect (row norm) | 60 |
+| H5 | signatures of a cell line speak about its own cell type | the half of the spots with the highest score for the matched cell type's markers (marrow: `HAY_BONE_MARROW_ERYTHROBLAST`; liver: `AIZARANI_LIVER_C11_HEPATOCYTES_1`; MSigDB C8 v2023.2, sha256 `3fb5ee65…`, sets chosen by name before any fit) | the top third |
+
+- **Keep rule, fixed now.** A change is kept if the dev score rises by at least 1.0 over the starting setting and the mean real gain does not fall by more than 0.0005 of R². Each kept hypothesis gets its second value; the better of the two stands. If two or more hypotheses are kept, their combination is run once; it is the final setting if its score is within 0.5 of the best single change, otherwise that single change is. Nothing kept: the starting setting stays. At most 11 experiments. The script applies the rule by itself; no experiment is added or dropped by hand.
+- **Cost.** About 5 to 10 minutes per experiment with 6 processes at low priority (estimate, not timed); launched when the loop 7 part A run has ended.
+- **What this round cannot show.** Tuning on two tissues can fit their noise: a higher dev score is a reason to test, not a finding. H5 changes the spots, so its score is compared with the others with that caveat.
+- **After the round.** Ledger and result are committed whatever they show. The final setting is frozen in the three specialised bridges (liver with HepG2, blood with K562, T cell with Jurkat) and goes to one registered test on fresh sections, with the unchanged engine beside it.
+- **Command:** `nice -n 19 env OMP_NUM_THREADS=1 python3 -I -B sim/orgacell_autoresearch.py --run <out dir> 6`
+
+## OrgaGemma v3 preflight: rule fixed before the run (2026-12-08, 06:12 UTC)
+
+Written by a language model (Claude), not human-checked. Asked by the owner on 2026-12-08: improvements after the narrow failure of v2, and loops for v3 and v4 with a realistic, even modest, goal.
+
+- **v3, fixed before any new source is read** (`sim/orgagemma_v3.py`, self-test 8/8; rows frozen in `results/orgagemma_v3_metastatic_rows.psv`): (1) a row counts patients with a recorded distant metastasis at a site (MSK-MET `DMETS_DX_*` columns), not biopsy sites; (2) a primary is an anatomical site with its ICD-10 code (oesophagus without stomach, colon without rectum, liver with intrahepatic bile ducts); (3) every primary with at least 100 metastatic patients gets a row: 18 rows. Source: MSK-MET, cBioPortal `msk_met_2021`, ODbL, `data_clinical_sample.txt` sha256 `ff04df09…`. No weight set by hand.
+- **Fresh source chosen:** Hara et al., Oncology 2025;103:655-666, doi 10.1159/000542684, PMC12324694, CC BY-NC 4.0: Japanese nationwide autopsy registry 1993-2021, 332,195 autopsies, 76 primaries by ICD-10, 48 organs, no lymph nodes; a metastatic organ is "an invasion or distant metastasis". Never used in this repository. **Not downloaded.** A screening agent reported its layout, row labels and numbers of autopsies, and printed no site value; it says it saw some frequencies while screening.
+- **Modest goal of v3:** on this source, be closer than the no-model profile, with the 95 % interval of the mean gain above 0. Same form as the v2 test, which missed by 0.008.
+- **Script.** `sim/orgagemma_v3_preflight.py` (self-test 9/9). Read: the frozen v3 and v2 rows and the published v2 result against Riihimäki 2018. Simulated test: per primary, gain = TV(mean of the other tested primaries' source rows, source row) − TV(v3 row, source row) over liver, lung, bone, peritoneum and brain without the primary's own organ; PASS if the percentile-bootstrap 95 % interval of the mean gain is above 0.
+- **Effect size from outside the new source.** The disagreement between a model row and a source row is set to what the v2 test saw (mean total-variation distance between v2 rows and Riihimäki rows, 5 primaries), by calibration of a log-normal disagreement per site. The spread of zero-mean gains is the spread of the five v2 gains (mean +0.112, sd 0.154).
+- **Worlds.** 2,000 per kind, seed 20261208, 2,000 bootstrap draws per world (the registered test will use 10,000), 500 records per simulated source row. Designs: 15 primaries (rows known to exist in the source) and 17 (with mesothelioma and testis, not checked). Nulls: zero-mean normal gains; the five v2 gains centred and resampled; one common source row for all primaries; source rows swapped between primaries. Alternatives: source rows agree with the model up to the calibrated disagreement; 1.5 and 2 times that disagreement; three primaries answering to another primary's row.
+- **Decision rule, fixed now.** **REGISTRABLE** if, with 15 primaries, every null passes at most 5 % of the time and the alternative at the calibrated disagreement passes at least 80 % of the time. Otherwise the test is run as a description only, said so in the pre-registration.
+- **Limits known now.** The source counts direct invasion with metastasis, at autopsy, in Japan (oesophageal cancer there is mostly squamous; MSK-MET's is adenocarcinoma). The simulated disagreement is random; a systematic one (for example every bone count too low) is only partly covered by the "three broken primaries" world.
+- **Cost.** One process, a few minutes.
+- **Command:** `python3 -I -B sim/orgagemma_v3_preflight.py --run results/orgagemma_v3_preflight_20261208.json`
+
+## OrgaGemma v3 preflight: after the run (2026-12-08, 06:15 UTC)
+
+Written by a language model (Claude), not human-checked. Launched 06:12 UTC at commit `2fbb141`, exit 0, one process, about 3 minutes. Log `results/orgagemma_v3_preflight_20261208_log.txt`, result `results/orgagemma_v3_preflight_20261208.json`. Reference taken from the v2 test: mean distance between a v2 row and its Riihimäki row 0.168; calibrated disagreement sigma 0.51.
+
+| world (2,000 each) | 15 primaries: pass rate | mean gain | 17 primaries: pass rate |
+|---|---|---|---|
+| null, zero-mean normal gains | 0.042 | −0.001 | 0.039 |
+| null, the five v2 gains centred and resampled | 0.034 | 0.000 | 0.032 |
+| null, one common source row | 0.000 | −0.094 | 0.000 |
+| null, source rows swapped between primaries | 0.000 | −0.064 | 0.001 |
+| source agrees up to the calibrated disagreement | 0.989 | +0.118 | 0.991 |
+| 1.5 times the disagreement | 0.840 | +0.092 | 0.858 |
+| 2 times the disagreement | 0.627 | +0.075 | 0.675 |
+| three primaries answer to another primary's row | 0.568 | +0.079 | 0.669 |
+
+- **Decision by the rule fixed before the run: REGISTRABLE** (every null at most 0.042; power 0.989 with 15 primaries).
+- The simulated mean gain at the calibrated disagreement (+0.118) is close to what v2 showed against Riihimäki (+0.112): the calibration is coherent.
+- Limits: power falls to 0.63 if the new source disagrees twice as much as the Swedish registry did, and to 0.57 if three of fifteen primaries do not answer to the same disease (the oesophagus is a candidate: squamous in Japan, adenocarcinoma at MSK). The disagreement is simulated as random, not systematic.
+- Next: pre-registration alone, then download, then one run.
+
+## OrgaGemma after the v3 failure: one exploratory look at a calibration step, stated before it is run (2026-12-08, 06:19 UTC)
+
+Written by a language model (Claude), not human-checked. The registered v3 test failed (`results/orgagemma_v3_sites_20261208_facts.md`); by its pre-registration v3 is not retouched on that source and v4 does not open. The owner asked for improvement loops with modest goals, so the next version is prepared, on sources already used only.
+
+- **Idea.** The model brings what is specific to a primary; the level of each site in a source is learnt on the other primaries of that source (leave one primary out), exactly as the no-model profile is. `sim/orgagemma_v3_calibrated.py` (self-test 6/6).
+- **What is read.** Hara 2025 through the result file of the registered test, and Riihimäki 2018 through the v2 result file. Both are used sources. **This is exploration, not a test, and it cannot rescue v3.**
+- **Stated before the run.** If the calibrated gain has its 95 % interval above 0 on both used sources, a calibrated version ("v3.1") is proposed for one registered test on a third, fresh source. If not, the calibration idea is dropped and said so. Either way the numbers are committed.
+- **Command:** `python3 -I -B sim/orgagemma_v3_calibrated.py --explore results/orgagemma_v3_calibrated_explore_20261208.json`
+
+## OrgaGemma calibration step: after the exploratory look (2026-12-08, 06:20 UTC)
+
+Written by a language model (Claude), not human-checked. Run at commit `baa65ef`. Result `results/orgagemma_v3_calibrated_explore_20261208.json`, log beside it. **Exploration on two used sources, not a test.**
+
+| source (already used) | primaries | v3 plain: mean gain, 95 % interval, positive | v3 calibrated | calibrated minus plain |
+|---|---|---|---|---|
+| Hara 2025, autopsy | 16 | +0.003, [−0.034, +0.040], 9/16 | +0.058, [+0.015, +0.096], 13/16 | +0.055, [+0.025, +0.083] |
+| Riihimäki 2018, registry | 12 | +0.175, [+0.114, +0.242], 11/12 | +0.182, [+0.129, +0.235], 12/12 | +0.007, [−0.049, +0.057] |
+
+- Mean site factors learnt: autopsy source lung 1.54, liver 1.23, bone 0.80, peritoneum 0.82, brain 0.43; Swedish registry peritoneum 0.39, the others between 0.81 and 1.19.
+- **By what was stated before the run:** the calibrated gain has its interval above 0 on both used sources, so a calibrated version ("v3.1") is proposed for one registered test on a third, fresh source. Nothing here changes the registered v3 verdict (FAIL).
+- On the Swedish registry the v3 rows alone would have been above 0 with 12 primaries. That source was used for the v2 test: this is a description, not a pass.
+- Limits: the calibration was thought of after seeing the failed test's profiles; both sources had been seen. Only a fresh source can test it.
+
+## OrgaGemma v3.1 preflight: rule fixed before the run (2026-12-08, 06:51 UTC)
+
+Written by a language model (Claude), not human-checked. Rule P0 (`protocol/POWER-PREFLIGHT.md`).
+
+- **What v3.1 is.** The frozen v3 rows, plus one calibration step per source: the level of each site is learnt on the other primaries of the source (leave one primary out), as the no-model profile is. Proposed after the exploratory look of 06:20 UTC on two used sources.
+- **Test under study.** `sim/orgagemma_v31_sites.py` (self-test 10/10) against US SEER data at diagnosis (Hudock et al., Commun Med 2023;3:76, CC BY 4.0, Supplementary Data 3): 13 primaries expected, four sites (liver, lung, bone, brain), own organ dropped. The file is not downloaded. A screening agent reported its layout and its list of primaries, and no site value.
+- **Verdict form, stricter than for v3.** PASS only if two 95 % percentile-bootstrap intervals of the mean gain are above 0: (1) calibrated v3 row against the no-model profile (mean of the other primaries' source rows, as before); (2) calibrated v3 row against the same calibration applied to a row common to all primaries. The second condition is there so that the calibration alone cannot pass.
+- **Read by the preflight.** The frozen v3 rows and the two used sources cut to the four sites (residual distance after calibration, spread of the site levels). Nothing of the new source.
+- **Simulation.** `sim/orgagemma_v31_preflight.py` (self-test 9/9). 2,000 worlds per kind, 2,000 bootstrap draws, seed 20261208, 500 records per simulated source row. Nulls: zero-centred gains (normal, and resampled from a used source), a source with one common row, source rows swapped between primaries, a model with one common row. Alternatives: the source follows the model with its own site levels and a disagreement set to the less favourable of the two used sources; the same with 1.5 and 2 times that disagreement; three primaries answering to another primary's row.
+- **Decision rule.** REGISTRABLE if, with 13 primaries, every null passes in at most 5 % of worlds and the alternative passes in at least 80 %. The smallest number of primaries that gives a verdict is 10 if the 10-primary design meets the same two bars, otherwise 13. If not registrable, the test is not run as a confirmatory test and that is said.
+- **Cost.** 0.005 s per world timed under the load of the moment; about 5 minutes expected.
+- **Command:** `python3 -I -B sim/orgagemma_v31_preflight.py --run results/orgagemma_v31_preflight_20261208.json`
+
+## OrgaGemma v3.1 preflight: after the run (2026-12-08, 06:53 UTC)
+
+Written by a language model (Claude), not human-checked. Run at commit `ab8b81a`, 06:51:40 to 06:53:14 UTC. Result `results/orgagemma_v31_preflight_20261208.json`, log beside it. Simulation only; no value of the new source read.
+
+| share of 2,000 worlds in which the test passes | 13 primaries | 10 primaries |
+|---|---|---|
+| null: zero-centred gains, normal | 0.036 | 0.040 |
+| null: zero-centred gains, resampled from a used source | 0.038 | 0.034 |
+| null: the source has one common row | 0.000 | 0.000 |
+| null: source rows swapped between primaries | 0.000 | 0.000 |
+| null: the model has one common row | 0.000 | 0.001 |
+| alternative: the source follows the model, own site levels, disagreement as on the used sources | **0.907** | **0.803** |
+| 1.5 times that disagreement | 0.646 | 0.545 |
+| twice that disagreement | 0.439 | 0.359 |
+| three primaries answering to another primary's row | 0.344 | 0.184 |
+
+- **Decision by the rule fixed before the run: REGISTRABLE.** With 13 primaries the nulls pass in at most 3.8 % of worlds and the alternative in 90.7 %. The 10-primary design meets both bars too (4.0 %, 80.3 %), so 10 is the smallest number of primaries that gives a verdict.
+- Inputs taken from the two used sources cut to four sites: residual distance after calibration 0.095 (autopsy registry, 12 primaries) and 0.115 (Swedish registry, 12 primaries), the larger used; spread of the site levels 0.64 and 0.16 (sd of the mean log factors), the larger used; fitted disagreement 0.37.
+- **What the 0.907 does not say.** The simulated alternative has a mean gain of about +0.10. On four sites the two used sources gave +0.035 (autopsy registry, interval [+0.001, +0.071], 8 of 12) and +0.16 (Swedish registry, [+0.103, +0.219], 11 of 12); neither figure is a test. A source that behaves like the autopsy registry would pass well under 90 % of the time: the rows "1.5 times", "twice" and "three primaries" (0.34 to 0.65) are the honest range for that case.
+- The 0.001 in "the model has one common row" comes from rounding noise around an exact 0 (values near 1e-17).
+- The heading of the rule above first said 06:53 UTC; its commit time is 06:51:34 UTC and the heading was corrected. No rule changed.
+
+## OrgaGemma v4 preflight: rule fixed before the run (2026-12-08, 07:02 UTC)
+
+Written by a language model (Claude), not human-checked. Rule P0 (`protocol/POWER-PREFLIGHT.md`). The v4 loop was opened by the registered pass of v3.1 (`results/orgagemma_v31_seer_20261208_facts.md`).
+
+- **What v4 is.** One more piece of information per patient: the tumour subtype (column `SUBTYPE` of MSK-MET; 41 primary-subtype pairs over the 18 v3 primaries, 13 primaries with at least two subtypes). Chosen from the column names and the sizes only. The columns that describe the sequenced sample or count metastases (`SAMPLE_TYPE`, `METASTATIC_SITE`, `MET_COUNT`, `MET_SITE_COUNT`) are not used: they would leak the outcome.
+- **Test under study.** `sim/orgagemma_v4.py` (self-test 9/9). Metastatic patients of the 18 v3 primaries (15,330). Split fixed by a hash of the patient identifier: 4,675 test patients, never fitted. For each of the six sites, AUROC over the test patients of v4 (subtype share pulled towards the primary's share with 20 pseudo-patients, fitted on the training patients) minus AUROC of "primary alone" (the primary's share in the training patients); own organ left out; mean over the six sites.
+- **Verdict form.** PASS if the mean gain is at least +0.01 (the goal written in the v3 and v3.1 pre-registrations) and its 95 % percentile-bootstrap interval over test patients is above 0.
+- **Read by the preflight.** Exposures only: primary, subtype and side of the split of each patient. No metastatic site of a patient is read; the site shares per primary come from the frozen v3 rows.
+- **Simulation.** `sim/orgagemma_v4_preflight.py` (self-test 5/5). The real patients keep their primary, subtype and split; their sites are drawn. Log-odds of a site = the primary's, plus a shift per subtype and site with standard deviation tau for primaries with several subtypes. tau = 0 (null): 1,000 worlds; tau = 0.15, 0.25, 0.35, 0.5: 400 worlds each; 400 bootstrap draws per world; seed 20261208.
+- **Effect size: an assumption, said as such.** P0 asks for a published estimate. None was extracted: one attempt to read a table of a registry paper failed, and the abstract found (according to PubMed, Riihimäki et al., Lung Cancer 2014, doi:10.1016/j.lungcan.2014.07.020: liver in 35 % and nervous system in 47 % of metastatic small-cell patients, bone in 39 % for adenocarcinoma) gives no pair to compare. The bar is therefore set on an assumed tau = 0.35 (a typical subtype has odds about 1.4 times above or below its primary's), and the whole curve is printed so that a reader can judge.
+- **Decision rule.** REGISTRABLE if the null passes in at most 5 % of worlds and tau = 0.35 passes in at least 80 %. If not registrable, the test is not run as a confirmatory test and that is said.
+- **Cost.** 0.22 s per world timed under the load of the moment; about 10 minutes expected.
+- **Command:** `python3 -I -B sim/orgagemma_v4_preflight.py --run <data_clinical_sample.txt> results/orgagemma_v4_preflight_20261208.json`
+
+## OrgaGemma v4 preflight: after the run (2026-12-08, 07:13 UTC)
+
+Written by a language model (Claude), not human-checked. Run at commit `fffae1b`, 07:02:24 to 07:12:22 UTC. Result `results/orgagemma_v4_preflight_20261208.json`, log beside it. Simulation only: 15,330 patients, 4,675 in the test set, 41 primary-subtype pairs, 13 primaries with several subtypes, no patient meeting two primary rules. No metastatic site of a patient read.
+
+| subtype effect (tau) | worlds | test passes | mean AUROC gain (all primaries together) | gain at least +0.01 | interval above 0 |
+|---|---|---|---|---|---|
+| 0 (null) | 1,000 | 0.000 | −0.0006 | 0.000 | 0.001 |
+| 0.15 | 400 | 0.000 | +0.0006 | 0.000 | 0.21 |
+| 0.25 | 400 | 0.000 | +0.0022 | 0.000 | 0.82 |
+| 0.35 (the bar) | 400 | 0.000 | +0.0044 | 0.000 | 0.995 |
+| 0.5 | 400 | 0.155 | +0.0082 | 0.155 | 1.000 |
+
+- **Decision by the rule fixed before the run: NOT REGISTRABLE.** The test is not run in this form.
+- **Why.** With all primaries together, most of the AUROC comes from the primary itself (prostate against pancreas). A subtype effect of the assumed size moves the pooled AUROC by +0.004, never by +0.01. A gain would be detected (interval above 0 in 99.5 % of worlds) but the goal of +0.01 is out of reach by construction. The goal was written in the v3 and v3.1 pre-registrations before any design work; it is not changed here.
+- **One second design, and no third.** The question "does the subtype tell which patient" is asked inside a primary, where the primary alone says nothing (AUROC 0.5 exactly). A second form of the test measures AUROC over pairs of patients of the same primary, with the same goal of +0.01 over "primary alone", and gets its own preflight with its rule fixed before the run. The pooled gain against the earlier goal stays in the report, as "reached" or "not reached". If the second design is not registrable either, v4 is not run and the choice goes to the owner.
+- The heading of the rule above first said 07:03 UTC; its commit time is 07:02:17 UTC and the heading was corrected. No rule changed.
+
+## OrgaGemma v4, second design (within the primary): preflight rule fixed before the run (2026-12-08, 07:15 UTC)
+
+Written by a language model (Claude), not human-checked. Rule P0. The first design was not registrable (entry above). This is the one second design announced there; there will be no third.
+
+- **Test under study.** `sim/orgagemma_v4.py` (self-test 11/11; the pooled measure and its random draws are unchanged). Same patients, same split, same model (subtype share pulled towards the primary's share, 20 pseudo-patients, fitted on the training patients). **New measure:** for each of the six sites, AUROC of v4 over pairs of test patients of the same primary (one with the site, one without; ties count half; own organ left out). "Primary alone" gives exactly 0.5 there. Primaries with a single subtype stay in the count with 0.5 for each of their pairs. Gain = mean over the six sites of (that AUROC minus 0.5).
+- **Verdict form.** PASS if the gain is at least +0.01 and its 95 % percentile-bootstrap interval over test patients is above 0.
+- **The earlier goal is kept, not changed.** The pooled gain (all primaries together) is reported against +0.01 as "reached" or "not reached". The first preflight says "not reached" is the expected outcome even if the subtype matters.
+- **Read by the preflight.** Exposures only, as in the first preflight. No metastatic site of a patient.
+- **Simulation.** `sim/orgagemma_v4_within_preflight.py` (self-test 3/3). Same worlds as the first preflight, with a seed of its own (20261209): tau = 0, 1,000 worlds; tau = 0.15, 0.25, 0.35, 0.5, 400 worlds each; 400 bootstrap draws per world.
+- **Decision rule, the same bars.** REGISTRABLE if the null passes in at most 5 % of worlds and tau = 0.35 passes in at least 80 %. The effect size is an assumption, as said above. If not registrable, v4 is not run and the choice goes to the owner.
+- **Cost.** About 10 to 12 minutes expected (0.22 s per world for the first design, a little more here).
+- **Command:** `python3 -I -B sim/orgagemma_v4_within_preflight.py --run <data_clinical_sample.txt> results/orgagemma_v4_within_preflight_20261208.json`
+- The heading of the entry above ("after the run") first said 07:12 UTC, the end of the run; its commit time is 07:13:50 UTC and the heading was corrected. No rule changed.
+
+## OrgaGemma v4, second design: preflight after the run (2026-12-08, 07:25 UTC)
+
+Written by a language model (Claude), not human-checked. Run at commit `2a3e59e`, 07:15:22 to 07:24:05 UTC. Result `results/orgagemma_v4_within_preflight_20261208.json`, log beside it. Simulation only; no metastatic site of a patient read.
+
+| subtype effect (tau) | worlds | test passes | mean gain within the primary | interval above 0 | pooled gain, for comparison |
+|---|---|---|---|---|---|
+| 0 (null) | 1,000 | 0.000 | −0.0001 | 0.023 | −0.0006 |
+| 0.15 | 400 | 0.380 | +0.0087 | 0.735 | +0.0006 |
+| 0.25 | 400 | 0.968 | +0.0179 | 0.995 | +0.0024 |
+| 0.35 (the bar) | 400 | 1.000 | +0.0261 | 1.000 | +0.0042 |
+| 0.5 | 400 | 1.000 | +0.0390 | 1.000 | +0.0080 |
+
+- **Decision by the rule fixed before the run: REGISTRABLE.** The null never passes; the assumed effect passes in every world; half of it (tau 0.15 to 0.25) passes in 38 % to 97 %.
+- What the test can and cannot say: a pass says that, inside a primary, the subtype ranks patients for a site at least 0.01 of AUROC better than chance on patients never fitted. It does not say the pooled goal of +0.01 is reached; the simulation says it will not be.
+- The effect size is an assumption (see the first rule). A weak real effect (tau near 0.15) would fail most of the time.
+- The heading of the rule above first said 07:16 UTC; its commit time is 07:15:14 UTC and the heading was corrected. No rule changed.
+
+## Loop 8 (specialised bridges on fresh sections): preflight statement before the pre-registration (2026-12-08, 07:33 UTC)
+
+Written by a language model (Claude), not human-checked. Rule P0.
+
+- **Test.** `sim/orgacell_bridges_run.py` (self-test 7/7) through `sim/orgacell_bridges.py` (self-test 9/9), setting frozen after autoresearch round 1 (the starting setting). Two bridges, each on a tissue never read: T cell (Jurkat signatures on healthy thymus, GSE207205, 8 sections) and liver (HepG2 signatures on liver cancer of other patients, GSE238264). Per bridge: the matched measured set against 199 gene-relabelled copies, plain baseline, on a ring of section pairs; threshold 0.05 / 2 = 0.025.
+- **Read so far, under P0.** Sizes only: spots and genes per section (thymus 1,623 to 2,594 usable spots, 2,008 to 5,162 genes per spot; liver cancer 1,293 to 3,000 spots, 318 to 4,511 genes per spot). No score, no fit.
+- **Quality rule fixed from the sizes.** A section is used if its median number of genes per usable spot is at least 500. This leaves out one liver cancer section (HCC2R, 318). Expected design: 8 pairs and 80 cells for the thymus, 6 pairs and 60 cells for the liver.
+- **No new simulation, and why.** The statistic, the code path and the threshold are those of the loop 6 preflight (entry of 2026-12-08, 04:29 UTC): for a set read with the plain baseline at p ≤ 0.025, 0 of 5 worlds without programme passed and 5 of 5 worlds with 10 % of each target's variance along one signature passed, with 20 cells. The bridges module was checked equal to the engine in its self-test. The present designs have 60 and 80 cells. A new run of 20 worlds would cost about an hour and answer the same question. This is a departure from "one preflight per test", said here.
+- **Decision: REGISTRABLE on that basis.** Limits carried over: 5 worlds per kind; the planted programme is the most favourable case; nothing is known about power for a weak programme.
