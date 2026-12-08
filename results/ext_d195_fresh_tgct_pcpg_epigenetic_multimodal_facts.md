@@ -165,3 +165,7 @@ Strictly descriptive exploratory per-target breakdown of `M0_CNA_Only` vs `M1_Me
 | `PCPG` | `MSI_MANTIS` | `0.1090` | `-0.0559` | `-0.1451` | `0.0258` | `-0.0567` | `0.0334` |
 | `PCPG` | `AGE` | `-0.1048` | `0.2746` | `0.3031` | `0.2726` | `0.3623` | `0.3323` |
 
+
+## Corrections after review
+
+Round REV-2026-12-08-03 recomputed from the PSV: PCPG M3 (RNA + CNA) observed rho 0.3439 against matched null 0.2592 (SD 0.0352), rank 2/201 (32g); 0.3713 against 0.3018, rank 1/201 (64g); TGCT M3 64g observed 0.4162 against null 0.4300, rank 157/201; TGCT M1 32g 0.3386 against 0.2920, rank 25/201 (match). Cohort sizes at cBioPortal: tgct 149, pcpg 178 (match). Reading: in PCPG, adding copy number to mRNA beats matched random gene panels at both panel sizes; in TGCT no model does (and its Wilcoxon floor of 0.0625 makes a per-target test impossible). One cohort, one contrast: not a replication. The topology part (Part B) is null in the summary rows read, except the TGCT Delaunay edge curvature (-0.111) that does not hold on the kNN graph.
