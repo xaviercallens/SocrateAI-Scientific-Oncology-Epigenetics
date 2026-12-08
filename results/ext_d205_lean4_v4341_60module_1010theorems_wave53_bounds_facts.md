@@ -104,3 +104,7 @@ Rule commit seen: `029fa99fc78a0467816f243a5415301e2eea4786`
 ## Exploratory Scope & Limitations
 
 This Lean 4 formalization is strictly **Exploratory** computational and mathematical verification over finite rational and natural-number inequalities (`17-1` / `18-4` / `24-5`). Formal arithmetic checks certify internal algebraic consistency and source-to-PSV-to-JSON-to-Lean transcription fidelity; they do not establish biological causation or any clinical, diagnostic, prognostic, therapeutic, or dosing claim.
+
+## Corrections after review
+
+Round REV-2026-12-08-07 reconstructed 60 modules with the package script (hash matches, patches applied in place 2/2) and compiled them in dependency order on leanprover/lean4:v4.34.1: 60/60 exit 0, no sorry; the 20 module-60 theorems depend on the three standard axioms (16), on propext only (2) or on none (2); never sorryAx. I read the embedded 172-line verifier (git show read-only, cBioPortal GET, no writes) and ran it with live source totals: PASS (Stage 0b 6/6, Stage 1 D198 12/12, Stage 2 M60 96/96, no rogue literal). Reading: this answers instruction 05-1 by replacing the 3,970-line verifier with a compact one; it checks the Wave 53 package only, not M54-M59 (those stay with D201's verifier). The compile uses the two compatibility patches that are not applied to lean/ on main.
