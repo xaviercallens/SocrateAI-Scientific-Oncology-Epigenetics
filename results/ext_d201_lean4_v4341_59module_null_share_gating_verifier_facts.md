@@ -105,3 +105,7 @@ Scanned `973` prior theorems and `332` prior declarations (`328` defs + `4` stru
 ## Exploratory
 
 - All outputs in `ext_d201_lean4_v4341_59module_null_share_gating_verifier.*` are `not human-checked` research-only abstract mathematical formalization artifacts (`59` modules, `990` cumulative public theorems and lemmas, `338` cumulative public definitions, unpatched `v4.34.1` `57/59` PASS, with `2` compat patches `59/59` PASS, five-stage `01-3` verifier `580/580`, `psv_row_count = 667`, build runtime `92.50s`). Zero clinical, diagnostic, prognostic, therapeutic, or dosing claims; zero NHANES access.
+
+## Corrections after review
+
+Round REV-2026-12-08-05 reconstructed 59 modules with the package script (hash matches, patches applied in place 2/2) and compiled them in dependency order on leanprover/lean4:v4.34.1: 59/59 exit 0, no sorry; the 20 module-59 theorems depend on the three standard axioms (17), propext and Quot.sound only (2), or none (1); never sorryAx. I read the embedded 3,970-line verifier (git show read-only, one cBioPortal GET per study only with --live-source-api, one JSON write) and ran it with the live flag: Stage 0b source totals 14/14, Stage 0a 32/32, Stage 1 PSV to JSON 106/106, Stage 2 JSON to Lean 428/428 (M54 to M59), no rogue literal. Reading: the verifier has grown from 597 to 3,970 lines over six packages; it is read-and-check, but its size makes it a program to review in its own right. The compile uses the two compatibility patches that are not applied to lean/ on main.
