@@ -2843,3 +2843,13 @@ Written by a language model (Claude), not human-checked. Run at commit `2a3e59e`
 - What the test can and cannot say: a pass says that, inside a primary, the subtype ranks patients for a site at least 0.01 of AUROC better than chance on patients never fitted. It does not say the pooled goal of +0.01 is reached; the simulation says it will not be.
 - The effect size is an assumption (see the first rule). A weak real effect (tau near 0.15) would fail most of the time.
 - The heading of the rule above first said 07:16 UTC; its commit time is 07:15:14 UTC and the heading was corrected. No rule changed.
+
+## Loop 8 (specialised bridges on fresh sections): preflight statement before the pre-registration (2026-12-08, 07:33 UTC)
+
+Written by a language model (Claude), not human-checked. Rule P0.
+
+- **Test.** `sim/orgacell_bridges_run.py` (self-test 7/7) through `sim/orgacell_bridges.py` (self-test 9/9), setting frozen after autoresearch round 1 (the starting setting). Two bridges, each on a tissue never read: T cell (Jurkat signatures on healthy thymus, GSE207205, 8 sections) and liver (HepG2 signatures on liver cancer of other patients, GSE238264). Per bridge: the matched measured set against 199 gene-relabelled copies, plain baseline, on a ring of section pairs; threshold 0.05 / 2 = 0.025.
+- **Read so far, under P0.** Sizes only: spots and genes per section (thymus 1,623 to 2,594 usable spots, 2,008 to 5,162 genes per spot; liver cancer 1,293 to 3,000 spots, 318 to 4,511 genes per spot). No score, no fit.
+- **Quality rule fixed from the sizes.** A section is used if its median number of genes per usable spot is at least 500. This leaves out one liver cancer section (HCC2R, 318). Expected design: 8 pairs and 80 cells for the thymus, 6 pairs and 60 cells for the liver.
+- **No new simulation, and why.** The statistic, the code path and the threshold are those of the loop 6 preflight (entry of 2026-12-08, 04:29 UTC): for a set read with the plain baseline at p ≤ 0.025, 0 of 5 worlds without programme passed and 5 of 5 worlds with 10 % of each target's variance along one signature passed, with 20 cells. The bridges module was checked equal to the engine in its self-test. The present designs have 60 and 80 cells. A new run of 20 worlds would cost about an hour and answer the same question. This is a departure from "one preflight per test", said here.
+- **Decision: REGISTRABLE on that basis.** Limits carried over: 5 worlds per kind; the planted programme is the most favourable case; nothing is known about power for a weak programme.

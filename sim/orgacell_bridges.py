@@ -37,15 +37,18 @@ SETTING = dict(ar.BASE)   # frozen 2026-12-08: autoresearch round 1 kept none of
 
 
 def read_bridge(bridge, raw, sources, marker_sets, setting=None, n_random=199, workers=6, pairs=None,
-                k=tm.K_TARGETS, seed=tm.SEED_BASE):
+                k=tm.K_TARGETS, seed=tm.SEED_BASE, extra=()):
     """raw: [(name, X, genes, coords)], sections of the bridge's tissue.
     sources: {'<line>_obs': (W, genes)} for the three lines, and optionally '<line>_cellgemma' for the
     bridge's own line (same knockdowns as its measured set, or the share of the ceiling means nothing).
-    marker_sets: {set name: genes}. pairs: ordered section pairs; all of them when None."""
+    marker_sets: {set name: genes}. pairs: ordered section pairs; all of them when None.
+    extra: other source names read the same way (e.g. 'k562_cellgemma' when the bridge's own line has no
+    predicted set); for 'k562_cellgemma' the share of the measured K562 lead is given."""
     spec = BRIDGES[bridge]
     cfg = {**ar.BASE, **(SETTING if setting is None else setting)}
     matched, pred = f"{spec['line']}_obs", f"{spec['line']}_cellgemma"
     names = [f"{l}_obs" for l in LINES] + ([pred] if pred in sources else [])
+    names += [e for e in extra if e not in names]
     missing = [n for n in names if n not in sources]
     if missing:
         raise SystemExit(f"bridge {bridge}: missing sources {missing}")
@@ -79,6 +82,10 @@ def read_bridge(bridge, raw, sources, marker_sets, setting=None, n_random=199, w
         top = out[matched]["lead"]
         reading["predicted"] = {**{x: out[pred][x] for x in pick},
                                 "share_of_ceiling": float(out[pred]["lead"] / top) if top > 0 else None}
+    if "k562_cellgemma" in out and "k562_cellgemma" != pred:
+        top = out["k562_obs"]["lead"]
+        reading["k562_predicted"] = {**{x: out["k562_cellgemma"][x] for x in pick},
+                                     "share_of_k562_ceiling": float(out["k562_cellgemma"]["lead"] / top) if top > 0 else None}
     return {"bridge": bridge, "line": spec["line"], "setting": cfg, "pairs": [list(p) for p in pairs],
             "spots": [int(s["X"].shape[0]) for s in secs], "markers_used": n_markers, "targets": targets,
             "sources": out, "reading": reading}

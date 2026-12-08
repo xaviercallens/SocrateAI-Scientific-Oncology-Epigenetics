@@ -54,6 +54,7 @@ MODULES = [
     ("orgagemma_v4.py", "ORGAGEMMA V4 SELF-TEST"),
     ("orgagemma_v4_preflight.py", "ORGAGEMMA V4 PREFLIGHT SELF-TEST"),
     ("orgagemma_v4_within_preflight.py", "ORGAGEMMA V4 WITHIN PREFLIGHT SELF-TEST"),
+    ("orgacell_bridges_run.py", "BRIDGES RUN SELF-TEST"),
 ]
 
 
