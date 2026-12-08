@@ -139,3 +139,7 @@ Rule commit seen: `a9080c4bb66517309221f1cf84f906c58942f0c9`
 ## Exploratory
 
 - All outputs in `ext_d212_orgagemma_v4_within_primary_auroc_non_msk.json`, `ext_d212_orgagemma_v4_within_primary_auroc_non_msk_summary.psv`, and `ext_d212_orgagemma_v4_within_primary_auroc_non_msk_facts.md` are `not human-checked`, strictly exploratory computational research artifacts. Zero clinical, diagnostic, prognostic, therapeutic, or dosing claims; zero modifications to `main`, `lean/`, `program/`, `sim/`, or `layers/`. 100% CPU-only runtime: `49.77s`.
+
+## Corrections after review
+
+Round REV-2026-12-08-12 read the embedded 62-line verifier (json, math, urllib GET only; hash matches) and ran it live: PASS (4941 rows, 5/5 live study totals, PSV to JSON difference 5e-07). Reading: this package applies the within-primary AUROC of merged PR 285 (orgagemma_v4, MSK-MET internal hold-out, +0.0418) to 1,088 patients of three non-MSK institutions with a within-primary null: 0/7 primary and 0/11 joint tests pass BH-FDR; 34.1% of the gated model's within-primary AUROC gain is retained by the matched null, and fine subtype alone is at -6.3%. That is the check the PR 285 facts say was not run (no shuffled-subtype null on the MSK internal hold-out): the +0.0418 remains an internal hold-out result with no null of its own and is not reproduced on non-MSK cohorts. The first sentence of Section 1 is again a single paragraph of several hundred words (instruction 09-3 asked for two sentences with verdict, null share and sample).
