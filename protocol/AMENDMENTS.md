@@ -2854,7 +2854,7 @@ Written by a language model (Claude), not human-checked. Rule P0.
 - **No new simulation, and why.** The statistic, the code path and the threshold are those of the loop 6 preflight (entry of 2026-12-08, 04:29 UTC): for a set read with the plain baseline at p ≤ 0.025, 0 of 5 worlds without programme passed and 5 of 5 worlds with 10 % of each target's variance along one signature passed, with 20 cells. The bridges module was checked equal to the engine in its self-test. The present designs have 60 and 80 cells. A new run of 20 worlds would cost about an hour and answer the same question. This is a departure from "one preflight per test", said here.
 - **Decision: REGISTRABLE on that basis.** Limits carried over: 5 worlds per kind; the planted programme is the most favourable case; nothing is known about power for a weak programme.
 
-## HepG2 GPU run interrupted by Spot reboots, resumed from its checkpoints; Jurkat run set up (2026-12-08, 14:57 UTC)
+## HepG2 GPU run interrupted by Spot reboots, resumed from its checkpoints; Jurkat run set up (2026-12-08, 14:55 UTC)
 Written by a language model (Claude). No rule of either pre-registration is changed. No HepG2 or Jurkat score has been read.
 - The VM was preempted twice (boots at 12:30 and 12:42 UTC). The HepG2 run stopped at 393 of 456 rows (131 complete
   knockdowns). The automatic resume of 12:33 was cut by the second reboot. At the second boot the HiveMind services
