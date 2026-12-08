@@ -128,3 +128,7 @@ Rule commit seen: `029fa99fc78a0467816f243a5415301e2eea4786`
 ## Exploratory
 
 - All outputs in `ext_d202_orgagemma_v4_gated_three_fresh_external_cohorts.{json,_facts.md,_summary.psv}` are `not human-checked`, strictly exploratory computational research artifacts. Zero clinical, diagnostic, prognostic, therapeutic, or dosing claims; zero modifications to `main`, `lean/`, or `program/`. Runtime: `516.28s`.
+
+## Corrections after review
+
+Round REV-2026-12-08-07 read the embedded 165-line verifier (json, math, urllib: cBioPortal GET and one read-only fetch POST; hash matches) and ran it: PASS (3460 rows, 5/5 live study totals, PSV to JSON difference 5e-07). Source totals at cBioPortal: crc_msk_2026 7237, breast_msk_2025 3879, prad_su2c_2019 444 (match). Reading: (1) crc_msk_2026 and breast_msk_2025 are MSK cohorts that overlap MSK-MET and MSK-CHORD heavily (the PSV lists 3474 and 5457 overlapping patients for CRC, 1793 and 2552 for breast); the 192 and 141 patients evaluated are the non-overlapping remainder, so these two are not independent-institution cohorts and the remainder may differ from the training population (a selection I could not test); prad_su2c_2019 (0 overlap) is the only institution-external cohort. (2) The gated model changes the pooled Brier by -0.00758 with a 95% interval that touches zero (-0.01506, -0.00010) and a paired Wilcoxon p = 0.099; 28.5% of that is already captured by the matched null. A small, uncertain gain, not a result.
