@@ -119,6 +119,8 @@ def run(out_dir, workers=6, tissues=None, plan=None, sigs=tr.SIGS, sigs_sha=tr.S
     meta = {"script": "sim/orgacell_modules_run.py", "engine": tr.sha256(os.path.join(HERE, "orgacell_tissue_match.py")),
             "signatures": tr.sha256(sigs), "modules": tr.sha256(gmt), "n_random": n_random, "k_targets": k_targets,
             "seed": SEED, "plan": {t: [list(x) for x in plan[t]] for t in tissues}}
+    if any(spec.get("pairs") for spec in tissues.values()):
+        meta["pairs"] = {t: [list(x) for x in spec["pairs"]] for t, spec in tissues.items() if spec.get("pairs")}
     ck = Checkpoint(os.path.join(out_dir, "steps.jsonl"), meta=meta)
     table, inputs = {}, {}
     for t, spec in tissues.items():
@@ -131,7 +133,8 @@ def run(out_dir, workers=6, tissues=None, plan=None, sigs=tr.SIGS, sigs_sha=tr.S
                 info[pre] = {**m, "files": tr.section_files(spec["dir"], pre)}
                 del X
             ck.add(f"{t}|sections", info)
-        pairs = tr.ordered_pairs(len(spec["sections"]))
+        pairs = ([tuple(x) for x in spec["pairs"]] if spec.get("pairs")      # loop 6: chosen pairs only
+                 else tr.ordered_pairs(len(spec["sections"])))
         for name, baseline in todo:
             W, sg = sources[name]
             res = tm.run_tissue(secs, {name: (W, sg)}, k=k_targets, n_random=n_random, seed=SEED, workers=workers,
