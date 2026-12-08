@@ -53,6 +53,10 @@ interval above 0, simulated and noncentral-t agree); minimum detectable gain at 
 - One cell line, one screen.
 
 ## Before the run (all required)
+0. **GPU order (owner, 2026-12-08: « Termine même GPU : Jurkat (#254) et après orgacell »):** HepG2 run, then the Jurkat
+   nights of `#254` (night 1 from the end of HepG2, night 2 on 2026-12-09 21:00 to 2026-12-10 03:50 UTC), then the OrgaCell
+   analyses that wait for them (loop 4 call with the frozen code, loop 7 part B, liver bridge part B). **This blend test
+   goes after all of them**, never beside them; it needs its own words on the window and the floor at that time.
 1. The HepG2 run has ended (`launcher finished` in its `run.log`); the GPU is free and the lease is free.
 2. The owner confirms in words the run window and the memory floor (1,000 MiB) for this run; quoted in the facts file.
 3. Preflight, this file and the amendment are committed **alone**, before any prediction.
