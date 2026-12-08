@@ -102,3 +102,7 @@ Rule commit seen: `00ab5ddb21d03cf0b992cd1703b256b190e04c7b`
 ## Exploratory Scope & Limitations
 
 This Lean 4 formalization is strictly **Exploratory** computational and mathematical verification over finite rational and natural-number inequalities (`17-1` / `18-4` / `24-5`). Formal arithmetic checks certify internal algebraic consistency and source-to-PSV-to-JSON-to-Lean transcription fidelity; they do not establish biological causation or any clinical, diagnostic, prognostic, therapeutic, or dosing claim.
+
+## Corrections after review
+
+Round REV-2026-12-08-09 reconstructed 61 modules with the package script (hash matches; the two compatibility patches are now read from lean/compat_v4341 on main, byte-identical to the patched modules) and compiled them in dependency order on leanprover/lean4:v4.34.1: 61/61 exit 0, no sorry. The 20 theorems of module 61 depend on the three standard axioms (19) or on none (1); never sorryAx. I read the embedded 61-line verifier and the 63-line reconstruction script (git show read-only, cBioPortal GET, writes only to the output directory) and ran the verifier: PASS (4/4 live totals, 83/83 literals of module 61, 107/107 PSV rows, no rogue literal). The module formalises arithmetic of earlier packages (the D202 attrition shares, the D203 exact rank tail 2/28 against 2/84, the permutation-floor law m/(B+1) > alpha): it checks comparisons, not the numbers themselves.
