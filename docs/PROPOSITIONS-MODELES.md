@@ -390,3 +390,8 @@ Rappel : la v2 a manqué de 0,008 (gain +0,112, intervalle de −0,008 à +0,231
 - Le modèle reconnaît bien quel gène est éteint (il bat nettement l'attribution au mauvais gène : +0,015) et moyenner plusieurs essais aide, mais pour HepG2 il n'apporte presque rien de plus que la moyenne.
 - Les signatures prédites sont gardées et testées dans les tissus, avec l'étiquette « non validées ».
 
+**Signatures HepG2 prédites par CellGemma, dans les tissus, 8 décembre 2026** (`results/orgacell_loop4_hepg2_20261208_facts.md`, `results/orgacell_liver_b_20261208_facts.md`).
+- **Foie sain (boucle 7, partie B) : réussi.** Les signatures prédites portent un vrai signal (z +6,6, p = 0,005), même avec les modules Hallmark (z +9,4). Elles atteignent environ la moitié du plafond des signatures mesurées (45 à 56 %). C'est le premier test enregistré réussi d'un jeu prédit par CellGemma dans un tissu de son propre type.
+- **Cancer du foie (pont foie, partie B) : rien** (p = 0,25, 4 % du plafond). **Métastase du foie (boucle 4) : rien** (p = 0,96).
+- **Prudence :** le test de précision HepG2 a échoué ; le signal du foie sain peut venir du décalage moyen commun à toutes les prédictions plutôt que de chaque gène. Un seul donneur.
+
