@@ -2853,3 +2853,45 @@ Written by a language model (Claude), not human-checked. Rule P0.
 - **Quality rule fixed from the sizes.** A section is used if its median number of genes per usable spot is at least 500. This leaves out one liver cancer section (HCC2R, 318). Expected design: 8 pairs and 80 cells for the thymus, 6 pairs and 60 cells for the liver.
 - **No new simulation, and why.** The statistic, the code path and the threshold are those of the loop 6 preflight (entry of 2026-12-08, 04:29 UTC): for a set read with the plain baseline at p ≤ 0.025, 0 of 5 worlds without programme passed and 5 of 5 worlds with 10 % of each target's variance along one signature passed, with 20 cells. The bridges module was checked equal to the engine in its self-test. The present designs have 60 and 80 cells. A new run of 20 worlds would cost about an hour and answer the same question. This is a departure from "one preflight per test", said here.
 - **Decision: REGISTRABLE on that basis.** Limits carried over: 5 worlds per kind; the planted programme is the most favourable case; nothing is known about power for a weak programme.
+
+## HepG2 GPU run interrupted by Spot reboots, resumed from its checkpoints; Jurkat run set up (2026-12-08, 14:55 UTC)
+Written by a language model (Claude). No rule of either pre-registration is changed. No HepG2 or Jurkat score has been read.
+- The VM was preempted twice (boots at 12:30 and 12:42 UTC). The HepG2 run stopped at 393 of 456 rows (131 complete
+  knockdowns). The automatic resume of 12:33 was cut by the second reboot. At the second boot the HiveMind services
+  came back and held the GPU; the resume line was disabled so that no analysis could start by accident.
+- The owner chose, at 14:20 UTC: « stop hievemind et continue le travail sur GPU en reprenant le dernier chekcping ».
+  HiveMind's GPU services were stopped (its monitor first, as it restarts the others). The HepG2 run was relaunched
+  at 14:53 UTC; rows already on disk are skipped by their fingerprints. Rows decoded before and after the reboots
+  use the same frozen code, model, seeds and prompts.
+- Owner, then: « store les informations entre temps pour eviter les problems de boot et premption ». One after-boot
+  script (`cellgemma_runs/gpu_resume_after_boot.sh` on the data disk) stops the HiveMind services, waits for an
+  empty GPU and relaunches the HepG2 run, then the Jurkat nights loop.
+- Jurkat (`protocol/JURKAT-T4-CELLGEMMA-SIGNATURES.md`, `8ecaa06`; code `1c60281`): frozen copy and a night
+  launcher in `cellgemma_runs/jurkat_1c60281/`. The launcher never analyses; it refuses rather than stopping any
+  service. Nights: 2026-12-08 and 2026-12-09, 21:00 to 03:50 UTC. One analysis, by hand, after night 2.
+
+## Jurkat run: night 1 starts when the HepG2 run frees the GPU, with the best time estimates (2026-12-08, 17:12 UTC)
+Written by a language model (Claude) before any Jurkat output. The verdict rule, the inputs and the single analysis
+after the last night are unchanged. Owner, 2026-12-08: « Continue le travail sur gpu », then « Adapt avec les
+meilleures estimations ».
+- Measured on the HepG2 run: 154 s per row overall (429 rows), 161 s over the last 20 (other projects' processor
+  jobs run beside it), about 115 s on a quiet machine; the model loads in about 6 minutes.
+- With the windows of the pre-registration (21:00 to 03:50 UTC, two nights, about 13.5 hours) that gives about
+  300 rows (100 knockdowns) at 161 s, short of the 456 planned.
+- Change: night 1 opens as soon as the HepG2 run frees the GPU (not before 18:00 UTC; the launcher retries every
+  5 minutes while the card or the lease is held) and no row starts after 2026-12-09 05:30 UTC; the process is
+  stopped at 05:50 UTC. That stays inside the owner's two-day GPU grant, which ends near 05:56 UTC (the HepG2 run
+  had the same limits). Night 2 is unchanged: 2026-12-09 21:00 to 2026-12-10 03:50 UTC.
+- Expected at 161 s per row: about 245 rows on night 1 and 150 on night 2, about 395 rows (131 knockdowns); all 456
+  if the machine is quiet. Knockdowns left incomplete are not scored, as before.
+
+## Jurkat run: owner extends the GPU time by three days; a third night is added (2026-12-08, 17:58 UTC)
+Written by a language model (Claude) before any Jurkat output. The verdict rule, the inputs and the single analysis
+after the last night are unchanged; only the windows grow. Owner, 2026-12-08: « Donnes toi plus de temps 3 jours »
+(GPU time to about 2026-12-11 18:00 UTC; it replaces the two-day grant that ended near 2026-12-09 05:56 UTC).
+- Night 3 added to `cellgemma_runs/jurkat_1c60281/NIGHTS`: 2026-12-10 21:00 to 2026-12-11 03:50 UTC (no new row after
+  03:50, process stopped at 03:58). Nights 1 and 2 as in the amendment of 17:12 UTC. The previous file is kept as
+  `NIGHTS.before_3day_grant`. Night 3 does nothing if every row is already complete.
+- Expected rows at 161 s per row: about 395 after nights 1 and 2, up to the planned 456 after night 3.
+- GPU order, owner 2026-12-08: HepG2, then Jurkat, then the OrgaCell analyses that wait for them, then the blend test
+  (`protocol/CELLGEMMA-BLEND-PRIOR-PREREG.md`, draft). No two runs share the GPU.
