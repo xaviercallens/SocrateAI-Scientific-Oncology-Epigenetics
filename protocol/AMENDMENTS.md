@@ -2796,7 +2796,7 @@ Written by a language model (Claude), not human-checked. Rule P0 (`protocol/POWE
 - **Cost.** 0.22 s per world timed under the load of the moment; about 10 minutes expected.
 - **Command:** `python3 -I -B sim/orgagemma_v4_preflight.py --run <data_clinical_sample.txt> results/orgagemma_v4_preflight_20261208.json`
 
-## OrgaGemma v4 preflight: after the run (2026-12-08, 07:12 UTC)
+## OrgaGemma v4 preflight: after the run (2026-12-08, 07:13 UTC)
 
 Written by a language model (Claude), not human-checked. Run at commit `fffae1b`, 07:02:24 to 07:12:22 UTC. Result `results/orgagemma_v4_preflight_20261208.json`, log beside it. Simulation only: 15,330 patients, 4,675 in the test set, 41 primary-subtype pairs, 13 primaries with several subtypes, no patient meeting two primary rules. No metastatic site of a patient read.
 
@@ -2812,3 +2812,17 @@ Written by a language model (Claude), not human-checked. Run at commit `fffae1b`
 - **Why.** With all primaries together, most of the AUROC comes from the primary itself (prostate against pancreas). A subtype effect of the assumed size moves the pooled AUROC by +0.004, never by +0.01. A gain would be detected (interval above 0 in 99.5 % of worlds) but the goal of +0.01 is out of reach by construction. The goal was written in the v3 and v3.1 pre-registrations before any design work; it is not changed here.
 - **One second design, and no third.** The question "does the subtype tell which patient" is asked inside a primary, where the primary alone says nothing (AUROC 0.5 exactly). A second form of the test measures AUROC over pairs of patients of the same primary, with the same goal of +0.01 over "primary alone", and gets its own preflight with its rule fixed before the run. The pooled gain against the earlier goal stays in the report, as "reached" or "not reached". If the second design is not registrable either, v4 is not run and the choice goes to the owner.
 - The heading of the rule above first said 07:03 UTC; its commit time is 07:02:17 UTC and the heading was corrected. No rule changed.
+
+## OrgaGemma v4, second design (within the primary): preflight rule fixed before the run (2026-12-08, 07:16 UTC)
+
+Written by a language model (Claude), not human-checked. Rule P0. The first design was not registrable (entry above). This is the one second design announced there; there will be no third.
+
+- **Test under study.** `sim/orgagemma_v4.py` (self-test 11/11; the pooled measure and its random draws are unchanged). Same patients, same split, same model (subtype share pulled towards the primary's share, 20 pseudo-patients, fitted on the training patients). **New measure:** for each of the six sites, AUROC of v4 over pairs of test patients of the same primary (one with the site, one without; ties count half; own organ left out). "Primary alone" gives exactly 0.5 there. Primaries with a single subtype stay in the count with 0.5 for each of their pairs. Gain = mean over the six sites of (that AUROC minus 0.5).
+- **Verdict form.** PASS if the gain is at least +0.01 and its 95 % percentile-bootstrap interval over test patients is above 0.
+- **The earlier goal is kept, not changed.** The pooled gain (all primaries together) is reported against +0.01 as "reached" or "not reached". The first preflight says "not reached" is the expected outcome even if the subtype matters.
+- **Read by the preflight.** Exposures only, as in the first preflight. No metastatic site of a patient.
+- **Simulation.** `sim/orgagemma_v4_within_preflight.py` (self-test 3/3). Same worlds as the first preflight, with a seed of its own (20261209): tau = 0, 1,000 worlds; tau = 0.15, 0.25, 0.35, 0.5, 400 worlds each; 400 bootstrap draws per world.
+- **Decision rule, the same bars.** REGISTRABLE if the null passes in at most 5 % of worlds and tau = 0.35 passes in at least 80 %. The effect size is an assumption, as said above. If not registrable, v4 is not run and the choice goes to the owner.
+- **Cost.** About 10 to 12 minutes expected (0.22 s per world for the first design, a little more here).
+- **Command:** `python3 -I -B sim/orgagemma_v4_within_preflight.py --run <data_clinical_sample.txt> results/orgagemma_v4_within_preflight_20261208.json`
+- The heading of the entry above ("after the run") first said 07:12 UTC, the end of the run; its commit time is 07:13:50 UTC and the heading was corrected. No rule changed.

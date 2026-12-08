@@ -14,9 +14,12 @@ a site than knowing the primary alone?
 - "Primary alone": for a site, the share of TRAINING patients of the primary with a metastasis there.
 - v4: the same share for the patient's subtype, pulled towards the primary's share:
   (patients of the subtype with the site + M x primary's share) / (patients of the subtype + M), M = 20.
-- Measure: for each site, AUROC over the test patients (all primaries together, the primary's own organ left
-  out), v4 minus primary alone; then the mean over the six sites.
-- Verdict: PASS if the mean difference is at least +0.01 and the 95 % percentile-bootstrap interval over test
+- First design (preflight of 07:02 UTC: NOT REGISTRABLE, kept as a reported number): for each site, AUROC over
+  the test patients, all primaries together, the primary's own organ left out, v4 minus primary alone; mean
+  over the six sites; goal +0.01.
+- Second design (the verdict): the same AUROC counted over pairs of test patients OF THE SAME PRIMARY only.
+  Primary alone gives exactly 0.5 there. Gain = mean over the six sites of (AUROC of v4 within the primary
+  minus 0.5). PASS if the gain is at least +0.01 and its 95 % percentile-bootstrap interval over test
   patients (10,000 draws, seed 0) is above 0.
 
     python3 -I -B sim/orgagemma_v4.py --selftest
@@ -88,14 +91,37 @@ def eligible(names, cell_primary):
     return np.array([[v3.OWN.get(names[p]) != s for s in SITES] for p in cell_primary])
 
 
-def auroc(pos, neg, score):
-    """pos, neg: (..., cells) counts of patients with and without the site; score: (cells,). Ties count half."""
+def pair_counts(pos, neg, score):
+    """pos, neg: (..., cells) counts of patients with and without the site; score: (cells,).
+    Returns the number of pairs (one with, one without) ranked the right way, ties counted half, and the
+    number of pairs."""
     u, inv = np.unique(np.round(score, 12), return_inverse=True)
     g = np.zeros((len(score), len(u)))
     g[np.arange(len(score)), inv] = 1.0
     p, n = pos @ g, neg @ g
     below = np.cumsum(n, axis=-1) - n
-    return (p * (below + 0.5 * n)).sum(-1) / (p.sum(-1) * n.sum(-1))
+    return (p * (below + 0.5 * n)).sum(-1), p.sum(-1) * n.sum(-1)
+
+
+def auroc(pos, neg, score):
+    num, den = pair_counts(pos, neg, score)
+    return num / den
+
+
+def within(pos, neg, score, ok, cell_primary):
+    """(draws, sites): AUROC over pairs of patients of the SAME primary. A primary whose patients all have the
+    same score (primary alone, or a single subtype) counts 0.5 for each of its pairs."""
+    out = np.empty((pos.shape[0], len(SITES)))
+    for j in range(len(SITES)):
+        num, den = np.zeros(pos.shape[0]), np.zeros(pos.shape[0])
+        for pi in range(int(cell_primary.max()) + 1):
+            k = np.flatnonzero(ok[:, j] & (cell_primary == pi))
+            if len(k):
+                a, b = pair_counts(pos[:, k, j], neg[:, k, j], score[k, j])
+                num += a
+                den += b
+        out[:, j] = num / den
+    return out
 
 
 def counts(cell, y, n_cells, idx=None):
@@ -131,17 +157,27 @@ def evaluate(t, boot=BOOT, seed=SEED, chunk=200, m=M_PRIOR):
     base, v4 = fit(t["cell"][tr], t["y"][tr], t["cell_primary"], m)
     ok = eligible(t["primaries"], t["cell_primary"])
     cell, y = t["cell"][te], t["y"][te]
-    a0, a1 = deltas(*counts(cell, y, n_cells), base, v4, ok)
+    cp = t["cell_primary"]
+    pos, neg = counts(cell, y, n_cells)
+    a0, a1 = deltas(pos, neg, base, v4, ok)
+    w = within(pos, neg, v4, ok, cp)[0] - 0.5
     rng = np.random.default_rng(seed)
-    means = []
+    means, wmeans = [], []
     for start in range(0, boot, chunk):
         idx = rng.integers(0, len(cell), size=(min(chunk, boot - start), len(cell)))
-        b0, b1 = deltas(*counts(cell, y, n_cells, idx), base, v4, ok)
+        bp, bn = counts(cell, y, n_cells, idx)
+        b0, b1 = deltas(bp, bn, base, v4, ok)
         means.append((b1 - b0).mean(1))
+        wmeans.append((within(bp, bn, v4, ok, cp) - 0.5).mean(1))
     means = np.concatenate(means) if means else np.array([np.nan])
+    wmeans = np.concatenate(wmeans) if wmeans else np.array([np.nan])
     d = (a1 - a0)[0]
     lo, hi = (float(np.quantile(means, 0.025)), float(np.quantile(means, 0.975))) if boot else (float("nan"), float("nan"))
-    return {"mean_delta": float(d.mean()), "ci95": [lo, hi],
+    wlo, whi = (float(np.quantile(wmeans, 0.025)), float(np.quantile(wmeans, 0.975))) if boot else (float("nan"), float("nan"))
+    return {"within": {"mean_gain": float(w.mean()), "ci95": [wlo, whi],
+                       "verdict": "PASS" if (w.mean() >= GOAL and wlo > 0) else "FAIL",
+                       "auroc_within_primary_per_site": {s: float(w[j] + 0.5) for j, s in enumerate(SITES)}},
+            "mean_delta": float(d.mean()), "ci95": [lo, hi],
             "verdict": "PASS" if (d.mean() >= GOAL and lo > 0) else "FAIL",
             "per_site": {s: {"auroc_primary_alone": float(a0[0, j]), "auroc_v4": float(a1[0, j]), "delta": float(d[j]),
                              "test_patients_with_site": int(y[:, j][ok[cell, j]].sum()),
@@ -180,6 +216,10 @@ def run(path, out_path):
     res = evaluate(t)
     base, v4 = res.pop("base"), res.pop("v4")
     te = t["test"]
+    wi = res.pop("within")
+    pooled = {"goal_reached": res.pop("verdict") == "PASS", "mean_gain": res.pop("mean_delta"), "ci95": res.pop("ci95"),
+              "per_site": res.pop("per_site")}
+    res = {"verdict": wi["verdict"], "verdict_arm_within_primary": wi, "earlier_goal_all_primaries_together": pooled, **res}
     out = {"label": "OrgaGemma v4 (subtype added to the primary) on held-out MSK-MET patients; pre-registered; internal "
                     "hold-out of one centre, not an external validation; written by a language model, not human-checked",
            "gate_file": "protocol/ORGAGEMMA-V4-SUBTYPE-PREREG.md", "sample_sha256": v3.sha256(path),
@@ -193,9 +233,13 @@ def run(path, out_path):
                      for i, (p, s) in enumerate(t["cells"])]}
     with open(out_path, "w") as fh:
         json.dump(out, fh, indent=1)
-    print("train %d test %d | mean AUROC gain %+.4f CI [%+.4f, %+.4f] | goal %+.2f | %s"
-          % (res["n_train"], res["n_test"], res["mean_delta"], res["ci95"][0], res["ci95"][1], GOAL, res["verdict"]))
-    for s, d in res["per_site"].items():
+    print("train %d test %d | within the primary: mean AUROC gain %+.4f CI [%+.4f, %+.4f] | goal %+.2f | %s"
+          % (res["n_train"], res["n_test"], wi["mean_gain"], wi["ci95"][0], wi["ci95"][1], GOAL, res["verdict"]))
+    for s, a in wi["auroc_within_primary_per_site"].items():
+        print("  %-16s AUROC of v4 within the primary %.4f (primary alone 0.5)" % (s, a))
+    print("earlier goal, all primaries together: mean gain %+.4f CI [%+.4f, %+.4f] | %s"
+          % (pooled["mean_gain"], pooled["ci95"][0], pooled["ci95"][1], "reached" if pooled["goal_reached"] else "not reached"))
+    for s, d in pooled["per_site"].items():
         print("  %-16s primary alone %.4f  v4 %.4f  gain %+.4f" % (s, d["auroc_primary_alone"], d["auroc_v4"], d["delta"]))
     return 0
 
@@ -285,9 +329,25 @@ def selftest() -> int:
     p2, n2 = counts(cell, y, 3, np.array([[0, 1, 2, 3, 4, 5], [4, 4, 4, 4, 4, 4]]))
     ck("resampled counts: the identity draw gives the original counts; a draw of one patient six times counts it six times",
        np.array_equal(p1[0], p2[0]) and np.array_equal(n1[0], n2[0]) and p2[1, 1, 0] == 6 and n2[1].sum() == 0)
-    ck("a model with a single subtype per primary has a gain of exactly 0",
-       abs(evaluate({**strong, "cell": strong["cell_primary"][strong["cell"]],
-                     "cells": [(p, "all") for p in names], "cell_primary": np.arange(len(names))}, boot=0)["mean_delta"]) < 1e-12)
+    one = evaluate({**strong, "cell": strong["cell_primary"][strong["cell"]],
+                    "cells": [(p, "all") for p in names], "cell_primary": np.arange(len(names))}, boot=0)
+    ck("a model with a single subtype per primary has a gain of exactly 0, pooled and within the primary",
+       abs(one["mean_delta"]) < 1e-12 and abs(one["within"]["mean_gain"]) < 1e-12)
+    ck("within the primary: subtypes that matter pass, subtypes that do not matter fail",
+       rs["within"]["verdict"] == "PASS" and rs["within"]["mean_gain"] > 0.05
+       and rn["within"]["verdict"] == "FAIL" and abs(rn["within"]["mean_gain"]) < 0.02, (rs["within"], rn["within"]))
+    te_ = strong["test"]
+    cp_, j_ = strong["cell_primary"], SITES.index("Bone_Met")
+    num = den = 0.0
+    for pi in range(len(names)):
+        rows = np.flatnonzero(te_ & (cp_[strong["cell"]] == pi))
+        sc, yy = rs["v4"][strong["cell"][rows], j_], strong["y"][rows, j_]
+        a, b = sc[yy], sc[~yy]
+        num += (a[:, None] > b[None, :]).sum() + 0.5 * (np.abs(a[:, None] - b[None, :]) < 1e-12).sum()
+        den += len(a) * len(b)
+    ck("the within-primary AUROC equals a direct count over pairs of patients of the same primary",
+       abs(rs["within"]["auroc_within_primary_per_site"]["Bone_Met"] - num / den) < 1e-9,
+       (rs["within"]["auroc_within_primary_per_site"]["Bone_Met"], num / den))
     print(f"\nORGAGEMMA V4 SELF-TEST: {sum(ok)}/{len(ok)} pass")
     return 0 if all(ok) else 1
 
