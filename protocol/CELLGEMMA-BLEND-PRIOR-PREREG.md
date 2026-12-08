@@ -21,9 +21,11 @@ in r, SD 0.0155 (`results/cellgemma_blend_gain_20261207.json`).
   (`confirm_k562_v1`)**. Ordered by `hash_order(pool, "blend-prior-v1")`; the first **150** are taken. If fewer than 150
   remain, the run stops there and reports the number; no rule is relaxed.
 - **Predictions:** the same CellGemma settings as the confirmatory run (16-bit, temperature 0.7, 700 new tokens, first
-  250 distinct genes, lease, cap 12,900 MiB, floor 1,000 MiB, a breach stops the run with no resume). Control cells 0, 1,
-  2, one decode each, knockdown-major: 450 rows. Model signature of a knockdown = mean of its first three cell-0 decodes,
-  as in `sim/cellgemma_blend_gain.py`.
+  250 distinct genes, lease, cap 12,900 MiB, floor 1,000 MiB, a breach stops the run with no resume). **One control cell
+  (cell 0), decodes 0, 1 and 2**, knockdown-major: 450 rows (the design of `sim/cellgemma_blend_gain.py` and of the
+  replication that passed). Model signature of a knockdown = the 3-decode mean predicted change. Code:
+  `sim/t4_cellgemma_blend.py` (self-test, `--plan`, `--run`, `--analyse`); seed base 20261211.
+- **Not evaluable** under 100 complete knockdowns (no verdict is read).
 - **Reference mean:** `loo` = mean observed delta of the **180 knockdowns of the confirmatory bank**, fixed before the
   run. (It cannot contain a fresh knockdown, so no leave-one-out is needed.)
 - **Blend:** `blend = 0.1 * model + 0.9 * loo`. **w = 0.1 is fixed now; no other weight is part of the verdict.**
