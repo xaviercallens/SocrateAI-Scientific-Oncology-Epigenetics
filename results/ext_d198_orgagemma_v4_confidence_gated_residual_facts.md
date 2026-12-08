@@ -112,3 +112,7 @@ Rule commit seen: `6ac035c2a1d3b173628ad56e5cbb24735b6c59a0`
 ## Exploratory
 
 - All outputs in `ext_d198_orgagemma_v4_confidence_gated_residual.{json,_facts.md,_summary.psv}` are `not human-checked` purely exploratory computational research artifacts. Zero clinical, diagnostic, prognostic, therapeutic, or dosing claims; zero NHANES access; zero modifications to `main`, `lean/`, or `program/`.
+
+## Corrections after review
+
+Round REV-2026-12-08-05 read the embedded 107-line verifier (json, math and pathlib only; hash matches) and ran it on the package files: PASS (1698 rows, 8 scopes, PSV to JSON difference 5e-07). Recomputed from the PSV: H0 Brier 0.654831; gated model total gain -0.010682, matched non-driver null gain -0.004319, so the null share is 40.43% (matches). Source totals at cBioPortal: msk_met_2021 25775, msk_chord_2024 25040, brca_mbcproject_2022 379 (match). Reading: this confirms the D194 pattern (about 40 to 48% of the interaction gain is generic extra freedom) and the 03-2 instruction is answered in substance. The verifier checks the package against itself, not against the source data.
