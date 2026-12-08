@@ -2665,7 +2665,7 @@ Written by a language model (Claude), not human-checked. Launched 03:23 UTC at c
 - Limits: 5 worlds per kind; simulated worlds of 20 cells against 60 in the registered design; the planted programme is the most favourable case.
 - Next: pre-registration alone, then one run.
 
-## Autoresearch round 1 for the cell-to-tissue bridge: rule fixed before the first experiment (2026-12-08, 05:40 UTC)
+## Autoresearch round 1 for the cell-to-tissue bridge: rule fixed before the first experiment (2026-12-08, 05:38 UTC)
 
 Written by a language model (Claude), not human-checked. Asked by the owner on 2026-12-08: improvements built on five hypotheses, tested "in autoresearch mode" (one fixed measure, one fixed budget, one change at a time, keep or discard, every experiment logged), and three specialised bridges. **This round is exploratory. It is not a test and gives no result about tissue.** It tunes the instrument; the setting it keeps earns one registered test on sections never read.
 
@@ -2689,7 +2689,7 @@ Written by a language model (Claude), not human-checked. Asked by the owner on 2
 - **After the round.** Ledger and result are committed whatever they show. The final setting is frozen in the three specialised bridges (liver with HepG2, blood with K562, T cell with Jurkat) and goes to one registered test on fresh sections, with the unchanged engine beside it.
 - **Command:** `nice -n 19 env OMP_NUM_THREADS=1 python3 -I -B sim/orgacell_autoresearch.py --run <out dir> 6`
 
-## OrgaGemma v3 preflight: rule fixed before the run (2026-12-08, 06:15 UTC)
+## OrgaGemma v3 preflight: rule fixed before the run (2026-12-08, 06:12 UTC)
 
 Written by a language model (Claude), not human-checked. Asked by the owner on 2026-12-08: improvements after the narrow failure of v2, and loops for v3 and v4 with a realistic, even modest, goal.
 
