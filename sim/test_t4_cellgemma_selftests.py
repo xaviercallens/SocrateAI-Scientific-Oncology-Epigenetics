@@ -40,6 +40,7 @@ MODULES = [
     ("gene_modules.py", "GENE MODULES SELF-TEST"),
     ("orgacell_modules_preflight.py", "MODULES PREFLIGHT SELF-TEST"),
     ("orgacell_modules_run.py", "MODULES RUN SELF-TEST"),
+    ("orgacell_reserve_preflight.py", "RESERVE PREFLIGHT SELF-TEST"),
 ]
 
 

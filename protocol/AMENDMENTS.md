@@ -2633,3 +2633,18 @@ Written by a language model (Claude), not human-checked. Launched 22:24 UTC at c
 - In every world the rule selected the designated targets.
 - Limits: 5 worlds per kind (5 of 5 has a 95 % lower bound near 0.57; 0 of 5 an upper bound near 0.43). Two simulated sections of 1,200 and 1,900 spots against three real sections of about 4,900. The planted programmes are the most favourable cases (exactly along one signature, or exactly one module score).
 - Next: pre-registration alone, then one run.
+
+## Loop 6 preflight (one more look on the reserve spleen section): rule before the run (2026-12-08, about 03:25 UTC)
+
+Written by a language model (Claude), not human-checked.
+
+- **Why.** Loop 5 (`results/orgacell_modules_20261208_facts.md`) left two observations that one test each does not settle: the measured Jurkat set still beat its copies with the Hallmark modules in the baseline (p = 0.010, one of three gated tests), and CellGemma's predicted K562 signatures reached p = 0.035 with the plain baseline (one uncorrected secondary test; loop 3 had found nothing in four tissues). Loop 5's pre-registration did not name what follows a "mixed" reading, so this loop is the writer's proposal, not the consequence of a rule written before.
+- **Design that would be registered.** Sections MPN3, MPN5, MPN6 (used in loop 5) and **MPN7, never read** (4,660 usable spots, median 1,402 genes per spot; sizes read under rule P0 on 2026-12-07). Every ordered pair that includes MPN7: 6 pairs, 60 cells. Every fit or score then involves the fresh section. Two primary lines, Bonferroni 0.05 / 2 = 0.025:
+  - `jurkat_obs` with the 50 Hallmark scores in the baseline;
+  - `k562_cellgemma` with the plain baseline.
+- **Script.** `sim/orgacell_reserve_preflight.py` (self-test 4/4). Read: the two signature matrices and the Hallmark file. No spatial dataset. Worlds as in the loop 5 preflight (two sections of 1,200 and 1,900 spots, both directions, 20 cells): the smaller case of the 60-cell design.
+- **Worlds.** Per line, 5 worlds without programme and 5 with 10 % of each target's variance along one signature of that line's matrix; seeds 60000 + 1000 × {0, 1, 2, 3} + 0..4; 199 relabelled copies.
+- **Decision rule, fixed now, per line.** At p ≤ 0.025: **REGISTRABLE** if the null worlds pass at most 1 time in 5 and the signature worlds at least 4 times in 5. A line that is not registrable is run as a description only, said so in the pre-registration.
+- **Cost.** 20 worlds, 3 processes at low priority (another session's computation still holds 4 cores, the HepG2 GPU run one); about 80 minutes; about 0.9 GB per process.
+- **Change to committed code.** `sim/orgacell_modules_run.py` will take an optional list of section pairs per tissue (loop 5 used every ordered pair; its run is finished and its result does not change). The version that ran loop 5 is commit `eed40b2` (sha256 `05b2c766…`).
+- **Command:** `OMP_NUM_THREADS=1 python3 -I -B sim/orgacell_reserve_preflight.py <signatures_3lines_v1.npz> <h.all.v2023.2.Hs.symbols.gmt> results/orgacell_reserve_preflight_20261208.json 3`
