@@ -103,3 +103,7 @@ Removing the `3` LCC genes (`deg >= 2`) with most negative mean incident ORC `W_
 ## Exploratory Scope & Limitations
 
 This analysis is strictly **Exploratory** computational graph-topology research on a targeted clinical-sequencing panel (`pan_origimed_2020`, `30` canonical drivers, binary sample-level co-mutation presence/absence). Removing co-mutation edges or gene vertices is an abstract *in silico* structural perturbation of a statistical co-occurrence complex, not a biological, causal, pharmacological, or therapeutic intervention. Zero clinical, diagnostic, prognostic, therapeutic, or dosing claims are made.
+
+## Corrections after review
+
+Round REV-2026-12-08-07 read the embedded 178-line verifier (json, csv, math, urllib: cBioPortal GET and one mutations fetch POST; hash matches) and ran it: PASS (live pan_origimed_2020 = 10194 samples, NSCLC 2039, top-8 lineages 7497, TP53 mutated 5843; 667/667 primary rows; 64/64 ranks recomputed from the PSV; 13467 rows). Reading: 0 of 24 stage tests and 0 of 8 driver-removal tests pass BH-FDR, and the matched stage-label permutations capture 46% to 1072% of the observed shifts: a negative result, stated as such. The package says zero clinical claims; the words 'act in silico' and 'counterfactual' describe graph edits on a mutation network, not a model of treatment.
