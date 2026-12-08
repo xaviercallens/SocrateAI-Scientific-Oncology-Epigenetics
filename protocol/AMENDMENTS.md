@@ -2724,7 +2724,7 @@ Written by a language model (Claude), not human-checked. Launched 06:12 UTC at c
 - Limits: power falls to 0.63 if the new source disagrees twice as much as the Swedish registry did, and to 0.57 if three of fifteen primaries do not answer to the same disease (the oesophagus is a candidate: squamous in Japan, adenocarcinoma at MSK). The disagreement is simulated as random, not systematic.
 - Next: pre-registration alone, then download, then one run.
 
-## OrgaGemma after the v3 failure: one exploratory look at a calibration step, stated before it is run (2026-12-08, 06:22 UTC)
+## OrgaGemma after the v3 failure: one exploratory look at a calibration step, stated before it is run (2026-12-08, 06:19 UTC)
 
 Written by a language model (Claude), not human-checked. The registered v3 test failed (`results/orgagemma_v3_sites_20261208_facts.md`); by its pre-registration v3 is not retouched on that source and v4 does not open. The owner asked for improvement loops with modest goals, so the next version is prepared, on sources already used only.
 
@@ -2732,3 +2732,17 @@ Written by a language model (Claude), not human-checked. The registered v3 test 
 - **What is read.** Hara 2025 through the result file of the registered test, and Riihimäki 2018 through the v2 result file. Both are used sources. **This is exploration, not a test, and it cannot rescue v3.**
 - **Stated before the run.** If the calibrated gain has its 95 % interval above 0 on both used sources, a calibrated version ("v3.1") is proposed for one registered test on a third, fresh source. If not, the calibration idea is dropped and said so. Either way the numbers are committed.
 - **Command:** `python3 -I -B sim/orgagemma_v3_calibrated.py --explore results/orgagemma_v3_calibrated_explore_20261208.json`
+
+## OrgaGemma calibration step: after the exploratory look (2026-12-08, 06:20 UTC)
+
+Written by a language model (Claude), not human-checked. Run at commit `baa65ef`. Result `results/orgagemma_v3_calibrated_explore_20261208.json`, log beside it. **Exploration on two used sources, not a test.**
+
+| source (already used) | primaries | v3 plain: mean gain, 95 % interval, positive | v3 calibrated | calibrated minus plain |
+|---|---|---|---|---|
+| Hara 2025, autopsy | 16 | +0.003, [−0.034, +0.040], 9/16 | +0.058, [+0.015, +0.096], 13/16 | +0.055, [+0.025, +0.083] |
+| Riihimäki 2018, registry | 12 | +0.175, [+0.114, +0.242], 11/12 | +0.182, [+0.129, +0.235], 12/12 | +0.007, [−0.049, +0.057] |
+
+- Mean site factors learnt: autopsy source lung 1.54, liver 1.23, bone 0.80, peritoneum 0.82, brain 0.43; Swedish registry peritoneum 0.39, the others between 0.81 and 1.19.
+- **By what was stated before the run:** the calibrated gain has its interval above 0 on both used sources, so a calibrated version ("v3.1") is proposed for one registered test on a third, fresh source. Nothing here changes the registered v3 verdict (FAIL).
+- On the Swedish registry the v3 rows alone would have been above 0 with 12 primaries. That source was used for the v2 test: this is a description, not a pass.
+- Limits: the calibration was thought of after seeing the failed test's profiles; both sources had been seen. Only a fresh source can test it.

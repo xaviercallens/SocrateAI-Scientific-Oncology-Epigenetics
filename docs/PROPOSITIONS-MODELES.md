@@ -340,3 +340,15 @@ Rappel : la v2 a manqué de 0,008 (gain +0,112, intervalle de −0,008 à +0,231
 - **Pas de spécificité de tissu.** HepG2 n'est pas devant K562 ni Jurkat (écarts +0,0005 et +0,0014, intervalles autour de 0) : lecture « générique ».
 - **CellGemma (ligne secondaire, non corrigée) :** les signatures K562 prédites passent aussi (p = 0,005, z = +7,4) et atteignent 56 % de l'avance du jeu K562 mesuré. Dans la rate, c'était environ un tiers.
 - **Limite principale : un seul donneur.** Suite fixée avant : la coupe de réserve et des coupes d'autres patients, enregistrées avant tout regard.
+
+**Résultat d'OrgaGemma v3, 8 décembre 2026, 6 h 17 UTC** (`results/orgagemma_v3_sites_20261208_facts.md`, règles `protocol/ORGAGEMMA-V3-SITES-PREREG.md`, préflight « enregistrable », une seule exécution, lecteur écrit à l'aveugle et juste du premier coup).
+- **ÉCHEC.** Contre le registre japonais d'autopsies (Hara 2025, 16 primaires, 5 sites) : gain +0,003, intervalle de −0,034 à +0,040, 9 primaires sur 16. La v3 n'est pas plus proche de la source qu'un profil sans modèle.
+- **La v3 est quand même bien meilleure que la v2** sur cette source : +0,12 (intervalle au-dessus de 0). La v2 y fait nettement moins bien que « sans modèle » (−0,118, 8 primaires sur 9 perdent). Rapporté, pas un seuil.
+- **Lecture, après coup :** une source a ses propres niveaux par site. À l'autopsie on trouve bien plus de poumon et moins de cerveau et d'os que dans un suivi clinique. Le profil sans modèle, tiré de la source, connaît ces niveaux ; le modèle ne peut pas.
+- **Suite fixée avant :** pas de retouche de la v3 sur cette source ; la v4 ne s'ouvre pas.
+
+**Exploration après l'échec, 8 décembre 2026, 6 h 20 UTC** (`sim/orgagemma_v3_calibrated.py`, ce qui serait conclu écrit avant ; deux sources déjà utilisées ; **pas un test**).
+- Idée : le modèle n'apporte que ce qui est propre à un primaire ; le niveau de chaque site est appris sur les autres primaires de la source, comme le profil sans modèle.
+- Registre japonais : gain +0,058, intervalle de +0,015 à +0,096, 13 primaires sur 16 (sans étalonnage : +0,003). Facteurs appris : poumon × 1,5 ; foie × 1,2 ; os × 0,8 ; péritoine × 0,8 ; cerveau × 0,4.
+- Registre suédois (celui de la v2), 12 primaires : la v3 sans étalonnage donne +0,175 (intervalle de +0,114 à +0,242, 11 sur 12) ; avec étalonnage +0,182 (12 sur 12). La v2 y avait +0,112 sur 5 primaires.
+- **Boucle suivante proposée, « v3.1 » :** la v3 plus cet étalonnage, **un** test enregistré sur une troisième source jamais lue (candidat : le registre américain SEER, sites au diagnostic, quatre articles en accès libre). But modeste, inchangé : faire mieux que le profil sans modèle, intervalle au-dessus de 0. La v4 reste fermée jusqu'à un succès enregistré.
