@@ -60,3 +60,12 @@ Inside 10,655 MSK-MET training patients, zero-gene Instability_Only_H20 outperfo
 ## Exploratory
 
 All outputs in `ext_d235_orgagemma_v5_prereg_and_random_panel_null_audit.json`, `ext_d235_orgagemma_v5_prereg_and_random_panel_null_audit_summary.psv`, and `ext_d235_orgagemma_v5_prereg_and_random_panel_null_audit_facts.md` are `not human-checked` exploratory research artifacts strictly inside `#285`'s `10,655` training patients (`cpu_only`, `gpu_pr_ready == false`, `n_holdout_evaluated = 0`, runtime `314.36s`). Zero clinical, diagnostic, prognostic, therapeutic, or dosing claims, zero NHANES data, zero touch of `#285`'s `4,675` hold-out or `D220`'s `1,088` patients, zero Lean #66 modules, zero new GeoMx packages, and zero edits outside `ext_d235_orgagemma_v5_prereg_and_random_panel_null_audit_*`. Verifier receipts: live `VERIFIER: PASS (live_msk_met_and_impact468; n_train=10655; psv=1748; prim=148; ctrl_series=8; diff=2.24e-07)`; offline `VERIFIER: PASS (offline_verified; n_train=10655; psv=1748; prim=148; ctrl_series=8; diff=2.24e-07)`.
+
+## Corrections after review
+
+Round `REV-2026-12-09-11`, written by a language model (Claude), not human-checked.
+
+- **Error in the first paragraph.** "Curated_65_H20 beats All_IMPACT468_H20 (+0.02358 AUROC)" is wrong. `+0.02358` is the gain of `All_IMPACT468_H20` over the baseline. The gain of `Curated_65_H20` over `All_IMPACT468_H20` is `+0.01511` (`0.03870 - 0.02358`), as the JSON (`curated65_vs_all_impact468_delta_auroc`) and section 4 say.
+- **Recomputed, correct.** Matched-null share: `0.02815 / 0.03870 = 72.7 %`, flagged under the corrected rule. Matched random 65-gene panels reproduce most of the curated panel's gain, and the zero-gene instability arm (TMB, FGA, MSI) does better than the curated panel. This is an honest result: the genes add nothing over the instability measures inside the training set.
+- **Not yet registered.** The hold-out protocol for the `4,675` untouched patients needs the owner's registration under `protocol/` before any of them is read.
+- **Not re-run:** the fits and the 200 random panels. They use `#285` training data, which were not downloaded again.
