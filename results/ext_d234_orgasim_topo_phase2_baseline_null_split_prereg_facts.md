@@ -73,3 +73,12 @@ In simulated n=600-1000 cohorts (B=200), 50/50-split ORC minus UnweightedEdgeBet
 ## Exploratory
 
 All outputs in `ext_d234_orgasim_topo_phase2_baseline_null_split_prereg.json`, `ext_d234_orgasim_topo_phase2_baseline_null_split_prereg_summary.psv`, and `ext_d234_orgasim_topo_phase2_baseline_null_split_prereg_facts.md` are `not human-checked` prospective design and synthetic simulation artifacts (`cpu_only`, `is_simulated_preflight = true`, `human_outcomes_evaluated = 0`, runtime `253.70s`). Zero clinical, diagnostic, prognostic, therapeutic, or dosing claims, zero NHANES data, zero human outcome peeking, zero Lean #66 modules, zero new GeoMx packages, and zero edits outside `ext_d234_orgasim_topo_phase2_baseline_null_split_prereg_*`. Verifier receipts: live `VERIFIER: PASS (live_cbioportal_meta_3studies; f5=0.00e+00; psv=4317; prim=117; ctrl_series=21; diff=4.94e-11)`; offline `VERIFIER: PASS (offline_verified; f5=0.00e+00; psv=4317; prim=117; ctrl_series=21; diff=4.94e-11)`.
+
+## Corrections after review
+
+Round `REV-2026-12-09-11`, written by a language model (Claude), not human-checked.
+
+- **Checked at source, correct.** Live cBioPortal: `bll_target_gdc` has `989` samples, `739` of them sequenced; `coadread_dfci_2016` has `619`; `ccrcc_sjuh_2023` has `943`.
+- **What this is.** A proposal and a simulated preflight. No outcome was read on these cohorts. The simulation shows what round `REV-2026-12-09-10` suspected of `D232`: choosing the edges and testing them on the same graph passes a random-edge null every time (Type I `1.000`), while a 50/50 split holds it at `<= 0.030`. That is the useful finding of the package.
+- **Not yet registered.** A protocol becomes registered only when the owner places it under `protocol/`. Until then, none of the three cohorts may be read for these outcomes.
+- **Not re-run:** the simulations.
