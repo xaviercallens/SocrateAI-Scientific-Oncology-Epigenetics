@@ -258,11 +258,15 @@ oncograph Onco where
   overlap "pop_geo_gse183647" "pop_geo_gse190931" : noneKnown
   overlap "pop_tcga" "pop_msk" : noneKnown
   overlap "pop_geo_gse279942" "pop_geo_gse339236" : noneKnown
+  overlap "pop_geo_gse324769" "pop_geo_gse339236" : noneKnown
+  overlap "pop_geo_gse324769" "pop_geo_gse295858" : noneKnown
+  overlap "pop_geo_gse324769" "pop_geo_gse218973" : noneKnown
   cohort "c_gse183647" from "pop_geo_gse183647"
   cohort "c_gse190931" from "pop_geo_gse190931"
   cohort "c_gse218973" from "pop_geo_gse218973"
   cohort "c_gse279942" from "pop_geo_gse279942"
   cohort "c_gse295858" from "pop_geo_gse295858"
+  cohort "c_gse324769" from "pop_geo_gse324769"
   cohort "c_gse339236" from "pop_geo_gse339236"
   cohort "c_hepg2_bank" from "pop_cellgemma_hepg2"
   cohort "c_jurkat_bank" from "pop_cellgemma_jurkat"
@@ -287,6 +291,12 @@ oncograph Onco where
   claim "own:D222_wp" : positive reads "c_gse295858" as replication concerns "onco:SpatialBoundaryCurvature", "MONDO:0005494"
   claim "own:D223_null" : positive reads "c_mskmet_test" as evaluation concerns "onco:SubtypeSpecificity", "NCIT:C19151"
   claim "own:D224_null" : null reads "c_gse279942" as replication concerns "onco:SpatialBoundaryCurvature", "MONDO:0005575"
+  claim "own:D226_aml" : positive reads "c_gse190931" as evaluation concerns "onco:CpGEnhancerMethylation", "MONDO:0018874"
+  claim "own:D226_men" : fail reads "c_gse183647" as evaluation concerns "onco:CpGEnhancerMethylation", "MONDO:0016642"
+  claim "own:D227_k4" : positive reads "c_gse324769" as replication concerns "onco:SpatialBoundaryCurvature", "MONDO:0004992"
+  claim "own:D227_phys" : null reads "c_gse324769" as evaluation concerns "onco:SpatialBoundaryCurvature", "MONDO:0004992"
+  claim "own:D228_rank" : positive reads "c_mskmet_train" as train concerns "onco:SubtypeSpecificity", "NCIT:C19151"
+  claim "own:D229_audit" : closed reads concerns "onco:SubtypeSpecificity", "NCIT:C19151"
   claim "own:cg_blend" : registeredNotRun reads "c_k562_bank" as evaluation concerns "onco:K562"
   claim "own:cg_hepg2" : fail reads "c_hepg2_bank" as evaluation concerns "onco:HepG2"
   claim "own:n285_v4" : positive reads "c_mskmet_train" as train, "c_mskmet_test" as test concerns "onco:SubtypeSpecificity", "NCIT:C19151", "MONDO:0004992"
@@ -302,6 +312,10 @@ oncograph Onco where
   link "own:D220_closure" summarises "own:D212_ext"
   link "own:D220_closure" summarises "own:D216_ext"
   link "own:D219_prereg" follows "own:D215_geo"
+  link "own:D226_men" follows "own:D219_prereg"
+  link "own:D226_aml" follows "own:D219_prereg"
+  link "own:D227_k4" attemptsReplication "own:D214_wp"
+  link "own:D229_audit" follows "own:D220_closure"
 
 /-- Python leak-check: 0 error(s), 0 warning(s) on claim-to-claim links. -/
 theorem onco_r1_errors : Onco.r1Errors = [] := by decide +kernel
