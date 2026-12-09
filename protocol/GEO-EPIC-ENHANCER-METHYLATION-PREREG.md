@@ -4,7 +4,7 @@
 
 ## Status
 
-- **Registered, not run.** No beta matrix has been read for any outcome. The sample lists and probe lists were fixed from GEO metadata and the GPL21145 annotation only (`D215`, `D219`).
+- **Run on 2026-12-09 by `D226` (merged, PR #325).** Before the run, no beta matrix had been read for any outcome; the sample lists and probe lists were fixed from GEO metadata and the GPL21145 annotation only (`D215`, `D219`). Result: meningioma `GSE183647` FAIL (`p_emp = 0.942`); paediatric AML `GSE190931` meets the sole primary criterion (`p_emp = 0.000999`, the floor) with a matched-null share of `96.7 %`. The question, threshold and frozen core below were not changed by the run. The run took place without a recorded owner word on its window (see `protocol/AMENDMENTS.md`, 2026-12-09).
 - The question, the threshold and the matched null below are frozen. Any change is an amendment in `protocol/AMENDMENTS.md`, dated, made before the data are read.
 - Before the run, the preflight rule (`protocol/POWER-PREFLIGHT.md`) applies: power was simulated in `D215` and `D219` under assumptions (paired correlation `0.70`, random-CpG baseline AUROC `0.70`); that is a calibration, not a result.
 - The two cohorts are two different tumours: no pooling, no joint test.
@@ -18,7 +18,7 @@ Within each single-tumor cohort separately (zero pooling), do autosomal EPIC pro
 - One-sided empirical permutation `p_emp = (1 + count(AUROC(Rand_b) >= AUROC(Enh))) / (B + 1) <= 0.01`, `B = 1,000`, floor `1/1001 = 0.000999`, per cohort.
 - Two cohorts: Bonferroni family-wise `0.02`.
 - Classifier: L2 logistic regression, `C = 1.0`, standardisation on the training fold only, no tuning on the test set.
-- Diagnostic required by instruction `12-4` (descriptive, not a second primary): matched-null share in percent, flagged when below `50.0`.
+- Diagnostic required by instruction `12-4` (descriptive, not a second primary): matched-null share in percent, `100 * (mean AUROC of the random sets - 0.5) / (AUROC of the enhancer set - 0.5)`, **flagged when `50.0` or above** (the random sets reproduce at least half of the enhancer advantage). *Corrected on 2026-12-09, after the run: the text had said "below `50.0`", a transcription error from `D219`; low is the favourable reading, as in `D214`, `D222`, `D223`, `D228`. See `protocol/AMENDMENTS.md`.*
 - A cohort whose design cannot be run as written is reported "not evaluable", not as a pass or a fail.
 
 ## Frozen specification
