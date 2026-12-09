@@ -112,3 +112,20 @@ Rule commit seen: `a0dc05ac06be6fc9d6a3b9ae9a15fe2e5639e9ce`
 ## Exploratory
 
 All three D229 package artifacts under `results/ext_d229_*` are `not human-checked` exploratory external-metadata audit and `SIMULATED` statistical power-preflight outputs (`0` clinical outcomes or molecular matrices fitted). Zero clinical, diagnostic, prognostic, therapeutic, or dosing claims, zero NHANES data, zero models fitted on `D220`'s closed `1,088` patients, and zero edits outside `results/ext_d229_*`. 100% CPU-only runtime: `8.49s`.
+
+## Corrections after review
+
+*Round REV-2026-12-09-06. Written by a language model (Claude), not by a human.*
+
+**Checked and correct.**
+- Verifier (64 lines; reads GEO, Zenodo, EBI, one `git show`; writes nothing) run live in a worktree of `main`: `VERIFIER: PASS | live_geo4_dedup57_nano105_zen20707132_ebi:17554 | psv=1113 (ctrl=800) | max_diff=4.94e-09 | open_dna_6comp_n200=0`.
+- At source (GEO SOFT): `GSE131418` `1135` samples (Moffitt), `GSE208713` `568` (Candiolo), `GSE92977` `246` (Barcelona), `GSE14020` `65` (Baylor), `GSE253176` `198` (Heidelberg), `GSE18549` `96` (Duke): all as in the table.
+
+**Honest reading.**
+- The finding is a negative search result: among the repositories queried (GEO top 50, 7 Zenodo records, 4 EBI queries, Figshare), none offers an open non-MSK cohort of at least 200 patients with DNA and six metastatic sites. It says nothing about controlled-access data or about repositories not queried; "17,554 hits" are search hits, not cohorts.
+- The power table is `SIMULATED` (4 x 200 null draws, calibration false-positive rate `11/800 = 1.375 %`): three unconfounded contrasts are underpowered and the large `GSE131418` contrast compares resected metastases with primary colon and rectum, which is host-tissue confounded. No outcome was read.
+- Patient deduplication counts (1,120 patients in `GSE131418`; 57 unique tumours in `GSE14020`) come from sample titles and were not recomputed here.
+
+**Decision for the owner.** The package names Hartwig and GENIE BPC (controlled access) as the only route to an external DNA test. Applying for access, and whether to do so, is the owner's choice; the line stays closed until then (`D220`).
+
+**Not re-run.** Title-based deduplication, the Figshare tables, the Zenodo and EBI record lists beyond those the verifier fetches.
