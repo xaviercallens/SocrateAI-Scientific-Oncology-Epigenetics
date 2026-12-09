@@ -2903,3 +2903,11 @@ after the last night are unchanged; only the windows grow. Owner, 2026-12-08: «
 **Decision (owner, 2026-12-09):** the pre-registration drafted in package `D219` becomes protocol `protocol/GEO-EPIC-ENHANCER-METHYLATION-PREREG.md`.
 **Rule:** frozen specification (cohorts `GSE183647`, `GSE190931`; no pooling; `p_emp <= 0.01`, `B = 1,000`; Bonferroni `0.02`; L2 logistic, `C = 1.0`). No outcome read before this registration. The run is a separate step; it needs the owner's word on the window and uses no GPU.
 **Command:** none yet; the run script will be added in `sim/` with a `--selftest` and committed before the run.
+
+## CellGemma blend as a prior: registration rule (2026-12-08, before any prediction)
+
+Rule frozen by `protocol/CELLGEMMA-BLEND-PRIOR-PREREG.md`: w = 0.1, 150 fresh K562 knockdowns (population excludes the 150 of `obs_60cedad` and the 180 of the confirmatory bank), reference mean = the 180 confirmatory knockdowns, verdict = mean gain in Pearson r >= +0.0035 with the lower end of the 95% bootstrap interval above 0 (10,000 draws, seed 0). Preflight: REGISTRABLE with reservations (power 0.81 at +0.0036, false pass 0.026; planning gain +0.0073 measured on 40 knockdowns already used up). Run only after the HepG2 run has ended and the owner has confirmed the window and the memory floor in words. Not run.
+
+GPU order fixed by the owner on 2026-12-08: HepG2, then Jurkat (#254), then the OrgaCell analyses that wait for them, then the blend test. No two runs share the GPU.
+
+Owner choices 2026-12-09 for the blend run: window = chain after Jurkat and the OrgaCell analyses, day and night, inside the grant; memory floor 1,000 MiB; the prereg is merged before the run. Not run.
