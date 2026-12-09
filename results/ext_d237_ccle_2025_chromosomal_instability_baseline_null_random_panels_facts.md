@@ -76,3 +76,11 @@ On preclinical ccle_broad_2025 (n=1385), RNA30_Mut30_Nonlinear_RBF_Kernel_Ridge 
 ## Exploratory
 
 All outputs in `ext_d237_ccle_2025_chromosomal_instability_baseline_null_random_panels.json`, `ext_d237_ccle_2025_chromosomal_instability_baseline_null_random_panels_summary.psv`, and `ext_d237_ccle_2025_chromosomal_instability_baseline_null_random_panels_facts.md` (under `results/`) are `not human-checked` exploratory research artifacts on preclinical `ccle_broad_2025` cell lines (`cpu_only`, runtime `316.74s`). Zero clinical, diagnostic, prognostic, therapeutic, or dosing claims; zero NHANES; zero CCLE drug assays (`0/48` overlap); zero GeoMx (`05-3`); zero 3rd EPIC methylation cohort (`06-1`); zero Lean #66 modules (`05-4/06-4`); zero `OrgaSim-Topo` geometry (`10-3`); zero mechanistic citation of unrun `#316` blend test (`06-4`); and zero edits outside `ext_d237_ccle_2025_chromosomal_instability_baseline_null_random_panels_*`. Verifier receipts: live `VERIFIER: PASS (live_ccle_broad_2025; n_unique=1494; target_n=1385; psv=3085; prim_checked=285; ctrl_series=14; max_diff=4.99e-11)`; offline `VERIFIER: PASS (offline_verified; n_unique=1494; target_n=1385; psv=3085; prim_checked=285; ctrl_series=14; max_diff=4.99e-11)`.
+
+## Corrections after review
+
+Round `REV-2026-12-09-11`, written by a language model (Claude), not human-checked.
+
+- **Checked at source, correct.** Live cBioPortal: `ccle_broad_2025` has `1981` samples, `1854` of them sequenced. The TPM list holds `1600` samples and the log2 CNA list `1075`.
+- **Honest reading.** These are cell lines, not patients. The package says that its residual-permutation null is biased downward, because adding noise columns lowers the null mean; so the `4/4` permutation passes are not evidence. The paired bootstrap is the fair measure: `1/4` contrasts exclude zero (the RBF kernel on one target). The curated panel's shares of `49.7 %` and `49.0 %` sit just under the `50 %` flag. In plain words, random panels of matched expression reproduce about half of its gain.
+- **Not re-run:** the fits, the bootstrap and the 200 panels.
