@@ -48,3 +48,9 @@ Research infrastructure. No clinical use, no treatment advice. Drafted 2026-12-0
 - `check.sh`: compiles all three, fails on any error or `sorryAx`. Axioms used: propext, Classical.choice, Quot.sound.
 
 What Lean does not do: it does not show the data are true, that "noneKnown" means independence, or anything clinical. It checks that the rules are applied as written, by two independent implementations.
+
+## Redis and ChromaDB (`ontology/stores.py`)
+- **Redis** (shared instance on 127.0.0.1:6379): the graph as an index in **DB 9**, keys prefixed `oncograph:` (hashes for nodes, sets for IS_A children/parents, ABOUT and every relation). `redis-rollup` answers specialise/generalise from Redis; `redis-check` proves it equals the in-memory answer for every concept (PASS). The loader refuses to run if DB 9 holds keys outside the prefix, deletes only its own prefix, and never flushes. The client is a stdlib socket (no redis-py).
+- **ChromaDB** (`/mnt/data/xdev-cache/oncograph_chroma`, collection `oncograph_v1`, 414 texts: claims, literature results, concept labels): semantic search with the cached local all-MiniLM-L6-v2 model (no network). `search` shows each hit with design, limits, tier, graph concepts and the leakage rules that touch it. `chroma-check`: 5/5 expected results in the top 3. Similarity proposes candidates; it proves nothing. Questions that need reasoning (for example "does this extend to other cancers") return loosely related texts; use `rollup` for that.
+- Run Chroma commands with `/home/xavkal/AutoevolveAI/.venv/bin/python -I ontology/stores.py …` (the repo venv lacks chromadb).
+- **Security note for the owner:** the Redis on this machine listens on 0.0.0.0:6379 with no password. Anyone on the network can read or write it. Binding it to 127.0.0.1 and setting `requirepass` is advised; not changed here because other projects use it.

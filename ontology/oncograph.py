@@ -170,7 +170,7 @@ class Graph:
         items = []
         for src, _ in self.inn(concept, "ABOUT"):
             n = self.nodes[src]
-            items.append((src, "own" if "Claim" in n["labels"] else "external", n.get("direction", "")))
+            items.append((src, "own" if "Claim" in n["labels"] else "cohort" if "Cohort" in n["labels"] else "external", n.get("direction", "")))
         return items
 
     def rollup(self, concept):
