@@ -96,3 +96,21 @@ Rule commit seen: `a0dc05ac06be6fc9d6a3b9ae9a15fe2e5639e9ce`
 ## Exploratory
 
 All outputs in `ext_d228_orgagemma_v5_karpathy_autoresearch_21_hypotheses.json`, `ext_d228_orgagemma_v5_karpathy_autoresearch_21_hypotheses_summary.psv`, and `ext_d228_orgagemma_v5_karpathy_autoresearch_21_hypotheses_facts.md` are `not human-checked` and strictly exploratory hypothesis-screening artifacts inside `#285`'s `10,655` training patients (**nothing here is a test**). Zero clinical, diagnostic, prognostic, therapeutic, or dosing claims, zero NHANES data, zero touch of `#285`'s `4,675` hold-out patients or `D220`'s `1,088` non-MSK patients, and zero edits outside `results/ext_d228_*`. 100% CPU-only runtime: `247.70s`.
+
+## Corrections after review
+
+*Round REV-2026-12-09-06. Written by a language model (Claude), not by a human.*
+
+**Checked and correct.**
+- Verifier (58 lines; one `git show` and cBioPortal reads; writes nothing) run live in a worktree of `main`: `VERIFIER: PASS | live_msk_met:25775_sha_ok | models=22/22 | psv=4599 (ctrl=4200) | kept=5/21 | diff=4.99e-09`.
+- At source: live cBioPortal `msk_met_2021` has `25,775` samples; `results/orgagemma_v4_subtype_20261208.json` on `main` has `n_train = 10655`.
+- Recomputed from the 200 control draws of `H20`: null mean `+0.0009`, share `2.326 %`, `p_emp = 0.004975` (`1/201`), as stated; `q_21 = 0.00615`.
+
+**Honest reading.**
+- This is a ranking inside the training split, not a test. The `q_21 = 0.006` is the floor of a 200-draw shuffle (17 of 21 hypotheses sit on `1/201`), so it carries no information about which hypothesis is best.
+- The five "kept" variants are one idea: a down-weighted genomic residual blend (`w` from 0.1 to 0.25, a gate, a temperature). Their within-primary AUROC gains are `+0.037` to `+0.039`, the same as `H05` (`+0.0384`), which was discarded because its Brier gain missed the line by `0.000007`. A line placed at `-0.0005` separates hypotheses that differ by `1e-5`. The informative result is that genomic-residual blending adds about `+0.038` within-primary AUROC in training folds, and the anatomical priors `H01` to `H04` add nothing.
+- The nested `H21` (`+0.0374`) is the only figure that does not select inside the same folds.
+- "Direct mechanistic link to `#316`" is an analogy: `#316` is registered and its test has not run; the figures quoted from it (`z = +0.4705`, `6.96x`) come from the earlier stored run, not from a result on new data. The MSK-MET findings do not support or test it.
+- Nothing here touches the `4,675` hold-out of `#285` or the `1,088` patients of `D220`; any claim for `v5` would need a registered test on a split that is still unseen.
+
+**Not re-run.** The ridge and multinomial fits from raw mutation and copy-number calls, and the 4,200 shuffles; stored outputs and PSV rows were checked.
