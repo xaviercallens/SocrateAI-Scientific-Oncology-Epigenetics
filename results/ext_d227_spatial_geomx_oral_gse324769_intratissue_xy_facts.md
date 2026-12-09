@@ -112,3 +112,20 @@ Minimal geodesic `SO(2)` Procrustes transport maps `O_uv` (`max ||O_uv^T O_uv - 
 ## Exploratory
 
 - Strictly exploratory computational spatial-transcriptomics research (`not human-checked`; single GeoMx CTA cohort `GSE324769`, `M = 42` slides, `N = 374` ROIs, ~`8.9` ROIs/slide so sparse ROI circles do not tile the full tissue section continuously). Standalone `65`-line verifier (`SHA-256 fc4ddd7d958331209bf4a34823a97737945d3b52a7de1c125523738645f2a449`) passed live (`VERIFIER: PASS (live_geo_gse324769; rois=374,slides=42,endog=1779,bf_err=0.00e+00,F5=0.00e+00; prim=1218,ctrl=64,rk_err=0,max_diff=2.97e-08)`) and `--offline` (`VERIFIER: PASS (offline_verified; rois=374,slides=42,endog=1779,bf_err=0.00e+00,F5=0.00e+00; prim=1218,ctrl=64,rk_err=0,max_diff=2.97e-08)`).
+
+## Corrections after review
+
+*Round REV-2026-12-09-06. Written by a language model (Claude), not by a human.*
+
+**Checked and correct.**
+- Verifier (65 lines, reads GEO, writes nothing) run live with numpy in a worktree of `main`: `VERIFIER: PASS (live_geo_gse324769; rois=374,slides=42,endog=1779,bf_err=0.00e+00,F5=0.00e+00; prim=1218,ctrl=64,rk_err=0,max_diff=2.97e-08)`.
+- At source: GEO `GSE324769` lists 379 samples (platform GPL18573); 5 no-template wells give 374 ROIs, as stated.
+- Recomputed from the PSV control rows: for `within_slide_feat_k4` `wp_orc_ptmean` the 200 null-A draws give mean `-0.000267`, SD `0.006969`, mean absolute `0.005444`, rank `1/201`, share `6.31 %`; null B share `7.41 %` (as stated).
+
+**Honest reading.**
+- Six graph recipes were tried on one cohort. The global feature-space graph (`k = 10`, the kind used in `D214`) fails (`0/2`, only 5 of 42 slides have within-slide cross edges). The physical-coordinate graphs show no negative boundary curvature (`0/2`). The only passing boundary test is `within_slide_feat_k4`, a graph built inside each slide, added after the global one failed. Its two tests are corrected for 2 comparisons, not for the six recipes, and no threshold was written before the run (instruction `05-2`).
+- So this is not a replication of `D214`: a different recipe passed. It is a third cohort with one post hoc recipe, and the physical-space result goes against reading the effect as spatial boundary curvature.
+- The sheaf versus scalar "retention" gain (`+0.34`, 40 of 41 slides) is an in-sample smoothing measure by the package's own admission; the Haar `O(2)` null keeps `10.9 %` of it. Null shares above 100 % (for example `397.96 %`) are meaningless where the observed value is near zero.
+- Instruction `05-3` (stop the spatial-curvature line after the third cohort) was written after this package (it was committed at 09:06 local, the feedback pull request #322 opened at 09:58): this is the fourth spatial package after `D214`, `D222` and `D224`. The line should stop here.
+
+**Not re-run.** The `.dcc.gz` count matrices, the sheaf fits and the graph construction from raw counts; only the stored outputs, the live GEO metadata and the control-row statistics were checked.
