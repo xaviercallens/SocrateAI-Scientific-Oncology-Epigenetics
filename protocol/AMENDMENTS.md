@@ -2895,3 +2895,11 @@ after the last night are unchanged; only the windows grow. Owner, 2026-12-08: «
 - Expected rows at 161 s per row: about 395 after nights 1 and 2, up to the planned 456 after night 3.
 - GPU order, owner 2026-12-08: HepG2, then Jurkat, then the OrgaCell analyses that wait for them, then the blend test
   (`protocol/CELLGEMMA-BLEND-PRIOR-PREREG.md`, draft). No two runs share the GPU.
+
+---
+
+## Registration 2026-12-09 — enhancer methylation versus random CpGs (GEO EPIC, D219)
+
+**Decision (owner, 2026-12-09):** the pre-registration drafted in package `D219` becomes protocol `protocol/GEO-EPIC-ENHANCER-METHYLATION-PREREG.md`.
+**Rule:** frozen specification (cohorts `GSE183647`, `GSE190931`; no pooling; `p_emp <= 0.01`, `B = 1,000`; Bonferroni `0.02`; L2 logistic, `C = 1.0`). No outcome read before this registration. The run is a separate step; it needs the owner's word on the window and uses no GPU.
+**Command:** none yet; the run script will be added in `sim/` with a `--selftest` and committed before the run.
