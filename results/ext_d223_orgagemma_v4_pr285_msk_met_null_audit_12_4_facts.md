@@ -177,3 +177,7 @@ Across all `18` primaries (`13` multi-subtype, `5` single-subtype), `#285` yield
 ## Exploratory
 
 All outputs in `ext_d223_orgagemma_v4_pr285_msk_met_null_audit_12_4.json`, `ext_d223_orgagemma_v4_pr285_msk_met_null_audit_12_4_summary.psv`, and `ext_d223_orgagemma_v4_pr285_msk_met_null_audit_12_4_facts.md` are `not human-checked` and strictly exploratory internal computational audit artifacts (`D220` Gate A, `12-4`). Zero clinical, diagnostic, prognostic, therapeutic, or dosing claims; zero NHANES data; zero reuse of the closed `1,088` non-MSK patients; zero modifications to `main`, `lean/`, `program/`, `sim/`, or `layers/`. 100% CPU-only runtime: `13.28s`.
+
+## Corrections after review
+
+Round REV-2026-12-09-05 read the embedded 64-line verifier (csv, json, urllib GET of the cBioPortal study and datahub file, git show of two merged result files, read-only; hash matches) and ran it in a worktree of the branch: PASS (live datahub file and study count 25,775 match, difference to #285 0, 579/579 PSV rows, 10/10 ranks, 6/6 BH). Reading: it supplies the same-data null that #285 lacked (instruction 12-4): subtype-shuffle nulls retain about 0 percent of the within-primary AUROC gain (+0.0418, share -0.63 and -0.48 percent); it reproduces #285 to 0. It uses MSK-MET only and none of the closed 1,088 non-MSK patients (D220). The pooled all-primaries gain (+0.0088) stays below the +0.01 goal, as in #285. Defect: the first paragraph is two long sentences (about 109 words); instruction 03-1 asks for two short sentences.
