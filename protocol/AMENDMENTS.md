@@ -2911,3 +2911,5 @@ Rule frozen by `protocol/CELLGEMMA-BLEND-PRIOR-PREREG.md`: w = 0.1, 150 fresh K5
 GPU order fixed by the owner on 2026-12-08: HepG2, then Jurkat (#254), then the OrgaCell analyses that wait for them, then the blend test. No two runs share the GPU.
 
 Owner choices 2026-12-09 for the blend run: window = chain after Jurkat and the OrgaCell analyses, day and night, inside the grant; memory floor 1,000 MiB; the prereg is merged before the run. Not run.
+
+Owner word 2026-12-09 06:40 UTC for the blend run: « garde HiveMind arrêté après 03:50 UTC et pendant 4 jours ». HiveMind stays stopped until 2026-12-13 about 06:40 UTC. This replaces the end of the window written in `protocol/CELLGEMMA-BLEND-PRIOR-PREREG.md` ("inside the grant, about 2026-12-11 18:00 UTC"): the blend may run day and night until then, after Jurkat and the OrgaCell analyses. The 03:50 UTC stop does not apply to it. Floor 1,000 MiB unchanged. Not run.
