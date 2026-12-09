@@ -71,3 +71,11 @@ On aml_stjude_2024 BLASTS (n=797), MultiOmic_RNA_Plus_MutSV_Ridge beats Plain_RN
 ## Exploratory
 
 All outputs in `ext_d236_aml_stjude_2024_panel_vs_random_and_multiomic_conformal.json`, `ext_d236_aml_stjude_2024_panel_vs_random_and_multiomic_conformal_summary.psv`, and `ext_d236_aml_stjude_2024_panel_vs_random_and_multiomic_conformal_facts.md` (under `results/`) are `not human-checked` exploratory research artifacts on `aml_stjude_2024` (`cpu_only`, runtime `219.78s`). Zero clinical, diagnostic, prognostic, therapeutic, or dosing claims; zero NHANES; zero GeoMx (`05-3`); zero 3rd EPIC methylation cohort (`06-1`); zero Lean #66 modules (`05-4/06-4`); zero `OrgaSim-Topo` geometry (`10-3`); zero mechanistic citation of unrun `#316` blend test (`06-4`); and zero edits outside `ext_d236_aml_stjude_2024_panel_vs_random_and_multiomic_conformal_*`. Verifier receipts: live `VERIFIER: PASS (live_aml_stjude_2024; n=887; blasts_n=797; icc_n=802; psv=1755; prim_checked=155; ctrl_series=8; max_diff=4.96e-11)`; offline `VERIFIER: PASS (offline_verified; n=887; blasts_n=797; icc_n=802; psv=1755; prim_checked=155; ctrl_series=8; max_diff=4.96e-11)`.
+
+## Corrections after review
+
+Round `REV-2026-12-09-11`, written by a language model (Claude), not human-checked.
+
+- **Checked at source, correct.** Live cBioPortal: `aml_stjude_2024` has `887` samples, and all `887` are in the RNA list. `BLASTS` has `798` sample values, one of which is `">80"`, so `797` are numeric, as written.
+- **Honest reading.** The curated panel beats random panels on the classification task, but random panels keep `88.1 %` of its gain, so it is flagged: most of the gain comes from any expression panel of matched level. On blast percentage it does worse than random panels (share `115 %`). The multi-omic gain over RNA alone (`+0.0316` in `R^2`) is the one positive contrast. Its Winkler difference straddles zero, and all four conformal arms lose to the no-model interval. The p-values are at the floor of 200 draws.
+- **Not re-run:** the fits, the 200 panels and the conformal intervals.
