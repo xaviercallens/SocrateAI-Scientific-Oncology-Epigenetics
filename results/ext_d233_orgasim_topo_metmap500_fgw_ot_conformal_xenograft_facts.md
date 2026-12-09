@@ -80,3 +80,12 @@ Exploratory MetMap500 xenograft models (n=484 CCLE lines, not clinical) pass q_1
 ## Exploratory
 
 All outputs in `ext_d233_orgasim_topo_metmap500_fgw_ot_conformal_xenograft.json`, `ext_d233_orgasim_topo_metmap500_fgw_ot_conformal_xenograft_summary.psv`, and `ext_d233_orgasim_topo_metmap500_fgw_ot_conformal_xenograft_facts.md` are `not human-checked` exploratory research artifacts on preclinical `MetMap500` + `ccle_broad_2019` (`cpu_only`, `gpu_pr_ready == false`, runtime `244.80s`). Zero clinical, diagnostic, prognostic, therapeutic, or dosing claims, zero NHANES data, zero CCLE drug assays, zero touch of `D220` (`n = 1,088`) or `#285` (`4,675`), zero Lean #66 modules, zero new GeoMx packages, and zero edits outside `ext_d233_orgasim_topo_metmap500_fgw_ot_conformal_xenograft_*`. Verifier receipts: live `VERIFIER: PASS (live_metmap500_ccle; n=484; sk_err=2.78e-17; psv=4419; prim_checked=419; ctrl_series=20; max_diff=4.99e-11)`; offline `VERIFIER: PASS (offline_verified; n=484; sk_err=2.78e-17; psv=4419; prim_checked=419; ctrl_series=20; max_diff=4.99e-11)`.
+
+## Corrections after review
+
+Round `REV-2026-12-09-10`, written by a language model (Claude), not human-checked.
+
+- **Scope.** MetMap500 measures the metastatic potential of cell lines in mice (Jin et al., Nature 2020). These are preclinical models, not patients, and the package says so.
+- **Checked against the package's own table.** In each organ, the ridge row's `p = 0.00498` (`1/201`) is consistent with `q_5 = 0.00498` when all five organs are at the floor. The column `dR2` is the null mean of the gain over lineage, not the observed gain (observed `+0.0418` in brain, against a null mean of `-0.0010`).
+- **Honest reading.** The geometric arm (entropic FGW transport) passes `0/5` and trails a 30-gene linear ridge in all five organs. Adding it to the ridge changes `R^2` by `-0.0056` (kidney) to `+0.0009` (liver). The geometric method adds nothing measurable. The ridge's own gain over lineage, `+0.028` to `+0.065` in `R^2`, is modest and comes from one preclinical dataset.
+- **Not checked:** the Figshare files (not re-downloaded), the join to CCLE, the transport fits and the 200 within-lineage shuffles.
