@@ -78,3 +78,12 @@ Across 145 RNA-paired and 274 WES+CNA-paired difg_glass longitudinal patients, 0
 ## Exploratory
 
 - Strictly exploratory computational oncology graph-topology research (`not human-checked`; single cohort `difg_glass`, pure NumPy + stdlib, `PYTHONHASHSEED=0`, fixed seed `20261209`, `0` library warnings). Embedded `111`-line verifier (`SHA-256 f867adf0c46d9598c2095565fdd2cac6854843b55bbca4b5c7d5d8c25cfb80e0`) passed live (`VERIFIER: PASS (live_cbioportal_difg_glass; f5=0.00e+00; prim=410; ctrl=24x200; bh_q24_pass=0/24; diff=4.68e-08)`) and `--offline` (`VERIFIER: PASS (offline_verified; f5=0.00e+00; prim=410; ctrl=24x200; bh_q24_pass=0/24; diff=4.68e-08)`).
+
+## Corrections after review
+
+Round `REV-2026-12-09-10`, written by a language model (Claude), not human-checked.
+
+- **Checked at source, correct.** Live cBioPortal: `difg_glass` `allSampleCount = 693` and `329` patients.
+- **Recomputed, correct.** Benjamini-Hochberg over the 24 `p_emp` of the table gives the printed `q_24` to within `1e-5`. `0/24` pass.
+- **Honest reading.** This is a null: no topological regime shift between primary and first recurrence is shown, in RNA or in mutations plus copy number. The IDH-wild-type WES+CNA curvature row (`p = 0.005`, `q_24 = 0.060`) is one of 24 tests and is not a lead until it is tested on another longitudinal cohort. The within-patient sign-flip null is the right null for paired data.
+- **Not re-run:** the curvature computations, the pairing of samples and the 200 sign flips.
