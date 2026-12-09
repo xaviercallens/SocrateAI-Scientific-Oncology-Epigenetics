@@ -85,3 +85,7 @@ From `867,926` total manifest rows (`47` columns), applying the fixed QC rule ex
 ## Exploratory
 
 - Strictly exploratory computational research only (`not human-checked`; `is_simulated_prereg_check = true`; `0` real beta matrices read). Standalone `64`-line verifier (`SHA-256 8a397826b182d8330947b6dd5d2c67705e79c74f1b4bd7f1c399763ae72e5738`) passed live (`live_geo_meta_cv5_proto_gpl21145`, `proto_sha=OK`, `cv5_sha=OK`, `men=565[365/200]`, `aml=1048[854/194]`, `gpl_auto=845327`, `prim=132`, `ctrl_draws=400`, `cal_err=0`, `max_diff=4.72e-09`) and `--offline` (`proto_sha=OK`, `cv5_sha=offline_skip`).
+
+## Corrections after review
+
+Round REV-2026-12-09-03 read the embedded 64-line verifier (json, math, urllib GET of two GEO series matrices and a 64 KB range of the GPL21145 annotation; hash matches) and ran it live: PASS (protocol and calibration hashes OK, GSE183647 565 samples [365 training, 200 test], GSE190931 1048 samples [854 diagnosis, 194 relapse], 845,327 autosomal cg probes, 132 primary and 400 control draws). At source I recounted both series matrices: 565 and 1048. Reading: this answers 01-2: one question, one threshold (p_emp <= 0.01, B = 1,000), two cohorts kept separate, no beta matrix read. It is a pre-registration written in results/, so it is a proposal on the record: it does not become the registered protocol until the owner commits it under protocol/. Power rests on simulation with an assumed paired correlation.
