@@ -118,3 +118,7 @@ Because `D206`, `D212`, and `D216` all yielded BH-FDR nulls on the exact same `n
 ## Exploratory
 
 All outputs in `ext_d220_orgagemma_v4_external_line_closure_01_3.json`, `ext_d220_orgagemma_v4_external_line_closure_01_3_summary.psv`, and `ext_d220_orgagemma_v4_external_line_closure_01_3_facts.md` are `not human-checked` and strictly exploratory computational synthesis and public-metadata capacity audit artifacts. Zero clinical, diagnostic, prognostic, therapeutic, or dosing claims; zero NHANES data; zero new models fitted on the `1,088` non-MSK patients; zero modifications to `main`, `lean/`, `program/`, `sim/`, or `layers/`. 100% CPU-only runtime: `29.08s`.
+
+## Corrections after review
+
+Round REV-2026-12-09-03 read the embedded 63-line verifier (json, pathlib, GET to cBioPortal, git show read-only; hash matches) and ran it live: PASS (556 + 25 live study counts, 7/7 merged figures with difference 0, 211/211 PSV rows, 0 fresh qualified cohorts). Reading: this is the written closure asked in 01-3: no new model is fitted; D206, D212 and D216 give three nulls on the same 1,088 patients, counted as one result, with the cross-package Brier parity at 0. The scan for a fresh cohort finds none qualifying, so the line stays closed until a new source of patients exists. The closure is about the sample, not about the biology.
