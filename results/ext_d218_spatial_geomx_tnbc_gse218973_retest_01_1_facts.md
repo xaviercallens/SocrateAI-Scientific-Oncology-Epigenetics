@@ -106,3 +106,7 @@ Live `esearch` across NCBI GEO returned `22` human breast GeoMx series: ONLY **`
 ## Exploratory
 
 - Strictly exploratory computational research only (`not human-checked`). Standalone `64`-line verifier (`SHA-256 904fc9986404957728f66a7a6994e507e0359f673c0016c5e2b7431539ab9e3c`) passed live (`live_geo_gse218973`, `bf_err = 0.00e+00`, `F5 = 0.00e+00`, `prim = 555`, `ctrl = 36`, `rk_err = 0`, `max_diff = 5.00e-09`) and `--offline`.
+
+## Corrections after review
+
+Round REV-2026-12-09-03 read the embedded 64-line verifier (json, math, urllib GET of two NCBI GEO files; hash matches) and ran it live: PASS (GSE218973, 50 ROIs, 24 patients, 62 endogenous proteins, 555 primary and 36 control rows, PSV to JSON difference 5e-09). At source I recounted the GEO series matrix: 50 samples, as stated. Reading: this answers 01-1 as asked: an independent breast GeoMx cohort, and the first sentence says D214 is an unconfirmed lead. The retest is null (0/4 BH-FDR). It is a weak test of D214: 23 of 24 patients have a single pair, so D214's within-patient contrast cannot be run (M_wp = 1); the package says so. The result is therefore 'not testable here', not 'D214 refuted'. The k = 10 exploratory flips are exploratory only.
