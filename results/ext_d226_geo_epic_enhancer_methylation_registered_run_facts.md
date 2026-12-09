@@ -70,3 +70,23 @@ Not reviewed by a human (not human-checked). Strictly exploratory computational 
 ## Exploratory
 
 - Strictly exploratory computational epigenomics research (`not human-checked`; association only, nothing causal and nothing clinical). Standalone `65`-line verifier (`SHA-256 e50baf7bdc8bd0c5bdec3c8108aa41b33234b321f1e17a445d812a3a488784aa`) passed live (`VERIFIER: PASS (live_geo_meta_and_beta_headers; proto_sha=OK,men_b=1000,aml_b=1000,prim=220,ctrl=2000,rk_err=0,max_diff=4.62e-10)`) and `--offline` (`VERIFIER: PASS (offline_verified; proto_sha=OK,men_b=1000,aml_b=1000,prim=220,ctrl=2000,rk_err=0,max_diff=4.62e-10)`).
+
+## Corrections after review
+
+*Round REV-2026-12-09-06. Written by a language model (Claude), not by a human. A review, not a replication of the model fits.*
+
+**Checked and correct.**
+- The verifier (65 lines, stdlib only; it reads GEO, writes nothing) runs live in a worktree of `main` with the package files copied in: `VERIFIER: PASS (live_geo_meta_and_beta_headers; proto_sha=OK ... max_diff=4.62e-10)`. The protocol hash `819996ad...4c4` equals the one in `protocol/GEO-EPIC-ENHANCER-METHYLATION-PREREG.md`.
+- At source: GEO `GSE183647` lists 565 samples and `GSE190931` lists 1,048 (platform GPL21145 for both); the beta files are `3,384,078,701` and `5,574,792,618` bytes (HTTP HEAD), as stated.
+- Recomputed from the PSV control rows (done by the verifier, and the values below read from the JSON): meningioma enhancer AUROC `0.7662`, null mean `0.7797`, `942/1000` null draws at or above it, `p_emp = 0.9421`; paediatric AML enhancer AUROC `0.9156`, null mean `0.9019`, null SD `0.00384`, null maximum `0.9146`, `0/1000` draws at or above it, `p_emp = 0.000999` (the floor).
+
+**Honest reading.**
+- The registered rule is met by one cohort of two: AML passes `p_emp <= 0.01`. Meningioma fails, and its enhancer set scores *below* random matched CpGs (null share 105 %).
+- The AML pass is at the floor of a 1,000-draw test, but the size is small: the enhancer set beats the random mean by `+0.0137` AUROC (about `3.6` null SDs) and the matched null keeps `96.7 %` of the enhancer AUROC (`0.5` to `0.9156`). Almost all of the discrimination is obtained by random CpGs. The protocol says what a pass can justify: a replication on a third cohort, not a claim.
+- The two cohorts ask different questions (meningioma institution split; AML fusion status). One pass in two is not a general statement about enhancers.
+
+**Not re-run.** The streaming of the two beta matrices (3.4 GB, 5.6 GB), the logistic fits and the 2,000 CpG draws; only their stored outputs were checked against each other and against GEO sizes.
+
+**For the owner (not changed here, `protocol/` is owner-gated).**
+1. The protocol still says "Registered, not run"; this package is the run. Its status line and `protocol/AMENDMENTS.md` need an entry saying who authorised the run and when. The standing item "needs your word on the window" was not answered before this run.
+2. The protocol says the matched-null share is "flagged when below 50.0". In the convention of `D214`, `D222` and `D223` a share near 100 % means the null reproduces the effect, so the flag reads reversed. Decide before the third cohort whether to amend it.
