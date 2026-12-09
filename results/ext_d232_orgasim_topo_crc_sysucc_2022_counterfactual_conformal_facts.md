@@ -78,3 +78,12 @@ Exploratory crc_sysucc_2022 (n=1015) Act-Edge counterfactuals pass q_16 <= 0.05 
 ## Exploratory
 
 All outputs in `ext_d232_orgasim_topo_crc_sysucc_2022_counterfactual_conformal.json`, `ext_d232_orgasim_topo_crc_sysucc_2022_counterfactual_conformal_summary.psv`, and `ext_d232_orgasim_topo_crc_sysucc_2022_counterfactual_conformal_facts.md` are `not human-checked` exploratory research artifacts on public `crc_sysucc_2022` (`cpu_only`, `gpu_pr_ready == false`, runtime `105.66s`). Zero clinical, diagnostic, prognostic, therapeutic, or dosing claims, zero NHANES data, zero overlap with `D220` (`n = 1,088`) or `#285` (`4,675`), zero Lean #66 modules, zero new GeoMx packages, and zero edits outside `ext_d232_orgasim_topo_crc_sysucc_2022_counterfactual_conformal_*`. Verifier receipts: live `VERIFIER: PASS (live_crc_sysucc_2022; n=1015; F5=0.00e+00; psv=4037; ctrl_series=19; max_diff=4.75e-09)`; offline `VERIFIER: PASS (offline_verified; n=1015; F5=0.00e+00; psv=4037; ctrl_series=19; max_diff=4.75e-09)`.
+
+## Corrections after review
+
+Round `REV-2026-12-09-10`, written by a language model (Claude), not human-checked.
+
+- **Checked at source, correct.** Live cBioPortal: `crc_sysucc_2022` `allSampleCount = 1015`.
+- **Honest reading of the Act-Edge passes.** The facts file does not state how the three removed edges are chosen. In `D204`, Act-Edge means the three Ricci-bottleneck edges, the most negatively curved ones. Negatively curved edges are bridges between dense parts, and removing bridges lowers algebraic connectivity (`lambda_2`) more than removing random edges of the same degree sum, by construction. So the `4/4` passes of `delta_lam2` measure the selection rule, not tumour biology. The surviving-edge curvature test, which is less circular, passes `0/8`. A fair test would choose the edges on one half of the patients and measure the drop on the other half.
+- **Conformal part.** The gain of the topology features over binary driver indicators is small (`W/Marg` `0.4177` against `0.4336`) and has no null. The package's own opposite finding 1 says that binary indicators carry almost all the signal.
+- **Not re-run:** the graphs, the removals, the 200 matched nulls and the conformal fits.
