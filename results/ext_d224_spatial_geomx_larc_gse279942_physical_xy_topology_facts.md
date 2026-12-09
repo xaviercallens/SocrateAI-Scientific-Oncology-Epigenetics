@@ -133,3 +133,7 @@ Minimal geodesic `SO(2)` Procrustes transport maps `O_uv` (`max ||O_uv^T O_uv - 
 ## Exploratory
 
 - Strictly exploratory computational research only (`not human-checked`). Standalone `64`-line pure-stdlib verifier (`SHA-256 27cb2169f9b53ff335896e29199bcedaec37f9b8590a01c607230fcc773f1275`) passed live (`VERIFIER: PASS (live_geo_gse279942; rois=97,pts=51,genes=10003,bf_err=0.00e+00,F5=0.00e+00; prim=732,ctrl=64,rk_err=0,max_diff=5.00e-09)`) and `--offline` (`VERIFIER: PASS (offline_verified; rois=97,pts=51,genes=10003,bf_err=0.00e+00,F5=0.00e+00; prim=732,ctrl=64,rk_err=0,max_diff=5.00e-09)`).
+
+## Corrections after review
+
+Round REV-2026-12-09-05 read the embedded 64-line verifier (json, math, urllib GET of the GEO series matrix and the supplementary xlsx; hash matches) and ran it live: PASS (GSE279942, 97 ROIs, 51 patients, 10,003 genes, 732 primary and 64 control rows, PSV to JSON difference 5e-09). At source I recounted the GEO series matrix: 97 samples, as stated. Reading: a null and a not-testable, both stated as such: feature-space curvature 0/4 BH-FDR; within-patient edges cannot be tested at about 2 ROIs per patient (as D218), and physical-coordinate curvature shows no negative values. It does not weaken D214 or D222.
