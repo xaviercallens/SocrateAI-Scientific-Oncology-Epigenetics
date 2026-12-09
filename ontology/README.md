@@ -29,7 +29,7 @@ Research infrastructure. No clinical use, no treatment advice. Drafted 2026-12-0
 
 ## Not done
 - Live Neo4j load (no Docker here; export and Cypher are written but not run against a server).
-- Intake cohorts from `layers/intake/COHORTS.psv` have no population yet (9 warnings in `validate`).
+- Intake cohorts (`layers/intake/COHORTS.psv`) each get their own study population; overlaps between them are not recorded (treated as unknown for any replication link).
 - Grounding of onco:* entries (K562, HepG2, HPV vaccination) to ontology terms.
 
 ## Lean 4 and the domain language (OncoDSL)

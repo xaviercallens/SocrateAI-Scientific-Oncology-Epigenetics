@@ -220,10 +220,13 @@ def load(data=DATA, root=ROOT):
         g.edge(r["cohort_id"], "DRAWN_FROM", r["population"])
         if r["disease"]:
             g.edge(r["cohort_id"], "ABOUT", r["disease"])
-    for r in read_psv(root / "layers/intake/COHORTS.psv"):                # programme registry: population unknown
-        cid = r.get("cohort_id") or list(r.values())[0]
+    for r in read_psv(root / "layers/intake/COHORTS.psv"):                # programme registry: each study draws on its own population
+        cid = r.get("id")
         if cid:
-            g.node(cid, {"Entity", "Cohort"}, list(r.values())[1] if len(r) > 1 else "", "Cohort", source="layers/intake/COHORTS.psv")
+            pid = "pop_" + cid
+            g.node(pid, {"Entity", "Population"}, r.get("population", "")[:120], "Population", note="own study population (layers/intake/COHORTS.psv, recalled, tier X); overlaps with other populations not recorded")
+            g.node(cid, {"Entity", "Cohort"}, r.get("name", ""), "Cohort", source="layers/intake/COHORTS.psv", note=r.get("design", ""))
+            g.edge(cid, "DRAWN_FROM", pid)
     for r in read_psv(data / "claims.psv"):
         g.node(r["claim_id"], {"Entity", "Claim"}, r["statement"][:90], "Claim", package=r["package"], direction=r["direction"], metric=r["metric"], tier=r["tier"], statement=r["statement"])
         for c in filter(None, r["concepts"].split(";")):
