@@ -74,3 +74,12 @@ On live cll_broad_2022 (340 U-CLL vs 356 M-CLL patients), sample-complex Ricci b
 ## Exploratory
 
 - Strictly exploratory computational oncology graph-topology research (`not human-checked`; single cohort `cll_broad_2022`, `n = 696` `IGHV`-annotated patients; pure NumPy + stdlib, `PYTHONHASHSEED=0`, fixed seed `20261209`, `0` library warnings). Embedded `114`-line verifier (`SHA-256 f450f359483e4f810ad661c90533b23c8854f431d14747c2abd5d2795f6b18df`) passed live (`VERIFIER: PASS (live_cbioportal_cll_broad_2022; f5=0.00e+00; prim=231; ctrl=14x200; bh_pass=6/14; diff=7.36e-09)`) and `--offline` (`VERIFIER: PASS (offline_verified; f5=0.00e+00; prim=231; ctrl=14x200; bh_pass=6/14; diff=7.36e-09)`).
+
+## Corrections after review
+
+Round `REV-2026-12-09-10`, written by a language model (Claude), not human-checked.
+
+- **Checked at source, correct.** Live cBioPortal: `cll_broad_2022` `allSampleCount = 1154`; the TPM list holds `715` samples from `711` patients; among them `340` IGHV-unmutated, `356` IGHV-mutated, `15` missing. All as written.
+- **Recomputed, correct.** Benjamini-Hochberg over the 14 `p_emp` of the table gives the printed `q_14` to within `1e-6`. `6/14` pass, and all six sit at the floor `1/201`.
+- **Honest reading.** The six passes are tests of patient-label permutations on an expression neighbourhood graph. They show that U-CLL and M-CLL patients sit in different expression neighbourhoods, which is long known: IGHV status is one of the strongest expression axes in CLL. The test of what Ricci flow adds is `rf_minus_ed_recall` (`p = 0.48`) and `rf_minus_ed_auroc` (`p = 0.47`), and both are null. The package says so in its opposite findings. Nothing here supports a geometric method over a plain dissimilarity cut. No random-gene-set null was run (LL-16), so the 30-gene results are not tested against other 30-gene panels.
+- **Not re-run:** the curvature, flow and sheaf computations, and the 200 permutations.
