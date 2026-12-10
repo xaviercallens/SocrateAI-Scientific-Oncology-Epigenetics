@@ -125,3 +125,11 @@ On dlbcl_duke_2017 TUMOR_PURITY_GE70 (n=1001), Fused_Mut30_Plus_CNA30_Logistic d
 ## Exploratory
 
 All outputs in `ext_d239_dlbcl_duke_2017_cna_vs_mutations_and_random_panels.json`, `ext_d239_dlbcl_duke_2017_cna_vs_mutations_and_random_panels_summary.psv`, and `ext_d239_dlbcl_duke_2017_cna_vs_mutations_and_random_panels_facts.md` (under `results/`) are `not human-checked` exploratory research artifacts on `dlbcl_duke_2017` (`cpu_only`, runtime `72.41s`). Zero clinical, diagnostic, prognostic, therapeutic, or dosing claims; zero NHANES; zero CCLE drugs (`0/48`); zero GeoMx (`05-3`); zero 3rd EPIC methylation cohort (`06-1`); zero Lean #66 modules (`05-4/06-4`); zero `OrgaSim-Topo` geometry (`10-3`); zero touch of `D234`/`D235` cohorts (`11-2`); zero mechanistic citation of running `#316` blend test (`06-4`); and zero edits outside `ext_d239_dlbcl_duke_2017_cna_vs_mutations_and_random_panels*`. Verifier receipts: live `VERIFIER: PASS (live_dlbcl_duke_2017; n=1001; psv=3051; prim_checked=651; ctrl_series=12; max_diff=4.98e-11)`; offline `VERIFIER: PASS (offline_verified; n=1001; psv=3051; prim_checked=651; ctrl_series=12; max_diff=4.98e-11)`.
+
+## Corrections after review
+
+Round `REV-2026-12-10-03`, written by a language model (Claude), not human-checked.
+
+- **Checked at source, correct.** Live cBioPortal `dlbcl_duke_2017`: `1001` samples from `1001` patients.
+- **Honest reading.** Fusing mutations and copy number is not shown to beat mutations alone on tumour purity (`+0.024`, `p_boot = 0.051`). Random panels reproduce `81 %` of the fused panel's gain, which is flagged. On high IPI the fusion does worse than copy number alone. Taken together, no multi-omic gain is shown in this cohort.
+- **Not re-run:** the fits, the bootstrap and the 200 panels.
