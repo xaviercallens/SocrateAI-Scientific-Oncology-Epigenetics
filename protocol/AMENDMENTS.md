@@ -2957,3 +2957,12 @@ Written by a language model (Claude), before any outcome of the D234 cohorts or 
   - `D234`, simulated worlds with the package's seed: Type I `<= 0.05` at `n = 600` and `n = 1,000`, and power within `± 0.10` of the reported values (`0.74` at `600`, `0.92` at `1,000`).
 - **Leniency at the start.** A difference inside these tolerances is accepted and reported. A difference outside them stops the run and is reported. The script is then corrected and checked again on the same already-used data, never on held-out data. Tolerances may be tightened for later tests; they are not loosened after a result is seen.
 - Nothing else in either registration changes.
+
+## Blend prior: pre-specified secondary on the two Jurkat runs (2026-12-10)
+Written by a language model (Claude) on the owner's word « Interprète les résultats et continuer » (2026-12-10), after the K562 blend test passed (`+0.0067`, CI `[+0.0039, +0.0095]`, results PR `#370`). Written before any blend is computed on Jurkat, and before any output of the context run is read.
+- **Rule, unchanged from the K562 test.** `blend = 0.9 × observed leave-one-out mean + 0.1 × model`. The gain is, per knockdown, `r(blend) − r(leave-one-out mean)` in Pearson r against the measured Jurkat effects. PASS if the mean is at least `+0.0035` and the 95 % bootstrap lower bound is above 0. The weight is the registered `w = 0.1`, **not** the `w = 0.3` seen afterwards on K562.
+- **Specificity control.** The same blend with the model prediction of another knockdown (rows shifted by one); the blend should beat it.
+- **Where.**
+  1. **First Jurkat run** (`protocol/JURKAT-T4-CELLGEMMA-SIGNATURES.md`, pseudobulk 0 × 3 decodes). Computed once after this entry is pushed. Its outcomes were already read for other contrasts, so this is a **replication on another cell line with outputs already seen**, reported as such.
+  2. **Context run** (`protocol/JURKAT-CONTEXT-CELLGEMMA-PREREG.md`). A secondary, computed once after the registered analysis. It does not change that analysis's primary or verdict.
+- **Code:** `sim/t4_cellgemma_blend_secondary.py` (sha256 `1b9ec46b760cf39bcb9c47a45b41f37782a9d9b4f3c827a0f15a14d0b708e91f`, self-test 4/4). It wraps the registered analysis without changing it, and it runs on a copy of the run folder.
