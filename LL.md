@@ -162,3 +162,167 @@ No preemption happened; a restart would have cost one row. Separately, a `pkill 
 
 **What happened (2026-12-07).** A preflight of 20 simulated worlds on 7 processes was stopped by the session's memory guard: each world held 200 full relabelled copies of a 180 × 7,631 matrix per section, about 5 GB, on a 29 GB machine. No world had finished. Storing the permutation indices instead of the copies brought one world to 0.95 GB with identical numbers.
 **Rule.** Time and measure **one** world first (peak memory, under a `ulimit -v` cap), multiply by the worker count, and write both in the amendment. Store indices or seeds, not copies. Give each world a fresh process (`maxtasksperchild=1`). After a memory stop, do not relaunch without the owner's word.
+---
+
+*Entries `LL-23` through `LL-36` added 2026-12-10 from Waves 40–63 (`D150`–`D241`, review rounds `REV-2026-12-06-02` through `REV-2026-12-10-03`, `#334`, `#335`, `#346`) and synchronized with portable cross-agent skills (`.agents/skills/` and `.claude/skills/`). Procedure and empirical methodology only: no clinical claims.*
+
+## LL-23. Test every proposed method directly against its plain baseline on the same units
+
+**What happened (2026-12-09, Waves 61–62: `D230`–`D233`, `D235`, `REV-2026-12-09-10` `10-1`).** Four `OrgaSim-Topo` packages (`D230`–`D233`) cleared shuffled-label nulls while beating plain baselines (`ExprDissim_Cut`, 30-gene Ridge, binary driver indicators) in `0/4` packages. In `D235` (`n_train = 10,655` MSK-MET), zero-gene `Instability_Only_H20` (`+0.04200` AUROC, `-0.001185` Brier) strictly dominated `Curated_65_H20` (`+0.03870`, `-0.000704`), proving that testing `Curated_65_H20` only against zero-covariate `H00` would have hidden a dominated model.
+
+**Rule.** The plain baseline is the null for a method. Make `Delta = Proposed_Method - Plain_Baseline` on the exact same held-out units the primary test and state that comparison in the first paragraph.
+
+**Verification.** `methodological-rigor-and-baselines` Law 1; `elephant-goldfish-critic` Lens 1; `loop_preflight.py`.
+
+**Transferable to.** `Universal (all ML and empirical benchmarking projects)`
+
+## LL-24. State the selection rule explicitly, then split independent units 50/50
+
+**What happened (2026-12-09, Waves 61–62: `D232`, `D234`, `REV-2026-12-09-10` `10-2`).** `D232` removed the 3 most negatively curved edges on the full colorectal graph (`4/4` passes on `delta_lam2` vs random edges, `0/8` on surviving edges). `D234`'s synthetic calibration proved that selecting and evaluating on the same graph yields a `1.000` (100 %) circular false-positive rate under pure null graphs (`n = 300, 600, 1000`), whereas splitting patients `50/50` and comparing against unweighted edge-betweenness brings Type-I error to `0.020–0.045`.
+
+**Rule.** Write the exact selection rule in prose. Split independent units `50/50`: select target nodes, edges, or features strictly on Half A, and evaluate downstream effects strictly on Half B against a plain baseline selection rule chosen on Half A.
+
+**Verification.** `methodological-rigor-and-baselines` Law 2; `topological-organ-simulator` Phase-2 Split Gate.
+
+**Transferable to.** `Universal (graph ML, counterfactual interventions, feature selection)`
+
+## LL-25. Stop repeating null lines; require a pre-registered baseline-as-null protocol before resuming
+
+**What happened (2026-12-08/09, `D211`, `D220`, `D227`, `D230`–`D234`, `REV-2026-12-09-10` `10-3`).** Repeating small cBioPortal methylation cohorts (`D211`), re-evaluating the same `1,088` non-MSK patients (`D220`), adding un-preregistered GeoMx slides (`05-3`), or running a 5th empirical `OrgaSim-Topo` cohort after `4/4` baseline nulls (`D230`–`D233`) consumes budget without adding discriminating evidence.
+
+**Rule.** After 3–4 consecutive nulls on the same line or sample, file a written line closure and halt empirical sweeps. Resume only after an owner-approved pre-registration in `protocol/` with adequate power (`>= 0.80`) and the plain baseline as null.
+
+**Verification.** `closed-loop-peer-review` Stage 1; `topological-organ-simulator` Step 5.
+
+**Transferable to.** `Universal (R&D portfolio governance and autonomous research loops)`
+
+## LL-26. Flag matched random-panel null shares >= 50 % and state shares near 50 % plainly
+
+**What happened (2026-12-09/10, `D226`, `#335`, `D235`–`D239`, `REV-2026-12-09-10` `10-4`, `REV-2026-12-09-11` `11-4`).** In `D226` pediatric AML, matched random CpGs reproduced `96.7 %` of enhancer AUROC (`+0.0137` margin), and the original protocol flag read reversed (`< 50 %`, corrected in `#335`). Across Waves 62–63, matched random gene panels retained `72.8 %` (`D235`), `88.1 %` / `115.3 %` (`D236`), `49.7 %` / `49.0 %` (`D237`), `48.2 %` (`D238`), and `81.2 %` / `41.3 %` (`D239`).
+
+**Rule.** Compare every curated panel against `B >= 200` frequency/expression-matched random panels of identical size (`is_control = true`). Compute `matched_null_share_pct = 100 * (null_mean - chance) / (obs - chance)` and flag whenever `>= 50.0 %`. Never describe a `35 %–50 %` share as "below the flag" or "passing": explicitly write *"random panels reproduce about half (XX.X %) of the gain"*. Never call a `>= 60 %` flagged share "about half".
+
+**Verification.** `methodological-rigor-and-baselines` Law 3; embedded `verifier_script` recomputation from PSV control rows.
+
+**Transferable to.** `Universal (feature selection, biomarker panels, ablation studies)`
+
+## LL-27. Never trust a noise-diluted residual permutation null; use paired unit-level bootstrap
+
+**What happened (2026-12-09, `D237`, `REV-2026-12-09-11` `11-3`).** Adding `30` permuted binary `Mut30` noise columns to Ridge/RBF diluted regularization relative to the `30`-feature `Plain_RNA30_Linear_Ridge` baseline, pushing Freedman-Lane permutation `null_mean_delta_r2` negative (`-0.0161` to `-0.0214`) so all `4/4` contrasts cleared `q_4 <= 0.05` while `3/4` paired cell-line bootstrap 95 % CIs straddled zero.
+
+**Rule.** A biased null is not a test. For unequal-dimension model comparisons on the same units, report `10,000`-draw paired unit-level bootstrap (`95 % CI`, two-sided `p_boot`) as the primary test and omit biased permutation p-values from headlines. When computing cross-fold OOF metrics with tied baselines (`D228`, `D235`), evaluate pairs strictly within `(fold, stratum)` to avoid leave-fold-out anti-correlation bias.
+
+**Verification.** `methodological-rigor-and-baselines` Law 4; `elephant-goldfish-critic` Lens 1.
+
+**Transferable to.** `Universal (tabular ML, model comparison, cross-validation)`
+
+## LL-28. Evaluate conformal intervals at exact matched coverage using C0's matched width
+
+**What happened (2026-12-09/10, `D232`, `D233`, `D236`, `D240`, `D241`, `REV-2026-12-06-02` `24-4`).** Interpolating `width(arm, alpha)/width(C0, alpha)` at a shared grid `alpha` caused width-to-ratio anti-monotonicity in `D233`. A narrow `[0.03..0.18]` grid failed to bracket `0.900` on left-floored targets (`-4.5`). Symmetric split-conformal intervals lost to asymmetric `C0` quantiles on `matched_winkler` in `D233`, `D236`, and `D240`, and cross-assay LOSO shift in `D241` collapsed nominal `0.10` coverage to `0.34–0.56`.
+
+**Rule.** Sweep a wide grid (`[0.01..0.48]`), interpolate each arm independently to exact `cov = 0.900`, compute `matched_w_over_marg = matched_width(arm at 0.900) / matched_width(C0 at 0.900)`, and assert strict pairwise monotonicity. If domain shift prevents bracketing `0.900`, record `bracket_ok = 0` without extrapolating. Always report `Coverage`, `Width`, `Winkler`, and `W/Marg` together, and disclose any `Winkler > C0` or `W/Marg >= 0.90`.
+
+**Verification.** Embedded `verifier_script` ratio & monotonicity assertions; `neurosymbolic-ml-rigor` & `methodological-rigor-and-baselines` Law 8.
+
+**Transferable to.** `Universal (uncertainty quantification and conformal prediction)`
+
+## LL-29. Generate Paragraph 1 and every two-arm contrast programmatically from saved JSON
+
+**What happened (2026-12-09, `D235`, `REV-2026-12-09-11` `11-1`, `24-2`).** Paragraph 1 of `D235` stated that `Curated_65_H20` beat `IMPACT468` by `+0.02358` AUROC, which was `IMPACT468`'s own gain over `H00`; the true contrast `Curated_65 - IMPACT468` was `+0.01511`, as recorded in the JSON and table.
+
+**Rule.** Keep Paragraph 1 to `<= 2` short sentences (`<= 45` words, zero semicolons), render it programmatically from the saved JSON artifact, verify every two-arm contrast equals exact `A - B`, store every cited number in `_summary.psv`, and assert `100 %` primary PSV-to-JSON parity inside an embedded `<= 115`-line verifier.
+
+**Verification.** `build_facts_markdown(json.loads(...)) == saved_md` assertion; `verifier_script --offline`; `writer_selfcheck.py`.
+
+**Transferable to.** `Universal (automated scientific reporting and audit pipelines)`
+
+## LL-30. Protocol proposals in `results/` are not pre-registrations; read zero target outcomes
+
+**What happened (2026-12-09, `D219`/`D226`, `D234`, `D235`, `REV-2026-12-09-11` `11-2`).** `D234` (3 fresh cohorts) and `D235` (`4,675` held-out MSK-MET patients) proposed locked protocols inside `results/`, while `D226` executed before a recorded owner window word.
+
+**Rule.** Read zero outcomes from any proposed cohort or hold-out split until the owner moves the protocol into `protocol/` and approves the execution window. Explicitly record `0` outcome overlap in JSON, PSV, and Paragraph 1.
+
+**Verification.** `karpathy-autoresearch-and-external-discovery`; `elephant-goldfish-critic` Lens 2 & 4.
+
+**Transferable to.** `Universal (pre-registered testing and hold-out governance)`
+
+## LL-31. Name every transductive batch-alignment step in Paragraph 1 alongside the inductive baseline
+
+**What happened (2026-12-10, `D240`, `REV-2026-12-10-03` `03-1`).** Across disjoint `aml_stjude_2024` (CPM) and `aml_target_gdc` (TPM) cohorts, `Target_ZScore_Aligned` rescued external `AGE` `R^2` (`+0.2339` / `+0.2991`) by standardizing target features using the target cohort's own unlabeled means and SDs, while strictly inductive source-only `Plain_Log1p_TrainZ` failed (`-0.059` / `-0.115`). Calling the arm zero-shot obscured the transductive batch step.
+
+**Rule.** Whenever a model uses target-cohort feature distributions (means, SDs, quantiles) before prediction, explicitly name it **transductive batch alignment** in Paragraph 1 and report the strictly inductive (source-only statistics) result right beside it.
+
+**Verification.** `methodological-rigor-and-baselines` Law 5; `elephant-goldfish-critic` Lens 1.
+
+**Transferable to.** `Universal (domain adaptation, cross-hospital/cross-batch ML)`
+
+## LL-32. Circular and part-whole targets are not results
+
+**What happened (2026-12-10, `D241`, `REV-2026-12-10-03` `03-2`).** On `acc_2019`, predicting `log1p(TMB_NONSYNONYMOUS)` from `Mut30` (30 frequently mutated genes) placed predictors inside the target's own numerator once `Study_Only` absorbed assay panel size; removing `Mut30` (`CNA30_Only`) collapsed `R^2` to `+0.0332` (trailing random panels at `246.7 %`).
+
+**Rule.** Never report a panel's prediction of a quantity whose definition counts its own features as a gain. Remove every overlapping predictor from the panel, or drop the circular target entirely.
+
+**Verification.** `methodological-rigor-and-baselines` Law 6; `elephant-goldfish-critic` Lens 1.
+
+**Transferable to.** `Universal (tabular ML, bioinformatics, risk/index modeling)`
+
+## LL-33. Open known-property reproductions with "recovers" and a citation in Sentence 1
+
+**What happened (2026-12-10, `D238`, `REV-2026-12-10-03` `03-3`).** On `pancan_pcawg_2020`, `93` whole-genome mutational signatures (`SBS/DBS/ID`) reached `0.977` tissue macro-AUROC (`+0.1304` over 30 driver genes), reproducing a well-established property of whole-genome signatures rather than a novel methodological gain (and nothing beat cancer type alone on age).
+
+**Rule.** When a benchmark reproduces a known domain property, write `"recovers [property]"` in the first sentence with a citation to the primary literature, and reserve novelty framing strictly for incremental gains above known baselines.
+
+**Verification.** `methodological-rigor-and-baselines` Law 7; `elephant-goldfish-critic` Lens 2.
+
+**Transferable to.** `Universal (scientific ML and benchmark reporting)`
+
+## LL-34. Isolate pre-push review in a zero-context Goldfish Critic before pushing any wave
+
+**What happened (2026-12-09/10, Waves 61–63: `D232`, `D233`, `D235`, `D241`).** Full-context builder sessions ("Elephants") missed critical defects — `24-4` conformal ratio non-monotonicity (`D232`/`D233`), `D235` cross-fold pooling inflation (`+0.05026` vs `+0.03870`) and dominated candidate selection, and `D241` `Mut30->TMB` overlap — all caught pre-push by an isolated read-only zero-context critic ("Goldfish").
+
+**Rule.** Before pushing any wave or major PR, spawn a fresh zero-context critic reading only the committed diff and `origin/main`. Fix every `[CRITICAL]` finding, re-run all CI gates, and obtain `GOLDFISH_VERDICT: CLEAR` before pushing.
+
+**Verification.** `elephant-goldfish-critic`; `organon_ci.py --audit-branch`.
+
+**Transferable to.** `Universal (all multi-agent coding and research workflows)`
+
+## LL-35. Separate foundation-model cell recall from tissue transfer; test low-weight priors honestly
+
+**What happened (2026-12-07/10, `#334`, `#346`, `#316`).** Averaging 3 decodes of 16-bit `CellGemma` passed the mean-shift gate on `K562` (`+0.0108`) and `Jurkat` (`+0.0207`, `#334`), failed on `HepG2` (`+0.0019`), and trailed leave-one-out measured means on all three. In `OrgaCell` spatial sections, measured lab perturbations carried strong tissue signal (thymus `z = +12.0`, liver `z = +8.9`), whereas CellGemma's predicted `Jurkat` (`p = 0.975`) and `HepG2` (`p = 0.25`) signatures showed no tissue signal (`#346`).
+
+**Rule.** Never extrapolate single-cell benchmark passes to tissue transfer, never present unvalidated model signatures as confirmed, and never cite an unfinished or unrun blend test (`#316`) as mechanistic evidence. Test foundation models strictly as low-weight priors (`w ~ 0.1`) against strong empirical baselines on unseen targets.
+
+**Verification.** `closed-loop-peer-review`; `karpathy-autoresearch-and-external-discovery`.
+
+**Transferable to.** `Foundation models, transfer learning, and bio-AI integration`
+
+## LL-36. Enforce strict arithmetic naming, byte-identical prior chains, and demand-driven Lean 4 additions
+
+**What happened (2026-12-05/09, `65` merged Lean 4 modules, `1,110` public theorems, `REV-2026-12-05-05` `17-1`, `REV-2026-12-09-05` `05-4`).** Earlier Lean modules drew defects when theorem titles claimed matrices, eigenvalues, or cohomology while proving `Finset` sums over `R`, or when `def`s were counted alongside `theorem`s. After module `#65` (`D225`), new modules were paused until an empirical package explicitly needs one.
+
+**Rule.** Name every Lean 4 theorem and title strictly after the exact objects defined in code (`17-1`), count public `theorem`/`lemma` separately from `def` (`15-4`), keep `< 0.40` statement/proof similarity against Mathlib4, keep prior modules byte-identical, and add module `#66+` only when a data package states a concrete formal requirement (`05-4`).
+
+**Verification.** `lean4-formal-hygiene`; `organon_ci.py --run-evals` (`eval_d125_catches_17_1_weyl_overclaim`).
+
+**Transferable to.** `Formal verification (Lean 4 / Coq / Isabelle) and neuro-symbolic proofs`
+
+---
+
+## Cross-Project Transferability Index
+
+| Transfer Tier | Lesson IDs | Matching Portable Skills |
+| :--- | :--- | :--- |
+| **Universal (any software/ML project)** | `LL-1`, `LL-5`, `LL-6`, `LL-7`, `LL-8`, `LL-9`, `LL-10`, `LL-14`, `LL-18`, `LL-22`, `LL-23`, `LL-24`, `LL-25`, `LL-26`, `LL-27`, `LL-28`, `LL-29`, `LL-30`, `LL-31`, `LL-32`, `LL-33`, `LL-34` | `lessons-learned-curator`, `methodological-rigor-and-baselines`, `elephant-goldfish-critic`, `closed-loop-peer-review`, `organon-ci-eval-harness` |
+| **Statistical & Foundation-Model Research** | `LL-2`, `LL-3`, `LL-4`, `LL-11`, `LL-12`, `LL-15`, `LL-16`, `LL-17`, `LL-19`, `LL-20`, `LL-21`, `LL-35` | `neurosymbolic-ml-rigor`, `karpathy-autoresearch-and-external-discovery`, `topological-organ-simulator` |
+| **Formal Verification & Git Review Loops** | `LL-13`, `LL-36` | `lean4-formal-hygiene`, `closed-loop-peer-review` |
+
+---
+
+## Wave Evolution Ledger
+
+*Updated automatically at the close of every wave via `lessons-learned-curator`.*
+
+| Wave | Date (UTC) | Packages / Review Rounds | New LL Entries | Skills Updated | Portability Check |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Baseline (`E47`–`W51`) | 2026-11-24 – 2026-12-07 | `E47`, `K562`, `OrgaCell` L1–L3, `D01`–`D172` | `LL-1`..`LL-22` | Initial `.claude/skills/` & `.agents/skills/` | `baseline` |
+| Waves 60–63 | 2026-12-09 – 2026-12-10 | `D226`–`D241`, `#334`, `#335`, `#346`, `REV-2026-12-09-05`..`REV-2026-12-10-03` | `LL-23`..`LL-36` | Added `lessons-learned-curator` & `methodological-rigor-and-baselines`; upgraded all 7 existing skills; exported cross-agent kit | `PASS (9 skills, 3 selftests, 0 err, 0 warn)` |
