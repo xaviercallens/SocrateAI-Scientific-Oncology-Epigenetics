@@ -241,6 +241,96 @@ def floyd_warshall(n: int, adj_len: list[dict[int, float]]) -> np.ndarray:
     return D
 
 
+class _FlowCycle(Exception):
+    """Raised instead of looping forever when the shortest-path search finds no path or a predecessor cycle."""
+
+
+FLOW_QUANT = 1_000_000
+PARTIAL_OUT: str | None = None  # if set, the cohorts finished so far are saved here after each cohort
+FLOW_FALLBACKS: list[dict[str, Any]] = []
+_SPFA_POP_CAP = 1_000_000
+
+
+def _min_cost_flow(
+    ul: list[int],
+    vl: list[int],
+    ru: dict[int, int],
+    rv: dict[int, int],
+    D: np.ndarray,
+    req: int,
+    quant: int | None,
+) -> float:
+    """Integer min-cost max-flow between two residual masses.
+    quant=None: the original float costs. quant=Q: costs rounded to multiples of 1/Q (exact arithmetic);
+    the total cost is returned in the original units."""
+    nu, nv = len(ul), len(vl)
+    src, snk = 0, nu + nv + 1
+    g: list[list[Any]] = [[] for _ in range(snk + 1)]
+
+    def ae(a: int, b: int, cap: int, cost: float) -> None:
+        g[a].append([b, cap, cost, len(g[b])])
+        g[b].append([a, 0, -cost, len(g[a]) - 1])
+
+    def unit_cost(d: Any) -> float:
+        return float(d) if quant is None else float(round(float(d) * quant))
+
+    for i, x in enumerate(ul):
+        ae(src, 1 + i, ru[x], 0.0)
+    for j, y in enumerate(vl):
+        ae(1 + nu + j, snk, rv[y], 0.0)
+    for i, x in enumerate(ul):
+        for j, y in enumerate(vl):
+            ae(1 + i, 1 + nu + j, min(ru[x], rv[y]), unit_cost(D[x, y]))
+    flow, tc = 0, 0.0
+    while flow < req:
+        dist = [1e18] * (snk + 1)
+        pn = [-1] * (snk + 1)
+        pe = [-1] * (snk + 1)
+        inq = [False] * (snk + 1)
+        dist[src] = 0.0
+        q = deque([src])
+        inq[src] = True
+        pops = 0
+        while q:
+            pops += 1
+            if pops > _SPFA_POP_CAP:
+                raise _FlowCycle("shortest-path search did not settle")
+            a = q.popleft()
+            inq[a] = False
+            da = dist[a]
+            for ei, (b, cap, cost, _) in enumerate(g[a]):
+                if cap > 0 and da + cost < dist[b] - 1e-12:
+                    dist[b] = da + cost
+                    pn[b] = a
+                    pe[b] = ei
+                    if not inq[b]:
+                        q.append(b)
+                        inq[b] = True
+        if pn[snk] == -1:
+            raise _FlowCycle(f"no augmenting path, flow {flow} of {req}")
+        add = req - flow
+        cur = snk
+        steps = 0
+        while cur != src:
+            a = pn[cur]
+            add = min(add, g[a][pe[cur]][1])
+            cur = a
+            steps += 1
+            if steps > snk + 1:
+                raise _FlowCycle("predecessor cycle in the shortest-path tree")
+        cur = snk
+        while cur != src:
+            a = pn[cur]
+            ei = pe[cur]
+            rv_i = g[a][ei][3]
+            g[a][ei][1] -= add
+            g[cur][rv_i][1] += add
+            cur = a
+        flow += add
+        tc += add * dist[snk]
+    return tc if quant is None else tc / float(quant)
+
+
 def weighted_orc(
     n: int,
     adj_aff: list[dict[int, float]],
@@ -294,58 +384,18 @@ def weighted_orc(
             out[(u, v)] = 1.0
             continue
         ul, vl = sorted(ru), sorted(rv)
-        nu, nv = len(ul), len(vl)
-        src, snk = 0, nu + nv + 1
-        g: list[list[Any]] = [[] for _ in range(snk + 1)]
-
-        def ae(a: int, b: int, cap: int, cost: float) -> None:
-            g[a].append([b, cap, cost, len(g[b])])
-            g[b].append([a, 0, -cost, len(g[a]) - 1])
-
-        for i, x in enumerate(ul):
-            ae(src, 1 + i, ru[x], 0.0)
-        for j, y in enumerate(vl):
-            ae(1 + nu + j, snk, rv[y], 0.0)
-        for i, x in enumerate(ul):
-            for j, y in enumerate(vl):
-                ae(1 + i, 1 + nu + j, min(ru[x], rv[y]), float(D[x, y]))
-        flow, tc = 0, 0.0
-        while flow < req:
-            dist = [1e18] * (snk + 1)
-            pn = [-1] * (snk + 1)
-            pe = [-1] * (snk + 1)
-            inq = [False] * (snk + 1)
-            dist[src] = 0.0
-            q = deque([src])
-            inq[src] = True
-            while q:
-                a = q.popleft()
-                inq[a] = False
-                da = dist[a]
-                for ei, (b, cap, cost, _) in enumerate(g[a]):
-                    if cap > 0 and da + cost < dist[b] - 1e-12:
-                        dist[b] = da + cost
-                        pn[b] = a
-                        pe[b] = ei
-                        if not inq[b]:
-                            q.append(b)
-                            inq[b] = True
-            add = req - flow
-            cur = snk
-            while cur != src:
-                a = pn[cur]
-                add = min(add, g[a][pe[cur]][1])
-                cur = a
-            cur = snk
-            while cur != src:
-                a = pn[cur]
-                ei = pe[cur]
-                rv_i = g[a][ei][3]
-                g[a][ei][1] -= add
-                g[cur][rv_i][1] += add
-                cur = a
-            flow += add
-            tc += add * dist[snk]
+        try:
+            tc = _min_cost_flow(ul, vl, ru, rv, D, req, None)
+        except _FlowCycle as exc:
+            # Float rounding with large costs (a length up to 1e4) can fake a negative cycle. Redo this edge with
+            # costs rounded to an integer grid, where the arithmetic is exact. Edges that terminate are untouched.
+            FLOW_FALLBACKS.append(
+                {"edge": [int(u), int(v)], "reason": str(exc), "n_sources": len(ul), "n_sinks": len(vl)}
+            )
+            try:
+                tc = _min_cost_flow(ul, vl, ru, rv, D, req, FLOW_QUANT)
+            except _FlowCycle as exc2:
+                raise RefusalError(f"weighted_orc: no exact flow at edge {u}-{v}: {exc2}") from exc2
         out[(u, v)] = 1.0 - (tc / float(scale)) / float(adj_len[u][v])
     return out
 
@@ -1973,13 +2023,16 @@ def evaluate_cohort_phase2(
         )
         stalks_use = np.stack([M_panel, cna_p, mrna_p, np.abs(mrna_p)], axis=2)
 
+    print(f"[stage] {cohort_id}: P1 start", flush=True)
     p1 = _eval_p1_registered_cohort(
         M_panel, patient_ids, panel_names, seed=seed, tau=tau, m_boot=m_boot, b_null=b_null
     )
+    print(f"[stage] {cohort_id}: P1 done, P3 start", flush=True)
     p3 = eval_conformal_registered(
         M_panel, y_target, tau=tau, seed=seed + 303, n_boot=m_boot, alpha_grid=ALPHA_GRID_REG
     )
     p3["target_definition"] = target_def
+    print(f"[stage] {cohort_id}: P3 done, P2 start", flush=True)
     p2 = _eval_p2_descriptive(
         M_full,
         panel_cols,
@@ -2224,7 +2277,11 @@ def run_registered_phase2(
     primary_tests: list[dict[str, Any]] = []
 
     for ci, sid in enumerate(TARGET_COHORTS):
+        _t_cohort = time.time()
+        print(f"[run] {sid}: fetching", flush=True)
         cdata = fetch_fn(sid)
+        print(f"[run] {sid}: fetched {len(cdata['patient_ids'])} patients in {time.time() - _t_cohort:.0f}s; evaluating", flush=True)
+        FLOW_FALLBACKS.clear()
         cres = evaluate_cohort_phase2(
             sid,
             M_full=cdata["M_full"],
@@ -2241,7 +2298,18 @@ def run_registered_phase2(
             m_boot=m_boot,
         )
         cres["sequenced_sample_list_id"] = cdata.get("sequenced_sample_list_id")
+        cres["flow_fallbacks"] = [dict(x) for x in FLOW_FALLBACKS]
+        print(
+            f"[run] {sid}: done in {time.time() - _t_cohort:.0f}s; "
+            f"integer-cost fallbacks in weighted_orc: {len(FLOW_FALLBACKS)}",
+            flush=True,
+        )
         cohort_results[sid] = cres
+        if PARTIAL_OUT:
+            Path(PARTIAL_OUT).write_text(
+                json.dumps({"cohorts_done": list(cohort_results), "cohorts": cohort_results}, indent=2) + "\n",
+                encoding="utf-8",
+            )
         primary_tests.append(
             {
                 "test_id": f"{sid}__P1",
@@ -2594,6 +2662,82 @@ def selftest() -> int:
         and float(np.max(np.abs(y_out1 - y_out2))) == 0.0,
     )
 
+    # 14b. Regression: the half-B graph of bll_target_gdc made the 2026-12-10 registered run loop forever
+    # (float rounding of costs up to 1e4 faked a negative cycle). Fixture = indices, affinities, lengths only.
+    _fx = [(0,1,0.11602192346707045,8.619060692299433),(0,3,0.4428635033428747,2.2580320853980553),(0,8,0.11444188960127953,8.738059144986535),(0,12,0.2971833293582569,3.3649262970416887),(0,15,0.04796331199675899,20.84926912610982),(0,20,0.052870886286730735,18.914001073800325),(0,22,0.1438703276621812,6.950703569314713),(0,23,0.13214140188175685,7.56765090849288),(0,25,0.0001,10000.0),(0,29,0.05287088628673072,18.91400107380033),(1,3,0.10823859690245864,9.238848512616713),(1,25,0.0001,10000.0),(1,28,0.07389953168744899,13.531885482433156),(2,6,0.17669508148381105,5.6594670977959325),(2,10,0.12592064868219205,7.941509279577131),(2,20,0.04522187276982068,22.113192991586168),(3,4,0.22253555036118178,4.49366403874334),(3,5,0.23216956220909443,4.3071968197941),(3,11,0.15135862498223357,6.606825346869924),(3,15,0.052860668992057644,18.917656909530425),(4,12,0.2259745017451117,4.425278039236266),(5,13,0.13817876349716657,7.237002088388969),(5,18,0.08905866039745956,11.228554253310163),(5,19,0.1934161112364945,5.170200112116183),(5,21,0.1637219685019008,6.107915810872932),(6,19,0.15312721906268387,6.530517605695183),(6,23,0.0857865716514746,11.65683603796062),(7,9,0.13376242072084527,7.475941259219168),(7,26,0.1432537077385076,6.9806221129395105),(8,9,0.07948157383334342,12.58153244545453),(8,26,0.21876534693773952,4.571107874249386),(10,17,0.2530458056987033,3.951853686089864),(10,24,0.10436133797269621,9.582092558660252),(11,13,0.08546711225534367,11.700407017524766),(12,27,0.22157304393617,4.513184375839854),(14,27,0.2501767585903528,3.9971738607319276),(14,28,0.20833033813275134,4.800069010413569),(16,27,0.1430460103197345,6.990757713303668),(16,29,0.16372196850190252,6.107915810872868),(17,19,0.2083303381327514,4.800069010413568),(17,24,0.0857865716514746,11.65683603796062),(18,21,0.14325370773850737,6.980622112939521),(19,22,0.18097526518990373,5.525616989430377)]
+    _n = 30
+    _aa = [{} for _ in range(_n)]
+    _al = [{} for _ in range(_n)]
+    _ed = []
+    for _u, _v, _a, _l in _fx:
+        _aa[_u][_v] = _a
+        _aa[_v][_u] = _a
+        _al[_u][_v] = _l
+        _al[_v][_u] = _l
+        _ed.append((_u, _v))
+    FLOW_FALLBACKS.clear()
+    _orc = weighted_orc(_n, _aa, _al, _ed)
+    _fb = [tuple(x["edge"]) for x in FLOW_FALLBACKS]
+    ck(
+        "weighted_orc terminates on the graph that hung the registered run; only the cyclic edge uses the integer fallback",
+        len(_orc) == len(_ed) and all(math.isfinite(x) for x in _orc.values()) and _fb == [(0, 25)],
+        _fb,
+    )
+    _ok_edge = next(e for e in _ed if e != (0, 25))
+    _ref = weighted_orc(_n, _aa, _al, [_ok_edge])[_ok_edge]
+    ck(
+        "an edge that terminates is bit-identical with or without the fallback code path",
+        _ref == _orc[_ok_edge],
+        (_ref, _orc[_ok_edge]),
+    )
+    FLOW_FALLBACKS.clear()
+
+    # 14c. Each finished cohort is saved before the next one starts (a late failure must not lose earlier cohorts).
+    # The cohort evaluator is replaced by a stub: only the saving is under test here.
+    import tempfile as _tf
+
+    def _stub_eval(sid: str, *_a: Any, **_k: Any) -> dict[str, Any]:
+        return {
+            "cohort_id": sid,
+            "test_p1": {"p_one_sided": 0.5, "ci_lo_gt_0": False},
+            "test_p3": {"p_one_boot": 0.5, "ci_hi_lt_0": False, "bracket_ok": False,
+                        "grid_monotone_ok": False, "winkler_improved": False},
+        }
+
+    def _stub_fetch(_sid: str) -> dict[str, Any]:
+        _m = np.zeros((4, 3))
+        return {"M_full": _m, "all_genes": ["A", "B", "C"], "patient_ids": ["p1", "p2", "p3", "p4"],
+                "nonsyn_total": np.ones(4), "C_full": _m}
+
+    with _tf.TemporaryDirectory() as _td:
+        _pp = str(Path(_td) / "partial.json")
+        _seen_counts: list[int] = []
+        _orig_eval, _orig_partial = evaluate_cohort_phase2, PARTIAL_OUT
+
+        def _peek_eval(sid: str, *a: Any, **k: Any) -> dict[str, Any]:
+            if Path(_pp).exists():
+                _seen_counts.append(len(json.loads(Path(_pp).read_text())["cohorts_done"]))
+            return _stub_eval(sid, *a, **k)
+
+        globals()["evaluate_cohort_phase2"] = _peek_eval
+        globals()["PARTIAL_OUT"] = _pp
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                _res = run_registered_phase2(
+                    True, True, repro_runner=lambda: {"repro_gate_pass": True, "repro_checks": {}},
+                    cohort_fetcher=_stub_fetch,
+                )
+        finally:
+            globals()["evaluate_cohort_phase2"] = _orig_eval
+            globals()["PARTIAL_OUT"] = _orig_partial
+        _final = json.loads(Path(_pp).read_text())
+        ck(
+            "partial results are on disk before the next cohort is evaluated (1 then 2 cohorts done), then all 3",
+            _seen_counts == [1, 2] and len(_final["cohorts_done"]) == 3
+            and all("flow_fallbacks" in c for c in _res["cohorts"].values()),
+            _seen_counts,
+        )
+
     # 15. Fix 4: Registered bootstrap default is B=10,000 across P1, P3, and registered runner
     import inspect
 
@@ -2688,6 +2832,15 @@ def main(argv: list[str] | None = None) -> int:
             print(f"REPRO_GATE: {gate_str}")
             return 0 if res["repro_gate_pass"] else 3
         if args.run_registered:
+            import faulthandler
+
+            global PARTIAL_OUT
+            if args.out_json:
+                PARTIAL_OUT = args.out_json + ".partial.json"
+            try:
+                faulthandler.dump_traceback_later(1800, repeat=True, file=sys.__stderr__)
+            except (AttributeError, ValueError, OSError):
+                pass  # no real stderr (e.g. under a test harness): the watchdog is only a diagnostic aid
             res = run_registered_phase2(
                 confirm_owner=args.confirm_owner_authorized_holdout,
                 repro_passed_flag=args.repro_passed,

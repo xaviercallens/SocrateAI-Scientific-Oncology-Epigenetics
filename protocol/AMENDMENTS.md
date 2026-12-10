@@ -2983,3 +2983,26 @@ Written by a language model (Claude) on the owner's word « Interprète les rés
   1. **First Jurkat run** (`protocol/JURKAT-T4-CELLGEMMA-SIGNATURES.md`, pseudobulk 0 × 3 decodes). Computed once after this entry is pushed. Its outcomes were already read for other contrasts, so this is a **replication on another cell line with outputs already seen**, reported as such.
   2. **Context run** (`protocol/JURKAT-CONTEXT-CELLGEMMA-PREREG.md`). A secondary, computed once after the registered analysis. It does not change that analysis's primary or verdict.
 - **Code:** `sim/t4_cellgemma_blend_secondary.py` (sha256 `1b9ec46b760cf39bcb9c47a45b41f37782a9d9b4f3c827a0f15a14d0b708e91f`, self-test 4/4). It wraps the registered analysis without changing it, and it runs on a copy of the run folder.
+
+## D234: the first registered run did not finish; cause found and removed; corrected script fixed by sha256 (2026-12-10)
+Written by a language model (Claude), on the owner's word « Test d'abord l'hypothèse et après la correction ». No outcome of the three phase-2 cohorts has been seen: the first run wrote nothing, and the diagnosis below computed graph structures only, never a test statistic, a bootstrap or a p-value.
+- **What happened.** The run of `sim/run_d234_phase2.py` (sha256 `81a08ebf…`, `main` `b22b2df`) started at 14:07 UTC. Its reproduction gate passed. It then stayed at 100 % of one core with no output until my 4-hour limit stopped it at 18:07 UTC (exit 124). No result file exists.
+- **Cause, found with a stack dump of a separate diagnostic process.**
+  - It is the walk back along the shortest path in `weighted_orc` (min-cost flow).
+  - In `bll_target_gdc`, half B contains one constant gene. The script gives it an affinity floor of `1e-4`, hence a length of `1e4`.
+  - With costs up to `1e4`, float rounding (about `2e-12`) exceeds the search tolerance (`1e-12`) and fakes a negative cycle (measured cycle cost `-2.6e-13`).
+  - The predecessors then form a cycle that never reaches the source, and the loop never ends.
+  - Only 1 of 249 curvature edges is affected (half B of `bll_target_gdc`, edge `0-25`). `coadread_dfci_2016`, `ccrcc_sjuh_2023` and half A of `bll_target_gdc` terminate.
+- **Correction (no change to any computed number).**
+  1. The flow code moves to `_min_cost_flow`. It raises an error instead of looping if the search finds no path, a predecessor cycle, or more than `1,000,000` queue pops.
+  2. On that error, only that edge is solved again with costs rounded to multiples of `1e-6`, where the arithmetic is exact. Each such edge is recorded in `flow_fallbacks` in the result. A second failure stops the run with an explicit error.
+  3. Per-stage progress lines, and a stack dump of the process every 30 minutes.
+  4. The cohorts finished so far are saved to `<out-json>.partial.json` after each cohort, so a late failure cannot lose earlier ones. These partial files are not read until all three cohorts are done.
+- **Checks.**
+  - Self-test `19/19` (3 new checks). One uses the failing graph as a fixture (indices, affinities and lengths only, no patient or outcome data): the frozen script of `b22b2df` is still running on it after 20 s, the corrected script finishes with exactly one fallback, on edge `0-25`.
+  - `--reproduce-only`: `REPRO_GATE: PASS`, and all `104` recorded values are identical to the first reproduction (differences excluding timings: `0`).
+- **Corrected script:** `sim/run_d234_phase2.py`, sha256 `b2d3dd31c1122f42701cd8dc4bb36663aac69a65a974162136c36d1028e7f98b`. Everything in `protocol/ORGASIM-TOPO-PHASE2-PREREG.md` is unchanged: spec, tests, thresholds, seeds, `B = 10,000`.
+- **Run.** Once this pull request is merged, the main session checks the sha256 on `main` and runs the test once, on CPU, with a time limit of 8 hours:
+  `python3 -I -B sim/run_d234_phase2.py --run-registered --repro-passed --confirm-owner-authorized-holdout --out-json OUT.json`
+  The owner's merge of this pull request replaces the authorisation given for the first script. The result is reported whatever it is, under the verdict rules of the preregistration, with the cohorts and fallbacks in the order they finish.
+- **Point for the owner, not changed here.** `ccrcc_sjuh_2023` returns only `12` mutated genes in the cBioPortal mutation fetch, so its panel has `12` genes, not `30`. The script runs on it (checked on synthetic data of that shape). The registered design says "30-gene panel"; the owner may want to note this before the result is read.
