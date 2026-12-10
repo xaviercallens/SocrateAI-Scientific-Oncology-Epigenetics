@@ -76,3 +76,11 @@ Across AML cohorts (`n=887`/`n=1951`), `Target_ZScore_Aligned` beats `Plain_Log1
 ## Exploratory
 
 All outputs in `ext_d240_aml_cross_consortium_stjude_to_target_transfer_and_conformal.json`, `ext_d240_aml_cross_consortium_stjude_to_target_transfer_and_conformal_summary.psv`, and `ext_d240_aml_cross_consortium_stjude_to_target_transfer_and_conformal_facts.md` (under `results/`) are `not human-checked` exploratory research artifacts on `aml_stjude_2024` and `aml_target_gdc` (`cpu_only`, runtime `260.52s`). Zero clinical, diagnostic, prognostic, therapeutic, or dosing claims; zero NHANES; `0/48` CCLE drug overlap (`23-3`); zero GeoMx (`05-3`); zero 3rd EPIC methylation cohort (`06-1`); zero Lean `#66` (`65` modules on `origin/main` after `D225`); zero `OrgaSim-Topo` geometry (`10-3`); zero touch of D234/D235 cohorts/patients (`11-2`); and zero mechanistic citation of the running `#316` blend test (`06-4`). Verifier receipts: live `VERIFIER: PASS (live_aml_stjude_2024_x_aml_target_gdc; stj=887; tgt_wes=384; tgt_age=1951; psv=1182; prim_checked=382; ctrl_series=4; max_diff=3.33e-16)`; offline `VERIFIER: PASS (offline_verified; stj=887; tgt_wes=384; tgt_age=1951; psv=1182; prim_checked=382; ctrl_series=4; max_diff=3.33e-16)`.
+
+## Corrections after review
+
+Round `REV-2026-12-10-03`, written by a language model (Claude), not human-checked.
+
+- **Checked at source, correct.** Live cBioPortal `aml_target_gdc`: `2490` patients on `/patients` and `2766` samples. `aml_stjude_2024`: `887`.
+- **Honest reading.** The gain of `Target_ZScore_Aligned` comes from standardising each cohort with its own feature statistics. That is a batch alignment, and it uses the target cohort's unlabelled features; the package should say so. It improves age `R^2` across consortia, but driver AUROC ties. The curated panel's share over random panels is `66 %`, which is flagged.
+- **Not re-run:** the alignment, the fits and the bootstrap.
