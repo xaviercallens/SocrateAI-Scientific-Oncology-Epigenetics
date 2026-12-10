@@ -2974,3 +2974,12 @@ Written by a language model (Claude), before any held-out outcome or phase-2 coh
     - `python3 -I -B sim/run_d235_holdout.py --run-holdout --confirm-owner-authorized-holdout`
   - The owner flag in these commands stands for the owner's merge of `#368` and of this entry.
   - Each result is reported whatever it is, under the verdict rules of `protocol/ORGASIM-TOPO-PHASE2-PREREG.md` and `protocol/ORGAGEMMA-V5-HOLDOUT-PREREG.md`.
+
+## Blend prior: pre-specified secondary on the two Jurkat runs (2026-12-10)
+Written by a language model (Claude) on the owner's word « Interprète les résultats et continuer » (2026-12-10), after the K562 blend test passed (`+0.0067`, CI `[+0.0039, +0.0095]`, results PR `#370`). Written before any blend is computed on Jurkat, and before any output of the context run is read.
+- **Rule, unchanged from the K562 test.** `blend = 0.9 × observed leave-one-out mean + 0.1 × model`. The gain is, per knockdown, `r(blend) − r(leave-one-out mean)` in Pearson r against the measured Jurkat effects. PASS if the mean is at least `+0.0035` and the 95 % bootstrap lower bound is above 0. The weight is the registered `w = 0.1`, **not** the `w = 0.3` seen afterwards on K562.
+- **Specificity control.** The same blend with the model prediction of another knockdown (rows shifted by one); the blend should beat it.
+- **Where.**
+  1. **First Jurkat run** (`protocol/JURKAT-T4-CELLGEMMA-SIGNATURES.md`, pseudobulk 0 × 3 decodes). Computed once after this entry is pushed. Its outcomes were already read for other contrasts, so this is a **replication on another cell line with outputs already seen**, reported as such.
+  2. **Context run** (`protocol/JURKAT-CONTEXT-CELLGEMMA-PREREG.md`). A secondary, computed once after the registered analysis. It does not change that analysis's primary or verdict.
+- **Code:** `sim/t4_cellgemma_blend_secondary.py` (sha256 `1b9ec46b760cf39bcb9c47a45b41f37782a9d9b4f3c827a0f15a14d0b708e91f`, self-test 4/4). It wraps the registered analysis without changing it, and it runs on a copy of the run folder.
