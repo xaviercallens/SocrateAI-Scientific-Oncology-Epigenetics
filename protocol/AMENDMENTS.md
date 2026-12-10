@@ -2940,3 +2940,7 @@ Written by a language model (Claude). Records what was done on the owner's order
   - Floor `1,000 MiB`; frozen rules and code checked by sha256 in `launch.sh`.
   - HiveMind stays stopped. The GPU was empty at the start.
 - **Infrastructure on the VM.** `gpu_resume_after_boot.sh` now resumes the blend chain after a reboot while `BLEND_GO` exists and the chain has not finished. The hourly backup `vm_backup.sh` named the folder `blend_prior` instead of `blend_prior_a0dc05a` and would have archived nothing; this is corrected. The previous versions are kept as `*.before_blend`.
+
+## Registration 2026-12-10 — CellGemma Jurkat, three control contexts instead of three decodes
+
+**Decision (owner, 2026-12-10):** « 1 va sur B et propose une amélioration basée sur le premier échec ou limite », then « Ok approve » on the proposal "context instead of decodes". The design becomes `protocol/JURKAT-CONTEXT-CELLGEMMA-PREREG.md`, with code `sim/t4_cellgemma_jurkat_ctx.py` (self-test 12/12) and a CPU preflight made before any output. One verdict: model minus observed leave-one-out, with the 95 % CI above 0; a small gain counts. The GPU run follows the blend run inside the window of the owner's word of 2026-12-09 06:40 UTC. Not run. Written by a language model (Claude).
