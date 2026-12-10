@@ -97,3 +97,23 @@ Rule `06-1` requires that whenever a baseline arm scores below `0.50` AUROC on H
 
 ## Reproduction & Verification
 - Embedded stdlib verifier (`95` lines `<= 115`, `sha256=b3e63a8fe8186e660311339ac3cf3479225b666c5c8620e0a3137a799c0a2be4`): checks all `#360` tolerances, zero held-out reads, `100%` of PSV rows (`max_diff < 1e-12`), `06-1` arithmetic identities, and (without `--offline`) live git SHA-256 of both scripts on `origin/feat/d234-d235-registered-run-scripts`.
+
+## Corrections after review
+
+*Review round REV-2026-12-10-07, 2026-12-10, by a language model (Claude) in the main session. Not human-checked.*
+
+- **Scripts re-run by the reviewer.** Scripts: `origin/feat/d234-d235-registered-run-scripts` at `c34eff1` (sha256 `81a08ebf…` and `99c14530…`, both confirmed). Run with `python3 -I -B`, after reading the code. Network calls are read-only GETs and POSTs to cBioPortal and the datahub; files are written only to temporary directories and `--out-json`.
+  - **Self-tests:** `16/16` (D234) and `11/11` (D235).
+  - **`--reproduce-only`:** `REPRO_GATE: PASS` for both.
+    - **D235:** AUROC `0.5768434196639571`, Brier `0.17575484866708832`, `H00` `0.5348464663393707`. These are identical to the `D235` package. `n_train 10,655`; `7,764` held-out identifiers were skipped before any outcome column was read; overlap `0`.
+    - **D234:** Type I `0.030` and `0.020`; power `0.740` and `0.915`. Runtime `837 s`.
+  - The isolation boundary was read in the code: `v4.is_test(pid)` is checked before the row is parsed into fields (`load_msk_met_train_only`).
+- **Values checked:**
+  - `D245` WES majority class, live: Group 3 is `38` of `101`;
+  - `D243` RNA arms below 0.5: `0.4880` and `0.4408`, as on `main`;
+  - `D242` gains over chance: `+0.2066` and `+0.1638`.
+- **Reviewer's erratum.** The reviewer's own `REV-2026-12-10-06` correction to `D245` was wrong, and this package is right:
+  - In `D245`, `0.4635` and `0.3564` are **accuracies**. The clinical macro-AUROC is `0.6289` and `0.5897`, which is above chance.
+  - The below-chance issue in `D245` concerns accuracy against the majority class (`0.3564 < 38/101`) on WGS to WES only.
+  - The `D245` corrections section and `FEEDBACK-REV-2026-12-10-06` should be read with this erratum.
+- **What this does not show.** Reproduction shows that the code matches the specification. It says nothing yet about the held-out patients or the three phase-2 cohorts.
