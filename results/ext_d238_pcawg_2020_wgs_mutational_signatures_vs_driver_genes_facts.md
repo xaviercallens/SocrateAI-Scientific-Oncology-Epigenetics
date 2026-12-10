@@ -101,3 +101,11 @@ On pancan_pcawg_2020 (n=2437), WGS_MutSig_Only_Logistic and Fused_MutSig_Plus_Dr
 ## Exploratory
 
 All outputs in `ext_d238_pcawg_2020_wgs_mutational_signatures_vs_driver_genes.json`, `ext_d238_pcawg_2020_wgs_mutational_signatures_vs_driver_genes_summary.psv`, and `ext_d238_pcawg_2020_wgs_mutational_signatures_vs_driver_genes_facts.md` (under `results/`) are `not human-checked` exploratory research artifacts on `pancan_pcawg_2020` (`cpu_only`, runtime `203.47s`). Zero clinical, diagnostic, prognostic, therapeutic, or dosing claims; zero NHANES; zero CCLE drugs (`0/48`); zero GeoMx (`05-3`); zero 3rd EPIC methylation cohort (`06-1`); zero Lean #66 modules (`05-4/06-4`); zero `OrgaSim-Topo` geometry (`10-3`); zero touch of `D234`/`D235` cohorts (`11-2`); zero mechanistic citation of running `#316` blend test (`06-4`); and zero edits outside `ext_d238_pcawg_2020_wgs_mutational_signatures_vs_driver_genes*`. Verifier receipts: live `VERIFIER: PASS (live_pancan_pcawg_2020; n=2565; cls_n=2437; age_n=2314; psv=745; prim_checked=345; ctrl_series=2; max_diff=4.98e-11)`; offline `VERIFIER: PASS (offline_verified; n=2565; cls_n=2437; age_n=2314; psv=745; prim_checked=345; ctrl_series=2; max_diff=4.98e-11)`.
+
+## Corrections after review
+
+Round `REV-2026-12-10-03`, written by a language model (Claude), not human-checked.
+
+- **Checked at source, correct.** Live cBioPortal `pancan_pcawg_2020`: `allSampleCount = 2922`, and the `/samples` endpoint returns `2997` rows. The `cnaseq` list holds `2683` samples from `2565` unique patients.
+- **Honest reading.** Mutational signatures predict tissue of origin better than 30 driver genes (`+0.13` macro-AUROC). This recovers a well-known property of whole-genome signatures (UV in skin, tobacco in lung, and so on); it is not a new finding. The driver panel's lead over random panels is about half of its gain (`48 %`). For age, the fused model trails cancer type alone (`R^2 0.476`), so neither signatures nor drivers add to what cancer type gives.
+- **Not re-run:** the fits, the bootstrap and the 200 panels.
