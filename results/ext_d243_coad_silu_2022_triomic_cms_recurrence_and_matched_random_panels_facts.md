@@ -169,3 +169,21 @@ On coad_silu_2022 (n=281), DNA-only models recover CMS1/CMS4 (Guinney 2015, Roel
 ## Exploratory
 
 All outputs in `ext_d243_coad_silu_2022_triomic_cms_recurrence_and_matched_random_panels_results.json`, `ext_d243_coad_silu_2022_triomic_cms_recurrence_and_matched_random_panels_summary.psv`, and `ext_d243_coad_silu_2022_triomic_cms_recurrence_and_matched_random_panels_facts.md` (under `results/`) are `not human-checked` exploratory research artifacts on live `coad_silu_2022` (`cpu_only`, runtime `158.57s`). Zero clinical, diagnostic, prognostic, or therapeutic claims; zero NHANES; `0/48` CCLE drugs; zero touch of `bll_target_gdc`, `coadread_dfci_2016`, `ccrcc_sjuh_2023`, `msk_met_2021`, `D234`/`D235` cohorts, GeoMx, or EPIC methylation (`04-2`); zero `OrgaSim-Topo` geometry (`10-3`); zero new Lean module (`65` modules on `origin/main`). Embedded verifier (`102` lines `<= 115`, sha256 `d58d99f89d35a966...`) receipts: live `VERIFIER: PASS (live_coad_silu_2022; n=348; triomic=281; m0_tri=236; psv=1772; prim_checked=972; ctrl_series=4; max_diff=4.44e-16)`; offline `VERIFIER: PASS (offline_verified; n=348; triomic=281; m0_tri=236; psv=1772; prim_checked=972; ctrl_series=4; max_diff=4.44e-16)`.
+
+## Corrections after review
+
+*Review round REV-2026-12-10-06, 2026-12-10, by a language model (Claude) in the main session. Not human-checked.*
+
+- **Checked at source (live cBioPortal, 2026-12-10), all correct:**
+  - `allSampleCount = 348`; `cna` and `sequenced` lists `281`;
+  - AJCC stage IV `61`, of which `39` have distant recurrence `Yes` (both excluded as stated);
+  - `CMS1 = 43` of 348.
+- **Recomputed from the PSV draws:**
+  - null means `0.8429` (CMS1) and `0.6137` (CMS4), correct;
+  - CMS1 rank `2/201`, correct;
+  - CMS4 rank `91/201` is also correct: one random draw ties the curated value exactly (`0.625454…`). With the rounded `0.6255` it looks like `90`.
+- **Honest reading:**
+  - the curated DNA panel beats matched random panels for CMS1 (`p = 0.010`), but random panels still reproduce `84 %` of the gain;
+  - for CMS4 the curated panel is not distinguishable from random (`p = 0.45`);
+  - for M0 distant recurrence, omics do not beat clinical stage.
+- **Not re-run:** the model fits, the bootstrap and the conformal part.
