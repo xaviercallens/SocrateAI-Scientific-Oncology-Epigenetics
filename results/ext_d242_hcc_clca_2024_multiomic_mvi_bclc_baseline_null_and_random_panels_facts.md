@@ -158,3 +158,19 @@ On hcc_clca_2024 (n=494/239), RNA-seq recovers HCC MVI/BCLC signal (Chen et al. 
 ## Exploratory
 
 All outputs in `ext_d242_hcc_clca_2024_multiomic_mvi_bclc_baseline_null_and_random_panels_results.json`, `ext_d242_hcc_clca_2024_multiomic_mvi_bclc_baseline_null_and_random_panels_summary.psv`, and `ext_d242_hcc_clca_2024_multiomic_mvi_bclc_baseline_null_and_random_panels_facts.md` (under `results/`) are `not human-checked` exploratory research artifacts on live `hcc_clca_2024` (`cpu_only`, runtime `47.7s`). Zero clinical, diagnostic, prognostic, or therapeutic claims; zero NHANES; `0/48` CCLE drugs; zero touch of `bll_target_gdc`, `coadread_dfci_2016`, `ccrcc_sjuh_2023`, `msk_met_2021`, `D234`/`D235` cohorts, GeoMx, or EPIC methylation (`04-2`); zero `OrgaSim-Topo` geometry (`10-3`); zero new Lean module (`65` modules on `origin/main`). Embedded verifier (`102` lines `<= 115`, sha256 `589563435b4e1690...`) receipts: live `VERIFIER: PASS (live_hcc_clca_2024; n=494; tpm=239; psv=1704; prim_checked=904; ctrl_series=4; max_diff=3.33e-16)`; offline `VERIFIER: PASS (offline_verified; n=494; tpm=239; psv=1704; prim_checked=904; ctrl_series=4; max_diff=3.33e-16)`.
+
+## Corrections after review
+
+*Review round REV-2026-12-10-06, 2026-12-10, by a language model (Claude) in the main session. Not human-checked.*
+
+- **Checked at source (live cBioPortal, 2026-12-10), all correct:**
+  - `allSampleCount = 494`, `tpm` list `239`;
+  - `MVI`: `M1 154 + M2 127 = 281` of `484` (10 missing), and `130` of `238` among the TPM samples;
+  - `BCLC`: `C = 283` of `494`, and `130` of `239` among the TPM samples;
+  - `CIRRHOSIS_OR_FIBROSIS`: 230 / 207 / 57.
+- **Recomputed from the PSV draws, all correct:** random-panel null means `0.6389` (MVI) and `0.6230` (BCLC); ranks `68/201` and `33/201`; shares `89.0 %` and `76.5 %`.
+- **Correction: the gain "over clinical" is inflated by a below-chance baseline.**
+  - `Plain_Clinical` scores below 0.5 on half B: `0.4885` (MVI) and `0.4132` (BCLC), with a half-A inner-CV AUROC of `0.2523` for BCLC. That is anti-learning in a small sample, not information.
+  - The gain over chance is `+0.164` (MVI, `0.6638`) and `+0.207` (BCLC, `0.7066`), not `+0.175` and `+0.293`.
+- **Honest reading:** expression carries MVI and BCLC information. The curated HCC genes do not beat matched random genes (`p = 0.34` and `0.16`; random panels reproduce 89 % and 77 % of the gain). So the signal is broad, not specific to the curated genes. Fusion with mutations adds nothing.
+- **Not re-run:** the model fits, the bootstrap and the conformal part.
