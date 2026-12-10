@@ -3006,3 +3006,17 @@ Written by a language model (Claude), on the owner's word « Test d'abord l'hypo
   `python3 -I -B sim/run_d234_phase2.py --run-registered --repro-passed --confirm-owner-authorized-holdout --out-json OUT.json`
   The owner's merge of this pull request replaces the authorisation given for the first script. The result is reported whatever it is, under the verdict rules of the preregistration, with the cohorts and fallbacks in the order they finish.
 - **Point for the owner, not changed here.** `ccrcc_sjuh_2023` returns only `12` mutated genes in the cBioPortal mutation fetch, so its panel has `12` genes, not `30`. The script runs on it (checked on synthetic data of that shape). The registered design says "30-gene panel"; the owner may want to note this before the result is read.
+
+## D234: panel size in `ccrcc_sjuh_2023` is 12 genes, not 30; recorded before any outcome is read (2026-12-10)
+Written by a language model (Claude), on the owner's request to note the gap. No test statistic of the three phase-2 cohorts has been seen. The second registered run (script sha256 `b2d3dd31…`, started 2026-12-10 19:59 UTC) was running when this was written.
+- **Observation.** In a diagnostic run that fetched the cohorts and computed graph structures only, `ccrcc_sjuh_2023` returned `943` sequenced patients and `12` genes with mutations in the cBioPortal fetch. The other cohorts were not affected by this.
+- **What the script does with it (read from `sim/run_d234_phase2.py`, not changed).**
+  - The panel is "the top 30 most frequently altered genes on half A, or all of them if fewer" (`_select_top30_panel_on_half_a`). Here the panel is therefore all `12` genes, so the panel is not selected.
+  - P1 and P3 run on this `12`-gene panel. The registered design says "30-gene panel"; for this cohort that is a smaller panel, with a smaller graph (`66` possible edges instead of `435`).
+  - P2c (curated panel against matched random panels) needs at least `30` donor genes outside the panel and is recorded as `SKIPPED_INSUFFICIENT_DONOR_GENES` for this cohort. P2 is descriptive, so no registered criterion is affected.
+  - The P3 target counts non-synonymous mutations outside the panel; with every mutated gene in the panel, it is built from the remaining mutation count only.
+- **Rule for reading the result, fixed now.**
+  1. The result of `ccrcc_sjuh_2023` is reported as obtained, and labelled "panel of 12 genes, not 30".
+  2. It stays in the registered family (P1 and P3 over three cohorts, Benjamini-Hochberg) exactly as registered; nothing is dropped, replaced or re-run.
+  3. A reading that depends on this cohort alone is stated as such, with the other two cohorts shown beside it.
+  4. If the count of genes in the fetch is different from `12` in the registered run, the log line `fetched` and the cohort's `n_genes` field give the true value, and that value replaces `12` in this entry's reading.
