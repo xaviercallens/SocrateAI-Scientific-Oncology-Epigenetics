@@ -113,3 +113,19 @@ In `mbn_mdacc_2013`, mutation modeling recovers mature B-cell genetics (Reddy 20
 ## Exploratory
 
 All outputs in `ext_d244_mbn_mdacc_2013_multicenter_inductive_vs_transductive_bcell_transfer_results.json`, `ext_d244_mbn_mdacc_2013_multicenter_inductive_vs_transductive_bcell_transfer_summary.psv`, and `ext_d244_mbn_mdacc_2013_multicenter_inductive_vs_transductive_bcell_transfer_facts.md` (under `results/`) are `not human-checked` exploratory research artifacts on `mbn_mdacc_2013` (`cpu_only`, runtime `242.00s`). Multiplicity corrections (`BH-FDR`) are applied within each explicit test family (`q_bh5` in Part A, `q_bh6` in Part B, `q_bh` across 4 tasks in Part C), and uncorrected `p_boot`/`p_emp` values are reported beside them. Zero clinical, diagnostic, prognostic, therapeutic, or dosing claims; zero NHANES; `0/48` CCLE drugs; zero GeoMx, EPIC methylation, `OrgaSim-Topo` geometry, or `04-2` excluded cohorts; zero new Lean modules (`65` on `origin/main`). Verifier receipts: live `VERIFIER: PASS (live_mbn_mdacc_2013; dual=752; unmc=341; ext=200; psv=1265; prim_checked=465; ctrl_series=4; max_diff=3.33e-16)`; offline `VERIFIER: PASS (offline_verified; dual=752; unmc=341; ext=200; psv=1265; prim_checked=465; ctrl_series=4; max_diff=3.33e-16)`.
+
+## Corrections after review
+
+*Review round REV-2026-12-10-06, 2026-12-10, by a language model (Claude) in the main session. Not human-checked.*
+
+- **Checked at source (live cBioPortal, 2026-12-10), all correct:**
+  - `allSampleCount = 760`; `log2CNA` `752`; `sequenced` `755`; intersection `752`;
+  - entities among them: FL 199, MCL 196, DLBCL 146, Burkitt 108, CLL/SLL 45, MZL 24, HGBL NOS 21, HGBL-DH 13;
+  - institutes: UNMC 522, Calgary 71, MDACC 64, BWH 54, MtSinai 23, PAH 18.
+- **Recomputed from the PSV draws, all correct:**
+  - null means `0.6627`, `0.7057`, `0.6545` and `0.7719`;
+  - shares `40.9 %` (mutations) and `89.3 %` (log2CNA), recomputed from `0.8977` and `0.7304`.
+- **Honest reading:**
+  - entity recovery from mutations is real and beats random panels (`1/201`); copy number is mostly generic (`89 %` and `96 %` of the gain reproduced by random panels);
+  - the cross-institute part cannot separate institute from entity or preservation: each external centre gave one entity. The writer says so; `-0.0202` for transductive scaling is a statement about this split only.
+- **Not re-run:** the model fits, the bootstrap and the conformal part.
