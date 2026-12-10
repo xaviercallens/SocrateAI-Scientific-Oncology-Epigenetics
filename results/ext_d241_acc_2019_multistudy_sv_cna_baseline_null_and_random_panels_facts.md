@@ -122,3 +122,14 @@ On `acc_2019` (`n=924`/`n=896`), `Curated_30` trails random panels on `MYB/MYBL1
 ## Exploratory
 
 All outputs in `ext_d241_acc_2019_multistudy_sv_cna_baseline_null_and_random_panels.json`, `ext_d241_acc_2019_multistudy_sv_cna_baseline_null_and_random_panels_summary.psv`, and `ext_d241_acc_2019_multistudy_sv_cna_baseline_null_and_random_panels_facts.md` (under `results/`) are `not human-checked` exploratory research artifacts on `acc_2019` (`cpu_only`, runtime `272.80s`). Zero clinical, diagnostic, prognostic, therapeutic, or dosing claims; zero NHANES; `0/48` CCLE drug overlap (`23-3`); zero GeoMx (`05-3`); zero 3rd EPIC methylation cohort (`06-1`); zero Lean `#66` (`65` modules on `origin/main` after `D225`); zero `OrgaSim-Topo` geometry (`10-3`); zero overlap with `D234`/`D235` (`0/4,675` held-out overlap, `11-2`); and zero mechanistic citation of the running `#316` blend test (`06-4`). Verifier receipts: live `VERIFIER: PASS (live_acc_2019; dedup=924; tmb_n=896; fga_n=154; psv=1623; prim_checked=623; ctrl_series=5; max_diff=1.11e-16)`; offline `VERIFIER: PASS (offline_verified; dedup=924; tmb_n=896; fga_n=154; psv=1623; prim_checked=623; ctrl_series=5; max_diff=1.11e-16)`.
+
+## Corrections after review
+
+Round `REV-2026-12-10-03`, written by a language model (Claude), not human-checked.
+
+- **Checked at source, correct.** Live cBioPortal `acc_2019`: `1049` samples from `1045` patients; the CNA list holds `928`.
+- **Honest reading.**
+  - The curated panel does worse than random panels on the `MYB/MYBL1` rearrangement (share `136 %`).
+  - Its tumour-mutational-burden (TMB) result is partly circular, because the mutations in the panel are counted in TMB. The package discloses this.
+  - Across studies, interval coverage fails in `3/5` and `4/5` leave-one-study-out arms, so the models do not transfer between the pooled studies.
+- **Not re-run:** the fits, the bootstrap and the 200 panels.
