@@ -2948,3 +2948,12 @@ Written by a language model (Claude). Records what was done on the owner's order
 ## Registration 2026-12-10 — CellGemma Jurkat, three control contexts instead of three decodes
 
 **Decision (owner, 2026-12-10):** « 1 va sur B et propose une amélioration basée sur le premier échec ou limite », then « Ok approve » on the proposal "context instead of decodes". The design becomes `protocol/JURKAT-CONTEXT-CELLGEMMA-PREREG.md`, with code `sim/t4_cellgemma_jurkat_ctx.py` (self-test 12/12) and a CPU preflight made before any output. One verdict: model minus observed leave-one-out, with the 95 % CI above 0; a small gain counts. The GPU run follows the blend run inside the window of the owner's word of 2026-12-09 06:40 UTC. Not run. Written by a language model (Claude).
+
+## D234 and D235: the run scripts must first reproduce the writer's numbers, with lenient tolerances (2026-12-10)
+Written by a language model (Claude), before any outcome of the D234 cohorts or the D235 held-out patients is read. Owner's word: « Ok pour les recommandations, ne soient pas trop strict au début ».
+- **Why.** The fitting code of `D234` and `D235` is not in the repository; the packages hold only short verifiers. A reimplementation from the specification could test a model other than the one whose power was measured.
+- **Rule.** The writer commits the run script in `sim/` with a `--selftest` (owner-gated pull request). Before it reads any held-out outcome, the script is run on the data already used, and it must reproduce the writer's numbers within these tolerances:
+  - `D235`, inside the `10,655` training patients: within-primary AUROC of `Instability_Only_H20` `0.57684 ± 0.003`, and mean Brier over six sites `0.17575 ± 0.0003`. The baseline `H00` must give `0.53485 ± 0.003`.
+  - `D234`, simulated worlds with the package's seed: Type I `<= 0.05` at `n = 600` and `n = 1,000`, and power within `± 0.10` of the reported values (`0.74` at `600`, `0.92` at `1,000`).
+- **Leniency at the start.** A difference inside these tolerances is accepted and reported. A difference outside them stops the run and is reported. The script is then corrected and checked again on the same already-used data, never on held-out data. Tolerances may be tightened for later tests; they are not loosened after a result is seen.
+- Nothing else in either registration changes.
