@@ -2940,3 +2940,7 @@ Written by a language model (Claude). Records what was done on the owner's order
   - Floor `1,000 MiB`; frozen rules and code checked by sha256 in `launch.sh`.
   - HiveMind stays stopped. The GPU was empty at the start.
 - **Infrastructure on the VM.** `gpu_resume_after_boot.sh` now resumes the blend chain after a reboot while `BLEND_GO` exists and the chain has not finished. The hourly backup `vm_backup.sh` named the folder `blend_prior` instead of `blend_prior_a0dc05a` and would have archived nothing; this is corrected. The previous versions are kept as `*.before_blend`.
+
+## Registration 2026-12-10 — OrgaSim-Topo phase 2 (D234) and OrgaGemma v5 held-out test (D235)
+
+**Decision (owner, 2026-12-10):** « 2 va B enregistre les 2 même un faible gain est bon car on fera évoluer. Comme par d235 ». The two proposals become `protocol/ORGASIM-TOPO-PHASE2-PREREG.md` (spec sha256 `22cc2dcc…`) and `protocol/ORGAGEMMA-V5-HOLDOUT-PREREG.md` (spec sha256 `9c0f3715…`), each with the frozen specification copied byte for byte from the merged package and verified by its hash. No outcome of the three phase-2 cohorts or of the 4,675 held-out patients has been read. A pass is any gain whose interval excludes zero (owner's word: a small gain is welcome). Run scripts with `--selftest` will be committed, and their sha256 recorded here, before the runs; neither run needs the GPU. Written by a language model (Claude).
