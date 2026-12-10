@@ -2958,6 +2958,23 @@ Written by a language model (Claude), before any outcome of the D234 cohorts or 
 - **Leniency at the start.** A difference inside these tolerances is accepted and reported. A difference outside them stops the run and is reported. The script is then corrected and checked again on the same already-used data, never on held-out data. Tolerances may be tightened for later tests; they are not loosened after a result is seen.
 - Nothing else in either registration changes.
 
+## D234 and D235: run scripts fixed by sha256, reproduction passed (2026-12-10)
+Written by a language model (Claude), before any held-out outcome or phase-2 cohort is read. This applies the rule of 2026-12-10 ("the run scripts must first reproduce the writer's numbers, with lenient tolerances").
+- **Scripts** (pull request `#368`, branch `feat/d234-d235-registered-run-scripts` at `c34eff1`):
+  - `sim/run_d234_phase2.py`, sha256 `81a08ebf4c796a89c3dee1ab902b0372937d99aa834aa0c873b7697b0c013191`;
+  - `sim/run_d235_holdout.py`, sha256 `99c145303dc454b3c778fa401c7b6783907b77cb90a69ba79a067976592c6f92`.
+- **Reproduction, re-run by the main session** (`python3 -I -B`, 2026-12-10):
+  - self-tests `16/16` and `11/11`;
+  - `--reproduce-only` `PASS` for both.
+    - `D235`: AUROC `0.576843`, Brier `0.175755`, `H00` `0.534846`, all within tolerance and identical to the package. `7,764` held-out identifiers were skipped before any outcome column was read.
+    - `D234`: Type I `0.030` and `0.020`; power `0.740` and `0.915`.
+- **Run.**
+  - Once `#368` is merged, the main session checks both sha256 against `main` and runs each test once on CPU:
+    - `python3 -I -B sim/run_d234_phase2.py --run-registered --repro-passed --confirm-owner-authorized-holdout`
+    - `python3 -I -B sim/run_d235_holdout.py --run-holdout --confirm-owner-authorized-holdout`
+  - The owner flag in these commands stands for the owner's merge of `#368` and of this entry.
+  - Each result is reported whatever it is, under the verdict rules of `protocol/ORGASIM-TOPO-PHASE2-PREREG.md` and `protocol/ORGAGEMMA-V5-HOLDOUT-PREREG.md`.
+
 ## Blend prior: pre-specified secondary on the two Jurkat runs (2026-12-10)
 Written by a language model (Claude) on the owner's word « Interprète les résultats et continuer » (2026-12-10), after the K562 blend test passed (`+0.0067`, CI `[+0.0039, +0.0095]`, results PR `#370`). Written before any blend is computed on Jurkat, and before any output of the context run is read.
 - **Rule, unchanged from the K562 test.** `blend = 0.9 × observed leave-one-out mean + 0.1 × model`. The gain is, per knockdown, `r(blend) − r(leave-one-out mean)` in Pearson r against the measured Jurkat effects. PASS if the mean is at least `+0.0035` and the 95 % bootstrap lower bound is above 0. The weight is the registered `w = 0.1`, **not** the `w = 0.3` seen afterwards on K562.
