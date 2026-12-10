@@ -160,3 +160,19 @@ In `mbl_dkfz_2017`, Clin+Mut recovers Northcott (2017) subgroups over clinical b
 ## Exploratory
 
 All outputs in `ext_d245_mbl_dkfz_2017_multicenter_wgs_sv_subgroup_and_conformal_age_results.json`, `ext_d245_mbl_dkfz_2017_multicenter_wgs_sv_subgroup_and_conformal_age_summary.psv`, and `ext_d245_mbl_dkfz_2017_multicenter_wgs_sv_subgroup_and_conformal_age_facts.md` (under `results/`) are `not human-checked` exploratory research artifacts on `mbl_dkfz_2017` (`cpu_only`, runtime `170.31s`). Multiplicity corrections (`BH-FDR`) are applied within each explicit test family (`q_bh4`/`q_bh2` in Part A, `q_bh5` per scope in Part B, `q_bh` across 3 tasks in Part C, `q_bh` per scope in Part D), and uncorrected `p_boot`/`p_emp` values are reported beside them. Zero clinical, diagnostic, prognostic, or therapeutic claims; zero NHANES; `0/48` CCLE drugs; zero GeoMx, EPIC methylation, `OrgaSim-Topo` geometry, or `04-2` excluded cohorts; zero new Lean modules (`65` on `origin/main`). Verifier receipts: live `VERIFIER: PASS (live_mbl_dkfz_2017; n=491; sv_rows=19; age_n=476; psv=1534; prim_checked=934; ctrl_series=3; max_diff=2.22e-16)`; offline `VERIFIER: PASS (offline_verified; n=491; sv_rows=19; age_n=476; psv=1534; prim_checked=934; ctrl_series=3; max_diff=2.22e-16)`.
+
+## Corrections after review
+
+*Review round REV-2026-12-10-06, 2026-12-10, by a language model (Claude) in the main session. Not human-checked.*
+
+- **Checked at source (live cBioPortal, 2026-12-10), all correct:**
+  - `allSampleCount = 491`;
+  - subgroups: Group 4 193, SHH 131, Group 3 131, WNT 36;
+  - centres: ICGC 258, MAGIC 112, Broad 84, PCGP 37; WGS 390, WES 101;
+  - `GUESSED_PLOIDY`: `2 = 199` and `>= 3 = 175` (120 + 24 + 16 + 14 + 1); `AGE` present for `476`.
+- **Recomputed from the PSV draws, all correct:** null means `0.5193`, `0.5175` and `0.5060`; shares `5.8 %`, `5.4 %` and `1.9 %`.
+- **Correction: below-chance baselines in the transfer tasks.** On the transfer tasks the clinical baseline scores below chance (`0.4635` ICGC to external, `0.3564` WGS to WES). Gains "over clinical" there should be read against `0.5`.
+- **Honest reading:**
+  - the curated 21-gene panel beats frequency-matched random panels clearly (`1/201` in all three settings). The writer notes that canonical drivers fill the top of the mutation-rate tail, so the match is imperfect;
+  - the WGS-to-WES transductive lift (`+0.070`) comes from target SD rescaling. It is a platform-coverage effect (`TERT` promoter `0/101` on WES), not biology.
+- **Not re-run:** the model fits, the bootstrap and the conformal part.
