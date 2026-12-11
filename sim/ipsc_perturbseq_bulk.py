@@ -25,6 +25,7 @@ import hashlib
 import io
 import json
 import os
+import re
 import sys
 import tempfile
 
@@ -35,6 +36,11 @@ N_CONTROLS = 80
 CELLS_PER_CONTROL = 3
 SEED = 20261216
 NT_PREFIX = "NonTarget"
+
+
+def norm_id(cell_id: str) -> str:
+    """Metadata ids read 'PC-P1-D3_I1_BARCODE-1', the count file header 'P1_I1_BARCODE-1': same cells, same counts per inlet."""
+    return re.sub(r"^PC-(P\d+)-D\d+_", r"\1_", cell_id.strip('"'))
 
 
 def read_meta(path: str):
@@ -50,9 +56,9 @@ def read_meta(path: str):
             if g == "unassigned":
                 continue
             if g.startswith(NT_PREFIX + "_"):
-                out[f[ci]] = (f[bi], None, True)
+                out[norm_id(f[ci])] = (f[bi], None, True)
             else:
-                out[f[ci]] = (f[bi], g.rsplit("_", 1)[0].upper(), False)
+                out[norm_id(f[ci])] = (f[bi], g.rsplit("_", 1)[0].upper(), False)
     return out
 
 
@@ -80,6 +86,9 @@ def build(rna_path: str, meta_path: str, out_dir: str, decoder_genes: list[str])
             else:
                 grp[i] = tname.setdefault(m[1], len(tname) + 1)
         T = len(tname) + 1
+        matched = int((grp >= 0).sum())
+        if matched < 0.98 * len(meta):
+            raise SystemExit(f"only {matched} of {len(meta)} assigned metadata cells found in the count file header: ids do not match")
         n_g = np.bincount(grp[grp >= 0], minlength=T).astype(np.float64)
         if n_g[0] == 0:
             raise SystemExit("no non-targeting cell found in the metadata")
@@ -158,6 +167,7 @@ def selftest() -> int:
     ng, ncell = 30, 400
     genes = [f"G{i}" for i in range(ng)] + ["G3"]  # one duplicated symbol, merged by sum
     cells = [f"P1_I{1 + i % 4}_{i:06d}-1" for i in range(ncell)]
+    mcells = [c.replace("P1_", "PC-P1-D3_", 1) for c in cells]  # metadata spelling
     call = []
     for i in range(ncell):
         call.append("unassigned" if i % 10 == 0 else ("NonTarget_AAAA" if i % 4 == 0 else f"{'ABC'[i % 3]}1_GGGG{i % 2}"))
@@ -172,7 +182,7 @@ def selftest() -> int:
                 fh.write(f'"ENSG{gi:05d}:{g}:Gene-Expression",' + ",".join(str(int(x)) for x in M[gi]) + "\n")
         with open(mp, "w") as fh:
             fh.write("Cell_ID\tBatch\tGuide_Call\tCell_Line\n")
-            for c, b, g in zip(cells, batch, call):
+            for c, b, g in zip(mcells, batch, call):
                 fh.write(f"{c}\t{b}\t{g}\tl_1\n")
         info = build(rp, mp, od, [f"G{i}" for i in range(ng)])
         z = np.load(os.path.join(od, "ipsc_t_bulk.npz"))
@@ -190,6 +200,14 @@ def selftest() -> int:
         ok.append(("mean counts per cell of a target (merged G3)", abs(z["X"][tg.index("A1"), list(map(str, z["genes"])).index("G3")] - mean_a[g3].sum()) < 1e-9))
         cj = json.load(open(os.path.join(od, "ipsc_t_controls.json")))["ipsc_t"]
         ok.append(("80 controls over decoder genes", len(cj["cells"]) == N_CONTROLS and len(cj["cells"][0]["expression"]) == ng))
+        try:  # ids that do not match at all
+            with gzip.open(rp, "wt") as fh:
+                fh.write("," + ",".join(f"X_{c}" for c in cells) + "\n")
+                fh.write('"ENSG0:G0:Gene-Expression",' + ",".join("1" for _ in cells) + "\n")
+            build(rp, mp, od, ["G0"])
+            ok.append(("unmatched ids refused", False))
+        except SystemExit:
+            ok.append(("unmatched ids refused", True))
         try:
             with gzip.open(rp, "wt") as fh:
                 fh.write("," + ",".join(cells[:-1]) + "\n")
