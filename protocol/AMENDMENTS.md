@@ -3043,3 +3043,8 @@ Written by a language model (Claude). Follows the draft pre-registration `protoc
 - **Script fixed:** `sim/ipsc_perturbseq_bulk.py` sha256 `f75345c69553b337d1780bd54c3f9d2c8cad49ebb52ba7830f3035643ddde3f9`.
 - **Build (CPU, about 4 to 6 hours, started 2026-12-11 from a frozen copy of the file above):** `python3 -I -B ipsc_perturbseq_bulk.py --build --rna TargetedScreen_RNA-UMI-Counts.csv.gz --meta TargetedScreen_Cell-Metadata.tsv.gz --out-dir out --decoder-genes vcc_genes.txt`; inputs: RNA file md5 `f0d613b1ea8147425501baddba034158` (verified), decoder genes = the 18,080 keys of `decoders/vcc/mean_delta_global.json`.
 - **Next record, before the model run:** the shas of the bulk and controls files, the run script sha256 and its `--plan` output.
+
+## iPSC blend test: run script fixed by sha256 (2026-12-11)
+Written by a language model (Claude). Derived from `sim/t4_cellgemma_cd4.py` (merged, run in progress) by name and constant changes only: decoder `vcc`, tag `ipsc-blend-v1`, seed base 20261216, environment `IPSC_BULK` and `IPSC_CONTROLS`, row ids `IPSC_nnn_SYMBOL_c0`; the one rule change is the one written in the draft pre-registration: **evaluation set = min(150, floor(0.6 x eligible)), bank = the next up to 180** (`EVAL_FRAC = 0.6`). The Jurkat context module's decoder name is set to `vcc` by one assignment (`jc.DEC = DEC`).
+- **Script:** `sim/t4_cellgemma_ipsc.py` sha256 `c5ade3408dce73146e7efea3f3c70c804f3f9410cbde8875a29f7deb0b6e9075`; stand-in self-test 10/10 on the T4 VM (CPU, no weights).
+- **Still to record, before any model call:** sha256 of `ipsc_t_bulk.npz` and `ipsc_t_controls.json` (build running), the `--plan` output (number eligible, evaluation and bank sizes), and the run command.
