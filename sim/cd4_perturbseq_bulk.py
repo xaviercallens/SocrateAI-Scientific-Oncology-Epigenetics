@@ -135,14 +135,20 @@ def build(lane_dir: str, out_dir: str, decoder_genes: list[str], files: list[str
             m = f["matrix"]
             ft = np.array([x.decode() for x in m["features"]["feature_type"][:]])
             nm = np.array([x.decode() for x in m["features"]["name"][:]])
+            fid = np.array([x.decode() for x in m["features"]["id"][:]])
             ng = int((ft == "Gene Expression").sum())
             assert (ft[:ng] == "Gene Expression").all() and (ft[ng:] == "CRISPR Guide Capture").all(), "unexpected feature layout"
+            perm = None
             if genes is None:
-                genes = list(nm[:ng])
+                genes, gene_ids = list(nm[:ng]), list(fid[:ng])
                 X = np.zeros((0, ng))
                 ref = np.zeros(ng)
-            elif list(nm[:ng]) != genes:
-                raise SystemExit(f"{fn}: gene list differs from the first lane")
+            elif list(fid[:ng]) != gene_ids:
+                # same genes in another order (the R2 lanes): map each gene to its place in the first lane, by id
+                pos_ref = {g: i for i, g in enumerate(gene_ids)}
+                if len(set(fid[:ng])) != ng or set(fid[:ng]) != set(gene_ids):
+                    raise SystemExit(f"{fn}: gene ids differ from the first lane (not only their order)")
+                perm = np.array([pos_ref[g] for g in fid[:ng]], dtype=np.int64)
             gt = np.empty(len(nm) - ng, dtype=np.int64)
             for i, g in enumerate(nm[ng:]):
                 t = g.rsplit("-", 1)[0].upper()
@@ -166,7 +172,8 @@ def build(lane_dir: str, out_dir: str, decoder_genes: list[str], files: list[str
                 isg = r_ < ng
                 cs = np.concatenate([[0], np.cumsum(isg)])
                 cg = np.concatenate([[0], np.cumsum(~isg)])
-                Gc = sp.csr_matrix((d_[isg], r_[isg], cs[ip]), shape=(c1 - c0, ng))  # cells x genes
+                ri = r_[isg] if perm is None else perm[r_[isg]]
+                Gc = sp.csr_matrix((d_[isg], ri, cs[ip]), shape=(c1 - c0, ng))  # cells x genes, first-lane gene order
                 Gd = sp.csc_matrix((d_[~isg], r_[~isg] - ng, cg[ip]), shape=(nfeat - ng, c1 - c0))  # guides x cells
                 tgt = assign(Gd, gt)
                 ok = np.nonzero(tgt >= 0)[0]
@@ -230,7 +237,7 @@ def build(lane_dir: str, out_dir: str, decoder_genes: list[str], files: list[str
 
 # --------------------------------------------------------------------------- self-test
 
-def _synthetic_lane(path: str, rng, ng: int = 40, tg=("AAA", "BBB", "CCC"), ncell: int = 600, dup: bool = False) -> None:
+def _synthetic_lane(path: str, rng, ng: int = 40, tg=("AAA", "BBB", "CCC"), ncell: int = 600, dup: bool = False, shuffle: bool = False) -> None:
     import h5py
     import scipy.sparse as sp
 
@@ -263,6 +270,10 @@ def _synthetic_lane(path: str, rng, ng: int = 40, tg=("AAA", "BBB", "CCC"), ncel
         for r, v in col.items():
             if v:
                 rows.append(r); cc.append(c); dd.append(v)
+    gperm = np.arange(ng)
+    if shuffle:
+        gperm = np.random.default_rng(7).permutation(ng)
+        rows = [int(gperm[r]) if r < ng else r for r in rows]
     M = sp.csc_matrix((dd, (rows, cc)), shape=(nf, ncell), dtype=np.int32)
     with h5py.File(path, "w") as f:
         m = f.create_group("matrix")
@@ -272,8 +283,15 @@ def _synthetic_lane(path: str, rng, ng: int = 40, tg=("AAA", "BBB", "CCC"), ncel
         m.create_dataset("shape", data=np.array([nf, ncell], dtype=np.int32))
         fe = m.create_group("features")
         nm = [f"G{i}" for i in range(ng)] + guides
+        ids = [f"ID{i}" for i in range(ng)] + guides
         if dup:
             nm[1] = "G0"
+        if shuffle:
+            nm2, id2 = list(nm), list(ids)
+            for i in range(ng):
+                nm2[int(gperm[i])], id2[int(gperm[i])] = nm[i], ids[i]
+            nm, ids = nm2, id2
+        fe.create_dataset("id", data=np.array(ids, dtype="S17"))
         fe.create_dataset("name", data=np.array(nm, dtype="S17"))
         fe.create_dataset("feature_type", data=np.array(["Gene Expression"] * ng + ["CRISPR Guide Capture"] * len(guides), dtype="S20"))
     np.save(path + ".truth.npy", np.array(truth))
@@ -320,6 +338,19 @@ def selftest() -> int:
         ck("a duplicated gene symbol is merged into one column (39 genes, G0 about twice the others)",
            len(z3["genes"]) == 39 and 1.6 < float(z3["X"][:, 0].mean()) / float(z3["X"][:, 1:].mean()) < 2.4,
            (len(z3["genes"]), float(z3["X"][:, 0].mean()), float(z3["X"][:, 1:].mean())))
+        # same genes in another order (the R2 lanes of the real series) give the same bulk file
+        l3, l4 = os.path.join(td, "lanes3"), os.path.join(td, "lanes4")
+        os.makedirs(l3)
+        os.makedirs(l4)
+        _synthetic_lane(os.path.join(l3, "GSM1_x_D1_Rest_sample_filtered_feature_bc_matrix.h5"), np.random.default_rng(5))
+        _synthetic_lane(os.path.join(l3, "GSM2_x_D1_Rest_sample_filtered_feature_bc_matrix.h5"), np.random.default_rng(6))
+        _synthetic_lane(os.path.join(l4, "GSM1_x_D1_Rest_sample_filtered_feature_bc_matrix.h5"), np.random.default_rng(5))
+        _synthetic_lane(os.path.join(l4, "GSM2_x_D1_Rest_sample_filtered_feature_bc_matrix.h5"), np.random.default_rng(6), shuffle=True)
+        build(l3, os.path.join(td, "o3"), dg)
+        build(l4, os.path.join(td, "o4"), dg)
+        za, zb = (np.load(os.path.join(td, o, "cd4_rest_bulk.npz"), allow_pickle=False) for o in ("o3", "o4"))
+        ck("a lane with the genes in another order gives the same bulk file (matched by gene id)",
+           np.allclose(za["X"], zb["X"]) and list(za["genes"]) == list(zb["genes"]) and (za["n_cells"] == zb["n_cells"]).all())
     print(f"CD4 BULK SELF-TEST: {sum(ok)}/{len(ok)} pass")
     return 0 if all(ok) else 1
 
