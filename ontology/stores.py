@@ -7,7 +7,9 @@
     CHROMA_PY -I ontology/stores.py chroma-index        # needs the chromadb package (AutoevolveAI venv has it)
     CHROMA_PY -I ontology/stores.py search "query" [-k 5]
     CHROMA_PY -I ontology/stores.py chroma-check        # retrieval sanity queries
-with CHROMA_PY=/home/xavkal/AutoevolveAI/.venv/bin/python
+    CHROMA_PY -I ontology/stores.py chroma-index-docs BUNDLE_DIR   # result-text sections of an open bundle (ontology/open_bundle.py)
+    CHROMA_PY -I ontology/stores.py search-docs "query" [-k 5]
+with CHROMA_PY=/home/xavkal/xdev/AutoevolveAI/.venv/bin/python
 
 Rules: the Redis server is shared (other projects, ~390k keys, no password). This module uses only DB 9 and the
 prefix "oncograph:", refuses to load if DB 9 holds foreign keys, never calls FLUSHDB/FLUSHALL. Redis client is a
@@ -160,6 +162,33 @@ def chroma_index():
     print(f"indexed {len(ids)} texts in {CHROMA_DIR}/{COLLECTION}")
 
 
+DOCS_COLLECTION = "oncograph_docs_v1"
+
+
+def chroma_index_docs(bundle_dir):
+    """Index the result-text sections of an open bundle (ontology/open_bundle.py build DIR) into a second collection."""
+    import chromadb, json
+    rows = [json.loads(l) for l in open(os.path.join(bundle_dir, "docs.jsonl"), encoding="utf-8")]
+    cl = chromadb.PersistentClient(path=CHROMA_DIR)
+    try: cl.delete_collection(DOCS_COLLECTION)
+    except Exception: pass
+    col = cl.create_collection(DOCS_COLLECTION, metadata={"hnsw:space": "cosine", "embedding": "chroma default all-MiniLM-L6-v2 (local ONNX)"})
+    for i in range(0, len(rows), 128):
+        b = rows[i:i + 128]
+        col.add(ids=[r["doc_id"] for r in b], documents=[r["text"] for r in b],
+                metadatas=[{"source": r["source"], "section": r["section"][:120], "sha256": r["sha256"]} for r in b])
+    print(f"indexed {len(rows)} sections in {CHROMA_DIR}/{DOCS_COLLECTION}")
+
+
+def search_docs(q, k=5):
+    import chromadb
+    col = chromadb.PersistentClient(path=CHROMA_DIR).get_collection(DOCS_COLLECTION)
+    r = col.query(query_texts=[q], n_results=k)
+    for i, d, m, dist in zip(r["ids"][0], r["documents"][0], r["metadatas"][0], r["distances"][0]):
+        print(f"{dist:.3f}  {i}  [{m['section']}]\n      {d[:220].replace(chr(10), ' ')}")
+    return r["ids"][0]
+
+
 def search(q, k=5, kinds=("claim", "external")):
     import chromadb
     g = og.load()
@@ -211,6 +240,8 @@ def main(a):
     elif c == "chroma-index": chroma_index()
     elif c == "search": show(search(a[2], int(a[a.index("-k") + 1]) if "-k" in a else 5))
     elif c == "chroma-check": return chroma_check()
+    elif c == "chroma-index-docs": chroma_index_docs(a[2])
+    elif c == "search-docs": search_docs(a[2], int(a[a.index("-k") + 1]) if "-k" in a else 5)
     else: print(__doc__); return 2
     return 0
 
