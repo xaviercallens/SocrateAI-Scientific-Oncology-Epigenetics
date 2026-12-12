@@ -40,7 +40,7 @@ Chaque couche a une entrée, une sortie, et un contrôle qui peut la faire écho
 | la trajectoire reste dans le domaine | `inward_u`, `inward_m`, `inward_h` | passe (plus petite coordonnée +0,00057) |
 | la vitesse reste dans ses bornes | `F1_bounds`, `F2_bounds` | passe |
 | à θ = 1, arrivée aux deux états prouvés | `witness_steady` | passe (écarts 1,3e-9 et 6,0e-9) |
-| à θ ≤ 2/3, les deux départs arrivent au même état | `unique_low_writer` | passe (4 valeurs de θ) |
+| à θ ≤ 2/3, les deux départs arrivent au même état | `unique_low_writer` | passe (5 valeurs de θ) |
 
 **Ce que la simulation montre de plus** : deux états d'arrivée à θ = 1,03, 1,00 et 0,97 ; un seul à 0,95 et en dessous. C'est cohérent avec le calcul exact déjà au dépôt (bascule vers θ ≈ 0,9574 et 1,0372, `results/threshold_log.txt`). Dans ce modèle, la mémoire ne tient donc que dans une fenêtre étroite de θ. C'est une propriété de ces équations avec ces constantes, choisies pour l'arithmétique exacte et non pour leur réalisme.
 
