@@ -27,6 +27,8 @@ Research infrastructure. No clinical use, no treatment advice. Drafted 2026-12-0
 ## Current output
 `leak-check`: 0 errors, 0 warnings, 3 notes: #285 is an internal hold-out; D206, D212 and D216 share one evaluation sample (count once).
 
+**Update 2026-12-12** (results of the GPU and statistical tracks entered: CellGemma blend tests on K562, Jurkat, CD4+ and iPSC, D234 phase 2 and its colorectal replication, dual-model test E26): `leak-check` gives 0 errors, 0 warnings, 4 notes. New note: E26 (NHANES 1999-2004 against 2005-2014) is an internal hold-out, not external validation. The D234 replication on SYSUCC and TCGA counts as independent of the DFCI discovery cohort under R1 (`none_known` overlap: no shared identifier found, not proven). The CD4+ and iPSC blend tests are recorded as failed attempts to replicate the K562 blend result.
+
 ## Not done
 - Live Neo4j load (no Docker here; export and Cypher are written but not run against a server).
 - Intake cohorts (`layers/intake/COHORTS.psv`) each get their own study population; overlaps between them are not recorded (treated as unknown for any replication link).
