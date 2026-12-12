@@ -3076,3 +3076,9 @@ Written by a language model (Claude). Companion of `protocol/CELLGEMMA-LATENT-PR
 Written by a language model (Claude). Companion of `protocol/ORGASIM-TOPO-P1-PANEL-NULL-PREREG.md` (draft; registered when merged). Nothing has run.
 - **Script:** `sim/run_d234_p1_panel_null.py` sha256 `42492132279fe452a9273c93334bd4e5e8a748b5918fb3a481cdf443f4b18bad`; offline self-test 6/6; imports `sim/run_d234_phase2.py` unchanged (sha256 `b2d3dd31c1122f42701cd8dc4bb36663aac69a65a974162136c36d1028e7f98b`, checked at start). Timing check on TCGA: observed P1 difference reproduced (0.0340), one random panel scored in about 12 s.
 - **Run command:** `python3 -I -B sim/run_d234_p1_panel_null.py --run --out-json OUT.json`, frozen copy of `main`, one run, CPU, about 80 minutes.
+
+## MAIT / Enterococcus replay of a 2026 paper on its own public RNA-seq: script and run command fixed before it runs (2026-12-12)
+Written by a language model (Claude). Companion of `protocol/MAIT-ENTEROCOCCUS-REPLAY-PREREG.md` (registered by this commit, owner merge confirms). Nothing has run on the real data.
+- **Script:** `sim/mait_enterococcus_replay.py` sha256 `cbe395576565712ae553763df1f4634d9e7598fc86dccfff8072113fcf2af03c`; self-test 5/5 (needs numpy and scipy).
+- **Data:** GEO GSE320009 count matrix sha256 `c71c5c6b397a00f94c29fd986e620a246efd9d92154d40ac98b19c5ac96cd1c3` (checked by the script).
+- **Run command:** `python3 -I -B sim/mait_enterococcus_replay.py --run --counts GSE320009_gene_count_all_samples.txt.gz --out-json OUT.json`; CPU, about one minute; one run, one analysis.
