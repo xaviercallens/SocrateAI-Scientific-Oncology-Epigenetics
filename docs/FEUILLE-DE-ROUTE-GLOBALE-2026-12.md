@@ -1,6 +1,6 @@
 # Feuille de route globale : modèles, topologie, graphe, espace latent, et synergie des trois dépôts (décembre 2026)
 
-*Rédigé le 2026-12-12 par un modèle de langage (Claude), à la demande du propriétaire (Xavier Callens, Socrate AI Lab). Non relu par un humain. Recherche uniquement : aucune recommandation diagnostique ou thérapeutique. Ce document complète `docs/PERSPECTIVE-ET-FEUILLE-DE-ROUTE-2026-12.md`. **Tout ce qui suit la section 1 est une proposition : rien n'y est mesuré, rien n'y est promis.** La section 5 propose un protocole de collecte de données ; elle ne peut être mise en œuvre que par une équipe médicale, avec l'avis d'un comité d'éthique.*
+*Rédigé le 2026-12-12 par un modèle de langage (Claude), à la demande du propriétaire (Xavier Callens, Socrate AI Lab, association loi 1901 indépendante). Non relu par un humain. Recherche uniquement : aucune recommandation diagnostique ou thérapeutique. Ce document complète `docs/PERSPECTIVE-ET-FEUILLE-DE-ROUTE-2026-12.md`. **Tout ce qui suit la section 1 est une proposition : rien n'y est mesuré, rien n'y est promis.** La section 5 propose un protocole de collecte de données ; elle ne peut être mise en œuvre que par une équipe médicale, avec l'avis d'un comité d'éthique.*
 
 ## 1. Point de départ : ce que les échecs ont appris
 Chaque ligne est un résultat du dépôt ; la colonne de droite est ce qu'il oblige à changer.

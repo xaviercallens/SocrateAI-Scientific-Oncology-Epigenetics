@@ -1,8 +1,8 @@
 # Manifeste de décembre 2026 / Manifesto of December 2026
 
-*Projet de texte, rédigé le 2026-12-12 par un modèle de langage (Claude) à la demande de Xavier Callens (Socrate AI Lab). Non relu par un humain au moment de sa rédaction. Il énonce une intention et une discipline ; il ne rapporte aucun résultat nouveau et ne contient aucune affirmation clinique. Il complète `MANIFESTO.md` (2026-11-17) sans le remplacer.*
+*Projet de texte, rédigé le 2026-12-12 par un modèle de langage (Claude) à la demande de Xavier Callens (Socrate AI Lab, association loi 1901 indépendante). Non relu par un humain au moment de sa rédaction. Il énonce une intention et une discipline ; il ne rapporte aucun résultat nouveau et ne contient aucune affirmation clinique. Il complète `MANIFESTO.md` (2026-11-17) sans le remplacer.*
 
-*Draft text, written on 2026-12-12 by a language model (Claude) at the request of Xavier Callens (Socrate AI Lab). Not reviewed by a human when written. It states an intention and a discipline; it reports no new result and makes no clinical claim. It complements `MANIFESTO.md` (2026-11-17) and does not replace it.*
+*Draft text, written on 2026-12-12 by a language model (Claude) at the request of Xavier Callens (Socrate AI Lab, an independent French non-profit association under the law of 1901). Not reviewed by a human when written. It states an intention and a discipline; it reports no new result and makes no clinical claim. It complements `MANIFESTO.md` (2026-11-17) and does not replace it.*
 
 ---
 
