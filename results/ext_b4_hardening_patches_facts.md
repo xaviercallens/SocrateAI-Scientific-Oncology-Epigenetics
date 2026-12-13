@@ -4,10 +4,10 @@ Stream B4-Fix (`blind: no`, base `origin/main` `3674c03a9249a6bea529c9b8c23b0589
 # Stream B4-Fix Hand-Back Facts: Hardening Patch Proposals for `sim/check_ledger.py` and `sim/cell_level_model.py`
 
 ## Rule commit seen: 3674c03a9249a6bea529c9b8c23b0589cac4e137
-Output of `git rev-parse origin/main` in worktree `/home/xavkal/.gemini/antigravity-cli/scratch/wt-b4fix`: `3674c03a9249a6bea529c9b8c23b0589cac4e137`.
+Output of `git rev-parse origin/main` in worktree `~/.gemini/antigravity-cli/scratch/wt-b4fix`: `3674c03a9249a6bea529c9b8c23b0589cac4e137`.
 
 ## Files opened
-Listed in chronological order (package is `blind: no`; zero `/mnt/data` NHANES files were opened or touched; all patched scripts, unified diffs, and verification suites were constructed and executed strictly inside `/home/xavkal/.gemini/antigravity-cli/brain/b1afbd3e-1013-458c-905a-3eba700bc58f/scratch/` outside the repository tree):
+Listed in chronological order (package is `blind: no`; zero `/mnt/data` NHANES files were opened or touched; all patched scripts, unified diffs, and verification suites were constructed and executed strictly inside `~/.gemini/antigravity-cli/brain/b1afbd3e-1013-458c-905a-3eba700bc58f/scratch/` outside the repository tree):
 1. `results/ext_b4_audit_core_and_unitval.md` (merged Audit B4 report from `PR #21`)
 2. `results/ext_b4_audit_core_and_unitval_facts.md` (Audit B4 hand-back facts & checklist)
 3. `sim/check_ledger.py` (`123` lines; SHA-256 `11a98c6ec6635eb5cc0be18a8d2b721f1223daadd08c164bcbd7319cc4accd77`)
@@ -23,7 +23,7 @@ Listed in chronological order (package is `blind: no`; zero `/mnt/data` NHANES f
 13. `sim/mechanistic_model_v4.py`, `sim/mechanistic_model_v2.py`, `sim/autoresearch_income_diet.py` (imported read-only from `sim/` during scratch `cell_level_unit_check.py` synthetic verification; no data files opened)
 
 ## Search record
-Stream B4-Fix is a local code-hardening and high-precision numerical verification task (no external literature API queries required; zero `BLOCKED_ACCESS` events). All computations ran on `2026-11-30` with Python 3, `numpy 1.26.4`, `scipy 1.17.1`, `mpmath 1.3.0` (`dps = 100`), and stdlib `decimal` (`prec = 60`), all provenance `[V]` freshly computed inside `/home/xavkal/.gemini/antigravity-cli/brain/b1afbd3e-1013-458c-905a-3eba700bc58f/scratch/`:
+Stream B4-Fix is a local code-hardening and high-precision numerical verification task (no external literature API queries required; zero `BLOCKED_ACCESS` events). All computations ran on `2026-11-30` with Python 3, `numpy 1.26.4`, `scipy 1.17.1`, `mpmath 1.3.0` (`dps = 100`), and stdlib `decimal` (`prec = 60`), all provenance `[V]` freshly computed inside `~/.gemini/antigravity-cli/brain/b1afbd3e-1013-458c-905a-3eba700bc58f/scratch/`:
 
 | Date | Scratch script / command | Target & parameters | Outcome (`[V]`) |
 |---|---|---|---|
