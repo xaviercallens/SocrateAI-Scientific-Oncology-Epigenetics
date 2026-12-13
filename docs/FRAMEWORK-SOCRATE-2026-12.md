@@ -69,6 +69,25 @@ Trois précisions. (a) C'est un compte de déclarations, pas d'énoncés distinc
 
 **Ce que la dynamique ajoute.** Les tests des couches C1 à C3 comparent des états : avant et après, avec et sans. La couche C4 ajoute le **temps** : combien de temps une marque tient, à quel seuil elle bascule. C'est une simulation. Elle ne vaut que ce que valent les équations et leurs constantes. Seule une mesure peut la confirmer.
 
+### 2.1 Un outil des agents : JEPA-X BioLM (intégré le 2026-12-13)
+
+BioLM n'est pas une huitième couche. C'est un **outil des agents** qui écrit du code. Il traverse les couches de la même façon que les autres outils : le modèle propose (côté neuronal), un contrôle vérifie (côté symbolique).
+
+| Où | Rôle de BioLM | Contrôle qui peut le faire échouer |
+|---|---|---|
+| Écriture du code des tests (agents, avant C1) | propose une fonction d'analyse à partir de sa signature et de sa description | les auto-tests du projet ; relecture ; jamais compté comme un résultat |
+| C1 Banc figé | devient un « modèle testé » comme CellGemma : il écrit des fonctions du projet qu'il n'a jamais vues | pré-enregistrement, fonctions tenues à l'écart, une seule analyse |
+| C6 Verdict | ses résultats enregistrés entrent dans AureliaDB comme expériences externes, avec leur propre verdict | recalcul, étiquette de la session qui l'a produit |
+
+- **Ce qu'il est.** Qwen2.5-Coder-7B en 4 bits, avec un adaptateur LoRA. Il est entraîné et noté par la session HiveMind (dépôt HiveMind, pré-enregistrement E-JEPAX-BQ).
+- **Ce qu'il n'est pas.** Un modèle de biologie : il ne prédit aucun effet et ne peut pas améliorer CellGemma (C2).
+- **La précaution.** Son entraînement B1 contient déjà 11 fonctions de ce dépôt, prises à `d3e0aeb`. On ne l'évalue que sur des fonctions ajoutées après, hors de ces 11 et hors de leurs quasi-doublons.
+- **État au 2026-12-13.**
+  - L'entraînement B1 est terminé ou presque.
+  - Son unique notation enregistrée est **en attente** (seuil : moyenne ≥ 89 sur 8 tâches historiques).
+  - L'évaluation sur les fonctions de ce projet est acceptée par le propriétaire. Elle sera pré-enregistrée après un préflight, puis lancée par la session HiveMind.
+- **Détail.** `docs/JEPA-BIOLM-INTEGRATION-2026-12.md`.
+
 ## 3. Comment un résultat faible alimente le cadre
 
 | Résultat positif, même faible | Couche | Ce qu'il permet ensuite | Fichier |

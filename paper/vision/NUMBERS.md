@@ -146,3 +146,10 @@ Made by a second language-model session that did not write the paper. Not human-
 - **Jurkat**: 152 knockdowns with a leave-one-out mean and outputs already seen, not the 180/150 design of K562; now said in the text.
 - **Wording**: English "little of it has been reviewed by a human" aligned with the French "almost none"; the heading "Little human review so far" replaced by "No human check of the numbers so far"; "the first article" in track 8 replaced by a citation and the authors' own words.
 - **Replays**: "3 of 3,003" now says the true labelling is included; the survival analysis of the bladder article is listed among the parts not replayed; the first replay is said to rest on one cell line in vitro.
+
+## 11. Added on 2026-12-13 (JEPA-X BioLM paragraph, section 3)
+| Number | Value | Source |
+|---|---|---|
+| Functions of this repository in BioLM's B1 tasks | 11 (7 train, 3 validation, 1 external test; the twelfth task is from the Genetic repository) | the task file `biolm_b1_tasks.json` of the HiveMind run (sha256 `8adc3b97…`), listed in `docs/JEPA-BIOLM-INTEGRATION-2026-12.md` |
+| BioLM's registered score | pending | the HiveMind session's single B1 scoring (E-JEPAX-BQ); it will be added when published |
+
