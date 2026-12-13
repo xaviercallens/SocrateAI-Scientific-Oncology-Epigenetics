@@ -1,0 +1,159 @@
+\section{Aller plus loin : réseaux de cellules (\emph{CellGemma} + \emph{OrgaGemma}) et homologie persistante avec \emph{GUDHI} (INRIA)}
+\label{sec:cellgemma_gudhi}
+
+Dans le chapitre précédent, nous avons franchi une première frontière décisive : quitter la «~soupe bien mélangée~» pour représenter un tissu par un graphe spatial, et détecter une barrière fibreuse fermée grâce au premier nombre de Betti $\beta_1$. Mais si l'on regarde de très près une vraie lame de microscopie, deux questions épineuses surgissent aussitôt :
+\begin{enumerate}
+  \item \textbf{Le piège du seuil de distance arbitraire :} à quelle distance exacte deux cellules sont-elles «~voisines~» ? Si l'on relie les cellules à moins de $15\,\mu\text{m}$, une petite brèche de $17\,\mu\text{m}$ casse la boucle et fait chuter $\beta_1$ à zéro ; si l'on élargit le seuil à $60\,\mu\text{m}$, tout se connecte à tout et l'organe entier se transforme en pelote de laine illisible.
+  \item \textbf{Le bruit inévitable de la microscopie :} aucun microscope ni aucun algorithme de segmentation cellulaire ne localise le centre d'une cellule au nanomètre près. Si chaque cellule bouge légèrement de quelques micromètres par erreur de mesure, notre diagnostic topologique risque-t-il de s'effondrer ?
+\end{enumerate}
+
+Pour franchir ce double mur sans jamais tricher avec un paramètre réglé «~à la main~», la communauté mathématique --- et tout particulièrement l'équipe-projet \textbf{DataShape} de l'\textbf{INRIA} à travers sa célèbre bibliothèque open source \textbf{\texttt{GUDHI}} (\emph{Geometry Understanding in Higher Dimensions}, ici en version~3.13.0) --- a développé un outil d'une puissance remarquable : l'\textbf{Analyse Topologique des Données (TDA)} et l'\textbf{homologie persistante}. L'idée est d'une élégance désarmante : plutôt que de choisir \emph{une seule} distance de connexion arbitraire, on observe le tissu à \emph{toutes les échelles à la fois} !
+
+% ============================================================================
+\subsection{Une architecture unifiée à trois échelles : \texttt{CellGemma} $\rightarrow$ \texttt{OrgaGemma} $\rightarrow$ \texttt{GUDHI}}
+
+Pour relier la biologie moléculaire intime de chaque cellule à la grande architecture géométrique d'un organe en deux ou trois dimensions, notre chaîne de modélisation assemble trois étages complémentaires, illustrés de gauche à droite dans la figure~\ref{fig:cellgemma_orgagemma_gudhi_art} :
+
+\begin{itemize}
+  \item \textbf{Échelle 1 --- \texttt{CellGemma} (la cellule individuelle) :} chaque cellule du tissu --- qu'il s'agisse d'une cellule tumorale, d'un lymphocyte~T, d'un fibroblaste stromal ou d'un macrophage --- est d'abord caractérisée individuellement par son vecteur d'état moléculaire interne normalisé, strictement borné ($|\Delta_i| \le 1$). Ce vecteur résume l'activité de ses programmes biologiques clés : signaux d'appel immunitaire comme \texttt{CXCL9}, niveau de stress oxydatif tel que \texttt{NQO1}, ou encore expression du frein immunitaire \texttt{PD-L1}.
+  \item \textbf{Échelle 2 --- \texttt{OrgaGemma} (le réseau cellulaire spatial) :} les cellules ne vivent pas isolées dans le vide. Elles sont reliées à leurs voisines immédiates par un graphe spatial --- le 1-squelette issu d'une triangulation géométrique de Delaunay ou d'un complexe Alpha --- sur lequel circulent des messages pondérés $m_i = \sum_j K_{ij}\,\Delta_j$. Comme l'a verrouillé le théorème Lean~4 \texttt{msg\_\allowbreak abs\_\allowbreak le\_\allowbreak one}, dès que les poids sont positifs et somment au plus à $1$, ces messages restent mathématiquement stables ($|m_i| \le 1$) sans jamais exploser.
+  \item \textbf{Échelle 3 --- \texttt{GUDHI} de l'INRIA (la topologie multi-échelle) :} au lieu de figer un seul graphe à une distance unique, \texttt{GUDHI} fait croître continûment un rayon spatial $r \ge 0$ pour engendrer toute une \textbf{filtration} de \emph{complexes simpliciaux} (notamment l'\texttt{AlphaComplex}, cousin géométrique parcimonieux du complexe de Vietoris--Rips). Ce formalisme dépasse le simple graphe d'arêtes : il capture simultanément les sommets (0-simplexes), les arêtes (1-simplexes), les triangles pleins (2-simplexes) et les tétraèdres (3-simplexes), permettant de suivre l'apparition et la disparition des composantes connexes ($H_0$), des \textbf{boucles fermées} ($H_1$) et même des \textbf{cavités en trois dimensions} ($H_2$) !
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.96\linewidth]{images/img_06_cellgemma_orgagemma_gudhi.jpg}
+  \caption{\textbf{L'architecture multi-échelle \texttt{CellGemma} $\rightarrow$ \texttt{OrgaGemma} $\rightarrow$ \texttt{GUDHI} (INRIA), lue de gauche à droite.} \emph{À gauche (Échelle~1 --- \texttt{CellGemma}) :} quatre archétypes cellulaires individuels --- cellule tumorale (corail), lymphocyte~T (bleu ciel), fibroblaste fusiforme (doré) et macrophage (violet) --- émettent chacun un état moléculaire interne borné ($|\Delta_i| \le 1$, signaux \texttt{CXCL9}, stress \texttt{NQO1}, frein \texttt{PD-L1}). \emph{Au centre (Échelle~2 --- \texttt{OrgaGemma}) :} ces cellules s'assemblent en un réseau spatial géométrique (arêtes turquoise du 1-squelette et triangles dorés des 2-simplexes) qui matérialise ici un anneau fibreux fermé encerclant le cœur tissulaire. \emph{À droite (Échelle~3 --- \texttt{GUDHI}, INRIA) :} la filtration multi-échelle projette l'architecture en un \emph{diagramme de persistance} (prisme cristallin diagonal où le signal topologique se détache nettement de la diagonale du bruit), puis en \emph{paysages de persistance} (montagnes translucides vertes, bleues et dorées) directement exploitables par l'apprentissage automatique. \emph{Illustration conceptuelle, recherche fondamentale.}}
+  \label{fig:cellgemma_orgagemma_gudhi_art}
+\end{figure}
+
+Mais comment un algorithme fait-il, concrètement, pour distinguer une vraie muraille biologique d'une petite boucle insignifiante créée par le hasard ? Tout tient dans une idée d'une merveilleuse simplicité : la \textbf{persistance}.
+
+\begin{analogie}[Gonfler des bulles autour de chaque cellule]
+  Imaginez que chaque fibroblaste d'une coupe de tissu soit le centre d'une petite bulle de savon que l'on gonfle très doucement, toutes à la même vitesse, en augmentant leur rayon $r$ depuis zéro (exactement comme si l'on faisait monter progressivement le niveau de la mer autour d'un archipel d'îlots rocheux).
+  \begin{itemize}
+    \item \textbf{Au tout début ($r$ minuscule) :} chaque cellule est isolée. Aucune bulle ne se touche.
+    \item \textbf{Naissance d'une boucle ($r_{\text{naissance}}$) :} lorsque les bulles des fibroblastes disposés en couronne commencent à se toucher de proche en proche, un anneau continu se ferme autour de la tumeur. Une boucle topologique $H_1$ vient de \emph{naître}.
+    \item \textbf{Mort de la boucle ($r_{\text{mort}}$) :} si l'on continue encore à gonfler les bulles, celles-ci finissent par envahir tout le centre de la tumeur et par se rejoindre au milieu. Le «~trou~» central est complètement comblé par des triangles pleins : la boucle vient de \emph{mourir}.
+  \end{itemize}
+  La durée de vie de cette boucle, appelée sa \textbf{persistance} ($r_{\text{mort}} - r_{\text{naissance}}$), dit tout ! Une fausse petite boucle due au bruit local naît et meurt presque dans la seconde : dans le \emph{diagramme de persistance} (qui trace $r_{\text{mort}}$ en fonction de $r_{\text{naissance}}$), elle reste collée contre la diagonale. À l'inverse, un \textbf{véritable mur fibreux} encerclant toute une tumeur naît tôt et met un temps considérable à se combler : il s'élève très haut au-dessus de la diagonale, impossible à confondre avec du bruit !
+\end{analogie}
+
+% ============================================================================
+\subsection{Expérience reproductible avec \texttt{GUDHI 3.13.0} : 330 cellules, deux géométries, un verdict sans appel}
+
+Avant de lancer un pipeline mathématique sur des jeux de données cliniques complexes, une règle d'hygiène scientifique s'impose : le soumettre à un \textbf{banc d'essai contrôlé} dont on connaît la vérité exacte. Par souci de transparence totale, précisons d'emblée le statut de l'expérience présentée ici : il s'agit d'une \textbf{démonstration méthodologique reproductible sur architectures spatiales synthétiques}, exécutée directement avec la bibliothèque réelle \texttt{GUDHI~3.13.0} de l'INRIA (et non sur des biopsies humaines).
+
+Le protocole a été conçu pour pousser le paradoxe de la «~soupe~» à son paroxysme. Chaque organe synthétique renferme \textbf{strictement les mêmes $330$ cellules} :
+\begin{itemize}
+  \item $120$ cellules tumorales,
+  \item $90$ lymphocytes~T,
+  \item $80$ fibroblastes,
+  \item $40$ macrophages.
+\end{itemize}
+Aucun compteur cellulaire non spatial ne peut donc les départager : sur une cohorte de $40$ organes ($20$ architectures \emph{Inflammé} en forêt ouverte contre $20$ architectures \emph{Exclu} à anneau fibreux fermé), tout modèle «~soupe~» affiche mathématiquement un score de discrimination exactement égal au hasard pur ($\text{AUROC} = 0{,}500$). Que voit alors la chaîne complète \texttt{CellGemma} + \texttt{OrgaGemma} + \texttt{GUDHI} ? La figure~\ref{fig:cellgemma_orgagemma_gudhi_results} rassemble en quatre panneaux (A à D) l'ensemble des calculs effectivement exécutés.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\linewidth]{images/fig_cellgemma_orgagemma_gudhi_inria_fr.png}
+  \caption{\textbf{Résultats réels exécutés avec \texttt{GUDHI~3.13.0} (INRIA) sur notre laboratoire synthétique à effectifs strictement identiques ($330$ cellules par organe).} \textbf{A.}~Réseaux cellulaires \texttt{CellGemma} + \texttt{OrgaGemma} + complexe Alpha : malgré des effectifs rigoureusement égaux ($120$ tumorales, $90$ lymphocytes~T, $80$ fibroblastes, $40$ macrophages), la forêt ouverte (\emph{Inflammé}, à gauche) offre un contact immunitaire total ($E = 1{,}00$) tandis que l'anneau fibreux (\emph{Exclu}, à droite) piège les lymphocytes~T à l'extérieur ($E = 0{,}00$). \textbf{B.}~Diagramme de persistance \texttt{AlphaComplex} 2D ($H_1$) : tous les petits cycles de l'organe \emph{Inflammé} (cercles verts) collent à la diagonale (bruit maximal $0{,}096$), alors que le mur fibreux de l'organe \emph{Exclu} (losange rouge détaché) culmine à une persistance de $0{,}430$ (naissance $r = 0{,}06$, mort $r = 0{,}49$). \textbf{C.}~Paysages de persistance moyens $\lambda_1(r)$ sur $40$ organes ($20$ vs $20$) : norme $L_2 = 2{,}002$ (\emph{Exclu}) contre $0{,}233$ (\emph{Inflammé}), offrant une séparation parfaite ($\text{AUROC} = 1{,}000$ contre $0{,}500$ pour la soupe), complétée en encadré par le passage en 3D ($H_2$). \textbf{D.}~Test de stabilité Bottleneck face au bruit spatial ($\varepsilon$ jusqu'à $0{,}10$) : la dérive de l'organe bruité (courbe verte, $\le 0{,}0465$) reste systématiquement sous la borne théorique rouge pointillée ($d_B \le \varepsilon_{\max} = 0{,}0992$) et près de $4$ fois en dessous du signal de séparation \emph{Exclu vs Inflammé} (courbe bleue, $0{,}183$--$0{,}217$). \emph{Banc d'essai synthétique reproductible, recherche fondamentale uniquement.}}
+  \label{fig:cellgemma_orgagemma_gudhi_results}
+\end{figure}
+
+Passons en revue, étape par étape, les cinq constats chiffrés qui se dégagent de cette expérience :
+
+\subsubsection{1. Réseau \texttt{OrgaGemma} : stabilité absolue et contraste fonctionnel}
+Sur le graphe spatial \texttt{OrgaGemma} (panneau~A), le passage de messages entre cellules voisines respecte scrupuleusement la borne prouvée en Lean~4 : le message maximal en valeur absolue atteint $\max |m_i| = 0{,}526$ dans l'organe \emph{Inflammé} et $\max |m_i| = 0{,}793$ dans l'organe \emph{Exclu}, toujours bien en dessous de $1$. Sur le plan fonctionnel, le contraste est total : le contact immunitaire effectif vaut $E = 1{,}00$ dans la forêt ouverte (les lymphocytes~T atteignent le cœur tumoral) contre $E = 0{,}00$ derrière l'enceinte fibreuse, ce qui fait grimper le modificateur de risque spatial $\mathrm{RES}$ de $1{,}00$ (\emph{Inflammé}) à $2{,}50$ (\emph{Exclu}).
+
+\subsubsection{2. Diagramme de persistance \texttt{AlphaComplex} 2D ($H_1$) : le mur saute aux yeux}
+Dans le panneau~B, le diagramme de persistance en dimension~1 ($H_1$, les boucles) calculé par \texttt{GUDHI} sépare instantanément le signal structurel du bruit aléatoire :
+\begin{itemize}
+  \item Dans l'organe \textbf{\emph{Inflammé}}, toutes les petites boucles éphémères (cercles verts) s'agglutinent le long de la diagonale : la persistance maximale plafonne à \textbf{$0{,}096$} ($0$ mur persistant au-delà du seuil $0{,}15$).
+  \item Dans l'organe \textbf{\emph{Exclu}}, un unique point rouge spectaculaire s'élève très loin au-dessus de la diagonale : l'anneau fibreux naît tôt ($r_{\text{naissance}} = 0{,}06$) et ne disparaît que très tard ($r_{\text{mort}} = 0{,}49$), affichant une persistance maximale de \textbf{$0{,}430$} ($1$ mur persistant détecté sans ambiguïté, soit plus de $4{,}4$ fois le niveau du bruit).
+\end{itemize}
+
+\subsubsection{3. Paysages de persistance (\texttt{Landscape}) sur 40 organes : la topologie prête pour l'IA}
+Un diagramme de persistance est un nuage de points dont le nombre varie d'un tissu à l'autre : il n'est donc pas directement injectable dans un modèle d'apprentissage automatique classique ni dans un vecteur d'état d'\texttt{OrgaGemma}. La bibliothèque \texttt{GUDHI} résout élégamment ce verrou grâce aux \textbf{paysages de persistance} (\texttt{gudhi.representations.Landscape}), qui transforment chaque nuage de points en une courbe continue régulière $\lambda_1(r)$ --- une véritable silhouette de montagne vectorisable dont on peut calculer la moyenne sur une cohorte et mesurer la norme $L_2$ !
+
+Sur nos $40$ organes synthétiques à effectifs rigoureusement identiques ($20$ \emph{Exclu} contre $20$ \emph{Inflammé}, panneau~C), les résultats sont saisissants :
+\begin{itemize}
+  \item La persistance maximale moyenne de la boucle $H_1$ atteint $0{,}449$ pour les organes \emph{Exclu} contre $0{,}096$ pour les organes \emph{Inflammé}.
+  \item La \textbf{norme $L_2$ moyenne du paysage} s'élève à \textbf{$2{,}002$} pour les organes \emph{Exclu} (la grande montagne rouge) contre seulement \textbf{$0{,}233$} pour les organes \emph{Inflammé} (la petite colline verte) --- un contraste de près d'un facteur $9$ !
+  \item La discrimination globale atteint \textbf{$\text{AUROC} = 1{,}000$} avec la signature topologique \texttt{GUDHI}, contre exactement \textbf{$\text{AUROC} = 0{,}500$} pour un compteur cellulaire classique «~soupe~».
+\end{itemize}
+
+\subsubsection{4. Robustesse au bruit de microscopie : la distance Bottleneck vérifiée à 100\,\%}
+Que se passe-t-il si l'on dégrade artificiellement l'image en secouant aléatoirement la position de chacune des $330$ cellules jusqu'à une amplitude $\varepsilon = 0{,}10$ (simulant une erreur sévère de segmentation microscopique) ? Nous avons mesuré l'impact de ce tremblement sur la grille $\varepsilon \in \{0{,}00;\; 0{,}01;\; 0{,}02;\; 0{,}04;\; 0{,}06;\; 0{,}08;\; 0{,}10\}$ grâce à la \textbf{distance de goulot d'étranglement} (\texttt{gudhi.bottleneck\_distance}, notée $d_B$), qui mesure le plus grand déplacement nécessaire pour apparier deux diagrammes de persistance.
+
+Le panneau~D illustre la victoire éclatante de l'homologie persistante face au bruit :
+\begin{itemize}
+  \item Même au bruit maximal ($\varepsilon = 0{,}10$, produisant un décalage réel maximal $\varepsilon_{\max} = 0{,}0992$), la dérive entre l'organe \emph{Exclu} bruité et l'organe \emph{Exclu} pur reste inférieure ou égale à \textbf{$0{,}0465$} (courbe verte), respectant à \textbf{100\,\%} la borne mathématique du célèbre théorème de stabilité de Cohen-Steiner--Edelsbrunner--Harer ($d_B \le \varepsilon_{\max} = 0{,}0992$, ligne rouge en pointillés).
+  \item Pendant ce temps, la distance Bottleneck séparant l'organe \emph{Exclu} bruité de l'organe \emph{Inflammé} demeure perchée entre \textbf{$0{,}183$ et $0{,}217$} (courbe bleue), soit \textbf{près de $4$ fois la dérive causée par le bruit} ! L'immense bande bleu clair entre les deux courbes matérialise cette marge de sécurité topologique.
+\end{itemize}
+
+\subsubsection{5. Le saut vers la 3D : les capsules tumorales détectées en dimension $H_2$ ($\beta_2$)}
+Sur une lame de microscope en deux dimensions, une barrière fermée est un \emph{anneau} (un trou de dimension~1, $H_1$ / $\beta_1$). Mais un organe vivant existe en trois dimensions ! Dans l'espace 3D, un anneau ne bloque plus grand-chose : les lymphocytes~T peuvent simplement passer au-dessus ou en dessous. Pour isoler complètement une masse tumorale en 3D, les fibroblastes doivent bâtir une véritable \textbf{capsule sphérique fermée} --- une coquille creuse qui emprisonne un volume, comme une bulle ou une coquille d'œuf.
+
+C'est précisément ce que mesure la dimension supérieure suivante de l'homologie persistante : le deuxième groupe d'homologie \textbf{$H_2$} (associé au nombre de Betti $\beta_2$, qui compte les cavités closes en 3D). Exécuté avec l'\texttt{AlphaComplex} 3D de \texttt{GUDHI} sur \textbf{$180$ fibroblastes} dans l'espace :
+\begin{itemize}
+  \item Une \textbf{capsule sphérique 3D fermée} fait surgir une cavité persistante nette avec \textbf{$\max H_2 = 0{,}3058$} (naissance à $r = 0{,}2373$, mort à $r = 0{,}5431$, soit $1$ cavité persistante au-dessus de $0{,}15$).
+  \item Un \textbf{nuage 3D diffus} contenant strictement les mêmes $180$ fibroblastes répartis sans coquille ne produit qu'un bruit négligeable : \textbf{$\max H_2 = 0{,}0340$} (naissance $0{,}2584$, mort $0{,}2924$, soit $0$ cavité persistante).
+\end{itemize}
+La capsule 3D produit donc un signal topologique \textbf{$9$ fois plus fort} que le nuage diffus de même effectif !
+
+\begin{decouverte}[Ce que démontre ce banc d'essai \texttt{CellGemma} + \texttt{OrgaGemma} + \texttt{GUDHI 3.13.0}]
+  Sur des tissus synthétiques contenant \emph{rigoureusement les mêmes effectifs cellulaires} ($330$ cellules en 2D, $180$ fibroblastes en 3D) :
+  \begin{itemize}
+    \item \textbf{Séparation parfaite :} les paysages de persistance \texttt{GUDHI} atteignent $\text{AUROC} = 1{,}000$ sur $40$ organes (norme $L_2$ de $2{,}002$ contre $0{,}233$), là où un modèle «~soupe~» reste aveugle ($\text{AUROC} = 0{,}500$).
+    \item \textbf{Immunité prouvée au bruit :} la distance Bottleneck reste bornée à $\le 0{,}0465$ sous un bruit de segmentation $\varepsilon = 0{,}10$ (respectant $100\,\%$ de la borne théorique $\varepsilon_{\max} = 0{,}0992$), préservant un rapport signal/bruit voisin de $4$ ($d_B \in [0{,}183;\, 0{,}217]$).
+    \item \textbf{Généralisation native à la 3D :} l'\texttt{AlphaComplex} 3D détecte sans effort une capsule tumorale fermée en dimension $H_2$ ($\max H_2 = 0{,}3058$, soit $9\times$ le bruit diffus de $0{,}0340$).
+  \end{itemize}
+\end{decouverte}
+
+% ============================================================================
+\subsection{Trois générations de lecture d'un organe : tableau comparatif}
+
+Le tableau~\ref{tab:comparaison_trois_echelles} résume l'évolution conceptuelle qui nous a conduits du modèle «~soupe~» historique au graphe fixe d'\texttt{OrgaGemma}, puis à la fusion complète avec l'homologie persistante de \texttt{GUDHI} (INRIA).
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.24}
+  \begin{tabularx}{\linewidth}{@{} >{\raggedright\arraybackslash}p{2.7cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X @{}}
+    \toprule
+    \textbf{Critère} & \textbf{Modèle classique «~soupe~» (\emph{well-mixed})} & \textbf{\texttt{OrgaGemma} (graphe fixe)} & \textbf{\texttt{CellGemma} + \texttt{OrgaGemma} + \texttt{GUDHI} (INRIA)} \\
+    \midrule
+    \textbf{Représentation du tissu} & Comptage global ou moyenne des gènes (0D, sans coordonnées). & Graphe spatial à seuil fixe ($V$ cellules, $E$ arêtes) + simplexe $(W,N,P,T,M)$. & Vecteurs cellulaires + réseau de messages + filtration complète de complexes simpliciaux. \\
+    \textbf{Sensibilité au seuil de distance} & Non applicable (ignore l'espace). & Sensible au rayon de connexion choisi pour tracer les arêtes. & \textbf{Affranchi du seuil :} balaie continûment toutes les échelles $r \ge 0$. \\
+    \textbf{Robustesse au bruit spatial} & Aveugle aux déplacements (car aveugle à la géométrie). & Une petite erreur de position près du seuil peut créer ou briser une arête. & \textbf{Stabilité Bottleneck garantie :} $d_B \le \varepsilon_{\max}$ ($\le 0{,}0465$ pour $\varepsilon = 0{,}10$). \\
+    \textbf{Structures détectées} & Proportions cellulaires uniquement. & Anneaux 2D ($\beta_1 \ge 1$) vs forêts ouvertes ($\beta_1 = 0$) sur le 1-squelette. & Composantes ($H_0$), boucles 2D persistantes ($H_1$) et \textbf{capsules 3D closes} ($H_2$ / $\beta_2$). \\
+    \textbf{Descripteur pour l'IA} & Vecteur de proportions. & Messages bornés ($|m_i| \le 1$) et score de contact $E$. & Messages bornés + \textbf{paysages de persistance} $\lambda_k(r)$ vectorisés. \\
+    \textbf{Banc d'essai à effectifs égaux} & $\text{AUROC} = 0{,}500$ (indiscernabilité totale). & $E = 1{,}00$ vs $0{,}00$ ; $\mathrm{RES} = 1{,}00$ vs $2{,}50$ (si le seuil est bien choisi). & \textbf{$\text{AUROC} = 1{,}000$} ($40$ organes) ; $L_2 = 2{,}002$ vs $0{,}233$ ; $H_2$ 3D $= 9\times$ le bruit. \\
+    \bottomrule
+  \end{tabularx}
+  \caption{\textbf{Comparaison des trois niveaux de modélisation tissulaire.} En combinant les états cellulaires (\texttt{CellGemma}), la dynamique de voisinage prouvée stable (\texttt{OrgaGemma}) et la filtration simpliciale multi-échelle (\texttt{GUDHI}, INRIA), on conserve toute la richesse biologique tout en éliminant le piège du seuil arbitraire et la fragilité face au bruit de microscopie.}
+  \label{tab:comparaison_trois_echelles}
+\end{table}
+
+% ============================================================================
+\subsection{Un pont naturel vers Lean~4 --- et le prochain grand saut expérimental}
+
+Ce rapprochement entre réseaux de cellules et topologie algébrique n'a rien d'un collage opportuniste : il s'inscrit directement dans le programme de vérification formelle d'\emph{Organon Biosymbolicum}.
+
+\begin{theoremebox}[Marier \texttt{OrgaGemmaGraph.lean} et le théorème de stabilité Bottleneck]
+  Dans notre bibliothèque Lean~4 actuelle, le module \texttt{SocrateAI/OrgaGemmaGraph.lean} garantit déjà quatre piliers structurels sur le graphe cellulaire : la stabilité inconditionnelle des messages (\texttt{msg\_\allowbreak abs\_\allowbreak le\_\allowbreak one}, $|m_i| \le 1$), la conservation du simplexe vivant, la détection exacte d'un anneau fermé ($\beta_1 \ge 1$ contre $\beta_1 = 0$ pour une forêt) et l'indiscernabilité des modèles «~soupe~» à effectifs égaux.
+
+  Ces invariants s'articulent de manière naturelle avec le \textbf{théorème de stabilité de l'homologie persistante} (Cohen-Steiner, Edelsbrunner et Harer) : si l'on perturbe un nuage de points cellulaires $X$ en un nuage bruité $X'$ avec un déplacement maximal $\varepsilon_{\max}$, alors la distance Bottleneck entre leurs diagrammes de persistance reste majorée par cette perturbation :
+  \[
+    d_B\!\left(\mathrm{Dgm}(X),\; \mathrm{Dgm}(X')\right) \;\le\; \varepsilon_{\max}.
+  \]
+  Formaliser ce couplage --- stabilité des messages locaux d'\texttt{OrgaGemma} \emph{et} stabilité Lipschitz des paysages de persistance \texttt{GUDHI} --- constitue notre \textbf{prochaine cible naturelle de formalisation en Lean~4}, afin d'offrir un certificat mathématique de bout en bout, de la cellule individuelle jusqu'à la topologie 3D de l'organe.
+\end{theoremebox}
+
+Concluons toutefois ce chapitre avec la même exigence de lucidité que le précédent : une belle architecture mathématique validée sur des tissus synthétiques est un outil prometteur, pas encore une vérité clinique.
+
+\begin{alerte}[Banc d'essai synthétique aujourd'hui, transcriptomique spatiale humaine demain]
+  Tous les calculs \texttt{GUDHI~3.13.0} présentés dans ce chapitre --- séparation parfaite sur $40$ organes, marge Bottleneck de facteur $4$ et détection de capsules 3D $H_2$ --- ont été menés sur un \textbf{laboratoire synthétique reproductible}. Ce cadre contrôlé est indispensable pour vérifier rigoureusement qu'aucun bug numérique ni biais d'effectif ne fausse les mesures, mais il simplifie nécessairement la géométrie foisonnante d'un tissu réel (hétérogénéité des densités cellulaires, vaisseaux sanguins, zones nécrotiques, plis de coupe).
+
+  Le \textbf{grand saut expérimental suivant} consistera donc à déployer ce pipeline \texttt{CellGemma} + \texttt{OrgaGemma} + \texttt{GUDHI} directement sur de véritables coupes publiques de \textbf{transcriptomique spatiale humaine} à résolution subcellulaire ou cellulaire (\emph{Visium~HD}, \emph{Xenium}, \emph{CosMx}, \emph{MERFISH}) ainsi que sur des reconstructions 3D d'organoïdes. Comme pour l'ensemble du programme \emph{Organon Biosymbolicum}, ces travaux relèvent strictement de la \textbf{recherche fondamentale exploratoire} et ne constituent ni un outil diagnostique ni une recommandation médicale.
+\end{alerte}

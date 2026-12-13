@@ -1,0 +1,182 @@
+\section{Les grandes découvertes (Partie~2) : Épissage de l'ARN, chromatine SWI/SNF, réparation de l'ADN et horloge circadienne}
+\label{sec:decouvertes-partie2}
+
+Après avoir exploré le métabolisme oxydatif et le microenvironnement tumoral dans le chapitre précédent, poursuivons notre plongée au c\oe{}ur même de la cellule cancéreuse. Comment cette dernière lit-elle, range-t-elle, répare-t-elle et rythme-t-elle le grand livre de son ADN~? Quatre grandes enquêtes conduites dans le cadre du programme \emph{Organon Biosymbolicum} --- de l'épissage de l'ARN à l'horloge circadienne, en passant par le complexe de remodelage de la chromatine \texttt{SWI/SNF} et les gènes de réparation de l'ADN (\texttt{DDR}) --- montrent à quel point la biologie du cancer obéit à une mécanique de précision.
+
+Rappelons d'emblée le cadre de ces résultats : il s'agit exclusivement de travaux de \textbf{recherche fondamentale et exploratoire} menés sur de grandes bases publiques réanalysées selon des protocoles statistiques stricts. Ils visent à comprendre les lois du vivant et les limites des modèles de laboratoire, et ne constituent en aucun cas un conseil médical ni une recommandation clinique.
+
+% ============================================================================
+\subsection{Épissage de l'ARN sur $29\,963$ patients (\texttt{ext/D76}) : le «~monteur de film~» cellulaire}
+\label{subsec:epissage}
+
+Avant qu'un gène ne devienne une protéine active, la cellule en fabrique d'abord une copie brute, appelée \emph{pré-ARN messager}. Or cette copie ne peut pas être utilisée telle quelle : elle contient à la fois des segments utiles (les \emph{exons}) et de longs passages intercalaires non codants (les \emph{introns}) qui doivent être retirés avec une précision chirurgicale. Cette opération porte un nom : l'\textbf{épissage de l'ARN}.
+
+\begin{analogie}[Le monteur de film de la cellule]
+Imaginez un réalisateur qui rentre d'un tournage avec dix heures de bobines brutes : on y trouve les vraies scènes du film, mais aussi les claps, les hésitations et les temps morts. Avant la projection en salle, le \textbf{monteur de film} découpe méticuleusement les séquences superflues et recolle les bonnes scènes bout à bout.
+
+Dans nos cellules, une machinerie moléculaire appelée le \emph{splicéosome} --- dont les protéines \texttt{SF3B1}, \texttt{SRSF2} et \texttt{U2AF1} sont des pièces maîtresses --- assure exactement ce travail de montage. Si l'un de ces monteurs fait une erreur de coupe de quelques lettres seulement, le film perd son sens. Un service interne de «~contrôle qualité~», appelé \textbf{NMD} (\emph{nonsense-mediated decay}, ou dégradation des ARN non-sens), repère alors la bobine défectueuse et la détruit avant qu'elle ne produise une protéine aberrante.
+\end{analogie}
+
+En passant au crible un vaste ensemble de \textbf{$29\,963$ patients} (\texttt{ext/D76}), et en examinant tout particulièrement les \textbf{syndromes myélodysplasiques} (cohorte \texttt{MDS\_IWG\_2022}, des affections de la moelle osseuse où les défauts d'épissage sont très fréquents), l'analyse met en lumière une règle d'organisation saisissante : les mutations touchant les trois grands facteurs d'épissage \textbf{\texttt{SF3B1}}, \textbf{\texttt{SRSF2}} et \textbf{\texttt{U2AF1}} \textbf{s'excluent mutuellement de manière spectaculaire}.
+
+\begin{itemize}
+    \item Entre \texttt{SF3B1} et \texttt{SRSF2}, le rapport de cotes (\emph{odds ratio}) tombe à $\text{OR} = 0{,}147$ : ces deux mutations se rencontrent près de sept fois moins souvent chez un même patient que ne le prédirait le hasard.
+    \item Entre \texttt{SRSF2} et \texttt{U2AF1}, l'exclusion est plus frappante encore, avec $\text{OR} = 0{,}091$ --- plus de dix fois moins de co-occurrences que le hasard.
+\end{itemize}
+
+Pourquoi une telle séparation~? L'image du monteur de film l'éclaire immédiatement : une cellule peut tolérer un seul monteur maladroit, qui perturbe quelques scènes ciblées et finit parfois par conférer un avantage évolutif à un clone malade ; en revanche, \textbf{la cellule ne supporte pas deux «~monteurs cassés~» en même temps}. Cumuler deux défauts d'épissage majeurs déclenche une cascade d'ARN illisibles qui condamne la cellule.
+
+\begin{decouverte}[Une même signature NMD dans deux cancers que tout sépare]
+Que devient concrètement l'ARN lorsque \texttt{SF3B1} est muté~? En comparant des données d'expression d'ARN issues de deux cancers très différents par leur organe d'origine --- le \textbf{mélanome uvéal} (\texttt{UVM}, une tumeur rare de l'\oe{}il) et la \textbf{leucémie aiguë myéloïde} (\texttt{BeatAML}, un cancer du sang) --- l'étude \texttt{ext/D76} retrouve exactement la même empreinte fonctionnelle : une mutation de \texttt{SF3B1} provoque des erreurs d'épissage ciblées qui envoient vers la destruction par contrôle qualité (\texttt{NMD}) des transcrits précis, au premier rang desquels \textbf{\texttt{BRD9}} (impliqué dans l'organisation de la chromatine) et \textbf{\texttt{ABCB7}} (un transporteur essentiel au métabolisme du fer dans les mitochondries). Deux tissus sans lien anatomique, le même monteur déréglé, les mêmes bobines envoyées au pilon.
+\end{decouverte}
+
+% ============================================================================
+\subsection{Chromatine \texttt{SWI/SNF} et carte de co-mutations sur $25\,775$ patients (\texttt{ext/D83} \& \texttt{ext/D84})}
+\label{subsec:swisnf}
+
+Pour être lue et épissée, encore faut-il que l'information génétique soit accessible. Or chaque cellule humaine renferme près de deux mètres d'ADN compactés dans un noyau de quelques micromètres de diamètre. L'ADN est enroulé autour de bobines protéiques pour former la \textbf{chromatine}, qui ouvre certains gènes à la lecture et maintient les autres sous clé.
+
+\begin{analogie}[Les bibliothécaires de l'ADN]
+Considérez la chromatine comme une immense bibliothèque municipale contenant des milliers d'ouvrages. La plupart des livres restent fermés et rangés sur des rayonnages élevés. Les complexes \textbf{\texttt{SWI/SNF}} --- composés notamment des sous-unités \textbf{\texttt{ARID1A}}, \textbf{\texttt{SMARCA4}} et \textbf{\texttt{PBRM1}} --- sont les \textbf{bibliothécaires} de la cellule : ils déplacent les bobines d'ADN, ouvrent les chapitres nécessaires à l'identité du tissu et referment ceux qui ne doivent pas être lus. Lorsqu'un bibliothécaire disparaît, certains rayons deviennent inaccessibles et l'équilibre global du programme génétique vacille.
+\end{analogie}
+
+\subsubsection{Mutations tronquantes contre faux-sens : la vérité de la protéomique réelle (\texttt{ext/D83})}
+
+Une habitude très répandue en génomique consiste à regrouper sous une seule étiquette «~gène muté~» toutes les altérations détectées dans l'ADN. Pourtant, toutes les fautes d'orthographe ne se valent pas. Une \textbf{mutation tronquante} (non-sens ou décalage du cadre de lecture) coupe net la fabrication de la protéine, comme si l'on arrachait la seconde moitié d'une recette de cuisine. À l'inverse, une \textbf{mutation faux-sens} remplace une seule lettre par une autre : la protéine continue souvent d'être fabriquée presque normalement.
+
+L'audit \texttt{ext/D83} a confronté directement les mutations de l'ADN aux quantités \emph{réelles} de protéines mesurées par \textbf{spectrométrie de masse (MS)} dans les lignées cellulaires CCLE, avec confirmation après \textbf{ajustement strict par lignée tissulaire en relecture indépendante}. Le résultat est sans appel :
+\begin{itemize}
+    \item Seules les \textbf{mutations tronquantes} provoquent un véritable effondrement du niveau protéique, avec des scores de séparation \textbf{AUROC} remarquables (rappelons que $0{,}50$ équivaut au hasard pur et $1{,}00$ à une séparation parfaite) : \textbf{$\text{AUROC} = 0{,}874$} pour \textbf{\texttt{SMARCA4}}, \textbf{$0{,}796$} pour \textbf{\texttt{ARID1A}} et \textbf{$0{,}803$} pour \textbf{\texttt{PBRM1}}.
+    \item À l'opposé, les \textbf{mutations faux-sens seules} laissent presque toute la protéine intacte : leurs AUROC stagnent entre \textbf{$0{,}51$ et $0{,}55$}, c'est-à-dire au voisinage immédiat du pile ou face.
+\end{itemize}
+
+Mélanger indistinctement mutations tronquantes et mutations faux-sens dans une analyse statistique revient donc à diluer un signal biologique authentique dans une masse de mutations «~passagères~» sans perte protéique.
+
+\subsubsection{Carte mono-organe sur $25\,775$ patients uniques (\texttt{MSK-MET}, \texttt{ext/D84})}
+
+Une fois clarifiée la nature des mutations \texttt{SWI/SNF}, comment ces gènes interagissent-ils avec les autres grands moteurs tumoraux chez les patients~? L'étude \texttt{ext/D84} a dressé une carte systématique des co-mutations sur la cohorte \textbf{\texttt{MSK-MET}} réunissant \textbf{$25\,775$ patients uniques}.
+
+Pour éviter les mirages statistiques bien connus en cancérologie --- où deux gènes semblent co-muter uniquement parce qu'on mélange des organes différents ou parce que certaines tumeurs accumulent énormément de mutations au hasard --- l'analyse a imposé un triple verrou méthodologique :
+\begin{enumerate}
+    \item une analyse strictement \textbf{mono-organe} (poumon avec poumon, rein avec rein, côlon avec côlon) ;
+    \item un contrôle par \textbf{sous-type histologique} ;
+    \item un ajustement sur la charge mutationnelle sans biais de collision (\emph{leave-two-genes-out TMB} : pour tester la paire de gènes $(A, B)$, on calcule le nombre total de mutations de la tumeur en excluant $A$ et $B$ du compteur, puis on vérifie la robustesse par stratification de Mantel-Haenszel et chez les tumeurs non hypermutées à $\text{TMB} < 10$).
+\end{enumerate}
+
+\begin{decouverte}[Des alliances et rivalités robustes à l'échelle de chaque organe]
+Même sous ce triple contrôle rigoureux dans \texttt{MSK-MET} ($25\,775$ patients), plusieurs associations phares tiennent bon :
+\begin{itemize}
+    \item Dans le \textbf{cancer du poumon non à petites cellules (\texttt{NSCLC})}, un trio de co-occurrences s'impose nettement : \textbf{\texttt{SMARCA4} $\sim$ \texttt{KEAP1}} ($\text{OR} = 2{,}94$), \textbf{\texttt{SMARCA4} $\sim$ \texttt{STK11}} ($\text{OR} = 3{,}23$) et surtout \textbf{\texttt{STK11} $\sim$ \texttt{KEAP1}} ($\text{OR} = 10{,}02$), soit dix fois plus d'associations simultanées qu'attendu par le hasard.
+    \item Dans le \textbf{cancer du rein à cellules claires}, c'est le phénomène inverse qui domine : \textbf{\texttt{PBRM1}} et \textbf{\texttt{BAP1}} \textbf{s'excluent mutuellement}, dessinant deux branches évolutives distinctes au sein du même organe.
+\end{itemize}
+\end{decouverte}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\linewidth]{images/fig_wave24_swisnf_mskmet_fr.png}
+    \caption{\textbf{Chromatine \texttt{SWI/SNF} : protéomique MS réelle, sensibilité pharmacologique et carte mono-organe \texttt{MSK-MET} (\texttt{ext/D83}--\texttt{ext/D85}).} \textbf{A.}~Dans les lignées CCLE ($n = 373$), seules les mutations tronquantes (barres vertes) font chuter la protéine mesurée par spectrométrie de masse (profil brut $0{,}867$ / $0{,}839$ / $0{,}824$, confirmé après ajustement par lignée en relecture indépendante à $0{,}874$ pour \texttt{SMARCA4}, $0{,}796$ pour \texttt{ARID1A} et $0{,}803$ pour \texttt{PBRM1}), tandis que les mutations faux-sens (orange, $0{,}51$--$0{,}55$) restent collées au hasard ($0{,}50$). \textbf{B.}~Balayage unifié de sensibilité ($2\,353$ tests) montrant la stabilité des contrôles positifs (\texttt{TP53-WT} $\rightarrow$ \texttt{Nutlin-3a}, $\text{AUROC} = 0{,}787$) face à l'absence de vulnérabilité directe pour les gènes \texttt{SWI/SNF} isolés. \textbf{C.}~Carte mono-organe \texttt{MSK-MET} ($25\,775$ patients) confirmant les co-occurrences pulmonaires (\texttt{STK11 $\sim$ KEAP1}, \texttt{SMARCA4 $\sim$ KEAP1}, \texttt{SMARCA4 $\sim$ STK11}) et l'exclusion rénale \texttt{PBRM1 $\sim$ BAP1} en OR brut, ajusté TMB par Mantel-Haenszel et sur tumeurs non hypermutées ($\text{TMB} < 10$). \textbf{D.}~Progression de la bibliothèque de garde-fous mathématiques Lean~4 (cap des $450$ théorèmes).}
+    \label{fig:wave24-swisnf-mskmet}
+\end{figure}
+
+\begin{alerte}[Co-mutation observationnelle ne vaut pas preuve de létalité synthétique]
+Face à une exclusion mutuelle comme \texttt{PBRM1 $\sim$ BAP1} ou à une co-occurrence comme \texttt{SMARCA4 $\sim$ KEAP1}, la tentation est grande d'y voir aussitôt une vulnérabilité exploitable ou une «~létalité synthétique~». C'est un raccourci que la méthodologie \emph{Organon Biosymbolicum} interdit formellement : une co-mutation mesurée dans une cohorte de patients reflète d'abord l'\textbf{histoire évolutive des clones tumoraux} (cellule d'origine, ordre d'apparition des mutations, compétition darwinienne ou redondance biologique). Sans expérience fonctionnelle dédiée en laboratoire, elle demeure une carte descriptive --- indispensable pour formuler de bonnes hypothèses, mais insuffisante pour conclure à un lien causal direct.
+\end{alerte}
+
+% ============================================================================
+\subsection{Du balayage large de $266$ drogues (\texttt{ext/D67}) au paradoxe de la réparation de l'ADN (\texttt{DDR}, \texttt{ext/D88})}
+\label{subsec:ddr-266drugs}
+
+Avant d'interpréter un résultat négatif dans un criblage pharmacologique, une question élémentaire s'impose : \emph{l'instrument de mesure fonctionne-t-il correctement sur les repères connus~?}
+
+\subsubsection{La boussole validée sur $266$ molécules (\texttt{ext/D67})}
+
+Lors du grand balayage sans biais réalisé sur \textbf{$266$ drogues} dans les lignées CCLE (\texttt{ext/D67}, avec centrage strict intra-lignée pour éliminer les effets de tissu et correction globale des tests multiples), les contrôles positifs répondent exactement au rendez-vous (Figure~\ref{fig:wave20-266drugs}) :
+\begin{itemize}
+    \item La molécule \textbf{\texttt{Nutlin-3a}} (qui réactive la protéine gardienne du génome p53 lorsqu'elle n'est pas cassée) discrimine très nettement les cellules portant un gène \textbf{\texttt{TP53} sauvage}, avec un score de référence \textbf{$\text{AUROC} = 0{,}787$} dans le criblage unifié ($0{,}782$ dans le balayage initial centré sur $24$ lignées).
+    \item La délétion chromosomique \textbf{\texttt{9p21 / MTAP}} --- une perte d'un morceau du chromosome~9 qui emporte souvent dans son sillage le frein du cycle cellulaire \texttt{CDKN2A} --- fait ressortir \textbf{\texttt{Palbociclib}} en toute première place du classement global (\textbf{rang $\#1/266$}, $\text{AUROC} = 0{,}627$).
+\end{itemize}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\linewidth]{images/fig_wave20_266drugs_fr.png}
+    \caption{\textbf{Validation de la boussole pharmacologique sur $266$ molécules (\texttt{ext/D67}--\texttt{ext/D69}).} \textbf{A.}~Dans le balayage sans biais centré par lignée tissulaire sur $266$ drogues CCLE (\texttt{ext/D67}), les contrôles biologiques positifs ressortent en tête --- notamment \texttt{Nutlin-3a} sur \texttt{TP53} sauvage ($\text{AUROC} = 0{,}782$ ici et $0{,}787$ dans le balayage unifié élargi) et \texttt{Palbociclib} en rang $\#1/266$ pour la délétion \texttt{9p21 / MTAP} ($\text{AUROC} = 0{,}627$). Les panneaux \textbf{B}, \textbf{C} et \textbf{D} replacent ce balayage dans les autres volets de la vague~20 (comparaison tissu brut / culture, immunothérapie dédupliquée par patient et bibliothèque Lean~4).}
+    \label{fig:wave20-266drugs}
+\end{figure}
+
+\subsubsection{Le paradoxe \texttt{DDR} : protéine absente, mais $0 / 0 / 0$ hit en culture 2D (\texttt{ext/D88})}
+
+Armée de cette boussole validée et de la leçon apprise sur \texttt{SWI/SNF}, l'équipe a testé les gènes de \textbf{réparation de l'ADN} (\texttt{DDR}, pour \emph{DNA Damage Response}), tels que \texttt{ATM}, \texttt{CHEK2}, \texttt{BRCA1} et \texttt{BRCA2} --- véritables «~mécaniciens d'urgence~» chargés de colmater les cassures de la double hélice.
+
+En se restreignant cette fois-ci \emph{strictement} aux \textbf{mutations tronquantes}, deux mesures parallèles ont été conduites (\texttt{ext/D88}, Figure~\ref{fig:wave25-ddr-horloge}, panneau~C) :
+\begin{enumerate}
+    \item \textbf{En protéomique MS réelle :} la perte de protéine est bel et bien au rendez-vous pour \textbf{\texttt{ATM}} ($\text{AUROC} = 0{,}733$), \textbf{\texttt{CHEK2}} ($\text{AUROC} = 0{,}828$) et \textbf{\texttt{BRCA1}} ($\text{AUROC} = 0{,}735$), loin devant les mutations faux-sens seules ($0{,}49$ à $0{,}62$). Les mécaniciens manquent réellement à l'appel.
+    \item \textbf{Dans le criblage pharmacologique unifié sur $2\,128$ tests} ($8$ marqueurs $\times$ $266$ drogues CCLE, sous contrôle global \texttt{BH-FDR}) : les mutations tronquantes de \textbf{\texttt{ATM}}, de \textbf{\texttt{BRCA2}} et d'un \textbf{panel HRD combinant $4$ gènes} de recombinaison homologue obtiennent exactement \textbf{$0 / 0 / 0$ hit significatif global} en culture 2D ! Pourtant, dans ce même tableau de $2\,128$ tests, la simple mesure de l'expression en \textbf{ARNm de \texttt{PARP1}} génère à elle seule \textbf{$18$ hits} significatifs, confirmant que le filtre statistique n'est pas excessivement sévère.
+\end{enumerate}
+
+\begin{alerte}[Leçon scientifique précieuse : une boîte de Petri sur 72 heures ne reproduit pas la clinique]
+Comment expliquer ce paradoxe apparent : la protéine de réparation disparaît vraiment, mais aucun signal global ne sort des tests de viabilité cellulaire en 2D~? Tout simplement parce qu'un \textbf{test rapide sur $72$ heures en culture plane (2D)} ne capture pas fidèlement la sensibilité clinique aux inhibiteurs de PARP ou aux sels de platine. En biologie tumorale réelle, cette vulnérabilité dépend souvent de la perte complète des \emph{deux} copies du gène (perte d'hétérozygotie), de l'accumulation lente de cassures sur de multiples cycles cellulaires, de la cicatrice génomique accumulée sur des mois et de la dynamique tridimensionnelle du tissu. Un score de $0 / 0 / 0$ en 2D n'invalide donc pas la biologie de la réparation de l'ADN : il révèle honnêtement l'angle mort d'un test de laboratoire trop court.
+\end{alerte}
+
+% ============================================================================
+\subsection{Horloge circadienne et \texttt{EZH2} dans \texttt{METABRIC} ($n = 1\,980$ patientes, \texttt{ext/D88})}
+\label{subsec:horloge}
+
+La dernière enquête de ce chapitre touche à une dimension souvent oubliée de la biologie cellulaire : le \textbf{temps}. Presque toutes nos cellules abritent une horloge interne réglée sur environ 24~heures.
+
+\begin{analogie}[Le métronome interne face au verrou épigénétique]
+Imaginez un orchestre dont la partition suit l'alternance du jour et de la nuit : réparation de l'ADN à certaines heures, synthèse métabolique à d'autres, division cellulaire strictement cadencée. Un trio de gènes chefs d'orchestre --- \textbf{\texttt{ARNTL}}, \textbf{\texttt{PER2}} et \textbf{\texttt{CRY1}} --- bat cette mesure circadienne. En face, la protéine \textbf{\texttt{EZH2}} agit comme un verrou épigénétique capable d'éteindre des batteries entières de gènes et s'exprime souvent à plein régime dans les tumeurs qui prolifèrent vite. Lorsque \texttt{EZH2} monte, le métronome circadien perd-il le rythme~?
+\end{analogie}
+
+Pour tester cette hypothèse à grande échelle, l'analyse \texttt{ext/D88} a examiné la grande cohorte \textbf{\texttt{METABRIC}} regroupant \textbf{$n = 1\,980$ patientes} atteintes d'un cancer du sein. En comparant le score d'horloge circadienne (\texttt{ARNTL + PER2 + CRY1}) au niveau d'expression de \textbf{\texttt{EZH2}}, une \textbf{corrélation négative brute marquée} apparaît :
+\[
+    \rho = -0{,}342 \qquad (p = 2{,}5 \times 10^{-55}).
+\]
+Autrement dit, plus \texttt{EZH2} est exprimé, plus l'activité du module circadien est basse.
+
+Toutefois, un réflexe de rigueur s'impose aussitôt : ne s'agirait-il pas d'un simple effet de confusion lié à la vitesse de division cellulaire~? Les tumeurs qui prolifèrent rapidement surexpriment en effet à la fois \texttt{EZH2} et le grand marqueur de prolifération \textbf{\texttt{MKI67}}. Pour trancher, l'étude a calculé la corrélation partielle en \textbf{contrôlant mathématiquement l'effet de \texttt{MKI67}} :
+\[
+    \rho_{\text{partiel}} = -0{,}222 \qquad (p = 1{,}44 \times 10^{-23}).
+\]
+Le verdict est tout en nuances : le lien s'atténue nettement après ajustement (signe qu'une part substantielle de la corrélation brute reflétait bien la prolifération), mais il demeure \textbf{hautement significatif} indépendamment de \texttt{MKI67}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\linewidth]{images/fig_wave25_pretreat_ddr_lean33_fr.png}
+    \caption{\textbf{Réparation de l'ADN (\texttt{DDR}) tronquante, horloge circadienne dans \texttt{METABRIC} et formalisation Lean~4 (\texttt{ext/D86}--\texttt{ext/D89}).} Le panneau \textbf{C} synthétise les deux résultats clés de \texttt{ext/D88} : d'une part, la perte protéique réelle en spectrométrie de masse pour les mutations tronquantes (\texttt{ATM} $= 0{,}733$, \texttt{CHEK2} $= 0{,}828$, \texttt{BRCA1} $= 0{,}735$, barres bleues) face aux mutations faux-sens (barres grises), contrastant avec les $0 / 0 / 0$ hits en culture 2D sur $2\,128$ tests (contre $18$ hits pour l'ARNm de \texttt{PARP1}) ; d'autre part, la corrélation négative entre horloge circadienne (\texttt{ARNTL + PER2 + CRY1}) et \texttt{EZH2} dans \texttt{METABRIC} ($n = 1\,980$), qui passe de $\rho = -0{,}342$ à $\rho_{\text{partiel}} = -0{,}222$ après contrôle par \texttt{MKI67}. Les panneaux \textbf{A}, \textbf{B} et \textbf{D} complètent cette vague~25 avec l'audit de résidualisation OLS et le $33^{\text{e}}$ module Lean~4 ($470$ théorèmes).}
+    \label{fig:wave25-ddr-horloge}
+\end{figure}
+
+\begin{theoremebox}[Un fil conducteur mathématique vérifié par Lean 4]
+Des mutations tronquantes diluées par des faux-sens (\texttt{SWI/SNF} et \texttt{DDR}) aux bornes convexes de Mantel-Haenszel sur \texttt{MSK-MET}, les mécanismes statistiques rencontrés dans ce chapitre ont été encadrés par des preuves formelles vérifiées mécaniquement dans le noyau de \textbf{Lean~4} (modules~\#32 et \#33, portant la bibliothèque à $470$ théorèmes vérifiés sans avertissement). Ces théorèmes prouvent exactement comment le mélange de mutations passagères atténue un signal protéique et garantissent qu'un estimateur stratifié de Mantel-Haenszel préserve rigoureusement le sens d'une association lorsque toutes les strates pointent dans la même direction.
+\end{theoremebox}
+
+\begin{alerte}[Limite honnête : une biopsie statique ne donne pas l'heure de la montre]
+Aussi robuste soit-elle statistiquement, la corrélation partielle entre l'horloge circadienne et \texttt{EZH2} dans \texttt{METABRIC} ($\rho_{\text{partiel}} = -0{,}222$) comporte une limite biologique incontournable : les biopsies tumorales d'une cohorte rétrospective sont des \textbf{instantanés figés} qui n'enregistrent pas l'\textbf{heure exacte du prélèvement}. Or, par définition, l'expression des gènes circadiens oscille naturellement au fil des 24~heures. Sans horodatage ni suivi temporel, ce résultat demeure une piste de recherche exploratoire qui ne permet pas, à lui seul, de conclure à un lien de causalité directe.
+\end{alerte}
+
+% ============================================================================
+\subsection{Synthèse des résultats et garde-fous du chapitre}
+\label{subsec:synthese-ch4}
+
+Le tableau~\ref{tab:synthese-ch4} résume les quatre grands axes explorés dans ce chapitre, leurs chiffres clés vérifiés et la limite méthodologique que la démarche \emph{Organon Biosymbolicum} garde toujours en vue.
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.25}
+    \begin{tabularx}{\linewidth}{@{} >{\raggedright\arraybackslash}p{3.1cm} >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{3.8cm} @{}}
+        \toprule
+        \textbf{Axe biologique} & \textbf{Cohorte / Échelle} & \textbf{Chiffres clés vérifiés} & \textbf{Garde-fou honnête} \\
+        \midrule
+        \textbf{Épissage de l'ARN} (\texttt{ext/D76}) & $29\,963$ patients ; \texttt{MDS\_IWG\_2022}, \texttt{UVM}, \texttt{BeatAML} & Exclusion mutuelle : \texttt{SF3B1 $\sim$ SRSF2} ($\text{OR} = 0{,}147$), \texttt{SRSF2 $\sim$ U2AF1} ($\text{OR} = 0{,}091$) ; perte \texttt{NMD} de \texttt{BRD9} et \texttt{ABCB7}. & Résultat mécanistique de recherche ; effets dépendants du contexte cellulaire. \\
+        \midrule
+        \textbf{Chromatine \texttt{SWI/SNF}} (\texttt{ext/D83}--\texttt{D84}) & Protéomique MS CCLE ; \texttt{MSK-MET} ($25\,775$ patients uniques) & Tronquantes MS (ajustées lignée) : \texttt{SMARCA4} $0{,}874$, \texttt{ARID1A} $0{,}796$, \texttt{PBRM1} $0{,}803$ vs faux-sens $0{,}51$--$0{,}55$. \texttt{NSCLC} : \texttt{STK11 $\sim$ KEAP1} ($\text{OR} = 10{,}02$), \texttt{SMARCA4 $\sim$ STK11} ($3{,}23$), \texttt{SMARCA4 $\sim$ KEAP1} ($2{,}94$). Rein : \texttt{PBRM1 $\sim$ BAP1} exclusifs. & Une co-mutation observationnelle retrace l'histoire clonale, non une létalité synthétique prouvée. \\
+        \midrule
+        \textbf{Criblage 266 drogues \& \texttt{DDR}} (\texttt{ext/D67}, \texttt{D88}) & $266$ drogues CCLE ; $2\,128$ tests unifiés ($8 \times 266$) & Contrôles : \texttt{Nutlin-3a} / \texttt{TP53-WT} ($\text{AUROC} = 0{,}787$), \texttt{Palbociclib} $\#1/266$ sur \texttt{9p21/MTAP}. \texttt{DDR} MS : \texttt{ATM} $0{,}733$, \texttt{CHEK2} $0{,}828$, \texttt{BRCA1} $0{,}735$, mais $0/0/0$ hits 2D vs $18$ hits ARNm \texttt{PARP1}. & Un test 2D rapide sur $72$~h ne reflète pas la sensibilité clinique aux inhibiteurs de PARP ou au platine. \\
+        \midrule
+        \textbf{Horloge circadienne vs \texttt{EZH2}} (\texttt{ext/D88}) & \texttt{METABRIC} Sein ($n = 1\,980$ patientes) & Score (\texttt{ARNTL + PER2 + CRY1}) vs \texttt{EZH2} : $\rho = -0{,}342$ ($p = 2{,}5 \times 10^{-55}$) ; après contrôle \texttt{MKI67} : $\rho_{\text{partiel}} = -0{,}222$ ($p = 1{,}44 \times 10^{-23}$). & Biopsies statiques sans heure de prélèvement enregistrée ; corrélation transversale uniquement. \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Vue d'ensemble des quatre axes biologiques du Chapitre~4, de leurs principaux repères chiffrés et de leurs limites méthodologiques (cadre strictement recherche fondamentale).}
+    \label{tab:synthese-ch4}
+\end{table}

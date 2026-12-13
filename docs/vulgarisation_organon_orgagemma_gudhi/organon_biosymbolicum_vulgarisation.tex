@@ -1,0 +1,216 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setdefaultlanguage{french}
+\usepackage{microtype}
+\usepackage[a4paper,top=2.2cm,bottom=2.3cm,left=2.1cm,right=2.1cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usepackage[hidelinks,colorlinks=true,linkcolor=socTeal,urlcolor=socBlue,citecolor=socPurple]{hyperref}
+
+% Palette harmonieuse Socrate AI / Organon Biosymbolicum
+\definecolor{socNavy}{HTML}{0F172A}
+\definecolor{socTeal}{HTML}{0F766E}
+\definecolor{socTealBg}{HTML}{F0FDFA}
+\definecolor{socEmerald}{HTML}{059669}
+\definecolor{socEmeraldBg}{HTML}{ECFDF5}
+\definecolor{socBlue}{HTML}{0284C7}
+\definecolor{socAmber}{HTML}{D97706}
+\definecolor{socAmberBg}{HTML}{FFFBEB}
+\definecolor{socCoral}{HTML}{DC2626}
+\definecolor{socPurple}{HTML}{6D28D9}
+\definecolor{socPurpleBg}{HTML}{F5F3FF}
+\definecolor{socSlate}{HTML}{475569}
+\definecolor{socLight}{HTML}{F8FAFC}
+
+% Police moderne claire (DejaVu Sans / Serif disponibles nativement sous Linux)
+\setmainfont{DejaVu Serif}[Scale=0.95]
+\setsansfont{DejaVu Sans}[Scale=0.95]
+\setmonofont{DejaVu Sans Mono}[Scale=0.88]
+
+\captionsetup{
+  font={small,sf},
+  labelfont={bf,color=socNavy},
+  textfont={color=socSlate},
+  margin=6pt
+}
+
+% Style des titres de section
+\titleformat{\section}
+  {\Large\sffamily\bfseries\color{socNavy}}
+  {\colorbox{socTeal}{\color{white}\ \thesection\ }\ }
+  {0.3em}{}
+  [\vspace{2pt}{\color{socTeal}\titlerule[1.2pt]}]
+
+\titleformat{\subsection}
+  {\large\sffamily\bfseries\color{socTeal}}
+  {\thesubsection\ }
+  {0.3em}{}
+
+\titleformat{\subsubsection}
+  {\normalsize\sffamily\bfseries\color{socNavy}}
+  {\thesubsubsection\ }
+  {0.3em}{}
+
+% En-têtes et pieds de page
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{socSlate}\textbf{Organon Biosymbolicum \& OrgaGemma} — Socrate AI Lab}
+\fancyhead[R]{\sffamily\footnotesize\color{socTeal}Vulgarisation \& Recherche fondamentale}
+\fancyfoot[L]{\sffamily\footnotesize\color{socSlate}Strictement recherche exploratoire — Aucun avis médical}
+\fancyfoot[R]{\sffamily\footnotesize\color{socNavy}\textbf{Page \thepage}}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+% Boîtes pédagogiques modulaires
+\newtcolorbox{analogie}[1][Image du quotidien]{
+  enhanced, breakable,
+  colback=socTealBg, colframe=socTeal,
+  fonttitle=\sffamily\bfseries\color{white},
+  title={#1},
+  attach boxed title to top left={yshift=-2mm,xshift=4mm},
+  boxed title style={colback=socTeal, rounded corners},
+  boxrule=0.9pt, arc=4pt, top=10pt, bottom=8pt, left=10pt, right=10pt
+}
+
+\newtcolorbox{decouverte}[1][Découverte clé]{
+  enhanced, breakable,
+  colback=socEmeraldBg, colframe=socEmerald,
+  fonttitle=\sffamily\bfseries\color{white},
+  title={#1},
+  attach boxed title to top left={yshift=-2mm,xshift=4mm},
+  boxed title style={colback=socEmerald, rounded corners},
+  boxrule=1.0pt, arc=4pt, top=10pt, bottom=8pt, left=10pt, right=10pt
+}
+
+\newtcolorbox{alerte}[1][Piège détecté \& limite honnête]{
+  enhanced, breakable,
+  colback=socAmberBg, colframe=socAmber,
+  fonttitle=\sffamily\bfseries\color{white},
+  title={#1},
+  attach boxed title to top left={yshift=-2mm,xshift=4mm},
+  boxed title style={colback=socAmber, rounded corners},
+  boxrule=1.0pt, arc=4pt, top=10pt, bottom=8pt, left=10pt, right=10pt
+}
+
+\newtcolorbox{theoremebox}[1][Ce que prouve Lean 4]{
+  enhanced, breakable,
+  colback=socPurpleBg, colframe=socPurple,
+  fonttitle=\sffamily\bfseries\color{white},
+  title={#1},
+  attach boxed title to top left={yshift=-2mm,xshift=4mm},
+  boxed title style={colback=socPurple, rounded corners},
+  boxrule=1.0pt, arc=4pt, top=10pt, bottom=8pt, left=10pt, right=10pt
+}
+
+\setlist[itemize]{itemsep=3pt, topsep=4pt}
+\setlist[enumerate]{itemsep=3pt, topsep=4pt}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+
+% ═══════════════════════════════════════════════════════════════
+% PAGE DE GARDE ILLUSTRÉE
+% ═══════════════════════════════════════════════════════════════
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[socNavy] (current page.north west) rectangle ([yshift=-7.65cm]current page.north east);
+  \fill[socTeal] ([yshift=-7.65cm]current page.north west) rectangle ([yshift=-7.90cm]current page.north east);
+  \fill[socLight] ([yshift=-27.4cm]current page.north west) rectangle (current page.south east);
+\end{tikzpicture}
+
+\vspace*{-0.6cm}
+{\sffamily\color{white}
+  {\small\bfseries\color{cyan!40!white} SOCRATE AI LAB \quad $\cdot$ \quad GRAND RAPPORT DE VULGARISATION ILLUSTRÉ}\\[0.42cm]
+  {\fontsize{28}{34}\selectfont\bfseries Organon Biosymbolicum}\\[0.22cm]
+  {\fontsize{16}{21}\selectfont\color{teal!25!white} Géométrie \& Topologie des Organes, \emph{CellGemma + OrgaGemma + GUDHI (INRIA)},\\
+  Vraies Cohortes Humaines et 470 Théorèmes Lean 4}\\[0.42cm]
+  {\normalsize\color{gray!25!white} Toutes nos découvertes majeures, nos pièges déjoués et notre avancée méthodologique\\
+  expliqués en mots simples et en images.}
+}
+
+\vspace{1.2cm}
+
+\begin{center}
+  \includegraphics[width=0.95\linewidth]{images/img_01_organ_topology_orgagemma.jpg}
+\end{center}
+\vspace{-0.2cm}
+{\centering\sffamily\footnotesize\color{socSlate}\emph{Une tumeur n'est pas une «~soupe bien mélangée~» : à gauche, un anneau fibreux fermé ($\beta_1 \ge 1$) bloque les cellules immunitaires ;\\
+à droite, une architecture ouverte ($\beta_1 = 0$) laisse les lymphocytes T s'infiltrer le long du graphe spatial \textbf{OrgaGemma}.}\par}
+
+\vspace{0.6cm}
+
+% Bandeau de 4 chiffres-clés alignés
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}XXXX@{}}
+  \begin{tcolorbox}[colback=socTealBg,colframe=socTeal,arc=4pt,boxrule=0.8pt,height=2.35cm,valign=center,top=4pt,bottom=4pt,left=3pt,right=3pt,halign=center]
+    {\sffamily\large\bfseries\color{socTeal} 89 boucles}\\[3pt]
+    {\sffamily\scriptsize\color{socSlate} Vagues 1--25 vérifiées\\PRs \#1--\#111 fusionnées}
+  \end{tcolorbox}
+  &
+  \begin{tcolorbox}[colback=socEmeraldBg,colframe=socEmerald,arc=4pt,boxrule=0.8pt,height=2.35cm,valign=center,top=4pt,bottom=4pt,left=3pt,right=3pt,halign=center]
+    {\sffamily\large\bfseries\color{socEmerald} $>$ 60\,000}\\[3pt]
+    {\sffamily\scriptsize\color{socSlate} Échantillons publics\\TCGA, CCLE, GTEx, MSK}
+  \end{tcolorbox}
+  &
+  \begin{tcolorbox}[colback=socPurpleBg,colframe=socPurple,arc=4pt,boxrule=0.8pt,height=2.35cm,valign=center,top=4pt,bottom=4pt,left=3pt,right=3pt,halign=center]
+    {\sffamily\large\bfseries\color{socPurple} 470 preuves}\\[3pt]
+    {\sffamily\scriptsize\color{socSlate} 33 modules Lean 4 v4.36\\0 warning, 0 \texttt{sorry}}
+  \end{tcolorbox}
+  &
+  \begin{tcolorbox}[colback=socAmberBg,colframe=socAmber,arc=4pt,boxrule=0.8pt,height=2.35cm,valign=center,top=4pt,bottom=4pt,left=3pt,right=3pt,halign=center]
+    {\sffamily\large\bfseries\color{socAmber} 100\,\% honnête}\\[3pt]
+    {\sffamily\scriptsize\color{socSlate} Revue indépendante\\Impasses publiées}
+  \end{tcolorbox}
+\end{tabularx}
+\end{center}
+
+\vfill
+\begin{tcolorbox}[colback=socLight,colframe=socSlate!40,arc=3pt,boxrule=0.6pt,top=6pt,bottom=6pt]
+  \sffamily\footnotesize\color{socSlate}
+  \textbf{Note de transparence et d'éthique :} Ce document présente un programme de \textbf{recherche fondamentale exploratoire} en bio-informatique, modélisation topologique des tissus et vérification formelle (Socrate AI Lab, décembre 2026). Toutes les analyses empiriques reposent exclusivement sur des bases publiques anonymisées (cBioPortal, GTEx v8) sans accès NHANES. \textbf{Aucun résultat décrit ici ne constitue un avis médical, un diagnostic ou une recommandation thérapeutique.}
+\end{tcolorbox}
+\end{titlepage}
+
+% ═══════════════════════════════════════════════════════════════
+% DÉDICACE — À MA FILLE, FUTURE CHERCHEUSE EN BIOLOGIE
+% ═══════════════════════════════════════════════════════════════
+\input{sections/00_dedicace}
+
+% ═══════════════════════════════════════════════════════════════
+% SOMMAIRE
+% ═══════════════════════════════════════════════════════════════
+\tableofcontents
+\vspace{0.4cm}
+\hrule
+\vspace{0.6cm}
+
+% ═══════════════════════════════════════════════════════════════
+% CHAPITRES MODULAIRES (RÉDIGÉS PROPREMENT EN MORCEAUX)
+% ═══════════════════════════════════════════════════════════════
+\input{sections/01_vision_organon_biosymbolicum}
+\clearpage
+\input{sections/02_geometrie_topologie_orgagemma}
+\clearpage
+\input{sections/02b_cellgemma_orgagemma_gudhi_inria}
+\clearpage
+\input{sections/03_decouvertes_nqo1_immunite}
+\clearpage
+\input{sections/04_decouvertes_chromatine_epissage_ddr}
+\clearpage
+\input{sections/05_gardefous_lean4_horizon}
+
+\end{document}
