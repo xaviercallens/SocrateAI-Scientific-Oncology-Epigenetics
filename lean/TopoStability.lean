@@ -113,7 +113,7 @@ theorem ripsSimplex_mono (d : Dissim V) {t t' : ℝ} (hle : t ≤ t') {σ : Fins
 la filtration n'est jamais vide (non-vacuité de la construction). -/
 theorem ripsSimplex_empty (d : Dissim V) (t : ℝ) : RipsSimplex d t (∅ : Finset V) := by
   intro a ha
-  exact absurd ha (Finset.not_mem_empty a)
+  exact absurd ha (Finset.notMem_empty a)
 
 /-! ############################################################################
     §3. ENTRELACEMENT — RÉSULTAT CENTRAL
@@ -170,7 +170,7 @@ theorem ripsValue_le_iff (d : Dissim V) {σ : Finset V} (hσ : σ.Nonempty) (t :
   constructor
   · intro hle a ha b hb
     refine le_trans ?_ hle
-    exact Finset.le_sup' (fun p => d p.1 p.2) (Finset.mem_product.mpr ⟨ha, hb⟩)
+    exact Finset.le_sup' (fun p => d p.1 p.2) (Finset.mem_product.mpr ⟨ha, hb⟩ : (a, b) ∈ σ ×ˢ σ)
   · intro hσt
     apply Finset.sup'_le
     rintro ⟨a, b⟩ hab
@@ -291,8 +291,8 @@ theorem sqrt_not_lipschitz (K : ℝ) (hK : 0 < K) :
       abs_of_pos hx, abs_of_pos (by positivity : (0:ℝ) < 1 / (2 * K))]
   have h4 : (0 : ℝ) < 4 * K := by linarith
   have h2 : (0 : ℝ) < 2 * K := by linarith
-  have e : K * (1 / (4 * K ^ 2)) = 1 / (4 * K) := by field_simp; ring
-  rw [e, div_lt_div_iff h4 h2]
+  have e : K * (1 / (4 * K ^ 2)) = 1 / (4 * K) := by field_simp
+  rw [e, div_lt_div_iff₀ h4 h2]
   linarith
 
 /-- **Résultat quantitatif.** La racine est $\tfrac12$-höldérienne de constante
@@ -313,7 +313,8 @@ theorem sqrt_holder_half {x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) :
     have hsq : a ≤ (Real.sqrt b + Real.sqrt (a - b)) ^ 2 := by nlinarith [e1, e2, e3]
     have hmono : Real.sqrt a ≤ Real.sqrt ((Real.sqrt b + Real.sqrt (a - b)) ^ 2) :=
       Real.sqrt_le_sqrt hsq
-    rwa [Real.sqrt_sq (by positivity)] at hmono
+    rw [Real.sqrt_sq (by positivity)] at hmono
+    linarith
   rcases le_total y x with h | h
   · rw [abs_of_nonneg (by linarith : (0:ℝ) ≤ x - y)]
     exact abs_sub_le_iff.mpr ⟨key x y hy h, by
