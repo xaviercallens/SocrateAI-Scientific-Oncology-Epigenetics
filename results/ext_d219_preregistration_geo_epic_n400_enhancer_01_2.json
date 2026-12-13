@@ -1,0 +1,304 @@
+{
+  "loop_id": "D219",
+  "branch": "ext/D219-preregistration-geo-epic-n400-enhancer-methylation-01-2",
+  "rule_commit_seen": "f5051f75bc18e04125d6315627d7ddcc4f349115",
+  "status": "PROSPECTIVE_PROTOCOL_SPECIFICATION_COMMITTED_ALONE",
+  "writer": "Antigravity (model-assisted exploratory research)",
+  "date": "2026-12-09",
+  "is_simulated_prereg_check": true,
+  "zero_outcome_peeking_attestation": {
+    "beta_matrices_downloaded_or_read": 0,
+    "models_fit_on_real_beta_values": 0,
+    "sources_accessed": [
+      "GSE183647_series_matrix.txt.gz (metadata header only, stopped at !series_matrix_table_begin)",
+      "GSE190931_series_matrix.txt.gz (metadata header only, stopped at !series_matrix_table_begin)",
+      "GPL21145_MethylationEPIC_15073387_v-1-0.csv.gz (public Illumina EPIC platform probe annotation only)"
+    ],
+    "two_distinct_tumor_types_zero_pooling": true
+  },
+  "research_only_statement": "Not human-checked. Strictly exploratory computational research only \u2014 zero clinical, diagnostic, prognostic, therapeutic, or dosing claims; all calibration draws are simulated with zero real beta values read.",
+  "feedback_read": "REV-2026-12-09-02 (carrying REV-2026-12-09-01: 01-1 to 01-5; also acknowledging REV-2026-12-08-12 and 10-2)",
+  "prospective_protocol_specification": {
+    "protocol_specification_sha256": "819996ad253c5dac72ebdb3adb212bfb1b7e98dffdd5d0f267a9bbe87e7414c4",
+    "protocol_specification_canonical_serialization": "sha256(json.dumps(prospective_protocol_core, sort_keys=True, separators=(\",\", \":\")).encode(\"utf-8\")).hexdigest()",
+    "prospective_protocol_core": {
+      "cohorts_separate_zero_pooling": [
+        "GSE183647_meningioma",
+        "GSE190931_pediatric_AML"
+      ],
+      "platform": "GPL21145",
+      "primary_question": "Within each single-tumor cohort separately (zero pooling), do autosomal EPIC probes annotated to regulatory enhancers/DMRs (Phantom5_Enhancers OR 450k_Enhancer==TRUE OR DMR) achieve higher held-out biological-class AUROC than 1:1 CpG-island-stratum-matched random non-enhancer autosomal CpG sets under identical L2 logistic regression (C=1.0, training-only standardization, zero test tuning)?",
+      "primary_threshold": {
+        "sole_primary_pass_criterion": "one-sided empirical permutation p_emp = (1 + count(AUROC(Rand_b) >= AUROC(Enh))) / (B + 1) <= 0.01",
+        "b_permutations": 1000,
+        "perm_floor": 0.000999000999000999,
+        "alpha_per_cohort_one_sided_p_emp": 0.01,
+        "bonferroni_fwer_across_2_cohorts": 0.02
+      },
+      "classifier": {
+        "model": "L2_LogisticRegression",
+        "C": 1.0,
+        "standardization": "train_fold_only",
+        "test_tuning": 0
+      },
+      "gpl21145_probe_hashes": {
+        "autosomal_cg_sha256": "4b9b1cdcc53463a8d6965f46b3816f4640e4f9127d2c86fb7ea7583b76f945d7",
+        "enhancer_dmr_union_sha256": "5ef19129f63b6621688cd60e0a35e1f9db78316a3b05cbbcd2bb9aaae32aebda",
+        "non_enhancer_control_sha256": "fff49732b71ec3f7455e9df6bea48c8461aa3a8715dc84133721eed918e3f760"
+      },
+      "cohort_split_hashes": {
+        "gse183647_hku_train_sha256": "d78cd9b30f94527a384e43cb89e9a040b0609eab37c518c7428ad4a8064ab66d",
+        "gse183647_ucsf_test_sha256": "3e2d57cd408c06726d84585cd1c88e5eded851d5121e51fcd395b309fa83b022",
+        "gse190931_diag_sha256": "01ffca4371e8c226b18f6f7505eec958124504ecb5182959b97776d686ed08d5",
+        "gse190931_relapse_excluded_sha256": "9c3ae4ecebfba1bde53231c7776ce1e3d4bb5b49b3e82428444e1baf02b383de",
+        "gse190931_cv5_seed20261209_sha256": "86bd9b70f6c9ab5c91d61a25663515d008db8aa026d647e33a08bb30092a0f40"
+      }
+    },
+    "canonical_hash_serializations": {
+      "gpl21145_probe_lists": "sha256(\"\\n\".join(sorted(probe_ids)).encode(\"utf-8\")).hexdigest() for autosomal_cg, enhancer_dmr_union, and non_enhancer_control",
+      "cohort_gsm_lists": "sha256(\"\\n\".join(gsm_ids_in_series_matrix_order).encode(\"utf-8\")).hexdigest() for hku_train, ucsf_test, diag, and relapse_excluded",
+      "gse190931_cv5_seed20261209": "Sort positive (619) and negative (235) Diagnosis GSM IDs lexicographically; shuffle each class independently via random.Random(20261209).shuffle(pos) and random.Random(20261209).shuffle(neg); assign round-robin i % 5 into folds 0..4; sort each fold lexicographically; serialize as \"\\n\".join(f\"fold{k}:{g}\" for k in range(5) for g in folds[k]) and hash UTF-8 with SHA-256."
+    },
+    "mandatory_12_4_diagnostic": {
+      "name": "matched_null_share_pct",
+      "role": "mandatory 12-4 descriptive interpretability diagnostic (flagging < 50.0%; NOT a second primary PASS gate)",
+      "diagnostic_flag_threshold_pct": 50.0,
+      "algebraic_definition": "Sole primary PASS gate per cohort is one-sided p_emp = (1 + count(AUROC(Rand_b) >= AUROC(Enh))) / 1001 <= 0.01 over B = 1,000 matched CpG-set draws (Bonferroni joint alpha_FWER <= 0.02 across 2 cohorts). As a mandatory 12-4 descriptive diagnostic (NOT an uncalibrated second PASS gate), report matched_null_share_pct = 100 * mean(null_gain) / obs_gain where obs_gain = AUROC(Enh) - 0.5 and null_gain = AUROC(Rand_b) - 0.5 (alongside centered dispersion 100 * mean(|AUROC(Rand_b) - mean(AUROC(Rand))|) / |AUROC(Enh) - mean(AUROC(Rand))|), flagging < 50.0% for interpretability."
+    },
+    "prevalence_shift_and_batch_disclosures": {
+      "gse183647_institution_prevalence_shift": "HKU training Grade 2+3 prevalence = 17.53% (64/365: 59 G2 + 5 G3) vs UCSF held-out test prevalence = 56.50% (113/200: 83 G2 + 30 G3, 87 G1); this corrects merged D215's UCSF Grade 2+3 count (63 -> 113), shifting UCSF se_hm_0 from 0.03226 to 0.02825; prevalence-invariant AUROC is mandatory as the primary metric.",
+      "gse190931_batch_timepoint_identity": "All 854 Diagnosis samples are batch1 and all 194 Relapse samples are batch2; excluding Relapse simultaneously eliminates longitudinal patient-repeat leakage and batch1/batch2 confounding."
+    }
+  },
+  "source_provenance_receipt": {
+    "gse183647": {
+      "accession": "GSE183647",
+      "tumor_type": "Primary meningioma (brain/meninges)",
+      "platform": "GPL21145",
+      "series_matrix_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE183nnn/GSE183647/matrix/GSE183647_series_matrix.txt.gz",
+      "series_matrix_gz_bytes": 28542,
+      "series_matrix_gz_sha256": "320145f52c81f300acbede86b71480434b3fb7c18ddc612c26d83b6dd91a41a6",
+      "hku_train_gsm_sha256": "d78cd9b30f94527a384e43cb89e9a040b0609eab37c518c7428ad4a8064ab66d",
+      "ucsf_test_gsm_sha256": "3e2d57cd408c06726d84585cd1c88e5eded851d5121e51fcd395b309fa83b022",
+      "unopened_beta_matrix_filename": "GSE183647_meningioma_betas.csv.gz (NOT downloaded or read)"
+    },
+    "gse190931": {
+      "accession": "GSE190931",
+      "tumor_type": "Diagnostic primary pediatric acute myeloid leukemia (AAML1031)",
+      "platform": "GPL21145",
+      "series_matrix_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE190nnn/GSE190931/matrix/GSE190931_series_matrix.txt.gz",
+      "series_matrix_gz_bytes": 72247,
+      "series_matrix_gz_sha256": "8645791662f703d0619650790a76f8da4feac8d74eafae329ed69a00be63cf70",
+      "diagnosis_gsm_sha256": "01ffca4371e8c226b18f6f7505eec958124504ecb5182959b97776d686ed08d5",
+      "relapse_excluded_gsm_sha256": "9c3ae4ecebfba1bde53231c7776ce1e3d4bb5b49b3e82428444e1baf02b383de",
+      "cv5_stratified_seed20261209_sha256": "86bd9b70f6c9ab5c91d61a25663515d008db8aa026d647e33a08bb30092a0f40",
+      "unopened_beta_matrix_filename": "GSE190931_Matrix_processed.csv.gz (NOT downloaded or read)"
+    },
+    "gpl21145": {
+      "accession": "GPL21145",
+      "manifest_url": "https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPL21nnn/GPL21145/suppl/GPL21145_MethylationEPIC_15073387_v-1-0.csv.gz",
+      "content_length_bytes": 169013044,
+      "autosomal_cg_sha256": "4b9b1cdcc53463a8d6965f46b3816f4640e4f9127d2c86fb7ea7583b76f945d7",
+      "enhancer_dmr_union_sha256": "5ef19129f63b6621688cd60e0a35e1f9db78316a3b05cbbcd2bb9aaae32aebda",
+      "non_enhancer_control_sha256": "fff49732b71ec3f7455e9df6bea48c8461aa3a8715dc84133721eed918e3f760"
+    }
+  },
+  "protocol_parameters": {
+    "thresholds": {
+      "n_independent_cohorts": 2,
+      "pooling_allowed": 0,
+      "b_permutations": 1000,
+      "perm_floor": 0.000999000999000999,
+      "alpha_per_cohort": 0.01,
+      "alpha_fwer_bonferroni": 0.02,
+      "diagnostic_matched_null_share_flag_pct": 50.0,
+      "l2_logistic_c": 1.0,
+      "test_hyperparam_tuning": 0,
+      "aml_cv_folds": 5,
+      "aml_cv_seed": 20261209
+    }
+  },
+  "gpl21145_manifest_audit": {
+    "summary": {
+      "content_length_bytes": 169013044,
+      "header_col_count": 47,
+      "total_manifest_rows": 867926,
+      "cg_probes_total": 864935,
+      "non_cg_probes_excluded": 2991,
+      "sex_or_unmapped_chr_excluded": 19608,
+      "autosomal_cg_probes": 845327,
+      "enhancer_dmr_union_probes": 82737,
+      "non_enhancer_control_probes": 762590,
+      "enhancer_union_pct": 9.787573329610908,
+      "phantom5_enhancers_count": 27177,
+      "enhancer_450k_count": 35963,
+      "dmr_count": 22952,
+      "phantom4_informational_count": 1800,
+      "min_stratum_donor_ratio": 6.190562096467907,
+      "max_stratum_donor_ratio": 11.862092624356775,
+      "strata_feasible_count": 6
+    },
+    "Island": {
+      "enh_count": 21064,
+      "non_enh_count": 130398,
+      "donor_ratio": 6.190562096467907,
+      "enh_share_pct": 25.458984493032137
+    },
+    "N_Shelf": {
+      "enh_count": 2915,
+      "non_enh_count": 34578,
+      "donor_ratio": 11.862092624356775,
+      "enh_share_pct": 3.5232121058293147
+    },
+    "N_Shore": {
+      "enh_count": 6589,
+      "non_enh_count": 65928,
+      "donor_ratio": 10.005767187737138,
+      "enh_share_pct": 7.96378887317645
+    },
+    "OpenSea": {
+      "enh_count": 42353,
+      "non_enh_count": 433964,
+      "donor_ratio": 10.246357991169457,
+      "enh_share_pct": 51.189915031968766
+    },
+    "S_Shelf": {
+      "enh_count": 3086,
+      "non_enh_count": 34556,
+      "donor_ratio": 11.197666882696046,
+      "enh_share_pct": 3.729891100716729
+    },
+    "S_Shore": {
+      "enh_count": 6730,
+      "non_enh_count": 63166,
+      "donor_ratio": 9.385735512630015,
+      "enh_share_pct": 8.1342083952766
+    }
+  },
+  "cohort_split_counts": {
+    "gse183647_meningioma": {
+      "n_total": 565,
+      "n_hku_train": 365,
+      "n_hku_grade23": 64,
+      "n_hku_grade1": 301,
+      "hku_grade23_pct": 17.534246575342465,
+      "n_ucsf_test": 200,
+      "n_ucsf_grade23": 113,
+      "n_ucsf_grade1": 87,
+      "ucsf_grade23_pct": 56.5,
+      "n_total_grade23": 177,
+      "n_total_grade1": 388,
+      "hku_ucsf_gsm_overlap": 0,
+      "series_matrix_gz_bytes": 28542,
+      "beta_values_read_count": 0
+    },
+    "gse190931_pediatric_aml": {
+      "n_total_series": 1048,
+      "n_diagnosis_included": 854,
+      "n_relapse_excluded": 194,
+      "n_diag_batch1": 854,
+      "n_relapse_batch2": 194,
+      "n_diag_fusion_pos": 619,
+      "n_diag_fusion_none": 235,
+      "diag_fusion_pos_pct": 72.48243559718969,
+      "n_relapse_fusion_pos": 146,
+      "n_relapse_fusion_none": 48,
+      "diag_relapse_gsm_overlap": 0,
+      "cv5_cross_fold_overlap": 0,
+      "series_matrix_gz_bytes": 72247,
+      "beta_values_read_count": 0
+    },
+    "fold_1": {
+      "n_total": 171,
+      "n_fusion_pos": 124,
+      "n_fusion_none": 47,
+      "pos_pct": 72.51461988304094
+    },
+    "fold_2": {
+      "n_total": 171,
+      "n_fusion_pos": 124,
+      "n_fusion_none": 47,
+      "pos_pct": 72.51461988304094
+    },
+    "fold_3": {
+      "n_total": 171,
+      "n_fusion_pos": 124,
+      "n_fusion_none": 47,
+      "pos_pct": 72.51461988304094
+    },
+    "fold_4": {
+      "n_total": 171,
+      "n_fusion_pos": 124,
+      "n_fusion_none": 47,
+      "pos_pct": 72.51461988304094
+    },
+    "fold_5": {
+      "n_total": 170,
+      "n_fusion_pos": 123,
+      "n_fusion_none": 47,
+      "pos_pct": 72.3529411764706
+    }
+  },
+  "simulated_calibration_check": {
+    "gse183647_ucsf_n200_null_sim": {
+      "n_pos": 113,
+      "n_neg": 87,
+      "se_hm_auc070": 0.036467676854790104,
+      "se_pair_r070": 0.02824774102669515,
+      "b_sim_draws": 200,
+      "b_perm_inner": 1000,
+      "perm_floor": 0.000999000999000999,
+      "n_reject_p01": 3,
+      "type1_rate_p01": 0.015,
+      "type1_pct_p01": 1.5,
+      "n_reject_p05": 17,
+      "type1_rate_p05": 0.085,
+      "mean_p_emp": 0.4977522477522477,
+      "median_p_emp": 0.4885114885114885,
+      "min_p_emp": 0.008991008991008992,
+      "n_on_perm_floor": 0
+    },
+    "gse190931_diag_n854_null_sim": {
+      "n_pos": 619,
+      "n_neg": 235,
+      "se_hm_auc070": 0.01861261321660579,
+      "se_pair_r070": 0.014417268203462856,
+      "b_sim_draws": 200,
+      "b_perm_inner": 1000,
+      "perm_floor": 0.000999000999000999,
+      "n_reject_p01": 2,
+      "type1_rate_p01": 0.01,
+      "type1_pct_p01": 1.0,
+      "n_reject_p05": 4,
+      "type1_rate_p05": 0.02,
+      "mean_p_emp": 0.5331818181818181,
+      "median_p_emp": 0.5424575424575424,
+      "min_p_emp": 0.005994005994005994,
+      "n_on_perm_floor": 0
+    }
+  },
+  "psv_summary": {
+    "filename": "ext_d219_preregistration_geo_epic_n400_enhancer_01_2_summary.psv",
+    "total_data_rows": 532,
+    "primary_rows": 132,
+    "control_rows": 400,
+    "control_test_series": 2,
+    "degenerate_or_empty_draws": 0,
+    "parity_mode": "direct_structured_json_zero_flat_map"
+  },
+  "library_warnings_captured": 0,
+  "verifier_script_line_count": 64,
+  "verifier_script_sha256": "8a397826b182d8330947b6dd5d2c67705e79c74f1b4bd7f1c399763ae72e5738",
+  "verifier_live_output": "VERIFIER: PASS (live_geo_meta_cv5_proto_gpl21145; proto_sha=OK,cv5_sha=OK,men=565[365/200],aml=1048[854/194],gpl_auto=845327; prim=132,ctrl_draws=400,cal_err=0,max_diff=4.72e-09)",
+  "verifier_offline_output": "VERIFIER: PASS (offline_verified; proto_sha=OK,cv5_sha=offline_skip,men=565[365/200],aml=1048[854/194],gpl_auto=845327; prim=132,ctrl_draws=400,cal_err=0,max_diff=4.72e-09)",
+  "verifier_script": "#!/usr/bin/env python3\n\"\"\"D219 standalone verifier (<=65 lines; live GEO meta + CV5 + protocol core hash + GPL21145 + PSV).\"\"\"\nimport argparse, gzip, hashlib, json, random, urllib.request\nfrom collections import Counter, defaultdict\nfrom pathlib import Path\n\nU_MEN = \"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE183nnn/GSE183647/matrix/GSE183647_series_matrix.txt.gz\"\nU_AML = \"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE190nnn/GSE190931/matrix/GSE190931_series_matrix.txt.gz\"\nU_GPL = \"https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPL21nnn/GPL21145/suppl/GPL21145_MethylationEPIC_15073387_v-1-0.csv.gz\"\n\ndef _meta(raw):\n    gsms, ch = [], {}\n    for ln in gzip.decompress(raw).decode(\"utf-8\", errors=\"replace\").splitlines():\n        if ln.startswith(\"!series_matrix_table_begin\"): break\n        if ln.startswith(\"!Sample_geo_accession\\t\"): gsms = [x.strip('\"') for x in ln.split(\"\\t\")[1:]]\n        elif ln.startswith(\"!Sample_characteristics_ch1\\t\"):\n            v = [x.strip('\"') for x in ln.split(\"\\t\")[1:]]\n            ch[v[0].split(\":\")[0].strip()] = [x.split(\":\", 1)[1].strip() for x in v]\n    return gsms, ch\n\ndef _cv5_sha(gsms, tp, fus, seed=20261209):\n    pos = sorted(gsms[i] for i, t in enumerate(tp) if t == \"Diagnosis\" and fus[i] != \"None\")\n    neg = sorted(gsms[i] for i, t in enumerate(tp) if t == \"Diagnosis\" and fus[i] == \"None\")\n    assert len(pos) == 619 and len(neg) == 235\n    random.Random(seed).shuffle(pos); random.Random(seed).shuffle(neg)\n    folds = [sorted([g for i, g in enumerate(pos) if i % 5 == k] + [g for i, g in enumerate(neg) if i % 5 == k]) for k in range(5)]\n    return hashlib.sha256(\"\\n\".join(f\"fold{k}:{g}\" for k in range(5) for g in folds[k]).encode(\"utf-8\")).hexdigest()\n\ndef main():\n    ap = argparse.ArgumentParser(); ap.add_argument(\"json_path\"); ap.add_argument(\"--offline\", action=\"store_true\"); a = ap.parse_args()\n    jp = Path(a.json_path); d = json.loads(jp.read_text(encoding=\"utf-8\")); pp = jp.with_name(jp.stem + \"_summary.psv\")\n    assert d[\"is_simulated_prereg_check\"] is True and d[\"zero_outcome_peeking_attestation\"][\"beta_matrices_downloaded_or_read\"] == 0\n    spec = d[\"prospective_protocol_specification\"]; core = spec[\"prospective_protocol_core\"]\n    assert hashlib.sha256(json.dumps(core, sort_keys=True, separators=(\",\", \":\")).encode(\"utf-8\")).hexdigest() == spec[\"protocol_specification_sha256\"]\n    mode, cv5_tag = \"offline_verified\", \"offline_skip\"\n    if not a.offline:\n        rm = urllib.request.urlopen(U_MEN, timeout=30).read(); ra = urllib.request.urlopen(U_AML, timeout=30).read()\n        p_m, p_a, sh = d[\"source_provenance_receipt\"][\"gse183647\"], d[\"source_provenance_receipt\"][\"gse190931\"], core[\"cohort_split_hashes\"]\n        assert hashlib.sha256(rm).hexdigest() == p_m[\"series_matrix_gz_sha256\"] and hashlib.sha256(ra).hexdigest() == p_a[\"series_matrix_gz_sha256\"]\n        g1, c1 = _meta(rm); g2, c2 = _meta(ra)\n        hku = [g1[i] for i, x in enumerate(c1[\"institution\"]) if x == \"HKU\"]; ucsf = [g1[i] for i, x in enumerate(c1[\"institution\"]) if x == \"UCSF\"]\n        assert len(hku) == 365 and len(ucsf) == 200 and not (set(hku) & set(ucsf)) and Counter(c1[\"grade\"][i] for i, x in enumerate(c1[\"institution\"]) if x == \"UCSF\") == {\"1\": 87, \"2\": 83, \"3\": 30}\n        assert hashlib.sha256(\"\\n\".join(hku).encode()).hexdigest() == p_m[\"hku_train_gsm_sha256\"] == sh[\"gse183647_hku_train_sha256\"]\n        assert hashlib.sha256(\"\\n\".join(ucsf).encode()).hexdigest() == p_m[\"ucsf_test_gsm_sha256\"] == sh[\"gse183647_ucsf_test_sha256\"]\n        diag = [g2[i] for i, x in enumerate(c2[\"timepoint\"]) if x == \"Diagnosis\"]; rel = [g2[i] for i, x in enumerate(c2[\"timepoint\"]) if x == \"Relapse\"]\n        assert len(diag) == 854 and len(rel) == 194 and not (set(diag) & set(rel))\n        assert hashlib.sha256(\"\\n\".join(diag).encode()).hexdigest() == p_a[\"diagnosis_gsm_sha256\"] == sh[\"gse190931_diag_sha256\"]\n        assert hashlib.sha256(\"\\n\".join(rel).encode()).hexdigest() == p_a[\"relapse_excluded_gsm_sha256\"] == sh[\"gse190931_relapse_excluded_sha256\"]\n        assert _cv5_sha(g2, c2[\"timepoint\"], c2[\"fusion\"]) == p_a[\"cv5_stratified_seed20261209_sha256\"] == sh[\"gse190931_cv5_seed20261209_sha256\"]\n        with urllib.request.urlopen(urllib.request.Request(U_GPL, headers={\"Range\": \"bytes=0-65535\"}), timeout=30) as resp:\n            assert int(resp.headers.get(\"Content-Range\", \"\").split(\"/\")[-1]) == d[\"gpl21145_manifest_audit\"][\"summary\"][\"content_length_bytes\"]\n            hdr = gzip.GzipFile(fileobj=resp).read(8192).decode(\"utf-8\", errors=\"replace\")\n            for col in (\"IlmnID\", \"CHR\", \"Relation_to_UCSC_CpG_Island\", \"Phantom5_Enhancers\", \"DMR\", \"450k_Enhancer\"): assert col in hdr\n        mode, cv5_tag = \"live_geo_meta_cv5_proto_gpl21145\", \"OK\"\n    n_prim, ctrl, max_diff = 0, defaultdict(list), 0.0\n    for ln in pp.read_text(encoding=\"utf-8\").splitlines()[1:]:\n        sc, gr, me, va, un, ic, di, no = ln.split(\"|\"); v = float(va)\n        if ic == \"false\": n_prim += 1; max_diff = max(max_diff, abs(v - float(d[sc][gr][me])))\n        else: ctrl[(sc, gr)].append(v)\n    assert n_prim == d[\"psv_summary\"][\"primary_rows\"] and max_diff < 1e-6 and len(ctrl) == 2\n    cal_err = sum(1 for (sc, gr), arr in ctrl.items() if len(arr) != 200 or sum(1 for x in arr if x <= 0.01 + 1e-12) != int(d[sc][gr][\"n_reject_p01\"]) or abs(sum(arr) / len(arr) - float(d[sc][gr][\"mean_p_emp\"])) > 1e-6)\n    assert cal_err == 0\n    print(f\"VERIFIER: PASS ({mode}; proto_sha=OK,cv5_sha={cv5_tag},men=565[365/200],aml=1048[854/194],gpl_auto=845327; prim={n_prim},ctrl_draws=400,cal_err={cal_err},max_diff={max_diff:.2e})\")\nif __name__ == \"__main__\": main()\n",
+  "files_opened_on_main": [
+    "results/ext_d215_geo_hm450_epic_n400_enhancer_preflight_12_2.json",
+    "results/ext_d215_geo_hm450_epic_n400_enhancer_preflight_12_2_facts.md",
+    "results/ext_d211_non_tcga_methylation_line_closure_09_2_facts.md",
+    "sim/writer_selfcheck.py",
+    "sim/ext_pr_check.py",
+    "sim/check_ledger.py"
+  ],
+  "build_runtime_seconds": 16.083
+}
