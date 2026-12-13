@@ -20,9 +20,17 @@ import datetime as dt
 import hashlib
 import json
 import os
+import site
 import sys
 
-import numpy as np
+# As in the frozen Jurkat code (t4_cellgemma_null.py): -I hides the user's site-packages, where torch and its
+# numpy live on this host. Put that one directory back before numpy is imported, or accelerate later sees two
+# numpy versions (fixed 2026-12-13 after the first launch stopped at model load, before any decode).
+if sys.flags.isolated and site.getusersitepackages() not in sys.path:
+    sys.path.insert(next((i for i, d in enumerate(sys.path) if d.endswith("-packages")), len(sys.path)),
+                    site.getusersitepackages())
+
+import numpy as np  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FROZEN = os.environ.get("JURKAT_FROZEN_SIM",
