@@ -24,15 +24,16 @@ const B: f64 = 11520.0;
 const C: f64 = 8820.0;
 const D: f64 = 8820.0;
 
-// At rtol 1e-8 and tighter this solver version stops with ErrTestFailure on some theta (recorded in
-// results/switch_dynamics_20261212_log.txt); 1e-6 is the tightest setting of the three tried that completes.
-const RTOL: f64 = 1e-6;
-const ATOL: f64 = 1e-9;
+// Output times are served by interpolation (OneStep + get_dky), not by Task::Normal: in this solver version
+// Task::Normal shortens the step to land on each output time and rescales the history, and with 200 output times
+// that made the error test fail at rtol 1e-8 and tighter (diagnosis in results/switch_dynamics_20261212_log.txt).
+const RTOL: f64 = 1e-10;
+const ATOL: f64 = 1e-13;
 const T_END: f64 = 1.0; // slowest rates are of order 1e2 to 1e3 per unit time
 const N_OUT: usize = 200;
 const TOL_INV: f64 = 1e-9; // tolerated excursion outside the simplex
-const TOL_STEADY: f64 = 1e-6; // |velocity| / (sum of rates) below which the end point counts as steady
-const TOL_SAME: f64 = 1e-6; // distance below which two end points count as the same state
+const TOL_STEADY: f64 = 1e-9; // |velocity| / (sum of rates) below which the end point counts as steady
+const TOL_SAME: f64 = 1e-8; // distance below which two end points count as the same state
 
 fn field(th: f64, u: f64, m: f64) -> (f64, f64) {
     let h = 1.0 - u - m;
@@ -80,10 +81,12 @@ fn integrate(th: f64, u0: f64, m0: f64, label: &str) -> Result<Run, cvode::Cvode
     for i in 1..=N_OUT {
         // geometric output times: dense at the start, where the motion is fast
         let tout = T_END * (10f64).powf(-6.0 * (1.0 - i as f64 / N_OUT as f64));
-        let (t, uu, mm) = {
-            let (t, y) = solver.solve(tout, Task::Normal)?;
-            (t, y[0], y[1])
-        };
+        while solver.t() < tout {
+            solver.solve(tout, Task::OneStep)?;
+        }
+        let mut yo = [0.0f64; 2];
+        solver.get_dky(tout, 0, &mut yo)?;
+        let (t, uu, mm) = (tout, yo[0], yo[1]);
         u = uu;
         m = mm;
         min_coord = min_coord.min(u).min(m).min(1.0 - u - m);
