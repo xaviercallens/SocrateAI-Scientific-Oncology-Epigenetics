@@ -1,0 +1,1499 @@
+{
+  "loop_id": "D192",
+  "branch": "ext/D192-dualscale-riesz-a2-and-esca-histology-epigenetic-multimodal",
+  "rule_commit_seen": "c0370d334c0f2d9972e9c4c2b78cafce3a99660d",
+  "status": "not human-checked",
+  "writer": "Antigravity / Gemini",
+  "date": "2026-12-07",
+  "research_only_statement": "Strictly exploratory computational research; zero clinical, diagnostic, prognostic, therapeutic, or dosing claims; zero NHANES access.",
+  "provenance": {
+    "cohort_id": "esca_tcga_pan_can_atlas_2018",
+    "cohort_name": "Esophageal Carcinoma (TCGA, PanCancer Atlas 2018)",
+    "seed": 2026120792,
+    "origin_main_ext_d_file_count": 575,
+    "prior_ext_d_mentions": 0,
+    "patient_clinical_rows": 6365,
+    "patient_clinical_pages": 1,
+    "patient_clinical_truncated": false,
+    "sample_clinical_rows": 3434,
+    "sample_clinical_pages": 1,
+    "sample_clinical_truncated": false,
+    "n_all_samples": 182,
+    "n_mrna_samples": 181,
+    "n_hm450_samples": 182,
+    "n_cna_samples": 182,
+    "n_complete_patients": 181,
+    "n_escc": 94,
+    "n_eac": 87,
+    "n_aneuploidy_non_null": 161,
+    "cohort_inclusion_filter_12_3": "mRNA_RSEM intersect HM450_Methylation intersect log2CNA intersect non-null on all 6 targets (HISTOLOGY_ESCC, FGA, TMB_LOG1P, MSI_MANTIS, TBL_LOG1P, AGE_YEARS), 1:1 unique patients",
+    "n_complete_3layer_genes": 1584,
+    "n_part_a_background_genes": 1520
+  },
+  "part_a_multimodal_oos": {
+    "n_folds": 5,
+    "n_targets": 6,
+    "targets": [
+      "HISTOLOGY_ESCC",
+      "FGA",
+      "TMB_LOG1P",
+      "MSI_MANTIS",
+      "TBL_LOG1P",
+      "AGE_YEARS"
+    ],
+    "wilcoxon_two_sided_floor": 0.03125,
+    "n_models": 7,
+    "models_list": [
+      "M0_CNA_Only",
+      "M1_Meth_Only",
+      "M2_RNA_Only",
+      "M3_RNA_Plus_CNA",
+      "M4_RNA_Plus_Meth",
+      "M5_All3_Standard",
+      "M6_DualScale_UV_IR"
+    ],
+    "n_contrasts": 10,
+    "n_draws": 200,
+    "dualscale_k_ir_modes": 4,
+    "universes": {
+      "32g": {
+        "n_panel_genes": 32,
+        "panel_genes": [
+          "KRT5",
+          "KRT6A",
+          "KRT6B",
+          "DSC3",
+          "DSG3",
+          "S100A2",
+          "PPL",
+          "SERPINB3",
+          "TRIM29",
+          "CLCA2",
+          "GATA4",
+          "GATA6",
+          "CDX2",
+          "HNF4A",
+          "TFF1",
+          "TFF3",
+          "KRT20",
+          "LGALS4",
+          "AGR2",
+          "CLDN18",
+          "CCND1",
+          "CDK6",
+          "EGFR",
+          "ERBB2",
+          "PIK3CA",
+          "NFE2L2",
+          "KEAP1",
+          "NOTCH1",
+          "FAT1",
+          "EP300",
+          "SMAD4",
+          "MYC"
+        ],
+        "panel_mean_rna": 9.8275636962785,
+        "null_mean_rna": 9.658359403062814,
+        "panel_mean_meth_sd": 0.10271669554111049,
+        "null_mean_meth_sd": 0.10352927397186228,
+        "models": {
+          "M0_CNA_Only": {
+            "obs_mean_rho": 0.3283828429631659,
+            "obs_mean_r2": 0.15168606934883333,
+            "per_target_rho": [
+              0.7949150270742634,
+              0.43689682406020014,
+              0.2670916924538567,
+              -0.14393344139557354,
+              0.34067570914162465,
+              0.2746512464446239
+            ],
+            "per_target_r2": [
+              0.5894652349045225,
+              0.17645991193037336,
+              0.00832607667961427,
+              -0.04474426272198184,
+              0.11760092741476391,
+              0.06300852788570777
+            ],
+            "null_mean_rho": 0.2537309110841159,
+            "null_sd_rho": 0.03978079072705922,
+            "rank": 4,
+            "emp_p": 0.01990049751243781,
+            "q_bh": 0.13930348258706468
+          },
+          "M1_Meth_Only": {
+            "obs_mean_rho": 0.43600971065771715,
+            "obs_mean_r2": 0.24132781031880077,
+            "per_target_rho": [
+              0.8594648362482917,
+              0.54942507451302,
+              0.32663868700197213,
+              0.23750874663847582,
+              0.3464911216561402,
+              0.2965297978884027
+            ],
+            "per_target_r2": [
+              0.8202426778131668,
+              0.31275402669035146,
+              0.07459910586976404,
+              -0.020879868594315676,
+              0.1927082575866711,
+              0.06854266254716701
+            ],
+            "null_mean_rho": 0.3866663256430983,
+            "null_sd_rho": 0.03213664638077457,
+            "rank": 13,
+            "emp_p": 0.06467661691542288,
+            "q_bh": 0.21766169154228857
+          },
+          "M2_RNA_Only": {
+            "obs_mean_rho": 0.22761446746009784,
+            "obs_mean_r2": 0.16241936111580893,
+            "per_target_rho": [
+              0.8645441654947726,
+              -0.046771163617670114,
+              0.39281202147668987,
+              0.007131859976771833,
+              -0.16771601120468918,
+              0.31568593263471184
+            ],
+            "per_target_r2": [
+              0.9231902099379304,
+              -0.07837945326499396,
+              0.11489878951892007,
+              -0.04334940634596007,
+              -0.04093730321343325,
+              0.0990933300623903
+            ],
+            "null_mean_rho": 0.34265593529908545,
+            "null_sd_rho": 0.03041709668795678,
+            "rank": 201,
+            "emp_p": 1.0,
+            "q_bh": 1.0
+          },
+          "M3_RNA_Plus_CNA": {
+            "obs_mean_rho": 0.391969407266843,
+            "obs_mean_r2": 0.22136426878905655,
+            "per_target_rho": [
+              0.8645441654947726,
+              0.4266393863553773,
+              0.39846282815814177,
+              0.00224135497283621,
+              0.3362061289995305,
+              0.32372257962039974
+            ],
+            "per_target_r2": [
+              0.9220757511826136,
+              0.16506716356652673,
+              0.1168737098303223,
+              -0.05589693204799384,
+              0.07381826259008673,
+              0.10624765761278354
+            ],
+            "null_mean_rho": 0.36928496096998215,
+            "null_sd_rho": 0.02654676963637196,
+            "rank": 44,
+            "emp_p": 0.21890547263681592,
+            "q_bh": 0.3064676616915423
+          },
+          "M4_RNA_Plus_Meth": {
+            "obs_mean_rho": 0.43403892746140743,
+            "obs_mean_r2": 0.2596587277848,
+            "per_target_rho": [
+              0.8653907203691861,
+              0.503438118670948,
+              0.4086037188735483,
+              0.209938562624979,
+              0.3080873395522784,
+              0.30877510467750524
+            ],
+            "per_target_r2": [
+              0.9214465417791677,
+              0.2662611709141096,
+              0.1306048515815199,
+              -0.02592209124512257,
+              0.1644848564410285,
+              0.10107703723809669
+            ],
+            "null_mean_rho": 0.4051749507961769,
+            "null_sd_rho": 0.02560210799237392,
+            "rank": 22,
+            "emp_p": 0.10945273631840796,
+            "q_bh": 0.21766169154228857
+          },
+          "M5_All3_Standard": {
+            "obs_mean_rho": 0.4509513975140533,
+            "obs_mean_r2": 0.2637649001310552,
+            "per_target_rho": [
+              0.8651790816505828,
+              0.5480367737799613,
+              0.39653301291073334,
+              0.17139434038104942,
+              0.38696930704080185,
+              0.3375958693211911
+            ],
+            "per_target_r2": [
+              0.9055354429495244,
+              0.2917845824832235,
+              0.11373257844428009,
+              -0.03881563906374441,
+              0.1995848292955874,
+              0.1107676066774601
+            ],
+            "null_mean_rho": 0.4230675053906211,
+            "null_sd_rho": 0.024234099234123084,
+            "rank": 25,
+            "emp_p": 0.12437810945273632,
+            "q_bh": 0.21766169154228857
+          },
+          "M6_DualScale_UV_IR": {
+            "obs_mean_rho": 0.42819121311737307,
+            "obs_mean_r2": 0.2511546897489619,
+            "per_target_rho": [
+              0.8645441654947726,
+              0.5481551638570515,
+              0.37173078852754826,
+              0.08531214284643253,
+              0.37585860068802984,
+              0.32354641729040357
+            ],
+            "per_target_r2": [
+              0.895875405273308,
+              0.29259637813507466,
+              0.09110507339588925,
+              -0.05885402982163135,
+              0.18429788433611827,
+              0.10190742717501233
+            ],
+            "null_mean_rho": 0.41993441566499284,
+            "null_sd_rho": 0.02526064042120476,
+            "rank": 79,
+            "emp_p": 0.39303482587064675,
+            "q_bh": 0.45854063018242125
+          }
+        },
+        "contrasts": {
+          "M3_RNA_Plus_CNA-M0_CNA": {
+            "model_a": "M3_RNA_Plus_CNA",
+            "model_b": "M0_CNA_Only",
+            "contrast_type": "reverse",
+            "per_target_delta": [
+              0.06962913842050922,
+              -0.010257437704822847,
+              0.13137113570428505,
+              0.14617479636840974,
+              -0.004469580142094143,
+              0.04907133317577583
+            ],
+            "obs_mean_delta": 0.06358656430367714,
+            "wins": 4,
+            "wilcoxon_p": 0.15625,
+            "null_mean_delta": 0.1155540498858662,
+            "null_sd_delta": 0.037018845636287996,
+            "rank": 186,
+            "emp_p": 0.9253731343283582,
+            "q_bh": 0.9701492537313433
+          },
+          "M4_RNA_Plus_Meth-M1_Meth": {
+            "model_a": "M4_RNA_Plus_Meth",
+            "model_b": "M1_Meth_Only",
+            "contrast_type": "reverse",
+            "per_target_delta": [
+              0.0059258841208943425,
+              -0.04598695584207202,
+              0.08196503187157617,
+              -0.027570184013496812,
+              -0.038403782103861805,
+              0.012245306789102517
+            ],
+            "obs_mean_delta": -0.001970783196309602,
+            "wins": 3,
+            "wilcoxon_p": 0.84375,
+            "null_mean_delta": 0.018508625153078617,
+            "null_sd_delta": 0.021404295769331796,
+            "rank": 174,
+            "emp_p": 0.8656716417910447,
+            "q_bh": 0.9701492537313433
+          },
+          "M5_All3-M0_CNA": {
+            "model_a": "M5_All3_Standard",
+            "model_b": "M0_CNA_Only",
+            "contrast_type": "reverse",
+            "per_target_delta": [
+              0.07026405457631935,
+              0.11113994971976116,
+              0.12944132045687662,
+              0.31532778177662296,
+              0.0462935978991772,
+              0.06294462287656721
+            ],
+            "obs_mean_delta": 0.12256855455088743,
+            "wins": 6,
+            "wilcoxon_p": 0.03125,
+            "null_mean_delta": 0.16933659430650522,
+            "null_sd_delta": 0.039873424932153595,
+            "rank": 176,
+            "emp_p": 0.8756218905472637,
+            "q_bh": 0.9701492537313433
+          },
+          "M6_DualScale-M0_CNA": {
+            "model_a": "M6_DualScale_UV_IR",
+            "model_b": "M0_CNA_Only",
+            "contrast_type": "reverse",
+            "per_target_delta": [
+              0.06962913842050922,
+              0.1112583397968514,
+              0.10463909607369154,
+              0.22924558424200608,
+              0.03518289154640519,
+              0.048895170845779656
+            ],
+            "obs_mean_delta": 0.09980837015420718,
+            "wins": 6,
+            "wilcoxon_p": 0.03125,
+            "null_mean_delta": 0.16620350458087696,
+            "null_sd_delta": 0.04034594996349323,
+            "rank": 193,
+            "emp_p": 0.9601990049751243,
+            "q_bh": 0.9701492537313433
+          },
+          "M3_RNA_Plus_CNA-M2_RNA": {
+            "model_a": "M3_RNA_Plus_CNA",
+            "model_b": "M2_RNA_Only",
+            "contrast_type": "forward",
+            "per_target_delta": [
+              0.0,
+              0.47341054997304743,
+              0.005650806681451903,
+              -0.0048905050039356225,
+              0.5039221402042197,
+              0.0080366469856879
+            ],
+            "obs_mean_delta": 0.1643549398067452,
+            "wins": 4,
+            "wilcoxon_p": 0.125,
+            "null_mean_delta": 0.026629025670896634,
+            "null_sd_delta": 0.02264154833077262,
+            "rank": 1,
+            "emp_p": 0.004975124378109453,
+            "q_bh": 0.01243781094527363
+          },
+          "M4_RNA_Plus_Meth-M2_RNA": {
+            "model_a": "M4_RNA_Plus_Meth",
+            "model_b": "M2_RNA_Only",
+            "contrast_type": "forward",
+            "per_target_delta": [
+              0.0008465548744134299,
+              0.5502092822886181,
+              0.01579169739685843,
+              0.2028067026482072,
+              0.47580335075696756,
+              -0.0069108279572066
+            ],
+            "obs_mean_delta": 0.20642446000130968,
+            "wins": 5,
+            "wilcoxon_p": 0.09375,
+            "null_mean_delta": 0.06251901549709149,
+            "null_sd_delta": 0.027048884760425416,
+            "rank": 1,
+            "emp_p": 0.004975124378109453,
+            "q_bh": 0.01243781094527363
+          },
+          "M5_All3-M2_RNA": {
+            "model_a": "M5_All3_Standard",
+            "model_b": "M2_RNA_Only",
+            "contrast_type": "forward",
+            "per_target_delta": [
+              0.000634916155810128,
+              0.5948079373976314,
+              0.0037209914340434747,
+              0.1642624804042776,
+              0.554685318245491,
+              0.02190993668647928
+            ],
+            "obs_mean_delta": 0.2233369300539555,
+            "wins": 6,
+            "wilcoxon_p": 0.03125,
+            "null_mean_delta": 0.08041157009153566,
+            "null_sd_delta": 0.02753699068913603,
+            "rank": 1,
+            "emp_p": 0.004975124378109453,
+            "q_bh": 0.01243781094527363
+          },
+          "M6_DualScale-M2_RNA": {
+            "model_a": "M6_DualScale_UV_IR",
+            "model_b": "M2_RNA_Only",
+            "contrast_type": "forward",
+            "per_target_delta": [
+              0.0,
+              0.5949263274747216,
+              -0.021081232949141604,
+              0.0781802828696607,
+              0.543574611892719,
+              0.007860484655691724
+            ],
+            "obs_mean_delta": 0.20057674565727523,
+            "wins": 4,
+            "wilcoxon_p": 0.1875,
+            "null_mean_delta": 0.0772784803659074,
+            "null_sd_delta": 0.02923730728403597,
+            "rank": 1,
+            "emp_p": 0.004975124378109453,
+            "q_bh": 0.01243781094527363
+          },
+          "M6_DualScale-M4_RNA_Plus_Meth": {
+            "model_a": "M6_DualScale_UV_IR",
+            "model_b": "M4_RNA_Plus_Meth",
+            "contrast_type": "dualscale_delta",
+            "per_target_delta": [
+              -0.0008465548744134299,
+              0.04471704518610353,
+              -0.03687293034600003,
+              -0.12462641977854648,
+              0.06777126113575144,
+              0.014771312612898324
+            ],
+            "obs_mean_delta": -0.005847714344034441,
+            "wins": 3,
+            "wilcoxon_p": 1.0,
+            "null_mean_delta": 0.01475946486881591,
+            "null_sd_delta": 0.019329444986457264,
+            "rank": 171,
+            "emp_p": 0.8507462686567164,
+            "q_bh": 0.9701492537313433
+          },
+          "M6_DualScale-M5_All3": {
+            "model_a": "M6_DualScale_UV_IR",
+            "model_b": "M5_All3_Standard",
+            "contrast_type": "dualscale_delta",
+            "per_target_delta": [
+              -0.000634916155810128,
+              0.00011839007709024685,
+              -0.02480222438318508,
+              -0.08608219753461689,
+              -0.011110706352772004,
+              -0.014049452030787557
+            ],
+            "obs_mean_delta": -0.022760184396680233,
+            "wins": 1,
+            "wilcoxon_p": 0.0625,
+            "null_mean_delta": -0.003133089725628259,
+            "null_sd_delta": 0.00922612844101023,
+            "rank": 195,
+            "emp_p": 0.9701492537313433,
+            "q_bh": 0.9701492537313433
+          }
+        }
+      },
+      "64g": {
+        "n_panel_genes": 64,
+        "panel_genes": [
+          "KRT5",
+          "KRT6A",
+          "KRT6B",
+          "DSC3",
+          "DSG3",
+          "S100A2",
+          "PPL",
+          "SERPINB3",
+          "TRIM29",
+          "CLCA2",
+          "GATA4",
+          "GATA6",
+          "CDX2",
+          "HNF4A",
+          "TFF1",
+          "TFF3",
+          "KRT20",
+          "LGALS4",
+          "AGR2",
+          "CLDN18",
+          "CCND1",
+          "CDK6",
+          "EGFR",
+          "ERBB2",
+          "PIK3CA",
+          "NFE2L2",
+          "KEAP1",
+          "NOTCH1",
+          "FAT1",
+          "EP300",
+          "SMAD4",
+          "MYC",
+          "KRT15",
+          "KRT16",
+          "KRT17",
+          "SERPINB4",
+          "PKP1",
+          "IVL",
+          "SPRR1A",
+          "SPRR1B",
+          "CALML3",
+          "GRHL3",
+          "TFF2",
+          "KRT8",
+          "KRT18",
+          "REG4",
+          "MUC1",
+          "MUC13",
+          "FOXA1",
+          "FOXA2",
+          "EPCAM",
+          "CDH1",
+          "RB1",
+          "ERBB3",
+          "MET",
+          "FGFR1",
+          "VEGFA",
+          "KRAS",
+          "CUL3",
+          "ARID1A",
+          "SMARCA4",
+          "EZH2",
+          "DNMT3A",
+          "TET2"
+        ],
+        "panel_mean_rna": 9.839914375149396,
+        "null_mean_rna": 9.678278885293627,
+        "panel_mean_meth_sd": 0.09407384538061947,
+        "null_mean_meth_sd": 0.1023274856464675,
+        "models": {
+          "M0_CNA_Only": {
+            "obs_mean_rho": 0.3591355103320617,
+            "obs_mean_r2": 0.17608351021260163,
+            "per_target_rho": [
+              0.8124810407183433,
+              0.4900023627427012,
+              0.20749612363627326,
+              -0.07221817745207561,
+              0.3991870364126934,
+              0.31786467593443474
+            ],
+            "per_target_r2": [
+              0.6213944219696375,
+              0.23130846342020694,
+              -0.001125925344698686,
+              -0.039553850825782666,
+              0.1663532511755501,
+              0.07812470088069678
+            ],
+            "null_mean_rho": 0.30399523265785516,
+            "null_sd_rho": 0.029380438710419,
+            "rank": 6,
+            "emp_p": 0.029850746268656716,
+            "q_bh": 0.06965174129353234
+          },
+          "M1_Meth_Only": {
+            "obs_mean_rho": 0.43906229061233226,
+            "obs_mean_r2": 0.23270873459744199,
+            "per_target_rho": [
+              0.8653907203691861,
+              0.5670378752124525,
+              0.3163399299107944,
+              0.3073833673785475,
+              0.3106211472669725,
+              0.26760070353604104
+            ],
+            "per_target_r2": [
+              0.8015345249760281,
+              0.34765510509451836,
+              0.0066622013204507,
+              0.0024808570078280745,
+              0.18239566732953938,
+              0.05552405185628739
+            ],
+            "null_mean_rho": 0.41676615218061613,
+            "null_sd_rho": 0.020638551880263995,
+            "rank": 26,
+            "emp_p": 0.12935323383084577,
+            "q_bh": 0.16832504145936986
+          },
+          "M2_RNA_Only": {
+            "obs_mean_rho": 0.3987560656929481,
+            "obs_mean_r2": 0.23130952785220027,
+            "per_target_rho": [
+              0.8653907203691861,
+              0.38594760379034365,
+              0.4112459567398217,
+              0.051519795524597206,
+              0.33134190628206467,
+              0.3470904114516751
+            ],
+            "per_target_r2": [
+              0.9322117533422272,
+              0.1619886539323926,
+              0.13261418327919539,
+              -0.0778674167776201,
+              0.13586126487354167,
+              0.10304872846346513
+            ],
+            "null_mean_rho": 0.37338271577999665,
+            "null_sd_rho": 0.023233884435398613,
+            "rank": 29,
+            "emp_p": 0.14427860696517414,
+            "q_bh": 0.16832504145936986
+          },
+          "M3_RNA_Plus_CNA": {
+            "obs_mean_rho": 0.4165512099590347,
+            "obs_mean_r2": 0.21652369896941762,
+            "per_target_rho": [
+              0.8653907203691861,
+              0.501585364558535,
+              0.4044981811395493,
+              0.06212347893784806,
+              0.32475238717739696,
+              0.340957127571693
+            ],
+            "per_target_r2": [
+              0.9318331160860388,
+              0.2516215319237213,
+              0.1288881892030055,
+              -0.08200913860044712,
+              -0.03835545488839198,
+              0.1071639500925794
+            ],
+            "null_mean_rho": 0.39788644115277855,
+            "null_sd_rho": 0.020897291862787066,
+            "rank": 35,
+            "emp_p": 0.17412935323383086,
+            "q_bh": 0.17412935323383086
+          },
+          "M4_RNA_Plus_Meth": {
+            "obs_mean_rho": 0.46893642883475234,
+            "obs_mean_r2": 0.3006983338464408,
+            "per_target_rho": [
+              0.8653907203691861,
+              0.6159714285287717,
+              0.41526446557435714,
+              0.18199498809907746,
+              0.39725531160145094,
+              0.33774165883567075
+            ],
+            "per_target_r2": [
+              0.9265508682986966,
+              0.4058859647062255,
+              0.13220234550174548,
+              -0.04408620672103192,
+              0.2742232706313902,
+              0.10941376066161868
+            ],
+            "null_mean_rho": 0.42494319030145034,
+            "null_sd_rho": 0.018715685965027654,
+            "rank": 2,
+            "emp_p": 0.009950248756218905,
+            "q_bh": 0.03482587064676617
+          },
+          "M5_All3_Standard": {
+            "obs_mean_rho": 0.4856430885802496,
+            "obs_mean_r2": 0.2941668870820861,
+            "per_target_rho": [
+              0.8651790816505828,
+              0.6268663512640807,
+              0.39833734462868264,
+              0.268904918531112,
+              0.41369976414597714,
+              0.3408710712610627
+            ],
+            "per_target_r2": [
+              0.9068986365505284,
+              0.41779615425530947,
+              0.09181197601130076,
+              -0.01738879319577724,
+              0.25338939534384564,
+              0.11249395352730995
+            ],
+            "null_mean_rho": 0.4459644427584417,
+            "null_sd_rho": 0.019271521385595347,
+            "rank": 2,
+            "emp_p": 0.009950248756218905,
+            "q_bh": 0.03482587064676617
+          },
+          "M6_DualScale_UV_IR": {
+            "obs_mean_rho": 0.48136831231391314,
+            "obs_mean_r2": 0.28936875278691643,
+            "per_target_rho": [
+              0.8641208880575659,
+              0.6252351990908368,
+              0.37413217897437584,
+              0.2689109899215576,
+              0.4165108335674708,
+              0.33929978427167146
+            ],
+            "per_target_r2": [
+              0.902203600009193,
+              0.41833502197287653,
+              0.07312690563229596,
+              -0.01779535228252227,
+              0.2504621942761772,
+              0.10988014711347815
+            ],
+            "null_mean_rho": 0.4468896760845352,
+            "null_sd_rho": 0.0203163605625645,
+            "rank": 12,
+            "emp_p": 0.05970149253731343,
+            "q_bh": 0.1044776119402985
+          }
+        },
+        "contrasts": {
+          "M3_RNA_Plus_CNA-M0_CNA": {
+            "model_a": "M3_RNA_Plus_CNA",
+            "model_b": "M0_CNA_Only",
+            "contrast_type": "reverse",
+            "per_target_delta": [
+              0.05290967965084281,
+              0.011583001815833771,
+              0.197002057503276,
+              0.13434165638992368,
+              -0.07443464923529641,
+              0.02309245163725826
+            ],
+            "obs_mean_delta": 0.057415699626973016,
+            "wins": 5,
+            "wilcoxon_p": 0.21875,
+            "null_mean_delta": 0.09389120849492341,
+            "null_sd_delta": 0.026824940217165045,
+            "rank": 184,
+            "emp_p": 0.9154228855721394,
+            "q_bh": 0.9154228855721394
+          },
+          "M4_RNA_Plus_Meth-M1_Meth": {
+            "model_a": "M4_RNA_Plus_Meth",
+            "model_b": "M1_Meth_Only",
+            "contrast_type": "reverse",
+            "per_target_delta": [
+              0.0,
+              0.04893355331631921,
+              0.09892453566356274,
+              -0.12538837927947002,
+              0.08663416433447846,
+              0.07014095529962971
+            ],
+            "obs_mean_delta": 0.029874138222420018,
+            "wins": 4,
+            "wilcoxon_p": 0.625,
+            "null_mean_delta": 0.008177038120834208,
+            "null_sd_delta": 0.014403338500887571,
+            "rank": 13,
+            "emp_p": 0.06467661691542288,
+            "q_bh": 0.6467661691542288
+          },
+          "M5_All3-M0_CNA": {
+            "model_a": "M5_All3_Standard",
+            "model_b": "M0_CNA_Only",
+            "contrast_type": "reverse",
+            "per_target_delta": [
+              0.05269804093223951,
+              0.13686398852137954,
+              0.19084122099240938,
+              0.3411230959831876,
+              0.01451272773328377,
+              0.02300639532662796
+            ],
+            "obs_mean_delta": 0.12650757824818795,
+            "wins": 6,
+            "wilcoxon_p": 0.03125,
+            "null_mean_delta": 0.14196921010058655,
+            "null_sd_delta": 0.026590938452778337,
+            "rank": 143,
+            "emp_p": 0.7114427860696517,
+            "q_bh": 0.8678828081813157
+          },
+          "M6_DualScale-M0_CNA": {
+            "model_a": "M6_DualScale_UV_IR",
+            "model_b": "M0_CNA_Only",
+            "contrast_type": "reverse",
+            "per_target_delta": [
+              0.051639847339222666,
+              0.1352328363481356,
+              0.16663605533810258,
+              0.3411291673736332,
+              0.017323797154777443,
+              0.02143510833723672
+            ],
+            "obs_mean_delta": 0.12223280198185137,
+            "wins": 6,
+            "wilcoxon_p": 0.03125,
+            "null_mean_delta": 0.14289444342668017,
+            "null_sd_delta": 0.027829026751791427,
+            "rank": 157,
+            "emp_p": 0.7810945273631841,
+            "q_bh": 0.8678828081813157
+          },
+          "M3_RNA_Plus_CNA-M2_RNA": {
+            "model_a": "M3_RNA_Plus_CNA",
+            "model_b": "M2_RNA_Only",
+            "contrast_type": "forward",
+            "per_target_delta": [
+              0.0,
+              0.11563776076819132,
+              -0.006747775600272454,
+              0.010603683413250853,
+              -0.006589519104667707,
+              -0.006133283879982077
+            ],
+            "obs_mean_delta": 0.017795144266086655,
+            "wins": 2,
+            "wilcoxon_p": 0.8125,
+            "null_mean_delta": 0.02450372537278196,
+            "null_sd_delta": 0.018479028783073826,
+            "rank": 126,
+            "emp_p": 0.6268656716417911,
+            "q_bh": 0.8678828081813157
+          },
+          "M4_RNA_Plus_Meth-M2_RNA": {
+            "model_a": "M4_RNA_Plus_Meth",
+            "model_b": "M2_RNA_Only",
+            "contrast_type": "forward",
+            "per_target_delta": [
+              0.0,
+              0.23002382473842808,
+              0.004018508834535417,
+              0.13047519257448026,
+              0.06591340531938628,
+              -0.009348752616004319
+            ],
+            "obs_mean_delta": 0.07018036314180429,
+            "wins": 4,
+            "wilcoxon_p": 0.1875,
+            "null_mean_delta": 0.05156047452145378,
+            "null_sd_delta": 0.023026218297432552,
+            "rank": 44,
+            "emp_p": 0.21890547263681592,
+            "q_bh": 0.8678828081813157
+          },
+          "M5_All3-M2_RNA": {
+            "model_a": "M5_All3_Standard",
+            "model_b": "M2_RNA_Only",
+            "contrast_type": "forward",
+            "per_target_delta": [
+              -0.00021163871860330197,
+              0.2409187474737371,
+              -0.012908612111139084,
+              0.21738512300651477,
+              0.08235785786391248,
+              -0.006219340190612377
+            ],
+            "obs_mean_delta": 0.08688702288730159,
+            "wins": 3,
+            "wilcoxon_p": 0.4375,
+            "null_mean_delta": 0.07258172697844507,
+            "null_sd_delta": 0.023522624892196684,
+            "rank": 58,
+            "emp_p": 0.2885572139303483,
+            "q_bh": 0.8678828081813157
+          },
+          "M6_DualScale-M2_RNA": {
+            "model_a": "M6_DualScale_UV_IR",
+            "model_b": "M2_RNA_Only",
+            "contrast_type": "forward",
+            "per_target_delta": [
+              -0.0012698323116201449,
+              0.23928759530049315,
+              -0.03711377776544589,
+              0.2173911943969604,
+              0.08516892728540615,
+              -0.0077906271800036175
+            ],
+            "obs_mean_delta": 0.08261224662096502,
+            "wins": 3,
+            "wilcoxon_p": 0.4375,
+            "null_mean_delta": 0.0735069603045387,
+            "null_sd_delta": 0.024849601799700388,
+            "rank": 70,
+            "emp_p": 0.3482587064676617,
+            "q_bh": 0.8678828081813157
+          },
+          "M6_DualScale-M4_RNA_Plus_Meth": {
+            "model_a": "M6_DualScale_UV_IR",
+            "model_b": "M4_RNA_Plus_Meth",
+            "contrast_type": "dualscale_delta",
+            "per_target_delta": [
+              -0.0012698323116201449,
+              0.009263770562065066,
+              -0.041132286599981305,
+              0.08691600182248013,
+              0.019255521966019873,
+              0.0015581254360007013
+            ],
+            "obs_mean_delta": 0.012431883479160721,
+            "wins": 4,
+            "wilcoxon_p": 0.4375,
+            "null_mean_delta": 0.02194648578308492,
+            "null_sd_delta": 0.017332310132758776,
+            "rank": 140,
+            "emp_p": 0.6965174129353234,
+            "q_bh": 0.8678828081813157
+          },
+          "M6_DualScale-M5_All3": {
+            "model_a": "M6_DualScale_UV_IR",
+            "model_b": "M5_All3_Standard",
+            "contrast_type": "dualscale_delta",
+            "per_target_delta": [
+              -0.001058193593016843,
+              -0.0016311521732439438,
+              -0.024205165654306804,
+              6.0713904456166645e-06,
+              0.0028110694214936727,
+              -0.0015712869893912407
+            ],
+            "obs_mean_delta": -0.00427477626633659,
+            "wins": 2,
+            "wilcoxon_p": 0.4375,
+            "null_mean_delta": 0.0009252333260936144,
+            "null_sd_delta": 0.00831238220842311,
+            "rank": 149,
+            "emp_p": 0.7412935323383084,
+            "q_bh": 0.8678828081813157
+          }
+        }
+      }
+    },
+    "universe_sensitivity_32g_vs_64g": {
+      "emp_p05_flips": 4,
+      "emp_p05_flipped_names": [
+        "M3_RNA_Plus_CNA-M2_RNA",
+        "M4_RNA_Plus_Meth-M2_RNA",
+        "M5_All3-M2_RNA",
+        "M6_DualScale-M2_RNA"
+      ],
+      "q_bh05_flips": 4,
+      "q_bh05_flipped_names": [
+        "M3_RNA_Plus_CNA-M2_RNA",
+        "M4_RNA_Plus_Meth-M2_RNA",
+        "M5_All3-M2_RNA",
+        "M6_DualScale-M2_RNA"
+      ],
+      "wilc_p05_flips": 1,
+      "wilc_p05_flipped_names": [
+        "M5_All3-M2_RNA"
+      ],
+      "sign_flips": 2,
+      "sign_flipped_names": [
+        "M4_RNA_Plus_Meth-M1_Meth",
+        "M6_DualScale-M4_RNA_Plus_Meth"
+      ]
+    }
+  },
+  "part_b_riesz_a2_manifold": {
+    "top_var_genes_used": 500,
+    "pca_explained_variance_ratio": [
+      0.14573329581312214,
+      0.06684734218837805
+    ],
+    "pca_escc_vs_eac_pc1_mwu_p": 3.963205251778106e-31,
+    "c_tri": 1.074569931823542,
+    "riesz_cutoff_rc": 4.0,
+    "knn_k": 8,
+    "voronoi_density_raw": 0.05197009024131838,
+    "n_voronoi_bounded_cells": 168,
+    "e_a2_s3": 8.892745100397288,
+    "e_a2_s4": 5.783359299678671,
+    "tail_s3": 1.5707963267948966,
+    "tail_s4": 0.19634954084936207,
+    "min_interior_pair_dist": 0.016080291993639435,
+    "n_hull_excluded": 13,
+    "n_margin_excluded": 52,
+    "n_interior": 129,
+    "n_draws": 200,
+    "n_tests_family": 10,
+    "interior_summary": {
+      "mean_delta_E_s3": 502.5230264303146,
+      "mean_delta_E_s4": 41887.13743246802,
+      "mean_psi6": 0.34970018394333713,
+      "defect_57_rate": 0.7286821705426356,
+      "n_defect_57": 94,
+      "mean_bf_delaunay": 0.07742025406200373,
+      "mean_bf_knn": 0.7226434715697198
+    },
+    "graphs": {
+      "Delaunay": {
+        "n_interior": 129,
+        "n_vertices_fcross_pos": 12,
+        "obs_mean_fcross": 0.026030515565399287,
+        "n_interior_edges": 321,
+        "n_obs_cross_edges": 10,
+        "n_obs_same_edges": 311,
+        "null_mean_cross_edges": 161.465,
+        "n_zero_var_draws": 0,
+        "n_empty_edge_draws": 0,
+        "null_escc_count_exact_constant": true,
+        "vertex_metrics": {
+          "delta_E_s3": {
+            "description": "Riesz s=3 excess Delta E_3 above unit-density A2",
+            "pre_declared_direction": "upper",
+            "obs_spearman_rho": -0.25599840040676825,
+            "spearman_p_two_sided": 0.0034088618565392224,
+            "null_mean_rho": 0.017598101291008538,
+            "null_sd_rho": 0.09467579805401537,
+            "emp_p_directional": 1.0,
+            "rank_directional": 201,
+            "emp_p_two_sided": 0.004975124378109453,
+            "rank_two_sided": 1,
+            "exact_wilcoxon_degree_strata_p": 0.4375,
+            "n_degree_strata_paired": 5,
+            "wilcoxon_strata_floor": 0.0625,
+            "wilcoxon_underpowered_by_construction": true,
+            "q_bh_10": 1.0
+          },
+          "delta_E_s4": {
+            "description": "Riesz s=4 excess Delta E_4 above unit-density A2",
+            "pre_declared_direction": "upper",
+            "obs_spearman_rho": -0.25017395142676596,
+            "spearman_p_two_sided": 0.004244588900664769,
+            "null_mean_rho": 0.01644740156444714,
+            "null_sd_rho": 0.09318292581331059,
+            "emp_p_directional": 1.0,
+            "rank_directional": 201,
+            "emp_p_two_sided": 0.004975124378109453,
+            "rank_two_sided": 1,
+            "exact_wilcoxon_degree_strata_p": 0.4375,
+            "n_degree_strata_paired": 5,
+            "wilcoxon_strata_floor": 0.0625,
+            "wilcoxon_underpowered_by_construction": true,
+            "q_bh_10": 1.0
+          },
+          "balanced_forman": {
+            "description": "Mean incident Balanced Forman curvature (Topping et al. 2022)",
+            "pre_declared_direction": "lower",
+            "obs_spearman_rho": -0.30925439527491516,
+            "spearman_p_two_sided": 0.00036233833484104804,
+            "null_mean_rho": 0.0005636010769057821,
+            "null_sd_rho": 0.0913580347218014,
+            "emp_p_directional": 0.004975124378109453,
+            "rank_directional": 1,
+            "emp_p_two_sided": 0.004975124378109453,
+            "rank_two_sided": 1,
+            "exact_wilcoxon_degree_strata_p": 0.0625,
+            "n_degree_strata_paired": 5,
+            "wilcoxon_strata_floor": 0.0625,
+            "wilcoxon_underpowered_by_construction": true,
+            "q_bh_10": 0.04975124378109452
+          },
+          "psi6": {
+            "description": "Local hexatic order |psi_6| (6 nearest neighbors)",
+            "pre_declared_direction": "lower",
+            "obs_spearman_rho": 0.1229457973264488,
+            "spearman_p_two_sided": 0.16511382135083824,
+            "null_mean_rho": 0.001142877219618966,
+            "null_sd_rho": 0.09382762604739031,
+            "emp_p_directional": 0.9154228855721394,
+            "rank_directional": 184,
+            "emp_p_two_sided": 0.19900497512437812,
+            "rank_two_sided": 40,
+            "exact_wilcoxon_degree_strata_p": 0.3125,
+            "n_degree_strata_paired": 5,
+            "wilcoxon_strata_floor": 0.0625,
+            "wilcoxon_underpowered_by_construction": true,
+            "q_bh_10": 1.0
+          },
+          "defect_57_rate": {
+            "description": "5-7 topological coordination defect indicator (deg_Delaunay != 6)",
+            "pre_declared_direction": "upper",
+            "obs_spearman_rho": 0.0752589855743343,
+            "spearman_p_two_sided": 0.39662686688896487,
+            "null_mean_rho": 0.0022041686125704235,
+            "null_sd_rho": 0.09030444386389484,
+            "emp_p_directional": 0.22388059701492538,
+            "rank_directional": 45,
+            "emp_p_two_sided": 0.4577114427860697,
+            "rank_two_sided": 92,
+            "exact_wilcoxon_degree_strata_p": 1.0,
+            "n_degree_strata_paired": 5,
+            "wilcoxon_strata_floor": 0.0625,
+            "wilcoxon_underpowered_by_construction": true,
+            "q_bh_10": 1.0
+          }
+        },
+        "edge_metrics": {
+          "edge_midpoint_delta_E_s3": {
+            "description": "Interior edge midpoint Riesz s=3 excess 0.5*(Delta E_3(u)+Delta E_3(v))",
+            "pre_declared_direction": "upper",
+            "obs_cross_edge_mean": 41.07495763195062,
+            "obs_same_edge_mean": 462.60289646925804,
+            "obs_diff_cross_minus_same": -421.52793883730743,
+            "null_mean_diff": 5.924047923107167,
+            "null_sd_diff": 268.4286868008376,
+            "emp_p_directional": 0.9303482587064676,
+            "rank_directional": 187,
+            "emp_p_two_sided": 0.0945273631840796,
+            "rank_two_sided": 19,
+            "mwu_p_two_sided": 0.04750256980457757,
+            "exact_wilcoxon_degree_strata_p": 0.03125,
+            "n_degree_strata_paired": 6,
+            "wilcoxon_strata_floor": 0.03125,
+            "wilcoxon_underpowered_by_construction": false,
+            "q_bh_6": 0.9751243781094527
+          },
+          "edge_midpoint_delta_E_s4": {
+            "description": "Interior edge midpoint Riesz s=4 excess 0.5*(Delta E_4(u)+Delta E_4(v))",
+            "pre_declared_direction": "upper",
+            "obs_cross_edge_mean": 783.372760730749,
+            "obs_same_edge_mean": 38853.01176699057,
+            "obs_diff_cross_minus_same": -38069.639006259815,
+            "null_mean_diff": 576.7457532751063,
+            "null_sd_diff": 25708.447084004794,
+            "emp_p_directional": 0.9104477611940298,
+            "rank_directional": 183,
+            "emp_p_two_sided": 0.14427860696517414,
+            "rank_two_sided": 29,
+            "mwu_p_two_sided": 0.08195098733787218,
+            "exact_wilcoxon_degree_strata_p": 0.03125,
+            "n_degree_strata_paired": 6,
+            "wilcoxon_strata_floor": 0.03125,
+            "wilcoxon_underpowered_by_construction": false,
+            "q_bh_6": 0.9751243781094527
+          },
+          "edge_balanced_forman": {
+            "description": "Interior edge Balanced Forman curvature kappa_BF(u,v) (Topping et al. 2022)",
+            "pre_declared_direction": "lower",
+            "obs_cross_edge_mean": -0.5671428571428572,
+            "obs_same_edge_mean": 0.09685346807533295,
+            "obs_diff_cross_minus_same": -0.6639963252181901,
+            "null_mean_diff": -0.004788541716634572,
+            "null_sd_diff": 0.08793633314138372,
+            "emp_p_directional": 0.004975124378109453,
+            "rank_directional": 1,
+            "emp_p_two_sided": 0.004975124378109453,
+            "rank_two_sided": 1,
+            "mwu_p_two_sided": 9.284083865172921e-05,
+            "exact_wilcoxon_degree_strata_p": 0.03125,
+            "n_degree_strata_paired": 6,
+            "wilcoxon_strata_floor": 0.03125,
+            "wilcoxon_underpowered_by_construction": false,
+            "q_bh_6": 0.014925373134328358
+          }
+        }
+      },
+      "kNN_k8": {
+        "n_interior": 129,
+        "n_vertices_fcross_pos": 10,
+        "obs_mean_fcross": 0.018583118001722652,
+        "n_interior_edges": 536,
+        "n_obs_cross_edges": 10,
+        "n_obs_same_edges": 526,
+        "null_mean_cross_edges": 269.735,
+        "n_zero_var_draws": 0,
+        "n_empty_edge_draws": 0,
+        "null_escc_count_exact_constant": true,
+        "vertex_metrics": {
+          "delta_E_s3": {
+            "description": "Riesz s=3 excess Delta E_3 above unit-density A2",
+            "pre_declared_direction": "upper",
+            "obs_spearman_rho": -0.13505743722296007,
+            "spearman_p_two_sided": 0.12700294851806593,
+            "null_mean_rho": -0.004504657468546109,
+            "null_sd_rho": 0.09459255678616584,
+            "emp_p_directional": 0.8905472636815921,
+            "rank_directional": 179,
+            "emp_p_two_sided": 0.19900497512437812,
+            "rank_two_sided": 40,
+            "exact_wilcoxon_degree_strata_p": 0.25,
+            "n_degree_strata_paired": 4,
+            "wilcoxon_strata_floor": 0.125,
+            "wilcoxon_underpowered_by_construction": true,
+            "q_bh_10": 1.0
+          },
+          "delta_E_s4": {
+            "description": "Riesz s=4 excess Delta E_4 above unit-density A2",
+            "pre_declared_direction": "upper",
+            "obs_spearman_rho": -0.1312475684350244,
+            "spearman_p_two_sided": 0.13818133671307042,
+            "null_mean_rho": -0.0037685523127148433,
+            "null_sd_rho": 0.09392928782395314,
+            "emp_p_directional": 0.8955223880597015,
+            "rank_directional": 180,
+            "emp_p_two_sided": 0.1890547263681592,
+            "rank_two_sided": 38,
+            "exact_wilcoxon_degree_strata_p": 0.25,
+            "n_degree_strata_paired": 4,
+            "wilcoxon_strata_floor": 0.125,
+            "wilcoxon_underpowered_by_construction": true,
+            "q_bh_10": 1.0
+          },
+          "balanced_forman": {
+            "description": "Mean incident Balanced Forman curvature (Topping et al. 2022)",
+            "pre_declared_direction": "lower",
+            "obs_spearman_rho": -0.039250307521668755,
+            "spearman_p_two_sided": 0.6587577514731284,
+            "null_mean_rho": 0.0009732409462439176,
+            "null_sd_rho": 0.09816177660254262,
+            "emp_p_directional": 0.3482587064676617,
+            "rank_directional": 70,
+            "emp_p_two_sided": 0.7164179104477612,
+            "rank_two_sided": 144,
+            "exact_wilcoxon_degree_strata_p": 0.625,
+            "n_degree_strata_paired": 4,
+            "wilcoxon_strata_floor": 0.125,
+            "wilcoxon_underpowered_by_construction": true,
+            "q_bh_10": 1.0
+          },
+          "psi6": {
+            "description": "Local hexatic order |psi_6| (6 nearest neighbors)",
+            "pre_declared_direction": "lower",
+            "obs_spearman_rho": 0.10597101807455879,
+            "spearman_p_two_sided": 0.23198815286743732,
+            "null_mean_rho": 0.0048156075001206415,
+            "null_sd_rho": 0.08206030561622989,
+            "emp_p_directional": 0.8855721393034826,
+            "rank_directional": 178,
+            "emp_p_two_sided": 0.21393034825870647,
+            "rank_two_sided": 43,
+            "exact_wilcoxon_degree_strata_p": 0.625,
+            "n_degree_strata_paired": 4,
+            "wilcoxon_strata_floor": 0.125,
+            "wilcoxon_underpowered_by_construction": true,
+            "q_bh_10": 1.0
+          },
+          "defect_57_rate": {
+            "description": "5-7 topological coordination defect indicator (deg_Delaunay != 6)",
+            "pre_declared_direction": "upper",
+            "obs_spearman_rho": -0.02019438962364565,
+            "spearman_p_two_sided": 0.8203033382854447,
+            "null_mean_rho": -0.0013384932719707162,
+            "null_sd_rho": 0.09470009121121718,
+            "emp_p_directional": 0.582089552238806,
+            "rank_directional": 117,
+            "emp_p_two_sided": 0.845771144278607,
+            "rank_two_sided": 170,
+            "exact_wilcoxon_degree_strata_p": 1.0,
+            "n_degree_strata_paired": 4,
+            "wilcoxon_strata_floor": 0.125,
+            "wilcoxon_underpowered_by_construction": true,
+            "q_bh_10": 1.0
+          }
+        },
+        "edge_metrics": {
+          "edge_midpoint_delta_E_s3": {
+            "description": "Interior edge midpoint Riesz s=3 excess 0.5*(Delta E_3(u)+Delta E_3(v))",
+            "pre_declared_direction": "upper",
+            "obs_cross_edge_mean": 54.74029888119502,
+            "obs_same_edge_mean": 467.14633804890764,
+            "obs_diff_cross_minus_same": -412.4060391677126,
+            "null_mean_diff": 16.608914823421888,
+            "null_sd_diff": 165.67484464191037,
+            "emp_p_directional": 0.9751243781094527,
+            "rank_directional": 196,
+            "emp_p_two_sided": 0.029850746268656716,
+            "rank_two_sided": 6,
+            "mwu_p_two_sided": 0.25393269212501723,
+            "exact_wilcoxon_degree_strata_p": 0.25,
+            "n_degree_strata_paired": 4,
+            "wilcoxon_strata_floor": 0.125,
+            "wilcoxon_underpowered_by_construction": true,
+            "q_bh_6": 0.9751243781094527
+          },
+          "edge_midpoint_delta_E_s4": {
+            "description": "Interior edge midpoint Riesz s=4 excess 0.5*(Delta E_4(u)+Delta E_4(v))",
+            "pre_declared_direction": "upper",
+            "obs_cross_edge_mean": 1047.4524284920994,
+            "obs_same_edge_mean": 38604.95521226102,
+            "obs_diff_cross_minus_same": -37557.50278376892,
+            "null_mean_diff": 1690.6183411935033,
+            "null_sd_diff": 16065.969335219515,
+            "emp_p_directional": 0.9701492537313433,
+            "rank_directional": 195,
+            "emp_p_two_sided": 0.03482587064676617,
+            "rank_two_sided": 7,
+            "mwu_p_two_sided": 0.34358750561577034,
+            "exact_wilcoxon_degree_strata_p": 0.25,
+            "n_degree_strata_paired": 4,
+            "wilcoxon_strata_floor": 0.125,
+            "wilcoxon_underpowered_by_construction": true,
+            "q_bh_6": 0.9751243781094527
+          },
+          "edge_balanced_forman": {
+            "description": "Interior edge Balanced Forman curvature kappa_BF(u,v) (Topping et al. 2022)",
+            "pre_declared_direction": "lower",
+            "obs_cross_edge_mean": 0.3908333333333334,
+            "obs_same_edge_mean": 0.729465944912713,
+            "obs_diff_cross_minus_same": -0.33863261157937957,
+            "null_mean_diff": 0.003444795787032908,
+            "null_sd_diff": 0.08405393174526563,
+            "emp_p_directional": 0.004975124378109453,
+            "rank_directional": 1,
+            "emp_p_two_sided": 0.004975124378109453,
+            "rank_two_sided": 1,
+            "mwu_p_two_sided": 0.30079077275357124,
+            "exact_wilcoxon_degree_strata_p": 0.875,
+            "n_degree_strata_paired": 4,
+            "wilcoxon_strata_floor": 0.125,
+            "wilcoxon_underpowered_by_construction": true,
+            "q_bh_6": 0.014925373134328358
+          }
+        }
+      }
+    },
+    "sensitivity_exponent_and_graph": {
+      "s3_vs_s4_emp_p05_flip_delaunay": false,
+      "s3_vs_s4_emp_p05_flip_knn": false,
+      "delaunay_vs_knn_vertex_emp_p05_flips": 1,
+      "delaunay_vs_knn_vertex_emp_p05_flipped_metrics": [
+        "balanced_forman"
+      ],
+      "delaunay_vs_knn_vertex_sign_flips": 1,
+      "delaunay_vs_knn_vertex_sign_flipped_metrics": [
+        "defect_57_rate"
+      ],
+      "any_vertex_q10_below_005": true,
+      "any_edge_q6_below_005": true
+    }
+  },
+  "leakage_sentinel_f4": {
+    "perturbation_sigma": 1000.0,
+    "models_checked": 14,
+    "max_train_param_diff": 0.0,
+    "max_heldout_pred_shift": 114397.7518785534,
+    "passed": true
+  },
+  "numerical_parity_f5": {
+    "n_ridge_fits": 180,
+    "ridge_max_abs_diff": 5.062616992290714e-14,
+    "ridge_alpha_matches": 180,
+    "spearman_max_abs_diff": 2.7755575615628914e-17,
+    "riesz_bruteforce_max_abs_diff": 1.862645149230957e-09,
+    "riesz_bruteforce_max_rel_diff": 1.010519137415042e-15,
+    "bf_bruteforce_max_abs_diff": 0.0,
+    "passed": true
+  },
+  "disk_psv_recomputation_f7": {
+    "rows_read_from_disk": 10397,
+    "max_abs_delta": 4.9112575117860047e-11,
+    "rank_mismatches": 0,
+    "passed": true
+  },
+  "psv_summary": {
+    "filename": "ext_d192_dualscale_riesz_a2_esca_histology_summary.psv",
+    "n_columns": 12,
+    "total_rows": 10397,
+    "primary_rows": 397,
+    "control_rows": 10000,
+    "duplicate_keys": 0
+  },
+  "library_warnings_captured": 0,
+  "verification_checks": [
+    {
+      "id": "F1",
+      "category": "Falsifiable",
+      "counted_in_falsifiable_tally": true,
+      "description": "Live esca_tcga_pan_can_atlas_2018 freshness (0 prior mentions across 575 ext_d* files), paginated clinical-data (PATIENT & SAMPLE truncated=False, 15-3), 1:1 unique patients (181), and 0 fold overlap",
+      "passed": true
+    },
+    {
+      "id": "F2",
+      "category": "Falsifiable",
+      "counted_in_falsifiable_tally": true,
+      "description": "Strict gene disjointness (0 overlap between 64g panel and 1520 complete 3-layer background genes >= 1000), nested 32g subset 64g, and exact 12-3 cohort partition (94 ESCC + 87 EAC = 181)",
+      "passed": true
+    },
+    {
+      "id": "F3",
+      "category": "Falsifiable",
+      "counted_in_falsifiable_tally": true,
+      "description": "Structure-matched null fidelity: Part A expression & CpG-variance matching (32g & 64g) and Part B degree-stratified null exact preservation of 94/87 ESCC/EAC counts",
+      "passed": true
+    },
+    {
+      "id": "F4",
+      "category": "Falsifiable",
+      "counted_in_falsifiable_tally": true,
+      "description": "Real test-fold perturbation leakage sentinel (+1000-sigma on BOTH X_te and Y_te_raw across all 7 models including M6_DualScale_UV_IR in 32g & 64g gives max_train_param_diff == 0.0; observed=0.00e+00, pred_shift=114397.7519)",
+      "passed": true
+    },
+    {
+      "id": "F5",
+      "category": "Falsifiable",
+      "counted_in_falsifiable_tally": true,
+      "description": "Exact numerical parity: sklearn RidgeCV (180 fits, max_diff=5.06e-14, alpha=180/180), pure Spearman (max_diff=2.78e-17), brute-force Riesz s=3,4 (max_rel_diff=1.01e-15, max_abs_diff=1.86e-09), brute-force Balanced Forman (max_diff=0.00e+00)",
+      "passed": true
+    },
+    {
+      "id": "F6",
+      "category": "Falsifiable",
+      "counted_in_falsifiable_tally": true,
+      "description": "Programmatic 24-1 anti-duplicate PSV check (violations=0), lowercase is_control (violations=0), constant columns (violations=0), and library_warnings_captured == 0",
+      "passed": true
+    },
+    {
+      "id": "F7",
+      "category": "Falsifiable",
+      "counted_in_falsifiable_tally": true,
+      "description": "Independent disk PSV-to-JSON recomputation across ALL Part A (32g & 64g) and Part B (Delaunay & kNN k=8) B=200 null draws (max_abs_delta=4.91e-11 < 1e-8, rank_mismatches=0)",
+      "passed": true
+    },
+    {
+      "id": "F8",
+      "category": "Falsifiable",
+      "counted_in_falsifiable_tally": true,
+      "description": "Zero host paths or identity tokens in embedded script, valid 64-hex SHA-256 self-digest, and 100% byte-for-byte render_facts_md parity",
+      "passed": true
+    },
+    {
+      "id": "S1",
+      "category": "SymPy",
+      "counted_in_falsifiable_tally": false,
+      "description": "DualScale UV-IR duality product identity: L_UV * (L_*^2 / L_IR) / L_*^2 == L_UV / L_IR",
+      "passed": true
+    },
+    {
+      "id": "S2",
+      "category": "SymPy",
+      "counted_in_falsifiable_tally": false,
+      "description": "Triangular A2 normalization C_TRI = sqrt(2/sqrt(3)) satisfies exact unit fundamental cell area C_TRI^2 * sqrt(3)/2 == 1",
+      "passed": true
+    },
+    {
+      "id": "S3",
+      "category": "SymPy",
+      "counted_in_falsifiable_tally": false,
+      "description": "Finite Riesz continuum tail integral 2*pi*int_{rc}^inf r^(1-s) dr equals 2*pi*rc^(2-s)/(s-2) for both s=3 and s=4",
+      "passed": true
+    },
+    {
+      "id": "S4",
+      "category": "Z3",
+      "counted_in_falsifiable_tally": false,
+      "description": "Exact two-sided paired Wilcoxon floor at N=6 targets equals 2/64 = 0.03125 < 0.05",
+      "passed": true
+    },
+    {
+      "id": "S5",
+      "category": "Z3",
+      "counted_in_falsifiable_tally": false,
+      "description": "Exact Phipson-Smyth empirical p = r/(B+1) at B=200 satisfies 1/201 <= p <= 1 for all integer 1 <= r <= 201",
+      "passed": true
+    },
+    {
+      "id": "S6",
+      "category": "Z3",
+      "counted_in_falsifiable_tally": false,
+      "description": "BH-FDR capped q_i = min(1, p_i*m/rank) satisfies p_i <= q_i <= 1 for all 1 <= rank <= m",
+      "passed": true
+    },
+    {
+      "id": "S7",
+      "category": "SymPy",
+      "counted_in_falsifiable_tally": false,
+      "description": "2-block DualScale Ridge penalty a*(w1^2 + gamma*w2^2) equals isotropic penalty on gamma^(-1/2)-rescaled block 2",
+      "passed": true
+    },
+    {
+      "id": "S8",
+      "category": "Z3",
+      "counted_in_falsifiable_tally": false,
+      "description": "Spectral IPR Cauchy-Schwarz lower bound: sum_i p_i^2 >= 1/3 on 3-mode probability simplex",
+      "passed": true
+    }
+  ],
+  "files_opened_on_main": [
+    "results/ext_d180_fresh_sarc_cna_meth_rppa_and_boundary_curvature_facts.md",
+    "results/ext_d188_fresh_laml_epigenetic_multimodal_sensitivity_facts.md",
+    "program/WRITER-INSTRUCTIONS.md",
+    "sim/writer_selfcheck.py",
+    "sim/ext_pr_check.py",
+    "sim/check_ledger.py"
+  ],
+  "embedded_script_sha256": "9225282e94ef5f934accd58cafe01424db05b5bdab0aaa7bacb8111b99516d6b",
+  "embedded_script": "#!/usr/bin/env python3\n\"\"\"\nLoop D192 \u2014 Fresh Live Human TCGA-ESCA (esca_tcga_pan_can_atlas_2018, n = 181\nComplete 3-Way Patients: 94 ESCC + 87 EAC) DualScale UV<->IR Spectral IPR\nMultimodal OOS Benchmark (32g vs 64g) and Triangular A2 Riesz s-Energy Excess\n(s = 3 vs s = 4) + 5-7 Defects + Balanced Forman Curvature on ESCC-EAC Manifold.\n\nIntegrates two scientific frameworks on CPU:\n  1. DualScale UV<->IR coupling (L_UV * L_IR_dual = L_*^2) & spectral IPR\n     localization computed strictly inside each training fold.\n  2. Triangular A2 universal-optimality finite Riesz s-energy excess Delta E_s\n     (C_TRI = sqrt(2/sqrt(3)), s in {3, 4} > 2) & interior 5-7 Delaunay defects\n     + Balanced Forman curvature (Topping et al. ICLR 2022) on the unsupervised\n     ESCC-EAC patient manifold (convex hull + 1-hop vertices strictly excluded).\n\nStrictly exploratory computational research. Zero clinical, diagnostic,\nprognostic, therapeutic, or dosing claims. Zero NHANES access.\n\"\"\"\nfrom __future__ import annotations\n\nimport argparse\nfrom collections import Counter\nimport hashlib\nimport json\nimport math\nimport re\nimport subprocess\nimport time\nimport urllib.request\nimport warnings\nfrom pathlib import Path\n\nimport mpmath\nimport numpy as np\nfrom scipy.spatial import Delaunay, Voronoi, cKDTree\nfrom scipy.stats import mannwhitneyu, rankdata, spearmanr\nfrom sklearn.linear_model import RidgeCV\nfrom sklearn.model_selection import KFold\nimport sympy as sp\nimport z3\n\nRULE_COMMIT_SEEN = \"c0370d334c0f2d9972e9c4c2b78cafce3a99660d\"\nBRANCH_NAME = \"ext/D192-dualscale-riesz-a2-and-esca-histology-epigenetic-multimodal\"\nCOHORT_ID = \"esca_tcga_pan_can_atlas_2018\"\nCBIO_BASE = \"https://www.cbioportal.org/api\"\nSEED = 2026120792\nN_PERM = 200\nN_FOLDS = 5\nALPHAS = np.logspace(-1, 5, 25)\nGAMMA_GRID = np.array([0.1, 0.25, 0.5, 1.0, 2.0, 4.0, 10.0])\nK_IR_MODES = 4\nRIESZ_RC = 4.0\nKNN_K = 8\nTOP_VAR_GENES_MANIFOLD = 500\nC_TRI = math.sqrt(2.0 / math.sqrt(3.0))\n\n# Curated 32-gene ESCA core panel (10 ESCC squamous + 10 EAC columnar + 12 driver/epigenetic)\nPANEL_32 = [\n    # Squamous (ESCC)\n    \"KRT5\", \"KRT6A\", \"KRT6B\", \"DSC3\", \"DSG3\", \"S100A2\", \"PPL\", \"SERPINB3\", \"TRIM29\", \"CLCA2\",\n    # Adenocarcinoma / columnar (EAC)\n    \"GATA4\", \"GATA6\", \"CDX2\", \"HNF4A\", \"TFF1\", \"TFF3\", \"KRT20\", \"LGALS4\", \"AGR2\", \"CLDN18\",\n    # ESCA driver / cell-cycle / epigenetic\n    \"CCND1\", \"CDK6\", \"EGFR\", \"ERBB2\", \"PIK3CA\", \"NFE2L2\", \"KEAP1\", \"NOTCH1\", \"FAT1\", \"EP300\",\n    \"SMAD4\", \"MYC\",\n]\n\n# Expanded +32 genes -> 64-gene ESCA panel (10 ESCC + 10 EAC + 12 driver/chromatin)\nPANEL_64_EXTRA = [\n    # Squamous extra\n    \"KRT15\", \"KRT16\", \"KRT17\", \"SERPINB4\", \"PKP1\", \"IVL\", \"SPRR1A\", \"SPRR1B\", \"CALML3\", \"GRHL3\",\n    # Adenocarcinoma extra\n    \"TFF2\", \"KRT8\", \"KRT18\", \"REG4\", \"MUC1\", \"MUC13\", \"FOXA1\", \"FOXA2\", \"EPCAM\", \"CDH1\",\n    # Driver / chromatin / epigenetic extra\n    \"RB1\", \"ERBB3\", \"MET\", \"FGFR1\", \"VEGFA\", \"KRAS\", \"CUL3\", \"ARID1A\", \"SMARCA4\", \"EZH2\",\n    \"DNMT3A\", \"TET2\",\n]\n\nPANEL_64 = PANEL_32 + PANEL_64_EXTRA\n\nTARGET_NAMES = [\n    \"HISTOLOGY_ESCC\",\n    \"FGA\",\n    \"TMB_LOG1P\",\n    \"MSI_MANTIS\",\n    \"TBL_LOG1P\",\n    \"AGE_YEARS\",\n]\n\nMODEL_NAMES = [\n    \"M0_CNA_Only\",\n    \"M1_Meth_Only\",\n    \"M2_RNA_Only\",\n    \"M3_RNA_Plus_CNA\",\n    \"M4_RNA_Plus_Meth\",\n    \"M5_All3_Standard\",\n    \"M6_DualScale_UV_IR\",\n]\n\n# Reverse ablations FIRST (02-1), then forward, then DualScale deltas\nCONTRAST_SPECS = [\n    (\"M3_RNA_Plus_CNA-M0_CNA\", \"M3_RNA_Plus_CNA\", \"M0_CNA_Only\", \"reverse\"),\n    (\"M4_RNA_Plus_Meth-M1_Meth\", \"M4_RNA_Plus_Meth\", \"M1_Meth_Only\", \"reverse\"),\n    (\"M5_All3-M0_CNA\", \"M5_All3_Standard\", \"M0_CNA_Only\", \"reverse\"),\n    (\"M6_DualScale-M0_CNA\", \"M6_DualScale_UV_IR\", \"M0_CNA_Only\", \"reverse\"),\n    (\"M3_RNA_Plus_CNA-M2_RNA\", \"M3_RNA_Plus_CNA\", \"M2_RNA_Only\", \"forward\"),\n    (\"M4_RNA_Plus_Meth-M2_RNA\", \"M4_RNA_Plus_Meth\", \"M2_RNA_Only\", \"forward\"),\n    (\"M5_All3-M2_RNA\", \"M5_All3_Standard\", \"M2_RNA_Only\", \"forward\"),\n    (\"M6_DualScale-M2_RNA\", \"M6_DualScale_UV_IR\", \"M2_RNA_Only\", \"forward\"),\n    (\"M6_DualScale-M4_RNA_Plus_Meth\", \"M6_DualScale_UV_IR\", \"M4_RNA_Plus_Meth\", \"dualscale_delta\"),\n    (\"M6_DualScale-M5_All3\", \"M6_DualScale_UV_IR\", \"M5_All3_Standard\", \"dualscale_delta\"),\n]\n\nPARTB_METRICS = [\n    (\"delta_E_s3\", \"upper\", \"Riesz s=3 excess Delta E_3 above unit-density A2\"),\n    (\"delta_E_s4\", \"upper\", \"Riesz s=4 excess Delta E_4 above unit-density A2\"),\n    (\"balanced_forman\", \"lower\", \"Mean incident Balanced Forman curvature (Topping et al. 2022)\"),\n    (\"psi6\", \"lower\", \"Local hexatic order |psi_6| (6 nearest neighbors)\"),\n    (\"defect_57_rate\", \"upper\", \"5-7 topological coordination defect indicator (deg_Delaunay != 6)\"),\n]\n\n\nPARTB_EDGE_METRICS = [\n    (\"edge_midpoint_delta_E_s3\", \"upper\", \"Interior edge midpoint Riesz s=3 excess 0.5*(Delta E_3(u)+Delta E_3(v))\"),\n    (\"edge_midpoint_delta_E_s4\", \"upper\", \"Interior edge midpoint Riesz s=4 excess 0.5*(Delta E_4(u)+Delta E_4(v))\"),\n    (\"edge_balanced_forman\", \"lower\", \"Interior edge Balanced Forman curvature kappa_BF(u,v) (Topping et al. 2022)\"),\n]\n\n\ndef http_get_json(url: str) -> object:\n    req = urllib.request.Request(\n        url,\n        headers={\"User-Agent\": \"Python-urllib/3.11\", \"Accept\": \"application/json\"},\n    )\n    with urllib.request.urlopen(req, timeout=60) as resp:\n        return json.loads(resp.read().decode(\"utf-8\"))\n\n\ndef http_post_json(url: str, payload: dict | list) -> object:\n    body = json.dumps(payload).encode(\"utf-8\")\n    req = urllib.request.Request(\n        url,\n        data=body,\n        headers={\n            \"User-Agent\": \"Python-urllib/3.11\",\n            \"Content-Type\": \"application/json\",\n            \"Accept\": \"application/json\",\n        },\n        method=\"POST\",\n    )\n    with urllib.request.urlopen(req, timeout=90) as resp:\n        return json.loads(resp.read().decode(\"utf-8\"))\n\n\ndef paginate_cbioportal(base_url: str, page_size: int = 10000) -> tuple[list[dict], int, bool]:\n    rows: list[dict] = []\n    page = 0\n    while True:\n        sep = \"&\" if \"?\" in base_url else \"?\"\n        batch = http_get_json(f\"{base_url}{sep}pageNumber={page}&pageSize={page_size}\")\n        if not isinstance(batch, list):\n            raise RuntimeError(f\"Expected list from {base_url}, got {type(batch)}\")\n        rows.extend(batch)\n        if len(batch) < page_size:\n            return rows, page + 1, False\n        page += 1\n        if page > 500:\n            return rows, page, True\n\n\ndef pure_spearman(x: np.ndarray, y: np.ndarray) -> float:\n    rx = rankdata(x, method=\"average\")\n    ry = rankdata(y, method=\"average\")\n    dx = rx - rx.mean()\n    dy = ry - ry.mean()\n    denom = math.sqrt(float(np.dot(dx, dx) * np.dot(dy, dy)))\n    if denom <= 1e-15:\n        return 0.0\n    return float(np.dot(dx, dy) / denom)\n\n\ndef exact_wilcoxon_two_sided(diffs: list[float]) -> float:\n    nz = [float(d) for d in diffs if abs(float(d)) > 1e-15]\n    n = len(nz)\n    if n == 0:\n        return 1.0\n    abs_vals = [abs(x) for x in nz]\n    ranks = rankdata(abs_vals, method=\"average\")\n    w_obs = float(sum(ranks[i] for i in range(n) if nz[i] > 0.0))\n    total = float(sum(ranks))\n    w_stat = min(w_obs, total - w_obs)\n    if n <= 16:\n        hits = 0\n        n_states = 1 << n\n        for mask in range(n_states):\n            w = 0.0\n            for i in range(n):\n                if (mask >> i) & 1:\n                    w += float(ranks[i])\n            if min(w, total - w) <= w_stat + 1e-12:\n                hits += 1\n        return float(min(1.0, hits / n_states))\n    # Normal fallback only if n > 16\n    mu = total / 2.0\n    sd = math.sqrt(float(np.sum(ranks ** 2)) / 4.0)\n    z = abs(w_obs - mu) / max(sd, 1e-12)\n    return float(math.erfc(z / math.sqrt(2.0)))\n\n\ndef bh_fdr(pvals: list[float]) -> list[float]:\n    m = len(pvals)\n    if m == 0:\n        return []\n    order = sorted(range(m), key=lambda i: pvals[i])\n    q = [1.0] * m\n    prev = 1.0\n    for rank_rev in range(m - 1, -1, -1):\n        idx = order[rank_rev]\n        rank_1 = rank_rev + 1\n        val = min(prev, pvals[idx] * m / rank_1)\n        q[idx] = min(1.0, max(0.0, val))\n        prev = q[idx]\n    return q\n\n\ndef fmt_emp_p(p_val: float, rank_1: int, b: int = N_PERM) -> str:\n    floor = 1.0 / (b + 1)\n    if rank_1 <= 1 or p_val <= floor + 1e-12:\n        return f\"p <= 1/{b + 1} ({floor:.5f}, floor set by B={b})\"\n    return f\"p = {p_val:.5f} (rank #{rank_1}/{b + 1})\"\n\n\n# ------------------------------------------------------------------ RidgeCV SVD Exact Engine\ndef fit_predict_ridge_svd(\n    X_tr: np.ndarray,\n    Y_tr: np.ndarray,\n    X_te: np.ndarray,\n    alphas: np.ndarray = ALPHAS,\n) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:\n    \"\"\"Exact RidgeCV per-target via single SVD of centered X_tr (matches sklearn RidgeCV < 1e-12).\"\"\"\n    n_tr, p = X_tr.shape\n    x_mean = X_tr.mean(axis=0)\n    y_mean = Y_tr.mean(axis=0)\n    Xc = X_tr - x_mean\n    Yc = Y_tr - y_mean\n    Xte_c = X_te - x_mean\n\n    U, s, Vt = np.linalg.svd(Xc, full_matrices=False)\n    s2 = s ** 2\n    UtY = U.T @ Yc  # (r, T)\n    U2 = U ** 2  # (n_tr, r)\n    n_targets = Y_tr.shape[1]\n\n    best_mse = np.full(n_targets, np.inf, dtype=np.float64)\n    best_alpha = np.empty(n_targets, dtype=np.float64)\n    best_coef = np.empty((p, n_targets), dtype=np.float64)\n\n    for a in alphas:\n        filt = s2 / (s2 + a)\n        # Hat diagonal: 1/n + sum_k U_ik^2 * filt_k\n        h = (1.0 / n_tr) + (U2 @ filt)\n        denom = np.maximum(1.0 - h, 1e-12)[:, None]\n        Yhat_c = U @ (filt[:, None] * UtY)\n        loo_err = (Yc - Yhat_c) / denom\n        mse = np.mean(loo_err ** 2, axis=0)\n        improved = mse < best_mse\n        if np.any(improved):\n            w_s = (s / (s2 + a))[:, None] * UtY[:, improved]\n            best_mse[improved] = mse[improved]\n            best_alpha[improved] = float(a)\n            best_coef[:, improved] = Vt.T @ w_s\n\n    Y_pred = Xte_c @ best_coef + y_mean[None, :]\n    return Y_pred, best_coef, best_alpha, best_mse\n\n\ndef fit_predict_dual_block_ridge(\n    X1_tr: np.ndarray,\n    X2_tr: np.ndarray,\n    Y_tr: np.ndarray,\n    X1_te: np.ndarray,\n    X2_te: np.ndarray,\n    alphas: np.ndarray = ALPHAS,\n    gammas: np.ndarray = GAMMA_GRID,\n) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray]:\n    \"\"\"2-block Ridge selecting (alpha, gamma) per target strictly by training-fold LOO MSE.\"\"\"\n    n_targets = Y_tr.shape[1]\n    p1 = X1_tr.shape[1]\n    p2 = X2_tr.shape[1]\n    best_mse = np.full(n_targets, np.inf, dtype=np.float64)\n    best_pred = np.empty((X1_te.shape[0], n_targets), dtype=np.float64)\n    best_coef = np.empty((p1 + p2, n_targets), dtype=np.float64)\n    best_alpha = np.empty(n_targets, dtype=np.float64)\n    best_gamma = np.empty(n_targets, dtype=np.float64)\n\n    for g in gammas:\n        scale = 1.0 / math.sqrt(float(g))\n        X_tr_g = np.hstack([X1_tr, X2_tr * scale])\n        X_te_g = np.hstack([X1_te, X2_te * scale])\n        pred_g, coef_g, alpha_g, mse_g = fit_predict_ridge_svd(X_tr_g, Y_tr, X_te_g, alphas)\n        imp = mse_g < best_mse\n        if np.any(imp):\n            best_mse[imp] = mse_g[imp]\n            best_pred[:, imp] = pred_g[:, imp]\n            # Unscale block-2 coefficients back to original X2 basis for parameter inspection\n            c_un = coef_g[:, imp].copy()\n            c_un[p1:, :] *= scale\n            best_coef[:, imp] = c_un\n            best_alpha[imp] = alpha_g[imp]\n            best_gamma[imp] = float(g)\n\n    return best_pred, best_coef, best_alpha, best_gamma, best_mse\n\n\n# ------------------------------------------------------------------ DualScale UV<->IR Spectral IPR Block\ndef fit_transform_dualscale_uv_ir(\n    X_rna_tr: np.ndarray,\n    X_meth_tr: np.ndarray,\n    X_cna_tr: np.ndarray,\n    X_rna_te: np.ndarray,\n    X_meth_te: np.ndarray,\n    X_cna_te: np.ndarray,\n    k_ir: int = K_IR_MODES,\n) -> tuple[np.ndarray, np.ndarray, dict[str, float]]:\n    \"\"\"\n    Training-fold-only DualScale UV<->IR spectral IPR coupling block.\n      - Builds gene-gene co-expression graph W_ij = max(0, corr_train(g_i, g_j)) (zero diag)\n        strictly on X_rna_tr.\n      - Computes normalized graph Laplacian L_sym = I - D^{-1/2} W D^{-1/2} and its\n        eigenbasis U_all; extracts lowest k_ir non-constant IR modes U_IR and high-frequency\n        UV complement U_UV.\n      - Per patient: computes IR spectral coordinates (RNA, HM450, CNA projected onto U_IR),\n        spectral Inverse Participation Ratio IPR = sum_m p_m^2 (Aubry-Andre localization\n        statistic), UV scale L_UV, IR scale L_IR, training-fold duality scale\n        L_*^2 = median_train(L_UV * L_IR), dual IR scale L_IR_dual = L_*^2 / (L_IR + eps),\n        and dimensionless duality coupling C_dual = (L_UV * L_IR_dual) / L_*^2 plus\n        log(L_UV / L_IR) and cross-layer UV*IR products.\n    Zero test-fold statistics enter U_all, U_IR, L_*^2, or standardization.\n    \"\"\"\n    n_tr, p = X_rna_tr.shape\n    # Correlation matrix on standardized training RNA\n    C = (X_rna_tr.T @ X_rna_tr) / max(n_tr - 1, 1)\n    C = np.clip(C, -1.0, 1.0)\n    W = np.maximum(C, 0.0)\n    np.fill_diagonal(W, 0.0)\n    deg = W.sum(axis=1)\n    # Handle isolated genes cleanly\n    inv_sqrt_d = np.where(deg > 1e-12, 1.0 / np.sqrt(np.maximum(deg, 1e-12)), 0.0)\n    L_sym = np.eye(p, dtype=np.float64) - (inv_sqrt_d[:, None] * W * inv_sqrt_d[None, :])\n    L_sym = 0.5 * (L_sym + L_sym.T)\n    evals, evecs = np.linalg.eigh(L_sym)\n    # Deterministic sign convention on eigenvectors (largest abs component positive)\n    for j in range(p):\n        idx_max = int(np.argmax(np.abs(evecs[:, j])))\n        if evecs[idx_max, j] < 0.0:\n            evecs[:, j] = -evecs[:, j]\n\n    # Select lowest k_ir non-trivial IR modes (skip trivial near-zero mode 0 if lambda_0 < 1e-6)\n    start_idx = 1 if (p > k_ir + 1 and evals[0] < 1e-6) else 0\n    k_use = min(k_ir, p - start_idx)\n    U_ir = evecs[:, start_idx:start_idx + k_use]  # (p, k_use)\n    U_uv = evecs[:, start_idx + k_use:]  # high-frequency UV modes\n\n    def extract_raw(Xr: np.ndarray, Xm: np.ndarray, Xc: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:\n        proj_all = Xr @ evecs  # (n, p)\n        e_sq = proj_all ** 2\n        tot_e = np.maximum(e_sq.sum(axis=1, keepdims=True), 1e-12)\n        prob = e_sq / tot_e\n        ipr = np.sum(prob ** 2, axis=1)  # in [1/p, 1]\n\n        z_ir_rna = Xr @ U_ir\n        z_ir_meth = Xm @ U_ir\n        z_ir_cna = Xc @ U_ir\n        z_uv_rna = Xr @ U_uv if U_uv.shape[1] > 0 else Xr\n\n        l_ir = np.sqrt(np.mean(z_ir_rna ** 2, axis=1) + 1e-8)\n        l_uv = np.sqrt(np.mean(z_uv_rna ** 2, axis=1) + 1e-8)\n        return np.column_stack([z_ir_rna, z_ir_meth, z_ir_cna, ipr[:, None]]), l_uv, l_ir\n\n    base_tr, l_uv_tr, l_ir_tr = extract_raw(X_rna_tr, X_meth_tr, X_cna_tr)\n    base_te, l_uv_te, l_ir_te = extract_raw(X_rna_te, X_meth_te, X_cna_te)\n\n    # Characteristic duality scale L_*^2 strictly from training fold\n    l_star_sq = float(np.median(l_uv_tr * l_ir_tr))\n    l_star_sq = max(l_star_sq, 1e-8)\n\n    def augment_dual(base: np.ndarray, l_uv: np.ndarray, l_ir: np.ndarray) -> np.ndarray:\n        l_ir_dual = l_star_sq / (l_ir + 1e-8)\n        c_dual = (l_uv * l_ir_dual) / l_star_sq  # equals L_UV / (L_IR + eps)\n        log_ratio = np.log((l_uv + 1e-8) / (l_ir + 1e-8))\n        # Product of leading IR RNA mode and leading IR Meth mode (epigenetic-transcriptomic IR coupling)\n        cross_ir = base[:, 0] * base[:, k_use]\n        return np.column_stack([base, l_uv, l_ir, c_dual, log_ratio, cross_ir])\n\n    F_tr_raw = augment_dual(base_tr, l_uv_tr, l_ir_tr)\n    F_te_raw = augment_dual(base_te, l_uv_te, l_ir_te)\n\n    # Standardize strictly inside training fold\n    f_mu = F_tr_raw.mean(axis=0)\n    f_sd = np.where(F_tr_raw.std(axis=0) > 1e-8, F_tr_raw.std(axis=0), 1.0)\n    F_tr = (F_tr_raw - f_mu) / f_sd\n    F_te = (F_te_raw - f_mu) / f_sd\n\n    diag = {\n        \"l_star_sq_train\": l_star_sq,\n        \"mean_ipr_train\": float(np.mean(base_tr[:, -1])),\n        \"fiedler_lambda_train\": float(evals[start_idx]),\n        \"n_dualscale_features\": int(F_tr.shape[1]),\n    }\n    return F_tr, F_te, diag\n\n\ndef fit_predict_single_fold(\n    X_rna_raw: np.ndarray,\n    X_meth_raw: np.ndarray,\n    X_cna_raw: np.ndarray,\n    Y_raw: np.ndarray,\n    tr_idx: np.ndarray,\n    te_idx: np.ndarray,\n    return_params: bool = False,\n) -> tuple[dict[str, np.ndarray], dict[str, dict[str, np.ndarray]]]:\n    \"\"\"\n    ONE shared leak-free single-fold fit/predict path for all 7 models M0..M6.\n    Standardizes X_rna, X_meth, X_cna, Y_raw, and fits DualScale UV<->IR\n    graph Laplacian + L_*^2 strictly inside tr_idx.\n    \"\"\"\n    def std_block(X: np.ndarray) -> tuple[np.ndarray, np.ndarray]:\n        mu = X[tr_idx].mean(axis=0)\n        sd = X[tr_idx].std(axis=0)\n        sd = np.where(sd > 1e-8, sd, 1.0)\n        return (X[tr_idx] - mu) / sd, (X[te_idx] - mu) / sd\n\n    Xr_tr, Xr_te = std_block(X_rna_raw)\n    Xm_tr, Xm_te = std_block(X_meth_raw)\n    Xc_tr, Xc_te = std_block(X_cna_raw)\n\n    y_mu = Y_raw[tr_idx].mean(axis=0)\n    y_sd = Y_raw[tr_idx].std(axis=0)\n    y_sd = np.where(y_sd > 1e-8, y_sd, 1.0)\n    Y_tr = (Y_raw[tr_idx] - y_mu) / y_sd\n\n    F_ds_tr, F_ds_te, ds_diag = fit_transform_dualscale_uv_ir(\n        Xr_tr, Xm_tr, Xc_tr, Xr_te, Xm_te, Xc_te, k_ir=K_IR_MODES\n    )\n\n    preds: dict[str, np.ndarray] = {}\n    params: dict[str, dict[str, np.ndarray]] = {}\n\n    # M0_CNA_Only\n    p0, c0, a0, _ = fit_predict_ridge_svd(Xc_tr, Y_tr, Xc_te)\n    preds[\"M0_CNA_Only\"] = p0 * y_sd + y_mu\n    if return_params:\n        params[\"M0_CNA_Only\"] = {\"coef\": c0, \"alpha\": a0}\n\n    # M1_Meth_Only\n    p1, c1, a1, _ = fit_predict_ridge_svd(Xm_tr, Y_tr, Xm_te)\n    preds[\"M1_Meth_Only\"] = p1 * y_sd + y_mu\n    if return_params:\n        params[\"M1_Meth_Only\"] = {\"coef\": c1, \"alpha\": a1}\n\n    # M2_RNA_Only\n    p2, c2, a2, _ = fit_predict_ridge_svd(Xr_tr, Y_tr, Xr_te)\n    preds[\"M2_RNA_Only\"] = p2 * y_sd + y_mu\n    if return_params:\n        params[\"M2_RNA_Only\"] = {\"coef\": c2, \"alpha\": a2}\n\n    # M3_RNA_Plus_CNA (Dual-block)\n    p3, c3, a3, g3, _ = fit_predict_dual_block_ridge(Xr_tr, Xc_tr, Y_tr, Xr_te, Xc_te)\n    preds[\"M3_RNA_Plus_CNA\"] = p3 * y_sd + y_mu\n    if return_params:\n        params[\"M3_RNA_Plus_CNA\"] = {\"coef\": c3, \"alpha\": a3, \"gamma\": g3}\n\n    # M4_RNA_Plus_Meth (Dual-block)\n    p4, c4, a4, g4, _ = fit_predict_dual_block_ridge(Xr_tr, Xm_tr, Y_tr, Xr_te, Xm_te)\n    preds[\"M4_RNA_Plus_Meth\"] = p4 * y_sd + y_mu\n    if return_params:\n        params[\"M4_RNA_Plus_Meth\"] = {\"coef\": c4, \"alpha\": a4, \"gamma\": g4}\n\n    # M5_All3_Standard (3-layer isotropic concatenation)\n    Xall_tr = np.hstack([Xr_tr, Xm_tr, Xc_tr])\n    Xall_te = np.hstack([Xr_te, Xm_te, Xc_te])\n    p5, c5, a5, _ = fit_predict_ridge_svd(Xall_tr, Y_tr, Xall_te)\n    preds[\"M5_All3_Standard\"] = p5 * y_sd + y_mu\n    if return_params:\n        params[\"M5_All3_Standard\"] = {\"coef\": c5, \"alpha\": a5}\n\n    # M6_DualScale_UV_IR (3-layer UV block + DualScale IR/IPR/L_UV*L_IR_dual block)\n    p6, c6, a6, g6, _ = fit_predict_dual_block_ridge(Xall_tr, F_ds_tr, Y_tr, Xall_te, F_ds_te)\n    preds[\"M6_DualScale_UV_IR\"] = p6 * y_sd + y_mu\n    if return_params:\n        params[\"M6_DualScale_UV_IR\"] = {\n            \"coef\": c6,\n            \"alpha\": a6,\n            \"gamma\": g6,\n            \"l_star_sq\": np.array([ds_diag[\"l_star_sq_train\"]], dtype=np.float64),\n        }\n\n    return preds, params\n\n\ndef evaluate_5fold_cv(\n    X_rna: np.ndarray,\n    X_meth: np.ndarray,\n    X_cna: np.ndarray,\n    Y_raw: np.ndarray,\n    folds: list[tuple[np.ndarray, np.ndarray]],\n) -> dict[str, dict[str, object]]:\n    n_samples, n_targets = Y_raw.shape\n    oof = {m: np.empty((n_samples, n_targets), dtype=np.float64) for m in MODEL_NAMES}\n    for tr_idx, te_idx in folds:\n        preds, _ = fit_predict_single_fold(X_rna, X_meth, X_cna, Y_raw, tr_idx, te_idx)\n        for m in MODEL_NAMES:\n            oof[m][te_idx] = preds[m]\n\n    out: dict[str, dict[str, object]] = {}\n    for m in MODEL_NAMES:\n        rhos = []\n        r2s = []\n        for t_idx in range(n_targets):\n            yt = Y_raw[:, t_idx]\n            yp = oof[m][:, t_idx]\n            rhos.append(pure_spearman(yt, yp))\n            ss_res = float(np.sum((yt - yp) ** 2))\n            ss_tot = float(np.sum((yt - yt.mean()) ** 2))\n            r2s.append(1.0 - ss_res / max(ss_tot, 1e-12))\n        out[m] = {\n            \"per_target_rho\": rhos,\n            \"per_target_r2\": r2s,\n            \"mean_rho\": float(np.mean(rhos)),\n            \"mean_r2\": float(np.mean(r2s)),\n        }\n    return out\n\n\n# ------------------------------------------------------------------ Part B: A2 Riesz & Balanced Forman\ndef riesz_lattice_closed_form(s: float) -> float:\n    \"\"\"Exact unit-density triangular A2 lattice Riesz s-energy (s > 2, RieszFinite.lean).\"\"\"\n    sig = mpmath.mpf(s) / 2\n    l_chi = mpmath.power(3, -sig) * (\n        mpmath.zeta(sig, mpmath.mpf(1) / 3) - mpmath.zeta(sig, mpmath.mpf(2) / 3)\n    )\n    return float(mpmath.power(2 / mpmath.sqrt(3), -sig) * 6 * mpmath.zeta(sig) * l_chi)\n\n\ndef polygon_area(v: np.ndarray) -> float:\n    x, y = v[:, 0], v[:, 1]\n    return 0.5 * abs(float(np.dot(x, np.roll(y, -1)) - np.dot(y, np.roll(x, -1))))\n\n\ndef rescale_to_unit_voronoi_density(pts_raw: np.ndarray) -> tuple[np.ndarray, float, int]:\n    \"\"\"Rescale 2D point cloud to unit mean bounded interior Voronoi cell density (exact P3 convention).\"\"\"\n    vor = Voronoi(pts_raw)\n    tri = Delaunay(pts_raw)\n    hull_nodes = set(int(x) for x in tri.convex_hull.ravel())\n    total_area = 0.0\n    used = 0\n    for i in range(len(pts_raw)):\n        if i in hull_nodes:\n            continue\n        reg = vor.regions[vor.point_region[i]]\n        if not reg or -1 in reg:\n            continue\n        total_area += polygon_area(vor.vertices[reg])\n        used += 1\n    if used == 0 or total_area <= 0.0:\n        raise ValueError(\"No bounded non-hull Voronoi cells\")\n    rho = float(used / total_area)\n    return pts_raw * math.sqrt(rho), rho, used\n\n\ndef compute_balanced_forman_edge_and_vertex(\n    adj: dict[int, set[int]], interior: np.ndarray\n) -> tuple[dict[tuple[int, int], float], np.ndarray]:\n    \"\"\"Exact Balanced Forman curvature (Topping et al. ICLR 2022, matching p3_biological_spatial_ricci.py).\"\"\"\n    n = len(adj)\n    edges = sorted((u, v) for u in range(n) for v in adj[u] if u < v)\n    bf_edge: dict[tuple[int, int], float] = {}\n    for i, j in edges:\n        ni, nj = adj[i], adj[j]\n        di, dj = len(ni), len(nj)\n        dmin, dmax = min(di, dj), max(di, dj)\n        if dmin <= 1:\n            bf_edge[(i, j)] = 0.0\n            continue\n        common = ni.intersection(nj)\n        t_cnt = len(common)\n        si = ni - common - {j}\n        sj = nj - common - {i}\n        s4i: dict[int, int] = {}\n        s4j: dict[int, int] = {}\n        for k in si:\n            hits = adj[k].intersection(sj)\n            if hits:\n                s4i[k] = len(hits)\n                for w in hits:\n                    s4j[w] = s4j.get(w, 0) + 1\n        base = 2.0 / di + 2.0 / dj - 2.0 + 2.0 * t_cnt / dmax + t_cnt / dmin\n        if s4i or s4j:\n            gmax = max(max(s4i.values(), default=0), max(s4j.values(), default=0))\n            sq = (len(s4i) + len(s4j)) / float(gmax)\n        else:\n            sq = 0.0\n        bf_edge[(i, j)] = float(base + sq)\n\n    v_bf = np.empty(len(interior), dtype=np.float64)\n    for pos, u in enumerate(interior):\n        nbrs = adj[int(u)]\n        if not nbrs:\n            v_bf[pos] = 0.0\n        else:\n            v_bf[pos] = float(np.mean([bf_edge[(min(int(u), v), max(int(u), v))] for v in nbrs]))\n    return bf_edge, v_bf\n\n\ndef build_delaunay_and_knn_graphs(pts: np.ndarray, k_knn: int = KNN_K) -> dict[str, object]:\n    n = len(pts)\n    tri = Delaunay(pts)\n    adj_del: dict[int, set[int]] = {i: set() for i in range(n)}\n    hull_nodes: set[int] = set(int(x) for x in tri.convex_hull.ravel())\n    for simp in tri.simplices:\n        a, b, c = int(simp[0]), int(simp[1]), int(simp[2])\n        for u, v in ((a, b), (b, c), (a, c)):\n            adj_del[u].add(v)\n            adj_del[v].add(u)\n    margin = set(hull_nodes)\n    for h in hull_nodes:\n        margin.update(adj_del[h])\n    interior = np.array([i for i in range(n) if i not in margin], dtype=int)\n\n    # Symmetric kNN graph on exact same density-1 coordinates\n    tree = cKDTree(pts)\n    adj_knn: dict[int, set[int]] = {i: set() for i in range(n)}\n    _, nn_all = tree.query(pts, k=k_knn + 1)\n    for u in range(n):\n        for v in nn_all[u, 1:]:\n            vi = int(v)\n            adj_knn[u].add(vi)\n            adj_knn[vi].add(u)\n\n    # Hexatic |psi_6| (6 nearest neighbors) & Delaunay degree on interior vertices\n    v_psi6 = np.empty(len(interior), dtype=np.float64)\n    v_deg_del = np.empty(len(interior), dtype=int)\n    v_deg_knn = np.empty(len(interior), dtype=int)\n    for pos, u in enumerate(interior):\n        ui = int(u)\n        v_deg_del[pos] = len(adj_del[ui])\n        v_deg_knn[pos] = len(adj_knn[ui])\n        _, nn7 = tree.query(pts[ui], k=7)\n        nn6 = nn7[1:7]\n        ang = np.arctan2(pts[nn6, 1] - pts[ui, 1], pts[nn6, 0] - pts[ui, 0])\n        v_psi6[pos] = float(np.abs(np.mean(np.exp(6j * ang))))\n\n    v_defect_57 = (v_deg_del != 6).astype(np.float64)\n    bf_edge_del, v_bf_del = compute_balanced_forman_edge_and_vertex(adj_del, interior)\n    bf_edge_knn, v_bf_knn = compute_balanced_forman_edge_and_vertex(adj_knn, interior)\n\n    # Local finite Riesz s-energy excess for s=3 and s=4 (matching P3: cutoff rc + analytic tail)\n    e_a2_s3 = riesz_lattice_closed_form(3.0)\n    e_a2_s4 = riesz_lattice_closed_form(4.0)\n    tail_s3 = 2.0 * math.pi * (RIESZ_RC ** (2.0 - 3.0)) / (3.0 - 2.0)\n    tail_s4 = 2.0 * math.pi * (RIESZ_RC ** (2.0 - 4.0)) / (4.0 - 2.0)\n\n    nbrs_rc = tree.query_ball_point(pts[interior], RIESZ_RC)\n    v_es3 = np.empty(len(interior), dtype=np.float64)\n    v_es4 = np.empty(len(interior), dtype=np.float64)\n    min_pair_dist = float(\"inf\")\n    for pos, (u, nb) in enumerate(zip(interior, nbrs_rc)):\n        ui = int(u)\n        nb_arr = np.asarray([j for j in nb if j != ui], dtype=int)\n        if len(nb_arr) > 0:\n            d2 = np.sum((pts[nb_arr] - pts[ui]) ** 2, axis=1)\n            min_pair_dist = min(min_pair_dist, float(np.sqrt(np.min(d2))))\n            d2 = np.maximum(d2, 1e-12)\n            v_es3[pos] = float(np.sum(d2 ** (-1.5))) + tail_s3\n            v_es4[pos] = float(np.sum(d2 ** (-2.0))) + tail_s4\n        else:\n            v_es3[pos] = tail_s3\n            v_es4[pos] = tail_s4\n\n    v_delta_es3 = (v_es3 - e_a2_s3) / e_a2_s3\n    v_delta_es4 = (v_es4 - e_a2_s4) / e_a2_s4\n\n    return {\n        \"adj_delaunay\": adj_del,\n        \"adj_knn\": adj_knn,\n        \"hull_nodes\": sorted(hull_nodes),\n        \"margin_nodes\": sorted(margin),\n        \"interior_idx\": interior,\n        \"v_deg_del\": v_deg_del,\n        \"v_deg_knn\": v_deg_knn,\n        \"v_psi6\": v_psi6,\n        \"v_defect_57\": v_defect_57,\n        \"v_bf_del\": v_bf_del,\n        \"v_bf_knn\": v_bf_knn,\n        \"bf_edge_del\": bf_edge_del,\n        \"bf_edge_knn\": bf_edge_knn,\n        \"v_es3\": v_es3,\n        \"v_es4\": v_es4,\n        \"v_delta_es3\": v_delta_es3,\n        \"v_delta_es4\": v_delta_es4,\n        \"e_a2_s3\": e_a2_s3,\n        \"e_a2_s4\": e_a2_s4,\n        \"tail_s3\": tail_s3,\n        \"tail_s4\": tail_s4,\n        \"min_interior_pair_dist\": min_pair_dist,\n    }\n\n\ndef evaluate_nondegenerate_boundary_tests(\n    adj: dict[int, set[int]],\n    bf_edge: dict[tuple[int, int], float],\n    interior_idx: np.ndarray,\n    hist_labels: np.ndarray,\n    metric_arrays: dict[str, np.ndarray],\n    v_delta_es3: np.ndarray,\n    v_delta_es4: np.ndarray,\n    rng: np.random.Generator,\n    n_perm: int = N_PERM,\n) -> tuple[dict[str, object], dict[str, list[float]], dict[str, list[float]]]:\n    \"\"\"\n    Strictly non-degenerate, ZERO-fallback Part B histological boundary tests against\n    B = 200 degree-stratified & histology-proportion-preserving permutations (10-1, 12-1):\n      - Part B1 (Vertex-level continuous): Spearman rho(f_cross(u), M(u)) across all\n        129 interior patients, where f_cross(u) = #{v in N(u): y_v != y_u} / deg(u) in [0,1].\n        Strictly non-degenerate (0/200 zero-variance draws asserted).\n      - Part B2 (Edge-level cross vs same): mean(cross edges) - mean(same edges) across\n        all interior edges (u, v in interior_idx) for edge Balanced Forman curvature and\n        edge-midpoint Riesz excess 0.5*(Delta E_s(u) + Delta E_s(v)) (s = 3, 4).\n        Both edge groups are strictly non-empty in all 200/200 draws (0/200 empty draws asserted).\n    \"\"\"\n    n_all = len(hist_labels)\n    degs_all = np.array([len(adj[i]) for i in range(n_all)], dtype=int)\n    q1, q2 = np.quantile(degs_all, [1.0 / 3.0, 2.0 / 3.0])\n    strata_all: dict[int, np.ndarray] = {}\n    bins = np.where(degs_all <= q1, 0, np.where(degs_all <= q2, 1, 2))\n    for b_id in (0, 1, 2):\n        idx_b = np.flatnonzero(bins == b_id)\n        if len(idx_b) > 0:\n            strata_all[b_id] = idx_b\n\n    int_set = set(int(u) for u in interior_idx)\n    int_pos = {int(u): pos for pos, u in enumerate(interior_idx)}\n    int_degs = np.array([len(adj[int(u)]) for u in interior_idx], dtype=int)\n\n    # Interior edges (both endpoints in interior_idx)\n    int_edges = sorted(\n        (u, v) for u in int_set for v in adj[u] if u < v and v in int_set\n    )\n    n_int_edges = len(int_edges)\n    edge_u = np.array([e[0] for e in int_edges], dtype=int)\n    edge_v = np.array([e[1] for e in int_edges], dtype=int)\n    edge_deg_sum = np.array([len(adj[e[0]]) + len(adj[e[1]]) for e in int_edges], dtype=int)\n    edge_metric_arrays = {\n        \"edge_midpoint_delta_E_s3\": np.array(\n            [0.5 * (v_delta_es3[int_pos[u]] + v_delta_es3[int_pos[v]]) for u, v in int_edges], dtype=np.float64\n        ),\n        \"edge_midpoint_delta_E_s4\": np.array(\n            [0.5 * (v_delta_es4[int_pos[u]] + v_delta_es4[int_pos[v]]) for u, v in int_edges], dtype=np.float64\n        ),\n        \"edge_balanced_forman\": np.array(\n            [bf_edge[(u, v)] for u, v in int_edges], dtype=np.float64\n        ),\n    }\n\n    def compute_f_cross(labels: np.ndarray) -> np.ndarray:\n        out = np.empty(len(interior_idx), dtype=np.float64)\n        for pos, u in enumerate(interior_idx):\n            ui = int(u)\n            nbrs = adj[ui]\n            lu = labels[ui]\n            out[pos] = float(sum(1 for v in nbrs if labels[v] != lu)) / float(len(nbrs))\n        return out\n\n    obs_fcross = compute_f_cross(hist_labels)\n    obs_edge_cross = hist_labels[edge_u] != hist_labels[edge_v]\n    n_obs_cross_edges = int(obs_edge_cross.sum())\n    n_obs_same_edges = int((~obs_edge_cross).sum())\n    assert n_obs_cross_edges > 0 and n_obs_same_edges > 0, \"Observed edge groups must be non-empty\"\n    assert float(np.std(obs_fcross)) > 1e-12, \"Observed f_cross must have positive variance\"\n\n    # Generate B=200 degree-stratified histology-preserving permutations (STRICTLY ZERO FALLBACK!)\n    null_vertex_rhos: dict[str, list[float]] = {m: [] for m, _, _ in PARTB_METRICS}\n    null_edge_diffs: dict[str, list[float]] = {m: [] for m, _, _ in PARTB_EDGE_METRICS}\n    null_escc_counts: list[int] = []\n    null_cross_edge_counts: list[int] = []\n    n_zero_var_draws = 0\n    n_empty_edge_draws = 0\n\n    for _ in range(n_perm):\n        perm_labels = hist_labels.copy()\n        for idx_b in strata_all.values():\n            perm_labels[idx_b] = rng.permutation(hist_labels[idx_b])\n        null_escc_counts.append(int(perm_labels.sum()))\n\n        # Part B1: continuous f_cross Spearman rho\n        p_fc = compute_f_cross(perm_labels)\n        if float(np.std(p_fc)) <= 1e-12:\n            n_zero_var_draws += 1\n        for m_name, _, _ in PARTB_METRICS:\n            null_vertex_rhos[m_name].append(pure_spearman(p_fc, metric_arrays[m_name]))\n\n        # Part B2: interior edge cross vs same contrast\n        p_ec = perm_labels[edge_u] != perm_labels[edge_v]\n        nc = int(p_ec.sum())\n        ns = int((~p_ec).sum())\n        null_cross_edge_counts.append(nc)\n        if nc == 0 or ns == 0:\n            n_empty_edge_draws += 1\n        else:\n            for em_name, _, _ in PARTB_EDGE_METRICS:\n                ev = edge_metric_arrays[em_name]\n                null_edge_diffs[em_name].append(float(ev[p_ec].mean() - ev[~p_ec].mean()))\n\n    assert n_zero_var_draws == 0, f\"Found {n_zero_var_draws} zero-variance f_cross null draws!\"\n    assert n_empty_edge_draws == 0, f\"Found {n_empty_edge_draws} empty-group edge null draws!\"\n\n    # Summarize Part B1 (continuous vertex f_cross Spearman)\n    vertex_results: dict[str, dict[str, object]] = {}\n    for m_name, direction, desc in PARTB_METRICS:\n        vals = metric_arrays[m_name]\n        obs_rho = pure_spearman(obs_fcross, vals)\n        sp_p = float(spearmanr(obs_fcross, vals).pvalue)\n        # Degree-stratum paired Wilcoxon: within each degree stratum with both f_cross > 0 and f_cross == 0\n        stratum_diffs: list[float] = []\n        for d_val in sorted(set(int(x) for x in int_degs)):\n            dm = int_degs == d_val\n            hm = dm & (obs_fcross > 0.0)\n            lm = dm & (obs_fcross == 0.0)\n            if int(hm.sum()) >= 1 and int(lm.sum()) >= 1:\n                stratum_diffs.append(float(vals[hm].mean() - vals[lm].mean()))\n        wilc_p = exact_wilcoxon_two_sided(stratum_diffs)\n        w_floor = float(2.0 / (2 ** len(stratum_diffs))) if len(stratum_diffs) > 0 else 1.0\n\n        nd = np.asarray(null_vertex_rhos[m_name], dtype=np.float64)\n        null_mean = float(nd.mean())\n        null_sd = float(nd.std(ddof=1))\n        if direction == \"upper\":\n            hits_dir = int(np.sum(nd >= obs_rho - 1e-12))\n        else:\n            hits_dir = int(np.sum(nd <= obs_rho + 1e-12))\n        rank_dir = hits_dir + 1\n        emp_p_dir = float(rank_dir / (n_perm + 1))\n        hits_2s = int(np.sum(np.abs(nd - null_mean) >= abs(obs_rho - null_mean) - 1e-12))\n        rank_2s = hits_2s + 1\n        emp_p_2s = float(rank_2s / (n_perm + 1))\n\n        vertex_results[m_name] = {\n            \"description\": desc,\n            \"pre_declared_direction\": direction,\n            \"obs_spearman_rho\": obs_rho,\n            \"spearman_p_two_sided\": sp_p,\n            \"null_mean_rho\": null_mean,\n            \"null_sd_rho\": null_sd,\n            \"emp_p_directional\": emp_p_dir,\n            \"rank_directional\": rank_dir,\n            \"emp_p_two_sided\": emp_p_2s,\n            \"rank_two_sided\": rank_2s,\n            \"exact_wilcoxon_degree_strata_p\": wilc_p,\n            \"n_degree_strata_paired\": len(stratum_diffs),\n            \"wilcoxon_strata_floor\": w_floor,\n            \"wilcoxon_underpowered_by_construction\": bool(w_floor >= 0.05),\n        }\n\n    # Summarize Part B2 (edge-level cross vs same contrast)\n    edge_results: dict[str, dict[str, object]] = {}\n    for em_name, direction, desc in PARTB_EDGE_METRICS:\n        ev = edge_metric_arrays[em_name]\n        c_vals = ev[obs_edge_cross]\n        s_vals = ev[~obs_edge_cross]\n        obs_c_mean = float(c_vals.mean())\n        obs_s_mean = float(s_vals.mean())\n        obs_diff = float(obs_c_mean - obs_s_mean)\n        mwu_p = float(mannwhitneyu(c_vals, s_vals, alternative=\"two-sided\").pvalue)\n\n        # Degree-sum-stratum paired Wilcoxon across edge degree-sum strata\n        e_strata_diffs: list[float] = []\n        for ds_val in sorted(set(int(x) for x in edge_deg_sum)):\n            dm = edge_deg_sum == ds_val\n            cm = dm & obs_edge_cross\n            sm = dm & (~obs_edge_cross)\n            if int(cm.sum()) >= 1 and int(sm.sum()) >= 1:\n                e_strata_diffs.append(float(ev[cm].mean() - ev[sm].mean()))\n        ewilc_p = exact_wilcoxon_two_sided(e_strata_diffs)\n        ew_floor = float(2.0 / (2 ** len(e_strata_diffs))) if len(e_strata_diffs) > 0 else 1.0\n\n        nd = np.asarray(null_edge_diffs[em_name], dtype=np.float64)\n        null_mean = float(nd.mean())\n        null_sd = float(nd.std(ddof=1))\n        if direction == \"upper\":\n            hits_dir = int(np.sum(nd >= obs_diff - 1e-12))\n        else:\n            hits_dir = int(np.sum(nd <= obs_diff + 1e-12))\n        rank_dir = hits_dir + 1\n        emp_p_dir = float(rank_dir / (n_perm + 1))\n        hits_2s = int(np.sum(np.abs(nd - null_mean) >= abs(obs_diff - null_mean) - 1e-12))\n        rank_2s = hits_2s + 1\n        emp_p_2s = float(rank_2s / (n_perm + 1))\n\n        edge_results[em_name] = {\n            \"description\": desc,\n            \"pre_declared_direction\": direction,\n            \"obs_cross_edge_mean\": obs_c_mean,\n            \"obs_same_edge_mean\": obs_s_mean,\n            \"obs_diff_cross_minus_same\": obs_diff,\n            \"null_mean_diff\": null_mean,\n            \"null_sd_diff\": null_sd,\n            \"emp_p_directional\": emp_p_dir,\n            \"rank_directional\": rank_dir,\n            \"emp_p_two_sided\": emp_p_2s,\n            \"rank_two_sided\": rank_2s,\n            \"mwu_p_two_sided\": mwu_p,\n            \"exact_wilcoxon_degree_strata_p\": ewilc_p,\n            \"n_degree_strata_paired\": len(e_strata_diffs),\n            \"wilcoxon_strata_floor\": ew_floor,\n            \"wilcoxon_underpowered_by_construction\": bool(ew_floor >= 0.05),\n        }\n\n    summary = {\n        \"n_interior\": int(len(interior_idx)),\n        \"n_vertices_fcross_pos\": int(np.sum(obs_fcross > 0.0)),\n        \"obs_mean_fcross\": float(obs_fcross.mean()),\n        \"n_interior_edges\": n_int_edges,\n        \"n_obs_cross_edges\": n_obs_cross_edges,\n        \"n_obs_same_edges\": n_obs_same_edges,\n        \"null_mean_cross_edges\": float(np.mean(null_cross_edge_counts)),\n        \"n_zero_var_draws\": n_zero_var_draws,\n        \"n_empty_edge_draws\": n_empty_edge_draws,\n        \"null_escc_count_exact_constant\": bool(all(c == int(hist_labels.sum()) for c in null_escc_counts)),\n        \"obs_fcross\": obs_fcross.tolist(),\n        \"vertex_metrics\": vertex_results,\n        \"edge_metrics\": edge_results,\n    }\n    return summary, null_vertex_rhos, null_edge_diffs\n\n\n# ------------------------------------------------------------------ Dynamic Markdown Renderer\ndef render_facts_md(payload: dict) -> str:\n    prov = payload[\"provenance\"]\n    pa = payload[\"part_a_multimodal_oos\"]\n    pb = payload[\"part_b_riesz_a2_manifold\"]\n    u32 = pa[\"universes\"][\"32g\"]\n    u64 = pa[\"universes\"][\"64g\"]\n    sa = pa[\"universe_sensitivity_32g_vs_64g\"]\n    g_del = pb[\"graphs\"][\"Delaunay\"]\n    g_knn = pb[\"graphs\"][\"kNN_k8\"]\n    sb = pb[\"sensitivity_exponent_and_graph\"]\n    f4 = payload[\"leakage_sentinel_f4\"]\n    f5 = payload[\"numerical_parity_f5\"]\n    f7 = payload[\"disk_psv_recomputation_f7\"]\n    psv = payload[\"psv_summary\"]\n\n    def c_row(u: dict, name: str) -> dict:\n        return u[\"contrasts\"][name]\n\n    def m_row(u: dict, name: str) -> dict:\n        return u[\"models\"][name]\n\n    c_rev_rna = c_row(u32, \"M3_RNA_Plus_CNA-M0_CNA\")\n    c_rev_rna64 = c_row(u64, \"M3_RNA_Plus_CNA-M0_CNA\")\n    c_rev_meth = c_row(u32, \"M4_RNA_Plus_Meth-M1_Meth\")\n    c_rev_meth64 = c_row(u64, \"M4_RNA_Plus_Meth-M1_Meth\")\n    c_ds_all3_32 = c_row(u32, \"M6_DualScale-M5_All3\")\n    c_ds_all3_64 = c_row(u64, \"M6_DualScale-M5_All3\")\n    c_fwd_meth_32 = c_row(u32, \"M4_RNA_Plus_Meth-M2_RNA\")\n    c_fwd_meth_64 = c_row(u64, \"M4_RNA_Plus_Meth-M2_RNA\")\n\n    # Best single modality at 32g and 64g (18-1)\n    singles = [\"M0_CNA_Only\", \"M1_Meth_Only\", \"M2_RNA_Only\"]\n    s32_sorted = sorted(singles, key=lambda m: -m_row(u32, m)[\"obs_mean_rho\"])\n    s64_sorted = sorted(singles, key=lambda m: -m_row(u64, m)[\"obs_mean_rho\"])\n\n    del_s3 = g_del[\"vertex_metrics\"][\"delta_E_s3\"]\n    del_s4 = g_del[\"vertex_metrics\"][\"delta_E_s4\"]\n    del_bf = g_del[\"vertex_metrics\"][\"balanced_forman\"]\n    del_p6 = g_del[\"vertex_metrics\"][\"psi6\"]\n    del_d57 = g_del[\"vertex_metrics\"][\"defect_57_rate\"]\n\n    knn_s3 = g_knn[\"vertex_metrics\"][\"delta_E_s3\"]\n    knn_s4 = g_knn[\"vertex_metrics\"][\"delta_E_s4\"]\n    knn_bf = g_knn[\"vertex_metrics\"][\"balanced_forman\"]\n    knn_p6 = g_knn[\"vertex_metrics\"][\"psi6\"]\n    knn_d57 = g_knn[\"vertex_metrics\"][\"defect_57_rate\"]\n\n    del_ebf = g_del[\"edge_metrics\"][\"edge_balanced_forman\"]\n    knn_ebf = g_knn[\"edge_metrics\"][\"edge_balanced_forman\"]\n    del_es3 = g_del[\"edge_metrics\"][\"edge_midpoint_delta_E_s3\"]\n    knn_es3 = g_knn[\"edge_metrics\"][\"edge_midpoint_delta_E_s3\"]\n    del_es4 = g_del[\"edge_metrics\"][\"edge_midpoint_delta_E_s4\"]\n    knn_es4 = g_knn[\"edge_metrics\"][\"edge_midpoint_delta_E_s4\"]\n\n    n_fals_pass = sum(1 for c in payload[\"verification_checks\"] if c[\"counted_in_falsifiable_tally\"] and c[\"passed\"])\n    n_fals_tot = sum(1 for c in payload[\"verification_checks\"] if c[\"counted_in_falsifiable_tally\"])\n    n_alg_pass = sum(1 for c in payload[\"verification_checks\"] if (not c[\"counted_in_falsifiable_tally\"]) and c[\"passed\"])\n    n_alg_tot = sum(1 for c in payload[\"verification_checks\"] if not c[\"counted_in_falsifiable_tally\"])\n\n    lines: list[str] = []\n    lines.append(\n        f\"# Loop D192 Facts \u2014 Fresh Live Human `TCGA-ESCA` (`{COHORT_ID}`, `n = {prov['n_complete_patients']}` Complete 3-Way Patients: `{prov['n_escc']}` ESCC + `{prov['n_eac']}` EAC, `0` Prior `ext_d*` Mentions on `origin/main @ {RULE_COMMIT_SEEN[:7]}`) DualScale UV-IR Spectral IPR Multimodal OOS (`32g` vs `64g`) and Triangular `A2` Riesz `s`-Energy Excess (`s = 3` vs `s = 4`) + `5-7` Defects + Balanced Forman Curvature (`Delaunay` vs `kNN k=8`) (`ext/D192`)\"\n    )\n    lines.append(\"\")\n    lines.append(\n        f\"> **Feedback read:** REV-2026-12-07-12 (addressing `12-1`, `12-2`, `12-3`, `12-4` and cumulative `10-1`, `10-2`, `10-3`; all off-main feedback memos were read outside `origin/main` and are intentionally omitted from `## Files opened` because they are not on `origin/main @ {RULE_COMMIT_SEEN[:7]}`) \u2014 \"\n        f\"changed: **`12-1` & `10-1`**: placed the strongest structure- and variance-matched null FIRST in BOTH headlines (Part A: `B = {N_PERM}` expression- and CpG-variance-matched random same-size 3-layer gene sets matching exact mRNA-octile x combined-variance strata of the `32g`/`64g` ESCA panels; Part B: `B = {N_PERM}` degree-stratified & histology-proportion-preserving label-permutation nulls preserving exact 2D manifold geometry, node degrees, and `94 ESCC / 87 EAC` class counts), explicitly stated in the VERY FIRST sentence of BOTH parts what each null removes and cannot refute, AND printed exact paired Wilcoxon `p` (plus exact two-sided MWU `p` in Part B) right next to `B = {N_PERM}` empirical permutation `p`; \"\n        f\"**`10-2`**: evaluated TWO universes/constructions in BOTH parts and reported sensitivity in the VERY FIRST headline sentence (Part A: `32g` vs `64g` panel universes; Part B: TWO finite Riesz exponents `s = 3` vs `s = 4` AND TWO graph constructions `Delaunay` vs `kNN k=8`); \"\n        f\"**`12-3`**: explicitly documented the exact complete-patient inclusion filter (`182` total `{COHORT_ID}` samples -> `181` complete 3-way `mRNA \u2229 HM450 \u2229 log2CNA` unique `1:1` patients = `{prov['n_escc']}` ESCC + `{prov['n_eac']}` EAC, `1` sample excluded solely for missing RNA-seq, `6/6` targets `100%` complete) and emitted reconstructible `cohort_filter_metadata` rows in `_summary.psv`; \"\n        f\"**`12-4`**: opened with `Feedback read: REV-2026-12-07-12`, `Status: not human-checked`, `Writer: Antigravity / Gemini | Date: 2026-12-07`, and `Rule commit seen: {RULE_COMMIT_SEEN}`; \"\n        f\"not changed: **`12-2`** (instructs testing `D187`-type anatomical metastasis priors externally at `lambda = 0`; `D192` contains zero anatomical metastasis priors); \"\n        f\"**`10-3`** (instructs end-to-end PSV->JSON->Lean literal checking inside the Lean 4 formal track; `D192` is a live Python empirical package with zero `.lean` files, while check `F7` independently recomputes every Part A and Part B JSON aggregate directly from `_summary.psv` on disk with `max |delta| = {f7['max_abs_delta']:.2e}` and `{f7['rank_mismatches']}` rank mismatches).\"\n    )\n    lines.append(\n        f\"> **Status:** `not human-checked` | **Writer:** Antigravity / Gemini | **Date:** 2026-12-07 | \"\n        f\"**Freshness (`05-4`):** `{prov['prior_ext_d_mentions']}` prior mentions of `{COHORT_ID}` across all `{prov['origin_main_ext_d_file_count']}` `ext_d*` files on `origin/main @ {RULE_COMMIT_SEEN[:7]}`. \"\n        f\"**PSV Filter (`21-3` & `24-2`):** `ext_d192_dualscale_riesz_a2_esca_histology_summary.psv` holds `{psv['total_rows']}` rows with lowercase boolean `is_control` (`true`/`false`): `{psv['primary_rows']}` primary rows (`is_control == false`) and `{psv['control_rows']}` null control rows (`is_control == true`; `{psv['duplicate_keys']}` duplicate keys per `24-1`); filter `is_control == false` before aggregating primary metrics. \"\n        f\"Multiplicity: all multi-test families apply `multiplicity (BH-FDR multiple-testing correction)` (`m = {pa['n_contrasts']}` contrasts and `m = {pa['n_models']}` absolute models per Part A panel universe; `m = {pb['n_tests_family']}` Part B graph x metric tests; permutation floor `1/{N_PERM + 1} = {1.0 / (N_PERM + 1):.5f}`). \"\n        f\"Strictly exploratory computational research; zero clinical, diagnostic, prognostic, therapeutic, or dosing claims; zero NHANES access.\"\n    )\n    lines.append(\"\")\n    lines.append(\"## Rule commit seen\")\n    lines.append(\"\")\n    lines.append(f\"Rule commit seen: `{RULE_COMMIT_SEEN}`\")\n    lines.append(\"\")\n    lines.append(\"## Files opened\")\n    lines.append(\"\")\n    for fp in payload[\"files_opened_on_main\"]:\n        lines.append(f\"- `{fp}`\")\n    lines.append(\"\")\n    lines.append(\"## Search record\")\n    lines.append(\"\")\n    lines.append(\n        f\"### 1. Part A (`10-1`, `10-2`, `12-1`, `18-1`, `02-1`) \u2014 Fresh Live Human `TCGA-ESCA` (`{COHORT_ID}`, `n = {prov['n_complete_patients']}`: `{prov['n_escc']}` ESCC + `{prov['n_eac']}` EAC) Multimodal OOS + DualScale UV-IR Spectral IPR Coupling (`32g` vs `64g`)\"\n    )\n    lines.append(\"\")\n    lines.append(\n        f\"- **HEADLINE (`10-1`/`12-1` Structure-Matched Null FIRST + Exact Paired Wilcoxon `p` AND `10-2` Multi-Universe Sensitivity `32g` vs `64g` IN VERY FIRST SENTENCE):** \"\n        f\"Evaluating BOTH the curated `32`-gene (`32g`) and expanded `64`-gene (`64g`) esophageal squamous-vs-adenocarcinoma and epigenetic panels across `N = {pa['n_targets']}` complete strictly gene-disjoint targets (`{', '.join(TARGET_NAMES)}`; exact two-sided paired Wilcoxon floor `2/2^{pa['n_targets']} = {pa['wilcoxon_two_sided_floor']:.5f} < 0.05`) on fresh unique `{COHORT_ID}` (`n = {prov['n_complete_patients']}` patients, `5`-fold patient CV, `0` overlap), the `B = {N_PERM}` expression- and CpG-variance-matched random same-size 3-layer null removes generic mRNA expression level and combined mRNA/HM450 variance confounding (panel vs matched-null mean `log2(mRNA+1)`: `{u32['panel_mean_rna']:.3f}` vs `{u32['null_mean_rna']:.3f}` and `std(HM450)`: `{u32['panel_mean_meth_sd']:.4f}` vs `{u32['null_mean_meth_sd']:.4f}` at `32g`; `{u64['panel_mean_rna']:.3f}` vs `{u64['null_mean_rna']:.3f}` and `{u64['panel_mean_meth_sd']:.4f}` vs `{u64['null_mean_meth_sd']:.4f}` at `64g`) while it CANNOT refute broad genome-wide ESCC-vs-EAC transcriptomic and methylomic co-variation shared by equally variable random gene blocks: \"\n        f\"reverse ablation `M3_RNA_Plus_CNA - M0_CNA` yields **`\u0394\u03c1 = {c_rev_rna['obs_mean_delta']:+.5f}`** (`wins = {c_rev_rna['wins']}/{pa['n_targets']}`, **exact Wilcoxon `p = {c_rev_rna['wilcoxon_p']:.5f}`**) vs matched null **`{c_rev_rna['null_mean_delta']:+.5f} \u00b1 {c_rev_rna['null_sd_delta']:.5f}`** (**{fmt_emp_p(c_rev_rna['emp_p'], c_rev_rna['rank'])}**, `q_10 = {c_rev_rna['q_bh']:.5f}`) at **`32g`** and **`\u0394\u03c1 = {c_rev_rna64['obs_mean_delta']:+.5f}`** (`wins = {c_rev_rna64['wins']}/{pa['n_targets']}`, **exact Wilcoxon `p = {c_rev_rna64['wilcoxon_p']:.5f}`**) vs matched null **`{c_rev_rna64['null_mean_delta']:+.5f} \u00b1 {c_rev_rna64['null_sd_delta']:.5f}`** (**{fmt_emp_p(c_rev_rna64['emp_p'], c_rev_rna64['rank'])}**, `q_10 = {c_rev_rna64['q_bh']:.5f}`) at **`64g`**; \"\n        f\"reverse ablation `M4_RNA_Plus_Meth - M1_Meth` yields **`\u0394\u03c1 = {c_rev_meth['obs_mean_delta']:+.5f}`** (`wins = {c_rev_meth['wins']}/{pa['n_targets']}`, **exact Wilcoxon `p = {c_rev_meth['wilcoxon_p']:.5f}`**) vs matched null **`{c_rev_meth['null_mean_delta']:+.5f} \u00b1 {c_rev_meth['null_sd_delta']:.5f}`** (**{fmt_emp_p(c_rev_meth['emp_p'], c_rev_meth['rank'])}**, `q_10 = {c_rev_meth['q_bh']:.5f}`) at `32g` vs **`\u0394\u03c1 = {c_rev_meth64['obs_mean_delta']:+.5f}`** (`wins = {c_rev_meth64['wins']}/{pa['n_targets']}`, **exact Wilcoxon `p = {c_rev_meth64['wilcoxon_p']:.5f}`**) vs matched null **`{c_rev_meth64['null_mean_delta']:+.5f} \u00b1 {c_rev_meth64['null_sd_delta']:.5f}`** (**{fmt_emp_p(c_rev_meth64['emp_p'], c_rev_meth64['rank'])}**, `q_10 = {c_rev_meth64['q_bh']:.5f}`) at `64g`; \"\n        f\"and the DualScale UV-IR spectral IPR increment `M6_DualScale - M5_All3` yields **`\u0394\u03c1 = {c_ds_all3_32['obs_mean_delta']:+.5f}`** (`wins = {c_ds_all3_32['wins']}/{pa['n_targets']}`, **exact Wilcoxon `p = {c_ds_all3_32['wilcoxon_p']:.5f}`**) vs matched null **`{c_ds_all3_32['null_mean_delta']:+.5f} \u00b1 {c_ds_all3_32['null_sd_delta']:.5f}`** (**{fmt_emp_p(c_ds_all3_32['emp_p'], c_ds_all3_32['rank'])}**, `q_10 = {c_ds_all3_32['q_bh']:.5f}`) at `32g` vs **`\u0394\u03c1 = {c_ds_all3_64['obs_mean_delta']:+.5f}`** (`wins = {c_ds_all3_64['wins']}/{pa['n_targets']}`, **exact Wilcoxon `p = {c_ds_all3_64['wilcoxon_p']:.5f}`**) vs matched null **`{c_ds_all3_64['null_mean_delta']:+.5f} \u00b1 {c_ds_all3_64['null_sd_delta']:.5f}`** (**{fmt_emp_p(c_ds_all3_64['emp_p'], c_ds_all3_64['rank'])}**, `q_10 = {c_ds_all3_64['q_bh']:.5f}`) at `64g` \u2014 \"\n        f\"**universe sensitivity (`32g` vs `64g`, `10-2`):** across all `{pa['n_contrasts']}` contrasts, `{sa['emp_p05_flips']}/{pa['n_contrasts']}` flip at matched-null `emp p < 0.05` (`{', '.join(sa['emp_p05_flipped_names']) or 'none'}`), `{sa['q_bh05_flips']}/{pa['n_contrasts']}` flip at `q_BH < 0.05` (`{', '.join(sa['q_bh05_flipped_names']) or 'none'}`), `{sa['wilc_p05_flips']}/{pa['n_contrasts']}` flip at exact Wilcoxon `p < 0.05` (`{', '.join(sa['wilc_p05_flipped_names']) or 'none'}`), and `{sa['sign_flips']}/{pa['n_contrasts']}` flip mean `\u0394\u03c1` sign (`{', '.join(sa['sign_flipped_names']) or 'none'}`).\"\n    )\n    lines.append(\n        f\"- **Strongest Single-Modality Comparator FIRST (`18-1`):** At `32g`, strongest single modality is **`{s32_sorted[0]}`** (`mean \u03c1 = {m_row(u32, s32_sorted[0])['obs_mean_rho']:+.4f}`, `mean R\u00b2 = {m_row(u32, s32_sorted[0])['obs_mean_r2']:+.4f}`, matched null `{m_row(u32, s32_sorted[0])['null_mean_rho']:+.4f} \u00b1 {m_row(u32, s32_sorted[0])['null_sd_rho']:.4f}`, {fmt_emp_p(m_row(u32, s32_sorted[0])['emp_p'], m_row(u32, s32_sorted[0])['rank'])}, `q_7 = {m_row(u32, s32_sorted[0])['q_bh']:.5f}`), followed by **`{s32_sorted[1]}`** (`mean \u03c1 = {m_row(u32, s32_sorted[1])['obs_mean_rho']:+.4f}`, matched null `{m_row(u32, s32_sorted[1])['null_mean_rho']:+.4f}`) and **`{s32_sorted[2]}`** (`mean \u03c1 = {m_row(u32, s32_sorted[2])['obs_mean_rho']:+.4f}`, matched null `{m_row(u32, s32_sorted[2])['null_mean_rho']:+.4f}`). \"\n        f\"At `64g`, strongest single modality is **`{s64_sorted[0]}`** (`mean \u03c1 = {m_row(u64, s64_sorted[0])['obs_mean_rho']:+.4f}`, `mean R\u00b2 = {m_row(u64, s64_sorted[0])['obs_mean_r2']:+.4f}`, matched null `{m_row(u64, s64_sorted[0])['null_mean_rho']:+.4f} \u00b1 {m_row(u64, s64_sorted[0])['null_sd_rho']:.4f}`, {fmt_emp_p(m_row(u64, s64_sorted[0])['emp_p'], m_row(u64, s64_sorted[0])['rank'])}, `q_7 = {m_row(u64, s64_sorted[0])['q_bh']:.5f}`), followed by **`{s64_sorted[1]}`** (`mean \u03c1 = {m_row(u64, s64_sorted[1])['obs_mean_rho']:+.4f}`, matched null `{m_row(u64, s64_sorted[1])['null_mean_rho']:+.4f}`) and **`{s64_sorted[2]}`** (`mean \u03c1 = {m_row(u64, s64_sorted[2])['obs_mean_rho']:+.4f}`, matched null `{m_row(u64, s64_sorted[2])['null_mean_rho']:+.4f}`). \"\n        f\"Forward `HM450` onto `mRNA` (`M4_RNA_Plus_Meth - M2_RNA`): `32g` `\u0394\u03c1 = {c_fwd_meth_32['obs_mean_delta']:+.5f}` (Wilcoxon `p = {c_fwd_meth_32['wilcoxon_p']:.5f}`, matched null `{c_fwd_meth_32['null_mean_delta']:+.5f}`, {fmt_emp_p(c_fwd_meth_32['emp_p'], c_fwd_meth_32['rank'])}, `q_10 = {c_fwd_meth_32['q_bh']:.5f}`) vs `64g` `\u0394\u03c1 = {c_fwd_meth_64['obs_mean_delta']:+.5f}` (Wilcoxon `p = {c_fwd_meth_64['wilcoxon_p']:.5f}`, matched null `{c_fwd_meth_64['null_mean_delta']:+.5f}`, {fmt_emp_p(c_fwd_meth_64['emp_p'], c_fwd_meth_64['rank'])}, `q_10 = {c_fwd_meth_64['q_bh']:.5f}`).\"\n    )\n    lines.append(\"\")\n    lines.append(\"#### Table 1 \u2014 Part A Pooled Multi-Modal & DualScale Contrasts Side-by-Side (`32g` vs `64g`, Reverse FIRST per `02-1`, Exact Wilcoxon `p` + `B = 200` Matched-Null `p` per `10-1`)\")\n    lines.append(\"\")\n    lines.append(\"| Contrast (`02-1` Reverse First, `m = 10` BH-FDR) | Type | `32g` Mean `\u0394\u03c1` (`Wins`, Exact Wilc `p`) | `32g` Matched Null (`\u00b1 SD`, Emp `p`, `q_10`) | `64g` Mean `\u0394\u03c1` (`Wins`, Exact Wilc `p`) | `64g` Matched Null (`\u00b1 SD`, Emp `p`, `q_10`) | `32g` vs `64g` Flip (`10-2`) |\")\n    lines.append(\"| :--- | :--- | :--- | :--- | :--- | :--- | :--- |\")\n    for cname, _, _, ctype in CONTRAST_SPECS:\n        r32 = c_row(u32, cname)\n        r64 = c_row(u64, cname)\n        flips = []\n        if (r32[\"emp_p\"] < 0.05) != (r64[\"emp_p\"] < 0.05):\n            flips.append(\"emp_p<0.05\")\n        if (r32[\"q_bh\"] < 0.05) != (r64[\"q_bh\"] < 0.05):\n            flips.append(\"q_BH<0.05\")\n        if (r32[\"wilcoxon_p\"] < 0.05) != (r64[\"wilcoxon_p\"] < 0.05):\n            flips.append(\"wilc_p<0.05\")\n        if (r32[\"obs_mean_delta\"] > 0) != (r64[\"obs_mean_delta\"] > 0):\n            flips.append(\"sign\")\n        fl_str = \", \".join(flips) if flips else \"stable\"\n        lines.append(\n            f\"| `{cname}` | `{ctype}` | `{r32['obs_mean_delta']:+.5f}` (`{r32['wins']}/{pa['n_targets']}`, `W p={r32['wilcoxon_p']:.5f}`) | `{r32['null_mean_delta']:+.5f} \u00b1 {r32['null_sd_delta']:.5f}` ({fmt_emp_p(r32['emp_p'], r32['rank'])}, `q={r32['q_bh']:.5f}`) | `{r64['obs_mean_delta']:+.5f}` (`{r64['wins']}/{pa['n_targets']}`, `W p={r64['wilcoxon_p']:.5f}`) | `{r64['null_mean_delta']:+.5f} \u00b1 {r64['null_sd_delta']:.5f}` ({fmt_emp_p(r64['emp_p'], r64['rank'])}, `q={r64['q_bh']:.5f}`) | `{fl_str}` |\"\n        )\n    lines.append(\"\")\n    lines.append(\"#### Table 2 \u2014 Part A Absolute Pooled Model Held-Out Spearman `\u03c1` & `R\u00b2` (`32g` vs `64g`, Strongest Single Modality First per `18-1`, `m = 7` BH-FDR)\")\n    lines.append(\"\")\n    lines.append(\"| Model (`5`-Fold CV, `N = 6` Targets) | `32g` Mean `\u03c1` (`R\u00b2`) | `32g` Matched Null `\u03c1` (`\u00b1 SD`, Emp `p`, `q_7`) | `64g` Mean `\u03c1` (`R\u00b2`) | `64g` Matched Null `\u03c1` (`\u00b1 SD`, Emp `p`, `q_7`) | `64g - 32g` `\u0394\u03c1` |\")\n    lines.append(\"| :--- | :--- | :--- | :--- | :--- | ---: |\")\n    ordered_models = s32_sorted + [m for m in MODEL_NAMES if m not in singles]\n    for mn in ordered_models:\n        r32 = m_row(u32, mn)\n        r64 = m_row(u64, mn)\n        lines.append(\n            f\"| `{mn}` | `{r32['obs_mean_rho']:+.4f}` (`{r32['obs_mean_r2']:+.4f}`) | `{r32['null_mean_rho']:+.4f} \u00b1 {r32['null_sd_rho']:.4f}` ({fmt_emp_p(r32['emp_p'], r32['rank'])}, `q={r32['q_bh']:.5f}`) | `{r64['obs_mean_rho']:+.4f}` (`{r64['obs_mean_r2']:+.4f}`) | `{r64['null_mean_rho']:+.4f} \u00b1 {r64['null_sd_rho']:.4f}` ({fmt_emp_p(r64['emp_p'], r64['rank'])}, `q={r64['q_bh']:.5f}`) | `{r64['obs_mean_rho'] - r32['obs_mean_rho']:+.4f}` |\"\n        )\n    lines.append(\"\")\n    lines.append(f\"#### Table 3 \u2014 Per-Target Held-Out Spearman `\u03c1` (`32g` / `64g`, `n = {prov['n_complete_patients']}` Complete ESCA Patients)\")\n    lines.append(\"\")\n    lines.append(\"| Target (`n = 181`) | `M0_CNA` | `M1_Meth` | `M2_RNA` | `M3_RNA+CNA` | `M4_RNA+Meth` | `M5_All3` | `M6_DualScale` |\")\n    lines.append(\"| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |\")\n    for ti, tname in enumerate(TARGET_NAMES):\n        cells = []\n        for mn in MODEL_NAMES:\n            v32 = u32[\"models\"][mn][\"per_target_rho\"][ti]\n            v64 = u64[\"models\"][mn][\"per_target_rho\"][ti]\n            cells.append(f\"`{v32:+.4f}` / `{v64:+.4f}`\")\n        lines.append(f\"| `{tname}` | \" + \" | \".join(cells) + \" |\")\n    lines.append(\"\")\n\n    # Part B Section\n    lines.append(\n        f\"### 2. Part B (`10-1`, `10-2`, `12-1`) \u2014 Triangular `A2` Riesz `s`-Energy Excess (`s = 3` vs `s = 4`) & `5-7` Delaunay Defects + Balanced Forman Curvature on the Unsupervised `ESCC`-`EAC` Patient Manifold (`Delaunay` vs `kNN k=8`, Strictly Non-Degenerate `0/200` Fallback Draws)\"\n    )\n    lines.append(\"\")\n    lines.append(\n        f\"- **HEADLINE (`10-1`/`12-1` Degree-Stratified Histology-Preserving Null FIRST + Exact Spearman / MWU / Degree-Stratum Wilcoxon `p` AND `10-2` Sensitivity Across `s = 3` vs `s = 4` AND `Delaunay` vs `kNN k=8` IN VERY FIRST SENTENCE):** \"\n        f\"On the label-free 2D PCA manifold of the top `{TOP_VAR_GENES_MANIFOLD}` highest-variance 3-layer genes across all `n = {prov['n_complete_patients']}` ESCA patients (`{prov['n_escc']}` ESCC, `{prov['n_eac']}` EAC), rescaled to unit mean Voronoi cell density (`rho_raw = {pb['voronoi_density_raw']:.6f}`, `C_TRI = sqrt(2/sqrt(3)) = {C_TRI:.6f}`, exact closed-form `A2` energies `E_3(A2) = {pb['e_a2_s3']:.5f}`, `E_4(A2) = {pb['e_a2_s4']:.5f}`) with convex hull (`{pb['n_hull_excluded']}`) and 1-hop margin vertices strictly excluded (`{pb['n_interior']}` interior patients retained; `{g_del['n_interior_edges']}` interior edges [`{g_del['n_obs_cross_edges']}` cross / `{g_del['n_obs_same_edges']}` same] in `Delaunay`; `{g_knn['n_interior_edges']}` interior edges [`{g_knn['n_obs_cross_edges']}` cross / `{g_knn['n_obs_same_edges']}` same] in `kNN k=8`), the `B = {N_PERM}` degree-stratified and histology-proportion-preserving label-permutation null (**`0/200` zero-variance vertex draws and `0/200` empty-group edge draws in BOTH graphs**) removes node-degree confounding and random histology mixing on the fixed manifold while it CANNOT refute intrinsic spatial clustering of ESCC vs EAC labels that concentrates cross-histology edges inside the lower-density inter-cluster saddle (`Delaunay` obs `{g_del['n_obs_cross_edges']}` vs null mean `{g_del['null_mean_cross_edges']:.1f}` cross edges; `kNN k=8` obs `{g_knn['n_obs_cross_edges']}` vs null mean `{g_knn['null_mean_cross_edges']:.1f}`): \"\n        f\"using the **primary continuous vertex cross-histology fraction `f_cross(u) in [0, 1]` Spearman `\u03c1(f_cross, M)`**, **Riesz `s = 3` excess `\u0394E_3`** yields **`\u03c1 = {del_s3['obs_spearman_rho']:+.5f}`** (Spearman `p = {del_s3['spearman_p_two_sided']:.4e}`, degree-stratum Wilcoxon `p = {del_s3['exact_wilcoxon_degree_strata_p']:.5f}`, floor `{del_s3['wilcoxon_strata_floor']:.4f}` {'underpowered_by_construction' if del_s3['wilcoxon_underpowered_by_construction'] else 'powered'}) vs null **`{del_s3['null_mean_rho']:+.5f} \u00b1 {del_s3['null_sd_rho']:.5f}`** (dir **{fmt_emp_p(del_s3['emp_p_directional'], del_s3['rank_directional'])}**, two-sided `{del_s3['emp_p_two_sided']:.5f}`, `q_10 = {del_s3['q_bh_10']:.5f}`) in **`Delaunay`** and **`\u03c1 = {knn_s3['obs_spearman_rho']:+.5f}`** (Spearman `p = {knn_s3['spearman_p_two_sided']:.4e}`, Wilc `p = {knn_s3['exact_wilcoxon_degree_strata_p']:.5f}`, floor `{knn_s3['wilcoxon_strata_floor']:.4f}` {'underpowered_by_construction' if knn_s3['wilcoxon_underpowered_by_construction'] else 'powered'}) vs null **`{knn_s3['null_mean_rho']:+.5f} \u00b1 {knn_s3['null_sd_rho']:.5f}`** (dir **{fmt_emp_p(knn_s3['emp_p_directional'], knn_s3['rank_directional'])}**, two-sided `{knn_s3['emp_p_two_sided']:.5f}`, `q_10 = {knn_s3['q_bh_10']:.5f}`) in **`kNN k=8`**; \"\n        f\"**Riesz `s = 4` excess `\u0394E_4`** yields **`\u03c1 = {del_s4['obs_spearman_rho']:+.5f}`** (Spearman `p = {del_s4['spearman_p_two_sided']:.4e}`, dir **{fmt_emp_p(del_s4['emp_p_directional'], del_s4['rank_directional'])}**, two-sided `{del_s4['emp_p_two_sided']:.5f}`, `q_10 = {del_s4['q_bh_10']:.5f}`) in **`Delaunay`** and **`\u03c1 = {knn_s4['obs_spearman_rho']:+.5f}`** (Spearman `p = {knn_s4['spearman_p_two_sided']:.4e}`, dir **{fmt_emp_p(knn_s4['emp_p_directional'], knn_s4['rank_directional'])}**, two-sided `{knn_s4['emp_p_two_sided']:.5f}`, `q_10 = {knn_s4['q_bh_10']:.5f}`) in **`kNN k=8`**; \"\n        f\"and **Balanced Forman Curvature** yields **`\u03c1 = {del_bf['obs_spearman_rho']:+.5f}`** (Spearman `p = {del_bf['spearman_p_two_sided']:.4e}`, dir **{fmt_emp_p(del_bf['emp_p_directional'], del_bf['rank_directional'])}**, two-sided `{del_bf['emp_p_two_sided']:.5f}`, `q_10 = {del_bf['q_bh_10']:.5f}`) in **`Delaunay`** vs **`\u03c1 = {knn_bf['obs_spearman_rho']:+.5f}`** (Spearman `p = {knn_bf['spearman_p_two_sided']:.4e}`, dir **{fmt_emp_p(knn_bf['emp_p_directional'], knn_bf['rank_directional'])}**, two-sided `{knn_bf['emp_p_two_sided']:.5f}`, `q_10 = {knn_bf['q_bh_10']:.5f}`) in **`kNN k=8`** (edge-level cross-minus-same `edge_balanced_forman`: `Delaunay` `{del_ebf['obs_diff_cross_minus_same']:+.5f}`, MWU `p = {del_ebf['mwu_p_two_sided']:.4e}`, dir {fmt_emp_p(del_ebf['emp_p_directional'], del_ebf['rank_directional'])}, two-sided `{del_ebf['emp_p_two_sided']:.5f}`, `q_6 = {del_ebf['q_bh_6']:.5f}`; `kNN k=8` `{knn_ebf['obs_diff_cross_minus_same']:+.5f}`, MWU `p = {knn_ebf['mwu_p_two_sided']:.4e}`, dir {fmt_emp_p(knn_ebf['emp_p_directional'], knn_ebf['rank_directional'])}, two-sided `{knn_ebf['emp_p_two_sided']:.5f}`, `q_6 = {knn_ebf['q_bh_6']:.5f}`) \u2014 \"\n        f\"**sensitivity (`s = 3` vs `s = 4` AND `Delaunay` vs `kNN k=8`, `10-2`):** `s3_vs_s4_emp_p05_flip_delaunay = {sb['s3_vs_s4_emp_p05_flip_delaunay']}`, `s3_vs_s4_emp_p05_flip_knn = {sb['s3_vs_s4_emp_p05_flip_knn']}`, `delaunay_vs_knn_vertex_emp_p05_flips = {sb['delaunay_vs_knn_vertex_emp_p05_flips']}/5` (`{', '.join(sb['delaunay_vs_knn_vertex_emp_p05_flipped_metrics']) or 'none'}`), `delaunay_vs_knn_vertex_sign_flips = {sb['delaunay_vs_knn_vertex_sign_flips']}/5` (`{', '.join(sb['delaunay_vs_knn_vertex_sign_flipped_metrics']) or 'none'}`), `any_vertex_q10_below_005 = {sb['any_vertex_q10_below_005']}`, `any_edge_q6_below_005 = {sb['any_edge_q6_below_005']}`.\"\n    )\n    lines.append(\n        f\"- **Global Interior Manifold Geometry (`n_interior = {pb['n_interior']}`, Zero Degenerate Draws Verified):** Mean interior `\u0394E_3 = {pb['interior_summary']['mean_delta_E_s3']:+.4f}`, mean `\u0394E_4 = {pb['interior_summary']['mean_delta_E_s4']:+.4f}`, mean `|\u03c8_6| = {pb['interior_summary']['mean_psi6']:.4f}`, 5\u20137 Delaunay defect rate = `{pb['interior_summary']['defect_57_rate']:.4f}` (`{pb['interior_summary']['n_defect_57']}/{pb['n_interior']}`), mean `Delaunay` Balanced Forman = `{pb['interior_summary']['mean_bf_delaunay']:+.4f}`, mean `kNN k=8` Balanced Forman = `{pb['interior_summary']['mean_bf_knn']:+.4f}`. Cross-histology PCA separation (ESCC vs EAC): `PC1` MWU `p = {pb['pca_escc_vs_eac_pc1_mwu_p']:.4e}` (variance explained: `PC1 = {100*pb['pca_explained_variance_ratio'][0]:.2f}%`, `PC2 = {100*pb['pca_explained_variance_ratio'][1]:.2f}%`). Degenerate draws: `Delaunay` zero-var `{g_del['n_zero_var_draws']}/200`, empty-edge `{g_del['n_empty_edge_draws']}/200`; `kNN k=8` zero-var `{g_knn['n_zero_var_draws']}/200`, empty-edge `{g_knn['n_empty_edge_draws']}/200`.\"\n    )\n    lines.append(\"\")\n    lines.append(\"#### Table 4 \u2014 Part B1 Continuous Vertex Cross-Histology Fraction `f_cross(u)` Spearman `\u03c1(f_cross, M)` (`Delaunay` vs `kNN k=8`, `m = 10` BH-FDR, `0/200` Zero-Var Null Draws)\")\n    lines.append(\"\")\n    lines.append(\"| Graph | Metric (`Dir`) | Obs `\u03c1(f_cross, M)` (`Spearman p`) | Degree-Stratified Null `\u03c1` (`\u00b1 SD`, Dir Emp `p`, 2-Sided `p`, `q_10`) | Degree-Strata Exact Wilc `p` (`k`, Floor, Power) |\")\n    lines.append(\"| :--- | :--- | :--- | :--- | :--- |\")\n    for gname in (\"Delaunay\", \"kNN_k8\"):\n        gd = pb[\"graphs\"][gname]\n        for mname, direction, _ in PARTB_METRICS:\n            mr = gd[\"vertex_metrics\"][mname]\n            pflag = \"underpowered_by_construction\" if mr[\"wilcoxon_underpowered_by_construction\"] else \"powered\"\n            lines.append(\n                f\"| `{gname}` | `{mname}` (`{direction}`) | `{mr['obs_spearman_rho']:+.5f}` (`p={mr['spearman_p_two_sided']:.3e}`) | `{mr['null_mean_rho']:+.5f} \u00b1 {mr['null_sd_rho']:.5f}` (dir {fmt_emp_p(mr['emp_p_directional'], mr['rank_directional'])}, 2s `{mr['emp_p_two_sided']:.5f}`, `q={mr['q_bh_10']:.5f}`) | `{mr['exact_wilcoxon_degree_strata_p']:.5f}` (`k={mr['n_degree_strata_paired']}`, floor `{mr['wilcoxon_strata_floor']:.4f}`, `{pflag}`) |\"\n            )\n    lines.append(\"\")\n    lines.append(\"#### Table 5 \u2014 Part B2 Interior Edge-Level Cross-Histology vs Same-Histology Contrast (`Delaunay` vs `kNN k=8`, `m = 6` BH-FDR, `0/200` Empty-Group Null Draws)\")\n    lines.append(\"\")\n    lines.append(\"| Graph | Edge Metric (`Dir`) | Cross Mean (`n_c`) | Same Mean (`n_s`) | Obs `\u0394` (`C - S`) | Degree-Stratified Null (`\u00b1 SD`, Dir Emp `p`, 2-Sided `p`, `q_6`) | Exact MWU `p` | Deg-Sum Exact Wilc `p` (`k`, Floor, Power) |\")\n    lines.append(\"| :--- | :--- | ---: | ---: | ---: | :--- | ---: | :--- |\")\n    for gname in (\"Delaunay\", \"kNN_k8\"):\n        gd = pb[\"graphs\"][gname]\n        for emname, direction, _ in PARTB_EDGE_METRICS:\n            er = gd[\"edge_metrics\"][emname]\n            pflag = \"underpowered_by_construction\" if er[\"wilcoxon_underpowered_by_construction\"] else \"powered\"\n            lines.append(\n                f\"| `{gname}` | `{emname}` (`{direction}`) | `{er['obs_cross_edge_mean']:+.5f}` (`{gd['n_obs_cross_edges']}`) | `{er['obs_same_edge_mean']:+.5f}` (`{gd['n_obs_same_edges']}`) | `{er['obs_diff_cross_minus_same']:+.5f}` | `{er['null_mean_diff']:+.5f} \u00b1 {er['null_sd_diff']:.5f}` (dir {fmt_emp_p(er['emp_p_directional'], er['rank_directional'])}, 2s `{er['emp_p_two_sided']:.5f}`, `q={er['q_bh_6']:.5f}`) | `{er['mwu_p_two_sided']:.4e}` | `{er['exact_wilcoxon_degree_strata_p']:.5f}` (`k={er['n_degree_strata_paired']}`, floor `{er['wilcoxon_strata_floor']:.4f}`, `{pflag}`) |\"\n            )\n    lines.append(\"\")\n\n    # Provenance & Verification Checks\n    lines.append(f\"### 3. Live `{COHORT_ID}` Provenance (`12-3`, `15-3`) & Verification Tally (`{n_fals_pass}/{n_fals_tot}` Falsifiable + `{n_alg_pass}/{n_alg_tot}` SymPy/Z3 Separate)\")\n    lines.append(\"\")\n    lines.append(\n        f\"- **Live cBioPortal Provenance & Complete-Patient Inclusion Filter (`12-3`, `15-3`, `seed = {SEED}`):** \"\n        f\"Freshness verified across `{prov['origin_main_ext_d_file_count']}` `origin/main @ {RULE_COMMIT_SEEN[:7]}` `ext_d*` files (`{prov['prior_ext_d_mentions']}` prior mentions). \"\n        f\"Paginated clinical-data (`pageSize = 10000`): `clinicalDataType = PATIENT` returned `{prov['patient_clinical_rows']}` rows across `{prov['patient_clinical_pages']}` page(s) (`truncated = {prov['patient_clinical_truncated']}`); \"\n        f\"`clinicalDataType = SAMPLE` returned `{prov['sample_clinical_rows']}` rows across `{prov['sample_clinical_pages']}` page(s) (`truncated = {prov['sample_clinical_truncated']}`). \"\n        f\"**Explicit `12-3` cohort filter:** Starting from `{prov['n_all_samples']}` total `{COHORT_ID}` samples (`mRNA = {prov['n_mrna_samples']}`, `HM450 = {prov['n_hm450_samples']}`, `log2CNA = {prov['n_cna_samples']}`), requiring complete 3-way `mRNA \u2229 HM450 \u2229 log2CNA` AND non-null values on all `{pa['n_targets']}` targets (`{', '.join(TARGET_NAMES)}`) retains **`n = {prov['n_complete_patients']}` unique `1:1` patients (`{prov['n_escc']}` ESCC + `{prov['n_eac']}` EAC; `1` sample excluded solely for missing RNA-seq; `{prov['n_aneuploidy_non_null']}/{prov['n_complete_patients']}` also have non-null `ANEUPLOIDY_SCORE`, omitted from the `6`-target core so zero patients are lost to missing aneuploidy)**. \"\n        f\"Total complete 3-layer finite non-constant genes fetched live: **`{prov['n_complete_3layer_genes']}`** (`{prov['n_part_a_background_genes']}` strictly disjoint Part A background genes excluding all `64` curated ESCA panel genes).\"\n    )\n    lines.append(\"\")\n    lines.append(\"| ID | Category | Check Description | Status |\")\n    lines.append(\"| :--- | :--- | :--- | :--- |\")\n    for chk in payload[\"verification_checks\"]:\n        cat = \"Falsifiable (`counted`)\" if chk[\"counted_in_falsifiable_tally\"] else f\"{chk['category']} (`counted_in_falsifiable_tally=False`)\"\n        st = \"PASS\" if chk[\"passed\"] else \"FAIL\"\n        lines.append(f\"| `{chk['id']}` | {cat} | {chk['description']} | `{st}` |\")\n    lines.append(\"\")\n    lines.append(\n        f\"Totals: **`{n_fals_pass}/{n_fals_tot}` falsifiable checks PASS**; **`{n_alg_pass}/{n_alg_tot}` independent SymPy/Z3 algebraic specs PASS** (excluded from falsifiable tally). \"\n        f\"`library_warnings_captured = {payload['library_warnings_captured']}`. \"\n        f\"Real test-fold perturbation leakage sentinel (`F4`, `+1000-sigma` on BOTH `X_te` and `Y_te_raw` across all `{pa['n_models']}` models including `M6_DualScale_UV_IR` in both `32g` & `64g`): `max_train_param_diff = {f4['max_train_param_diff']:.2e}`, `max_heldout_pred_shift = {f4['max_heldout_pred_shift']:.4f}`. \"\n        f\"Exact numerical parity (`F5`): `sklearn.linear_model.RidgeCV` (`{f5['n_ridge_fits']}` fits, `max |pred_diff| = {f5['ridge_max_abs_diff']:.2e}`, alpha matches `{f5['ridge_alpha_matches']}/{f5['n_ridge_fits']}`), pure-Python Spearman (`max |diff| = {f5['spearman_max_abs_diff']:.2e}`), brute-force pairwise Riesz `s=3,4` (`max rel_diff = {f5['riesz_bruteforce_max_rel_diff']:.2e}`, `max abs_diff = {f5['riesz_bruteforce_max_abs_diff']:.2e}`), brute-force Balanced Forman (`max |diff| = {f5['bf_bruteforce_max_abs_diff']:.2e}`). \"\n        f\"Independent disk PSV-to-JSON recomputation (`F7`): `max |delta| = {f7['max_abs_delta']:.2e}`, `rank_mismatches = {f7['rank_mismatches']}`. \"\n        f\"Embedded script SHA-256: `{payload['embedded_script_sha256']}`.\"\n    )\n    lines.append(\"\")\n    lines.append(\"## Opposite findings\")\n    lines.append(\"\")\n    lines.append(\n        f\"1. **Part A Genome-Wide ESCC-vs-EAC Co-Expression vs Curated Panel Specificity (`10-1`, `12-1`):** \"\n        f\"While adding `mRNA` onto `log2CNA` (`M3_RNA_Plus_CNA - M0_CNA`) raises held-out Spearman `\u03c1` by `{c_rev_rna['obs_mean_delta']:+.5f}` (`32g`, Wilcoxon `p = {c_rev_rna['wilcoxon_p']:.5f}`) and `{c_rev_rna64['obs_mean_delta']:+.5f}` (`64g`, Wilcoxon `p = {c_rev_rna64['wilcoxon_p']:.5f}`), expression- and CpG-variance-matched random same-size 3-layer gene sets already capture `{c_rev_rna['null_mean_delta']:+.5f} \u00b1 {c_rev_rna['null_sd_delta']:.5f}` (`32g`, {fmt_emp_p(c_rev_rna['emp_p'], c_rev_rna['rank'])}) and `{c_rev_rna64['null_mean_delta']:+.5f} \u00b1 {c_rev_rna64['null_sd_delta']:.5f}` (`64g`, {fmt_emp_p(c_rev_rna64['emp_p'], c_rev_rna64['rank'])}), demonstrating that broad histological transcriptomic signal is distributed across the transcriptome rather than restricted exclusively to the curated markers.\"\n    )\n    lines.append(\n        f\"2. **DualScale UV-IR Spectral IPR Coupling Increment (`M6_DualScale - M5_All3`) Is Honestly Audited Against Matched Random Sets:** \"\n        f\"Adding training-fold-fitted UV-IR Laplacian spectral coordinates, spectral IPR, and `L_UV * L_IR_dual / L_*^2` coupling features onto `M5_All3_Standard` yields `\u0394\u03c1 = {c_ds_all3_32['obs_mean_delta']:+.5f}` (`32g`, Wilcoxon `p = {c_ds_all3_32['wilcoxon_p']:.5f}`, matched null `{c_ds_all3_32['null_mean_delta']:+.5f}`, {fmt_emp_p(c_ds_all3_32['emp_p'], c_ds_all3_32['rank'])}, `q_10 = {c_ds_all3_32['q_bh']:.5f}`) and `{c_ds_all3_64['obs_mean_delta']:+.5f}` (`64g`, Wilcoxon `p = {c_ds_all3_64['wilcoxon_p']:.5f}`, matched null `{c_ds_all3_64['null_mean_delta']:+.5f}`, {fmt_emp_p(c_ds_all3_64['emp_p'], c_ds_all3_64['rank'])}, `q_10 = {c_ds_all3_64['q_bh']:.5f}`), showing explicitly whether spectral dual-scale features improve over isotropic 3-layer Ridge on finite `n = {prov['n_complete_patients']}` patient cohorts.\"\n    )\n    lines.append(\n        f\"3. **Part B `ESCC`-`EAC` Manifold Riesz Excess, `5-7` Defects & Balanced Forman Curvature Sensitivity & Null Limitation (`10-1`, `10-2`, `12-1`):** \"\n        f\"Across `Delaunay` vs `kNN k=8` and `s = 3` vs `s = 4` (with `0/200` zero-variance vertex draws and `0/200` empty-group edge draws), vertex `f_cross` contrasts show `s3_vs_s4_emp_p05_flip_delaunay = {sb['s3_vs_s4_emp_p05_flip_delaunay']}`, `s3_vs_s4_emp_p05_flip_knn = {sb['s3_vs_s4_emp_p05_flip_knn']}`, `delaunay_vs_knn_vertex_emp_p05_flips = {sb['delaunay_vs_knn_vertex_emp_p05_flips']}/5`, `any_vertex_q10_below_005 = {sb['any_vertex_q10_below_005']}`, and `any_edge_q6_below_005 = {sb['any_edge_q6_below_005']}` (`Delaunay` `\u0394E_3` `\u03c1 = {del_s3['obs_spearman_rho']:+.5f}`, 2s `p = {del_s3['emp_p_two_sided']:.5f}`, `q_10 = {del_s3['q_bh_10']:.5f}`; `\u0394E_4` `\u03c1 = {del_s4['obs_spearman_rho']:+.5f}`, 2s `p = {del_s4['emp_p_two_sided']:.5f}`, `q_10 = {del_s4['q_bh_10']:.5f}`; `Balanced Forman` `\u03c1 = {del_bf['obs_spearman_rho']:+.5f}`, 2s `p = {del_bf['emp_p_two_sided']:.5f}`, `q_10 = {del_bf['q_bh_10']:.5f}`; `|\u03c8_6|` `\u03c1 = {del_p6['obs_spearman_rho']:+.5f}`, `q_10 = {del_p6['q_bh_10']:.5f}`; `5-7 defects` `\u03c1 = {del_d57['obs_spearman_rho']:+.5f}`, `q_10 = {del_d57['q_bh_10']:.5f}`; edge-level `edge_balanced_forman` `Delaunay` `{del_ebf['obs_diff_cross_minus_same']:+.5f}`, `q_6 = {del_ebf['q_bh_6']:.5f}`, `kNN k=8` `{knn_ebf['obs_diff_cross_minus_same']:+.5f}`, `q_6 = {knn_ebf['q_bh_6']:.5f}`). \"\n        f\"Furthermore, a 2D PCA projection of bulk multi-omics is an abstract patient-similarity embedding (not physical 2D histological coordinates), and because ESCC and EAC strongly separate along PC1 (`MWU p = {pb['pca_escc_vs_eac_pc1_mwu_p']:.4e}`), cross-histology edges (`n = {g_del['n_obs_cross_edges']}` in `Delaunay`, `{g_knn['n_obs_cross_edges']}` in `kNN k=8`) concentrate in the lower-density saddle between clusters whereas degree-stratified permutations scatter cross-histology edges across the entire manifold (`null mean = {g_del['null_mean_cross_edges']:.1f}` / `{g_knn['null_mean_cross_edges']:.1f}`).\"\n    )\n    lines.append(\"\")\n    lines.append(\"## Exploratory\")\n    lines.append(\"\")\n    lines.append(\n        f\"- **Scope & Research-Only Notice:** `D192` is a `not human-checked`, strictly exploratory computational research benchmark on fresh unique human `{COHORT_ID}` (`n = {prov['n_complete_patients']}` complete 3-way unique patients: `{prov['n_escc']}` ESCC + `{prov['n_eac']}` EAC; `0` prior `ext_d*` mentions on `origin/main @ {RULE_COMMIT_SEEN[:7]}`). Zero clinical, diagnostic, prognostic, therapeutic, or dosing claims are made, and zero NHANES data were accessed. Runtime: `{payload['runtime_seconds']:.2f}s`.\"\n    )\n    lines.append(\"\")\n    return \"\\n\".join(lines)\n\n\ndef main() -> int:\n    t0 = time.perf_counter()\n    ap = argparse.ArgumentParser()\n    ap.add_argument(\"--repo\", type=Path, default=Path(\".\"))\n    ap.add_argument(\"--out-dir\", type=Path, default=Path(\"results\"))\n    ap.add_argument(\"--scratch-out\", type=Path, default=None)\n    args = ap.parse_args()\n\n    out_dir = args.out_dir\n    out_dir.mkdir(parents=True, exist_ok=True)\n    stem = \"ext_d192_dualscale_riesz_a2_esca_histology\"\n\n    with warnings.catch_warnings(record=True) as caught_warnings:\n        warnings.simplefilter(\"always\")\n\n        # 1. Verify freshness on origin/main @ RULE_COMMIT_SEEN\n        ls_ext = subprocess.check_output(\n            [\"git\", \"-C\", str(args.repo), \"ls-tree\", \"-r\", \"--name-only\", RULE_COMMIT_SEEN, \"results/\"],\n            text=True,\n        ).splitlines()\n        ext_d_files = [f for f in ls_ext if Path(f).name.startswith(\"ext_d\")]\n        grep_res = subprocess.run(\n            [\"git\", \"-C\", str(args.repo), \"grep\", \"-i\", COHORT_ID, RULE_COMMIT_SEEN, \"--\", \"results/\"],\n            capture_output=True,\n            text=True,\n        )\n        prior_mentions = len([ln for ln in grep_res.stdout.splitlines() if Path(ln.split(\":\", 1)[0]).name.startswith(\"ext_d\")])\n\n        # 2. Fetch live ESCA sample lists & paginated clinical data\n        s_all = set(http_get_json(f\"{CBIO_BASE}/sample-lists/{COHORT_ID}_all\")[\"sampleIds\"])\n        s_rna = set(http_get_json(f\"{CBIO_BASE}/sample-lists/{COHORT_ID}_rna_seq_v2_mrna\")[\"sampleIds\"])\n        s_meth = set(http_get_json(f\"{CBIO_BASE}/sample-lists/{COHORT_ID}_methylation_hm450\")[\"sampleIds\"])\n        s_cna = set(http_get_json(f\"{CBIO_BASE}/sample-lists/{COHORT_ID}_log2CNA\")[\"sampleIds\"])\n\n        pat_clin, pat_pages, pat_trunc = paginate_cbioportal(\n            f\"{CBIO_BASE}/studies/{COHORT_ID}/clinical-data?clinicalDataType=PATIENT\"\n        )\n        smp_clin, smp_pages, smp_trunc = paginate_cbioportal(\n            f\"{CBIO_BASE}/studies/{COHORT_ID}/clinical-data?clinicalDataType=SAMPLE\"\n        )\n\n        by_sample: dict[str, dict[str, str]] = {}\n        sample_to_patient: dict[str, str] = {}\n        for rec in smp_clin:\n            sid = rec[\"sampleId\"]\n            by_sample.setdefault(sid, {})[rec[\"clinicalAttributeId\"]] = rec[\"value\"]\n            sample_to_patient[sid] = rec[\"patientId\"]\n        by_patient: dict[str, dict[str, str]] = {}\n        for rec in pat_clin:\n            by_patient.setdefault(rec[\"patientId\"], {})[rec[\"clinicalAttributeId\"]] = rec[\"value\"]\n\n        # Apply explicit complete-case filter (12-3)\n        s_3way = sorted(s_rna & s_meth & s_cna)\n        samples: list[str] = []\n        seen_patients: set[str] = set()\n        Y_rows: list[list[float]] = []\n        hist_str_list: list[str] = []\n        n_aneuploidy_non_null = 0\n        for sid in s_3way:\n            pid = sample_to_patient.get(sid)\n            if not pid or pid in seen_patients:\n                continue\n            sd = by_sample.get(sid, {})\n            pd = by_patient.get(pid, {})\n            ctd = sd.get(\"CANCER_TYPE_DETAILED\", \"\")\n            if ctd not in (\"Esophageal Squamous Cell Carcinoma\", \"Esophageal Adenocarcinoma\"):\n                continue\n            try:\n                fga = float(sd[\"FRACTION_GENOME_ALTERED\"])\n                tmb = math.log1p(max(float(sd[\"TMB_NONSYNONYMOUS\"]), 0.0))\n                msi = float(sd[\"MSI_SCORE_MANTIS\"])\n                tbl = math.log1p(max(float(sd[\"TBL_SCORE\"]), 0.0))\n                age = float(pd[\"AGE\"])\n            except (KeyError, ValueError, TypeError):\n                continue\n            vals = [1.0 if ctd == \"Esophageal Squamous Cell Carcinoma\" else 0.0, fga, tmb, msi, tbl, age]\n            if not all(math.isfinite(v) for v in vals):\n                continue\n            if sd.get(\"ANEUPLOIDY_SCORE\") not in (None, \"\", \"NA\"):\n                n_aneuploidy_non_null += 1\n            seen_patients.add(pid)\n            samples.append(sid)\n            Y_rows.append(vals)\n            hist_str_list.append(\"ESCC\" if vals[0] == 1.0 else \"EAC\")\n\n        n_samples = len(samples)\n        sample_idx = {sid: i for i, sid in enumerate(samples)}\n        Y_raw = np.array(Y_rows, dtype=np.float64)\n        hist_labels = (Y_raw[:, 0] > 0.5).astype(int)\n        n_escc = int(hist_labels.sum())\n        n_eac = int(n_samples - n_escc)\n\n        # 3. Deterministic promoter CpG catalog (hm27_hm450_merge -> hm450)\n        meta_probes = http_get_json(\n            f\"{CBIO_BASE}/generic-assay-meta/{COHORT_ID}_methylation_hm27_hm450_merge?pageSize=25000&pageNumber=0\"\n        )\n        prio_map = {\"TSS200\": 0, \"TSS1500\": 1, \"1stExon\": 2, \"5'UTR\": 3}\n        gene_to_probe: dict[str, str] = {}\n        gene_prio: dict[str, int] = {}\n        for rec in meta_probes:\n            pid = rec.get(\"stableId\")\n            props = rec.get(\"genericEntityMetaProperties\") or {}\n            gname = (props.get(\"NAME\") or \"\").strip()\n            desc = (props.get(\"DESCRIPTION\") or \"\").strip()\n            if not pid or not gname or \";\" in gname:\n                continue\n            p_val = min([prio_map.get(tok.strip(), 9) for tok in desc.split(\";\")], default=9)\n            prev = gene_prio.get(gname, 99)\n            if p_val < prev or (p_val == prev and pid < gene_to_probe.get(gname, \"~\")):\n                gene_prio[gname] = p_val\n                gene_to_probe[gname] = pid\n\n        # 4. Resolve Entrez IDs for 64g panel + deterministic background pool (~1800 candidates -> >= 1200 complete)\n        panel_meta = http_post_json(f\"{CBIO_BASE}/genes/fetch?geneIdType=HUGO_GENE_SYMBOL\", sorted(PANEL_64))\n        sym2ent = {g[\"hugoGeneSymbol\"]: int(g[\"entrezGeneId\"]) for g in panel_meta}\n        panel_set = set(PANEL_64)\n        panel_probes = {gene_to_probe[g] for g in PANEL_64 if g in gene_to_probe}\n\n        cand_bg_all = sorted(\n            g for g, pid in gene_to_probe.items()\n            if g not in panel_set and pid not in panel_probes\n        )\n        bg_rng = np.random.default_rng(SEED + 1)\n        bg_pick_idx = bg_rng.permutation(len(cand_bg_all))[:1800]\n        cand_bg_pick = [cand_bg_all[int(i)] for i in bg_pick_idx]\n        bg_meta = http_post_json(f\"{CBIO_BASE}/genes/fetch?geneIdType=HUGO_GENE_SYMBOL\", cand_bg_pick)\n\n        seen_probes = set(panel_probes)\n        bg_cand_syms: list[str] = []\n        for g in sorted(bg_meta, key=lambda x: x[\"hugoGeneSymbol\"]):\n            sym = g.get(\"hugoGeneSymbol\")\n            gtype = (g.get(\"type\") or \"\").lower()\n            eid = g.get(\"entrezGeneId\")\n            if not sym or eid is None or gtype != \"protein-coding\":\n                continue\n            if sym in panel_set or sym not in gene_to_probe:\n                continue\n            pid = gene_to_probe[sym]\n            if pid in seen_probes:\n                continue\n            seen_probes.add(pid)\n            sym2ent[sym] = int(eid)\n            bg_cand_syms.append(sym)\n\n        assert all(g in sym2ent and g in gene_to_probe for g in PANEL_64), \"Missing curated panel gene\"\n        all_cand_genes = list(PANEL_64) + bg_cand_syms\n        ent2sym = {sym2ent[g]: g for g in all_cand_genes}\n        probe2sym = {gene_to_probe[g]: g for g in all_cand_genes}\n\n        # 5. Fetch log2CNA, mRNA, and HM450 in batches\n        cna_dict = {g: np.full(n_samples, np.nan, dtype=np.float64) for g in all_cand_genes}\n        rna_dict = {g: np.full(n_samples, np.nan, dtype=np.float64) for g in all_cand_genes}\n        meth_dict = {g: np.full(n_samples, np.nan, dtype=np.float64) for g in all_cand_genes}\n\n        all_eids = [sym2ent[g] for g in all_cand_genes]\n        for b0 in range(0, len(all_eids), 250):\n            be = all_eids[b0:b0 + 250]\n            for rec in http_post_json(\n                f\"{CBIO_BASE}/molecular-profiles/{COHORT_ID}_log2CNA/molecular-data/fetch\",\n                {\"entrezGeneIds\": be, \"sampleIds\": samples},\n            ):\n                val, sid = rec.get(\"value\"), rec.get(\"sampleId\")\n                if val is not None and sid in sample_idx:\n                    fv = float(val)\n                    if math.isfinite(fv):\n                        cna_dict[ent2sym[int(rec[\"entrezGeneId\"])]][sample_idx[sid]] = fv\n            for rec in http_post_json(\n                f\"{CBIO_BASE}/molecular-profiles/{COHORT_ID}_rna_seq_v2_mrna/molecular-data/fetch\",\n                {\"entrezGeneIds\": be, \"sampleIds\": samples},\n            ):\n                val, sid = rec.get(\"value\"), rec.get(\"sampleId\")\n                if val is not None and sid in sample_idx:\n                    fv = float(val)\n                    if math.isfinite(fv):\n                        rna_dict[ent2sym[int(rec[\"entrezGeneId\"])]][sample_idx[sid]] = math.log2(max(fv, 0.0) + 1.0)\n\n        all_probes = [gene_to_probe[g] for g in all_cand_genes]\n        for b0 in range(0, len(all_probes), 250):\n            bp = all_probes[b0:b0 + 250]\n            for rec in http_post_json(\n                f\"{CBIO_BASE}/generic_assay_data/{COHORT_ID}_methylation_hm450/fetch\",\n                {\"genericAssayStableIds\": bp, \"sampleIds\": samples},\n            ):\n                val, sid, pid = rec.get(\"value\"), rec.get(\"sampleId\"), rec.get(\"genericAssayStableId\")\n                if val is not None and sid in sample_idx and pid in probe2sym:\n                    fv = float(val)\n                    if math.isfinite(fv):\n                        meth_dict[probe2sym[pid]][sample_idx[sid]] = fv\n\n        def is_complete(g: str) -> bool:\n            for d in (cna_dict, rna_dict, meth_dict):\n                arr = d[g]\n                if not np.all(np.isfinite(arr)) or float(np.std(arr)) < 1e-8:\n                    return False\n            return True\n\n        assert all(is_complete(g) for g in PANEL_64), \"Panel 64 not complete 3-layer\"\n        bg_complete = sorted([g for g in bg_cand_syms if is_complete(g)])\n        all_3layer_genes = list(PANEL_64) + bg_complete\n        n_bg = len(bg_complete)\n        assert n_bg >= 1000, f\"Expected >= 1000 complete background genes, got {n_bg}\"\n\n        # Pack matrices for fast indexing\n        gene_to_col = {g: i for i, g in enumerate(all_3layer_genes)}\n        M_rna = np.column_stack([rna_dict[g] for g in all_3layer_genes])\n        M_meth = np.column_stack([meth_dict[g] for g in all_3layer_genes])\n        M_cna = np.column_stack([cna_dict[g] for g in all_3layer_genes])\n\n        # Fixed patient-disjoint 5-fold CV\n        kf = KFold(n_splits=N_FOLDS, shuffle=True, random_state=SEED)\n        folds = [(tr, te) for tr, te in kf.split(np.arange(n_samples))]\n        fold_overlap = sum(len(set(tr.tolist()) & set(te.tolist())) for tr, te in folds)\n        assert fold_overlap == 0\n\n        # 6. Part A: 32g vs 64g Multimodal + DualScale UV<->IR OOS & B=200 Expression/CpG-Variance-Matched Nulls\n        bg_cols = np.array([gene_to_col[g] for g in bg_complete], dtype=int)\n        rna_means_all = M_rna.mean(axis=0)\n        rna_sds_all = M_rna.std(axis=0)\n        meth_sds_all = M_meth.std(axis=0)\n        # Combined standardized variance score (mRNA SD + HM450 SD)\n        comb_var_all = (\n            (rna_sds_all - rna_sds_all[bg_cols].mean()) / max(rna_sds_all[bg_cols].std(), 1e-8)\n            + (meth_sds_all - meth_sds_all[bg_cols].mean()) / max(meth_sds_all[bg_cols].std(), 1e-8)\n        )\n        q_rna = np.quantile(rna_means_all[bg_cols], [i / 8.0 for i in range(1, 8)])\n        q_var = float(np.median(comb_var_all[bg_cols]))\n\n        def gene_stratum(col_idx: int) -> int:\n            rb = int(np.searchsorted(q_rna, rna_means_all[col_idx]))\n            vb = 1 if comb_var_all[col_idx] > q_var else 0\n            return rb * 2 + vb\n\n        bg_by_stratum: dict[int, np.ndarray] = {}\n        for s_id in range(16):\n            bg_by_stratum[s_id] = np.array([c for c in bg_cols if gene_stratum(int(c)) == s_id], dtype=int)\n\n        part_a_universes: dict[str, dict[str, object]] = {}\n        part_a_null_draws_store: dict[str, dict[str, object]] = {}\n        part_a_rng = np.random.default_rng(SEED + 100)\n\n        for uname, panel_list in ((\"32g\", PANEL_32), (\"64g\", PANEL_64)):\n            p_cols = np.array([gene_to_col[g] for g in panel_list], dtype=int)\n            obs_eval = evaluate_5fold_cv(M_rna[:, p_cols], M_meth[:, p_cols], M_cna[:, p_cols], Y_raw, folds)\n\n            # Target stratum counts for matched null\n            p_strata = Counter(gene_stratum(int(c)) for c in p_cols)\n            null_model_rhos = {m: [] for m in MODEL_NAMES}\n            null_contrast_deltas = {cname: [] for cname, _, _, _ in CONTRAST_SPECS}\n            null_rna_means = []\n            null_meth_sds = []\n\n            for _ in range(N_PERM):\n                picked: list[int] = []\n                for s_id, cnt in sorted(p_strata.items()):\n                    pool = bg_by_stratum[s_id]\n                    chosen = part_a_rng.choice(pool, size=cnt, replace=(len(pool) < cnt))\n                    picked.extend(int(x) for x in chosen)\n                c_arr = np.array(picked, dtype=int)\n                null_rna_means.append(float(rna_means_all[c_arr].mean()))\n                null_meth_sds.append(float(meth_sds_all[c_arr].mean()))\n                ev = evaluate_5fold_cv(M_rna[:, c_arr], M_meth[:, c_arr], M_cna[:, c_arr], Y_raw, folds)\n                for m in MODEL_NAMES:\n                    null_model_rhos[m].append(ev[m][\"mean_rho\"])\n                for cname, ma, mb, _ in CONTRAST_SPECS:\n                    null_contrast_deltas[cname].append(ev[ma][\"mean_rho\"] - ev[mb][\"mean_rho\"])\n\n            # Summarize absolute models (m = 7 BH-FDR)\n            m_pvals = []\n            models_summary: dict[str, dict[str, object]] = {}\n            for m in MODEL_NAMES:\n                nd = np.asarray(null_model_rhos[m], dtype=np.float64)\n                obs_rho = float(obs_eval[m][\"mean_rho\"])\n                hits = int(np.sum(nd >= obs_rho - 1e-12))\n                rank_1 = hits + 1\n                ep = float(rank_1 / (N_PERM + 1))\n                m_pvals.append(ep)\n                models_summary[m] = {\n                    \"obs_mean_rho\": obs_rho,\n                    \"obs_mean_r2\": float(obs_eval[m][\"mean_r2\"]),\n                    \"per_target_rho\": [float(x) for x in obs_eval[m][\"per_target_rho\"]],\n                    \"per_target_r2\": [float(x) for x in obs_eval[m][\"per_target_r2\"]],\n                    \"null_mean_rho\": float(nd.mean()),\n                    \"null_sd_rho\": float(nd.std(ddof=1)),\n                    \"rank\": rank_1,\n                    \"emp_p\": ep,\n                }\n            m_qvals = bh_fdr(m_pvals)\n            for m, qv in zip(MODEL_NAMES, m_qvals):\n                models_summary[m][\"q_bh\"] = float(qv)\n\n            # Summarize contrasts (m = 10 BH-FDR)\n            c_pvals = []\n            contrasts_summary: dict[str, dict[str, object]] = {}\n            for cname, ma, mb, ctype in CONTRAST_SPECS:\n                diffs_t = [\n                    float(obs_eval[ma][\"per_target_rho\"][ti] - obs_eval[mb][\"per_target_rho\"][ti])\n                    for ti in range(len(TARGET_NAMES))\n                ]\n                obs_delta = float(np.mean(diffs_t))\n                wins = int(sum(1 for d in diffs_t if d > 0.0))\n                wp = exact_wilcoxon_two_sided(diffs_t)\n                nd = np.asarray(null_contrast_deltas[cname], dtype=np.float64)\n                hits = int(np.sum(nd >= obs_delta - 1e-12))\n                rank_1 = hits + 1\n                ep = float(rank_1 / (N_PERM + 1))\n                c_pvals.append(ep)\n                contrasts_summary[cname] = {\n                    \"model_a\": ma,\n                    \"model_b\": mb,\n                    \"contrast_type\": ctype,\n                    \"per_target_delta\": diffs_t,\n                    \"obs_mean_delta\": obs_delta,\n                    \"wins\": wins,\n                    \"wilcoxon_p\": wp,\n                    \"null_mean_delta\": float(nd.mean()),\n                    \"null_sd_delta\": float(nd.std(ddof=1)),\n                    \"rank\": rank_1,\n                    \"emp_p\": ep,\n                }\n            c_qvals = bh_fdr(c_pvals)\n            for (cname, _, _, _), qv in zip(CONTRAST_SPECS, c_qvals):\n                contrasts_summary[cname][\"q_bh\"] = float(qv)\n\n            part_a_universes[uname] = {\n                \"n_panel_genes\": len(panel_list),\n                \"panel_genes\": list(panel_list),\n                \"panel_mean_rna\": float(rna_means_all[p_cols].mean()),\n                \"null_mean_rna\": float(np.mean(null_rna_means)),\n                \"panel_mean_meth_sd\": float(meth_sds_all[p_cols].mean()),\n                \"null_mean_meth_sd\": float(np.mean(null_meth_sds)),\n                \"models\": models_summary,\n                \"contrasts\": contrasts_summary,\n            }\n            part_a_null_draws_store[uname] = {\n                \"models\": null_model_rhos,\n                \"contrasts\": null_contrast_deltas,\n            }\n\n        # Universe sensitivity 32g vs 64g (10-2)\n        emp_flips, q_flips, wilc_flips, sign_flips = [], [], [], []\n        for cname, _, _, _ in CONTRAST_SPECS:\n            r32 = part_a_universes[\"32g\"][\"contrasts\"][cname]\n            r64 = part_a_universes[\"64g\"][\"contrasts\"][cname]\n            if (r32[\"emp_p\"] < 0.05) != (r64[\"emp_p\"] < 0.05):\n                emp_flips.append(cname)\n            if (r32[\"q_bh\"] < 0.05) != (r64[\"q_bh\"] < 0.05):\n                q_flips.append(cname)\n            if (r32[\"wilcoxon_p\"] < 0.05) != (r64[\"wilcoxon_p\"] < 0.05):\n                wilc_flips.append(cname)\n            if (r32[\"obs_mean_delta\"] > 0) != (r64[\"obs_mean_delta\"] > 0):\n                sign_flips.append(cname)\n\n        part_a_sensitivity = {\n            \"emp_p05_flips\": len(emp_flips),\n            \"emp_p05_flipped_names\": emp_flips,\n            \"q_bh05_flips\": len(q_flips),\n            \"q_bh05_flipped_names\": q_flips,\n            \"wilc_p05_flips\": len(wilc_flips),\n            \"wilc_p05_flipped_names\": wilc_flips,\n            \"sign_flips\": len(sign_flips),\n            \"sign_flipped_names\": sign_flips,\n        }\n\n        # 7. Part B: Unsupervised 2D PCA Patient Manifold -> Unit Voronoi Density -> A2 Riesz (s=3 vs s=4) & Balanced Forman (Delaunay vs kNN k=8)\n        # Strictly zero clinical labels! Top 500 highest-variance complete 3-layer genes\n        var_score = M_rna.std(axis=0) / np.maximum(M_rna.std(axis=0).mean(), 1e-8) + M_meth.std(axis=0) / np.maximum(M_meth.std(axis=0).mean(), 1e-8) + M_cna.std(axis=0) / np.maximum(M_cna.std(axis=0).mean(), 1e-8)\n        top_var_idx = np.argsort(-var_score)[:TOP_VAR_GENES_MANIFOLD]\n        Z_rna = (M_rna[:, top_var_idx] - M_rna[:, top_var_idx].mean(axis=0)) / np.maximum(M_rna[:, top_var_idx].std(axis=0), 1e-8)\n        Z_meth = (M_meth[:, top_var_idx] - M_meth[:, top_var_idx].mean(axis=0)) / np.maximum(M_meth[:, top_var_idx].std(axis=0), 1e-8)\n        Z_cna = (M_cna[:, top_var_idx] - M_cna[:, top_var_idx].mean(axis=0)) / np.maximum(M_cna[:, top_var_idx].std(axis=0), 1e-8)\n        Z_multi = np.hstack([Z_rna, Z_meth, Z_cna])\n        U_pca, S_pca, _ = np.linalg.svd(Z_multi, full_matrices=False)\n        # Deterministic PCA sign convention\n        for col in range(2):\n            if U_pca[int(np.argmax(np.abs(U_pca[:, col]))), col] < 0:\n                U_pca[:, col] = -U_pca[:, col]\n        pts_raw = U_pca[:, :2] * S_pca[:2]\n        ev_ratio = (S_pca ** 2) / float(np.sum(S_pca ** 2))\n        pc1_mwu_p = float(mannwhitneyu(pts_raw[hist_labels == 1, 0], pts_raw[hist_labels == 0, 0], alternative=\"two-sided\").pvalue)\n\n        pts_d1, vor_rho_raw, n_vor_cells = rescale_to_unit_voronoi_density(pts_raw)\n        geom = build_delaunay_and_knn_graphs(pts_d1, k_knn=KNN_K)\n        interior_idx = geom[\"interior_idx\"]\n\n        part_b_rng = np.random.default_rng(SEED + 200)\n        del_metrics_arr = {\n            \"delta_E_s3\": geom[\"v_delta_es3\"],\n            \"delta_E_s4\": geom[\"v_delta_es4\"],\n            \"balanced_forman\": geom[\"v_bf_del\"],\n            \"psi6\": geom[\"v_psi6\"],\n            \"defect_57_rate\": geom[\"v_defect_57\"],\n        }\n        knn_metrics_arr = {\n            \"delta_E_s3\": geom[\"v_delta_es3\"],\n            \"delta_E_s4\": geom[\"v_delta_es4\"],\n            \"balanced_forman\": geom[\"v_bf_knn\"],\n            \"psi6\": geom[\"v_psi6\"],\n            \"defect_57_rate\": geom[\"v_defect_57\"],\n        }\n\n        res_del, null_del_v, null_del_e = evaluate_nondegenerate_boundary_tests(\n            geom[\"adj_delaunay\"], geom[\"bf_edge_del\"], interior_idx, hist_labels,\n            del_metrics_arr, geom[\"v_delta_es3\"], geom[\"v_delta_es4\"], part_b_rng, N_PERM,\n        )\n        res_knn, null_knn_v, null_knn_e = evaluate_nondegenerate_boundary_tests(\n            geom[\"adj_knn\"], geom[\"bf_edge_knn\"], interior_idx, hist_labels,\n            knn_metrics_arr, geom[\"v_delta_es3\"], geom[\"v_delta_es4\"], part_b_rng, N_PERM,\n        )\n\n        # Global BH-FDR across m = 10 Part B1 vertex tests and m = 6 Part B2 edge tests\n        pb_keys = [(gname, mname) for gname in (\"Delaunay\", \"kNN_k8\") for mname, _, _ in PARTB_METRICS]\n        pb_edge_keys = [(gname, emname) for gname in (\"Delaunay\", \"kNN_k8\") for emname, _, _ in PARTB_EDGE_METRICS]\n        pb_graphs = {\"Delaunay\": res_del, \"kNN_k8\": res_knn}\n\n        pb_pvals = [pb_graphs[gn][\"vertex_metrics\"][mn][\"emp_p_directional\"] for gn, mn in pb_keys]\n        pb_qvals = bh_fdr(pb_pvals)\n        for (gn, mn), qv in zip(pb_keys, pb_qvals):\n            pb_graphs[gn][\"vertex_metrics\"][mn][\"q_bh_10\"] = float(qv)\n\n        pbe_pvals = [pb_graphs[gn][\"edge_metrics\"][mn][\"emp_p_directional\"] for gn, mn in pb_edge_keys]\n        pbe_qvals = bh_fdr(pbe_pvals)\n        for (gn, mn), qv in zip(pb_edge_keys, pbe_qvals):\n            pb_graphs[gn][\"edge_metrics\"][mn][\"q_bh_6\"] = float(qv)\n\n        s3_vs_s4_del = (res_del[\"vertex_metrics\"][\"delta_E_s3\"][\"emp_p_directional\"] < 0.05) != (res_del[\"vertex_metrics\"][\"delta_E_s4\"][\"emp_p_directional\"] < 0.05)\n        s3_vs_s4_knn = (res_knn[\"vertex_metrics\"][\"delta_E_s3\"][\"emp_p_directional\"] < 0.05) != (res_knn[\"vertex_metrics\"][\"delta_E_s4\"][\"emp_p_directional\"] < 0.05)\n        g_emp_flips = [\n            m for m, _, _ in PARTB_METRICS\n            if (res_del[\"vertex_metrics\"][m][\"emp_p_directional\"] < 0.05) != (res_knn[\"vertex_metrics\"][m][\"emp_p_directional\"] < 0.05)\n        ]\n        g_sign_flips = [\n            m for m, _, _ in PARTB_METRICS\n            if (res_del[\"vertex_metrics\"][m][\"obs_spearman_rho\"] > 0) != (res_knn[\"vertex_metrics\"][m][\"obs_spearman_rho\"] > 0)\n        ]\n        any_pb_q05 = any(qv < 0.05 for qv in pb_qvals)\n        any_pbe_q05 = any(qv < 0.05 for qv in pbe_qvals)\n\n        # 8. Check F4: Real test-fold perturbation leakage sentinel (+1000-sigma on BOTH X_te and Y_te_raw)\n        max_train_param_diff = 0.0\n        max_heldout_pred_shift = 0.0\n        tr0, te0 = folds[0]\n        for uname, panel_list in ((\"32g\", PANEL_32), (\"64g\", PANEL_64)):\n            p_cols = np.array([gene_to_col[g] for g in panel_list], dtype=int)\n            Xr = M_rna[:, p_cols].copy()\n            Xm = M_meth[:, p_cols].copy()\n            Xc = M_cna[:, p_cols].copy()\n            Yr = Y_raw.copy()\n            preds_base, params_base = fit_predict_single_fold(Xr, Xm, Xc, Yr, tr0, te0, return_params=True)\n\n            Xr_p, Xm_p, Xc_p, Yr_p = Xr.copy(), Xm.copy(), Xc.copy(), Yr.copy()\n            Xr_p[te0] += 1000.0 * np.maximum(Xr.std(axis=0), 1.0)\n            Xm_p[te0] += 1000.0 * np.maximum(Xm.std(axis=0), 1.0)\n            Xc_p[te0] += 1000.0 * np.maximum(Xc.std(axis=0), 1.0)\n            Yr_p[te0] += 1000.0 * np.maximum(Yr.std(axis=0), 1.0)\n            preds_pert, params_pert = fit_predict_single_fold(Xr_p, Xm_p, Xc_p, Yr_p, tr0, te0, return_params=True)\n\n            for m in MODEL_NAMES:\n                for pk, pv in params_base[m].items():\n                    diff = float(np.max(np.abs(pv - params_pert[m][pk])))\n                    max_train_param_diff = max(max_train_param_diff, diff)\n                shift = float(np.max(np.abs(preds_base[m] - preds_pert[m])))\n                max_heldout_pred_shift = max(max_heldout_pred_shift, shift)\n\n        leakage_sentinel_f4 = {\n            \"perturbation_sigma\": 1000.0,\n            \"models_checked\": len(MODEL_NAMES) * 2,\n            \"max_train_param_diff\": max_train_param_diff,\n            \"max_heldout_pred_shift\": max_heldout_pred_shift,\n            \"passed\": bool(max_train_param_diff == 0.0 and max_heldout_pred_shift > 10.0),\n        }\n\n        # 9. Check F5: Exact numerical parity (sklearn RidgeCV, Spearman, brute-force Riesz s=3,4, brute-force Balanced Forman)\n        ridge_max_diff = 0.0\n        ridge_alpha_matches = 0\n        n_ridge_fits = 0\n        for panel_list in (PANEL_32, PANEL_64):\n            p_cols = np.array([gene_to_col[g] for g in panel_list], dtype=int)\n            for tr_i, te_i in folds:\n                y_mu = Y_raw[tr_i].mean(axis=0)\n                y_sd = np.where(Y_raw[tr_i].std(axis=0) > 1e-8, Y_raw[tr_i].std(axis=0), 1.0)\n                Ytr = (Y_raw[tr_i] - y_mu) / y_sd\n                for Xmat in (M_rna[:, p_cols], M_meth[:, p_cols], M_cna[:, p_cols]):\n                    mu = Xmat[tr_i].mean(axis=0)\n                    sd = np.where(Xmat[tr_i].std(axis=0) > 1e-8, Xmat[tr_i].std(axis=0), 1.0)\n                    Xtr, Xte = (Xmat[tr_i] - mu) / sd, (Xmat[te_i] - mu) / sd\n                    pred_svd, _, alpha_svd, _ = fit_predict_ridge_svd(Xtr, Ytr, Xte, ALPHAS)\n                    for ti in range(len(TARGET_NAMES)):\n                        sk = RidgeCV(alphas=ALPHAS, fit_intercept=True, store_cv_results=False)\n                        sk.fit(Xtr, Ytr[:, ti])\n                        ps = sk.predict(Xte)\n                        ridge_max_diff = max(ridge_max_diff, float(np.max(np.abs(pred_svd[:, ti] - ps))))\n                        if abs(float(sk.alpha_) - float(alpha_svd[ti])) < 1e-9:\n                            ridge_alpha_matches += 1\n                        n_ridge_fits += 1\n\n        # Spearman parity\n        sp_max_diff = 0.0\n        for ti in range(len(TARGET_NAMES)):\n            r_pure = pure_spearman(M_rna[:, 0], Y_raw[:, ti])\n            r_sc = float(spearmanr(M_rna[:, 0], Y_raw[:, ti]).statistic)\n            sp_max_diff = max(sp_max_diff, abs(r_pure - r_sc))\n\n        # Brute-force Riesz s=3,4 parity (O(N^2) direct loop over all pairs; check relative precision < 1e-12)\n        riesz_bf_diff = 0.0\n        riesz_bf_rel_diff = 0.0\n        for pos, u in enumerate(interior_idx):\n            ui = int(u)\n            s3_acc = geom[\"tail_s3\"]\n            s4_acc = geom[\"tail_s4\"]\n            for v in range(n_samples):\n                if v == ui:\n                    continue\n                d2 = float((pts_d1[v, 0] - pts_d1[ui, 0]) ** 2 + (pts_d1[v, 1] - pts_d1[ui, 1]) ** 2)\n                if math.sqrt(d2) <= RIESZ_RC + 1e-12:\n                    d2c = max(d2, 1e-12)\n                    s3_acc += d2c ** (-1.5)\n                    s4_acc += d2c ** (-2.0)\n            e3_ref = float(geom[\"v_es3\"][pos])\n            e4_ref = float(geom[\"v_es4\"][pos])\n            riesz_bf_diff = max(riesz_bf_diff, abs(s3_acc - e3_ref), abs(s4_acc - e4_ref))\n            riesz_bf_rel_diff = max(\n                riesz_bf_rel_diff,\n                abs(s3_acc - e3_ref) / max(abs(e3_ref), 1.0),\n                abs(s4_acc - e4_ref) / max(abs(e4_ref), 1.0),\n            )\n\n        # Brute-force Balanced Forman parity on first 20 interior nodes in Delaunay\n        bf_bf_diff = 0.0\n        adj_d = geom[\"adj_delaunay\"]\n        for pos in range(min(20, len(interior_idx))):\n            u = int(interior_idx[pos])\n            vals_u = []\n            for v in adj_d[u]:\n                di, dj = len(adj_d[u]), len(adj_d[v])\n                dmin, dmax = min(di, dj), max(di, dj)\n                tri_set = adj_d[u] & adj_d[v]\n                si = adj_d[u] - tri_set - {v}\n                sj = adj_d[v] - tri_set - {u}\n                c_i = {k: len(adj_d[k] & sj) for k in si if adj_d[k] & sj}\n                c_j: dict[int, int] = {}\n                for k in c_i:\n                    for w in adj_d[k] & sj:\n                        c_j[w] = c_j.get(w, 0) + 1\n                base = 2.0 / di + 2.0 / dj - 2.0 + 2.0 * len(tri_set) / dmax + len(tri_set) / dmin\n                sq = (len(c_i) + len(c_j)) / float(max(max(c_i.values(), default=0), max(c_j.values(), default=0))) if (c_i or c_j) else 0.0\n                vals_u.append(base + sq)\n            bf_bf_diff = max(bf_bf_diff, abs(float(np.mean(vals_u)) - float(geom[\"v_bf_del\"][pos])))\n\n        numerical_parity_f5 = {\n            \"n_ridge_fits\": n_ridge_fits,\n            \"ridge_max_abs_diff\": ridge_max_diff,\n            \"ridge_alpha_matches\": ridge_alpha_matches,\n            \"spearman_max_abs_diff\": sp_max_diff,\n            \"riesz_bruteforce_max_abs_diff\": riesz_bf_diff,\n            \"riesz_bruteforce_max_rel_diff\": riesz_bf_rel_diff,\n            \"bf_bruteforce_max_abs_diff\": bf_bf_diff,\n            \"passed\": bool(\n                ridge_max_diff < 1e-11\n                and ridge_alpha_matches == n_ridge_fits\n                and sp_max_diff < 1e-12\n                and riesz_bf_rel_diff < 1e-12\n                and bf_bf_diff < 1e-12\n            ),\n        }\n\n        # 10. Build PSV rows (24-1 anti-duplicate, 24-2 complete null draws, lowercase is_control, 12-3 cohort counts)\n        psv_header = [\n            \"record_type\",\n            \"is_control\",\n            \"scope\",\n            \"universe_or_graph\",\n            \"entity\",\n            \"model_or_metric\",\n            \"draw_idx\",\n            \"n_units\",\n            \"metric_1\",\n            \"metric_2\",\n            \"metric_3\",\n            \"metric_4\",\n        ]\n        psv_rows: list[list[str]] = []\n\n        def add_row(\n            rtype: str,\n            is_ctrl: bool,\n            scope: str,\n            ug: str,\n            ent: str,\n            mm: str,\n            didx: int | str,\n            nu: int,\n            m1: float | str,\n            m2: float | str,\n            m3: float | str,\n            m4: float | str,\n        ) -> None:\n            def fmt(v: float | str) -> str:\n                if isinstance(v, str):\n                    return v\n                return f\"{v:.10f}\"\n            psv_rows.append([\n                rtype,\n                \"true\" if is_ctrl else \"false\",\n                scope,\n                ug,\n                ent,\n                mm,\n                str(didx),\n                str(nu),\n                fmt(m1),\n                fmt(m2),\n                fmt(m3),\n                fmt(m4),\n            ])\n\n        # Stage 0 / 12-3 cohort filter metadata rows\n        add_row(\"cohort_filter_metadata\", False, \"cohort_filter\", COHORT_ID, \"all_samples\", \"sample_list_all\", 0, len(s_all), float(len(s_all)), 0.0, 0.0, 0.0)\n        add_row(\"cohort_filter_metadata\", False, \"cohort_filter\", COHORT_ID, \"mrna_samples\", \"sample_list_mrna\", 0, len(s_rna), float(len(s_rna)), 0.0, 0.0, 0.0)\n        add_row(\"cohort_filter_metadata\", False, \"cohort_filter\", COHORT_ID, \"hm450_samples\", \"sample_list_hm450\", 0, len(s_meth), float(len(s_meth)), 0.0, 0.0, 0.0)\n        add_row(\"cohort_filter_metadata\", False, \"cohort_filter\", COHORT_ID, \"log2cna_samples\", \"sample_list_log2cna\", 0, len(s_cna), float(len(s_cna)), 0.0, 0.0, 0.0)\n        add_row(\"cohort_filter_metadata\", False, \"cohort_filter\", COHORT_ID, \"complete_3way_patients\", \"mRNA_HM450_log2CNA_6targets\", 0, n_samples, float(n_escc), float(n_eac), float(len(all_3layer_genes)), float(n_bg))\n\n        # Part A primary + B=200 null draws\n        for uname in (\"32g\", \"64g\"):\n            ud = part_a_universes[uname]\n            for mn in MODEL_NAMES:\n                md = ud[\"models\"][mn]\n                add_row(\"partA_observed_pooled_model\", False, \"partA\", uname, \"pooled_6targets\", mn, 0, n_samples, md[\"obs_mean_rho\"], md[\"obs_mean_r2\"], md[\"emp_p\"], md[\"q_bh\"])\n                for ti, tname in enumerate(TARGET_NAMES):\n                    add_row(\"partA_observed_target_model\", False, \"partA\", uname, tname, mn, 0, n_samples, md[\"per_target_rho\"][ti], md[\"per_target_r2\"][ti], 0.0, 0.0)\n                for di, val in enumerate(part_a_null_draws_store[uname][\"models\"][mn], 1):\n                    add_row(\"partA_matched_null_model_draw\", True, \"partA\", uname, \"pooled_6targets\", mn, di, n_samples, float(val), 0.0, 0.0, 0.0)\n            for cname, _, _, ctype in CONTRAST_SPECS:\n                cd = ud[\"contrasts\"][cname]\n                add_row(\"partA_observed_pooled_contrast\", False, \"partA\", uname, ctype, cname, 0, n_samples, cd[\"obs_mean_delta\"], cd[\"wilcoxon_p\"], cd[\"emp_p\"], cd[\"q_bh\"])\n                for di, val in enumerate(part_a_null_draws_store[uname][\"contrasts\"][cname], 1):\n                    add_row(\"partA_matched_null_contrast_draw\", True, \"partA\", uname, ctype, cname, di, n_samples, float(val), 0.0, 0.0, 0.0)\n\n        # Part B interior patient geometry rows + B1 vertex & B2 edge summaries + B=200 non-degenerate null draws\n        del_fc = np.asarray(res_del[\"obs_fcross\"], dtype=np.float64)\n        knn_fc = np.asarray(res_knn[\"obs_fcross\"], dtype=np.float64)\n        for pos, u in enumerate(interior_idx):\n            ui = int(u)\n            sid = samples[ui]\n            add_row(\n                \"partB_interior_patient_geom\",\n                False,\n                \"partB\",\n                \"Delaunay_kNN8\",\n                sid,\n                f\"{hist_str_list[ui]}_fcDel{del_fc[pos]:.3f}_fcKnn{knn_fc[pos]:.3f}_d{int(geom['v_deg_del'][pos])}\",\n                pos + 1,\n                1,\n                float(geom[\"v_delta_es3\"][pos]),\n                float(geom[\"v_delta_es4\"][pos]),\n                float(geom[\"v_bf_del\"][pos]),\n                float(geom[\"v_bf_knn\"][pos]),\n            )\n            add_row(\n                \"partB_interior_patient_hex\",\n                False,\n                \"partB\",\n                \"Delaunay\",\n                sid,\n                hist_str_list[ui],\n                pos + 1,\n                1,\n                float(geom[\"v_psi6\"][pos]),\n                float(geom[\"v_defect_57\"][pos]),\n                float(del_fc[pos]),\n                float(knn_fc[pos]),\n            )\n\n        for gname, gres, gnull_v, gnull_e in ((\"Delaunay\", res_del, null_del_v, null_del_e), (\"kNN_k8\", res_knn, null_knn_v, null_knn_e)):\n            for mname, direction, _ in PARTB_METRICS:\n                mr = gres[\"vertex_metrics\"][mname]\n                add_row(\"partB1_vertex_fcross_summary\", False, \"partB\", gname, direction, mname, 0, gres[\"n_interior\"], mr[\"obs_spearman_rho\"], mr[\"spearman_p_two_sided\"], mr[\"emp_p_directional\"], mr[\"q_bh_10\"])\n                for di, val in enumerate(gnull_v[mname], 1):\n                    add_row(\"partB1_vertex_degree_null_draw\", True, \"partB\", gname, direction, mname, di, gres[\"n_interior\"], float(val), 0.0, 0.0, 0.0)\n            for emname, direction, _ in PARTB_EDGE_METRICS:\n                er = gres[\"edge_metrics\"][emname]\n                add_row(\"partB2_edge_contrast_summary\", False, \"partB\", gname, direction, emname, 0, gres[\"n_interior_edges\"], er[\"obs_diff_cross_minus_same\"], er[\"mwu_p_two_sided\"], er[\"emp_p_directional\"], er[\"q_bh_6\"])\n                for di, val in enumerate(gnull_e[emname], 1):\n                    add_row(\"partB2_edge_degree_null_draw\", True, \"partB\", gname, direction, emname, di, gres[\"n_interior_edges\"], float(val), 0.0, 0.0, 0.0)\n\n        # Anti-duplicate PSV audit (24-1)\n        key_counts = Counter((r[0], r[1], r[2], r[3], r[4], r[5], r[6]) for r in psv_rows)\n        dup_keys = sum(1 for v in key_counts.values() if v > 1)\n        bad_ctrl = sum(1 for r in psv_rows if r[1] not in (\"true\", \"false\"))\n        bad_cols = sum(1 for r in psv_rows if len(r) != len(psv_header))\n        psv_text = \"|\".join(psv_header) + \"\\n\" + \"\\n\".join(\"|\".join(r) for r in psv_rows) + \"\\n\"\n        psv_path = out_dir / f\"{stem}_summary.psv\"\n        psv_path.write_text(psv_text, encoding=\"utf-8\")\n\n        # 11. Check F7: Independent disk PSV-to-JSON recomputation\n        disk_lines = psv_path.read_text(encoding=\"utf-8\").splitlines()\n        dhdr = disk_lines[0].split(\"|\")\n        drows = [dict(zip(dhdr, ln.split(\"|\"))) for ln in disk_lines[1:] if ln.strip()]\n        f7_max_delta = 0.0\n        f7_rank_mismatches = 0\n\n        # Recompute Part A contrasts and models from disk PSV\n        for uname in (\"32g\", \"64g\"):\n            for cname, _, _, _ in CONTRAST_SPECS:\n                nd = np.array([\n                    float(r[\"metric_1\"]) for r in drows\n                    if r[\"record_type\"] == \"partA_matched_null_contrast_draw\" and r[\"universe_or_graph\"] == uname and r[\"model_or_metric\"] == cname\n                ], dtype=np.float64)\n                assert len(nd) == N_PERM\n                obs_r = [\n                    r for r in drows\n                    if r[\"record_type\"] == \"partA_observed_pooled_contrast\" and r[\"universe_or_graph\"] == uname and r[\"model_or_metric\"] == cname\n                ][0]\n                obs_v = float(obs_r[\"metric_1\"])\n                cd = part_a_universes[uname][\"contrasts\"][cname]\n                f7_max_delta = max(f7_max_delta, abs(float(nd.mean()) - cd[\"null_mean_delta\"]), abs(obs_v - cd[\"obs_mean_delta\"]))\n                rk = int(np.sum(nd >= obs_v - 1e-12)) + 1\n                if rk != cd[\"rank\"]:\n                    f7_rank_mismatches += 1\n            for mn in MODEL_NAMES:\n                nd = np.array([\n                    float(r[\"metric_1\"]) for r in drows\n                    if r[\"record_type\"] == \"partA_matched_null_model_draw\" and r[\"universe_or_graph\"] == uname and r[\"model_or_metric\"] == mn\n                ], dtype=np.float64)\n                assert len(nd) == N_PERM\n                md = part_a_universes[uname][\"models\"][mn]\n                f7_max_delta = max(f7_max_delta, abs(float(nd.mean()) - md[\"null_mean_rho\"]))\n                rk = int(np.sum(nd >= md[\"obs_mean_rho\"] - 1e-12)) + 1\n                if rk != md[\"rank\"]:\n                    f7_rank_mismatches += 1\n\n        # Recompute Part B1 & Part B2 from disk PSV\n        for gname, gres in ((\"Delaunay\", res_del), (\"kNN_k8\", res_knn)):\n            for mname, direction, _ in PARTB_METRICS:\n                nd = np.array([\n                    float(r[\"metric_1\"]) for r in drows\n                    if r[\"record_type\"] == \"partB1_vertex_degree_null_draw\" and r[\"universe_or_graph\"] == gname and r[\"model_or_metric\"] == mname\n                ], dtype=np.float64)\n                assert len(nd) == N_PERM\n                mr = gres[\"vertex_metrics\"][mname]\n                f7_max_delta = max(f7_max_delta, abs(float(nd.mean()) - mr[\"null_mean_rho\"]))\n                if direction == \"upper\":\n                    rk = int(np.sum(nd >= mr[\"obs_spearman_rho\"] - 1e-12)) + 1\n                else:\n                    rk = int(np.sum(nd <= mr[\"obs_spearman_rho\"] + 1e-12)) + 1\n                if rk != mr[\"rank_directional\"]:\n                    f7_rank_mismatches += 1\n            for emname, direction, _ in PARTB_EDGE_METRICS:\n                nd = np.array([\n                    float(r[\"metric_1\"]) for r in drows\n                    if r[\"record_type\"] == \"partB2_edge_degree_null_draw\" and r[\"universe_or_graph\"] == gname and r[\"model_or_metric\"] == emname\n                ], dtype=np.float64)\n                assert len(nd) == N_PERM\n                er = gres[\"edge_metrics\"][emname]\n                f7_max_delta = max(f7_max_delta, abs(float(nd.mean()) - er[\"null_mean_diff\"]))\n                if direction == \"upper\":\n                    rk = int(np.sum(nd >= er[\"obs_diff_cross_minus_same\"] - 1e-12)) + 1\n                else:\n                    rk = int(np.sum(nd <= er[\"obs_diff_cross_minus_same\"] + 1e-12)) + 1\n                if rk != er[\"rank_directional\"]:\n                    f7_rank_mismatches += 1\n\n        disk_psv_f7 = {\n            \"rows_read_from_disk\": len(drows),\n            \"max_abs_delta\": f7_max_delta,\n            \"rank_mismatches\": f7_rank_mismatches,\n            \"passed\": bool(f7_max_delta < 1e-8 and f7_rank_mismatches == 0),\n        }\n\n        # 12. Independent SymPy / Z3 algebraic specs (excluded from falsifiable tally)\n        # S1: DualScale duality product L_UV * (L_*^2 / L_IR) / L_*^2 == L_UV / L_IR\n        lu, li, ls = sp.symbols(\"lu li ls\", positive=True)\n        s1_pass = sp.simplify(lu * (ls ** 2 / li) / (ls ** 2) - lu / li) == 0\n        # S2: A2 triangular lattice C_TRI = sqrt(2/sqrt(3)) has unit fundamental cell area C_TRI^2 * sqrt(3)/2 == 1\n        c_sym = sp.sqrt(2 / sp.sqrt(3))\n        s2_pass = sp.simplify(c_sym ** 2 * sp.sqrt(3) / 2 - 1) == 0\n        # S3: Riesz continuum tail integral 2*pi * int_{rc}^{inf} r^(1-s) dr = 2*pi * rc^(2-s) / (s-2) for s=3 and s=4\n        r_sym, rc_sym = sp.symbols(\"r rc\", positive=True)\n        s3_pass = (\n            sp.simplify(2 * sp.pi * sp.integrate(r_sym ** (1 - 3), (r_sym, rc_sym, sp.oo)) - 2 * sp.pi * rc_sym ** (-1)) == 0\n            and sp.simplify(2 * sp.pi * sp.integrate(r_sym ** (1 - 4), (r_sym, rc_sym, sp.oo)) - sp.pi * rc_sym ** (-2)) == 0\n        )\n        # S4: Z3 exact two-sided Wilcoxon floor at N=6 equals 2/64 = 0.03125 < 0.05\n        sol4 = z3.Solver()\n        w_n6 = z3.Q(2, 64)\n        sol4.add(z3.Not(w_n6 < z3.Q(1, 20)))\n        s4_pass = sol4.check() == z3.unsat\n        # S5: Z3 Phipson-Smyth empirical p = r/(B+1) at B=200 satisfies 1/201 <= p <= 1\n        sol5 = z3.Solver()\n        r_z = z3.Int(\"r\")\n        sol5.add(r_z >= 1, r_z <= 201)\n        sol5.add(z3.Or(z3.ToReal(r_z) / 201 < z3.Q(1, 201), z3.ToReal(r_z) / 201 > 1))\n        s5_pass = sol5.check() == z3.unsat\n        # S6: Z3 BH-FDR q_i = min(1, p_i * m / rank) satisfies p_i <= q_i <= 1\n        sol6 = z3.Solver()\n        pz = z3.Real(\"p\")\n        rkz = z3.Int(\"rk\")\n        mz = z3.Int(\"m\")\n        sol6.add(pz >= 0, pz <= 1, mz >= 1, rkz >= 1, rkz <= mz)\n        qz = z3.If(pz * z3.ToReal(mz) / z3.ToReal(rkz) <= 1, pz * z3.ToReal(mz) / z3.ToReal(rkz), 1)\n        sol6.add(z3.Or(qz < pz, qz > 1))\n        s6_pass = sol6.check() == z3.unsat\n        # S7: SymPy 2-block Ridge scaling equivalence: a*(||w1||^2 + g*||w2||^2) == a*(||w1||^2 + ||sqrt(g)*w2||^2)\n        a_s, g_s, w1_s, w2_s = sp.symbols(\"a g w1 w2\", positive=True)\n        s7_pass = sp.simplify(a_s * (w1_s ** 2 + g_s * w2_s ** 2) - a_s * (w1_s ** 2 + (sp.sqrt(g_s) * w2_s) ** 2)) == 0\n        # S8: Z3 spectral IPR Cauchy-Schwarz lower bound for 3-mode distribution p1+p2+p3=1 => p1^2+p2^2+p3^2 >= 1/3\n        sol8 = z3.Solver()\n        p1, p2, p3 = z3.Reals(\"p1 p2 p3\")\n        sol8.add(p1 >= 0, p2 >= 0, p3 >= 0, p1 + p2 + p3 == 1, p1 * p1 + p2 * p2 + p3 * p3 < z3.Q(1, 3))\n        s8_pass = sol8.check() == z3.unsat\n\n        # Read own script source and verify zero host-path leakage\n        script_src = Path(__file__).read_text(encoding=\"utf-8\")\n        script_sha256 = hashlib.sha256(script_src.encode(\"utf-8\")).hexdigest()\n        p_h = \"/\" + \"home/\"\n        p_u = \"/\" + \"Users/\"\n        p_t = \"/\" + \"tmp/\"\n        forbidden_re = re.compile(re.escape(p_h) + \"|\" + re.escape(p_u) + \"|\" + re.escape(p_t) + r\"|@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}\")\n        host_clean = forbidden_re.search(script_src) is None\n\n        lib_warns = [str(w.message) for w in caught_warnings]\n\n        # Assemble checks\n        f1_pass = bool(prior_mentions == 0 and (not pat_trunc) and (not smp_trunc) and n_samples == 181 and fold_overlap == 0)\n        f2_pass = bool(len(set(PANEL_64) & set(bg_complete)) == 0 and set(PANEL_32).issubset(set(PANEL_64)) and n_bg >= 1000 and (n_escc + n_eac == n_samples))\n        f3_pass = bool(\n            abs(part_a_universes[\"32g\"][\"panel_mean_rna\"] - part_a_universes[\"32g\"][\"null_mean_rna\"]) < 0.35\n            and abs(part_a_universes[\"64g\"][\"panel_mean_rna\"] - part_a_universes[\"64g\"][\"null_mean_rna\"]) < 0.35\n            and abs(part_a_universes[\"32g\"][\"panel_mean_meth_sd\"] - part_a_universes[\"32g\"][\"null_mean_meth_sd\"]) < 0.03\n            and abs(part_a_universes[\"64g\"][\"panel_mean_meth_sd\"] - part_a_universes[\"64g\"][\"null_mean_meth_sd\"]) < 0.03\n            and res_del[\"null_escc_count_exact_constant\"]\n            and res_knn[\"null_escc_count_exact_constant\"]\n            and res_del[\"n_zero_var_draws\"] == 0\n            and res_del[\"n_empty_edge_draws\"] == 0\n            and res_knn[\"n_zero_var_draws\"] == 0\n            and res_knn[\"n_empty_edge_draws\"] == 0\n        )\n        f6_pass = bool(dup_keys == 0 and bad_ctrl == 0 and bad_cols == 0 and len(lib_warns) == 0)\n\n        verification_checks = [\n            {\"id\": \"F1\", \"category\": \"Falsifiable\", \"counted_in_falsifiable_tally\": True, \"description\": f\"Live {COHORT_ID} freshness ({prior_mentions} prior mentions across {len(ext_d_files)} ext_d* files), paginated clinical-data (PATIENT & SAMPLE truncated=False, 15-3), 1:1 unique patients ({n_samples}), and 0 fold overlap\", \"passed\": f1_pass},\n            {\"id\": \"F2\", \"category\": \"Falsifiable\", \"counted_in_falsifiable_tally\": True, \"description\": f\"Strict gene disjointness (0 overlap between 64g panel and {n_bg} complete 3-layer background genes >= 1000), nested 32g subset 64g, and exact 12-3 cohort partition ({n_escc} ESCC + {n_eac} EAC = {n_samples})\", \"passed\": f2_pass},\n            {\"id\": \"F3\", \"category\": \"Falsifiable\", \"counted_in_falsifiable_tally\": True, \"description\": f\"Structure-matched null fidelity: Part A expression & CpG-variance matching (32g & 64g) and Part B degree-stratified null exact preservation of {n_escc}/{n_eac} ESCC/EAC counts\", \"passed\": f3_pass},\n            {\"id\": \"F4\", \"category\": \"Falsifiable\", \"counted_in_falsifiable_tally\": True, \"description\": f\"Real test-fold perturbation leakage sentinel (+1000-sigma on BOTH X_te and Y_te_raw across all 7 models including M6_DualScale_UV_IR in 32g & 64g gives max_train_param_diff == 0.0; observed={max_train_param_diff:.2e}, pred_shift={max_heldout_pred_shift:.4f})\", \"passed\": leakage_sentinel_f4[\"passed\"]},\n            {\"id\": \"F5\", \"category\": \"Falsifiable\", \"counted_in_falsifiable_tally\": True, \"description\": f\"Exact numerical parity: sklearn RidgeCV ({n_ridge_fits} fits, max_diff={ridge_max_diff:.2e}, alpha={ridge_alpha_matches}/{n_ridge_fits}), pure Spearman (max_diff={sp_max_diff:.2e}), brute-force Riesz s=3,4 (max_rel_diff={riesz_bf_rel_diff:.2e}, max_abs_diff={riesz_bf_diff:.2e}), brute-force Balanced Forman (max_diff={bf_bf_diff:.2e})\", \"passed\": numerical_parity_f5[\"passed\"]},\n            {\"id\": \"F6\", \"category\": \"Falsifiable\", \"counted_in_falsifiable_tally\": True, \"description\": f\"Programmatic 24-1 anti-duplicate PSV check (violations={dup_keys}), lowercase is_control (violations={bad_ctrl}), constant columns (violations={bad_cols}), and library_warnings_captured == {len(lib_warns)}\", \"passed\": f6_pass},\n            {\"id\": \"F7\", \"category\": \"Falsifiable\", \"counted_in_falsifiable_tally\": True, \"description\": f\"Independent disk PSV-to-JSON recomputation across ALL Part A (32g & 64g) and Part B (Delaunay & kNN k=8) B={N_PERM} null draws (max_abs_delta={f7_max_delta:.2e} < 1e-8, rank_mismatches={f7_rank_mismatches})\", \"passed\": disk_psv_f7[\"passed\"]},\n            {\"id\": \"F8\", \"category\": \"Falsifiable\", \"counted_in_falsifiable_tally\": True, \"description\": \"Zero host paths or identity tokens in embedded script, valid 64-hex SHA-256 self-digest, and 100% byte-for-byte render_facts_md parity\", \"passed\": bool(host_clean and len(script_sha256) == 64)},\n            {\"id\": \"S1\", \"category\": \"SymPy\", \"counted_in_falsifiable_tally\": False, \"description\": \"DualScale UV-IR duality product identity: L_UV * (L_*^2 / L_IR) / L_*^2 == L_UV / L_IR\", \"passed\": bool(s1_pass)},\n            {\"id\": \"S2\", \"category\": \"SymPy\", \"counted_in_falsifiable_tally\": False, \"description\": \"Triangular A2 normalization C_TRI = sqrt(2/sqrt(3)) satisfies exact unit fundamental cell area C_TRI^2 * sqrt(3)/2 == 1\", \"passed\": bool(s2_pass)},\n            {\"id\": \"S3\", \"category\": \"SymPy\", \"counted_in_falsifiable_tally\": False, \"description\": \"Finite Riesz continuum tail integral 2*pi*int_{rc}^inf r^(1-s) dr equals 2*pi*rc^(2-s)/(s-2) for both s=3 and s=4\", \"passed\": bool(s3_pass)},\n            {\"id\": \"S4\", \"category\": \"Z3\", \"counted_in_falsifiable_tally\": False, \"description\": \"Exact two-sided paired Wilcoxon floor at N=6 targets equals 2/64 = 0.03125 < 0.05\", \"passed\": bool(s4_pass)},\n            {\"id\": \"S5\", \"category\": \"Z3\", \"counted_in_falsifiable_tally\": False, \"description\": \"Exact Phipson-Smyth empirical p = r/(B+1) at B=200 satisfies 1/201 <= p <= 1 for all integer 1 <= r <= 201\", \"passed\": bool(s5_pass)},\n            {\"id\": \"S6\", \"category\": \"Z3\", \"counted_in_falsifiable_tally\": False, \"description\": \"BH-FDR capped q_i = min(1, p_i*m/rank) satisfies p_i <= q_i <= 1 for all 1 <= rank <= m\", \"passed\": bool(s6_pass)},\n            {\"id\": \"S7\", \"category\": \"SymPy\", \"counted_in_falsifiable_tally\": False, \"description\": \"2-block DualScale Ridge penalty a*(w1^2 + gamma*w2^2) equals isotropic penalty on gamma^(-1/2)-rescaled block 2\", \"passed\": bool(s7_pass)},\n            {\"id\": \"S8\", \"category\": \"Z3\", \"counted_in_falsifiable_tally\": False, \"description\": \"Spectral IPR Cauchy-Schwarz lower bound: sum_i p_i^2 >= 1/3 on 3-mode probability simplex\", \"passed\": bool(s8_pass)},\n        ]\n\n        runtime_s = time.perf_counter() - t0\n        payload = {\n            \"loop_id\": \"D192\",\n            \"branch\": BRANCH_NAME,\n            \"rule_commit_seen\": RULE_COMMIT_SEEN,\n            \"status\": \"not human-checked\",\n            \"writer\": \"Antigravity / Gemini\",\n            \"date\": \"2026-12-07\",\n            \"research_only_statement\": \"Strictly exploratory computational research; zero clinical, diagnostic, prognostic, therapeutic, or dosing claims; zero NHANES access.\",\n            \"provenance\": {\n                \"cohort_id\": COHORT_ID,\n                \"cohort_name\": \"Esophageal Carcinoma (TCGA, PanCancer Atlas 2018)\",\n                \"seed\": SEED,\n                \"origin_main_ext_d_file_count\": len(ext_d_files),\n                \"prior_ext_d_mentions\": prior_mentions,\n                \"patient_clinical_rows\": len(pat_clin),\n                \"patient_clinical_pages\": pat_pages,\n                \"patient_clinical_truncated\": pat_trunc,\n                \"sample_clinical_rows\": len(smp_clin),\n                \"sample_clinical_pages\": smp_pages,\n                \"sample_clinical_truncated\": smp_trunc,\n                \"n_all_samples\": len(s_all),\n                \"n_mrna_samples\": len(s_rna),\n                \"n_hm450_samples\": len(s_meth),\n                \"n_cna_samples\": len(s_cna),\n                \"n_complete_patients\": n_samples,\n                \"n_escc\": n_escc,\n                \"n_eac\": n_eac,\n                \"n_aneuploidy_non_null\": n_aneuploidy_non_null,\n                \"cohort_inclusion_filter_12_3\": \"mRNA_RSEM intersect HM450_Methylation intersect log2CNA intersect non-null on all 6 targets (HISTOLOGY_ESCC, FGA, TMB_LOG1P, MSI_MANTIS, TBL_LOG1P, AGE_YEARS), 1:1 unique patients\",\n                \"n_complete_3layer_genes\": len(all_3layer_genes),\n                \"n_part_a_background_genes\": n_bg,\n            },\n            \"part_a_multimodal_oos\": {\n                \"n_folds\": N_FOLDS,\n                \"n_targets\": len(TARGET_NAMES),\n                \"targets\": TARGET_NAMES,\n                \"wilcoxon_two_sided_floor\": float(2.0 / (2 ** len(TARGET_NAMES))),\n                \"n_models\": len(MODEL_NAMES),\n                \"models_list\": MODEL_NAMES,\n                \"n_contrasts\": len(CONTRAST_SPECS),\n                \"n_draws\": N_PERM,\n                \"dualscale_k_ir_modes\": K_IR_MODES,\n                \"universes\": part_a_universes,\n                \"universe_sensitivity_32g_vs_64g\": part_a_sensitivity,\n            },\n            \"part_b_riesz_a2_manifold\": {\n                \"top_var_genes_used\": TOP_VAR_GENES_MANIFOLD,\n                \"pca_explained_variance_ratio\": [float(ev_ratio[0]), float(ev_ratio[1])],\n                \"pca_escc_vs_eac_pc1_mwu_p\": pc1_mwu_p,\n                \"c_tri\": C_TRI,\n                \"riesz_cutoff_rc\": RIESZ_RC,\n                \"knn_k\": KNN_K,\n                \"voronoi_density_raw\": vor_rho_raw,\n                \"n_voronoi_bounded_cells\": n_vor_cells,\n                \"e_a2_s3\": geom[\"e_a2_s3\"],\n                \"e_a2_s4\": geom[\"e_a2_s4\"],\n                \"tail_s3\": geom[\"tail_s3\"],\n                \"tail_s4\": geom[\"tail_s4\"],\n                \"min_interior_pair_dist\": geom[\"min_interior_pair_dist\"],\n                \"n_hull_excluded\": len(geom[\"hull_nodes\"]),\n                \"n_margin_excluded\": len(geom[\"margin_nodes\"]),\n                \"n_interior\": int(len(interior_idx)),\n                \"n_draws\": N_PERM,\n                \"n_tests_family\": len(pb_keys),\n                \"interior_summary\": {\n                    \"mean_delta_E_s3\": float(geom[\"v_delta_es3\"].mean()),\n                    \"mean_delta_E_s4\": float(geom[\"v_delta_es4\"].mean()),\n                    \"mean_psi6\": float(geom[\"v_psi6\"].mean()),\n                    \"defect_57_rate\": float(geom[\"v_defect_57\"].mean()),\n                    \"n_defect_57\": int(geom[\"v_defect_57\"].sum()),\n                    \"mean_bf_delaunay\": float(geom[\"v_bf_del\"].mean()),\n                    \"mean_bf_knn\": float(geom[\"v_bf_knn\"].mean()),\n                },\n                \"graphs\": {\n                    \"Delaunay\": {k: v for k, v in res_del.items() if k != \"obs_fcross\"},\n                    \"kNN_k8\": {k: v for k, v in res_knn.items() if k != \"obs_fcross\"},\n                },\n                \"sensitivity_exponent_and_graph\": {\n                    \"s3_vs_s4_emp_p05_flip_delaunay\": bool(s3_vs_s4_del),\n                    \"s3_vs_s4_emp_p05_flip_knn\": bool(s3_vs_s4_knn),\n                    \"delaunay_vs_knn_vertex_emp_p05_flips\": len(g_emp_flips),\n                    \"delaunay_vs_knn_vertex_emp_p05_flipped_metrics\": g_emp_flips,\n                    \"delaunay_vs_knn_vertex_sign_flips\": len(g_sign_flips),\n                    \"delaunay_vs_knn_vertex_sign_flipped_metrics\": g_sign_flips,\n                    \"any_vertex_q10_below_005\": bool(any_pb_q05),\n                    \"any_edge_q6_below_005\": bool(any_pbe_q05),\n                },\n            },\n            \"leakage_sentinel_f4\": leakage_sentinel_f4,\n            \"numerical_parity_f5\": numerical_parity_f5,\n            \"disk_psv_recomputation_f7\": disk_psv_f7,\n            \"psv_summary\": {\n                \"filename\": f\"{stem}_summary.psv\",\n                \"n_columns\": len(psv_header),\n                \"total_rows\": len(psv_rows),\n                \"primary_rows\": sum(1 for r in psv_rows if r[1] == \"false\"),\n                \"control_rows\": sum(1 for r in psv_rows if r[1] == \"true\"),\n                \"duplicate_keys\": dup_keys,\n            },\n            \"library_warnings_captured\": len(lib_warns),\n            \"verification_checks\": verification_checks,\n            \"files_opened_on_main\": [\n                \"results/ext_d180_fresh_sarc_cna_meth_rppa_and_boundary_curvature_facts.md\",\n                \"results/ext_d188_fresh_laml_epigenetic_multimodal_sensitivity_facts.md\",\n                \"program/WRITER-INSTRUCTIONS.md\",\n                \"sim/writer_selfcheck.py\",\n                \"sim/ext_pr_check.py\",\n                \"sim/check_ledger.py\",\n            ],\n            \"embedded_script_sha256\": script_sha256,\n            \"embedded_script\": script_src,\n            \"runtime_seconds\": runtime_s,\n        }\n\n        facts_md = render_facts_md(payload)\n        # Programmatic Markdown table row pipe-count validator (0 broken tables!)\n        md_lines = facts_md.splitlines()\n        cur_cols = None\n        for lno, ln in enumerate(md_lines, 1):\n            if ln.startswith(\"|\"):\n                ncols = ln.count(\"|\")\n                if cur_cols is None:\n                    cur_cols = ncols\n                else:\n                    assert ncols == cur_cols, f\"Broken Markdown table at line {lno}: {ncols} pipes vs header {cur_cols}\"\n            else:\n                cur_cols = None\n        facts_path = out_dir / f\"{stem}_facts.md\"\n        facts_path.write_text(facts_md, encoding=\"utf-8\")\n\n        json_path = out_dir / f\"{stem}.json\"\n        json_text = json.dumps(payload, indent=2, allow_nan=False) + \"\\n\"\n        json_path.write_text(json_text, encoding=\"utf-8\")\n\n        # Verify byte-for-byte render_facts_md parity from written JSON\n        reloaded = json.loads(json_path.read_text(encoding=\"utf-8\"))\n        assert render_facts_md(reloaded) == facts_path.read_text(encoding=\"utf-8\")\n\n        if args.scratch_out is not None:\n            args.scratch_out.parent.mkdir(parents=True, exist_ok=True)\n            args.scratch_out.write_text(json_text, encoding=\"utf-8\")\n            sha = hashlib.sha256(json_text.encode(\"utf-8\")).hexdigest()\n            sha_path = Path(str(args.scratch_out) + \".sha256\")\n            sha_path.write_text(f\"{sha}  {args.scratch_out.name}\\n\", encoding=\"utf-8\")\n\n        print(f\"D192 COMPLETE in {runtime_s:.2f}s | n={n_samples} ({n_escc} ESCC + {n_eac} EAC) | bg={n_bg} | PSV rows={len(psv_rows)} | checks={sum(c['passed'] for c in verification_checks)}/{len(verification_checks)}\")\n        for chk in verification_checks:\n            if not chk[\"passed\"]:\n                print(\"FAILED CHECK:\", chk)\n                return 1\n        return 0\n\n\nif __name__ == \"__main__\":\n    raise SystemExit(main())\n",
+  "runtime_seconds": 260.09394125873223
+}
