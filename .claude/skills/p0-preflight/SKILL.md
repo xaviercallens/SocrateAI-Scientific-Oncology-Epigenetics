@@ -48,3 +48,5 @@ Time one null and one alternative world **under the load of the real run** befor
   planned size, and apply the frozen decision rule.
 - Report power at the observed effect and at half of it. Example: `sim/cellgemma_replicate_preflight.py`.
 - Choose the metric by preflight before the outcome source is downloaded (LL-20).
+
+Measure one world's peak memory (under a `ulimit -v` cap) and multiply by the number of worker processes before launching; store indices or seeds instead of copies of large arrays (LL-22).
