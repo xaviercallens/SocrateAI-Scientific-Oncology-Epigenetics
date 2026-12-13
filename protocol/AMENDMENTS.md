@@ -3158,3 +3158,12 @@ Rule frozen by `protocol/CELLGEMMA-BLEND-PRIOR-PREREG.md`: w = 0.1, 150 fresh K5
 
 GPU order fixed by the owner on 2026-12-08: HepG2, then Jurkat (#254), then the OrgaCell analyses that wait for them, then the blend test. No two runs share the GPU.
 
+
+## G4: first launch stopped at model load, before any decode; import order fixed (2026-12-13, 10:27 UTC)
+Written by a language model (Claude). No G4 decode exists and no value was read.
+
+- **What happened.** The run launched at 10:24 UTC stopped at 10:26 UTC while loading the model: `AttributeError: module 'numpy' has no attribute '_core'`, raised in `accelerate`. No row was written (0 of 120).
+- **Cause.** `sim/t4_cellgemma_jurkat_g4.py` imported numpy before the frozen Jurkat code put the user's site-packages back on the path (`t4_cellgemma_null.py` does this under `-I`). So the system numpy 1.21 was loaded, while `accelerate` expected the user's numpy 2.2.6.
+- **Fix.** The G4 script now adds the same directory before importing numpy. Nothing else changes. Self-test 7/7 passes, and the script now loads numpy 2.2.6.
+- **Unchanged.** The test, the inputs, the knockdowns, the seeds and the window of the amendment of 10:23 UTC.
+- The frozen copy and the launcher's code pin are replaced with this version, then the run is relaunched.
