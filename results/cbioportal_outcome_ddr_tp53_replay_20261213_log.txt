@@ -1,0 +1,33 @@
+# run log (paths scrubbed; time reported by the shell omitted)
+$ python -I -B sim/cbioportal_outcome_ddr_tp53_replay.py --run DATA_DIR --out results/cbioportal_outcome_ddr_tp53_replay_20261213_result.json
+R1 REPRODUCED
+R2 CONFIRMED CRUDE ONLY, NOT SPECIFIC TO THE DDR LIST
+R3 NOT CONFIRMED
+R4 CONFIRMED
+R5 CONFIRMED
+R6 CONFIRMED
+groups {'ref': 79, 'TP53only': 111, 'DDRonly': 54, 'both': 106}
+
+$ python -I -B sim/cbioportal_outcome_ddr_tp53_posthoc.py DATA_DIR   (post hoc, after the verdicts)
+n DDR+ = 160  TP53+ = 106
+TP53 vs wt among DDR+, unadjusted HR (CI) p: (0.8793645125674175, 0.5798987012759913, 1.3334776302506386, 0.5450514074049831)
+TP53 vs wt among DDR+, adjusted drug+histology+TMB HR (CI) p: (1.3648658886374028, 0.8576899417726892, 2.171949096331684, 0.18940697161037856)
+TMB median, TP53+ vs TP53- among DDR+: 14.4190189078 7.78228285485
+TMB median by class: ref 3.91 TP53only 5.87 DDRonly 7.78 both 14.42
+
+$ python -I -B sim/cbioportal_outcome_ddr_tp53_replay.py --selftest
+  planted-signal feasibility: power at 119 vs 58, HR 1.6 = 0.68; at 60 vs 40 = 0.48; one-sided false positive at HR 1 = 0.030
+PASS Cox (Breslow) equals brute-force partial likelihood maximiser with ties
+PASS planted HR 1.6 recovered within 8% (n=8000)
+PASS log-rank chi2 close to the Cox score test (same data)
+PASS vectorised log-rank U equals the loop version (with ties)
+PASS KM median of 1..10, all events = 5
+PASS threshold reachable: power >= 0.60 at the paper's group sizes with the paper's effect (HR 1.6)
+PASS one-sided false positive rate of the crude test at HR 1 <= 0.04
+PASS permutation false positive rate under no effect near 0.05 (got 0.073)
+PASS planted HR 1.8 (n=1000): permutation p <= 0.05, verdict CONFIRMED
+PASS verdict: HR<1 with p<=0.05 is REFUTED; small groups INCONCLUSIVE; crude only flagged
+PASS selection: NSCLC only, lowest sample id, patients without OS dropped
+PASS registered proxy DDR list has 39 distinct genes, none is TP53
+
+DDR-TP53 REPLAY SELF-TEST: 12/12 pass
