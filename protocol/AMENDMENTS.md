@@ -3142,3 +3142,12 @@ Run once with the rule above.
 Result in `results/cellgemma_g4_preflight_20261213.json`, log in `results/cellgemma_g4_preflight_20261213_log.txt`.
 
 If decode noise is independent, a 5-decode average is expected to beat a 3-decode one. The test measures by how much, on real Jurkat decodes.
+
+<!-- integrated from prefl/cellgemma-blend-prior (not on main) -->
+
+## CellGemma blend as a prior: registration rule (2026-12-08, before any prediction)
+
+Rule frozen by `protocol/CELLGEMMA-BLEND-PRIOR-PREREG.md`: w = 0.1, 150 fresh K562 knockdowns (population excludes the 150 of `obs_60cedad` and the 180 of the confirmatory bank), reference mean = the 180 confirmatory knockdowns, verdict = mean gain in Pearson r >= +0.0035 with the lower end of the 95% bootstrap interval above 0 (10,000 draws, seed 0). Preflight: REGISTRABLE with reservations (power 0.81 at +0.0036, false pass 0.026; planning gain +0.0073 measured on 40 knockdowns already used up). Run only after the HepG2 run has ended and the owner has confirmed the window and the memory floor in words. Not run.
+
+GPU order fixed by the owner on 2026-12-08: HepG2, then Jurkat (#254), then the OrgaCell analyses that wait for them, then the blend test. No two runs share the GPU.
+
