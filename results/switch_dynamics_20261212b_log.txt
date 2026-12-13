@@ -1,0 +1,41 @@
+Switch dynamics, second run with the output-time diagnosis, 2026-12-12. Written by a language model; not reviewed by a human.
+Program: numerics/cvode_switch_dynamics (CVODE/BDF, rusty-SUNDIALS @ 122b6e8), rtol 1e-10, atol 1e-13, t_end 1.0, 200 output times per trajectory,
+output by interpolation (Task::OneStep + get_dky). In silico simulation of model equations; nothing here is about a cell or a patient.
+stdout CSV sha256, identical on two runs: 8746cb82f3c78c545f664bd1dd9808981400bc721c4dcce62edd2c119d75ecad
+
+theta     end_from_low_start (u, m)        end_from_high_start (u, m)       distance   states  min_coord   steps
+1.030000  (0.454544039, 0.072654248)   (0.084233699, 0.536914699)   5.939e-1  2       +2.78e-2   1311
+1.000000  (0.500000000, 0.050000000)   (0.100000000, 0.500000000)   6.021e-1  2       +2.66e-2   1243
+          theta = 1: distance to P_lo 6.206e-17, to P_hi 2.520e-14
+0.970000  (0.527387713, 0.039526885)   (0.128884977, 0.440693294)   5.655e-1  2       +2.53e-2   1261
+0.950000  (0.542420157, 0.034683798)   (0.542420157, 0.034683798)   2.479e-15  1       +2.43e-2   1658
+0.900000  (0.574587236, 0.026171654)   (0.574587236, 0.026171654)   2.234e-16  1       +2.18e-2   1456
+0.850000  (0.602620492, 0.020456323)   (0.602620492, 0.020456323)   3.747e-14  1       +1.90e-2   1383
+0.800000  (0.628482692, 0.016282291)   (0.628482692, 0.016282291)   0.000e0  1       +1.61e-2   1341
+0.750000  (0.653072556, 0.013083036)   (0.653072556, 0.013083036)   3.521e-14  1       +1.31e-2   1311
+0.700000  (0.676877967, 0.010553642)   (0.676877967, 0.010553642)   1.471e-14  1       +1.06e-2   1284
+0.666667  (0.692462169, 0.009146255)   (0.692462169, 0.009146255)   5.753e-14  1       +9.15e-3   1281
+0.600000  (0.723204013, 0.006838601)   (0.723204013, 0.006838601)   2.223e-15  1       +6.84e-3   1277
+0.500000  (0.768791228, 0.004304775)   (0.768791228, 0.004304775)   1.782e-15  1       +4.30e-3   1261
+0.350000  (0.837084129, 0.001887782)   (0.837084129, 0.001887782)   3.664e-15  1       +1.89e-3   1264
+0.200000  (0.906106219, 0.000569876)   (0.906106219, 0.000569876)   1.084e-19  1       +5.70e-4   1281
+CHECKS: all passed (C1 simplex, C2 velocity bounds, C3 witness at theta = 1, C4 uniqueness for theta <= 2/3)
+
+DIAGNOSIS of the failure recorded in results/switch_dynamics_20261212_log.txt (ErrTestFailure at rtol 1e-8 and tighter).
+Diagnostic runs, theta as stated, start (0.90, 0.05), one trajectory each (scratch program, same right-hand side and Jacobian):
+  rtol 1e-6 atol 1e-9 jac true adams false maxord 5 nout 200 geom true theta 1 | ok t_last 1.000e0 h 4.98e-3 q 5 steps 6014 rhs 16121 | u 0.500000001126 m 0.049999999418
+  rtol 1e-8 atol 1e-11 jac true adams false maxord 5 nout 200 geom true theta 1 | ok t_last 1.000e0 h 5.40e-3 q 5 steps 12297 rhs 33896 | u 0.500000000012 m 0.049999999994
+  rtol 1e-10 atol 1e-13 jac true adams false maxord 5 nout 200 geom true theta 1 | Solver(ErrTestFailure) t_last 4.786e-5 h 1.97e-11 q 5 steps 7993 rhs 22016 | u 0.740112829188 m 0.034018196785
+  rtol 1e-10 atol 1e-13 jac false adams false maxord 5 nout 200 geom true theta 1 | Solver(ErrTestFailure) t_last 2.754e-5 h 1.00e-11 q 5 steps 6396 rhs 17936 | u 0.793666232013 m 0.038825865937
+  rtol 1e-10 atol 1e-13 jac true adams false maxord 5 nout 1 geom true theta 1 | ok t_last 1.000e0 h 4.28e-2 q 5 steps 620 rhs 1786 | u 0.500000000000 m 0.050000000000
+  rtol 1e-10 atol 1e-13 jac true adams false maxord 5 nout 10 geom false theta 1 | ok t_last 1.000e0 h 3.00e-2 q 5 steps 678 rhs 1945 | u 0.500000000000 m 0.050000000000
+  rtol 1e-10 atol 1e-13 jac true adams false maxord 2 nout 200 geom true theta 1 | ok t_last 1.000e0 h 3.64e-2 q 2 steps 13942 rhs 41471 | u 0.500000000000 m 0.050000000000
+  rtol 1e-8 atol 1e-11 jac true adams false maxord 5 nout 200 geom true theta 0.8 | ok t_last 1.000e0 h 1.13e-2 q 5 steps 10343 rhs 28232 | u 0.628482691531 m 0.016282291466
+  rtol 1e-8 atol 1e-11 jac true adams false maxord 5 nout 1 geom true theta 0.8 | ok t_last 1.000e0 h 8.69e-2 q 5 steps 339 rhs 943 | u 0.628482691527 m 0.016282291467
+
+Reading: with Task::Normal the number of steps grows with the number of output times (620 steps for 1 output, 8,000 and more for 200),
+and the step size collapses to about 2e-11 before the failure. The solver source (crates/cvode/src/solver.rs, solve_normal) shortens
+the step to land exactly on each output time and rescales the Nordsieck history; the reference CVODE steps past the output time and interpolates.
+With interpolated output (this run) the same problem completes at rtol 1e-10 in about 1,300 steps per pair of trajectories,
+against about 12,000 at rtol 1e-6 with Task::Normal, and ends 6e-17 and 2.5e-14 from the two proved steady states.
+Not done: a patch of the solver itself; a comparison with an independent integrator.
