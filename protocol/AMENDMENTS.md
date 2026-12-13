@@ -3087,9 +3087,18 @@ Written by a language model (Claude). Companion of `protocol/MAIT-ENTEROCOCCUS-R
 
 *Written by a language model (Claude). Not human-checked.* The first launch of `sim/cellgemma_latent_probe.py --embed` (chain `latent_chain.sh`, 2026-12-12T22:15:52Z) stopped at import, **before any model load and before any data was read**: started with `python3 -I`, the script imports numpy from the system (1.21.5) before the user site is added, and the user-site `accelerate` needs numpy 2 (`AttributeError: numpy has no attribute _core`). The ctx3 run did not fail because its module puts the user site on the path first. **Change: the two commands (`--embed`, `--analyse`) start with `python3 -B -u` (no `-I`), so the user site (numpy 2.2.6, torch 2.7.1, accelerate 1.15.0, transformers 5.17.0, all importing: checked on the VM, CPU, no model loaded) is found first.** Script sha256 `2a4483da…` (unchanged), rules file unchanged, frozen copy unchanged, same expected input shas, same output folder (no row written by the failed start). Nothing else is altered; the failed start is kept in `embed.log`. One embed, one analysis, as registered.
 
+## D234 P1 on a third cancer type (breast, `brca_tcga_gdc`) with a frequency-and-length-matched panel null: rules, script and run command fixed before any value is read (2026-12-13)
+Written by a language model (Claude). Not human-checked. Companion of `protocol/D234-P1-THIRD-CANCER-PREREG.md` (committed and pushed before the run; owner merge confirms). Answers instruction 12-5 of `FEEDBACK-REV-2026-12-12-12`. Nothing has run on the cohort.
+- **Rules file:** `protocol/D234-P1-THIRD-CANCER-PREREG.md` sha256 `f2114d3dda023975a73667a6cdf013bf5013b4492c0493544ebbf42e4ed10ef6`.
+- **Script:** `sim/run_d234_p1_third_cancer.py` sha256 `577dc0388a380ed2c309128d786852b85b9d9a1f67aeab9be65e52d654428dd2`; offline self-test 16/16 (synthetic data). Imports `sim/run_d234_phase2.py` unchanged (sha256 `b2d3dd31c1122f42701cd8dc4bb36663aac69a65a974162136c36d1028e7f98b`, checked at start); does not modify the colorectal scripts.
+- **Cohort check (size only):** `brca_tcga_gdc_sequenced` 971 samples, 965 sequenced patients; study id unused elsewhere in the repository.
+- **Rule:** P1 PASS iff one-sided bootstrap p <= 0.05 and 95 % interval above 0 (10,000 draws, seed 20261210234); a FAIL is reported as FAIL. Matched null (B 200, frequency quintile x length tertile cells, lengths from Ensembl REST release 116 canonical translation): descriptive reading at empirical p <= 0.05, "matching weak" flag above 50 % fallback picks.
+- **Run command:** `python3 -I -B sim/run_d234_p1_third_cancer.py --run --out-prefix results/d234_p1_third_cancer_<YYYYMMDD> --checkpoint <scratch>/ckpt.json`, one run, CPU, about 1 hour.
+
 ## 2026-12-13 — Replay of a second recent paper: NRTS signature and MPR, GSE343205 (registered before the run)
 
 *Written by a language model (Claude). Not human-checked.* Rules `protocol/NRTS-REPLAY-PREREG.md` sha256 `af7400cd18785b3e08f510757be8568897cff35889d1dd34f3d80467c49a3b48`; script `sim/nrts_replay.py` sha256 `0531dd58b9602be1ce8cb6fd7e472e7ba954ebac1db5e3f937858eabb142bd0a` (self-test 4/4; input files pinned by sha256 inside the script). One run, one analysis.
+
 
 ## 2026-12-13 — RP1, negative-binomial replay of Birla et al. Fig. 4A (registered before the run)
 
