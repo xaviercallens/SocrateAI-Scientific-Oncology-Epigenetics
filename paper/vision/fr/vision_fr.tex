@@ -1,0 +1,983 @@
+% Article de vision, version française. Brouillon de travail, non publié, non relu par des pairs.
+% Rédigé le 2026-12-13 par un modèle de langage (Claude). Non relu par un humain.
+% Recherche uniquement : aucune affirmation clinique, aucun conseil médical.
+% Chaque nombre est relié à son fichier source dans paper/vision/NUMBERS.md.
+\input{../preamble_common}
+\usepackage[french]{babel}
+\frenchsetup{StandardLists=true}
+\hypersetup{pdftitle={Proposer, vérifier, consigner : une bio-informatique neuro-symbolique vérifiable},
+  pdfauthor={SocrateAI Lab}}
+
+\title{\vspace{-1.2cm}\textbf{Proposer, vérifier, consigner :\\ une bio-informatique neuro-symbolique vérifiable}\\[6pt]
+\large Coupler géométrie, topologie, modèles neuronaux, calcul sur GPU,\\ solveurs, graphes et ontologies,\\
+avec des résultats positifs et négatifs sur le cancer et l'épigénétique}
+\author{SocrateAI Lab (association indépendante à but non lucratif, France)\thanks{Le texte et les
+analyses ont été produits par des modèles de langage (Claude), sous la direction du responsable du
+laboratoire. Ils n'ont pas été évalués par des pairs et aucun humain n'a vérifié cet article. La liste
+des auteurs sera fixée par le responsable avant toute publication.}}
+\date{Brouillon du 13 décembre 2026}
+
+\begin{document}
+\maketitle
+\vspace{-0.6cm}
+\banner{Brouillon de travail, non publié, non relu par des pairs.\\ Recherche uniquement : aucun conseil
+médical.}
+
+\begin{abstract}
+\noindent Les outils puissants rendent faciles les erreurs convaincantes. Un modèle de langage écrit une
+biologie fluide. Un modèle de cellule prédit tous les gènes. Un descripteur topologique dessine une
+belle figure. Rien de cela ne dit si l'énoncé est vrai. Nous décrivons une façon de travailler où les
+modèles neuronaux \emph{proposent}, où les outils symboliques \emph{vérifient}, et où un registre
+public \emph{consigne} l'issue, réussite ou échec. Le cadre a sept couches : les données, un banc de
+tests figé, la connaissance neuronale, la structure (graphes, topologie, ontologie), la dynamique (un
+solveur d'équations différentielles), la preuve formelle (Lean) et le verdict. Nous rapportons ce que
+ce cadre a mesuré en quelques semaines sur des données publiques de cancer et d'épigénétique. Certains
+résultats sont positifs et petits : un modèle de cellule améliore une prédiction de $+0{,}0067$ et
+$+0{,}0086$ en corrélation dans deux lignées. D'autres sont négatifs : la même recette dégrade la
+prédiction dans des cellules T primaires et des cellules souches ; un descripteur topologique n'a pas
+battu une méthode sans topologie en simulation ; un résultat de courbure de graphe tient dans deux
+cohortes colorectales et échoue dans le sein. L'un est formel : 44 théorèmes vérifiés par ordinateur
+sur un interrupteur épigénétique, dont un solveur retrouve ensuite le seuil. Nous avons aussi rejoué
+sept articles récents sur leurs propres données publiques ; certains énoncés tiennent, d'autres non,
+et deux de nos propres règles étaient trop faibles ou mal calibrées, ce que nous disons. Nous
+proposons dix pistes de recherche et invitons les équipes de recherche médicale, les
+bio-informaticiens, les généticiens et les chercheurs en intelligence artificielle à répliquer,
+attaquer et prolonger ce travail. Tout ici a été écrit par des modèles de langage et presque rien n'a
+été relu par un humain. Rien ici n'est un traitement ni un conseil médical.
+\end{abstract}
+
+\section*{Guide de lecture}
+\onesentence{En une phrase.}{Il n'est pas nécessaire de tout lire : le tableau ci-dessous dit quelles
+sections vous concernent.}
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}L{3.3cm}YL{3.4cm}@{}}
+\toprule
+\textbf{Si vous êtes} & \textbf{Ce que vous trouverez} & \textbf{À lire d'abord}\\
+\midrule
+informaticien & comment un test est figé puis rejoué, comment des agents et une boucle de relecture se
+partagent le travail, ce que vérifient le solveur et l'assistant de preuve & sections
+\ref{sec:method}, \ref{sec:layers}, \ref{sec:db}\\
+généticien & l'interrupteur épigénétique, les graphes de co-mutations, les cribles de perturbation,
+les articles rejoués & sections \ref{sec:results}, \ref{sec:replays}, \ref{sec:tracks}\\
+médecin & quels énoncés publiés tiennent sur leurs propres données, ce que rien de ceci ne permet de
+dire d'un patient, quelles données aideraient & sections \ref{sec:replays}, \ref{sec:limits},
+\ref{sec:collab}\\
+spécialiste de l'IA & trois rivaux qu'un modèle doit battre, où un modèle de fondation aide et où il
+nuit, une base «~texte~» qui bat un espace latent & sections \ref{sec:method}, \ref{sec:results},
+\ref{sec:tracks}\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Chaque mot technique est défini à sa première apparition, puis dans le glossaire en fin d'article. Les
+nombres sont donnés avec le fichier dont ils viennent ; la liste complète est dans
+\f{paper/vision/NUMBERS.md}.
+
+% ---------------------------------------------------------------------------
+\section{Le problème : l'erreur convaincante ne coûte plus rien}\label{sec:problem}
+\onesentence{En une phrase.}{Plus un outil est capable, plus il est facile de se tromper de façon
+convaincante ; le contrôle doit donc être construit avant de voir le résultat.}
+
+Trois familles d'outils sont devenues très capables en biologie.
+
+La première est le \textbf{modèle neuronal}. C'est un programme dont le comportement a été appris sur
+des exemples au lieu d'être écrit à la main. Un \emph{modèle de fondation} est un grand modèle
+neuronal entraîné une fois sur un très grand jeu de données, puis réutilisé pour de nombreuses tâches.
+Certains sont entraînés sur du texte, d'autres sur des millions de cellules.
+
+La deuxième est \textbf{la géométrie et la topologie}. Un \emph{graphe} est un ensemble de points
+reliés par des traits ; les points peuvent être des gènes, et un trait peut vouloir dire «~souvent
+mutés chez les mêmes patients~». La \emph{topologie} étudie la forme : morceaux connectés, boucles,
+trous. La \emph{courbure} d'un trait dit s'il est un pont entre deux régions ou s'il vit dans un
+quartier dense.
+
+La troisième est \textbf{la puissance de calcul}. Une carte graphique (GPU) fait tourner un modèle de
+fondation sur des centaines de perturbations en une nuit. Un solveur intègre un système d'équations en
+quelques secondes.
+
+Chaque outil produit des sorties qui ressemblent à des découvertes. Un modèle répond toujours. Un
+graphe a toujours une forme. Un classifieur donne toujours un score. La question est de savoir si la
+sortie fait mieux que ce qu'auraient donné le hasard ou une méthode triviale. En 2011, Venet et ses
+collègues ont montré que la plupart des listes de gènes tirées au hasard sont associées au devenir
+des cancers du sein \cite{venet2011}. Le même piège existe aujourd'hui à tous les niveaux, avec des
+outils bien plus persuasifs.
+
+\textbf{Ce que «~vérifiable~» veut dire ici.} Un résultat est vérifiable quand une autre personne, ou
+un autre programme, peut décider s'il est juste sans faire confiance à son auteur. Dans cet article,
+cela recouvre quatre choses concrètes :
+\begin{enumerate}
+\item la règle qui décide de la réussite a été écrite, et horodatée, avant que le résultat existe ;
+\item le code qui a produit le résultat est identifié par une \emph{empreinte}, une courte signature
+  qui change dès qu'un caractère du fichier change ;
+\item le résultat est comparé à ce que donneraient le hasard et une méthode triviale ;
+\item les énoncés mathématiques sont vérifiés par un assistant de preuve, un programme qui n'accepte
+  une démonstration que si chaque étape est correcte.
+\end{enumerate}
+Vérifiable ne veut pas dire vrai. Un calcul vérifié sur un mauvais modèle reste faux en biologie.
+Cela veut dire que l'erreur, s'il y en a une, peut être trouvée.
+
+% ---------------------------------------------------------------------------
+\section{La méthode en une page}\label{sec:method}
+\onesentence{En une phrase.}{Écrire la règle avant de regarder le résultat, lancer une seule fois,
+comparer à trois rivaux, et publier l'échec exactement comme on publierait la réussite.}
+
+Un test suit six étapes.
+\begin{enumerate}
+\item \textbf{La règle avant le résultat.} La question, la mesure et le seuil chiffré sont écrits
+  dans un fichier de \emph{pré-enregistrement} et déposés dans le dépôt. Exemple : «~le test réussit
+  si le gain vaut au moins $+0{,}0035$ et si l'intervalle à 95~\% reste au-dessus de zéro~».
+\item \textbf{Un script figé.} Le script d'analyse est déposé et son empreinte est notée. Le lanceur
+  refuse d'exécuter un script dont l'empreinte diffère.
+\item \textbf{Un run, une analyse.} Le script est lancé une fois. Le fichier de résultat est lu une
+  fois. Il n'y a pas de «~on relance parce que le résultat déçoit~».
+\item \textbf{Trois rivaux.} Chaque résultat est comparé à trois rivaux (ci-dessous).
+\item \textbf{Les échecs sont publiés.} Un test échoué est consigné avec ses nombres, dans le même
+  format qu'une réussite. La règle n'est jamais assouplie après coup. Ce qui est remarqué après le
+  verdict va sous un titre «~post hoc~» et ne change aucun verdict.
+\item \textbf{La suite.} Le fichier de faits dit ce que le résultat permet de tenter ensuite.
+\end{enumerate}
+
+\textbf{Les trois rivaux.}
+\begin{itemize}
+\item \textbf{Le hasard apparié.} On remplace le vrai objet par un objet tiré au sort qui lui
+  ressemble. Pour une liste de 30 gènes : 10\,000 listes de 30 gènes de même niveau d'expression. Pour
+  la prédiction d'un modèle sur le gène A : sa prédiction pour un autre gène pris au hasard.
+\item \textbf{Le mauvais objet.} On donne au modèle la prédiction faite pour un autre gène. S'il fait
+  aussi bien avec la mauvaise, il ne sait rien de spécifique.
+\item \textbf{Une base sans modèle.} Une méthode simple, sans modèle neuronal : la moyenne de ce qui a
+  été observé, ou le simple texte d'une phrase. C'est le plancher que tout modèle doit dépasser.
+\end{itemize}
+
+Un petit gain compte s'il bat ces trois rivaux. Un grand gain qui ne les bat pas ne compte pas.
+
+Avant d'enregistrer un test, un \emph{contrôle de puissance} simule si le test pourrait seulement
+détecter l'effet attendu. Un test qui ne le peut pas est déclaré «~non enregistrable~» et n'est pas
+lancé.
+
+Deux programmes gardent la comptabilité. \f{sim/check_ledger.py} vérifie le registre des énoncés et
+\f{layers/core/validate.py} vérifie les cases de connaissance des couches du modèle de cancer. Les
+deux doivent afficher \texttt{VERDICT: ACCEPTED} avant qu'un changement soit fusionné.
+
+% ---------------------------------------------------------------------------
+\section{Sept couches, et qui fait quoi}\label{sec:layers}
+\onesentence{En une phrase.}{Sept couches vont des données au verdict ; les couches neuronales
+proposent, les couches symboliques vérifient, et chaque couche porte un contrôle qui peut la faire
+échouer.}
+
+«~Neuro-symbolique~» veut dire que deux familles d'outils travaillent ensemble. Le côté
+\emph{neuronal} apprend sur des données et propose : une prédiction, une représentation, une
+hypothèse. Le côté \emph{symbolique} manipule des objets explicites avec des règles exactes et
+vérifie : une preuve, un graphe de qui a testé quoi, une ontologie (un vocabulaire contrôlé où chaque
+concept a un identifiant unique). Aucun des deux ne remplace une expérience.
+
+La figure~\ref{fig:layers} montre les sept couches, nommées C0 à C6, et le parcours d'un test. Le
+tableau~\ref{tab:layers} donne un exemple concret par couche, pris dans le dépôt.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{fig1_layers_workflow_fr.pdf}
+\caption{À gauche : les sept couches. Le bleu marque la couche neuronale, l'orange les couches
+symboliques. À droite : le parcours d'un test. Des agents (modèles de langage) écrivent la règle,
+figent le script, le lancent une fois et ouvrent une \emph{pull request}. Une session de relecture
+séparée recalcule les nombres à leur source, lance les deux validateurs, puis fusionne ou ajoute des
+corrections écrites. Le responsable humain fixe les questions, autorise les données réservées et les
+longs calculs, relit les demandes marquées pour lui (les agents ne les fusionnent jamais), et décide
+de la publication et des auteurs. Schéma, sans données.}
+\label{fig:layers}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Les sept couches, avec un exemple chacune. Une couche ne peut pas corriger en silence la
+précédente.}
+\label{tab:layers}
+\begin{tabularx}{\textwidth}{@{}L{2.3cm}L{3.5cm}YL{3.3cm}@{}}
+\toprule
+\textbf{Couche} & \textbf{Rôle} & \textbf{Exemple dans le dépôt} & \textbf{Contrôle qui peut la faire
+échouer}\\
+\midrule
+C0 Données & prélèvements publics, perturbations, coupes de tissu, cohortes & la matrice de comptage
+de la série GEO GSE320009 est figée par son empreinte avant que le script de rejeu la lise & une
+empreinte différente arrête le run\\
+C1 Banc figé & tests rejouables à l'identique sur tout modèle & le test du mélange : 150 extinctions,
+la même règle et le même but ($+0{,}0035$) dans K562, les cellules T CD4$^+$ et les iPSC & règle
+écrite avant ; un run ; une analyse\\
+C2 Connaissance neuronale & prédictions et représentations internes d'un modèle & CellGemma prédit
+quels gènes montent ou descendent quand on éteint un gène & hasard apparié, mauvais objet, base sans
+modèle\\
+C3 Structure & graphe de connaissance, ontologie, topologie, géométrie des graphes & OncoGraph
+consigne 37 énoncés sur 24 cohortes et n'appelle «~réplication~» qu'un résultat obtenu sur d'autres
+patients & le hasard de la statistique même que l'on teste\\
+C4 Dynamique & équations avancées dans le temps par un solveur & l'interrupteur de méthylation intégré
+par CVODE pour 14 valeurs du paramètre $\theta$ & quatre contrôles à l'exécution, chacun adossé à un
+énoncé prouvé\\
+C5 Formel & énoncés prouvés en Lean & 44 théorèmes sur l'interrupteur épigénétique ; 79 sur
+l'arithmétique des verdicts & compilation, axiomes standards, aucun \texttt{sorry}\\
+C6 Verdict & registre, intervalle, part du hasard, publication & chaque fichier de faits dit RÉUSSITE
+ou ÉCHEC selon la règle enregistrée & recalcul par la boucle de relecture ; errata écrits\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Comment travaillent les agents.} Presque tout le travail a été fait par des agents, c'est-à-dire
+des modèles de langage qui exécutent une tâche. Un agent \emph{rédacteur} prend une question. Il écrit
+la règle, la dépose, fige le script, le lance une fois et écrit un court fichier de «~faits~» : les
+nombres, les limites, ce qui n'a pas été fait. Il ouvre ensuite une \emph{pull request}, c'est-à-dire
+une proposition de changement du dépôt. Une session de \emph{relecture} séparée, qui n'a pas écrit le
+travail, recalcule les valeurs annoncées à partir des fichiers de résultat, lance les deux
+validateurs, puis fusionne le changement ou ajoute une section «~Corrections après relecture~». Les
+erreurs sont corrigées par écrit ; l'histoire n'est pas réécrite.
+
+\textbf{Ce qui reste au responsable humain.} Il choisit les questions et leur ordre, autorise tout
+usage de données réservées et tout long calcul sur GPU, lit les demandes marquées «~Owner Review~», et
+décide de ce qui est publié et sous quels noms. Un agent ne peut pas se donner ces permissions.
+
+\textbf{Une limite de ce montage.} Le rédacteur et le relecteur sont des instances de la même famille
+de modèles. Ils partagent leur entraînement et leurs angles morts. Leur accord vaut moins que celui de
+deux personnes indépendantes. C'est pourquoi la section~\ref{sec:collab} demande une relecture
+extérieure.
+
+% ---------------------------------------------------------------------------
+\section{Ce qui a été mesuré}\label{sec:results}
+\onesentence{En une phrase.}{Les gains sont réels mais petits, les échecs instruisent autant que les
+réussites, et les seuls résultats certains sont les résultats mathématiques.}
+
+Le tableau~\ref{tab:results} liste les principaux résultats, positifs et négatifs ensemble. La
+figure~\ref{fig:forest} montre les gains enregistrés avec leurs intervalles. Les sous-sections
+expliquent chaque famille en mots simples.
+
+{\small
+\begin{longtable}{@{}L{3.1cm}L{3.4cm}L{3.7cm}L{1.8cm}L{2.5cm}@{}}
+\caption{Principaux résultats. «~Intervalle~» désigne un intervalle bootstrap à 95~\%. RÉUSSITE et
+ÉCHEC renvoient à la règle enregistrée avant le run. Les fichiers sont sous \texttt{results/}, sauf
+mention d'un autre dossier.}\label{tab:results}\\
+\toprule
+\textbf{Résultat} & \textbf{Nombre} & \textbf{Rival} & \textbf{Verdict} & \textbf{Fichier}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Résultat} & \textbf{Nombre} & \textbf{Rival} & \textbf{Verdict} & \textbf{Fichier}\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Mélange CellGemma, lignée K562 & gain $+0{,}0067$ en $r$ de Pearson, intervalle $[+0{,}0039 ;
++0{,}0095]$ & moyenne observée seule (but $+0{,}0035$) ; des a priori de gènes au hasard donnent
+$+0{,}0017$, $p = 0{,}005$ & RÉUSSITE, petite & \f{cellgemma_blend_prior_20261210_facts.md}\\
+Mélange CellGemma, lignée Jurkat & $+0{,}0086$, intervalle $[+0{,}0056 ; +0{,}0118]$ & mélange avec la
+prédiction d'un autre gène : $-0{,}0011$ & RÉUSSITE (sorties déjà vues) &
+\f{cellgemma_blend_secondary_jurkat_first_run_20261210_facts.md}\\
+Mélange CellGemma, cellules T CD4$^+$ primaires & $-0{,}0069$, intervalle $[-0{,}0110 ; -0{,}0027]$ &
+un autre gène pris au hasard donne $-0{,}0070$ ($p = 0{,}43$) & ÉCHEC : pire que la moyenne &
+\f{cellgemma_cd4_blend_20261211_facts.md}\\
+Mélange CellGemma, iPSC & $-0{,}0093$, intervalle $[-0{,}0140 ; -0{,}0044]$ & un autre gène pris au
+hasard donne $-0{,}0146$ ($p = 0{,}005$) & ÉCHEC : mieux que le hasard, pire que la moyenne &
+\f{cellgemma_ipsc_blend_20261212_facts.md}\\
+Mélange CellGemma, iPSC, trois contextes & $-0{,}0358$, intervalle $[-0{,}0488 ; -0{,}0219]$ & le
+poids choisi sur une moitié de validation vaut 0 & ÉCHEC ; la garde ne nuit pas &
+\f{cellgemma_ipsc_ctx3_20261212_facts.md}\\
+Sonde latente, 392 gènes & $\rho$ de Spearman $= +0{,}0458$, intervalle $[+0{,}0316 ; +0{,}0641]$,
+$p = 0{,}001$ & vecteurs aléatoires $0{,}0003$ ; texte de la même phrase, sans modèle : $0{,}0937$ &
+RÉUSSITE contre le hasard ; moitié de la base texte & \f{cellgemma_latent_probe_20261213_facts.md}\\
+Topologie en simulation & puissance $0{,}07$ à $0{,}27$ (effet de module) ; $0{,}74$ (effet de
+boucle) & base sans topologie : $0{,}88$ ; $0{,}72$ & barrière non franchie & \f{README.md} (racine
+du dépôt)\\
+Coupe par courbure, côlon-rectum, SYSUCC (1\,015 patients) & différence $+0{,}343$, intervalle
+$[+0{,}227 ; +0{,}442]$ & 200 panels aléatoires appariés : $p = 0{,}015$ & RÉUSSITE, et au-dessus des
+panels aléatoires & \f{d234_colorectal_replication_20261212_facts.md},
+\f{d234_p1_panel_null_20261212_facts.md}\\
+Coupe par courbure, côlon-rectum, TCGA (534) & $+0{,}034$, intervalle $[+0{,}004 ; +0{,}118]$ & 200
+panels aléatoires appariés : $p = 0{,}060$ & RÉUSSITE, non distinguable des panels aléatoires & les
+deux mêmes fichiers\\
+Coupe par courbure, sein, TCGA (965) & $0{,}000$, intervalle $[0{,}000 ; 0{,}000]$ & 200 panels
+aléatoires appariés : $p = 0{,}70$ & ÉCHEC & \f{d234_p1_third_cancer_20261213_facts.md}\\
+Interrupteur épigénétique, preuves & 44 théorèmes, aucun \texttt{sorry} & le noyau de Lean & prouvé &
+\f{lean/Methylation*.lean}, \f{lean/ToySwitch.lean}\\
+Interrupteur épigénétique, seuils exacts & $\theta \approx 0{,}9574$ et $1{,}0372$ & arithmétique
+exacte avec encadrements & établi (calculé) & \f{threshold_log.txt}\\
+Interrupteur épigénétique, solveur & deux états finaux à $\theta = 1{,}03$ ; $1{,}00$ ; $0{,}97$ ; un
+seul à $0{,}95$ et en dessous & les deux seuils ci-dessus ; quatre contrôles à l'exécution &
+cohérent ; contrôles passés & \f{switch_dynamics_20261212_log.txt}\\
+OrgaGemma v4, sites de métastase & gain $+0{,}042$ d'AUROC, intervalle $[+0{,}035 ; +0{,}049]$ &
+tumeur primaire seule (but $+0{,}01$) & RÉUSSITE, validation interne &
+\f{orgagemma_v4_subtype_20261208_facts.md}\\
+OrgaGemma v5 & $+0{,}029$, intervalle $[+0{,}020 ; +0{,}039]$ & la base v4 ; 65 gènes choisis
+ajoutent $+0{,}0055$, intervalle $[-0{,}0039 ; +0{,}0150]$ & RÉUSSITE ; les gènes choisis n'ajoutent
+rien de mesurable & \f{orgagemma_v5_holdout_d235_20261210_facts.md}\\
+Sept rejeux d'articles & voir la section~\ref{sec:replays} & panels aléatoires appariés, permutation
+des étiquettes, bases simples & mitigé & fichiers de faits sur \texttt{main} et sur cinq branches\\
+\end{longtable}}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{fig2_registered_gains_fr.pdf}
+\caption{Gains enregistrés avec leur intervalle bootstrap à 95~\%, réussites et échecs ensemble.
+Chaque panneau a son unité et son axe ; le trait gris vertical est zéro. Rond bleu : le test réussit
+sa règle enregistrée. Carré orange évidé : il échoue. Le losange gris est la base texte, une référence
+sans intervalle. Les valeurs sont lues dans les fichiers de résultat par
+\protect\path{paper/vision/figures/make_figures.py}.}
+\label{fig:forest}
+\end{figure}
+
+\subsection{Un modèle de cellule qui sait un peu, là où il a probablement vu les données}
+\emph{CellGemma} est un modèle de fondation publié par Google et entraîné sur des cellules uniques. On
+lui décrit un type de cellule et une perturbation, par exemple «~on éteint le gène X~». Il répond par
+la liste des gènes qui devraient monter ou descendre. Nous l'avons fait tourner sur une carte
+graphique T4.
+
+Les mesures de référence sont des cribles \emph{Perturb-seq} : des expériences publiques où l'on
+éteint un gène à la fois (une \emph{extinction}, ou \emph{knockdown}) dans des milliers de cellules,
+puis où l'on mesure tous les autres gènes \cite{replogle2022}.
+
+Le test est simple. On prend l'effet moyen observé sur 180 autres extinctions. C'est la base sans
+modèle. Puis on la mélange avec la prédiction du modèle, avec un poids de 0,1 fixé d'avance. Le
+mélange ressemble-t-il plus à l'effet mesuré que la moyenne seule ? La mesure est la corrélation de
+Pearson $r$, moyennée sur 150 extinctions.
+
+Dans la lignée de leucémie K562, le mélange gagne $+0{,}0067$. Dans la lignée de cellules T Jurkat,
+il gagne $+0{,}0086$, et mélanger la prédiction d'un \emph{autre} gène ne donne rien ($-0{,}0011$).
+Le modèle porte donc un peu d'information propre au gène éteint. Les deux cribles étaient
+probablement dans les données d'entraînement du modèle : il peut s'agir de mémoire plus que de
+généralisation.
+
+Dans des cellules T CD4$^+$ humaines primaires, prélevées chez des donneurs, la même recette
+\emph{dégrade} la prédiction : $-0{,}0069$. Un autre gène pris au hasard fait aussi bien que le bon.
+Dans des cellules souches pluripotentes induites (iPSC), le mélange est aussi moins bon,
+$-0{,}0093$ ; là, le modèle bat un gène pris au hasard, mais pas la moyenne observée. Trois contextes
+de contrôle au lieu d'un n'y changent rien ($-0{,}0358$ au poids 0,2). Quand le poids est choisi sur
+une moitié de validation, il vaut 0 : la garde éteint le modèle, et rien n'est perdu.
+
+Nous avons cherché une cause technique. Écarter les réponses tronquées n'a presque rien changé
+($-0{,}0006$ dans les CD4$^+$, intervalle $[-0{,}0021 ; +0{,}0009]$ ;
+\f{results/guard_replay_20261213_facts.md}). D'autres décodeurs n'ont pas pu être évalués à cause
+d'une erreur logicielle, consignée comme «~sans résultat~».
+
+\textbf{Ce que cela dit.} La connaissance du modèle est réelle, mais plus faible qu'une simple
+moyenne observée dès qu'on sort des cellules qu'il a probablement vues. C'est une mesure du point de
+départ. Les mêmes tests figés pourront être rejoués à l'identique sur le modèle suivant.
+
+\subsection{Un espace latent battu par le simple texte}
+Quand un modèle lit une phrase, il la transforme en une longue liste de nombres. Cette liste est une
+position dans l'\emph{espace latent} du modèle, sa carte intérieure. Nous avons extrait cette
+position pour 392 gènes et posé la question : deux gènes proches sur la carte ont-ils des effets
+mesurés proches quand on les éteint ?
+
+Oui, mieux que le hasard, au dernier niveau du modèle : corrélation de rang de Spearman
+$\rho = +0{,}0458$ sur 76\,636 paires de gènes, contre $0{,}0003$ pour des vecteurs aléatoires. Mais
+une méthode sans aucun modèle, qui compare seulement les fragments de trois lettres des deux phrases,
+atteint $0{,}0937$. La carte du modèle suit la biologie deux fois moins bien que les mots qu'on lui a
+donnés. La règle enregistrée («~mieux que le hasard~») est satisfaite ; la conclusion utile est que
+\textbf{le texte doit être le rival} dans tout test d'un espace latent.
+
+\subsection{Une topologie qui n'a pas battu une méthode simple}
+L'\emph{homologie persistante} compte les boucles et les trous d'un nuage de points à toutes les
+échelles. Notre première étude avait posé une barrière : avant de toucher à des données réelles,
+montrer une situation simulée où un descripteur topologique détecte un effet mieux qu'une méthode
+sans topologie. La barrière n'a pas été franchie. Avec des comptages réalistes, les descripteurs
+topologiques atteignent une puissance de $0{,}07$ à $0{,}27$ là où la méthode simple atteint
+$0{,}88$ ; sur les effets de boucle, $0{,}74$ contre $0{,}72$. Un avantage annoncé dans une version
+antérieure venait d'un défaut du simulateur et a été retiré par écrit. La stabilité de la
+construction sous-jacente est prouvée en Lean \cite{lean4,mathlib} ; c'est un énoncé sur l'outil, pas
+sur les tumeurs.
+
+\subsection{Une géométrie des co-mutations : tient dans le côlon, échoue dans le sein}
+Dans les tumeurs colorectales, certains gènes sont souvent mutés ensemble. Nous avons construit le
+graphe de ces co-mutations pour les 30 gènes le plus souvent mutés, sur une moitié des patients. Nous
+avons ensuite retiré trois traits, choisis soit par leur courbure \cite{ollivier2009}, soit par une
+mesure classique, la centralité d'intermédiarité, et mesuré sur l'autre moitié de combien la
+connectivité du graphe chutait.
+
+Couper selon la courbure fragmente davantage. C'était un indice dans une première cohorte. La règle a
+alors été écrite, et le test a réussi dans deux cohortes indépendantes : $+0{,}343$ chez 1\,015
+patients (SYSUCC) et $+0{,}034$ chez 534 patients (TCGA).
+
+Nous avons ensuite posé la question du hasard apparié : notre panel de 30 gènes fait-il mieux que 200
+panels de 30 gènes tirés au sort, de même fréquence de mutation ? La figure~\ref{fig:panels} donne la
+réponse. Dans SYSUCC, oui ($p = 0{,}015$). Dans TCGA, non ($p = 0{,}060$) : la réussite y est une
+propriété générale de ce type de graphe, pas la preuve que les gènes choisis comptent. Dans le cancer
+du sein (965 patientes), le test échoue franchement : la différence vaut exactement 0, parce
+qu'aucun des traits choisis sur une moitié n'existe dans l'autre. Les tumeurs du sein portent moins
+de mutations, et le graphe est trop clairsemé pour que le test ait une prise.
+
+\textbf{Ce que cela dit.} Pour l'instant, la propriété appartient aux cohortes colorectales. C'est un
+énoncé sur la structure d'un graphe. Il ne dit rien de la survie ni d'un traitement.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{fig3_matched_random_panels_fr.pdf}
+\caption{Une signature publiée ou un panel retenu (bleu) face à des panels aléatoires appariés
+(gris). En haut : la signature neurale de Wang et coll.\ \cite{wang2026} face à 10\,000 panels
+aléatoires de 30 gènes ; seuls la moyenne, un écart-type de part et d'autre (barre grise) et le 95\ieme{}
+centile du hasard ont été conservés. En dessous : le panel de co-mutations dans trois cohortes, chaque
+point gris étant l'un des 200 panels aléatoires. Même échelle horizontale pour les trois cohortes.
+Sources : \protect\path{results/nrts_replay_20261213_result.json},
+\protect\path{results/d234_p1_panel_null_20261212_result.json},
+\protect\path{results/d234_p1_third_cancer_20261213_result.json}.}
+\label{fig:panels}
+\end{figure}
+
+\subsection{Un interrupteur épigénétique : prouvé, puis simulé}
+Une cellule garde son identité grâce à des marques posées sur son ADN. La marque la mieux étudiée est
+la \emph{méthylation} : là où elle est dense, un gène est en général éteint. L'\emph{épigénétique}
+est l'étude de ces marques.
+
+Nous avons étudié un modèle mathématique simple, où chaque morceau d'ADN a trois états : méthylé, non
+méthylé, ou entre les deux. Des enzymes écrivent les marques ; d'autres les effacent. Les marques
+existantes en attirent de nouvelles, comme une rumeur qui se renforce. Un facteur $\theta$ multiplie
+les quatre vitesses d'écriture : $\theta < 1$ veut dire que les enzymes d'écriture sont affaiblies.
+
+Quand le recrutement est assez fort, le modèle a deux états stables : presque tout marqué, ou presque
+rien. C'est un interrupteur doté d'une mémoire. Sous un seuil, l'un des deux états disparaît et la
+mémoire est perdue.
+
+Trois couches se rejoignent sur cet objet. \textbf{Couche formelle :} 44 théorèmes sur le modèle sont
+prouvés en Lean~4 \cite{lean4,mathlib}, sans aucun trou dans les preuves. \textbf{Calcul exact :} le
+nombre d'états stationnaires change à $\theta \approx 0{,}9574$ et $\theta \approx 1{,}0372$.
+\textbf{Dynamique :} un portage en Rust du solveur CVODE de SUNDIALS \cite{sundials} intègre les
+équations depuis deux départs opposés. Il trouve deux états finaux à $\theta = 1{,}03$, $1{,}00$ et
+$0{,}97$, et un seul à $0{,}95$ et aux dix valeurs plus basses essayées
+(figure~\ref{fig:switch}). Quatre contrôles à l'exécution, chacun adossé à un énoncé Lean, passent.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.94\textwidth]{fig4_epigenetic_switch_fr.pdf}
+\caption{L'interrupteur épigénétique en simulation. En haut : nombre d'états finaux distincts
+atteints depuis deux départs opposés, pour 14 valeurs du facteur $\theta$. En bas : la fraction
+méthylée à la fin de chaque simulation. Les deux courbes se confondent hors de la fenêtre colorée,
+bornée par les deux seuils exacts. Simulation in silico des équations du modèle, avec des constantes
+choisies pour l'arithmétique exacte et non pour leur réalisme. Sources :
+\protect\path{results/switch_dynamics_20261212_log.txt}, \protect\path{results/threshold_log.txt}.}
+\label{fig:switch}
+\end{figure}
+
+\textbf{Une limite trouvée sur le solveur.} À une tolérance relative de $10^{-8}$ et plus serrée, la
+première version du programme s'arrêtait sur une erreur du solveur. Le diagnostic : le portage
+raccourcit son pas pour tomber sur chaque temps de sortie. Avec une sortie par interpolation, le même
+problème va au bout à $10^{-10}$ (\f{results/switch_dynamics_20261212b_log.txt}). Le solveur lui-même
+n'est pas corrigé, et aucun intégrateur indépendant n'a servi de comparaison.
+
+\textbf{Ce que cela suggère, avec prudence.} Dans ce modèle, une petite perte d'efficacité d'écriture
+suffit à effacer la mémoire, sans aucune mutation. C'est une prédiction qualitative de ces équations.
+Elle n'a été comparée à aucune mesure. Le module Lean sur l'invariance ne prouve \emph{pas} que le
+domaine est invariant sous le flot ; cette étape est prise dans la littérature.
+
+\subsection{Prévoir les sites de métastase : un gain modeste, et ce qui le porte}
+\emph{OrgaGemma} cherche à prévoir où un cancer s'étend à partir des mutations de la tumeur, dans la
+cohorte publique MSK-MET \cite{nguyen2022}. La mesure est l'AUROC : la probabilité que le score
+classe un patient ayant une métastase à un site donné au-dessus d'un patient qui n'en a pas ; 0,5
+correspond au hasard. Le modèle a été ajusté sur 10\,655 patients et testé sur 4\,675 patients tenus
+à l'écart.
+
+La version 4 ajoute le sous-type tumoral et gagne $+0{,}042$ à type de tumeur primaire fixé. La
+version 5 ajoute trois mesures d'instabilité génomique et gagne encore $+0{,}029$. Un contrôle
+secondaire tempère : ajouter 65 gènes choisis n'apporte rien de mesurable ($+0{,}0055$, intervalle à
+cheval sur zéro). Le gain est porté par l'instabilité, pas par les gènes que nous avions choisis. Une
+AUROC proche de 0,57 est loin d'une prédiction individuelle utilisable, et la validation est interne
+à un seul centre.
+
+% ---------------------------------------------------------------------------
+\section{Sept articles récents, rejoués}\label{sec:replays}
+\onesentence{En une phrase.}{Rejouer un énoncé publié sur les données publiques de ses auteurs prend
+de quelques minutes à quelques heures et donne le plus souvent une réponse nette, y compris la
+réponse «~notre propre règle était mal construite~».}
+
+Un \emph{rejeu} prend une phrase d'un article publié, la traduit en règle chiffrée, dépose la règle
+et le script, puis lance le script une fois sur les données déposées par les auteurs. Un rejeu
+vérifie qu'un article est cohérent avec ses propres données. Il ne montre pas que l'énoncé est vrai
+chez d'autres patients. Ce n'est pas une accusation : la plupart des écarts viennent de descriptions
+qui ne permettent pas de retrouver l'analyse exacte.
+
+\subsection{Deux rejeux antérieurs}
+\textbf{Bactéries, MR1 et cellules MAIT} \cite{birla2026}. L'article rapporte que certaines bactéries
+du genre \emph{Enterococcus}, trouvées dans des tumeurs du poumon, augmentent la présence en surface
+de la molécule MR1, qui active une famille de cellules immunitaires (les cellules MAIT). Sur les
+comptages déposés : cinq gènes nommés montent bien avec \emph{Enterococcus faecalis} par rapport à
+\emph{E.~coli} (en moyenne $+1{,}50$ et $+1{,}28$ en $\log_2$, $p = 0{,}0001$ contre des gènes au
+hasard de même expression) : \textbf{confirmé}. La phrase «~l'ARN messager de MR1 n'est pas
+affecté~» ne tient pas à la lettre : il baisse d'environ 27~\% (variation de $-0{,}454$ en $\log_2$,
+$p$ ajusté $= 1{,}0 \times 10^{-5}$). Cela ne contredit pas l'idée centrale de l'article, selon
+laquelle la protéine monte en surface sans que le gène soit davantage lu. Un premier rejeu, avec un
+test faible, ne trouvait aucun gène changé ; un second, avec un modèle de comptage du type de celui
+des auteurs, en trouve 98. La leçon : un rejeu doit utiliser un test au moins aussi puissant que
+celui de l'article. (\f{results/mait_enterococcus_replay_20261212_facts.md},
+\f{results/mait_nb_replay_20261213_facts.md}.)
+
+\textbf{Une signature neurale dans le cancer du poumon} \cite{wang2026}. Une liste de 30 gènes liés
+aux nerfs marquerait les patients qui répondent moins bien au traitement donné avant la chirurgie.
+Face à 10\,000 listes de 30 gènes tirées au hasard, de même profil d'expression, la signature sépare
+les répondeurs avec une AUC de $0{,}741$ ; les listes au hasard donnent $0{,}530$ en moyenne, et une
+part de $0{,}0004$ seulement fait aussi bien (figure~\ref{fig:panels}, en haut) :
+\textbf{spécifique}. Un écart a été relevé : l'article parle de prélèvements faits après le
+traitement, le dépôt public de biopsies faites avant. Cela change le sens de l'énoncé ; c'est une
+question à poser aux auteurs. (\f{results/nrts_replay_20261213_facts.md}.)
+
+\subsection{Cinq autres articles, rejoués}
+Cinq agents indépendants ont chacun cherché un article récent sur un thème, avec des données
+publiques assez petites pour être traitées, et l'ont rejoué. Chaque fois, la règle et le script ont
+été déposés et poussés avant qu'aucune valeur soit lue, et le script a été lancé une fois. Le
+tableau~\ref{tab:replays} rapporte chaque verdict tel que l'agent l'a rendu. Les cinq branches
+\textbf{ne sont pas fusionnées} : leurs \emph{pull requests} sont ouvertes pour relecture par le
+responsable. Les nombres ont été relus dans chaque fichier de faits, sur sa branche.
+
+{\small
+\begin{longtable}{@{}L{3.0cm}L{3.9cm}L{4.1cm}L{3.7cm}@{}}
+\caption{Cinq rejeux du 13 décembre 2026. Les verdicts sont ceux des fichiers de faits. Les noms de
+branche commencent par \texttt{replay/} ; chaque fichier de faits est sous \texttt{results/} sur sa
+branche.}\label{tab:replays}\\
+\toprule
+\textbf{Article et données} & \textbf{Énoncé testé} & \textbf{Nos nombres} & \textbf{Verdict}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Article et données} & \textbf{Énoncé testé} & \textbf{Nos nombres} & \textbf{Verdict}\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Yang et coll.\ 2026 \cite{yang2026} ; GEO GSE281562 ; 76 patients étiquetés &
+R1 : l'expression seule ne distingue pas les répondeurs à l'azacitidine &
+AUC en validation croisée $0{,}48$ ; hasard par permutation : moyenne $0{,}50$, 95\ieme{} centile
+$0{,}64$ ; $p = 0{,}58$ & CONFIRMÉ\\
+ & R2 : seulement 25 gènes différentiels & 18 gènes sur 13\,281 testés & CONFIRMÉ\\
+ & R3 : moins d'inflammation chez les répondeurs & probabilité $0{,}606$ ; permutation des étiquettes
+$p = 0{,}067$ ; panels aléatoires appariés $0{,}0001$ & NON CONFIRMÉ (même sens que l'article,
+n'atteint pas le seuil ; ce n'est pas une réfutation)\\
+\emph{Branche} \path{epigenetic-therapy-2026-12}, pull request 459 & \multicolumn{3}{L{12.5cm}}{Le
+résultat central de l'article (la méthylation prédit la réponse, AUC 0,82) \textbf{n'a pas été
+testé} : l'archive de méthylation pèse 20 Go, au-delà de la limite fixée. Un contrôle par signal
+ajouté montre que notre classifieur voit un signal fort et manque un signal modéré.}\\
+\midrule
+Baruch et coll.\ 2025 \cite{baruch2025} ; GEO GSE289743 ; 17 échantillons avant traitement, 5
+non-répondeurs &
+R1 : une signature de lésion nerveuse est enrichie chez les non-répondeurs à l'anti-PD-1
+(FDR $< 0{,}01$) &
+score d'enrichissement $0{,}721$ ; aucun des 10\,000 panels appariés ne l'atteint
+($p = 0{,}0001$) ; 3 des 3\,003 répartitions des étiquettes entre patients y arrivent
+($p = 0{,}0010$) & CONFIRMÉ (et «~aussi fort qu'annoncé~» : les deux $p \leq 0{,}01$)\\
+ & Témoin positif, qui n'est pas un énoncé de l'article : un profil de 18 gènes des cellules T
+\cite{ayers2017} & score d'enrichissement $0{,}561$ ; $p = 0{,}016$ contre les panels appariés ;
+$p = 0{,}256$ contre la permutation des patients & Retrouvé contre les panels aléatoires seulement\\
+\emph{Branche} \path{immunotherapy-signature-pni-2026-12}, pull request 458 &
+\multicolumn{3}{L{12.5cm}}{Seuls 31 des 44 gènes listés ont pu être testés. Très petit échantillon.
+Les cohortes externes de l'article n'ont pas été rejouées.}\\
+\midrule
+Silver et coll.\ 2026 \cite{silver2026} ; GEO GSE307471 ; lignées exposées à deux bactéries &
+R1 : les changements induits sont «~conservés entre les deux bactéries~» &
+corrélation $0{,}185$ avec des témoins séparés ; $0{,}519$ avec le témoin partagé &
+NON CONFIRMÉ par notre règle ; ce n'est pas une réfutation. Le contrôle post hoc a montré que le
+seuil de $0{,}50$ était hors d'atteinte avec deux réplicats : la règle était mal calibrée.\\
+ & R2 : neuf gènes qui attirent les neutrophiles sont parmi les plus induits & moyenne du panel
+$+1{,}82$ en $\log_2$ ; panels aléatoires au plus $+0{,}44$ ; part $0{,}0001$ ; 9 gènes sur 9 dans le
+1~\% supérieur & CONFIRMÉ\\
+ & R3 : de même dans des cellules de souris, «~reflétant fortement~» les lignées humaines & panel
+$+2{,}84$ et $+2{,}74$ ; corrélation homme-souris $0{,}413$ & PARTIEL : induction par les deux
+bactéries CONFIRMÉE ; ressemblance à l'échelle du génome MODÉRÉE, donc le mot «~fortement~» n'est pas
+soutenu à cette échelle sous notre seuil.\\
+\emph{Branche} \path{tumour-microbiome-2026-12}, pull request 454 & \multicolumn{3}{L{12.5cm}}{L'énoncé
+clinique du titre (bactéries et résistance à l'immunothérapie) repose sur des données à accès
+contrôlé et \textbf{n'a pas été testé}.}\\
+\midrule
+Tornesello et coll.\ 2026 \cite{tornesello2026} ; cBioPortal, deux cohortes de cancer de la vessie
+(1\,173 et 184 patients dans notre sélection) &
+R1 : effectifs des quatre groupes de mutation & parts à moins de 2,4 points de celles de l'article &
+REPRODUIT APPROXIMATIVEMENT (pas à l'unité)\\
+ & R2 : les mutations du promoteur de TERT et de TP53 sont significativement associées & rapport de
+cotes brut $1{,}28$ ; à charge mutationnelle fixée, permutation $p = 0{,}138$ & CONFIRMÉ EN BRUT, NON
+SÉPARABLE DE LA CHARGE MUTATIONNELLE\\
+ & R3 : validé dans une seconde cohorte & rapport de cotes brut $1{,}99$ ; permutation
+$p = 0{,}061$ & CONFIRMÉ EN BRUT, NON SÉPARABLE DE LA CHARGE MUTATIONNELLE (de peu ; indécis plus que
+négatif)\\
+ & R4 : six gènes partenaires de TP53 nommés & 3 sur 6 reproduits (RB1, FGFR3, CDKN1A), robustes à la
+charge & NON REPRODUIT selon la règle (3 sur 6)\\
+ & R5 : quatre pourcentages du tableau 2 de l'article & une valeur à 5,4 points, seuil 5 &
+NON REPRODUIT selon la règle, à 0,4 point près sur une valeur ; même sens\\
+\emph{Branche} \path{comutation-or-topology-2026-12}, pull request 455 &
+\multicolumn{3}{L{12.5cm}}{Notre sélection de patients (1\,173) n'est pas celle de l'article
+(1\,111), que sa description ne permet pas de retrouver. «~Non séparable~» ne veut pas dire «~faux~».
+Les énoncés de survie n'ont pas été rejoués.}\\
+\midrule
+Zeng et coll.\ 2025 \cite{zeng2025} ; fichiers Perturb-seq de GEARS
+\cite{adamson2016,norman2019} &
+R1 : le modèle de fondation CellFM «~surpasse les modèles existants~» en prédiction de perturbation,
+énoncé étendu par nous à une base «~moyenne~» &
+part des 1\,000 découpages où la moyenne des perturbations d'entraînement fait au moins aussi bien
+que le score publié : $0{,}618$ sur Adamson, $0{,}006$ sur Norman &
+MIXTE : base NON battue sur Adamson, base battue sur Norman\\
+ & Le même énoncé sur une seconde mesure (erreur quadratique sur les 20 premiers gènes) & part
+$0{,}464$ sur Adamson, $0{,}000$ sur Norman & MIXTE : indécis sur Adamson, base battue sur Norman\\
+ & R2 : gains de 4,75~\% et 7~\% sur GEARS & moyennes retrouvées : $0{,}0475$ et $0{,}0695$, des
+différences absolues & Arithmétique retrouvée ; l'énoncé lui-même n'a pas été testé\\
+\emph{Branche} \path{perturbation-model-baseline-2026-12}, pull request 457 &
+\multicolumn{3}{L{12.5cm}}{CellFM n'a pas été exécuté ; ses scores publiés ont été placés dans la
+distribution d'une base qui ignore le gène perturbé. L'article n'affirmait pas battre cette base.}\\
+\end{longtable}}
+
+\textbf{Ce que les sept rejeux montrent ensemble.}
+\begin{itemize}
+\item \textbf{La méthode peut affirmer.} Deux signatures de type neural, dans deux cancers, battent
+  toutes deux les panels aléatoires appariés. Le panel de chimiokines des neutrophiles aussi, dans
+  deux espèces.
+\item \textbf{La méthode peut nuancer.} Une co-mutation mise en titre ne se sépare pas de la charge
+  mutationnelle. Un modèle de fondation bat une base triviale sur un jeu et pas sur l'autre, ce qui
+  rejoint un travail indépendant montrant que les bases simples sont difficiles à battre
+  \cite{ahlmann2025}. Une phrase sur un ARN messager est inexacte.
+\item \textbf{La méthode peut se prendre en défaut.} L'un de nos seuils ne pouvait pas être atteint
+  avec deux réplicats. Pour un grand panel de gènes co-exprimés, les panels aléatoires seuls auraient
+  été trop indulgents ($0{,}0001$) là où la permutation des étiquettes disait $0{,}067$ ; les deux
+  contrôles doivent rester dans la règle.
+\item \textbf{La méthode a des angles morts.} Le résultat principal de deux des cinq articles n'a pas
+  pu être testé du tout : une archive était trop grosse, l'autre est à accès contrôlé. Des agents ont
+  aussi échoué plusieurs fois à trouver un candidat utilisable ; chaque candidat écarté est listé
+  dans les fichiers de faits.
+\end{itemize}
+
+% ---------------------------------------------------------------------------
+\section{La mémoire du laboratoire}\label{sec:db}
+\onesentence{En une phrase.}{Une base ouverte garde chaque expérience, y compris les échecs, pour que
+ni une personne ni un agent ne répète sans le savoir une idée déjà réfutée.}
+
+Deux magasins gardent ce qui a été testé.
+
+\emph{OncoGraph} est un graphe de connaissance : un ensemble de points et de liens typés. Un résultat
+y est relié à sa cohorte, à ses patients et à ses concepts. Les concepts portent des identifiants
+d'ontologies publiques quand il en existe. Une règle y est inscrite : un résultat n'est appelé
+\emph{réplication} que s'il utilise des patients différents. Refaire un calcul sur les mêmes données
+est une \emph{reproduction}.
+
+\emph{AureliaDB} est une base d'expériences stockée dans des fichiers ouverts et interrogée avec
+DuckDB \cite{duckdb}. Elle contient 326 expériences : 248 de sa première version, et 78 lignes
+ultérieures lues dans les fichiers de faits. La figure~\ref{fig:balance} montre leurs classes
+d'issue.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{fig5_outcome_balance_fr.pdf}
+\caption{Classe d'issue des 326 expériences de la base. Chaque étiquette donne le total, puis
+(première version + lignes ultérieures). Source :
+\protect\path{aureliadb/data/parquet/experiments.parquet}, vérifiée contre
+\protect\path{aureliadb/data/manifest.json}.}
+\label{fig:balance}
+\end{figure}
+
+\textbf{Deux précautions pour lire cette figure.} D'abord, 72 des 78 lignes ultérieures portent une
+étiquette attribuée automatiquement à partir des mots du fichier de faits. Elles ne sont pas relues
+par un humain. Ensuite, un audit exploratoire sans verdict net est classé «~nul~» par défaut : la
+part des nuls (190 sur 326) est donc \emph{surestimée}. La figure montre que les échecs sont gardés ;
+ce n'est pas un taux de réussite mesuré.
+
+% ---------------------------------------------------------------------------
+\section{Dix pistes de recherche}\label{sec:tracks}
+\onesentence{En une phrase.}{Dix pistes, rangées sous comprendre, détecter, agir in silico et
+prévenir, chacune avec un premier résultat en main, un prochain test enregistré et une façon écrite
+d'être réfutée.}
+
+Chaque piste ci-dessous est de la recherche. Aucune n'est un traitement, un outil de diagnostic ou un
+conseil médical. «~Agir~» veut dire agir sur un modèle dans un ordinateur, jamais sur un patient.
+
+\subsection*{Comprendre}
+
+\textbf{Piste 1. La mémoire épigénétique comme interrupteur.}
+\emph{En main :} 44 théorèmes ; des seuils exacts à $\theta \approx 0{,}9574$ et $1{,}0372$ ; un
+solveur qui les retrouve.
+\emph{Prochain test enregistré :} mesurer en simulation combien de temps la mémoire tient après une
+baisse de $\theta$ ; puis traduire une baisse mesurée d'une enzyme d'écriture en une valeur de
+$\theta$, enregistrer la prédiction et la comparer à une cinétique publique.
+\emph{Ce qui la réfuterait :} des données publiques montrant une perte graduelle de méthylation, sans
+seuil ; ou une fenêtre qui disparaît avec des constantes réalistes.
+\emph{Données nécessaires :} une méthylation mesurée dans le temps après une baisse graduée d'une
+enzyme d'écriture.
+\researchonly{Recherche uniquement ; ni un traitement ni un conseil médical.}
+
+\textbf{Piste 2. La géométrie des graphes de co-mutations.}
+\emph{En main :} le résultat de courbure tient dans deux cohortes colorectales et échoue dans le
+sein ; dans un rejeu, une co-mutation publiée dans la vessie ne se séparait pas de la charge
+mutationnelle ($p = 0{,}138$).
+\emph{Prochain test enregistré :} le même test dans un cancer riche en mutations (poumon, mélanome),
+avec des panels aléatoires appariés sur la fréquence et la longueur des gènes, et une base «~degré
+seul~».
+\emph{Ce qui la réfuterait :} un échec, ou une réussite que des panels aléatoires reproduisent ; la
+propriété appartiendrait alors à une seule cohorte.
+\emph{Données nécessaires :} des cohortes publiques de mutations que ce laboratoire n'a pas encore
+ouvertes.
+\researchonly{Recherche uniquement ; une propriété de graphe, pas une information sur un patient.}
+
+\textbf{Piste 3. Ce qu'un modèle de cellule sait hors de son terrain d'apprentissage.}
+\emph{En main :} de petits gains dans deux lignées ; des échecs dans les cellules T primaires et les
+cellules souches.
+\emph{Prochain test enregistré :} rejouer le banc figé, inchangé, sur la prochaine version du modèle.
+\emph{Ce qui la réfuterait :} l'idée que «~le prochain modèle connaîtra les cellules primaires~» est
+réfutée si le mélange y reste sous zéro.
+\emph{Données nécessaires :} des cribles de perturbation dans des cellules primaires et des
+organoïdes, déposés après la sortie d'un modèle, pour que «~non vu~» puisse être documenté.
+\researchonly{Recherche uniquement ; ni un traitement ni un conseil médical.}
+
+\subsection*{Détecter}
+
+\textbf{Piste 4. Des signatures confrontées au hasard apparié.}
+\emph{En main :} deux signatures publiées de type neural battent 10\,000 panels aléatoires appariés
+(part $0{,}0004$ et $p = 0{,}0001$).
+\emph{Prochain test enregistré :} le recouvrement des deux listes de gènes, puis chaque signature
+dans une cohorte sur laquelle elle n'a pas été construite, avec panels aléatoires et permutation des
+étiquettes dans la règle.
+\emph{Ce qui la réfuterait :} une signature qui ne dépasse pas les panels appariés dans une cohorte
+indépendante.
+\emph{Données nécessaires :} une expression mesurée avant traitement, avec la réponse, dans des
+essais indépendants.
+\researchonly{Recherche uniquement ; une signature testée ici n'est pas un outil pour décider d'un
+traitement.}
+
+\textbf{Piste 5. Marques épigénétiques et réponse à un traitement.}
+\emph{En main :} dans un rejeu, l'expression seule ne prédit pas la réponse à l'azacitidine (AUC
+$0{,}48$), comme l'article le dit ; la moitié «~méthylation~» n'a pas été testée.
+\emph{Prochain test enregistré :} rejouer le classifieur de méthylation sur l'archive de 20 Go, avec
+permutation des étiquettes.
+\emph{Ce qui la réfuterait :} un classifieur de méthylation qui ne bat pas les étiquettes permutées
+sur les données mêmes des auteurs.
+\emph{Données nécessaires :} l'archive de méthylation déposée ; une cohorte indépendante.
+\researchonly{Recherche uniquement ; ni un traitement ni un conseil médical.}
+
+\textbf{Piste 6. Où un cancer s'étend.}
+\emph{En main :} des gains de $+0{,}042$ et $+0{,}029$ d'AUROC sur 4\,675 patients tenus à l'écart ;
+les gènes choisis n'ajoutent rien de mesurable.
+\emph{Prochain test enregistré :} une validation externe dans la cohorte d'un autre centre.
+\emph{Ce qui la réfuterait :} un gain qui ne dépasse pas zéro hors du centre d'origine.
+\emph{Données nécessaires :} des cohortes séquencées d'autres centres, avec les sites de métastase.
+\researchonly{Recherche uniquement ; une AUROC proche de 0,57 est loin d'une prédiction
+individuelle.}
+
+\subsection*{Agir (in silico seulement)}
+
+\textbf{Piste 7. Des perturbations virtuelles avec un plancher honnête.}
+\emph{En main :} la moyenne des perturbations d'entraînement égale ou bat le score publié d'un modèle
+de fondation dans 62~\% des découpages sur un jeu, et dans 0,6~\% sur un autre.
+\emph{Prochain test enregistré :} prédire l'effet de l'extinction d'un gène à partir de ses voisins
+dans l'espace latent, face à ses voisins dans le texte et à des voisins tirés au hasard.
+\emph{Ce qui la réfuterait :} des voisins latents qui ne battent pas les voisins du texte.
+\emph{Données nécessaires :} les prédictions par condition de modèles publiés, sur un découpage
+publié.
+\researchonly{Recherche uniquement ; une perturbation simulée n'est pas une intervention sur une
+personne.}
+
+\textbf{Piste 8. Le dialogue entre tumeur, bactéries et cellules immunitaires.}
+\emph{En main :} deux rejeux où un panel de gènes nommé est induit très au-delà de gènes pris au
+hasard ($p = 0{,}0001$), et une phrase corrigée sur un ARN messager.
+\emph{Prochain test enregistré :} un rejeu dont le seuil est fixé après avoir simulé le plafond de
+bruit des réplicats, sur un dépôt d'au moins trois réplicats.
+\emph{Ce qui la réfuterait :} une induction qui ne dépasse pas les panels aléatoires appariés dans un
+dépôt indépendant.
+\emph{Données nécessaires :} des comptages bruts avec plus de réplicats ; des cohortes cliniques,
+par leur procédure d'accès normale.
+\researchonly{Recherche uniquement ; les auteurs du premier article écrivent que leurs données ne
+permettent aucune conclusion sur un bénéfice thérapeutique.}
+
+\subsection*{Prévenir}
+
+\textbf{Piste 9. Facteurs de population et décès par cancer.}
+\emph{En main :} dans une enquête publique des États-Unis reliée aux décès (37\,763 adultes, 1\,230
+décès par cancer), le contrôle enregistré sur le tabagisme actuel est confirmé (rapport de risque
+$2{,}88$, intervalle de $2{,}38$ à $3{,}49$) ; cela retrouve un résultat connu et valide la chaîne de
+calcul, rien de plus.
+\emph{Prochain test enregistré :} répliquer dans une enquête indépendante les facteurs qui ont
+résisté à la correction.
+\emph{Ce qui la réfuterait :} un facteur qui perd son association, à tabac égal, dans l'enquête
+indépendante.
+\emph{Données nécessaires :} d'autres enquêtes nationales reliées à la mortalité.
+\researchonly{Recherche uniquement ; des associations dans une population, pas un conseil à une
+personne.}
+
+\textbf{Piste 10. Les questions de prévention comme questions de puissance.}
+\emph{En main :} pour une question très débattue (aspirine et cancer colorectal), le contrôle
+préalable a trouvé une puissance d'au plus $0{,}49$ sur l'essai examiné : le test était \emph{non
+enregistrable} ; la piste est consignée comme non concluante, ni confirmée ni réfutée.
+\emph{Prochain test enregistré :} une prédiction figée, lue sur un essai comptant assez d'événements.
+\emph{Ce qui la réfuterait :} avec assez d'événements, une valeur observée hors de la bande prédite.
+\emph{Données nécessaires :} des tableaux par période ou individuels d'essais randomisés.
+\researchonly{Recherche uniquement ; rien ici ne dit si quiconque doit prendre ou arrêter un
+médicament.}
+
+\textbf{Une chaîne à construire.} Les pistes se rejoignent dans une chaîne qui n'existe pas encore.
+Une coupe de tissu montre une région où des cellules perdent leur identité (C0). Un modèle de cellule
+propose quels gènes éteints pourraient produire ce profil (C2). Le graphe de co-mutations dit si ces
+gènes forment un pont (C3). Le solveur simule si une petite perte d'efficacité d'écriture fait
+basculer la région (C4). Lean garantit les seuils utilisés (C5). Le verdict compare l'ensemble au
+hasard et le range (C6). Chaque maillon peut échouer, et doit pouvoir échouer.
+
+% ---------------------------------------------------------------------------
+\section{Limites}\label{sec:limits}
+\onesentence{En une phrase.}{Tout ici a été écrit par des modèles de langage, presque rien n'a été lu
+par un humain, les effets sont petits, et plusieurs points centraux restent non vérifiés.}
+
+\begin{itemize}
+\item \textbf{Écrit par des modèles de langage.} Les règles, les scripts, les analyses, les fichiers
+  de faits et cet article ont été produits par des modèles de langage (Claude). Les modèles qui
+  relisent partagent les angles morts de ceux qui écrivent.
+\item \textbf{Peu de relecture humaine à ce jour.} Aucun nombre de cet article n'a été vérifié par un
+  humain. Aucun médecin, biologiste ou statisticien ne l'a relu.
+\item \textbf{Des données surtout publiques.} Aucune donnée de patient n'a été collectée. Les données
+  publiques portent leur propre sélection, leurs effets de lot et leurs choix d'étiquetage, repris
+  tels que déposés.
+\item \textbf{«~Non vu par nous~» n'est pas «~non vu par le modèle~».} Plusieurs jeux étaient publics
+  avant la sortie du modèle de cellule. Un gain sur ces jeux peut être de la mémoire.
+\item \textbf{De petits effets.} Un gain de $+0{,}0067$ en corrélation n'a aucun usage pratique. Une
+  AUROC de 0,57 ne prédit rien pour un individu.
+\item \textbf{Un seul laboratoire.} Rien n'a été répliqué par une équipe indépendante.
+\item \textbf{De petits échantillons dans les rejeux.} Plusieurs reposent sur moins de vingt
+  échantillons. Une confirmation veut dire cohérence avec les données déposées, rien de plus.
+\item \textbf{Un interrupteur simulé.} Les constantes du modèle épigénétique ont été choisies pour
+  l'arithmétique exacte, pas pour leur réalisme. Le modèle n'a été comparé à aucune mesure.
+\item \textbf{Un réglage numérique dégradé.} Le modèle de cellule a tourné en précision 16 bits sur
+  une petite carte graphique ; son accord avec une exécution de référence était faible ($0{,}359$ ;
+  \f{docs/PERSPECTIVE-ET-FEUILLE-DE-ROUTE-2026-12.md}). Cette réserve pèse sur tous les résultats
+  CellGemma.
+\item \textbf{Des étiquettes automatiques.} La plupart des étiquettes d'issue des lignes récentes de
+  la base sont automatiques, et la part des nuls est surestimée par une règle par défaut
+  (section~\ref{sec:db}).
+\item \textbf{Un travail non fusionné.} Les cinq rejeux du tableau~\ref{tab:replays} sont sur des
+  branches en attente de relecture par le responsable. Ils peuvent être corrigés.
+\end{itemize}
+
+\textbf{Ce qui reste non vérifié.} Le résultat de méthylation de Yang et coll. ; l'énoncé clinique de
+Silver et coll. ; tous les énoncés de survie des articles rejoués ; l'invariance du domaine de
+l'interrupteur sous le flot ; le solveur face à un intégrateur indépendant ; la géométrie des
+co-mutations hors du cancer colorectal ; tous les résultats CellGemma en pleine précision numérique.
+
+% ---------------------------------------------------------------------------
+\section{Une invitation à collaborer}\label{sec:collab}
+\onesentence{En une phrase.}{Nous offrons un banc figé, un service de rejeu, des modules prouvés et
+une base ouverte ; nous demandons en retour une réplication indépendante, de meilleures données et
+une relecture sans complaisance.}
+
+Cette invitation s'adresse aux équipes de recherche médicale, aux bio-informaticiens, aux généticiens
+et aux chercheurs en intelligence artificielle.
+
+\textbf{Ce que le laboratoire offre.}
+\begin{itemize}
+\item \textbf{Un banc figé.} Des tests aux données figées, au découpage fixe et à la règle écrite.
+  Apportez un modèle ; le banc rend un nombre comparable à ceux donnés plus haut.
+\item \textbf{Un service de rejeu des énoncés publiés.} Proposez une phrase d'un article et le numéro
+  d'accès de ses données publiques. Un agent écrit la règle, le responsable l'approuve, le rejeu est
+  lancé une fois et l'issue est publiée, quelle qu'elle soit.
+\item \textbf{Des modules Lean.} Les preuves sur l'interrupteur épigénétique et sur l'arithmétique
+  des verdicts, réutilisables pour d'autres modèles. Elles sont recopiées dans le dépôt public de
+  biologie formelle du laboratoire.
+\item \textbf{La base d'expériences.} 326 expériences avec leur issue, leurs scripts et leurs
+  empreintes, dans des formats ouverts.
+\end{itemize}
+
+\textbf{Ce que le laboratoire demande.}
+\begin{itemize}
+\item \textbf{Une réplication indépendante.} Relancez l'un de nos tests depuis le dépôt et dites-nous
+  ce que vous obtenez. Une réplication qui échoue est la réponse la plus utile.
+\item \textbf{De meilleures données, obtenues correctement.} Des prélèvements datés, des
+  perturbations bien décrites dans des cellules primaires et des organoïdes, un suivi. De telles
+  données ne peuvent être collectées que par des équipes cliniques et de laboratoire, avec un
+  consentement éclairé et l'accord d'un comité d'éthique. Nous ne collectons aucune donnée de patient
+  et ne décrivons aucun soin.
+\item \textbf{Une relecture contradictoire.} Lisez un fichier de faits avec l'intention de le casser.
+  Dites-nous quel contrôle manque, quel seuil est trop généreux, quelle phrase dit plus que le
+  nombre.
+\end{itemize}
+
+\textbf{Comment commencer.} Ouvrez un ticket (\emph{issue}) sur le dépôt GitHub public du
+laboratoire, \path{SocrateAI-Scientific-Oncology-Epigenetics}. Dites quel résultat ou quel article
+vous voulez examiner. Aucun contact personnel n'est nécessaire. Les auteurs d'un article rejoué sont
+particulièrement bienvenus : plusieurs de nos verdicts «~non reproduit~» seraient tranchés par une
+ligne sur la façon dont une sélection a été faite.
+
+% ---------------------------------------------------------------------------
+\section*{Glossaire}
+\begin{description}[leftmargin=0.6cm,style=nextline,itemsep=2pt]
+\item[AUROC (ou AUC)] Probabilité qu'un score classe un cas positif au-dessus d'un cas négatif. 0,5
+  correspond au hasard, 1 à un classement parfait.
+\item[Empreinte (\emph{hash})] Courte signature d'un fichier. Changez un caractère : l'empreinte
+  change.
+\item[Espace latent] La carte numérique intérieure sur laquelle un modèle place ce qu'il lit.
+\item[Extinction (\emph{knockdown})] Expérience qui éteint un gène pour voir ce que font les autres.
+\item[Intervalle bootstrap] Fourchette obtenue en retirant les données un grand nombre de fois ; elle
+  dit de combien le nombre bougerait avec d'autres patients ou d'autres gènes.
+\item[Lean] Un assistant de preuve : un programme qui n'accepte une démonstration que si chaque étape
+  est correcte. \texttt{sorry} y désigne un trou ; nos modules n'en contiennent aucun.
+\item[Méthylation] Marque chimique sur l'ADN ; là où elle est dense, un gène est en général éteint.
+\item[Modèle de fondation] Grand modèle neuronal entraîné une fois sur de très grandes données et
+  réutilisé pour de nombreuses tâches.
+\item[Ontologie] Vocabulaire contrôlé où chaque concept a un identifiant unique et des relations
+  écrites avec les autres.
+\item[Panel aléatoire apparié] Liste de gènes tirée au hasard qui ressemble à la liste testée (même
+  taille, même niveau d'expression ou même fréquence de mutation).
+\item[Pré-enregistrement] Écrire la question et la règle de réussite avant de voir le résultat.
+\item[Solveur] Programme qui fait avancer un système d'équations dans le temps, pas à pas.
+\item[Test de permutation] Mélanger les étiquettes un grand nombre de fois pour voir ce que donne le
+  hasard seul.
+\end{description}
+
+\section*{Données, code et déclaration}
+Tous les scripts, règles, journaux et fichiers de résultat sont dans le dépôt nommé plus haut. Les
+figures sont produites par \f{paper/vision/figures/make_figures.py} à partir des fichiers de
+résultat ; les valeurs tracées sont enregistrées dans \f{paper/vision/figures/figure_values.json}. Le
+tableau qui relie chaque nombre de cet article à son fichier source est \f{paper/vision/NUMBERS.md}.
+Aucune donnée de patient n'a été collectée. Ce document est un brouillon de travail écrit par un
+modèle de langage (Claude) ; il n'est pas relu par un humain, n'est pas évalué par des pairs, et ne
+contient aucun conseil médical.
+
+\begin{thebibliography}{99}\small
+\bibitem{venet2011} Venet D, Dumont JE, Detours V. Most random gene expression signatures are
+  significantly associated with breast cancer outcome. \emph{PLoS Comput Biol} 2011;7(10):e1002240.
+  doi:10.1371/journal.pcbi.1002240.
+\bibitem{lean4} de Moura L, Ullrich S. The Lean 4 theorem prover and programming language. In:
+  \emph{Automated Deduction -- CADE 28}, LNCS 12699, 2021:625--635. doi:10.1007/978-3-030-79876-5\_37.
+\bibitem{mathlib} The mathlib Community. The Lean mathematical library. In: \emph{Proc.\ 9th ACM
+  SIGPLAN Int.\ Conf.\ on Certified Programs and Proofs (CPP)}, 2020:367--381.
+  doi:10.1145/3372885.3373824.
+\bibitem{sundials} Hindmarsh AC, Brown PN, Grant KE, et al. SUNDIALS: suite of nonlinear and
+  differential/algebraic equation solvers. \emph{ACM Trans Math Softw} 2005;31(3):363--396.
+  doi:10.1145/1089014.1089020.
+\bibitem{duckdb} Raasveldt M, M\"uhleisen H. DuckDB: an embeddable analytical database. In:
+  \emph{Proc.\ 2019 Int.\ Conf.\ on Management of Data (SIGMOD)}, 2019:1981--1984.
+  doi:10.1145/3299869.3320212.
+\bibitem{ollivier2009} Ollivier Y. Ricci curvature of Markov chains on metric spaces. \emph{J Funct
+  Anal} 2009;256(3):810--864. doi:10.1016/j.jfa.2008.11.001.
+\bibitem{replogle2022} Replogle JM, Saunders RA, Pogson AN, et al. Mapping information-rich
+  genotype-phenotype landscapes with genome-scale Perturb-seq. \emph{Cell} 2022;185(14):2559--2575.
+  doi:10.1016/j.cell.2022.05.013.
+\bibitem{adamson2016} Adamson B, Norman TM, Jost M, et al. A multiplexed single-cell CRISPR screening
+  platform enables systematic dissection of the unfolded protein response. \emph{Cell}
+  2016;167(7):1867--1882. doi:10.1016/j.cell.2016.11.048.
+\bibitem{norman2019} Norman TM, Horlbeck MA, Replogle JM, et al. Exploring genetic interaction
+  manifolds constructed from rich single-cell phenotypes. \emph{Science} 2019;365(6455):786--793.
+  doi:10.1126/science.aax4438.
+\bibitem{nguyen2022} Nguyen B, Fong C, Luthra A, et al. Genomic characterization of metastatic
+  patterns from prospective clinical sequencing of 25,000 patients. \emph{Cell} 2022;185(3):563--575.
+  doi:10.1016/j.cell.2022.01.003.
+\bibitem{ayers2017} Ayers M, Lunceford J, Nebozhyn M, et al. IFN-$\gamma$-related mRNA profile
+  predicts clinical response to PD-1 blockade. \emph{J Clin Invest} 2017;127(8):2930--2940.
+  doi:10.1172/JCI91190.
+\bibitem{ahlmann2025} Ahlmann-Eltze C, Huber W, Anders S. Deep-learning-based gene perturbation
+  effect prediction does not yet outperform simple linear baselines. \emph{Nat Methods}
+  2025;22(8):1657--1661. doi:10.1038/s41592-025-02772-6.
+\bibitem{birla2026} Birla P, Yang L, Shan W, et al. Select intratumoral riboflavin-auxotrophic
+  \emph{Enterococcus} species enhance cell surface MR1 expression and MAIT TCR activation in lung
+  cancer. \emph{Proc Natl Acad Sci USA} 2026;123(34):e2617943123. doi:10.1073/pnas.2617943123.
+  PMID 42611994.
+\bibitem{wang2026} Wang Y, Liu Q, Hu L, et al. A neural-related transcriptional signature is
+  associated with reduced immune activity and pathological response to neoadjuvant
+  chemo-immunotherapy in non-small cell lung cancer. \emph{Cancer Commun} 2026;46:0073.
+  doi:10.34133/cancomm.0073. PMID 43054435.
+\bibitem{yang2026} Yang Q, Torres-Martin M, Taguchi M, et al. DNA methylation status at diagnosis in
+  MDS predicts response to azacitidine. \emph{J Clin Invest} 2026;136(22):e208317.
+  doi:10.1172/JCI208317. PMID 42809629.
+\bibitem{baruch2025} Baruch EN, Gleber-Netto FO, Nagarajan P, et al. Cancer-induced nerve injury
+  promotes resistance to anti-PD-1 therapy. \emph{Nature} 2025;646(8084):462--473.
+  doi:10.1038/s41586-025-09370-8. PMID 40836096.
+\bibitem{silver2026} Silver NL, Dai J, Kerr TD, et al. Intratumoral bacteria are immunosuppressive
+  and promote immunotherapy resistance in head and neck squamous cell carcinoma. \emph{Nat Cancer}
+  2026;7(1):80--97. doi:10.1038/s43018-025-01067-1. PMID 41482523.
+\bibitem{tornesello2026} Tornesello ML, Piccirillo MC, Tambaro R, Simeon V. Effect of co-occurring
+  mutations in TP53 gene and TERT promoter on the survival of bladder cancer patients. \emph{Front
+  Immunol} 2026;17:1771897. doi:10.3389/fimmu.2026.1771897. PMID 41878440.
+\bibitem{zeng2025} Zeng Y, Xie J, Shangguan N, et al. CellFM: a large-scale foundation model
+  pre-trained on transcriptomics of 100 million human cells. \emph{Nat Commun} 2025;16:4679.
+  doi:10.1038/s41467-025-59926-5. PMID 40393991.
+\end{thebibliography}
+
+\end{document}
