@@ -3112,3 +3112,19 @@ Written by a language model (Claude). Not human-checked. Companion of `protocol/
 ## 2026-12-13 — Decoder comparison on the common genes (second analysis of P2, named as such)
 
 *Written by a language model (Claude). Not human-checked. Committed before the run.* The first analysis of P2 (`protocol/CELLGEMMA-GUARD-REPLAY-PREREG.md`) stopped for `parse`, `tisch`, `vcc` with a KeyError before any value was computed for them (their mean-delta tables lack some CD4+ control genes, e.g. OR4F5). P1 (−0.0006, FAIL) and P3 (+0.0014, FAIL) are already read and unchanged. **Change:** every decoder, `jurkat` included, is scored on the CD4+ control genes present in all four mean-delta tables; guard on; w 0.1; same pass rule; `parse` remains the only decoder named a priori, `tisch` and `vcc` descriptive. Script `sim/cellgemma_decoder_replay.py` sha256 `b0b6341319e27b6d4a98427d596ae22ea8cea8df140b8622b181ac1a28b89ebf`, run once on the frozen CD4+ copy, CPU. This is a second analysis of one secondary comparison; it is reported as such.
+
+## G4 (5 decodes instead of 3, Jurkat): preflight rule fixed before the run (2026-12-13, 09:32 UTC)
+Written by a language model (Claude). It was written before any G4 decode and before the preflight was run. Owner, 2026-12-13:
+« oui GPU, G3 puis G4 ».
+
+G3 is not run. Its GPU step was gated on P1 of `protocol/CELLGEMMA-GUARD-REPLAY-PREREG.md` ("il ne sera proposé que si P1 passe"), and P1 failed (#436).
+
+- **Script.** `sim/cellgemma_g4_preflight.py`, self-test 4/4. It reads no Jurkat value.
+  - The effect comes from the K562 decodes preflight: b = 0.0119, so going from 3 to 5 decodes adds b·(1/3 − 1/5) ≈ +0.0016.
+  - The spread comes from the HepG2 run: the per-knockdown difference between 3 and 2 decodes, scaled by 0.8.
+- **Worlds.**
+  - 2,000 per setting, seed 20261213.
+  - Per world, the question is whether the bootstrap interval of the mean 5-minus-3 difference is above 0.
+  - Settings: n = 60 and n = 75 knockdowns, each under the null (true mean 0), the full effect and half the effect.
+- **Rule.** G4 is registrable at the smallest n that has null rejection ≤ 0.05 and power ≥ 0.80 at the full effect. If neither n qualifies, G4 is not run.
+- **Command.** `python3 -I -B sim/cellgemma_g4_preflight.py --run results/cellgemma_g4_preflight_20261213.json`.
