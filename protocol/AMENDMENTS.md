@@ -3151,3 +3151,13 @@ Rule frozen by `protocol/CELLGEMMA-BLEND-PRIOR-PREREG.md`: w = 0.1, 150 fresh K5
 
 GPU order fixed by the owner on 2026-12-08: HepG2, then Jurkat (#254), then the OrgaCell analyses that wait for them, then the blend test. No two runs share the GPU.
 
+
+## Replay of a recent article (TERT promoter and TP53 co-mutation, bladder cancer): rule fixed before the run (2026-12-13)
+*Written by a language model (Claude). Not human-checked. Research only. Committed before the run.*
+
+- **Article.** Tornesello et al., Frontiers in Immunology 2026 (PMID 41878440, doi 10.3389/fimmu.2026.1771897). Data: public cBioPortal studies `paired_bladder_2022` and `blca_msk_2024`, the two cohorts the article names; ten raw API files pinned by sha256 in the script.
+- **Rule.** `protocol/COMUTATION-OR-TOPOLOGY-REPLAY-PREREG.md`: five claims R1 to R5; crude test as in the article (Pearson chi-square, plus one-sided Fisher); matched control = 10,000 permutations of mutation status within strata of mutation burden (quintiles) and sample type, seed 20261213; verdict thresholds written there.
+- **Script.** `sim/comutation_or_topology_replay.py`, sha256 `c42d74075c998e4d00edbeba041a6480cd0ce22241a663ca84f9d72468bd05d9`, self-test 10/10 on synthetic data.
+- **Read before the rule.** The article in full; in the data, only attribute names, one mutation record format, gene panel contents and sample counts by label. No mutation cross-table and no gene frequency was computed.
+- **Known before the run.** The article's selection (1,111 patients) is not recoverable to the unit from its description; the registered selection gives 1,173 patients. A failure to reproduce would therefore not refute the article's numbers.
+- **Command.** `python -I -B sim/comutation_or_topology_replay.py --run DATA_DIR --out results/comutation_or_topology_replay_20261213_result.json`. One run, one analysis.
