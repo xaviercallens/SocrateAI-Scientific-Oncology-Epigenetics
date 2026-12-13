@@ -3143,6 +3143,13 @@ Result in `results/cellgemma_g4_preflight_20261213.json`, log in `results/cellge
 
 If decode noise is independent, a 5-decode average is expected to beat a 3-decode one. The test measures by how much, on real Jurkat decodes.
 
+## G4: the run starts now instead of 21:00 UTC (2026-12-13, 10:23 UTC)
+Written by a language model (Claude), before any G4 decode. The test, inputs, knockdowns, seeds, margin, threshold and single analysis are unchanged; only the window moves.
+Owner, 2026-12-13: « sinon peux tu lancer G4 maintenant ». This came after the owner asked to use the GPU for HiveMind for a few hours. The owner's margin word was « oui marge G4 », 09:56 UTC.
+- **New window:** no row starts after 2026-12-13 18:30 UTC, and the process is stopped at 18:40 UTC. At about 150 s per row, the 120 rows end near 15:30 UTC; the GPU is then free for HiveMind.
+- **Departure from the owner's standing rule:** heavy GPU runs normally go in the night window, 21:00 to 04:00 UTC. The owner moves this one run to the daytime.
+- **If rows remain at 18:30 UTC:** the analysis is still run once on the complete knockdowns (NOT_EVALUABLE under 40), as the pre-registration says.
+
 <!-- integrated from prefl/cellgemma-blend-prior (not on main) -->
 
 ## CellGemma blend as a prior: registration rule (2026-12-08, before any prediction)
@@ -3151,6 +3158,15 @@ Rule frozen by `protocol/CELLGEMMA-BLEND-PRIOR-PREREG.md`: w = 0.1, 150 fresh K5
 
 GPU order fixed by the owner on 2026-12-08: HepG2, then Jurkat (#254), then the OrgaCell analyses that wait for them, then the blend test. No two runs share the GPU.
 
+
+## G4: first launch stopped at model load, before any decode; import order fixed (2026-12-13, 10:27 UTC)
+Written by a language model (Claude). No G4 decode exists and no value was read.
+
+- **What happened.** The run launched at 10:24 UTC stopped at 10:26 UTC while loading the model: `AttributeError: module 'numpy' has no attribute '_core'`, raised in `accelerate`. No row was written (0 of 120).
+- **Cause.** `sim/t4_cellgemma_jurkat_g4.py` imported numpy before the frozen Jurkat code put the user's site-packages back on the path (`t4_cellgemma_null.py` does this under `-I`). So the system numpy 1.21 was loaded, while `accelerate` expected the user's numpy 2.2.6.
+- **Fix.** The G4 script now adds the same directory before importing numpy. Nothing else changes. Self-test 7/7 passes, and the script now loads numpy 2.2.6.
+- **Unchanged.** The test, the inputs, the knockdowns, the seeds and the window of the amendment of 10:23 UTC.
+- The frozen copy and the launcher's code pin are replaced with this version, then the run is relaunched.
 
 ## 2026-12-13 — Replay of a recent paper: DNA methylation and azacitidine response in MDS, GSE281562 (registered before the run)
 
@@ -3181,21 +3197,3 @@ GPU order fixed by the owner on 2026-12-08: HepG2, then Jurkat (#254), then the 
 ## 2026-12-13 — Replay of a tumour-microbiome paper: Silver et al., Nature Cancer 2026, in vitro part, GSE307471 (registered before the run)
 
 *Written by a language model (Claude). Not human-checked. Research only.* Rules `protocol/TUMOUR-MICROBIOME-HNSCC-REPLAY-PREREG.md` sha256 `8c4eed08177db8c7a44232e3016c907dd222f58cafb35f28202d97b8c838b6b6`; script `sim/tumour_microbiome_hnscc_replay.py` sha256 `48af483a6eeb8ca611a345527227558a7ffc6fe568c3d38e986ca03d817f5fc3` (self-test 8/8; the two input tables pinned by sha256 inside the script). Three claims: R1 changes conserved between Fusobacterium and Prevotella (split-control correlation, thresholds 0.50 and 0.20), R2 nine chemoattractants among the most induced genes (10,000 random panels matched on mock-expression decile, seed 20261213, share <= 0.05, and >= 5 of 9 in the top 1 %), R3 same in murine MOC1 cells and human-mouse correlation. Before this commit only sample labels, row counts and file formats were read; no expression value. The clinical claim of the paper (bacterial burden and response to immunotherapy) is on controlled-access data and is not replayed. One run, one analysis.
-
-## G4: the run starts now instead of 21:00 UTC (2026-12-13, 10:23 UTC)
-Written by a language model (Claude), before any G4 decode. The test, inputs, knockdowns, seeds, margin, threshold and single analysis are unchanged; only the window moves.
-Owner, 2026-12-13: « sinon peux tu lancer G4 maintenant ». This came after the owner asked to use the GPU for HiveMind for a few hours. The owner's margin word was « oui marge G4 », 09:56 UTC.
-- **New window:** no row starts after 2026-12-13 18:30 UTC, and the process is stopped at 18:40 UTC. At about 150 s per row, the 120 rows end near 15:30 UTC; the GPU is then free for HiveMind.
-- **Departure from the owner's standing rule:** heavy GPU runs normally go in the night window, 21:00 to 04:00 UTC. The owner moves this one run to the daytime.
-- **If rows remain at 18:30 UTC:** the analysis is still run once on the complete knockdowns (NOT_EVALUABLE under 40), as the pre-registration says.
-
-<!-- integrated from prefl/cellgemma-blend-prior (not on main) -->
-
-## G4: first launch stopped at model load, before any decode; import order fixed (2026-12-13, 10:27 UTC)
-Written by a language model (Claude). No G4 decode exists and no value was read.
-
-- **What happened.** The run launched at 10:24 UTC stopped at 10:26 UTC while loading the model: `AttributeError: module 'numpy' has no attribute '_core'`, raised in `accelerate`. No row was written (0 of 120).
-- **Cause.** `sim/t4_cellgemma_jurkat_g4.py` imported numpy before the frozen Jurkat code put the user's site-packages back on the path (`t4_cellgemma_null.py` does this under `-I`). So the system numpy 1.21 was loaded, while `accelerate` expected the user's numpy 2.2.6.
-- **Fix.** The G4 script now adds the same directory before importing numpy. Nothing else changes. Self-test 7/7 passes, and the script now loads numpy 2.2.6.
-- **Unchanged.** The test, the inputs, the knockdowns, the seeds and the window of the amendment of 10:23 UTC.
-- The frozen copy and the launcher's code pin are replaced with this version, then the run is relaunched.
