@@ -3098,3 +3098,7 @@ Written by a language model (Claude). Companion of `protocol/MAIT-ENTEROCOCCUS-R
 ## 2026-12-13 — RP1, negative-binomial replay of Birla et al. Fig. 4A (registered before the run)
 
 *Written by a language model (Claude). Not human-checked.* Rules `protocol/MAIT-NB-REPLAY-PREREG.md` sha256 `82edb188b4fc1d650b136d9cdd9f358d91e855c485b073fc444ce6c10ff57387`; script `sim/mait_nb_replay.py` sha256 `14647eda77edb29f53cfecfedc46ae1ae5bf7156db686e542560ecb8bf85ba18` (self-test 4/4: 60/60 planted genes recovered, 0 calls in a no-effect contrast). Counts `c71c5c6b…`. One run, one analysis, pydeseq2 in a scratch environment.
+
+## 2026-12-13 — Replay of a second recent paper: NRTS signature and MPR, GSE343205 (registered before the run)
+
+*Written by a language model (Claude). Not human-checked.* Rules `protocol/NRTS-REPLAY-PREREG.md` sha256 `af7400cd18785b3e08f510757be8568897cff35889d1dd34f3d80467c49a3b48`; script `sim/nrts_replay.py` sha256 `0531dd58b9602be1ce8cb6fd7e472e7ba954ebac1db5e3f937858eabb142bd0a` (self-test 4/4; input files pinned by sha256 inside the script). One run, one analysis.
