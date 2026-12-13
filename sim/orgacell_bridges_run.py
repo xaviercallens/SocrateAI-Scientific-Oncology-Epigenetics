@@ -20,6 +20,14 @@ sections and the same pairs, beside the measured sets cut to the same knockdowns
     python3 -I -B sim/orgacell_bridges_run.py --selftest
     python3 -I -B sim/orgacell_bridges_run.py --run OUT_DIR [workers, default 6]
     python3 -I -B sim/orgacell_bridges_run.py --run-b OUT_DIR hepg2_cellgemma_signatures.npz [workers]
+    python3 -I -B sim/orgacell_bridges_run.py --run-tcell-pred OUT_DIR jurkat_cellgemma_signatures.npz [workers]
+
+Predicted T-cell line (protocol/JURKAT-T4-CELLGEMMA-SIGNATURES.md, section "What the signatures are for", fixed
+before any Jurkat output): CellGemma's predicted Jurkat set on the same 8 thymus sections, same ring of pairs,
+same frozen setting, same 199 relabelled copies as loop 8, beside the measured sets cut to the same knockdowns.
+Run only if at least 100 knockdowns are complete. One line, one run, threshold 0.025 on the predicted set's p:
+"the predicted T-cell line carries signal in thymus" if p <= 0.025, otherwise "no signal shown". Reported with it:
+the share of the measured Jurkat lead. Not a gate for anything else.
 """
 from __future__ import annotations
 
@@ -155,6 +163,61 @@ def run_b(out_dir, extra_npz, workers=6):
     return 0
 
 
+TCELL_MIN_KNOCKDOWNS = 100
+TCELL_ALPHA = 0.025
+
+
+def tcell_reading(p):
+    """The single reading of the predicted T-cell line, fixed before the run."""
+    return "the predicted T-cell line carries signal in thymus" if p <= TCELL_ALPHA else "no signal shown"
+
+
+def run_tcell_pred(out_dir, extra_npz, workers=6):
+    os.makedirs(out_dir, exist_ok=True)
+    if tr.sha256(tr.SIGS) != tr.SIGS_SHA:
+        raise SystemExit("signature file differs from the pinned one")
+    if tr.sha256(ar.C8) != ar.C8_SHA:
+        raise SystemExit("cell-type gene set file differs from the pinned one")
+    sets = gm.read_gmt(ar.C8)
+    markers = {spec["markers"]: sets[spec["markers"]] for spec in br.BRIDGES.values()}
+    sources, symbols = tr.load_sources(tr.SIGS, extra=extra_npz)
+    if "jurkat_cellgemma" not in sources:
+        raise SystemExit("the extra file holds no jurkat_cellgemma source")
+    nk = int(sources["jurkat_cellgemma"][0].shape[0])
+    if nk < TCELL_MIN_KNOCKDOWNS:
+        raise SystemExit(f"only {nk} complete knockdowns: the line runs only with at least {TCELL_MIN_KNOCKDOWNS}")
+    spec = TESTS["tcell"]
+    raw, infos = [], []
+    for pre in spec["sections"]:
+        X, genes, coords, info = tm.read_visium(spec["dir"], pre)
+        raw.append((pre, X, genes, coords))
+        infos.append(info)
+    keep = usable(infos)
+    raw = [raw[i] for i in keep]
+    res = br.read_bridge("tcell", raw, sources, markers, n_random=N_COPIES, workers=workers, pairs=ring(len(raw)))
+    rep = part_b(res)
+    p = float(res["sources"]["jurkat_cellgemma"]["p"])
+    np.savez_compressed(os.path.join(out_dir, "bridge_tcell_pred_cell_gains.npz"),
+                        **{k: np.asarray(v["cell_gains"], np.float32) for k, v in res["sources"].items()})
+    for v in res["sources"].values():
+        v.pop("cell_gains")
+        v["copies_at_or_above_real"] = int((np.asarray(v["set_means"][1:]) >= v["set_means"][0]).sum())
+        v.pop("set_means")
+    out = {"label": "Predicted T-cell line of the thymus bridge: CellGemma's predicted Jurkat signatures on the loop 8 "
+                    "thymus sections; registered in protocol/JURKAT-T4-CELLGEMMA-SIGNATURES.md; one line, one run, "
+                    "threshold 0.025; written by a language model, not human-checked",
+           "gate_file": "protocol/JURKAT-T4-CELLGEMMA-SIGNATURES.md", "alpha": TCELL_ALPHA, "copies": N_COPIES,
+           "setting": br.SETTING, "signatures_sha256": tr.SIGS_SHA, "extra_sha256": tr.sha256(extra_npz),
+           "knockdowns": nk, "sections_used": [spec["sections"][i] for i in keep], **res, "part_b": rep,
+           "verdict": {"p": p, "reading": tcell_reading(p), "share_of_measured_jurkat_lead": rep["share_of_ceiling"]}}
+    with open(os.path.join(out_dir, "bridge_tcell_pred.json"), "w") as fh:
+        json.dump(out, fh, indent=1)
+    s = res["sources"]
+    print("tcell predicted |", " ".join("%s z %+.2f p %.3f" % (n, s[n]["z"], s[n]["p"]) for n in s),
+          "| share of the measured Jurkat lead", rep["share_of_ceiling"], "|", tcell_reading(p), flush=True)
+    return 0
+
+
 def run(out_dir, workers=6):
     os.makedirs(out_dir, exist_ok=True)
     if tr.sha256(tr.SIGS) != tr.SIGS_SHA:
@@ -215,6 +278,9 @@ def selftest() -> int:
                                                                   "cell_gains": g["hepg2_cellgemma"]}}})
     ck("part B: share of the ceiling is the predicted lead over the measured lead; the per-cell difference is negative here",
        abs(pb["share_of_ceiling"] - 0.4) < 1e-12 and pb["predicted_minus_measured_per_cell"]["ci95"][1] < 0, pb)
+    ck("predicted T-cell line: threshold 0.025 at the edge included, one reading each side, needs 100 knockdowns",
+       tcell_reading(0.025) == "the predicted T-cell line carries signal in thymus" and tcell_reading(0.03) == "no signal shown"
+       and TCELL_ALPHA == 0.025 and TCELL_MIN_KNOCKDOWNS == 100)
     for b, spec in TESTS.items():
         if os.path.isdir(spec["dir"]):
             miss = [p for p in spec["sections"] if not os.path.exists(os.path.join(spec["dir"], p + "_matrix.mtx.gz"))]
@@ -229,6 +295,9 @@ if __name__ == "__main__":
     if "--run" in sys.argv:
         i = sys.argv.index("--run")
         sys.exit(run(sys.argv[i + 1], int(sys.argv[i + 2]) if len(sys.argv) > i + 2 else 6))
+    if "--run-tcell-pred" in sys.argv:
+        i = sys.argv.index("--run-tcell-pred")
+        sys.exit(run_tcell_pred(sys.argv[i + 1], sys.argv[i + 2], int(sys.argv[i + 3]) if len(sys.argv) > i + 3 else 6))
     if "--run-b" in sys.argv:
         i = sys.argv.index("--run-b")
         sys.exit(run_b(sys.argv[i + 1], sys.argv[i + 2], int(sys.argv[i + 3]) if len(sys.argv) > i + 3 else 6))

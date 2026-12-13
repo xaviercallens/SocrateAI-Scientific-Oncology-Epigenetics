@@ -2438,3 +2438,34 @@ conséquence d'une maladie ou d'un traitement, ou une faiblesse constitutionnell
 Bien à toi,
 Xavier
 
+---
+
+## Cinquantième envoi — 12 décembre 2026
+
+**Objet :** Programme oncologie et épigénétique — le volet statistique et le volet GPU réunis dans un même plan, point du 12 décembre 2026
+
+Cher Henry,
+
+**1. Ce qui a été fait depuis le dernier mémo**
+- Les modèles sur GPU (CellGemma, OrgaCell, OrgaGemma) ont été testés sous règles écrites d'avance : `docs/MODELES-T4-ETAT-2026-12-12.md`.
+- Un indice de structure dans les co-mutations du cancer colorectal a été répliqué dans deux cohortes : `results/d234_colorectal_replication_20261212_facts.md`.
+- Un document relie ce volet « par le bas » au modèle statistique et au modèle dual : `docs/INTEGRATION-HAUT-BAS-2026-12-12.md`.
+
+**2. Ce que cela établit, et ce que cela n'établit pas**
+Niveau C (calculé, non audité par un humain). Les gains des modèles GPU sont petits quand ils existent (par exemple +0,007 à +0,009 de corrélation), et deux tests sur des cellules plus éloignées ont échoué. La réplication colorectale tient sous sa règle, mais dans une des deux cohortes le panel de gènes choisi ne se distingue pas de panels tirés au hasard. Aucun lien entre le modèle statistique (E26) et les modèles GPU n'a encore été mesuré : le document propose trois étapes, aucune n'est faite.
+
+**3. Ce qui t'est demandé**
+Une question, dix minutes : le panel de la réplication est dominé par de très grands gènes (TTN, MUC16, SYNE1, RYR2), dont les mutations reflètent surtout la charge mutationnelle. Lirais-tu ce résultat comme un effet de charge mutationnelle plutôt que comme de la biologie du cancer colorectal ?
+
+**4. Limites à garder en tête**
+Aucune recommandation diagnostique ou thérapeutique ne découle de ce travail.
+Les textes, le code et les lectures sont produits par une IA ; aucun n'est
+présenté comme relu par toi tant que tu ne l'as pas relu.
+Les modèles GPU ont probablement vu à l'entraînement une partie des lignées testées. La base « AureliaDB » et le serveur « lia » ne sont pas encore branchés.
+
+**5. Prochaine étape**
+Entrer les résultats des deux volets dans le graphe des affirmations et vérifier qu'aucune réplication ne repose sur une population partagée.
+
+Bien à toi,
+Xavier
+
