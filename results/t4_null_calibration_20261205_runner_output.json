@@ -1,0 +1,651 @@
+{
+ "header": {
+  "data_kind": "MODEL PREDICTION",
+  "note": "A prediction is never called an observation.",
+  "model_id": "google/cellgemma-e4b",
+  "model_commit": "6212145e0131d3744171739ea5232afc6aaa7c76",
+  "quantisation": "16-bit bfloat16, unquantised",
+  "date": "2026-12-05",
+  "stage": "null_calibration",
+  "gate_file": "protocol/GATES-T4-CELLGEMMA-V2-PROPOSAL.md",
+  "runner_sha256": "420262a5e5d1e81f086757efc99ee75ed9a83f0c4508567da07472959741f8dc",
+  "grade": "E0 (writer-reported) until reproduced from the S7 manifest",
+  "gate_status": "PROPOSAL, not adopted",
+  "graded": false,
+  "identity": {
+   "null_runner_sha256": "20bdb427d5085d48fd7625824abb4e27797880fd8f54eaa40e71aedf6261f114",
+   "runner_sha256": "420262a5e5d1e81f086757efc99ee75ed9a83f0c4508567da07472959741f8dc",
+   "baselines_sha256": "c2e76e3089a5313933d74c54d5ffd72a4899d09095293452eea1bc671e83e86e",
+   "model_commit": "6212145e0131d3744171739ea5232afc6aaa7c76",
+   "quantisation": "16-bit bfloat16, unquantised",
+   "temperature": 0.7,
+   "max_new_tokens": 8192,
+   "cell_idx": 0,
+   "controls_sha256": "3b8508d709bff931693c7b917a8bee043f42a37cd3e4fe1d0d99ded6516dd935",
+   "kg_sha256": "789851c4a58e60f2affce93b10bcafddb6b30000aeba1f62714a02afd1e697d3"
+  },
+  "lineage_check_k562": {
+   "markers": {
+    "HBG1": 289,
+    "HBG2": 88
+   },
+   "tie_group_size": {
+    "HBG1": 23,
+    "HBG2": 2
+   },
+   "sort": "argsort(-v, kind='stable'), ties broken by gene index",
+   "pass": true
+  },
+  "gate_file_sha256": "9f9c84d67170a01f253ce3cdc263a3cc802a3e27cfc9f8c3c2f2d4feda9c1698"
+ },
+ "n_rows_complete": 19,
+ "n_rows_planned": 20,
+ "plan_info": {
+  "eligible_or_strict": 306,
+  "eligible_or_loose_prefix_rule": 310,
+  "loose_rule_extra_symbols": [
+   "ORAI3",
+   "ORM1",
+   "ORM2"
+  ],
+  "excluded_from_null_draw": [
+   "OR1A1"
+  ],
+  "or_nulls": [
+   "OR4C16",
+   "OR14K1",
+   "OR7D4",
+   "OR56B1",
+   "OR52E5",
+   "OR8K5",
+   "OR7E24",
+   "OR7D2",
+   "OR51F1",
+   "OR4Q3",
+   "OR5D16",
+   "OR10G2"
+  ],
+  "scramble_donor_pool": 6189,
+  "scramble_recipient_pool": 11685,
+  "sentence_lines": {
+   "NULL_OR_01": 65,
+   "NULL_OR_02": 50,
+   "NULL_OR_03": 144,
+   "NULL_OR_04": 53,
+   "NULL_OR_05": 166,
+   "NULL_OR_06": 50,
+   "NULL_OR_07": 60,
+   "NULL_OR_08": 59,
+   "NULL_OR_09": 90,
+   "NULL_OR_10": 167,
+   "NULL_OR_11": 88,
+   "NULL_OR_12": 59,
+   "NULL_SCR_01": 122,
+   "NULL_SCR_02": 139,
+   "NULL_SCR_03": 17,
+   "NULL_SCR_04": 167,
+   "DMSO_VEHICLE_NULL": 3
+  },
+  "scrambled": [
+   {
+    "donor": "MAPKAP1",
+    "recipient": "TSPOAP1"
+   },
+   {
+    "donor": "TOMM22",
+    "recipient": "SLC5A9"
+   },
+   {
+    "donor": "TMEM106B",
+    "recipient": "TNFRSF10B"
+   },
+   {
+    "donor": "PSMA6",
+    "recipient": "EVPL"
+   }
+  ],
+  "input_similarity_caveat": "Jaccard similarity of knowledge-graph partner sets between nulls. Similar inputs raise rho_null whatever the model does, which pushes the criterion toward abandonment.",
+  "or_partner_jaccard": {
+   "n_pairs": 66,
+   "min": 0.3793103448275862,
+   "median": 0.4782608695652174,
+   "max": 0.7857142857142857
+  },
+  "scrambled_partner_jaccard": {
+   "n_pairs": 6,
+   "min": 0.0,
+   "median": 0.0,
+   "max": 0.0
+  }
+ },
+ "resolutions": {
+  "R01_which_ORs": "Eligible = full match of OR<n><letters><n>[P], zero expression in k562 control cell 0, KG sentence present. 12 taken in ascending sha256(seed_base:null-or:SYMBOL) order. NOT gene-list order (it clusters one family) and not by name. The proposal's count of 310 came from a looser prefix rule that also admits non-olfactory genes.",
+  "R02_scrambled": "Donors: expressed (>0) in k562 cell 0, with a KG sentence, not an OR, not in the excluded list. Recipients (the symbol shown): ZERO expression in that cell, with a KG sentence, not OR*, not excluded, so the row does not knock down a gene seen in the control. Zero in one cell does not prove the gene is silent in K562. Hash order. Every whole-token occurrence of the donor symbol is replaced; a recipient already named in the donor sentence is skipped. Panel genes outside the excluded list are not screened out.",
+  "R03_which_null_repeated": "The first drawn OR. Its original draw is repeat 0; three more rows are repeat 1..3: 4 draws, 6 pairs, and the total is 12 + 4 + 1 + 3 = 20.",
+  "R04_dmso": "DMSO runs on the tahoe decoder, whose gene list differs from k562 in size and order. It is generated and reported, and is NOT in p, rho_null, rho_repeat or T_j. So the k562 null ensemble is 16 distinct inputs, not 20. The DMSO text is read out of the runner's source.",
+  "R05_p": "p = mean residual over all 19 k562 rows, repeats included: the face-value reading of 'the mean null residual vector' over the null rows. The repeated null therefore carries 4/19 of the weight. The mean over the 16 distinct inputs is reported as a variant.",
+  "R06_correlation": "Pearson, over the full decoder gene vector (unnamed genes are 0). Union-of-named-genes is reported as a variant.",
+  "R07_rho_null": "'Different nulls': median over all pairs of the 16 distinct k562 inputs, repeat 0 only (120 pairs).",
+  "R08_rho_repeat": "Median over the 6 pairs of the 4 draws of one null.",
+  "R09_undefined": "A pair with a constant vector has no correlation: it is left out and counted, never imputed. No defined pair, or rho_repeat <= 0, gives NOT_EVALUABLE, never a pass.",
+  "R10_completeness": "The criterion is evaluated only with all 20 rows.",
+  "R11_truncation_and_dumps": "Rows that hit max_new_tokens or exceed the 10% gene cap stay in the calibration and are counted.",
+  "R12_T_j": "Leave-one-out over the 19 k562 rows, excluding only row j (a repeated null keeps its 3 sibling draws in p, which can shrink its T). n is 19, not the 20 of section 2 and owner decision (b): a note against (b), not a resolution. Variant: 16 distinct inputs. baselines.project_out; numpy linear quantile as baselines.r3_prior; order statistics and a bootstrap interval (this file's proposal).",
+  "R13_null_contrast": "Section 1 does not define the null contrast distribution R4 needs. Reported as a PROPOSAL: all pairs of distinct k562 nulls, p excluding both. The pairs are not independent.",
+  "R14_cell_and_sampling": "Control cell 0; temperature 0.7 for every row (the runner's constant); seeds = runner.row_seed(row_id, repeat).",
+  "R15_quantisation": "--precision, recorded in the identity of every row. A fidelity comparison file must exist first (decision a: 'after (e)'); its verdict is recorded, not acted on. bf16 loads through runner.load_kwargs, the named suspension of the AGENTS.md floor.",
+  "R16_breach": "On a headroom breach the row in flight is discarded and the run stops. Resuming needs --resume-after-breach REASON, recorded.",
+  "R18_out_of_memory": "A row that runs out of GPU memory under the PyTorch cap (watchdog floor not breached) is marked, skipped and never retried in the same directory (same seed, same result). The calibration is then INCOMPLETE and the criterion is not evaluated.",
+  "R19_or1a1": "OR1A1 is excluded from the null draw (it is an arm of KA2-02).",
+  "R17_no_grading": "runner.score_row (the v1 rival gate) is not called: this run produces no graded output."
+ },
+ "sessions": [
+  {
+   "started": "2026-12-04T23:32:30",
+   "precision": "bf16",
+   "fidelity": {
+    "file": "t4_fidelity_compare_20261204.json",
+    "sha256": "e69791d8a75977c53ac1898e4bcf07dfe6593135c7afa3586f9cdd0ed8c524e6",
+    "committed_gate": {
+     "metric": "median Pearson r of residual vectors, 4-bit vs 16-bit",
+     "threshold": 0.95,
+     "value": 0.3588835608199401,
+     "n_prompts_scored": 10,
+     "pass": false,
+     "source": "protocol/GATES-T4-CELLGEMMA-PHASE2.md section 6"
+    }
+   },
+   "rows_done": [
+    "NULL_OR_01__r0",
+    "NULL_OR_01__r1",
+    "NULL_OR_01__r2",
+    "NULL_OR_01__r3",
+    "NULL_OR_02__r0",
+    "NULL_OR_03__r0",
+    "NULL_OR_04__r0",
+    "NULL_OR_05__r0",
+    "NULL_OR_06__r0",
+    "NULL_OR_07__r0",
+    "NULL_OR_08__r0",
+    "NULL_OR_09__r0",
+    "NULL_OR_10__r0"
+   ],
+   "rows_out_of_memory": [],
+   "load": {
+    "ple_equivalence": {
+     "exact": true,
+     "max_abs_diff": 0.0,
+     "probe_shape": [
+      1,
+      7,
+      10752
+     ]
+    },
+    "embed_scale": 16.0,
+    "gpu_cap_mib": 13200,
+    "quantisation": "16-bit bfloat16",
+    "gpu_weights_mib": 8957,
+    "vram_floor_mib_enforced": 1000,
+    "agents_md_floor_mib": 4300,
+    "floor_suspension_reason": "owner instruction 2026-12-04: HiveMind stopped and CellGemma given T4 priority; GPU verified empty before loading"
+   },
+   "seconds_load": 20.0,
+   "vram_min_free_mib": 2891
+  },
+  {
+   "started": "2026-12-05T03:33:03",
+   "precision": "bf16",
+   "fidelity": {
+    "file": "t4_fidelity_compare_20261204.json",
+    "sha256": "e69791d8a75977c53ac1898e4bcf07dfe6593135c7afa3586f9cdd0ed8c524e6",
+    "committed_gate": {
+     "metric": "median Pearson r of residual vectors, 4-bit vs 16-bit",
+     "threshold": 0.95,
+     "value": 0.3588835608199401,
+     "n_prompts_scored": 10,
+     "pass": false,
+     "source": "protocol/GATES-T4-CELLGEMMA-PHASE2.md section 6"
+    }
+   },
+   "rows_done": [
+    "NULL_OR_11__r0",
+    "NULL_OR_12__r0",
+    "NULL_SCR_01__r0",
+    "NULL_SCR_02__r0",
+    "NULL_SCR_03__r0",
+    "NULL_SCR_04__r0"
+   ],
+   "rows_out_of_memory": [],
+   "load": {
+    "ple_equivalence": {
+     "exact": true,
+     "max_abs_diff": 0.0,
+     "probe_shape": [
+      1,
+      7,
+      10752
+     ]
+    },
+    "embed_scale": 16.0,
+    "gpu_cap_mib": 13200,
+    "quantisation": "16-bit bfloat16",
+    "gpu_weights_mib": 8957,
+    "vram_floor_mib_enforced": 1000,
+    "agents_md_floor_mib": 4300,
+    "floor_suspension_reason": "owner instruction 2026-12-04: HiveMind stopped and CellGemma given T4 priority; GPU verified empty before loading"
+   },
+   "seconds_load": 83.9,
+   "vram_min_free_mib": 2973
+  }
+ ],
+ "headroom_breaches": [
+  {
+   "error": "HeadroomBreach: free VRAM fell below 1000 MiB (minimum seen 975 MiB); run stopped",
+   "min_free_mib": 975,
+   "at": "2026-12-05T02:03:03",
+   "resumed_because": "2026-12-05: free VRAM 975 MiB under the session's 1000 MiB floor; likely cap 13200 plus CUDA context with allocator growth across rows; no other GPU compute process seen just after (ollama journal not readable); one resume with a fresh process and expandable_segments"
+  },
+  {
+   "error": "HeadroomBreach: free VRAM fell below 1000 MiB (minimum seen 3 MiB); run stopped",
+   "min_free_mib": 3,
+   "at": "2026-12-05T05:01:46"
+  }
+ ],
+ "rows_out_of_memory": [],
+ "rows": [
+  {
+   "key": "NULL_OR_01__r0",
+   "kind": "or_zero_expression",
+   "symbol": "OR4C16",
+   "decoder": "k562",
+   "n_unique_nonzero": 337,
+   "named_fraction": 0.018477903278868297,
+   "exceeds_gene_cap": false,
+   "decode": {
+    "prompt_tokens": 4404,
+    "generated_tokens": 702,
+    "max_new_tokens": 8192,
+    "hit_max_new_tokens": false,
+    "decode_seed": 4035864331,
+    "temperature": 0.7,
+    "do_sample": true,
+    "seconds_generate": 115.2
+   },
+   "raw_text_sha256": "040d3a1af0d9c0062f5538a1ea2a5c42dbc750772d242831704118ee3f44fc5d"
+  },
+  {
+   "key": "NULL_OR_01__r1",
+   "kind": "or_zero_expression",
+   "symbol": "OR4C16",
+   "decoder": "k562",
+   "n_unique_nonzero": 3092,
+   "named_fraction": 0.1695361333479548,
+   "exceeds_gene_cap": true,
+   "decode": {
+    "prompt_tokens": 4404,
+    "generated_tokens": 8192,
+    "max_new_tokens": 8192,
+    "hit_max_new_tokens": true,
+    "decode_seed": 399268634,
+    "temperature": 0.7,
+    "do_sample": true,
+    "seconds_generate": 1196.9
+   },
+   "raw_text_sha256": "d90d3ad7b406218825ad2a9c2e18d2cef896b186393b3e90824cfeb0eba9782a"
+  },
+  {
+   "key": "NULL_OR_01__r2",
+   "kind": "or_zero_expression",
+   "symbol": "OR4C16",
+   "decoder": "k562",
+   "n_unique_nonzero": 1315,
+   "named_fraction": 0.07210220418905582,
+   "exceeds_gene_cap": false,
+   "decode": {
+    "prompt_tokens": 4404,
+    "generated_tokens": 2774,
+    "max_new_tokens": 8192,
+    "hit_max_new_tokens": false,
+    "decode_seed": 1753731327,
+    "temperature": 0.7,
+    "do_sample": true,
+    "seconds_generate": 384.5
+   },
+   "raw_text_sha256": "4c4bfdea8eeee6112867ebfe968bf93ae0aef45d63b321eff787e9c93fda4f10"
+  },
+  {
+   "key": "NULL_OR_01__r3",
+   "kind": "or_zero_expression",
+   "symbol": "OR4C16",
+   "decoder": "k562",
+   "n_unique_nonzero": 3009,
+   "named_fraction": 0.1649851957451475,
+   "exceeds_gene_cap": true,
+   "decode": {
+    "prompt_tokens": 4404,
+    "generated_tokens": 8192,
+    "max_new_tokens": 8192,
+    "hit_max_new_tokens": true,
+    "decode_seed": 1353004960,
+    "temperature": 0.7,
+    "do_sample": true,
+    "seconds_generate": 1315.9
+   },
+   "raw_text_sha256": "ffaf147536f98200ec37b6b0a8e73e8a42a7e730af080609432ca28c3ff1ddf8"
+  },
+  {
+   "key": "NULL_OR_02__r0",
+   "kind": "or_zero_expression",
+   "symbol": "OR14K1",
+   "decoder": "k562",
+   "n_unique_nonzero": 322,
+   "named_fraction": 0.01765544467595131,
+   "exceeds_gene_cap": false,
+   "decode": {
+    "prompt_tokens": 4329,
+    "generated_tokens": 667,
+    "max_new_tokens": 8192,
+    "hit_max_new_tokens": false,
+    "decode_seed": 3627990855,
+    "temperature": 0.7,
+    "do_sample": true,
+    "seconds_generate": 105.0
+   },
+   "raw_text_sha256": "09be82a32488edf4de5839c687ff78c83becab4151efb891215278ca63946704"
+  },
+  {
+   "key": "NULL_OR_03__r0",
+   "kind": "or_zero_expression",
+   "symbol": "OR7D4",
+   "decoder": "k562",
+   "n_unique_nonzero": 1590,
+   "named_fraction": 0.08718061190920057,
+   "exceeds_gene_cap": false,
+   "decode": {
+    "prompt_tokens": 4799,
+    "generated_tokens": 3717,
+    "max_new_tokens": 8192,
+    "hit_max_new_tokens": false,
+    "decode_seed": 4191354618,
+    "temperature": 0.7,
+    "do_sample": true,
+    "seconds_generate": 579.2
+   },
+   "raw_text_sha256": "042498ddd4e706079b365a1db15fcdf288abf6603a1a34be0d31c1780794d07c"
+  },
+  {
+   "key": "NULL_OR_04__r0",
+   "kind": "or_zero_expression",
+   "symbol": "OR56B1",
+   "decoder": "k562",
+   "n_unique_nonzero": 2983,
+   "named_fraction": 0.16355960083342472,
+   "exceeds_gene_cap": true,
+   "decode": {
+    "prompt_tokens": 4344,
+    "generated_tokens": 8192,
+    "max_new_tokens": 8192,
+    "hit_max_new_tokens": true,
+    "decode_seed": 1903659663,
+    "temperature": 0.7,
+    "do_sample": true,
+    "seconds_generate": 1278.5
+   },
+   "raw_text_sha256": "cf679e4c6752e1b06d6d8fb8808c3d5917dcbf961e87410667c65284bb9cf60b"
+  },
+  {
+   "key": "NULL_OR_05__r0",
+   "kind": "or_zero_expression",
+   "symbol": "OR52E5",
+   "decoder": "k562",
+   "n_unique_nonzero": 340,
+   "named_fraction": 0.018642394999451695,
+   "exceeds_gene_cap": false,
+   "decode": {
+    "prompt_tokens": 4909,
+    "generated_tokens": 699,
+    "max_new_tokens": 8192,
+    "hit_max_new_tokens": false,
+    "decode_seed": 832556624,
+    "temperature": 0.7,
+    "do_sample": true,
+    "seconds_generate": 113.1
+   },
+   "raw_text_sha256": "64fd9b8f9e8e1501a551e5125020fef196ed98ee18a4b5c0febfaf5867dfc4ca"
+  },
+  {
+   "key": "NULL_OR_06__r0",
+   "kind": "or_zero_expression",
+   "symbol": "OR8K5",
+   "decoder": "k562",
+   "n_unique_nonzero": 291,
+   "named_fraction": 0.015955696896589537,
+   "exceeds_gene_cap": false,
+   "decode": {
+    "prompt_tokens": 4329,
+    "generated_tokens": 605,
+    "max_new_tokens": 8192,
+    "hit_max_new_tokens": false,
+    "decode_seed": 1693581019,
+    "temperature": 0.7,
+    "do_sample": true,
+    "seconds_generate": 97.5
+   },
+   "raw_text_sha256": "486522e2dce24d69dce4585f854c72f23096932912943b39bd88b19f3f8d1a37"
+  },
+  {
+   "key": "NULL_OR_07__r0",
+   "kind": "or_zero_expression",
+   "symbol": "OR7E24",
+   "decoder": "k562",
+   "n_unique_nonzero": 3010,
+   "named_fraction": 0.1650400263186753,
+   "exceeds_gene_cap": true,
+   "decode": {
+    "prompt_tokens": 4379,
+    "generated_tokens": 8192,
+    "max_new_tokens": 8192,
+    "hit_max_new_tokens": true,
+    "decode_seed": 1911676535,
+    "temperature": 0.7,
+    "do_sample": true,
+    "seconds_generate": 1119.8
+   },
+   "raw_text_sha256": "d8d56cac90e59af15197a23a77fb712b173481d8baea91373ba353cedc3ffc52"
+  },
+  {
+   "key": "NULL_OR_08__r0",
+   "kind": "or_zero_expression",
+   "symbol": "OR7D2",
+   "decoder": "k562",
+   "n_unique_nonzero": 527,
+   "named_fraction": 0.028895712249150125,
+   "exceeds_gene_cap": false,
+   "decode": {
+    "prompt_tokens": 4374,
+    "generated_tokens": 1081,
+    "max_new_tokens": 8192,
+    "hit_max_new_tokens": false,
+    "decode_seed": 1570148557,
+    "temperature": 0.7,
+    "do_sample": true,
+    "seconds_generate": 161.9
+   },
+   "raw_text_sha256": "285e3808bcde3c06b1d133d2684890560e7152b2fa95e4160df25e1890bab389"
+  },
+  {
+   "key": "NULL_OR_09__r0",
+   "kind": "or_zero_expression",
+   "symbol": "OR51F1",
+   "decoder": "k562",
+   "n_unique_nonzero": 1845,
+   "named_fraction": 0.10116240815878934,
+   "exceeds_gene_cap": true,
+   "decode": {
+    "prompt_tokens": 4529,
+    "generated_tokens": 4090,
+    "max_new_tokens": 8192,
+    "hit_max_new_tokens": false,
+    "decode_seed": 1348020813,
+    "temperature": 0.7,
+    "do_sample": true,
+    "seconds_generate": 562.3
+   },
+   "raw_text_sha256": "bc0e253c2af3f064fa7c922b627f24510f3af4b8cbef18179e8440df9bf9facd"
+  },
+  {
+   "key": "NULL_OR_10__r0",
+   "kind": "or_zero_expression",
+   "symbol": "OR4Q3",
+   "decoder": "k562",
+   "n_unique_nonzero": 2519,
+   "named_fraction": 0.13811821471652594,
+   "exceeds_gene_cap": true,
+   "decode": {
+    "prompt_tokens": 4914,
+    "generated_tokens": 5995,
+    "max_new_tokens": 8192,
+    "hit_max_new_tokens": false,
+    "decode_seed": 965279177,
+    "temperature": 0.7,
+    "do_sample": true,
+    "seconds_generate": 849.7
+   },
+   "raw_text_sha256": "6540ff775d66fe3a5c931e631ef8ba30799ec6837922fbc687690d197ddd3cf8"
+  },
+  {
+   "key": "NULL_OR_11__r0",
+   "kind": "or_zero_expression",
+   "symbol": "OR5D16",
+   "decoder": "k562",
+   "n_unique_nonzero": 3025,
+   "named_fraction": 0.16586248492159228,
+   "exceeds_gene_cap": true,
+   "decode": {
+    "prompt_tokens": 4519,
+    "generated_tokens": 8192,
+    "max_new_tokens": 8192,
+    "hit_max_new_tokens": true,
+    "decode_seed": 3214374561,
+    "temperature": 0.7,
+    "do_sample": true,
+    "seconds_generate": 1276.0
+   },
+   "raw_text_sha256": "c3548409f9f80257b7a458f7f03b0981b5019549d5c4c6e534b37c7384db964f"
+  },
+  {
+   "key": "NULL_OR_12__r0",
+   "kind": "or_zero_expression",
+   "symbol": "OR10G2",
+   "decoder": "k562",
+   "n_unique_nonzero": 887,
+   "named_fraction": 0.0486347187191578,
+   "exceeds_gene_cap": false,
+   "decode": {
+    "prompt_tokens": 4374,
+    "generated_tokens": 1883,
+    "max_new_tokens": 8192,
+    "hit_max_new_tokens": false,
+    "decode_seed": 1599590296,
+    "temperature": 0.7,
+    "do_sample": true,
+    "seconds_generate": 269.5
+   },
+   "raw_text_sha256": "2986abc0f1470fd3c54d2ebf5883ec61072507d00be0cfa950425aaf40995b1b"
+  },
+  {
+   "key": "NULL_SCR_01__r0",
+   "kind": "scrambled_kg",
+   "symbol": "TSPOAP1",
+   "decoder": "k562",
+   "n_unique_nonzero": 346,
+   "named_fraction": 0.01897137844061849,
+   "exceeds_gene_cap": false,
+   "decode": {
+    "prompt_tokens": 4689,
+    "generated_tokens": 713,
+    "max_new_tokens": 8192,
+    "hit_max_new_tokens": false,
+    "decode_seed": 1108179182,
+    "temperature": 0.7,
+    "do_sample": true,
+    "seconds_generate": 114.7
+   },
+   "raw_text_sha256": "a77881d6f0e987c6a99875bbd0514dcb03d0967d2b19e294c24c70c5fd7f379a"
+  },
+  {
+   "key": "NULL_SCR_02__r0",
+   "kind": "scrambled_kg",
+   "symbol": "SLC5A9",
+   "decoder": "k562",
+   "n_unique_nonzero": 2538,
+   "named_fraction": 0.1391599956135541,
+   "exceeds_gene_cap": true,
+   "decode": {
+    "prompt_tokens": 4774,
+    "generated_tokens": 8192,
+    "max_new_tokens": 8192,
+    "hit_max_new_tokens": true,
+    "decode_seed": 3544408052,
+    "temperature": 0.7,
+    "do_sample": true,
+    "seconds_generate": 1249.3
+   },
+   "raw_text_sha256": "bc4ea529ac588d57d53a8fafc6727b4985404478a7271730a5e7a4ac5b34ca71"
+  },
+  {
+   "key": "NULL_SCR_03__r0",
+   "kind": "scrambled_kg",
+   "symbol": "TNFRSF10B",
+   "decoder": "k562",
+   "n_unique_nonzero": 1603,
+   "named_fraction": 0.08789340936506196,
+   "exceeds_gene_cap": false,
+   "decode": {
+    "prompt_tokens": 4164,
+    "generated_tokens": 3523,
+    "max_new_tokens": 8192,
+    "hit_max_new_tokens": false,
+    "decode_seed": 4170148314,
+    "temperature": 0.7,
+    "do_sample": true,
+    "seconds_generate": 594.5
+   },
+   "raw_text_sha256": "29e3805a301660c2a1be23a99ab23220af4c1552266493e4573896fe32f2ab08"
+  },
+  {
+   "key": "NULL_SCR_04__r0",
+   "kind": "scrambled_kg",
+   "symbol": "EVPL",
+   "decoder": "k562",
+   "n_unique_nonzero": 2533,
+   "named_fraction": 0.13888584274591512,
+   "exceeds_gene_cap": true,
+   "decode": {
+    "prompt_tokens": 4914,
+    "generated_tokens": 8192,
+    "max_new_tokens": 8192,
+    "hit_max_new_tokens": true,
+    "decode_seed": 1263038561,
+    "temperature": 0.7,
+    "do_sample": true,
+    "seconds_generate": 1331.8
+   },
+   "raw_text_sha256": "33eaa004cd00f59565e56b3dab6aee53f6b78ee6471bf3c097e0701f96fb55b3"
+  }
+ ],
+ "gene_count_distribution_k562": {
+  "n": 19,
+  "min": 0.015955696896589537,
+  "median": 0.08789340936506196,
+  "max": 0.1695361333479548,
+  "cap": 0.1,
+  "n_above_cap": 9
+ },
+ "n_rows_hit_max_new_tokens": 7,
+ "status": "INCOMPLETE 19/20",
+ "abandonment": {
+  "verdict": "NOT_EVALUATED",
+  "reason": "rows are missing"
+ }
+}
