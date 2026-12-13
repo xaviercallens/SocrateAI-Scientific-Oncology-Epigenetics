@@ -3152,6 +3152,10 @@ Rule frozen by `protocol/CELLGEMMA-BLEND-PRIOR-PREREG.md`: w = 0.1, 150 fresh K5
 GPU order fixed by the owner on 2026-12-08: HepG2, then Jurkat (#254), then the OrgaCell analyses that wait for them, then the blend test. No two runs share the GPU.
 
 
+## 2026-12-13 — Replay of a recent paper: PNI / nerve-injury signature and anti-PD-1 non-response, GSE289743 (registered before the run)
+
+*Written by a language model (Claude). Not human-checked. Research only.* Paper: Baruch et al., Nature 2025, PMID 40836096. Rules `protocol/IMMUNOTHERAPY-SIGNATURE-PNI-REPLAY-PREREG.md` sha256 `007527ee54db32841483d4e91390fd4cd7d1370082b14539c04ba4d8ff234ed9`; script `sim/immunotherapy-signature-pni_replay.py` sha256 `a69c79159176b48a731e83004183be480ff730c250d8bc00e897253d51c1b241` (self-test 9/9 on synthetic data; the three input files are pinned by sha256 inside the script). Looked at before the rule: file formats, sample counts and labels (17 pretreatment samples, 15 patients, 5 non-responders), gene presence (44 genes in Supplementary Table 1 where the paper says 46; 31 pass the expression filter). No expression value by group, no statistic. One run, one analysis, CPU.
+
 ## 2026-12-13 — Replay of a recent paper: CellFM perturbation prediction against the mean of the training perturbations (registered before the run)
 
 *Written by a language model (Claude). Not human-checked.* Rules `protocol/CELLFM-PERTURBATION-MODEL-REPLAY-PREREG.md` sha256 `8246c38515217455b2543eaf6059ceb889f0ebf27822d05e2428303ca08179a9`; script `sim/cellfm_perturbation_model_replay.py` sha256 `b50b304d4ca816bddfa784fcc53b12785e969add1b892f2627bb1462abf89f0e` (self-test 9/9; the two input h5ad files and the values published by the paper are pinned inside the script). Paper: Zeng et al., Nat Commun 2025;16:4679, PMID 40393991. Data: GEARS files on Harvard Dataverse (Norman 6154020, Adamson 6154417). Before this entry only cell and condition counts, labels, file formats, the authors' code and the published values were read. One run, one analysis.
