@@ -144,7 +144,7 @@ pré-enregistrement et un journal d'amendements de 2553 lignes.
 
 \begin{longtable}{L{1.1cm}L{9.6cm}L{4.8cm}}
 \toprule Id. & Énoncé & Limite indiquée au registre\\ \midrule \endhead
-A-001 & Stabilité en entrée de la filtration de Vietoris-Rips (21 théorèmes) & le fichier d'origine ne compilait pas (X-002)\\
+A-001 & Stabilité en entrée de la filtration de Vietoris-Rips (21 théorèmes) & le fichier d'origine ne compilait pas (X-002)\footnote{\textbf{Mise à jour 2026-12} (note du 13~décembre 2026 par un modèle de langage, Claude ; non relue par un humain ; le texte du 3~décembre est inchangé) : sur la branche principale, le fichier d'origine \code{lean/TopoStability.lean} compile désormais sous Lean v4.34.1 après réparation des seules preuves (\emph{pull request}~\#448). La barrière à deux environnements n'a pas été relancée sur ce fichier et la ligne X-002 du registre est inchangée.}\\
 A-002 & Interrupteur jouet $f=a\,m^2(1-m)-b\,m$ : états stationnaires et condition $a>4b$ & résultat élémentaire connu\\
 A-003 & Modèle de méthylation : trois états stationnaires en un point rationnel des paramètres & un point, pas une région\\
 A-004 & Sous-famille symétrique bistable exactement si $k_1<b$ et $4k_1k_2b<a(b-k_1)^2$ & tranche de mesure nulle\\
@@ -192,9 +192,11 @@ La question du porteur était de savoir si les cancers deviennent plus fréquent
 agissant par l'épigénétique, et si cela dépend du travail ou du revenu. La réponse consignée dans le README : « les
 données publiques trouvées ne le montrent pas. L'hypothèse n'est ni prouvée ni exclue. » Le tableau~\ref{tab:e} liste
 les tests qui portent cette réponse.
+Dans le tableau, HR désigne un rapport de risques instantanés (intervalle entre crochets), LR une statistique du rapport de vraisemblance et O/E le rapport des événements observés aux événements attendus.
 
 \begin{longtable}{L{1.5cm}L{7.4cm}L{6.4cm}}
 \caption{Tests enregistrés choisis. Liste complète : README section VII et \code{program/GOAL.md}.\label{tab:e}}\\
+\toprule Test & Question & Résultat\\ \midrule \endfirsthead
 \toprule Test & Question & Résultat\\ \midrule \endhead
 E1 & Trois perturbateurs modifient-ils la méthylation en culture ? & réfuté, $p=0{,}42$, puissance faible\\
 E5, E6 & GrimAge2 et décès par cancer & HR 1,482 [1,316 ; 1,668] ; après paquets-années 1,068 [0,847 ; 1,345] : E6 corrige E5\\
@@ -368,6 +370,7 @@ aucune n'entre au registre.
 
 \begin{longtable}{L{4.1cm}L{5.6cm}L{5.8cm}}
 \caption{Observations sur cohortes réelles reproduites à la source, avec la réserve attachée par la relecture.\label{tab:reel}}\\
+\toprule Observation & Nombres & Réserve\\ \midrule \endfirsthead
 \toprule Observation & Nombres & Réserve\\ \midrule \endhead
 MSK-MET, primitives et métastases (25\,775 tumeurs) & fraction du génome altérée 1,904 fois plus élevée dans les
 métastases ; rapport de cotes APC 0,8714 regroupé, 1,2334 par type de cancer & échantillons non appariés ; composition et
@@ -496,7 +499,7 @@ multiplicité et pour une AUROC sans contrôle. Rejoué sur trois paquets fusion
 données dans la couche d'entrée. Ensuite l'ordre fixé s'applique : enregistrement, contrôle de gouvernance, pré-étude
 de puissance, règle figée, données, registre. Selon ce pont, les candidats du tableau~\ref{tab:reel} sont des demandes,
 pas des résultats. Celui dont le dossier est le plus propre est l'association entre l'expression de CXCL9 et la réponse
-à l'immunothérapie, et la formulation honnête de la question est de savoir si CXCL9 apporte quelque chose au-delà de
+à l'immunothérapie par inhibiteurs de points de contrôle, et la formulation honnête de la question est de savoir si CXCL9 apporte quelque chose au-delà de
 CD8A, dans une cohorte avec un bras témoin.
 
 \section{Cinq niveaux de modélisation et une première exécution sur GPU, préparée et non lancée}
@@ -507,6 +510,7 @@ leur statut honnête.
 
 \begin{longtable}{L{2.4cm}L{6.2cm}L{6.9cm}}
 \caption{Niveaux de modélisation et leur statut.\label{tab:niveaux}}\\
+\toprule Niveau & Instrument aujourd'hui & Statut\\ \midrule \endfirsthead
 \toprule Niveau & Instrument aujourd'hui & Statut\\ \midrule \endhead
 Moléculaire & interrupteur de méthylation (palier A en un point et sur une tranche symétrique) ; prédictions d'un modèle
 de langage de cellule virtuelle (prévues) & modèle non ajusté aux données ; prédictions jamais lancées\\
@@ -535,7 +539,7 @@ l'arithmétique.
 \subsection{Préparer une exécution sur un GPU de 16 Go}
 Un modèle de langage de cellule virtuelle (\code{google/cellgemma-e4b}, audité le 2 décembre 2026 : licence apache-2.0,
 7\,730\,531\,370 paramètres stockés sur 16 bits, 13 décodeurs d'expression) pourrait fournir des prédictions au niveau
-moléculaire. Rien n'a été lancé. La préparation (\code{docs/T4-EXECUTION-PLAN.md}, vérificateur
+moléculaire. Rien n'a été lancé.\footnote{\textbf{Mise à jour 2026-12} (note du 13~décembre 2026 par un modèle de langage, Claude ; non relue par un humain ; le texte du 3~décembre est inchangé) : depuis cette version de travail, des exécutions de ce modèle sur un GPU de 16~Go ont été faites et consignées sur la branche principale (fichiers \code{results/cellgemma\_*}, règles dans \code{protocol/CELLGEMMA-*.md}). Leurs sorties sont des prédictions de modèle. Elles ne sont ni rapportées ni évaluées dans ce document.} La préparation (\code{docs/T4-EXECUTION-PLAN.md}, vérificateur
 \code{sim/t4\_readiness\_check.py}) a établi quatre faits.
 
 \begin{enumerate}
