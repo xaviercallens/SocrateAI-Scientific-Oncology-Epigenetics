@@ -1,0 +1,57 @@
+# Owner-Gated GitHub Actions CI Template for Organon Biosymbolicum
+# Inspired by addyosmani/agent-skills, google/elephant-goldfish-model, and google/skills.
+# Copy to `.github/workflows/organon-ci.yml` ONLY upon Human Owner approval.
+
+name: Organon CI & Skill Evals
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mechanical-gates:
+    name: Selfcheck, Preflight, Skills Lint & Ledger
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository with full history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run writer_selfcheck selftest (23 checks)
+        run: python3 -P sim/writer_selfcheck.py --selftest
+
+      - name: Run loop_preflight selftest (7 checks)
+        if: hashFiles('.agents/skills/closed-loop-peer-review/scripts/loop_preflight.py') != ''
+        run: python3 -P .agents/skills/closed-loop-peer-review/scripts/loop_preflight.py --selftest
+
+      - name: Lint all repo skills & run regression evals
+        if: hashFiles('.agents/skills/organon-ci-eval-harness/scripts/organon_ci.py') != ''
+        run: |
+          python3 -P .agents/skills/organon-ci-eval-harness/scripts/organon_ci.py --selftest
+          python3 -P .agents/skills/organon-ci-eval-harness/scripts/organon_ci.py --lint-skills .agents/skills --strict-portable
+          python3 -P .agents/skills/organon-ci-eval-harness/scripts/organon_ci.py --repo . --run-evals
+
+      - name: Verify core ledger integrity
+        run: python3 -P sim/check_ledger.py
+
+      - name: PR Scope & ext/D Package Gate
+        run: |
+          BRANCH="${GITHUB_HEAD_REF:-HEAD}"
+          if [[ "$BRANCH" == ext/D* ]]; then
+            python3 -P sim/writer_selfcheck.py --branch "origin/$BRANCH"
+            if [ -f .agents/skills/closed-loop-peer-review/scripts/loop_preflight.py ]; then
+              python3 -P .agents/skills/closed-loop-peer-review/scripts/loop_preflight.py --repo . --branch "origin/$BRANCH"
+            fi
+          else
+            echo "OWNER_GATE_ADVISORY: non-ext/D branch ($BRANCH) — awaits human owner review."
+          fi
