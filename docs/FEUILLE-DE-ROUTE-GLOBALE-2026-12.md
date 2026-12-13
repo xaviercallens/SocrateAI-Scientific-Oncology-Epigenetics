@@ -1,63 +1,77 @@
 # Feuille de route globale : modèles, topologie, graphe, espace latent, et synergie des trois dépôts (décembre 2026)
 
-*Rédigé le 2026-12-12 par un modèle de langage (Claude), à la demande du propriétaire (Xavier Callens, Socrate AI Lab, association loi 1901 indépendante). Non relu par un humain. Recherche uniquement : aucune recommandation diagnostique ou thérapeutique. Ce document complète `docs/PERSPECTIVE-ET-FEUILLE-DE-ROUTE-2026-12.md`. **Tout ce qui suit la section 1 est une proposition : rien n'y est mesuré, rien n'y est promis.** La section 5 propose un protocole de collecte de données ; elle ne peut être mise en œuvre que par une équipe médicale, avec l'avis d'un comité d'éthique.*
+*Rédigé le 2026-12-12 et révisé le 2026-12-13 par un modèle de langage (Claude), à la demande du responsable du laboratoire (Socrate AI Lab, association loi 1901 indépendante). Non relu par un humain. Recherche uniquement : aucune recommandation diagnostique ou thérapeutique, aucun conseil de santé. Ce document complète `docs/PERSPECTIVE-ET-FEUILLE-DE-ROUTE-2026-12.md` et s'accorde avec `docs/JOURNAL-SOCRATE-2026-12.md`. **Tout ce qui suit la section 1 est une proposition, sauf les lignes marquées « fait » : rien d'autre n'y est mesuré, rien n'y est promis.** La section 5 propose un protocole de collecte de données ; elle ne peut être mise en œuvre que par une équipe médicale, avec l'avis d'un comité d'éthique. Version anglaise : `docs/FEUILLE-DE-ROUTE-GLOBALE-2026-12-EN.md`.*
 
 ## 1. Point de départ : ce que les échecs ont appris
-Chaque ligne est un résultat du dépôt ; la colonne de droite est ce qu'il oblige à changer.
 
-| Limite ou réfutation mesurée | Leçon | Amélioration qui en découle |
-|---|---|---|
-| CellGemma : mélange utile sur Jurkat (+0,0067 [+0,0039 ; +0,0095]), mais échec sur CD4+ primaires (−0,0069, non distinguable du hasard) et iPSC (−0,0093, mieux que le hasard, sous la moyenne observée) | la connaissance du modèle s'arrête à peu près là où ses données d'entraînement s'arrêtent | registre « vu ou non vu » ; n'utiliser le modèle que sous garde de validation (poids nul permis) |
-| Plusieurs contextes de contrôle : test enregistré manqué (+0,0088 [−0,0023 ; +0,0206]) ; piste à 3 contextes seulement exploratoire | un test sous-dimensionné ne conclut pas | puissance calculée avant chaque run GPU |
-| Signatures prédites dans le tissu (OrgaCell) : aucun signal (p 0,975) ; signatures mesurées utiles | prédire un effet en culture ne suffit pas à lire un tissu | chercher des données qui relient perturbation et tissu (section 5) |
-| Topologie D234 : 0 test primaire sur 6 au premier run ; réplication colorectale 2 sur 2 ; contre panels aléatoires : SYSUCC p 0,015, TCGA p 0,060 | un signal géométrique peut tenir en partie au choix du panel | hasard de la statistique testée, par défaut ; panels appariés aussi sur la longueur des gènes |
-| Un gène constant a fait boucler un calcul de flot | les cas dégénérés cassent les algorithmes de graphe | gardes numériques et journal par étape, corrigés par amendement |
-| OrgaGemma : gains réels (+0,029 d'AUROC, D235) mais une part médiane de 60 % reproduite par des panels aléatoires | la taille du panel explique une part des gains | toujours publier la part du hasard |
-| Modèle dual (E26) : ni mieux que le modèle cellulaire (0,7935) ni que le statistique (0,7956) | deux modèles qui s'accordent ne s'additionnent pas | coupler par un paramètre mesuré de l'extérieur, pas par simple mélange |
-| Sonde latente à blanc : le texte seul atteint déjà 0,094 | « mieux que le hasard » peut venir des mots de l'invite | base sans modèle obligatoire |
-| Fidélité 16 bits du modèle sur T4 : 0,359 (cible 0,95 jamais atteinte) | la machine limite la mesure elle-même | rejouer le banc dès qu'une carte plus grande est disponible |
-| Mes erreurs (« non calculé » alors que la valeur existait ; correction D245 fausse) | l'auteur automatique se trompe aussi | relecture par recalcul, errata publiés |
+Chaque ligne est un résultat du dépôt. La troisième colonne est ce qu'il oblige à changer. Les mots : le **mélange** est la moyenne observée corrigée d'une petite part de la prédiction du modèle ; la **garde** est un poids choisi sur une moitié de validation, nul permis.
+
+| Limite ou réfutation mesurée | Leçon | Amélioration qui en découle | Fichier |
+|---|---|---|---|
+| CellGemma : mélange utile sur K562 (+0,0067 [+0,0039 ; +0,0095]) et Jurkat (+0,0086 [+0,0056 ; +0,0118]) ; échec sur CD4+ primaires (−0,0069, non distinguable du hasard) et iPSC (−0,0093, mieux que le hasard, sous la moyenne observée) | la connaissance du modèle s'arrête à peu près là où s'arrêtent les lignées qu'il a probablement vues | registre « vu ou non vu » ; n'utiliser le modèle que sous garde | `results/cellgemma_blend_prior_20261210_facts.md`, `results/cellgemma_blend_secondary_jurkat_first_run_20261210_facts.md`, `results/cellgemma_cd4_blend_20261211_facts.md`, `results/cellgemma_ipsc_blend_20261212_facts.md` |
+| Plusieurs contextes de contrôle : test Jurkat manqué (+0,0088 [−0,0023 ; +0,0206]) ; test iPSC à trois contextes : ÉCHEC (−0,0358 [−0,0488 ; −0,0219]), bien que trois contextes valent +0,0066 de plus qu'un seul | un réglage qui aide un peu ne rattrape pas un modèle loin sous la moyenne observée (−0,1784 seul) | la garde a choisi un poids nul : la garder ; puissance calculée avant chaque run sur carte graphique | `results/cellgemma_jurkat_ctx_20261211_facts.md`, `results/cellgemma_ipsc_ctx3_20261212_facts.md` |
+| Causes techniques cherchées : la limite de 700 jetons n'est pas contraignante (330 à 347 gènes écrits, 250 gardés) ; 42 % de réponses courtes dans CD4+, mais les écarter ne change rien (−0,0006 [−0,0021 ; +0,0009]) ; le décodeur prévu pour les cellules immunitaires primaires fait pire (−0,0295 par rapport au décodeur enregistré) | une cause technique plausible se teste avec une règle, elle ne se suppose pas | garde de longueur gardée comme protection, non présentée comme une amélioration | `results/decode_length_diagnostic_20261213_facts.md`, `results/guard_replay_20261213_facts.md` |
+| Signatures prédites dans le tissu (OrgaCell) : aucun signal (thymus p 0,975 ; foie p 0,25) ; signatures mesurées utiles | prédire un effet en culture ne suffit pas à lire un tissu | chercher des données qui relient perturbation et tissu (section 5) | `results/orgacell_tcell_predicted_20261209_facts.md` |
+| Géométrie des co-mutations (D234) : 0 test primaire sur 6 au premier run ; réplication colorectale 2 sur 2 ; contre panels aléatoires : SYSUCC p 0,015, TCGA p 0,060 ; **sein : ÉCHEC**, différence 0,000, p 1,0, non distinguable de panels appariés (p 0,70) | un signal géométrique peut tenir au choix du panel, et ne pas se transporter à un autre cancer ; sur le sein, aucun des liens choisis sur une moitié n'existe dans l'autre | hasard de la statistique testée, par défaut ; panels appariés aussi sur la longueur des gènes (fait pour le sein) | `results/orgasim_topo_phase2_d234_20261210_facts.md`, `results/d234_colorectal_replication_20261212_facts.md`, `results/d234_p1_panel_null_20261212_facts.md`, `results/d234_p1_third_cancer_20261213_facts.md` |
+| Un gène constant a fait boucler un calcul de flot | les cas dégénérés cassent les algorithmes de graphe | gardes numériques et journal par étape, corrigés par amendement | non retrouvé lors de cette révision (section 6) |
+| OrgaGemma v5 : gain réel (+0,029 d'AUROC, D235), dont des panels aléatoires reproduisent une part médiane de 26,7 % ; sur douze paquets, la part moyenne est d'environ 60 %, de 5 % à plus de 100 % | la taille du panel explique une part des gains, très variable selon la question | toujours publier la part du hasard | `results/orgagemma_v5_holdout_d235_20261210_facts.md`, `results/random_panel_share_synthesis_20261210_facts.md` |
+| Modèle dual (E26) : ni mieux que le modèle cellulaire (0,7935) ni que le statistique (0,7956) | deux modèles qui s'accordent ne s'additionnent pas | coupler par un paramètre mesuré de l'extérieur, pas par simple mélange | `results/dual_model_log.txt` |
+| Sonde latente : réussite enregistrée au dernier niveau (rho +0,046, p 0,001), mais le texte seul atteint 0,094 ; rien au niveau du milieu | « mieux que le hasard » peut venir des mots de l'invite ; le modèle n'ajoute rien à la phrase sur ce jeu | base sans modèle obligatoire ; le texte est le rival à battre | `results/cellgemma_latent_probe_20261213_facts.md` |
+| La version 4 bits du modèle ne reproduit pas la version 16 bits : corrélation médiane 0,359 (porte à 0,95 manquée) | la machine limite la mesure elle-même | sorties 4 bits marquées « non vérifiées » ; rejouer le banc dès qu'une carte plus grande est disponible | `results/t4_fidelity_20261204_facts.md` |
+| Rejeu d'un article : un test simple trouvait 0 gène, un test binomial négatif en trouve 98 | la puissance du test change la conclusion | un rejeu utilise un test au moins aussi puissant que celui de l'article | `results/mait_enterococcus_replay_20261212_facts.md`, `results/mait_nb_replay_20261213_facts.md` |
+| Erreurs du modèle qui écrit (« non calculé » alors que la valeur existait ; correction D245 fausse ; un script d'analyse arrêté sur un gène manquant) | l'auteur automatique se trompe aussi | relecture par recalcul, errata publiés, seconde analyse nommée comme telle | `protocol/AMENDMENTS.md`, `results/guard_replay_20261213_facts.md` |
 
 ## 2. Quatre axes techniques
+
 ### 2.1 Modèles de langage et de cellule : suivre leur évolution sans refaire le travail
-- **Banc figé** : chaque test enregistré (K562, HepG2, Jurkat, CD4+, iPSC, foie) devient une case rejouable par une commande sur tout nouveau modèle. Premier livrable : un registre des cases avec empreintes, et une colonne par version de modèle.
-- **Améliorer l'usage de CellGemma, pas le modèle lui-même** (nous ne l'entraînons pas) : plusieurs contextes de contrôle ; poids appris sous validation ; décodage moins tronqué (93 % des décodages touchent la limite de 700 jetons) ; puis, avec une carte plus grande, précision complète.
-- **Ce qui déciderait d'un vrai progrès** : un intervalle au-dessus de zéro sur CD4+ et iPSC, cellules que le modèle n'a pas déclarées avoir vues.
+
+- **Banc figé.** Chaque test enregistré (K562, HepG2, Jurkat, CD4+, iPSC, foie) devient une case rejouable par une commande sur tout nouveau modèle. Premier livrable : un registre des cases avec empreintes, et une colonne par version de modèle. Il n'existe pas encore.
+- **Améliorer l'usage de CellGemma, pas le modèle lui-même** (nous ne l'entraînons pas). Fait : plusieurs contextes de contrôle (+0,0066, insuffisant) ; poids appris sous validation (nul sur iPSC) ; diagnostic de longueur (la limite de 700 jetons n'est pas en cause). Enregistré, sans résultat sur `main` au 2026-12-13 : cinq décodages au lieu de trois sur 60 extinctions Jurkat (G4), jugé enregistrable par simulation de puissance (`protocol/CELLGEMMA-G4-FIVE-DECODES-PREREG.md`, `results/cellgemma_g4_preflight_20261213_log.txt`). À faire avec une carte plus grande : pleine précision.
+- **Ce qui déciderait d'un vrai progrès** : un intervalle au-dessus de zéro sur CD4+ et iPSC.
 
 ### 2.2 Espace latent et techniques vectorielles : le modèle comme base de connaissance
-- **Étape 1 (armée, #417)** : la géométrie interne du modèle prédit-elle la similarité des effets mesurés, au-delà du texte seul ?
-- **Étape 2, si l'étape 1 passe** : recherche par voisinage (pour un gène non mesuré, emprunter l'effet moyen de ses voisins latents mesurés) ; c'est un test simple, sans génération, donc rapide et peu coûteux.
-- **Étape 3** : parcours et optimisation dans l'espace latent (directions associées à une voie biologique), toujours contre les trois comparaisons : hasard, mauvais objet, base sans modèle.
-- **Si l'étape 1 échoue** : on le publie, et la case reste dans le banc pour le modèle suivant.
-- **Infrastructure** : un index vectoriel des représentations extraites à chaque run (elles ne coûtent presque rien à garder).
+
+- **Étape 1 (faite, 2026-12-13).** La géométrie interne du modèle prédit la similarité des effets mesurés mieux que le hasard (rho +0,046), mais deux fois moins bien que le texte seul (0,094). La règle enregistrée donne RÉUSSITE ; la question utile, « au-delà du texte ? », a pour réponse non.
+- **Étape 2.** Recherche par voisinage : pour un gène non mesuré, emprunter l'effet moyen de ses voisins mesurés. Elle n'a d'intérêt qu'avec les voisins textuels comme témoin.
+- **Étape 3.** Parcours et optimisation dans l'espace latent (directions associées à une voie biologique), toujours contre les trois comparaisons : hasard apparié, mauvais objet, base sans modèle.
+- **Si une étape échoue** : on le publie, et la case reste dans le banc pour le modèle suivant.
+- **Infrastructure.** Un index vectoriel des représentations extraites à chaque run. Premier pas fait : les états cachés des 392 phrases de gènes sont indexables (`ontology/README.md`) ; ils restent hors du dépôt public.
 
 ### 2.3 Topologie et graphe
-- **Graphe de connaissance** (`ontology/`) : y ajouter les modèles et leurs versions, les cases du banc, et les liens « rejoué sur » ; il devient la mémoire de ce qui a été testé, par qui, sur quoi.
-- **Topologie** : étendre le hasard par panels aléatoires à tout résultat de courbure ; tester un autre cancer avant d'aller plus loin sur le colorectal ; apparier les panels sur la longueur des gènes.
-- **Jonction graphe et latent** : comparer le voisinage d'un gène dans le graphe de co-mutation et dans l'espace latent ; un accord entre deux sources indépendantes vaudrait plus que chacune seule. C'est une hypothèse, à enregistrer avant de la regarder.
+
+- **Graphe de connaissance** (`ontology/`) : y ajouter les modèles et leurs versions, les cases du banc, et les liens « rejoué sur ». Il devient la mémoire de ce qui a été testé, par qui, sur quoi. La base AureliaDB (`aureliadb/`, 326 expériences) range déjà les résultats, positifs, nuls et réfutés.
+- **Topologie et géométrie.** Fait : hasard par panels aléatoires sur le colorectal ; test sur un autre cancer (sein : ÉCHEC) ; panels appariés sur la longueur des gènes. Proposé : un cancer à forte charge de mutations (poumon, mélanome), comme nouveau test enregistré. Si la propriété ne tient que dans le côlon, la piste se ferme proprement.
+- **Jonction graphe et latent.** Comparer le voisinage d'un gène dans le graphe de co-mutation et dans l'espace latent. Un accord entre deux sources indépendantes vaudrait plus que chacune seule. C'est une hypothèse, à enregistrer avant de la regarder.
 
 ### 2.4 Neuro-symbolique : ce que Lean garantit
-- Lean vérifie les **énoncés mathématiques sur les modèles** (interrupteur épigénétique : quand une mémoire est impossible) et **l'arithmétique des verdicts** ; il ne vérifie rien sur une cellule.
-- Prochaine étape proposée : formaliser les règles de décision des tests (seuil, intervalle, part du hasard) pour qu'un verdict ne puisse pas être écrit en contradiction avec ses nombres.
+
+- Lean vérifie les **énoncés mathématiques sur les modèles** (interrupteur épigénétique : quand une mémoire est impossible) et **l'arithmétique des verdicts**. Il ne vérifie rien sur une cellule.
+- État au 2026-12-13 : 289 déclarations `theorem` dans 19 fichiers sous `lean/` (compte par `git grep` ; détail dans `docs/FRAMEWORK-SOCRATE-2026-12.md`, section 2). Parmi elles, 79 comparaisons de verdicts (`lean/VerdictArithmetic.lean`) : Lean y vérifie la comparaison des nombres, pas que la comparaison est la règle enregistrée.
+- Prochaine étape proposée : formaliser les règles de décision elles-mêmes (seuil, intervalle, part du hasard), pour qu'un verdict ne puisse pas être écrit en contradiction avec ses nombres.
 
 ## 3. Synergie des trois dépôts
+
+Les trois dépôts sont publics (vérifié le 2026-12-13). La version du 2026-12-12 décrivait le premier comme privé.
+
 | Dépôt | Rôle | Ce qu'il donne aux deux autres | Ce qu'il en reçoit |
 |---|---|---|---|
-| Oncology-Epigenetics (privé) | le terrain : cohortes, modèles, tests | des défauts réels, donc des règles ; des modèles à formaliser | protocole et outils (Organon), théorèmes (Genetic) |
-| OrganonBiosymbolicum (public) | la méthode : protocole, banc, outils génériques | règles A1 à A9, sonde de similarité, gabarit de lanceur | l'épreuve du terrain |
-| Genetic (public) | la biologie formelle en Lean | énoncés vérifiés réutilisables | modèles issus du terrain, conventions de preuve d'Organon |
+| Oncology-Epigenetics | le terrain : modèles, tests, résultats | des défauts réels, donc des règles ; des modèles à formaliser | protocole et outils (Organon), théorèmes (Genetic) |
+| OrganonBiosymbolicum | la méthode : protocole, banc, outils génériques | règles A1 à A10, sonde de similarité, gabarit de lanceur | l'épreuve du terrain |
+| Genetic | la biologie formelle en Lean | énoncés vérifiés réutilisables | modèles issus du terrain, conventions de preuve d'Organon |
 
-**Cycle proposé** : un défaut observé en oncologie devient une règle dans Organon ; un modèle utilisé en oncologie devient un énoncé dans Genetic ; les deux reviennent comme contraintes du test suivant.
+**Cycle proposé.** Un défaut observé en oncologie devient une règle dans Organon. Un modèle utilisé en oncologie devient un énoncé dans Genetic. Les deux reviennent comme contraintes du test suivant.
 
 ## 4. Calendrier proposé
-| Horizon | Actions | Critère d'arrêt ou de succès |
-|---|---|---|
-| 0 à 1 mois | finir le test à 3 contextes et la sonde latente ; registre du banc figé ; modèles et versions dans le graphe | résultats publiés, quels qu'ils soient |
-| 1 à 3 mois | recherche par voisinage latent (si la sonde passe) ; topologie sur un second cancer ; formalisation des règles de verdict ; lanceur générique dans Organon | chaque test enregistré avant d'être lancé |
-| 3 à 12 mois | rejouer tout le banc sur la version suivante du modèle et sur une carte plus grande ; premier jeu de données issu de la section 5, si un partenaire médical existe | la courbe de progrès a un second point |
-| au-delà | couplage haut-bas par un paramètre mesuré ; ouverture du banc à d'autres équipes | réplication par un tiers |
+
+| Horizon | Actions | Critère d'arrêt ou de succès | État au 2026-12-13 |
+|---|---|---|---|
+| 0 à 1 mois | finir le test à 3 contextes et la sonde latente ; registre du banc figé ; modèles et versions dans le graphe | résultats publiés, quels qu'ils soient | test à 3 contextes : fait (ÉCHEC) ; sonde latente : faite (réussite, sous le texte) ; registre et graphe : à faire |
+| 1 à 3 mois | recherche par voisinage, avec le texte comme témoin ; géométrie sur un cancer à forte charge de mutations ; formalisation des règles de verdict ; lanceur générique dans Organon | chaque test enregistré avant d'être lancé | second cancer : fait sur le sein (ÉCHEC) ; le reste à faire |
+| 3 à 12 mois | rejouer tout le banc sur la version suivante du modèle et sur une carte plus grande ; premier jeu de données issu de la section 5, si un partenaire médical existe | la courbe de progrès a un second point | à faire |
+| au-delà | couplage haut-bas par un paramètre mesuré ; ouverture du banc à d'autres équipes | réplication par un tiers | à faire |
 
 ## 5. Proposition : un protocole de collecte pour de meilleures données
+
 **Statut.** Proposition de conception, écrite par un modèle de langage. Elle ne décrit aucun soin et ne modifie aucune prise en charge. Sa mise en œuvre exigerait un investigateur médecin, l'avis d'un comité de protection des personnes, le consentement écrit des participants et le respect du RGPD. Le laboratoire ne peut rien en faire seul.
 
 **Pourquoi.** Nos échecs désignent les données qui manquent : des perturbations dans des cellules primaires avec de vrais contrôles (CD4+), et un lien entre perturbation et tissu (OrgaCell).
@@ -75,7 +89,8 @@ Chaque ligne est un résultat du dépôt ; la colonne de droite est ce qu'il obl
 | Suivi | lien, sous pseudonyme et avec consentement, vers l'évolution clinique | aucun pont entre score de calcul et modèle statistique |
 | Ouverture | données dérivées et protocole publics ; données brutes sous accès contrôlé | réplication impossible |
 
-**Ce que ce protocole ne dit pas** : il ne dit pas quel traitement donner, ni qu'un score issu de ces données aurait une valeur clinique. Il décrit comment obtenir des données qui permettraient de le tester.
+**Ce que ce protocole ne dit pas.** Il ne dit pas quel traitement donner, ni qu'un score issu de ces données aurait une valeur clinique. Il décrit comment obtenir des données qui permettraient de le tester.
 
 ## 6. Limites
-Écrit par le modèle qui a fait le travail. Les axes de la section 2 supposent des modèles meilleurs et une carte plus grande, qui ne sont pas acquis. La section 5 suppose un partenaire médical qui n'existe pas aujourd'hui. Aucun calendrier n'est un engagement.
+
+Écrit par le modèle qui a fait une partie du travail. Les axes de la section 2 supposent des modèles meilleurs et une carte plus grande, qui ne sont pas acquis. La section 5 suppose un partenaire médical qui n'existe pas aujourd'hui. Aucun calendrier n'est un engagement. Trois mentions reprises de la version du 2026-12-12 n'ont pas été retrouvées dans un fichier par une recherche rapide lors de cette révision : « 5 cellules » de contrôle pour CD4+ (section 5), le gène constant qui a fait boucler un calcul de flot, et la correction D245 fausse (section 1). Elles sont laissées telles quelles et signalées ici.
