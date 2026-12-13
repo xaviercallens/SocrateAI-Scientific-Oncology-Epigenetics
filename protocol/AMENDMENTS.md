@@ -3090,3 +3090,12 @@ Written by a language model (Claude). Companion of `protocol/MAIT-ENTEROCOCCUS-R
 ## 2026-12-13 — RP1, negative-binomial replay of Birla et al. Fig. 4A (registered before the run)
 
 *Written by a language model (Claude). Not human-checked.* Rules `protocol/MAIT-NB-REPLAY-PREREG.md` sha256 `82edb188b4fc1d650b136d9cdd9f358d91e855c485b073fc444ce6c10ff57387`; script `sim/mait_nb_replay.py` sha256 `14647eda77edb29f53cfecfedc46ae1ae5bf7156db686e542560ecb8bf85ba18` (self-test 4/4: 60/60 planted genes recovered, 0 calls in a no-effect contrast). Counts `c71c5c6b…`. One run, one analysis, pydeseq2 in a scratch environment.
+
+## 2026-12-13 — Length guard replay (CPU): files and command fixed before the run
+
+*Written by a language model (Claude). Not human-checked.* Rules: `protocol/CELLGEMMA-GUARD-REPLAY-PREREG.md` sha256 `078a30eacabda35a3613ffcc5377384f302774f2245cf25173487c027e3d9c4c`. Scripts: `sim/cellgemma_guard_replay.py` `ce947fe8461af6aefeb8ea594898faef31bdd254c50d33f7c3bfa14ed649af18`; `sim/cellgemma_length_guard.py` `aeb6bae577321e29937a059bcb2ba80d96d965828294c706b42ce6674cb674a7`. One run per data set, one analysis, on the frozen copies of the finished runs plus these two files, `python3 -B`, `CUDA_VISIBLE_DEVICES=` empty. CD4+: bulk `5bf4f175…`, controls `3c4b3246…` (full values from the original result file); iPSC: bulk `d008cfa9…`, controls `d2982e93…`. The registered FAIL of both original tests stays.
+
+## 2026-12-13 — Decoder comparison on the common genes (second analysis of P2, named as such)
+
+*Written by a language model (Claude). Not human-checked. Committed before the run.* The first analysis of P2 (`protocol/CELLGEMMA-GUARD-REPLAY-PREREG.md`) stopped for `parse`, `tisch`, `vcc` with a KeyError before any value was computed for them (their mean-delta tables lack some CD4+ control genes, e.g. OR4F5). P1 (−0.0006, FAIL) and P3 (+0.0014, FAIL) are already read and unchanged. **Change:** every decoder, `jurkat` included, is scored on the CD4+ control genes present in all four mean-delta tables; guard on; w 0.1; same pass rule; `parse` remains the only decoder named a priori, `tisch` and `vcc` descriptive. Script `sim/cellgemma_decoder_replay.py` sha256 `b0b6341319e27b6d4a98427d596ae22ea8cea8df140b8622b181ac1a28b89ebf`, run once on the frozen CD4+ copy, CPU. This is a second analysis of one secondary comparison; it is reported as such.
+
