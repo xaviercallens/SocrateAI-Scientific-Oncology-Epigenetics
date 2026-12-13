@@ -21,7 +21,7 @@ Listed in chronological order (package B3 is `blind: no`; zero NHANES data files
 No NHANES files, no `/mnt/data` files, and no running `results/agegrowth_preflight_log.txt` or checkpoint files were accessed.
 
 ## Search record
-Package B3 is an independent code, numerical-ODE, and planted-fault audit rather than a bibliographic literature search. All verification computations were executed locally on `2026-11-30` in scratch (`/home/xavkal/.gemini/antigravity-cli/brain/8ffb3955-25ea-4026-9ebc-5ceba4a84877/scratch/run_b3_audit.py`, output `b3_audit_results.json`, `from_figure=no`):
+Package B3 is an independent code, numerical-ODE, and planted-fault audit rather than a bibliographic literature search. All verification computations were executed locally on `2026-11-30` in scratch (`~/.gemini/antigravity-cli/brain/8ffb3955-25ea-4026-9ebc-5ceba4a84877/scratch/run_b3_audit.py`, output `b3_audit_results.json`, `from_figure=no`):
 
 | Date | Audit step / probe | Target & parameters | Outcome |
 |---|---|---|---|

@@ -31,7 +31,7 @@ named in the log.
 As in G0.2b (producer `qfenv` Lean v4.34.1; examiner `lake_packages`
 v4.34.0-rc2; same positive and three negative controls). One gate run:
 
-`LEAN_GATE_SRC=lean/TopoStability_v3.lean LEAN_GATE_IMPORTS_FREE=1 LEAN_ENV_B=/mnt/data/home/xavkal/lake_packages python3 sim/lean_gate.py > results/lean_gate_v3_log.txt`
+`LEAN_GATE_SRC=lean/TopoStability_v3.lean LEAN_GATE_IMPORTS_FREE=1 LEAN_ENV_B=/mnt/data/home/<user>/lake_packages python3 sim/lean_gate.py > results/lean_gate_v3_log.txt`
 
 ## 4. Verdict table (fixed now)
 

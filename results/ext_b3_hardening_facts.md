@@ -4,10 +4,10 @@ Stream B (Validated Owner Action 2 — Ready-for-Review Owner PR): Minimal harde
 # Stream B Hand-Back Facts: Hardening `sim/agegrowth_preflight.py` per B3 Audit (PR #11)
 
 ## Rule commit seen: `3bf8510ee8569376b11beaf94d0bf510404439f6`
-Output of `git rev-parse origin/main` in `/home/xavkal/.gemini/antigravity-cli/scratch/wt-b3-fix` (verified against `git ls-remote origin refs/heads/main`): `3bf8510ee8569376b11beaf94d0bf510404439f6` (`Merge pull request #11 from xaviercallens/ext/B3-audit-agegrowth-preflight`).
+Output of `git rev-parse origin/main` in `~/.gemini/antigravity-cli/scratch/wt-b3-fix` (verified against `git ls-remote origin refs/heads/main`): `3bf8510ee8569376b11beaf94d0bf510404439f6` (`Merge pull request #11 from xaviercallens/ext/B3-audit-agegrowth-preflight`).
 
 ## Files opened
-Listed in chronological order (strictly inside worktree `/home/xavkal/.gemini/antigravity-cli/scratch/wt-b3-fix`; zero `/mnt/data` files, zero NHANES datasets, zero running preflight logs, and zero checkpoint files were accessed or disturbed):
+Listed in chronological order (strictly inside worktree `~/.gemini/antigravity-cli/scratch/wt-b3-fix`; zero `/mnt/data` files, zero NHANES datasets, zero running preflight logs, and zero checkpoint files were accessed or disturbed):
 1. `results/ext_b3_audit_agegrowth.md` (merged PR #11 audit findings)
 2. `sim/agegrowth_preflight.py` (hardened target; post-edit SHA-256 `7f75bda7745e0076873b2b6ef97257fb0a09a1ec66c04acd95521ad60b6dbcaf`, `+86/-10` lines)
 3. `sim/ext_pr_check.py` (mechanical form and provenance gate)
@@ -33,7 +33,7 @@ Listed in chronological order (strictly inside worktree `/home/xavkal/.gemini/an
    - `(j)` `in_bounds()` unit check: confirms `F.in_bounds is in_bounds`, accepts `kappa = 1` and `kappa = KAPPA_ALT`, and rejects out-of-range `kappa = 50.0` and `kappa = 0.05` (catches `F10`).
 
 ## Search record
-This work is code hardening and local numerical/planted-fault verification (no external literature queries or web downloads; `BLOCKED_ACCESS = 0`; `from_figure = no`). All verification runs were executed on `2026-11-30` in scratch (`/home/xavkal/.gemini/antigravity-cli/brain/23da09b8-a316-41a6-befe-aaece1e820e2/scratch/verify_b3_hardening.py`, raw JSON record `verify_b3_hardening_results.json`, total wall time `120.66 s`, exit code `0`):
+This work is code hardening and local numerical/planted-fault verification (no external literature queries or web downloads; `BLOCKED_ACCESS = 0`; `from_figure = no`). All verification runs were executed on `2026-11-30` in scratch (`~/.gemini/antigravity-cli/brain/23da09b8-a316-41a6-befe-aaece1e820e2/scratch/verify_b3_hardening.py`, raw JSON record `verify_b3_hardening_results.json`, total wall time `120.66 s`, exit code `0`):
 
 | Date | Verification step | Exact parameters & scope | Outcome |
 |---|---|---|---|
