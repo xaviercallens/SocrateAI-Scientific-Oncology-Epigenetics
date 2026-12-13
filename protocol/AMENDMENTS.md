@@ -2884,3 +2884,205 @@ meilleures estimations ».
   had the same limits). Night 2 is unchanged: 2026-12-09 21:00 to 2026-12-10 03:50 UTC.
 - Expected at 161 s per row: about 245 rows on night 1 and 150 on night 2, about 395 rows (131 knockdowns); all 456
   if the machine is quiet. Knockdowns left incomplete are not scored, as before.
+
+## Jurkat run: owner extends the GPU time by three days; a third night is added (2026-12-08, 17:58 UTC)
+Written by a language model (Claude) before any Jurkat output. The verdict rule, the inputs and the single analysis
+after the last night are unchanged; only the windows grow. Owner, 2026-12-08: « Donnes toi plus de temps 3 jours »
+(GPU time to about 2026-12-11 18:00 UTC; it replaces the two-day grant that ended near 2026-12-09 05:56 UTC).
+- Night 3 added to `cellgemma_runs/jurkat_1c60281/NIGHTS`: 2026-12-10 21:00 to 2026-12-11 03:50 UTC (no new row after
+  03:50, process stopped at 03:58). Nights 1 and 2 as in the amendment of 17:12 UTC. The previous file is kept as
+  `NIGHTS.before_3day_grant`. Night 3 does nothing if every row is already complete.
+- Expected rows at 161 s per row: about 395 after nights 1 and 2, up to the planned 456 after night 3.
+- GPU order, owner 2026-12-08: HepG2, then Jurkat, then the OrgaCell analyses that wait for them, then the blend test
+  (`protocol/CELLGEMMA-BLEND-PRIOR-PREREG.md`, draft). No two runs share the GPU.
+
+---
+
+## Registration 2026-12-09 — enhancer methylation versus random CpGs (GEO EPIC, D219)
+
+**Decision (owner, 2026-12-09):** the pre-registration drafted in package `D219` becomes protocol `protocol/GEO-EPIC-ENHANCER-METHYLATION-PREREG.md`.
+**Rule:** frozen specification (cohorts `GSE183647`, `GSE190931`; no pooling; `p_emp <= 0.01`, `B = 1,000`; Bonferroni `0.02`; L2 logistic, `C = 1.0`). No outcome read before this registration. The run is a separate step; it needs the owner's word on the window and uses no GPU.
+**Command:** none yet; the run script will be added in `sim/` with a `--selftest` and committed before the run.
+
+## CellGemma blend as a prior: registration rule (2026-12-08, before any prediction)
+
+Rule frozen by `protocol/CELLGEMMA-BLEND-PRIOR-PREREG.md`: w = 0.1, 150 fresh K562 knockdowns (population excludes the 150 of `obs_60cedad` and the 180 of the confirmatory bank), reference mean = the 180 confirmatory knockdowns, verdict = mean gain in Pearson r >= +0.0035 with the lower end of the 95% bootstrap interval above 0 (10,000 draws, seed 0). Preflight: REGISTRABLE with reservations (power 0.81 at +0.0036, false pass 0.026; planning gain +0.0073 measured on 40 knockdowns already used up). Run only after the HepG2 run has ended and the owner has confirmed the window and the memory floor in words. Not run.
+
+GPU order fixed by the owner on 2026-12-08: HepG2, then Jurkat (#254), then the OrgaCell analyses that wait for them, then the blend test. No two runs share the GPU.
+
+Owner choices 2026-12-09 for the blend run: window = chain after Jurkat and the OrgaCell analyses, day and night, inside the grant; memory floor 1,000 MiB; the prereg is merged before the run. Not run.
+
+Owner word 2026-12-09 06:40 UTC for the blend run: « garde HiveMind arrêté après 03:50 UTC et pendant 4 jours ». HiveMind stays stopped until 2026-12-13 about 06:40 UTC. This replaces the end of the window written in `protocol/CELLGEMMA-BLEND-PRIOR-PREREG.md` ("inside the grant, about 2026-12-11 18:00 UTC"): the blend may run day and night until then, after Jurkat and the OrgaCell analyses. The 03:50 UTC stop does not apply to it. Floor 1,000 MiB unchanged. Not run.
+
+Owner word 2026-12-09 08:05 UTC for the Jurkat run (`protocol/JURKAT-T4-CELLGEMMA-SIGNATURES.md`): « Oui avance jurkat maintenant ». The GPU was free (driver repaired by a VM reset at 07:23 UTC), so a day window 2026-12-09 08:10 to 20:30 UTC (last row start 20:30, kill 20:40) was added to `NIGHTS` before night 2; nights 2 and 3 stay as backup. Rules, inputs, verdict and the single analysis are unchanged. HiveMind stays stopped (owner word of 2026-12-09 06:40 UTC). 310 rows were on disk before this window.
+
+## Jurkat run: all 456 rows are on disk; the owner orders the single analysis now (2026-12-09)
+Written by a language model (Claude) before the Jurkat analysis was run. Nothing of the model's Jurkat scores had been read: only the row count and the launcher log.
+- State: the day window of 2026-12-09 (08:10 to 20:30 UTC) decoded every row; the VM log says `run exit 0` at 12:57 UTC with `456` rows on disk (`152` knockdowns x `3` decodes). Nights 2 and 3 would have nothing to decode (the amendment of 2026-12-08 17:58 UTC: "Night 3 does nothing if every row is already complete").
+- Owner word, 2026-12-09: « lance l'analyse Jurkat maintenant ». The registered text said "one analysis, after the second night"; the owner moves it to now because the rows are complete. Verdict rule, inputs, bootstrap (10,000 draws, seed 0), threshold (95 % CI of model minus mean shift above 0) and the order of reported quantities are unchanged (`protocol/JURKAT-T4-CELLGEMMA-SIGNATURES.md`, branch of `#254`).
+- Command, on the VM, from the frozen copy: `cd .../jurkat_1c60281/frozen && python3 -I -B sim/t4_cellgemma_jurkat.py --analyse --out-dir ../out`. It runs once; its output is reported whatever the verdict.
+- Nights 2 and 3 remain in `NIGHTS`; they find no row to decode. Not cancelled by me.
+
+## Methylation protocol: status after the run, and correction of the matched-null-share flag (2026-12-09)
+Written by a language model (Claude) after `D226` was merged, at the owner's request (« Résout le protocole de méthylation et le drapeau "part du nul < 50 %" »). It changes no verdict, threshold, test or frozen specification.
+- **Status.** `protocol/GEO-EPIC-ENHANCER-METHYLATION-PREREG.md` said "Registered, not run". `D226` (PR #325) ran it on 2026-12-09: meningioma FAIL (`p_emp = 0.942`, enhancer AUROC `0.7662` below the matched-random mean `0.7797`); paediatric AML meets the sole primary criterion (`p_emp = 0.000999`, enhancer AUROC `0.9156`, random mean `0.9019`, null SD `0.00384`). The status line now says so. Fact for the record: the run took place without a recorded owner word on its window; the standing item of 2026-12-04 to 09 ("the D219 run script needs your word on the window") had not been answered. This entry records the fact; it does not grant or refuse anything retroactively.
+- **Flag.** The protocol (copied from `D219`) said the matched-null share was "flagged when below `50.0`". The share is `100 * (null mean - 0.5) / (enhancer AUROC - 0.5)`: the part of the enhancer advantage that matched random CpGs reproduce. A low share is the favourable reading (`D214`, `D222`, `D223`, `D228` all read it so, with `D228` keeping a hypothesis only below `35 %`). The text was reversed. Corrected: flagged when `50.0` or above. This is descriptive and was never a pass criterion; `p_emp <= 0.01` stays the sole primary criterion.
+- **Effect on `D226`.** Both cohorts are flagged under the corrected rule (`105.1 %`, `96.7 %`); under the reversed text neither would have been. The AML result stays a pass of the primary criterion; the flag says that random CpG sets reproduce almost all of its AUROC (the enhancer set exceeds them by `+0.0137`). The correction was written after the share was known, so it is a clarification of intent, supported by the convention of five other packages, not a pre-run choice; no number in `D226` depends on it.
+- **Next.** A third cohort remains the only step the protocol names after a pass; nothing is planned or authorised here.
+
+## GPU chain of 2026-12-09: T-cell line run, Jurkat nights cancelled, blend test started (2026-12-09)
+Written by a language model (Claude). Records what was done on the owner's order, « Dans l'ordre avec workflow goal et loop ligne T-cell du pont thymus (qui utilise ces signatures), puis les autres analyses OrgaCell, puis le test de mélange avec le fichier BLEND_GO ». No rule, threshold or frozen file was changed.
+- **T-cell line** (`protocol/JURKAT-T4-CELLGEMMA-SIGNATURES.md`, section "What the signatures are for"). It ran from 17:41 to 20:52 UTC on the VM's CPUs, from the frozen copy of commit `f5aa57c`. Reading: "no signal shown" (`p = 0.975`). Result in PR #346.
+- **Other OrgaCell analyses.** Loop 4, loop 7 part B and loop 8 part B (HepG2) had already run on 2026-12-08. Loop 8 part B had not been reported, and it is added to PR #346. No other OrgaCell analysis waits for the GPU runs.
+- **Jurkat nights 2 and 3 cancelled** at 19:05 UTC (`jurkat_1c60281/CANCEL`). All `456` rows were complete and analysed, and cancelling keeps the GPU for one run at a time.
+- **Blend test** (`protocol/CELLGEMMA-BLEND-PRIOR-PREREG.md`). `BLEND_GO` was written at 20:52 UTC, and the run started at 20:52:30 UTC through `blend_prior_a0dc05a/blend_chain.sh`.
+  - The window follows the owner's word of 2026-12-09 06:40 UTC: day and night, no new row after 2026-12-13 06:10 UTC, process stopped at 06:25 UTC.
+  - Floor `1,000 MiB`; frozen rules and code checked by sha256 in `launch.sh`.
+  - HiveMind stays stopped. The GPU was empty at the start.
+- **Infrastructure on the VM.** `gpu_resume_after_boot.sh` now resumes the blend chain after a reboot while `BLEND_GO` exists and the chain has not finished. The hourly backup `vm_backup.sh` named the folder `blend_prior` instead of `blend_prior_a0dc05a` and would have archived nothing; this is corrected. The previous versions are kept as `*.before_blend`.
+
+## Registration 2026-12-10 — OrgaSim-Topo phase 2 (D234) and OrgaGemma v5 held-out test (D235)
+
+**Decision (owner, 2026-12-10):** « 2 va B enregistre les 2 même un faible gain est bon car on fera évoluer. Comme par d235 ». The two proposals become `protocol/ORGASIM-TOPO-PHASE2-PREREG.md` (spec sha256 `22cc2dcc…`) and `protocol/ORGAGEMMA-V5-HOLDOUT-PREREG.md` (spec sha256 `9c0f3715…`), each with the frozen specification copied byte for byte from the merged package and verified by its hash. No outcome of the three phase-2 cohorts or of the 4,675 held-out patients has been read. A pass is any gain whose interval excludes zero (owner's word: a small gain is welcome). Run scripts with `--selftest` will be committed, and their sha256 recorded here, before the runs; neither run needs the GPU. Written by a language model (Claude).
+
+## Registration 2026-12-10 — CellGemma Jurkat, three control contexts instead of three decodes
+
+**Decision (owner, 2026-12-10):** « 1 va sur B et propose une amélioration basée sur le premier échec ou limite », then « Ok approve » on the proposal "context instead of decodes". The design becomes `protocol/JURKAT-CONTEXT-CELLGEMMA-PREREG.md`, with code `sim/t4_cellgemma_jurkat_ctx.py` (self-test 12/12) and a CPU preflight made before any output. One verdict: model minus observed leave-one-out, with the 95 % CI above 0; a small gain counts. The GPU run follows the blend run inside the window of the owner's word of 2026-12-09 06:40 UTC. Not run. Written by a language model (Claude).
+
+## D234 and D235: the run scripts must first reproduce the writer's numbers, with lenient tolerances (2026-12-10)
+Written by a language model (Claude), before any outcome of the D234 cohorts or the D235 held-out patients is read. Owner's word: « Ok pour les recommandations, ne soient pas trop strict au début ».
+- **Why.** The fitting code of `D234` and `D235` is not in the repository; the packages hold only short verifiers. A reimplementation from the specification could test a model other than the one whose power was measured.
+- **Rule.** The writer commits the run script in `sim/` with a `--selftest` (owner-gated pull request). Before it reads any held-out outcome, the script is run on the data already used, and it must reproduce the writer's numbers within these tolerances:
+  - `D235`, inside the `10,655` training patients: within-primary AUROC of `Instability_Only_H20` `0.57684 ± 0.003`, and mean Brier over six sites `0.17575 ± 0.0003`. The baseline `H00` must give `0.53485 ± 0.003`.
+  - `D234`, simulated worlds with the package's seed: Type I `<= 0.05` at `n = 600` and `n = 1,000`, and power within `± 0.10` of the reported values (`0.74` at `600`, `0.92` at `1,000`).
+- **Leniency at the start.** A difference inside these tolerances is accepted and reported. A difference outside them stops the run and is reported. The script is then corrected and checked again on the same already-used data, never on held-out data. Tolerances may be tightened for later tests; they are not loosened after a result is seen.
+- Nothing else in either registration changes.
+
+## D234 and D235: run scripts fixed by sha256, reproduction passed (2026-12-10)
+Written by a language model (Claude), before any held-out outcome or phase-2 cohort is read. This applies the rule of 2026-12-10 ("the run scripts must first reproduce the writer's numbers, with lenient tolerances").
+- **Scripts** (pull request `#368`, branch `feat/d234-d235-registered-run-scripts` at `c34eff1`):
+  - `sim/run_d234_phase2.py`, sha256 `81a08ebf4c796a89c3dee1ab902b0372937d99aa834aa0c873b7697b0c013191`;
+  - `sim/run_d235_holdout.py`, sha256 `99c145303dc454b3c778fa401c7b6783907b77cb90a69ba79a067976592c6f92`.
+- **Reproduction, re-run by the main session** (`python3 -I -B`, 2026-12-10):
+  - self-tests `16/16` and `11/11`;
+  - `--reproduce-only` `PASS` for both.
+    - `D235`: AUROC `0.576843`, Brier `0.175755`, `H00` `0.534846`, all within tolerance and identical to the package. `7,764` held-out identifiers were skipped before any outcome column was read.
+    - `D234`: Type I `0.030` and `0.020`; power `0.740` and `0.915`.
+- **Run.**
+  - Once `#368` is merged, the main session checks both sha256 against `main` and runs each test once on CPU:
+    - `python3 -I -B sim/run_d234_phase2.py --run-registered --repro-passed --confirm-owner-authorized-holdout`
+    - `python3 -I -B sim/run_d235_holdout.py --run-holdout --confirm-owner-authorized-holdout`
+  - The owner flag in these commands stands for the owner's merge of `#368` and of this entry.
+  - Each result is reported whatever it is, under the verdict rules of `protocol/ORGASIM-TOPO-PHASE2-PREREG.md` and `protocol/ORGAGEMMA-V5-HOLDOUT-PREREG.md`.
+
+## Blend prior: pre-specified secondary on the two Jurkat runs (2026-12-10)
+Written by a language model (Claude) on the owner's word « Interprète les résultats et continuer » (2026-12-10), after the K562 blend test passed (`+0.0067`, CI `[+0.0039, +0.0095]`, results PR `#370`). Written before any blend is computed on Jurkat, and before any output of the context run is read.
+- **Rule, unchanged from the K562 test.** `blend = 0.9 × observed leave-one-out mean + 0.1 × model`. The gain is, per knockdown, `r(blend) − r(leave-one-out mean)` in Pearson r against the measured Jurkat effects. PASS if the mean is at least `+0.0035` and the 95 % bootstrap lower bound is above 0. The weight is the registered `w = 0.1`, **not** the `w = 0.3` seen afterwards on K562.
+- **Specificity control.** The same blend with the model prediction of another knockdown (rows shifted by one); the blend should beat it.
+- **Where.**
+  1. **First Jurkat run** (`protocol/JURKAT-T4-CELLGEMMA-SIGNATURES.md`, pseudobulk 0 × 3 decodes). Computed once after this entry is pushed. Its outcomes were already read for other contrasts, so this is a **replication on another cell line with outputs already seen**, reported as such.
+  2. **Context run** (`protocol/JURKAT-CONTEXT-CELLGEMMA-PREREG.md`). A secondary, computed once after the registered analysis. It does not change that analysis's primary or verdict.
+- **Code:** `sim/t4_cellgemma_blend_secondary.py` (sha256 `1b9ec46b760cf39bcb9c47a45b41f37782a9d9b4f3c827a0f15a14d0b708e91f`, self-test 4/4). It wraps the registered analysis without changing it, and it runs on a copy of the run folder.
+
+## D234: the first registered run did not finish; cause found and removed; corrected script fixed by sha256 (2026-12-10)
+Written by a language model (Claude), on the owner's word « Test d'abord l'hypothèse et après la correction ». No outcome of the three phase-2 cohorts has been seen: the first run wrote nothing, and the diagnosis below computed graph structures only, never a test statistic, a bootstrap or a p-value.
+- **What happened.** The run of `sim/run_d234_phase2.py` (sha256 `81a08ebf…`, `main` `b22b2df`) started at 14:07 UTC. Its reproduction gate passed. It then stayed at 100 % of one core with no output until my 4-hour limit stopped it at 18:07 UTC (exit 124). No result file exists.
+- **Cause, found with a stack dump of a separate diagnostic process.**
+  - It is the walk back along the shortest path in `weighted_orc` (min-cost flow).
+  - In `bll_target_gdc`, half B contains one constant gene. The script gives it an affinity floor of `1e-4`, hence a length of `1e4`.
+  - With costs up to `1e4`, float rounding (about `2e-12`) exceeds the search tolerance (`1e-12`) and fakes a negative cycle (measured cycle cost `-2.6e-13`).
+  - The predecessors then form a cycle that never reaches the source, and the loop never ends.
+  - Only 1 of 249 curvature edges is affected (half B of `bll_target_gdc`, edge `0-25`). `coadread_dfci_2016`, `ccrcc_sjuh_2023` and half A of `bll_target_gdc` terminate.
+- **Correction (no change to any computed number).**
+  1. The flow code moves to `_min_cost_flow`. It raises an error instead of looping if the search finds no path, a predecessor cycle, or more than `1,000,000` queue pops.
+  2. On that error, only that edge is solved again with costs rounded to multiples of `1e-6`, where the arithmetic is exact. Each such edge is recorded in `flow_fallbacks` in the result. A second failure stops the run with an explicit error.
+  3. Per-stage progress lines, and a stack dump of the process every 30 minutes.
+  4. The cohorts finished so far are saved to `<out-json>.partial.json` after each cohort, so a late failure cannot lose earlier ones. These partial files are not read until all three cohorts are done.
+- **Checks.**
+  - Self-test `19/19` (3 new checks). One uses the failing graph as a fixture (indices, affinities and lengths only, no patient or outcome data): the frozen script of `b22b2df` is still running on it after 20 s, the corrected script finishes with exactly one fallback, on edge `0-25`.
+  - `--reproduce-only`: `REPRO_GATE: PASS`, and all `104` recorded values are identical to the first reproduction (differences excluding timings: `0`).
+- **Corrected script:** `sim/run_d234_phase2.py`, sha256 `b2d3dd31c1122f42701cd8dc4bb36663aac69a65a974162136c36d1028e7f98b`. Everything in `protocol/ORGASIM-TOPO-PHASE2-PREREG.md` is unchanged: spec, tests, thresholds, seeds, `B = 10,000`.
+- **Run.** Once this pull request is merged, the main session checks the sha256 on `main` and runs the test once, on CPU, with a time limit of 8 hours:
+  `python3 -I -B sim/run_d234_phase2.py --run-registered --repro-passed --confirm-owner-authorized-holdout --out-json OUT.json`
+  The owner's merge of this pull request replaces the authorisation given for the first script. The result is reported whatever it is, under the verdict rules of the preregistration, with the cohorts and fallbacks in the order they finish.
+- **Point for the owner, not changed here.** `ccrcc_sjuh_2023` returns only `12` mutated genes in the cBioPortal mutation fetch, so its panel has `12` genes, not `30`. The script runs on it (checked on synthetic data of that shape). The registered design says "30-gene panel"; the owner may want to note this before the result is read.
+
+## D234: panel size in `ccrcc_sjuh_2023` is 12 genes, not 30; recorded before any outcome is read (2026-12-10)
+Written by a language model (Claude), on the owner's request to note the gap. No test statistic of the three phase-2 cohorts has been seen. The second registered run (script sha256 `b2d3dd31…`, started 2026-12-10 19:59 UTC) was running when this was written.
+- **Observation.** In a diagnostic run that fetched the cohorts and computed graph structures only, `ccrcc_sjuh_2023` returned `943` sequenced patients and `12` genes with mutations in the cBioPortal fetch. The other cohorts were not affected by this.
+- **What the script does with it (read from `sim/run_d234_phase2.py`, not changed).**
+  - The panel is "the top 30 most frequently altered genes on half A, or all of them if fewer" (`_select_top30_panel_on_half_a`). Here the panel is therefore all `12` genes, so the panel is not selected.
+  - P1 and P3 run on this `12`-gene panel. The registered design says "30-gene panel"; for this cohort that is a smaller panel, with a smaller graph (`66` possible edges instead of `435`).
+  - P2c (curated panel against matched random panels) needs at least `30` donor genes outside the panel and is recorded as `SKIPPED_INSUFFICIENT_DONOR_GENES` for this cohort. P2 is descriptive, so no registered criterion is affected.
+  - The P3 target counts non-synonymous mutations outside the panel; with every mutated gene in the panel, it is built from the remaining mutation count only.
+- **Rule for reading the result, fixed now.**
+  1. The result of `ccrcc_sjuh_2023` is reported as obtained, and labelled "panel of 12 genes, not 30".
+  2. It stays in the registered family (P1 and P3 over three cohorts, Benjamini-Hochberg) exactly as registered; nothing is dropped, replaced or re-run.
+  3. A reading that depends on this cohort alone is stated as such, with the other two cohorts shown beside it.
+  4. If the count of genes in the fetch is different from `12` in the registered run, the log line `fetched` and the cohort's `n_genes` field give the true value, and that value replaces `12` in this entry's reading.
+
+## CD4+ T cell blend prior: decoder and control cell fixed; two scripts fixed by sha256; before any data build or model call (2026-12-10)
+Written by a language model (Claude). The pre-registration `protocol/CELLGEMMA-BLEND-CD4-PRIMARY-PREREG.md` (merged) left two points open or wrong. They are fixed here, before any observed signature was built and before any model call. Only the structure of one lane file (feature types, guide counts, cells per target) has been read.
+- **Decoder: `jurkat`.** The model ships no CD4 decoder; `jurkat` is the knockdown decoder of a T-lineage cell and the one used in the Jurkat runs. The PBMC decoders model cytokine perturbations, not knockdowns. No other decoder is tried.
+- **Control cell replaces the "1,000-cell subset" sentence of the pre-registration.** The control cell is a **micro-pseudobulk of 3 assigned reference cells of one lane**, over the 18,238 genes of the Jurkat decoder, scaled to 12,142, log1p (the recipe of `jurkat_controls_v1.json`, which the model was built around), 80 pseudobulks from 80 lanes (seed 20261215). Pseudobulk 0 is used, 3 decodes (0, 1, 2), 450 rows. A 1,000-cell average is not what the model sees in training.
+- **Scripts (sha256).** `sim/cd4_perturbseq_bulk.py` (download of the 94 Rest lanes, assignment, bulk file, control cells; self-test 8/8): `8c3815b9927e63a2899001b6acae6f548aed7b3956f6d0b866b76d8536e71d1b`. `sim/t4_cellgemma_cd4.py` (plan, run, analyse, with the eligibility filter, the 150 + 180 split, the blend and its null; stand-in self-test 9/9 on the VM, CPU): `61fa6ad525cb454b66c7b333e0e0a54b370829a472691a32d74d74c5a72da3fb`. It reuses the blend analysis (`sim/t4_cellgemma_blend.py`) and the context-run code (`sim/t4_cellgemma_jurkat_ctx.py`) unchanged.
+- **Correction of the bulk script before its first complete run (same day).** The first build stopped at the 47th lane: the 26 lanes of series R2 list the same 18,130 genes in another order. The script now maps each lane to the gene order of the first lane by gene id (it still refuses if the id sets differ), with a test that a permuted lane gives the same bulk file. The earlier sha256 `30c72f4b5e5b51cc…` is replaced by the one above; no output of the first, stopped build was read.
+- **Next record, before the run.** The sha256 of the bulk file and the control file, and the output of `--plan` (counts of eligible, evaluation and bank knockdowns), will be added here before the first model call. The run command is then: `CELLGEMMA_DIR=… CD4_BULK=… CD4_CONTROLS=… python3 -I -B sim/t4_cellgemma_cd4.py --run --out-dir D --stop-new-rows-at T --expect-bulk-sha … --expect-controls-sha …`.
+- **Not changed:** question, sizes, weight 0.1, threshold +0.0035, the single analysis, the limits (unseen by us, not provably unseen by the model; noisier pseudobulks; no non-targeting reference).
+
+## CD4+ T cell blend prior: data files built; plan recorded; run command fixed; before any model call (2026-12-11)
+Written by a language model (Claude). Follows the entry of 2026-12-10 (scripts fixed by sha256). Nothing of the observed signatures has been opened: only counts were read.
+- **Build** (`sim/cd4_perturbseq_bulk.py`, sha256 as above, 94 Rest lanes of `GSE314342`, build log kept): `11,491,456` cells, `8,868,053` assigned (77 %), `12,752` targets with cells, median `609` cells per target, `11,558` targets with at least 100 cells, `80` control pseudobulks.
+- **Files:** `cd4_rest_bulk.npz` sha256 `5bf4f17534c8ff4a7ae7a26a937b56cf590b6ecb871d182e630896fb44fd587b`; `cd4_rest_controls.json` sha256 `3c4b32463cff5ee1d316b276fef1b0c5a15c376c93980a04a4905d0a26a909aa`.
+- **`--plan`** (`sim/t4_cellgemma_cd4.py`, sha256 `61fa6ad525cb454b66c7b333e0e0a54b370829a472691a32d74d74c5a72da3fb`; the only expression read is the fraction of each target's own gene): `450 rows; 150 evaluation knockdowns; eligible in the KG: 6679`; first row `CD4_000_HSDL1_c0__r0`, last `CD4_149_FDFT1_c0__r2`. The bank therefore has its full `180` knockdowns; no rule is relaxed.
+- **Run command (one run, after `#383` is merged):** `CELLGEMMA_DIR=… CD4_BULK=… CD4_CONTROLS=… python3 -I -B sim/t4_cellgemma_cd4.py --run --out-dir D --stop-new-rows-at T --expect-bulk-sha 5bf4f175… --expect-controls-sha 3c4b3246…` from a frozen copy of `main`; memory floor 1,000 MiB, cap 12,900 MiB, a breach stops the run with no resume; expected duration about 16 hours. Then, once, `--analyse` with the same pins (CPU). The result is reported as obtained under the pre-registered rule.
+
+## iPSC blend test: bulk builder fixed by sha256 (cell id spelling corrected before any build finished) (2026-12-11)
+Written by a language model (Claude). Follows the draft pre-registration `protocol/CELLGEMMA-BLEND-IPSC-PRIMARY-PREREG.md` (merged, #391, owner command 2026-12-11). Nothing of the observed signatures has been read.
+- **Correction found at the first build attempt:** the metadata spells cell ids `PC-P1-D3_I1_BARCODE-1`, the count file header `P1_I1_BARCODE-1` (same cells: the counts per inlet are equal in both). The first attempt stopped at once with "no non-targeting cell found"; no gene row had been read. The script now maps the metadata spelling, and refuses if fewer than 98 % of the assigned metadata cells are found in the header. Self-test 9/9.
+- **Script fixed:** `sim/ipsc_perturbseq_bulk.py` sha256 `f75345c69553b337d1780bd54c3f9d2c8cad49ebb52ba7830f3035643ddde3f9`.
+- **Build (CPU, about 4 to 6 hours, started 2026-12-11 from a frozen copy of the file above):** `python3 -I -B ipsc_perturbseq_bulk.py --build --rna TargetedScreen_RNA-UMI-Counts.csv.gz --meta TargetedScreen_Cell-Metadata.tsv.gz --out-dir out --decoder-genes vcc_genes.txt`; inputs: RNA file md5 `f0d613b1ea8147425501baddba034158` (verified), decoder genes = the 18,080 keys of `decoders/vcc/mean_delta_global.json`.
+- **Next record, before the model run:** the shas of the bulk and controls files, the run script sha256 and its `--plan` output.
+
+## iPSC blend test: run script fixed by sha256 (2026-12-11)
+Written by a language model (Claude). Derived from `sim/t4_cellgemma_cd4.py` (merged, run in progress) by name and constant changes only: decoder `vcc`, tag `ipsc-blend-v1`, seed base 20261216, environment `IPSC_BULK` and `IPSC_CONTROLS`, row ids `IPSC_nnn_SYMBOL_c0`; the one rule change is the one written in the draft pre-registration: **evaluation set = min(150, floor(0.6 x eligible)), bank = the next up to 180** (`EVAL_FRAC = 0.6`). The Jurkat context module's decoder name is set to `vcc` by one assignment (`jc.DEC = DEC`).
+- **Script:** `sim/t4_cellgemma_ipsc.py` sha256 `c5ade3408dce73146e7efea3f3c70c804f3f9410cbde8875a29f7deb0b6e9075`; stand-in self-test 10/10 on the T4 VM (CPU, no weights).
+- **Still to record, before any model call:** sha256 of `ipsc_t_bulk.npz` and `ipsc_t_controls.json` (build running), the `--plan` output (number eligible, evaluation and bank sizes), and the run command.
+
+## iPSC blend test: data files built; plan recorded; run command fixed; before any model call (2026-12-11)
+Written by a language model (Claude). Follows the two entries of 2026-12-11 (builder and run script fixed by sha256). Nothing of the observed signatures has been opened: only counts were read.
+- **Build** (`sim/ipsc_perturbseq_bulk.py`, sha256 `f75345c69553b337d1780bd54c3f9d2c8cad49ebb52ba7830f3035643ddde3f9`, log kept): 1,161,865 columns in the count file; 635,022 cells with an author call; `8,241` non-targeting cells; `444` targets, all with at least 100 cells (median `1,355`); `36,508` unique gene symbols; `80` control cells of 3 non-targeting cells each.
+- **Files:** `ipsc_t_bulk.npz` sha256 `d008cfa98f8f21712b3399b296c6d9da6de3861cc57760cd0b7820ebaef5f636`; `ipsc_t_controls.json` sha256 `d2982e93b4a41587f07ef6df9a7bcc2c6eb8575940217b22f773bf005f0e283f`.
+- **`--plan`** (`sim/t4_cellgemma_ipsc.py`, sha256 `c5ade3408dce73146e7efea3f3c70c804f3f9410cbde8875a29f7deb0b6e9075`): `450 rows; 150 evaluation knockdowns; eligible in the KG: 392`; first row `IPSC_000_GABPA_c0__r0`, last `IPSC_149_RPS12_c0__r2`. Under the written rule (evaluation = min(150, floor(0.6 x 392) = 235) = 150) the bank is the next 180: the full sizes; no rule is relaxed.
+- **Run command (one run, after this record is merged and the CD4+ run has ended):** `CELLGEMMA_DIR=… IPSC_BULK=… IPSC_CONTROLS=… python3 -I -B sim/t4_cellgemma_ipsc.py --run --out-dir D --stop-new-rows-at T --expect-bulk-sha d008cfa9… --expect-controls-sha d2982e93…` from a frozen copy of `main`; memory floor 1,000 MiB, cap 12,900 MiB, a breach stops the run with no resume; expected about 12 to 16 hours. Then once `--analyse` with the same pins (CPU). The result is reported as obtained under the pre-registered rule.
+
+## D234 colorectal replication: wrapper script, cohorts and run command fixed before any test statistic (2026-12-12)
+Written by a language model (Claude). Companion of `protocol/ORGASIM-TOPO-REPLICATION-PREREG.md` (draft; registered when merged). Nothing of the replication has run.
+- **Script:** `sim/run_d234_replication.py` sha256 `348b5f9601666a7420e279bc54ed1ab92196a53f65e728afb802f4eaa180fead`; offline self-test 5/5. It imports `sim/run_d234_phase2.py` **unchanged** (sha256 `b2d3dd31c1122f42701cd8dc4bb36663aac69a65a974162136c36d1028e7f98b`, checked at start) and replaces only the cohort list by `crc_sysucc_2022` and `coadread_tcga_pan_can_atlas_2018`.
+- **Fetch check (sizes only):** SYSUCC 1,015 patients x 500 genes; TCGA PanCancer Atlas 534 sequenced patients x 500 genes; (not used: `crc_msk_2017`, 1,099 x 422, targeted panel).
+- **Rule:** P1 per cohort, one-sided p <= 0.05, interval above 0, BH q over the two P1 p-values <= 0.05; P3 descriptive.
+- **Run command:** `python3 -I -B sim/run_d234_replication.py --run-replication --confirm-owner-authorized-holdout --repro-passed --out-json OUT.json`, frozen copy of `main`, timeout 8 h, one run.
+## iPSC three-context blend test: script, plan and run command fixed before any model call (2026-12-12)
+Written by a language model (Claude). Follows the iPSC single-context entries (the registered run FAILED, -0.0093). Companion of `protocol/CELLGEMMA-BLEND-IPSC-CTX3-PREREG.md` (draft; registered when merged). Nothing of the new design has run.
+- **Script:** `sim/t4_cellgemma_ipsc_ctx3.py` sha256 `e7330f9f04d6f74cc6e0db0350cea708e7b9a5442abc0183946ca1885c39ae7f`, derived from the registered iPSC script; stand-in self-test 10/10 on the T4 VM (CPU, no weights). Helpers `sim/t4_cellgemma_ipsc.py` sha `c5ade340…`, `sim/t4_cellgemma_jurkat_ctx.py` and the blend module are unchanged.
+- **`--plan`** (VM data of the single-context run): `240 rows; 80 evaluation knockdowns; eligible in the KG: 392`; first `IPSCX_000_GABPA_c0__r0`, last `IPSCX_079_SRF_c2__r0`.
+- **Run command (one run, after the merge):** `CELLGEMMA_DIR=… IPSC_BULK=… IPSC_CONTROLS=… python3 -I -B sim/t4_cellgemma_ipsc_ctx3.py --run --out-dir D --stop-new-rows-at T --expect-bulk-sha d008cfa9… --expect-controls-sha d2982e93…` from a frozen copy of `main`; floor 1,000 MiB, cap 12,900 MiB; about 8.6 hours; then once `--analyse` with the same pins. Result reported as obtained.
+
+## CellGemma latent probe: script and run command fixed before any representation is extracted (2026-12-12)
+Written by a language model (Claude). Companion of `protocol/CELLGEMMA-LATENT-PROBE-PREREG.md` (draft; registered when merged). The GPU step has not run.
+- **Script:** `sim/cellgemma_latent_probe.py` sha256 `2a4483da2bd4f5b835cfad63d5981ce59be1dab6ebc41087d6b41315f5a6676d`; statistics self-test 8/8 (planted structure passes, noise fails, generic effect and offsets removed); the analyse path was dry-run on the VM CPU with random stand-in representations on the real iPSC signatures (rho -0.005 / -0.003, text baseline 0.094, disclosed in the pre-registration). The embed path (GPU) is untested and gets a 5-gene smoke check first.
+- **Commands:** `CELLGEMMA_DIR=… IPSC_BULK=… IPSC_CONTROLS=… python3 -I -B sim/cellgemma_latent_probe.py --embed --out-dir D --expect-bulk-sha d008cfa9… --expect-controls-sha d2982e93…`, then `--analyse` with the same pins; one run each.
+## D234 P1 matched-random-panel null: script, cohorts and run command fixed before it runs (2026-12-12)
+Written by a language model (Claude). Companion of `protocol/ORGASIM-TOPO-P1-PANEL-NULL-PREREG.md` (draft; registered when merged). Nothing has run.
+- **Script:** `sim/run_d234_p1_panel_null.py` sha256 `42492132279fe452a9273c93334bd4e5e8a748b5918fb3a481cdf443f4b18bad`; offline self-test 6/6; imports `sim/run_d234_phase2.py` unchanged (sha256 `b2d3dd31c1122f42701cd8dc4bb36663aac69a65a974162136c36d1028e7f98b`, checked at start). Timing check on TCGA: observed P1 difference reproduced (0.0340), one random panel scored in about 12 s.
+- **Run command:** `python3 -I -B sim/run_d234_p1_panel_null.py --run --out-json OUT.json`, frozen copy of `main`, one run, CPU, about 80 minutes.
+
+## MAIT / Enterococcus replay of a 2026 paper on its own public RNA-seq: script and run command fixed before it runs (2026-12-12)
+Written by a language model (Claude). Companion of `protocol/MAIT-ENTEROCOCCUS-REPLAY-PREREG.md` (registered by this commit, owner merge confirms). Nothing has run on the real data.
+- **Script:** `sim/mait_enterococcus_replay.py` sha256 `cbe395576565712ae553763df1f4634d9e7598fc86dccfff8072113fcf2af03c`; self-test 5/5 (needs numpy and scipy).
+- **Data:** GEO GSE320009 count matrix sha256 `c71c5c6b397a00f94c29fd986e620a246efd9d92154d40ac98b19c5ac96cd1c3` (checked by the script).
+- **Run command:** `python3 -I -B sim/mait_enterococcus_replay.py --run --counts GSE320009_gene_count_all_samples.txt.gz --out-json OUT.json`; CPU, about one minute; one run, one analysis.
+
+## 2026-12-12 — Latent probe: launch command fix (environment only, code and rules unchanged)
+
+*Written by a language model (Claude). Not human-checked.* The first launch of `sim/cellgemma_latent_probe.py --embed` (chain `latent_chain.sh`, 2026-12-12T22:15:52Z) stopped at import, **before any model load and before any data was read**: started with `python3 -I`, the script imports numpy from the system (1.21.5) before the user site is added, and the user-site `accelerate` needs numpy 2 (`AttributeError: numpy has no attribute _core`). The ctx3 run did not fail because its module puts the user site on the path first. **Change: the two commands (`--embed`, `--analyse`) start with `python3 -B -u` (no `-I`), so the user site (numpy 2.2.6, torch 2.7.1, accelerate 1.15.0, transformers 5.17.0, all importing: checked on the VM, CPU, no model loaded) is found first.** Script sha256 `2a4483da…` (unchanged), rules file unchanged, frozen copy unchanged, same expected input shas, same output folder (no row written by the failed start). Nothing else is altered; the failed start is kept in `embed.log`. One embed, one analysis, as registered.

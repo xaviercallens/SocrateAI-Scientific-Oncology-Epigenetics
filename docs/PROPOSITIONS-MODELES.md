@@ -191,6 +191,7 @@ a été perdu avec sa session ; celui-ci est une reconstruction.
 - **Candidat v2 (ligne MSK-MET complète à 6 sites, aucun poids inventé) : enregistrable.** Faux succès au plus 0,019 ; puissance 0,92 à c = 100, 0,99 à c = 300 (c ≈ patients par primaire dans la source).
 - Limite : un succès de v2 montrerait que la spécificité par primaire de MSK-MET se retrouve ailleurs ; il ne teste pas le score d'« échappement » d'OrgaGemma, qui ne changeait déjà rien au classement (audit du 4 décembre).
 - Complément, même jour, avant tout téléchargement : dans la configuration réelle de la source choisie (sans ganglions, site propre de l'organe retiré), le Spearman sur 4-5 sites devient trop grossier (puissance v2 0,34 à 0,79 avec 10 primaires). Avec la distance de variation totale : v2 faux succès au plus 0,005, puissance au moins 0,93 dès c = 30 ; v1 puissance ~0. **Le test est enregistré avec la variation totale** (`protocol/ORGAGEMMA-INDEPENDENT-SITES-PREREG.md`).
+- **Mise à jour 7 décembre 2026 (gain du mélange mesuré, CPU de la VM T4, GPU inutilisé)** : sur les 40 knockdowns de la banque de confirmation (≥ 3 décodages sur la cellule 0), r moyen de la moyenne observée hors-un 0,2115 ; mélange w = 0,1 : gain +0,0073 (écart-type 0,0155, 68 % positifs) ; w = 0,2 : +0,0103 (0,0265) ; w = 0,3 : +0,0110 (0,0344) ; w = 1 : +0,0039 (0,0579). Ces knockdowns étaient probablement dans l'entraînement et w est lu sur les données : gain optimiste. Avec la moitié du gain, 80 % de puissance demande environ 142 knockdowns frais à w = 0,1 (13 h de GPU, 3 décodages à 113 s), 208 à w = 0,2. **Enregistrable à w = 0,1 ou 0,2 fixé d'avance, sur des knockdowns frais (hors les 394 déjà utilisés)**, sous réserve d'un préflight refait avec ces écarts-types et de l'accord du propriétaire sur le seuil. Script `sim/cellgemma_blend_gain.py`, résultat `results/cellgemma_blend_gain_20261207.json`.
 
 ## 14. Proposition : signatures et tissus assortis, avec une boucle d'améliorations (7 décembre 2026)
 
@@ -395,3 +396,10 @@ Rappel : la v2 a manqué de 0,008 (gain +0,112, intervalle de −0,008 à +0,231
 - **Cancer du foie (pont foie, partie B) : rien** (p = 0,25, 4 % du plafond). **Métastase du foie (boucle 4) : rien** (p = 0,96).
 - **Prudence :** le test de précision HepG2 a échoué ; le signal du foie sain peut venir du décalage moyen commun à toutes les prédictions plutôt que de chaque gène. Un seul donneur.
 
+
+## 16. Préflight CellGemma comme a priori : mélange avec la moyenne observée (7 décembre 2026)
+
+- Question du propriétaire : utiliser le résultat CellGemma. Test proposé : r(mélange w·CellGemma + (1−w)·moyenne observée hors-un) > r(moyenne observée hors-un) sur des knockdowns K562 frais, w fixé d'avance. Le modèle seul est sous cette moyenne (−0,0078, écart-type 0,0285 sur 64 knockdowns ; #142, non fusionnée).
+- Le préflight lit seulement les r par knockdown du résultat de réplication. **Le gain du mélange n'est pas estimable avec ces r** (les vecteurs sont sur la machine GPU) : il est un scénario. Faux positif à g = 0 : 0,026. Avec w = 0,5 (écart-type 0,0143) : 80 % de puissance demande n = 64 pour g = 0,005, 178 pour 0,003, 400 pour 0,002, 1600 pour 0,001 ; avec w = 1 (prudent), le double environ à quatre fois plus.
+- **Décision : pas encore enregistrable.** Étape suivante, sans GPU : calculer le r du mélange sur les vecteurs déjà stockés (64 + 40 knockdowns) pour fixer g et w, puis refaire ce préflight avec cette valeur. Si g < 0,002, le test dépasse le réservoir de knockdowns frais et ne s'enregistre pas. Aucune affirmation de généralisation : ces knockdowns étaient probablement dans l'entraînement du modèle.
+- Script `sim/cellgemma_blend_preflight.py` (auto-test OK), journal `results/cellgemma_blend_preflight_20261207_log.txt`.

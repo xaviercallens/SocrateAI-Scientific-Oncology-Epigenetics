@@ -38,3 +38,10 @@ Written 2026-12-08 by a language model (Claude). Not human-checked. MODEL PREDIC
 ## Signatures
 `hepg2_cellgemma_signatures.npz` (data disk, sha256 `07196566…`): 152 knockdowns × 6,449 shared genes. By the
 rules they are used in the tissue tests as source `hepg2_cellgemma`, **labelled as not validated**.
+
+## Recomputed at source (review, round REV-2026-12-08-11)
+The result file is byte-identical to the one on the VM. From its per-knockdown Pearson r, the three paired differences
+(model minus mean shift, minus leave-one-out mean, minus wrong knockdown), their means and the percentile bootstrap
+intervals (10,000 draws, seed 0) were recomputed and agree with the file to five decimals; mean r of the model 0.3318.
+The run log (including the two Spot preemptions, the refusal at 14:21 UTC and the manual resume) is
+`results/hepg2_cellgemma_20261208_log.txt`.
