@@ -3128,3 +3128,17 @@ G3 is not run. Its GPU step was gated on P1 of `protocol/CELLGEMMA-GUARD-REPLAY-
   - Settings: n = 60 and n = 75 knockdowns, each under the null (true mean 0), the full effect and half the effect.
 - **Rule.** G4 is registrable at the smallest n that has null rejection ≤ 0.05 and power ≥ 0.80 at the full effect. If neither n qualifies, G4 is not run.
 - **Command.** `python3 -I -B sim/cellgemma_g4_preflight.py --run results/cellgemma_g4_preflight_20261213.json`.
+
+## G4 preflight after the run (2026-12-13, 09:33 UTC)
+Run once with the rule above.
+
+| n | null rejection | power at the full effect (+0.0016) | power at half the effect |
+|---|---|---|---|
+| 60 | 0.020 | 1.000 | 0.887 |
+| 75 | 0.030 | 1.000 | 0.935 |
+
+**Registrable at n = 60**, the smallest n that meets the rule.
+
+Result in `results/cellgemma_g4_preflight_20261213.json`, log in `results/cellgemma_g4_preflight_20261213_log.txt`.
+
+If decode noise is independent, a 5-decode average is expected to beat a 3-decode one. The test measures by how much, on real Jurkat decodes.
