@@ -36,8 +36,9 @@ résultats sont positifs et petits : un modèle de cellule améliore une prédic
 $+0{,}0086$ en corrélation dans deux lignées. D'autres sont négatifs : la même recette dégrade la
 prédiction dans des cellules T primaires et des cellules souches ; un descripteur topologique n'a pas
 battu une méthode sans topologie en simulation ; un résultat de courbure de graphe tient dans deux
-cohortes colorectales et échoue dans le sein. L'un est formel : 44 théorèmes vérifiés par ordinateur
-sur un interrupteur épigénétique, dont un solveur retrouve ensuite le seuil. Nous avons aussi rejoué
+cohortes colorectales (dans l'une, pas mieux que des panels de gènes tirés au hasard) et échoue dans
+le sein. L'un est formel : 44 théorèmes vérifiés par ordinateur sur un interrupteur épigénétique ;
+les simulations d'un solveur s'accordent avec son seuil exact inférieur. Nous avons aussi rejoué
 sept articles récents sur leurs propres données publiques ; certains énoncés tiennent, d'autres non,
 et deux de nos propres règles étaient trop faibles ou mal calibrées, ce que nous disons. Nous
 proposons dix pistes de recherche et invitons les équipes de recherche médicale, les
@@ -127,8 +128,9 @@ Un test suit six étapes.
 \item \textbf{La règle avant le résultat.} La question, la mesure et le seuil chiffré sont écrits
   dans un fichier de \emph{pré-enregistrement} et déposés dans le dépôt. Exemple : «~le test réussit
   si le gain vaut au moins $+0{,}0035$ et si l'intervalle à 95~\% reste au-dessus de zéro~».
-\item \textbf{Un script figé.} Le script d'analyse est déposé et son empreinte est notée. Le lanceur
-  refuse d'exécuter un script dont l'empreinte diffère.
+\item \textbf{Un script figé.} Le script d'analyse est déposé et son empreinte est notée. Les
+  scripts de lancement qui épinglent une empreinte (d'un script, du fichier de règles ou des données)
+  refusent de démarrer si elle diffère.
 \item \textbf{Un run, une analyse.} Le script est lancé une fois. Le fichier de résultat est lu une
   fois. Il n'y a pas de «~on relance parce que le résultat déçoit~».
 \item \textbf{Trois rivaux.} Chaque résultat est comparé à trois rivaux (ci-dessous).
@@ -274,12 +276,20 @@ un autre gène pris au hasard donne $-0{,}0070$ ($p = 0{,}43$) & ÉCHEC : pire q
 Mélange CellGemma, iPSC & $-0{,}0093$, intervalle $[-0{,}0140 ; -0{,}0044]$ & un autre gène pris au
 hasard donne $-0{,}0146$ ($p = 0{,}005$) & ÉCHEC : mieux que le hasard, pire que la moyenne &
 \f{cellgemma_ipsc_blend_20261212_facts.md}\\
-Mélange CellGemma, iPSC, trois contextes & $-0{,}0358$, intervalle $[-0{,}0488 ; -0{,}0219]$ & le
-poids choisi sur une moitié de validation vaut 0 & ÉCHEC ; la garde ne nuit pas &
+Mélange CellGemma, iPSC, trois contextes (80 extinctions, poids 0,2) & $-0{,}0358$, intervalle
+$[-0{,}0488 ; -0{,}0219]$ & un contexte, mêmes extinctions : $-0{,}0424$ ; trois moins un :
+$+0{,}0066$, intervalle $[+0{,}0045 ; +0{,}0088]$ ; le poids choisi sur une moitié de validation
+vaut 0 & ÉCHEC ; la garde ne nuit pas &
 \f{cellgemma_ipsc_ctx3_20261212_facts.md}\\
-Sonde latente, 392 gènes & $\rho$ de Spearman $= +0{,}0458$, intervalle $[+0{,}0316 ; +0{,}0641]$,
-$p = 0{,}001$ & vecteurs aléatoires $0{,}0003$ ; texte de la même phrase, sans modèle : $0{,}0937$ &
-RÉUSSITE contre le hasard ; moitié de la base texte & \f{cellgemma_latent_probe_20261213_facts.md}\\
+CellGemma, CD4$^+$, garde de longueur et autres décodeurs (rejeu des sorties stockées) & garde moins
+sans garde : $-0{,}0006$, intervalle $[-0{,}0021 ; +0{,}0009]$ ; décodeur nommé d'avance :
+$-0{,}0367$, intervalle $[-0{,}0562 ; -0{,}0173]$ & le décodeur enregistré sur les mêmes gènes :
+$-0{,}0073$ & ÉCHEC (garde) ; ÉCHEC (décodeur, seconde analyse) &
+\f{guard_replay_20261213_facts.md}\\
+Sonde latente, 392 gènes & dernier niveau : $\rho$ de Spearman $= +0{,}0458$, intervalle
+$[+0{,}0316 ; +0{,}0641]$, $p = 0{,}001$ ; niveau du milieu : $-0{,}0043$, $p = 0{,}63$ & vecteurs
+aléatoires $0{,}0003$ ; texte de la même phrase, sans modèle : $0{,}0937$ &
+RÉUSSITE contre le hasard (dernier niveau ; le niveau du milieu échoue) ; moitié de la base texte & \f{cellgemma_latent_probe_20261213_facts.md}\\
 Topologie en simulation & puissance $0{,}07$ à $0{,}27$ (effet de module) ; $0{,}74$ (effet de
 boucle) & base sans topologie : $0{,}88$ ; $0{,}72$ & barrière non franchie & \f{README.md} (racine
 du dépôt)\\
@@ -297,10 +307,12 @@ Interrupteur épigénétique, preuves & 44 théorèmes, aucun \texttt{sorry} & l
 Interrupteur épigénétique, seuils exacts & $\theta \approx 0{,}9574$ et $1{,}0372$ & arithmétique
 exacte avec encadrements & établi (calculé) & \f{threshold_log.txt}\\
 Interrupteur épigénétique, solveur & deux états finaux à $\theta = 1{,}03$ ; $1{,}00$ ; $0{,}97$ ; un
-seul à $0{,}95$ et en dessous & les deux seuils ci-dessus ; quatre contrôles à l'exécution &
-cohérent ; contrôles passés & \f{switch_dynamics_20261212_log.txt}\\
-OrgaGemma v4, sites de métastase & gain $+0{,}042$ d'AUROC, intervalle $[+0{,}035 ; +0{,}049]$ &
-tumeur primaire seule (but $+0{,}01$) & RÉUSSITE, validation interne &
+seul à $0{,}95$ et en dessous & le seuil inférieur ci-dessus (aucune simulation au-dessus du seuil
+supérieur) ; quatre contrôles à l'exécution & cohérent avec le seuil inférieur ; contrôles passés & \f{switch_dynamics_20261212_log.txt}\\
+OrgaGemma v4, sites de métastase & gain $+0{,}042$ d'AUROC à primaire fixé, intervalle
+$[+0{,}035 ; +0{,}049]$ ; tous primaires confondus : $+0{,}0088$, intervalle $[+0{,}0067 ; +0{,}0110]$ &
+tumeur primaire seule (but $+0{,}01$) & RÉUSSITE à primaire fixé, validation interne ; le but
+antérieur, tous primaires confondus, n'est pas atteint (rapporté, hors règle) &
 \f{orgagemma_v4_subtype_20261208_facts.md}\\
 OrgaGemma v5 & $+0{,}029$, intervalle $[+0{,}020 ; +0{,}039]$ & la base v4 ; 65 gènes choisis
 ajoutent $+0{,}0055$, intervalle $[-0{,}0039 ; +0{,}0150]$ & RÉUSSITE ; les gènes choisis n'ajoutent
@@ -336,7 +348,9 @@ mélange ressemble-t-il plus à l'effet mesuré que la moyenne seule ? La mesure
 Pearson $r$, moyennée sur 150 extinctions.
 
 Dans la lignée de leucémie K562, le mélange gagne $+0{,}0067$. Dans la lignée de cellules T Jurkat,
-il gagne $+0{,}0086$, et mélanger la prédiction d'un \emph{autre} gène ne donne rien ($-0{,}0011$).
+il gagne $+0{,}0086$ (152 extinctions ; la base y est la moyenne de toutes les autres extinctions, et
+les sorties avaient déjà été lues pour d'autres comparaisons), et mélanger la prédiction d'un
+\emph{autre} gène ne donne rien ($-0{,}0011$).
 Le modèle porte donc un peu d'information propre au gène éteint. Les deux cribles étaient
 probablement dans les données d'entraînement du modèle : il peut s'agir de mémoire plus que de
 généralisation.
@@ -345,13 +359,19 @@ Dans des cellules T CD4$^+$ humaines primaires, prélevées chez des donneurs, l
 \emph{dégrade} la prédiction : $-0{,}0069$. Un autre gène pris au hasard fait aussi bien que le bon.
 Dans des cellules souches pluripotentes induites (iPSC), le mélange est aussi moins bon,
 $-0{,}0093$ ; là, le modèle bat un gène pris au hasard, mais pas la moyenne observée. Trois contextes
-de contrôle au lieu d'un n'y changent rien ($-0{,}0358$ au poids 0,2). Quand le poids est choisi sur
-une moitié de validation, il vaut 0 : la garde éteint le modèle, et rien n'est perdu.
+de contrôle au lieu d'un aident un peu et ne suffisent pas : sur 80 extinctions, au poids 0,2, le
+mélange est à $-0{,}0358$, contre $-0{,}0424$ avec un seul contexte (différence $+0{,}0066$,
+intervalle $[+0{,}0045 ; +0{,}0088]$). Quand le poids est choisi sur une moitié de validation, il
+vaut 0 : la garde éteint le modèle, et rien n'est perdu.
 
 Nous avons cherché une cause technique. Écarter les réponses tronquées n'a presque rien changé
 ($-0{,}0006$ dans les CD4$^+$, intervalle $[-0{,}0021 ; +0{,}0009]$ ;
-\f{results/guard_replay_20261213_facts.md}). D'autres décodeurs n'ont pas pu être évalués à cause
-d'une erreur logicielle, consignée comme «~sans résultat~».
+\f{results/guard_replay_20261213_facts.md}). Dans l'analyse enregistrée, d'autres décodeurs n'ont pas pu
+être évalués à cause d'une erreur logicielle, consignée comme «~sans résultat~». Une seconde analyse,
+nommée comme telle et déposée avant d'être lancée, a noté tous les décodeurs sur les 15\,553 gènes
+qu'ils ont en commun : le décodeur nommé d'avance pour sa proximité avec des cellules immunitaires
+primaires fait \emph{pire} ($-0{,}0367$, intervalle $[-0{,}0562 ; -0{,}0173]$, contre $-0{,}0073$
+pour le décodeur enregistré). L'idée qu'un décodeur plus proche aide n'est pas soutenue.
 
 \textbf{Ce que cela dit.} La connaissance du modèle est réelle, mais plus faible qu'une simple
 moyenne observée dès qu'on sort des cellules qu'il a probablement vues. C'est une mesure du point de
@@ -364,7 +384,8 @@ position pour 392 gènes et posé la question : deux gènes proches sur la carte
 mesurés proches quand on les éteint ?
 
 Oui, mieux que le hasard, au dernier niveau du modèle : corrélation de rang de Spearman
-$\rho = +0{,}0458$ sur 76\,636 paires de gènes, contre $0{,}0003$ pour des vecteurs aléatoires. Mais
+$\rho = +0{,}0458$ sur 76\,636 paires de gènes, contre $0{,}0003$ pour des vecteurs aléatoires. Au
+niveau du milieu, non : $-0{,}0043$ ($p = 0{,}63$), un ÉCHEC enregistré pour ce niveau. Mais
 une méthode sans aucun modèle, qui compare seulement les fragments de trois lettres des deux phrases,
 atteint $0{,}0937$. La carte du modèle suit la biologie deux fois moins bien que les mots qu'on lui a
 donnés. La règle enregistrée («~mieux que le hasard~») est satisfaite ; la conclusion utile est que
@@ -437,15 +458,19 @@ nombre d'états stationnaires change à $\theta \approx 0{,}9574$ et $\theta \ap
 \textbf{Dynamique :} un portage en Rust du solveur CVODE de SUNDIALS \cite{sundials} intègre les
 équations depuis deux départs opposés. Il trouve deux états finaux à $\theta = 1{,}03$, $1{,}00$ et
 $0{,}97$, et un seul à $0{,}95$ et aux dix valeurs plus basses essayées
-(figure~\ref{fig:switch}). Quatre contrôles à l'exécution, chacun adossé à un énoncé Lean, passent.
+(figure~\ref{fig:switch}). Cela s'accorde avec le seuil inférieur, qui se trouve entre $0{,}95$ et
+$0{,}97$. Aucune valeur au-dessus du seuil supérieur n'a été simulée (la plus grande est $1{,}03$) :
+le solveur ne dit donc rien de celui-là. Quatre contrôles à l'exécution, chacun adossé à un énoncé
+Lean, passent.
 
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.94\textwidth]{fig4_epigenetic_switch_fr.pdf}
 \caption{L'interrupteur épigénétique en simulation. En haut : nombre d'états finaux distincts
 atteints depuis deux départs opposés, pour 14 valeurs du facteur $\theta$. En bas : la fraction
-méthylée à la fin de chaque simulation. Les deux courbes se confondent hors de la fenêtre colorée,
-bornée par les deux seuils exacts. Simulation in silico des équations du modèle, avec des constantes
+méthylée à la fin de chaque simulation. Les deux courbes se confondent sous la fenêtre colorée,
+bornée par les deux seuils exacts ; aucune simulation n'a été faite au-dessus du seuil supérieur. Les
+traits relient les 14 points calculés et ne sont qu'un guide pour l'œil. Simulation in silico des équations du modèle, avec des constantes
 choisies pour l'arithmétique exacte et non pour leur réalisme. Sources :
 \protect\path{results/switch_dynamics_20261212_log.txt}, \protect\path{results/threshold_log.txt}.}
 \label{fig:switch}
@@ -469,7 +494,10 @@ classe un patient ayant une métastase à un site donné au-dessus d'un patient 
 correspond au hasard. Le modèle a été ajusté sur 10\,655 patients et testé sur 4\,675 patients tenus
 à l'écart.
 
-La version 4 ajoute le sous-type tumoral et gagne $+0{,}042$ à type de tumeur primaire fixé. La
+La version 4 ajoute le sous-type tumoral et gagne $+0{,}042$ à type de tumeur primaire fixé. Tous
+types primaires confondus, le gain est de $+0{,}0088$ (intervalle $[+0{,}0067 ; +0{,}0110]$) : le but
+de $+0{,}01$ annoncé plus tôt pour cette mesure groupée n'est pas atteint, comme son contrôle de
+puissance l'avait dit. La
 version 5 ajoute trois mesures d'instabilité génomique et gagne encore $+0{,}029$. Un contrôle
 secondaire tempère : ajouter 65 gènes choisis n'apporte rien de mesurable ($+0{,}0055$, intervalle à
 cheval sur zéro). Le gain est porté par l'instabilité, pas par les gènes que nous avions choisis. Une
@@ -491,8 +519,9 @@ qui ne permettent pas de retrouver l'analyse exacte.
 \subsection{Deux rejeux antérieurs}
 \textbf{Bactéries, MR1 et cellules MAIT} \cite{birla2026}. L'article rapporte que certaines bactéries
 du genre \emph{Enterococcus}, trouvées dans des tumeurs du poumon, augmentent la présence en surface
-de la molécule MR1, qui active une famille de cellules immunitaires (les cellules MAIT). Sur les
-comptages déposés : cinq gènes nommés montent bien avec \emph{Enterococcus faecalis} par rapport à
+de la molécule MR1, qui active une famille de cellules immunitaires (les cellules MAIT). Le dépôt
+contient 18 échantillons d'une seule lignée cultivée in vitro. Sur ces comptages : cinq gènes nommés
+montent bien avec \emph{Enterococcus faecalis} par rapport à
 \emph{E.~coli} (en moyenne $+1{,}50$ et $+1{,}28$ en $\log_2$, $p = 0{,}0001$ contre des gènes au
 hasard de même expression) : \textbf{confirmé}. La phrase «~l'ARN messager de MR1 n'est pas
 affecté~» ne tient pas à la lettre : il baisse d'environ 27~\% (variation de $-0{,}454$ en $\log_2$,
@@ -553,7 +582,7 @@ non-répondeurs &
 R1 : une signature de lésion nerveuse est enrichie chez les non-répondeurs à l'anti-PD-1
 (FDR $< 0{,}01$) &
 score d'enrichissement $0{,}721$ ; aucun des 10\,000 panels appariés ne l'atteint
-($p = 0{,}0001$) ; 3 des 3\,003 répartitions des étiquettes entre patients y arrivent
+($p = 0{,}0001$) ; 3 des 3\,003 répartitions des étiquettes entre patients y arrivent, la vraie comprise
 ($p = 0{,}0010$) & CONFIRMÉ (et «~aussi fort qu'annoncé~» : les deux $p \leq 0{,}01$)\\
  & Témoin positif, qui n'est pas un énoncé de l'article : un profil de 18 gènes des cellules T
 \cite{ayers2017} & score d'enrichissement $0{,}561$ ; $p = 0{,}016$ contre les panels appariés ;
@@ -627,7 +656,8 @@ distribution d'une base qui ignore le gène perturbé. L'article n'affirmait pas
   été trop indulgents ($0{,}0001$) là où la permutation des étiquettes disait $0{,}067$ ; les deux
   contrôles doivent rester dans la règle.
 \item \textbf{La méthode a des angles morts.} Le résultat principal de deux des cinq articles n'a pas
-  pu être testé du tout : une archive était trop grosse, l'autre est à accès contrôlé. Des agents ont
+  pu être testé du tout : une archive était trop grosse, l'autre est à accès contrôlé. Dans un
+  troisième, l'analyse de survie qui donne son titre à l'article n'a pas été rejouée. Des agents ont
   aussi échoué plusieurs fois à trouver un candidat utilisable ; chaque candidat écarté est listé
   dans les fichiers de faits.
 \end{itemize}
@@ -678,8 +708,9 @@ conseil médical. «~Agir~» veut dire agir sur un modèle dans un ordinateur, j
 \subsection*{Comprendre}
 
 \textbf{Piste 1. La mémoire épigénétique comme interrupteur.}
-\emph{En main :} 44 théorèmes ; des seuils exacts à $\theta \approx 0{,}9574$ et $1{,}0372$ ; un
-solveur qui les retrouve.
+\emph{En main :} 44 théorèmes ; des seuils exacts à $\theta \approx 0{,}9574$ et $1{,}0372$ ; des
+simulations du solveur qui s'accordent avec le seuil inférieur (le seuil supérieur n'a été encadré
+par aucune simulation).
 \emph{Prochain test enregistré :} mesurer en simulation combien de temps la mémoire tient après une
 baisse de $\theta$ ; puis traduire une baisse mesurée d'une enzyme d'écriture en une valeur de
 $\theta$, enregistrer la prédiction et la comparer à une cinétique publique.
@@ -690,8 +721,8 @@ enzyme d'écriture.
 \researchonly{Recherche uniquement ; ni un traitement ni un conseil médical.}
 
 \textbf{Piste 2. La géométrie des graphes de co-mutations.}
-\emph{En main :} le résultat de courbure tient dans deux cohortes colorectales et échoue dans le
-sein ; dans un rejeu, une co-mutation publiée dans la vessie ne se séparait pas de la charge
+\emph{En main :} le résultat de courbure tient dans deux cohortes colorectales (dans l'une, il n'est
+pas distinguable de panels aléatoires, $p = 0{,}060$) et échoue dans le sein ; dans un rejeu, une co-mutation publiée dans la vessie ne se séparait pas de la charge
 mutationnelle ($p = 0{,}138$).
 \emph{Prochain test enregistré :} le même test dans un cancer riche en mutations (poumon, mélanome),
 avec des panels aléatoires appariés sur la fréquence et la longueur des gènes, et une base «~degré
@@ -768,16 +799,23 @@ bruit des réplicats, sur un dépôt d'au moins trois réplicats.
 dépôt indépendant.
 \emph{Données nécessaires :} des comptages bruts avec plus de réplicats ; des cohortes cliniques,
 par leur procédure d'accès normale.
-\researchonly{Recherche uniquement ; les auteurs du premier article écrivent que leurs données ne
-permettent aucune conclusion sur un bénéfice thérapeutique.}
+\researchonly{Recherche uniquement ; les auteurs de l'article sur \emph{Enterococcus}
+\cite{birla2026} écrivent que leurs données «~ne permettent pas de conclure à un bénéfice ou à un
+préjudice thérapeutique~» (notre traduction).}
 
 \subsection*{Prévenir}
 
 \textbf{Piste 9. Facteurs de population et décès par cancer.}
 \emph{En main :} dans une enquête publique des États-Unis reliée aux décès (37\,763 adultes, 1\,230
-décès par cancer), le contrôle enregistré sur le tabagisme actuel est confirmé (rapport de risque
-$2{,}88$, intervalle de $2{,}38$ à $3{,}49$) ; cela retrouve un résultat connu et valide la chaîne de
-calcul, rien de plus.
+décès par cancer), le contrôle sur le tabagisme actuel est confirmé (rapport de risque $2{,}88$,
+intervalle de $2{,}38$ à $3{,}49$) ; cela retrouve un résultat connu et montre que la chaîne de
+calcul sait le trouver, rien de plus. Deux réserves. Le premier run enregistré était \emph{non
+informatif} : un contrôle avait échoué (57 décès par cancer dans la plus petite vague de l'enquête,
+pour un seuil de 80). Les nombres viennent d'un second run, enregistré après cet échec, avec un seuil
+abaissé à 50 et le tableau principal déjà vu. Et le même journal contient des échecs : aucun
+nutriment ne résiste à la correction, et au-delà de l'âge, du sexe et du tabac, rien de ce qui est
+mesuré n'améliore le classement de qui meurt d'un cancer
+(\f{results/pooled_risk_factors_b_log.txt}).
 \emph{Prochain test enregistré :} répliquer dans une enquête indépendante les facteurs qui ont
 résisté à la correction.
 \emph{Ce qui la réfuterait :} un facteur qui perd son association, à tabac égal, dans l'enquête
@@ -812,7 +850,7 @@ par un humain, les effets sont petits, et plusieurs points centraux restent non 
 \item \textbf{Écrit par des modèles de langage.} Les règles, les scripts, les analyses, les fichiers
   de faits et cet article ont été produits par des modèles de langage (Claude). Les modèles qui
   relisent partagent les angles morts de ceux qui écrivent.
-\item \textbf{Peu de relecture humaine à ce jour.} Aucun nombre de cet article n'a été vérifié par un
+\item \textbf{Aucune vérification humaine des nombres à ce jour.} Aucun nombre de cet article n'a été vérifié par un
   humain. Aucun médecin, biologiste ou statisticien ne l'a relu.
 \item \textbf{Des données surtout publiques.} Aucune donnée de patient n'a été collectée. Les données
   publiques portent leur propre sélection, leurs effets de lot et leurs choix d'étiquetage, repris

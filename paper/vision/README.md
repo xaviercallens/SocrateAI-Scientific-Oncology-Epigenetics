@@ -7,6 +7,7 @@
 - `preamble_common.tex`: shared preamble (house style of `paper/en` and `paper/fr`).
 - `figures/make_figures.py`: builds the five figures in both languages from the result files; `figures/figure_values.json` holds the plotted values.
 - `NUMBERS.md`: each number of the paper and the file it comes from.
+- Checked on 2026-12-13 by a second language-model session that did not write the paper; its corrections are listed in `NUMBERS.md`, section 10. This is not a human check.
 
 Build, from the repository root:
 

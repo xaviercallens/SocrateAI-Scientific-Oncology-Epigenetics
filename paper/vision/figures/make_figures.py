@@ -239,7 +239,7 @@ L2 = {
                   "Primary CD4+ T cells (150)", "iPSC (150)", "iPSC, 3 contexts, w = 0.2 (80)"],
         "rows2": ["Middle layer", "Last layer"],
         "text": "Text baseline, no model (reference)",
-        "rows3": ["v4, tumour subtype", "v5, instability features"],
+        "rows3": ["v4, subtype (over primary alone)", "v5, instability (over v4)"],
         "rows4": ["Colorectal, SYSUCC (1,015)", "Colorectal, TCGA (534)", "Breast, TCGA (965)"],
         "pass": "PASS", "fail": "FAIL",
         "lp": "passes its registered rule", "lf": "fails its registered rule",
@@ -254,7 +254,7 @@ L2 = {
                   "Cellules T CD4+ primaires (150)", "iPSC (150)", "iPSC, 3 contextes, w = 0,2 (80)"],
         "rows2": ["Niveau du milieu", "Dernier niveau"],
         "text": "Base texte, sans modèle (référence)",
-        "rows3": ["v4, sous-type tumoral", "v5, mesures d'instabilité"],
+        "rows3": ["v4, sous-type (contre primaire seul)", "v5, instabilité (contre v4)"],
         "rows4": ["Côlon-rectum, SYSUCC (1 015)", "Côlon-rectum, TCGA (534)", "Sein, TCGA (965)"],
         "pass": "RÉUSSITE", "fail": "ÉCHEC",
         "lp": "réussit sa règle enregistrée", "lf": "échoue à sa règle enregistrée",
@@ -447,16 +447,24 @@ def fig3(lang):
         ax.set_xlim(*xlim)
         style(ax, title)
 
+    # One x range for the three cohorts, taken from the data: every random panel must be visible.
+    every = (list(pn["crc_sysucc_2022"]["null_values"]) + list(pn["coadread_tcga_pan_can_atlas_2018"]["null_values"])
+             + list(br["null_values"]) + [pn["crc_sysucc_2022"]["observed_p1_difference"],
+                                          pn["coadread_tcga_pan_can_atlas_2018"]["observed_p1_difference"],
+                                          br["observed_p1_difference"]])
+    xlim = (np.floor(min(every) * 10 - 0.5) / 10, np.ceil(max(every) * 10 + 0.5) / 10)
+    assert xlim[0] < min(every) and max(every) < xlim[1]
+    VALUES["fig3"]["cohort_x_range"] = [float(xlim[0]), float(xlim[1])]
     s = pn["crc_sysucc_2022"]
     cohort(1, s["null_values"], s["observed_p1_difference"],
            int(sum(v >= s["observed_p1_difference"] for v in s["null_values"])), s["empirical_p_one_sided"],
-           t["t2"], (-0.5, 0.5))
+           t["t2"], xlim)
     s = pn["coadread_tcga_pan_can_atlas_2018"]
     cohort(2, s["null_values"], s["observed_p1_difference"],
            int(sum(v >= s["observed_p1_difference"] for v in s["null_values"])), s["empirical_p_one_sided"],
-           t["t3"], (-0.5, 0.5))
+           t["t3"], xlim)
     cohort(3, br["null_values"], br["observed_p1_difference"], br["n_null_at_least_observed"],
-           br["empirical_p_one_sided"], t["t4"], (-0.5, 0.5))
+           br["empirical_p_one_sided"], t["t4"], xlim)
     handles = [plt.Line2D([], [], marker="o", ms=8, mfc=BLUE, mec="#ffffff", mew=1.5, ls="none", label=t["obs"]),
                plt.Line2D([], [], marker="o", ms=4.5, mfc=NULLGREY, mec="none", ls="none", label=t["null"])]
     fig.legend(handles=handles, loc="upper left", bbox_to_anchor=(0.02, 1.0), ncol=2, frameon=False, fontsize=7.2)

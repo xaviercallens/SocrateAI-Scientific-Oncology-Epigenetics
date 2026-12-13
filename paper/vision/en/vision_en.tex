@@ -31,12 +31,13 @@ frame measured in a few weeks on public cancer and epigenetics data. Some result
 small: a cell model improves a prediction by $+0.0067$ and $+0.0086$ in correlation in two cell lines.
 Some are negative: the same recipe makes things worse in primary T cells and in stem cells; a
 topological descriptor did not beat a topology-free baseline in simulation; a graph-curvature result
-passes in two colorectal cohorts and fails in breast. One is formal: 44 machine-checked theorems on an
-epigenetic switch, whose threshold a solver then reproduces. We also replayed seven recent articles on
+passes in two colorectal cohorts (in one of them no better than random gene panels) and fails in
+breast. One is formal: 44 machine-checked theorems on an epigenetic switch; the runs of a solver agree
+with its lower exact threshold. We also replayed seven recent articles on
 their own public data; some claims hold, some do not, and two of our own rules were too weak or badly
 calibrated, which we report. We propose ten research tracks and invite medical research teams,
 bioinformaticians, geneticists and AI researchers to replicate, attack and extend this work.
-Everything here was written by language models and little of it has been reviewed by a human.
+Everything here was written by language models and almost none of it has been reviewed by a human.
 Nothing here is a treatment or medical advice.
 \end{abstract}
 
@@ -118,8 +119,9 @@ One test follows six steps.
 \item \textbf{Rule before result.} The question, the measure and the numeric threshold are written in
   a \emph{pre-registration} file and committed to the repository. Example: ``the test passes if the
   gain is at least $+0.0035$ and the 95\,\% interval stays above zero''.
-\item \textbf{Frozen script.} The analysis script is committed and its hash is recorded. The launcher
-  refuses to run a script whose hash differs.
+\item \textbf{Frozen script.} The analysis script is committed and its hash is recorded. The run
+  scripts that pin a hash (of a script, of the rule file or of the data) refuse to start when it
+  differs.
 \item \textbf{One run, one analysis.} The script is run once. The result file is read once. There is
   no ``run it again because the result is disappointing''.
 \item \textbf{Three comparators.} Every result is compared with three rivals (below).
@@ -253,12 +255,18 @@ knockdown gives $-0.0070$ ($p = 0.43$) & FAIL: worse than the mean &
 CellGemma blend, iPSC & $-0.0093$, interval $[-0.0140, -0.0044]$ & a random other knockdown gives
 $-0.0146$ ($p = 0.005$) & FAIL: better than chance, worse than the mean &
 \f{cellgemma_ipsc_blend_20261212_facts.md}\\
-CellGemma blend, iPSC, three contexts & $-0.0358$, interval $[-0.0488, -0.0219]$ & the weight chosen on
-a validation half is 0 & FAIL; the guard does no harm &
+CellGemma blend, iPSC, three contexts (80 knockdowns, weight 0.2) & $-0.0358$, interval
+$[-0.0488, -0.0219]$ & one context, same knockdowns: $-0.0424$; three minus one: $+0.0066$, interval
+$[+0.0045, +0.0088]$; the weight chosen on a validation half is 0 & FAIL; the guard does no harm &
 \f{cellgemma_ipsc_ctx3_20261212_facts.md}\\
-Latent probe, 392 genes & Spearman $\rho = +0.0458$, interval $[+0.0316, +0.0641]$, $p = 0.001$ &
-random vectors $0.0003$; text of the same sentence, no model: $0.0937$ & PASS against chance; half the
-text baseline & \f{cellgemma_latent_probe_20261213_facts.md}\\
+CellGemma, CD4$^+$, length guard and other decoders (replay of stored outputs) & guard minus no guard:
+$-0.0006$, interval $[-0.0021, +0.0009]$; decoder named in advance: $-0.0367$, interval
+$[-0.0562, -0.0173]$ & the registered decoder on the same genes: $-0.0073$ & FAIL (guard); FAIL
+(decoder, second analysis) & \f{guard_replay_20261213_facts.md}\\
+Latent probe, 392 genes & last layer: Spearman $\rho = +0.0458$, interval $[+0.0316, +0.0641]$,
+$p = 0.001$; middle layer: $-0.0043$, $p = 0.63$ &
+random vectors $0.0003$; text of the same sentence, no model: $0.0937$ & PASS against chance (last
+layer; the middle layer fails); half the text baseline & \f{cellgemma_latent_probe_20261213_facts.md}\\
 Topology in simulation & power $0.07$ to $0.27$ (module effect); $0.74$ (loop effect) & topology-free
 baseline: $0.88$; $0.72$ & gate not cleared & \f{README.md} (repository root)\\
 Curvature cut, colorectal, SYSUCC (1,015 patients) & difference $+0.343$, interval $[+0.227, +0.442]$ &
@@ -273,10 +281,13 @@ Epigenetic switch, proofs & 44 theorems, no \texttt{sorry} & the Lean kernel & p
 Epigenetic switch, exact thresholds & $\theta \approx 0.9574$ and $1.0372$ & exact arithmetic with
 enclosures & established (computed) & \f{threshold_log.txt}\\
 Epigenetic switch, solver & two end states at $\theta = 1.03$, $1.00$, $0.97$; one at $0.95$ and below
-& the two thresholds above; four run-time checks & consistent; checks pass &
+& the lower threshold above (no run above the upper one); four run-time checks & consistent with the
+lower threshold; checks pass &
 \f{switch_dynamics_20261212_log.txt}\\
-OrgaGemma v4, metastatic sites & gain $+0.042$ in AUROC, interval $[+0.035, +0.049]$ & primary tumour
-alone (goal $+0.01$) & PASS, internal hold-out & \f{orgagemma_v4_subtype_20261208_facts.md}\\
+OrgaGemma v4, metastatic sites & gain $+0.042$ in AUROC within a primary, interval
+$[+0.035, +0.049]$; all primaries pooled: $+0.0088$, interval $[+0.0067, +0.0110]$ & primary tumour
+alone (goal $+0.01$) & PASS within a primary, internal hold-out; the earlier pooled goal is not
+reached (reported, not a gate) & \f{orgagemma_v4_subtype_20261208_facts.md}\\
 OrgaGemma v5 & $+0.029$, interval $[+0.020, +0.039]$ & the v4 baseline; 65 curated genes add $+0.0055$,
 interval $[-0.0039, +0.0150]$ & PASS; curated genes add nothing measurable &
 \f{orgagemma_v5_holdout_d235_20261210_facts.md}\\
@@ -309,7 +320,9 @@ baseline. Then blend it with the model's prediction, with a weight of 0.1 fixed 
 blend match the measured effect better than the mean alone? The measure is the Pearson correlation
 $r$, averaged over 150 knockdowns.
 
-In the K562 leukaemia line the blend gains $+0.0067$. In the Jurkat T-cell line it gains $+0.0086$,
+In the K562 leukaemia line the blend gains $+0.0067$. In the Jurkat T-cell line it gains $+0.0086$
+(152 knockdowns; there the baseline is the mean of all the other knockdowns, and the outputs had
+already been read for other contrasts),
 and blending the prediction of a \emph{wrong} knockdown gives nothing ($-0.0011$). So the model
 carries a little information specific to the silenced gene. Both screens were probably in the model's
 training data, so this may be recall rather than generalisation.
@@ -317,13 +330,18 @@ training data, so this may be recall rather than generalisation.
 In primary human CD4$^+$ T cells, taken from donors, the same recipe makes the prediction
 \emph{worse}: $-0.0069$. A random other knockdown does as well as the right one. In induced
 pluripotent stem cells (iPSC) the blend is also worse, $-0.0093$; there the model beats a random
-knockdown but not the observed mean. Three control contexts instead of one did not rescue it
-($-0.0358$ at weight 0.2). When the weight is chosen on a validation half, it comes out at 0: the
-guard switches the model off, and nothing is lost.
+knockdown but not the observed mean. Three control contexts instead of one helped a little and did not rescue it: on 80
+knockdowns at weight 0.2 the blend is at $-0.0358$, against $-0.0424$ with one context (difference
+$+0.0066$, interval $[+0.0045, +0.0088]$). When the weight is chosen on a validation half, it comes
+out at 0: the guard switches the model off, and nothing is lost.
 
 We looked for a technical cause. Discarding truncated answers changed almost nothing ($-0.0006$ in
-CD4$^+$, interval $[-0.0021, +0.0009]$; \f{results/guard_replay_20261213_facts.md}). Other decoders
-could not be evaluated because of a software error, which is recorded as ``no result''.
+CD4$^+$, interval $[-0.0021, +0.0009]$; \f{results/guard_replay_20261213_facts.md}). In the
+registered analysis, other decoders could not be evaluated because of a software error, which is
+recorded as ``no result''. A second analysis, named as such and committed before it was run, scored
+all decoders on the 15,553 genes they share: the decoder named in advance for its closeness to primary
+immune cells did \emph{worse} ($-0.0367$, interval $[-0.0562, -0.0173]$, against $-0.0073$ for the
+registered decoder). The idea that a closer decoder helps is not supported.
 
 \textbf{What this says.} The model's knowledge is real but weaker than a simple observed mean as soon
 as one leaves the cells it has probably seen. This is a measurement of the starting point. The same
@@ -335,7 +353,8 @@ model's \emph{latent space}, its internal map. We extracted this position for 39
 two genes that are close on the map have similar measured knockdown effects?
 
 Yes, better than chance, in the last layer: Spearman rank correlation $\rho = +0.0458$ over 76,636
-gene pairs, against $0.0003$ for random vectors. But a method with no model at all, which only
+gene pairs, against $0.0003$ for random vectors. In the middle layer, no: $-0.0043$ ($p = 0.63$), a
+registered FAIL for that layer. But a method with no model at all, which only
 compares the three-letter fragments of the two sentences, reaches $0.0937$. The model's map tracks the
 biology half as well as the words it was given. The registered rule (``better than chance'') is
 passed; the useful conclusion is that \textbf{text must be the rival} in any test of a latent space.
@@ -401,16 +420,18 @@ Lean 4 \cite{lean4,mathlib}, with no gap left in the proofs. \textbf{Exact compu
 steady states changes at $\theta \approx 0.9574$ and $\theta \approx 1.0372$. \textbf{Dynamics:} a
 Rust port of the CVODE solver of SUNDIALS \cite{sundials} integrates the equations from two opposite
 starting points. It finds two end states at $\theta = 1.03$, $1.00$ and $0.97$, and one at $0.95$ and
-at the ten lower values tried (Figure~\ref{fig:switch}). Four run-time checks, each tied to a Lean
-statement, pass.
+at the ten lower values tried (Figure~\ref{fig:switch}). This agrees with the lower threshold, which
+lies between $0.95$ and $0.97$. No value above the upper threshold was run (the largest is $1.03$), so
+the solver says nothing about that one. Four run-time checks, each tied to a Lean statement, pass.
 
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.94\textwidth]{fig4_epigenetic_switch_en.pdf}
 \caption{The epigenetic switch in simulation. Top: number of distinct end states reached from two
 opposite starts, for 14 values of the factor $\theta$. Bottom: the methylated fraction at the end of
-each run. The two curves coincide outside the shaded window, which is bounded by the two exact
-thresholds. In silico simulation of model equations with constants chosen for exact arithmetic, not
+each run. The two curves coincide below the shaded window, which is bounded by the two exact
+thresholds; no run was made above the upper threshold. Lines join the 14 computed points and are
+only a guide for the eye. In silico simulation of model equations with constants chosen for exact arithmetic, not
 for realism. Sources: \protect\path{results/switch_dynamics_20261212_log.txt},
 \protect\path{results/threshold_log.txt}.}
 \label{fig:switch}
@@ -433,7 +454,9 @@ public MSK-MET cohort \cite{nguyen2022}. The measure is the AUROC, the probabili
 ranks a patient with a metastasis at a given site above a patient without; 0.5 is chance. The model
 was fitted on 10,655 patients and tested on 4,675 patients set aside.
 
-Version 4 adds the tumour subtype and gains $+0.042$ within a primary tumour type. Version 5 adds
+Version 4 adds the tumour subtype and gains $+0.042$ within a primary tumour type. With all primary
+types pooled the gain is $+0.0088$ (interval $[+0.0067, +0.0110]$): the goal of $+0.01$ announced
+earlier for that pooled measure is not reached, as its power preflight had said. Version 5 adds
 three measures of genomic instability and gains a further $+0.029$. A secondary check is more
 sobering: adding 65 curated genes brings nothing measurable ($+0.0055$, interval across zero). The
 gain is carried by instability, not by the genes we had chosen. An AUROC near 0.57 is far from a
@@ -454,7 +477,8 @@ exact analysis to be recovered.
 \subsection{Two earlier replays}
 \textbf{Bacteria, MR1 and MAIT cells} \cite{birla2026}. The article reports that some
 \emph{Enterococcus} bacteria found in lung tumours raise the surface level of the molecule MR1, which
-activates a family of immune cells (MAIT cells). On the deposited counts: five named genes do rise
+activates a family of immune cells (MAIT cells). The deposit holds 18 samples of one cell line grown in vitro. On these counts: five named genes do
+rise
 with \emph{Enterococcus faecalis} against \emph{E.~coli} (mean $+1.50$ and $+1.28$ in $\log_2$,
 $p = 0.0001$ against random genes of the same expression): \textbf{confirmed}. The sentence ``MR1 mRNA
 expression was not affected'' does not hold literally: the messenger RNA falls by about 27\,\%
@@ -510,7 +534,7 @@ sees a strong signal and misses a moderate one.}\\
 Baruch et al.\ 2025 \cite{baruch2025}; GEO GSE289743; 17 pretreatment samples, 5 non-responders &
 R1: a nerve-injury signature is enriched in non-responders to anti-PD-1 (FDR $< 0.01$) &
 enrichment score $0.721$; none of 10,000 matched panels reaches it ($p = 0.0001$); 3 of 3,003 patient
-relabellings do ($p = 0.0010$) & CONFIRMED (also ``as strong as stated'': both $p \leq 0.01$)\\
+relabellings do, the true one included ($p = 0.0010$) & CONFIRMED (also ``as strong as stated'': both $p \leq 0.01$)\\
  & Positive control, not a claim of the paper: an 18-gene T-cell profile \cite{ayers2017} &
 enrichment score $0.561$; $p = 0.016$ against matched panels; $p = 0.256$ against relabelling &
 Detected against random panels only\\
@@ -574,7 +598,8 @@ of a baseline that ignores the perturbed gene. The article did not claim to beat
   two replicates. For a large co-expressed panel, random panels alone would have been too lenient
   ($0.0001$) where label permutation said $0.067$; both controls must stay in the rule.
 \item \textbf{The method has blind spots.} The main result of two of the five articles could not be
-  tested at all: one archive was too large, the other is under controlled access. Agents also failed
+  tested at all: one archive was too large, the other is under controlled access. In a third, the
+  survival analysis that gives the article its title was not replayed. Agents also failed
   to find a usable candidate several times; each dropped candidate is listed in the facts files.
 \end{itemize}
 
@@ -619,8 +644,8 @@ acting on a model inside a computer, never on a patient.
 \subsection*{Understand}
 
 \textbf{Track 1. Epigenetic memory as a switch.}
-\emph{In hand:} 44 theorems; exact thresholds at $\theta \approx 0.9574$ and $1.0372$; a solver that
-reproduces them.
+\emph{In hand:} 44 theorems; exact thresholds at $\theta \approx 0.9574$ and $1.0372$; solver runs
+that agree with the lower one (the upper one was not bracketed by a run).
 \emph{Next registered test:} measure in simulation how long the memory holds after $\theta$ is
 lowered; then translate a measured reduction of a writing enzyme into a value of $\theta$, register
 the prediction, and compare it with a public time course.
@@ -630,8 +655,8 @@ a window that vanishes with realistic constants.
 \researchonly{Research only; not a treatment and not medical advice.}
 
 \textbf{Track 2. The geometry of co-mutation graphs.}
-\emph{In hand:} the curvature result passes in two colorectal cohorts and fails in breast; in a
-replay, a published bladder co-mutation was not separable from mutation burden ($p = 0.138$).
+\emph{In hand:} the curvature result passes in two colorectal cohorts (in one of them it is not
+distinguishable from random panels, $p = 0.060$) and fails in breast; in a replay, a published bladder co-mutation was not separable from mutation burden ($p = 0.138$).
 \emph{Next registered test:} the same test in a cancer with many mutations (lung, melanoma), with
 random panels matched on frequency and gene length, and with a degree-only baseline.
 \emph{What would refute it:} a failure there, or a pass that random panels reproduce; the property
@@ -697,15 +722,20 @@ ceiling, on a deposit with at least three replicates.
 deposit.
 \emph{Data needed:} raw counts with more replicates; clinical cohorts through their regular access
 procedure.
-\researchonly{Research only; the authors of the first article state that their data allow no
-conclusion about a therapeutic benefit.}
+\researchonly{Research only; the authors of the \emph{Enterococcus} article \cite{birla2026} write
+that their data ``do not support conclusions regarding therapeutic benefit or detriment''.}
 
 \subsection*{Prevent}
 
 \textbf{Track 9. Population factors and cancer death.}
 \emph{In hand:} in a public United States survey linked to deaths (37,763 adults, 1,230 cancer
-deaths), the registered check on current smoking is confirmed (hazard ratio $2.88$, interval $2.38$
-to $3.49$); this recovers a known result and validates the pipeline, nothing more.
+deaths), the check on current smoking is confirmed (hazard ratio $2.88$, interval $2.38$ to $3.49$);
+this recovers a known result and shows that the pipeline can find it, nothing more. Two reservations.
+The first registered run was \emph{uninformative}: a control failed (57 cancer deaths in the smallest
+survey wave against a bar of 80). The numbers come from a second run, registered after that failure,
+with the bar lowered to 50 and the main table already seen. And the same log holds failures: no diet
+nutrient passes the correction, and beyond age, sex and tobacco nothing measured improves the ranking
+of who dies of cancer (\f{results/pooled_risk_factors_b_log.txt}).
 \emph{Next registered test:} replicate the factors that resisted correction in an independent survey.
 \emph{What would refute it:} a factor that loses its association at equal smoking in the independent
 survey.
@@ -730,14 +760,14 @@ fail, and must be able to fail.
 
 % ---------------------------------------------------------------------------
 \section{Limits}\label{sec:limits}
-\onesentence{In one sentence.}{Everything here was written by language models, little has been read
-by a human, the effects are small, and several central points remain unverified.}
+\onesentence{In one sentence.}{Everything here was written by language models, almost nothing has been
+read by a human, the effects are small, and several central points remain unverified.}
 
 \begin{itemize}
 \item \textbf{Written by language models.} The rules, the scripts, the analyses, the facts files and
   this paper were produced by language models (Claude). The models that review share the blind spots
   of the models that write.
-\item \textbf{Little human review so far.} No number in this paper has been checked by a human. No
+\item \textbf{No human check of the numbers so far.} No number in this paper has been checked by a human. No
   physician, biologist or statistician has reviewed it.
 \item \textbf{Mostly public data.} No patient data were collected. Public data carry their own
   selection, batch effects and labelling choices, which we took as deposited.
