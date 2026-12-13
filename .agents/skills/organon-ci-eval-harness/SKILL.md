@@ -18,27 +18,27 @@ Synthesizes production-grade engineering tooling from **`addyosmani/agent-skills
 
 ### 1. Run Built-in Unit Self-Test
 ```bash
-python3 -P .agents/skills/organon-ci-eval-harness/scripts/organon_ci.py --selftest
+python3 -P ~/.gemini/config/skills/organon-ci-eval-harness/scripts/organon_ci.py --selftest
 ```
 
 ### 2. Lint All Installed Antigravity Skills (Frontmatter + Links + Size Budget + Script Selftests + Secret Scan)
 ```bash
-python3 -P .agents/skills/organon-ci-eval-harness/scripts/organon_ci.py \
-  --lint-skills .agents/skills
+python3 -P ~/.gemini/config/skills/organon-ci-eval-harness/scripts/organon_ci.py \
+  --lint-skills ~/.gemini/config/skills
 ```
 
 ### 3. Run Historical Skill-Impact Regression Evals (`REV-05` → `REV-17` Fixtures)
 Verifies that our tooling still catches real past regressions (`D119` API scope `15-3`, `D120` zero false-positive on `F0_label_shuffled_null`, `D121` `15-4`/`15-5`/docstring near-miss #3, `D125` `17-1` `Weyl` naming overclaim, and binary-file guard `16-5`):
 ```bash
-python3 -P .agents/skills/organon-ci-eval-harness/scripts/organon_ci.py \
-  --repo . --run-evals
+python3 -P ~/.gemini/config/skills/organon-ci-eval-harness/scripts/organon_ci.py \
+  --repo /path/to/repo --run-evals
 ```
 
 ### 4. One-Command Unified 5-Gate Branch CI Before Push
 Runs `writer_selfcheck.py`, `loop_preflight.py`, `ext_pr_check.py`, `check_ledger.py`, and staged-secret/binary checks in one pass with optional `--json-report`:
 ```bash
-python3 -P .agents/skills/organon-ci-eval-harness/scripts/organon_ci.py \
-  --repo . --audit-branch ext/D<NN>-<slug>
+python3 -P ~/.gemini/config/skills/organon-ci-eval-harness/scripts/organon_ci.py \
+  --repo /path/to/repo --audit-branch ext/D<NN>-<slug>
 ```
 
 ---
@@ -51,3 +51,4 @@ A portable workflow template is bundled at [organon-ci.yml](./resources/organon-
 - `organon_ci.py --lint-skills .agents/skills` (zero host paths, zero broken links, all skill selftests green)
 - `sim/check_ledger.py` (`VERDICT: ACCEPTED`)
 - Scope advisory distinguishing `ext/D##` 3-file packages from owner-gated infrastructure PRs.
+- **Wave-End `LL.md` & Cross-Agent Portability Check:** Run `lessons-learned-curator/scripts/ll_skills_sync.py --selftest --audit-ll LL.md` alongside `organon_ci.py --lint-skills /path/to/skills --strict-portable --run-evals` after every wave to ensure `LL.md` and all skills stay portable (`0` host paths, `0` secrets, `0` broken links) and ready for export across projects and agents.

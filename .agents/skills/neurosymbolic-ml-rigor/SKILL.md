@@ -68,4 +68,25 @@ Operational standards for **Organon Biosymbolicum** neuro-symbolic modeling (`GU
    - **State every API scope parameter (`clinicalDataType=PATIENT`, `pageSize=10000`) directly beside every row count in `_facts.md` (`15-3`)!**
    - Separate **`52` native GTEx v8 organs** strictly from the **`2` cultured cell lines** (`Cells - Cultured fibroblasts`, `Cells - EBV-transformed lymphocytes`).
 
+---
+
+## Track 4 — Multiscale Geometry, Discrete Ricci Curvature, Sheaves & Rules `23-1`–`23-4` (`D150`+)
+
+1. **Cross-Platform Scale Shift & `200`-Draw Null Discipline (`23-1`, `23-2`, `21-3`, `21-4`):**
+   - **NEVER report a mean `ΔR²` over cross-platform `features_only_within_sample_z` cells (`23-1`).** State at the top of `*_facts.md` that `R²` under `features_only_within_sample_z` is not comparable across platforms; score those cells with rank-invariant **Spearman `Δρ`** (and report `ΔR²` strictly under target-standardized `per_cohort_z` or disjoint few-shot affine recalibration).
+   - **Mandatory `200`-Draw Expression/Degree-Matched Null (`23-2`):** Every curated gene axis MUST be ranked against `200` expression-matched random gene sets (`is_control = true`, exact `p = (1 + #{null >= obs}) / 201`), and every geometric/Ricci graph feature MUST be tested against a **degree-preserving Maslov–Sneppen rewiring null** or spatial-permutation null.
+   - **Prospective Unseen Holdout Entities (`23-3`):** NEVER select or score a new conformal or geometric arm on drugs, patients, or tissue slices already scored in earlier packages. Pre-declare strictly unseen entities (`0/N` overlap across ALL `D01`–`D<N-1>` packages).
+   - **Feedback Header Order (`23-4`):** Always name the **most recent feedback round first** on `> **Feedback read:**`, with lowercase `is_control` (`true`/`false`) in PSV (`21-3`) and `W/Marg` in the same sentence as every Winkler win (`21-4`).
+2. **Discrete Ricci Curvature, `A2` Riesz Defects, `O(d)` Sheaves & `OrgaComplex`:**
+   - **Ricci Curvature Suite:** Compute Forman-Ricci (undirected/directed + 2-complex triangles), Balanced Forman (Topping et al., ICLR 2022), and exact Wasserstein-1 Ollivier-Ricci (`ot.emd2`, Ollivier 2009) + normalized Discrete Ricci Flow + Surgery (Ni et al. 2019; Baptista et al. 2024). Always control for node degree / local cell density!
+   - **`A2` Triangular Lattice Riesz-Energy Defect Index:** Exclude convex-hull boundary AND 1-hop margin spots before computing interior 5–7 Delaunay disclination fractions and Riesz $s$-energy excess $\Delta E_s$ (preventing finite-slice edge truncation artifacts).
+   - **`O(d)` Cellular Sheaf & Combinatorial Complex (`OrgaComplex`):** Verify Procrustes orthogonality (`max |R^T R - I| < 1e-12`), exact chain boundary composition (`||B_1 @ B_2|| == 0`), exact 2D Möbius signed-barcode reconstruction (`max_err == 0`), and `POT` Unbalanced FGW (`fused_unbalanced_gromov_wasserstein`) marginal relaxation diagnostics.
+
 See [ML & Statistical Invariants Reference](./references/ml-statistical-invariants.md) for exact formulas and Python verification snippets.
+
+## Wave 60–63 Non-Negotiable Additions (`REV-2026-12-09-10`..`REV-2026-12-10-03`)
+
+- **Exact Matched-Coverage Conformal Ratio (`24-4`):** Always sweep a wide grid `ALPHA_GRID = [0.01, 0.02, ..., 0.48]`, interpolate each arm's `matched_width` independently to `cov = 0.900`, compute `matched_w_over_marg = matched_width(arm at cov=0.900) / matched_width(C0 at cov=0.900)` (never interpolate `width(arm, alpha)/width(C0, alpha)` at a shared grid `alpha`), and assert strict pairwise monotonicity. Under severe domain/LOSO shift where `cov` fails to bracket `0.900`, report `bracket_ok = 0` without extrapolation.
+- **Unbiased Paired Bootstrap & Matched Random Panels (`10-1`, `10-4`, `11-3`, `11-4`, `#335`):** Use `10,000`-draw paired unit-level bootstrap (`95% CI`, `p_boot`) as the primary test against the plain baseline — never trust noise-diluted residual permutations. Compare every curated panel against `B = 200` matched random panels (`>= 50.0%` flagged; `35%–50%` framed honestly as *"reproduce about half"*).
+- **Transductive & Circularity Guards (`03-1`, `03-2`, `03-3`):** Name any target-cohort standardization as transductive in Paragraph 1 alongside the inductive baseline; remove overlapping predictors from circular/part-whole targets (`Mut -> TMB`); frame known literature properties with `"recovers"` first.
+- **Cross-Project Companion:** See the domain-agnostic skill `methodological-rigor-and-baselines` and update `LL.md` via `lessons-learned-curator` at the close of every wave.

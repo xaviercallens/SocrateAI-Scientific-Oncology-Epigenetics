@@ -292,11 +292,15 @@ def audit_branch_all_gates(repo: Path, branch: str) -> Tuple[int, dict]:
         "gate3_ext_pr_check",
         [
             sys.executable,
+            "-B",
             "-P",
             "-c",
             "import subprocess, sys; sys.path.insert(0, 'sim'); import ext_pr_check; "
-            f"files = subprocess.check_output(['git', 'diff', '--name-only', 'origin/main...{branch}'], text=True).splitlines(); "
-            "res = ext_pr_check.check(files); print(res); sys.exit(0 if 'FORM OK' in str(res) else 1)",
+            f"raw = subprocess.check_output(['git', 'diff', '--name-status', 'origin/main...{branch}'], text=True).splitlines(); "
+            "changes = [tuple(ln.split('\\t', 1)) for ln in raw if '\\t' in ln]; "
+            f"read = lambda p: subprocess.check_output(['git', 'show', f'{branch}:' + p], text=True); "
+            "bad = ext_pr_check.check(changes, read); "
+            "print('FORM OK' if not bad else f'REJECT: {bad}'); sys.exit(0 if not bad else 1)",
         ],
         "FORM OK",
     )

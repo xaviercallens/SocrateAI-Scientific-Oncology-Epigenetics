@@ -73,14 +73,14 @@ Empirically distilled from **16 review rounds (`REV-2026-12-04-01` through `REV-
 
 1. **Run the inventory & preflight helper:**
    ```bash
-   python3 -P .agents/skills/closed-loop-peer-review/scripts/loop_preflight.py \
-     --repo . --inventory
+   python3 -P ~/.gemini/config/skills/closed-loop-peer-review/scripts/loop_preflight.py \
+     --repo /path/to/repo --inventory
    ```
    Confirm you have read the latest `FEEDBACK-REV-*` file (both on `origin/main` and any unmerged `origin/feedback/REV-*` branches) and every instruction ID targeting your track.
 2. **Audit your branch before pushing:**
    ```bash
-   python3 -P .agents/skills/closed-loop-peer-review/scripts/loop_preflight.py \
-     --repo . --branch ext/D<NN>-<slug>
+   python3 -P ~/.gemini/config/skills/closed-loop-peer-review/scripts/loop_preflight.py \
+     --repo /path/to/repo --branch ext/D<NN>-<slug>
    ```
    Fix every `BLOCK` and `WARN` item before `git push`.
 3. **Verify zero regressions against the 42-defect taxonomy:**
@@ -98,3 +98,7 @@ Empirically distilled from **16 review rounds (`REV-2026-12-04-01` through `REV-
 - **Never under-claim an impossibility:** If a threshold sits at `1.693x` the cap-compliant maximum (`16-1`) or a sign test has `1/2^n >= 0.05` (`13-20`), call it **`unsatisfiable_by_construction`** or **`underpowered_by_construction`** — not "weak".
 - **Draft rows that chose a rule are NOT a calibration (`#142`, `REV-16`):** If rules or thresholds were chosen after looking at the data, explicitly demote those rows to a draft at the top of the file and require fresh draws for calibration.
 - **Shared-resource operational preconditions belong in pre-registration (`16-3`):** Acquire shared leases and check co-tenant schedules BEFORE launching heavy compute; when a run fails for a resource reason, check for colliding external processes before blaming internal settings.
+- **Plain baseline is the null, below-chance baselines are not references, & paired bootstrap is primary (`10-1`, `11-3`, `06-1`, `LL-40`):** Always test a proposed method directly against `max(0.50, plain_baseline)` (and majority-class chance for multiclass accuracy) on the same units using `10,000`-draw paired bootstrap (`95% CI`, `p_boot`); when a baseline scores `< 0.50` on Half B or in inner CV, report gain over `0.50` as primary (including in Paragraph 1) and label any gain over that arm `"baseline below chance"`.
+- **Programmatic Paragraph 1 parity & anti-circularity (`11-1`, `11-2`, `03-1`..`03-3`, `LL-38`..`LL-39`):** Generate Paragraph 1 (`<= 2` sentences, `<= 45` words) strictly from JSON so every `A vs B` contrast equals exact `A - B`; pull first author, PMID, and unique-sample subgroup counts directly from live source APIs (`LL-38`); never read outcomes on unpromoted or main-session-owned protocol runs (`11-2`, `04-2`); name transductive batch alignment alongside inductive baselines and save `center_only` vs `scale_only` counterfactual ablations (`03-1`, `LL-39`); exclude circular/part-whole and synchronous-metastasis (`M1`) overlaps (`03-2`, `LL-39`); say `"recovers"` first with a live-verified citation for known properties (`03-3`).
+- **Reproduction-checked run scripts & branch visibility before held-out execution (`05-1`..`05-2`, `06-2`, `LL-37`, `LL-41`):** For registered proposals (`D234`, `D235`, and future protocols), commit standalone `sim/` run scripts with offline `--selftest` and an inline `--reproduce-only` gate on already-used data (failing closed outside registered tolerances) behind explicit owner-authorization flags before any held-out outcome is read; pair any non-`ext/` script branch with an open PR or an indexed `ext/D##` receipt package before starting new cohort packages.
+- **Mandatory Wave-End `LL.md` & Skills Evolution:** At the close of every wave, invoke `lessons-learned-curator` to append new lessons to `LL.md`, refresh impacted skills, run `ll_skills_sync.py --audit-ll` + `organon_ci.py --lint-skills --strict-portable`, and sync the portable multi-agent transfer kit.
