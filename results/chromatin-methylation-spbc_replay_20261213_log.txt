@@ -1,0 +1,40 @@
+[18:08:05] stage 0: pinned files
+[18:08:47] E0 {'samples': 42, 'n_SPBC_GEO_titles': 13, 'n_FPBC_GEO_titles': 29, 'n_SPBC_annotation_file': 14, 'n_disagree_title_vs_annotation': 1, 'disagreeing_samples': ['JW-SBC-13'], 'batch_counts_SPBC': {'Array 1': 13, 'Array 2': 0}, 'batch_counts_FPBC': {'Array 1': 6, 'Array 2': 23}, 'probes_analysed': 731054, 'probes_dropped_missing': 0, 'probes_without_density': 0, 'age_median_SPBC': 68.0, 'age_median_FPBC': 62.0, 'age_missing': 0}
+[18:08:48] stage F1: planted-signal feasibility for R1 / R3
+[18:09:07]   F1 trial 0: {'observed': 5238, 'null_mean': 3310.45, 'null_p95': 8057.649999999998, 'p': 0.21782178217821782, 'planted_recovered': 0.7696666666666667}
+[18:09:24]   F1 trial 1: {'observed': 3382, 'null_mean': 2816.81, 'null_p95': 6048.5999999999985, 'p': 0.33663366336633666, 'planted_recovered': 0.7656666666666667}
+[18:09:40]   F1 trial 2: {'observed': 5089, 'null_mean': 3004.66, 'null_p95': 7235.55, 'p': 0.16831683168316833, 'planted_recovered': 0.6956666666666667}
+[18:09:55]   F1 trial 3: {'observed': 4662, 'null_mean': 2934.15, 'null_p95': 6794.349999999998, 'p': 0.18811881188118812, 'planted_recovered': 0.7976666666666666}
+[18:10:11]   F1 trial 4: {'observed': 4312, 'null_mean': 2772.67, 'null_p95': 5930.2, 'p': 0.15841584158415842, 'planted_recovered': 0.728}
+[18:10:11] stage R1: differentially methylated sites, Welch, |diff| >= 0.15 and p < 0.05
+site-packages/scipy/stats/_axis_nan_policy.py:644: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  res = hypotest_fun_out(*samples, axis=axis, **kwds)
+[18:10:38]   DMS 11188 (hypo 6911, hyper 4277); BH over all probes 1678; BH over DMS only 11188; Student 11671; Mann-Whitney 11222
+[18:10:38] stage R1b: batch-respecting label permutations
+[18:11:11]   permutation 200/1000
+[18:11:47]   permutation 400/1000
+[18:12:23]   permutation 600/1000
+[18:12:58]   permutation 800/1000
+[18:13:35]   permutation 1000/1000
+[18:14:09]   R1 verdicts {'R1a_count_within_20pct': 'CONFIRMED', 'R1b_not_random_vs_batch_permutation': 'CONFIRMED', 'R1c_hypo_exceeds_hyper': 'CONFIRMED', 'R1d_fdr_count_within_50pct': 'CONFIRMED'}; permutation p 0.0050; null mean 2738
+[18:14:09] stage R3: CpG density of hyper / hypo DMS against mean-beta matched random probe sets
+[18:14:15]   R3 CONFIRMED: hyper 0.640 vs 0.433 (p 0.0005); hypo 0.394 vs 0.419 (p 0.0005)
+[18:14:15] stage R2: epiTOC (mean beta of the 385 CpGs)
+[18:14:17] stage F2: planted-signal feasibility for R2
+[18:14:18]   R2 CONFIRMED; R2s SPECIFIC; p 0.0282; age-adjusted 0.0326; AUC 0.714; null p95 0.544
+[18:14:18] done
+{
+ "verdicts": {
+  "R1": {
+   "R1a_count_within_20pct": "CONFIRMED",
+   "R1b_not_random_vs_batch_permutation": "CONFIRMED",
+   "R1c_hypo_exceeds_hyper": "CONFIRMED",
+   "R1d_fdr_count_within_50pct": "CONFIRMED"
+  },
+  "R2": {
+   "R2_epitoc_higher_in_SPBC": "CONFIRMED",
+   "R2s_specific_to_epitoc_set": "SPECIFIC"
+  },
+  "R3": "CONFIRMED"
+ }
+}

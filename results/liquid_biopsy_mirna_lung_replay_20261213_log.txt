@@ -1,0 +1,154 @@
+# Journal du run enregistre (2026-12-13). Chemins relatifs au depot ; ecrit par un modele de langage (Claude), non relu.
+## auto-test (avant le commit de la regle)
+feasibility (60 synthetic replicates each): {"planted_selected_apparent_auc_mean": 0.7948755555555557, "r1_in_window": 0.5833333333333334, "r2b_pass_planted": 0.7666666666666667, "r2b_planted_true_transfer_auc_mean": 0.7345710627400768, "r2b_pass_null": 0.0, "r6b_above_null_planted": 0.5333333333333333, "r6b_null_mean": 0.7521564444444444}
+PASS auc = 1 for perfect, 0.5 for constant
+PASS rank AUC equals brute force
+PASS logit recovers planted signs, null columns near 0
+PASS forward selection finds >= 7 of 9 planted miRNAs
+PASS selection on noise finds an apparent AUC above 0.5 (optimism exists)
+PASS detection tertiles all populated
+PASS R1 window reachable: planted apparent AUC ~0.78 lands in [0.75,0.81] in >= 50 % of replicates
+PASS R2b reachable: planted transfer AUC ~0.75 meets (>=0.70 and CI low > 0.5) in >= 50 % of replicates
+PASS R2b false-positive rate under no signal below 5 %
+PASS R6b reachable: planted AUC ~0.78 exceeds the selection-noise 95th centile in >= 50 % of replicates
+PASS R6b noise ceiling: apparent AUC of 9 of 49 selected on noise has mean below the planted 0.78
+
+LIQUID-BIOPSY MIRNA LUNG REPLAY SELF-TEST: 11/11 pass
+
+## run unique : python3 -I -B sim/liquid_biopsy_mirna_lung_replay.py --run DATA_DIR --out results/liquid_biopsy_mirna_lung_replay_20261213_result.json
+{
+ "written_by": "a language model (Claude), not human-checked",
+ "seed": 20261213,
+ "n_samples": 333,
+ "n_mirnas": 49,
+ "E0_counts": {
+  "MUG": {
+   "LC": 50,
+   "N": 150
+  },
+  "HUM": {
+   "LC": 22,
+   "N": 71
+  },
+  "HUM_benign": 40
+ },
+ "R1": {
+  "auc_mug_apparent": 0.7782666666666667,
+  "youden_se": 0.86,
+  "youden_sp": 0.6,
+  "coef_sign_agreement_with_TableS12": 9,
+  "n_coef": 9,
+  "verdict": "CONFIRMED"
+ },
+ "R2": {
+  "a_auc_hum_refit_in_hum": 0.7535211267605634,
+  "a_verdict": "CONFIRMED",
+  "b_auc_hum_mug_model": 0.5390524967989757,
+  "b_boot_ci95": [
+   0.39305377720870677,
+   0.6696542893725992
+  ],
+  "b_perm_p_one_sided": 0.28235882058970513,
+  "b_auc_hum_published_coefficients": 0.5390524967989757,
+  "b_verdict": "REFUTED"
+ },
+ "R3": {
+  "n_stage1_mug": 37,
+  "n_stage1_hum": 8,
+  "auc_stage1_mug": 0.7610810810810811,
+  "auc_stage1_hum_refit": 0.6919014084507042,
+  "auc_stage1_hum_mug_model": 0.5352112676056338,
+  "verdict": "CONFIRMED"
+ },
+ "R4": {
+  "auc_lc_vs_benign_hum_refit": 0.7102272727272727,
+  "auc_lc_vs_benign_mug_model": 0.5011363636363636,
+  "n_lc": 22,
+  "n_benign": 40,
+  "verdict": "CONFIRMED"
+ },
+ "R5": {
+  "optimism_adjusted_auc_mug": 0.7253745054255664,
+  "optimism_adjusted_auc_hum": 0.6413214891065873,
+  "verdict": "CONFIRMED"
+ },
+ "R6a_random_panels": {
+  "b": 10000,
+  "transfer_auc_mean": 0.413621766965429,
+  "transfer_auc_p95": 0.5268886043533931,
+  "share_ge_signature_transfer": 0.033996600339966,
+  "apparent_auc_mean": 0.6274919866666667,
+  "apparent_auc_p95": 0.6641333333333334,
+  "share_ge_signature_apparent": 9.999000099990002e-05,
+  "verdict": "SPECIFIC"
+ },
+ "R6b_selection_null": {
+  "b": 1000,
+  "reselected_panel_in_mug": [
+   "hsa_miR_184",
+   "hsa_miR_450b_5p",
+   "hsa_miR_29a_3p",
+   "hsa_miR_1233_3p",
+   "hsa_miR_30c_5p",
+   "hsa_miR_328_3p",
+   "hsa_miR_200c_3p",
+   "hsa_miR_218_5p",
+   "hsa_miR_190b"
+  ],
+  "overlap_with_published_9": 9,
+  "reselected_apparent_auc": 0.7782666666666667,
+  "null_mean": 0.7463004,
+  "null_p95": 0.79334,
+  "p_published_apparent_ge_null": 0.12887112887112886,
+  "p_reselected_apparent_ge_null": 0.12887112887112886,
+  "verdict": "WITHIN_SELECTION_NOISE"
+ }
+}
+
+real	0m42.329s
+user	0m42.723s
+sys	0m0.098s
+
+## post hoc (non enregistre) : python3 -I -B sim/liquid_biopsy_mirna_lung_posthoc.py DATA_DIR results/liquid_biopsy_mirna_lung_replay_20261213_posthoc.json
+{
+ "coef_refit_mug_vs_table_S12_max_abs_diff": 9.746338187111014e-05,
+ "auc_mug_from_hum_model": 0.584,
+ "auc_hum_from_mug_model": 0.5390524967989757,
+ "auc_centre_from_nine_mirnas_controls_only_apparent": 0.8430985915492958,
+ "signature_mirna_case_minus_control_sign": {
+  "mirnas": [
+   "hsa_miR_29a_3p",
+   "hsa_miR_30c_5p",
+   "hsa_miR_184",
+   "hsa_miR_190b",
+   "hsa_miR_200c_3p",
+   "hsa_miR_218_5p",
+   "hsa_miR_328_3p",
+   "hsa_miR_450b_5p",
+   "hsa_miR_1233_3p"
+  ],
+  "MUG": [
+   -1.0,
+   1.0,
+   1.0,
+   -1.0,
+   -1.0,
+   -1.0,
+   -1.0,
+   1.0,
+   1.0
+  ],
+  "HUM": [
+   1.0,
+   1.0,
+   -1.0,
+   1.0,
+   -1.0,
+   -1.0,
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ "signs_same_in_both_centres": 5
+}
