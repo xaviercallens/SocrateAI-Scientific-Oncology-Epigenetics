@@ -334,6 +334,37 @@ their direction, in [`protocol/AMENDMENTS.md`](protocol/AMENDMENTS.md); ledger r
 Memos 21 to 48 to Dr Maurin (in French) in [`docs/MEMO-Dr-Maurin.md`](docs/MEMO-Dr-Maurin.md);
 course module 8 in [`cours/08-exposition-revenu-horloges.md`](cours/08-exposition-revenu-horloges.md).
 
+## VIII. The method in one page, and the seven layers (December 2026)
+
+*Section written on 2026-12-13 by a language model (Claude); not human-checked. Research only: no clinical advice and no treatment claim.*
+
+**The loop.** One sentence: the rule is written before the result is looked at.
+
+1. **Rule first.** The question, the numerical threshold and the way to conclude are committed before the computation.
+2. **Frozen script.** The script is pinned by its sha256 hash.
+3. **One run, one analysis.** No re-run because a result displeases.
+4. **Three comparators.** Matched chance (a random object that resembles the real one), the wrong object (the prediction made for another gene), a baseline without the model (an observed mean, the text alone).
+5. **Publish failures** like successes, with numbers and limits.
+6. **Write what follows**, or what the result closes.
+
+**One worked example** (a failure, kept as a bench slot): CellGemma blended with the observed mean on human iPSC knockdowns, three control contexts. Rule: gain of at least +0.0035 with the 95 % interval above 0 ([rule](protocol/CELLGEMMA-BLEND-IPSC-CTX3-PREREG.md)). Script `sim/t4_cellgemma_ipsc_ctx3.py`, sha256 `e7330f9f…`. One run of 240 rows, one analysis. Result: −0.0358 [−0.0488, −0.0219], **FAIL**; the prediction for another knockdown gives −0.0462; the validation guard picks a zero weight ([facts](results/cellgemma_ipsc_ctx3_20261212_facts.md)).
+
+**The seven layers** (each has a check that can make it fail): C0 data · C1 frozen bench · C2 neural knowledge · C3 structure (knowledge graph, topology, graph geometry, latent space) · C4 dynamics (equations and solver) · C5 formal (Lean) · C6 verdict.
+
+| Document | Français | English |
+|---|---|---|
+| Journal of the laboratory (the reference for the loop and the layers) | [`docs/JOURNAL-SOCRATE-2026-12.md`](docs/JOURNAL-SOCRATE-2026-12.md) | — |
+| Manifesto (eleven principles, with sources) | [`docs/MANIFESTE-2026-12-FR-EN.md`](docs/MANIFESTE-2026-12-FR-EN.md) | same file, second part |
+| Framework: method in one page, seven layers, state of each | [`docs/FRAMEWORK-SOCRATE-2026-12.md`](docs/FRAMEWORK-SOCRATE-2026-12.md) | [`docs/FRAMEWORK-SOCRATE-2026-12-EN.md`](docs/FRAMEWORK-SOCRATE-2026-12-EN.md) |
+| Looking back, and roadmap | [`docs/PERSPECTIVE-ET-FEUILLE-DE-ROUTE-2026-12.md`](docs/PERSPECTIVE-ET-FEUILLE-DE-ROUTE-2026-12.md) | [`docs/PERSPECTIVE-ET-FEUILLE-DE-ROUTE-2026-12-EN.md`](docs/PERSPECTIVE-ET-FEUILLE-DE-ROUTE-2026-12-EN.md) |
+| Global roadmap and proposed collection protocol | [`docs/FEUILLE-DE-ROUTE-GLOBALE-2026-12.md`](docs/FEUILLE-DE-ROUTE-GLOBALE-2026-12.md) | [`docs/FEUILLE-DE-ROUTE-GLOBALE-2026-12-EN.md`](docs/FEUILLE-DE-ROUTE-GLOBALE-2026-12-EN.md) |
+
+**State on 2026-12-13, with sources.** Registered results of 12 and 13 December: CellGemma on iPSC with three contexts, FAIL ([facts](results/cellgemma_ipsc_ctx3_20261212_facts.md)); latent probe, registered PASS at the last layer (rho +0.046) but below the text baseline (0.094) ([facts](results/cellgemma_latent_probe_20261213_facts.md)); length guard and decoders, no change ([facts](results/guard_replay_20261213_facts.md)); co-mutation geometry on a third cancer type (breast), FAIL, difference 0.000 ([facts](results/d234_p1_third_cancer_20261213_facts.md)); replay of two 2026 papers on their public data ([first](results/mait_enterococcus_replay_20261212_facts.md), [first, second test](results/mait_nb_replay_20261213_facts.md), [second](results/nrts_replay_20261213_facts.md)). Lean: 289 `theorem` declarations in 19 files under `lean/` (counted with `git grep -c -E '^\s*theorem ' -- '*.lean'`; the three versions of `TopoStability` carry the same 21 statements). Results database: [`aureliadb/`](aureliadb/README.md), 326 experiments.
+
+🇫🇷 **En français.** La méthode tient en une phrase : on écrit la règle avant de regarder le résultat. Règle écrite avant, script figé par son empreinte, un run, une analyse, trois rivaux (hasard apparié, mauvais objet, base sans modèle), échec publié comme la réussite. Lire d'abord [`docs/JOURNAL-SOCRATE-2026-12.md`](docs/JOURNAL-SOCRATE-2026-12.md), puis [`docs/FRAMEWORK-SOCRATE-2026-12.md`](docs/FRAMEWORK-SOCRATE-2026-12.md) (section 1 : la méthode en une page). Recherche uniquement : aucun conseil de santé.
+
+---
+
 ## ⚠️ Open items
 
 1. **A human has not checked a single extracted value.** The worksheet is
@@ -364,6 +395,14 @@ course module 8 in [`cours/08-exposition-revenu-horloges.md`](cours/08-expositio
    A second file, `lean/ToySwitch.lean`, is the positive control of the
    proof pipeline: six kernel-checked theorems on a one-variable switch, a
    known elementary result used in the course (`results/lean_gate_toy_log.txt`).
+   **Update 2026-12-13 (written by a language model, Claude; not human-checked):**
+   the original `lean/TopoStability.lean` was repaired for Mathlib v4.34.1: six
+   proof errors, statements unchanged (commit `5a365ab`, PR #448). A module on
+   discrete Ricci curvature and Hodge energy was added,
+   `lean/Geometry/DiscreteRicciAndHodgePrimitives.lean` (12 theorems, commit
+   `0f356a1`). For these two files the compilation is reported by the commit
+   messages only: no gate log was added under `results/`. `lean/` now holds 289
+   `theorem` declarations in 19 files; no human has read the proofs.
 3. **Dr Maurin has not signed off** the non-therapeutic scope callout — which
    now covers a much larger body of work than when it was drafted.
 4. **One database.** Embase, Scopus and Web of Science were unreachable.
@@ -385,6 +424,9 @@ data/                 extraction rows, query sets
 sim/                  all simulation and analysis scripts, fixed seeds
 results/              raw output of every run
 lean/                 properties of formulas (DualModel, NetworkModel, ...); gate logs in results/lean_gate_*
+numerics/             the switch dynamics integrated with CVODE, checked at run time against Lean statements
+ontology/             the knowledge graph (OncoGraph): claims, cohorts, populations, replication links
+aureliadb/            the results database (326 experiments: positive, null and refuted stored the same way)
 callens_maurin/       the package: cell model M (kal), network model R (res), statistical model S and dual layer D (xav), level adjustment (lia)
 cellmodel/            the engines and the parameter registry (tissues.json)
 docs/                 the models explained (MODELE-DUAL.md, MODELE-RESEAU.md) and the memos

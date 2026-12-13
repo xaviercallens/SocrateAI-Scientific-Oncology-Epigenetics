@@ -1,0 +1,96 @@
+# Global roadmap: models, topology, graph, latent space, and synergy of the three repositories (December 2026)
+
+*English translation of `docs/FEUILLE-DE-ROUTE-GLOBALE-2026-12.md`, written on 2026-12-13 by a language model (Claude), at the request of the head of the laboratory (Socrate AI Lab, an independent French non-profit association under the law of 1901). Not human-checked; the translation has not been checked by a human either. If the two versions differ, the French one is the reference. Research only: no diagnostic or therapeutic recommendation, no health advice. This document complements `docs/PERSPECTIVE-ET-FEUILLE-DE-ROUTE-2026-12.md` and agrees with `docs/JOURNAL-SOCRATE-2026-12.md`. **Everything after section 1 is a proposal, except the lines marked "done": nothing else in it is measured, nothing is promised.** Section 5 proposes a data collection protocol; it can only be carried out by a medical team, with the opinion of an ethics committee.*
+
+## 1. Starting point: what the failures taught
+
+Each line is a result of the repository. The third column is what it forces us to change. The words: the **blend** is the observed mean corrected by a small share of the model's prediction; the **guard** is a weight chosen on a validation half, zero allowed.
+
+| Measured limit or refutation | Lesson | Improvement that follows | File |
+|---|---|---|---|
+| CellGemma: useful blend on K562 (+0.0067 [+0.0039, +0.0095]) and Jurkat (+0.0086 [+0.0056, +0.0118]); failure on primary CD4+ (−0.0069, not distinguishable from chance) and iPSC (−0.0093, better than chance, below the observed mean) | the model's knowledge stops roughly where the cell lines it probably saw stop | "seen or not seen" register; use the model only under guard | `results/cellgemma_blend_prior_20261210_facts.md`, `results/cellgemma_blend_secondary_jurkat_first_run_20261210_facts.md`, `results/cellgemma_cd4_blend_20261211_facts.md`, `results/cellgemma_ipsc_blend_20261212_facts.md` |
+| Several control contexts: Jurkat test missed (+0.0088 [−0.0023, +0.0206]); iPSC test with three contexts: FAIL (−0.0358 [−0.0488, −0.0219]), although three contexts are worth +0.0066 more than one | a setting that helps a little does not make up for a model far below the observed mean (−0.1784 alone) | the guard picked a zero weight: keep it; power computed before each run on a graphics card | `results/cellgemma_jurkat_ctx_20261211_facts.md`, `results/cellgemma_ipsc_ctx3_20261212_facts.md` |
+| Technical causes looked for: the 700-token limit is not binding (330 to 347 genes written, 250 kept); 42 % of short answers in CD4+, but setting them aside changes nothing (−0.0006 [−0.0021, +0.0009]); the decoder intended for primary immune cells does worse (−0.0295 relative to the registered decoder) | a plausible technical cause is tested with a rule, not assumed | length guard kept as a protection, not presented as an improvement | `results/decode_length_diagnostic_20261213_facts.md`, `results/guard_replay_20261213_facts.md` |
+| Predicted signatures in tissue (OrgaCell): no signal (thymus p 0.975; liver p 0.25); measured signatures useful | predicting an effect in culture is not enough to read a tissue | look for data that link perturbation and tissue (section 5) | `results/orgacell_tcell_predicted_20261209_facts.md` |
+| Co-mutation geometry (D234): 0 primary tests out of 6 in the first run; colorectal replication 2 out of 2; against random panels: SYSUCC p 0.015, TCGA p 0.060; **breast: FAIL**, difference 0.000, p 1.0, not distinguishable from matched panels (p 0.70) | a geometric signal can depend on the choice of panel, and may not carry over to another cancer; on breast, none of the edges chosen on one half exists in the other | null of the statistic under test, by default; panels also matched on gene length (done for breast) | `results/orgasim_topo_phase2_d234_20261210_facts.md`, `results/d234_colorectal_replication_20261212_facts.md`, `results/d234_p1_panel_null_20261212_facts.md`, `results/d234_p1_third_cancer_20261213_facts.md` |
+| A constant gene made a flow computation loop | degenerate cases break graph algorithms | numerical guards and a step log, corrected by amendment | not found during this revision (section 6) |
+| OrgaGemma v5: a real gain (+0.029 AUROC, D235), of which random panels reproduce a median share of 26.7 %; over twelve packages the mean share is about 60 %, from 5 % to over 100 % | panel size explains part of the gains, and how much varies widely with the question | always publish the share of chance | `results/orgagemma_v5_holdout_d235_20261210_facts.md`, `results/random_panel_share_synthesis_20261210_facts.md` |
+| Dual model (E26): no better than the cell model (0.7935) or the statistical one (0.7956) | two models that agree do not add up | couple through a parameter measured from outside, not by simple blending | `results/dual_model_log.txt` |
+| Latent probe: registered pass at the last layer (rho +0.046, p 0.001), but the text alone reaches 0.094; nothing at the middle layer | "better than chance" can come from the words of the prompt; the model adds nothing to the sentence on this dataset | mandatory baseline without the model; the text is the rival to beat | `results/cellgemma_latent_probe_20261213_facts.md` |
+| The 4-bit version of the model does not reproduce the 16-bit version: median correlation 0.359 (gate at 0.95 missed) | the machine limits the measurement itself | 4-bit outputs marked "unverified"; replay the bench as soon as a larger card is available | `results/t4_fidelity_20261204_facts.md` |
+| Replay of a paper: a simple test found 0 genes, a negative-binomial test finds 98 | the power of the test changes the conclusion | a replay uses a test at least as powerful as the paper's | `results/mait_enterococcus_replay_20261212_facts.md`, `results/mait_nb_replay_20261213_facts.md` |
+| Errors of the model that writes ("not computed" when the value existed; a wrong D245 correction; an analysis script stopped on a missing gene) | the automatic author makes mistakes too | review by recomputation, published errata, second analysis named as such | `protocol/AMENDMENTS.md`, `results/guard_replay_20261213_facts.md` |
+
+## 2. Four technical axes
+
+### 2.1 Language and cell models: following their evolution without redoing the work
+
+- **Frozen bench.** Each registered test (K562, HepG2, Jurkat, CD4+, iPSC, liver) becomes a slot that one command can replay on any new model. First deliverable: a registry of the slots with hashes, and one column per model version. It does not exist yet.
+- **Improve the use of CellGemma, not the model itself** (we do not train it). Done: several control contexts (+0.0066, not enough); weight learned under validation (zero on iPSC); length diagnostic (the 700-token limit is not the cause). Registered, with no result on `main` on 2026-12-13: five decodes instead of three on 60 Jurkat knockdowns (G4), judged registrable by power simulation (`protocol/CELLGEMMA-G4-FIVE-DECODES-PREREG.md`, `results/cellgemma_g4_preflight_20261213_log.txt`). To do with a larger card: full precision.
+- **What would decide real progress**: an interval above zero on CD4+ and iPSC.
+
+### 2.2 Latent space and vector techniques: the model as a knowledge base
+
+- **Step 1 (done, 2026-12-13).** The internal geometry of the model predicts the similarity of measured effects better than chance (rho +0.046), but half as well as the text alone (0.094). The registered rule gives PASS; the useful question, "beyond the text?", has the answer no.
+- **Step 2.** Neighbourhood search: for an unmeasured gene, borrow the mean effect of its measured neighbours. It is of interest only with text neighbours as a control.
+- **Step 3.** Paths and optimisation in latent space (directions associated with a biological pathway), always against the three comparisons: matched chance, wrong object, baseline without the model.
+- **If a step fails**: it is published, and the slot stays in the bench for the next model.
+- **Infrastructure.** A vector index of the representations extracted at each run. First step done: the hidden states of the 392 gene sentences can be indexed (`ontology/README.md`); they stay outside the public repository.
+
+### 2.3 Topology and graph
+
+- **Knowledge graph** (`ontology/`): add the models and their versions, the bench slots, and the "replayed on" links. It becomes the memory of what was tested, by whom, on what. The AureliaDB database (`aureliadb/`, 326 experiments) already stores the results, positive, null and refuted.
+- **Topology and geometry.** Done: null by random panels on colorectal; test on another cancer (breast: FAIL); panels matched on gene length. Proposed: a cancer with a high mutation burden (lung, melanoma), as a new registered test. If the property holds only in the colon, the path closes cleanly.
+- **Joining graph and latent space.** Compare the neighbourhood of a gene in the co-mutation graph and in latent space. Agreement between two independent sources would be worth more than either alone. This is a hypothesis, to be registered before it is looked at.
+
+### 2.4 Neuro-symbolic: what Lean guarantees
+
+- Lean checks the **mathematical statements on the models** (epigenetic switch: when a memory is impossible) and **the arithmetic of verdicts**. It checks nothing about a cell.
+- State on 2026-12-13: 289 `theorem` declarations in 19 files under `lean/` (counted with `git grep`; detail in `docs/FRAMEWORK-SOCRATE-2026-12-EN.md`, section 2). Among them, 79 verdict comparisons (`lean/VerdictArithmetic.lean`): there Lean checks the comparison of the numbers, not that the comparison is the registered rule.
+- Proposed next step: formalise the decision rules themselves (threshold, interval, share of chance), so that a verdict cannot be written in contradiction with its numbers.
+
+## 3. Synergy of the three repositories
+
+The three repositories are public (checked on 2026-12-13). The version of 2026-12-12 described the first one as private.
+
+| Repository | Role | What it gives the other two | What it receives from them |
+|---|---|---|---|
+| Oncology-Epigenetics | the field: models, tests, results | real defects, hence rules; models to formalise | protocol and tools (Organon), theorems (Genetic) |
+| OrganonBiosymbolicum | the method: protocol, bench, generic tools | rules A1 to A10, similarity probe, launcher template | the test of the field |
+| Genetic | formal biology in Lean | reusable checked statements | models from the field, proof conventions of Organon |
+
+**Proposed cycle.** A defect observed in oncology becomes a rule in Organon. A model used in oncology becomes a statement in Genetic. Both come back as constraints on the next test.
+
+## 4. Proposed calendar
+
+| Horizon | Actions | Stopping or success criterion | State on 2026-12-13 |
+|---|---|---|---|
+| 0 to 1 month | finish the 3-context test and the latent probe; frozen-bench registry; models and versions in the graph | results published, whatever they are | 3-context test: done (FAIL); latent probe: done (pass, below the text); registry and graph: to do |
+| 1 to 3 months | neighbourhood search, with the text as a control; geometry on a cancer with a high mutation burden; formalisation of the verdict rules; generic launcher in Organon | each test registered before it is launched | second cancer: done on breast (FAIL); the rest to do |
+| 3 to 12 months | replay the whole bench on the next version of the model and on a larger card; first dataset from section 5, if a medical partner exists | the progress curve has a second point | to do |
+| beyond | top-down and bottom-up coupling through a measured parameter; opening the bench to other teams | replication by a third party | to do |
+
+## 5. Proposal: a collection protocol for better data
+
+**Status.** A design proposal, written by a language model. It describes no care and changes no patient management. Carrying it out would require a physician investigator, the opinion of an ethics committee (in France, a comité de protection des personnes), the written consent of the participants and compliance with the GDPR. The laboratory can do nothing with it alone.
+
+**Why.** Our failures point to the missing data: perturbations in primary cells with real controls (CD4+), and a link between perturbation and tissue (OrgaCell).
+
+| Element | What we propose | Defect it corrects |
+|---|---|---|
+| Paired samples | same patient: tumour tissue and neighbouring tissue, before and after a treatment already decided by the care team | comparisons between different patients |
+| Ex vivo on organoids or patient-derived sections | silencing of genes from a panel fixed in advance, with enough non-targeting controls | controls almost absent (CD4+: 5 cells) |
+| Paired spatial section | an adjacent section of the same block | no link between effect in culture and tissue |
+| Patient-level split, fixed before | list of test patients sealed by a third party and opened once | leaks between training and test |
+| Size computed before | number of patients and of cells per target from a power calculation | under-powered tests |
+| Register of dates | date of public deposit of each dataset, to know which models may have seen it | "unseen by us" taken for "unseen by the model" |
+| Single metadata schema | ontology identifiers (tissue, cell type, disease), batch, delay before freezing | batch effects that cannot be measured |
+| Planned negative controls | targets with no expected effect, technical replicates | noise that cannot be quantified |
+| Follow-up | link, under pseudonym and with consent, to the clinical course | no bridge between a computed score and the statistical model |
+| Openness | derived data and protocol public; raw data under controlled access | replication impossible |
+
+**What this protocol does not say.** It does not say which treatment to give, nor that a score drawn from these data would have clinical value. It describes how to obtain data that would allow this to be tested.
+
+## 6. Limits
+
+Written by the model that did part of the work. The axes of section 2 assume better models and a larger card, which are not secured. Section 5 assumes a medical partner that does not exist today. No calendar is a commitment. Three statements carried over from the version of 2026-12-12 were not found in a file by a quick search during this revision: the "5 cells" of control for CD4+ (section 5), the constant gene that made a flow computation loop, and the wrong D245 correction (section 1). They are left as they were and flagged here.
