@@ -1,0 +1,152 @@
+"""Ingest ``results/*_facts.md`` hand-back files into AureliaDB (run after ``lia ingest``).
+
+``lia ingest`` rebuilds the database from the ``ext_d<N>`` packages, ``sim/`` scripts and ``LL.md``. It does not
+read the later registered tests (CellGemma, OrgaCell, OrgaGemma, replays, D234 follow-ups). This step adds every
+``results/*_facts.md`` that is not yet in the ``experiments`` table, as one row per file, with the id ``R_<stem>``.
+
+Outcome class, in this order (never invented):
+  1. ``MANUAL``: verdicts read by hand from the facts file (listed below, with the reason).
+  2. an explicit verdict word (PASS / FAIL / NULL / REGISTRABLE) in the first 14 lines of the file;
+  3. the database's own ``classify_outcome`` on title and headline.
+Rows of kind 2 and 3 carry ``[auto: ...]`` at the start of the headline: they are not human-checked.
+
+Written by a language model (Claude). Not human-checked.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+from pathlib import Path
+from typing import Any
+
+from .db import AureliaDB
+from .oreo_ledger import classify_outcome
+
+# Verdicts read by hand in the facts files (2026-12-13). Keys are file stems without "_facts".
+MANUAL: dict[str, tuple[str, str]] = {
+    "cellgemma_ipsc_ctx3_20261212": ("FALSIFIED", "registered FAIL: three-context blend -0.0358, matched null p 0.005"),
+    "cellgemma_latent_probe_20261213": ("MIXED", "last layer PASS (+0.0458) but below the text baseline (0.0937); middle layer FAIL"),
+    "mait_nb_replay_20261213": ("MIXED", "R1 reproduced (98 genes), R2 MR1 statement not confirmed"),
+    "nrts_replay_20261213": ("RECOVERY", "published counts reproduced exactly; signature specific against matched random panels"),
+    "d234_p1_third_cancer_20261213": ("FALSIFIED", "registered FAIL on TCGA breast: difference 0.000, matched panel null p 0.70"),
+    "decode_length_diagnostic_20261213": ("NULL", "diagnostic: the token limit and early stop are not the cause of the CD4 failure"),
+}
+
+_TOKEN = re.compile(r"\b(PASS|FAIL|NULL|REGISTRABLE)\b")
+
+
+def scrub(text: str) -> str:
+    """Remove machine-specific paths and the account name before the text goes into a public database."""
+    text = re.sub(r"/home/[^/\s`]+/", "~/", text)
+    text = re.sub(r"/mnt/[^\s`)]*", "<path>", text)
+    return text.replace("xavkal", "<user>")
+
+
+def _title_and_headline(md: str) -> tuple[str, str]:
+    lines = md.splitlines()
+    title = next((l.lstrip("# ").strip() for l in lines if l.startswith("#")), "")
+    body = [l.strip() for l in lines if l.strip() and not l.startswith("#") and not l.strip().startswith("*Written by")]
+    headline = " ".join(body[:3])[:600]
+    return title[:200], headline
+
+
+def _tags(stem: str) -> tuple[list[str], list[str]]:
+    s = stem.lower()
+    if s.startswith(("cellgemma", "t4_", "hepg2", "jurkat", "decode_length", "guard_replay", "decoder_replay")):
+        return ["scRNA-seq Perturb-seq"], ["CellGemma"]
+    if s.startswith("orgacell"):
+        return ["tissue expression"], ["OrgaCell"]
+    if s.startswith("orgagemma"):
+        return ["somatic mutations"], ["OrgaGemma"]
+    if s.startswith(("d234", "orgasim", "random_panel")):
+        return ["somatic mutations"], ["co-mutation graph curvature"]
+    if s.startswith(("mait", "nrts")):
+        return ["bulk RNA-seq"], ["article replay"]
+    if s.startswith("ext_"):
+        return ["external data audit"], ["data collection or audit package"]
+    return ["unspecified"], ["unspecified"]
+
+
+def classify(stem: str, md: str, title: str, headline: str) -> tuple[str, str]:
+    if stem in MANUAL:
+        oc, why = MANUAL[stem]
+        return oc, f"[manual: {why}] "
+    toks = set(_TOKEN.findall(" ".join(md.splitlines()[:14])))
+    if toks == {"FAIL"}:
+        return "FALSIFIED", "[auto: verdict word FAIL in the first lines] "
+    if toks == {"PASS"}:
+        return "POSITIVE", "[auto: verdict word PASS in the first lines] "
+    if toks == {"NULL"}:
+        return "NULL", "[auto: verdict word NULL in the first lines] "
+    if toks and toks <= {"REGISTRABLE", "PASS", "FAIL"} and "REGISTRABLE" in toks:
+        return "PROPOSAL_UNRUN", "[auto: power preflight, REGISTRABLE verdict word] "
+    if toks == {"FAIL", "PASS"}:
+        return "MIXED", "[auto: PASS and FAIL both in the first lines] "
+    oc, _ = classify_outcome(title=title, headline=headline, slug=stem)
+    return oc, "[auto: database classifier, not human-checked] "
+
+
+def ingest_results(data_dir: Path, repo_path: Path, *, source_sha: str = "") -> dict[str, Any]:
+    results_dir = Path(repo_path) / "results"
+    added: list[str] = []
+    skipped = 0
+    with AureliaDB(data_dir, read_only=False) as db:
+        known = {r[0] for r in db.con.execute("SELECT facts_path FROM experiments WHERE facts_path IS NOT NULL AND facts_path <> ''").fetchall()}
+        known_ids = {r[0] for r in db.con.execute("SELECT exp_id FROM experiments").fetchall()}
+        seq = 10000 + len(known_ids)
+        for p in sorted(results_dir.glob("*_facts.md")):
+            rel = f"results/{p.name}"
+            stem = p.name[: -len("_facts.md")]
+            eid = ("R_" + stem).upper()
+            if rel in known or eid in known_ids or stem.startswith("ext_d"):
+                skipped += 1
+                continue
+            md = p.read_text(encoding="utf-8", errors="replace")
+            title, headline = _title_and_headline(md)
+            title, headline = scrub(title), scrub(headline)
+            oc, tag = classify(stem, md, title, headline)
+            mods, meths = _tags(stem)
+            db.log_experiment(
+                exp_id=eid, title=title or stem, headline=tag + headline, cohorts=[], modalities=mods,
+                methods=meths, outcome_class=oc, branch="main",
+            )
+            seq += 1
+            db.con.execute(
+                "UPDATE experiments SET facts_path = ?, exp_num = ?, status = 'ingested_from_facts' WHERE exp_id = ?",
+                [rel, seq, eid],
+            )
+            added.append(eid)
+        db.con.execute(
+            "UPDATE experiments SET headline = regexp_replace(regexp_replace(replace(headline, 'xavkal', '<user>'), '/home/[^/ `]+/', '~/', 'g'), '/mnt/[^ `)]*', '<path>', 'g'), "
+            "full_text = regexp_replace(regexp_replace(replace(full_text, 'xavkal', '<user>'), '/home/[^/ `]+/', '~/', 'g'), '/mnt/[^ `)]*', '<path>', 'g') "
+            "WHERE status = 'ingested_from_facts'"
+        )
+        db.export_parquet()
+        counts = {t: int(db.con.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0]) for t in ("experiments", "cohorts", "contrasts", "lessons", "scripts")}
+        bal = [
+            {"outcome_class": r[0], "n_experiments": int(r[1]), "pct_share": float(r[2]), "avg_oreo_score": float(r[3]), "n_oreo_4": int(r[4])}
+            for r in db.con.execute("SELECT outcome_class, n_experiments, pct_share, avg_oreo_score, n_oreo_4 FROM v_oreo_outcome_balance").fetchall()
+        ]
+        n_nodes = db.cypher("MATCH (n) RETURN count(n) AS n")["rows"][0][0]
+        n_edges = db.cypher("MATCH ()-[r]->() RETURN count(r) AS n")["rows"][0][0]
+        pq: dict[str, Any] = {}
+        for tbl in ("experiments", "cohorts", "contrasts", "metrics_psv", "lessons", "scripts", "graph_edges", "artifact_blobs"):
+            f = Path(data_dir) / "parquet" / f"{tbl}.parquet"
+            if not f.exists():
+                continue
+            b = f.read_bytes()
+            pq[tbl] = {"file": f"parquet/{tbl}.parquet", "rows": int(db.con.execute(f"SELECT COUNT(*) FROM {tbl}").fetchone()[0]), "bytes": len(b), "sha256": hashlib.sha256(b).hexdigest()}
+        db_path = db.db_path
+    mp = Path(data_dir) / "manifest.json"
+    man = json.loads(mp.read_text(encoding="utf-8"))
+    man["oreo_outcome_balance"] = bal
+    man["graph"] = {**man.get("graph", {}), "experiments": counts["experiments"], "nodes_total": int(n_nodes), "edges_total": int(n_edges)}
+    man["parquet_tables"] = pq
+    if source_sha:
+        man["source_origin_main_sha"] = source_sha
+    man["results_facts_ingested"] = len(added)
+    man["duckdb_sha256"] = hashlib.sha256(Path(db_path).read_bytes()).hexdigest()
+    man["duckdb_bytes"] = Path(db_path).stat().st_size
+    mp.write_text(json.dumps(man, indent=2) + "\n", encoding="utf-8")
+    return {"status": "RESULTS_INGESTED", "added": len(added), "skipped": skipped, "counts": counts, "edges_total": int(n_edges)}

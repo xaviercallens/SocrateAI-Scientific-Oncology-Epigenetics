@@ -3149,3 +3149,12 @@ Owner, 2026-12-13: « sinon peux tu lancer G4 maintenant ». This came after the
 - **New window:** no row starts after 2026-12-13 18:30 UTC, and the process is stopped at 18:40 UTC. At about 150 s per row, the 120 rows end near 15:30 UTC; the GPU is then free for HiveMind.
 - **Departure from the owner's standing rule:** heavy GPU runs normally go in the night window, 21:00 to 04:00 UTC. The owner moves this one run to the daytime.
 - **If rows remain at 18:30 UTC:** the analysis is still run once on the complete knockdowns (NOT_EVALUABLE under 40), as the pre-registration says.
+
+<!-- integrated from prefl/cellgemma-blend-prior (not on main) -->
+
+## CellGemma blend as a prior: registration rule (2026-12-08, before any prediction)
+
+Rule frozen by `protocol/CELLGEMMA-BLEND-PRIOR-PREREG.md`: w = 0.1, 150 fresh K562 knockdowns (population excludes the 150 of `obs_60cedad` and the 180 of the confirmatory bank), reference mean = the 180 confirmatory knockdowns, verdict = mean gain in Pearson r >= +0.0035 with the lower end of the 95% bootstrap interval above 0 (10,000 draws, seed 0). Preflight: REGISTRABLE with reservations (power 0.81 at +0.0036, false pass 0.026; planning gain +0.0073 measured on 40 knockdowns already used up). Run only after the HepG2 run has ended and the owner has confirmed the window and the memory floor in words. Not run.
+
+GPU order fixed by the owner on 2026-12-08: HepG2, then Jurkat (#254), then the OrgaCell analyses that wait for them, then the blend test. No two runs share the GPU.
+
