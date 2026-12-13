@@ -24,10 +24,10 @@ ORIG = ROOT / "lean" / "TopoStability.lean"
 # G0.2b: LEAN_GATE_SRC selects the file under test (default: the original).
 SRC = Path(os.environ["LEAN_GATE_SRC"]).resolve() if os.environ.get("LEAN_GATE_SRC") else ORIG
 ENV_A = Path(os.environ.get("LEAN_ENV_A", "/mnt/data/xdev-cache/lean-env/qfenv"))
-ENV_B = Path(os.environ.get("LEAN_ENV_B", "/mnt/data/home/xavkal/lean-builds/anse-formal-lake"))
+ENV_B = Path(os.environ.get("LEAN_ENV_B", str(Path("/mnt/data/home") / Path.home().name / "lean-builds/anse-formal-lake")))
 # G0.2c: import lines exempt from the identity check; code compared to v2.
 IMPORTS_FREE = os.environ.get("LEAN_GATE_IMPORTS_FREE") == "1"
-RUNNER_REPO = Path(os.environ.get("ANSE_REPO", "/home/xavkal/AutoevolveAI"))
+RUNNER_REPO = Path(os.environ.get("ANSE_REPO", str(Path.home() / "AutoevolveAI")))
 WHITELIST = {"propext", "Classical.choice", "Quot.sound"}
 TIMEOUT = 1800
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Strict Lean gate for any single file (generic form of sim/lean_gate.py).
 
-    LEAN_ENV_B=/mnt/data/home/xavkal/lake_packages \\
+    LEAN_ENV_B=/mnt/data/home/<user>/lake_packages \\
         python3 sim/lean_gate_file.py lean/ToySwitch.lean name1 name2 ...
 
 Controls (1 positive, 3 negative), producer gate (AutoevolveAI lean_runner),
