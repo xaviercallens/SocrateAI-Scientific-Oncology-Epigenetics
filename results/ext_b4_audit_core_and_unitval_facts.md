@@ -4,7 +4,7 @@ Package B4 (Stream D, `blind: no`) — Hand-back facts, execution record, and pr
 # Package B4 Hand-Back Facts: Independent Audit of Core and Unit-Validation Scripts
 
 ## Rule commit seen: 3bf8510ee8569376b11beaf94d0bf510404439f6
-Output of `git rev-parse origin/main` in worktree `/home/xavkal/.gemini/antigravity-cli/scratch/wt-b4`: `3bf8510ee8569376b11beaf94d0bf510404439f6`.
+Output of `git rev-parse origin/main` in worktree `~/.gemini/antigravity-cli/scratch/wt-b4`: `3bf8510ee8569376b11beaf94d0bf510404439f6`.
 
 ## Files opened
 Listed in chronological order (package B4 is `blind: no`; zero `/mnt/data` NHANES files and zero running `agegrowth_preflight.py` outputs/checkpoints were opened or touched; all mutations ran exclusively on ephemeral scratch copies outside the repository):
@@ -29,7 +29,7 @@ Listed in chronological order (package B4 is `blind: no`; zero `/mnt/data` NHANE
 19. `layers/unit_validation/GATE.md`
 
 ## Search record
-Package B4 is an independent code, numerical-ODE, and planted-fault audit of local repository scripts rather than a bibliographic literature search. All computations ran on `2026-11-30` under `nice -n 19 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1` (Python 3, `numpy 1.26.4`, `scipy 1.17.1`, `pandas 2.3.3`; `from_figure=no`; all provenance `[V]` freshly computed in this run) inside `/home/xavkal/.gemini/antigravity-cli/brain/c6b81c0e-e28e-4dea-8aaa-9c1b1afcdeba/scratch/`:
+Package B4 is an independent code, numerical-ODE, and planted-fault audit of local repository scripts rather than a bibliographic literature search. All computations ran on `2026-11-30` under `nice -n 19 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1` (Python 3, `numpy 1.26.4`, `scipy 1.17.1`, `pandas 2.3.3`; `from_figure=no`; all provenance `[V]` freshly computed in this run) inside `~/.gemini/antigravity-cli/brain/c6b81c0e-e28e-4dea-8aaa-9c1b1afcdeba/scratch/`:
 
 | Date | Audit script / probe | Target & parameters | Outcome |
 |---|---|---|---|

@@ -26,7 +26,7 @@ file only. Nothing biological or clinical is in scope.
 | Role | Directory | Lean | Mathlib |
 |---|---|---|---|
 | Producer gate | `/mnt/data/xdev-cache/lean-env/qfenv` | v4.34.1 | tag v4.34.1 |
-| Examiner | `/mnt/data/home/xavkal/lean-builds/anse-formal-lake` | v4.34.0-rc2 | that build's pin |
+| Examiner | `/mnt/data/home/<user>/lean-builds/anse-formal-lake` | v4.34.0-rc2 | that build's pin |
 
 Producer gate: AutoevolveAI `anse/formal/lean_runner.py` (`verify_file`), local
 checkout `2b39a12`. Examiner: a direct `lake env lean` call in the second

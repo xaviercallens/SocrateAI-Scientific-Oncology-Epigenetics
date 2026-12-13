@@ -198,7 +198,7 @@ from permutation, as they did here, never from the normal table.
 
 2026-11-17. The first launch of `sim/lean_gate.py` (as registered at commit
 39facef) stopped with `FileNotFoundError` while printing its header: the
-examiner directory `/mnt/data/home/xavkal/lean-builds/anse-formal-lake` holds
+examiner directory `/mnt/data/home/<user>/lean-builds/anse-formal-lake` holds
 a built `.lake` (Mathlib tag v4.34.0-rc2) but no `lean-toolchain` and no
 lakefile, so `lake env lean` cannot run there. **No file had been compiled and
 no result seen.** Change: the examiner reads its pin from the Mathlib package
