@@ -1,0 +1,2999 @@
+{
+  "loop_id": "D206",
+  "branch": "ext/D206-orgagemma-v4-institution-external-audit-and-d202-correction-07-1",
+  "rule_commit_seen": "00ab5ddb21d03cf0b992cd1703b256b190e04c7b",
+  "status": "not human-checked",
+  "writer": "Antigravity / Gemini",
+  "date": "2026-12-08",
+  "seed": 20261208,
+  "research_only_statement": "Strictly exploratory computational research only \u2014 zero clinical, diagnostic, prognostic, therapeutic, or dosing claims.",
+  "files_opened_on_main": [
+    "program/WRITER-INSTRUCTIONS.md",
+    "sim/writer_selfcheck.py",
+    "sim/check_ledger.py",
+    "results/ext_d187_orgagemma_v3_anat_prior_and_seed_soil.json",
+    "results/ext_d194_orgagemma_v4_epistatic_vascular_external.json",
+    "results/ext_d198_orgagemma_v4_confidence_gated_residual.json",
+    "results/ext_d202_orgagemma_v4_gated_three_fresh_external_cohorts.json",
+    "results/ext_d202_orgagemma_v4_gated_three_fresh_external_cohorts_facts.md"
+  ],
+  "feedback_addressed": {
+    "feedback_read": "REV-2026-12-08-07 (and REV-2026-12-08-08)",
+    "07-1": "Directly addressed: corrects merged D202 in Sentence 1 (crc_msk_2026 7237->192 with 3474 MSK-MET / 5457 MSK-CHORD overlap and breast_msk_2025 3879->141 with 1793 MSK-MET / 2552 MSK-CHORD overlap are same-institution MSK remainders; only prad_su2c_2019 n=384, 0 overlap was institution-external) and executes a new 3-institution 100% non-MSK external audit (MET500 n=360, POG570 n=344, SU2C/PCF n=384; pooled n=1088; 0 MSK overlap).",
+    "07-2": "Not applicable to D206 (zero post-hoc cohort groupings performed; all 3 non-MSK cohorts are evaluated individually and pooled without data-driven partitioning).",
+    "07-3": "Directly addressed: embeds ONLY a 61-line (<=65-line) package-specific read-only verifier that imports the shared helper from owner-gated branch feat/sim-ext-live-source-verifier-07-3 @ f0f1330 if on disk, with a minimal stdlib fallback.",
+    "07-4": "Not directly applicable to D206 (OrgaGemma metastatic organotropism external audit; opens no methylation panel).",
+    "07-5": "Answered in opening Feedback read header and Feedback Addressed section.",
+    "08-1": "Answered in opening Feedback read header (REV-2026-12-08-07 and REV-2026-12-08-08), explicit 07-1..07-5 answers, and Sentence 1 correction of D202's 7237->192 and 3879->141 attrition."
+  },
+  "d202_published_claim_correction_07_1": {
+    "d202_rule_commit": "029fa99fc78a0467816f243a5415301e2eea4786",
+    "crc_msk_2026": {
+      "upstream_allSampleCount": 7237,
+      "overlap_msk_met": 3474,
+      "overlap_msk_chord": 5457,
+      "overlap_union": 5861,
+      "evaluated_n": 192,
+      "corrected_status": "same_institution_msk_non_overlapping_remainder"
+    },
+    "breast_msk_2025": {
+      "upstream_allSampleCount": 3879,
+      "overlap_msk_met": 1793,
+      "overlap_msk_chord": 2552,
+      "overlap_union": 2846,
+      "evaluated_n": 141,
+      "corrected_status": "same_institution_msk_non_overlapping_remainder"
+    },
+    "prad_su2c_2019": {
+      "upstream_allSampleCount": 444,
+      "overlap_union": 0,
+      "evaluated_n": 384,
+      "v4_gated_brier": 0.6457556877408829,
+      "v4_raw_brier": 0.6483583412690487,
+      "h0_brier": 0.6528602609333506,
+      "gated_vs_raw_wilc_p": 0.001461553399660008,
+      "gated_vs_h0_delta": -0.007104573192467711,
+      "null2_mean_brier": 0.6489931470788488,
+      "null2_sd_brier": 0.001962947913227479,
+      "null2_share_pct": 54.43133246345756,
+      "gated_vs_null2_wilc_p": 0.9959674721842043,
+      "corrected_status": "sole_institution_external_cohort_in_d202"
+    }
+  },
+  "compartment_schema_note": "Exact unmodified 6-compartment schema and SITE_MAP from D187/D194/D198/D202 (Liver, Lymph_Node, Lung, Bone, Peritoneum_Abdom, Brain); D187 vascular prior log(A) disclosed in Sentence 1 as an analyst choice on MSK-MET per 01-1.",
+  "cohort_filter_metadata": {
+    "msk_met_2021": {
+      "institution": "Memorial Sloan Kettering (Training Only)",
+      "upstream_allSampleCount": 25775,
+      "final_evaluable_unique_patients": 8031,
+      "n_fine_subtypes": 50
+    },
+    "msk_chord_2024": {
+      "institution": "Memorial Sloan Kettering (Overlap Audit Only)",
+      "upstream_allSampleCount": 25040,
+      "unique_patients_total": 24950
+    },
+    "metastatic_solid_tumors_mich_2017": {
+      "institution": "University of Michigan (MET500)",
+      "upstream_allSampleCount": 500,
+      "unique_patients_total": 500,
+      "overlap_with_msk_met_2021": 0,
+      "overlap_with_msk_chord_2024": 0,
+      "overlap_with_prior_union": 0,
+      "metastatic_samples_eligible": 500,
+      "excluded_non_metastatic_sample_types": {},
+      "n_multi_sample_patient_dedup": 0,
+      "n_dropped_unmapped_or_other_site": 140,
+      "n_dropped_missing_covariate": 0,
+      "final_evaluable_unique_patients": 360,
+      "n_fine_subtype_exact_match": 251,
+      "n_fine_subtype_unseen_coarse_fallback": 109,
+      "native_fga_available": true,
+      "fga_note": "Native upstream FRACTION_GENOME_ALTERED observed (0 imputed).",
+      "mapped_site_counts": {
+        "Brain": 15,
+        "Liver": 132,
+        "Lymph_Node": 115,
+        "Lung": 43,
+        "Peritoneum_Abdom": 13,
+        "Bone": 42
+      },
+      "unmapped_site_top10": {
+        "Chest Wall": 11,
+        "Abdom. Mass": 11,
+        "Subq Nodule": 9,
+        "Pelvic Mass": 9,
+        "Abdom. Wall": 4,
+        "Thyroid": 4,
+        "Bladder": 4,
+        "Peritoneal Fluid": 4,
+        "Thigh": 4,
+        "Breast": 3
+      }
+    },
+    "pog570_bcgsc_2020": {
+      "institution": "BC Cancer (POG570)",
+      "upstream_allSampleCount": 570,
+      "unique_patients_total": 570,
+      "overlap_with_msk_met_2021": 0,
+      "overlap_with_msk_chord_2024": 0,
+      "overlap_with_prior_union": 0,
+      "metastatic_samples_eligible": 438,
+      "excluded_non_metastatic_sample_types": {
+        "Local Recurrence": 122,
+        "Unknown": 10
+      },
+      "n_multi_sample_patient_dedup": 0,
+      "n_dropped_unmapped_or_other_site": 94,
+      "n_dropped_missing_covariate": 0,
+      "final_evaluable_unique_patients": 344,
+      "n_fine_subtype_exact_match": 274,
+      "n_fine_subtype_unseen_coarse_fallback": 70,
+      "native_fga_available": false,
+      "fga_note": "FRACTION_GENOME_ALTERED absent upstream in pog570_bcgsc_2020; primary Track A sets FGA=0.0 externally (and sensitivity also checks FGA=train_mean=0.241685); Track B drops FGA entirely for 0-imputation shared-covariate evaluation.",
+      "mapped_site_counts": {
+        "Liver": 198,
+        "Lymph_Node": 87,
+        "Lung": 39,
+        "Peritoneum_Abdom": 10,
+        "Bone": 7,
+        "Brain": 3
+      },
+      "unmapped_site_top10": {
+        "Chest wall": 24,
+        "Abdominal Wall": 8,
+        "Abdominal Mass": 8,
+        "Breast": 6,
+        "Skin": 4,
+        "Pelvic Mass": 4,
+        "Arm": 3,
+        "Neck mass": 2,
+        "Rectus Muscle": 2,
+        "Flank Mass": 2
+      }
+    },
+    "prad_su2c_2019": {
+      "institution": "SU2C/PCF International Dream Team",
+      "upstream_allSampleCount": 444,
+      "unique_patients_total": 429,
+      "overlap_with_msk_met_2021": 0,
+      "overlap_with_msk_chord_2024": 0,
+      "overlap_with_prior_union": 0,
+      "metastatic_samples_eligible": 444,
+      "excluded_non_metastatic_sample_types": {},
+      "n_multi_sample_patient_dedup": 15,
+      "n_dropped_unmapped_or_other_site": 44,
+      "n_dropped_missing_covariate": 1,
+      "final_evaluable_unique_patients": 384,
+      "n_fine_subtype_exact_match": 384,
+      "n_fine_subtype_unseen_coarse_fallback": 0,
+      "native_fga_available": true,
+      "fga_note": "Native upstream FRACTION_GENOME_ALTERED observed (0 imputed).",
+      "mapped_site_counts": {
+        "Bone": 150,
+        "Lymph_Node": 163,
+        "Liver": 63,
+        "Lung": 7,
+        "Brain": 1
+      },
+      "unmapped_site_top10": {
+        "Other Soft tissue": 29,
+        "Prostate": 12,
+        "Unknown": 2,
+        "Adrenal": 1
+      }
+    }
+  },
+  "live_source_recomputation_05_2": {
+    "study_id_detailed_recomp": "metastatic_solid_tumors_mich_2017",
+    "met500_live_biopsy_rows": 499,
+    "met500_live_liver_samples": 132,
+    "met500_live_ln_samples": 112,
+    "met500_live_lung_samples": 42,
+    "met500_live_bone_samples": 40,
+    "study_totals": {
+      "msk_met_2021": 25775,
+      "msk_chord_2024": 25040,
+      "metastatic_solid_tumors_mich_2017": 500,
+      "pog570_bcgsc_2020": 570,
+      "prad_su2c_2019": 444
+    }
+  },
+  "track_a_full_fga": {
+    "track_name": "track_a_full_fga",
+    "use_fga": true,
+    "internal_msk_met_cv": {
+      "use_fga": true,
+      "n_patients": 8031,
+      "Base_Simple_oof_brier": 0.633856652442058,
+      "v4_Raw_oof_brier": 0.6242596877844472,
+      "v4_Gated_Support_Mod": {
+        "oof_brier": 0.6208649751712031,
+        "tau_s": 100.0,
+        "tau_d": 0.1,
+        "lam0": 1.0,
+        "oof_gate_mean": 0.6205952822431219,
+        "oof_gate_sd": 0.21784906002540577
+      },
+      "v4_Gated_Support_Cons": {
+        "oof_brier": 0.6246402088908644,
+        "tau_s": 100.0,
+        "tau_d": 0.5,
+        "lam0": 0.6,
+        "oof_gate_mean": 0.27279038601964867,
+        "oof_gate_sd": 0.10922867743399488
+      },
+      "v4_Gated_Margin_Mod": {
+        "oof_brier": 0.6211069408836979,
+        "beta": [
+          0.382977,
+          0.077373,
+          0.47774,
+          -0.081217
+        ],
+        "mu": [
+          1.132557,
+          5.618879,
+          1.278331
+        ],
+        "sd": [
+          0.584966,
+          1.190977,
+          0.24172
+        ],
+        "g_cap": 1.0,
+        "l2_pen": 0.001,
+        "oof_gate_mean": 0.5908734556104176,
+        "oof_gate_sd": 0.11481031126837761
+      }
+    },
+    "cohorts": {
+      "met500_mich_2017": {
+        "n_patients": 360,
+        "site_counts": {
+          "Liver": 132,
+          "Lymph_Node": 115,
+          "Lung": 43,
+          "Bone": 42,
+          "Peritoneum_Abdom": 13,
+          "Brain": 15
+        },
+        "models": {
+          "H0_v3Genomic_Ridge": {
+            "brier": 0.6986216172537221,
+            "log_loss": 1.5800614392880794,
+            "macro_auroc": 0.6635737865507613,
+            "n_evaluable_sites": 6,
+            "gate_mean": null,
+            "gate_sd": null,
+            "vs_v4_raw": {
+              "delta_brier": -0.011958611875554803,
+              "ci95_low": -0.03372171842178837,
+              "ci95_high": 0.010703410038679537,
+              "wilcoxon_p": 0.1961598641221518
+            },
+            "vs_base_simple": {
+              "delta_brier": -0.000534386164335876,
+              "ci95_low": -0.02180781174214218,
+              "ci95_high": 0.020566059813222768,
+              "wilcoxon_p": 0.8506667158782344
+            }
+          },
+          "Base_Simple": {
+            "brier": 0.699156003418058,
+            "log_loss": 1.4006477120024978,
+            "macro_auroc": 0.7358017206609047,
+            "n_evaluable_sites": 6,
+            "gate_mean": null,
+            "gate_sd": null,
+            "vs_h0": {
+              "delta_brier": 0.000534386164335876,
+              "ci95_low": -0.022152918506141074,
+              "ci95_high": 0.022869490675006245,
+              "wilcoxon_p": 0.8506667158782344
+            },
+            "vs_v4_raw": {
+              "delta_brier": -0.011424225711218927,
+              "ci95_low": -0.032541909780890624,
+              "ci95_high": 0.011172849298500752,
+              "wilcoxon_p": 0.24033761308089296
+            }
+          },
+          "v4_Raw": {
+            "brier": 0.7105802291292769,
+            "log_loss": 1.4310523305529248,
+            "macro_auroc": 0.6905945512048688,
+            "n_evaluable_sites": 6,
+            "gate_mean": null,
+            "gate_sd": null,
+            "vs_h0": {
+              "delta_brier": 0.011958611875554803,
+              "ci95_low": -0.011621633931919773,
+              "ci95_high": 0.03310224501315057,
+              "wilcoxon_p": 0.1961598641221518
+            },
+            "vs_base_simple": {
+              "delta_brier": 0.011424225711218927,
+              "ci95_low": -0.011086663614527825,
+              "ci95_high": 0.03365226905572368,
+              "wilcoxon_p": 0.24033761308089296
+            }
+          },
+          "v4_Gated_Support_Mod": {
+            "brier": 0.7015481884129567,
+            "log_loss": 1.4019111044537007,
+            "macro_auroc": 0.7190184158185952,
+            "n_evaluable_sites": 6,
+            "gate_mean": 0.4466060527102011,
+            "gate_sd": 0.34300568012624066,
+            "vs_h0": {
+              "delta_brier": 0.00292657115923467,
+              "ci95_low": -0.019734176813984077,
+              "ci95_high": 0.025837846999441635,
+              "wilcoxon_p": 0.6127890683941104
+            },
+            "vs_v4_raw": {
+              "delta_brier": -0.009032040716320133,
+              "ci95_low": -0.0223375550389527,
+              "ci95_high": 0.00458517869713599,
+              "wilcoxon_p": 0.043611487324866166
+            },
+            "vs_base_simple": {
+              "delta_brier": 0.002392184994898794,
+              "ci95_low": -0.010093843436543215,
+              "ci95_high": 0.015258008200169705,
+              "wilcoxon_p": 0.8430257456514292
+            }
+          },
+          "v4_Gated_Support_Cons": {
+            "brier": 0.6943082880168704,
+            "log_loss": 1.3904616891195685,
+            "macro_auroc": 0.7340721284154398,
+            "n_evaluable_sites": 6,
+            "gate_mean": 0.19920362579313305,
+            "gate_sd": 0.16070469015529013,
+            "vs_h0": {
+              "delta_brier": -0.004313329236851682,
+              "ci95_low": -0.02698644413453501,
+              "ci95_high": 0.017845795109217636,
+              "wilcoxon_p": 0.7223801501658331
+            },
+            "vs_v4_raw": {
+              "delta_brier": -0.016271941112406485,
+              "ci95_low": -0.03368730134784413,
+              "ci95_high": 0.0008747890259298597,
+              "wilcoxon_p": 0.06218634425607736
+            },
+            "vs_base_simple": {
+              "delta_brier": -0.004847715401187558,
+              "ci95_low": -0.010510164141249494,
+              "ci95_high": -3.705221968588669e-05,
+              "wilcoxon_p": 0.197131888679271
+            }
+          },
+          "v4_Gated_Margin_Mod": {
+            "brier": 0.696410125758479,
+            "log_loss": 1.394154551017859,
+            "macro_auroc": 0.7205107797171219,
+            "n_evaluable_sites": 6,
+            "gate_mean": 0.4574445996567367,
+            "gate_sd": 0.23762786107348166,
+            "vs_h0": {
+              "delta_brier": -0.002211491495243023,
+              "ci95_low": -0.025399720550183726,
+              "ci95_high": 0.021077039099397236,
+              "wilcoxon_p": 0.8451164825865751
+            },
+            "vs_v4_raw": {
+              "delta_brier": -0.014170103370797826,
+              "ci95_low": -0.02705699685782616,
+              "ci95_high": -0.0019683529860445572,
+              "wilcoxon_p": 0.013274117547817033
+            },
+            "vs_base_simple": {
+              "delta_brier": -0.002745877659578899,
+              "ci95_low": -0.014622988118665935,
+              "ci95_high": 0.00884222203210428,
+              "wilcoxon_p": 0.36124376568593963
+            }
+          }
+        },
+        "null2_matched_non_driver": {
+          "n_draws": 200,
+          "models": {
+            "v4_Raw": {
+              "null_brier_mean": 0.7084346600432295,
+              "null_brier_sd": 0.0027264833485789075,
+              "hits_brier": 153,
+              "rank_brier": 154,
+              "empirical_p_brier": 0.7661691542288557,
+              "wilcoxon_p_vs_null2_mean_pred": 0.8562243577735926,
+              "null_auroc_mean": 0.6944201973611667,
+              "null_auroc_sd": 0.0022802856719620003,
+              "hits_auroc": 190,
+              "rank_auroc": 191,
+              "empirical_p_auroc": 0.9502487562189055
+            },
+            "v4_Gated_Support_Mod": {
+              "null_brier_mean": 0.7016631009479732,
+              "null_brier_sd": 0.0024130623927248827,
+              "hits_brier": 86,
+              "rank_brier": 87,
+              "empirical_p_brier": 0.43283582089552236,
+              "wilcoxon_p_vs_null2_mean_pred": 0.6496554854900842,
+              "null_auroc_mean": 0.7176364870329812,
+              "null_auroc_sd": 0.002738079108650803,
+              "hits_auroc": 70,
+              "rank_auroc": 71,
+              "empirical_p_auroc": 0.35323383084577115
+            }
+          }
+        },
+        "null2_share_03_2": {
+          "v4_Raw": {
+            "delta_total_vs_h0": 0.011958611875554803,
+            "delta_null2_vs_h0": 0.009813042789507453,
+            "delta_excess_over_null2": 0.0021455690860473497,
+            "null2_share_pct": 82.05837677169527
+          },
+          "v4_Gated_Support_Mod": {
+            "delta_total_vs_h0": 0.00292657115923467,
+            "delta_null2_vs_h0": 0.003041483694251168,
+            "delta_excess_over_null2": -0.00011491253501649812,
+            "null2_share_pct": 103.92652454917751
+          }
+        }
+      },
+      "pog570_bcgsc_2020": {
+        "n_patients": 344,
+        "site_counts": {
+          "Liver": 198,
+          "Lymph_Node": 87,
+          "Lung": 39,
+          "Bone": 7,
+          "Peritoneum_Abdom": 10,
+          "Brain": 3
+        },
+        "models": {
+          "H0_v3Genomic_Ridge": {
+            "brier": 0.617847691466829,
+            "log_loss": 1.2900190599411274,
+            "macro_auroc": 0.7226666614297197,
+            "n_evaluable_sites": 6,
+            "gate_mean": null,
+            "gate_sd": null,
+            "vs_v4_raw": {
+              "delta_brier": -0.027222123101888873,
+              "ci95_low": -0.046204512047076825,
+              "ci95_high": -0.010174981425501703,
+              "wilcoxon_p": 0.005661462779593995
+            },
+            "vs_base_simple": {
+              "delta_brier": 0.027056670011166295,
+              "ci95_low": 0.012494301535597956,
+              "ci95_high": 0.04141041301724984,
+              "wilcoxon_p": 1.1801865279812376e-05
+            }
+          },
+          "Base_Simple": {
+            "brier": 0.5907910214556628,
+            "log_loss": 1.1956249039306073,
+            "macro_auroc": 0.7305247649634407,
+            "n_evaluable_sites": 6,
+            "gate_mean": null,
+            "gate_sd": null,
+            "vs_h0": {
+              "delta_brier": -0.027056670011166295,
+              "ci95_low": -0.041005689130611714,
+              "ci95_high": -0.011777739352808254,
+              "wilcoxon_p": 1.1801865279812376e-05
+            },
+            "vs_v4_raw": {
+              "delta_brier": -0.05427879311305517,
+              "ci95_low": -0.07046719100805326,
+              "ci95_high": -0.038147072338899406,
+              "wilcoxon_p": 5.956843156089253e-09
+            }
+          },
+          "v4_Raw": {
+            "brier": 0.6450698145687179,
+            "log_loss": 1.287975612204054,
+            "macro_auroc": 0.7155053224809524,
+            "n_evaluable_sites": 6,
+            "gate_mean": null,
+            "gate_sd": null,
+            "vs_h0": {
+              "delta_brier": 0.027222123101888873,
+              "ci95_low": 0.00945250662101948,
+              "ci95_high": 0.04554251540503924,
+              "wilcoxon_p": 0.005661462779593995
+            },
+            "vs_base_simple": {
+              "delta_brier": 0.05427879311305517,
+              "ci95_low": 0.03790695110831305,
+              "ci95_high": 0.07055065795362471,
+              "wilcoxon_p": 5.956843156089253e-09
+            }
+          },
+          "v4_Gated_Support_Mod": {
+            "brier": 0.6276118435389407,
+            "log_loss": 1.2643618265819008,
+            "macro_auroc": 0.6913300184519451,
+            "n_evaluable_sites": 6,
+            "gate_mean": 0.5786012532485217,
+            "gate_sd": 0.34561899617021824,
+            "vs_h0": {
+              "delta_brier": 0.009764152072111676,
+              "ci95_low": -0.006237560934141624,
+              "ci95_high": 0.02560620110436242,
+              "wilcoxon_p": 0.17183863925120957
+            },
+            "vs_v4_raw": {
+              "delta_brier": -0.017457971029777197,
+              "ci95_low": -0.02416057952054044,
+              "ci95_high": -0.011050695011638967,
+              "wilcoxon_p": 8.205154360550424e-11
+            },
+            "vs_base_simple": {
+              "delta_brier": 0.03682082208327797,
+              "ci95_low": 0.025371864243301612,
+              "ci95_high": 0.04834300258673746,
+              "wilcoxon_p": 2.999111021430815e-07
+            }
+          },
+          "v4_Gated_Support_Cons": {
+            "brier": 0.6046334059290832,
+            "log_loss": 1.21861367968843,
+            "macro_auroc": 0.7146998684599245,
+            "n_evaluable_sites": 6,
+            "gate_mean": 0.28694565713954706,
+            "gate_sd": 0.17411817720616304,
+            "vs_h0": {
+              "delta_brier": -0.01321428553774584,
+              "ci95_low": -0.027364948637814863,
+              "ci95_high": 0.0013027104402975962,
+              "wilcoxon_p": 0.00902026652931478
+            },
+            "vs_v4_raw": {
+              "delta_brier": -0.04043640863963471,
+              "ci95_low": -0.05210906707193271,
+              "ci95_high": -0.027625509525645662,
+              "wilcoxon_p": 7.690026447918328e-11
+            },
+            "vs_base_simple": {
+              "delta_brier": 0.013842384473420455,
+              "ci95_low": 0.008289500194422312,
+              "ci95_high": 0.0195521822374552,
+              "wilcoxon_p": 6.499043766239564e-05
+            }
+          },
+          "v4_Gated_Margin_Mod": {
+            "brier": 0.6202523676404673,
+            "log_loss": 1.245899473036128,
+            "macro_auroc": 0.7055145850837138,
+            "n_evaluable_sites": 6,
+            "gate_mean": 0.5465318949678937,
+            "gate_sd": 0.2313562472097124,
+            "vs_h0": {
+              "delta_brier": 0.002404676173638265,
+              "ci95_low": -0.012831260454061659,
+              "ci95_high": 0.017977237688556216,
+              "wilcoxon_p": 0.8521580873056674
+            },
+            "vs_v4_raw": {
+              "delta_brier": -0.02481744692825061,
+              "ci95_low": -0.031870800362854536,
+              "ci95_high": -0.017880602711686622,
+              "wilcoxon_p": 5.57497957127458e-12
+            },
+            "vs_base_simple": {
+              "delta_brier": 0.02946134618480456,
+              "ci95_low": 0.019405941863765118,
+              "ci95_high": 0.03996287921715838,
+              "wilcoxon_p": 1.268292717236408e-05
+            }
+          }
+        },
+        "null2_matched_non_driver": {
+          "n_draws": 200,
+          "models": {
+            "v4_Raw": {
+              "null_brier_mean": 0.6496801014197238,
+              "null_brier_sd": 0.002979816456146461,
+              "hits_brier": 12,
+              "rank_brier": 13,
+              "empirical_p_brier": 0.06467661691542288,
+              "wilcoxon_p_vs_null2_mean_pred": 0.5727728098345055,
+              "null_auroc_mean": 0.7276293122625453,
+              "null_auroc_sd": 0.0033559172748860826,
+              "hits_auroc": 200,
+              "rank_auroc": 201,
+              "empirical_p_auroc": 1.0
+            },
+            "v4_Gated_Support_Mod": {
+              "null_brier_mean": 0.6289466278992218,
+              "null_brier_sd": 0.002290504486113789,
+              "hits_brier": 67,
+              "rank_brier": 68,
+              "empirical_p_brier": 0.3383084577114428,
+              "wilcoxon_p_vs_null2_mean_pred": 0.5260114568604118,
+              "null_auroc_mean": 0.7042787584639185,
+              "null_auroc_sd": 0.002680391124775074,
+              "hits_auroc": 200,
+              "rank_auroc": 201,
+              "empirical_p_auroc": 1.0
+            }
+          }
+        },
+        "null2_share_03_2": {
+          "v4_Raw": {
+            "delta_total_vs_h0": 0.027222123101888873,
+            "delta_null2_vs_h0": 0.031832409952894714,
+            "delta_excess_over_null2": -0.00461028685100584,
+            "null2_share_pct": 116.93580928184821
+          },
+          "v4_Gated_Support_Mod": {
+            "delta_total_vs_h0": 0.009764152072111676,
+            "delta_null2_vs_h0": 0.011098936432392792,
+            "delta_excess_over_null2": -0.001334784360281116,
+            "null2_share_pct": 113.67025370378572
+          }
+        }
+      },
+      "prad_su2c_2019": {
+        "n_patients": 384,
+        "site_counts": {
+          "Liver": 63,
+          "Lymph_Node": 163,
+          "Lung": 7,
+          "Bone": 150,
+          "Peritoneum_Abdom": 0,
+          "Brain": 1
+        },
+        "models": {
+          "H0_v3Genomic_Ridge": {
+            "brier": 0.6528602609333505,
+            "log_loss": 1.1880601471578405,
+            "macro_auroc": 0.567908248435539,
+            "n_evaluable_sites": 5,
+            "gate_mean": null,
+            "gate_sd": null,
+            "vs_v4_raw": {
+              "delta_brier": 0.004501919664301801,
+              "ci95_low": -0.006080908843923613,
+              "ci95_high": 0.01433891985101799,
+              "wilcoxon_p": 0.9446885309677551
+            },
+            "vs_base_simple": {
+              "delta_brier": -0.003110923246487207,
+              "ci95_low": -0.01058195577798683,
+              "ci95_high": 0.003851734926780585,
+              "wilcoxon_p": 0.09489318021205051
+            }
+          },
+          "Base_Simple": {
+            "brier": 0.6559711841798377,
+            "log_loss": 1.1993027364283524,
+            "macro_auroc": 0.5,
+            "n_evaluable_sites": 5,
+            "gate_mean": null,
+            "gate_sd": null,
+            "vs_h0": {
+              "delta_brier": 0.003110923246487207,
+              "ci95_low": -0.003457570163596261,
+              "ci95_high": 0.010720265326417908,
+              "wilcoxon_p": 0.09489318021205051
+            },
+            "vs_v4_raw": {
+              "delta_brier": 0.007612842910789008,
+              "ci95_low": -0.006684379337921932,
+              "ci95_high": 0.021362892651030984,
+              "wilcoxon_p": 0.127617404344579
+            }
+          },
+          "v4_Raw": {
+            "brier": 0.6483583412690487,
+            "log_loss": 1.1789828733599048,
+            "macro_auroc": 0.608988449837675,
+            "n_evaluable_sites": 5,
+            "gate_mean": null,
+            "gate_sd": null,
+            "vs_h0": {
+              "delta_brier": -0.004501919664301801,
+              "ci95_low": -0.014099584301890913,
+              "ci95_high": 0.005799163882216264,
+              "wilcoxon_p": 0.9446885309677551
+            },
+            "vs_base_simple": {
+              "delta_brier": -0.007612842910789008,
+              "ci95_low": -0.0243235018714497,
+              "ci95_high": 0.00807865970975009,
+              "wilcoxon_p": 0.127617404344579
+            }
+          },
+          "v4_Gated_Support_Mod": {
+            "brier": 0.6457556877408829,
+            "log_loss": 1.1738603406922294,
+            "macro_auroc": 0.609104740465537,
+            "n_evaluable_sites": 5,
+            "gate_mean": 0.7590234786454878,
+            "gate_sd": 0.06546663365491366,
+            "vs_h0": {
+              "delta_brier": -0.0071045731924676,
+              "ci95_low": -0.014844624441419946,
+              "ci95_high": 0.0004874409044719833,
+              "wilcoxon_p": 0.15905974974942927
+            },
+            "vs_v4_raw": {
+              "delta_brier": -0.002602653528165799,
+              "ci95_low": -0.005855223977441626,
+              "ci95_high": 0.0005129023007615273,
+              "wilcoxon_p": 0.001461553399660008
+            },
+            "vs_base_simple": {
+              "delta_brier": -0.010215496438954808,
+              "ci95_low": -0.022140225579505603,
+              "ci95_high": 0.0012733196447193731,
+              "wilcoxon_p": 0.31035148020319714
+            }
+          },
+          "v4_Gated_Support_Cons": {
+            "brier": 0.6477205293163721,
+            "log_loss": 1.1779615213040946,
+            "macro_auroc": 0.6084636622324812,
+            "n_evaluable_sites": 5,
+            "gate_mean": 0.311560957791044,
+            "gate_sd": 0.07563062748243159,
+            "vs_h0": {
+              "delta_brier": -0.005139731616978338,
+              "ci95_low": -0.009635626110294688,
+              "ci95_high": -0.0002813720163301947,
+              "wilcoxon_p": 0.012151100317803051
+            },
+            "vs_v4_raw": {
+              "delta_brier": -0.0006378119526765369,
+              "ci95_low": -0.010221597467294303,
+              "ci95_high": 0.00905079163974126,
+              "wilcoxon_p": 0.02118647416233927
+            },
+            "vs_base_simple": {
+              "delta_brier": -0.008250654863465545,
+              "ci95_low": -0.01347228786853063,
+              "ci95_high": -0.003031196833492939,
+              "wilcoxon_p": 0.5365938329780606
+            }
+          },
+          "v4_Gated_Margin_Mod": {
+            "brier": 0.6454146926709884,
+            "log_loss": 1.1727872440889067,
+            "macro_auroc": 0.6109072065788645,
+            "n_evaluable_sites": 5,
+            "gate_mean": 0.6707848860749374,
+            "gate_sd": 0.016115895173466666,
+            "vs_h0": {
+              "delta_brier": -0.00744556826236209,
+              "ci95_low": -0.013580438207330695,
+              "ci95_high": -0.0013218383738941703,
+              "wilcoxon_p": 0.01855930733492037
+            },
+            "vs_v4_raw": {
+              "delta_brier": -0.002943648598060289,
+              "ci95_low": -0.007674812735164832,
+              "ci95_high": 0.0024944081311967245,
+              "wilcoxon_p": 0.0015399448503519305
+            },
+            "vs_base_simple": {
+              "delta_brier": -0.010556491508849297,
+              "ci95_low": -0.020177666597378883,
+              "ci95_high": -0.0008365985865937252,
+              "wilcoxon_p": 0.5880239491829466
+            }
+          }
+        },
+        "null2_matched_non_driver": {
+          "n_draws": 200,
+          "models": {
+            "v4_Raw": {
+              "null_brier_mean": 0.6516812673977079,
+              "null_brier_sd": 0.0025353783137504193,
+              "hits_brier": 16,
+              "rank_brier": 17,
+              "empirical_p_brier": 0.0845771144278607,
+              "wilcoxon_p_vs_null2_mean_pred": 0.8531020879563576,
+              "null_auroc_mean": 0.5913867878054622,
+              "null_auroc_sd": 0.009998718429138844,
+              "hits_auroc": 5,
+              "rank_auroc": 6,
+              "empirical_p_auroc": 0.029850746268656716
+            },
+            "v4_Gated_Support_Mod": {
+              "null_brier_mean": 0.6489719059576882,
+              "null_brier_sd": 0.002073435262709273,
+              "hits_brier": 10,
+              "rank_brier": 11,
+              "empirical_p_brier": 0.05472636815920398,
+              "wilcoxon_p_vs_null2_mean_pred": 0.9769077398406527,
+              "null_auroc_mean": 0.590179108955631,
+              "null_auroc_sd": 0.010136160844537194,
+              "hits_auroc": 3,
+              "rank_auroc": 4,
+              "empirical_p_auroc": 0.01990049751243781
+            }
+          }
+        },
+        "null2_share_03_2": {
+          "v4_Raw": {
+            "delta_total_vs_h0": -0.004501919664301801,
+            "delta_null2_vs_h0": -0.0011789935356425474,
+            "delta_excess_over_null2": -0.0033229261286592537,
+            "null2_share_pct": 26.188684462573512
+          },
+          "v4_Gated_Support_Mod": {
+            "delta_total_vs_h0": -0.0071045731924676,
+            "delta_null2_vs_h0": -0.0038883549756623115,
+            "delta_excess_over_null2": -0.003216218216805289,
+            "null2_share_pct": 54.73031060873322
+          }
+        }
+      },
+      "pooled_3inst_non_msk": {
+        "n_patients": 1088,
+        "site_counts": {
+          "Liver": 393,
+          "Lymph_Node": 365,
+          "Lung": 89,
+          "Bone": 199,
+          "Peritoneum_Abdom": 23,
+          "Brain": 19
+        },
+        "models": {
+          "H0_v3Genomic_Ridge": {
+            "brier": 0.6569317355462645,
+            "log_loss": 1.3500034662427087,
+            "macro_auroc": 0.7229416063120789,
+            "n_evaluable_sites": 6,
+            "gate_mean": null,
+            "gate_sd": null,
+            "vs_v4_raw": {
+              "delta_brier": -0.010974975616872884,
+              "ci95_low": -0.021284814890432494,
+              "ci95_high": -0.0005937518391781037,
+              "wilcoxon_p": 0.020891937387086473
+            },
+            "vs_base_simple": {
+              "delta_brier": 0.007279890568041569,
+              "ci95_low": -0.0019169339059959426,
+              "ci95_high": 0.01644166345367982,
+              "wilcoxon_p": 0.0009782124794896427
+            }
+          },
+          "Base_Simple": {
+            "brier": 0.6496518449782229,
+            "log_loss": 1.2647613916006575,
+            "macro_auroc": 0.7616114905400968,
+            "n_evaluable_sites": 6,
+            "gate_mean": null,
+            "gate_sd": null,
+            "vs_h0": {
+              "delta_brier": -0.007279890568041569,
+              "ci95_low": -0.016583704441067028,
+              "ci95_high": 0.0018487146532371714,
+              "wilcoxon_p": 0.0009782124794896427
+            },
+            "vs_v4_raw": {
+              "delta_brier": -0.018254866184914453,
+              "ci95_low": -0.02853204046261714,
+              "ci95_high": -0.008589797844128387,
+              "wilcoxon_p": 3.1577928735610254e-06
+            }
+          },
+          "v4_Raw": {
+            "brier": 0.6679067111631374,
+            "log_loss": 1.2968491479480249,
+            "macro_auroc": 0.7271085311383937,
+            "n_evaluable_sites": 6,
+            "gate_mean": null,
+            "gate_sd": null,
+            "vs_h0": {
+              "delta_brier": 0.010974975616872884,
+              "ci95_low": 0.0007772518226659479,
+              "ci95_high": 0.021233144224359225,
+              "wilcoxon_p": 0.020891937387086473
+            },
+            "vs_base_simple": {
+              "delta_brier": 0.018254866184914453,
+              "ci95_low": 0.008308717933726716,
+              "ci95_high": 0.028457416506291057,
+              "wilcoxon_p": 3.1577928735610254e-06
+            }
+          },
+          "v4_Gated_Support_Mod": {
+            "brier": 0.658479785017058,
+            "log_loss": 1.2779327543872447,
+            "macro_auroc": 0.7457983882585997,
+            "n_evaluable_sites": 6,
+            "gate_mean": 0.5986048032105067,
+            "gate_sd": 0.3083240747174381,
+            "vs_h0": {
+              "delta_brier": 0.0015480494707934556,
+              "ci95_low": -0.007716635908526645,
+              "ci95_high": 0.010821968917474552,
+              "wilcoxon_p": 0.675904439058143
+            },
+            "vs_v4_raw": {
+              "delta_brier": -0.009426926146079428,
+              "ci95_low": -0.0147969286459926,
+              "ci95_high": -0.004481849663527551,
+              "wilcoxon_p": 3.409996312823962e-11
+            },
+            "vs_base_simple": {
+              "delta_brier": 0.008827940038835025,
+              "ci95_low": 0.001647434454370321,
+              "ci95_high": 0.015865034767318882,
+              "wilcoxon_p": 0.0009170695695245757
+            }
+          },
+          "v4_Gated_Support_Cons": {
+            "brier": 0.6495124619330559,
+            "log_loss": 1.2611273327910264,
+            "macro_auroc": 0.766700382234141,
+            "n_evaluable_sites": 6,
+            "gate_mean": 0.2666011205269237,
+            "gate_sd": 0.14999019039117698,
+            "vs_h0": {
+              "delta_brier": -0.007419273613208599,
+              "ci95_low": -0.01609340970806917,
+              "ci95_high": 0.0012181415694341715,
+              "wilcoxon_p": 0.002150708871192605
+            },
+            "vs_v4_raw": {
+              "delta_brier": -0.018394249230081483,
+              "ci95_low": -0.026701964050379695,
+              "ci95_high": -0.01066622865702753,
+              "wilcoxon_p": 3.4670758460100963e-09
+            },
+            "vs_base_simple": {
+              "delta_brier": -0.0001393830451670297,
+              "ci95_low": -0.0033384738144661263,
+              "ci95_high": 0.002627145599918916,
+              "wilcoxon_p": 0.39187726751340246
+            }
+          },
+          "v4_Gated_Margin_Mod": {
+            "brier": 0.6543324464402874,
+            "log_loss": 1.2691501459751815,
+            "macro_auroc": 0.7524565896048546,
+            "n_evaluable_sites": 6,
+            "gate_mean": 0.5609084779394822,
+            "gate_sd": 0.2087283853212537,
+            "vs_h0": {
+              "delta_brier": -0.002599289105977065,
+              "ci95_low": -0.011700582407380105,
+              "ci95_high": 0.006468509598598008,
+              "wilcoxon_p": 0.2664316626562474
+            },
+            "vs_v4_raw": {
+              "delta_brier": -0.013574264722849949,
+              "ci95_low": -0.01871360939799056,
+              "ci95_high": -0.008663913502068953,
+              "wilcoxon_p": 2.7510244892628587e-12
+            },
+            "vs_base_simple": {
+              "delta_brier": 0.004680601462064504,
+              "ci95_low": -0.0016876753142109862,
+              "ci95_high": 0.01110699590764256,
+              "wilcoxon_p": 0.02644287833733303
+            }
+          }
+        },
+        "null2_matched_non_driver": {
+          "n_draws": 200,
+          "models": {
+            "v4_Raw": {
+              "null_brier_mean": 0.6698272418976723,
+              "null_brier_sd": 0.0019808020960202753,
+              "hits_brier": 33,
+              "rank_brier": 34,
+              "empirical_p_brier": 0.1691542288557214,
+              "wilcoxon_p_vs_null2_mean_pred": 0.898833943711914,
+              "null_auroc_mean": 0.7283625007629435,
+              "null_auroc_sd": 0.002153049277070237,
+              "hits_auroc": 144,
+              "rank_auroc": 145,
+              "empirical_p_auroc": 0.7213930348258707
+            },
+            "v4_Gated_Support_Mod": {
+              "null_brier_mean": 0.6600749707962821,
+              "null_brier_sd": 0.0016960038863712851,
+              "hits_brier": 39,
+              "rank_brier": 40,
+              "empirical_p_brier": 0.19900497512437812,
+              "wilcoxon_p_vs_null2_mean_pred": 0.5343963766632516,
+              "null_auroc_mean": 0.7479355433201355,
+              "null_auroc_sd": 0.0019755578621182233,
+              "hits_auroc": 169,
+              "rank_auroc": 170,
+              "empirical_p_auroc": 0.845771144278607
+            }
+          }
+        },
+        "null2_share_03_2": {
+          "v4_Raw": {
+            "delta_total_vs_h0": 0.010974975616872884,
+            "delta_null2_vs_h0": 0.012895506351407793,
+            "delta_excess_over_null2": -0.0019205307345349087,
+            "null2_share_pct": 117.49917996703603
+          },
+          "v4_Gated_Support_Mod": {
+            "delta_total_vs_h0": 0.0015480494707934556,
+            "delta_null2_vs_h0": 0.003143235250017584,
+            "delta_excess_over_null2": -0.0015951857792241286,
+            "null2_share_pct": 203.04488385674867
+          }
+        }
+      }
+    },
+    "bh_tests_m16": [
+      {
+        "test_id": "track_a_full_fga__met500_mich_2017__gated_vs_h0_wilc",
+        "track": "track_a_full_fga",
+        "cohort": "met500_mich_2017",
+        "raw_p": 0.6127890683941104,
+        "q_bh_16": 0.7209647349953525
+      },
+      {
+        "test_id": "track_a_full_fga__met500_mich_2017__gated_vs_raw_wilc",
+        "track": "track_a_full_fga",
+        "cohort": "met500_mich_2017",
+        "raw_p": 0.043611487324866166,
+        "q_bh_16": 0.17444594929946466
+      },
+      {
+        "test_id": "track_a_full_fga__met500_mich_2017__gated_vs_null2_emp",
+        "track": "track_a_full_fga",
+        "cohort": "met500_mich_2017",
+        "raw_p": 0.43283582089552236,
+        "q_bh_16": 0.6925373134328358
+      },
+      {
+        "test_id": "track_a_full_fga__met500_mich_2017__gated_vs_null2_wilc",
+        "track": "track_a_full_fga",
+        "cohort": "met500_mich_2017",
+        "raw_p": 0.6496554854900842,
+        "q_bh_16": 0.7209647349953525
+      },
+      {
+        "test_id": "track_a_full_fga__pog570_bcgsc_2020__gated_vs_h0_wilc",
+        "track": "track_a_full_fga",
+        "cohort": "pog570_bcgsc_2020",
+        "raw_p": 0.17183863925120957,
+        "q_bh_16": 0.3927740325741933
+      },
+      {
+        "test_id": "track_a_full_fga__pog570_bcgsc_2020__gated_vs_raw_wilc",
+        "track": "track_a_full_fga",
+        "cohort": "pog570_bcgsc_2020",
+        "raw_p": 8.205154360550424e-11,
+        "q_bh_16": 6.56412348844034e-10
+      },
+      {
+        "test_id": "track_a_full_fga__pog570_bcgsc_2020__gated_vs_null2_emp",
+        "track": "track_a_full_fga",
+        "cohort": "pog570_bcgsc_2020",
+        "raw_p": 0.3383084577114428,
+        "q_bh_16": 0.6014372581536761
+      },
+      {
+        "test_id": "track_a_full_fga__pog570_bcgsc_2020__gated_vs_null2_wilc",
+        "track": "track_a_full_fga",
+        "cohort": "pog570_bcgsc_2020",
+        "raw_p": 0.5260114568604118,
+        "q_bh_16": 0.7125285022176687
+      },
+      {
+        "test_id": "track_a_full_fga__prad_su2c_2019__gated_vs_h0_wilc",
+        "track": "track_a_full_fga",
+        "cohort": "prad_su2c_2019",
+        "raw_p": 0.15905974974942927,
+        "q_bh_16": 0.3927740325741933
+      },
+      {
+        "test_id": "track_a_full_fga__prad_su2c_2019__gated_vs_raw_wilc",
+        "track": "track_a_full_fga",
+        "cohort": "prad_su2c_2019",
+        "raw_p": 0.001461553399660008,
+        "q_bh_16": 0.007794951464853376
+      },
+      {
+        "test_id": "track_a_full_fga__prad_su2c_2019__gated_vs_null2_emp",
+        "track": "track_a_full_fga",
+        "cohort": "prad_su2c_2019",
+        "raw_p": 0.05472636815920398,
+        "q_bh_16": 0.17512437810945275
+      },
+      {
+        "test_id": "track_a_full_fga__prad_su2c_2019__gated_vs_null2_wilc",
+        "track": "track_a_full_fga",
+        "cohort": "prad_su2c_2019",
+        "raw_p": 0.9769077398406527,
+        "q_bh_16": 0.9769077398406527
+      },
+      {
+        "test_id": "track_a_full_fga__pooled_3inst_non_msk__gated_vs_h0_wilc",
+        "track": "track_a_full_fga",
+        "cohort": "pooled_3inst_non_msk",
+        "raw_p": 0.675904439058143,
+        "q_bh_16": 0.7209647349953525
+      },
+      {
+        "test_id": "track_a_full_fga__pooled_3inst_non_msk__gated_vs_raw_wilc",
+        "track": "track_a_full_fga",
+        "cohort": "pooled_3inst_non_msk",
+        "raw_p": 3.409996312823962e-11,
+        "q_bh_16": 5.455994100518339e-10
+      },
+      {
+        "test_id": "track_a_full_fga__pooled_3inst_non_msk__gated_vs_null2_emp",
+        "track": "track_a_full_fga",
+        "cohort": "pooled_3inst_non_msk",
+        "raw_p": 0.19900497512437812,
+        "q_bh_16": 0.39800995024875624
+      },
+      {
+        "test_id": "track_a_full_fga__pooled_3inst_non_msk__gated_vs_null2_wilc",
+        "track": "track_a_full_fga",
+        "cohort": "pooled_3inst_non_msk",
+        "raw_p": 0.5343963766632516,
+        "q_bh_16": 0.7125285022176687
+      }
+    ]
+  },
+  "pog570_fga_train_mean_sensitivity": {
+    "fga_train_mean_value": 0.2416847341551488,
+    "H0_v3Genomic_Ridge_brier": 0.5946082895856059,
+    "Base_Simple_brier": 0.5907910214556628,
+    "v4_Raw_brier": 0.5935962305273799,
+    "v4_Gated_Support_Mod_brier": 0.5942149507487292
+  },
+  "track_b_shared_no_fga": {
+    "track_name": "track_b_shared_no_fga",
+    "use_fga": false,
+    "internal_msk_met_cv": {
+      "use_fga": false,
+      "n_patients": 8031,
+      "Base_Simple_oof_brier": 0.633856652442058,
+      "v4_Raw_oof_brier": 0.6314978971355726,
+      "v4_Gated_Support_Mod": {
+        "oof_brier": 0.6283952221793587,
+        "tau_s": 50.0,
+        "tau_d": 0.1,
+        "lam0": 0.75,
+        "oof_gate_mean": 0.4987842671646319,
+        "oof_gate_sd": 0.13249421813280507
+      },
+      "v4_Gated_Support_Cons": {
+        "oof_brier": 0.629889696320601,
+        "tau_s": 100.0,
+        "tau_d": 0.5,
+        "lam0": 0.6,
+        "oof_gate_mean": 0.224735076138473,
+        "oof_gate_sd": 0.09754938016770603
+      },
+      "v4_Gated_Margin_Mod": {
+        "oof_brier": 0.6282641566252004,
+        "beta": [
+          0.187517,
+          -0.108337,
+          0.263351,
+          -0.095635
+        ],
+        "mu": [
+          0.693668,
+          5.618879,
+          1.278331
+        ],
+        "sd": [
+          0.371021,
+          1.190977,
+          0.24172
+        ],
+        "g_cap": 1.0,
+        "l2_pen": 0.001,
+        "oof_gate_mean": 0.546133549430803,
+        "oof_gate_sd": 0.06946465985868576
+      }
+    },
+    "cohorts": {
+      "met500_mich_2017": {
+        "n_patients": 360,
+        "site_counts": {
+          "Liver": 132,
+          "Lymph_Node": 115,
+          "Lung": 43,
+          "Bone": 42,
+          "Peritoneum_Abdom": 13,
+          "Brain": 15
+        },
+        "models": {
+          "H0_v3Genomic_Ridge": {
+            "brier": 0.7069704849750911,
+            "log_loss": 1.538729741620461,
+            "macro_auroc": 0.6826827754101675,
+            "n_evaluable_sites": 6,
+            "gate_mean": null,
+            "gate_sd": null,
+            "vs_v4_raw": {
+              "delta_brier": 0.006260494312506304,
+              "ci95_low": -0.011977664735080851,
+              "ci95_high": 0.02350955108171587,
+              "wilcoxon_p": 0.744097414747779
+            },
+            "vs_base_simple": {
+              "delta_brier": 0.007814481557033126,
+              "ci95_low": -0.011633933623278294,
+              "ci95_high": 0.025906119642343368,
+              "wilcoxon_p": 0.6202695675555693
+            }
+          },
+          "Base_Simple": {
+            "brier": 0.699156003418058,
+            "log_loss": 1.4006477120024978,
+            "macro_auroc": 0.7358017206609047,
+            "n_evaluable_sites": 6,
+            "gate_mean": null,
+            "gate_sd": null,
+            "vs_h0": {
+              "delta_brier": -0.007814481557033126,
+              "ci95_low": -0.024891939837336317,
+              "ci95_high": 0.012690525607356597,
+              "wilcoxon_p": 0.6202695675555693
+            },
+            "vs_v4_raw": {
+              "delta_brier": -0.0015539872445268221,
+              "ci95_low": -0.012812932776737486,
+              "ci95_high": 0.009421125314904116,
+              "wilcoxon_p": 0.7656338967100796
+            }
+          },
+          "v4_Raw": {
+            "brier": 0.7007099906625848,
+            "log_loss": 1.4043839585684137,
+            "macro_auroc": 0.7312757166170941,
+            "n_evaluable_sites": 6,
+            "gate_mean": null,
+            "gate_sd": null,
+            "vs_h0": {
+              "delta_brier": -0.006260494312506304,
+              "ci95_low": -0.024786343525616424,
+              "ci95_high": 0.011583188695098225,
+              "wilcoxon_p": 0.744097414747779
+            },
+            "vs_base_simple": {
+              "delta_brier": 0.0015539872445268221,
+              "ci95_low": -0.009176950822294767,
+              "ci95_high": 0.012443557629884501,
+              "wilcoxon_p": 0.7656338967100796
+            }
+          },
+          "v4_Gated_Support_Mod": {
+            "brier": 0.6990517945715502,
+            "log_loss": 1.3981975913201858,
+            "macro_auroc": 0.7384405725193678,
+            "n_evaluable_sites": 6,
+            "gate_mean": 0.34573398973077457,
+            "gate_sd": 0.24917519731271123,
+            "vs_h0": {
+              "delta_brier": -0.007918690403540873,
+              "ci95_low": -0.027376304106442772,
+              "ci95_high": 0.010945119007678488,
+              "wilcoxon_p": 0.5632897458640607
+            },
+            "vs_v4_raw": {
+              "delta_brier": -0.0016581960910345694,
+              "ci95_low": -0.008315566310656223,
+              "ci95_high": 0.005306158594177643,
+              "wilcoxon_p": 0.3760689764282278
+            },
+            "vs_base_simple": {
+              "delta_brier": -0.00010420884650774731,
+              "ci95_low": -0.0051649419304065315,
+              "ci95_high": 0.004814523804183895,
+              "wilcoxon_p": 0.562380478083326
+            }
+          },
+          "v4_Gated_Support_Cons": {
+            "brier": 0.6988976018658474,
+            "log_loss": 1.3987829256161075,
+            "macro_auroc": 0.7371357553371216,
+            "n_evaluable_sites": 6,
+            "gate_mean": 0.14974726074717326,
+            "gate_sd": 0.12463426011061352,
+            "vs_h0": {
+              "delta_brier": -0.0080728831092437,
+              "ci95_low": -0.02839435822349171,
+              "ci95_high": 0.010184257784639885,
+              "wilcoxon_p": 0.6184848752149817
+            },
+            "vs_v4_raw": {
+              "delta_brier": -0.0018123887967373964,
+              "ci95_low": -0.010231039933550528,
+              "ci95_high": 0.007397256249211493,
+              "wilcoxon_p": 0.5653417069559413
+            },
+            "vs_base_simple": {
+              "delta_brier": -0.00025840155221057426,
+              "ci95_low": -0.0027774873857647274,
+              "ci95_high": 0.0023730764085234985,
+              "wilcoxon_p": 0.3889178675214051
+            }
+          },
+          "v4_Gated_Margin_Mod": {
+            "brier": 0.6974712432653106,
+            "log_loss": 1.3959149978382197,
+            "macro_auroc": 0.7376075055109608,
+            "n_evaluable_sites": 6,
+            "gate_mean": 0.45936441230064384,
+            "gate_sd": 0.1490591422870758,
+            "vs_h0": {
+              "delta_brier": -0.009499241709780448,
+              "ci95_low": -0.028749216459297743,
+              "ci95_high": 0.008597189240650322,
+              "wilcoxon_p": 0.26553152709613614
+            },
+            "vs_v4_raw": {
+              "delta_brier": -0.0032387473972741443,
+              "ci95_low": -0.009651951386427826,
+              "ci95_high": 0.0033278575158526115,
+              "wilcoxon_p": 0.2605669116089735
+            },
+            "vs_base_simple": {
+              "delta_brier": -0.0016847601527473222,
+              "ci95_low": -0.006374043985589154,
+              "ci95_high": 0.0027763107181400606,
+              "wilcoxon_p": 0.44053455318444
+            }
+          }
+        },
+        "null2_matched_non_driver": {
+          "n_draws": 200,
+          "models": {
+            "v4_Raw": {
+              "null_brier_mean": 0.7014019233999363,
+              "null_brier_sd": 0.0029194152443303015,
+              "hits_brier": 76,
+              "rank_brier": 77,
+              "empirical_p_brier": 0.38308457711442784,
+              "wilcoxon_p_vs_null2_mean_pred": 0.7035116393373065,
+              "null_auroc_mean": 0.7237846376903212,
+              "null_auroc_sd": 0.003179441024996721,
+              "hits_auroc": 1,
+              "rank_auroc": 2,
+              "empirical_p_auroc": 0.009950248756218905
+            },
+            "v4_Gated_Support_Mod": {
+              "null_brier_mean": 0.7000186937102356,
+              "null_brier_sd": 0.0018478761853165566,
+              "hits_brier": 65,
+              "rank_brier": 66,
+              "empirical_p_brier": 0.3283582089552239,
+              "wilcoxon_p_vs_null2_mean_pred": 0.3932355055659341,
+              "null_auroc_mean": 0.7345347744044605,
+              "null_auroc_sd": 0.0022766045196296303,
+              "hits_auroc": 6,
+              "rank_auroc": 7,
+              "empirical_p_auroc": 0.03482587064676617
+            }
+          }
+        },
+        "null2_share_03_2": {
+          "v4_Raw": {
+            "delta_total_vs_h0": -0.006260494312506304,
+            "delta_null2_vs_h0": -0.005568561575154729,
+            "delta_excess_over_null2": -0.0006919327373515749,
+            "null2_share_pct": 88.94763411941238
+          },
+          "v4_Gated_Support_Mod": {
+            "delta_total_vs_h0": -0.007918690403540873,
+            "delta_null2_vs_h0": -0.006951791264855456,
+            "delta_excess_over_null2": -0.0009668991386854175,
+            "null2_share_pct": 87.78965852417889
+          }
+        }
+      },
+      "pog570_bcgsc_2020": {
+        "n_patients": 344,
+        "site_counts": {
+          "Liver": 198,
+          "Lymph_Node": 87,
+          "Lung": 39,
+          "Bone": 7,
+          "Peritoneum_Abdom": 10,
+          "Brain": 3
+        },
+        "models": {
+          "H0_v3Genomic_Ridge": {
+            "brier": 0.5982298450677394,
+            "log_loss": 1.2317804755430175,
+            "macro_auroc": 0.7284489841793679,
+            "n_evaluable_sites": 6,
+            "gate_mean": null,
+            "gate_sd": null,
+            "vs_v4_raw": {
+              "delta_brier": -0.011426663920955593,
+              "ci95_low": -0.026790349220465158,
+              "ci95_high": 0.0049525760782691015,
+              "wilcoxon_p": 0.1679625355773412
+            },
+            "vs_base_simple": {
+              "delta_brier": 0.007438823612076595,
+              "ci95_low": -0.006128856847881588,
+              "ci95_high": 0.021840900250847894,
+              "wilcoxon_p": 0.10701914770094217
+            }
+          },
+          "Base_Simple": {
+            "brier": 0.5907910214556628,
+            "log_loss": 1.1956249039306073,
+            "macro_auroc": 0.7305247649634407,
+            "n_evaluable_sites": 6,
+            "gate_mean": null,
+            "gate_sd": null,
+            "vs_h0": {
+              "delta_brier": -0.007438823612076595,
+              "ci95_low": -0.021356717021340618,
+              "ci95_high": 0.007055835286642474,
+              "wilcoxon_p": 0.10701914770094217
+            },
+            "vs_v4_raw": {
+              "delta_brier": -0.018865487533032188,
+              "ci95_low": -0.033064404688427404,
+              "ci95_high": -0.005903430275897057,
+              "wilcoxon_p": 0.002135591150088244
+            }
+          },
+          "v4_Raw": {
+            "brier": 0.609656508988695,
+            "log_loss": 1.2146453120560325,
+            "macro_auroc": 0.7175640200251543,
+            "n_evaluable_sites": 6,
+            "gate_mean": null,
+            "gate_sd": null,
+            "vs_h0": {
+              "delta_brier": 0.011426663920955593,
+              "ci95_low": -0.003749913140886347,
+              "ci95_high": 0.0263081181901668,
+              "wilcoxon_p": 0.1679625355773412
+            },
+            "vs_base_simple": {
+              "delta_brier": 0.018865487533032188,
+              "ci95_low": 0.006146625920414887,
+              "ci95_high": 0.03171993883578621,
+              "wilcoxon_p": 0.002135591150088244
+            }
+          },
+          "v4_Gated_Support_Mod": {
+            "brier": 0.599493879900109,
+            "log_loss": 1.2047556163440871,
+            "macro_auroc": 0.7241723791251689,
+            "n_evaluable_sites": 6,
+            "gate_mean": 0.43966645099221424,
+            "gate_sd": 0.24594242367083735,
+            "vs_h0": {
+              "delta_brier": 0.0012640348323696982,
+              "ci95_low": -0.012845773490452822,
+              "ci95_high": 0.015034954967723346,
+              "wilcoxon_p": 0.6572582232804753
+            },
+            "vs_v4_raw": {
+              "delta_brier": -0.010162629088585895,
+              "ci95_low": -0.01752149727859704,
+              "ci95_high": -0.002834680386985423,
+              "wilcoxon_p": 0.0002982763804248221
+            },
+            "vs_base_simple": {
+              "delta_brier": 0.008702858444446293,
+              "ci95_low": 0.0014358339764344,
+              "ci95_high": 0.01540957334173819,
+              "wilcoxon_p": 0.023707520496998705
+            }
+          },
+          "v4_Gated_Support_Cons": {
+            "brier": 0.5947634819172457,
+            "log_loss": 1.1993251025088896,
+            "macro_auroc": 0.7294628691951012,
+            "n_evaluable_sites": 6,
+            "gate_mean": 0.2136007986253373,
+            "gate_sd": 0.13459514425987407,
+            "vs_h0": {
+              "delta_brier": -0.0034663631504936454,
+              "ci95_low": -0.016131964859758423,
+              "ci95_high": 0.010333378463860803,
+              "wilcoxon_p": 0.6825183099264578
+            },
+            "vs_v4_raw": {
+              "delta_brier": -0.014893027071449239,
+              "ci95_low": -0.024353063629798513,
+              "ci95_high": -0.005159887077682862,
+              "wilcoxon_p": 0.0006966903528035153
+            },
+            "vs_base_simple": {
+              "delta_brier": 0.0039724604615829495,
+              "ci95_low": 0.00029075979940616716,
+              "ci95_high": 0.007393505330995561,
+              "wilcoxon_p": 0.06759858310136818
+            }
+          },
+          "v4_Gated_Margin_Mod": {
+            "brier": 0.597554595762569,
+            "log_loss": 1.1993080382642383,
+            "macro_auroc": 0.7306474297227786,
+            "n_evaluable_sites": 6,
+            "gate_mean": 0.5004656965066114,
+            "gate_sd": 0.13882944605693043,
+            "vs_h0": {
+              "delta_brier": -0.0006752493051703778,
+              "ci95_low": -0.014892672584687738,
+              "ci95_high": 0.013436335583394765,
+              "wilcoxon_p": 0.7677957191749137
+            },
+            "vs_v4_raw": {
+              "delta_brier": -0.012101913226125971,
+              "ci95_low": -0.019144254004401652,
+              "ci95_high": -0.005540807940023194,
+              "wilcoxon_p": 6.742631420474537e-05
+            },
+            "vs_base_simple": {
+              "delta_brier": 0.006763574306906217,
+              "ci95_low": -0.00014137495705037075,
+              "ci95_high": 0.013678318362235169,
+              "wilcoxon_p": 0.04774934035970416
+            }
+          }
+        },
+        "null2_matched_non_driver": {
+          "n_draws": 200,
+          "models": {
+            "v4_Raw": {
+              "null_brier_mean": 0.607639607691997,
+              "null_brier_sd": 0.0031291616027908165,
+              "hits_brier": 135,
+              "rank_brier": 136,
+              "empirical_p_brier": 0.6766169154228856,
+              "wilcoxon_p_vs_null2_mean_pred": 0.7537646543925932,
+              "null_auroc_mean": 0.7370223506209982,
+              "null_auroc_sd": 0.003945447465675444,
+              "hits_auroc": 200,
+              "rank_auroc": 201,
+              "empirical_p_auroc": 1.0
+            },
+            "v4_Gated_Support_Mod": {
+              "null_brier_mean": 0.5981133161755515,
+              "null_brier_sd": 0.0019298422877474751,
+              "hits_brier": 136,
+              "rank_brier": 137,
+              "empirical_p_brier": 0.681592039800995,
+              "wilcoxon_p_vs_null2_mean_pred": 0.9735681426899753,
+              "null_auroc_mean": 0.7380610085525763,
+              "null_auroc_sd": 0.002523579398439193,
+              "hits_auroc": 200,
+              "rank_auroc": 201,
+              "empirical_p_auroc": 1.0
+            }
+          }
+        },
+        "null2_share_03_2": {
+          "v4_Raw": {
+            "delta_total_vs_h0": 0.011426663920955593,
+            "delta_null2_vs_h0": 0.009409762624257634,
+            "delta_excess_over_null2": 0.0020169012966979594,
+            "null2_share_pct": 82.34916760788664
+          },
+          "v4_Gated_Support_Mod": {
+            "delta_total_vs_h0": 0.0012640348323696982,
+            "delta_null2_vs_h0": -0.00011652889218782825,
+            "delta_excess_over_null2": 0.0013805637245575264,
+            "null2_share_pct": -9.218803881327418
+          }
+        }
+      },
+      "prad_su2c_2019": {
+        "n_patients": 384,
+        "site_counts": {
+          "Liver": 63,
+          "Lymph_Node": 163,
+          "Lung": 7,
+          "Bone": 150,
+          "Peritoneum_Abdom": 0,
+          "Brain": 1
+        },
+        "models": {
+          "H0_v3Genomic_Ridge": {
+            "brier": 0.6561471044888392,
+            "log_loss": 1.1974725099713455,
+            "macro_auroc": 0.5426910485743791,
+            "n_evaluable_sites": 5,
+            "gate_mean": null,
+            "gate_sd": null,
+            "vs_v4_raw": {
+              "delta_brier": 0.002212419851362557,
+              "ci95_low": -0.005449031661725577,
+              "ci95_high": 0.009289754283506887,
+              "wilcoxon_p": 0.5915103881733292
+            },
+            "vs_base_simple": {
+              "delta_brier": 0.00017592030900148714,
+              "ci95_low": -0.0035884416931624154,
+              "ci95_high": 0.003862779927031849,
+              "wilcoxon_p": 0.31210705954705864
+            }
+          },
+          "Base_Simple": {
+            "brier": 0.6559711841798377,
+            "log_loss": 1.1993027364283524,
+            "macro_auroc": 0.5,
+            "n_evaluable_sites": 5,
+            "gate_mean": null,
+            "gate_sd": null,
+            "vs_h0": {
+              "delta_brier": -0.00017592030900148714,
+              "ci95_low": -0.004008033762834943,
+              "ci95_high": 0.003211689926869575,
+              "wilcoxon_p": 0.31210705954705864
+            },
+            "vs_v4_raw": {
+              "delta_brier": 0.00203649954236107,
+              "ci95_low": -0.0049632589292511724,
+              "ci95_high": 0.009659765179174645,
+              "wilcoxon_p": 0.2657897621810381
+            }
+          },
+          "v4_Raw": {
+            "brier": 0.6539346846374766,
+            "log_loss": 1.1977316135537759,
+            "macro_auroc": 0.625154490920426,
+            "n_evaluable_sites": 5,
+            "gate_mean": null,
+            "gate_sd": null,
+            "vs_h0": {
+              "delta_brier": -0.002212419851362557,
+              "ci95_low": -0.00913232925354468,
+              "ci95_high": 0.004473217017947421,
+              "wilcoxon_p": 0.5915103881733292
+            },
+            "vs_base_simple": {
+              "delta_brier": -0.00203649954236107,
+              "ci95_low": -0.008786040465318013,
+              "ci95_high": 0.005377777588551062,
+              "wilcoxon_p": 0.2657897621810381
+            }
+          },
+          "v4_Gated_Support_Mod": {
+            "brier": 0.6529762851392661,
+            "log_loss": 1.1957247314901085,
+            "macro_auroc": 0.6010427379202727,
+            "n_evaluable_sites": 5,
+            "gate_mean": 0.5297702200937557,
+            "gate_sd": 0.06749787165407219,
+            "vs_h0": {
+              "delta_brier": -0.003170819349573084,
+              "ci95_low": -0.007874951597671659,
+              "ci95_high": 0.001580028709109487,
+              "wilcoxon_p": 0.36102943486841477
+            },
+            "vs_v4_raw": {
+              "delta_brier": -0.0009583994982105271,
+              "ci95_low": -0.0039760071906564595,
+              "ci95_high": 0.0021673876511424245,
+              "wilcoxon_p": 0.7338565658601355
+            },
+            "vs_base_simple": {
+              "delta_brier": -0.002994899040571597,
+              "ci95_low": -0.007775487352060879,
+              "ci95_high": 0.0015084542733444447,
+              "wilcoxon_p": 0.10413957684253652
+            }
+          },
+          "v4_Gated_Support_Cons": {
+            "brier": 0.6537730932227033,
+            "log_loss": 1.1966644899722338,
+            "macro_auroc": 0.5836110904421167,
+            "n_evaluable_sites": 5,
+            "gate_mean": 0.21401705590966877,
+            "gate_sd": 0.06655734364693244,
+            "vs_h0": {
+              "delta_brier": -0.0023740112661359003,
+              "ci95_low": -0.0059974608179225114,
+              "ci95_high": 0.001044716727775974,
+              "wilcoxon_p": 0.4944702911497505
+            },
+            "vs_v4_raw": {
+              "delta_brier": -0.00016159141477334327,
+              "ci95_low": -0.005339098888787008,
+              "ci95_high": 0.005058604722704969,
+              "wilcoxon_p": 0.4315192927938617
+            },
+            "vs_base_simple": {
+              "delta_brier": -0.002198090957134413,
+              "ci95_low": -0.004568524931265897,
+              "ci95_high": 9.802449128111495e-05,
+              "wilcoxon_p": 0.05009699703041559
+            }
+          },
+          "v4_Gated_Margin_Mod": {
+            "brier": 0.6528966812767113,
+            "log_loss": 1.1949383838529926,
+            "macro_auroc": 0.6317138083147851,
+            "n_evaluable_sites": 5,
+            "gate_mean": 0.613503254532536,
+            "gate_sd": 0.016637396803409425,
+            "vs_h0": {
+              "delta_brier": -0.003250423212127873,
+              "ci95_low": -0.007729130288355633,
+              "ci95_high": 0.0013521187834314862,
+              "wilcoxon_p": 0.25145989041225103
+            },
+            "vs_v4_raw": {
+              "delta_brier": -0.001038003360765316,
+              "ci95_low": -0.003968062030791836,
+              "ci95_high": 0.00206524164175926,
+              "wilcoxon_p": 0.8689865472605516
+            },
+            "vs_base_simple": {
+              "delta_brier": -0.003074502903126386,
+              "ci95_low": -0.007579512932108525,
+              "ci95_high": 0.0013764663235105426,
+              "wilcoxon_p": 0.06849194280852866
+            }
+          }
+        },
+        "null2_matched_non_driver": {
+          "n_draws": 200,
+          "models": {
+            "v4_Raw": {
+              "null_brier_mean": 0.6585739195704639,
+              "null_brier_sd": 0.002069042848077398,
+              "hits_brier": 1,
+              "rank_brier": 2,
+              "empirical_p_brier": 0.009950248756218905,
+              "wilcoxon_p_vs_null2_mean_pred": 0.887464415360887,
+              "null_auroc_mean": 0.5591217064986083,
+              "null_auroc_sd": 0.014581091439164556,
+              "hits_auroc": 0,
+              "rank_auroc": 1,
+              "empirical_p_auroc": 0.004975124378109453
+            },
+            "v4_Gated_Support_Mod": {
+              "null_brier_mean": 0.6561613583903566,
+              "null_brier_sd": 0.0012902319928370248,
+              "hits_brier": 0,
+              "rank_brier": 1,
+              "empirical_p_brier": 0.004975124378109453,
+              "wilcoxon_p_vs_null2_mean_pred": 0.8646489704212481,
+              "null_auroc_mean": 0.5599540500285206,
+              "null_auroc_sd": 0.01403144775213684,
+              "hits_auroc": 0,
+              "rank_auroc": 1,
+              "empirical_p_auroc": 0.004975124378109453
+            }
+          }
+        },
+        "null2_share_03_2": {
+          "v4_Raw": {
+            "delta_total_vs_h0": -0.002212419851362557,
+            "delta_null2_vs_h0": 0.002426815081624678,
+            "delta_excess_over_null2": -0.004639234932987235,
+            "null2_share_pct": -109.69053094194948
+          },
+          "v4_Gated_Support_Mod": {
+            "delta_total_vs_h0": -0.003170819349573084,
+            "delta_null2_vs_h0": 1.4253901517435885e-05,
+            "delta_excess_over_null2": -0.00318507325109052,
+            "null2_share_pct": -0.44953369921105774
+          }
+        }
+      },
+      "pooled_3inst_non_msk": {
+        "n_patients": 1088,
+        "site_counts": {
+          "Liver": 393,
+          "Lymph_Node": 365,
+          "Lung": 89,
+          "Bone": 199,
+          "Peritoneum_Abdom": 23,
+          "Brain": 19
+        },
+        "models": {
+          "H0_v3Genomic_Ridge": {
+            "brier": 0.6546515895386483,
+            "log_loss": 1.3212358772051107,
+            "macro_auroc": 0.7402604680855668,
+            "n_evaluable_sites": 6,
+            "gate_mean": null,
+            "gate_sd": null,
+            "vs_v4_raw": {
+              "delta_brier": -0.0007605011152418406,
+              "ci95_low": -0.00932254069181559,
+              "ci95_high": 0.007992193894021109,
+              "wilcoxon_p": 0.7413344300221877
+            },
+            "vs_base_simple": {
+              "delta_brier": 0.004999744560425401,
+              "ci95_low": -0.003164164002601953,
+              "ci95_high": 0.012504067996331478,
+              "wilcoxon_p": 0.3869557302598663
+            }
+          },
+          "Base_Simple": {
+            "brier": 0.6496518449782229,
+            "log_loss": 1.2647613916006575,
+            "macro_auroc": 0.7616114905400968,
+            "n_evaluable_sites": 6,
+            "gate_mean": null,
+            "gate_sd": null,
+            "vs_h0": {
+              "delta_brier": -0.004999744560425401,
+              "ci95_low": -0.013034679126534708,
+              "ci95_high": 0.0022097202485013307,
+              "wilcoxon_p": 0.3869557302598663
+            },
+            "vs_v4_raw": {
+              "delta_brier": -0.0057602456756672415,
+              "ci95_low": -0.01149460891156946,
+              "ci95_high": 0.00034426602579203325,
+              "wilcoxon_p": 0.1047461322009394
+            }
+          },
+          "v4_Raw": {
+            "brier": 0.6554120906538902,
+            "log_loss": 1.271456941210068,
+            "macro_auroc": 0.7610756497913411,
+            "n_evaluable_sites": 6,
+            "gate_mean": null,
+            "gate_sd": null,
+            "vs_h0": {
+              "delta_brier": 0.0007605011152418406,
+              "ci95_low": -0.007162529062590257,
+              "ci95_high": 0.008913835567226282,
+              "wilcoxon_p": 0.7413344300221877
+            },
+            "vs_base_simple": {
+              "delta_brier": 0.0057602456756672415,
+              "ci95_low": 0.00012980767819918297,
+              "ci95_high": 0.01153110448742041,
+              "wilcoxon_p": 0.1047461322009394
+            }
+          },
+          "v4_Gated_Support_Mod": {
+            "brier": 0.6513119799860971,
+            "log_loss": 1.265574781056833,
+            "macro_auroc": 0.7660395349399344,
+            "n_evaluable_sites": 6,
+            "gate_mean": 0.44038718746360545,
+            "gate_sd": 0.2169356112457221,
+            "vs_h0": {
+              "delta_brier": -0.0033396095525511926,
+              "ci95_low": -0.01122380457829429,
+              "ci95_high": 0.0042657485188662084,
+              "wilcoxon_p": 0.5994263219691012
+            },
+            "vs_v4_raw": {
+              "delta_brier": -0.004100110667793033,
+              "ci95_low": -0.007597174677104565,
+              "ci95_high": -0.0004763483249353805,
+              "wilcoxon_p": 0.005525655252697936
+            },
+            "vs_base_simple": {
+              "delta_brier": 0.0016601350078742083,
+              "ci95_low": -0.0013427887813584416,
+              "ci95_high": 0.005070848034401646,
+              "wilcoxon_p": 0.8285722663686171
+            }
+          },
+          "v4_Gated_Support_Cons": {
+            "brier": 0.6500465461845181,
+            "log_loss": 1.2643831366123113,
+            "macro_auroc": 0.7658565722941737,
+            "n_evaluable_sites": 6,
+            "gate_mean": 0.19261970410423826,
+            "gate_sd": 0.11549923472565858,
+            "vs_h0": {
+              "delta_brier": -0.004605043354130256,
+              "ci95_low": -0.01192439988108677,
+              "ci95_high": 0.00294669954579857,
+              "wilcoxon_p": 0.3686479411900143
+            },
+            "vs_v4_raw": {
+              "delta_brier": -0.005365544469372097,
+              "ci95_low": -0.009953786274851469,
+              "ci95_high": -0.00037074531016227663,
+              "wilcoxon_p": 0.02717223856058094
+            },
+            "vs_base_simple": {
+              "delta_brier": 0.00039470120629514494,
+              "ci95_low": -0.0012515433144866283,
+              "ci95_high": 0.0020790031381939834,
+              "wilcoxon_p": 0.6868959946700846
+            }
+          },
+          "v4_Gated_Margin_Mod": {
+            "brier": 0.6501477519559675,
+            "log_loss": 1.262819580684013,
+            "macro_auroc": 0.7675120024538703,
+            "n_evaluable_sites": 6,
+            "gate_mean": 0.526761615594669,
+            "gate_sd": 0.13386747989521877,
+            "vs_h0": {
+              "delta_brier": -0.004503837582680803,
+              "ci95_low": -0.011825645046637436,
+              "ci95_high": 0.003370323790859475,
+              "wilcoxon_p": 0.14354342501667106
+            },
+            "vs_v4_raw": {
+              "delta_brier": -0.005264338697922644,
+              "ci95_low": -0.008763599173586746,
+              "ci95_high": -0.002019703377677343,
+              "wilcoxon_p": 0.0017041634295230763
+            },
+            "vs_base_simple": {
+              "delta_brier": 0.0004959069777445979,
+              "ci95_low": -0.002723396538340345,
+              "ci95_high": 0.003687154140791887,
+              "wilcoxon_p": 0.9099898615194778
+            }
+          }
+        },
+        "null2_matched_non_driver": {
+          "n_draws": 200,
+          "models": {
+            "v4_Raw": {
+              "null_brier_mean": 0.6566407192877594,
+              "null_brier_sd": 0.001859232152896163,
+              "hits_brier": 59,
+              "rank_brier": 60,
+              "empirical_p_brier": 0.29850746268656714,
+              "wilcoxon_p_vs_null2_mean_pred": 0.872707503127156,
+              "null_auroc_mean": 0.7547029630245413,
+              "null_auroc_sd": 0.0023147988385728447,
+              "hits_auroc": 0,
+              "rank_auroc": 1,
+              "empirical_p_auroc": 0.004975124378109453
+            },
+            "v4_Gated_Support_Mod": {
+              "null_brier_mean": 0.6523195515826944,
+              "null_brier_sd": 0.0012261434797952078,
+              "hits_brier": 49,
+              "rank_brier": 50,
+              "empirical_p_brier": 0.24875621890547264,
+              "wilcoxon_p_vs_null2_mean_pred": 0.5672854886740211,
+              "null_auroc_mean": 0.7622806571521644,
+              "null_auroc_sd": 0.0020106180935854146,
+              "hits_auroc": 5,
+              "rank_auroc": 6,
+              "empirical_p_auroc": 0.029850746268656716
+            }
+          }
+        },
+        "null2_share_03_2": {
+          "v4_Raw": {
+            "delta_total_vs_h0": 0.0007605011152418406,
+            "delta_null2_vs_h0": 0.0019891297491110294,
+            "delta_excess_over_null2": -0.0012286286338691887,
+            "null2_share_pct": 261.55513900574397
+          },
+          "v4_Gated_Support_Mod": {
+            "delta_total_vs_h0": -0.0033396095525511926,
+            "delta_null2_vs_h0": -0.002332037955953936,
+            "delta_excess_over_null2": -0.0010075715965972565,
+            "null2_share_pct": 69.8296588046482
+          }
+        }
+      }
+    },
+    "bh_tests_m16": [
+      {
+        "test_id": "track_b_shared_no_fga__met500_mich_2017__gated_vs_h0_wilc",
+        "track": "track_b_shared_no_fga",
+        "cohort": "met500_mich_2017",
+        "raw_p": 0.5632897458640607,
+        "q_bh_16": 0.8386932181258692
+      },
+      {
+        "test_id": "track_b_shared_no_fga__met500_mich_2017__gated_vs_raw_wilc",
+        "track": "track_b_shared_no_fga",
+        "cohort": "met500_mich_2017",
+        "raw_p": 0.3760689764282278,
+        "q_bh_16": 0.7864710111318682
+      },
+      {
+        "test_id": "track_b_shared_no_fga__met500_mich_2017__gated_vs_null2_emp",
+        "track": "track_b_shared_no_fga",
+        "cohort": "met500_mich_2017",
+        "raw_p": 0.3283582089552239,
+        "q_bh_16": 0.7864710111318682
+      },
+      {
+        "test_id": "track_b_shared_no_fga__met500_mich_2017__gated_vs_null2_wilc",
+        "track": "track_b_shared_no_fga",
+        "cohort": "met500_mich_2017",
+        "raw_p": 0.3932355055659341,
+        "q_bh_16": 0.7864710111318682
+      },
+      {
+        "test_id": "track_b_shared_no_fga__pog570_bcgsc_2020__gated_vs_h0_wilc",
+        "track": "track_b_shared_no_fga",
+        "cohort": "pog570_bcgsc_2020",
+        "raw_p": 0.6572582232804753,
+        "q_bh_16": 0.8386932181258692
+      },
+      {
+        "test_id": "track_b_shared_no_fga__pog570_bcgsc_2020__gated_vs_raw_wilc",
+        "track": "track_b_shared_no_fga",
+        "cohort": "pog570_bcgsc_2020",
+        "raw_p": 0.0002982763804248221,
+        "q_bh_16": 0.004772422086797154
+      },
+      {
+        "test_id": "track_b_shared_no_fga__pog570_bcgsc_2020__gated_vs_null2_emp",
+        "track": "track_b_shared_no_fga",
+        "cohort": "pog570_bcgsc_2020",
+        "raw_p": 0.681592039800995,
+        "q_bh_16": 0.8386932181258692
+      },
+      {
+        "test_id": "track_b_shared_no_fga__pog570_bcgsc_2020__gated_vs_null2_wilc",
+        "track": "track_b_shared_no_fga",
+        "cohort": "pog570_bcgsc_2020",
+        "raw_p": 0.9735681426899753,
+        "q_bh_16": 0.9735681426899753
+      },
+      {
+        "test_id": "track_b_shared_no_fga__prad_su2c_2019__gated_vs_h0_wilc",
+        "track": "track_b_shared_no_fga",
+        "cohort": "prad_su2c_2019",
+        "raw_p": 0.36102943486841477,
+        "q_bh_16": 0.7864710111318682
+      },
+      {
+        "test_id": "track_b_shared_no_fga__prad_su2c_2019__gated_vs_raw_wilc",
+        "track": "track_b_shared_no_fga",
+        "cohort": "prad_su2c_2019",
+        "raw_p": 0.7338565658601355,
+        "q_bh_16": 0.8386932181258692
+      },
+      {
+        "test_id": "track_b_shared_no_fga__prad_su2c_2019__gated_vs_null2_emp",
+        "track": "track_b_shared_no_fga",
+        "cohort": "prad_su2c_2019",
+        "raw_p": 0.004975124378109453,
+        "q_bh_16": 0.02947016134772233
+      },
+      {
+        "test_id": "track_b_shared_no_fga__prad_su2c_2019__gated_vs_null2_wilc",
+        "track": "track_b_shared_no_fga",
+        "cohort": "prad_su2c_2019",
+        "raw_p": 0.8646489704212481,
+        "q_bh_16": 0.922292235115998
+      },
+      {
+        "test_id": "track_b_shared_no_fga__pooled_3inst_non_msk__gated_vs_h0_wilc",
+        "track": "track_b_shared_no_fga",
+        "cohort": "pooled_3inst_non_msk",
+        "raw_p": 0.5994263219691012,
+        "q_bh_16": 0.8386932181258692
+      },
+      {
+        "test_id": "track_b_shared_no_fga__pooled_3inst_non_msk__gated_vs_raw_wilc",
+        "track": "track_b_shared_no_fga",
+        "cohort": "pooled_3inst_non_msk",
+        "raw_p": 0.005525655252697936,
+        "q_bh_16": 0.02947016134772233
+      },
+      {
+        "test_id": "track_b_shared_no_fga__pooled_3inst_non_msk__gated_vs_null2_emp",
+        "track": "track_b_shared_no_fga",
+        "cohort": "pooled_3inst_non_msk",
+        "raw_p": 0.24875621890547264,
+        "q_bh_16": 0.7864710111318682
+      },
+      {
+        "test_id": "track_b_shared_no_fga__pooled_3inst_non_msk__gated_vs_null2_wilc",
+        "track": "track_b_shared_no_fga",
+        "cohort": "pooled_3inst_non_msk",
+        "raw_p": 0.5672854886740211,
+        "q_bh_16": 0.8386932181258692
+      }
+    ]
+  },
+  "multiplicity_bh_fdr": {
+    "primary_track_a_m": 16,
+    "sensitivity_track_b_m": 16,
+    "joint_both_tracks_m": 32,
+    "tests": [
+      {
+        "test_id": "track_a_full_fga__met500_mich_2017__gated_vs_h0_wilc",
+        "track": "track_a_full_fga",
+        "cohort": "met500_mich_2017",
+        "raw_p": 0.6127890683941104,
+        "q_bh_16": 0.7209647349953525,
+        "q_bh_32": 0.7789623312011372
+      },
+      {
+        "test_id": "track_a_full_fga__met500_mich_2017__gated_vs_raw_wilc",
+        "track": "track_a_full_fga",
+        "cohort": "met500_mich_2017",
+        "raw_p": 0.043611487324866166,
+        "q_bh_16": 0.17444594929946466,
+        "q_bh_32": 0.19936679919938818
+      },
+      {
+        "test_id": "track_a_full_fga__met500_mich_2017__gated_vs_null2_emp",
+        "track": "track_a_full_fga",
+        "cohort": "met500_mich_2017",
+        "raw_p": 0.43283582089552236,
+        "q_bh_16": 0.6925373134328358,
+        "q_bh_32": 0.769485903814262
+      },
+      {
+        "test_id": "track_a_full_fga__met500_mich_2017__gated_vs_null2_wilc",
+        "track": "track_a_full_fga",
+        "cohort": "met500_mich_2017",
+        "raw_p": 0.6496554854900842,
+        "q_bh_16": 0.7209647349953525,
+        "q_bh_32": 0.7789623312011372
+      },
+      {
+        "test_id": "track_a_full_fga__pog570_bcgsc_2020__gated_vs_h0_wilc",
+        "track": "track_a_full_fga",
+        "cohort": "pog570_bcgsc_2020",
+        "raw_p": 0.17183863925120957,
+        "q_bh_16": 0.3927740325741933,
+        "q_bh_32": 0.5498836456038706
+      },
+      {
+        "test_id": "track_a_full_fga__pog570_bcgsc_2020__gated_vs_raw_wilc",
+        "track": "track_a_full_fga",
+        "cohort": "pog570_bcgsc_2020",
+        "raw_p": 8.205154360550424e-11,
+        "q_bh_16": 6.56412348844034e-10,
+        "q_bh_32": 1.312824697688068e-09
+      },
+      {
+        "test_id": "track_a_full_fga__pog570_bcgsc_2020__gated_vs_null2_emp",
+        "track": "track_a_full_fga",
+        "cohort": "pog570_bcgsc_2020",
+        "raw_p": 0.3383084577114428,
+        "q_bh_16": 0.6014372581536761,
+        "q_bh_32": 0.7402080104770524
+      },
+      {
+        "test_id": "track_a_full_fga__pog570_bcgsc_2020__gated_vs_null2_wilc",
+        "track": "track_a_full_fga",
+        "cohort": "pog570_bcgsc_2020",
+        "raw_p": 0.5260114568604118,
+        "q_bh_16": 0.7125285022176687,
+        "q_bh_32": 0.7789623312011372
+      },
+      {
+        "test_id": "track_a_full_fga__prad_su2c_2019__gated_vs_h0_wilc",
+        "track": "track_a_full_fga",
+        "cohort": "prad_su2c_2019",
+        "raw_p": 0.15905974974942927,
+        "q_bh_16": 0.3927740325741933,
+        "q_bh_32": 0.5498836456038706
+      },
+      {
+        "test_id": "track_a_full_fga__prad_su2c_2019__gated_vs_raw_wilc",
+        "track": "track_a_full_fga",
+        "cohort": "prad_su2c_2019",
+        "raw_p": 0.001461553399660008,
+        "q_bh_16": 0.007794951464853376,
+        "q_bh_32": 0.011692427197280064
+      },
+      {
+        "test_id": "track_a_full_fga__prad_su2c_2019__gated_vs_null2_emp",
+        "track": "track_a_full_fga",
+        "cohort": "prad_su2c_2019",
+        "raw_p": 0.05472636815920398,
+        "q_bh_16": 0.17512437810945275,
+        "q_bh_32": 0.21890547263681592
+      },
+      {
+        "test_id": "track_a_full_fga__prad_su2c_2019__gated_vs_null2_wilc",
+        "track": "track_a_full_fga",
+        "cohort": "prad_su2c_2019",
+        "raw_p": 0.9769077398406527,
+        "q_bh_16": 0.9769077398406527,
+        "q_bh_32": 0.9769077398406527
+      },
+      {
+        "test_id": "track_a_full_fga__pooled_3inst_non_msk__gated_vs_h0_wilc",
+        "track": "track_a_full_fga",
+        "cohort": "pooled_3inst_non_msk",
+        "raw_p": 0.675904439058143,
+        "q_bh_16": 0.7209647349953525,
+        "q_bh_32": 0.7789623312011372
+      },
+      {
+        "test_id": "track_a_full_fga__pooled_3inst_non_msk__gated_vs_raw_wilc",
+        "track": "track_a_full_fga",
+        "cohort": "pooled_3inst_non_msk",
+        "raw_p": 3.409996312823962e-11,
+        "q_bh_16": 5.455994100518339e-10,
+        "q_bh_32": 1.0911988201036679e-09
+      },
+      {
+        "test_id": "track_a_full_fga__pooled_3inst_non_msk__gated_vs_null2_emp",
+        "track": "track_a_full_fga",
+        "cohort": "pooled_3inst_non_msk",
+        "raw_p": 0.19900497512437812,
+        "q_bh_16": 0.39800995024875624,
+        "q_bh_32": 0.5789235639981909
+      },
+      {
+        "test_id": "track_a_full_fga__pooled_3inst_non_msk__gated_vs_null2_wilc",
+        "track": "track_a_full_fga",
+        "cohort": "pooled_3inst_non_msk",
+        "raw_p": 0.5343963766632516,
+        "q_bh_16": 0.7125285022176687,
+        "q_bh_32": 0.7789623312011372
+      },
+      {
+        "test_id": "track_b_shared_no_fga__met500_mich_2017__gated_vs_h0_wilc",
+        "track": "track_b_shared_no_fga",
+        "cohort": "met500_mich_2017",
+        "raw_p": 0.5632897458640607,
+        "q_bh_16": 0.8386932181258692,
+        "q_bh_32": 0.7789623312011372
+      },
+      {
+        "test_id": "track_b_shared_no_fga__met500_mich_2017__gated_vs_raw_wilc",
+        "track": "track_b_shared_no_fga",
+        "cohort": "met500_mich_2017",
+        "raw_p": 0.3760689764282278,
+        "q_bh_16": 0.7864710111318682,
+        "q_bh_32": 0.7402080104770524
+      },
+      {
+        "test_id": "track_b_shared_no_fga__met500_mich_2017__gated_vs_null2_emp",
+        "track": "track_b_shared_no_fga",
+        "cohort": "met500_mich_2017",
+        "raw_p": 0.3283582089552239,
+        "q_bh_16": 0.7864710111318682,
+        "q_bh_32": 0.7402080104770524
+      },
+      {
+        "test_id": "track_b_shared_no_fga__met500_mich_2017__gated_vs_null2_wilc",
+        "track": "track_b_shared_no_fga",
+        "cohort": "met500_mich_2017",
+        "raw_p": 0.3932355055659341,
+        "q_bh_16": 0.7864710111318682,
+        "q_bh_32": 0.7402080104770524
+      },
+      {
+        "test_id": "track_b_shared_no_fga__pog570_bcgsc_2020__gated_vs_h0_wilc",
+        "track": "track_b_shared_no_fga",
+        "cohort": "pog570_bcgsc_2020",
+        "raw_p": 0.6572582232804753,
+        "q_bh_16": 0.8386932181258692,
+        "q_bh_32": 0.7789623312011372
+      },
+      {
+        "test_id": "track_b_shared_no_fga__pog570_bcgsc_2020__gated_vs_raw_wilc",
+        "track": "track_b_shared_no_fga",
+        "cohort": "pog570_bcgsc_2020",
+        "raw_p": 0.0002982763804248221,
+        "q_bh_16": 0.004772422086797154,
+        "q_bh_32": 0.003181614724531436
+      },
+      {
+        "test_id": "track_b_shared_no_fga__pog570_bcgsc_2020__gated_vs_null2_emp",
+        "track": "track_b_shared_no_fga",
+        "cohort": "pog570_bcgsc_2020",
+        "raw_p": 0.681592039800995,
+        "q_bh_16": 0.8386932181258692,
+        "q_bh_32": 0.7789623312011372
+      },
+      {
+        "test_id": "track_b_shared_no_fga__pog570_bcgsc_2020__gated_vs_null2_wilc",
+        "track": "track_b_shared_no_fga",
+        "cohort": "pog570_bcgsc_2020",
+        "raw_p": 0.9735681426899753,
+        "q_bh_16": 0.9735681426899753,
+        "q_bh_32": 0.9769077398406527
+      },
+      {
+        "test_id": "track_b_shared_no_fga__prad_su2c_2019__gated_vs_h0_wilc",
+        "track": "track_b_shared_no_fga",
+        "cohort": "prad_su2c_2019",
+        "raw_p": 0.36102943486841477,
+        "q_bh_16": 0.7864710111318682,
+        "q_bh_32": 0.7402080104770524
+      },
+      {
+        "test_id": "track_b_shared_no_fga__prad_su2c_2019__gated_vs_raw_wilc",
+        "track": "track_b_shared_no_fga",
+        "cohort": "prad_su2c_2019",
+        "raw_p": 0.7338565658601355,
+        "q_bh_16": 0.8386932181258692,
+        "q_bh_32": 0.8097727623284253
+      },
+      {
+        "test_id": "track_b_shared_no_fga__prad_su2c_2019__gated_vs_null2_emp",
+        "track": "track_b_shared_no_fga",
+        "cohort": "prad_su2c_2019",
+        "raw_p": 0.004975124378109453,
+        "q_bh_16": 0.02947016134772233,
+        "q_bh_32": 0.02947016134772233
+      },
+      {
+        "test_id": "track_b_shared_no_fga__prad_su2c_2019__gated_vs_null2_wilc",
+        "track": "track_b_shared_no_fga",
+        "cohort": "prad_su2c_2019",
+        "raw_p": 0.8646489704212481,
+        "q_bh_16": 0.922292235115998,
+        "q_bh_32": 0.922292235115998
+      },
+      {
+        "test_id": "track_b_shared_no_fga__pooled_3inst_non_msk__gated_vs_h0_wilc",
+        "track": "track_b_shared_no_fga",
+        "cohort": "pooled_3inst_non_msk",
+        "raw_p": 0.5994263219691012,
+        "q_bh_16": 0.8386932181258692,
+        "q_bh_32": 0.7789623312011372
+      },
+      {
+        "test_id": "track_b_shared_no_fga__pooled_3inst_non_msk__gated_vs_raw_wilc",
+        "track": "track_b_shared_no_fga",
+        "cohort": "pooled_3inst_non_msk",
+        "raw_p": 0.005525655252697936,
+        "q_bh_16": 0.02947016134772233,
+        "q_bh_32": 0.02947016134772233
+      },
+      {
+        "test_id": "track_b_shared_no_fga__pooled_3inst_non_msk__gated_vs_null2_emp",
+        "track": "track_b_shared_no_fga",
+        "cohort": "pooled_3inst_non_msk",
+        "raw_p": 0.24875621890547264,
+        "q_bh_16": 0.7864710111318682,
+        "q_bh_32": 0.6633499170812603
+      },
+      {
+        "test_id": "track_b_shared_no_fga__pooled_3inst_non_msk__gated_vs_null2_wilc",
+        "track": "track_b_shared_no_fga",
+        "cohort": "pooled_3inst_non_msk",
+        "raw_p": 0.5672854886740211,
+        "q_bh_16": 0.8386932181258692,
+        "q_bh_32": 0.7789623312011372
+      }
+    ]
+  },
+  "psv_summary": {
+    "psv_filename": "ext_d206_orgagemma_v4_institution_external_audit_07_1_summary.psv",
+    "total_rows": 7009,
+    "primary_rows": 609,
+    "control_rows": 6400,
+    "null2_scopes": 16,
+    "draws_per_scope": 200
+  },
+  "psv_primary_parity_map": {
+    "d202_07_1_correction|crc_msk_2026|upstream_samples": 7237.0,
+    "d202_07_1_correction|crc_msk_2026|overlap_msk_met": 3474.0,
+    "d202_07_1_correction|crc_msk_2026|overlap_msk_chord": 5457.0,
+    "d202_07_1_correction|crc_msk_2026|evaluated_n": 192.0,
+    "d202_07_1_correction|breast_msk_2025|upstream_samples": 3879.0,
+    "d202_07_1_correction|breast_msk_2025|overlap_msk_met": 1793.0,
+    "d202_07_1_correction|breast_msk_2025|overlap_msk_chord": 2552.0,
+    "d202_07_1_correction|breast_msk_2025|evaluated_n": 141.0,
+    "d202_07_1_correction|prad_su2c_2019|evaluated_n": 384.0,
+    "d202_07_1_correction|prad_su2c_2019|null2_share_pct": 54.431332,
+    "cohort_meta|metastatic_solid_tumors_mich_2017|upstream_allSampleCount": 500.0,
+    "cohort_meta|metastatic_solid_tumors_mich_2017|final_evaluable_n": 360.0,
+    "cohort_meta|metastatic_solid_tumors_mich_2017|overlap_msk_union": 0.0,
+    "cohort_meta|metastatic_solid_tumors_mich_2017|dropped_unmapped_site": 140.0,
+    "cohort_meta|pog570_bcgsc_2020|upstream_allSampleCount": 570.0,
+    "cohort_meta|pog570_bcgsc_2020|final_evaluable_n": 344.0,
+    "cohort_meta|pog570_bcgsc_2020|overlap_msk_union": 0.0,
+    "cohort_meta|pog570_bcgsc_2020|dropped_unmapped_site": 94.0,
+    "cohort_meta|prad_su2c_2019|upstream_allSampleCount": 444.0,
+    "cohort_meta|prad_su2c_2019|final_evaluable_n": 384.0,
+    "cohort_meta|prad_su2c_2019|overlap_msk_union": 0.0,
+    "cohort_meta|prad_su2c_2019|dropped_unmapped_site": 44.0,
+    "internal_cv|track_a_full_fga|Base_Simple_oof_brier": 0.633857,
+    "internal_cv|track_a_full_fga|v4_Raw_oof_brier": 0.62426,
+    "internal_cv|track_a_full_fga|v4_Gated_Support_Mod_oof_brier": 0.620865,
+    "external_model|track_a_full_fga__met500_mich_2017__H0_v3Genomic_Ridge|brier": 0.698622,
+    "external_model|track_a_full_fga__met500_mich_2017__H0_v3Genomic_Ridge|log_loss": 1.580061,
+    "external_model|track_a_full_fga__met500_mich_2017__H0_v3Genomic_Ridge|macro_auroc": 0.663574,
+    "external_model|track_a_full_fga__met500_mich_2017__H0_v3Genomic_Ridge|delta_brier_vs_v4_raw": -0.011959,
+    "external_model|track_a_full_fga__met500_mich_2017__H0_v3Genomic_Ridge|wilc_p_vs_v4_raw": 0.19616,
+    "external_model|track_a_full_fga__met500_mich_2017__H0_v3Genomic_Ridge|delta_brier_vs_base_simple": -0.000534,
+    "external_model|track_a_full_fga__met500_mich_2017__H0_v3Genomic_Ridge|wilc_p_vs_base_simple": 0.850667,
+    "external_model|track_a_full_fga__met500_mich_2017__Base_Simple|brier": 0.699156,
+    "external_model|track_a_full_fga__met500_mich_2017__Base_Simple|log_loss": 1.400648,
+    "external_model|track_a_full_fga__met500_mich_2017__Base_Simple|macro_auroc": 0.735802,
+    "external_model|track_a_full_fga__met500_mich_2017__Base_Simple|delta_brier_vs_h0": 0.000534,
+    "external_model|track_a_full_fga__met500_mich_2017__Base_Simple|wilc_p_vs_h0": 0.850667,
+    "external_model|track_a_full_fga__met500_mich_2017__Base_Simple|delta_brier_vs_v4_raw": -0.011424,
+    "external_model|track_a_full_fga__met500_mich_2017__Base_Simple|wilc_p_vs_v4_raw": 0.240338,
+    "external_model|track_a_full_fga__met500_mich_2017__v4_Raw|brier": 0.71058,
+    "external_model|track_a_full_fga__met500_mich_2017__v4_Raw|log_loss": 1.431052,
+    "external_model|track_a_full_fga__met500_mich_2017__v4_Raw|macro_auroc": 0.690595,
+    "external_model|track_a_full_fga__met500_mich_2017__v4_Raw|delta_brier_vs_h0": 0.011959,
+    "external_model|track_a_full_fga__met500_mich_2017__v4_Raw|wilc_p_vs_h0": 0.19616,
+    "external_model|track_a_full_fga__met500_mich_2017__v4_Raw|delta_brier_vs_base_simple": 0.011424,
+    "external_model|track_a_full_fga__met500_mich_2017__v4_Raw|wilc_p_vs_base_simple": 0.240338,
+    "external_model|track_a_full_fga__met500_mich_2017__v4_Gated_Support_Mod|brier": 0.701548,
+    "external_model|track_a_full_fga__met500_mich_2017__v4_Gated_Support_Mod|log_loss": 1.401911,
+    "external_model|track_a_full_fga__met500_mich_2017__v4_Gated_Support_Mod|macro_auroc": 0.719018,
+    "external_model|track_a_full_fga__met500_mich_2017__v4_Gated_Support_Mod|delta_brier_vs_h0": 0.002927,
+    "external_model|track_a_full_fga__met500_mich_2017__v4_Gated_Support_Mod|wilc_p_vs_h0": 0.612789,
+    "external_model|track_a_full_fga__met500_mich_2017__v4_Gated_Support_Mod|delta_brier_vs_v4_raw": -0.009032,
+    "external_model|track_a_full_fga__met500_mich_2017__v4_Gated_Support_Mod|wilc_p_vs_v4_raw": 0.043611,
+    "external_model|track_a_full_fga__met500_mich_2017__v4_Gated_Support_Mod|delta_brier_vs_base_simple": 0.002392,
+    "external_model|track_a_full_fga__met500_mich_2017__v4_Gated_Support_Mod|wilc_p_vs_base_simple": 0.843026,
+    "external_model|track_a_full_fga__met500_mich_2017__v4_Gated_Support_Cons|brier": 0.694308,
+    "external_model|track_a_full_fga__met500_mich_2017__v4_Gated_Support_Cons|log_loss": 1.390462,
+    "external_model|track_a_full_fga__met500_mich_2017__v4_Gated_Support_Cons|macro_auroc": 0.734072,
+    "external_model|track_a_full_fga__met500_mich_2017__v4_Gated_Support_Cons|delta_brier_vs_h0": -0.004313,
+    "external_model|track_a_full_fga__met500_mich_2017__v4_Gated_Support_Cons|wilc_p_vs_h0": 0.72238,
+    "external_model|track_a_full_fga__met500_mich_2017__v4_Gated_Support_Cons|delta_brier_vs_v4_raw": -0.016272,
+    "external_model|track_a_full_fga__met500_mich_2017__v4_Gated_Support_Cons|wilc_p_vs_v4_raw": 0.062186,
+    "external_model|track_a_full_fga__met500_mich_2017__v4_Gated_Support_Cons|delta_brier_vs_base_simple": -0.004848,
+    "external_model|track_a_full_fga__met500_mich_2017__v4_Gated_Support_Cons|wilc_p_vs_base_simple": 0.197132,
+    "external_model|track_a_full_fga__met500_mich_2017__v4_Gated_Margin_Mod|brier": 0.69641,
+    "external_model|track_a_full_fga__met500_mich_2017__v4_Gated_Margin_Mod|log_loss": 1.394155,
+    "external_model|track_a_full_fga__met500_mich_2017__v4_Gated_Margin_Mod|macro_auroc": 0.720511,
+    "external_model|track_a_full_fga__met500_mich_2017__v4_Gated_Margin_Mod|delta_brier_vs_h0": -0.002211,
+    "external_model|track_a_full_fga__met500_mich_2017__v4_Gated_Margin_Mod|wilc_p_vs_h0": 0.845116,
+    "external_model|track_a_full_fga__met500_mich_2017__v4_Gated_Margin_Mod|delta_brier_vs_v4_raw": -0.01417,
+    "external_model|track_a_full_fga__met500_mich_2017__v4_Gated_Margin_Mod|wilc_p_vs_v4_raw": 0.013274,
+    "external_model|track_a_full_fga__met500_mich_2017__v4_Gated_Margin_Mod|delta_brier_vs_base_simple": -0.002746,
+    "external_model|track_a_full_fga__met500_mich_2017__v4_Gated_Margin_Mod|wilc_p_vs_base_simple": 0.361244,
+    "null2_summary|track_a_full_fga__met500_mich_2017__v4_Raw|null_brier_mean": 0.708435,
+    "null2_summary|track_a_full_fga__met500_mich_2017__v4_Raw|null_brier_sd": 0.002726,
+    "null2_summary|track_a_full_fga__met500_mich_2017__v4_Raw|empirical_p_brier": 0.766169,
+    "null2_summary|track_a_full_fga__met500_mich_2017__v4_Raw|wilc_p_vs_null2_mean": 0.856224,
+    "null2_summary|track_a_full_fga__met500_mich_2017__v4_Raw|delta_excess_over_null2": 0.002146,
+    "null2_summary|track_a_full_fga__met500_mich_2017__v4_Raw|null2_share_pct_03_2": 82.058377,
+    "null2_summary|track_a_full_fga__met500_mich_2017__v4_Gated_Support_Mod|null_brier_mean": 0.701663,
+    "null2_summary|track_a_full_fga__met500_mich_2017__v4_Gated_Support_Mod|null_brier_sd": 0.002413,
+    "null2_summary|track_a_full_fga__met500_mich_2017__v4_Gated_Support_Mod|empirical_p_brier": 0.432836,
+    "null2_summary|track_a_full_fga__met500_mich_2017__v4_Gated_Support_Mod|wilc_p_vs_null2_mean": 0.649655,
+    "null2_summary|track_a_full_fga__met500_mich_2017__v4_Gated_Support_Mod|delta_excess_over_null2": -0.000115,
+    "null2_summary|track_a_full_fga__met500_mich_2017__v4_Gated_Support_Mod|null2_share_pct_03_2": 103.926525,
+    "external_model|track_a_full_fga__pog570_bcgsc_2020__H0_v3Genomic_Ridge|brier": 0.617848,
+    "external_model|track_a_full_fga__pog570_bcgsc_2020__H0_v3Genomic_Ridge|log_loss": 1.290019,
+    "external_model|track_a_full_fga__pog570_bcgsc_2020__H0_v3Genomic_Ridge|macro_auroc": 0.722667,
+    "external_model|track_a_full_fga__pog570_bcgsc_2020__H0_v3Genomic_Ridge|delta_brier_vs_v4_raw": -0.027222,
+    "external_model|track_a_full_fga__pog570_bcgsc_2020__H0_v3Genomic_Ridge|wilc_p_vs_v4_raw": 0.005661,
+    "external_model|track_a_full_fga__pog570_bcgsc_2020__H0_v3Genomic_Ridge|delta_brier_vs_base_simple": 0.027057,
+    "external_model|track_a_full_fga__pog570_bcgsc_2020__H0_v3Genomic_Ridge|wilc_p_vs_base_simple": 1.1802e-05,
+    "external_model|track_a_full_fga__pog570_bcgsc_2020__Base_Simple|brier": 0.590791,
+    "external_model|track_a_full_fga__pog570_bcgsc_2020__Base_Simple|log_loss": 1.195625,
+    "external_model|track_a_full_fga__pog570_bcgsc_2020__Base_Simple|macro_auroc": 0.730525,
+    "external_model|track_a_full_fga__pog570_bcgsc_2020__Base_Simple|delta_brier_vs_h0": -0.027057,
+    "external_model|track_a_full_fga__pog570_bcgsc_2020__Base_Simple|wilc_p_vs_h0": 1.1802e-05,
+    "external_model|track_a_full_fga__pog570_bcgsc_2020__Base_Simple|delta_brier_vs_v4_raw": -0.054279,
+    "external_model|track_a_full_fga__pog570_bcgsc_2020__Base_Simple|wilc_p_vs_v4_raw": 5.9568e-09,
+    "external_model|track_a_full_fga__pog570_bcgsc_2020__v4_Raw|brier": 0.64507,
+    "external_model|track_a_full_fga__pog570_bcgsc_2020__v4_Raw|log_loss": 1.287976,
+    "external_model|track_a_full_fga__pog570_bcgsc_2020__v4_Raw|macro_auroc": 0.715505,
+    "external_model|track_a_full_fga__pog570_bcgsc_2020__v4_Raw|delta_brier_vs_h0": 0.027222,
+    "external_model|track_a_full_fga__pog570_bcgsc_2020__v4_Raw|wilc_p_vs_h0": 0.005661,
+    "external_model|track_a_full_fga__pog570_bcgsc_2020__v4_Raw|delta_brier_vs_base_simple": 0.054279,
+    "external_model|track_a_full_fga__pog570_bcgsc_2020__v4_Raw|wilc_p_vs_base_simple": 5.9568e-09,
+    "external_model|track_a_full_fga__pog570_bcgsc_2020__v4_Gated_Support_Mod|brier": 0.627612,
+    "external_model|track_a_full_fga__pog570_bcgsc_2020__v4_Gated_Support_Mod|log_loss": 1.264362,
+    "external_model|track_a_full_fga__pog570_bcgsc_2020__v4_Gated_Support_Mod|macro_auroc": 0.69133,
+    "external_model|track_a_full_fga__pog570_bcgsc_2020__v4_Gated_Support_Mod|delta_brier_vs_h0": 0.009764,
+    "external_model|track_a_full_fga__pog570_bcgsc_2020__v4_Gated_Support_Mod|wilc_p_vs_h0": 0.171839,
+    "external_model|track_a_full_fga__pog570_bcgsc_2020__v4_Gated_Support_Mod|delta_brier_vs_v4_raw": -0.017458,
+    "external_model|track_a_full_fga__pog570_bcgsc_2020__v4_Gated_Support_Mod|wilc_p_vs_v4_raw": 8.2052e-11,
+    "external_model|track_a_full_fga__pog570_bcgsc_2020__v4_Gated_Support_Mod|delta_brier_vs_base_simple": 0.036821,
+    "external_model|track_a_full_fga__pog570_bcgsc_2020__v4_Gated_Support_Mod|wilc_p_vs_base_simple": 2.9991e-07,
+    "external_model|track_a_full_fga__pog570_bcgsc_2020__v4_Gated_Support_Cons|brier": 0.604633,
+    "external_model|track_a_full_fga__pog570_bcgsc_2020__v4_Gated_Support_Cons|log_loss": 1.218614,
+    "external_model|track_a_full_fga__pog570_bcgsc_2020__v4_Gated_Support_Cons|macro_auroc": 0.7147,
+    "external_model|track_a_full_fga__pog570_bcgsc_2020__v4_Gated_Support_Cons|delta_brier_vs_h0": -0.013214,
+    "external_model|track_a_full_fga__pog570_bcgsc_2020__v4_Gated_Support_Cons|wilc_p_vs_h0": 0.00902,
+    "external_model|track_a_full_fga__pog570_bcgsc_2020__v4_Gated_Support_Cons|delta_brier_vs_v4_raw": -0.040436,
+    "external_model|track_a_full_fga__pog570_bcgsc_2020__v4_Gated_Support_Cons|wilc_p_vs_v4_raw": 7.69e-11,
+    "external_model|track_a_full_fga__pog570_bcgsc_2020__v4_Gated_Support_Cons|delta_brier_vs_base_simple": 0.013842,
+    "external_model|track_a_full_fga__pog570_bcgsc_2020__v4_Gated_Support_Cons|wilc_p_vs_base_simple": 6.499e-05,
+    "external_model|track_a_full_fga__pog570_bcgsc_2020__v4_Gated_Margin_Mod|brier": 0.620252,
+    "external_model|track_a_full_fga__pog570_bcgsc_2020__v4_Gated_Margin_Mod|log_loss": 1.245899,
+    "external_model|track_a_full_fga__pog570_bcgsc_2020__v4_Gated_Margin_Mod|macro_auroc": 0.705515,
+    "external_model|track_a_full_fga__pog570_bcgsc_2020__v4_Gated_Margin_Mod|delta_brier_vs_h0": 0.002405,
+    "external_model|track_a_full_fga__pog570_bcgsc_2020__v4_Gated_Margin_Mod|wilc_p_vs_h0": 0.852158,
+    "external_model|track_a_full_fga__pog570_bcgsc_2020__v4_Gated_Margin_Mod|delta_brier_vs_v4_raw": -0.024817,
+    "external_model|track_a_full_fga__pog570_bcgsc_2020__v4_Gated_Margin_Mod|wilc_p_vs_v4_raw": 5.575e-12,
+    "external_model|track_a_full_fga__pog570_bcgsc_2020__v4_Gated_Margin_Mod|delta_brier_vs_base_simple": 0.029461,
+    "external_model|track_a_full_fga__pog570_bcgsc_2020__v4_Gated_Margin_Mod|wilc_p_vs_base_simple": 1.2683e-05,
+    "null2_summary|track_a_full_fga__pog570_bcgsc_2020__v4_Raw|null_brier_mean": 0.64968,
+    "null2_summary|track_a_full_fga__pog570_bcgsc_2020__v4_Raw|null_brier_sd": 0.00298,
+    "null2_summary|track_a_full_fga__pog570_bcgsc_2020__v4_Raw|empirical_p_brier": 0.064677,
+    "null2_summary|track_a_full_fga__pog570_bcgsc_2020__v4_Raw|wilc_p_vs_null2_mean": 0.572773,
+    "null2_summary|track_a_full_fga__pog570_bcgsc_2020__v4_Raw|delta_excess_over_null2": -0.00461,
+    "null2_summary|track_a_full_fga__pog570_bcgsc_2020__v4_Raw|null2_share_pct_03_2": 116.935809,
+    "null2_summary|track_a_full_fga__pog570_bcgsc_2020__v4_Gated_Support_Mod|null_brier_mean": 0.628947,
+    "null2_summary|track_a_full_fga__pog570_bcgsc_2020__v4_Gated_Support_Mod|null_brier_sd": 0.002291,
+    "null2_summary|track_a_full_fga__pog570_bcgsc_2020__v4_Gated_Support_Mod|empirical_p_brier": 0.338308,
+    "null2_summary|track_a_full_fga__pog570_bcgsc_2020__v4_Gated_Support_Mod|wilc_p_vs_null2_mean": 0.526011,
+    "null2_summary|track_a_full_fga__pog570_bcgsc_2020__v4_Gated_Support_Mod|delta_excess_over_null2": -0.001335,
+    "null2_summary|track_a_full_fga__pog570_bcgsc_2020__v4_Gated_Support_Mod|null2_share_pct_03_2": 113.670254,
+    "external_model|track_a_full_fga__prad_su2c_2019__H0_v3Genomic_Ridge|brier": 0.65286,
+    "external_model|track_a_full_fga__prad_su2c_2019__H0_v3Genomic_Ridge|log_loss": 1.18806,
+    "external_model|track_a_full_fga__prad_su2c_2019__H0_v3Genomic_Ridge|macro_auroc": 0.567908,
+    "external_model|track_a_full_fga__prad_su2c_2019__H0_v3Genomic_Ridge|delta_brier_vs_v4_raw": 0.004502,
+    "external_model|track_a_full_fga__prad_su2c_2019__H0_v3Genomic_Ridge|wilc_p_vs_v4_raw": 0.944689,
+    "external_model|track_a_full_fga__prad_su2c_2019__H0_v3Genomic_Ridge|delta_brier_vs_base_simple": -0.003111,
+    "external_model|track_a_full_fga__prad_su2c_2019__H0_v3Genomic_Ridge|wilc_p_vs_base_simple": 0.094893,
+    "external_model|track_a_full_fga__prad_su2c_2019__Base_Simple|brier": 0.655971,
+    "external_model|track_a_full_fga__prad_su2c_2019__Base_Simple|log_loss": 1.199303,
+    "external_model|track_a_full_fga__prad_su2c_2019__Base_Simple|macro_auroc": 0.5,
+    "external_model|track_a_full_fga__prad_su2c_2019__Base_Simple|delta_brier_vs_h0": 0.003111,
+    "external_model|track_a_full_fga__prad_su2c_2019__Base_Simple|wilc_p_vs_h0": 0.094893,
+    "external_model|track_a_full_fga__prad_su2c_2019__Base_Simple|delta_brier_vs_v4_raw": 0.007613,
+    "external_model|track_a_full_fga__prad_su2c_2019__Base_Simple|wilc_p_vs_v4_raw": 0.127617,
+    "external_model|track_a_full_fga__prad_su2c_2019__v4_Raw|brier": 0.648358,
+    "external_model|track_a_full_fga__prad_su2c_2019__v4_Raw|log_loss": 1.178983,
+    "external_model|track_a_full_fga__prad_su2c_2019__v4_Raw|macro_auroc": 0.608988,
+    "external_model|track_a_full_fga__prad_su2c_2019__v4_Raw|delta_brier_vs_h0": -0.004502,
+    "external_model|track_a_full_fga__prad_su2c_2019__v4_Raw|wilc_p_vs_h0": 0.944689,
+    "external_model|track_a_full_fga__prad_su2c_2019__v4_Raw|delta_brier_vs_base_simple": -0.007613,
+    "external_model|track_a_full_fga__prad_su2c_2019__v4_Raw|wilc_p_vs_base_simple": 0.127617,
+    "external_model|track_a_full_fga__prad_su2c_2019__v4_Gated_Support_Mod|brier": 0.645756,
+    "external_model|track_a_full_fga__prad_su2c_2019__v4_Gated_Support_Mod|log_loss": 1.17386,
+    "external_model|track_a_full_fga__prad_su2c_2019__v4_Gated_Support_Mod|macro_auroc": 0.609105,
+    "external_model|track_a_full_fga__prad_su2c_2019__v4_Gated_Support_Mod|delta_brier_vs_h0": -0.007105,
+    "external_model|track_a_full_fga__prad_su2c_2019__v4_Gated_Support_Mod|wilc_p_vs_h0": 0.15906,
+    "external_model|track_a_full_fga__prad_su2c_2019__v4_Gated_Support_Mod|delta_brier_vs_v4_raw": -0.002603,
+    "external_model|track_a_full_fga__prad_su2c_2019__v4_Gated_Support_Mod|wilc_p_vs_v4_raw": 0.001462,
+    "external_model|track_a_full_fga__prad_su2c_2019__v4_Gated_Support_Mod|delta_brier_vs_base_simple": -0.010215,
+    "external_model|track_a_full_fga__prad_su2c_2019__v4_Gated_Support_Mod|wilc_p_vs_base_simple": 0.310351,
+    "external_model|track_a_full_fga__prad_su2c_2019__v4_Gated_Support_Cons|brier": 0.647721,
+    "external_model|track_a_full_fga__prad_su2c_2019__v4_Gated_Support_Cons|log_loss": 1.177962,
+    "external_model|track_a_full_fga__prad_su2c_2019__v4_Gated_Support_Cons|macro_auroc": 0.608464,
+    "external_model|track_a_full_fga__prad_su2c_2019__v4_Gated_Support_Cons|delta_brier_vs_h0": -0.00514,
+    "external_model|track_a_full_fga__prad_su2c_2019__v4_Gated_Support_Cons|wilc_p_vs_h0": 0.012151,
+    "external_model|track_a_full_fga__prad_su2c_2019__v4_Gated_Support_Cons|delta_brier_vs_v4_raw": -0.000638,
+    "external_model|track_a_full_fga__prad_su2c_2019__v4_Gated_Support_Cons|wilc_p_vs_v4_raw": 0.021186,
+    "external_model|track_a_full_fga__prad_su2c_2019__v4_Gated_Support_Cons|delta_brier_vs_base_simple": -0.008251,
+    "external_model|track_a_full_fga__prad_su2c_2019__v4_Gated_Support_Cons|wilc_p_vs_base_simple": 0.536594,
+    "external_model|track_a_full_fga__prad_su2c_2019__v4_Gated_Margin_Mod|brier": 0.645415,
+    "external_model|track_a_full_fga__prad_su2c_2019__v4_Gated_Margin_Mod|log_loss": 1.172787,
+    "external_model|track_a_full_fga__prad_su2c_2019__v4_Gated_Margin_Mod|macro_auroc": 0.610907,
+    "external_model|track_a_full_fga__prad_su2c_2019__v4_Gated_Margin_Mod|delta_brier_vs_h0": -0.007446,
+    "external_model|track_a_full_fga__prad_su2c_2019__v4_Gated_Margin_Mod|wilc_p_vs_h0": 0.018559,
+    "external_model|track_a_full_fga__prad_su2c_2019__v4_Gated_Margin_Mod|delta_brier_vs_v4_raw": -0.002944,
+    "external_model|track_a_full_fga__prad_su2c_2019__v4_Gated_Margin_Mod|wilc_p_vs_v4_raw": 0.00154,
+    "external_model|track_a_full_fga__prad_su2c_2019__v4_Gated_Margin_Mod|delta_brier_vs_base_simple": -0.010556,
+    "external_model|track_a_full_fga__prad_su2c_2019__v4_Gated_Margin_Mod|wilc_p_vs_base_simple": 0.588024,
+    "null2_summary|track_a_full_fga__prad_su2c_2019__v4_Raw|null_brier_mean": 0.651681,
+    "null2_summary|track_a_full_fga__prad_su2c_2019__v4_Raw|null_brier_sd": 0.002535,
+    "null2_summary|track_a_full_fga__prad_su2c_2019__v4_Raw|empirical_p_brier": 0.084577,
+    "null2_summary|track_a_full_fga__prad_su2c_2019__v4_Raw|wilc_p_vs_null2_mean": 0.853102,
+    "null2_summary|track_a_full_fga__prad_su2c_2019__v4_Raw|delta_excess_over_null2": -0.003323,
+    "null2_summary|track_a_full_fga__prad_su2c_2019__v4_Raw|null2_share_pct_03_2": 26.188684,
+    "null2_summary|track_a_full_fga__prad_su2c_2019__v4_Gated_Support_Mod|null_brier_mean": 0.648972,
+    "null2_summary|track_a_full_fga__prad_su2c_2019__v4_Gated_Support_Mod|null_brier_sd": 0.002073,
+    "null2_summary|track_a_full_fga__prad_su2c_2019__v4_Gated_Support_Mod|empirical_p_brier": 0.054726,
+    "null2_summary|track_a_full_fga__prad_su2c_2019__v4_Gated_Support_Mod|wilc_p_vs_null2_mean": 0.976908,
+    "null2_summary|track_a_full_fga__prad_su2c_2019__v4_Gated_Support_Mod|delta_excess_over_null2": -0.003216,
+    "null2_summary|track_a_full_fga__prad_su2c_2019__v4_Gated_Support_Mod|null2_share_pct_03_2": 54.730311,
+    "external_model|track_a_full_fga__pooled_3inst_non_msk__H0_v3Genomic_Ridge|brier": 0.656932,
+    "external_model|track_a_full_fga__pooled_3inst_non_msk__H0_v3Genomic_Ridge|log_loss": 1.350003,
+    "external_model|track_a_full_fga__pooled_3inst_non_msk__H0_v3Genomic_Ridge|macro_auroc": 0.722942,
+    "external_model|track_a_full_fga__pooled_3inst_non_msk__H0_v3Genomic_Ridge|delta_brier_vs_v4_raw": -0.010975,
+    "external_model|track_a_full_fga__pooled_3inst_non_msk__H0_v3Genomic_Ridge|wilc_p_vs_v4_raw": 0.020892,
+    "external_model|track_a_full_fga__pooled_3inst_non_msk__H0_v3Genomic_Ridge|delta_brier_vs_base_simple": 0.00728,
+    "external_model|track_a_full_fga__pooled_3inst_non_msk__H0_v3Genomic_Ridge|wilc_p_vs_base_simple": 0.000978,
+    "external_model|track_a_full_fga__pooled_3inst_non_msk__Base_Simple|brier": 0.649652,
+    "external_model|track_a_full_fga__pooled_3inst_non_msk__Base_Simple|log_loss": 1.264761,
+    "external_model|track_a_full_fga__pooled_3inst_non_msk__Base_Simple|macro_auroc": 0.761611,
+    "external_model|track_a_full_fga__pooled_3inst_non_msk__Base_Simple|delta_brier_vs_h0": -0.00728,
+    "external_model|track_a_full_fga__pooled_3inst_non_msk__Base_Simple|wilc_p_vs_h0": 0.000978,
+    "external_model|track_a_full_fga__pooled_3inst_non_msk__Base_Simple|delta_brier_vs_v4_raw": -0.018255,
+    "external_model|track_a_full_fga__pooled_3inst_non_msk__Base_Simple|wilc_p_vs_v4_raw": 3.1578e-06,
+    "external_model|track_a_full_fga__pooled_3inst_non_msk__v4_Raw|brier": 0.667907,
+    "external_model|track_a_full_fga__pooled_3inst_non_msk__v4_Raw|log_loss": 1.296849,
+    "external_model|track_a_full_fga__pooled_3inst_non_msk__v4_Raw|macro_auroc": 0.727109,
+    "external_model|track_a_full_fga__pooled_3inst_non_msk__v4_Raw|delta_brier_vs_h0": 0.010975,
+    "external_model|track_a_full_fga__pooled_3inst_non_msk__v4_Raw|wilc_p_vs_h0": 0.020892,
+    "external_model|track_a_full_fga__pooled_3inst_non_msk__v4_Raw|delta_brier_vs_base_simple": 0.018255,
+    "external_model|track_a_full_fga__pooled_3inst_non_msk__v4_Raw|wilc_p_vs_base_simple": 3.1578e-06,
+    "external_model|track_a_full_fga__pooled_3inst_non_msk__v4_Gated_Support_Mod|brier": 0.65848,
+    "external_model|track_a_full_fga__pooled_3inst_non_msk__v4_Gated_Support_Mod|log_loss": 1.277933,
+    "external_model|track_a_full_fga__pooled_3inst_non_msk__v4_Gated_Support_Mod|macro_auroc": 0.745798,
+    "external_model|track_a_full_fga__pooled_3inst_non_msk__v4_Gated_Support_Mod|delta_brier_vs_h0": 0.001548,
+    "external_model|track_a_full_fga__pooled_3inst_non_msk__v4_Gated_Support_Mod|wilc_p_vs_h0": 0.675904,
+    "external_model|track_a_full_fga__pooled_3inst_non_msk__v4_Gated_Support_Mod|delta_brier_vs_v4_raw": -0.009427,
+    "external_model|track_a_full_fga__pooled_3inst_non_msk__v4_Gated_Support_Mod|wilc_p_vs_v4_raw": 3.41e-11,
+    "external_model|track_a_full_fga__pooled_3inst_non_msk__v4_Gated_Support_Mod|delta_brier_vs_base_simple": 0.008828,
+    "external_model|track_a_full_fga__pooled_3inst_non_msk__v4_Gated_Support_Mod|wilc_p_vs_base_simple": 0.000917,
+    "external_model|track_a_full_fga__pooled_3inst_non_msk__v4_Gated_Support_Cons|brier": 0.649512,
+    "external_model|track_a_full_fga__pooled_3inst_non_msk__v4_Gated_Support_Cons|log_loss": 1.261127,
+    "external_model|track_a_full_fga__pooled_3inst_non_msk__v4_Gated_Support_Cons|macro_auroc": 0.7667,
+    "external_model|track_a_full_fga__pooled_3inst_non_msk__v4_Gated_Support_Cons|delta_brier_vs_h0": -0.007419,
+    "external_model|track_a_full_fga__pooled_3inst_non_msk__v4_Gated_Support_Cons|wilc_p_vs_h0": 0.002151,
+    "external_model|track_a_full_fga__pooled_3inst_non_msk__v4_Gated_Support_Cons|delta_brier_vs_v4_raw": -0.018394,
+    "external_model|track_a_full_fga__pooled_3inst_non_msk__v4_Gated_Support_Cons|wilc_p_vs_v4_raw": 3.4671e-09,
+    "external_model|track_a_full_fga__pooled_3inst_non_msk__v4_Gated_Support_Cons|delta_brier_vs_base_simple": -0.000139,
+    "external_model|track_a_full_fga__pooled_3inst_non_msk__v4_Gated_Support_Cons|wilc_p_vs_base_simple": 0.391877,
+    "external_model|track_a_full_fga__pooled_3inst_non_msk__v4_Gated_Margin_Mod|brier": 0.654332,
+    "external_model|track_a_full_fga__pooled_3inst_non_msk__v4_Gated_Margin_Mod|log_loss": 1.26915,
+    "external_model|track_a_full_fga__pooled_3inst_non_msk__v4_Gated_Margin_Mod|macro_auroc": 0.752457,
+    "external_model|track_a_full_fga__pooled_3inst_non_msk__v4_Gated_Margin_Mod|delta_brier_vs_h0": -0.002599,
+    "external_model|track_a_full_fga__pooled_3inst_non_msk__v4_Gated_Margin_Mod|wilc_p_vs_h0": 0.266432,
+    "external_model|track_a_full_fga__pooled_3inst_non_msk__v4_Gated_Margin_Mod|delta_brier_vs_v4_raw": -0.013574,
+    "external_model|track_a_full_fga__pooled_3inst_non_msk__v4_Gated_Margin_Mod|wilc_p_vs_v4_raw": 2.751e-12,
+    "external_model|track_a_full_fga__pooled_3inst_non_msk__v4_Gated_Margin_Mod|delta_brier_vs_base_simple": 0.004681,
+    "external_model|track_a_full_fga__pooled_3inst_non_msk__v4_Gated_Margin_Mod|wilc_p_vs_base_simple": 0.026443,
+    "null2_summary|track_a_full_fga__pooled_3inst_non_msk__v4_Raw|null_brier_mean": 0.669827,
+    "null2_summary|track_a_full_fga__pooled_3inst_non_msk__v4_Raw|null_brier_sd": 0.001981,
+    "null2_summary|track_a_full_fga__pooled_3inst_non_msk__v4_Raw|empirical_p_brier": 0.169154,
+    "null2_summary|track_a_full_fga__pooled_3inst_non_msk__v4_Raw|wilc_p_vs_null2_mean": 0.898834,
+    "null2_summary|track_a_full_fga__pooled_3inst_non_msk__v4_Raw|delta_excess_over_null2": -0.001921,
+    "null2_summary|track_a_full_fga__pooled_3inst_non_msk__v4_Raw|null2_share_pct_03_2": 117.49918,
+    "null2_summary|track_a_full_fga__pooled_3inst_non_msk__v4_Gated_Support_Mod|null_brier_mean": 0.660075,
+    "null2_summary|track_a_full_fga__pooled_3inst_non_msk__v4_Gated_Support_Mod|null_brier_sd": 0.001696,
+    "null2_summary|track_a_full_fga__pooled_3inst_non_msk__v4_Gated_Support_Mod|empirical_p_brier": 0.199005,
+    "null2_summary|track_a_full_fga__pooled_3inst_non_msk__v4_Gated_Support_Mod|wilc_p_vs_null2_mean": 0.534396,
+    "null2_summary|track_a_full_fga__pooled_3inst_non_msk__v4_Gated_Support_Mod|delta_excess_over_null2": -0.001595,
+    "null2_summary|track_a_full_fga__pooled_3inst_non_msk__v4_Gated_Support_Mod|null2_share_pct_03_2": 203.044884,
+    "internal_cv|track_b_shared_no_fga|Base_Simple_oof_brier": 0.633857,
+    "internal_cv|track_b_shared_no_fga|v4_Raw_oof_brier": 0.631498,
+    "internal_cv|track_b_shared_no_fga|v4_Gated_Support_Mod_oof_brier": 0.628395,
+    "external_model|track_b_shared_no_fga__met500_mich_2017__H0_v3Genomic_Ridge|brier": 0.70697,
+    "external_model|track_b_shared_no_fga__met500_mich_2017__H0_v3Genomic_Ridge|log_loss": 1.53873,
+    "external_model|track_b_shared_no_fga__met500_mich_2017__H0_v3Genomic_Ridge|macro_auroc": 0.682683,
+    "external_model|track_b_shared_no_fga__met500_mich_2017__H0_v3Genomic_Ridge|delta_brier_vs_v4_raw": 0.00626,
+    "external_model|track_b_shared_no_fga__met500_mich_2017__H0_v3Genomic_Ridge|wilc_p_vs_v4_raw": 0.744097,
+    "external_model|track_b_shared_no_fga__met500_mich_2017__H0_v3Genomic_Ridge|delta_brier_vs_base_simple": 0.007814,
+    "external_model|track_b_shared_no_fga__met500_mich_2017__H0_v3Genomic_Ridge|wilc_p_vs_base_simple": 0.62027,
+    "external_model|track_b_shared_no_fga__met500_mich_2017__Base_Simple|brier": 0.699156,
+    "external_model|track_b_shared_no_fga__met500_mich_2017__Base_Simple|log_loss": 1.400648,
+    "external_model|track_b_shared_no_fga__met500_mich_2017__Base_Simple|macro_auroc": 0.735802,
+    "external_model|track_b_shared_no_fga__met500_mich_2017__Base_Simple|delta_brier_vs_h0": -0.007814,
+    "external_model|track_b_shared_no_fga__met500_mich_2017__Base_Simple|wilc_p_vs_h0": 0.62027,
+    "external_model|track_b_shared_no_fga__met500_mich_2017__Base_Simple|delta_brier_vs_v4_raw": -0.001554,
+    "external_model|track_b_shared_no_fga__met500_mich_2017__Base_Simple|wilc_p_vs_v4_raw": 0.765634,
+    "external_model|track_b_shared_no_fga__met500_mich_2017__v4_Raw|brier": 0.70071,
+    "external_model|track_b_shared_no_fga__met500_mich_2017__v4_Raw|log_loss": 1.404384,
+    "external_model|track_b_shared_no_fga__met500_mich_2017__v4_Raw|macro_auroc": 0.731276,
+    "external_model|track_b_shared_no_fga__met500_mich_2017__v4_Raw|delta_brier_vs_h0": -0.00626,
+    "external_model|track_b_shared_no_fga__met500_mich_2017__v4_Raw|wilc_p_vs_h0": 0.744097,
+    "external_model|track_b_shared_no_fga__met500_mich_2017__v4_Raw|delta_brier_vs_base_simple": 0.001554,
+    "external_model|track_b_shared_no_fga__met500_mich_2017__v4_Raw|wilc_p_vs_base_simple": 0.765634,
+    "external_model|track_b_shared_no_fga__met500_mich_2017__v4_Gated_Support_Mod|brier": 0.699052,
+    "external_model|track_b_shared_no_fga__met500_mich_2017__v4_Gated_Support_Mod|log_loss": 1.398198,
+    "external_model|track_b_shared_no_fga__met500_mich_2017__v4_Gated_Support_Mod|macro_auroc": 0.738441,
+    "external_model|track_b_shared_no_fga__met500_mich_2017__v4_Gated_Support_Mod|delta_brier_vs_h0": -0.007919,
+    "external_model|track_b_shared_no_fga__met500_mich_2017__v4_Gated_Support_Mod|wilc_p_vs_h0": 0.56329,
+    "external_model|track_b_shared_no_fga__met500_mich_2017__v4_Gated_Support_Mod|delta_brier_vs_v4_raw": -0.001658,
+    "external_model|track_b_shared_no_fga__met500_mich_2017__v4_Gated_Support_Mod|wilc_p_vs_v4_raw": 0.376069,
+    "external_model|track_b_shared_no_fga__met500_mich_2017__v4_Gated_Support_Mod|delta_brier_vs_base_simple": -0.000104,
+    "external_model|track_b_shared_no_fga__met500_mich_2017__v4_Gated_Support_Mod|wilc_p_vs_base_simple": 0.56238,
+    "external_model|track_b_shared_no_fga__met500_mich_2017__v4_Gated_Support_Cons|brier": 0.698898,
+    "external_model|track_b_shared_no_fga__met500_mich_2017__v4_Gated_Support_Cons|log_loss": 1.398783,
+    "external_model|track_b_shared_no_fga__met500_mich_2017__v4_Gated_Support_Cons|macro_auroc": 0.737136,
+    "external_model|track_b_shared_no_fga__met500_mich_2017__v4_Gated_Support_Cons|delta_brier_vs_h0": -0.008073,
+    "external_model|track_b_shared_no_fga__met500_mich_2017__v4_Gated_Support_Cons|wilc_p_vs_h0": 0.618485,
+    "external_model|track_b_shared_no_fga__met500_mich_2017__v4_Gated_Support_Cons|delta_brier_vs_v4_raw": -0.001812,
+    "external_model|track_b_shared_no_fga__met500_mich_2017__v4_Gated_Support_Cons|wilc_p_vs_v4_raw": 0.565342,
+    "external_model|track_b_shared_no_fga__met500_mich_2017__v4_Gated_Support_Cons|delta_brier_vs_base_simple": -0.000258,
+    "external_model|track_b_shared_no_fga__met500_mich_2017__v4_Gated_Support_Cons|wilc_p_vs_base_simple": 0.388918,
+    "external_model|track_b_shared_no_fga__met500_mich_2017__v4_Gated_Margin_Mod|brier": 0.697471,
+    "external_model|track_b_shared_no_fga__met500_mich_2017__v4_Gated_Margin_Mod|log_loss": 1.395915,
+    "external_model|track_b_shared_no_fga__met500_mich_2017__v4_Gated_Margin_Mod|macro_auroc": 0.737608,
+    "external_model|track_b_shared_no_fga__met500_mich_2017__v4_Gated_Margin_Mod|delta_brier_vs_h0": -0.009499,
+    "external_model|track_b_shared_no_fga__met500_mich_2017__v4_Gated_Margin_Mod|wilc_p_vs_h0": 0.265532,
+    "external_model|track_b_shared_no_fga__met500_mich_2017__v4_Gated_Margin_Mod|delta_brier_vs_v4_raw": -0.003239,
+    "external_model|track_b_shared_no_fga__met500_mich_2017__v4_Gated_Margin_Mod|wilc_p_vs_v4_raw": 0.260567,
+    "external_model|track_b_shared_no_fga__met500_mich_2017__v4_Gated_Margin_Mod|delta_brier_vs_base_simple": -0.001685,
+    "external_model|track_b_shared_no_fga__met500_mich_2017__v4_Gated_Margin_Mod|wilc_p_vs_base_simple": 0.440535,
+    "null2_summary|track_b_shared_no_fga__met500_mich_2017__v4_Raw|null_brier_mean": 0.701402,
+    "null2_summary|track_b_shared_no_fga__met500_mich_2017__v4_Raw|null_brier_sd": 0.002919,
+    "null2_summary|track_b_shared_no_fga__met500_mich_2017__v4_Raw|empirical_p_brier": 0.383085,
+    "null2_summary|track_b_shared_no_fga__met500_mich_2017__v4_Raw|wilc_p_vs_null2_mean": 0.703512,
+    "null2_summary|track_b_shared_no_fga__met500_mich_2017__v4_Raw|delta_excess_over_null2": -0.000692,
+    "null2_summary|track_b_shared_no_fga__met500_mich_2017__v4_Raw|null2_share_pct_03_2": 88.947634,
+    "null2_summary|track_b_shared_no_fga__met500_mich_2017__v4_Gated_Support_Mod|null_brier_mean": 0.700019,
+    "null2_summary|track_b_shared_no_fga__met500_mich_2017__v4_Gated_Support_Mod|null_brier_sd": 0.001848,
+    "null2_summary|track_b_shared_no_fga__met500_mich_2017__v4_Gated_Support_Mod|empirical_p_brier": 0.328358,
+    "null2_summary|track_b_shared_no_fga__met500_mich_2017__v4_Gated_Support_Mod|wilc_p_vs_null2_mean": 0.393236,
+    "null2_summary|track_b_shared_no_fga__met500_mich_2017__v4_Gated_Support_Mod|delta_excess_over_null2": -0.000967,
+    "null2_summary|track_b_shared_no_fga__met500_mich_2017__v4_Gated_Support_Mod|null2_share_pct_03_2": 87.789659,
+    "external_model|track_b_shared_no_fga__pog570_bcgsc_2020__H0_v3Genomic_Ridge|brier": 0.59823,
+    "external_model|track_b_shared_no_fga__pog570_bcgsc_2020__H0_v3Genomic_Ridge|log_loss": 1.23178,
+    "external_model|track_b_shared_no_fga__pog570_bcgsc_2020__H0_v3Genomic_Ridge|macro_auroc": 0.728449,
+    "external_model|track_b_shared_no_fga__pog570_bcgsc_2020__H0_v3Genomic_Ridge|delta_brier_vs_v4_raw": -0.011427,
+    "external_model|track_b_shared_no_fga__pog570_bcgsc_2020__H0_v3Genomic_Ridge|wilc_p_vs_v4_raw": 0.167963,
+    "external_model|track_b_shared_no_fga__pog570_bcgsc_2020__H0_v3Genomic_Ridge|delta_brier_vs_base_simple": 0.007439,
+    "external_model|track_b_shared_no_fga__pog570_bcgsc_2020__H0_v3Genomic_Ridge|wilc_p_vs_base_simple": 0.107019,
+    "external_model|track_b_shared_no_fga__pog570_bcgsc_2020__Base_Simple|brier": 0.590791,
+    "external_model|track_b_shared_no_fga__pog570_bcgsc_2020__Base_Simple|log_loss": 1.195625,
+    "external_model|track_b_shared_no_fga__pog570_bcgsc_2020__Base_Simple|macro_auroc": 0.730525,
+    "external_model|track_b_shared_no_fga__pog570_bcgsc_2020__Base_Simple|delta_brier_vs_h0": -0.007439,
+    "external_model|track_b_shared_no_fga__pog570_bcgsc_2020__Base_Simple|wilc_p_vs_h0": 0.107019,
+    "external_model|track_b_shared_no_fga__pog570_bcgsc_2020__Base_Simple|delta_brier_vs_v4_raw": -0.018865,
+    "external_model|track_b_shared_no_fga__pog570_bcgsc_2020__Base_Simple|wilc_p_vs_v4_raw": 0.002136,
+    "external_model|track_b_shared_no_fga__pog570_bcgsc_2020__v4_Raw|brier": 0.609657,
+    "external_model|track_b_shared_no_fga__pog570_bcgsc_2020__v4_Raw|log_loss": 1.214645,
+    "external_model|track_b_shared_no_fga__pog570_bcgsc_2020__v4_Raw|macro_auroc": 0.717564,
+    "external_model|track_b_shared_no_fga__pog570_bcgsc_2020__v4_Raw|delta_brier_vs_h0": 0.011427,
+    "external_model|track_b_shared_no_fga__pog570_bcgsc_2020__v4_Raw|wilc_p_vs_h0": 0.167963,
+    "external_model|track_b_shared_no_fga__pog570_bcgsc_2020__v4_Raw|delta_brier_vs_base_simple": 0.018865,
+    "external_model|track_b_shared_no_fga__pog570_bcgsc_2020__v4_Raw|wilc_p_vs_base_simple": 0.002136,
+    "external_model|track_b_shared_no_fga__pog570_bcgsc_2020__v4_Gated_Support_Mod|brier": 0.599494,
+    "external_model|track_b_shared_no_fga__pog570_bcgsc_2020__v4_Gated_Support_Mod|log_loss": 1.204756,
+    "external_model|track_b_shared_no_fga__pog570_bcgsc_2020__v4_Gated_Support_Mod|macro_auroc": 0.724172,
+    "external_model|track_b_shared_no_fga__pog570_bcgsc_2020__v4_Gated_Support_Mod|delta_brier_vs_h0": 0.001264,
+    "external_model|track_b_shared_no_fga__pog570_bcgsc_2020__v4_Gated_Support_Mod|wilc_p_vs_h0": 0.657258,
+    "external_model|track_b_shared_no_fga__pog570_bcgsc_2020__v4_Gated_Support_Mod|delta_brier_vs_v4_raw": -0.010163,
+    "external_model|track_b_shared_no_fga__pog570_bcgsc_2020__v4_Gated_Support_Mod|wilc_p_vs_v4_raw": 0.000298,
+    "external_model|track_b_shared_no_fga__pog570_bcgsc_2020__v4_Gated_Support_Mod|delta_brier_vs_base_simple": 0.008703,
+    "external_model|track_b_shared_no_fga__pog570_bcgsc_2020__v4_Gated_Support_Mod|wilc_p_vs_base_simple": 0.023708,
+    "external_model|track_b_shared_no_fga__pog570_bcgsc_2020__v4_Gated_Support_Cons|brier": 0.594763,
+    "external_model|track_b_shared_no_fga__pog570_bcgsc_2020__v4_Gated_Support_Cons|log_loss": 1.199325,
+    "external_model|track_b_shared_no_fga__pog570_bcgsc_2020__v4_Gated_Support_Cons|macro_auroc": 0.729463,
+    "external_model|track_b_shared_no_fga__pog570_bcgsc_2020__v4_Gated_Support_Cons|delta_brier_vs_h0": -0.003466,
+    "external_model|track_b_shared_no_fga__pog570_bcgsc_2020__v4_Gated_Support_Cons|wilc_p_vs_h0": 0.682518,
+    "external_model|track_b_shared_no_fga__pog570_bcgsc_2020__v4_Gated_Support_Cons|delta_brier_vs_v4_raw": -0.014893,
+    "external_model|track_b_shared_no_fga__pog570_bcgsc_2020__v4_Gated_Support_Cons|wilc_p_vs_v4_raw": 0.000697,
+    "external_model|track_b_shared_no_fga__pog570_bcgsc_2020__v4_Gated_Support_Cons|delta_brier_vs_base_simple": 0.003972,
+    "external_model|track_b_shared_no_fga__pog570_bcgsc_2020__v4_Gated_Support_Cons|wilc_p_vs_base_simple": 0.067599,
+    "external_model|track_b_shared_no_fga__pog570_bcgsc_2020__v4_Gated_Margin_Mod|brier": 0.597555,
+    "external_model|track_b_shared_no_fga__pog570_bcgsc_2020__v4_Gated_Margin_Mod|log_loss": 1.199308,
+    "external_model|track_b_shared_no_fga__pog570_bcgsc_2020__v4_Gated_Margin_Mod|macro_auroc": 0.730647,
+    "external_model|track_b_shared_no_fga__pog570_bcgsc_2020__v4_Gated_Margin_Mod|delta_brier_vs_h0": -0.000675,
+    "external_model|track_b_shared_no_fga__pog570_bcgsc_2020__v4_Gated_Margin_Mod|wilc_p_vs_h0": 0.767796,
+    "external_model|track_b_shared_no_fga__pog570_bcgsc_2020__v4_Gated_Margin_Mod|delta_brier_vs_v4_raw": -0.012102,
+    "external_model|track_b_shared_no_fga__pog570_bcgsc_2020__v4_Gated_Margin_Mod|wilc_p_vs_v4_raw": 6.7426e-05,
+    "external_model|track_b_shared_no_fga__pog570_bcgsc_2020__v4_Gated_Margin_Mod|delta_brier_vs_base_simple": 0.006764,
+    "external_model|track_b_shared_no_fga__pog570_bcgsc_2020__v4_Gated_Margin_Mod|wilc_p_vs_base_simple": 0.047749,
+    "null2_summary|track_b_shared_no_fga__pog570_bcgsc_2020__v4_Raw|null_brier_mean": 0.60764,
+    "null2_summary|track_b_shared_no_fga__pog570_bcgsc_2020__v4_Raw|null_brier_sd": 0.003129,
+    "null2_summary|track_b_shared_no_fga__pog570_bcgsc_2020__v4_Raw|empirical_p_brier": 0.676617,
+    "null2_summary|track_b_shared_no_fga__pog570_bcgsc_2020__v4_Raw|wilc_p_vs_null2_mean": 0.753765,
+    "null2_summary|track_b_shared_no_fga__pog570_bcgsc_2020__v4_Raw|delta_excess_over_null2": 0.002017,
+    "null2_summary|track_b_shared_no_fga__pog570_bcgsc_2020__v4_Raw|null2_share_pct_03_2": 82.349168,
+    "null2_summary|track_b_shared_no_fga__pog570_bcgsc_2020__v4_Gated_Support_Mod|null_brier_mean": 0.598113,
+    "null2_summary|track_b_shared_no_fga__pog570_bcgsc_2020__v4_Gated_Support_Mod|null_brier_sd": 0.00193,
+    "null2_summary|track_b_shared_no_fga__pog570_bcgsc_2020__v4_Gated_Support_Mod|empirical_p_brier": 0.681592,
+    "null2_summary|track_b_shared_no_fga__pog570_bcgsc_2020__v4_Gated_Support_Mod|wilc_p_vs_null2_mean": 0.973568,
+    "null2_summary|track_b_shared_no_fga__pog570_bcgsc_2020__v4_Gated_Support_Mod|delta_excess_over_null2": 0.001381,
+    "null2_summary|track_b_shared_no_fga__pog570_bcgsc_2020__v4_Gated_Support_Mod|null2_share_pct_03_2": -9.218804,
+    "external_model|track_b_shared_no_fga__prad_su2c_2019__H0_v3Genomic_Ridge|brier": 0.656147,
+    "external_model|track_b_shared_no_fga__prad_su2c_2019__H0_v3Genomic_Ridge|log_loss": 1.197473,
+    "external_model|track_b_shared_no_fga__prad_su2c_2019__H0_v3Genomic_Ridge|macro_auroc": 0.542691,
+    "external_model|track_b_shared_no_fga__prad_su2c_2019__H0_v3Genomic_Ridge|delta_brier_vs_v4_raw": 0.002212,
+    "external_model|track_b_shared_no_fga__prad_su2c_2019__H0_v3Genomic_Ridge|wilc_p_vs_v4_raw": 0.59151,
+    "external_model|track_b_shared_no_fga__prad_su2c_2019__H0_v3Genomic_Ridge|delta_brier_vs_base_simple": 0.000176,
+    "external_model|track_b_shared_no_fga__prad_su2c_2019__H0_v3Genomic_Ridge|wilc_p_vs_base_simple": 0.312107,
+    "external_model|track_b_shared_no_fga__prad_su2c_2019__Base_Simple|brier": 0.655971,
+    "external_model|track_b_shared_no_fga__prad_su2c_2019__Base_Simple|log_loss": 1.199303,
+    "external_model|track_b_shared_no_fga__prad_su2c_2019__Base_Simple|macro_auroc": 0.5,
+    "external_model|track_b_shared_no_fga__prad_su2c_2019__Base_Simple|delta_brier_vs_h0": -0.000176,
+    "external_model|track_b_shared_no_fga__prad_su2c_2019__Base_Simple|wilc_p_vs_h0": 0.312107,
+    "external_model|track_b_shared_no_fga__prad_su2c_2019__Base_Simple|delta_brier_vs_v4_raw": 0.002036,
+    "external_model|track_b_shared_no_fga__prad_su2c_2019__Base_Simple|wilc_p_vs_v4_raw": 0.26579,
+    "external_model|track_b_shared_no_fga__prad_su2c_2019__v4_Raw|brier": 0.653935,
+    "external_model|track_b_shared_no_fga__prad_su2c_2019__v4_Raw|log_loss": 1.197732,
+    "external_model|track_b_shared_no_fga__prad_su2c_2019__v4_Raw|macro_auroc": 0.625154,
+    "external_model|track_b_shared_no_fga__prad_su2c_2019__v4_Raw|delta_brier_vs_h0": -0.002212,
+    "external_model|track_b_shared_no_fga__prad_su2c_2019__v4_Raw|wilc_p_vs_h0": 0.59151,
+    "external_model|track_b_shared_no_fga__prad_su2c_2019__v4_Raw|delta_brier_vs_base_simple": -0.002036,
+    "external_model|track_b_shared_no_fga__prad_su2c_2019__v4_Raw|wilc_p_vs_base_simple": 0.26579,
+    "external_model|track_b_shared_no_fga__prad_su2c_2019__v4_Gated_Support_Mod|brier": 0.652976,
+    "external_model|track_b_shared_no_fga__prad_su2c_2019__v4_Gated_Support_Mod|log_loss": 1.195725,
+    "external_model|track_b_shared_no_fga__prad_su2c_2019__v4_Gated_Support_Mod|macro_auroc": 0.601043,
+    "external_model|track_b_shared_no_fga__prad_su2c_2019__v4_Gated_Support_Mod|delta_brier_vs_h0": -0.003171,
+    "external_model|track_b_shared_no_fga__prad_su2c_2019__v4_Gated_Support_Mod|wilc_p_vs_h0": 0.361029,
+    "external_model|track_b_shared_no_fga__prad_su2c_2019__v4_Gated_Support_Mod|delta_brier_vs_v4_raw": -0.000958,
+    "external_model|track_b_shared_no_fga__prad_su2c_2019__v4_Gated_Support_Mod|wilc_p_vs_v4_raw": 0.733857,
+    "external_model|track_b_shared_no_fga__prad_su2c_2019__v4_Gated_Support_Mod|delta_brier_vs_base_simple": -0.002995,
+    "external_model|track_b_shared_no_fga__prad_su2c_2019__v4_Gated_Support_Mod|wilc_p_vs_base_simple": 0.10414,
+    "external_model|track_b_shared_no_fga__prad_su2c_2019__v4_Gated_Support_Cons|brier": 0.653773,
+    "external_model|track_b_shared_no_fga__prad_su2c_2019__v4_Gated_Support_Cons|log_loss": 1.196664,
+    "external_model|track_b_shared_no_fga__prad_su2c_2019__v4_Gated_Support_Cons|macro_auroc": 0.583611,
+    "external_model|track_b_shared_no_fga__prad_su2c_2019__v4_Gated_Support_Cons|delta_brier_vs_h0": -0.002374,
+    "external_model|track_b_shared_no_fga__prad_su2c_2019__v4_Gated_Support_Cons|wilc_p_vs_h0": 0.49447,
+    "external_model|track_b_shared_no_fga__prad_su2c_2019__v4_Gated_Support_Cons|delta_brier_vs_v4_raw": -0.000162,
+    "external_model|track_b_shared_no_fga__prad_su2c_2019__v4_Gated_Support_Cons|wilc_p_vs_v4_raw": 0.431519,
+    "external_model|track_b_shared_no_fga__prad_su2c_2019__v4_Gated_Support_Cons|delta_brier_vs_base_simple": -0.002198,
+    "external_model|track_b_shared_no_fga__prad_su2c_2019__v4_Gated_Support_Cons|wilc_p_vs_base_simple": 0.050097,
+    "external_model|track_b_shared_no_fga__prad_su2c_2019__v4_Gated_Margin_Mod|brier": 0.652897,
+    "external_model|track_b_shared_no_fga__prad_su2c_2019__v4_Gated_Margin_Mod|log_loss": 1.194938,
+    "external_model|track_b_shared_no_fga__prad_su2c_2019__v4_Gated_Margin_Mod|macro_auroc": 0.631714,
+    "external_model|track_b_shared_no_fga__prad_su2c_2019__v4_Gated_Margin_Mod|delta_brier_vs_h0": -0.00325,
+    "external_model|track_b_shared_no_fga__prad_su2c_2019__v4_Gated_Margin_Mod|wilc_p_vs_h0": 0.25146,
+    "external_model|track_b_shared_no_fga__prad_su2c_2019__v4_Gated_Margin_Mod|delta_brier_vs_v4_raw": -0.001038,
+    "external_model|track_b_shared_no_fga__prad_su2c_2019__v4_Gated_Margin_Mod|wilc_p_vs_v4_raw": 0.868987,
+    "external_model|track_b_shared_no_fga__prad_su2c_2019__v4_Gated_Margin_Mod|delta_brier_vs_base_simple": -0.003075,
+    "external_model|track_b_shared_no_fga__prad_su2c_2019__v4_Gated_Margin_Mod|wilc_p_vs_base_simple": 0.068492,
+    "null2_summary|track_b_shared_no_fga__prad_su2c_2019__v4_Raw|null_brier_mean": 0.658574,
+    "null2_summary|track_b_shared_no_fga__prad_su2c_2019__v4_Raw|null_brier_sd": 0.002069,
+    "null2_summary|track_b_shared_no_fga__prad_su2c_2019__v4_Raw|empirical_p_brier": 0.00995,
+    "null2_summary|track_b_shared_no_fga__prad_su2c_2019__v4_Raw|wilc_p_vs_null2_mean": 0.887464,
+    "null2_summary|track_b_shared_no_fga__prad_su2c_2019__v4_Raw|delta_excess_over_null2": -0.004639,
+    "null2_summary|track_b_shared_no_fga__prad_su2c_2019__v4_Raw|null2_share_pct_03_2": -109.690531,
+    "null2_summary|track_b_shared_no_fga__prad_su2c_2019__v4_Gated_Support_Mod|null_brier_mean": 0.656161,
+    "null2_summary|track_b_shared_no_fga__prad_su2c_2019__v4_Gated_Support_Mod|null_brier_sd": 0.00129,
+    "null2_summary|track_b_shared_no_fga__prad_su2c_2019__v4_Gated_Support_Mod|empirical_p_brier": 0.004975,
+    "null2_summary|track_b_shared_no_fga__prad_su2c_2019__v4_Gated_Support_Mod|wilc_p_vs_null2_mean": 0.864649,
+    "null2_summary|track_b_shared_no_fga__prad_su2c_2019__v4_Gated_Support_Mod|delta_excess_over_null2": -0.003185,
+    "null2_summary|track_b_shared_no_fga__prad_su2c_2019__v4_Gated_Support_Mod|null2_share_pct_03_2": -0.449534,
+    "external_model|track_b_shared_no_fga__pooled_3inst_non_msk__H0_v3Genomic_Ridge|brier": 0.654652,
+    "external_model|track_b_shared_no_fga__pooled_3inst_non_msk__H0_v3Genomic_Ridge|log_loss": 1.321236,
+    "external_model|track_b_shared_no_fga__pooled_3inst_non_msk__H0_v3Genomic_Ridge|macro_auroc": 0.74026,
+    "external_model|track_b_shared_no_fga__pooled_3inst_non_msk__H0_v3Genomic_Ridge|delta_brier_vs_v4_raw": -0.000761,
+    "external_model|track_b_shared_no_fga__pooled_3inst_non_msk__H0_v3Genomic_Ridge|wilc_p_vs_v4_raw": 0.741334,
+    "external_model|track_b_shared_no_fga__pooled_3inst_non_msk__H0_v3Genomic_Ridge|delta_brier_vs_base_simple": 0.005,
+    "external_model|track_b_shared_no_fga__pooled_3inst_non_msk__H0_v3Genomic_Ridge|wilc_p_vs_base_simple": 0.386956,
+    "external_model|track_b_shared_no_fga__pooled_3inst_non_msk__Base_Simple|brier": 0.649652,
+    "external_model|track_b_shared_no_fga__pooled_3inst_non_msk__Base_Simple|log_loss": 1.264761,
+    "external_model|track_b_shared_no_fga__pooled_3inst_non_msk__Base_Simple|macro_auroc": 0.761611,
+    "external_model|track_b_shared_no_fga__pooled_3inst_non_msk__Base_Simple|delta_brier_vs_h0": -0.005,
+    "external_model|track_b_shared_no_fga__pooled_3inst_non_msk__Base_Simple|wilc_p_vs_h0": 0.386956,
+    "external_model|track_b_shared_no_fga__pooled_3inst_non_msk__Base_Simple|delta_brier_vs_v4_raw": -0.00576,
+    "external_model|track_b_shared_no_fga__pooled_3inst_non_msk__Base_Simple|wilc_p_vs_v4_raw": 0.104746,
+    "external_model|track_b_shared_no_fga__pooled_3inst_non_msk__v4_Raw|brier": 0.655412,
+    "external_model|track_b_shared_no_fga__pooled_3inst_non_msk__v4_Raw|log_loss": 1.271457,
+    "external_model|track_b_shared_no_fga__pooled_3inst_non_msk__v4_Raw|macro_auroc": 0.761076,
+    "external_model|track_b_shared_no_fga__pooled_3inst_non_msk__v4_Raw|delta_brier_vs_h0": 0.000761,
+    "external_model|track_b_shared_no_fga__pooled_3inst_non_msk__v4_Raw|wilc_p_vs_h0": 0.741334,
+    "external_model|track_b_shared_no_fga__pooled_3inst_non_msk__v4_Raw|delta_brier_vs_base_simple": 0.00576,
+    "external_model|track_b_shared_no_fga__pooled_3inst_non_msk__v4_Raw|wilc_p_vs_base_simple": 0.104746,
+    "external_model|track_b_shared_no_fga__pooled_3inst_non_msk__v4_Gated_Support_Mod|brier": 0.651312,
+    "external_model|track_b_shared_no_fga__pooled_3inst_non_msk__v4_Gated_Support_Mod|log_loss": 1.265575,
+    "external_model|track_b_shared_no_fga__pooled_3inst_non_msk__v4_Gated_Support_Mod|macro_auroc": 0.76604,
+    "external_model|track_b_shared_no_fga__pooled_3inst_non_msk__v4_Gated_Support_Mod|delta_brier_vs_h0": -0.00334,
+    "external_model|track_b_shared_no_fga__pooled_3inst_non_msk__v4_Gated_Support_Mod|wilc_p_vs_h0": 0.599426,
+    "external_model|track_b_shared_no_fga__pooled_3inst_non_msk__v4_Gated_Support_Mod|delta_brier_vs_v4_raw": -0.0041,
+    "external_model|track_b_shared_no_fga__pooled_3inst_non_msk__v4_Gated_Support_Mod|wilc_p_vs_v4_raw": 0.005526,
+    "external_model|track_b_shared_no_fga__pooled_3inst_non_msk__v4_Gated_Support_Mod|delta_brier_vs_base_simple": 0.00166,
+    "external_model|track_b_shared_no_fga__pooled_3inst_non_msk__v4_Gated_Support_Mod|wilc_p_vs_base_simple": 0.828572,
+    "external_model|track_b_shared_no_fga__pooled_3inst_non_msk__v4_Gated_Support_Cons|brier": 0.650047,
+    "external_model|track_b_shared_no_fga__pooled_3inst_non_msk__v4_Gated_Support_Cons|log_loss": 1.264383,
+    "external_model|track_b_shared_no_fga__pooled_3inst_non_msk__v4_Gated_Support_Cons|macro_auroc": 0.765857,
+    "external_model|track_b_shared_no_fga__pooled_3inst_non_msk__v4_Gated_Support_Cons|delta_brier_vs_h0": -0.004605,
+    "external_model|track_b_shared_no_fga__pooled_3inst_non_msk__v4_Gated_Support_Cons|wilc_p_vs_h0": 0.368648,
+    "external_model|track_b_shared_no_fga__pooled_3inst_non_msk__v4_Gated_Support_Cons|delta_brier_vs_v4_raw": -0.005366,
+    "external_model|track_b_shared_no_fga__pooled_3inst_non_msk__v4_Gated_Support_Cons|wilc_p_vs_v4_raw": 0.027172,
+    "external_model|track_b_shared_no_fga__pooled_3inst_non_msk__v4_Gated_Support_Cons|delta_brier_vs_base_simple": 0.000395,
+    "external_model|track_b_shared_no_fga__pooled_3inst_non_msk__v4_Gated_Support_Cons|wilc_p_vs_base_simple": 0.686896,
+    "external_model|track_b_shared_no_fga__pooled_3inst_non_msk__v4_Gated_Margin_Mod|brier": 0.650148,
+    "external_model|track_b_shared_no_fga__pooled_3inst_non_msk__v4_Gated_Margin_Mod|log_loss": 1.26282,
+    "external_model|track_b_shared_no_fga__pooled_3inst_non_msk__v4_Gated_Margin_Mod|macro_auroc": 0.767512,
+    "external_model|track_b_shared_no_fga__pooled_3inst_non_msk__v4_Gated_Margin_Mod|delta_brier_vs_h0": -0.004504,
+    "external_model|track_b_shared_no_fga__pooled_3inst_non_msk__v4_Gated_Margin_Mod|wilc_p_vs_h0": 0.143543,
+    "external_model|track_b_shared_no_fga__pooled_3inst_non_msk__v4_Gated_Margin_Mod|delta_brier_vs_v4_raw": -0.005264,
+    "external_model|track_b_shared_no_fga__pooled_3inst_non_msk__v4_Gated_Margin_Mod|wilc_p_vs_v4_raw": 0.001704,
+    "external_model|track_b_shared_no_fga__pooled_3inst_non_msk__v4_Gated_Margin_Mod|delta_brier_vs_base_simple": 0.000496,
+    "external_model|track_b_shared_no_fga__pooled_3inst_non_msk__v4_Gated_Margin_Mod|wilc_p_vs_base_simple": 0.90999,
+    "null2_summary|track_b_shared_no_fga__pooled_3inst_non_msk__v4_Raw|null_brier_mean": 0.656641,
+    "null2_summary|track_b_shared_no_fga__pooled_3inst_non_msk__v4_Raw|null_brier_sd": 0.001859,
+    "null2_summary|track_b_shared_no_fga__pooled_3inst_non_msk__v4_Raw|empirical_p_brier": 0.298507,
+    "null2_summary|track_b_shared_no_fga__pooled_3inst_non_msk__v4_Raw|wilc_p_vs_null2_mean": 0.872708,
+    "null2_summary|track_b_shared_no_fga__pooled_3inst_non_msk__v4_Raw|delta_excess_over_null2": -0.001229,
+    "null2_summary|track_b_shared_no_fga__pooled_3inst_non_msk__v4_Raw|null2_share_pct_03_2": 261.555139,
+    "null2_summary|track_b_shared_no_fga__pooled_3inst_non_msk__v4_Gated_Support_Mod|null_brier_mean": 0.65232,
+    "null2_summary|track_b_shared_no_fga__pooled_3inst_non_msk__v4_Gated_Support_Mod|null_brier_sd": 0.001226,
+    "null2_summary|track_b_shared_no_fga__pooled_3inst_non_msk__v4_Gated_Support_Mod|empirical_p_brier": 0.248756,
+    "null2_summary|track_b_shared_no_fga__pooled_3inst_non_msk__v4_Gated_Support_Mod|wilc_p_vs_null2_mean": 0.567285,
+    "null2_summary|track_b_shared_no_fga__pooled_3inst_non_msk__v4_Gated_Support_Mod|delta_excess_over_null2": -0.001008,
+    "null2_summary|track_b_shared_no_fga__pooled_3inst_non_msk__v4_Gated_Support_Mod|null2_share_pct_03_2": 69.829659,
+    "bh_fdr|track_a_full_fga__met500_mich_2017__gated_vs_h0_wilc|raw_p": 0.612789,
+    "bh_fdr|track_a_full_fga__met500_mich_2017__gated_vs_h0_wilc|q_bh_16": 0.720965,
+    "bh_fdr|track_a_full_fga__met500_mich_2017__gated_vs_h0_wilc|q_bh_32": 0.778962,
+    "bh_fdr|track_a_full_fga__met500_mich_2017__gated_vs_raw_wilc|raw_p": 0.043611,
+    "bh_fdr|track_a_full_fga__met500_mich_2017__gated_vs_raw_wilc|q_bh_16": 0.174446,
+    "bh_fdr|track_a_full_fga__met500_mich_2017__gated_vs_raw_wilc|q_bh_32": 0.199367,
+    "bh_fdr|track_a_full_fga__met500_mich_2017__gated_vs_null2_emp|raw_p": 0.432836,
+    "bh_fdr|track_a_full_fga__met500_mich_2017__gated_vs_null2_emp|q_bh_16": 0.692537,
+    "bh_fdr|track_a_full_fga__met500_mich_2017__gated_vs_null2_emp|q_bh_32": 0.769486,
+    "bh_fdr|track_a_full_fga__met500_mich_2017__gated_vs_null2_wilc|raw_p": 0.649655,
+    "bh_fdr|track_a_full_fga__met500_mich_2017__gated_vs_null2_wilc|q_bh_16": 0.720965,
+    "bh_fdr|track_a_full_fga__met500_mich_2017__gated_vs_null2_wilc|q_bh_32": 0.778962,
+    "bh_fdr|track_a_full_fga__pog570_bcgsc_2020__gated_vs_h0_wilc|raw_p": 0.171839,
+    "bh_fdr|track_a_full_fga__pog570_bcgsc_2020__gated_vs_h0_wilc|q_bh_16": 0.392774,
+    "bh_fdr|track_a_full_fga__pog570_bcgsc_2020__gated_vs_h0_wilc|q_bh_32": 0.549884,
+    "bh_fdr|track_a_full_fga__pog570_bcgsc_2020__gated_vs_raw_wilc|raw_p": 8.2052e-11,
+    "bh_fdr|track_a_full_fga__pog570_bcgsc_2020__gated_vs_raw_wilc|q_bh_16": 6.5641e-10,
+    "bh_fdr|track_a_full_fga__pog570_bcgsc_2020__gated_vs_raw_wilc|q_bh_32": 1.3128e-09,
+    "bh_fdr|track_a_full_fga__pog570_bcgsc_2020__gated_vs_null2_emp|raw_p": 0.338308,
+    "bh_fdr|track_a_full_fga__pog570_bcgsc_2020__gated_vs_null2_emp|q_bh_16": 0.601437,
+    "bh_fdr|track_a_full_fga__pog570_bcgsc_2020__gated_vs_null2_emp|q_bh_32": 0.740208,
+    "bh_fdr|track_a_full_fga__pog570_bcgsc_2020__gated_vs_null2_wilc|raw_p": 0.526011,
+    "bh_fdr|track_a_full_fga__pog570_bcgsc_2020__gated_vs_null2_wilc|q_bh_16": 0.712529,
+    "bh_fdr|track_a_full_fga__pog570_bcgsc_2020__gated_vs_null2_wilc|q_bh_32": 0.778962,
+    "bh_fdr|track_a_full_fga__prad_su2c_2019__gated_vs_h0_wilc|raw_p": 0.15906,
+    "bh_fdr|track_a_full_fga__prad_su2c_2019__gated_vs_h0_wilc|q_bh_16": 0.392774,
+    "bh_fdr|track_a_full_fga__prad_su2c_2019__gated_vs_h0_wilc|q_bh_32": 0.549884,
+    "bh_fdr|track_a_full_fga__prad_su2c_2019__gated_vs_raw_wilc|raw_p": 0.001462,
+    "bh_fdr|track_a_full_fga__prad_su2c_2019__gated_vs_raw_wilc|q_bh_16": 0.007795,
+    "bh_fdr|track_a_full_fga__prad_su2c_2019__gated_vs_raw_wilc|q_bh_32": 0.011692,
+    "bh_fdr|track_a_full_fga__prad_su2c_2019__gated_vs_null2_emp|raw_p": 0.054726,
+    "bh_fdr|track_a_full_fga__prad_su2c_2019__gated_vs_null2_emp|q_bh_16": 0.175124,
+    "bh_fdr|track_a_full_fga__prad_su2c_2019__gated_vs_null2_emp|q_bh_32": 0.218905,
+    "bh_fdr|track_a_full_fga__prad_su2c_2019__gated_vs_null2_wilc|raw_p": 0.976908,
+    "bh_fdr|track_a_full_fga__prad_su2c_2019__gated_vs_null2_wilc|q_bh_16": 0.976908,
+    "bh_fdr|track_a_full_fga__prad_su2c_2019__gated_vs_null2_wilc|q_bh_32": 0.976908,
+    "bh_fdr|track_a_full_fga__pooled_3inst_non_msk__gated_vs_h0_wilc|raw_p": 0.675904,
+    "bh_fdr|track_a_full_fga__pooled_3inst_non_msk__gated_vs_h0_wilc|q_bh_16": 0.720965,
+    "bh_fdr|track_a_full_fga__pooled_3inst_non_msk__gated_vs_h0_wilc|q_bh_32": 0.778962,
+    "bh_fdr|track_a_full_fga__pooled_3inst_non_msk__gated_vs_raw_wilc|raw_p": 3.41e-11,
+    "bh_fdr|track_a_full_fga__pooled_3inst_non_msk__gated_vs_raw_wilc|q_bh_16": 5.456e-10,
+    "bh_fdr|track_a_full_fga__pooled_3inst_non_msk__gated_vs_raw_wilc|q_bh_32": 1.0912e-09,
+    "bh_fdr|track_a_full_fga__pooled_3inst_non_msk__gated_vs_null2_emp|raw_p": 0.199005,
+    "bh_fdr|track_a_full_fga__pooled_3inst_non_msk__gated_vs_null2_emp|q_bh_16": 0.39801,
+    "bh_fdr|track_a_full_fga__pooled_3inst_non_msk__gated_vs_null2_emp|q_bh_32": 0.578924,
+    "bh_fdr|track_a_full_fga__pooled_3inst_non_msk__gated_vs_null2_wilc|raw_p": 0.534396,
+    "bh_fdr|track_a_full_fga__pooled_3inst_non_msk__gated_vs_null2_wilc|q_bh_16": 0.712529,
+    "bh_fdr|track_a_full_fga__pooled_3inst_non_msk__gated_vs_null2_wilc|q_bh_32": 0.778962,
+    "bh_fdr|track_b_shared_no_fga__met500_mich_2017__gated_vs_h0_wilc|raw_p": 0.56329,
+    "bh_fdr|track_b_shared_no_fga__met500_mich_2017__gated_vs_h0_wilc|q_bh_16": 0.838693,
+    "bh_fdr|track_b_shared_no_fga__met500_mich_2017__gated_vs_h0_wilc|q_bh_32": 0.778962,
+    "bh_fdr|track_b_shared_no_fga__met500_mich_2017__gated_vs_raw_wilc|raw_p": 0.376069,
+    "bh_fdr|track_b_shared_no_fga__met500_mich_2017__gated_vs_raw_wilc|q_bh_16": 0.786471,
+    "bh_fdr|track_b_shared_no_fga__met500_mich_2017__gated_vs_raw_wilc|q_bh_32": 0.740208,
+    "bh_fdr|track_b_shared_no_fga__met500_mich_2017__gated_vs_null2_emp|raw_p": 0.328358,
+    "bh_fdr|track_b_shared_no_fga__met500_mich_2017__gated_vs_null2_emp|q_bh_16": 0.786471,
+    "bh_fdr|track_b_shared_no_fga__met500_mich_2017__gated_vs_null2_emp|q_bh_32": 0.740208,
+    "bh_fdr|track_b_shared_no_fga__met500_mich_2017__gated_vs_null2_wilc|raw_p": 0.393236,
+    "bh_fdr|track_b_shared_no_fga__met500_mich_2017__gated_vs_null2_wilc|q_bh_16": 0.786471,
+    "bh_fdr|track_b_shared_no_fga__met500_mich_2017__gated_vs_null2_wilc|q_bh_32": 0.740208,
+    "bh_fdr|track_b_shared_no_fga__pog570_bcgsc_2020__gated_vs_h0_wilc|raw_p": 0.657258,
+    "bh_fdr|track_b_shared_no_fga__pog570_bcgsc_2020__gated_vs_h0_wilc|q_bh_16": 0.838693,
+    "bh_fdr|track_b_shared_no_fga__pog570_bcgsc_2020__gated_vs_h0_wilc|q_bh_32": 0.778962,
+    "bh_fdr|track_b_shared_no_fga__pog570_bcgsc_2020__gated_vs_raw_wilc|raw_p": 0.000298,
+    "bh_fdr|track_b_shared_no_fga__pog570_bcgsc_2020__gated_vs_raw_wilc|q_bh_16": 0.004772,
+    "bh_fdr|track_b_shared_no_fga__pog570_bcgsc_2020__gated_vs_raw_wilc|q_bh_32": 0.003182,
+    "bh_fdr|track_b_shared_no_fga__pog570_bcgsc_2020__gated_vs_null2_emp|raw_p": 0.681592,
+    "bh_fdr|track_b_shared_no_fga__pog570_bcgsc_2020__gated_vs_null2_emp|q_bh_16": 0.838693,
+    "bh_fdr|track_b_shared_no_fga__pog570_bcgsc_2020__gated_vs_null2_emp|q_bh_32": 0.778962,
+    "bh_fdr|track_b_shared_no_fga__pog570_bcgsc_2020__gated_vs_null2_wilc|raw_p": 0.973568,
+    "bh_fdr|track_b_shared_no_fga__pog570_bcgsc_2020__gated_vs_null2_wilc|q_bh_16": 0.973568,
+    "bh_fdr|track_b_shared_no_fga__pog570_bcgsc_2020__gated_vs_null2_wilc|q_bh_32": 0.976908,
+    "bh_fdr|track_b_shared_no_fga__prad_su2c_2019__gated_vs_h0_wilc|raw_p": 0.361029,
+    "bh_fdr|track_b_shared_no_fga__prad_su2c_2019__gated_vs_h0_wilc|q_bh_16": 0.786471,
+    "bh_fdr|track_b_shared_no_fga__prad_su2c_2019__gated_vs_h0_wilc|q_bh_32": 0.740208,
+    "bh_fdr|track_b_shared_no_fga__prad_su2c_2019__gated_vs_raw_wilc|raw_p": 0.733857,
+    "bh_fdr|track_b_shared_no_fga__prad_su2c_2019__gated_vs_raw_wilc|q_bh_16": 0.838693,
+    "bh_fdr|track_b_shared_no_fga__prad_su2c_2019__gated_vs_raw_wilc|q_bh_32": 0.809773,
+    "bh_fdr|track_b_shared_no_fga__prad_su2c_2019__gated_vs_null2_emp|raw_p": 0.004975,
+    "bh_fdr|track_b_shared_no_fga__prad_su2c_2019__gated_vs_null2_emp|q_bh_16": 0.02947,
+    "bh_fdr|track_b_shared_no_fga__prad_su2c_2019__gated_vs_null2_emp|q_bh_32": 0.02947,
+    "bh_fdr|track_b_shared_no_fga__prad_su2c_2019__gated_vs_null2_wilc|raw_p": 0.864649,
+    "bh_fdr|track_b_shared_no_fga__prad_su2c_2019__gated_vs_null2_wilc|q_bh_16": 0.922292,
+    "bh_fdr|track_b_shared_no_fga__prad_su2c_2019__gated_vs_null2_wilc|q_bh_32": 0.922292,
+    "bh_fdr|track_b_shared_no_fga__pooled_3inst_non_msk__gated_vs_h0_wilc|raw_p": 0.599426,
+    "bh_fdr|track_b_shared_no_fga__pooled_3inst_non_msk__gated_vs_h0_wilc|q_bh_16": 0.838693,
+    "bh_fdr|track_b_shared_no_fga__pooled_3inst_non_msk__gated_vs_h0_wilc|q_bh_32": 0.778962,
+    "bh_fdr|track_b_shared_no_fga__pooled_3inst_non_msk__gated_vs_raw_wilc|raw_p": 0.005526,
+    "bh_fdr|track_b_shared_no_fga__pooled_3inst_non_msk__gated_vs_raw_wilc|q_bh_16": 0.02947,
+    "bh_fdr|track_b_shared_no_fga__pooled_3inst_non_msk__gated_vs_raw_wilc|q_bh_32": 0.02947,
+    "bh_fdr|track_b_shared_no_fga__pooled_3inst_non_msk__gated_vs_null2_emp|raw_p": 0.248756,
+    "bh_fdr|track_b_shared_no_fga__pooled_3inst_non_msk__gated_vs_null2_emp|q_bh_16": 0.786471,
+    "bh_fdr|track_b_shared_no_fga__pooled_3inst_non_msk__gated_vs_null2_emp|q_bh_32": 0.66335,
+    "bh_fdr|track_b_shared_no_fga__pooled_3inst_non_msk__gated_vs_null2_wilc|raw_p": 0.567285,
+    "bh_fdr|track_b_shared_no_fga__pooled_3inst_non_msk__gated_vs_null2_wilc|q_bh_16": 0.838693,
+    "bh_fdr|track_b_shared_no_fga__pooled_3inst_non_msk__gated_vs_null2_wilc|q_bh_32": 0.778962,
+    "pog570_fga_mean_sens|pog570_bcgsc_2020|fga_train_mean_value": 0.241685,
+    "pog570_fga_mean_sens|pog570_bcgsc_2020|H0_v3Genomic_Ridge_brier": 0.594608,
+    "pog570_fga_mean_sens|pog570_bcgsc_2020|Base_Simple_brier": 0.590791,
+    "pog570_fga_mean_sens|pog570_bcgsc_2020|v4_Raw_brier": 0.593596,
+    "pog570_fga_mean_sens|pog570_bcgsc_2020|v4_Gated_Support_Mod_brier": 0.594215
+  },
+  "library_warnings_captured": 0,
+  "library_warnings_list": [],
+  "builder_script_name": "build_d206.py",
+  "builder_script_sha256": "5bd1c2aa7a4bb2ce7d53eda29ca8fbec314f472b6579e0277630d46b6274c177",
+  "verifier_script_line_count": 61,
+  "verifier_script_sha256": "a7b7e18859f4eb942a08b04e2617b19e0985d6b70d59350190753c922c3e3c33",
+  "verifier_script": "#!/usr/bin/env python3\n\"\"\"Compact read-only verifier for Loop D206 (07-3 <=65 lines, 05-2 live check).\"\"\"\nimport argparse, json, math, urllib.request\nfrom collections import Counter\nfrom pathlib import Path\ntry:\n    from sim.ext_live_source_verifier import verify_source_totals, load_and_check_psv, check_numeric_pairs\nexcept Exception:\n    def verify_source_totals(exp, *, offline=False, timeout=30):\n        if offline: return len(exp), len(exp), f\"offline_receipt:{len(exp)}/{len(exp)}\"\n        for sid, n in exp.items():\n            req = urllib.request.Request(f\"https://www.cbioportal.org/api/studies/{sid}\", headers={\"Accept\": \"application/json\"})\n            assert int(json.loads(urllib.request.urlopen(req, timeout=timeout).read())[\"allSampleCount\"]) == int(n), sid\n        return len(exp), len(exp), f\"live_cbioportal:{len(exp)}/{len(exp)}\"\n    def load_and_check_psv(p, *, key_cols=None):\n        ls = [l for l in p.read_text(encoding=\"utf-8\").splitlines() if l.strip()]\n        h, rows, seen, np_, nc = ls[0].split(\"|\"), [], set(), 0, 0\n        for l in ls[1:]:\n            ps = l.split(\"|\"); assert len(ps) == len(h); r = dict(zip(h, ps))\n            assert all(v.strip().lower() not in {\"\", \"nan\", \"none\", \"null\", \"inf\", \"-inf\", \"<na>\"} for v in r.values())\n            if key_cols: k = tuple(r[c] for c in key_cols); assert k not in seen; seen.add(k)\n            nc += (r[\"is_control\"] == \"true\"); np_ += (r[\"is_control\"] == \"false\"); rows.append(r)\n        return rows, np_, nc\n    def check_numeric_pairs(pairs, tol=1e-5):\n        md = 0.0\n        for lbl, a, b in pairs:\n            assert math.isfinite(a) and math.isfinite(b) and abs(a - b) <= tol, f\"{lbl}: {a} vs {b}\"; md = max(md, abs(a - b))\n        return md\n\ndef verify(base: Path, offline: bool) -> int:\n    d = json.loads((base / \"ext_d206_orgagemma_v4_institution_external_audit_07_1.json\").read_text(encoding=\"utf-8\"))\n    rows, np_, nc = load_and_check_psv(base / \"ext_d206_orgagemma_v4_institution_external_audit_07_1_summary.psv\", key_cols=(\"section\", \"scope\", \"metric\"))\n    assert np_ == d[\"psv_summary\"][\"primary_rows\"] and nc == d[\"psv_summary\"][\"control_rows\"]\n    pmap = {(r[\"section\"], r[\"scope\"], r[\"metric\"]): float(r[\"value\"]) for r in rows if r[\"is_control\"] == \"false\"}\n    cd = {}\n    for r in rows:\n        if r[\"is_control\"] == \"true\": cd.setdefault((r[\"scope\"], r[\"metric\"].split(\"_\", 2)[-1]), []).append(float(r[\"value\"]))\n    pairs = [(f\"prim:{k}\", pmap[tuple(k.split(\"|\"))], v) for k, v in d[\"psv_primary_parity_map\"].items()]\n    for tk in (\"track_a_full_fga\", \"track_b_shared_no_fga\"):\n        for ck, cdata in d[tk][\"cohorts\"].items():\n            h0 = cdata[\"models\"][\"H0_v3Genomic_Ridge\"][\"brier\"]\n            for mk, nd in cdata[\"null2_matched_non_driver\"][\"models\"].items():\n                bl, al = cd[(f\"{tk}__{ck}__Null_2__{mk}\", \"brier\")], cd[(f\"{tk}__{ck}__Null_2__{mk}\", \"auroc\")]\n                assert len(bl) == 200 and len(al) == 200; bm, am = sum(bl) / 200.0, sum(al) / 200.0\n                hb = sum(1 for x in bl if x <= cdata[\"models\"][mk][\"brier\"] + 1e-12); ha = sum(1 for x in al if x >= cdata[\"models\"][mk][\"macro_auroc\"] - 1e-12)\n                assert hb == nd[\"hits_brier\"] and ha == nd[\"hits_auroc\"]; sh = cdata[\"null2_share_03_2\"][mk]\n                pairs += [(f\"{tk}/{ck}/{mk}/bm\", bm, nd[\"null_brier_mean\"]), (f\"{tk}/{ck}/{mk}/am\", am, nd[\"null_auroc_mean\"]),\n                          (f\"{tk}/{ck}/{mk}/epb\", (hb + 1) / 201.0, nd[\"empirical_p_brier\"]), (f\"{tk}/{ck}/{mk}/epa\", (ha + 1) / 201.0, nd[\"empirical_p_auroc\"]),\n                          (f\"{tk}/{ck}/{mk}/dt\", cdata[\"models\"][mk][\"brier\"] - h0, sh[\"delta_total_vs_h0\"]), (f\"{tk}/{ck}/{mk}/dn\", bm - h0, sh[\"delta_null2_vs_h0\"])]\n    md = check_numeric_pairs(pairs, tol=1e-5)\n    _, _, lmsg = verify_source_totals(d[\"live_source_recomputation_05_2\"][\"study_totals\"], offline=offline)\n    if not offline:\n        req = urllib.request.Request(\"https://www.cbioportal.org/api/studies/metastatic_solid_tumors_mich_2017/clinical-data/fetch?clinicalDataType=SAMPLE&pageSize=10000\",\n            data=json.dumps({\"attributeIds\": [\"BIOPSY_SITE\"]}).encode(), headers={\"Accept\": \"application/json\", \"Content-Type\": \"application/json\"})\n        cnt = Counter(r.get(\"value\", \"\") for r in json.loads(urllib.request.urlopen(req, timeout=45).read())); rc = d[\"live_source_recomputation_05_2\"]\n        assert cnt[\"Liver\"] == rc[\"met500_live_liver_samples\"] and cnt[\"Lymph Node\"] == rc[\"met500_live_ln_samples\"] and cnt[\"Lung\"] == rc[\"met500_live_lung_samples\"] and cnt[\"Bone\"] == rc[\"met500_live_bone_samples\"]\n        lmsg += f\"+met500_biopsy(Liver={cnt['Liver']},LN={cnt['Lymph Node']},Lung={cnt['Lung']},Bone={cnt['Bone']})\"\n    print(f\"VERIFIER: PASS | rows={len(rows)} (prim={np_}, ctrl={nc}) | pairs={len(pairs)} | max_diff={md:.2e} | {lmsg}\"); return 0\n\nif __name__ == \"__main__\":\n    ap = argparse.ArgumentParser(); ap.add_argument(\"results_dir\", nargs=\"?\", default=\"results\"); ap.add_argument(\"--offline\", action=\"store_true\"); raise SystemExit(verify(Path(ap.parse_args().results_dir), ap.parse_args().offline))\n",
+  "verifier_run_output_live": "VERIFIER: PASS | rows=7009 (prim=609, ctrl=6400) | pairs=705 | max_diff=4.16e-08 | live_cbioportal:5/5+met500_biopsy(Liver=132,LN=112,Lung=42,Bone=40)",
+  "verifier_run_output_offline": "VERIFIER: PASS | rows=7009 (prim=609, ctrl=6400) | pairs=705 | max_diff=4.16e-08 | offline_receipt:5/5",
+  "runtime_seconds": 127.32
+}

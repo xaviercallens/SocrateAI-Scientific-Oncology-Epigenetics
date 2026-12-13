@@ -1,0 +1,101 @@
+{
+ "header": {
+  "data_kind": "MODEL PREDICTION",
+  "note": "A prediction is never called an observation.",
+  "model_id": "google/cellgemma-e4b",
+  "model_commit": "6212145e0131d3744171739ea5232afc6aaa7c76",
+  "quantisation": "4-bit NF4, UNVERIFIED",
+  "date": "2026-12-04",
+  "stage": "controls",
+  "gate_file": "protocol/GATES-T4-CELLGEMMA-PHASE2.md",
+  "runner_sha256": "dd8b45cd31fcc0e29b3848f2052852dfe179a06df5a0333e45257d360fddf73a",
+  "grade": "E0 (writer-reported) until reproduced from the S7 manifest",
+  "operational_definitions": {
+   "fixed_at": "2026-12-04, at this runner's commit, before any output existed",
+   "status": "NOT in the S2 gate file. These are the runner's own operational definitions, needed to make the gate computable. A reviewer who disagrees with them must re-run, not re-score.",
+   "z": "The model names a set of genes. residual_vec is zero for every gene it does not name, so a standard deviation over all ~18k genes would be dominated by structural zeros. z is therefore computed over the named genes only: z_g = residual_g / (1.4826 * MAD(residual over named genes)). Fewer than 10 named genes: the row is uninformative, not cleared. MAD of exactly 0: the row is uninformative, not cleared.",
+   "clears_rival": "At least one named gene with |z| >= 2.0 AND |residual| >= 0.15. residual is the predicted expression minus the mean-shift baseline, which is the model's own baseline, not zero.",
+   "axis_delta": "The mean residual over the genes of a named set that the model actually named. Genes it did not name contribute nothing (they are not scored as zeros), and the count of scored genes is reported alongside the value."
+  },
+  "vram_free_mib_at_start": 14909,
+  "load": {
+   "ple_equivalence": {
+    "exact": true,
+    "max_abs_diff": 0.0,
+    "probe_shape": [
+     1,
+     7,
+     10752
+    ]
+   },
+   "embed_scale": 16.0,
+   "gpu_cap_mib": 9000
+  },
+  "placement_counts": {
+   "cpu": 1,
+   "0": 48
+  },
+  "lineage_check": {
+   "markers": {
+    "HBG1": 286,
+    "HBG2": 89
+   },
+   "pass": true
+  },
+  "vram_min_free_mib": 8365
+ },
+ "rows": [
+  {
+   "perturbation_id": "P2N_01",
+   "decoder": "k562",
+   "perturbation_text_head": "Gene knockdown: OR1A1\nOR1A1 functional GNAL\nOR1A1 functional PRKACG\nOR1A1 functional PRKACA\nOR1A1 functional PRKACB\nOR1A",
+   "n_named_up": 2031,
+   "n_named_down": 2013,
+   "n_named_in_vocab": 4044,
+   "mad_residual": 0.10262930393218994,
+   "max_abs_z": 11.937448501586914,
+   "max_abs_residual": 1.2251319885253906,
+   "clears_rival": true,
+   "uninformative_reason": null,
+   "axis_deltas": {
+    "proliferation": {
+     "n_in_set": 14,
+     "n_named_and_scored": 10,
+     "mean_residual": -0.25166329741477966,
+     "genes_scored": [
+      "MKI67",
+      "PCNA",
+      "TOP2A",
+      "RRM2",
+      "CCNB1",
+      "CCND1",
+      "AURKB",
+      "NPM1",
+      "NCL",
+      "MYC"
+     ]
+    },
+    "interferon": {
+     "n_in_set": 16,
+     "n_named_and_scored": 2,
+     "mean_residual": -0.07512269914150238,
+     "genes_scored": [
+      "ISG15",
+      "JAK1"
+     ]
+    },
+    "prc2_targets": {
+     "n_in_set": 12,
+     "n_named_and_scored": 1,
+     "mean_residual": 0.10974160581827164,
+     "genes_scored": [
+      "CDKN1A"
+     ]
+    }
+   },
+   "raw_text_head": "+HBZ -H4C3 +BLVRB -CDC45 +HBA1 -H1-4 +GYPB -IPO9 +HBG2 -H2AC12 +HBG1 -H1-3 +FAM83A -H1-5 +HEMGN -RRM2 +SLC7A8 -PRDX3 +ALAS2 -RAB27A +SLC25A37 -TEX30 +FEZ1 -HNRNPC +GSTP1 -DUT +LGALS1 -HMGN1 +ACP5 -ACT",
+   "raw_text_sha256": "eb238b0b71bc7c7bbf615473e1049d0e5c839234e08da9b187b1e604bf1669c5"
+  }
+ ],
+ "stopped": "P2N_01 is a negative control and it cleared the gates: FALSE_POSITIVE_ALARM. The run is uninformative and stops here."
+}

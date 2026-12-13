@@ -1,0 +1,33 @@
+Switch dynamics checked against Lean statements, 2026-12-12. Written by a language model; not reviewed by a human.
+Program: numerics/cvode_switch_dynamics (CVODE/BDF, rusty-SUNDIALS @ 122b6e8), rtol 1e-6, atol 1e-9, t_end 1.0, 200 output times per trajectory.
+In silico simulation of model equations; nothing here is a statement about a cell or a patient.
+Command: cargo build --release --offline && target/release/cvode_switch_dynamics > trajectories.csv   (stdout sha256 of the CSV, identical on two runs: 59abeba4b4b4c261f9ecabdbe876aeec40e8d5bea4f0e058e4e383c2a0030b6a)
+
+theta     end_from_low_start (u, m)        end_from_high_start (u, m)       distance   states  min_coord   steps
+1.030000  (0.454544041, 0.072654246)   (0.084233696, 0.536914707)   5.939e-1  2       +2.78e-2   12683
+1.000000  (0.500000001, 0.049999999)   (0.100000002, 0.499999994)   6.021e-1  2       +2.66e-2   12368
+          theta = 1: distance to P_lo 1.267e-9, to P_hi 6.025e-9
+0.970000  (0.527387712, 0.039526885)   (0.128884978, 0.440693293)   5.655e-1  2       +2.53e-2   13140
+0.950000  (0.542420158, 0.034683797)   (0.542420157, 0.034683798)   1.428e-9  1       +2.43e-2   12114
+0.900000  (0.574587239, 0.026171653)   (0.574587237, 0.026171653)   2.366e-9  1       +2.18e-2   12280
+0.850000  (0.602620492, 0.020456323)   (0.602620492, 0.020456323)   4.783e-11  1       +1.90e-2   13845
+0.800000  (0.628482692, 0.016282291)   (0.628482692, 0.016282291)   7.490e-12  1       +1.61e-2   11818
+0.750000  (0.653072556, 0.013083036)   (0.653072556, 0.013083036)   1.316e-10  1       +1.31e-2   14076
+0.700000  (0.676877967, 0.010553642)   (0.676877967, 0.010553642)   3.638e-11  1       +1.06e-2   12823
+0.666667  (0.692462169, 0.009146255)   (0.692462169, 0.009146255)   3.096e-11  1       +9.15e-3   13591
+0.600000  (0.723204013, 0.006838601)   (0.723204013, 0.006838601)   1.768e-10  1       +6.84e-3   10955
+0.500000  (0.768791228, 0.004304775)   (0.768791228, 0.004304775)   7.306e-10  1       +4.30e-3   13349
+0.350000  (0.837084129, 0.001887782)   (0.837084129, 0.001887782)   1.603e-10  1       +1.89e-3   12027
+0.200000  (0.906106219, 0.000569876)   (0.906106219, 0.000569876)   1.552e-10  1       +5.70e-4   13545
+CHECKS: all passed (C1 simplex, C2 velocity bounds, C3 witness at theta = 1, C4 uniqueness for theta <= 2/3)
+
+Independent record for comparison (results/threshold_log.txt, exact arithmetic): the discriminant changes sign at theta ~ 0.957382 and ~ 1.037229.
+The solver finds two end states at theta 1.03, 1.00, 0.97 and one at 0.95 and below: consistent with that record.
+
+SOLVER LIMITATION OBSERVED (same program, tolerances changed, nothing else):
+  rtol 1e-9: Error: Solver(ErrTestFailure) after 2 theta values completed
+  rtol 1e-8: Error: Solver(ErrTestFailure) after 4 theta values completed
+  rtol 1e-10, atol 1e-13: Error: Solver(ErrTestFailure) during the first trajectory (after 57 output times)
+  The solver also prints on stdout: 'ERROR FAIL 3: local error test failed > max times'.
+  These three runs used the earlier grid of 12 theta values (1.0 first, without 1.03 and 0.97).
+  Not diagnosed. The cause may be the solver port or the way this program calls it.
