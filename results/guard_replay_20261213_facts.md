@@ -19,3 +19,15 @@
 
 ## Limites
 Un seul découpage ; trois comparaisons principales sans correction de multiplicité ; la garde remplace des signatures par la référence plutôt que de les redécoder (le redécodage GPU n'a pas été fait : P1 n'a pas passé) ; pas de réplication indépendante.
+
+## Seconde analyse (nommée comme telle) : décodeurs sur les gènes communs
+*Ajouté le 2026-12-13. Amendement et script (`sim/cellgemma_decoder_replay.py`) commités avant le run ; une analyse ; résultat `results/decoder_replay_cd4_20261213_result.json`.* Tous les décodeurs notés sur les **15 553 gènes** (sur 18 238) connus des quatre tables ; garde active ; w 0,1. Avec cette liste réduite, 33 knockdowns sur 150 n'ont aucun décodage valide (22 sur la liste complète).
+
+| Décodeur | Gain du mélange avec garde | Différence avec `jurkat` | Verdict |
+|---|---|---|---|
+| `jurkat` (enregistré) | −0,0073 [−0,0108 ; −0,0037] | — | — |
+| **`parse` (seul nommé d'avance, cellules immunitaires primaires)** | **−0,0367** [−0,0562 ; −0,0173] | **−0,0295** [−0,0496 ; −0,0099] | **ÉCHEC** |
+| `tisch` (descriptif) | −0,0168 [−0,0256 ; −0,0080] | −0,0095 [−0,0183 ; −0,0007] | descriptif |
+| `vcc` (descriptif) | −0,0034 [−0,0051 ; −0,0017] | +0,0039 [+0,0015 ; +0,0062] | descriptif, **ne peut pas être présenté comme une réussite** |
+
+**Lecture.** Le décodeur choisi d'avance pour sa proximité avec des cellules immunitaires primaires fait nettement **pire**. L'idée « un décodeur plus proche du type cellulaire aide » n'est pas soutenue. `vcc` (cellules souches) est le moins mauvais, mais son gain reste négatif et il n'était pas désigné d'avance : au mieux un indice à tester dans un essai à part, sur un autre jeu. Aucun verdict enregistré ne change.
