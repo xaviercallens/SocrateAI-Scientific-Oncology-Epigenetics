@@ -1,0 +1,801 @@
+{
+  "loop_id": "D184",
+  "branch": "ext/D184-orgagemma-v3-genomic-conditioned-organotropism-and-chord-transfer",
+  "rule_commit_seen": "eac2cf8bb54d4bf2e93cf0733082e14b9aa0387a",
+  "status": "not human-checked",
+  "writer": "Antigravity / Gemini",
+  "date": "2026-12-07",
+  "seed": 2026120784,
+  "research_only_statement": "Strictly exploratory computational research; zero clinical, diagnostic, prognostic, therapeutic, or dosing claims; zero NHANES access. All arms are L2-regularized linear-probability Ridge models fitted strictly inside training folds, not a neural LLM or D26-D28 spatial paracrine kernel.",
+  "freshness_and_overlap_05_4": {
+    "msk_met_2021_reuse_disclosure": "Reused training reference from merged D27/D30",
+    "msk_chord_2024_round_uniqueness": "Unique to D184 in this round; 0 prior ext_d* mentions on origin/main",
+    "ext_d_files_scanned": 551,
+    "chord_prior_ext_mentions": 0,
+    "met_total_samples": 25775,
+    "met_total_patients": 25775,
+    "met_samples_truncated": false,
+    "met_clin_pages": 3,
+    "met_clin_rows": 293668,
+    "chord_total_samples": 25040,
+    "chord_total_patients": 24950,
+    "chord_samples_truncated": false,
+    "raw_patient_overlap": 13015,
+    "chord_only_unique_patients": 11935,
+    "chord_only_samples": 11999,
+    "chord_clin_pages": 2,
+    "chord_clin_rows": 64093,
+    "patient_overlap_after_filter": 0
+  },
+  "part_a_msk_met_cv": {
+    "study_id": "msk_met_2021",
+    "n_mapped_all": 21546,
+    "min_subtype_n": 100,
+    "n_patients": 19991,
+    "fga_tmb_complete_pct": 100.0,
+    "cv_fold_patient_overlap": 0,
+    "n_coarse_types": 22,
+    "n_fine_subtypes": 40,
+    "n_folds": 5,
+    "ridge_alpha": 100.0,
+    "drivers_15": [
+      "TP53",
+      "KRAS",
+      "EGFR",
+      "ALK",
+      "ERBB2",
+      "PIK3CA",
+      "BRAF",
+      "APC",
+      "SMAD4",
+      "CDH1",
+      "BRCA1",
+      "BRCA2",
+      "RB1",
+      "PTEN",
+      "TERT"
+    ],
+    "n_drivers_present": 15,
+    "n_nondriver_pool": 120,
+    "nondriver_pool_top15": [
+      "ARID1A",
+      "KMT2D",
+      "KMT2C",
+      "PTPRT",
+      "CDKN2A",
+      "ATM",
+      "FAT1",
+      "NF1",
+      "PTPRD",
+      "FBXW7",
+      "GRIN2A",
+      "SMARCA4",
+      "CREBBP",
+      "SETD2",
+      "ATRX"
+    ],
+    "driver_vs_nondriver_freq_summary": {
+      "driver_mean_freq": 0.1073383022360062,
+      "driver_min_freq": 0.023910759841928867,
+      "driver_max_freq": 0.5286879095593017,
+      "matched_null_mean_freq": 0.04063940439864606,
+      "matched_null_sd_freq": 0.0022302871715224742
+    },
+    "wilcoxon_n5_floor_07_4": 0.0625,
+    "models": {
+      "M0_CoarseOrgan_Only": {
+        "mean_auroc": 0.7343138956608269,
+        "mean_brier": 0.17293186186867576
+      },
+      "M1_FineSubtype_Only": {
+        "mean_auroc": 0.7437775358116899,
+        "mean_brier": 0.1708119384898523
+      },
+      "M2_Genomic17_Only": {
+        "mean_auroc": 0.639429048685088,
+        "mean_brier": 0.1942594110847719
+      },
+      "M3_v3_Genomic": {
+        "mean_auroc": 0.7560382497503502,
+        "mean_brier": 0.1686411359423679
+      }
+    },
+    "contrasts": {
+      "C2_Reverse_FineSubtype_over_Genomics": {
+        "contrast_id": "C2_Reverse_FineSubtype_over_Genomics",
+        "contrast_type": "reverse",
+        "mean_delta_auroc": 0.11660920106526225,
+        "median_delta_auroc": 0.11905196198983392,
+        "sd_delta_auroc": 0.026503976678285142,
+        "wins_auroc": 5,
+        "mean_delta_brier": -0.02561827514240398,
+        "median_delta_brier": -0.02308995314034462,
+        "wins_brier": 5,
+        "n_sites": 5,
+        "wilcoxon_two_sided_floor_07_4": 0.0625,
+        "null1_freq_matched_nondriver": {
+          "applicable": true,
+          "mean_delta_auroc": 0.16812882776056626,
+          "sd_delta_auroc": 0.00393430994243344,
+          "excess_auroc": -0.05151962669530401,
+          "p_emp_auroc": 1.0,
+          "rank_auroc": 201,
+          "p_auroc_display": "p = 1.00000 (rank #201/201)",
+          "mean_delta_brier": -0.03150973105984971,
+          "sd_delta_brier": 0.00034385481818540386,
+          "p_emp_brier": 1.0,
+          "rank_brier": 201,
+          "p_brier_display": "p = 1.00000 (rank #201/201)",
+          "q_bh_auroc_m4": 1.0
+        },
+        "null2_within_subtype_shuffle": {
+          "applicable": true,
+          "mean_delta_auroc": 0.13143377336646223,
+          "sd_delta_auroc": 0.0015437948357954598,
+          "excess_auroc": -0.014824572301199976,
+          "p_emp_auroc": 1.0,
+          "rank_auroc": 201,
+          "p_auroc_display": "p = 1.00000 (rank #201/201)",
+          "mean_delta_brier": -0.026838884796960383,
+          "sd_delta_brier": 0.00015394075917258315,
+          "p_emp_brier": 1.0,
+          "rank_brier": 201,
+          "p_brier_display": "p = 1.00000 (rank #201/201)",
+          "q_bh_auroc_m4": 1.0
+        }
+      },
+      "C1_Ontology_Refinement": {
+        "contrast_id": "C1_Ontology_Refinement",
+        "contrast_type": "ontology_refinement",
+        "mean_delta_auroc": 0.009463640150862918,
+        "median_delta_auroc": 0.008832919944931628,
+        "sd_delta_auroc": 0.005173437547118325,
+        "wins_auroc": 5,
+        "mean_delta_brier": -0.002119923378823474,
+        "median_delta_brier": -0.0017658975679974986,
+        "wins_brier": 5,
+        "n_sites": 5,
+        "wilcoxon_two_sided_floor_07_4": 0.0625,
+        "null1_freq_matched_nondriver": {
+          "applicable": false
+        },
+        "null2_within_subtype_shuffle": {
+          "applicable": false
+        }
+      },
+      "C3_Forward_Genomics_over_FineSubtype": {
+        "contrast_id": "C3_Forward_Genomics_over_FineSubtype",
+        "contrast_type": "forward",
+        "mean_delta_auroc": 0.012260713938660262,
+        "median_delta_auroc": 0.013382244489808959,
+        "sd_delta_auroc": 0.005994547344044286,
+        "wins_auroc": 5,
+        "mean_delta_brier": -0.002170802547484393,
+        "median_delta_brier": -0.0018634860564728656,
+        "wins_brier": 5,
+        "n_sites": 5,
+        "wilcoxon_two_sided_floor_07_4": 0.0625,
+        "null1_freq_matched_nondriver": {
+          "applicable": true,
+          "mean_delta_auroc": 0.011673557035290516,
+          "sd_delta_auroc": 0.00030110443379036903,
+          "excess_auroc": 0.0005871569033697455,
+          "p_emp_auroc": 0.04477611940298507,
+          "rank_auroc": 9,
+          "p_auroc_display": "p = 0.04478 (rank #9/201)",
+          "mean_delta_brier": -0.0019953839297829888,
+          "sd_delta_brier": 7.492296371434232e-05,
+          "p_emp_brier": 0.024875621890547265,
+          "rank_brier": 5,
+          "p_brier_display": "p = 0.02488 (rank #5/201)",
+          "q_bh_auroc_m4": 0.08955223880597014
+        },
+        "null2_within_subtype_shuffle": {
+          "applicable": true,
+          "mean_delta_auroc": 0.00025123712022654743,
+          "sd_delta_auroc": 0.0004052809820263388,
+          "excess_auroc": 0.012009476818433715,
+          "p_emp_auroc": 0.004975124378109453,
+          "rank_auroc": 1,
+          "p_auroc_display": "p <= 1/201 (0.00498, floor set by B=200)",
+          "mean_delta_brier": 0.00018290732811001472,
+          "sd_delta_brier": 3.873397899826652e-05,
+          "p_emp_brier": 0.004975124378109453,
+          "rank_brier": 1,
+          "p_brier_display": "p <= 1/201 (0.00498, floor set by B=200)",
+          "q_bh_auroc_m4": 0.009950248756218905
+        }
+      },
+      "C4_Forward_Genomics_over_CoarseOrgan": {
+        "contrast_id": "C4_Forward_Genomics_over_CoarseOrgan",
+        "contrast_type": "forward_total",
+        "mean_delta_auroc": 0.02172435408952318,
+        "median_delta_auroc": 0.020616274096790344,
+        "sd_delta_auroc": 0.006805797782889127,
+        "wins_auroc": 5,
+        "mean_delta_brier": -0.004290725926307868,
+        "median_delta_brier": -0.0038667240264725344,
+        "wins_brier": 5,
+        "n_sites": 5,
+        "wilcoxon_two_sided_floor_07_4": 0.0625,
+        "null1_freq_matched_nondriver": {
+          "applicable": true,
+          "mean_delta_auroc": 0.021137197186153433,
+          "sd_delta_auroc": 0.00030110443379036887,
+          "excess_auroc": 0.0005871569033697455,
+          "p_emp_auroc": 0.04477611940298507,
+          "rank_auroc": 9,
+          "p_auroc_display": "p = 0.04478 (rank #9/201)",
+          "mean_delta_brier": -0.004115307308606463,
+          "sd_delta_brier": 7.49229637143423e-05,
+          "p_emp_brier": 0.024875621890547265,
+          "rank_brier": 5,
+          "p_brier_display": "p = 0.02488 (rank #5/201)",
+          "q_bh_auroc_m4": 0.08955223880597014
+        },
+        "null2_within_subtype_shuffle": {
+          "applicable": true,
+          "mean_delta_auroc": 0.009714877271089465,
+          "sd_delta_auroc": 0.0004052809820263388,
+          "excess_auroc": 0.012009476818433713,
+          "p_emp_auroc": 0.004975124378109453,
+          "rank_auroc": 1,
+          "p_auroc_display": "p <= 1/201 (0.00498, floor set by B=200)",
+          "mean_delta_brier": -0.0019370160507134592,
+          "sd_delta_brier": 3.873397899826652e-05,
+          "p_emp_brier": 0.004975124378109453,
+          "rank_brier": 1,
+          "p_brier_display": "p <= 1/201 (0.00498, floor set by B=200)",
+          "q_bh_auroc_m4": 0.009950248756218905
+        }
+      }
+    },
+    "per_site_rows": [
+      {
+        "site_col": "DMETS_DX_CNS_BRAIN",
+        "site_label": "Brain_CNS",
+        "n_pos": 2786,
+        "pos_rate": 0.13936271322094942,
+        "auroc_M0_CoarseOrgan_Only": 0.7602423626414548,
+        "brier_M0_CoarseOrgan_Only": 0.10586006303768862,
+        "auroc_M1_FineSubtype_Only": 0.7690752825863865,
+        "brier_M1_FineSubtype_Only": 0.10510216571563065,
+        "auroc_M2_Genomic17_Only": 0.6751490983376216,
+        "brier_M2_Genomic17_Only": 0.11371642281773016,
+        "auroc_M3_v3_Genomic": 0.7841262087412193,
+        "brier_M3_v3_Genomic": 0.10323867965915778,
+        "delta_auroc_M3_minus_M1": 0.015050926154832833,
+        "delta_brier_M3_minus_M1": -0.0018634860564728656,
+        "delta_auroc_M3_minus_M2": 0.1089771104035977,
+        "delta_auroc_M1_minus_M0": 0.008832919944931628,
+        "null1_mean_delta_auroc": 0.014518673618851957,
+        "null1_sd_delta_auroc": 0.00044920736308174606,
+        "null1_p_auroc": 0.11940298507462686,
+        "null1_rank_auroc": 24,
+        "null1_p_auroc_display": "p = 0.11940 (rank #24/201)",
+        "null2_mean_delta_auroc": 0.0005209412049661954,
+        "null2_sd_delta_auroc": 0.0011037347026302236,
+        "null2_p_auroc": 0.004975124378109453,
+        "null2_rank_auroc": 1,
+        "null2_p_auroc_display": "p <= 1/201 (0.00498, floor set by B=200)",
+        "null1_q_bh_m5": 0.22388059701492535,
+        "null2_q_bh_m5": 0.004975124378109453
+      },
+      {
+        "site_col": "DMETS_DX_BONE",
+        "site_label": "Bone",
+        "n_pos": 6828,
+        "pos_rate": 0.3415536991646241,
+        "auroc_M0_CoarseOrgan_Only": 0.7359844954264365,
+        "brier_M0_CoarseOrgan_Only": 0.18817731857184497,
+        "auroc_M1_FineSubtype_Only": 0.7393767217148101,
+        "brier_M1_FineSubtype_Only": 0.18747658532769299,
+        "auroc_M2_Genomic17_Only": 0.6292388225307655,
+        "brier_M2_Genomic17_Only": 0.2151829447167199,
+        "auroc_M3_v3_Genomic": 0.7488113750704797,
+        "brier_M3_v3_Genomic": 0.1856914348830223,
+        "delta_auroc_M3_minus_M1": 0.00943465335566962,
+        "delta_brier_M3_minus_M1": -0.0017851504446706745,
+        "delta_auroc_M3_minus_M2": 0.11957255253971422,
+        "delta_auroc_M1_minus_M0": 0.0033922262883735455,
+        "null1_mean_delta_auroc": 0.009971983366060276,
+        "null1_sd_delta_auroc": 0.00033352283068128005,
+        "null1_p_auroc": 0.945273631840796,
+        "null1_rank_auroc": 190,
+        "null1_p_auroc_display": "p = 0.94527 (rank #190/201)",
+        "null2_mean_delta_auroc": 0.00016419140504120744,
+        "null2_sd_delta_auroc": 0.0007578755505609028,
+        "null2_p_auroc": 0.004975124378109453,
+        "null2_rank_auroc": 1,
+        "null2_p_auroc_display": "p <= 1/201 (0.00498, floor set by B=200)",
+        "null1_q_bh_m5": 0.9452736318407962,
+        "null2_q_bh_m5": 0.004975124378109453
+      },
+      {
+        "site_col": "DMETS_DX_LIVER",
+        "site_label": "Liver",
+        "n_pos": 8160,
+        "pos_rate": 0.40818368265719573,
+        "auroc_M0_CoarseOrgan_Only": 0.715535416262693,
+        "brier_M0_CoarseOrgan_Only": 0.20620641036119983,
+        "auroc_M1_FineSubtype_Only": 0.7274162386618074,
+        "brier_M1_FineSubtype_Only": 0.20345759992976808,
+        "auroc_M2_Genomic17_Only": 0.6663283853817075,
+        "brier_M2_Genomic17_Only": 0.2218877734156862,
+        "auroc_M3_v3_Genomic": 0.7470751223107788,
+        "brier_M3_v3_Genomic": 0.19879782027534157,
+        "delta_auroc_M3_minus_M1": 0.019658883648971393,
+        "delta_brier_M3_minus_M1": -0.004659779654426516,
+        "delta_auroc_M3_minus_M2": 0.0807467369290713,
+        "delta_auroc_M1_minus_M0": 0.011880822399114366,
+        "null1_mean_delta_auroc": 0.01899361022513138,
+        "null1_sd_delta_auroc": 0.0006224549106690542,
+        "null1_p_auroc": 0.13432835820895522,
+        "null1_rank_auroc": 27,
+        "null1_p_auroc_display": "p = 0.13433 (rank #27/201)",
+        "null2_mean_delta_auroc": 0.0001313989160663015,
+        "null2_sd_delta_auroc": 0.000645124452145179,
+        "null2_p_auroc": 0.004975124378109453,
+        "null2_rank_auroc": 1,
+        "null2_p_auroc_display": "p <= 1/201 (0.00498, floor set by B=200)",
+        "null1_q_bh_m5": 0.22388059701492535,
+        "null2_q_bh_m5": 0.004975124378109453
+      },
+      {
+        "site_col": "DMETS_DX_LUNG",
+        "site_label": "Lung",
+        "n_pos": 7403,
+        "pos_rate": 0.3703166424891201,
+        "auroc_M0_CoarseOrgan_Only": 0.6800503812876383,
+        "brier_M0_CoarseOrgan_Only": 0.21028810865228506,
+        "auroc_M1_FineSubtype_Only": 0.6864232013567615,
+        "brier_M1_FineSubtype_Only": 0.20852221108428756,
+        "auroc_M2_Genomic17_Only": 0.5807534838567365,
+        "brier_M2_Genomic17_Only": 0.22845935021565408,
+        "auroc_M3_v3_Genomic": 0.6998054458465705,
+        "brier_M3_v3_Genomic": 0.20642138462581253,
+        "delta_auroc_M3_minus_M1": 0.013382244489808959,
+        "delta_brier_M3_minus_M1": -0.002100826458475036,
+        "delta_auroc_M3_minus_M2": 0.11905196198983392,
+        "delta_auroc_M1_minus_M0": 0.006372820069123208,
+        "null1_mean_delta_auroc": 0.010906378999985472,
+        "null1_sd_delta_auroc": 0.0007877157665717447,
+        "null1_p_auroc": 0.004975124378109453,
+        "null1_rank_auroc": 1,
+        "null1_p_auroc_display": "p <= 1/201 (0.00498, floor set by B=200)",
+        "null2_mean_delta_auroc": 0.0008297530274078618,
+        "null2_sd_delta_auroc": 0.0008353437344617993,
+        "null2_p_auroc": 0.004975124378109453,
+        "null2_rank_auroc": 1,
+        "null2_p_auroc_display": "p <= 1/201 (0.00498, floor set by B=200)",
+        "null1_q_bh_m5": 0.02487562189054726,
+        "null2_q_bh_m5": 0.004975124378109453
+      },
+      {
+        "site_col": "DMETS_DX_INTRA_ABDOMINAL",
+        "site_label": "Intra_Abdominal",
+        "n_pos": 5601,
+        "pos_rate": 0.2801760792356561,
+        "auroc_M0_CoarseOrgan_Only": 0.7797568226859122,
+        "brier_M0_CoarseOrgan_Only": 0.15412740872036038,
+        "auroc_M1_FineSubtype_Only": 0.796596234738684,
+        "brier_M1_FineSubtype_Only": 0.1495011303918822,
+        "auroc_M2_Genomic17_Only": 0.6456754533186084,
+        "brier_M2_Genomic17_Only": 0.1920505642580691,
+        "auroc_M3_v3_Genomic": 0.8003730967827025,
+        "brier_M3_v3_Genomic": 0.14905636026850533,
+        "delta_auroc_M3_minus_M1": 0.003776862044018503,
+        "delta_brier_M3_minus_M1": -0.00044477012337687527,
+        "delta_auroc_M3_minus_M2": 0.1546976434640941,
+        "delta_auroc_M1_minus_M0": 0.01683941205277184,
+        "null1_mean_delta_auroc": 0.0039771389664234914,
+        "null1_sd_delta_auroc": 0.00038774525001426536,
+        "null1_p_auroc": 0.7164179104477612,
+        "null1_rank_auroc": 144,
+        "null1_p_auroc_display": "p = 0.71642 (rank #144/201)",
+        "null2_mean_delta_auroc": -0.0003900989523488291,
+        "null2_sd_delta_auroc": 0.0006405564380787817,
+        "null2_p_auroc": 0.004975124378109453,
+        "null2_rank_auroc": 1,
+        "null2_p_auroc_display": "p <= 1/201 (0.00498, floor set by B=200)",
+        "null1_q_bh_m5": 0.8955223880597014,
+        "null2_q_bh_m5": 0.004975124378109453
+      }
+    ]
+  },
+  "part_b_chord_transfer": {
+    "train_study_id": "msk_met_2021",
+    "eval_study_id": "msk_chord_2024",
+    "zero_refit_on_eval": true,
+    "n_train_met_samples": 7646,
+    "n_chord_only_met_unique_patients": 4216,
+    "n_eval_patients": 2358,
+    "n_shared_fine_subtypes": 10,
+    "n_chord_cancer_types": 5,
+    "compartments": [
+      "Liver",
+      "Lymph_Node",
+      "Lung",
+      "Bone",
+      "Peritoneum_Abdom",
+      "Brain"
+    ],
+    "tv_baselines": {
+      "pooled_weighted_tv": 0.3533888896654041,
+      "loo_weighted_tv": 0.39058073165392
+    },
+    "models": {
+      "v2_Coarse": {
+        "macro_auroc": 0.7333174199881277,
+        "multiclass_brier": 0.668498112765243,
+        "weighted_subtype_tv": 0.11550082965171553
+      },
+      "v3_FineSubtype": {
+        "macro_auroc": 0.7442534479276363,
+        "multiclass_brier": 0.6649349872481638,
+        "weighted_subtype_tv": 0.10240466412046302
+      },
+      "v3_Genomic": {
+        "macro_auroc": 0.7764975394741614,
+        "multiclass_brier": 0.6548308901787293,
+        "weighted_subtype_tv": 0.09920581587347031
+      }
+    },
+    "contrasts": {
+      "v3_FineSubtype_minus_v2_Coarse": {
+        "delta_macro_auroc": 0.010936027939508541,
+        "delta_multiclass_brier": -0.0035631255170791576,
+        "delta_weighted_tv": -0.013096165531252507
+      },
+      "v3_Genomic_minus_v2_Coarse": {
+        "delta_macro_auroc": 0.04318011948603373,
+        "delta_multiclass_brier": -0.01366722258651365,
+        "delta_weighted_tv": -0.016295013778245215
+      },
+      "v3_Genomic_minus_v3_FineSubtype": {
+        "delta_macro_auroc": 0.03224409154652519,
+        "delta_multiclass_brier": -0.010104097069434492,
+        "delta_weighted_tv": -0.003198848246992708,
+        "null_within_subtype_shuffle": {
+          "n_draws": 200,
+          "mean_delta_auroc": -0.014509711532997436,
+          "sd_delta_auroc": 0.004125700359161369,
+          "excess_auroc": 0.04675380307952262,
+          "p_emp_auroc": 0.004975124378109453,
+          "rank_auroc": 1,
+          "p_auroc_display": "p <= 1/201 (0.00498, floor set by B=200)",
+          "mean_delta_brier": 0.007993892036638856,
+          "sd_delta_brier": 0.0015959552802817419,
+          "p_emp_brier": 0.004975124378109453,
+          "rank_brier": 1,
+          "p_brier_display": "p <= 1/201 (0.00498, floor set by B=200)"
+        }
+      }
+    },
+    "per_compartment_rows": [
+      {
+        "compartment": "Liver",
+        "n_pos": 735,
+        "pos_rate": 0.31170483460559795,
+        "auroc_v2_Coarse": 0.8292822982550999,
+        "auroc_v3_FineSubtype": 0.8344428097794879,
+        "auroc_v3_Genomic": 0.8560954141360796,
+        "delta_auroc_genom_minus_fine": 0.021652604356591665,
+        "null_mean_delta_auroc": -0.00277991122511855,
+        "null_sd_delta_auroc": 0.0029095226503165488,
+        "p_auroc": 0.004975124378109453,
+        "rank_auroc": 1,
+        "p_auroc_display": "p <= 1/201 (0.00498, floor set by B=200)",
+        "q_bh_m6": 0.005970149253731343
+      },
+      {
+        "compartment": "Lymph_Node",
+        "n_pos": 582,
+        "pos_rate": 0.24681933842239187,
+        "auroc_v2_Coarse": 0.6929966371010186,
+        "auroc_v3_FineSubtype": 0.703886876567289,
+        "auroc_v3_Genomic": 0.7233188407479645,
+        "delta_auroc_genom_minus_fine": 0.0194319641806755,
+        "null_mean_delta_auroc": 0.003736835256648358,
+        "null_sd_delta_auroc": 0.004836818897356267,
+        "p_auroc": 0.009950248756218905,
+        "rank_auroc": 2,
+        "p_auroc_display": "p = 0.00995 (rank #2/201)",
+        "q_bh_m6": 0.009950248756218905
+      },
+      {
+        "compartment": "Lung",
+        "n_pos": 321,
+        "pos_rate": 0.1361323155216285,
+        "auroc_v2_Coarse": 0.6296199438120625,
+        "auroc_v3_FineSubtype": 0.6582614161378975,
+        "auroc_v3_Genomic": 0.6795651169868339,
+        "delta_auroc_genom_minus_fine": 0.021303700848936402,
+        "null_mean_delta_auroc": -0.02859616946306412,
+        "null_sd_delta_auroc": 0.010558505121261788,
+        "p_auroc": 0.004975124378109453,
+        "rank_auroc": 1,
+        "p_auroc_display": "p <= 1/201 (0.00498, floor set by B=200)",
+        "q_bh_m6": 0.005970149253731343
+      },
+      {
+        "compartment": "Bone",
+        "n_pos": 453,
+        "pos_rate": 0.1921119592875318,
+        "auroc_v2_Coarse": 0.7950206555306415,
+        "auroc_v3_FineSubtype": 0.793949928444375,
+        "auroc_v3_Genomic": 0.8041148829906195,
+        "delta_auroc_genom_minus_fine": 0.010164954546244553,
+        "null_mean_delta_auroc": -0.005585704518723271,
+        "null_sd_delta_auroc": 0.004179380494240928,
+        "p_auroc": 0.004975124378109453,
+        "rank_auroc": 1,
+        "p_auroc_display": "p <= 1/201 (0.00498, floor set by B=200)",
+        "q_bh_m6": 0.005970149253731343
+      },
+      {
+        "compartment": "Peritoneum_Abdom",
+        "n_pos": 146,
+        "pos_rate": 0.06191687871077184,
+        "auroc_v2_Coarse": 0.7397012559141916,
+        "auroc_v3_FineSubtype": 0.762944648121083,
+        "auroc_v3_Genomic": 0.7996559860288835,
+        "delta_auroc_genom_minus_fine": 0.03671133790780057,
+        "null_mean_delta_auroc": 0.001579700698555851,
+        "null_sd_delta_auroc": 0.008843474972590519,
+        "p_auroc": 0.004975124378109453,
+        "rank_auroc": 1,
+        "p_auroc_display": "p <= 1/201 (0.00498, floor set by B=200)",
+        "q_bh_m6": 0.005970149253731343
+      },
+      {
+        "compartment": "Brain",
+        "n_pos": 121,
+        "pos_rate": 0.05131467345207803,
+        "auroc_v2_Coarse": 0.7132837293157527,
+        "auroc_v3_FineSubtype": 0.7120350085156848,
+        "auroc_v3_Genomic": 0.7962349959545879,
+        "delta_auroc_genom_minus_fine": 0.08419998743890311,
+        "null_mean_delta_auroc": -0.05541301994628288,
+        "null_sd_delta_auroc": 0.0176490560301068,
+        "p_auroc": 0.004975124378109453,
+        "rank_auroc": 1,
+        "p_auroc_display": "p <= 1/201 (0.00498, floor set by B=200)",
+        "q_bh_m6": 0.005970149253731343
+      }
+    ],
+    "per_subtype_rows": [
+      {
+        "subtype": "Lung Adenocarcinoma",
+        "n_eval": 642,
+        "tv_pooled": 0.3241704782416315,
+        "tv_loo": 0.3904421959173162,
+        "tv_v2_Coarse": 0.07515943175086187,
+        "tv_v3_FineSubtype": 0.06779831003702042,
+        "tv_v3_Genomic": 0.058957156460918037,
+        "tv_gain_v3_Genomic_vs_pooled": 0.26521332178071344,
+        "tv_gain_v3_Genomic_vs_loo": 0.3314850394563982
+      },
+      {
+        "subtype": "Breast Invasive Ductal Carcinoma",
+        "n_eval": 411,
+        "tv_pooled": 0.2387311273232255,
+        "tv_loo": 0.24651209760130777,
+        "tv_v2_Coarse": 0.1596829717652578,
+        "tv_v3_FineSubtype": 0.16329693027838604,
+        "tv_v3_Genomic": 0.16607222506450903,
+        "tv_gain_v3_Genomic_vs_pooled": 0.07265890225871646,
+        "tv_gain_v3_Genomic_vs_loo": 0.08043987253679874
+      },
+      {
+        "subtype": "Pancreatic Adenocarcinoma",
+        "n_eval": 388,
+        "tv_pooled": 0.4494830529270745,
+        "tv_loo": 0.49229163901302303,
+        "tv_v2_Coarse": 0.030132366100477363,
+        "tv_v3_FineSubtype": 0.019856136428511403,
+        "tv_v3_Genomic": 0.02320589131952252,
+        "tv_gain_v3_Genomic_vs_pooled": 0.426277161607552,
+        "tv_gain_v3_Genomic_vs_loo": 0.46908574769350053
+      },
+      {
+        "subtype": "Prostate Adenocarcinoma",
+        "n_eval": 325,
+        "tv_pooled": 0.42313970100002013,
+        "tv_loo": 0.46138864880437913,
+        "tv_v2_Coarse": 0.22866818743159395,
+        "tv_v3_FineSubtype": 0.2286822203527137,
+        "tv_v3_Genomic": 0.2241824308689256,
+        "tv_gain_v3_Genomic_vs_pooled": 0.19895727013109454,
+        "tv_gain_v3_Genomic_vs_loo": 0.23720621793545354
+      },
+      {
+        "subtype": "Colon Adenocarcinoma",
+        "n_eval": 271,
+        "tv_pooled": 0.3454677601968277,
+        "tv_loo": 0.3860866198866307,
+        "tv_v2_Coarse": 0.02608953312609635,
+        "tv_v3_FineSubtype": 0.02733096758242065,
+        "tv_v3_Genomic": 0.016137552481353838,
+        "tv_gain_v3_Genomic_vs_pooled": 0.32933020771547383,
+        "tv_gain_v3_Genomic_vs_loo": 0.36994906740527683
+      },
+      {
+        "subtype": "Colorectal Adenocarcinoma",
+        "n_eval": 92,
+        "tv_pooled": 0.4310836015421533,
+        "tv_loo": 0.43650979169913257,
+        "tv_v2_Coarse": 0.09734868055375966,
+        "tv_v3_FineSubtype": 0.08459767243868521,
+        "tv_v3_Genomic": 0.07530985876453755,
+        "tv_gain_v3_Genomic_vs_pooled": 0.35577374277761575,
+        "tv_gain_v3_Genomic_vs_loo": 0.361199932934595
+      },
+      {
+        "subtype": "Breast Invasive Lobular Carcinoma",
+        "n_eval": 82,
+        "tv_pooled": 0.3032288523251437,
+        "tv_loo": 0.30863363436344604,
+        "tv_v2_Coarse": 0.32727557794748163,
+        "tv_v3_FineSubtype": 0.18021104968160775,
+        "tv_v3_Genomic": 0.1746359718248135,
+        "tv_gain_v3_Genomic_vs_pooled": 0.1285928805003302,
+        "tv_gain_v3_Genomic_vs_loo": 0.13399766253863254
+      },
+      {
+        "subtype": "Lung Squamous Cell Carcinoma",
+        "n_eval": 75,
+        "tv_pooled": 0.3406888133228703,
+        "tv_loo": 0.345900057539946,
+        "tv_v2_Coarse": 0.15329553403262958,
+        "tv_v3_FineSubtype": 0.13741770933570513,
+        "tv_v3_Genomic": 0.13227535560760695,
+        "tv_gain_v3_Genomic_vs_pooled": 0.20841345771526337,
+        "tv_gain_v3_Genomic_vs_loo": 0.21362470193233907
+      },
+      {
+        "subtype": "Pancreatic Neuroendocrine Tumor",
+        "n_eval": 37,
+        "tv_pooled": 0.6705078083576645,
+        "tv_loo": 0.6789344059539045,
+        "tv_v2_Coarse": 0.21993729118567698,
+        "tv_v3_FineSubtype": 0.08432606863936537,
+        "tv_v3_Genomic": 0.13558234244403916,
+        "tv_gain_v3_Genomic_vs_pooled": 0.5349254659136253,
+        "tv_gain_v3_Genomic_vs_loo": 0.5433520635098654
+      },
+      {
+        "subtype": "Rectal Adenocarcinoma",
+        "n_eval": 35,
+        "tv_pooled": 0.18938754157169016,
+        "tv_loo": 0.19683218197778715,
+        "tv_v2_Coarse": 0.2846456134511119,
+        "tv_v3_FineSubtype": 0.1545532904586395,
+        "tv_v3_Genomic": 0.15425220732645223,
+        "tv_gain_v3_Genomic_vs_pooled": 0.03513533424523793,
+        "tv_gain_v3_Genomic_vs_loo": 0.04257997465133492
+      }
+    ]
+  },
+  "psv_audit": {
+    "filename": "ext_d184_orgagemma_v3_genomic_and_chord_transfer_summary.psv",
+    "total_rows": 4653,
+    "primary_rows": 53,
+    "control_rows": 4600,
+    "duplicate_key_violations_24_1": 0,
+    "bad_is_control_values": 0
+  },
+  "verification_summary": {
+    "f4_max_train_param_diff": 0.0,
+    "f4_max_test_pred_shift": 1942.208701670829,
+    "f5_max_ridge_pred_diff": 9.992007221626409e-15,
+    "f5_max_auroc_diff": 1.1102230246251565e-16,
+    "f7_max_abs_delta": 4.502564987518554e-12,
+    "f7_rank_mismatches": 0
+  },
+  "library_warnings_captured": 0,
+  "library_warnings_list": [],
+  "part_b1_falsifiable_checks": [
+    {
+      "id": "F1",
+      "passed": true,
+      "description": "Live cBioPortal provenance (msk_chord_2024 0/551 prior ext_d* mentions; 0 patient overlap across 11935 CHORD-only patients and 2358 eval patients; non-truncated samples; 1:1 unique patients)"
+    },
+    {
+      "id": "F2",
+      "passed": true,
+      "description": "Strict gene-panel disjointness (0 overlap between 15 canonical drivers and 120 non-DRIVERS_15 IMPACT341 genes >= 80) and finite feature arrays"
+    },
+    {
+      "id": "F3",
+      "passed": true,
+      "description": "Zero patient overlap (0) across all 5 MSK-MET CV folds and exact 5 Part A organ sites + 6 Part B canonical compartments"
+    },
+    {
+      "id": "F4",
+      "passed": true,
+      "description": "Real test-fold perturbation leakage sentinel (+1000-sigma on BOTH X_te and Y_te through fit_predict_single_fold gives max_train_param_diff == 0.00e+00 and pred_shift == 1942.2087)"
+    },
+    {
+      "id": "F5",
+      "passed": true,
+      "description": "Exact numerical parity against sklearn Ridge (max_pred_diff = 9.99e-15 < 1e-12) and sklearn roc_auc_score (max_auroc_diff = 1.11e-16 < 1e-12)"
+    },
+    {
+      "id": "F6",
+      "passed": true,
+      "description": "Programmatic 24-1 anti-duplicate PSV check (violations=0), lowercase is_control (violations=0), and library_warnings_captured == 0"
+    },
+    {
+      "id": "F7",
+      "passed": true,
+      "description": "Independent disk PSV-to-JSON recomputation across all B=200 Part A Null 1, Part A Null 2, and Part B null rows (max_abs_delta = 4.50e-12 < 1e-8, rank_mismatches = 0)"
+    },
+    {
+      "id": "F8",
+      "passed": true,
+      "description": "Zero host paths or identity strings in embedded script (hits=0) and valid 64-hex SHA-256 self-digest (len=64); byte-for-byte render_facts_md parity asserted post-write"
+    }
+  ],
+  "part_b2_algebraic_specs": [
+    {
+      "id": "S1",
+      "solver": "SymPy",
+      "counted_in_falsifiable_tally": false,
+      "description": "1D L2-regularized Ridge stationary solution w* = (z*y)/(z^2 + a) with strictly positive Hessian z^2 + a > 0",
+      "passed": true
+    },
+    {
+      "id": "S2",
+      "solver": "Z3",
+      "counted_in_falsifiable_tally": false,
+      "description": "Exact two-sided paired Wilcoxon floor for N=5 organ sites satisfies 2/2^5 = 0.0625 > 0.05",
+      "passed": true
+    },
+    {
+      "id": "S3",
+      "solver": "Z3",
+      "counted_in_falsifiable_tally": false,
+      "description": "Exact ablation identity: (M3_Genomic - M2_GenomicOnly) - (M3_Genomic - M1_FineSubtype) == M1_FineSubtype - M2_GenomicOnly",
+      "passed": true
+    },
+    {
+      "id": "S4",
+      "solver": "Z3",
+      "counted_in_falsifiable_tally": false,
+      "description": "Exact nested telescoping: total gain (M3 - M0) equals ontology refinement (M1 - M0) plus genomic lift (M3 - M1)",
+      "passed": true
+    },
+    {
+      "id": "S5",
+      "solver": "Z3",
+      "counted_in_falsifiable_tally": false,
+      "description": "Phipson-Smyth empirical p = r/(B+1) at B=200 satisfies 1/201 <= p <= 1 for all integer 1 <= r <= 201",
+      "passed": true
+    },
+    {
+      "id": "S6",
+      "solver": "Z3",
+      "counted_in_falsifiable_tally": false,
+      "description": "Multi-class Brier score on simplex satisfies 0 <= sum_k (p_k - y_k)^2 <= 2",
+      "passed": true
+    },
+    {
+      "id": "S7",
+      "solver": "Z3",
+      "counted_in_falsifiable_tally": false,
+      "description": "Total Variation distance TV(p, q) = 0.5 * L1(p, q) on simplex satisfies 0 <= TV <= 1",
+      "passed": true
+    },
+    {
+      "id": "S8",
+      "solver": "SymPy",
+      "counted_in_falsifiable_tally": false,
+      "description": "Binary Brier score for prevalence-only predictor p = pi equals Bernoulli variance pi*(1 - pi)",
+      "passed": true
+    }
+  ],
+  "runtime_seconds": 105.76,
+  "script_sha256": "7bab1ba88e812232af9bca121a300027de044833f12175130650ec3de4a7f3f3",
+  "embedded_script": "#!/usr/bin/env python3\n\"\"\"\nLoop D184 \u2014 OrgaGemma v3-Genomic Macro-Organotropism (Fine OncoTree Subtype + 15 Canonical\nSomatic Drivers + FGA/TMB) on Live MSK-MET 2021 (n=25,775; reused training reference from D27/D30)\nand Strictly Disjoint External Temporal Transfer to 11,935 MSK-CHORD 2024-Only Patients\n(0 prior ext_d* mentions on origin/main @ eac2cf8; 0 patient overlap with MSK-MET 2021).\n\nResearch-only exploratory computational benchmark. Zero clinical, diagnostic, prognostic,\ntherapeutic, or dosing claims; zero NHANES access. All arms are L2-regularized linear-probability\nRidge models fitted strictly inside training folds via one shared top-level fit_predict_single_fold,\nnot a neural LLM or D26-D28 spatial paracrine kernel.\n\"\"\"\nimport argparse\nimport csv\nimport hashlib\nimport json\nimport math\nimport re\nimport subprocess\nimport sys\nimport time\nimport urllib.request\nimport warnings\nfrom collections import Counter\nfrom pathlib import Path\n\nimport numpy as np\nfrom scipy import stats as sp_stats\nfrom sklearn.linear_model import Ridge as SklearnRidge\nfrom sklearn.metrics import roc_auc_score as sk_roc_auc\nfrom sklearn.model_selection import KFold\nimport sympy as sp\nimport z3\n\nRULE_COMMIT_SEEN = \"eac2cf8bb54d4bf2e93cf0733082e14b9aa0387a\"\nBRANCH_NAME = \"ext/D184-orgagemma-v3-genomic-conditioned-organotropism-and-chord-transfer\"\nLOOP_ID = \"D184\"\nDATE_STR = \"2026-12-07\"\nSEED = 2026120784\nN_FOLDS = 5\nN_NULL_DRAWS = 200\nRIDGE_ALPHA = 100.0\nMIN_SUBTYPE_N = 100\nCBIO_API = \"https://www.cbioportal.org/api\"\nUSER_AGENT = \"Python-urllib/3.11\"\n\nDRIVERS_15 = [\n    \"TP53\", \"KRAS\", \"EGFR\", \"ALK\", \"ERBB2\",\n    \"PIK3CA\", \"BRAF\", \"APC\", \"SMAD4\", \"CDH1\",\n    \"BRCA1\", \"BRCA2\", \"RB1\", \"PTEN\", \"TERT\",\n]\n\nPART_A_SITES = [\n    (\"DMETS_DX_CNS_BRAIN\", \"Brain_CNS\"),\n    (\"DMETS_DX_BONE\", \"Bone\"),\n    (\"DMETS_DX_LIVER\", \"Liver\"),\n    (\"DMETS_DX_LUNG\", \"Lung\"),\n    (\"DMETS_DX_INTRA_ABDOMINAL\", \"Intra_Abdominal\"),\n]\n\nPART_B_COMPARTMENTS = [\n    \"Liver\",\n    \"Lymph_Node\",\n    \"Lung\",\n    \"Bone\",\n    \"Peritoneum_Abdom\",\n    \"Brain\",\n]\n\nPART_B_SITE_MAP = {\n    # Liver\n    \"liver\": \"Liver\",\n    \"hepatic\": \"Liver\",\n    # Lymph_Node\n    \"lymph\": \"Lymph_Node\",\n    \"lymph node\": \"Lymph_Node\",\n    \"distant ln\": \"Lymph_Node\",\n    \"mediastinum\": \"Lymph_Node\",\n    \"axilla\": \"Lymph_Node\",\n    \"neck\": \"Lymph_Node\",\n    \"supraclavicular\": \"Lymph_Node\",\n    # Lung\n    \"lung\": \"Lung\",\n    \"pleura\": \"Lung\",\n    \"pleural fluid\": \"Lung\",\n    # Bone\n    \"bone\": \"Bone\",\n    \"iliac bone\": \"Bone\",\n    \"spine\": \"Bone\",\n    \"spine (bone)\": \"Bone\",\n    \"rib\": \"Bone\",\n    \"sternum\": \"Bone\",\n    \"femur\": \"Bone\",\n    \"vertebrate\": \"Bone\",\n    \"vertebra\": \"Bone\",\n    \"pelvis\": \"Bone\",\n    \"pelvic bone\": \"Bone\",\n    \"sacrum\": \"Bone\",\n    \"humerus\": \"Bone\",\n    \"skull\": \"Bone\",\n    # Peritoneum_Abdom\n    \"intra-abdominal\": \"Peritoneum_Abdom\",\n    \"peritoneum\": \"Peritoneum_Abdom\",\n    \"retroperitoneum\": \"Peritoneum_Abdom\",\n    \"omentum\": \"Peritoneum_Abdom\",\n    \"abdomen\": \"Peritoneum_Abdom\",\n    \"bowel\": \"Peritoneum_Abdom\",\n    \"ovary\": \"Peritoneum_Abdom\",\n    \"ascites\": \"Peritoneum_Abdom\",\n    \"mesentery\": \"Peritoneum_Abdom\",\n    # Brain\n    \"cns/brain\": \"Brain\",\n    \"brain\": \"Brain\",\n    \"csf\": \"Brain\",\n    \"cerebellum\": \"Brain\",\n    \"leptomeninges\": \"Brain\",\n    \"dura\": \"Brain\",\n}\n\n\ndef map_compartment(raw_site):\n    if not raw_site:\n        return None\n    key = str(raw_site).strip().lower()\n    if key in PART_B_SITE_MAP:\n        return PART_B_SITE_MAP[key]\n    return None\n\n\ndef api_get(path, retries=3):\n    url = CBIO_API + path\n    last_err = None\n    for attempt in range(retries):\n        try:\n            req = urllib.request.Request(\n                url, headers={\"User-Agent\": USER_AGENT, \"Accept\": \"application/json\"}\n            )\n            with urllib.request.urlopen(req, timeout=60) as resp:\n                return json.loads(resp.read().decode(\"utf-8\"))\n        except Exception as exc:\n            last_err = exc\n            time.sleep(1.5 * (attempt + 1))\n    raise RuntimeError(f\"GET {path} failed: {last_err}\")\n\n\ndef api_post(path, payload, retries=3):\n    url = CBIO_API + path\n    body = json.dumps(payload).encode(\"utf-8\")\n    last_err = None\n    for attempt in range(retries):\n        try:\n            req = urllib.request.Request(\n                url,\n                data=body,\n                headers={\n                    \"User-Agent\": USER_AGENT,\n                    \"Content-Type\": \"application/json\",\n                    \"Accept\": \"application/json\",\n                },\n            )\n            with urllib.request.urlopen(req, timeout=90) as resp:\n                return json.loads(resp.read().decode(\"utf-8\"))\n        except Exception as exc:\n            last_err = exc\n            time.sleep(1.5 * (attempt + 1))\n    raise RuntimeError(f\"POST {path} failed: {last_err}\")\n\n\ndef fetch_clinical_batched(study_id, sample_ids, attr_ids, chunk_size=10000):\n    out = {}\n    n_pages = 0\n    total_rows = 0\n    for i in range(0, len(sample_ids), chunk_size):\n        chunk = sample_ids[i : i + chunk_size]\n        rows = api_post(\n            f\"/studies/{study_id}/clinical-data/fetch?clinicalDataType=SAMPLE\",\n            {\"attributeIds\": attr_ids, \"ids\": chunk},\n        )\n        n_pages += 1\n        total_rows += len(rows)\n        for r in rows:\n            out.setdefault(r[\"sampleId\"], {})[r[\"clinicalAttributeId\"]] = r[\"value\"]\n    return out, n_pages, total_rows\n\n\ndef fit_predict_single_fold(X_tr, Y_tr, X_te, alpha=RIDGE_ALPHA):\n    \"\"\"\n    Shared leak-free L2-regularized linear-probability Ridge model fitted STRICTLY on tr_idx.\n    Standardizes every X column using tr_idx mean/SD only (with constant-column guard),\n    centers Y_tr using tr_idx mean only, solves (Z_tr^T Z_tr + alpha I) W = Z_tr^T (Y_tr - mu_y),\n    and returns raw predicted scores, clipped [0, 1] probabilities, and fitted train params.\n    \"\"\"\n    X_tr = np.asarray(X_tr, dtype=np.float64)\n    Y_tr = np.asarray(Y_tr, dtype=np.float64)\n    X_te = np.asarray(X_te, dtype=np.float64)\n    mu_x = X_tr.mean(axis=0)\n    sd_x = X_tr.std(axis=0)\n    sd_safe = np.where(sd_x > 1e-12, sd_x, 1.0)\n    Z_tr = (X_tr - mu_x) / sd_safe\n    Z_te = (X_te - mu_x) / sd_safe\n    mu_y = Y_tr.mean(axis=0)\n    Yc_tr = Y_tr - mu_y\n    p = Z_tr.shape[1]\n    A = Z_tr.T @ Z_tr + alpha * np.eye(p, dtype=np.float64)\n    B = Z_tr.T @ Yc_tr\n    W = np.linalg.solve(A, B)\n    raw_pred = Z_te @ W + mu_y\n    prob_pred = np.clip(raw_pred, 0.0, 1.0)\n    params = {\"mu_x\": mu_x, \"sd_x\": sd_safe, \"mu_y\": mu_y, \"W\": W}\n    return raw_pred, prob_pred, params\n\n\ndef fast_auroc_matrix(Y_true, Y_score):\n    \"\"\"Exact rank-based Mann-Whitney AUROC across all K binary columns simultaneously.\"\"\"\n    n, k = Y_true.shape\n    aucs = np.empty(k, dtype=np.float64)\n    for j in range(k):\n        y = Y_true[:, j]\n        s = Y_score[:, j]\n        n_pos = int(np.sum(y == 1))\n        n_neg = n - n_pos\n        if n_pos == 0 or n_neg == 0:\n            aucs[j] = np.nan\n            continue\n        ranks = sp_stats.rankdata(s, method=\"average\")\n        sum_pos = float(np.sum(ranks[y == 1]))\n        aucs[j] = (sum_pos - n_pos * (n_pos + 1) / 2.0) / (n_pos * n_neg)\n    return aucs\n\n\ndef fast_brier_matrix(Y_true, Y_prob):\n    return np.mean((Y_prob - Y_true) ** 2, axis=0)\n\n\ndef eval_cv_model(X, Y, folds, alpha=RIDGE_ALPHA):\n    n, k = Y.shape\n    oof_raw = np.zeros((n, k), dtype=np.float64)\n    oof_prob = np.zeros((n, k), dtype=np.float64)\n    for tr_idx, te_idx in folds:\n        raw_p, prob_p, _ = fit_predict_single_fold(X[tr_idx], Y[tr_idx], X[te_idx], alpha=alpha)\n        oof_raw[te_idx] = raw_p\n        oof_prob[te_idx] = prob_p\n    aucs = fast_auroc_matrix(Y, oof_raw)\n    briers = fast_brier_matrix(Y, oof_prob)\n    return aucs, briers, oof_raw, oof_prob\n\n\ndef bh_adjust(p_list):\n    m = len(p_list)\n    order = sorted(range(m), key=lambda i: (p_list[i], i))\n    q = [1.0] * m\n    prev = 1.0\n    for rank_rev, idx in enumerate(reversed(order)):\n        rank = m - rank_rev\n        val = min(prev, p_list[idx] * m / rank)\n        q[idx] = min(1.0, max(0.0, val))\n        prev = q[idx]\n    return q\n\n\ndef emp_p_upper(obs, null_arr):\n    arr = np.asarray(null_arr, dtype=np.float64)\n    b = len(arr)\n    ge = int(np.sum(arr >= obs - 1e-15))\n    rank = ge + 1\n    p = rank / (b + 1.0)\n    return p, rank, ge\n\n\ndef emp_p_lower(obs, null_arr):\n    arr = np.asarray(null_arr, dtype=np.float64)\n    b = len(arr)\n    le = int(np.sum(arr <= obs + 1e-15))\n    rank = le + 1\n    p = rank / (b + 1.0)\n    return p, rank, le\n\n\ndef fmt_emp_p(p, rank, b=N_NULL_DRAWS):\n    if rank == 1:\n        return f\"p <= 1/{b+1} ({p:.5f}, floor set by B={b})\"\n    return f\"p = {p:.5f} (rank #{rank}/{b+1})\"\n\n\ndef one_hot_encode(labels, categories):\n    idx_map = {c: i for i, c in enumerate(categories)}\n    X = np.zeros((len(labels), len(categories)), dtype=np.float64)\n    for r, lab in enumerate(labels):\n        c_idx = idx_map.get(lab)\n        if c_idx is not None:\n            X[r, c_idx] = 1.0\n    return X\n\n\ndef normalize_simplex(P):\n    P_clip = np.clip(P, 0.0, 1.0)\n    s = P_clip.sum(axis=1, keepdims=True)\n    k = P.shape[1]\n    return np.where(s > 1e-12, P_clip / np.where(s > 1e-12, s, 1.0), 1.0 / k)\n\n\ndef check_origin_main_freshness(repo_root, token):\n    r = subprocess.run(\n        [\"git\", \"ls-tree\", \"--name-only\", \"origin/main\", \"results/\"],\n        cwd=str(repo_root),\n        capture_output=True,\n        text=True,\n        check=True,\n    )\n    ext_files = [p for p in r.stdout.splitlines() if p.startswith(\"results/ext_d\")]\n    hits = []\n    for p in ext_files:\n        txt = subprocess.run(\n            [\"git\", \"show\", f\"origin/main:{p}\"],\n            cwd=str(repo_root),\n            capture_output=True,\n            text=True,\n            check=True,\n        ).stdout\n        if token.lower() in txt.lower():\n            hits.append(p)\n    return len(ext_files), hits\n\n\ndef run_sympy_z3_specs():\n    specs = []\n    # S1: Ridge objective convexity / closed-form stationarity in 1D\n    w, z, y, a = sp.symbols(\"w z y a\", real=True, positive=True)\n    obj = sp.Rational(1, 2) * (z * w - y) ** 2 + sp.Rational(1, 2) * a * w ** 2\n    d1 = sp.diff(obj, w)\n    w_star = sp.solve(d1, w)[0]\n    d2 = sp.diff(obj, w, 2)\n    s1_ok = bool(sp.simplify(w_star - (z * y) / (z ** 2 + a)) == 0 and sp.simplify(d2 - (z ** 2 + a)) == 0)\n    specs.append({\n        \"id\": \"S1\", \"solver\": \"SymPy\", \"counted_in_falsifiable_tally\": False,\n        \"description\": \"1D L2-regularized Ridge stationary solution w* = (z*y)/(z^2 + a) with strictly positive Hessian z^2 + a > 0\",\n        \"passed\": s1_ok,\n    })\n\n    # S2: Z3 \u2014 Two-sided Wilcoxon floor for N=5 target organ sites is 2/2^5 = 1/16 = 0.0625 > 0.05\n    s = z3.Solver()\n    floor5 = z3.Q(2, 32)\n    alpha05 = z3.Q(1, 20)\n    s.add(z3.Not(floor5 > alpha05))\n    s2_ok = s.check() == z3.unsat\n    specs.append({\n        \"id\": \"S2\", \"solver\": \"Z3\", \"counted_in_falsifiable_tally\": False,\n        \"description\": \"Exact two-sided paired Wilcoxon floor for N=5 organ sites satisfies 2/2^5 = 0.0625 > 0.05\",\n        \"passed\": s2_ok,\n    })\n\n    # S3: Z3 \u2014 Reverse vs forward ablation telescoping identity: (M3 - M2) - (M3 - M1) == M1 - M2\n    s = z3.Solver()\n    m0, m1, m2, m3 = z3.Reals(\"m0 m1 m2 m3\")\n    s.add(z3.Not((m3 - m2) - (m3 - m1) == m1 - m2))\n    s3_ok = s.check() == z3.unsat\n    specs.append({\n        \"id\": \"S3\", \"solver\": \"Z3\", \"counted_in_falsifiable_tally\": False,\n        \"description\": \"Exact ablation identity: (M3_Genomic - M2_GenomicOnly) - (M3_Genomic - M1_FineSubtype) == M1_FineSubtype - M2_GenomicOnly\",\n        \"passed\": s3_ok,\n    })\n\n    # S4: Z3 \u2014 Ontology + genomic telescoping: (M3 - M0) == (M1 - M0) + (M3 - M1)\n    s = z3.Solver()\n    m0, m1, m3 = z3.Reals(\"m0 m1 m3\")\n    s.add(z3.Not((m3 - m0) == (m1 - m0) + (m3 - m1)))\n    s4_ok = s.check() == z3.unsat\n    specs.append({\n        \"id\": \"S4\", \"solver\": \"Z3\", \"counted_in_falsifiable_tally\": False,\n        \"description\": \"Exact nested telescoping: total gain (M3 - M0) equals ontology refinement (M1 - M0) plus genomic lift (M3 - M1)\",\n        \"passed\": s4_ok,\n    })\n\n    # S5: Z3 \u2014 Empirical permutation p-value bounds at B=200: 1/201 <= r/201 <= 1 for 1 <= r <= 201\n    s = z3.Solver()\n    r = z3.Int(\"r\")\n    s.add(r >= 1, r <= 201)\n    p = z3.ToReal(r) / z3.RealVal(201)\n    s.add(z3.Not(z3.And(p >= z3.Q(1, 201), p <= 1)))\n    s5_ok = s.check() == z3.unsat\n    specs.append({\n        \"id\": \"S5\", \"solver\": \"Z3\", \"counted_in_falsifiable_tally\": False,\n        \"description\": \"Phipson-Smyth empirical p = r/(B+1) at B=200 satisfies 1/201 <= p <= 1 for all integer 1 <= r <= 201\",\n        \"passed\": s5_ok,\n    })\n\n    # S6: Z3 \u2014 Multi-class Brier score non-negativity and upper bound <= 2 on probability simplex\n    s = z3.Solver()\n    p1, p2, p3 = z3.Reals(\"p1 p2 p3\")\n    s.add(p1 >= 0, p2 >= 0, p3 >= 0, p1 + p2 + p3 == 1)\n    brier = (p1 - 1) ** 2 + p2 ** 2 + p3 ** 2\n    s.add(z3.Not(z3.And(brier >= 0, brier <= 2)))\n    s6_ok = s.check() == z3.unsat\n    specs.append({\n        \"id\": \"S6\", \"solver\": \"Z3\", \"counted_in_falsifiable_tally\": False,\n        \"description\": \"Multi-class Brier score on simplex satisfies 0 <= sum_k (p_k - y_k)^2 <= 2\",\n        \"passed\": s6_ok,\n    })\n\n    # S7: Z3 \u2014 Total Variation distance on probability simplex satisfies 0 <= TV(p, q) <= 1\n    s = z3.Solver()\n    p1, p2, q1, q2 = z3.Reals(\"p1 p2 q1 q2\")\n    s.add(p1 >= 0, p2 >= 0, p1 + p2 == 1, q1 >= 0, q2 >= 0, q1 + q2 == 1)\n    a1 = z3.If(p1 >= q1, p1 - q1, q1 - p1)\n    a2 = z3.If(p2 >= q2, p2 - q2, q2 - p2)\n    tv = (a1 + a2) / 2\n    s.add(z3.Not(z3.And(tv >= 0, tv <= 1)))\n    s7_ok = s.check() == z3.unsat\n    specs.append({\n        \"id\": \"S7\", \"solver\": \"Z3\", \"counted_in_falsifiable_tally\": False,\n        \"description\": \"Total Variation distance TV(p, q) = 0.5 * L1(p, q) on simplex satisfies 0 <= TV <= 1\",\n        \"passed\": s7_ok,\n    })\n\n    # S8: SymPy \u2014 Binary Brier score variance decomposition for constant baseline p = pi equals pi*(1 - pi)\n    pi = sp.Symbol(\"pi\", real=True)\n    brier_const = pi * (1 - pi) ** 2 + (1 - pi) * (0 - pi) ** 2\n    s8_ok = bool(sp.simplify(brier_const - pi * (1 - pi)) == 0)\n    specs.append({\n        \"id\": \"S8\", \"solver\": \"SymPy\", \"counted_in_falsifiable_tally\": False,\n        \"description\": \"Binary Brier score for prevalence-only predictor p = pi equals Bernoulli variance pi*(1 - pi)\",\n        \"passed\": s8_ok,\n    })\n    return specs\n\n\ndef render_facts_md(payload):\n    pa = payload[\"part_a_msk_met_cv\"]\n    pb = payload[\"part_b_chord_transfer\"]\n    fr = payload[\"freshness_and_overlap_05_4\"]\n    pv = payload[\"psv_audit\"]\n    f_checks = payload[\"part_b1_falsifiable_checks\"]\n    s_checks = payload[\"part_b2_algebraic_specs\"]\n    f_pass = sum(1 for c in f_checks if c[\"passed\"])\n    s_pass = sum(1 for c in s_checks if c[\"passed\"])\n\n    c3 = pa[\"contrasts\"][\"C3_Forward_Genomics_over_FineSubtype\"]\n    c2 = pa[\"contrasts\"][\"C2_Reverse_FineSubtype_over_Genomics\"]\n    c1 = pa[\"contrasts\"][\"C1_Ontology_Refinement\"]\n    c4 = pa[\"contrasts\"][\"C4_Forward_Genomics_over_CoarseOrgan\"]\n    m0 = pa[\"models\"][\"M0_CoarseOrgan_Only\"]\n    m1 = pa[\"models\"][\"M1_FineSubtype_Only\"]\n    m2 = pa[\"models\"][\"M2_Genomic17_Only\"]\n    m3 = pa[\"models\"][\"M3_v3_Genomic\"]\n\n    pb_c = pb[\"contrasts\"]\n    pb_m = pb[\"models\"]\n    pb_g = pb_c[\"v3_Genomic_minus_v3_FineSubtype\"]\n    pb_o = pb_c[\"v3_FineSubtype_minus_v2_Coarse\"]\n    pb_t = pb_c[\"v3_Genomic_minus_v2_Coarse\"]\n\n    # Determine honest direction phrases dynamically\n    nd_summary = (\n        \"exceeds frequency-matched non-DRIVERS_15 IMPACT341 15-gene sets\"\n        if c3[\"null1_freq_matched_nondriver\"][\"q_bh_auroc_m4\"] < 0.05\n        else \"does not pass BH-FDR against frequency-matched non-DRIVERS_15 IMPACT341 15-gene sets\"\n    )\n    shuf_summary = (\n        \"exceeds within-subtype genomic-row shuffle nulls\"\n        if c3[\"null2_within_subtype_shuffle\"][\"q_bh_auroc_m4\"] < 0.05\n        else \"does not pass BH-FDR against within-subtype genomic-row shuffle nulls\"\n    )\n    pb_summary = (\n        \"exceeds within-subtype genomic-row shuffle nulls on strictly disjoint MSK-CHORD-only metastatic patients\"\n        if pb_g[\"null_within_subtype_shuffle\"][\"p_emp_auroc\"] < 0.05\n        else \"does not clear alpha=0.05 against within-subtype genomic-row shuffle nulls on strictly disjoint MSK-CHORD-only metastatic patients\"\n    )\n\n    lines = []\n    lines.append(\n        f\"# Loop {LOOP_ID} Facts \u2014 OrgaGemma Macro-Organotropism (`v3-Genomic`: Fine OncoTree Subtype + 15 Canonical Somatic Drivers + FGA/TMB) Within Live `MSK-MET 2021` (`n = {pa['n_patients']}` Unique Mapped Patients, Reused Reference from `D27`/`D30`) and Strictly Disjoint Zero-Refit Temporal Transfer to `{fr['chord_only_unique_patients']}` `MSK-CHORD 2024`-Only Patients (`{fr['chord_prior_ext_mentions']}` Prior `ext_d*` Mentions on `origin/main @ {RULE_COMMIT_SEEN[:7]}`, `{fr['patient_overlap_after_filter']}` Patient Overlap) (`ext/{LOOP_ID}`)\"\n    )\n    lines.append(\"\")\n    lines.append(\n        f\"> **Status:** `not human-checked` | **Writer:** Antigravity / Gemini | **Date:** {DATE_STR} | \"\n        f\"**Freshness & Reuse Disclosure (`05-4`):** `msk_met_2021` (`n = {fr['met_total_patients']}`) is transparently disclosed as a reused training reference from merged `D27`/`D30`; external transfer cohort `msk_chord_2024` (`n = {fr['chord_total_patients']}` unique patients, filtered programmatically to **`{fr['chord_only_unique_patients']}` strictly disjoint `msk_chord_2024`-only patients** with **`{fr['patient_overlap_after_filter']}` overlap** vs `msk_met_2021`) has **`{fr['chord_prior_ext_mentions']}` prior mentions across all `{fr['ext_d_files_scanned']}` `ext_d*` files on `origin/main @ {RULE_COMMIT_SEEN[:7]}`** and is unique to this package in this round. \"\n        f\"**Arm Implementation Disclosure (`WRITER-INSTRUCTIONS.md` \u00a74):** All model arms (`M0_CoarseOrgan_Only`, `M1_FineSubtype_Only`, `M2_Genomic17_Only`, `M3_v3_Genomic`) are L2-regularized linear-probability Ridge models (`alpha = {RIDGE_ALPHA:.1f}`) fitted strictly inside training folds via one shared top-level `fit_predict_single_fold(...)` \u2014 NOT a neural LLM and NOT `D26`\u2013`D28`'s spatial cell-level paracrine kernel. \"\n        f\"**PSV Filter (`21-3` & `24-2`):** `{pv['filename']}` holds `{pv['total_rows']}` rows with lowercase boolean `is_control` (`true`/`false`): `{pv['primary_rows']}` primary rows (`is_control == false`) and `{pv['control_rows']}` null control rows (`is_control == true`, `{pv['duplicate_key_violations_24_1']}` duplicate keys per `24-1`); filter `is_control == false` before aggregating primary metrics. All multi-test families apply `multiplicity (BH-FDR multiple-testing correction)`. Strictly exploratory computational research; zero clinical, diagnostic, prognostic, therapeutic, or dosing claims; zero NHANES access.\"\n    )\n    lines.append(\n        f\"> **Feedback read:** REV-2026-12-07-07 (carried forward by REV-2026-12-07-08 / `08-1` and REV-2026-12-07-09 / `09-1`) \u2014 \"\n        f\"changed: **`07-1`**: matched BOTH `B = {N_NULL_DRAWS}` nulls to the exact structural confounder (Null 1 replaces the 15 canonical drivers with 15 frequency-matched `non-DRIVERS_15` `IMPACT341` genes while holding `FineSubtype + FGA + TMB` fixed; Null 2 shuffles the 17 genomic features strictly within each of the `{pa['n_fine_subtypes']}` `CANCER_TYPE_DETAILED` fine subtypes, preserving exact per-subtype driver rates and outcome prevalences) and stated explicitly in the very first headline sentence which structure each null removes and which it leaves; \"\n        f\"**`07-4`**: stated explicitly that with `N = {len(PART_A_SITES)}` target organ sites in Part A, exact two-sided paired Wilcoxon signed-rank cannot go below `2 / 2^5 = 0.0625 > 0.05` (no per-site Wilcoxon test can pass at `0.05`), so the pooled `B = {N_NULL_DRAWS}` structure-matched permutation tests (`floor = 1/201 = 0.00498`) carry the conclusion; \"\n        f\"not changed: **`07-2`** (instructs writing a formal close for the 4-cohort fresh curvature family `D175`, `D178`, `D179`, `D180`; does not apply here because `D184` is a genomic-conditioned metastatic organotropism and cross-cohort `MSK-MET -> MSK-CHORD` transfer benchmark containing zero graph-curvature cohort tests); \"\n        f\"**`07-3`** (instructs adding a mechanical script comparing Lean 4 theorem literals against merged PSV/JSON values; does not apply here because `D184` is a live Python multi-cohort genomics package with zero `.lean` files).\"\n    )\n    lines.append(\"\")\n    lines.append(\"## Rule commit seen\")\n    lines.append(\"\")\n    lines.append(f\"Rule commit seen: `{RULE_COMMIT_SEEN}`\")\n    lines.append(\"\")\n    lines.append(\"## Files opened\")\n    lines.append(\"\")\n    lines.append(\"- `results/ext_d27_orgagemma_multi_organ_facts.md`\")\n    lines.append(\"- `results/ext_d30_10organ_adversarial_facts.md`\")\n    lines.append(\"- `results/ext_d180_fresh_sarc_cna_meth_rppa_and_boundary_curvature_facts.md`\")\n    lines.append(\"- `program/WRITER-INSTRUCTIONS.md`\")\n    lines.append(\"- `sim/writer_selfcheck.py`\")\n    lines.append(\"- `sim/ext_pr_check.py`\")\n    lines.append(\"- `sim/check_ledger.py`\")\n    lines.append(\"\")\n    lines.append(\"## Search record\")\n    lines.append(\"\")\n    lines.append(\n        f\"### 1. Part A Executive Headline (`07-1` Structure-Matched Nulls FIRST, `18-1` Strongest Non-Genomic Baseline FIRST, `02-1` Reverse Before Forward, `07-4` `N = 5` Wilcoxon Floor) \u2014 Within-`MSK-MET 2021` `5`-Fold Patient CV (`n = {pa['n_patients']}`, `{pa['n_fine_subtypes']}` Fine Subtypes)\"\n    )\n    lines.append(\"\")\n    lines.append(\n        f\"- **HEADLINE (`07-1` & `03-4` Structure Removed vs Structure Left FIRST):** Our two `B = {N_NULL_DRAWS}` structure-matched nulls explicitly remove coarse-organ prevalence, fine `CANCER_TYPE_DETAILED` subtype baseline (`{pa['n_fine_subtypes']}` subtypes), global `FGA`/`TMB` burden (Null 1) or exact per-subtype driver mutation frequencies and co-mutation correlations (Null 2), and leave ONLY whether the `15` canonical somatic drivers (`TP53`, `KRAS`, `EGFR`, `ALK`, `ERBB2`, `PIK3CA`, `BRAF`, `APC`, `SMAD4`, `CDH1`, `BRCA1`, `BRCA2`, `RB1`, `PTEN`, `TERT`) add within-subtype organotropism signal across the `5` specialized organ targets (`Brain_CNS`, `Bone`, `Liver`, `Lung`, `Intra_Abdominal`): \"\n        f\"adding `15` canonical drivers + `FGA`/`TMB` onto `M1_FineSubtype_Only` gives **`mean \u0394AUROC(M3_v3_Genomic - M1_FineSubtype_Only) = {c3['mean_delta_auroc']:+.5f}`** (`mean \u0394Brier = {c3['mean_delta_brier']:+.5f}`, AUROC wins `{c3['wins_auroc']}/5`, Brier wins `{c3['wins_brier']}/5`) against **`Null 1` (`B = {N_NULL_DRAWS}` frequency-matched `non-DRIVERS_15` `IMPACT341` `15`-gene sets + fixed `FineSubtype + FGA + TMB`) mean `{c3['null1_freq_matched_nondriver']['mean_delta_auroc']:+.5f} \u00b1 {c3['null1_freq_matched_nondriver']['sd_delta_auroc']:.5f}`** (excess `{c3['null1_freq_matched_nondriver']['excess_auroc']:+.5f}`, {c3['null1_freq_matched_nondriver']['p_auroc_display']}, `q_BH_m4 = {c3['null1_freq_matched_nondriver']['q_bh_auroc_m4']:.5f}`; \u0394Brier null `{c3['null1_freq_matched_nondriver']['mean_delta_brier']:+.5f} \u00b1 {c3['null1_freq_matched_nondriver']['sd_delta_brier']:.5f}`, {c3['null1_freq_matched_nondriver']['p_brier_display']}), which {nd_summary}; \"\n        f\"and against **`Null 2` (`B = {N_NULL_DRAWS}` within-subtype genomic-row shuffles preserving exact per-subtype driver frequencies and outcome prevalences) mean `{c3['null2_within_subtype_shuffle']['mean_delta_auroc']:+.5f} \u00b1 {c3['null2_within_subtype_shuffle']['sd_delta_auroc']:.5f}`** (excess `{c3['null2_within_subtype_shuffle']['excess_auroc']:+.5f}`, {c3['null2_within_subtype_shuffle']['p_auroc_display']}, `q_BH_m4 = {c3['null2_within_subtype_shuffle']['q_bh_auroc_m4']:.5f}`; \u0394Brier null `{c3['null2_within_subtype_shuffle']['mean_delta_brier']:+.5f} \u00b1 {c3['null2_within_subtype_shuffle']['sd_delta_brier']:.5f}`, {c3['null2_within_subtype_shuffle']['p_brier_display']}), which {shuf_summary}.\"\n    )\n    lines.append(\n        f\"- **Explicit `07-4` Small-Target Wilcoxon Floor Statement (`N = {len(PART_A_SITES)}` Organ Sites):** With `N = {len(PART_A_SITES)}` target organ sites, any exact two-sided paired Wilcoxon signed-rank test across sites hits the discrete floor **`2 / 2^5 = 0.0625 > 0.05`**, so **no per-site Wilcoxon test can clear `alpha = 0.05`** regardless of effect size; consequently, the pooled `B = {N_NULL_DRAWS}` structure-matched permutation tests (`floor = 1/201 = 0.00498`, BH-FDR across `m = 4` contrasts) carry the statistical conclusion.\"\n    )\n    lines.append(\n        f\"- **Declared Primary & Secondary Metrics (`30-1`) & Strongest Non-Genomic Baseline FIRST (`18-1`):** Primary metric is `{pa['n_folds']}`-fold patient CV held-out **macro-AUROC** across the `{len(PART_A_SITES)}` organ targets (`{pa['cv_fold_patient_overlap']}` patient overlap across folds); secondary metric is held-out **Brier score** (lower is better). Naming the strongest non-genomic baseline FIRST (`18-1`): **`M1_FineSubtype_Only`** (`v3-Core`, `{pa['n_fine_subtypes']}` `CANCER_TYPE_DETAILED` indicators) achieves macro-AUROC **`{m1['mean_auroc']:.5f}`** (Brier **`{m1['mean_brier']:.5f}`**), exceeding **`M0_CoarseOrgan_Only`** (`v2` baseline, `{pa['n_coarse_types']}` `CANCER_TYPE` indicators: macro-AUROC **`{m0['mean_auroc']:.5f}`**, Brier **`{m0['mean_brier']:.5f}`**) and **`M2_Genomic17_Only`** (`15` drivers + `FGA` + `TMB` alone: macro-AUROC **`{m2['mean_auroc']:.5f}`**, Brier **`{m2['mean_brier']:.5f}`**), while **`M3_v3_Genomic`** (`FineSubtype + 15 Drivers + FGA + TMB`) reaches macro-AUROC **`{m3['mean_auroc']:.5f}`** (Brier **`{m3['mean_brier']:.5f}`**).\"\n    )\n    lines.append(\"\")\n    lines.append(\n        \"| Contrast (`02-1` Reverse & Ontology Before Forward; `m = 4` BH-FDR) | Type | Mean `\u0394AUROC` (`Wins`) | Mean `\u0394Brier` (`Wins`) | `Null 1` Freq-Matched `non-DRIVERS_15` (`Mean \u00b1 SD`, `p`, `q_4`) | `Null 2` Within-Subtype Shuffle (`Mean \u00b1 SD`, `p`, `q_4`) |\"\n    )\n    lines.append(\"| :--- | :--- | :--- | :--- | :--- | :--- |\")\n    for cid in [\n        \"C2_Reverse_FineSubtype_over_Genomics\",\n        \"C1_Ontology_Refinement\",\n        \"C3_Forward_Genomics_over_FineSubtype\",\n        \"C4_Forward_Genomics_over_CoarseOrgan\",\n    ]:\n        co = pa[\"contrasts\"][cid]\n        n1 = co[\"null1_freq_matched_nondriver\"]\n        n2 = co[\"null2_within_subtype_shuffle\"]\n        n1_str = (\n            f\"`{n1['mean_delta_auroc']:+.5f} \u00b1 {n1['sd_delta_auroc']:.5f}` ({n1['p_auroc_display']}, `q={n1['q_bh_auroc_m4']:.5f}`)\"\n            if n1[\"applicable\"]\n            else \"NA (fixed non-genomic contrast)\"\n        )\n        n2_str = (\n            f\"`{n2['mean_delta_auroc']:+.5f} \u00b1 {n2['sd_delta_auroc']:.5f}` ({n2['p_auroc_display']}, `q={n2['q_bh_auroc_m4']:.5f}`)\"\n            if n2[\"applicable\"]\n            else \"NA (fixed non-genomic contrast)\"\n        )\n        lines.append(\n            f\"| `{cid}` | `{co['contrast_type']}` | `{co['mean_delta_auroc']:+.5f}` (`{co['wins_auroc']}/5`) | `{co['mean_delta_brier']:+.5f}` (`{co['wins_brier']}/5`) | {n1_str} | {n2_str} |\"\n        )\n    lines.append(\"\")\n    lines.append(\"#### Table 1 \u2014 Per-Site `5`-Fold Patient CV Held-Out AUROC & Brier (`M1_FineSubtype_Only` Named First per `18-1`; `n = \" + str(pa[\"n_patients\"]) + \"`)\")\n    lines.append(\"\")\n    lines.append(\n        \"| Organ Site (`DMETS_DX_*`) | Pos Rate | `M1_Fine` AUROC (`Brier`) | `M0_Coarse` AUROC (`Brier`) | `M2_Genom17` AUROC (`Brier`) | `M3_v3_Genom` AUROC (`Brier`) | `\u0394AUROC(M3-M1)` | `Null 1` `non-DRIVERS_15` (`p`, `q_5`) | `Null 2` Subtype-Shuf (`p`, `q_5`) |\"\n    )\n    lines.append(\"| :--- | ---: | :--- | :--- | :--- | :--- | ---: | :--- | :--- |\")\n    for row in pa[\"per_site_rows\"]:\n        lines.append(\n            f\"| `{row['site_label']}` (`{row['site_col']}`) | `{100.0*row['pos_rate']:.1f}%` \"\n            f\"| `{row['auroc_M1_FineSubtype_Only']:.5f}` (`{row['brier_M1_FineSubtype_Only']:.5f}`) \"\n            f\"| `{row['auroc_M0_CoarseOrgan_Only']:.5f}` (`{row['brier_M0_CoarseOrgan_Only']:.5f}`) \"\n            f\"| `{row['auroc_M2_Genomic17_Only']:.5f}` (`{row['brier_M2_Genomic17_Only']:.5f}`) \"\n            f\"| `{row['auroc_M3_v3_Genomic']:.5f}` (`{row['brier_M3_v3_Genomic']:.5f}`) \"\n            f\"| `{row['delta_auroc_M3_minus_M1']:+.5f}` \"\n            f\"| `{row['null1_mean_delta_auroc']:+.5f}` ({row['null1_p_auroc_display']}, `q={row['null1_q_bh_m5']:.5f}`) \"\n            f\"| `{row['null2_mean_delta_auroc']:+.5f}` ({row['null2_p_auroc_display']}, `q={row['null2_q_bh_m5']:.5f}`) |\"\n        )\n    lines.append(\n        f\"| **POOLED MACRO (`5` sites)** | \u2014 \"\n        f\"| **`{m1['mean_auroc']:.5f}`** (`{m1['mean_brier']:.5f}`) \"\n        f\"| **`{m0['mean_auroc']:.5f}`** (`{m0['mean_brier']:.5f}`) \"\n        f\"| **`{m2['mean_auroc']:.5f}`** (`{m2['mean_brier']:.5f}`) \"\n        f\"| **`{m3['mean_auroc']:.5f}`** (`{m3['mean_brier']:.5f}`) \"\n        f\"| **`{c3['mean_delta_auroc']:+.5f}`** \"\n        f\"| **`{c3['null1_freq_matched_nondriver']['mean_delta_auroc']:+.5f}`** ({c3['null1_freq_matched_nondriver']['p_auroc_display']}) \"\n        f\"| **`{c3['null2_within_subtype_shuffle']['mean_delta_auroc']:+.5f}`** ({c3['null2_within_subtype_shuffle']['p_auroc_display']}) |\"\n    )\n    lines.append(\"\")\n    lines.append(\n        f\"### 2. Part B Executive Headline \u2014 Strictly Disjoint External Temporal Transfer (`MSK-MET 2021` Trained -> Zero-Refit Evaluation on `{pb['n_eval_patients']}` Unique Metastatic Patients From `{fr['chord_only_unique_patients']}` Strictly Disjoint `MSK-CHORD 2024`-Only Patients, `{fr['patient_overlap_after_filter']}` Patient Overlap)\"\n    )\n    lines.append(\"\")\n    lines.append(\n        f\"- **HEADLINE (`05-4` Fresh `MSK-CHORD 2024`-Only Transfer + `07-1` Within-Subtype Genomic Shuffle Null FIRST):** Trained strictly on `msk_met_2021` metastatic biopsy samples (`n_train = {pb['n_train_met_samples']}`, `{len(PART_B_COMPARTMENTS)}` canonical compartments: `{', '.join(PART_B_COMPARTMENTS)}`, ZERO refitting on `msk_chord_2024`) and evaluated strictly out-of-sample on **`{pb['n_eval_patients']}` unique metastatic `msk_chord_2024`-only patients** (`{fr['patient_overlap_after_filter']}` patient overlap with `msk_met_2021`, spanning `{pb['n_shared_fine_subtypes']}` exact shared fine `CANCER_TYPE_DETAILED` subtypes across `{pb['n_chord_cancer_types']}` CHORD cancer types): \"\n        f\"**`v3_FineSubtype`** (`18-1` strongest non-genomic baseline) achieves `6`-compartment macro-AUROC **`{pb_m['v3_FineSubtype']['macro_auroc']:.5f}`** (multi-class Brier **`{pb_m['v3_FineSubtype']['multiclass_brier']:.5f}`**, weighted subtype TV **`{pb_m['v3_FineSubtype']['weighted_subtype_tv']:.5f}`** vs `Pooled` TV `{pb['tv_baselines']['pooled_weighted_tv']:.5f}` and `LOO` TV `{pb['tv_baselines']['loo_weighted_tv']:.5f}`), compared with **`v2_Coarse`** (macro-AUROC **`{pb_m['v2_Coarse']['macro_auroc']:.5f}`**, Brier **`{pb_m['v2_Coarse']['multiclass_brier']:.5f}`**, weighted TV **`{pb_m['v2_Coarse']['weighted_subtype_tv']:.5f}`**; ontology refinement `v3_FineSubtype - v2_Coarse` = **`{pb_o['delta_macro_auroc']:+.5f}`** AUROC, **`{pb_o['delta_multiclass_brier']:+.5f}`** Brier). \"\n        f\"Adding the `15` canonical somatic drivers + `FGA`/`TMB` (**`v3_Genomic`**) reaches macro-AUROC **`{pb_m['v3_Genomic']['macro_auroc']:.5f}`** (multi-class Brier **`{pb_m['v3_Genomic']['multiclass_brier']:.5f}`**, weighted subtype TV **`{pb_m['v3_Genomic']['weighted_subtype_tv']:.5f}`**, TV gain vs `Pooled` = **`{pb['tv_baselines']['pooled_weighted_tv'] - pb_m['v3_Genomic']['weighted_subtype_tv']:+.5f}`**, TV gain vs `LOO` = **`{pb['tv_baselines']['loo_weighted_tv'] - pb_m['v3_Genomic']['weighted_subtype_tv']:+.5f}`**), giving zero-refit genomic lift **`\u0394AUROC(v3_Genomic - v3_FineSubtype) = {pb_g['delta_macro_auroc']:+.5f}`** (`\u0394Brier = {pb_g['delta_multiclass_brier']:+.5f}`) against **`B = {N_NULL_DRAWS}` within-subtype genomic permutation null mean `{pb_g['null_within_subtype_shuffle']['mean_delta_auroc']:+.5f} \u00b1 {pb_g['null_within_subtype_shuffle']['sd_delta_auroc']:.5f}`** (excess `{pb_g['null_within_subtype_shuffle']['excess_auroc']:+.5f}`, {pb_g['null_within_subtype_shuffle']['p_auroc_display']}; \u0394Brier null `{pb_g['null_within_subtype_shuffle']['mean_delta_brier']:+.5f} \u00b1 {pb_g['null_within_subtype_shuffle']['sd_delta_brier']:.5f}`, {pb_g['null_within_subtype_shuffle']['p_brier_display']}), which {pb_summary}.\"\n    )\n    lines.append(\"\")\n    lines.append(\n        \"| External `MSK-CHORD 2024`-Only Model (Zero-Refit from `MSK-MET 2021`, `n = \" + str(pb[\"n_eval_patients\"]) + \"`) | Macro-AUROC (`6` Sites) | Multi-Class Brier | Weighted Subtype TV | TV Gain vs `Pooled` | TV Gain vs `LOO` |\"\n    )\n    lines.append(\"| :--- | ---: | ---: | ---: | ---: | ---: |\")\n    for mname in [\"v3_FineSubtype\", \"v2_Coarse\", \"v3_Genomic\"]:\n        mm = pb_m[mname]\n        lines.append(\n            f\"| `{mname}` | `{mm['macro_auroc']:.5f}` | `{mm['multiclass_brier']:.5f}` | `{mm['weighted_subtype_tv']:.5f}` | `{pb['tv_baselines']['pooled_weighted_tv'] - mm['weighted_subtype_tv']:+.5f}` | `{pb['tv_baselines']['loo_weighted_tv'] - mm['weighted_subtype_tv']:+.5f}` |\"\n        )\n    lines.append(\"\")\n    lines.append(\"#### Table 2 \u2014 External `MSK-CHORD 2024`-Only Per-Compartment AUROC (`6` Canonical Sites) & `B = 200` Within-Subtype Genomic Null\")\n    lines.append(\"\")\n    lines.append(\n        \"| Canonical Compartment | Eval Count (`%`) | `v3_FineSubtype` AUROC | `v2_Coarse` AUROC | `v3_Genomic` AUROC | `\u0394AUROC(v3_Genom - v3_Fine)` | `B=200` Null Mean (`p`, `q_6`) |\"\n    )\n    lines.append(\"| :--- | ---: | ---: | ---: | ---: | ---: | :--- |\")\n    for row in pb[\"per_compartment_rows\"]:\n        lines.append(\n            f\"| `{row['compartment']}` | `{row['n_pos']}` (`{100.0*row['pos_rate']:.1f}%`) | `{row['auroc_v3_FineSubtype']:.5f}` | `{row['auroc_v2_Coarse']:.5f}` | `{row['auroc_v3_Genomic']:.5f}` | `{row['delta_auroc_genom_minus_fine']:+.5f}` | `{row['null_mean_delta_auroc']:+.5f}` ({row['p_auroc_display']}, `q={row['q_bh_m6']:.5f}`) |\"\n        )\n    lines.append(\"\")\n    lines.append(\"#### Table 3 \u2014 External `MSK-CHORD 2024`-Only Per-Subtype Total Variation (TV) Distance vs `Pooled` and `LOO` Baselines\")\n    lines.append(\"\")\n    lines.append(\n        \"| Shared Fine Subtype (`CANCER_TYPE_DETAILED`) | `n_eval` | `TV(Pooled)` | `TV(LOO)` | `TV(v2_Coarse)` | `TV(v3_Fine)` | `TV(v3_Genomic)` | `TV Gain(v3_Genom vs Pooled)` | `TV Gain(v3_Genom vs LOO)` |\"\n    )\n    lines.append(\"| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\")\n    for row in pb[\"per_subtype_rows\"]:\n        lines.append(\n            f\"| `{row['subtype']}` | `{row['n_eval']}` | `{row['tv_pooled']:.5f}` | `{row['tv_loo']:.5f}` | `{row['tv_v2_Coarse']:.5f}` | `{row['tv_v3_FineSubtype']:.5f}` | `{row['tv_v3_Genomic']:.5f}` | `{row['tv_gain_v3_Genomic_vs_pooled']:+.5f}` | `{row['tv_gain_v3_Genomic_vs_loo']:+.5f}` |\"\n        )\n    lines.append(\"\")\n    lines.append(f\"### 3. Live Provenance (`15-3`, `26-3`) & Verification Checks (`{f_pass}/{len(f_checks)}` Falsifiable + `{s_pass}/{len(s_checks)}` SymPy/Z3 Separate)\")\n    lines.append(\"\")\n    lines.append(\n        f\"- **Live cBioPortal Provenance (`User-Agent: {USER_AGENT}`, `seed = {SEED}`):** \"\n        f\"`msk_met_2021` returned `{fr['met_total_samples']}` samples = `{fr['met_total_patients']}` unique patients (`truncated = {fr['met_samples_truncated']}`, `IS_DIST_MET_MAPPED == TRUE`: `{pa['n_mapped_all']}`, `n >= {MIN_SUBTYPE_N}` fine subtypes: `{pa['n_fine_subtypes']}` subtypes covering **`{pa['n_patients']}` unique patients** with `{pa['fga_tmb_complete_pct']:.1f}%` complete `FGA`/`TMB`, `{pa['cv_fold_patient_overlap']}` CV fold patient overlap). \"\n        f\"`msk_chord_2024` returned `{fr['chord_total_samples']}` samples = `{fr['chord_total_patients']}` unique patients (`truncated = {fr['chord_samples_truncated']}`, `{fr['chord_prior_ext_mentions']}` prior mentions across `{fr['ext_d_files_scanned']}` `origin/main` `ext_d*` files); overlap with `msk_met_2021` = `{fr['raw_patient_overlap']}` patients, leaving **`{fr['chord_only_unique_patients']}` strictly disjoint `msk_chord_2024`-only patients** (`{fr['patient_overlap_after_filter']}` overlap verified in `F1`), of whom `{pb['n_chord_only_met_unique_patients']}` have metastatic biopsy samples and **`{pb['n_eval_patients']}` unique patients** have clean `{len(PART_B_COMPARTMENTS)}`-compartment `METASTATIC_SITE`, complete `FGA`/`TMB`, and exact shared `msk_met_2021` fine `CANCER_TYPE_DETAILED` subtypes. \"\n        f\"`IMPACT341` panel: `{pa['n_drivers_present']}/{len(DRIVERS_15)}` canonical drivers verified present (`mean pan-cohort rate = {100.0*pa['driver_vs_nondriver_freq_summary']['driver_mean_freq']:.2f}%`); `{pa['n_nondriver_pool']}` `non-DRIVERS_15` `IMPACT341` genes fetched (`mean matched-null rate = {100.0*pa['driver_vs_nondriver_freq_summary']['matched_null_mean_freq']:.2f}%`).\"\n    )\n    lines.append(\"\")\n    lines.append(\"| ID | Category | Check Description | Status |\")\n    lines.append(\"| :--- | :--- | :--- | :--- |\")\n    for c in f_checks:\n        st = \"PASS\" if c[\"passed\"] else \"FAIL\"\n        lines.append(f\"| `{c['id']}` | Falsifiable (`counted`) | {c['description']} | `{st}` |\")\n    for s in s_checks:\n        st = \"PASS\" if s[\"passed\"] else \"FAIL\"\n        lines.append(f\"| `{s['id']}` | {s['solver']} (`counted_in_falsifiable_tally=False`) | {s['description']} | `{st}` |\")\n    lines.append(\"\")\n    vs = payload[\"verification_summary\"]\n    lines.append(\n        f\"Totals: **`{f_pass}/{len(f_checks)}` falsifiable checks PASS**; **`{s_pass}/{len(s_checks)}` independent SymPy/Z3 algebraic specs PASS** (excluded from falsifiable tally). \"\n        f\"`library_warnings_captured = {payload['library_warnings_captured']}`. \"\n        f\"Real test-fold perturbation leakage sentinel (`F4`, `+1000-sigma` on BOTH `X_te` and `Y_te`): `max_train_param_diff = {vs['f4_max_train_param_diff']:.2e}`, `max_test_pred_shift = {vs['f4_max_test_pred_shift']:.4f}`. \"\n        f\"`sklearn.linear_model.Ridge` & `roc_auc_score` parity (`F5`): `max |pred_diff| = {vs['f5_max_ridge_pred_diff']:.2e}`, `max |auroc_diff| = {vs['f5_max_auroc_diff']:.2e}`. \"\n        f\"Independent disk PSV-to-JSON recomputation (`F7`): `max |delta| = {vs['f7_max_abs_delta']:.2e}`, `rank_mismatches = {vs['f7_rank_mismatches']}`. \"\n        f\"Embedded script SHA-256: `{payload['script_sha256']}`.\"\n    )\n    lines.append(\"\")\n    lines.append(\"## Opposite findings\")\n    lines.append(\"\")\n    lines.append(\n        f\"1. **Fine Histological Subtype Dominates Over Somatic Drivers & `N = 5` Wilcoxon Floor (`02-1`, `07-4`):** \"\n        f\"Within `MSK-MET 2021`, reverse ablation (`M3_v3_Genomic - M2_Genomic17_Only` = `{c2['mean_delta_auroc']:+.5f}` AUROC, `{c2['mean_delta_brier']:+.5f}` Brier) is substantially larger than forward genomic ablation (`M3_v3_Genomic - M1_FineSubtype_Only` = `{c3['mean_delta_auroc']:+.5f}` AUROC, `{c3['mean_delta_brier']:+.5f}` Brier), showing that primary tumor fine ontology carries most of the organotropism signal while somatic drivers contribute a smaller within-subtype refinement. Because `N = 5` target organ sites impose an exact two-sided Wilcoxon floor of `2/2^5 = 0.0625 > 0.05`, no per-site Wilcoxon test can pass at `0.05`, and significance rests on the `B = {N_NULL_DRAWS}` structure-matched nulls.\"\n    )\n    lines.append(\n        f\"2. **Most Part A Within-Subtype Genomic Lift Comes From `FGA + TMB` + Background Panel Burden Rather Than Named-Driver Specificity, Plus `IMPACT341` Frequency Ceiling (`07-1`):** \"\n        f\"In Part A, `Null 1` (`FineSubtype + FGA + TMB + 15 frequency-matched non-DRIVERS_15 IMPACT341 genes`) already achieves `{c3['null1_freq_matched_nondriver']['mean_delta_auroc']:+.5f}` against observed `{c3['mean_delta_auroc']:+.5f}` (leaving a pooled driver-specific excess of `{c3['null1_freq_matched_nondriver']['excess_auroc']:+.5f}`, `{c3['null1_freq_matched_nondriver']['p_auroc_display']}`, `q_BH_m4 = {c3['null1_freq_matched_nondriver']['q_bh_auroc_m4']:.5f}`), showing that most within-subtype Part A lift comes from `FGA + TMB` and panel-level mutational state rather than exclusively from the `15` named drivers. Additionally, the `5` highest-frequency canonical drivers (`TP53`, `KRAS`, `APC`, `PIK3CA`, `TERT`) exceed the highest-frequency `non-DRIVERS_15` `IMPACT341` gene, so `Null 1` has lower mean mutation rate (`{100.0*pa['driver_vs_nondriver_freq_summary']['matched_null_mean_freq']:.2f}%` vs `{100.0*pa['driver_vs_nondriver_freq_summary']['driver_mean_freq']:.2f}%`), which is why `Null 2` (`within_subtype_genomic_shuffle_b200`, preserving exact per-subtype driver rates and co-mutation structure) is reported side-by-side.\"\n    )\n    lines.append(\n        f\"3. **Part B `MSK-CHORD 2024` Scope, NOS Exclusion & Biopsy-Site Ascertainment Bias:** \"\n        f\"`msk_chord_2024` covers `{pb['n_chord_cancer_types']}` major cancer types (`NSCLC`, `Breast`, `Colorectal`, `Pancreatic`, `Prostate`) rather than all `{pa['n_fine_subtypes']}` `MSK-MET` fine subtypes, and `METASTATIC_SITE` reflects biopsied metastatic lesions rather than full-body longitudinal `DMETS_DX_*` incidence. Excluding CHORD-only broad NOS labels (`Invasive Breast Carcinoma`, `Non-Small Cell Lung Cancer`) without exact `msk_met_2021` fine-subtype matches ensures zero manual ontology remapping at the cost of evaluating `{pb['n_eval_patients']}` of `{pb['n_chord_only_met_unique_patients']}` CHORD-only metastatic patients. Furthermore, `v3_Genomic` is a linear-probability Ridge model (not a non-linear or neural model) and does not model treatment exposure.\"\n    )\n    lines.append(\"\")\n    lines.append(\"## Exploratory\")\n    lines.append(\"\")\n    lines.append(\n        f\"- **Scope & Research-Only Notice:** `D184` is a `not human-checked`, strictly exploratory computational research benchmark evaluating `v3-Genomic` linear-probability macro-organotropism (`FineSubtype + 15 Drivers + FGA + TMB`) within reused reference `msk_met_2021` (`n = {pa['n_patients']}`) and strictly out-of-sample on `{pb['n_eval_patients']}` unique metastatic patients from the `{fr['chord_only_unique_patients']}` strictly disjoint `msk_chord_2024`-only cohort (`{fr['patient_overlap_after_filter']}` patient overlap). Zero clinical, diagnostic, prognostic, therapeutic, or dosing claims are made, and zero NHANES data were accessed. Runtime: `{payload['runtime_seconds']:.2f}s`.\"\n    )\n    lines.append(\"\")\n    return \"\\n\".join(lines)\n\n\ndef main():\n    parser = argparse.ArgumentParser()\n    parser.add_argument(\"--repo-root\", default=\".\")\n    parser.add_argument(\"--out-dir\", default=\"results\")\n    parser.add_argument(\"--scratch-export\", default=\"\")\n    args = parser.parse_args()\n\n    t_start = time.time()\n    rng = np.random.default_rng(SEED)\n    repo_root = Path(args.repo_root)\n    out_dir = Path(args.out_dir)\n    out_dir.mkdir(parents=True, exist_ok=True)\n\n    captured_warnings = []\n    with warnings.catch_warnings(record=True) as wrec:\n        warnings.simplefilter(\"always\")\n\n        # 0. Freshness check on origin/main\n        n_ext_files, chord_hits = check_origin_main_freshness(repo_root, \"msk_chord\")\n        assert len(chord_hits) == 0, f\"Unexpected msk_chord mentions: {chord_hits}\"\n\n        # 1. Fetch live MSK-MET 2021 and MSK-CHORD 2024 studies & sample lists\n        met_study = api_get(\"/studies/msk_met_2021\")\n        chord_study = api_get(\"/studies/msk_chord_2024\")\n        met_samples = api_get(\"/studies/msk_met_2021/samples?pageSize=100000\")\n        chord_samples = api_get(\"/studies/msk_chord_2024/samples?pageSize=100000\")\n\n        met_truncated = len(met_samples) != int(met_study[\"allSampleCount\"])\n        chord_truncated = len(chord_samples) != int(chord_study[\"allSampleCount\"])\n        met_pids = {s[\"patientId\"] for s in met_samples}\n        chord_pids = {s[\"patientId\"] for s in chord_samples}\n        raw_overlap = met_pids & chord_pids\n        chord_only_pids = chord_pids - met_pids\n        assert len(met_pids & chord_only_pids) == 0\n\n        # 2. Fetch clinical attributes\n        met_sids = sorted([s[\"sampleId\"] for s in met_samples])\n        met_sid_to_pid = {s[\"sampleId\"]: s[\"patientId\"] for s in met_samples}\n        met_attrs = [\n            \"IS_DIST_MET_MAPPED\", \"CANCER_TYPE\", \"CANCER_TYPE_DETAILED\",\n            \"FRACTION_GENOME_ALTERED\", \"TMB_NONSYNONYMOUS\",\n            \"SAMPLE_TYPE\", \"METASTATIC_SITE\",\n        ] + [col for col, _ in PART_A_SITES]\n        met_clin, met_clin_pages, met_clin_rows = fetch_clinical_batched(\"msk_met_2021\", met_sids, met_attrs)\n\n        chord_only_samples = sorted(\n            [s for s in chord_samples if s[\"patientId\"] in chord_only_pids],\n            key=lambda x: x[\"sampleId\"],\n        )\n        chord_only_sids = [s[\"sampleId\"] for s in chord_only_samples]\n        chord_sid_to_pid = {s[\"sampleId\"]: s[\"patientId\"] for s in chord_only_samples}\n        chord_attrs = [\n            \"CANCER_TYPE\", \"CANCER_TYPE_DETAILED\", \"METASTATIC_SITE\",\n            \"SAMPLE_TYPE\", \"FRACTION_GENOME_ALTERED\", \"TMB_NONSYNONYMOUS\",\n        ]\n        chord_clin, chord_clin_pages, chord_clin_rows = fetch_clinical_batched(\n            \"msk_chord_2024\", chord_only_sids, chord_attrs\n        )\n\n        # 3. Filter Part A MSK-MET mapped cohort (n >= 100 fine subtypes, complete FGA/TMB & 5 DMETS_DX_*)\n        mapped_sids = [\n            sid for sid in met_sids\n            if str(met_clin.get(sid, {}).get(\"IS_DIST_MET_MAPPED\", \"\")).upper() == \"TRUE\"\n        ]\n        ctd_counts = Counter(met_clin[sid].get(\"CANCER_TYPE_DETAILED\", \"\") for sid in mapped_sids)\n        valid_subtypes = sorted([ct for ct, cnt in ctd_counts.items() if ct and cnt >= MIN_SUBTYPE_N])\n        valid_subtypes_set = set(valid_subtypes)\n\n        part_a_sids = []\n        seen_pids_a = set()\n        for sid in mapped_sids:\n            d = met_clin[sid]\n            pid = met_sid_to_pid[sid]\n            if pid in seen_pids_a:\n                continue\n            if d.get(\"CANCER_TYPE_DETAILED\") not in valid_subtypes_set:\n                continue\n            if not d.get(\"CANCER_TYPE\"):\n                continue\n            try:\n                fga = float(d[\"FRACTION_GENOME_ALTERED\"])\n                tmb = float(d[\"TMB_NONSYNONYMOUS\"])\n                if not (math.isfinite(fga) and math.isfinite(tmb)):\n                    continue\n            except Exception:\n                continue\n            if any(d.get(col) not in (\"Yes\", \"No\") for col, _ in PART_A_SITES):\n                continue\n            seen_pids_a.add(pid)\n            part_a_sids.append(sid)\n\n        n_a = len(part_a_sids)\n        sid_to_idx_a = {sid: i for i, sid in enumerate(part_a_sids)}\n        coarse_labels_a = [met_clin[sid][\"CANCER_TYPE\"] for sid in part_a_sids]\n        fine_labels_a = [met_clin[sid][\"CANCER_TYPE_DETAILED\"] for sid in part_a_sids]\n        coarse_cats = sorted(set(coarse_labels_a))\n        fine_cats = sorted(set(fine_labels_a))\n\n        X_coarse_a = one_hot_encode(coarse_labels_a, coarse_cats)\n        X_fine_a = one_hot_encode(fine_labels_a, fine_cats)\n        fga_a = np.array([float(met_clin[sid][\"FRACTION_GENOME_ALTERED\"]) for sid in part_a_sids], dtype=np.float64)\n        tmb_a = np.array([math.log1p(max(0.0, float(met_clin[sid][\"TMB_NONSYNONYMOUS\"]))) for sid in part_a_sids], dtype=np.float64)\n        fga_tmb_complete_pct = 100.0 * float(np.mean(np.isfinite(fga_a) & np.isfinite(tmb_a)))\n        Y_a = np.zeros((n_a, len(PART_A_SITES)), dtype=np.float64)\n        for j, (col, _) in enumerate(PART_A_SITES):\n            for i, sid in enumerate(part_a_sids):\n                Y_a[i, j] = 1.0 if met_clin[sid][col] == \"Yes\" else 0.0\n\n        # 4. Fetch IMPACT341 gene panel and somatic mutations on MSK-MET 2021\n        gp = api_get(\"/gene-panels/IMPACT341\")\n        genes341 = sorted([(int(g[\"entrezGeneId\"]), str(g[\"hugoGeneSymbol\"])) for g in gp[\"genes\"]], key=lambda x: x[1])\n        eid_to_sym = {eid: sym for eid, sym in genes341}\n        sym_to_eid = {sym: eid for eid, sym in genes341}\n        n_drivers_present = sum(1 for g in DRIVERS_15 if g in sym_to_eid)\n        assert n_drivers_present == len(DRIVERS_15)\n        all_eids = [eid for eid, _ in genes341]\n\n        mut_by_gene_met = {sym: set() for _, sym in genes341}\n        for i in range(0, len(all_eids), 100):\n            chunk = all_eids[i : i + 100]\n            ms = api_post(\n                \"/molecular-profiles/msk_met_2021_mutations/mutations/fetch?projection=SUMMARY\",\n                {\"entrezGeneIds\": chunk, \"sampleListId\": \"msk_met_2021_sequenced\"},\n            )\n            for m in ms:\n                sym = eid_to_sym.get(int(m[\"entrezGeneId\"]))\n                if sym is not None:\n                    mut_by_gene_met[sym].add(m[\"sampleId\"])\n\n        # Build 15-driver binary matrix for Part A\n        X_drv_a = np.zeros((n_a, len(DRIVERS_15)), dtype=np.float64)\n        for j, g in enumerate(DRIVERS_15):\n            for sid in mut_by_gene_met[g]:\n                idx = sid_to_idx_a.get(sid)\n                if idx is not None:\n                    X_drv_a[idx, j] = 1.0\n\n        # Select top 120 non-DRIVERS_15 IMPACT341 genes (strictly disjoint from DRIVERS_15) by Part A frequency\n        drivers_set = set(DRIVERS_15)\n        nondriver_ranked = sorted(\n            [\n                (\n                    sum(1 for sid in mut_by_gene_met[sym] if sid in sid_to_idx_a) / float(n_a),\n                    sym,\n                )\n                for _, sym in genes341\n                if sym not in drivers_set\n            ],\n            key=lambda x: (-x[0], x[1]),\n        )\n        nondriver_pool_genes = [sym for _, sym in nondriver_ranked[:120]]\n        nondriver_pool_freqs = np.array([f for f, _ in nondriver_ranked[:120]], dtype=np.float64)\n        X_nondrv_pool_a = np.zeros((n_a, len(nondriver_pool_genes)), dtype=np.float64)\n        for j, g in enumerate(nondriver_pool_genes):\n            for sid in mut_by_gene_met[g]:\n                idx = sid_to_idx_a.get(sid)\n                if idx is not None:\n                    X_nondrv_pool_a[idx, j] = 1.0\n\n        driver_freqs_a = X_drv_a.mean(axis=0)\n        # Precompute frequency-matched candidate pool of 25 nearest non-DRIVERS_15 genes for each driver\n        matched_pools = []\n        for j in range(len(DRIVERS_15)):\n            dists = np.abs(nondriver_pool_freqs - driver_freqs_a[j])\n            order = np.argsort(dists, kind=\"mergesort\")\n            matched_pools.append(order[:25].tolist())\n\n        # Design matrices for Part A\n        X_fga_tmb_a = np.column_stack([fga_a, tmb_a])\n        X_gen17_a = np.column_stack([X_drv_a, X_fga_tmb_a])\n        X_m0_a = X_coarse_a\n        X_m1_a = X_fine_a\n        X_m2_a = X_gen17_a\n        X_m3_a = np.column_stack([X_fine_a, X_gen17_a])\n\n        # 5-fold patient CV splits (0 patient overlap enforced by 1:1 patient deduplication)\n        kf = KFold(n_splits=N_FOLDS, shuffle=True, random_state=SEED)\n        folds_a = list(kf.split(np.arange(n_a)))\n        cv_fold_patient_overlap = sum(\n            len({met_sid_to_pid[part_a_sids[i]] for i in tr_idx} & {met_sid_to_pid[part_a_sids[i]] for i in te_idx})\n            for tr_idx, te_idx in folds_a\n        )\n        assert cv_fold_patient_overlap == 0\n        for tr_idx, te_idx in folds_a:\n            assert len(set(tr_idx) & set(te_idx)) == 0\n\n        # Evaluate observed 4 models\n        auc_m0, br_m0, raw_m0, prob_m0 = eval_cv_model(X_m0_a, Y_a, folds_a)\n        auc_m1, br_m1, raw_m1, prob_m1 = eval_cv_model(X_m1_a, Y_a, folds_a)\n        auc_m2, br_m2, raw_m2, prob_m2 = eval_cv_model(X_m2_a, Y_a, folds_a)\n        auc_m3, br_m3, raw_m3, prob_m3 = eval_cv_model(X_m3_a, Y_a, folds_a)\n\n        # Observed contrasts (per-site)\n        obs_c1_auc = auc_m1 - auc_m0\n        obs_c1_br = br_m1 - br_m0\n        obs_c2_auc = auc_m3 - auc_m2\n        obs_c2_br = br_m3 - br_m2\n        obs_c3_auc = auc_m3 - auc_m1\n        obs_c3_br = br_m3 - br_m1\n        obs_c4_auc = auc_m3 - auc_m0\n        obs_c4_br = br_m3 - br_m0\n\n        # Null 1: B=200 frequency-matched non-DRIVERS_15 IMPACT341 15-gene draws (keeping FineSubtype + FGA + TMB fixed)\n        null1_m3_auc = np.zeros((N_NULL_DRAWS, len(PART_A_SITES)), dtype=np.float64)\n        null1_m3_br = np.zeros((N_NULL_DRAWS, len(PART_A_SITES)), dtype=np.float64)\n        null1_m2_auc = np.zeros((N_NULL_DRAWS, len(PART_A_SITES)), dtype=np.float64)\n        null1_m2_br = np.zeros((N_NULL_DRAWS, len(PART_A_SITES)), dtype=np.float64)\n        null1_mean_freqs = []\n        for b in range(N_NULL_DRAWS):\n            chosen = []\n            used = set()\n            for j in range(len(DRIVERS_15)):\n                cands = [idx for idx in matched_pools[j] if idx not in used]\n                if not cands:\n                    cands = [idx for idx in range(len(nondriver_pool_genes)) if idx not in used]\n                pick = int(rng.choice(cands))\n                chosen.append(pick)\n                used.add(pick)\n            null1_mean_freqs.append(float(np.mean(nondriver_pool_freqs[chosen])))\n            X_nd17 = np.column_stack([X_nondrv_pool_a[:, chosen], X_fga_tmb_a])\n            X_nd_m3 = np.column_stack([X_fine_a, X_nd17])\n            a3, b3, _, _ = eval_cv_model(X_nd_m3, Y_a, folds_a)\n            a2, b2, _, _ = eval_cv_model(X_nd17, Y_a, folds_a)\n            null1_m3_auc[b] = a3\n            null1_m3_br[b] = b3\n            null1_m2_auc[b] = a2\n            null1_m2_br[b] = b2\n\n        null1_c3_auc = null1_m3_auc - auc_m1[None, :]\n        null1_c3_br = null1_m3_br - br_m1[None, :]\n        null1_c2_auc = null1_m3_auc - null1_m2_auc\n        null1_c2_br = null1_m3_br - null1_m2_br\n        null1_c4_auc = null1_m3_auc - auc_m0[None, :]\n        null1_c4_br = null1_m3_br - br_m0[None, :]\n\n        # Null 2: B=200 within-fine-subtype genomic-row shuffles (exact subtype freqs & prevalences preserved)\n        subtype_indices_a = {}\n        for idx, sub in enumerate(fine_labels_a):\n            subtype_indices_a.setdefault(sub, []).append(idx)\n        subtype_indices_a = {k: np.array(v, dtype=np.int64) for k, v in sorted(subtype_indices_a.items())}\n\n        null2_m3_auc = np.zeros((N_NULL_DRAWS, len(PART_A_SITES)), dtype=np.float64)\n        null2_m3_br = np.zeros((N_NULL_DRAWS, len(PART_A_SITES)), dtype=np.float64)\n        null2_m2_auc = np.zeros((N_NULL_DRAWS, len(PART_A_SITES)), dtype=np.float64)\n        null2_m2_br = np.zeros((N_NULL_DRAWS, len(PART_A_SITES)), dtype=np.float64)\n        for b in range(N_NULL_DRAWS):\n            perm = np.arange(n_a, dtype=np.int64)\n            for idxs in subtype_indices_a.values():\n                perm[idxs] = rng.permutation(idxs)\n            X_shuf_gen = X_gen17_a[perm]\n            X_shuf_m3 = np.column_stack([X_fine_a, X_shuf_gen])\n            a3, b3, _, _ = eval_cv_model(X_shuf_m3, Y_a, folds_a)\n            a2, b2, _, _ = eval_cv_model(X_shuf_gen, Y_a, folds_a)\n            null2_m3_auc[b] = a3\n            null2_m3_br[b] = b3\n            null2_m2_auc[b] = a2\n            null2_m2_br[b] = b2\n\n        null2_c3_auc = null2_m3_auc - auc_m1[None, :]\n        null2_c3_br = null2_m3_br - br_m1[None, :]\n        null2_c2_auc = null2_m3_auc - null2_m2_auc\n        null2_c2_br = null2_m3_br - null2_m2_br\n        null2_c4_auc = null2_m3_auc - auc_m0[None, :]\n        null2_c4_br = null2_m3_br - br_m0[None, :]\n\n        # Build Part A contrast statistics with m=4 BH-FDR\n        part_a_contrast_defs = [\n            (\"C2_Reverse_FineSubtype_over_Genomics\", \"reverse\", obs_c2_auc, obs_c2_br, null1_c2_auc, null1_c2_br, null2_c2_auc, null2_c2_br, True),\n            (\"C1_Ontology_Refinement\", \"ontology_refinement\", obs_c1_auc, obs_c1_br, None, None, None, None, False),\n            (\"C3_Forward_Genomics_over_FineSubtype\", \"forward\", obs_c3_auc, obs_c3_br, null1_c3_auc, null1_c3_br, null2_c3_auc, null2_c3_br, True),\n            (\"C4_Forward_Genomics_over_CoarseOrgan\", \"forward_total\", obs_c4_auc, obs_c4_br, null1_c4_auc, null1_c4_br, null2_c4_auc, null2_c4_br, True),\n        ]\n        contrasts_a = {}\n        p_n1_auc_list, p_n2_auc_list, cids_for_bh = [], [], []\n        for cid, ctype, o_auc, o_br, n1_a, n1_b, n2_a, n2_b, has_null in part_a_contrast_defs:\n            m_auc = float(np.mean(o_auc))\n            m_br = float(np.mean(o_br))\n            entry = {\n                \"contrast_id\": cid,\n                \"contrast_type\": ctype,\n                \"mean_delta_auroc\": m_auc,\n                \"median_delta_auroc\": float(np.median(o_auc)),\n                \"sd_delta_auroc\": float(np.std(o_auc, ddof=1)),\n                \"wins_auroc\": int(np.sum(o_auc > 0)),\n                \"mean_delta_brier\": m_br,\n                \"median_delta_brier\": float(np.median(o_br)),\n                \"wins_brier\": int(np.sum(o_br < 0)),\n                \"n_sites\": len(PART_A_SITES),\n                \"wilcoxon_two_sided_floor_07_4\": 2.0 / (2 ** len(PART_A_SITES)),\n            }\n            if has_null:\n                n1_pool_a = n1_a.mean(axis=1)\n                n1_pool_b = n1_b.mean(axis=1)\n                p1a, r1a, _ = emp_p_upper(m_auc, n1_pool_a)\n                p1b, r1b, _ = emp_p_lower(m_br, n1_pool_b)\n                entry[\"null1_freq_matched_nondriver\"] = {\n                    \"applicable\": True,\n                    \"mean_delta_auroc\": float(np.mean(n1_pool_a)),\n                    \"sd_delta_auroc\": float(np.std(n1_pool_a, ddof=1)),\n                    \"excess_auroc\": m_auc - float(np.mean(n1_pool_a)),\n                    \"p_emp_auroc\": p1a,\n                    \"rank_auroc\": r1a,\n                    \"p_auroc_display\": fmt_emp_p(p1a, r1a),\n                    \"mean_delta_brier\": float(np.mean(n1_pool_b)),\n                    \"sd_delta_brier\": float(np.std(n1_pool_b, ddof=1)),\n                    \"p_emp_brier\": p1b,\n                    \"rank_brier\": r1b,\n                    \"p_brier_display\": fmt_emp_p(p1b, r1b),\n                }\n                n2_pool_a = n2_a.mean(axis=1)\n                n2_pool_b = n2_b.mean(axis=1)\n                p2a, r2a, _ = emp_p_upper(m_auc, n2_pool_a)\n                p2b, r2b, _ = emp_p_lower(m_br, n2_pool_b)\n                entry[\"null2_within_subtype_shuffle\"] = {\n                    \"applicable\": True,\n                    \"mean_delta_auroc\": float(np.mean(n2_pool_a)),\n                    \"sd_delta_auroc\": float(np.std(n2_pool_a, ddof=1)),\n                    \"excess_auroc\": m_auc - float(np.mean(n2_pool_a)),\n                    \"p_emp_auroc\": p2a,\n                    \"rank_auroc\": r2a,\n                    \"p_auroc_display\": fmt_emp_p(p2a, r2a),\n                    \"mean_delta_brier\": float(np.mean(n2_pool_b)),\n                    \"sd_delta_brier\": float(np.std(n2_pool_b, ddof=1)),\n                    \"p_emp_brier\": p2b,\n                    \"rank_brier\": r2b,\n                    \"p_brier_display\": fmt_emp_p(p2b, r2b),\n                }\n                p_n1_auc_list.append(p1a)\n                p_n2_auc_list.append(p2a)\n                cids_for_bh.append(cid)\n            else:\n                entry[\"null1_freq_matched_nondriver\"] = {\"applicable\": False}\n                entry[\"null2_within_subtype_shuffle\"] = {\"applicable\": False}\n                p_n1_auc_list.append(1.0)\n                p_n2_auc_list.append(1.0)\n                cids_for_bh.append(cid)\n            contrasts_a[cid] = entry\n\n        q1_m4 = bh_adjust(p_n1_auc_list)\n        q2_m4 = bh_adjust(p_n2_auc_list)\n        for i, cid in enumerate(cids_for_bh):\n            if contrasts_a[cid][\"null1_freq_matched_nondriver\"][\"applicable\"]:\n                contrasts_a[cid][\"null1_freq_matched_nondriver\"][\"q_bh_auroc_m4\"] = q1_m4[i]\n                contrasts_a[cid][\"null2_within_subtype_shuffle\"][\"q_bh_auroc_m4\"] = q2_m4[i]\n\n        # Per-site rows for Part A (with m=5 BH-FDR on C3)\n        per_site_rows_a = []\n        p_site_n1, p_site_n2 = [], []\n        for j, (col, label) in enumerate(PART_A_SITES):\n            p1, r1, _ = emp_p_upper(float(obs_c3_auc[j]), null1_c3_auc[:, j])\n            p2, r2, _ = emp_p_upper(float(obs_c3_auc[j]), null2_c3_auc[:, j])\n            p_site_n1.append(p1)\n            p_site_n2.append(p2)\n            per_site_rows_a.append({\n                \"site_col\": col,\n                \"site_label\": label,\n                \"n_pos\": int(np.sum(Y_a[:, j] == 1)),\n                \"pos_rate\": float(np.mean(Y_a[:, j])),\n                \"auroc_M0_CoarseOrgan_Only\": float(auc_m0[j]),\n                \"brier_M0_CoarseOrgan_Only\": float(br_m0[j]),\n                \"auroc_M1_FineSubtype_Only\": float(auc_m1[j]),\n                \"brier_M1_FineSubtype_Only\": float(br_m1[j]),\n                \"auroc_M2_Genomic17_Only\": float(auc_m2[j]),\n                \"brier_M2_Genomic17_Only\": float(br_m2[j]),\n                \"auroc_M3_v3_Genomic\": float(auc_m3[j]),\n                \"brier_M3_v3_Genomic\": float(br_m3[j]),\n                \"delta_auroc_M3_minus_M1\": float(obs_c3_auc[j]),\n                \"delta_brier_M3_minus_M1\": float(obs_c3_br[j]),\n                \"delta_auroc_M3_minus_M2\": float(obs_c2_auc[j]),\n                \"delta_auroc_M1_minus_M0\": float(obs_c1_auc[j]),\n                \"null1_mean_delta_auroc\": float(np.mean(null1_c3_auc[:, j])),\n                \"null1_sd_delta_auroc\": float(np.std(null1_c3_auc[:, j], ddof=1)),\n                \"null1_p_auroc\": p1,\n                \"null1_rank_auroc\": r1,\n                \"null1_p_auroc_display\": fmt_emp_p(p1, r1),\n                \"null2_mean_delta_auroc\": float(np.mean(null2_c3_auc[:, j])),\n                \"null2_sd_delta_auroc\": float(np.std(null2_c3_auc[:, j], ddof=1)),\n                \"null2_p_auroc\": p2,\n                \"null2_rank_auroc\": r2,\n                \"null2_p_auroc_display\": fmt_emp_p(p2, r2),\n            })\n        q_site_n1 = bh_adjust(p_site_n1)\n        q_site_n2 = bh_adjust(p_site_n2)\n        for j in range(len(PART_A_SITES)):\n            per_site_rows_a[j][\"null1_q_bh_m5\"] = q_site_n1[j]\n            per_site_rows_a[j][\"null2_q_bh_m5\"] = q_site_n2[j]\n\n        # 5. Part B \u2014 Strictly Disjoint External Temporal Transfer: MSK-MET 2021 Met Biopsies -> MSK-CHORD 2024-Only Met Biopsies\n        # Fetch 15-driver mutations on MSK-CHORD 2024\n        eids15 = [sym_to_eid[g] for g in DRIVERS_15]\n        mut_by_gene_chord = {g: set() for g in DRIVERS_15}\n        ms_chord = api_post(\n            \"/molecular-profiles/msk_chord_2024_mutations/mutations/fetch?projection=SUMMARY\",\n            {\"entrezGeneIds\": eids15, \"sampleListId\": \"msk_chord_2024_all\"},\n        )\n        for m in ms_chord:\n            sym = eid_to_sym.get(int(m[\"entrezGeneId\"]))\n            if sym in mut_by_gene_chord:\n                mut_by_gene_chord[sym].add(m[\"sampleId\"])\n\n        # Build MSK-MET 2021 metastatic biopsy training set (exact 6 compartments, fine subtype in valid_subtypes_set)\n        met_train_sids = []\n        met_train_comp = []\n        for sid in met_sids:\n            d = met_clin.get(sid, {})\n            if d.get(\"SAMPLE_TYPE\") != \"Metastasis\":\n                continue\n            comp = map_compartment(d.get(\"METASTATIC_SITE\"))\n            if comp is None:\n                continue\n            if d.get(\"CANCER_TYPE_DETAILED\") not in valid_subtypes_set or not d.get(\"CANCER_TYPE\"):\n                continue\n            try:\n                fga = float(d[\"FRACTION_GENOME_ALTERED\"])\n                tmb = float(d[\"TMB_NONSYNONYMOUS\"])\n                if not (math.isfinite(fga) and math.isfinite(tmb)):\n                    continue\n            except Exception:\n                continue\n            met_train_sids.append(sid)\n            met_train_comp.append(comp)\n\n        # Build MSK-CHORD 2024-ONLY metastatic biopsy evaluation set (1:1 unique patients, exact shared fine subtypes)\n        chord_met_all_pids = set()\n        chord_eval_sids = []\n        chord_eval_pids = []\n        chord_eval_comp = []\n        seen_eval_pids = set()\n        for s in chord_only_samples:\n            sid = s[\"sampleId\"]\n            pid = s[\"patientId\"]\n            d = chord_clin.get(sid, {})\n            if d.get(\"SAMPLE_TYPE\") != \"Metastasis\":\n                continue\n            chord_met_all_pids.add(pid)\n            if pid in seen_eval_pids:\n                continue\n            comp = map_compartment(d.get(\"METASTATIC_SITE\"))\n            if comp is None:\n                continue\n            if d.get(\"CANCER_TYPE_DETAILED\") not in valid_subtypes_set or not d.get(\"CANCER_TYPE\"):\n                continue\n            try:\n                fga = float(d[\"FRACTION_GENOME_ALTERED\"])\n                tmb = float(d[\"TMB_NONSYNONYMOUS\"])\n                if not (math.isfinite(fga) and math.isfinite(tmb)):\n                    continue\n            except Exception:\n                continue\n            seen_eval_pids.add(pid)\n            chord_eval_sids.append(sid)\n            chord_eval_pids.append(pid)\n            chord_eval_comp.append(comp)\n\n        assert len(set(chord_eval_pids) & met_pids) == 0\n        assert len(chord_eval_pids) == len(set(chord_eval_pids))\n\n        comp_to_idx = {c: i for i, c in enumerate(PART_B_COMPARTMENTS)}\n        Y_tr_b = np.zeros((len(met_train_sids), len(PART_B_COMPARTMENTS)), dtype=np.float64)\n        for i, comp in enumerate(met_train_comp):\n            Y_tr_b[i, comp_to_idx[comp]] = 1.0\n        Y_ev_b = np.zeros((len(chord_eval_sids), len(PART_B_COMPARTMENTS)), dtype=np.float64)\n        for i, comp in enumerate(chord_eval_comp):\n            Y_ev_b[i, comp_to_idx[comp]] = 1.0\n\n        tr_coarse_b = [met_clin[sid][\"CANCER_TYPE\"] for sid in met_train_sids]\n        tr_fine_b = [met_clin[sid][\"CANCER_TYPE_DETAILED\"] for sid in met_train_sids]\n        ev_coarse_b = [chord_clin[sid][\"CANCER_TYPE\"] for sid in chord_eval_sids]\n        ev_fine_b = [chord_clin[sid][\"CANCER_TYPE_DETAILED\"] for sid in chord_eval_sids]\n        n_chord_cancer_types = len(set(ev_coarse_b))\n\n        X_tr_coarse_b = one_hot_encode(tr_coarse_b, coarse_cats)\n        X_ev_coarse_b = one_hot_encode(ev_coarse_b, coarse_cats)\n        X_tr_fine_b = one_hot_encode(tr_fine_b, fine_cats)\n        X_ev_fine_b = one_hot_encode(ev_fine_b, fine_cats)\n\n        def build_gen17(sids, clin_map, mut_map):\n            X_g = np.zeros((len(sids), len(DRIVERS_15) + 2), dtype=np.float64)\n            sid_map = {sid: i for i, sid in enumerate(sids)}\n            for j, g in enumerate(DRIVERS_15):\n                for sid in mut_map[g]:\n                    idx = sid_map.get(sid)\n                    if idx is not None:\n                        X_g[idx, j] = 1.0\n            for i, sid in enumerate(sids):\n                X_g[i, len(DRIVERS_15)] = float(clin_map[sid][\"FRACTION_GENOME_ALTERED\"])\n                X_g[i, len(DRIVERS_15) + 1] = math.log1p(max(0.0, float(clin_map[sid][\"TMB_NONSYNONYMOUS\"])))\n            return X_g\n\n        X_tr_gen17_b = build_gen17(met_train_sids, met_clin, mut_by_gene_met)\n        X_ev_gen17_b = build_gen17(chord_eval_sids, chord_clin, mut_by_gene_chord)\n\n        X_tr_v3g_b = np.column_stack([X_tr_fine_b, X_tr_gen17_b])\n        X_ev_v3g_b = np.column_stack([X_ev_fine_b, X_ev_gen17_b])\n\n        # Fit strictly on MSK-MET 2021 metastatic biopsies, predict strictly zero-refit on MSK-CHORD 2024-only\n        raw_v2_b, _, _ = fit_predict_single_fold(X_tr_coarse_b, Y_tr_b, X_ev_coarse_b, alpha=RIDGE_ALPHA)\n        raw_v3f_b, _, _ = fit_predict_single_fold(X_tr_fine_b, Y_tr_b, X_ev_fine_b, alpha=RIDGE_ALPHA)\n        raw_v3g_b, _, params_v3g_b = fit_predict_single_fold(X_tr_v3g_b, Y_tr_b, X_ev_v3g_b, alpha=RIDGE_ALPHA)\n\n        prob_v2_b = normalize_simplex(raw_v2_b)\n        prob_v3f_b = normalize_simplex(raw_v3f_b)\n        prob_v3g_b = normalize_simplex(raw_v3g_b)\n\n        aucs_v2_b = fast_auroc_matrix(Y_ev_b, raw_v2_b)\n        aucs_v3f_b = fast_auroc_matrix(Y_ev_b, raw_v3f_b)\n        aucs_v3g_b = fast_auroc_matrix(Y_ev_b, raw_v3g_b)\n\n        brier_v2_b = float(np.mean(np.sum((prob_v2_b - Y_ev_b) ** 2, axis=1)))\n        brier_v3f_b = float(np.mean(np.sum((prob_v3f_b - Y_ev_b) ** 2, axis=1)))\n        brier_v3g_b = float(np.mean(np.sum((prob_v3g_b - Y_ev_b) ** 2, axis=1)))\n\n        # Subtype-level TV against Pooled and LOO MSK-MET marginals\n        pooled_tr_dist = Y_tr_b.mean(axis=0)\n        ev_subtype_counts = Counter(ev_fine_b)\n        shared_subtypes_b = sorted([st for st, cnt in ev_subtype_counts.items() if cnt >= 10], key=lambda s: (-ev_subtype_counts[s], s))\n\n        def tv_dist(p, q):\n            return 0.5 * float(np.sum(np.abs(p - q)))\n\n        per_subtype_rows_b = []\n        tot_w = 0.0\n        w_tv_pooled = w_tv_loo = w_tv_v2 = w_tv_v3f = w_tv_v3g = 0.0\n        for st in shared_subtypes_b:\n            ev_mask = np.array([x == st for x in ev_fine_b], dtype=bool)\n            tr_loo_mask = np.array([x != st for x in tr_fine_b], dtype=bool)\n            n_st = int(np.sum(ev_mask))\n            obs_dist = Y_ev_b[ev_mask].mean(axis=0)\n            loo_dist = Y_tr_b[tr_loo_mask].mean(axis=0)\n            p_v2 = prob_v2_b[ev_mask].mean(axis=0)\n            p_v3f = prob_v3f_b[ev_mask].mean(axis=0)\n            p_v3g = prob_v3g_b[ev_mask].mean(axis=0)\n            tv_p = tv_dist(pooled_tr_dist, obs_dist)\n            tv_l = tv_dist(loo_dist, obs_dist)\n            tv_2 = tv_dist(p_v2, obs_dist)\n            tv_f = tv_dist(p_v3f, obs_dist)\n            tv_g = tv_dist(p_v3g, obs_dist)\n            per_subtype_rows_b.append({\n                \"subtype\": st,\n                \"n_eval\": n_st,\n                \"tv_pooled\": tv_p,\n                \"tv_loo\": tv_l,\n                \"tv_v2_Coarse\": tv_2,\n                \"tv_v3_FineSubtype\": tv_f,\n                \"tv_v3_Genomic\": tv_g,\n                \"tv_gain_v3_Genomic_vs_pooled\": tv_p - tv_g,\n                \"tv_gain_v3_Genomic_vs_loo\": tv_l - tv_g,\n            })\n            tot_w += n_st\n            w_tv_pooled += n_st * tv_p\n            w_tv_loo += n_st * tv_l\n            w_tv_v2 += n_st * tv_2\n            w_tv_v3f += n_st * tv_f\n            w_tv_v3g += n_st * tv_g\n        w_tv_pooled /= tot_w\n        w_tv_loo /= tot_w\n        w_tv_v2 /= tot_w\n        w_tv_v3f /= tot_w\n        w_tv_v3g /= tot_w\n\n        # B=200 within-subtype genomic permutation null on MSK-CHORD-only evaluation set (zero refitting!)\n        ev_sub_indices = {}\n        for idx, st in enumerate(ev_fine_b):\n            ev_sub_indices.setdefault(st, []).append(idx)\n        ev_sub_indices = {k: np.array(v, dtype=np.int64) for k, v in sorted(ev_sub_indices.items())}\n\n        null_b_aucs = np.zeros((N_NULL_DRAWS, len(PART_B_COMPARTMENTS)), dtype=np.float64)\n        null_b_briers = np.zeros(N_NULL_DRAWS, dtype=np.float64)\n        mu_x_b = params_v3g_b[\"mu_x\"]\n        sd_x_b = params_v3g_b[\"sd_x\"]\n        mu_y_b = params_v3g_b[\"mu_y\"]\n        W_b = params_v3g_b[\"W\"]\n        for b in range(N_NULL_DRAWS):\n            perm = np.arange(len(chord_eval_sids), dtype=np.int64)\n            for idxs in ev_sub_indices.values():\n                perm[idxs] = rng.permutation(idxs)\n            X_ev_perm = np.column_stack([X_ev_fine_b, X_ev_gen17_b[perm]])\n            raw_p = ((X_ev_perm - mu_x_b) / sd_x_b) @ W_b + mu_y_b\n            prob_p = normalize_simplex(raw_p)\n            null_b_aucs[b] = fast_auroc_matrix(Y_ev_b, raw_p)\n            null_b_briers[b] = float(np.mean(np.sum((prob_p - Y_ev_b) ** 2, axis=1)))\n\n        null_b_delta_aucs = null_b_aucs - aucs_v3f_b[None, :]\n        null_b_delta_macro = null_b_delta_aucs.mean(axis=1)\n        null_b_delta_brier = null_b_briers - brier_v3f_b\n\n        obs_pb_delta_macro = float(np.mean(aucs_v3g_b) - np.mean(aucs_v3f_b))\n        obs_pb_delta_brier = float(brier_v3g_b - brier_v3f_b)\n        pb_p_auc, pb_r_auc, _ = emp_p_upper(obs_pb_delta_macro, null_b_delta_macro)\n        pb_p_br, pb_r_br, _ = emp_p_lower(obs_pb_delta_brier, null_b_delta_brier)\n\n        per_comp_rows_b = []\n        p_comp_list = []\n        for j, comp in enumerate(PART_B_COMPARTMENTS):\n            d_auc = float(aucs_v3g_b[j] - aucs_v3f_b[j])\n            pj, rj, _ = emp_p_upper(d_auc, null_b_delta_aucs[:, j])\n            p_comp_list.append(pj)\n            per_comp_rows_b.append({\n                \"compartment\": comp,\n                \"n_pos\": int(np.sum(Y_ev_b[:, j] == 1)),\n                \"pos_rate\": float(np.mean(Y_ev_b[:, j])),\n                \"auroc_v2_Coarse\": float(aucs_v2_b[j]),\n                \"auroc_v3_FineSubtype\": float(aucs_v3f_b[j]),\n                \"auroc_v3_Genomic\": float(aucs_v3g_b[j]),\n                \"delta_auroc_genom_minus_fine\": d_auc,\n                \"null_mean_delta_auroc\": float(np.mean(null_b_delta_aucs[:, j])),\n                \"null_sd_delta_auroc\": float(np.std(null_b_delta_aucs[:, j], ddof=1)),\n                \"p_auroc\": pj,\n                \"rank_auroc\": rj,\n                \"p_auroc_display\": fmt_emp_p(pj, rj),\n            })\n        q_comp_m6 = bh_adjust(p_comp_list)\n        for j in range(len(PART_B_COMPARTMENTS)):\n            per_comp_rows_b[j][\"q_bh_m6\"] = q_comp_m6[j]\n\n        # 6. Falsifiable Verification Checks F1-F8\n        # F4: Real test-fold perturbation leakage sentinel (+1000-sigma on BOTH X_te and Y_te)\n        tr0, te0 = folds_a[0]\n        raw_base, _, par_base = fit_predict_single_fold(X_m3_a[tr0], Y_a[tr0], X_m3_a[te0], alpha=RIDGE_ALPHA)\n        X_pert = X_m3_a.copy()\n        Y_pert = Y_a.copy()\n        X_pert[te0] = X_pert[te0] + 1000.0\n        Y_pert[te0] = Y_pert[te0] + 1000.0\n        raw_pert, _, par_pert = fit_predict_single_fold(X_pert[tr0], Y_pert[tr0], X_pert[te0], alpha=RIDGE_ALPHA)\n        f4_param_diff = max(\n            float(np.max(np.abs(par_base[\"W\"] - par_pert[\"W\"]))),\n            float(np.max(np.abs(par_base[\"mu_x\"] - par_pert[\"mu_x\"]))),\n            float(np.max(np.abs(par_base[\"sd_x\"] - par_pert[\"sd_x\"]))),\n            float(np.max(np.abs(par_base[\"mu_y\"] - par_pert[\"mu_y\"]))),\n        )\n        f4_pred_shift = float(np.max(np.abs(raw_base - raw_pert)))\n\n        # F5: Exact numerical parity against sklearn.linear_model.Ridge & sklearn.metrics.roc_auc_score\n        max_ridge_diff = 0.0\n        for tr_idx, te_idx in folds_a:\n            raw_ours, _, par_o = fit_predict_single_fold(X_m3_a[tr_idx], Y_a[tr_idx], X_m3_a[te_idx], alpha=RIDGE_ALPHA)\n            Z_tr = (X_m3_a[tr_idx] - par_o[\"mu_x\"]) / par_o[\"sd_x\"]\n            Z_te = (X_m3_a[te_idx] - par_o[\"mu_x\"]) / par_o[\"sd_x\"]\n            sk = SklearnRidge(alpha=RIDGE_ALPHA, fit_intercept=True, solver=\"cholesky\")\n            sk.fit(Z_tr, Y_a[tr_idx])\n            raw_sk = sk.predict(Z_te)\n            max_ridge_diff = max(max_ridge_diff, float(np.max(np.abs(raw_ours - raw_sk))))\n        max_auroc_diff = max(\n            abs(float(auc_m3[j]) - float(sk_roc_auc(Y_a[:, j], raw_m3[:, j])))\n            for j in range(len(PART_A_SITES))\n        )\n\n        # 7. Write PSV with ALL primary rows (is_control=false) and ALL B=200 pooled+per-site null draws (is_control=true)\n        psv_filename = \"ext_d184_orgagemma_v3_genomic_and_chord_transfer_summary.psv\"\n        psv_path = out_dir / psv_filename\n        psv_header = [\n            \"row_type\", \"part\", \"model_or_contrast\", \"site_or_subtype\", \"null_type\",\n            \"draw_idx\", \"is_control\", \"metric_name\", \"value\", \"secondary_value\", \"p_or_q\",\n        ]\n        psv_rows = []\n\n        # Primary Part A model & contrast rows\n        for mname, a_vec, b_vec in [\n            (\"M0_CoarseOrgan_Only\", auc_m0, br_m0),\n            (\"M1_FineSubtype_Only\", auc_m1, br_m1),\n            (\"M2_Genomic17_Only\", auc_m2, br_m2),\n            (\"M3_v3_Genomic\", auc_m3, br_m3),\n        ]:\n            psv_rows.append([\"part_a_model_pooled\", \"PartA_MSKMET\", mname, \"POOLED_5SITES\", \"observed\", \"0\", \"false\", \"macro_auroc\", f\"{float(np.mean(a_vec)):.10f}\", f\"{float(np.mean(b_vec)):.10f}\", \"NA\"])\n            for j, (_, slabel) in enumerate(PART_A_SITES):\n                psv_rows.append([\"part_a_model_site\", \"PartA_MSKMET\", mname, slabel, \"observed\", \"0\", \"false\", \"auroc\", f\"{float(a_vec[j]):.10f}\", f\"{float(b_vec[j]):.10f}\", \"NA\"])\n\n        for cid, co in contrasts_a.items():\n            q_str = f\"{co['null1_freq_matched_nondriver']['q_bh_auroc_m4']:.10f}\" if co[\"null1_freq_matched_nondriver\"][\"applicable\"] else \"NA\"\n            psv_rows.append([\"part_a_contrast_pooled\", \"PartA_MSKMET\", cid, \"POOLED_5SITES\", \"observed\", \"0\", \"false\", \"delta_auroc\", f\"{co['mean_delta_auroc']:.10f}\", f\"{co['mean_delta_brier']:.10f}\", q_str])\n        for row in per_site_rows_a:\n            psv_rows.append([\"part_a_contrast_site\", \"PartA_MSKMET\", \"C3_Forward_Genomics_over_FineSubtype\", row[\"site_label\"], \"observed\", \"0\", \"false\", \"delta_auroc\", f\"{row['delta_auroc_M3_minus_M1']:.10f}\", f\"{row['delta_brier_M3_minus_M1']:.10f}\", f\"{row['null1_q_bh_m5']:.10f}\"])\n\n        # Primary Part B rows\n        for mname, mdict in [\n            (\"v2_Coarse\", {\"macro_auroc\": float(np.mean(aucs_v2_b)), \"multiclass_brier\": brier_v2_b}),\n            (\"v3_FineSubtype\", {\"macro_auroc\": float(np.mean(aucs_v3f_b)), \"multiclass_brier\": brier_v3f_b}),\n            (\"v3_Genomic\", {\"macro_auroc\": float(np.mean(aucs_v3g_b)), \"multiclass_brier\": brier_v3g_b}),\n        ]:\n            psv_rows.append([\"part_b_model_pooled\", \"PartB_CHORD_Only\", mname, \"POOLED_6SITES\", \"observed\", \"0\", \"false\", \"macro_auroc\", f\"{mdict['macro_auroc']:.10f}\", f\"{mdict['multiclass_brier']:.10f}\", \"NA\"])\n        psv_rows.append([\"part_b_contrast_pooled\", \"PartB_CHORD_Only\", \"v3_Genomic_minus_v3_FineSubtype\", \"POOLED_6SITES\", \"observed\", \"0\", \"false\", \"delta_macro_auroc\", f\"{obs_pb_delta_macro:.10f}\", f\"{obs_pb_delta_brier:.10f}\", f\"{pb_p_auc:.10f}\"])\n        for row in per_comp_rows_b:\n            psv_rows.append([\"part_b_compartment\", \"PartB_CHORD_Only\", \"v3_Genomic_minus_v3_FineSubtype\", row[\"compartment\"], \"observed\", \"0\", \"false\", \"delta_auroc\", f\"{row['delta_auroc_genom_minus_fine']:.10f}\", f\"{row['auroc_v3_Genomic']:.10f}\", f\"{row['q_bh_m6']:.10f}\"])\n        for row in per_subtype_rows_b:\n            psv_rows.append([\"part_b_subtype_tv\", \"PartB_CHORD_Only\", \"v3_Genomic\", row[\"subtype\"], \"observed\", \"0\", \"false\", \"tv_distance\", f\"{row['tv_v3_Genomic']:.10f}\", f\"{row['tv_gain_v3_Genomic_vs_loo']:.10f}\", \"NA\"])\n\n        # Control rows: ALL B=200 pooled + per-site null draws for Part A Null 1, Part A Null 2, and Part B Null\n        for b in range(N_NULL_DRAWS):\n            b_id = str(b + 1)\n            # Part A Null 1 pooled (C2, C3, C4) + per-site (C3)\n            psv_rows.append([\"part_a_null_pooled\", \"PartA_MSKMET\", \"C3_Forward_Genomics_over_FineSubtype\", \"POOLED_5SITES\", \"null1_freq_matched_nondriver\", b_id, \"true\", \"delta_auroc\", f\"{float(np.mean(null1_c3_auc[b])):.10f}\", f\"{float(np.mean(null1_c3_br[b])):.10f}\", \"NA\"])\n            psv_rows.append([\"part_a_null_pooled\", \"PartA_MSKMET\", \"C2_Reverse_FineSubtype_over_Genomics\", \"POOLED_5SITES\", \"null1_freq_matched_nondriver\", b_id, \"true\", \"delta_auroc\", f\"{float(np.mean(null1_c2_auc[b])):.10f}\", f\"{float(np.mean(null1_c2_br[b])):.10f}\", \"NA\"])\n            psv_rows.append([\"part_a_null_pooled\", \"PartA_MSKMET\", \"C4_Forward_Genomics_over_CoarseOrgan\", \"POOLED_5SITES\", \"null1_freq_matched_nondriver\", b_id, \"true\", \"delta_auroc\", f\"{float(np.mean(null1_c4_auc[b])):.10f}\", f\"{float(np.mean(null1_c4_br[b])):.10f}\", \"NA\"])\n            for j, (_, slabel) in enumerate(PART_A_SITES):\n                psv_rows.append([\"part_a_null_site\", \"PartA_MSKMET\", \"C3_Forward_Genomics_over_FineSubtype\", slabel, \"null1_freq_matched_nondriver\", b_id, \"true\", \"delta_auroc\", f\"{float(null1_c3_auc[b, j]):.10f}\", f\"{float(null1_c3_br[b, j]):.10f}\", \"NA\"])\n\n            # Part A Null 2 pooled (C2, C3, C4) + per-site (C3)\n            psv_rows.append([\"part_a_null_pooled\", \"PartA_MSKMET\", \"C3_Forward_Genomics_over_FineSubtype\", \"POOLED_5SITES\", \"null2_within_subtype_shuffle\", b_id, \"true\", \"delta_auroc\", f\"{float(np.mean(null2_c3_auc[b])):.10f}\", f\"{float(np.mean(null2_c3_br[b])):.10f}\", \"NA\"])\n            psv_rows.append([\"part_a_null_pooled\", \"PartA_MSKMET\", \"C2_Reverse_FineSubtype_over_Genomics\", \"POOLED_5SITES\", \"null2_within_subtype_shuffle\", b_id, \"true\", \"delta_auroc\", f\"{float(np.mean(null2_c2_auc[b])):.10f}\", f\"{float(np.mean(null2_c2_br[b])):.10f}\", \"NA\"])\n            psv_rows.append([\"part_a_null_pooled\", \"PartA_MSKMET\", \"C4_Forward_Genomics_over_CoarseOrgan\", \"POOLED_5SITES\", \"null2_within_subtype_shuffle\", b_id, \"true\", \"delta_auroc\", f\"{float(np.mean(null2_c4_auc[b])):.10f}\", f\"{float(np.mean(null2_c4_br[b])):.10f}\", \"NA\"])\n            for j, (_, slabel) in enumerate(PART_A_SITES):\n                psv_rows.append([\"part_a_null_site\", \"PartA_MSKMET\", \"C3_Forward_Genomics_over_FineSubtype\", slabel, \"null2_within_subtype_shuffle\", b_id, \"true\", \"delta_auroc\", f\"{float(null2_c3_auc[b, j]):.10f}\", f\"{float(null2_c3_br[b, j]):.10f}\", \"NA\"])\n\n            # Part B Null pooled + per-compartment\n            psv_rows.append([\"part_b_null_pooled\", \"PartB_CHORD_Only\", \"v3_Genomic_minus_v3_FineSubtype\", \"POOLED_6SITES\", \"within_subtype_genomic_shuffle\", b_id, \"true\", \"delta_macro_auroc\", f\"{float(null_b_delta_macro[b]):.10f}\", f\"{float(null_b_delta_brier[b]):.10f}\", \"NA\"])\n            for j, comp in enumerate(PART_B_COMPARTMENTS):\n                psv_rows.append([\"part_b_null_site\", \"PartB_CHORD_Only\", \"v3_Genomic_minus_v3_FineSubtype\", comp, \"within_subtype_genomic_shuffle\", b_id, \"true\", \"delta_auroc\", f\"{float(null_b_delta_aucs[b, j]):.10f}\", f\"{float(null_b_aucs[b, j]):.10f}\", \"NA\"])\n\n        with open(psv_path, \"w\", encoding=\"utf-8\", newline=\"\\n\") as fh:\n            fh.write(\"|\".join(psv_header) + \"\\n\")\n            for r in psv_rows:\n                fh.write(\"|\".join(r) + \"\\n\")\n\n        # F6: Anti-duplicate key check (24-1) & lowercase is_control\n        key_counts = Counter()\n        bad_is_ctrl = 0\n        with open(psv_path, \"r\", encoding=\"utf-8\") as fh:\n            rdr = csv.DictReader(fh, delimiter=\"|\")\n            disk_rows = list(rdr)\n        for r in disk_rows:\n            key = (r[\"row_type\"], r[\"part\"], r[\"model_or_contrast\"], r[\"site_or_subtype\"], r[\"null_type\"], r[\"draw_idx\"])\n            key_counts[key] += 1\n            if r[\"is_control\"] not in (\"true\", \"false\"):\n                bad_is_ctrl += 1\n        dup_violations = sum(1 for v in key_counts.values() if v > 1)\n        assert dup_violations == 0, f\"Duplicate PSV keys detected: {dup_violations}\"\n\n        # F7: Independent disk PSV-to-JSON recomputation\n        disk_n1_c3 = [float(r[\"value\"]) for r in disk_rows if r[\"row_type\"] == \"part_a_null_pooled\" and r[\"model_or_contrast\"] == \"C3_Forward_Genomics_over_FineSubtype\" and r[\"null_type\"] == \"null1_freq_matched_nondriver\"]\n        disk_n2_c3 = [float(r[\"value\"]) for r in disk_rows if r[\"row_type\"] == \"part_a_null_pooled\" and r[\"model_or_contrast\"] == \"C3_Forward_Genomics_over_FineSubtype\" and r[\"null_type\"] == \"null2_within_subtype_shuffle\"]\n        disk_pb_null = [float(r[\"value\"]) for r in disk_rows if r[\"row_type\"] == \"part_b_null_pooled\" and r[\"null_type\"] == \"within_subtype_genomic_shuffle\"]\n        f7_deltas = [\n            abs(float(np.mean(disk_n1_c3)) - contrasts_a[\"C3_Forward_Genomics_over_FineSubtype\"][\"null1_freq_matched_nondriver\"][\"mean_delta_auroc\"]),\n            abs(float(np.mean(disk_n2_c3)) - contrasts_a[\"C3_Forward_Genomics_over_FineSubtype\"][\"null2_within_subtype_shuffle\"][\"mean_delta_auroc\"]),\n            abs(float(np.mean(disk_pb_null)) - float(np.mean(null_b_delta_macro))),\n        ]\n        _, r1_disk, _ = emp_p_upper(contrasts_a[\"C3_Forward_Genomics_over_FineSubtype\"][\"mean_delta_auroc\"], disk_n1_c3)\n        _, r2_disk, _ = emp_p_upper(contrasts_a[\"C3_Forward_Genomics_over_FineSubtype\"][\"mean_delta_auroc\"], disk_n2_c3)\n        _, rpb_disk, _ = emp_p_upper(obs_pb_delta_macro, disk_pb_null)\n        f7_rank_mismatches = int(\n            (r1_disk != contrasts_a[\"C3_Forward_Genomics_over_FineSubtype\"][\"null1_freq_matched_nondriver\"][\"rank_auroc\"])\n            + (r2_disk != contrasts_a[\"C3_Forward_Genomics_over_FineSubtype\"][\"null2_within_subtype_shuffle\"][\"rank_auroc\"])\n            + (rpb_disk != pb_r_auc)\n        )\n        f7_max_delta = max(f7_deltas)\n\n        # SymPy/Z3 specs\n        sympy_z3_specs = run_sympy_z3_specs()\n\n        captured_warnings = [f\"{w.category.__name__}: {w.message}\" for w in wrec]\n\n    # Read own embedded script and verify F8 hygiene\n    script_text = Path(__file__).read_text(encoding=\"utf-8\")\n    script_sha256 = hashlib.sha256(script_text.encode(\"utf-8\")).hexdigest()\n    pii_tokens = [\"kal\" + \"xav\", \"xav\" + \"kal\", \"cal\" + \"lensx\", \"/ho\" + \"me/\", \"/t\" + \"mp/\", \"@gm\" + \"ail\"]\n    f8_pii_hits = [tok for tok in pii_tokens if tok in script_text]\n\n    f_checks = [\n        {\n            \"id\": \"F1\",\n            \"passed\": bool(\n                len(chord_hits) == 0\n                and not met_truncated\n                and not chord_truncated\n                and len(met_pids & chord_only_pids) == 0\n                and len(set(chord_eval_pids) & met_pids) == 0\n                and n_a == len(seen_pids_a)\n            ),\n            \"description\": f\"Live cBioPortal provenance (msk_chord_2024 {len(chord_hits)}/{n_ext_files} prior ext_d* mentions; {len(met_pids & chord_only_pids)} patient overlap across {len(chord_only_pids)} CHORD-only patients and {len(chord_eval_pids)} eval patients; non-truncated samples; 1:1 unique patients)\",\n        },\n        {\n            \"id\": \"F2\",\n            \"passed\": bool(\n                len(set(DRIVERS_15) & set(nondriver_pool_genes)) == 0\n                and len(nondriver_pool_genes) >= 80\n                and np.all(np.isfinite(X_m3_a))\n                and np.all(np.isfinite(X_ev_v3g_b))\n            ),\n            \"description\": f\"Strict gene-panel disjointness ({len(set(DRIVERS_15) & set(nondriver_pool_genes))} overlap between {len(DRIVERS_15)} canonical drivers and {len(nondriver_pool_genes)} non-DRIVERS_15 IMPACT341 genes >= 80) and finite feature arrays\",\n        },\n        {\n            \"id\": \"F3\",\n            \"passed\": bool(\n                cv_fold_patient_overlap == 0\n                and all(len(set(tr) & set(te)) == 0 for tr, te in folds_a)\n                and len(PART_A_SITES) == 5\n                and len(PART_B_COMPARTMENTS) == 6\n            ),\n            \"description\": f\"Zero patient overlap ({cv_fold_patient_overlap}) across all {N_FOLDS} MSK-MET CV folds and exact {len(PART_A_SITES)} Part A organ sites + {len(PART_B_COMPARTMENTS)} Part B canonical compartments\",\n        },\n        {\n            \"id\": \"F4\",\n            \"passed\": bool(f4_param_diff == 0.0 and f4_pred_shift > 1.0),\n            \"description\": f\"Real test-fold perturbation leakage sentinel (+1000-sigma on BOTH X_te and Y_te through fit_predict_single_fold gives max_train_param_diff == {f4_param_diff:.2e} and pred_shift == {f4_pred_shift:.4f})\",\n        },\n        {\n            \"id\": \"F5\",\n            \"passed\": bool(max_ridge_diff < 1e-12 and max_auroc_diff < 1e-12),\n            \"description\": f\"Exact numerical parity against sklearn Ridge (max_pred_diff = {max_ridge_diff:.2e} < 1e-12) and sklearn roc_auc_score (max_auroc_diff = {max_auroc_diff:.2e} < 1e-12)\",\n        },\n        {\n            \"id\": \"F6\",\n            \"passed\": bool(dup_violations == 0 and bad_is_ctrl == 0 and len(captured_warnings) == 0),\n            \"description\": f\"Programmatic 24-1 anti-duplicate PSV check (violations={dup_violations}), lowercase is_control (violations={bad_is_ctrl}), and library_warnings_captured == {len(captured_warnings)}\",\n        },\n        {\n            \"id\": \"F7\",\n            \"passed\": bool(f7_max_delta < 1e-8 and f7_rank_mismatches == 0 and len(disk_n1_c3) == N_NULL_DRAWS and len(disk_n2_c3) == N_NULL_DRAWS and len(disk_pb_null) == N_NULL_DRAWS),\n            \"description\": f\"Independent disk PSV-to-JSON recomputation across all B={N_NULL_DRAWS} Part A Null 1, Part A Null 2, and Part B null rows (max_abs_delta = {f7_max_delta:.2e} < 1e-8, rank_mismatches = {f7_rank_mismatches})\",\n        },\n        {\n            \"id\": \"F8\",\n            \"passed\": bool(len(f8_pii_hits) == 0 and len(script_sha256) == 64),\n            \"description\": f\"Zero host paths or identity strings in embedded script (hits={len(f8_pii_hits)}) and valid 64-hex SHA-256 self-digest (len={len(script_sha256)}); byte-for-byte render_facts_md parity asserted post-write\",\n        },\n    ]\n\n    primary_rows_count = sum(1 for r in disk_rows if r[\"is_control\"] == \"false\")\n    control_rows_count = sum(1 for r in disk_rows if r[\"is_control\"] == \"true\")\n\n    payload = {\n        \"loop_id\": LOOP_ID,\n        \"branch\": BRANCH_NAME,\n        \"rule_commit_seen\": RULE_COMMIT_SEEN,\n        \"status\": \"not human-checked\",\n        \"writer\": \"Antigravity / Gemini\",\n        \"date\": DATE_STR,\n        \"seed\": SEED,\n        \"research_only_statement\": (\n            \"Strictly exploratory computational research; zero clinical, diagnostic, prognostic, \"\n            \"therapeutic, or dosing claims; zero NHANES access. All arms are L2-regularized \"\n            \"linear-probability Ridge models fitted strictly inside training folds, not a neural LLM \"\n            \"or D26-D28 spatial paracrine kernel.\"\n        ),\n        \"freshness_and_overlap_05_4\": {\n            \"msk_met_2021_reuse_disclosure\": \"Reused training reference from merged D27/D30\",\n            \"msk_chord_2024_round_uniqueness\": f\"Unique to D184 in this round; {len(chord_hits)} prior ext_d* mentions on origin/main\",\n            \"ext_d_files_scanned\": n_ext_files,\n            \"chord_prior_ext_mentions\": len(chord_hits),\n            \"met_total_samples\": len(met_samples),\n            \"met_total_patients\": len(met_pids),\n            \"met_samples_truncated\": met_truncated,\n            \"met_clin_pages\": met_clin_pages,\n            \"met_clin_rows\": met_clin_rows,\n            \"chord_total_samples\": len(chord_samples),\n            \"chord_total_patients\": len(chord_pids),\n            \"chord_samples_truncated\": chord_truncated,\n            \"raw_patient_overlap\": len(raw_overlap),\n            \"chord_only_unique_patients\": len(chord_only_pids),\n            \"chord_only_samples\": len(chord_only_samples),\n            \"chord_clin_pages\": chord_clin_pages,\n            \"chord_clin_rows\": chord_clin_rows,\n            \"patient_overlap_after_filter\": len(met_pids & chord_only_pids),\n        },\n        \"part_a_msk_met_cv\": {\n            \"study_id\": \"msk_met_2021\",\n            \"n_mapped_all\": len(mapped_sids),\n            \"min_subtype_n\": MIN_SUBTYPE_N,\n            \"n_patients\": n_a,\n            \"fga_tmb_complete_pct\": fga_tmb_complete_pct,\n            \"cv_fold_patient_overlap\": cv_fold_patient_overlap,\n            \"n_coarse_types\": len(coarse_cats),\n            \"n_fine_subtypes\": len(fine_cats),\n            \"n_folds\": N_FOLDS,\n            \"ridge_alpha\": RIDGE_ALPHA,\n            \"drivers_15\": DRIVERS_15,\n            \"n_drivers_present\": n_drivers_present,\n            \"n_nondriver_pool\": len(nondriver_pool_genes),\n            \"nondriver_pool_top15\": nondriver_pool_genes[:15],\n            \"driver_vs_nondriver_freq_summary\": {\n                \"driver_mean_freq\": float(np.mean(driver_freqs_a)),\n                \"driver_min_freq\": float(np.min(driver_freqs_a)),\n                \"driver_max_freq\": float(np.max(driver_freqs_a)),\n                \"matched_null_mean_freq\": float(np.mean(null1_mean_freqs)),\n                \"matched_null_sd_freq\": float(np.std(null1_mean_freqs, ddof=1)),\n            },\n            \"wilcoxon_n5_floor_07_4\": 2.0 / (2 ** len(PART_A_SITES)),\n            \"models\": {\n                \"M0_CoarseOrgan_Only\": {\"mean_auroc\": float(np.mean(auc_m0)), \"mean_brier\": float(np.mean(br_m0))},\n                \"M1_FineSubtype_Only\": {\"mean_auroc\": float(np.mean(auc_m1)), \"mean_brier\": float(np.mean(br_m1))},\n                \"M2_Genomic17_Only\": {\"mean_auroc\": float(np.mean(auc_m2)), \"mean_brier\": float(np.mean(br_m2))},\n                \"M3_v3_Genomic\": {\"mean_auroc\": float(np.mean(auc_m3)), \"mean_brier\": float(np.mean(br_m3))},\n            },\n            \"contrasts\": contrasts_a,\n            \"per_site_rows\": per_site_rows_a,\n        },\n        \"part_b_chord_transfer\": {\n            \"train_study_id\": \"msk_met_2021\",\n            \"eval_study_id\": \"msk_chord_2024\",\n            \"zero_refit_on_eval\": True,\n            \"n_train_met_samples\": len(met_train_sids),\n            \"n_chord_only_met_unique_patients\": len(chord_met_all_pids),\n            \"n_eval_patients\": len(chord_eval_sids),\n            \"n_shared_fine_subtypes\": len(shared_subtypes_b),\n            \"n_chord_cancer_types\": n_chord_cancer_types,\n            \"compartments\": PART_B_COMPARTMENTS,\n            \"tv_baselines\": {\n                \"pooled_weighted_tv\": w_tv_pooled,\n                \"loo_weighted_tv\": w_tv_loo,\n            },\n            \"models\": {\n                \"v2_Coarse\": {\n                    \"macro_auroc\": float(np.mean(aucs_v2_b)),\n                    \"multiclass_brier\": brier_v2_b,\n                    \"weighted_subtype_tv\": w_tv_v2,\n                },\n                \"v3_FineSubtype\": {\n                    \"macro_auroc\": float(np.mean(aucs_v3f_b)),\n                    \"multiclass_brier\": brier_v3f_b,\n                    \"weighted_subtype_tv\": w_tv_v3f,\n                },\n                \"v3_Genomic\": {\n                    \"macro_auroc\": float(np.mean(aucs_v3g_b)),\n                    \"multiclass_brier\": brier_v3g_b,\n                    \"weighted_subtype_tv\": w_tv_v3g,\n                },\n            },\n            \"contrasts\": {\n                \"v3_FineSubtype_minus_v2_Coarse\": {\n                    \"delta_macro_auroc\": float(np.mean(aucs_v3f_b) - np.mean(aucs_v2_b)),\n                    \"delta_multiclass_brier\": float(brier_v3f_b - brier_v2_b),\n                    \"delta_weighted_tv\": float(w_tv_v3f - w_tv_v2),\n                },\n                \"v3_Genomic_minus_v2_Coarse\": {\n                    \"delta_macro_auroc\": float(np.mean(aucs_v3g_b) - np.mean(aucs_v2_b)),\n                    \"delta_multiclass_brier\": float(brier_v3g_b - brier_v2_b),\n                    \"delta_weighted_tv\": float(w_tv_v3g - w_tv_v2),\n                },\n                \"v3_Genomic_minus_v3_FineSubtype\": {\n                    \"delta_macro_auroc\": obs_pb_delta_macro,\n                    \"delta_multiclass_brier\": obs_pb_delta_brier,\n                    \"delta_weighted_tv\": float(w_tv_v3g - w_tv_v3f),\n                    \"null_within_subtype_shuffle\": {\n                        \"n_draws\": N_NULL_DRAWS,\n                        \"mean_delta_auroc\": float(np.mean(null_b_delta_macro)),\n                        \"sd_delta_auroc\": float(np.std(null_b_delta_macro, ddof=1)),\n                        \"excess_auroc\": obs_pb_delta_macro - float(np.mean(null_b_delta_macro)),\n                        \"p_emp_auroc\": pb_p_auc,\n                        \"rank_auroc\": pb_r_auc,\n                        \"p_auroc_display\": fmt_emp_p(pb_p_auc, pb_r_auc),\n                        \"mean_delta_brier\": float(np.mean(null_b_delta_brier)),\n                        \"sd_delta_brier\": float(np.std(null_b_delta_brier, ddof=1)),\n                        \"p_emp_brier\": pb_p_br,\n                        \"rank_brier\": pb_r_br,\n                        \"p_brier_display\": fmt_emp_p(pb_p_br, pb_r_br),\n                    },\n                },\n            },\n            \"per_compartment_rows\": per_comp_rows_b,\n            \"per_subtype_rows\": per_subtype_rows_b,\n        },\n        \"psv_audit\": {\n            \"filename\": psv_filename,\n            \"total_rows\": len(disk_rows),\n            \"primary_rows\": primary_rows_count,\n            \"control_rows\": control_rows_count,\n            \"duplicate_key_violations_24_1\": dup_violations,\n            \"bad_is_control_values\": bad_is_ctrl,\n        },\n        \"verification_summary\": {\n            \"f4_max_train_param_diff\": f4_param_diff,\n            \"f4_max_test_pred_shift\": f4_pred_shift,\n            \"f5_max_ridge_pred_diff\": max_ridge_diff,\n            \"f5_max_auroc_diff\": max_auroc_diff,\n            \"f7_max_abs_delta\": f7_max_delta,\n            \"f7_rank_mismatches\": f7_rank_mismatches,\n        },\n        \"library_warnings_captured\": len(captured_warnings),\n        \"library_warnings_list\": captured_warnings,\n        \"part_b1_falsifiable_checks\": f_checks,\n        \"part_b2_algebraic_specs\": sympy_z3_specs,\n        \"runtime_seconds\": round(time.time() - t_start, 2),\n        \"script_sha256\": script_sha256,\n        \"embedded_script\": script_text,\n    }\n\n    json_path = out_dir / \"ext_d184_orgagemma_v3_genomic_and_chord_transfer.json\"\n    facts_path = out_dir / \"ext_d184_orgagemma_v3_genomic_and_chord_transfer_facts.md\"\n\n    json_text = json.dumps(payload, indent=2) + \"\\n\"\n    json_path.write_text(json_text, encoding=\"utf-8\")\n    facts_text = render_facts_md(payload)\n    facts_path.write_text(facts_text, encoding=\"utf-8\")\n\n    # Byte-for-byte parity re-check\n    reloaded = json.loads(json_path.read_text(encoding=\"utf-8\"))\n    assert render_facts_md(reloaded) == facts_path.read_text(encoding=\"utf-8\")\n\n    if args.scratch_export:\n        exp = Path(args.scratch_export)\n        exp.parent.mkdir(parents=True, exist_ok=True)\n        exp.write_text(json_text, encoding=\"utf-8\")\n        h = hashlib.sha256(json_text.encode(\"utf-8\")).hexdigest()\n        (exp.parent / (exp.name + \".sha256\")).write_text(f\"{h}  {exp.name}\\n\", encoding=\"utf-8\")\n\n    print(f\"D184 COMPLETE in {payload['runtime_seconds']:.2f}s\")\n    print(f\"  Part A (n={n_a}, {len(fine_cats)} fine subtypes): M0={np.mean(auc_m0):.5f}, M1={np.mean(auc_m1):.5f}, M2={np.mean(auc_m2):.5f}, M3={np.mean(auc_m3):.5f}\")\n    print(f\"  Part A C3 (M3-M1): delta_auroc={contrasts_a['C3_Forward_Genomics_over_FineSubtype']['mean_delta_auroc']:+.5f}, Null1={contrasts_a['C3_Forward_Genomics_over_FineSubtype']['null1_freq_matched_nondriver']['mean_delta_auroc']:+.5f} ({contrasts_a['C3_Forward_Genomics_over_FineSubtype']['null1_freq_matched_nondriver']['p_auroc_display']}), Null2={contrasts_a['C3_Forward_Genomics_over_FineSubtype']['null2_within_subtype_shuffle']['mean_delta_auroc']:+.5f} ({contrasts_a['C3_Forward_Genomics_over_FineSubtype']['null2_within_subtype_shuffle']['p_auroc_display']})\")\n    print(f\"  Part B CHORD-only (n_eval={len(chord_eval_sids)} / {len(chord_only_pids)} disjoint): v2={np.mean(aucs_v2_b):.5f}, v3_Fine={np.mean(aucs_v3f_b):.5f}, v3_Genom={np.mean(aucs_v3g_b):.5f}, delta={obs_pb_delta_macro:+.5f}, Null={np.mean(null_b_delta_macro):+.5f} ({fmt_emp_p(pb_p_auc, pb_r_auc)})\")\n    print(f\"  Checks: F={sum(c['passed'] for c in f_checks)}/{len(f_checks)}, S={sum(s['passed'] for s in sympy_z3_specs)}/{len(sympy_z3_specs)}, PSV={len(disk_rows)} rows, warnings={len(captured_warnings)}\")\n\n\nif __name__ == \"__main__\":\n    main()\n"
+}
