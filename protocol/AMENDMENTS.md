@@ -3102,3 +3102,11 @@ Written by a language model (Claude). Companion of `protocol/MAIT-ENTEROCOCCUS-R
 ## 2026-12-13 — Replay of a second recent paper: NRTS signature and MPR, GSE343205 (registered before the run)
 
 *Written by a language model (Claude). Not human-checked.* Rules `protocol/NRTS-REPLAY-PREREG.md` sha256 `af7400cd18785b3e08f510757be8568897cff35889d1dd34f3d80467c49a3b48`; script `sim/nrts_replay.py` sha256 `0531dd58b9602be1ce8cb6fd7e472e7ba954ebac1db5e3f937858eabb142bd0a` (self-test 4/4; input files pinned by sha256 inside the script). One run, one analysis.
+
+## D234 P1 on a third cancer type (breast, `brca_tcga_gdc`) with a frequency-and-length-matched panel null: rules, script and run command fixed before any value is read (2026-12-13)
+Written by a language model (Claude). Not human-checked. Companion of `protocol/D234-P1-THIRD-CANCER-PREREG.md` (committed and pushed before the run; owner merge confirms). Answers instruction 12-5 of `FEEDBACK-REV-2026-12-12-12`. Nothing has run on the cohort.
+- **Rules file:** `protocol/D234-P1-THIRD-CANCER-PREREG.md` sha256 `f2114d3dda023975a73667a6cdf013bf5013b4492c0493544ebbf42e4ed10ef6`.
+- **Script:** `sim/run_d234_p1_third_cancer.py` sha256 `577dc0388a380ed2c309128d786852b85b9d9a1f67aeab9be65e52d654428dd2`; offline self-test 16/16 (synthetic data). Imports `sim/run_d234_phase2.py` unchanged (sha256 `b2d3dd31c1122f42701cd8dc4bb36663aac69a65a974162136c36d1028e7f98b`, checked at start); does not modify the colorectal scripts.
+- **Cohort check (size only):** `brca_tcga_gdc_sequenced` 971 samples, 965 sequenced patients; study id unused elsewhere in the repository.
+- **Rule:** P1 PASS iff one-sided bootstrap p <= 0.05 and 95 % interval above 0 (10,000 draws, seed 20261210234); a FAIL is reported as FAIL. Matched null (B 200, frequency quintile x length tertile cells, lengths from Ensembl REST release 116 canonical translation): descriptive reading at empirical p <= 0.05, "matching weak" flag above 50 % fallback picks.
+- **Run command:** `python3 -I -B sim/run_d234_p1_third_cancer.py --run --out-prefix results/d234_p1_third_cancer_<YYYYMMDD> --checkpoint <scratch>/ckpt.json`, one run, CPU, about 1 hour.
