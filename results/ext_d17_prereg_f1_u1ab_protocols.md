@@ -132,7 +132,7 @@ Nothing here authorises placing files in `lean/` or running anything. The comman
 - **Theorems (7):** `logisticWeight_bounds`, `logisticWeight_strictAnti`, `decelMultiplier_pos`, `decelMultiplier_strictAnti`, `decelMultiplier_asymptotic_bounds`, `decelMultiplier_at_zero_eq_one`, `effectiveGrowth_at_zero_eq_baseline`
 - **Host Gate Command (run on host with `LEAN_ENV_A` & `LEAN_ENV_B`):**
 ```bash
-LEAN_ENV_B=/mnt/data/home/xavkal/lake_packages python3 sim/lean_gate_file.py lean/F1_NicheDecel.lean logisticWeight_bounds logisticWeight_strictAnti decelMultiplier_pos decelMultiplier_strictAnti decelMultiplier_asymptotic_bounds decelMultiplier_at_zero_eq_one effectiveGrowth_at_zero_eq_baseline
+LEAN_ENV_B=/mnt/data/home/<user>/lake_packages python3 sim/lean_gate_file.py lean/F1_NicheDecel.lean logisticWeight_bounds logisticWeight_strictAnti decelMultiplier_pos decelMultiplier_strictAnti decelMultiplier_asymptotic_bounds decelMultiplier_at_zero_eq_one effectiveGrowth_at_zero_eq_baseline
 ```
 ### `LEAN-F4P-METH` — `lean/F4_PairedMeth.lean` (7 theorems; SHA-256 `073d4a070e2af7a0dba377fa1351d4656e70b65929cae7a80c6595924e389b27`)
 - **Tier Status:** NEVER COMPILED (no Lean kernel check). Tier [C] label only: STATICALLY PRE-CHECKED, UNCOMPILED LOCALLY (lean absent on container); run sim/lean_gate_file.py on host with LEAN_ENV_B ; any tier change is an owner decision
@@ -140,7 +140,7 @@ LEAN_ENV_B=/mnt/data/home/xavkal/lake_packages python3 sim/lean_gate_file.py lea
 - **Theorems (7):** `methModifier_pos`, `modifiedHazard_pos`, `methModifier_strictMono`, `modifiedHazard_mono`, `methModifier_zero_slope`, `modifiedHazard_zero_slope`, `modifiedHazard_baseline_meth`
 - **Host Gate Command (run on host with `LEAN_ENV_A` & `LEAN_ENV_B`):**
 ```bash
-LEAN_ENV_B=/mnt/data/home/xavkal/lake_packages python3 sim/lean_gate_file.py lean/F4_PairedMeth.lean methModifier_pos modifiedHazard_pos methModifier_strictMono modifiedHazard_mono methModifier_zero_slope modifiedHazard_zero_slope modifiedHazard_baseline_meth
+LEAN_ENV_B=/mnt/data/home/<user>/lake_packages python3 sim/lean_gate_file.py lean/F4_PairedMeth.lean methModifier_pos modifiedHazard_pos methModifier_strictMono modifiedHazard_mono methModifier_zero_slope modifiedHazard_zero_slope modifiedHazard_baseline_meth
 ```
 ### `LEAN-F6-CIN` — `lean/F6_WithinStratum.lean` (8 theorems; SHA-256 `588ab6c607368f29e8b9a267b504999c9fa1ecfe8f178ef084017b7654a242cc`)
 - **Tier Status:** NEVER COMPILED (no Lean kernel check). Tier [C] label only: STATICALLY PRE-CHECKED, UNCOMPILED LOCALLY (lean absent on container); run sim/lean_gate_file.py on host with LEAN_ENV_B ; any tier change is an owner decision
@@ -148,7 +148,7 @@ LEAN_ENV_B=/mnt/data/home/xavkal/lake_packages python3 sim/lean_gate_file.py lea
 - **Theorems (8):** `cinFactor_pos`, `cinFactor_ge_one`, `cinFactor_mono`, `cinFactor_strictMono`, `cinFactor_at_zero_fga`, `stratumRate_at_zero_fga`, `within_stratum_ratio_scale_invariant`, `within_stratum_rate_ratio_eq_exp_diff`
 - **Host Gate Command (run on host with `LEAN_ENV_A` & `LEAN_ENV_B`):**
 ```bash
-LEAN_ENV_B=/mnt/data/home/xavkal/lake_packages python3 sim/lean_gate_file.py lean/F6_WithinStratum.lean cinFactor_pos cinFactor_ge_one cinFactor_mono cinFactor_strictMono cinFactor_at_zero_fga stratumRate_at_zero_fga within_stratum_ratio_scale_invariant within_stratum_rate_ratio_eq_exp_diff
+LEAN_ENV_B=/mnt/data/home/<user>/lake_packages python3 sim/lean_gate_file.py lean/F6_WithinStratum.lean cinFactor_pos cinFactor_ge_one cinFactor_mono cinFactor_strictMono cinFactor_at_zero_fga stratumRate_at_zero_fga within_stratum_ratio_scale_invariant within_stratum_rate_ratio_eq_exp_diff
 ```
 ### `LEAN-F7B-COMP` — `lean/F7b_AntagonisticCompetition.lean` (6 theorems; SHA-256 `dc671fc500f4d42080c749b3e923bb48059b13ae346cb09e50a4c5125bb96f04`)
 - **Tier Status:** NEVER COMPILED (no Lean kernel check). Tier [C] label only: STATICALLY PRE-CHECKED, UNCOMPILED LOCALLY (lean absent on container); run sim/lean_gate_file.py on host with LEAN_ENV_B ; any tier change is an owner decision
@@ -156,7 +156,7 @@ LEAN_ENV_B=/mnt/data/home/xavkal/lake_packages python3 sim/lean_gate_file.py lea
 - **Theorems (6):** `simplex_conservation`, `boundary_inward_W`, `boundary_inward_N`, `boundary_inward_P`, `dP_antagonistic_decomposition`, `antagonistic_strict_suppression`
 - **Host Gate Command (run on host with `LEAN_ENV_A` & `LEAN_ENV_B`):**
 ```bash
-LEAN_ENV_B=/mnt/data/home/xavkal/lake_packages python3 sim/lean_gate_file.py lean/F7b_AntagonisticCompetition.lean simplex_conservation boundary_inward_W boundary_inward_N boundary_inward_P dP_antagonistic_decomposition antagonistic_strict_suppression
+LEAN_ENV_B=/mnt/data/home/<user>/lake_packages python3 sim/lean_gate_file.py lean/F7b_AntagonisticCompetition.lean simplex_conservation boundary_inward_W boundary_inward_N boundary_inward_P dP_antagonistic_decomposition antagonistic_strict_suppression
 ```
 ### `LEAN-U1AB-CLOCK` — `lean/U1ab_Clock.lean` (7 theorems; SHA-256 `e3774599d67f26c61cb4a10314bfeb7f55948b8bddf262d95a3fd8b6feea5653`)
 - **Tier Status:** NEVER COMPILED (no Lean kernel check). Tier [C] label only: STATICALLY PRE-CHECKED, UNCOMPILED LOCALLY (lean absent on container); run sim/lean_gate_file.py on host with LEAN_ENV_B ; any tier change is an owner decision
@@ -164,6 +164,6 @@ LEAN_ENV_B=/mnt/data/home/xavkal/lake_packages python3 sim/lean_gate_file.py lea
 - **Theorems (7):** `postmitotic_decomposition`, `burdenClock_pos`, `burdenFull_pos`, `postmitotic_rate_pos`, `postmitotic_strictMono_age`, `reduces_to_pure_linear_at_zero_jump`, `division_only_rival_zero_postmitotic`
 - **Host Gate Command (run on host with `LEAN_ENV_A` & `LEAN_ENV_B`):**
 ```bash
-LEAN_ENV_B=/mnt/data/home/xavkal/lake_packages python3 sim/lean_gate_file.py lean/U1ab_Clock.lean postmitotic_decomposition burdenClock_pos burdenFull_pos postmitotic_rate_pos postmitotic_strictMono_age reduces_to_pure_linear_at_zero_jump division_only_rival_zero_postmitotic
+LEAN_ENV_B=/mnt/data/home/<user>/lake_packages python3 sim/lean_gate_file.py lean/U1ab_Clock.lean postmitotic_decomposition burdenClock_pos burdenFull_pos postmitotic_rate_pos postmitotic_strictMono_age reduces_to_pure_linear_at_zero_jump division_only_rival_zero_postmitotic
 ```
 
