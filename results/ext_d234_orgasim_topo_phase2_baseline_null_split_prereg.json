@@ -1,0 +1,525 @@
+{
+  "loop_id": "D234",
+  "branch": "ext/D234-orgasim-topo-phase2-baseline-null-split-prereg",
+  "rule_commit_seen": "f188cb07fba13641f8293075f5fe76c0cf240fb4",
+  "status": "not human-checked",
+  "writer": "Antigravity (model-assisted exploratory research)",
+  "date": "2026-12-09",
+  "seed": 20261209234,
+  "b_sim_draws": 200,
+  "is_simulated_preflight": true,
+  "zero_human_outcomes_evaluated": true,
+  "human_outcomes_evaluated": 0,
+  "gpu_pr_ready": false,
+  "protocol_specification_sha256": "22cc2dcc6698fb62ada3f480df2aa236607d54b02fa7287e6816855b29029d32",
+  "phase2_protocol_spec": {
+    "protocol_id": "ORGASIM-TOPO-PHASE2-PREREG-D234",
+    "status": "PROSPECTIVE_PROPOSAL_AWAITING_OWNER_APPROVAL_INTO_PROTOCOL",
+    "human_outcomes_evaluated": 0,
+    "target_cohorts": [
+      "bll_target_gdc",
+      "coadread_dfci_2016",
+      "ccrcc_sjuh_2023"
+    ],
+    "test_p1_counterfactual_50_50_split": {
+      "d232_retrospective_disclosure": "D232 ranked unweighted MI-k5 edges ascending by (ORC, BF, edge) and removed top k=3 on the full graph.",
+      "split_rule": "Deterministic 50/50 split on sorted PATIENT_ID within stratum (even index -> Half A selection, odd index -> Half B evaluation).",
+      "k_remove": 3,
+      "primary_metric": "Delta_ORC_vs_UnweightedBetweenness = delta_lam2(ORC_HalfA -> HalfB) - delta_lam2(UnweightedEdgeBetweenness_HalfA -> HalfB)",
+      "secondary_metrics": [
+        "delta_surv_orc_HalfB",
+        "B=200 degree-sum-matched random 3-edge null on Half B"
+      ],
+      "pass_rule": "One-sided Half B patient bootstrap p <= 0.05 (95% CI of Drop_ORC - Drop_EB > 0) AND BH-FDR q <= 0.05."
+    },
+    "test_p2_boundary_sheaf_and_random_panel": {
+      "p2a_ricci_flow": "RicciFlow_Cut - ExprDissim_Cut directly on same data (boundary recall, boundary AUROC, Fiedler ARI at q=20%).",
+      "p2b_sheaf": "O(d)_Sheaf - Scalar_Laplacian (E_lap - E_sheaf and K=3 diffusion contrast) fit on Half A, tested on Half B.",
+      "p2c_ll16_random_30gene_panel": "Curated 30-gene panel vs B=200 quantile-bin expression/frequency-matched random 30-gene panels (#335 flag >= 50.0%)."
+    },
+    "test_p3_conformal_delta": {
+      "primary_metric": "Delta_matched_W_over_Marg = W/Marg(Topo) - W/Marg(Binary_NoTopo) at exact matched cov=0.900 (C0 width denominator)",
+      "pass_rule": "Paired 5-fold/bootstrap 95% CI strictly < 0 AND Winkler(Topo) < Winkler(Binary_NoTopo)."
+    }
+  },
+  "target_cohorts_metadata": {
+    "bll_target_gdc": {
+      "study_id": "bll_target_gdc",
+      "name": "B-Lymphoblastic Leukemia/Lymphoma (TARGET GDC, 2025)",
+      "cancer_type_id": "bll",
+      "all_sample_count": 989,
+      "sequenced_sample_count": 739,
+      "cna_sample_count": 294,
+      "origin_main_prior_hits": 0,
+      "molecular_profile_ids": [
+        "bll_target_gdc_cna",
+        "bll_target_gdc_mrna_seq_fpkm",
+        "bll_target_gdc_mrna_seq_fpkm_Zscores",
+        "bll_target_gdc_mrna_seq_read_counts_Zscores",
+        "bll_target_gdc_mrna_seq_tpm",
+        "bll_target_gdc_mrna_seq_tpm_Zscores",
+        "bll_target_gdc_mutations",
+        "bll_target_gdc_rna_seq_mrna"
+      ],
+      "supported_phase2_tests": "P1_P2_P3_multiomic"
+    },
+    "coadread_dfci_2016": {
+      "study_id": "coadread_dfci_2016",
+      "name": "Colorectal Adenocarcinoma (DFCI, Cell Reports 2016)",
+      "cancer_type_id": "coadread",
+      "all_sample_count": 619,
+      "sequenced_sample_count": 619,
+      "cna_sample_count": 0,
+      "origin_main_prior_hits": 0,
+      "molecular_profile_ids": [
+        "coadread_dfci_2016_mutations"
+      ],
+      "supported_phase2_tests": "P1_P3_mutation_coalteration"
+    },
+    "ccrcc_sjuh_2023": {
+      "study_id": "ccrcc_sjuh_2023",
+      "name": "Renal Cell Carcinoma (St. James, Clin Cancer Res 2023)",
+      "cancer_type_id": "ccrcc",
+      "all_sample_count": 943,
+      "sequenced_sample_count": 943,
+      "cna_sample_count": 0,
+      "origin_main_prior_hits": 0,
+      "molecular_profile_ids": [
+        "ccrcc_sjuh_2023_mutations"
+      ],
+      "supported_phase2_tests": "P1_P3_mutation_coalteration"
+    }
+  },
+  "f5_exact_unit_checks": {
+    "c4_bf": 1.0,
+    "c4_orc": 0.5,
+    "z4x4_torus_bf": 0.5,
+    "z5x5_torus_bf": 0.0,
+    "k4_orc": 0.6666666666666667,
+    "max_abs_error": 1.1102230246251565e-16
+  },
+  "synthetic_cells": [
+    {
+      "regime": "R0_Null_Baseline_Only",
+      "n_total": 300,
+      "is_null_regime": true,
+      "status": "CALIBRATED_NULL",
+      "metrics": {
+        "split_drop_diff_mean": 0.0012078440082732274,
+        "split_drop_diff_sd": 0.011890538201890987,
+        "split_p_mean": 0.48016666666666663,
+        "split_p_sd": 0.24892206500116545,
+        "split_type1_rate": 0.045,
+        "unsplit_rand_p_mean": 0.03333333333333333,
+        "unsplit_rand_p_sd": 0.0,
+        "unsplit_rand_pass_rate": 1.0
+      },
+      "control_checks": [
+        [
+          "split_drop_diff",
+          "split_drop_diff",
+          null,
+          null
+        ],
+        [
+          "split_p_one",
+          "split_p",
+          0.05,
+          "split_type1_rate"
+        ],
+        [
+          "unsplit_rand_p",
+          "unsplit_rand_p",
+          0.05,
+          "unsplit_rand_pass_rate"
+        ]
+      ]
+    },
+    {
+      "regime": "R0_Null_Baseline_Only",
+      "n_total": 600,
+      "is_null_regime": true,
+      "status": "CALIBRATED_NULL",
+      "metrics": {
+        "split_drop_diff_mean": -0.00015199709029692796,
+        "split_drop_diff_sd": 0.005021881047014649,
+        "split_p_mean": 0.5054166666666667,
+        "split_p_sd": 0.26508351671375824,
+        "split_type1_rate": 0.03,
+        "unsplit_rand_p_mean": 0.03333333333333333,
+        "unsplit_rand_p_sd": 0.0,
+        "unsplit_rand_pass_rate": 1.0
+      },
+      "control_checks": [
+        [
+          "split_drop_diff",
+          "split_drop_diff",
+          null,
+          null
+        ],
+        [
+          "split_p_one",
+          "split_p",
+          0.05,
+          "split_type1_rate"
+        ],
+        [
+          "unsplit_rand_p",
+          "unsplit_rand_p",
+          0.05,
+          "unsplit_rand_pass_rate"
+        ]
+      ]
+    },
+    {
+      "regime": "R0_Null_Baseline_Only",
+      "n_total": 1000,
+      "is_null_regime": true,
+      "status": "CALIBRATED_NULL",
+      "metrics": {
+        "split_drop_diff_mean": -6.7375665704483e-05,
+        "split_drop_diff_sd": 0.0034105902506273576,
+        "split_p_mean": 0.5074166666666666,
+        "split_p_sd": 0.24087627933120448,
+        "split_type1_rate": 0.02,
+        "unsplit_rand_p_mean": 0.03333333333333333,
+        "unsplit_rand_p_sd": 0.0,
+        "unsplit_rand_pass_rate": 1.0
+      },
+      "control_checks": [
+        [
+          "split_drop_diff",
+          "split_drop_diff",
+          null,
+          null
+        ],
+        [
+          "split_p_one",
+          "split_p",
+          0.05,
+          "split_type1_rate"
+        ],
+        [
+          "unsplit_rand_p",
+          "unsplit_rand_p",
+          0.05,
+          "unsplit_rand_pass_rate"
+        ]
+      ]
+    },
+    {
+      "regime": "R1_Planted_Weighted_Bridge",
+      "n_total": 300,
+      "is_null_regime": false,
+      "status": "UNDERPOWERED",
+      "metrics": {
+        "split_drop_diff_mean": 0.03017318022651283,
+        "split_drop_diff_sd": 0.03392407590630553,
+        "split_power": 0.605,
+        "unweighted_drop_diff_mean": 0.0791831684594658,
+        "unweighted_power": 0.62,
+        "mde_80": 0.08435135985431585
+      },
+      "control_checks": []
+    },
+    {
+      "regime": "R1_Planted_Weighted_Bridge",
+      "n_total": 600,
+      "is_null_regime": false,
+      "status": "UNDERPOWERED",
+      "metrics": {
+        "split_drop_diff_mean": 0.03138343107880714,
+        "split_drop_diff_sd": 0.022207977227562015,
+        "split_power": 0.74,
+        "unweighted_drop_diff_mean": 0.07742884443851727,
+        "unweighted_power": 0.57,
+        "mde_80": 0.055219575735306815
+      },
+      "control_checks": []
+    },
+    {
+      "regime": "R1_Planted_Weighted_Bridge",
+      "n_total": 1000,
+      "is_null_regime": false,
+      "status": "REGISTRABLE",
+      "metrics": {
+        "split_drop_diff_mean": 0.029414681038761277,
+        "split_drop_diff_sd": 0.013366886515371497,
+        "split_power": 0.915,
+        "unweighted_drop_diff_mean": 0.06348681003043538,
+        "unweighted_power": 0.665,
+        "mde_80": 0.03323642647493104
+      },
+      "control_checks": []
+    },
+    {
+      "regime": "R0_Isotropic_Stalk",
+      "n_total": 300,
+      "is_null_regime": true,
+      "status": "CALIBRATED_NULL",
+      "metrics": {
+        "sheaf_gain_mean": -0.09336417753596653,
+        "sheaf_gain_sd": 0.02031394733315739,
+        "sheaf_p_mean": 0.9999982414148073,
+        "sheaf_p_sd": 1.2514899628568044e-05,
+        "sheaf_type1_rate": 0.0
+      },
+      "control_checks": [
+        [
+          "sheaf_gain",
+          "sheaf_gain",
+          null,
+          null
+        ],
+        [
+          "sheaf_p_one",
+          "sheaf_p",
+          0.05,
+          "sheaf_type1_rate"
+        ]
+      ]
+    },
+    {
+      "regime": "R0_Isotropic_Stalk",
+      "n_total": 600,
+      "is_null_regime": true,
+      "status": "CALIBRATED_NULL",
+      "metrics": {
+        "sheaf_gain_mean": -0.04473526504166712,
+        "sheaf_gain_sd": 0.009066329884701092,
+        "sheaf_p_mean": 0.9999997596769878,
+        "sheaf_p_sd": 2.705101445454274e-06,
+        "sheaf_type1_rate": 0.0
+      },
+      "control_checks": [
+        [
+          "sheaf_gain",
+          "sheaf_gain",
+          null,
+          null
+        ],
+        [
+          "sheaf_p_one",
+          "sheaf_p",
+          0.05,
+          "sheaf_type1_rate"
+        ]
+      ]
+    },
+    {
+      "regime": "R0_Isotropic_Stalk",
+      "n_total": 1000,
+      "is_null_regime": true,
+      "status": "CALIBRATED_NULL",
+      "metrics": {
+        "sheaf_gain_mean": -0.02703855280454534,
+        "sheaf_gain_sd": 0.005272028716555101,
+        "sheaf_p_mean": 0.9999999117802648,
+        "sheaf_p_sd": 7.645434264217275e-07,
+        "sheaf_type1_rate": 0.0
+      },
+      "control_checks": [
+        [
+          "sheaf_gain",
+          "sheaf_gain",
+          null,
+          null
+        ],
+        [
+          "sheaf_p_one",
+          "sheaf_p",
+          0.05,
+          "sheaf_type1_rate"
+        ]
+      ]
+    },
+    {
+      "regime": "R2_Planted_Heterophilic_Od_Sheaf",
+      "n_total": 300,
+      "is_null_regime": false,
+      "status": "UNDERPOWERED",
+      "metrics": {
+        "sheaf_gain_mean": -0.0016725477543639436,
+        "sheaf_gain_sd": 0.023346425607322932,
+        "sheaf_power": 0.095,
+        "mde_80": 0.04210165365612899
+      },
+      "control_checks": []
+    },
+    {
+      "regime": "R2_Planted_Heterophilic_Od_Sheaf",
+      "n_total": 600,
+      "is_null_regime": false,
+      "status": "REGISTRABLE",
+      "metrics": {
+        "sheaf_gain_mean": 0.050161759471440914,
+        "sheaf_gain_sd": 0.01595552718309214,
+        "sheaf_power": 0.97,
+        "mde_80": 0.030411626165026046
+      },
+      "control_checks": []
+    },
+    {
+      "regime": "R2_Planted_Heterophilic_Od_Sheaf",
+      "n_total": 1000,
+      "is_null_regime": false,
+      "status": "REGISTRABLE",
+      "metrics": {
+        "sheaf_gain_mean": 0.06972406289539039,
+        "sheaf_gain_sd": 0.009691437499844814,
+        "sheaf_power": 1.0,
+        "mde_80": 0.023805069361125593
+      },
+      "control_checks": []
+    },
+    {
+      "regime": "R0_Conformal_Null",
+      "n_total": 300,
+      "is_null_regime": true,
+      "status": "CALIBRATED_NULL",
+      "metrics": {
+        "delta_wm_mean": 0.004644152453594828,
+        "delta_wm_sd": 0.016687884790876666,
+        "conformal_p_mean": 0.5743169956633412,
+        "conformal_p_sd": 0.312994124412142,
+        "conformal_type1_rate": 0.06,
+        "mde_80": -0.0414940049978181
+      },
+      "control_checks": [
+        [
+          "delta_wm",
+          "delta_wm",
+          null,
+          null
+        ],
+        [
+          "conformal_p",
+          "conformal_p",
+          0.05,
+          "conformal_type1_rate"
+        ]
+      ]
+    },
+    {
+      "regime": "R0_Conformal_Null",
+      "n_total": 600,
+      "is_null_regime": true,
+      "status": "CALIBRATED_NULL",
+      "metrics": {
+        "delta_wm_mean": 0.0014726520795068812,
+        "delta_wm_sd": 0.008825840159550536,
+        "conformal_p_mean": 0.5536821829933304,
+        "conformal_p_sd": 0.28098051065290736,
+        "conformal_type1_rate": 0.035,
+        "mde_80": -0.021945229145550384
+      },
+      "control_checks": [
+        [
+          "delta_wm",
+          "delta_wm",
+          null,
+          null
+        ],
+        [
+          "conformal_p",
+          "conformal_p",
+          0.05,
+          "conformal_type1_rate"
+        ]
+      ]
+    },
+    {
+      "regime": "R0_Conformal_Null",
+      "n_total": 1000,
+      "is_null_regime": true,
+      "status": "CALIBRATED_NULL",
+      "metrics": {
+        "delta_wm_mean": 0.0012606821047452985,
+        "delta_wm_sd": 0.006536192474500981,
+        "conformal_p_mean": 0.5464153821120888,
+        "conformal_p_sd": 0.28329632539639865,
+        "conformal_type1_rate": 0.04,
+        "mde_80": -0.01625207787579633
+      },
+      "control_checks": [
+        [
+          "delta_wm",
+          "delta_wm",
+          null,
+          null
+        ],
+        [
+          "conformal_p",
+          "conformal_p",
+          0.05,
+          "conformal_type1_rate"
+        ]
+      ]
+    },
+    {
+      "regime": "R3_Planted_Topo_Conformal",
+      "n_total": 300,
+      "is_null_regime": false,
+      "status": "REGISTRABLE",
+      "metrics": {
+        "delta_wm_mean": -0.1333792737460492,
+        "delta_wm_sd": 0.039713693325161746,
+        "conformal_power": 0.925,
+        "mde_80": -0.09874709766794289
+      },
+      "control_checks": []
+    },
+    {
+      "regime": "R3_Planted_Topo_Conformal",
+      "n_total": 600,
+      "is_null_regime": false,
+      "status": "REGISTRABLE",
+      "metrics": {
+        "delta_wm_mean": -0.13494218288569562,
+        "delta_wm_sd": 0.023360445675237793,
+        "conformal_power": 1.0,
+        "mde_80": -0.05808515948824775
+      },
+      "control_checks": []
+    },
+    {
+      "regime": "R3_Planted_Topo_Conformal",
+      "n_total": 1000,
+      "is_null_regime": false,
+      "status": "REGISTRABLE",
+      "metrics": {
+        "delta_wm_mean": -0.13638570715974782,
+        "delta_wm_sd": 0.019878942367445886,
+        "conformal_power": 1.0,
+        "mde_80": -0.049428489247306535
+      },
+      "control_checks": []
+    }
+  ],
+  "psv_summary": {
+    "total_rows": 4317,
+    "primary_rows": 117,
+    "control_rows": 4200,
+    "control_series_count": 21
+  },
+  "files_opened_on_main": [
+    "program/WRITER-INSTRUCTIONS.md",
+    "sim/writer_selfcheck.py",
+    "sim/ext_pr_check.py",
+    "sim/check_ledger.py",
+    "sim/comutation_topology.py",
+    "sim/vendor_orgacell/spatial_pipeline_spec.py",
+    "results/ext_d219_preregistration_geo_epic_n400_enhancer_01_2.json",
+    "results/ext_d230_orgasim_topo_cll_broad_2022_hodge_ricci_sheaf_flow.json",
+    "results/ext_d231_orgasim_topo_difg_glass_longitudinal_regime_shift.json",
+    "results/ext_d232_orgasim_topo_crc_sysucc_2022_counterfactual_conformal.json",
+    "results/ext_d233_orgasim_topo_metmap500_fgw_ot_conformal_xenograft.json"
+  ],
+  "library_warnings_captured": 0,
+  "verifier_script_line_count": 80,
+  "verifier_script_sha256": "4645c979c3165fc16e9612b4e3acade2e3467df6f4a643312e65900b10e9499b",
+  "verifier_script": "#!/usr/bin/env python3\n\"\"\"Read-only live + offline verifier for ext/D234 (<=115 lines, stdlib/numpy only).\"\"\"\nimport argparse, hashlib, json, math, subprocess, urllib.request\nfrom pathlib import Path\n\nUA = {\"User-Agent\": \"Python-urllib/3.11\", \"Accept\": \"application/json\"}\ndef _get(u):\n    with urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=45) as r:\n        return json.loads(r.read().decode(\"utf-8\"))\n\ndef _bf_c4_t4_t5():\n    def bf(adj):\n        du, dv, tri = len(adj[0]), len(adj[1]), adj[0] & adj[1]\n        su = [w for w in adj[0]-adj[1]-{1} if any(x in adj[1] and x not in adj[0] and x != 0 for x in adj[w])]\n        sv = [w for w in adj[1]-adj[0]-{0} if any(x in adj[0] and x not in adj[1] and x != 1 for x in adj[w])]\n        gm = max(max(sum(1 for x in sv if x in adj[w]) for w in su), max(sum(1 for x in su if x in adj[w]) for w in sv)) if su and sv else 1\n        return 2.0/du + 2.0/dv - 2.0 + 2.0*len(tri)/max(du,dv) + len(tri)/min(du,dv) + ((len(su)+len(sv))/(gm*max(du,dv)) if su and sv else 0.0)\n    def tor(L):\n        a = [set() for _ in range(L*L)]\n        for r in range(L):\n            for c in range(L):\n                for dr, dc in ((1,0),(0,1)): u, v = r*L+c, ((r+dr)%L)*L+((c+dc)%L); a[u].add(v); a[v].add(u)\n        return a\n    return max(abs(bf([{1,3},{0,2},{1,3},{0,2}])-1.0), abs(bf(tor(4))-0.5), abs(bf(tor(5))))\n\ndef main():\n    ap = argparse.ArgumentParser()\n    ap.add_argument(\"--json\", required=True); ap.add_argument(\"--psv\", required=True)\n    ap.add_argument(\"--repo\", default=\".\"); ap.add_argument(\"--offline\", action=\"store_true\"); a = ap.parse_args()\n    d = json.loads(Path(a.json).read_text(\"utf-8\"))\n    f5_err = _bf_c4_t4_t5(); assert f5_err < 1e-12\n    spec_sha = hashlib.sha256(json.dumps(d[\"phase2_protocol_spec\"], sort_keys=True, separators=(\",\", \":\")).encode()).hexdigest()\n    assert spec_sha == d[\"protocol_specification_sha256\"]\n    assert d[\"zero_human_outcomes_evaluated\"] is True and d[\"human_outcomes_evaluated\"] == 0\n    mode = \"offline_verified\"\n    if not a.offline:\n        for sid, meta in d[\"target_cohorts_metadata\"].items():\n            st = _get(f\"https://www.cbioportal.org/api/studies/{sid}\")\n            mp = _get(f\"https://www.cbioportal.org/api/studies/{sid}/molecular-profiles\")\n            assert int(st[\"allSampleCount\"]) == meta[\"all_sample_count\"]\n            assert int(st[\"sequencedSampleCount\"]) == meta[\"sequenced_sample_count\"]\n            assert int(st[\"cnaSampleCount\"]) == meta[\"cna_sample_count\"]\n            assert sorted(x[\"molecularProfileId\"] for x in mp) == meta[\"molecular_profile_ids\"]\n            hit = subprocess.run([\"git\", \"-C\", a.repo, \"grep\", \"-i\", sid, \"origin/main\"], capture_output=True, text=True)\n            assert hit.returncode == 1 and meta[\"origin_main_prior_hits\"] == 0\n        mode = \"live_cbioportal_meta_3studies\"\n    lines = [ln.split(\"|\") for ln in Path(a.psv).read_text(\"utf-8\").splitlines()[1:] if ln.strip()]\n    assert len(lines) == d[\"psv_summary\"][\"total_rows\"]\n    draws, pmap, max_d = {}, {}, 0.0\n    for rt, rg, ns, met, val, ref, st_d, ic in lines:\n        key = (rt, rg, ns, met)\n        if ic == \"true\":\n            draws.setdefault(key, []).append(float(val))\n        else:\n            assert key not in pmap, f\"dup {key}\"\n            pmap[key] = float(val) if val != \"NA\" else val\n    assert len(pmap) == d[\"psv_summary\"][\"primary_rows\"] and len(draws) == d[\"psv_summary\"][\"control_series_count\"]\n    for sid, meta in d[\"target_cohorts_metadata\"].items():\n        for mk in (\"all_sample_count\", \"sequenced_sample_count\", \"cna_sample_count\", \"origin_main_prior_hits\"):\n            max_d = max(max_d, abs(pmap[(\"cohort_metadata\", sid, \"meta_only\", mk)] - float(meta[mk])))\n    for fk, fv in d[\"f5_exact_unit_checks\"].items():\n        max_d = max(max_d, abs(pmap[(\"f5_unit_check\", \"canonical_graphs\", \"exact\", fk)] - float(fv)))\n    for cell in d[\"synthetic_cells\"]:\n        rg, n_s = cell[\"regime\"], f\"n_{cell['n_total']}\"\n        for mk in cell[\"metrics\"]:\n            max_d = max(max_d, abs(pmap[(\"synthetic_summary\", rg, n_s, mk)] - float(cell[\"metrics\"][mk])))\n        if cell[\"is_null_regime\"]:\n            for ck, cm, thr, rkey in cell[\"control_checks\"]:\n                arr = draws[(\"synthetic_null_draw\", rg, n_s, ck)]\n                assert len(arr) == 200\n                mu = sum(arr) / 200.0; sd = math.sqrt(sum((x - mu)**2 for x in arr) / 200.0)\n                max_d = max(max_d, abs(mu - cell[\"metrics\"][f\"{cm}_mean\"]), abs(sd - cell[\"metrics\"][f\"{cm}_sd\"]))\n                if thr is not None:\n                    rate = sum(1 for x in arr if x <= thr) / 200.0\n                    max_d = max(max_d, abs(rate - cell[\"metrics\"][rkey]))\n    assert max_d < 1e-6\n    print(f\"VERIFIER: PASS ({mode}; f5={f5_err:.2e}; psv={len(lines)}; prim={len(pmap)}; ctrl_series={len(draws)}; diff={max_d:.2e})\")\n\nif __name__ == \"__main__\":\n    main()\n",
+  "verifier_live_output": "VERIFIER: PASS (live_cbioportal_meta_3studies; f5=0.00e+00; psv=4317; prim=117; ctrl_series=21; diff=4.94e-11)",
+  "verifier_offline_output": "VERIFIER: PASS (offline_verified; f5=0.00e+00; psv=4317; prim=117; ctrl_series=21; diff=4.94e-11)",
+  "build_runtime_seconds": 253.7
+}
