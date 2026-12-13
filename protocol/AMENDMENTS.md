@@ -3112,3 +3112,11 @@ Written by a language model (Claude). Not human-checked. Companion of `protocol/
 ## 2026-12-13 — Decoder comparison on the common genes (second analysis of P2, named as such)
 
 *Written by a language model (Claude). Not human-checked. Committed before the run.* The first analysis of P2 (`protocol/CELLGEMMA-GUARD-REPLAY-PREREG.md`) stopped for `parse`, `tisch`, `vcc` with a KeyError before any value was computed for them (their mean-delta tables lack some CD4+ control genes, e.g. OR4F5). P1 (−0.0006, FAIL) and P3 (+0.0014, FAIL) are already read and unchanged. **Change:** every decoder, `jurkat` included, is scored on the CD4+ control genes present in all four mean-delta tables; guard on; w 0.1; same pass rule; `parse` remains the only decoder named a priori, `tisch` and `vcc` descriptive. Script `sim/cellgemma_decoder_replay.py` sha256 `b0b6341319e27b6d4a98427d596ae22ea8cea8df140b8622b181ac1a28b89ebf`, run once on the frozen CD4+ copy, CPU. This is a second analysis of one secondary comparison; it is reported as such.
+
+<!-- integrated from prefl/cellgemma-blend-prior (not on main) -->
+
+## CellGemma blend as a prior: registration rule (2026-12-08, before any prediction)
+
+Rule frozen by `protocol/CELLGEMMA-BLEND-PRIOR-PREREG.md`: w = 0.1, 150 fresh K562 knockdowns (population excludes the 150 of `obs_60cedad` and the 180 of the confirmatory bank), reference mean = the 180 confirmatory knockdowns, verdict = mean gain in Pearson r >= +0.0035 with the lower end of the 95% bootstrap interval above 0 (10,000 draws, seed 0). Preflight: REGISTRABLE with reservations (power 0.81 at +0.0036, false pass 0.026; planning gain +0.0073 measured on 40 knockdowns already used up). Run only after the HepG2 run has ended and the owner has confirmed the window and the memory floor in words. Not run.
+
+GPU order fixed by the owner on 2026-12-08: HepG2, then Jurkat (#254), then the OrgaCell analyses that wait for them, then the blend test. No two runs share the GPU.

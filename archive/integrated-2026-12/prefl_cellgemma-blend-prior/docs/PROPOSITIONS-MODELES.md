@@ -1,0 +1,200 @@
+# Propositions : améliorer les quatre modèles et réutiliser les anciens tests
+
+*23 novembre 2026. Propositions, pas des résultats : rien ici n'a été lancé. Rédigé par un modèle
+de langage (Claude) à la demande de Xavier Callens ; non relu par une personne. Aucune affirmation
+clinique ou thérapeutique.*
+
+Seuls des **effectifs** ont été comptés pour estimer la puissance : personnes avec peu de
+lymphocytes dans NHANES, taille des bras dans I-SPY2. **Aucun décès, aucune réponse ni aucune
+survie n'a été lu.** Chaque proposition retenue passera par la procédure habituelle :
+pré-enregistrement poussé seul, script avec `--selftest`, audit indépendant, amendement avant le
+lancement, une seule exécution.
+
+## 1. D'où l'on part
+
+| Modèle | Ce qui est gardé | Ce qui manque |
+|---|---|---|
+| M (cellules, `kal`) | trois nombres pour la mort par cancer ; tabac sur la croissance du clone ; croissance par organe (E24-b) | g est **ajusté** (0,088 par an), alors qu'E22 l'a **mesuré** sur des clones du sang (4 à 7 % par an) ; l'effet d'entrée et la fragilité d'E15 ne sont pas dans le moteur |
+| R (réseau, `res`) | marge immunitaire Γ venue des greffés ; ordre de réponse à l'immunothérapie ; lien « en queue » des lymphocytes (survit) | E n'est jamais mesuré ; la topologie n'a pas été testée sur la survie ; l'immunothérapie n'a été vue que dans un essai sans groupe témoin |
+| S et D (`xav`) | S et M s'accordent hors échantillon (E26) ; D ne réclame rien | D n'a jamais été lancé avec R dans la chaîne sur des données réelles |
+| Niveau (`lia`) | va dans le bon sens, ne dépasse jamais | testé seulement sur une dérive simulée |
+
+**Leçon des derniers tests.** Depuis E24, six tests se sont arrêtés en tout ou en partie sur une porte de
+puissance ou un témoin : E24, E28, E29, E33, E34, et la topologie d'E39. L'amélioration de
+procédure la plus utile est donc la première de la liste ci-dessous.
+
+## 2. Amélioration de la procédure
+
+**P0. Une étude de puissance avant d'écrire le pré-enregistrement.** On simule le plan sur les
+effectifs réels (les variables d'exposition seulement, jamais l'issue). On n'enregistre le test
+que si la puissance atteint 0,80 pour une taille d'effet tirée d'une source extérieure. Sinon, on
+change de plan ou de données *avant* d'enregistrer. E39 l'a fait en partie (son aperçu annonçait
+l'échec) ; il faut le rendre systématique et l'écrire dans `protocol/`.
+
+## 3. Anciens tests à réutiliser, classés
+
+| Rang | Test proposé | Modèles | Anciens tests réutilisés | Données déjà sur le disque | Ce que diraient les verdicts |
+|---|---|---|---|---|---|
+| 1 | **E41. Immunothérapie dans un essai randomisé.** Les tumeurs riches en lymphocytes T gagnent-elles plus au pembrolizumab que les autres ? | R (étage thérapie), S | E40 (même signature T-effecteur, même ordre), E32 (même essai, même chaîne de lecture) | I-SPY2 : 69 patientes pembrolizumab et 179 témoins paclitaxel, toutes HER2− ; expression des gènes avant traitement | Une interaction confirmée sépare enfin « marqueur de réponse au traitement » et « marqueur de pronostic », ce qu'E40 ne pouvait pas faire. Réfutée, l'étage thérapie de R perd son seul appui. |
+| 2 | **E42. La queue basse des lymphocytes.** La lymphopénie va-t-elle avec plus de décès par cancer (réponse connue : Warny 2020), et seulement par cancer ? | R (étage population), S | E37 (même numération), E27 (méthode « propre au cancer ou partagé »), E38 (lien en queue) | NHANES : 67 102 numérations, dont 853 sous 1,0 × 10⁹/L (enfants compris : moins chez les adultes) | Teste directement le seul lien de R qui survit, avec une prédiction chiffrée. **Risque :** peu de décès dans la queue, la porte de puissance peut échouer ; P0 le dira d'abord. Le seuil exact de Warny reste à vérifier dans l'article. |
+| 3 | **E43. M avec la croissance mesurée.** Si l'on fixe g à la valeur mesurée sur les clones du sang (E22) au lieu de l'ajuster, M reste-t-il calibré sur 2005–2014 ? | M, D | E17 et E21 (rétro-test), E22 (g mesuré) | tout est déjà là | Un pont entre biologie mesurée et modèle. Si M tient, un paramètre libre devient une mesure. S'il ne tient pas, D dira ce qui compense (r ou ρ). |
+| 4 | **E44. E mesuré par la méthylation.** La part de lymphocytes T CD8 estimée par la méthylation, prise comme E, se comporte-t-elle comme R le prédit (effet petit, borné par Γ) ? | R, D | E5 et E11 (mêmes biomarqueurs ; E11 n'a vu aucun apport de l'ensemble), E38 (Γ) | NHANES 1999–2002 : estimations CD8TPP, CD4TPP, NK et B dans le fichier de méthylation | R prédit un effet petit : le test peut surtout le **réfuter** (effet trop grand) ou rester compatible. C'est un test faible, à n'écrire que si P0 montre qu'il peut réfuter. |
+| 5 | **E45. La chaîne entière M → R → D sur données réelles.** On reprend E26, avec R dans le décalage et E venu d'E42 ou d'E44. D réclame-t-il encore quelque chose ? | M, R, D, lia | E26 (même découpage, mêmes vagues) | tout est déjà là | Utile seulement si E42 ou E44 garde un E mesuré ; sinon R vaut 1 partout et rien ne change. |
+| 6 | **E46. La topologie avec un plan assez puissant.** Même question qu'E39, nouveau plan choisi par P0 : toutes les images d'une patiente regroupées, d'autres types de cellules, ou une autre statistique de β₁. | R (étage tissu) | E39 (outil, témoins, données METABRIC et Bâle), D2 (spécificité de H₁) | METABRIC et Bâle | Seule voie pour savoir si les nombres de Betti disent quelque chose de la survie. Ce n'est pas une retouche d'E39 : nouveau plan, nouveau pré-enregistrement. |
+
+Écartés pour l'instant :
+- **Sensibilité immunitaire par organe contre croissance par organe** (E24-b × E38) : sept organes
+  seulement, aucune puissance.
+- **VIH ou hépatites dans NHANES** comme déficit immunitaire : trop peu de décès par cancer
+  chez les personnes concernées.
+
+## 4. Améliorations sans nouvelles données
+
+1. **Lean : vérifier l'arithmétique des verdicts d'E33 à E40.** On étend
+   `program/VERDICTS.psv` et on régénère `lean/VerdictArithmetic.lean`. Coût faible, et les
+   verdicts récents gagnent le même niveau de contrôle que les anciens.
+2. **Paquet, M :** ajouter l'effet d'entrée et la fragilité d'E15 au moteur, pour que
+   `kal.reference()` reproduise l'ajustement publié. Il existe une réponse connue à retrouver : le
+   journal d'E21.
+3. **Paquet, R :**
+   - propager l'intervalle de Γ jusqu'aux prédictions ;
+   - inscrire au registre les sensibilités s_k organe par organe (tableaux des greffés), avec le
+     statut « non testé » ;
+   - montrer dans la démonstration ce que change l'hypothèse E_d = 0 contre E_d = 0,5.
+4. **Paquet, S :** donner à S le terme de R comme décalage fixe. S et D partiraient alors de la
+   même information immunitaire, et la comparaison d'E26 resterait équitable.
+5. **Registre :** relier chaque entrée d'`immunity.json` à sa ligne de `VERDICTS.psv`, pour que
+   Lean vérifie aussi les nombres du registre de R.
+
+## 5. Ordre recommandé
+
+1. Faire P0 et l'amélioration 1 (Lean), qui ne demandent aucune donnée nouvelle.
+2. Lancer **E41 (I-SPY2)** et **E42 (lymphopénie)**. Ce sont les deux seuls tests où R fait une
+   prédiction qui peut échouer de façon visible, avec des données déjà sur le disque.
+3. Lancer **E43** si l'on veut renforcer M plutôt que R.
+4. Garder E44, E45 et E46 pour plus tard, quand un E mesuré ou un meilleur plan existera.
+
+## 6. Suite donnée (23 novembre 2026)
+
+- **P0** est adoptée (`protocol/POWER-PREFLIGHT.md`). La vérification Lean des verdicts couvre
+  maintenant E33 à E40 (51 comparaisons, affirmation A-009).
+- **E41 (I-SPY2) n'est pas enregistré, sur décision du propriétaire.** L'étude de puissance P0 donne
+  0,495 pour l'interaction bras × signature T-effecteur (69 patientes sous pembrolizumab, 179
+  témoins, rapport des rapports de cotes de 2,0 par écart-type), et les huit lignes secondaires sont
+  aussi sous 0,80. Un lancement n'aurait vérifié que les réponses connues, et il aurait lu une fois
+  pour toutes la réponse contre la signature dans ces données. La pré-inscription et le script
+  restent prêts, hors du dépôt. Une cohorte randomisée plus grande rendrait la question testable
+  (puissance 0,80 vers un rapport de 3,0).
+- **E42 (lymphopénie)** passe P0 (P1 0,91 ; P2 0,86 ; P3 0,59, sous sa porte) et suit la procédure.
+
+## 7. Suite donnée (24 novembre 2026)
+
+Un workflow à quatre pistes a préparé deux tests et deux améliorations du paquet (rien n'a été lancé sur
+des résultats réels). Bilan :
+
+- **E47, M avec la croissance mesurée : non enregistré, mais à titre provisoire.** Le préparateur n'a
+  **pas terminé** l'étude de puissance P0 : sa recommandation de ne pas enregistrer vient d'un
+  raisonnement, pas d'une simulation. Raisons avancées : la croissance mesurée sur les clones du sang
+  (0,069 et 0,040 par an dans E22) est une pente de ln(VAF) et non la croissance nette de M ; les autres
+  paramètres de M peuvent absorber un changement de g ; avec 466 décès sur la période de contrôle, un
+  écart de 2 à 3 % de observé/attendu ne se verrait pas. À refaire proprement avant de conclure.
+- **E48, la chaîne M → R → D sur données réelles : non enregistré, puissance insuffisante (P0).**
+  L'avantage de R sur M en vraisemblance, sur la période de contrôle, a une puissance de 0,33 à 0,40
+  (0,44 à 0,57 en regroupant toutes les vagues) : environ 26 décès de lymphopéniques attendus. Deux
+  limites de plus, vues sur des mondes simulés : D n'a pas de covariable lymphocytaire, donc R dans le
+  décalage ne change rien pour D ; R tel que défini augmente de 2 à 4 % le total attendu alors que le
+  niveau de M est déjà ajusté sur un échantillon qui inclut ces personnes, ce qui fausserait la lecture
+  de « calibration ». Une lecture sans verdict (observé/attendu des lymphopéniques sous M et sous M × R)
+  reste possible.
+- **Paquet 1.3.0, deux patchs appliqués après revue indépendante :**
+  - **moteur de M** (38 fautes plantées, 38 détectées) : effet d'entrée et fragilité d'E15 ; ne change
+    aucun résultat existant bit pour bit quand ils sont éteints. Le journal d'E21 est retrouvé, mais ses
+    sept nombres imprimés ne tiennent ensemble que pour g entre 0,0883 et 0,0884 (arrondi) ; la
+    re-exécution complète sur NHANES n'a pas été refaite par le relecteur, qui s'appuie sur la
+    sortie du préparateur ;
+  - **S avec le terme de R en décalage fixe** (20 fautes plantées, 20 détectées) : fonction
+    `xav.exposure` et argument optionnel `r_factor` ; avec E = 1 partout, résultats identiques.
+    Fragilité signalée : la tolérance d'un test de récupération est d'environ 1,5 erreur standard.
+    Vigilance de langage : certains textes disent encore « sans mécanisme » pour S.
+
+
+## 8. Suite donnée (24 novembre 2026, deuxième workflow)
+
+Numérotation réelle des tests (celle des tableaux ci-dessus est ancienne et entre en collision avec E43 à E46).
+
+- **E50, la topologie avec un plan assez puissant : enregistré, lancé une fois, RÉFUTÉ** (C-067). Plan : cellules T,
+  deux cohortes dans un seul modèle de Cox stratifié (234 décès). Rapport de risques par écart-type du score en anneau,
+  au-delà des densités : 0,987 [0,870 ; 1,119] ; rapport de vraisemblance 0,04 (seuil 3,84) ; mêmes signes dans les deux
+  cohortes ; toutes les sauvegardes passées. Limites : puissance 0,87 à 0,89 pour 1,25 par écart-type, 0,66 à 0,70 pour
+  des effets plus petits (1,19 à 1,21), et seulement pour un effet sur le score observé ; l'anneau planté de contrôle est
+  plus grand que celui d'E39 (48 cellules au lieu de 36), donc la sauvegarde était plus facile à passer. L'étage « tissu » de R
+  n'a plus de composante non testée : la seule est réfutée.
+- **E49, E mesuré par la méthylation : non enregistré.** Puissance de la ligne qui réfuterait R : 0,21 à un effet de −0,10 par
+  écart-type (environ 204 décès par cancer dans l'échantillon) ; la variante « toutes causes » a 0,50 mais teste le
+  mauvais critère pour R.
+- **E51, ajustement du niveau sur données réelles : non enregistré.** Avec 466 décès de contrôle, même un ajustement qui
+  connaîtrait le vrai niveau n'aurait que 0,20 de puissance pour un écart de 6 %. Impossible avec ces données.
+- **E47, M avec la croissance mesurée : enregistrable de justesse, non enregistré.** Plan regroupé 1999-2014 (1 035 décès) :
+  puissance 14 mondes sur 14 (0,87 par approximation normale), mais l'erreur de type I à g = 0,069 n'est pas établie (2 mondes
+  sur 11, rapport de vraisemblance moyen 1,9 au lieu de 1,0) et, avec un seuil relevé, la puissance tomberait vers 0,71.
+  Un monde simulé prend 15 à 37 minutes. À décider par le propriétaire ; sinon, étudier d'abord le seuil par amorçage.
+
+## 9. Suite donnée (25 novembre 2026) : seuil d'E47 par amorçage
+
+Décision du propriétaire : étudier le seuil avant d'enregistrer E47. Étude P0, issues simulées seulement
+(`sim/e47_threshold_preflight.py`, journal `results/e47_threshold_preflight_log.txt`). Le script de la première étude
+a été perdu avec sa session ; celui-ci est une reconstruction.
+
+- **Mondes nuls (g vrai = 0,069) :** rapport de vraisemblance moyen 0,77 ; 1 monde sur 40 au-dessus de 3,84. Le
+  rapport gonflé de la première étude (1,9 ; 2 mondes sur 11) n'est pas retrouvé une fois les ajustements relancés
+  l'un depuis l'optimum de l'autre.
+- **Mondes alternatifs (g vrai = 0,088) :** 20 sur 20 au-dessus du seuil (intervalle 0,84 à 1,00) ; plus petit rapport 5,85.
+- **Conclusion : E47 est enregistrable** sur le plan regroupé 1999-2014. Seuil par la règle : 2,97 ; seuil conseillé
+  pour l'enregistrement : 3,84 (lecture défavorable, même puissance).
+- **Non fait :** E47 n'est pas enregistré. Son pré-enregistrement devra fixer le seuil, les réglages de l'optimiseur
+  et la règle de relance. Leçons : `LL.md`.
+
+## 10. Suite donnée (27 novembre 2026) : piste traitements et préflight « logage »
+
+- **Piste traitements (G-T1 à G-T7)** : l'action sur la seule croissance des clones ne reproduit ni la décroissance du risque après l'arrêt du tabac ni l'effet de l'aspirine sur la mortalité (C-069, C-070). Dix extensions testées, aucune ne
+  passe la règle (C-071, C-072). Synthèse : `docs/GT7-SYNTHESIS.md`.
+- **Préflight logage (règle P0)** : 100 mondes nuls et 100 mondes « logage » simulés sur le plan NHANES regroupé, résultat jamais lu. Erreur de type I 0,03 ; **puissance 0,70, sous la barre de 0,80** (C-073).
+- **Décision par la règle fixée avant le calcul : pas d'enregistrement sur cet échantillon.** Aucun fichier de pré-enregistrement n'est écrit.
+- **Suite possible** : voir `docs/AMELIORATIONS-VUE-GLOBALE.md` (lecture des textes complets, données par site, module de survie, échantillon neuf). Aucune affirmation clinique.
+
+## 11. Suite donnée (27 novembre 2026) : aspirine colorectale, préflight S3c
+
+- Le propriétaire a choisi le modèle colorectal de l'aspirine. Entrées externes : incidence colorectale SEER 2013-2017 par âge ; liste de sources établie sur le design seul.
+- Seul le Physicians' Health Study est indépendant des sources déjà vues et a une phase post-essai. **Préflight P0 : 74 à 171 cas attendus dans le groupe témoin sur 12 ans, 355 nécessaires pour voir un HR de 0,80 ; puissance au plus 0,49. Non enregistrable** (C-083).
+- Écart déclaré : script et règle écrits et lancés dans la même étape, sans lecture de résultat.
+- **Décision du propriétaire à prendre :** (a) source groupée ou grande cohorte (NHS, CPS-II) avec lecture de cohérence seulement ; (b) arrêter ici la piste aspirine ; (c) modèle colorectal sans test tenu à l'écart, calibré sur les chiffres vus et déclaré comme tel.
+- **S3c, modèle colorectal dédié (27 novembre 2026)** : moteur à deux étapes refit sur le côlon-rectum SEER (auto-tests réussis). **L'ajustement de base échoue sa tolérance** (0,25 et 0,31 au tour 1, saut du dépistage à 50-54 ans ; tour 2 sans ce groupe : hommes 0,136 accepté, femmes 0,195 refusé) : calibration aspirine non lancée (C-084). Options : tour 3 limité aux 55 ans et plus, taux d'initiation dépendant de l'âge, ou arrêt.
+- **S3c tour 3, variantes a et b en parallèle (27 novembre 2026)** : les deux ajustements de base sont acceptés (âges 55+ : 0,04-0,05 ; initiation dépendant de l'âge : 0,05-0,07). L'aspirine sur la croissance des clones passe les deux lectures de cohérence dans les deux formes (WHS après 10 ans 0,77-0,79 contre 0,58 [0,42-0,80] ; ASPREE-XT 0,88-0,89), **fragile** (hors intervalle si l'on calibre sur 0,67 ou 0,97) et **non séparé** d'un effet constant de 0,80. L'initiation n'atteint pas 0,80 ; la conversion échoue. Pas d'effet tardif seul (effet précoce 0,81-0,84). Chiffres déjà vus : lecture de cohérence (C-085).
+- **S3c, décompte d'événements (28 novembre 2026)** : pour la forme promotion, un test d'une période de 5 ans contre l'absence d'effet demande 192 à 704 cas témoins (5 ans d'aspirine) ou 233 à 2185 (10 ans) ; la conversion demande peu mais a échoué aux lectures. Deux formes ne se séparent pas à taille réaliste (C-086). **Décision du propriétaire :** P0 sur NHS ou CPS-II seulement après lecture des textes complets (exposition auto-déclarée, pas de fenêtre), ou arrêt de la piste aspirine.
+- **Piste aspirine, principe de l'effet (28 novembre 2026)** : lecture de revue (résumés seulement, X-009) : le blocage de la PGE2 agit sur la croissance nette des clones déjà initiés, avec un délai, conditionnel à l'état du tissu (15-PGDH, PIK3CA) et limité par l'âge (ASPREE). Ce qui se transfère : un multiplicateur conditionnel sur g, pas un multiplicateur libre ; les liens observationnels de la metformine, des statines et des bêta-bloquants sont à décoter (biais de temps immortel). NHS : 219 cas chez les non-utilisatrices sur 412 064 personnes-années (X-008, non vérifié) ; CPS-II : texte payant, non lu. P0 de cohorte non lancé.
+- **Autres médicaments et aspirine hors cancer (28 novembre 2026)** : prochain candidat pour le modèle : célécoxib/AINS (même créneau), puis sirolimus ; metformine, statines, bêta-bloquants et SGLT2/GLP-1 à ne pas modéliser (biais de temps immortel, incidence plate dans les essais, pas d'essai d'incidence) (X-010). Aspirine hors cancer : bénéfice net en prévention secondaire ; en prévention primaire petit gain vasculaire contre plus de saignements ; chez les 70 ans et plus en bonne santé (ASPREE), pas de gain de survie sans handicap ni sur la démence, plus de saignements ; les personnes très âgées en bonne santé qui en prennent sont un signal faible (biais de survie) (X-011). Résumés seulement ; aucune recommandation clinique. Résultats aspirine précédents conservés.
+- **S3d, AINS et célécoxib, tri de sources (28 novembre 2026)** : six essais, tous sur adénomes ou récidive, environ 3 ans de traitement, aucun suivi après essai, aucun n'approche 100 cancers invasifs côté témoin (X-012). **Pas de P0 : non enregistrable sur ces sources.** Il faudrait d'abord un compartiment adénome dans le modèle. Décision du propriétaire : (a) ajouter ce compartiment, (b) arrêter la ligne AINS, (c) passer au sirolimus ou à la vitamine D. Aucune affirmation clinique.
+- **S3d, compartiment adénome (28 novembre 2026)** : défini comme un clone initié établi (un paramètre q par sexe, base non réajustée). La prévalence des adénomes par âge est reproduite par la variante a (erreur log 0,05 hommes, 0,11 femmes) ; la variante b échoue chez les femmes (0,43). **La règle 3 échoue dans les deux variantes** : le modèle prédit 1 à 5 % de nouveaux clones en 3 ans contre 49 à 61 % de récidive dans les bras placebo des essais d'adénomes. **Par la règle figée, la lecture tenue à l'écart de l'aspirine sur les essais d'adénomes n'est pas lancée** (C-087). Lecture : la prévalence est reproduite, pas l'apparition de nouvelles lésions (lésions manquées ou persistantes, sous-groupe à risque élevé). Décision du propriétaire : (a) ajouter un risque propre au sujet et une probabilité de détection, règles figées d'abord ; (b) arrêter la ligne adénome ; (c) sirolimus ou vitamine D. Aucune affirmation clinique.
+- **S3g et S3f (28 novembre 2026)** : le modèle de mélange répondeurs / non-répondeurs ne rapproche pas le rapport tardif de 0,58 (0,77 à 0,79) et reste non séparé d'un effet constant (C-088). Vitamine D : seuls VITAL et D-Health atteignent plausiblement le seuil d'événements, tous deux sur des personnes surtout non carencées ; revue équilibrée dans `results/s3f_vitamin_d_screen.md` (X-014, résumés seulement). Aucune affirmation clinique.
+
+## 12. Préflight croissance dépendante de l'âge (30 novembre 2026)
+
+- 100 mondes nuls et 60 mondes alternatifs (kappa 2,03 avant 50 ans) sur le plan NHANES regroupé, résultat jamais lu. Seuil T 4,19 ; erreur de type I 0,050 ; **puissance 0,983** ; aucun rapport négatif.
+- **Décision par la règle fixée avant le calcul : enregistrable** (journal `results/agegrowth_preflight_log.txt`). Le test n'est pas encore enregistré : pré-enregistrement, script avec auto-test de fautes plantées (lacunes relevées par l'audit B3), audit indépendant, puis une seule exécution.
+- Rappel : l'effet n'a pas été reproduit sur la seconde cohorte tenue à l'écart (C-098) ; ce préflight dit seulement que NHANES peut le détecter. Aucune affirmation clinique.
+
+## 14. Préflight CellGemma comme a priori : mélange avec la moyenne observée (7 décembre 2026)
+
+- Question du propriétaire : utiliser le résultat CellGemma. Test proposé : r(mélange w·CellGemma + (1−w)·moyenne observée hors-un) > r(moyenne observée hors-un) sur des knockdowns K562 frais, w fixé d'avance. Le modèle seul est sous cette moyenne (−0,0078, écart-type 0,0285 sur 64 knockdowns ; #142, non fusionnée).
+- Le préflight lit seulement les r par knockdown du résultat de réplication. **Le gain du mélange n'est pas estimable avec ces r** (les vecteurs sont sur la machine GPU) : il est un scénario. Faux positif à g = 0 : 0,026. Avec w = 0,5 (écart-type 0,0143) : 80 % de puissance demande n = 64 pour g = 0,005, 178 pour 0,003, 400 pour 0,002, 1600 pour 0,001 ; avec w = 1 (prudent), le double environ à quatre fois plus.
+- **Décision : pas encore enregistrable.** Étape suivante, sans GPU : calculer le r du mélange sur les vecteurs déjà stockés (64 + 40 knockdowns) pour fixer g et w, puis refaire ce préflight avec cette valeur. Si g < 0,002, le test dépasse le réservoir de knockdowns frais et ne s'enregistre pas. Aucune affirmation de généralisation : ces knockdowns étaient probablement dans l'entraînement du modèle.
+- Script `sim/cellgemma_blend_preflight.py` (auto-test OK), journal `results/cellgemma_blend_preflight_20261207_log.txt`.
+## 13. Préflight OrgaGemma contre une source indépendante de sites de métastases (6 décembre 2026)
+
+- Script `sim/orgagemma_indep_preflight.py` (auto-test 8/8), journaux `results/orgagemma_indep_preflight*_20261206_log.txt`. Aucune donnée de la source indépendante lue ; mondes simulés à partir des profils MSK-MET déjà dans le dépôt.
+- Règle simulée (forme du seuil fixé par le propriétaire pour CellGemma, appliquée ici par lecture du rédacteur) : par cancer primaire, Spearman(ligne du modèle, source) moins Spearman(moyenne des autres primaires de la source, source) ; réussite si l'intervalle à 95 % de la moyenne sur les 5 primaires est au-dessus de 0.
+- **OrgaGemma v1 (D27) : non enregistrable.** Même quand la source égale exactement MSK-MET, la règle ne passe pas : sur le foie (péritoine omis) et l'œsophage (ordre fixé à la main, sans source citée), la ligne v1 fait moins bien que la moyenne sans modèle (0,82 contre 1,00 ; 0,33 contre 0,89). Puissance au plus 0,10.
+- **Candidat v2 (ligne MSK-MET complète à 6 sites, aucun poids inventé) : enregistrable.** Faux succès au plus 0,019 ; puissance 0,92 à c = 100, 0,99 à c = 300 (c ≈ patients par primaire dans la source).
+- Limite : un succès de v2 montrerait que la spécificité par primaire de MSK-MET se retrouve ailleurs ; il ne teste pas le score d'« échappement » d'OrgaGemma, qui ne changeait déjà rien au classement (audit du 4 décembre).
+- Complément, même jour, avant tout téléchargement : dans la configuration réelle de la source choisie (sans ganglions, site propre de l'organe retiré), le Spearman sur 4-5 sites devient trop grossier (puissance v2 0,34 à 0,79 avec 10 primaires). Avec la distance de variation totale : v2 faux succès au plus 0,005, puissance au moins 0,93 dès c = 30 ; v1 puissance ~0. **Le test est enregistré avec la variation totale** (`protocol/ORGAGEMMA-INDEPENDENT-SITES-PREREG.md`).
+- **Mise à jour 7 décembre 2026 (gain du mélange mesuré, CPU de la VM T4, GPU inutilisé)** : sur les 40 knockdowns de la banque de confirmation (≥ 3 décodages sur la cellule 0), r moyen de la moyenne observée hors-un 0,2115 ; mélange w = 0,1 : gain +0,0073 (écart-type 0,0155, 68 % positifs) ; w = 0,2 : +0,0103 (0,0265) ; w = 0,3 : +0,0110 (0,0344) ; w = 1 : +0,0039 (0,0579). Ces knockdowns étaient probablement dans l'entraînement et w est lu sur les données : gain optimiste. Avec la moitié du gain, 80 % de puissance demande environ 142 knockdowns frais à w = 0,1 (13 h de GPU, 3 décodages à 113 s), 208 à w = 0,2. **Enregistrable à w = 0,1 ou 0,2 fixé d'avance, sur des knockdowns frais (hors les 394 déjà utilisés)**, sous réserve d'un préflight refait avec ces écarts-types et de l'accord du propriétaire sur le seuil. Script `sim/cellgemma_blend_gain.py`, résultat `results/cellgemma_blend_gain_20261207.json`.
