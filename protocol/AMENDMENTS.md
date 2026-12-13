@@ -3151,3 +3151,7 @@ Rule frozen by `protocol/CELLGEMMA-BLEND-PRIOR-PREREG.md`: w = 0.1, 150 fresh K5
 
 GPU order fixed by the owner on 2026-12-08: HepG2, then Jurkat (#254), then the OrgaCell analyses that wait for them, then the blend test. No two runs share the GPU.
 
+
+## 2026-12-13 — Replay of a tumour-microbiome paper: Silver et al., Nature Cancer 2026, in vitro part, GSE307471 (registered before the run)
+
+*Written by a language model (Claude). Not human-checked. Research only.* Rules `protocol/TUMOUR-MICROBIOME-HNSCC-REPLAY-PREREG.md` sha256 `8c4eed08177db8c7a44232e3016c907dd222f58cafb35f28202d97b8c838b6b6`; script `sim/tumour_microbiome_hnscc_replay.py` sha256 `48af483a6eeb8ca611a345527227558a7ffc6fe568c3d38e986ca03d817f5fc3` (self-test 8/8; the two input tables pinned by sha256 inside the script). Three claims: R1 changes conserved between Fusobacterium and Prevotella (split-control correlation, thresholds 0.50 and 0.20), R2 nine chemoattractants among the most induced genes (10,000 random panels matched on mock-expression decile, seed 20261213, share <= 0.05, and >= 5 of 9 in the top 1 %), R3 same in murine MOC1 cells and human-mouse correlation. Before this commit only sample labels, row counts and file formats were read; no expression value. The clinical claim of the paper (bacterial burden and response to immunotherapy) is on controlled-access data and is not replayed. One run, one analysis.
