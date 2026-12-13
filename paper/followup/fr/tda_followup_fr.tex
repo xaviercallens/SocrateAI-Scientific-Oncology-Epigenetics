@@ -9,6 +9,7 @@
 \usepackage[margin=2.4cm]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{graphicx}
+\graphicspath{{./}{../../../figures/}}% 2026-12: figures live in figures/ at the repository root
 \usepackage{booktabs}
 \usepackage{listings}
 \usepackage{xcolor}
@@ -117,7 +118,7 @@ réponse nettement favorable.
 \textbf{Direction 1 (Mapper) --- fermée, avec une nuance.} Sur la tâche de
 découverte de sous-groupe pour laquelle Mapper est réellement employé, et sur
 la géométrie en excroissance que ses promoteurs revendiquent, le meilleur
-réglage de Mapper atteint un ARI de 0,295 contre 0,470 pour un clustering
+réglage de Mapper atteint un indice de Rand ajusté (ARI) de 0,295 contre 0,470 pour un clustering
 spectral ($\pm$ 0,040). La nuance est que Mapper \emph{fabrique} beaucoup moins
 de structure dans du bruit : silhouette de $-0{,}04$ à $+0{,}08$ contre $+0{,}27$
 à $+0{,}30$ pour les références. Le même arbitrage sensibilité/spécificité
@@ -127,7 +128,7 @@ qu'en direction~2.
 mode d'échec que la version~3 décrivait --- un modèle génératif dont les deux
 bras diffèrent par construction produit une apparence d'invalidité --- frappe
 \textbf{trois statistiques sans topologie sur quatre}, dont la distance
-d'énergie et le MMD gaussien. Ce n'est pas une fragilité de l'ATD mais une
+d'énergie et l'écart moyen maximal (MMD) gaussien. Ce n'est pas une fragilité de l'analyse topologique des données (ATD) mais une
 règle de conception de simulation, valable pour toute étude de puissance.
 
 Nous rapportons en outre quatre défauts de nos propres protocoles, détectés par
@@ -232,9 +233,9 @@ Deux statistiques résistent, l'image de persistance et le pseudo-$F$ de
 PERMANOVA. Avec 50 études, nous ne surinterprétons pas : une résistance apparente
 peut tenir à une sensibilité moindre plutôt qu'à une robustesse propre.
 
-\section{D2 --- le régime cellule unique}
+\section{D2 --- le régime cellule unique}\label{sec:d2}
 
-\subsection{Un premier protocole invalide, et pourquoi}
+\subsection{Un premier protocole invalide, et pourquoi}\label{sec:d2-invalid}
 
 Notre premier protocole testait, sur une population de 400 cellules, la
 présence d'un programme cyclique contre un nul obtenu en permutant les cellules
@@ -478,7 +479,7 @@ Nous proposons un verrou G0$'$ pour toute suite éventuelle :
 \begin{encadre}
 \textbf{G0$'$.} Établir un régime où un descripteur topologique distingue
 \emph{deux formes de structure} qu'une statistique corrélationnelle confond,
-avec calibration vérifiée et contrôle positif. La §4 fournit un tel régime :
+avec calibration vérifiée et contrôle positif. La §\ref{sec:d2} fournit un tel régime :
 boucle contre gradient monotone. Il reste à le confirmer sur données réelles
 annotées --- phase du cycle cellulaire, par exemple --- avant toute
 revendication.
@@ -508,7 +509,7 @@ Les scripts \texttt{d4\_generality.py}, \texttt{d2\_singlecell.py} (version
 invalide, conservée), \texttt{d2\_singlecell\_fixed.py}, \texttt{d1\_mapper.py}
 et \texttt{make\_figures\_followup.py} sont publiés avec graines fixées et
 résultats bruts au format JSON. La version invalide de D2 est conservée
-délibérément : elle documente le mode d'échec décrit en \S4.1.
+délibérément : elle documente le mode d'échec décrit en \S\ref{sec:d2-invalid}.
 
 \begin{thebibliography}{9}
 
