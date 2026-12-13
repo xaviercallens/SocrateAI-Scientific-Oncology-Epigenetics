@@ -409,3 +409,29 @@ Rappel : la v2 a manqué de 0,008 (gain +0,112, intervalle de −0,008 à +0,231
 - Les décodages se ressemblent beaucoup (r = 0,91 entre eux) : le hasard du décodage ne cache qu'une petite part du signal. Le gain plafonne vers +0,028 au-dessus du décalage moyen, même avec une infinité de décodages.
 - **Conseil :** garder 3 décodages ; en ajouter n'apporte presque rien. G3 n'a pas été lancé (fermé par l'échec de P1, PR #436).
 
+## Clôture des expériences GPU (T4), 13 décembre 2026
+
+Décision du propriétaire, le 13 décembre : « le résultat a réussi même de peu, considère-le comme notre direction car on pourra améliorer ». **Toutes les expériences GPU sont closes.** Une nouvelle expérience demandera un nouvel accord, un pré-enregistrement et un accord sur la marge mémoire.
+
+| Expérience GPU | Verdict enregistré | Chiffre principal |
+|---|---|---|
+| K562, confirmation puis réplication | réussi, deux fois | +0,0108 puis +0,0089 au-dessus du décalage moyen |
+| HepG2 (foie) | échec | +0,0019 (intervalle touchant 0) |
+| Jurkat (lymphocyte T) | réussi | +0,0207 |
+| Jurkat, trois contextes | échec (mélange secondaire réussi) | — |
+| Mélange avec la moyenne mesurée (K562) | réussi | +0,0067 |
+| Mélange CD4+ primaires, iPSC, iPSC trois contextes | échec (les trois) | −0,0069 ; … ; −0,0358 |
+| Sonde latente | réussi au dernier niveau | rho +0,046 |
+| G1, capture des représentations internes | fait (capture, sans verdict) | 392 gènes |
+| G3, redécodage des décodages courts | non lancé, fermé par l'échec de P1 (#436) | — |
+| **G4, cinq décodages au lieu de trois** | **réussi, de peu** | **+0,0012** (intervalle +0,0001 à +0,0022) |
+
+**Direction retenue.**
+- CellGemma apporte un gain petit mais réel au-dessus de son propre décalage moyen sur K562 et Jurkat. Faire la moyenne de plusieurs décodages l'augmente, et le gain plafonne vers +0,028.
+- Le modèle ne bat pas encore la moyenne mesurée des autres gènes. Il échoue sur les cellules primaires et les iPSC.
+- On garde **3 décodages** et le banc de tests tel quel. Chaque test pourra être rejoué sans changement sur un meilleur modèle ou un meilleur GPU.
+
+**État du GPU à la clôture.**
+- Aucun run en cours ni en attente ; verrou libre.
+- HiveMind reste arrêté au démarrage du serveur, sur la consigne du 8 décembre, jusqu'à ce que le propriétaire dise de le relancer.
+

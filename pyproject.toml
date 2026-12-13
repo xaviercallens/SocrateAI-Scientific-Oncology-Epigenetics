@@ -27,3 +27,8 @@ packages = ["callens_maurin", "cellmodel"]
 [tool.setuptools.package-data]
 cellmodel = ["tissues.json"]
 callens_maurin = ["immunity.json"]
+
+[tool.pytest.ini_options]
+# aureliadb/ is a separate project with its own dependencies (duckdb, kuzu): test it from its folder,
+# `cd aureliadb && uv run --with pytest python -m pytest tests` (5 passed on 2026-12-13).
+addopts = "--ignore=aureliadb"
