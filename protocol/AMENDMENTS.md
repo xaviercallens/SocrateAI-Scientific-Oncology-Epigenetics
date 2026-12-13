@@ -198,7 +198,7 @@ from permutation, as they did here, never from the normal table.
 
 2026-11-17. The first launch of `sim/lean_gate.py` (as registered at commit
 39facef) stopped with `FileNotFoundError` while printing its header: the
-examiner directory `/mnt/data/home/xavkal/lean-builds/anse-formal-lake` holds
+examiner directory `/mnt/data/home/<user>/lean-builds/anse-formal-lake` holds
 a built `.lake` (Mathlib tag v4.34.0-rc2) but no `lean-toolchain` and no
 lakefile, so `lake env lean` cannot run there. **No file had been compiled and
 no result seen.** Change: the examiner reads its pin from the Mathlib package
@@ -3167,3 +3167,34 @@ Written by a language model (Claude). No G4 decode exists and no value was read.
 - **Fix.** The G4 script now adds the same directory before importing numpy. Nothing else changes. Self-test 7/7 passes, and the script now loads numpy 2.2.6.
 - **Unchanged.** The test, the inputs, the knockdowns, the seeds and the window of the amendment of 10:23 UTC.
 - The frozen copy and the launcher's code pin are replaced with this version, then the run is relaunched.
+
+## 2026-12-13 — Replay of a recent paper: DNA methylation and azacitidine response in MDS, GSE281562 (registered before the run)
+
+*Written by a language model (Claude). Not human-checked.* Paper: Yang et al., J Clin Invest 2026 (PMID 42809629, doi 10.1172/JCI208317). Rules `protocol/EPIGENETIC-THERAPY-REPLAY-PREREG.md` sha256 `cee4543f3e6a0abc0d9e7608808258a96d9114f40567109544eff5ca84b475ff`; script `sim/epigenetic_therapy_replay.py` sha256 `97ee24c9a4c17ad6d3720abecc5a447da4b7ace3cd2b936d3982fabf5ae8222f` (self-test 22/22 on synthetic data; the four input files are pinned by sha256 inside the script). Three statements on gene expression are replayed on the deposited RNA-seq counts: R1 "transcriptional profiles alone failed to distinguish responders" (cross-validated classifier, 1,000 label permutations; confirmed below AUC 0.65 or p > 0.05, refuted from AUC 0.70 with p <= 0.05), R2 "only 25 DEGs" (pydeseq2, platform + response; confirmed up to 125, refuted above 250), R3 "a lower degree of inflammation" in responders (Hallmark Inflammatory Response against 10,000 expression-matched random panels, seed 20261213). The methylation statements (AUC 0.82, 0.93, 0.88) are not replayed: the ERRBS archive GSE281610 is 20 GB. Before this commit only sample counts, labels, platforms and file formats were read. One run, one analysis. Research only.
+
+## 2026-12-13 — Replay of Yang et al. (MDS, azacitidine), after the run
+
+*Written by a language model (Claude). Not human-checked.* Run once from the script committed at `8763ec7`, no crash, no rule changed. R1 CONFIRMED (expression-only cross-validated AUC 0.48, label-permutation p 0.58; a planted 0.8 SD signal in 100 genes is detected, a 0.4 SD one is not). R2 CONFIRMED (18 differential genes against the paper's 25). R3 NOT CONFIRMED under the rule (Hallmark Inflammatory Response lower in responders, pooled AUC 0.606, label-permutation p 0.067; share of matched random panels 0.0001). The methylation statements of the paper were not replayed (20 GB archive). Facts in `results/epigenetic_therapy_replay_20261213_facts.md`, with a section labelled post hoc. Research only.
+
+## 2026-12-13 — Replay of a recent paper: PNI / nerve-injury signature and anti-PD-1 non-response, GSE289743 (registered before the run)
+
+*Written by a language model (Claude). Not human-checked. Research only.* Paper: Baruch et al., Nature 2025, PMID 40836096. Rules `protocol/IMMUNOTHERAPY-SIGNATURE-PNI-REPLAY-PREREG.md` sha256 `007527ee54db32841483d4e91390fd4cd7d1370082b14539c04ba4d8ff234ed9`; script `sim/immunotherapy-signature-pni_replay.py` sha256 `a69c79159176b48a731e83004183be480ff730c250d8bc00e897253d51c1b241` (self-test 9/9 on synthetic data; the three input files are pinned by sha256 inside the script). Looked at before the rule: file formats, sample counts and labels (17 pretreatment samples, 15 patients, 5 non-responders), gene presence (44 genes in Supplementary Table 1 where the paper says 46; 31 pass the expression filter). No expression value by group, no statistic. One run, one analysis, CPU.
+
+## 2026-12-13 — Replay of a recent paper: CellFM perturbation prediction against the mean of the training perturbations (registered before the run)
+
+*Written by a language model (Claude). Not human-checked.* Rules `protocol/CELLFM-PERTURBATION-MODEL-REPLAY-PREREG.md` sha256 `8246c38515217455b2543eaf6059ceb889f0ebf27822d05e2428303ca08179a9`; script `sim/cellfm_perturbation_model_replay.py` sha256 `b50b304d4ca816bddfa784fcc53b12785e969add1b892f2627bb1462abf89f0e` (self-test 9/9; the two input h5ad files and the values published by the paper are pinned inside the script). Paper: Zeng et al., Nat Commun 2025;16:4679, PMID 40393991. Data: GEARS files on Harvard Dataverse (Norman 6154020, Adamson 6154417). Before this entry only cell and condition counts, labels, file formats, the authors' code and the published values were read. One run, one analysis.
+
+## Replay of a recent article (TERT promoter and TP53 co-mutation, bladder cancer): rule fixed before the run (2026-12-13)
+*Written by a language model (Claude). Not human-checked. Research only. Committed before the run.*
+
+- **Article.** Tornesello et al., Frontiers in Immunology 2026 (PMID 41878440, doi 10.3389/fimmu.2026.1771897). Data: public cBioPortal studies `paired_bladder_2022` and `blca_msk_2024`, the two cohorts the article names; ten raw API files pinned by sha256 in the script.
+- **Rule.** `protocol/COMUTATION-OR-TOPOLOGY-REPLAY-PREREG.md`: five claims R1 to R5; crude test as in the article (Pearson chi-square, plus one-sided Fisher); matched control = 10,000 permutations of mutation status within strata of mutation burden (quintiles) and sample type, seed 20261213; verdict thresholds written there.
+- **Script.** `sim/comutation_or_topology_replay.py`, sha256 `c42d74075c998e4d00edbeba041a6480cd0ce22241a663ca84f9d72468bd05d9`, self-test 10/10 on synthetic data.
+- **Read before the rule.** The article in full; in the data, only attribute names, one mutation record format, gene panel contents and sample counts by label. No mutation cross-table and no gene frequency was computed.
+- **Known before the run.** The article's selection (1,111 patients) is not recoverable to the unit from its description; the registered selection gives 1,173 patients. A failure to reproduce would therefore not refute the article's numbers.
+- **Command.** `python -I -B sim/comutation_or_topology_replay.py --run DATA_DIR --out results/comutation_or_topology_replay_20261213_result.json`. One run, one analysis.
+
+## 2026-12-13 — Replay of a tumour-microbiome paper: Silver et al., Nature Cancer 2026, in vitro part, GSE307471 (registered before the run)
+
+*Written by a language model (Claude). Not human-checked. Research only.* Rules `protocol/TUMOUR-MICROBIOME-HNSCC-REPLAY-PREREG.md` sha256 `8c4eed08177db8c7a44232e3016c907dd222f58cafb35f28202d97b8c838b6b6`; script `sim/tumour_microbiome_hnscc_replay.py` sha256 `48af483a6eeb8ca611a345527227558a7ffc6fe568c3d38e986ca03d817f5fc3` (self-test 8/8; the two input tables pinned by sha256 inside the script). Three claims: R1 changes conserved between Fusobacterium and Prevotella (split-control correlation, thresholds 0.50 and 0.20), R2 nine chemoattractants among the most induced genes (10,000 random panels matched on mock-expression decile, seed 20261213, share <= 0.05, and >= 5 of 9 in the top 1 %), R3 same in murine MOC1 cells and human-mouse correlation. Before this commit only sample labels, row counts and file formats were read; no expression value. The clinical claim of the paper (bacterial burden and response to immunotherapy) is on controlled-access data and is not replayed. One run, one analysis.
+
