@@ -11,12 +11,16 @@ You have NO prior context about why this package was designed. Treat every claim
 and embedded Python/Lean source on `[BRANCH_NAME]`.
 
 Read ONLY the diff `origin/main...[BRANCH_NAME]` and perform 4 adversarial checks:
-1. Statistical Skeptic: check exchangeability units, split/scaling leakage, baseline
-   comparators (including complement count + worst cell), conformal width_to_marginal_ratio
-   & vacuous flags, Kish ESS / infinite intervals, and API scope parameters beside row counts.
-2. Prose-vs-Payload Auditor: spot-check at least 5 headline numbers from `_facts.md` directly
-   against `.json`/`.psv`; hunt for unread negative diagnostics in `.json` or hard-coded
-   qualitative adjectives not matching the numbers.
+1. Statistical Skeptic: check plain-baseline-as-null primary test (10-1), unsplit
+   selection circularity (10-2), noise-diluted permutation bias vs 10k paired bootstrap
+   (11-3), matched random feature panels + #335 >=50% flag + 11-4 "about half" framing
+   (10-4), unnamed transductive target-cohort scaling (03-1), circular/part-whole targets
+   (03-2), exact matched-coverage cov=0.900 conformal ratio `matched_width / C0_width` &
+   monotonicity (24-4), exchangeability units, Kish ESS, and API scope parameters (15-3).
+2. Prose-vs-Payload Auditor: verify EVERY number and A - B contrast in Paragraph 1
+   (<=2 sentences, <=45 words) directly against `.json`/`.psv` (11-1); confirm known
+   recoveries say "recovers" with a citation (03-3); confirm unpromoted proposals read 0
+   held-out outcomes (11-2); hunt for unread negative diagnostics (13-21) or orphan numbers.
 3. Formal Naming & Mathlib Critic (if Lean 4): verify every theorem name AND the H1 title
    match ONLY mathematical objects actually defined in the `.lean` source (17-1); verify
    public theorems/lemmas are counted separately from public definitions (15-4); check

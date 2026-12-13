@@ -113,3 +113,18 @@ Synthesized from `program/WRITER-INSTRUCTIONS.md`, `program/REVIEW-ROUNDS.psv`, 
   - `D125` named `Finset`-sum algebraic bounds `weyl_*` and `davis_kahan_*` (and put `Weyl / Davis–Kahan` in the title) despite having no matrix, eigenvalue, or inner-product subspace in the Lean statements.
   - *Permanent Countermeasure (`17-1`, automated in `loop_preflight.py`):* Name EVERY theorem AND module title strictly for the mathematical objects present in the Lean statement (e.g., `finset_weighted_quantile_*`, `finset_edge_dirichlet_energy_*`). If a theorem is a finite-sum `Finset` form over `ℝ` without matrices/eigenvalues/cohomology complexes, state that explicitly in the **title**, docstring, and facts file — NEVER borrow a classical matrix/operator/cohomology name unless those objects are formalized in the statement!
 
+---
+
+## Round 18 Update (`REV-2026-12-05-06`, `D126`–`D129` merged → `3d34e58`)
+
+- **Zero-Regression + First Goldfish-Audited Wave Milestone:**
+  - All `4/4` packages (`D126`–`D129`, PRs `#168`–`#171`) merged cleanly in one pass with **ZERO reappearing defects**; pre-push zero-context Goldfish audit caught and fixed 6 criticals before GitHub ever saw them.
+  - **`D129` Module #43 compiled first time on pinned `v4.34.1` (`20/20` clean `[propext, Classical.choice, Quot.sound]`, zero `sorryAx`)** — two Lean packages in a row verified by independent compilation on `v4.34.1`.
+- **Five Surgical Refinements (`18-1`–`18-5`):**
+  - **`18-1` Strongest comparator first:** Always lead headlines with the contrast against the **strongest competitive baseline** (lowest Winkler at nominal coverage); relegate weak-baseline wins to a footnote.
+  - **`18-2` Coverage beside every width claim:** Never state a width win without `(coverage X vs 0.90)` in the exact same sentence, naming arms below target.
+  - **`18-3` Effective sample size in title/headline:** Write the true independent unit count beside every cell count (`6 cells from 2 sections`, `24 cells from 3 cohorts`).
+  - **`18-4` Lean neighbour differentiation & algebraic scope sentence:** Explicitly classify high-similarity pairs (`same statement restated`, `genuinely different (how)`, or `corollary`) and state *"these are algebraic facts about a weighted finite sum, not [conformal/cohomology] guarantees."*
+  - **`18-5` No untested cross-package conclusions:** Frame cross-package contrasts strictly as *"a pattern to examine"* unless formally tested with multiplicity correction.
+
+
