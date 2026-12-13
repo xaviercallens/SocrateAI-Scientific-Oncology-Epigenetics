@@ -55,6 +55,8 @@ MODULES = [
     ("orgagemma_v4_preflight.py", "ORGAGEMMA V4 PREFLIGHT SELF-TEST"),
     ("orgagemma_v4_within_preflight.py", "ORGAGEMMA V4 WITHIN PREFLIGHT SELF-TEST"),
     ("orgacell_bridges_run.py", "BRIDGES RUN SELF-TEST"),
+    ("jurkat_controls.py", "JURKAT CONTROLS SELF-TEST"),
+    ("t4_cellgemma_jurkat.py", "JURKAT SELF-TEST"),
 ]
 
 
