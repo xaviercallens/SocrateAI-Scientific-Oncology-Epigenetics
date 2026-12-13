@@ -50,7 +50,7 @@ Chaque couche a une entrée, une sortie, et un contrôle qui peut la faire écho
 | Étape | Contenu | Critère |
 |---|---|---|
 | D1 (fait) | interrupteur à 2 variables, contrôles Lean à l'exécution | 4 contrôles passent, sortie identique sur deux exécutions |
-| D2 | diagnostiquer l'échec à tolérance serrée ; essayer une version plus récente du portage ; comparer à une intégration de référence | même réponse à 1e-6, 1e-8, 1e-10 |
+| D2 (en partie fait le même jour) | échec à tolérance serrée diagnostiqué : le mode de sortie du solveur raccourcit le pas à chaque temps de sortie ; contourné par interpolation, la simulation passe à 1e-10 (`results/switch_dynamics_20261212b_log.txt`). Reste : corriger le solveur lui-même, comparer à un intégrateur indépendant | même réponse à 1e-6, 1e-8, 1e-10 |
 | D3 | encadrement a posteriori : une borne d'erreur calculée, et le lemme qui la justifie prouvé en Lean (aujourd'hui utilisé en prose) | la borne contient la solution de référence |
 | D4 | relier C2 à C4 : traduire l'effet prédit de l'extinction d'une enzyme d'écriture en une valeur de θ, enregistrer la prédiction, puis la comparer à une mesure publique | test enregistré avant |
 | D5 | tissu : le même interrupteur sur un graphe de cellules voisines (grand système raide, jacobienne creuse) | invariants par cellule vérifiés |

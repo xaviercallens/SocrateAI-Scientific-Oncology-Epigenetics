@@ -9,6 +9,8 @@
     CHROMA_PY -I ontology/stores.py chroma-check        # retrieval sanity queries
     CHROMA_PY -I ontology/stores.py chroma-index-docs BUNDLE_DIR   # result-text sections of an open bundle (ontology/open_bundle.py)
     CHROMA_PY -I ontology/stores.py search-docs "query" [-k 5]
+    CHROMA_PY -I ontology/stores.py chroma-index-latent latent_embeddings.npz   # model hidden states + text baseline (392 iPSC genes)
+    CHROMA_PY -I ontology/stores.py latent-neighbours GENE [-k 10]   # nearest genes, latent vs text, overlap
 with CHROMA_PY=/home/xavkal/xdev/AutoevolveAI/.venv/bin/python
 
 Rules: the Redis server is shared (other projects, ~390k keys, no password). This module uses only DB 9 and the
@@ -180,6 +182,54 @@ def chroma_index_docs(bundle_dir):
     print(f"indexed {len(rows)} sections in {CHROMA_DIR}/{DOCS_COLLECTION}")
 
 
+LATENT_COLLECTIONS = {"last": "oncograph_latent_last_v1", "text": "oncograph_latent_text3gram_v1"}
+
+
+def _latent_vectors(npz_path):
+    """Centred last-layer hidden states (as in the registered probe) and the hashed 3-gram text vectors of the same sentences."""
+    import numpy as np
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "sim"))
+    import cellgemma_latent_probe as lp
+    with np.load(npz_path, allow_pickle=False) as z:
+        genes, sents, last = [str(g) for g in z["genes"]], [str(s) for s in z["sentences"]], z["last"].astype("float64")
+    last = last - last.mean(axis=0, keepdims=True)
+    text = lp.text_embedding(sents)
+    text = text - text.mean(axis=0, keepdims=True)
+    return genes, {"last": last, "text": text}
+
+
+def chroma_index_latent(npz_path):
+    """CellGemma hidden states of the 392 iPSC gene sentences (latent probe, 2026-12-13) and their text baseline, one collection each."""
+    import chromadb, hashlib
+    genes, vecs = _latent_vectors(npz_path)
+    sha = hashlib.sha256(open(npz_path, "rb").read()).hexdigest()
+    cl = chromadb.PersistentClient(path=CHROMA_DIR)
+    for key, name in LATENT_COLLECTIONS.items():
+        try: cl.delete_collection(name)
+        except Exception: pass
+        col = cl.create_collection(name, metadata={"hnsw:space": "cosine", "source_sha256": sha,
+                                                   "what": "CellGemma e4b 6212145e last hidden layer, mean over tokens, centred" if key == "last" else "hashed character 3-grams of the same sentence, no model, centred"})
+        col.add(ids=genes, embeddings=[v.tolist() for v in vecs[key]], metadatas=[{"gene": g, "kind": key} for g in genes])
+        print(f"indexed {len(genes)} genes in {name}")
+
+
+def latent_neighbours(gene, k=10):
+    """Nearest genes in the model's latent space and in the text baseline, with their overlap."""
+    import chromadb
+    cl = chromadb.PersistentClient(path=CHROMA_DIR)
+    out = {}
+    for key, name in LATENT_COLLECTIONS.items():
+        col = cl.get_collection(name)
+        e = col.get(ids=[gene.upper()], include=["embeddings"])["embeddings"]
+        if e is None or len(e) == 0:
+            print(f"{gene}: not in {name}"); return None
+        r = col.query(query_embeddings=[list(e[0])], n_results=k + 1)
+        out[key] = [i for i in r["ids"][0] if i != gene.upper()][:k]
+        print(f"{key:5s}: " + " ".join(out[key]))
+    print(f"overlap: {len(set(out['last']) & set(out['text']))} of {k}")
+    return out
+
+
 def search_docs(q, k=5):
     import chromadb
     col = chromadb.PersistentClient(path=CHROMA_DIR).get_collection(DOCS_COLLECTION)
@@ -241,6 +291,8 @@ def main(a):
     elif c == "search": show(search(a[2], int(a[a.index("-k") + 1]) if "-k" in a else 5))
     elif c == "chroma-check": return chroma_check()
     elif c == "chroma-index-docs": chroma_index_docs(a[2])
+    elif c == "chroma-index-latent": chroma_index_latent(a[2])
+    elif c == "latent-neighbours": latent_neighbours(a[2], int(a[a.index("-k") + 1]) if "-k" in a else 10)
     elif c == "search-docs": search_docs(a[2], int(a[a.index("-k") + 1]) if "-k" in a else 5)
     else: print(__doc__); return 2
     return 0
