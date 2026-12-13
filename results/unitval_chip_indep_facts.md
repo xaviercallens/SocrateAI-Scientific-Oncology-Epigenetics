@@ -135,4 +135,4 @@ Thresholds of these three were not read.
 | 28483762, 29872864, 27365426, 28068180 | E-utilities | no body released |
 | 1,861 PMC articles and 3,214 abstracts | machine scan for age-band tables and sentences | candidates above; nothing else found |
 
-Downloads are in `/mnt/data/xdev-cache/tmp/claude-1000/-home-xavkal-SocrateAI-Scientific-Oncology-Epigenetics/e9d37158-00e1-4a47-89a4-f6d4381c7ee5/scratchpad/chip_indep` (subdirectories `dl`, `abs`) and the scripts in `/mnt/data/xdev-cache/tmp/claude-1000/-home-xavkal-SocrateAI-Scientific-Oncology-Epigenetics/e9d37158-00e1-4a47-89a4-f6d4381c7ee5/scratchpad/chip_indep_scripts` (`mkjson.py` rebuilds the JSON and checks the sums). Neither is durable.
+Downloads are in `/mnt/data/xdev-cache/tmp/claude-1000/-home-<user>-SocrateAI-Scientific-Oncology-Epigenetics/e9d37158-00e1-4a47-89a4-f6d4381c7ee5/scratchpad/chip_indep` (subdirectories `dl`, `abs`) and the scripts in `/mnt/data/xdev-cache/tmp/claude-1000/-home-<user>-SocrateAI-Scientific-Oncology-Epigenetics/e9d37158-00e1-4a47-89a4-f6d4381c7ee5/scratchpad/chip_indep_scripts` (`mkjson.py` rebuilds the JSON and checks the sums). Neither is durable.

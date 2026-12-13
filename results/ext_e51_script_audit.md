@@ -20,11 +20,11 @@ Summary of independent verification results (all executed on an isolated scratch
 ## 2. Extracted Code Provenance and Verbatim `--selftest` Output
 
 - **Source file audited:** `results/ext_e51_script_proposal.md` (untracked addition by Agent 1A on branch `ext/E51-script-proposal-and-audit`, based on `origin/main` `3674c03a9249a6bea529c9b8c23b0589cac4e137`).
-- **Extracted scratch copy:** `/home/xavkal/.gemini/antigravity-cli/brain/db5a1e8a-a60c-4df1-9ccc-8a861de051dd/scratch/agegrowth_test_extracted.py`
+- **Extracted scratch copy:** `~/.gemini/antigravity-cli/brain/db5a1e8a-a60c-4df1-9ccc-8a861de051dd/scratch/agegrowth_test_extracted.py`
 - **Measured size & hash:** `1,472` lines, `69,063` bytes, SHA-256 `455908df827a244c4a62d0318acd38104ee9ccfcf1441bf61eef936cbce13ee4` (matches proposal header line 12 byte-for-byte).
 - **Command run:**
   ```text
-  OMP_NUM_THREADS=1 PYTHONPATH=/home/xavkal/.gemini/antigravity-cli/scratch/wt-e51/sim /usr/bin/time -f "ELAPSED_SEC=%e" python3 -P <scratch>/agegrowth_test_extracted.py --selftest
+  OMP_NUM_THREADS=1 PYTHONPATH=~/.gemini/antigravity-cli/scratch/wt-e51/sim /usr/bin/time -f "ELAPSED_SEC=%e" python3 -P <scratch>/agegrowth_test_extracted.py --selftest
   ```
 - **Verbatim stdout (`rc = 0`, `ELAPSED_SEC = 21.40`):**
   ```text

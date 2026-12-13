@@ -32,7 +32,7 @@ Files written by this PR (all strictly added under `results/ext_*.md`; zero exis
 - `results/ext_e51_script_facts.md` (authored by Agent 1B)
 
 ## Search record
-This work package is an independent code, numerical-ODE, AST, and planted-fault verification audit rather than a literature retrieval task. All computations were run locally on `2026-11-30` inside an isolated scratch directory (`/home/xavkal/.gemini/antigravity-cli/brain/db5a1e8a-a60c-4df1-9ccc-8a861de051dd/scratch/`, outside the repository tree; `from_figure=no`; `[V]` freshly verified in this run):
+This work package is an independent code, numerical-ODE, AST, and planted-fault verification audit rather than a literature retrieval task. All computations were run locally on `2026-11-30` inside an isolated scratch directory (`~/.gemini/antigravity-cli/brain/db5a1e8a-a60c-4df1-9ccc-8a861de051dd/scratch/`, outside the repository tree; `from_figure=no`; `[V]` freshly verified in this run):
 
 | Date | Audit step / probe | Target & parameters | Outcome |
 |---|---|---|---|

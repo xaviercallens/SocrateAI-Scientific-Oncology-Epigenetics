@@ -58,9 +58,9 @@ Critic's problems (builder's result stands; critic found no leak and the log rep
 Selftest. PASS. The exact path (lambda 0, kappa infinity) reproduces C2, gt2 and gt3 to 1e-9 or better; kappa 2000 within 1e-3; the spec's kappa 40 within 1e-3 is not met literally (differences 1.8e-3 and 2.7e-3, the real effect of a 0.79 y lag sd) and was tested at 5e-3, stated in the selftest.
 
 Files.
-- /home/xavkal/SocrateAI-Scientific-Oncology-Epigenetics/sim/gt7_lethal.py
-- /home/xavkal/SocrateAI-Scientific-Oncology-Epigenetics/results/gt7_lethal_log.txt
-- /home/xavkal/SocrateAI-Scientific-Oncology-Epigenetics/results/gt7_lethal_selftest.txt
+- ~/SocrateAI-Scientific-Oncology-Epigenetics/sim/gt7_lethal.py
+- ~/SocrateAI-Scientific-Oncology-Epigenetics/results/gt7_lethal_log.txt
+- ~/SocrateAI-Scientific-Oncology-Epigenetics/results/gt7_lethal_selftest.txt
 
 ## 2. regrate
 
@@ -101,9 +101,9 @@ Critic's problems (builder's numbers reproduced byte for byte; no leak found).
 Selftest. PASS. d 0 with fixed lag reproduces C2 to 2.2e-16; the closed form for a period with negative growth matches the ODE to 1e-11; aspirin calibration at d 0 equals gt3 (c 0.871246, death OR from year 5 0.925274).
 
 Files.
-- /home/xavkal/SocrateAI-Scientific-Oncology-Epigenetics/sim/gt7_regrate.py
-- /home/xavkal/SocrateAI-Scientific-Oncology-Epigenetics/results/gt7_regrate_log.txt
-- /home/xavkal/SocrateAI-Scientific-Oncology-Epigenetics/results/gt7_regrate_selftest.txt
+- ~/SocrateAI-Scientific-Oncology-Epigenetics/sim/gt7_regrate.py
+- ~/SocrateAI-Scientific-Oncology-Epigenetics/results/gt7_regrate_log.txt
+- ~/SocrateAI-Scientific-Oncology-Epigenetics/results/gt7_regrate_selftest.txt
 
 ## 3. depfrac
 
@@ -142,9 +142,9 @@ Critic's problems (log reproduced byte for byte; no leak).
 Selftest. PASS (f 0 and fixed lag reproduce C2, gt2_prediction and gt3 to 1e-9 or better; kappa 40 is close to C2 but not exact, max 1.6 points).
 
 Files.
-- /home/xavkal/SocrateAI-Scientific-Oncology-Epigenetics/sim/gt7_depfrac.py
-- /home/xavkal/SocrateAI-Scientific-Oncology-Epigenetics/results/gt7_depfrac_log.txt
-- /home/xavkal/SocrateAI-Scientific-Oncology-Epigenetics/results/gt7_depfrac_selftest.txt
+- ~/SocrateAI-Scientific-Oncology-Epigenetics/sim/gt7_depfrac.py
+- ~/SocrateAI-Scientific-Oncology-Epigenetics/results/gt7_depfrac_log.txt
+- ~/SocrateAI-Scientific-Oncology-Epigenetics/results/gt7_depfrac_selftest.txt
 
 ## 4. convert
 
@@ -180,9 +180,9 @@ Critic's problems (log reproduced byte for byte; 28 selftest checks; no leak).
 - Part of the evidence (E17 C2 against C3) was already seen, so the test is not clean.
 
 Files.
-- /home/xavkal/SocrateAI-Scientific-Oncology-Epigenetics/sim/gt7_convert.py
-- /home/xavkal/SocrateAI-Scientific-Oncology-Epigenetics/results/gt7_convert_log.txt
-- /home/xavkal/SocrateAI-Scientific-Oncology-Epigenetics/results/gt7_convert_selftest.txt
+- ~/SocrateAI-Scientific-Oncology-Epigenetics/sim/gt7_convert.py
+- ~/SocrateAI-Scientific-Oncology-Epigenetics/results/gt7_convert_log.txt
+- ~/SocrateAI-Scientific-Oncology-Epigenetics/results/gt7_convert_selftest.txt
 
 ## Reading of the round
 
