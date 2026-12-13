@@ -403,3 +403,9 @@ Rappel : la v2 a manqué de 0,008 (gain +0,112, intervalle de −0,008 à +0,231
 - Le préflight lit seulement les r par knockdown du résultat de réplication. **Le gain du mélange n'est pas estimable avec ces r** (les vecteurs sont sur la machine GPU) : il est un scénario. Faux positif à g = 0 : 0,026. Avec w = 0,5 (écart-type 0,0143) : 80 % de puissance demande n = 64 pour g = 0,005, 178 pour 0,003, 400 pour 0,002, 1600 pour 0,001 ; avec w = 1 (prudent), le double environ à quatre fois plus.
 - **Décision : pas encore enregistrable.** Étape suivante, sans GPU : calculer le r du mélange sur les vecteurs déjà stockés (64 + 40 knockdowns) pour fixer g et w, puis refaire ce préflight avec cette valeur. Si g < 0,002, le test dépasse le réservoir de knockdowns frais et ne s'enregistre pas. Aucune affirmation de généralisation : ces knockdowns étaient probablement dans l'entraînement du modèle.
 - Script `sim/cellgemma_blend_preflight.py` (auto-test OK), journal `results/cellgemma_blend_preflight_20261207_log.txt`.
+
+**G4 : cinq décodages au lieu de trois (Jurkat, 60 gènes), 13 décembre 2026** (`results/cellgemma_g4_five_decodes_20261213_facts.md`, règles `protocol/CELLGEMMA-G4-FIVE-DECODES-PREREG.md`, une seule analyse).
+- **Réussi, de peu :** 5 décodages battent 3 décodages de +0,0012 (intervalle +0,0001 à +0,0022), comme prévu (+0,0016).
+- Les décodages se ressemblent beaucoup (r = 0,91 entre eux) : le hasard du décodage ne cache qu'une petite part du signal. Le gain plafonne vers +0,028 au-dessus du décalage moyen, même avec une infinité de décodages.
+- **Conseil :** garder 3 décodages ; en ajouter n'apporte presque rien. G3 n'a pas été lancé (fermé par l'échec de P1, PR #436).
+
