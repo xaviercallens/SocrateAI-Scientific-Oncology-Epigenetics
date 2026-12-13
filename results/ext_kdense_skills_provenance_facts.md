@@ -12,7 +12,7 @@ Research infrastructure and hypothesis generation only (`layers/POLICY.md`). No 
 
 ## Files opened
 
-Repository files read in `/home/xavkal/.gemini/antigravity-cli/scratch/wt-skills` (read-only; none of these protected files were edited):
+Repository files read in `~/.gemini/antigravity-cli/scratch/wt-skills` (read-only; none of these protected files were edited):
 1. `sim/ext_pr_check.py` (mechanical form/provenance gate rules)
 2. `sim/check_ledger.py` (claim ledger validator)
 3. `.claude/skills/UPSTREAM_KDENSE_MIT_NOTICE.md` (updated for strictly MIT 3-skill scope)

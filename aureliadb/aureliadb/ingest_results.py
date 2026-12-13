@@ -37,10 +37,10 @@ _TOKEN = re.compile(r"\b(PASS|FAIL|NULL|REGISTRABLE)\b")
 
 
 def scrub(text: str) -> str:
-    """Remove machine-specific paths and the account name before the text goes into a public database."""
+    """Remove machine-specific paths before the text goes into a public database."""
     text = re.sub(r"/home/[^/\s`]+/", "~/", text)
     text = re.sub(r"/mnt/[^\s`)]*", "<path>", text)
-    return text.replace("xavkal", "<user>")
+    return text
 
 
 def _title_and_headline(md: str) -> tuple[str, str]:
@@ -118,8 +118,8 @@ def ingest_results(data_dir: Path, repo_path: Path, *, source_sha: str = "") -> 
             )
             added.append(eid)
         db.con.execute(
-            "UPDATE experiments SET headline = regexp_replace(regexp_replace(replace(headline, 'xavkal', '<user>'), '/home/[^/ `]+/', '~/', 'g'), '/mnt/[^ `)]*', '<path>', 'g'), "
-            "full_text = regexp_replace(regexp_replace(replace(full_text, 'xavkal', '<user>'), '/home/[^/ `]+/', '~/', 'g'), '/mnt/[^ `)]*', '<path>', 'g') "
+            "UPDATE experiments SET headline = regexp_replace(regexp_replace(headline, '/home/[^/ `]+/', '~/', 'g'), '/mnt/[^ `)]*', '<path>', 'g'), "
+            "full_text = regexp_replace(regexp_replace(full_text, '/home/[^/ `]+/', '~/', 'g'), '/mnt/[^ `)]*', '<path>', 'g') "
             "WHERE status = 'ingested_from_facts'"
         )
         db.export_parquet()
