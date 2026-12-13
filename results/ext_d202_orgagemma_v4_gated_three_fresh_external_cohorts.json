@@ -1,0 +1,1028 @@
+{
+  "loop_id": "D202",
+  "branch": "ext/D202-orgagemma-v4-gated-three-fresh-external-cohorts-audit",
+  "rule_commit_seen": "029fa99fc78a0467816f243a5415301e2eea4786",
+  "status": "not human-checked",
+  "writer": "Antigravity / Gemini",
+  "date": "2026-12-08",
+  "seed": 20261208,
+  "research_only_statement": "Strictly exploratory computational research only; zero clinical, diagnostic, prognostic, therapeutic, or dosing claims.",
+  "files_opened_on_main": [
+    "program/WRITER-INSTRUCTIONS.md",
+    "sim/writer_selfcheck.py",
+    "sim/check_ledger.py",
+    "results/ext_d187_orgagemma_v3_anat_prior_and_seed_soil.json",
+    "results/ext_d190_orgagemma_v3_entropy_null_and_external_anatprior.json",
+    "results/ext_d194_orgagemma_v4_epistatic_vascular_external.json",
+    "results/ext_d198_orgagemma_v4_confidence_gated_residual.json"
+  ],
+  "feedback_addressed": {
+    "primary_round": "REV-2026-12-08-05",
+    "carried_forward_by": "REV-2026-12-08-06 (06-1)",
+    "05-1": "Does not apply directly to D202 (empirical Python OrgaGemma external evaluation with zero Lean modules).",
+    "05-2": "Compact 165-line read-only verifier checks full primary PSV-JSON parity (260 rows) and F7 control PSV-JSON parity (3,200 Null_2 draws) AND live-queries cBioPortal /api/studies/<id> for all 5 study totals (dynamically counted) plus recomputes live prad_su2c_2019 TISSUE_SITE counts (LN, Bone, Liver), printed next to PASS (with --offline replay).",
+    "05-3": "Inapplicable to D202's scope: D202 evaluates zero TCGA methylation cohorts or curated gene panels, focusing strictly on OrgaGemma metastatic organotropism gating across 3 fresh non-TCGA cohorts (crc_msk_2026, breast_msk_2025, prad_su2c_2019).",
+    "05-4": "Opened facts.md directly with Feedback read: REV-2026-12-08-05 and answered 05-1..05-4 + 06-1 explicitly."
+  },
+  "compartment_schema_note": "Uses the exact 6 canonical organotropism compartments of D187/D194/D198 (Liver, Lymph_Node, Lung, Bone, Peritoneum_Abdom, Brain) to preserve exact parity with the 6-dimensional D187 vascular prior ANAT_ARCHETYPES; all unmapped/Other/primary-site records are disclosed verbatim per cohort.",
+  "cohort_filter_metadata": {
+    "msk_met_2021": {
+      "upstream_allSampleCount": 25775,
+      "unique_met_biopsy_patients_min20": 8031,
+      "n_subtypes_min20": 50,
+      "brca_tmb_per_mutation_median_train": 0.864698
+    },
+    "msk_chord_2024": {
+      "upstream_allSampleCount": 25040,
+      "unique_patients_excluded_for_freshness": 24950
+    },
+    "crc_msk_2026": {
+      "upstream_allSampleCount": 7237,
+      "unique_patients_total": 6789,
+      "overlap_with_msk_met_2021": 3474,
+      "overlap_with_msk_chord_2024": 5457,
+      "overlap_with_prior_union": 5861,
+      "strictly_fresh_unique_patients": 928,
+      "fresh_met_biopsy_samples": 226,
+      "final_evaluable_unique_patients": 192,
+      "overlap_final_with_msk_met_or_chord": 0,
+      "n_fine_subtype_exact_match": 181,
+      "n_fine_subtype_unseen_coarse_fallback": 11,
+      "n_dropped_unmapped_or_other_site": 30,
+      "n_dropped_missing_fga_or_tmb": 1,
+      "mapped_site_counts": {
+        "Liver": 102,
+        "Peritoneum_Abdom": 39,
+        "Lymph_Node": 16,
+        "Bone": 6,
+        "Lung": 26,
+        "Brain": 3
+      },
+      "unmapped_site_top10": {
+        "Soft Tissue": 13,
+        "Pancreas": 3,
+        "Small Intestine": 3,
+        "Vagina": 2,
+        "Adrenal Gland": 1,
+        "Pericolic fat": 1,
+        "Uterus": 1,
+        "Abdominal Wall": 1,
+        "Cervix": 1,
+        "Bile Duct": 1
+      },
+      "tmb_imputation_note": "Direct upstream TMB_NONSYNONYMOUS (zero imputation)",
+      "n_deduplicated_multi_sample_patients": 3,
+      "pelvis_mapping_note": "Pelvis (n = 4) was mapped to Bone (2 Bone + 4 Pelvis = 6 mapped Bone) via D194 SITE_MAP, not dropped."
+    },
+    "breast_msk_2025": {
+      "upstream_allSampleCount": 3879,
+      "unique_patients_total": 3116,
+      "overlap_with_msk_met_2021": 1793,
+      "overlap_with_msk_chord_2024": 2552,
+      "overlap_with_prior_union": 2846,
+      "strictly_fresh_unique_patients": 270,
+      "fresh_met_biopsy_samples": 209,
+      "final_evaluable_unique_patients": 141,
+      "overlap_final_with_msk_met_or_chord": 0,
+      "n_fine_subtype_exact_match": 31,
+      "n_fine_subtype_unseen_coarse_fallback": 110,
+      "n_dropped_unmapped_or_other_site": 50,
+      "n_dropped_missing_fga_or_tmb": 9,
+      "mapped_site_counts": {
+        "Liver": 41,
+        "Brain": 11,
+        "Peritoneum_Abdom": 4,
+        "Bone": 24,
+        "Lymph_Node": 42,
+        "Lung": 19
+      },
+      "unmapped_site_top10": {
+        "Skin": 14,
+        "Chest Wall": 11,
+        "Soft Tissue": 9,
+        "<MISSING>": 3,
+        "Stomach": 2,
+        "Uterus": 2,
+        "Pterygoid Palatine Tissue": 1,
+        "Bladder": 1,
+        "Spleen": 1,
+        "Sacral Mass": 1
+      },
+      "tmb_imputation_note": "TMB_NONSYNONYMOUS absent in breast_msk_2025; primary uses MSK-MET Breast training median TMB/MUTATION_COUNT=0.864698 * MUTATION_COUNT (n=141); sensitivity also runs training-mean TMB imputation.",
+      "n_deduplicated_multi_sample_patients": 9
+    },
+    "prad_su2c_2019": {
+      "upstream_allSampleCount": 444,
+      "unique_patients_total": 429,
+      "overlap_with_msk_met_2021": 0,
+      "overlap_with_msk_chord_2024": 0,
+      "overlap_with_prior_union": 0,
+      "strictly_fresh_unique_patients": 429,
+      "fresh_met_biopsy_samples": 444,
+      "final_evaluable_unique_patients": 384,
+      "overlap_final_with_msk_met_or_chord": 0,
+      "n_fine_subtype_exact_match": 384,
+      "n_fine_subtype_unseen_coarse_fallback": 0,
+      "n_dropped_unmapped_or_other_site": 44,
+      "n_dropped_missing_fga_or_tmb": 1,
+      "mapped_site_counts": {
+        "Bone": 150,
+        "Lymph_Node": 163,
+        "Liver": 63,
+        "Lung": 7,
+        "Brain": 1
+      },
+      "unmapped_site_top10": {
+        "Other Soft tissue": 29,
+        "Prostate": 12,
+        "Unknown": 2,
+        "Adrenal": 1
+      },
+      "tmb_imputation_note": "Direct upstream TMB_NONSYNONYMOUS (zero imputation)",
+      "n_deduplicated_multi_sample_patients": 15
+    }
+  },
+  "live_source_recomputation_05_2": {
+    "study_id_detailed_recomp": "prad_su2c_2019",
+    "prad_live_rows": 444,
+    "prad_live_ln_samples": 167,
+    "prad_live_bone_samples": 160,
+    "prad_live_liver_samples": 64,
+    "study_totals": {
+      "msk_met_2021": 25775,
+      "msk_chord_2024": 25040,
+      "crc_msk_2026": 7237,
+      "breast_msk_2025": 3879,
+      "prad_su2c_2019": 444
+    }
+  },
+  "internal_msk_met_cv": {
+    "n_patients": 8031,
+    "Base_Simple_oof_brier": 0.633856652442058,
+    "v4_Raw_oof_brier": 0.6242596877844472,
+    "v4_Gated_Support_Mod": {
+      "oof_brier": 0.6208649751712031,
+      "tau_s": 100.0,
+      "tau_d": 0.1,
+      "lam0": 1.0,
+      "oof_gate_mean": 0.6205952822431219,
+      "oof_gate_sd": 0.21784906002540577
+    },
+    "v4_Gated_Support_Cons": {
+      "oof_brier": 0.6246402088908644,
+      "tau_s": 100.0,
+      "tau_d": 0.5,
+      "lam0": 0.6,
+      "oof_gate_mean": 0.27279038601964867,
+      "oof_gate_sd": 0.10922867743399488
+    },
+    "v4_Gated_Margin_Mod": {
+      "oof_brier": 0.6211069408836979,
+      "beta": [
+        0.382977,
+        0.077373,
+        0.47774,
+        -0.081217
+      ],
+      "mu": [
+        1.132557,
+        5.618879,
+        1.278331
+      ],
+      "sd": [
+        0.584966,
+        1.190977,
+        0.24172
+      ],
+      "g_cap": 1.0,
+      "l2_pen": 0.001,
+      "oof_gate_mean": 0.5908734556104176,
+      "oof_gate_sd": 0.11481031126837761
+    },
+    "cohort_definition_note": "Retains all MSK-MET metastatic biopsy fine subtypes with min_n >= 20 (50 subtypes, n = 8031), whereas D194/D198 restricted to subtypes with >= 100 IS_DIST_MET_MAPPED patients (40 subtypes, n = 7646)."
+  },
+  "external_cohorts": {
+    "crc_msk_2026": {
+      "n_patients": 192,
+      "models": {
+        "H0_v3Genomic_Ridge": {
+          "brier": 0.6512875673243661,
+          "log_loss": 1.3217054178738887,
+          "macro_auroc": 0.6434728953818963,
+          "n_evaluable_sites": 6,
+          "gate_mean": null,
+          "gate_sd": null,
+          "vs_v4_raw": {
+            "delta_brier": 0.00851001774437965,
+            "ci95_low": -0.00925510366369094,
+            "ci95_high": 0.02709655734145026,
+            "wilcoxon_p": 0.20976337510104748
+          },
+          "vs_base_simple_wilcoxon_p": 0.2307439830192285,
+          "delta_brier_vs_base_simple": -0.01073160960097086
+        },
+        "Base_Simple": {
+          "brier": 0.662019176925337,
+          "log_loss": 1.330930251652834,
+          "macro_auroc": 0.5490205564577149,
+          "n_evaluable_sites": 6,
+          "gate_mean": null,
+          "gate_sd": null,
+          "vs_h0": {
+            "delta_brier": 0.01073160960097086,
+            "ci95_low": -0.004545553207609267,
+            "ci95_high": 0.02535640559992982,
+            "wilcoxon_p": 0.2307439830192285
+          },
+          "vs_v4_raw": {
+            "delta_brier": 0.01924162734535051,
+            "ci95_low": -0.002638271700595674,
+            "ci95_high": 0.04058845383954982,
+            "wilcoxon_p": 0.028759152950968748
+          }
+        },
+        "v4_Raw": {
+          "brier": 0.6427775495799865,
+          "log_loss": 1.2881276364658987,
+          "macro_auroc": 0.6855293612546841,
+          "n_evaluable_sites": 6,
+          "gate_mean": null,
+          "gate_sd": null,
+          "vs_h0": {
+            "delta_brier": -0.00851001774437965,
+            "ci95_low": -0.025830443049652436,
+            "ci95_high": 0.010212273706359841,
+            "wilcoxon_p": 0.20976337510104748
+          },
+          "vs_base_simple_wilcoxon_p": 0.028759152950968748,
+          "delta_brier_vs_base_simple": -0.01924162734535051
+        },
+        "v4_Gated_Support_Mod": {
+          "brier": 0.649900376948086,
+          "log_loss": 1.2989865778625378,
+          "macro_auroc": 0.67760048178441,
+          "n_evaluable_sites": 6,
+          "gate_mean": 0.6593576886610149,
+          "gate_sd": 0.21669750244812216,
+          "vs_h0": {
+            "delta_brier": -0.0013871903762801008,
+            "ci95_low": -0.017295471763875598,
+            "ci95_high": 0.013741752688109897,
+            "wilcoxon_p": 0.5361287936847039
+          },
+          "vs_v4_raw": {
+            "delta_brier": 0.007122827368099549,
+            "ci95_low": -0.0032315913815818584,
+            "ci95_high": 0.0183249009306141,
+            "wilcoxon_p": 0.11092818174913467
+          },
+          "vs_base_simple_wilcoxon_p": 0.027647140350637152,
+          "delta_brier_vs_base_simple": -0.01211879997725096
+        },
+        "v4_Gated_Support_Cons": {
+          "brier": 0.6546362540371546,
+          "log_loss": 1.3095742356802071,
+          "macro_auroc": 0.659125873337009,
+          "n_evaluable_sites": 6,
+          "gate_mean": 0.30294898891269156,
+          "gate_sd": 0.11339439266857751,
+          "vs_h0": {
+            "delta_brier": 0.00334868671278854,
+            "ci95_low": -0.011460413703633788,
+            "ci95_high": 0.018059521819716786,
+            "wilcoxon_p": 0.989651584154232
+          },
+          "vs_v4_raw": {
+            "delta_brier": 0.01185870445716819,
+            "ci95_low": -0.0035644372608595112,
+            "ci95_high": 0.027292611032237547,
+            "wilcoxon_p": 0.06456610112216883
+          },
+          "vs_base_simple_wilcoxon_p": 0.005314045748388924,
+          "delta_brier_vs_base_simple": -0.0073829228881823195
+        },
+        "v4_Gated_Margin_Mod": {
+          "brier": 0.6488321580340753,
+          "log_loss": 1.2962154817379292,
+          "macro_auroc": 0.6810944903196886,
+          "n_evaluable_sites": 6,
+          "gate_mean": 0.6121537426570858,
+          "gate_sd": 0.14402361091151428,
+          "vs_h0": {
+            "delta_brier": -0.0024554092902907554,
+            "ci95_low": -0.016767894181618444,
+            "ci95_high": 0.013152785669990556,
+            "wilcoxon_p": 0.4565811141305295
+          },
+          "vs_v4_raw": {
+            "delta_brier": 0.0060546084540888945,
+            "ci95_low": -0.004476109954893893,
+            "ci95_high": 0.015703403698034843,
+            "wilcoxon_p": 0.13786502902982287
+          },
+          "vs_base_simple_wilcoxon_p": 0.010694329094855157,
+          "delta_brier_vs_base_simple": -0.013187018891261615
+        }
+      },
+      "null2_matched_non_driver": {
+        "n_draws": 200,
+        "models": {
+          "v4_Raw": {
+            "null_brier_mean": 0.6651245539259761,
+            "null_brier_sd": 0.003025174505098174,
+            "hits_brier": 0,
+            "rank_brier": 1,
+            "empirical_p_brier": 0.004975124378109453,
+            "null_auroc_mean": 0.6206736805157084,
+            "null_auroc_sd": 0.007417703415671982,
+            "hits_auroc": 0,
+            "rank_auroc": 1,
+            "empirical_p_auroc": 0.004975124378109453,
+            "wilcoxon_p_vs_null2_mean_pred": 0.03439278039851901
+          },
+          "v4_Gated_Support_Mod": {
+            "null_brier_mean": 0.6636991552681895,
+            "null_brier_sd": 0.0023379929928792034,
+            "hits_brier": 0,
+            "rank_brier": 1,
+            "empirical_p_brier": 0.004975124378109453,
+            "null_auroc_mean": 0.6152791552524218,
+            "null_auroc_sd": 0.007107734886595358,
+            "hits_auroc": 0,
+            "rank_auroc": 1,
+            "empirical_p_auroc": 0.004975124378109453,
+            "wilcoxon_p_vs_null2_mean_pred": 0.07483114370643193
+          }
+        }
+      },
+      "null2_share_03_2": {
+        "v4_Raw": {
+          "delta_total_vs_h0": -0.00851001774437965,
+          "delta_null2_vs_h0": 0.013836986601610035,
+          "delta_excess_beyond_null2": -0.022347004345989685,
+          "null2_share_pct": -162.5964482946998,
+          "both_beat_h0": false
+        },
+        "v4_Gated_Support_Mod": {
+          "delta_total_vs_h0": -0.0013871903762801008,
+          "delta_null2_vs_h0": 0.012411587943823355,
+          "delta_excess_beyond_null2": -0.013798778320103455,
+          "null2_share_pct": -894.7285214814101,
+          "both_beat_h0": false
+        }
+      }
+    },
+    "breast_msk_2025": {
+      "n_patients": 141,
+      "models": {
+        "H0_v3Genomic_Ridge": {
+          "brier": 0.7896365473782219,
+          "log_loss": 1.6546623307654484,
+          "macro_auroc": 0.5705285134978239,
+          "n_evaluable_sites": 6,
+          "gate_mean": null,
+          "gate_sd": null,
+          "vs_v4_raw": {
+            "delta_brier": 0.013915339809942195,
+            "ci95_low": -0.0009420833766481283,
+            "ci95_high": 0.029579392539928546,
+            "wilcoxon_p": 0.41331147357335674
+          },
+          "vs_base_simple_wilcoxon_p": 0.6206254178875621,
+          "delta_brier_vs_base_simple": 0.011377097188429053
+        },
+        "Base_Simple": {
+          "brier": 0.7782594501897928,
+          "log_loss": 1.616123350485166,
+          "macro_auroc": 0.5133628988632656,
+          "n_evaluable_sites": 6,
+          "gate_mean": null,
+          "gate_sd": null,
+          "vs_h0": {
+            "delta_brier": -0.011377097188429053,
+            "ci95_low": -0.0329148538623664,
+            "ci95_high": 0.010431549149546873,
+            "wilcoxon_p": 0.6206254178875621
+          },
+          "vs_v4_raw": {
+            "delta_brier": 0.0025382426215131426,
+            "ci95_low": -0.018831926260505127,
+            "ci95_high": 0.022338692711207458,
+            "wilcoxon_p": 0.755195145071127
+          }
+        },
+        "v4_Raw": {
+          "brier": 0.7757212075682797,
+          "log_loss": 1.590638625382861,
+          "macro_auroc": 0.5783797765872101,
+          "n_evaluable_sites": 6,
+          "gate_mean": null,
+          "gate_sd": null,
+          "vs_h0": {
+            "delta_brier": -0.013915339809942195,
+            "ci95_low": -0.029607781850024443,
+            "ci95_high": 0.0027799613290957017,
+            "wilcoxon_p": 0.41331147357335674
+          },
+          "vs_base_simple_wilcoxon_p": 0.755195145071127,
+          "delta_brier_vs_base_simple": -0.0025382426215131426
+        },
+        "v4_Gated_Support_Mod": {
+          "brier": 0.7723338047190023,
+          "log_loss": 1.5972356510612529,
+          "macro_auroc": 0.5442123386539289,
+          "n_evaluable_sites": 6,
+          "gate_mean": 0.16304597191287218,
+          "gate_sd": 0.31070247312170907,
+          "vs_h0": {
+            "delta_brier": -0.017302742659219605,
+            "ci95_low": -0.038666119179613094,
+            "ci95_high": 0.0030472703428113565,
+            "wilcoxon_p": 0.2677465443862582
+          },
+          "vs_v4_raw": {
+            "delta_brier": -0.00338740284927741,
+            "ci95_low": -0.01985258144279939,
+            "ci95_high": 0.012140976191365888,
+            "wilcoxon_p": 0.8249041814664078
+          },
+          "vs_base_simple_wilcoxon_p": 0.18865238688886166,
+          "delta_brier_vs_base_simple": -0.005925645470790553
+        },
+        "v4_Gated_Support_Cons": {
+          "brier": 0.7748285818886932,
+          "log_loss": 1.6049460291223632,
+          "macro_auroc": 0.5301862909475111,
+          "n_evaluable_sites": 6,
+          "gate_mean": 0.06962940829787241,
+          "gate_sd": 0.13462151736601405,
+          "vs_h0": {
+            "delta_brier": -0.014807965489528674,
+            "ci95_low": -0.03482505327956235,
+            "ci95_high": 0.005651181455039527,
+            "wilcoxon_p": 0.39820303691665493
+          },
+          "vs_v4_raw": {
+            "delta_brier": -0.0008926256795864784,
+            "ci95_low": -0.018337424107631357,
+            "ci95_high": 0.017284608799003703,
+            "wilcoxon_p": 0.9614257657622932
+          },
+          "vs_base_simple_wilcoxon_p": 0.12031982094049454,
+          "delta_brier_vs_base_simple": -0.003430868301099621
+        },
+        "v4_Gated_Margin_Mod": {
+          "brier": 0.7725412711861223,
+          "log_loss": 1.5950426359737584,
+          "macro_auroc": 0.5585030611196896,
+          "n_evaluable_sites": 6,
+          "gate_mean": 0.23045177468766911,
+          "gate_sd": 0.21681114547911234,
+          "vs_h0": {
+            "delta_brier": -0.017095276192099607,
+            "ci95_low": -0.03629278424080198,
+            "ci95_high": 0.003017322341214195,
+            "wilcoxon_p": 0.28499588887849725
+          },
+          "vs_v4_raw": {
+            "delta_brier": -0.003179936382157411,
+            "ci95_low": -0.018644411649557647,
+            "ci95_high": 0.01076100108776822,
+            "wilcoxon_p": 0.8089177751723762
+          },
+          "vs_base_simple_wilcoxon_p": 0.12495930826645611,
+          "delta_brier_vs_base_simple": -0.005718179003670554
+        }
+      },
+      "null2_matched_non_driver": {
+        "n_draws": 200,
+        "models": {
+          "v4_Raw": {
+            "null_brier_mean": 0.7682851038963566,
+            "null_brier_sd": 0.0037798803365627675,
+            "hits_brier": 200,
+            "rank_brier": 201,
+            "empirical_p_brier": 1.0,
+            "null_auroc_mean": 0.5497595942941149,
+            "null_auroc_sd": 0.008796767113570126,
+            "hits_auroc": 0,
+            "rank_auroc": 1,
+            "empirical_p_auroc": 0.004975124378109453,
+            "wilcoxon_p_vs_null2_mean_pred": 0.5187957947353983
+          },
+          "v4_Gated_Support_Mod": {
+            "null_brier_mean": 0.7722775856759385,
+            "null_brier_sd": 0.002911175657524079,
+            "hits_brier": 87,
+            "rank_brier": 88,
+            "empirical_p_brier": 0.43781094527363185,
+            "null_auroc_mean": 0.5220742385106564,
+            "null_auroc_sd": 0.0020660084815466383,
+            "hits_auroc": 0,
+            "rank_auroc": 1,
+            "empirical_p_auroc": 0.004975124378109453,
+            "wilcoxon_p_vs_null2_mean_pred": 0.9307350646704435
+          }
+        }
+      },
+      "null2_share_03_2": {
+        "v4_Raw": {
+          "delta_total_vs_h0": -0.013915339809942195,
+          "delta_null2_vs_h0": -0.02135144348186524,
+          "delta_excess_beyond_null2": 0.0074361036719230444,
+          "null2_share_pct": 153.43817523313456,
+          "both_beat_h0": true
+        },
+        "v4_Gated_Support_Mod": {
+          "delta_total_vs_h0": -0.017302742659219605,
+          "delta_null2_vs_h0": -0.01735896170228335,
+          "delta_excess_beyond_null2": 5.621904306374326e-05,
+          "null2_share_pct": 100.32491405652264,
+          "both_beat_h0": true
+        }
+      }
+    },
+    "prad_su2c_2019": {
+      "n_patients": 384,
+      "models": {
+        "H0_v3Genomic_Ridge": {
+          "brier": 0.6528602609333506,
+          "log_loss": 1.1880601471578403,
+          "macro_auroc": 0.567908248435539,
+          "n_evaluable_sites": 5,
+          "gate_mean": null,
+          "gate_sd": null,
+          "vs_v4_raw": {
+            "delta_brier": 0.004501919664301912,
+            "ci95_low": -0.005322453583734878,
+            "ci95_high": 0.014565749234875558,
+            "wilcoxon_p": 0.9446885309677551
+          },
+          "vs_base_simple_wilcoxon_p": 0.09489318021205051,
+          "delta_brier_vs_base_simple": -0.003110923246487096
+        },
+        "Base_Simple": {
+          "brier": 0.6559711841798377,
+          "log_loss": 1.1993027364283524,
+          "macro_auroc": 0.5,
+          "n_evaluable_sites": 5,
+          "gate_mean": null,
+          "gate_sd": null,
+          "vs_h0": {
+            "delta_brier": 0.003110923246487096,
+            "ci95_low": -0.003428801448293948,
+            "ci95_high": 0.010803346088838395,
+            "wilcoxon_p": 0.09489318021205051
+          },
+          "vs_v4_raw": {
+            "delta_brier": 0.007612842910789008,
+            "ci95_low": -0.0070515198908962,
+            "ci95_high": 0.022457489844666622,
+            "wilcoxon_p": 0.127617404344579
+          }
+        },
+        "v4_Raw": {
+          "brier": 0.6483583412690487,
+          "log_loss": 1.1789828733599048,
+          "macro_auroc": 0.608988449837675,
+          "n_evaluable_sites": 5,
+          "gate_mean": null,
+          "gate_sd": null,
+          "vs_h0": {
+            "delta_brier": -0.004501919664301912,
+            "ci95_low": -0.01477247092545851,
+            "ci95_high": 0.005851031440890354,
+            "wilcoxon_p": 0.9446885309677551
+          },
+          "vs_base_simple_wilcoxon_p": 0.127617404344579,
+          "delta_brier_vs_base_simple": -0.007612842910789008
+        },
+        "v4_Gated_Support_Mod": {
+          "brier": 0.6457556877408829,
+          "log_loss": 1.1738603406922294,
+          "macro_auroc": 0.609104740465537,
+          "n_evaluable_sites": 5,
+          "gate_mean": 0.7590234786454878,
+          "gate_sd": 0.06546663365491366,
+          "vs_h0": {
+            "delta_brier": -0.007104573192467711,
+            "ci95_low": -0.014962821944738856,
+            "ci95_high": 0.0007464802798105176,
+            "wilcoxon_p": 0.15905974974942927
+          },
+          "vs_v4_raw": {
+            "delta_brier": -0.002602653528165799,
+            "ci95_low": -0.0059337025765230055,
+            "ci95_high": 0.0006364995415403627,
+            "wilcoxon_p": 0.001461553399660008
+          },
+          "vs_base_simple_wilcoxon_p": 0.31035148020319714,
+          "delta_brier_vs_base_simple": -0.010215496438954808
+        },
+        "v4_Gated_Support_Cons": {
+          "brier": 0.6477205293163721,
+          "log_loss": 1.1779615213040946,
+          "macro_auroc": 0.6084636622324812,
+          "n_evaluable_sites": 5,
+          "gate_mean": 0.311560957791044,
+          "gate_sd": 0.07563062748243159,
+          "vs_h0": {
+            "delta_brier": -0.005139731616978449,
+            "ci95_low": -0.009739601377556799,
+            "ci95_high": -0.00040750070390301567,
+            "wilcoxon_p": 0.012151100317803051
+          },
+          "vs_v4_raw": {
+            "delta_brier": -0.0006378119526765369,
+            "ci95_low": -0.010343967688786992,
+            "ci95_high": 0.009159251979278887,
+            "wilcoxon_p": 0.02118647416233927
+          },
+          "vs_base_simple_wilcoxon_p": 0.5365938329780606,
+          "delta_brier_vs_base_simple": -0.008250654863465545
+        },
+        "v4_Gated_Margin_Mod": {
+          "brier": 0.6454146926709884,
+          "log_loss": 1.1727872440889067,
+          "macro_auroc": 0.6109072065788645,
+          "n_evaluable_sites": 5,
+          "gate_mean": 0.6707848860749374,
+          "gate_sd": 0.016115895173466666,
+          "vs_h0": {
+            "delta_brier": -0.007445568262362201,
+            "ci95_low": -0.013794774388273343,
+            "ci95_high": -0.0016487660398405743,
+            "wilcoxon_p": 0.01855930733492037
+          },
+          "vs_v4_raw": {
+            "delta_brier": -0.002943648598060289,
+            "ci95_low": -0.008074295576189413,
+            "ci95_high": 0.0024782703731136956,
+            "wilcoxon_p": 0.0015399448503519305
+          },
+          "vs_base_simple_wilcoxon_p": 0.5880239491829466,
+          "delta_brier_vs_base_simple": -0.010556491508849297
+        }
+      },
+      "null2_matched_non_driver": {
+        "n_draws": 200,
+        "models": {
+          "v4_Raw": {
+            "null_brier_mean": 0.6517404265129351,
+            "null_brier_sd": 0.002403550759745505,
+            "hits_brier": 11,
+            "rank_brier": 12,
+            "empirical_p_brier": 0.05970149253731343,
+            "null_auroc_mean": 0.5913255605112937,
+            "null_auroc_sd": 0.009452034745222385,
+            "hits_auroc": 3,
+            "rank_auroc": 4,
+            "empirical_p_auroc": 0.01990049751243781,
+            "wilcoxon_p_vs_null2_mean_pred": 0.8776738688476924
+          },
+          "v4_Gated_Support_Mod": {
+            "null_brier_mean": 0.6489931470788488,
+            "null_brier_sd": 0.001962947913227479,
+            "hits_brier": 9,
+            "rank_brier": 10,
+            "empirical_p_brier": 0.04975124378109453,
+            "null_auroc_mean": 0.5901981375487919,
+            "null_auroc_sd": 0.009625624609428094,
+            "hits_auroc": 2,
+            "rank_auroc": 3,
+            "empirical_p_auroc": 0.014925373134328358,
+            "wilcoxon_p_vs_null2_mean_pred": 0.9959674721842043
+          }
+        }
+      },
+      "null2_share_03_2": {
+        "v4_Raw": {
+          "delta_total_vs_h0": -0.004501919664301912,
+          "delta_null2_vs_h0": -0.001119834420415522,
+          "delta_excess_beyond_null2": -0.00338208524388639,
+          "null2_share_pct": 24.874598036372745,
+          "both_beat_h0": true
+        },
+        "v4_Gated_Support_Mod": {
+          "delta_total_vs_h0": -0.007104573192467711,
+          "delta_null2_vs_h0": -0.0038671138545017802,
+          "delta_excess_beyond_null2": -0.003237459337965931,
+          "null2_share_pct": 54.43133246345756,
+          "both_beat_h0": true
+        }
+      }
+    },
+    "pooled_3fresh_external": {
+      "n_patients": 717,
+      "models": {
+        "H0_v3Genomic_Ridge": {
+          "brier": 0.6793365499372582,
+          "log_loss": 1.3156065904858096,
+          "macro_auroc": 0.7393750645363938,
+          "n_evaluable_sites": 6,
+          "gate_mean": null,
+          "gate_sd": null,
+          "vs_v4_raw": {
+            "delta_brier": 0.007426392567942308,
+            "ci95_low": -0.00041221522852386146,
+            "ci95_high": 0.014764283325163583,
+            "wilcoxon_p": 0.29206189645379177
+          },
+          "vs_base_simple_wilcoxon_p": 0.7713255337659123,
+          "delta_brier_vs_base_simple": -0.002302500511114358
+        },
+        "Base_Simple": {
+          "brier": 0.6816390504483726,
+          "log_loss": 1.3165191792527753,
+          "macro_auroc": 0.7451347097176354,
+          "n_evaluable_sites": 6,
+          "gate_mean": null,
+          "gate_sd": null,
+          "vs_h0": {
+            "delta_brier": 0.002302500511114358,
+            "ci95_low": -0.005175443120621577,
+            "ci95_high": 0.00927339132379671,
+            "wilcoxon_p": 0.7713255337659123
+          },
+          "vs_v4_raw": {
+            "delta_brier": 0.009728893079056666,
+            "ci95_low": -0.0003559839636351595,
+            "ci95_high": 0.019540294688175665,
+            "wilcoxon_p": 0.7464942394308115
+          }
+        },
+        "v4_Raw": {
+          "brier": 0.6719101573693159,
+          "log_loss": 1.2891631460957313,
+          "macro_auroc": 0.7681985761168901,
+          "n_evaluable_sites": 6,
+          "gate_mean": null,
+          "gate_sd": null,
+          "vs_h0": {
+            "delta_brier": -0.007426392567942308,
+            "ci95_low": -0.015290623209132272,
+            "ci95_high": 0.0004610869024622536,
+            "wilcoxon_p": 0.29206189645379177
+          },
+          "vs_base_simple_wilcoxon_p": 0.7464942394308115,
+          "delta_brier_vs_base_simple": -0.009728893079056666
+        },
+        "v4_Gated_Support_Mod": {
+          "brier": 0.6717574936288855,
+          "log_loss": 1.2906248543585215,
+          "macro_auroc": 0.7689305148937119,
+          "n_evaluable_sites": 6,
+          "gate_mean": 0.6151341339783781,
+          "gate_sd": 0.29267498376032947,
+          "vs_h0": {
+            "delta_brier": -0.007579056308372745,
+            "ci95_low": -0.015056091630062803,
+            "ci95_high": -0.00010145801424110594,
+            "wilcoxon_p": 0.09871530723666244
+          },
+          "vs_v4_raw": {
+            "delta_brier": -0.0001526637404304365,
+            "ci95_low": -0.005058925405464159,
+            "ci95_high": 0.0047707770864234555,
+            "wilcoxon_p": 0.17872173433314542
+          },
+          "vs_base_simple_wilcoxon_p": 0.36333298059894314,
+          "delta_brier_vs_base_simple": -0.009881556819487103
+        },
+        "v4_Gated_Support_Cons": {
+          "brier": 0.6745685830947369,
+          "log_loss": 1.2971727580720018,
+          "macro_auroc": 0.7716547868546315,
+          "n_evaluable_sites": 6,
+          "gate_mean": 0.2616783266847945,
+          "gate_sd": 0.13824766672004205,
+          "vs_h0": {
+            "delta_brier": -0.004767966842521343,
+            "ci95_low": -0.010735237207813953,
+            "ci95_high": 0.0015365721532750694,
+            "wilcoxon_p": 0.07686501196117232
+          },
+          "vs_v4_raw": {
+            "delta_brier": 0.0026584257254209653,
+            "ci95_low": -0.004925216141492089,
+            "ci95_high": 0.010415847290760519,
+            "wilcoxon_p": 0.6122019628925262
+          },
+          "vs_base_simple_wilcoxon_p": 0.007725246161048282,
+          "delta_brier_vs_base_simple": -0.007070467353635701
+        },
+        "v4_Gated_Margin_Mod": {
+          "brier": 0.6713296172460882,
+          "log_loss": 1.2888768283070047,
+          "macro_auroc": 0.7739987840439592,
+          "n_evaluable_sites": 6,
+          "gate_mean": 0.5684917922927445,
+          "gate_sd": 0.2086240966302186,
+          "vs_h0": {
+            "delta_brier": -0.008006932691170032,
+            "ci95_low": -0.014724206372618719,
+            "ci95_high": -0.0013745154903379885,
+            "wilcoxon_p": 0.021695207258849287
+          },
+          "vs_v4_raw": {
+            "delta_brier": -0.0005805401232277241,
+            "ci95_low": -0.005518128895375871,
+            "ci95_high": 0.004327206184947046,
+            "wilcoxon_p": 0.15791697483558964
+          },
+          "vs_base_simple_wilcoxon_p": 0.1105783096263,
+          "delta_brier_vs_base_simple": -0.01030943320228439
+        }
+      },
+      "null2_matched_non_driver": {
+        "n_draws": 200,
+        "models": {
+          "v4_Raw": {
+            "null_brier_mean": 0.67824328840187,
+            "null_brier_sd": 0.0016872305443841474,
+            "hits_brier": 0,
+            "rank_brier": 1,
+            "empirical_p_brier": 0.004975124378109453,
+            "null_auroc_mean": 0.7571074795017344,
+            "null_auroc_sd": 0.0025191359844375003,
+            "hits_auroc": 0,
+            "rank_auroc": 1,
+            "empirical_p_auroc": 0.004975124378109453,
+            "wilcoxon_p_vs_null2_mean_pred": 0.34176149781143583
+          },
+          "v4_Gated_Support_Mod": {
+            "null_brier_mean": 0.677175377782535,
+            "null_brier_sd": 0.00139770357276332,
+            "hits_brier": 0,
+            "rank_brier": 1,
+            "empirical_p_brier": 0.004975124378109453,
+            "null_auroc_mean": 0.754933799667838,
+            "null_auroc_sd": 0.0017578807464205626,
+            "hits_auroc": 0,
+            "rank_auroc": 1,
+            "empirical_p_auroc": 0.004975124378109453,
+            "wilcoxon_p_vs_null2_mean_pred": 0.18535897164591486
+          }
+        }
+      },
+      "null2_share_03_2": {
+        "v4_Raw": {
+          "delta_total_vs_h0": -0.007426392567942308,
+          "delta_null2_vs_h0": -0.0010932615353882458,
+          "delta_excess_beyond_null2": -0.006333131032554062,
+          "null2_share_pct": 14.721300084613825,
+          "both_beat_h0": true
+        },
+        "v4_Gated_Support_Mod": {
+          "delta_total_vs_h0": -0.007579056308372745,
+          "delta_null2_vs_h0": -0.002161172154723223,
+          "delta_excess_beyond_null2": -0.0054178841536495215,
+          "null2_share_pct": 28.515056054349806,
+          "both_beat_h0": true
+        }
+      }
+    }
+  },
+  "breast_msk_2025_sensitivity": {
+    "tmb_train_mean_imputation": {
+      "n_patients": 147,
+      "H0_brier": 0.7924617559589442,
+      "Base_Simple_brier": 0.78167902047796,
+      "v4_Raw_brier": 0.7802060875903033,
+      "v4_Gated_Support_Mod_brier": 0.7765789032932523
+    },
+    "exact_matched_fine_subtypes_only": {
+      "n_patients": 31,
+      "H0_brier": 0.7538469327564904,
+      "Base_Simple_brier": 0.7721231128394012,
+      "v4_Raw_brier": 0.7421529620185136,
+      "v4_Gated_Support_Mod_brier": 0.7451709834399981,
+      "v4_Gated_Support_Mod_gate_mean": 0.7415961948295154
+    }
+  },
+  "multiplicity_bh_fdr": {
+    "method": "Benjamini-Hochberg",
+    "m_tests": 16,
+    "n_emp_tests_on_floor": 2,
+    "tests": [
+      {
+        "test_id": "crc_msk_2026_gated_vs_h0_wilc",
+        "cohort": "crc_msk_2026",
+        "raw_p": 0.5361287936847039,
+        "q_bh": 0.6598508229965586
+      },
+      {
+        "test_id": "crc_msk_2026_gated_vs_raw_wilc",
+        "cohort": "crc_msk_2026",
+        "raw_p": 0.11092818174913467,
+        "q_bh": 0.25355012971230784
+      },
+      {
+        "test_id": "crc_msk_2026_gated_vs_null2_emp",
+        "cohort": "crc_msk_2026",
+        "raw_p": 0.004975124378109453,
+        "q_bh": 0.026533996683250415
+      },
+      {
+        "test_id": "crc_msk_2026_gated_vs_null2_wilc",
+        "cohort": "crc_msk_2026",
+        "raw_p": 0.07483114370643193,
+        "q_bh": 0.23945965986058218
+      },
+      {
+        "test_id": "breast_msk_2025_gated_vs_h0_wilc",
+        "cohort": "breast_msk_2025",
+        "raw_p": 0.2677465443862582,
+        "q_bh": 0.3894495191072847
+      },
+      {
+        "test_id": "breast_msk_2025_gated_vs_raw_wilc",
+        "cohort": "breast_msk_2025",
+        "raw_p": 0.8249041814664078,
+        "q_bh": 0.9427476359616088
+      },
+      {
+        "test_id": "breast_msk_2025_gated_vs_null2_emp",
+        "cohort": "breast_msk_2025",
+        "raw_p": 0.43781094527363185,
+        "q_bh": 0.5837479270315091
+      },
+      {
+        "test_id": "breast_msk_2025_gated_vs_null2_wilc",
+        "cohort": "breast_msk_2025",
+        "raw_p": 0.9307350646704435,
+        "q_bh": 0.9927840689818065
+      },
+      {
+        "test_id": "prad_su2c_2019_gated_vs_h0_wilc",
+        "cohort": "prad_su2c_2019",
+        "raw_p": 0.15905974974942927,
+        "q_bh": 0.29657435463346377
+      },
+      {
+        "test_id": "prad_su2c_2019_gated_vs_raw_wilc",
+        "cohort": "prad_su2c_2019",
+        "raw_p": 0.001461553399660008,
+        "q_bh": 0.023384854394560128
+      },
+      {
+        "test_id": "prad_su2c_2019_gated_vs_null2_emp",
+        "cohort": "prad_su2c_2019",
+        "raw_p": 0.04975124378109453,
+        "q_bh": 0.19900497512437812
+      },
+      {
+        "test_id": "prad_su2c_2019_gated_vs_null2_wilc",
+        "cohort": "prad_su2c_2019",
+        "raw_p": 0.9959674721842043,
+        "q_bh": 0.9959674721842043
+      },
+      {
+        "test_id": "pooled_3fresh_external_gated_vs_h0_wilc",
+        "cohort": "pooled_3fresh_external",
+        "raw_p": 0.09871530723666244,
+        "q_bh": 0.25355012971230784
+      },
+      {
+        "test_id": "pooled_3fresh_external_gated_vs_raw_wilc",
+        "cohort": "pooled_3fresh_external",
+        "raw_p": 0.17872173433314542,
+        "q_bh": 0.29657435463346377
+      },
+      {
+        "test_id": "pooled_3fresh_external_gated_vs_null2_emp",
+        "cohort": "pooled_3fresh_external",
+        "raw_p": 0.004975124378109453,
+        "q_bh": 0.026533996683250415
+      },
+      {
+        "test_id": "pooled_3fresh_external_gated_vs_null2_wilc",
+        "cohort": "pooled_3fresh_external",
+        "raw_p": 0.18535897164591486,
+        "q_bh": 0.29657435463346377
+      }
+    ],
+    "tests_outside_primary_family": [
+      "Secondary comparator models (v4_Raw, v4_Gated_Support_Cons, v4_Gated_Margin_Mod, Base_Simple)",
+      "Null_2 Macro-AUROC empirical p-values across all cohorts/models (including breast_msk_2025 empirical_p_auroc = 0.00498 for v4_Raw and v4_Gated_Support_Mod)",
+      "breast_msk_2025 sensitivity analyses (tmb_train_mean_imputation, exact_matched_fine_subtypes_only)"
+    ]
+  },
+  "psv_summary": {
+    "total_rows": 3460,
+    "primary_rows": 260,
+    "control_rows": 3200,
+    "n_control_scopes": 16,
+    "duplicate_keys": 0
+  },
+  "library_warnings_captured": 0,
+  "library_warnings_list": [],
+  "builder_script_name": "build_d202.py",
+  "builder_script_sha256": "d5622a33f5c3776c3edc1a65a7502b640b44a2f665e0f14ae7ad225a6f4e66bd",
+  "verifier_script_line_count": 165,
+  "verifier_script_sha256": "3b0adf2d6ceb0d60ed451adf75f4416e1c6b3b3889eede0dec6c7a0a9270d003",
+  "verifier_script": "#!/usr/bin/env python3\n\"\"\"Read-only verifier for Loop D202 (03-1 & 05-2 compliant, <= 175 lines).\"\"\"\nfrom __future__ import annotations\nimport argparse, json, math, urllib.request\nfrom collections import Counter\nfrom pathlib import Path\n\nCBIO = \"https://www.cbioportal.org/api\"\nUA = \"OrganonBiosymbolicum/D202-Verifier\"\n\ndef cbio_get(path: str):\n    req = urllib.request.Request(CBIO + path, headers={\"Accept\": \"application/json\", \"User-Agent\": UA})\n    with urllib.request.urlopen(req, timeout=45) as r:\n        return json.loads(r.read().decode(\"utf-8\"))\n\ndef cbio_post(path: str, body: dict):\n    raw = json.dumps(body).encode(\"utf-8\")\n    req = urllib.request.Request(CBIO + path, data=raw, headers={\"Accept\": \"application/json\", \"Content-Type\": \"application/json\", \"User-Agent\": UA})\n    with urllib.request.urlopen(req, timeout=45) as r:\n        return json.loads(r.read().decode(\"utf-8\"))\n\ndef bh_fdr(pvals: list[float]) -> list[float]:\n    m = len(pvals)\n    order = sorted(range(m), key=lambda i: pvals[i])\n    q = [0.0] * m\n    prev = 1.0\n    for r in range(m - 1, -1, -1):\n        idx = order[r]\n        prev = min(prev, pvals[idx] * m / (r + 1))\n        q[idx] = prev\n    return q\n\ndef check_primary_psv(prim: dict[tuple[str, str, str], float], data: dict) -> float:\n    max_p = 0.0\n    bh_map = {t[\"test_id\"]: t[\"q_bh\"] for t in data[\"multiplicity_bh_fdr\"][\"tests\"]}\n    for (sec, sc, met), val in prim.items():\n        if sec == \"cohort_filter\":\n            exp = float(data[\"cohort_filter_metadata\"][sc][met])\n        elif sec == \"live_source_05_2\":\n            exp = float(data[\"live_source_recomputation_05_2\"][met])\n        elif sec == \"internal_msk_met_cv\":\n            cv = data[\"internal_msk_met_cv\"]\n            exp = float(cv[met]) if sc == \"MSK_MET_5fold\" else float(cv[sc][met])\n        elif sec == \"external_eval\":\n            if met == \"n_patients\":\n                exp = float(data[\"external_cohorts\"][sc][\"n_patients\"])\n            else:\n                ck, mk = sc.split(\"__\", 1)\n                md = data[\"external_cohorts\"][ck][\"models\"][mk]\n                if met in (\"brier\", \"log_loss\", \"macro_auroc\", \"gate_mean\"):\n                    exp = float(md[met])\n                elif met == \"delta_brier_vs_h0\":\n                    exp = float(md[\"vs_h0\"][\"delta_brier\"])\n                elif met == \"wilcoxon_p_vs_h0\":\n                    exp = float(md[\"vs_h0\"][\"wilcoxon_p\"])\n                elif met == \"delta_brier_vs_raw\":\n                    exp = float(md[\"vs_v4_raw\"][\"delta_brier\"])\n                elif met == \"wilcoxon_p_vs_raw\":\n                    exp = float(md[\"vs_v4_raw\"][\"wilcoxon_p\"])\n                else:\n                    raise KeyError((sec, sc, met))\n        elif sec == \"null2_summary\":\n            ck, mk = sc.split(\"__Null_2__\", 1)\n            nd = data[\"external_cohorts\"][ck][\"null2_matched_non_driver\"][\"models\"][mk]\n            sh = data[\"external_cohorts\"][ck][\"null2_share_03_2\"][mk]\n            if met == \"wilcoxon_p_vs_null2_mean\":\n                exp = float(nd[\"wilcoxon_p_vs_null2_mean_pred\"])\n            elif met == \"null2_share_pct\":\n                exp = float(sh[\"null2_share_pct\"])\n            else:\n                exp = float(nd[met])\n        elif sec == \"sensitivity_breast\":\n            exp = float(data[\"breast_msk_2025_sensitivity\"][sc][met])\n        elif sec == \"multiplicity_bh_fdr\":\n            exp = float(bh_map[sc])\n        else:\n            raise KeyError((sec, sc, met))\n        max_p = max(max_p, abs(val - exp))\n    return max_p\n\ndef verify(base: Path, offline: bool) -> int:\n    jp = base / \"ext_d202_orgagemma_v4_gated_three_fresh_external_cohorts.json\"\n    pp = base / \"ext_d202_orgagemma_v4_gated_three_fresh_external_cohorts_summary.psv\"\n    data = json.loads(jp.read_text(encoding=\"utf-8\"))\n    lines = [l for l in pp.read_text(encoding=\"utf-8\").splitlines() if l.strip()]\n    hdr = lines[0].split(\"|\")\n    assert hdr == [\"section\", \"scope\", \"metric\", \"value\", \"is_control\", \"note\"], f\"Bad header: {hdr}\"\n    seen, prim, ctrl_cnt = set(), {}, 0\n    ctrl_draws: dict[tuple[str, str], list[float]] = {}\n    for idx, line in enumerate(lines[1:], 2):\n        parts = line.split(\"|\")\n        assert len(parts) == 6, f\"Row {idx} width != 6\"\n        for tok in parts:\n            assert tok.strip() not in (\"None\", \"nan\", \"NaN\", \"null\", \"inf\", \"-inf\"), f\"Bad token row {idx}: {tok}\"\n        k = (parts[0], parts[1], parts[2])\n        assert k not in seen, f\"Duplicate key {k}\"\n        seen.add(k)\n        assert parts[4] in (\"true\", \"false\"), f\"Bad is_control row {idx}\"\n        v = float(parts[3])\n        assert math.isfinite(v)\n        if parts[4] == \"true\":\n            ctrl_cnt += 1\n            ctrl_draws.setdefault((parts[1], parts[2].split(\"_\", 2)[-1]), []).append(v)\n        else:\n            prim[k] = v\n    ps = data[\"psv_summary\"]\n    assert len(prim) == ps[\"primary_rows\"] and ctrl_cnt == ps[\"control_rows\"] and len(lines) - 1 == ps[\"total_rows\"]\n\n    prim_max_diff = check_primary_psv(prim, data)\n    assert prim_max_diff < 1e-4, f\"Primary PSV mismatch: {prim_max_diff}\"\n\n    # F7 recomputation of all B=200 Null_2 control scopes + 03-2 null share arithmetic\n    max_diff = 0.0\n    for ckey, cdata in data[\"external_cohorts\"].items():\n        h0_b = cdata[\"models\"][\"H0_v3Genomic_Ridge\"][\"brier\"]\n        for mkey, nd in cdata[\"null2_matched_non_driver\"][\"models\"].items():\n            obs_b = cdata[\"models\"][mkey][\"brier\"]\n            obs_a = cdata[\"models\"][mkey][\"macro_auroc\"]\n            sc = f\"{ckey}__Null_2__{mkey}\"\n            b_list, a_list = ctrl_draws[(sc, \"brier\")], ctrl_draws[(sc, \"auroc\")]\n            assert len(b_list) == 200 and len(a_list) == 200, f\"Expected 200 draws for {sc}\"\n            b_mean, a_mean = sum(b_list) / 200.0, sum(a_list) / 200.0\n            b_hits = sum(1 for x in b_list if x <= obs_b + 1e-12)\n            a_hits = sum(1 for x in a_list if x >= obs_a - 1e-12)\n            b_emp, a_emp = (b_hits + 1) / 201.0, (a_hits + 1) / 201.0\n            max_diff = max(max_diff, abs(b_mean - nd[\"null_brier_mean\"]), abs(a_mean - nd[\"null_auroc_mean\"]),\n                           abs(b_emp - nd[\"empirical_p_brier\"]), abs(a_emp - nd[\"empirical_p_auroc\"]))\n            assert b_hits == nd[\"hits_brier\"] and a_hits == nd[\"hits_auroc\"]\n            sh = cdata[\"null2_share_03_2\"][mkey]\n            d_tot, d_n2 = obs_b - h0_b, b_mean - h0_b\n            assert abs(d_tot - sh[\"delta_total_vs_h0\"]) < 1e-5 and abs(d_n2 - sh[\"delta_null2_vs_h0\"]) < 1e-5\n            if sh[\"null2_share_pct\"] is not None:\n                assert abs((100.0 * d_n2 / d_tot) - sh[\"null2_share_pct\"]) < 1e-2\n    assert max_diff < 1e-5, f\"F7 max_diff too large: {max_diff}\"\n\n    # Verify BH-FDR\n    bh = data[\"multiplicity_bh_fdr\"][\"tests\"]\n    for t, qc in zip(bh, bh_fdr([t[\"raw_p\"] for t in bh])):\n        assert abs(t[\"q_bh\"] - qc) < 1e-5\n\n    # 05-2 Live upstream cBioPortal source verification (dynamic study total count + live prad_su2c_2019 TISSUE_SITE)\n    live_msg = \"live_source=OFFLINE_SKIPPED\"\n    if not offline:\n        expected_totals = data[\"live_source_recomputation_05_2\"][\"study_totals\"]\n        n_live_ok = 0\n        for sid, exp_n in expected_totals.items():\n            assert int(data[\"cohort_filter_metadata\"][sid][\"upstream_allSampleCount\"]) == int(exp_n)\n            st = cbio_get(f\"/studies/{sid}\")\n            assert int(st[\"allSampleCount\"]) == int(exp_n), f\"Total mismatch {sid}\"\n            n_live_ok += 1\n        prad_rows = cbio_post(\"/studies/prad_su2c_2019/clinical-data/fetch?clinicalDataType=SAMPLE&pageSize=10000\", {\"attributeIds\": [\"TISSUE_SITE\"]})\n        cnt = Counter(r.get(\"value\", \"\") for r in prad_rows)\n        rec = data[\"live_source_recomputation_05_2\"]\n        assert cnt[\"LN\"] == rec[\"prad_live_ln_samples\"] and cnt[\"Bone\"] == rec[\"prad_live_bone_samples\"] and cnt[\"Liver\"] == rec[\"prad_live_liver_samples\"]\n        live_msg = f\"live_source_05_2={n_live_ok}/{len(expected_totals)}_study_totals_match+prad_su2c_2019(LN={cnt['LN']},Bone={cnt['Bone']},Liver={cnt['Liver']},rows={len(prad_rows)})\"\n\n    print(f\"VERIFIER: PASS | rows={len(lines)-1} (prim={len(prim)}, ctrl={ctrl_cnt}) | scopes={len(ctrl_draws)} | prim_max_diff={prim_max_diff:.2e} | f7_max_diff={max_diff:.2e} | bh_m={len(bh)} | {live_msg}\")\n    return 0\n\nif __name__ == \"__main__\":\n    ap = argparse.ArgumentParser()\n    ap.add_argument(\"results_dir\", nargs=\"?\", default=\"results\")\n    ap.add_argument(\"--offline\", action=\"store_true\")\n    ns = ap.parse_args()\n    raise SystemExit(verify(Path(ns.results_dir), ns.offline))\n",
+  "verifier_run_output_live": "VERIFIER: PASS | rows=3460 (prim=260, ctrl=3200) | scopes=16 | prim_max_diff=4.99e-07 | f7_max_diff=4.16e-08 | bh_m=16 | live_source_05_2=5/5_study_totals_match+prad_su2c_2019(LN=167,Bone=160,Liver=64,rows=444)",
+  "verifier_run_output_offline": "VERIFIER: PASS | rows=3460 (prim=260, ctrl=3200) | scopes=16 | prim_max_diff=4.99e-07 | f7_max_diff=4.16e-08 | bh_m=16 | live_source=OFFLINE_SKIPPED",
+  "runtime_seconds": 516.281
+}

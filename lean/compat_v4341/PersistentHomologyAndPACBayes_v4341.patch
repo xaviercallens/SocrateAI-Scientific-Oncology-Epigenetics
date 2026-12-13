@@ -1,0 +1,11 @@
+--- a/SocrateAI/PersistentHomologyAndPACBayes.lean
++++ b/SocrateAI/PersistentHomologyAndPACBayes.lean
+@@ -537,7 +537,7 @@
+     have hwi : persLen (D i) / Ltot = 1 / (s.card : ℝ) := heqU i hi
+     have hwj : persLen (D j) / Ltot = 1 / (s.card : ℝ) := heqU j hj
+     have hdiv_eq : persLen (D i) / Ltot = persLen (D j) / Ltot := by rw [hwi, hwj]
+-    exact (div_left_inj₀ (ne_of_gt hLtot)).mp hdiv_eq
++    simpa [div_mul_cancel₀ _ (ne_of_gt hLtot)] using congrArg (· * Ltot) hdiv_eq
+   · intro hall
+     rcases hs with ⟨i₀, hi₀⟩
+     have htot_eq : Ltot = (s.card : ℝ) * persLen (D i₀) := by
