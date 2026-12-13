@@ -1,0 +1,239 @@
+\documentclass[12pt]{article}
+
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setdefaultlanguage{french}
+\usepackage[paperwidth=118.9cm,paperheight=84.1cm,margin=1.4cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+
+% Palette Poster A0 — Axe Topologie CellGemma + OrgaGemma + GUDHI (INRIA)
+\definecolor{pNavy}{HTML}{0B132B}
+\definecolor{pDeep}{HTML}{1C2541}
+\definecolor{pTeal}{HTML}{0F766E}
+\definecolor{pTealBg}{HTML}{F0FDFA}
+\definecolor{pEmerald}{HTML}{059669}
+\definecolor{pEmeraldBg}{HTML}{ECFDF5}
+\definecolor{pBlue}{HTML}{0369A1}
+\definecolor{pBlueBg}{HTML}{F0F9FF}
+\definecolor{pAmber}{HTML}{B45309}
+\definecolor{pAmberBg}{HTML}{FFFBEB}
+\definecolor{pCoral}{HTML}{BE123C}
+\definecolor{pPurple}{HTML}{6D28D9}
+\definecolor{pPurpleBg}{HTML}{F5F3FF}
+\definecolor{pBg}{HTML}{EEF2F6}
+
+\setmainfont{DejaVu Sans}
+\setsansfont{DejaVu Sans}
+\setmonofont{DejaVu Sans Mono}
+
+\pagestyle{empty}
+\pagecolor{pBg}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+
+\newtcolorbox{pbox}[3][]{
+  enhanced,
+  colback=white,
+  colframe=#2,
+  boxrule=2.5pt,
+  arc=10pt,
+  colbacktitle=#2,
+  coltitle=white,
+  fonttitle=\bfseries\fontsize{25}{29}\selectfont,
+  title={#3},
+  toptitle=9pt, bottomtitle=9pt, lefttitle=14pt,
+  top=10pt, bottom=10pt, left=14pt, right=14pt,
+  drop fuzzy shadow=black!16,
+  #1
+}
+
+\newtcolorbox{kpicard}[2]{
+  enhanced,
+  colback=#1,
+  colframe=#2,
+  boxrule=1.8pt,
+  arc=8pt,
+  halign=center,
+  top=6pt, bottom=6pt, left=5pt, right=5pt
+}
+
+\begin{document}
+
+% ═══════════════════════════════════════════════════════════════
+% BANDEAU SUPÉRIEUR A0 (9.0 cm)
+% ═══════════════════════════════════════════════════════════════
+\begin{tcolorbox}[
+  enhanced, colback=pNavy, colframe=pTeal, boxrule=3pt, arc=12pt,
+  height=9.0cm, valign=center,
+  top=10pt, bottom=10pt, left=24pt, right=24pt, drop fuzzy shadow=black!22
+]
+\begin{minipage}[c]{0.67\linewidth}
+  {\fontsize{20}{24}\selectfont\bfseries\color{cyan!45!white} SOCRATE AI LAB \quad $\cdot$ \quad TOPOLOGIE DES ORGANES, RÉSEAUX CELLULAIRES \& ANALYSE TOPOLOGIQUE (INRIA)}\\[0.30cm]
+  {\fontsize{48}{54}\selectfont\bfseries\color{white} CELLGEMMA + ORGAGEMMA + GUDHI}\\[0.28cm]
+  {\fontsize{23.5}{28.5}\selectfont\color{teal!22!white} De la cellule isolée aux réseaux tissulaires et à l'homologie persistante ($H_0, H_1, H_2$) avec \textbf{GUDHI 3.13 (INRIA)} et \textbf{470 théorèmes Lean 4}}
+\end{minipage}
+\hfill
+\begin{minipage}[c]{0.31\linewidth}
+  \begin{tabularx}{\linewidth}{@{}XX@{}}
+    \begin{kpicard}{pDeep}{cyan!65!white}
+      {\fontsize{31}{35}\selectfont\bfseries\color{cyan!45!white} H\textsubscript{1} = 0,43}\\[2pt]
+      {\fontsize{14}{17}\selectfont\color{white} Mur fibreux persistant\\vs 0,10 (forêt ouverte)}
+    \end{kpicard}
+    &
+    \begin{kpicard}{pDeep}{pEmerald!85!white}
+      {\fontsize{31}{35}\selectfont\bfseries\color{green!55!white} H\textsubscript{2} × 9}\\[2pt]
+      {\fontsize{14}{17}\selectfont\color{white} Capsule 3D (0,31)\\vs nuage diffus (0,03)}
+    \end{kpicard}\\[6pt]
+    \begin{kpicard}{pDeep}{violet!55!white}
+      {\fontsize{31}{35}\selectfont\bfseries\color{violet!30!white} d\textsubscript{B} ≤ ε}\\[2pt]
+      {\fontsize{14}{17}\selectfont\color{white} Stabilité Bottleneck\\100\,\% vérifiée au bruit}
+    \end{kpicard}
+    &
+    \begin{kpicard}{pDeep}{pAmber!90!white}
+      {\fontsize{31}{35}\selectfont\bfseries\color{yellow!65!white} 470 thm.}\\[2pt]
+      {\fontsize{14}{17}\selectfont\color{white} Garanties Lean 4\\(33 modules, 0 err.)}
+    \end{kpicard}
+  \end{tabularx}
+\end{minipage}
+\end{tcolorbox}
+
+\vspace{0.48cm}
+
+% ═══════════════════════════════════════════════════════════════
+% CORPS PRINCIPAL EN 3 GRANDES COLONNES ALIGNÉES (68.2 cm -> 1 PAGE UNIQUE)
+% ═══════════════════════════════════════════════════════════════
+\fontsize{18.2}{23.5}\selectfont
+
+% ---------- COLONNE 1 (31.8%) : ARCHITECTURE 3 ÉCHELLES & ORGAGEMMA ----------
+\begin{minipage}[t]{0.318\linewidth}\vspace{0pt}
+
+\begin{pbox}[height=31.0cm]{pTeal}{1. Le pont 3 échelles : \emph{CellGemma $\rightarrow$ OrgaGemma $\rightarrow$ GUDHI}}
+  \begin{center}
+    \includegraphics[width=0.94\linewidth,height=13.0cm,keepaspectratio]{images/img_06_cellgemma_orgagemma_gudhi.jpg}
+  \end{center}
+  \vspace{-5pt}
+  \textbf{Trois étages emboîtés pour lire un organe vivant sans jamais l'écraser en «~soupe~» :}
+  \begin{itemize}[leftmargin=1.2em, itemsep=3.5pt, topsep=3pt]
+    \item \textbf{\color{pCoral}Échelle 1 — \emph{CellGemma} (la cellule) :} chaque cellule (tumorale, lymphocyte T, fibroblaste, macrophage) porte un état interne borné $|\Delta_i| \le 1$ (signaux \texttt{CXCL9}, stress \texttt{NQO1}, frein \texttt{PD-L1}).
+    \item \textbf{\color{pTeal}Échelle 2 — \emph{OrgaGemma} (le réseau cellulaire) :} les voisines forment un graphe spatial (1-squelette de Delaunay/Alpha) où les messages $m_i = \sum_j K_{ij}\Delta_j$ restent garantis dans $[-1, +1]$ (\texttt{msg\_abs\_le\_one}).
+    \item \textbf{\color{pPurple}Échelle 3 — \emph{GUDHI} (INRIA, TDA) :} filtration multi-échelle par complexes simpliciaux (\texttt{AlphaComplex}, \texttt{RipsComplex}), diagrammes de persistance ($H_0, H_1, H_2$), paysages $\lambda_k(r)$ et distance \emph{Bottleneck} $d_B$.
+  \end{itemize}
+\end{pbox}
+
+\vspace{0.48cm}
+
+\begin{pbox}[height=36.72cm]{pNavy}{2. Géométrie d'organe : Forêt ($\beta_1 = 0$) vs Mur ($\beta_1 \ge 1$)}
+  \begin{center}
+    \includegraphics[width=0.92\linewidth,height=13.2cm,keepaspectratio]{images/img_01_organ_topology_orgagemma.jpg}
+  \end{center}
+  \vspace{-4pt}
+  \textbf{Pourquoi les compteurs classiques échouent :}
+  \begin{itemize}[leftmargin=1.2em, itemsep=3.5pt, topsep=3pt]
+    \item \textbf{Théorème d'indiscernabilité (\texttt{OrgaGemmaGraph.lean}) :} deux organes possédant \emph{exactement} 120 tumorales, 90 T, 80 fibroblastes et 40 macrophages (330 cellules) reçoivent la \textbf{même} prédiction par tout modèle non spatial (\textbf{AUROC = 0,500}).
+    \item \textbf{Simplexe 5-compartiments $(W,N,P,T,M)$ :} conservation exacte $\sum s_c = 1$ ; contact immunitaire $E$ passe de \textbf{1,00} (\emph{Inflammé}) à \textbf{0,00} (\emph{Exclu}) ; modificateur RES $M(\Gamma, E)$ passe de \textbf{1,00} à \textbf{2,50} !
+    \item \textbf{Fermeture topologique ($\beta_1 = E - V + b_0$) :} un graphe stromal en forêt ouverte donne $\beta_1 = 0$ ; dès qu'un anneau se referme ($E \ge V$), $\beta_1 \ge 1$ et bloque les défenses.
+  \end{itemize}
+  \vspace{2pt}
+  \begin{tcolorbox}[colback=pTealBg,colframe=pTeal,arc=6pt,boxrule=1.2pt,top=6pt,bottom=6pt,left=9pt,right=9pt]
+    \textbf{\color{pTeal}Analogie :} «~Gonfler des bulles autour de chaque fibroblaste~» — un vrai mur reste visible longtemps (haute persistance), le bruit disparaît aussitôt sur la diagonale !
+  \end{tcolorbox}
+\end{pbox}
+
+\end{minipage}
+\hfill
+% ---------- COLONNE 2 CENTRALE (36.0%) : RÉSULTATS RÉELS GUDHI (INRIA) ----------
+\begin{minipage}[t]{0.360\linewidth}\vspace{0pt}
+
+\begin{pbox}[height=48.0cm, colback=pBlueBg!35!white]{pBlue}{3. CŒUR EXPÉRIMENTAL : Calculs réels \emph{CellGemma + OrgaGemma + GUDHI 3.13 (INRIA)}}
+  \begin{center}
+    \includegraphics[width=0.98\linewidth,height=28.0cm,keepaspectratio]{images/fig_cellgemma_orgagemma_gudhi_inria_fr.png}
+  \end{center}
+  \vspace{-4pt}
+  \begin{tcolorbox}[colback=white,colframe=pBlue,arc=7pt,boxrule=1.5pt,top=8pt,bottom=8pt,left=10pt,right=10pt]
+    \textbf{\color{pBlue}Résultats exécutés avec \texttt{gudhi==3.13.0} (INRIA) sur 40 organes synthétiques à effectifs rigoureusement identiques (330 cellules) :}
+    \begin{itemize}[leftmargin=1.2em, itemsep=3pt, topsep=3pt]
+      \item \textbf{Panneau A (Graphe \emph{OrgaGemma} + \texttt{AlphaComplex}) :} messages strictement bornés ($\max |m_i| = 0{,}526$ et $0{,}793 \le 1$) ; contact T-tumeur $E = 1{,}00$ vs $0{,}00$.
+      \item \textbf{Panneau B (Diagramme de persistance $H_1$) :} un seul cycle géant détaché de la diagonale pour l'anneau \emph{Exclu} (naissance $0{,}06$, mort $0{,}49$, \textbf{persistance = 0,43}) contre pur bruit pour \emph{Inflammé} (\textbf{0,10}).
+      \item \textbf{Panneau C (Paysages \texttt{gudhi.representations.Landscape} \& 3D $H_2$) :} norme $L_2 = \mathbf{2{,}00}$ (\emph{Exclu}) vs $\mathbf{0{,}23}$ (\emph{Inflammé}) $\Rightarrow$ \textbf{AUROC = 1,000} (vs 0,500 en soupe). En \textbf{3D}, une capsule de 180 fibroblastes produit une cavité \textbf{$H_2 = 0{,}306$} contre $0{,}034$ pour un nuage diffus (\textbf{$\times 9$}) !
+      \item \textbf{Panneau D (Stabilité \texttt{gudhi.bottleneck\_distance}) :} sous bruit croissant $\varepsilon \in [0; 0{,}10]$, la dérive reste $d_B \le 0{,}0465 \le \varepsilon_{\max}$ (100\,\% conforme au théorème de Cohen-Steiner–Edelsbrunner–Harer), loin sous la séparation inter-classe ($0{,}183\text{--}0{,}217$).
+    \end{itemize}
+  \end{tcolorbox}
+\end{pbox}
+
+\vspace{0.48cm}
+
+\begin{pbox}[height=19.72cm]{pEmerald}{4. Validation biologique réelle : l'organe pèse lourd (\texttt{HCMI} \& \texttt{iAtlas})}
+  \begin{minipage}[c]{0.47\linewidth}
+    \includegraphics[width=\linewidth]{images/img_04_tumor_vs_petri_hcmi.jpg}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[c]{0.51\linewidth}
+    {\fontsize{17.2}{22}\selectfont
+    \textbf{279 paires même patient \texttt{HCMI} (\texttt{D79}) :} retirer la tumeur de son organe effondre le stroma (\texttt{COL1A1} $+6{,}02$, macrophages \texttt{SPP1} $+5{,}49$, \texttt{CXCL9} $+2{,}92$) alors que \texttt{PARP1} ($-0{,}21$) reste stable $\Rightarrow$ preuve directe que la topologie d'organe est indispensable !\\[6pt]
+    \textbf{834 patients pré-ICI \texttt{iAtlas} (\texttt{D87}) :} après résidualisation OLS exacte ($\max|r|=0{,}000$), \texttt{CXCL9} (0,639) et \texttt{CD8A} (0,620) portent tout le signal en RNA-seq massif — mesurer $H_1 / H_2$ en spatial permettra d'aller au-delà du \emph{bulk}.
+    }
+  \end{minipage}
+\end{pbox}
+
+\end{minipage}
+\hfill
+% ---------- COLONNE 3 (29.8%) : DÉCOUVERTES, LEAN 4 & HORIZON SPATIAL ----------
+\begin{minipage}[t]{0.298\linewidth}\vspace{0pt}
+
+\begin{pbox}[height=33.5cm]{pCoral}{5. Découvertes réelles sur cohortes humaines ($>60\,000$ éch.)}
+  \begin{center}
+    \includegraphics[width=0.92\linewidth,height=11.5cm,keepaspectratio]{images/img_03_nqo1_trojan_horse.jpg}
+  \end{center}
+  \vspace{-4pt}
+  \begin{itemize}[leftmargin=1.2em, itemsep=3.5pt, topsep=3pt]
+    \item \textbf{Cheval de Troie \texttt{NQO1} (\texttt{D67}, \texttt{D70--D75}, \texttt{D83}) :} Tanespimycine \#1/266 sur ARNm ($-0{,}411$) et protéine MS ($-0{,}377$), contrôles sans quinone nuls, synergie \texttt{KRAS+STK11} = \textbf{0,880} ; foie sain protégé (\texttt{CAT} = 181 TPM), alerte estomac (\texttt{NQO1} = 112,8 TPM).
+    \item \textbf{Épissage ARN (\texttt{D76}, 29\,963 patients) :} exclusion \texttt{SF3B1 $\sim$ SRSF2} (OR = 0,147), perte NMD \texttt{BRD9}/\texttt{ABCB7}.
+    \item \textbf{Chromatine \& \texttt{MSK-MET} (\texttt{D83}, \texttt{D84}, 25\,775 patients) :} perte MS tronquante (\texttt{SMARCA4} 0,874, \texttt{ARID1A} 0,796, \texttt{ATM} 0,733) vs faux-sens nuls ; \texttt{NSCLC SMARCA4$\sim$KEAP1/STK11} robustes.
+    \item \textbf{Horloge circadienne (\texttt{D88}, \texttt{METABRIC} 1\,980) :} \texttt{Horloge $\sim$ EZH2 | MKI67} = $-0{,}222$ ($p = 1{,}44\times 10^{-23}$).
+  \end{itemize}
+\end{pbox}
+
+\vspace{0.48cm}
+
+\begin{pbox}[height=34.22cm]{pPurple}{6. Pont Lean 4 (470 preuves) \& Horizon Spatial}
+  \begin{center}
+    \includegraphics[width=0.90\linewidth,height=11.2cm,keepaspectratio]{images/img_05_math_guardrails_lean4.jpg}
+  \end{center}
+  \vspace{-4pt}
+  \textbf{Garanties formelles + limites honnêtes :}
+  \begin{itemize}[leftmargin=1.2em, itemsep=3pt, topsep=3pt]
+    \item \textbf{Déjà prouvé en Lean 4 (33 modules, 470 thm.) :} stabilité des messages \emph{CellGemma $\rightarrow$ OrgaGemma}, Betti $\beta_1$, simplexe 5-compartiments, Cauchy-Schwarz OLS (\texttt{D89}), dilution $(1-q)$.
+    \item \textbf{Prochaine brique formelle :} formaliser en Lean 4 les bornes de stabilité \emph{Bottleneck} et la monotonie des filtrations simpliciales \texttt{GUDHI} !
+    \item \textbf{Prochain saut expérimental :} appliquer le pipeline \textbf{\emph{CellGemma + OrgaGemma + GUDHI}} directement sur de vraies coupes de \textbf{transcriptomique spatiale humaine} (Visium HD, Xenium, CosMx, MERFISH) et organoïdes 3D co-cultivés.
+  \end{itemize}
+  \vspace{2pt}
+  \begin{tcolorbox}[colback=pAmberBg,colframe=pAmber,arc=6pt,boxrule=1.2pt,top=6pt,bottom=6pt,left=8pt,right=8pt]
+    \textbf{\color{pAmber}Transparence :} la démonstration \texttt{GUDHI} ci-dessus est un banc d'essai synthétique reproductible ; elle prépare le passage aux coupes spatiales humaines réelles. \textbf{Zéro avis médical.}
+  \end{tcolorbox}
+\end{pbox}
+
+\end{minipage}
+
+\vspace{0.35cm}
+
+% ═══════════════════════════════════════════════════════════════
+% BANDEAU DE PIED DE PAGE (1.7 cm)
+% ═══════════════════════════════════════════════════════════════
+\begin{tcolorbox}[
+  enhanced, colback=pNavy, colframe=pTeal, boxrule=1.8pt, arc=8pt,
+  height=1.7cm, valign=center, top=4pt, bottom=4pt, left=18pt, right=18pt
+]
+  {\fontsize{15.8}{19}\selectfont\color{white}
+  \textbf{\color{cyan!45!white}Socrate AI Lab — Organon Biosymbolicum $\cdot$ CellGemma + OrgaGemma + GUDHI (INRIA)} \hfill
+  \color{gray!25!white}\texttt{gudhi==3.13.0} $\cdot$ cBioPortal \& GTEx v8 (zéro NHANES) $\cdot$ Lean 4 v4.36.0 (470 thm.) $\cdot$ \textbf{\color{yellow!65!white}Recherche fondamentale uniquement.}
+  }
+\end{tcolorbox}
+
+\end{document}
