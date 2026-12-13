@@ -11,7 +11,7 @@
     CHROMA_PY -I ontology/stores.py search-docs "query" [-k 5]
     CHROMA_PY -I ontology/stores.py chroma-index-latent latent_embeddings.npz   # model hidden states + text baseline (392 iPSC genes)
     CHROMA_PY -I ontology/stores.py latent-neighbours GENE [-k 10]   # nearest genes, latent vs text, overlap
-with CHROMA_PY=/home/xavkal/xdev/AutoevolveAI/.venv/bin/python
+with CHROMA_PY=~/xdev/AutoevolveAI/.venv/bin/python
 
 Rules: the Redis server is shared (other projects, ~390k keys, no password). This module uses only DB 9 and the
 prefix "oncograph:", refuses to load if DB 9 holds foreign keys, never calls FLUSHDB/FLUSHALL. Redis client is a

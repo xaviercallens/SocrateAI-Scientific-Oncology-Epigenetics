@@ -29,7 +29,7 @@ theorem statements over the same definitions** as `lean/TopoStability.lean`
 | Role | Directory | Lean | Mathlib |
 |---|---|---|---|
 | Producer gate | `/mnt/data/xdev-cache/lean-env/qfenv` | v4.34.1 | v4.34.1 |
-| Examiner | `/mnt/data/home/xavkal/lake_packages` | v4.34.0-rc2 | v4.34.0-rc2 |
+| Examiner | `/mnt/data/home/<user>/lake_packages` | v4.34.0-rc2 | v4.34.0-rc2 |
 
 The examiner environment replaces the one that proved broken in G0.2. It was
 probed with one trivial theorem before this registration and answered
@@ -42,7 +42,7 @@ producing step; the verdict comes only from the gate run below.
 
 ## 4. Gate run (once)
 
-`LEAN_GATE_SRC=lean/TopoStability_v2.lean LEAN_ENV_B=/mnt/data/home/xavkal/lake_packages python3 sim/lean_gate.py > results/lean_gate_v2_log.txt`
+`LEAN_GATE_SRC=lean/TopoStability_v2.lean LEAN_ENV_B=/mnt/data/home/<user>/lake_packages python3 sim/lean_gate.py > results/lean_gate_v2_log.txt`
 
 Same positive control and three negative controls as G0.2.
 

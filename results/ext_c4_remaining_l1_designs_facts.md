@@ -6,7 +6,7 @@ Research infrastructure and hypothesis generation only (`layers/POLICY.md`). No 
 
 ## Rule commit seen: 3bf8510ee8569376b11beaf94d0bf510404439f6
 
-Verified via `git rev-parse origin/main` in worktree `/home/xavkal/.gemini/antigravity-cli/scratch/wt-c4` (branch `ext/C4-remaining-l1-unit-designs`).
+Verified via `git rev-parse origin/main` in worktree `~/.gemini/antigravity-cli/scratch/wt-c4` (branch `ext/C4-remaining-l1-unit-designs`).
 
 ## Files opened
 
