@@ -1,0 +1,13 @@
+--- a/SocrateAI/RademacherHoeffdingAndStability.lean
++++ b/SocrateAI/RademacherHoeffdingAndStability.lean
+@@ -171,7 +171,9 @@
+       intro σ _
+       obtain ⟨f₀, hf₀, heq⟩ := Finset.exists_mem_eq_sup' hF (fun f => Z f σ)
+       rw [heq]
+-      exact Finset.single_le_sum (fun f _ => (Real.exp_pos _).le) hf₀
++      classical
++      rw [← Finset.add_sum_erase _ _ hf₀]
++      linarith [Finset.sum_nonneg (fun f (_ : f ∈ F.erase f₀) => (Real.exp_pos (lam * Z f σ)).le)]
+     calc
+       Real.exp (lam * empRad S w F hF Z)
+           = Real.exp (∑ σ ∈ S, w σ * (lam * F.sup' hF (fun f => Z f σ))) := by rw [h1]
