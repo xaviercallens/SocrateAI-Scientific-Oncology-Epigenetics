@@ -1,0 +1,120 @@
+{
+ "header": {
+  "data_kind": "MODEL PREDICTION",
+  "note": "A prediction is never called an observation.",
+  "model_id": "google/cellgemma-e4b",
+  "model_commit": "6212145e0131d3744171739ea5232afc6aaa7c76",
+  "quantisation": "16-bit bfloat16, unquantised",
+  "date": "2026-12-04",
+  "stage": "probe",
+  "gate_file": "protocol/GATES-T4-CELLGEMMA-PHASE2.md",
+  "runner_sha256": "420262a5e5d1e81f086757efc99ee75ed9a83f0c4508567da07472959741f8dc",
+  "grade": "E0 (writer-reported) until reproduced from the S7 manifest",
+  "operational_definitions": {
+   "fixed_at": "2026-12-04, at this runner's commit, before any output existed",
+   "status": "NOT in the S2 gate file. These are the runner's own operational definitions, needed to make the gate computable. A reviewer who disagrees with them must re-run, not re-score.",
+   "z": "The model names a set of genes. residual_vec is zero for every gene it does not name, so a standard deviation over all ~18k genes would be dominated by structural zeros. z is therefore computed over the named genes only: z_g = residual_g / (1.4826 * MAD(residual over named genes)). Fewer than 10 named genes: the row is uninformative, not cleared. MAD of exactly 0: the row is uninformative, not cleared.",
+   "clears_rival": "At least one named gene with |z| >= 2.0 AND |residual| >= 0.15. residual is the predicted expression minus the mean-shift baseline, which is the model's own baseline, not zero.",
+   "axis_delta": "The mean residual over the genes of a named set that the model actually named. Genes it did not name contribute nothing (they are not scored as zeros), and the count of scored genes is reported alongside the value."
+  },
+  "vram_free_mib_at_start": 14912,
+  "load": {
+   "ple_equivalence": {
+    "exact": true,
+    "max_abs_diff": 0.0,
+    "probe_shape": [
+     1,
+     7,
+     10752
+    ]
+   },
+   "embed_scale": 16.0,
+   "gpu_cap_mib": 13200,
+   "quantisation": "16-bit bfloat16",
+   "gpu_weights_mib": 8957,
+   "vram_floor_mib_enforced": 1000,
+   "agents_md_floor_mib": 4300,
+   "floor_suspension_reason": "owner instruction 2026-12-04: HiveMind stopped and CellGemma given T4 priority; GPU verified empty before loading"
+  },
+  "decode_seed_base": 20261204,
+  "decode_seed_rule": "sha256(base:row_id:repeat)[:4]; fixed by row identity, not call order, so repeats of one null differ and every row re-runs exactly",
+  "placement_counts": {
+   "cpu": 1,
+   "0": 48
+  },
+  "lineage_check": {
+   "markers": {
+    "HBG1": 289,
+    "HBG2": 88
+   },
+   "tie_group_size": {
+    "HBG1": 23,
+    "HBG2": 2
+   },
+   "sort": "argsort(-v, kind='stable'), ties broken by gene index",
+   "pass": true
+  },
+  "vram_min_free_mib": 3493
+ },
+ "rows": [
+  {
+   "perturbation_id": "PROBE_ONLY_NOT_COUNTED",
+   "decoder": "k562",
+   "perturbation_text_head": "Gene knockdown: OR4F5\nOR4F5 functional GNAL\nOR4F5 functional GNB1\nOR4F5 functional ARRB2\nOR4F5 functional ARRB1\nOR4F5 fu",
+   "n_named_up": 596,
+   "n_named_down": 1194,
+   "n_named_in_vocab": 1790,
+   "mad_residual": 0.07915999740362167,
+   "max_abs_z": 12.157207489013672,
+   "max_abs_residual": 0.9623644948005676,
+   "clears_rival": true,
+   "uninformative_reason": null,
+   "axis_deltas": {
+    "proliferation": {
+     "n_in_set": 14,
+     "n_named_and_scored": 5,
+     "mean_residual": -0.0379081554710865,
+     "genes_scored": [
+      "TYMS",
+      "AURKB",
+      "NPM1",
+      "NCL",
+      "MYC"
+     ]
+    },
+    "interferon": {
+     "n_in_set": 16,
+     "n_named_and_scored": 2,
+     "mean_residual": -0.00027151452377438545,
+     "genes_scored": [
+      "OAS2",
+      "JAK1"
+     ]
+    },
+    "prc2_targets": {
+     "n_in_set": 12,
+     "n_named_and_scored": 3,
+     "mean_residual": 0.15175770223140717,
+     "genes_scored": [
+      "HOXB4",
+      "CDKN1A",
+      "PAX6"
+     ]
+    }
+   },
+   "raw_text_head": "+FAM210B -FTL +GYPB -PKM +CD47 -LMNB1 +FYTTD1 -H2AZ1 +MPIG6B -HSP90B1 +BLVRB -BCAT1 +HBZ -SNRPE +SLC25A37 -PFN1 +ALAS2 -OAZ1 +FAM83A -PRDX1 +LGALS1 -ACTB +C17ORF99 -PTMA +HBG2 -TOMM40 +TANGO2 -HSP90AA",
+   "raw_text_sha256": "e410ad741ed8afbbf5c58de374946ec1a5349c4e861529dc42595511ac8b8e4f",
+   "decode": {
+    "prompt_tokens": 4334,
+    "generated_tokens": 3619,
+    "max_new_tokens": 8192,
+    "hit_max_new_tokens": false,
+    "decode_seed": 3434510481,
+    "temperature": 0.7,
+    "do_sample": true
+   },
+   "seconds_generate": 683.9
+  }
+ ],
+ "stopped": null
+}

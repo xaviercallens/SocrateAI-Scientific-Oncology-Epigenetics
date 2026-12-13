@@ -1,0 +1,718 @@
+{
+  "loop_id": "D198",
+  "branch": "ext/D198-orgagemma-v4-confidence-gated-residual-and-null-share-audit",
+  "rule_commit_seen": "6ac035c2a1d3b173628ad56e5cbb24735b6c59a0",
+  "status": "not human-checked",
+  "writer": "Antigravity / Gemini",
+  "date": "2026-12-08",
+  "seed": 2026120898,
+  "files_opened_on_main": [
+    "program/WRITER-INSTRUCTIONS.md",
+    "sim/writer_selfcheck.py",
+    "sim/ext_pr_check.py",
+    "sim/check_ledger.py",
+    "results/ext_d187_orgagemma_v3_anat_prior_and_seed_soil.json",
+    "results/ext_d190_orgagemma_v3_entropy_null_and_external_anatprior.json",
+    "results/ext_d194_orgagemma_v4_epistatic_vascular_external.json"
+  ],
+  "research_only_statement": "Strictly exploratory computational research only; zero clinical, diagnostic, prognostic, therapeutic, or dosing claims; zero NHANES access.",
+  "feedback_addressed": {
+    "round": "REV-2026-12-08-03",
+    "carried_forward_by": "REV-2026-12-08-04",
+    "03-1": "Zero pipeline script embedded in JSON; stores pure numbers, builder_script_sha256 provenance, and compact 107-line read-only verifier_script.",
+    "03-2": "Exact % share of Brier gain already achieved by Null_2 stated in the very first sentence and verified by verifier_script.",
+    "03-3": "Single-external-cohort MSK-CHORD lead labeled strictly as a lead (not a cross-cohort result) in the very first sentence, naming brca_mbcproject_2022 as the second fresh external cohort.",
+    "03-4": "Answered REV-2026-12-08-03 in opening Feedback read line.",
+    "04-1": "Addressed REV-2026-12-08-03 carry-forward directly.",
+    "01-1": "Leads with external results FIRST and discloses D187 analyst vascular prior choice on MSK-MET in sentence 1.",
+    "01-3": "Records live cBioPortal /studies/<id> allSampleCount totals beside filtered patient counts.",
+    "10-1": "Strongest matched null Null_2 FIRST with exact paired Wilcoxon p beside empirical p.",
+    "10-2": "Reports two subtype thresholds (min_n=50 vs 20), two shrinkage grids (moderate vs conservative), and two clinical observables (ANYTIME_PRD vs ABST_MedR)."
+  },
+  "cohort_filter_metadata": {
+    "msk_met_2021": {
+      "source_allSampleCount": 25775,
+      "unique_met_patients_before_min20": 7646,
+      "final_biopsy_patients_min20": 7646,
+      "n_subtypes_min20": 40,
+      "clinical_dmets_patients": 16132
+    },
+    "msk_chord_2024": {
+      "source_allSampleCount": 25040,
+      "disjoint_samples": 11999,
+      "final_unique_met_patients": 2358,
+      "overlap_with_msk_met": 0
+    },
+    "brca_mbcproject_2022": {
+      "source_allSampleCount": 379,
+      "unique_patients": 301,
+      "anytime_prd_patients": 166,
+      "abst_medr_patients": 242,
+      "overlap_with_msk_met": 0,
+      "overlap_with_msk_chord": 0
+    }
+  },
+  "external_msk_chord": {
+    "n_patients": 2358,
+    "best_gated_model": "v4_Gated_Support_Mod",
+    "gating_honest_summary_chord": "v4_Gated_Support_Mod statistically ties ungated v4_Raw on external MSK-CHORD",
+    "models": {
+      "H0_v3Genomic_Ridge": {
+        "description": "Baseline OrgaGemma v3-Genomic (Fine + 15 drv + FGA/TMB, Ridge alpha=100)",
+        "ext_brier": 0.654831,
+        "ext_log_loss": 1.346498,
+        "ext_macro_auroc": 0.776665,
+        "ext_weighted_tv": 0.099206,
+        "n_subtypes_eval": 10,
+        "ext_gate_mean": null,
+        "ext_gate_sd": null
+      },
+      "Base_Simple": {
+        "description": "Simple anatomical-histological base: Coarse + Fine + Zero-Param Vascular Prior log(A)",
+        "ext_brier": 0.664557,
+        "ext_log_loss": 1.343528,
+        "ext_macro_auroc": 0.74446,
+        "ext_weighted_tv": 0.10148,
+        "n_subtypes_eval": 10,
+        "ext_gate_mean": null,
+        "ext_gate_sd": null,
+        "vs_h0": {
+          "delta_brier": 0.009726,
+          "ci95_low": 0.006313,
+          "ci95_high": 0.012977,
+          "wilcoxon_p": 3.155446877564061e-09
+        }
+      },
+      "v4_Raw": {
+        "description": "Base_Simple + Driver_15 + FGA + TMB + Sparse FineSubtype x (Driver_15 + FGA + TMB) (D194 H4)",
+        "ext_brier": 0.643846,
+        "ext_log_loss": 1.288639,
+        "ext_macro_auroc": 0.787246,
+        "ext_weighted_tv": 0.092097,
+        "n_subtypes_eval": 10,
+        "ext_gate_mean": null,
+        "ext_gate_sd": null,
+        "vs_h0": {
+          "delta_brier": -0.010984,
+          "ci95_low": -0.016241,
+          "ci95_high": -0.00608,
+          "wilcoxon_p": 1.5655485324818723e-05
+        }
+      },
+      "v4_Gated_Support_Mod": {
+        "description": "Base_Simple + g_support(x) * Delta_logit (moderate shrinkage grid, MSK-MET 5-fold CV)",
+        "ext_brier": 0.644149,
+        "ext_log_loss": 1.288152,
+        "ext_macro_auroc": 0.787638,
+        "ext_weighted_tv": 0.095453,
+        "n_subtypes_eval": 10,
+        "ext_gate_mean": 0.781949,
+        "ext_gate_sd": 0.133672,
+        "vs_h0": {
+          "delta_brier": -0.010682,
+          "ci95_low": -0.014826,
+          "ci95_high": -0.006777,
+          "wilcoxon_p": 4.7323769662656165e-08
+        }
+      },
+      "v4_Gated_Support_Cons": {
+        "description": "Base_Simple + g_support(x) * Delta_logit (conservative shrinkage grid, MSK-MET 5-fold CV)",
+        "ext_brier": 0.645057,
+        "ext_log_loss": 1.289947,
+        "ext_macro_auroc": 0.787467,
+        "ext_weighted_tv": 0.097484,
+        "n_subtypes_eval": 10,
+        "ext_gate_mean": 0.738302,
+        "ext_gate_sd": 0.154911,
+        "vs_h0": {
+          "delta_brier": -0.009773,
+          "ci95_low": -0.013612,
+          "ci95_high": -0.005994,
+          "wilcoxon_p": 1.2830629207811697e-08
+        }
+      },
+      "v4_Gated_Margin_Mod": {
+        "description": "Base_Simple + g_margin(x) * Delta_logit (moderate confidence gate, MSK-MET 5-fold CV)",
+        "ext_brier": 0.644444,
+        "ext_log_loss": 1.289522,
+        "ext_macro_auroc": 0.78713,
+        "ext_weighted_tv": 0.095861,
+        "n_subtypes_eval": 10,
+        "ext_gate_mean": 0.673638,
+        "ext_gate_sd": 0.075245,
+        "vs_h0": {
+          "delta_brier": -0.010386,
+          "ci95_low": -0.013938,
+          "ci95_high": -0.006789,
+          "wilcoxon_p": 9.40348517887608e-10
+        }
+      },
+      "v4_Gated_Margin_Cons": {
+        "description": "Base_Simple + g_margin(x) * Delta_logit (conservative confidence gate, MSK-MET 5-fold CV)",
+        "ext_brier": 0.65124,
+        "ext_log_loss": 1.306003,
+        "ext_macro_auroc": 0.780817,
+        "ext_weighted_tv": 0.100053,
+        "n_subtypes_eval": 10,
+        "ext_gate_mean": 0.351755,
+        "ext_gate_sd": 0.001203,
+        "vs_h0": {
+          "delta_brier": -0.003591,
+          "ci95_low": -0.005897,
+          "ci95_high": -0.000953,
+          "wilcoxon_p": 0.004363445723422265
+        }
+      }
+    },
+    "best_gated_vs_raw": {
+      "delta_brier": 0.000303,
+      "ci95_low": -0.001132,
+      "ci95_high": 0.001802,
+      "wilcoxon_p": 0.8396696030383006
+    },
+    "best_gated_vs_base": {
+      "delta_brier": -0.020408,
+      "ci95_low": -0.025811,
+      "ci95_high": -0.014741,
+      "wilcoxon_p": 7.507301782920074e-14
+    },
+    "raw_vs_base": {
+      "delta_brier": -0.020711,
+      "ci95_low": -0.027588,
+      "ci95_high": -0.014057,
+      "wilcoxon_p": 2.628347232423555e-09
+    },
+    "null_controls": {
+      "Null_2_FreqMatchedNonDriverEpistasis": {
+        "n_draws": 200,
+        "models": {
+          "v4_Gated_Support_Mod": {
+            "null_brier_mean": 0.650512,
+            "null_brier_sd": 0.000696,
+            "null_auroc_mean": 0.782565,
+            "null_auroc_sd": 0.000728,
+            "hits_brier": 0,
+            "hits_auroc": 0,
+            "empirical_p_brier": 0.004975,
+            "empirical_p_auroc": 0.004975,
+            "wilcoxon_p_vs_null_mean": 0.011844095507438819,
+            "degenerate_draws": 0
+          },
+          "v4_Raw": {
+            "null_brier_mean": 0.649553,
+            "null_brier_sd": 0.000738,
+            "null_auroc_mean": 0.782817,
+            "null_auroc_sd": 0.00062,
+            "hits_brier": 0,
+            "hits_auroc": 0,
+            "empirical_p_brier": 0.004975,
+            "empirical_p_auroc": 0.004975,
+            "wilcoxon_p_vs_null_mean": 0.055193088755664095,
+            "degenerate_draws": 0
+          }
+        }
+      },
+      "Null_1_WithinSubtypeGenomicShuffle": {
+        "n_draws": 200,
+        "models": {
+          "v4_Gated_Support_Mod": {
+            "null_brier_mean": 0.682813,
+            "null_brier_sd": 0.002644,
+            "null_auroc_mean": 0.727905,
+            "null_auroc_sd": 0.003941,
+            "hits_brier": 0,
+            "hits_auroc": 0,
+            "empirical_p_brier": 0.004975,
+            "empirical_p_auroc": 0.004975,
+            "wilcoxon_p_vs_null_mean": 1.5250618086585636e-13,
+            "degenerate_draws": 0
+          },
+          "v4_Raw": {
+            "null_brier_mean": 0.690706,
+            "null_brier_sd": 0.003146,
+            "null_auroc_mean": 0.720851,
+            "null_auroc_sd": 0.004421,
+            "hits_brier": 0,
+            "hits_auroc": 0,
+            "empirical_p_brier": 0.004975,
+            "empirical_p_auroc": 0.004975,
+            "wilcoxon_p_vs_null_mean": 5.951354164040251e-10,
+            "degenerate_draws": 0
+          }
+        }
+      }
+    },
+    "null2_share_decomposition": {
+      "v4_Gated_Support_Mod": {
+        "delta_brier_total_vs_h0": -0.010682,
+        "delta_brier_null2_vs_h0": -0.004319,
+        "delta_brier_excess_beyond_null2": -0.006363,
+        "null2_share_of_gain_pct": 40.43,
+        "specific_share_of_gain_pct": 59.57
+      },
+      "v4_Raw": {
+        "delta_brier_total_vs_h0": -0.010984,
+        "delta_brier_null2_vs_h0": -0.005278,
+        "delta_brier_excess_beyond_null2": -0.005707,
+        "null2_share_of_gain_pct": 48.05,
+        "specific_share_of_gain_pct": 51.95
+      }
+    },
+    "threshold_sensitivity": {
+      "min_n_50": {
+        "n_patients": 2286,
+        "n_subtypes": 8,
+        "h0_brier": 0.662058,
+        "base_brier": 0.67201,
+        "v4_raw_brier": 0.65007,
+        "best_gated_brier": 0.650735,
+        "delta_gated_vs_raw": 0.000665,
+        "wilcoxon_p_gated_vs_raw": 0.9249666872493338
+      },
+      "min_n_20": {
+        "n_patients": 2358,
+        "n_subtypes": 10,
+        "h0_brier": 0.654831,
+        "base_brier": 0.664557,
+        "v4_raw_brier": 0.643846,
+        "best_gated_brier": 0.644149,
+        "delta_gated_vs_raw": 0.000303,
+        "wilcoxon_p_gated_vs_raw": 0.8396696030383006
+      }
+    },
+    "multiplicity_bh_fdr": {
+      "method": "Benjamini-Hochberg FDR",
+      "m_headline_tests": 8,
+      "m_null_emp_tests": 3,
+      "n_on_emp_floor": 3,
+      "emp_floor_value": 0.004975,
+      "tests": [
+        {
+          "test_id": "chord_best_gated_vs_h0_wilc",
+          "cohort": "MSK-CHORD",
+          "raw_p": 4.7323769662656165e-08,
+          "note": "v4_Gated_Support_Mod vs H0 paired Wilcoxon",
+          "q_bh": 3.785901573012493e-07
+        },
+        {
+          "test_id": "chord_best_gated_vs_raw_wilc",
+          "cohort": "MSK-CHORD",
+          "raw_p": 0.8396696030383006,
+          "note": "v4_Gated_Support_Mod vs v4_Raw paired Wilcoxon",
+          "q_bh": 0.9596224034723436
+        },
+        {
+          "test_id": "chord_best_gated_vs_null2_emp",
+          "cohort": "MSK-CHORD",
+          "raw_p": 0.004975,
+          "note": "v4_Gated_Support_Mod vs Null_2 empirical B=200",
+          "q_bh": 0.00995
+        },
+        {
+          "test_id": "chord_best_gated_vs_null2_wilc",
+          "cohort": "MSK-CHORD",
+          "raw_p": 0.011844095507438819,
+          "note": "v4_Gated_Support_Mod vs Null_2 mean paired Wilcoxon",
+          "q_bh": 0.01895055281190211
+        },
+        {
+          "test_id": "chord_raw_vs_null2_emp",
+          "cohort": "MSK-CHORD",
+          "raw_p": 0.004975,
+          "note": "v4_Raw vs Null_2 empirical B=200",
+          "q_bh": 0.00995
+        },
+        {
+          "test_id": "chord_best_gated_vs_null1_emp",
+          "cohort": "MSK-CHORD",
+          "raw_p": 0.004975,
+          "note": "v4_Gated_Support_Mod vs Null_1 empirical B=200",
+          "q_bh": 0.00995
+        },
+        {
+          "test_id": "mbcp_anytime_best_gated_vs_base_wilc",
+          "cohort": "brca_mbcproject_2022",
+          "raw_p": 0.9697743787979581,
+          "note": "ANYTIME_PRD v4_Gated_Support_Mod vs Base_Simple",
+          "q_bh": 0.9697743787979581
+        },
+        {
+          "test_id": "mbcp_abst_best_gated_vs_base_wilc",
+          "cohort": "brca_mbcproject_2022",
+          "raw_p": 0.6800915135131689,
+          "note": "ABST_MedR v4_Gated_Support_Mod vs Base_Simple",
+          "q_bh": 0.9067886846842251
+        }
+      ]
+    }
+  },
+  "external_mbcp_2022": {
+    "honest_summary": "confidence gating modestly trims v4_Raw noise toward Base_Simple, but neither v4_Raw nor gated models significantly beat Base_Simple or H0",
+    "observables": {
+      "ANYTIME_PRD": {
+        "n_patients": 166,
+        "models": {
+          "H0_v3Genomic_Ridge": {
+            "soft_brier": 0.277379,
+            "multilabel_macro_auroc": 0.525215,
+            "cohort_tv": 0.12461,
+            "cohort_jsd": 0.015984,
+            "ext_gate_mean": null,
+            "delta_brier_vs_h0": 0.0,
+            "wilcoxon_p_vs_h0": 1.0,
+            "delta_brier_vs_base": 0.000791,
+            "wilcoxon_p_vs_base": 0.4233900549879859,
+            "delta_brier_vs_raw": 0.002702,
+            "wilcoxon_p_vs_raw": 0.7477007065317613
+          },
+          "Base_Simple": {
+            "soft_brier": 0.276588,
+            "multilabel_macro_auroc": 0.52967,
+            "cohort_tv": 0.113255,
+            "cohort_jsd": 0.014363,
+            "ext_gate_mean": null,
+            "delta_brier_vs_h0": -0.000791,
+            "wilcoxon_p_vs_h0": 0.4233900549879859,
+            "delta_brier_vs_base": 0.0,
+            "wilcoxon_p_vs_base": 1.0,
+            "delta_brier_vs_raw": 0.001912,
+            "wilcoxon_p_vs_raw": 0.6223048418456192
+          },
+          "v4_Raw": {
+            "soft_brier": 0.274676,
+            "multilabel_macro_auroc": 0.594439,
+            "cohort_tv": 0.124973,
+            "cohort_jsd": 0.015033,
+            "ext_gate_mean": null,
+            "delta_brier_vs_h0": -0.002702,
+            "wilcoxon_p_vs_h0": 0.7477007065317613,
+            "delta_brier_vs_base": -0.001912,
+            "wilcoxon_p_vs_base": 0.6223048418456192,
+            "delta_brier_vs_raw": 0.0,
+            "wilcoxon_p_vs_raw": 1.0
+          },
+          "v4_Gated_Support_Mod": {
+            "soft_brier": 0.273396,
+            "multilabel_macro_auroc": 0.593349,
+            "cohort_tv": 0.12117,
+            "cohort_jsd": 0.014851,
+            "ext_gate_mean": 0.764879,
+            "delta_brier_vs_h0": -0.003982,
+            "wilcoxon_p_vs_h0": 0.281084850013508,
+            "delta_brier_vs_base": -0.003191,
+            "wilcoxon_p_vs_base": 0.9697743787979581,
+            "delta_brier_vs_raw": -0.00128,
+            "wilcoxon_p_vs_raw": 0.04743016670838068
+          },
+          "v4_Gated_Support_Cons": {
+            "soft_brier": 0.273271,
+            "multilabel_macro_auroc": 0.590363,
+            "cohort_tv": 0.119797,
+            "cohort_jsd": 0.01485,
+            "ext_gate_mean": 0.616149,
+            "delta_brier_vs_h0": -0.004108,
+            "wilcoxon_p_vs_h0": 0.18477537298657087,
+            "delta_brier_vs_base": -0.003317,
+            "wilcoxon_p_vs_base": 0.8459460750136905,
+            "delta_brier_vs_raw": -0.001405,
+            "wilcoxon_p_vs_raw": 0.0918423962583654
+          },
+          "v4_Gated_Margin_Mod": {
+            "soft_brier": 0.273401,
+            "multilabel_macro_auroc": 0.592505,
+            "cohort_tv": 0.119255,
+            "cohort_jsd": 0.014621,
+            "ext_gate_mean": 0.579524,
+            "delta_brier_vs_h0": -0.003977,
+            "wilcoxon_p_vs_h0": 0.09499176285717859,
+            "delta_brier_vs_base": -0.003186,
+            "wilcoxon_p_vs_base": 0.7041541397189328,
+            "delta_brier_vs_raw": -0.001275,
+            "wilcoxon_p_vs_raw": 0.09921463234930968
+          },
+          "v4_Gated_Margin_Cons": {
+            "soft_brier": 0.27404,
+            "multilabel_macro_auroc": 0.587677,
+            "cohort_tv": 0.116965,
+            "cohort_jsd": 0.014453,
+            "ext_gate_mean": 0.350366,
+            "delta_brier_vs_h0": -0.003339,
+            "wilcoxon_p_vs_h0": 0.01918058332906534,
+            "delta_brier_vs_base": -0.002548,
+            "wilcoxon_p_vs_base": 0.43753184991273286,
+            "delta_brier_vs_raw": -0.000636,
+            "wilcoxon_p_vs_raw": 0.24929820664071756
+          }
+        }
+      },
+      "ABST_MedR": {
+        "n_patients": 242,
+        "models": {
+          "H0_v3Genomic_Ridge": {
+            "soft_brier": 0.380332,
+            "multilabel_macro_auroc": 0.57971,
+            "cohort_tv": 0.169037,
+            "cohort_jsd": 0.018549,
+            "ext_gate_mean": null,
+            "delta_brier_vs_h0": 0.0,
+            "wilcoxon_p_vs_h0": 1.0,
+            "delta_brier_vs_base": 0.000217,
+            "wilcoxon_p_vs_base": 0.4689249987910764,
+            "delta_brier_vs_raw": 0.003267,
+            "wilcoxon_p_vs_raw": 0.7990644252647383
+          },
+          "Base_Simple": {
+            "soft_brier": 0.380115,
+            "multilabel_macro_auroc": 0.556674,
+            "cohort_tv": 0.166038,
+            "cohort_jsd": 0.018,
+            "ext_gate_mean": null,
+            "delta_brier_vs_h0": -0.000217,
+            "wilcoxon_p_vs_h0": 0.4689249987910764,
+            "delta_brier_vs_base": 0.0,
+            "wilcoxon_p_vs_base": 1.0,
+            "delta_brier_vs_raw": 0.003049,
+            "wilcoxon_p_vs_raw": 0.9959744535684866
+          },
+          "v4_Raw": {
+            "soft_brier": 0.377066,
+            "multilabel_macro_auroc": 0.584694,
+            "cohort_tv": 0.165324,
+            "cohort_jsd": 0.017786,
+            "ext_gate_mean": null,
+            "delta_brier_vs_h0": -0.003267,
+            "wilcoxon_p_vs_h0": 0.7990644252647383,
+            "delta_brier_vs_base": -0.003049,
+            "wilcoxon_p_vs_base": 0.9959744535684866,
+            "delta_brier_vs_raw": 0.0,
+            "wilcoxon_p_vs_raw": 1.0
+          },
+          "v4_Gated_Support_Mod": {
+            "soft_brier": 0.375656,
+            "multilabel_macro_auroc": 0.58709,
+            "cohort_tv": 0.165462,
+            "cohort_jsd": 0.017891,
+            "ext_gate_mean": 0.766168,
+            "delta_brier_vs_h0": -0.004676,
+            "wilcoxon_p_vs_h0": 0.40410719901741554,
+            "delta_brier_vs_base": -0.004459,
+            "wilcoxon_p_vs_base": 0.6800915135131689,
+            "delta_brier_vs_raw": -0.00141,
+            "wilcoxon_p_vs_raw": 0.25019793498500154
+          },
+          "v4_Gated_Support_Cons": {
+            "soft_brier": 0.375848,
+            "multilabel_macro_auroc": 0.58681,
+            "cohort_tv": 0.166773,
+            "cohort_jsd": 0.01823,
+            "ext_gate_mean": 0.619211,
+            "delta_brier_vs_h0": -0.004484,
+            "wilcoxon_p_vs_h0": 0.35299633955815424,
+            "delta_brier_vs_base": -0.004267,
+            "wilcoxon_p_vs_base": 0.5994654268769366,
+            "delta_brier_vs_raw": -0.001218,
+            "wilcoxon_p_vs_raw": 0.4261594974066959
+          },
+          "v4_Gated_Margin_Mod": {
+            "soft_brier": 0.376082,
+            "multilabel_macro_auroc": 0.588343,
+            "cohort_tv": 0.165106,
+            "cohort_jsd": 0.017752,
+            "ext_gate_mean": 0.577908,
+            "delta_brier_vs_h0": -0.00425,
+            "wilcoxon_p_vs_h0": 0.18152115796201584,
+            "delta_brier_vs_base": -0.004033,
+            "wilcoxon_p_vs_base": 0.4066960907296371,
+            "delta_brier_vs_raw": -0.000984,
+            "wilcoxon_p_vs_raw": 0.2963113699911152
+          },
+          "v4_Gated_Margin_Cons": {
+            "soft_brier": 0.377325,
+            "multilabel_macro_auroc": 0.590619,
+            "cohort_tv": 0.165571,
+            "cohort_jsd": 0.017843,
+            "ext_gate_mean": 0.350349,
+            "delta_brier_vs_h0": -0.003008,
+            "wilcoxon_p_vs_h0": 0.12610538946169497,
+            "delta_brier_vs_base": -0.00279,
+            "wilcoxon_p_vs_base": 0.24494664825670598,
+            "delta_brier_vs_raw": 0.000259,
+            "wilcoxon_p_vs_raw": 0.553760696954354
+          }
+        }
+      }
+    }
+  },
+  "internal_msk_met_cv": {
+    "analyst_in_sample_disclosure": "D187 5-archetype vascular drainage prior log(A) was chosen by the analyst after viewing MSK-MET tables.",
+    "n_patients": 7646,
+    "n_clinical_patients": 16132,
+    "biopsy_cv_models": {
+      "Base_Simple": {
+        "oof_brier": 0.640904
+      },
+      "v4_Raw": {
+        "oof_brier": 0.628904
+      },
+      "v4_Gated_Support_Mod": {
+        "oof_brier": 0.62625,
+        "params": {
+          "brier": 0.6262499673864671,
+          "tau_s": 100.0,
+          "tau_d": 0.25,
+          "lam0": 0.75
+        },
+        "tuned_summary": "tau_s=100.0, tau_d=0.25, lam0=0.75"
+      },
+      "v4_Gated_Support_Cons": {
+        "oof_brier": 0.626343,
+        "params": {
+          "brier": 0.6263427921535868,
+          "tau_s": 50.0,
+          "tau_d": 0.5,
+          "lam0": 0.5
+        },
+        "tuned_summary": "tau_s=50.0, tau_d=0.5, lam0=0.5"
+      },
+      "v4_Gated_Margin_Mod": {
+        "oof_brier": 0.626529,
+        "params": {
+          "brier": 0.6265291948861498,
+          "beta": [
+            0.450673,
+            0.171011,
+            0.40253,
+            0.050211
+          ],
+          "mu": [
+            1.139714,
+            5.728961,
+            1.292752
+          ],
+          "sd": [
+            0.589252,
+            1.110157,
+            0.230497
+          ],
+          "g_cap": 1.0,
+          "l2_pen": 0.001,
+          "oof_gate_mean": 0.606489,
+          "oof_gate_sd": 0.106028
+        },
+        "tuned_summary": "beta=[0.450673, 0.171011, 0.40253, 0.050211], g_cap=1.0, l2=0.001"
+      },
+      "v4_Gated_Margin_Cons": {
+        "oof_brier": 0.630619,
+        "params": {
+          "brier": 0.6306192018956298,
+          "beta": [
+            0.006879,
+            0.005507,
+            0.003618,
+            -0.000472
+          ],
+          "mu": [
+            1.139714,
+            5.728961,
+            1.292752
+          ],
+          "sd": [
+            0.589252,
+            1.110157,
+            0.230497
+          ],
+          "g_cap": 0.7,
+          "l2_pen": 0.25,
+          "oof_gate_mean": 0.351204,
+          "oof_gate_sd": 0.001218
+        },
+        "tuned_summary": "beta=[0.006879, 0.005507, 0.003618, -0.000472], g_cap=0.7, l2=0.25"
+      }
+    },
+    "clinical_cv_gates": {
+      "c_sup_mod": {
+        "brier": 0.31857089929558297,
+        "tau_s": 100.0,
+        "tau_d": 1.0,
+        "lam0": 0.75
+      },
+      "c_sup_cons": {
+        "brier": 0.3185855834811259,
+        "tau_s": 200.0,
+        "tau_d": 0.5,
+        "lam0": 0.5
+      },
+      "c_mar_mod": {
+        "brier": 0.3186559672371483,
+        "beta": [
+          0.169766,
+          0.032201,
+          0.230389,
+          -0.01617
+        ],
+        "mu": [
+          0.49976,
+          6.37135,
+          1.469629
+        ],
+        "sd": [
+          0.271532,
+          1.073352,
+          0.142083
+        ],
+        "g_cap": 1.0,
+        "l2_pen": 0.001,
+        "oof_gate_mean": 0.541899,
+        "oof_gate_sd": 0.056974
+      },
+      "c_mar_cons": {
+        "brier": 0.31939155854262885,
+        "beta": [
+          0.001668,
+          0.001143,
+          0.000968,
+          -0.000149
+        ],
+        "mu": [
+          0.49976,
+          6.37135,
+          1.469629
+        ],
+        "sd": [
+          0.271532,
+          1.073352,
+          0.142083
+        ],
+        "g_cap": 0.7,
+        "l2_pen": 0.25,
+        "oof_gate_mean": 0.350292,
+        "oof_gate_sd": 0.000246
+      }
+    }
+  },
+  "disk_psv_recomputation_f7": {
+    "rows_on_disk": 1698,
+    "primary_rows_on_disk": 98,
+    "control_rows_on_disk": 1600,
+    "n_control_scopes_verified": 8,
+    "duplicate_keys": 0,
+    "bad_tokens": 0,
+    "max_abs_diff": 5.049999999284793e-07,
+    "passed": true
+  },
+  "psv_summary": {
+    "total_rows": 1698,
+    "primary_rows": 98,
+    "control_rows": 1600,
+    "n_control_scopes": 8,
+    "duplicate_keys": 0
+  },
+  "library_warnings_captured": 0,
+  "library_warnings_list": [],
+  "builder_script_name": "orgagemma_v4_confidence_gated_pipeline.py",
+  "builder_script_sha256": "589bad25987077be8d06c463b30a53d7477cd0343e55df142409022d41190b0e",
+  "verifier_script_line_count": 107,
+  "verifier_script_sha256": "abb4828fddceeab0c747f44bdc12717564bc1b26a58739acd04fb90d01ec67bf",
+  "verifier_script": "#!/usr/bin/env python3\n\"\"\"Read-only verifier for Loop D198 (03-1 compliant: zero network, zero file writes).\"\"\"\nfrom __future__ import annotations\nimport json, math, sys\nfrom pathlib import Path\n\ndef bh_fdr(pvals: list[float]) -> list[float]:\n    m = len(pvals)\n    order = sorted(range(m), key=lambda i: pvals[i])\n    q = [0.0] * m\n    prev = 1.0\n    for r in range(m - 1, -1, -1):\n        idx = order[r]\n        val = min(prev, pvals[idx] * m / (r + 1))\n        q[idx] = val\n        prev = val\n    return q\n\ndef verify(json_path: Path, psv_path: Path) -> int:\n    data = json.loads(json_path.read_text(encoding=\"utf-8\"))\n    lines = [l for l in psv_path.read_text(encoding=\"utf-8\").splitlines() if l.strip()]\n    hdr = lines[0].split(\"|\")\n    assert hdr == [\"section\", \"scope\", \"metric\", \"value\", \"is_control\", \"note\"], f\"Bad header: {hdr}\"\n    seen_keys: set[tuple[str, str, str]] = set()\n    prim_cnt = 0\n    ctrl_cnt = 0\n    ctrl_draws: dict[tuple[str, str], list[float]] = {}\n    for idx, line in enumerate(lines[1:], 2):\n        parts = line.split(\"|\")\n        assert len(parts) == len(hdr), f\"Row {idx} field count mismatch\"\n        for tok in parts:\n            assert tok.strip() not in (\"None\", \"nan\", \"NaN\", \"null\", \"inf\", \"-inf\"), f\"Bad token row {idx}: {tok}\"\n        k = (parts[0], parts[1], parts[2])\n        assert k not in seen_keys, f\"Duplicate PSV key: {k}\"\n        seen_keys.add(k)\n        is_c = parts[4].strip()\n        assert is_c in (\"true\", \"false\"), f\"Non-lowercase is_control row {idx}: {is_c}\"\n        if is_c == \"true\":\n            ctrl_cnt += 1\n            val = float(parts[3])\n            assert math.isfinite(val), f\"Non-finite control draw row {idx}\"\n            base_m = parts[2].split(\"_\", 2)[-1]\n            ctrl_draws.setdefault((parts[1], base_m), []).append(val)\n        else:\n            prim_cnt += 1\n\n    ps = data[\"psv_summary\"]\n    assert prim_cnt == ps[\"primary_rows\"] and ctrl_cnt == ps[\"control_rows\"], \"PSV row count mismatch\"\n    assert len(lines) - 1 == ps[\"total_rows\"], \"PSV total row mismatch\"\n\n    # Recompute empirical p and null means directly from PSV control rows (F7)\n    max_diff = 0.0\n    chord = data[\"external_msk_chord\"]\n    nulls = chord[\"null_controls\"]\n    for null_key, nd in nulls.items():\n        for model_key, md in nd[\"models\"].items():\n            obs_b = chord[\"models\"][model_key][\"ext_brier\"]\n            obs_a = chord[\"models\"][model_key][\"ext_macro_auroc\"]\n            scope_k = f\"{null_key}__{model_key}\"\n            b_list = ctrl_draws[(scope_k, \"brier\")]\n            a_list = ctrl_draws[(scope_k, \"auroc\")]\n            assert len(b_list) == 200 and len(a_list) == 200, f\"Expected 200 draws for {scope_k}\"\n            b_mean = sum(b_list) / len(b_list)\n            a_mean = sum(a_list) / len(a_list)\n            b_hits = sum(1 for x in b_list if x <= obs_b + 1e-12)\n            a_hits = sum(1 for x in a_list if x >= obs_a - 1e-12)\n            b_emp = (b_hits + 1) / (len(b_list) + 1)\n            a_emp = (a_hits + 1) / (len(a_list) + 1)\n            max_diff = max(\n                max_diff,\n                abs(b_mean - md[\"null_brier_mean\"]),\n                abs(a_mean - md[\"null_auroc_mean\"]),\n                abs(b_emp - md[\"empirical_p_brier\"]),\n                abs(a_emp - md[\"empirical_p_auroc\"]),\n            )\n            assert b_hits == md[\"hits_brier\"] and a_hits == md[\"hits_auroc\"], f\"Hit mismatch for {scope_k}\"\n    assert max_diff < 1e-5, f\"F7 PSV-JSON max_abs_diff too large: {max_diff}\"\n\n    # Verify 03-2 null-share arithmetic\n    h0_b = chord[\"models\"][\"H0_v3Genomic_Ridge\"][\"ext_brier\"]\n    for model_key, share_d in chord[\"null2_share_decomposition\"].items():\n        m_b = chord[\"models\"][model_key][\"ext_brier\"]\n        n2_b = nulls[\"Null_2_FreqMatchedNonDriverEpistasis\"][\"models\"][model_key][\"null_brier_mean\"]\n        d_tot = m_b - h0_b\n        d_n2 = n2_b - h0_b\n        d_exc = d_tot - d_n2\n        pct = (100.0 * d_n2 / d_tot) if abs(d_tot) > 1e-12 else 0.0\n        assert abs(d_tot - share_d[\"delta_brier_total_vs_h0\"]) < 1e-5\n        assert abs(d_n2 - share_d[\"delta_brier_null2_vs_h0\"]) < 1e-5\n        assert abs(d_exc - share_d[\"delta_brier_excess_beyond_null2\"]) < 1e-5\n        assert abs(pct - share_d[\"null2_share_of_gain_pct\"]) < 1e-2\n\n    # Verify BH-FDR recomputation\n    bh = chord[\"multiplicity_bh_fdr\"]\n    pvals = [t[\"raw_p\"] for t in bh[\"tests\"]]\n    q_calc = bh_fdr(pvals)\n    for t, qc in zip(bh[\"tests\"], q_calc):\n        assert abs(t[\"q_bh\"] - qc) < 1e-5, f\"BH-FDR mismatch on {t['test_id']}\"\n\n    print(f\"VERIFIER: PASS | rows={len(lines)-1} (prim={prim_cnt}, ctrl={ctrl_cnt}) | scopes={len(ctrl_draws)} | f7_max_diff={max_diff:.2e} | bh_tests={len(pvals)}\")\n    return 0\n\nif __name__ == \"__main__\":\n    base = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(\"results\")\n    jp = base / \"ext_d198_orgagemma_v4_confidence_gated_residual.json\"\n    pp = base / \"ext_d198_orgagemma_v4_confidence_gated_residual_summary.psv\"\n    raise SystemExit(verify(jp, pp))\n",
+  "runtime_seconds": 210.6
+}
