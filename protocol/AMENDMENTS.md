@@ -3142,3 +3142,10 @@ Run once with the rule above.
 Result in `results/cellgemma_g4_preflight_20261213.json`, log in `results/cellgemma_g4_preflight_20261213_log.txt`.
 
 If decode noise is independent, a 5-decode average is expected to beat a 3-decode one. The test measures by how much, on real Jurkat decodes.
+
+## G4: the run starts now instead of 21:00 UTC (2026-12-13, 10:23 UTC)
+Written by a language model (Claude), before any G4 decode. The test, inputs, knockdowns, seeds, margin, threshold and single analysis are unchanged; only the window moves.
+Owner, 2026-12-13: « sinon peux tu lancer G4 maintenant ». This came after the owner asked to use the GPU for HiveMind for a few hours. The owner's margin word was « oui marge G4 », 09:56 UTC.
+- **New window:** no row starts after 2026-12-13 18:30 UTC, and the process is stopped at 18:40 UTC. At about 150 s per row, the 120 rows end near 15:30 UTC; the GPU is then free for HiveMind.
+- **Departure from the owner's standing rule:** heavy GPU runs normally go in the night window, 21:00 to 04:00 UTC. The owner moves this one run to the daytime.
+- **If rows remain at 18:30 UTC:** the analysis is still run once on the complete knockdowns (NOT_EVALUABLE under 40), as the pre-registration says.
