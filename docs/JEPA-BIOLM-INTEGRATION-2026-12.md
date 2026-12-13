@@ -65,3 +65,10 @@ The twelfth task comes from the Genetic repository.
 - The T4 GPU experiments of this project were closed on 2026-12-13.
 - Evaluation step 2 needs the owner's explicit word for a GPU run, and a pre-registration committed alone. The run is about 1–2 hours in 4-bit, which stays above the 4,300 MiB floor.
 - The T4 is shared with the HiveMind session, which holds the lease while BioLM trains.
+
+## Agreed with the HiveMind session (2026-12-13, evening)
+1. **B1's registered scoring.** It runs once: 5 seeds on the 8 historical tests, with a gate of a mean composite ≥ 89. The HiveMind session will send its verdict, the B1 checkpoint's sha256 and the HiveMind commit. Only that scoring goes into AureliaDB, under the HiveMind verdict label.
+2. **The held-out evaluation is run by the HiveMind session**, from a pinned commit of its harness. It will gain a `--tasks-file` option (prompt / reference / harness / split) and a paired B1-against-start contrast with fixed seeds. This project provides the task file, the preflight and the pre-registration. The owner's GPU word is still needed.
+3. **Held-out list.** This project publishes the list (repo, `path::function`, commit) before any run. The HiveMind task miner excludes it, together with any near-duplicate of similarity 0.85 or more on prompt or code.
+4. **Not to be quoted:** the BioLM and QuantumLM AUROCs of the HiveMind v2 loop. They rest on 8 tasks, and the HiveMind session's own audit found them uninformative.
+
