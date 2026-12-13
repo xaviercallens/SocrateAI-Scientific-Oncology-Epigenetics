@@ -1,0 +1,116 @@
+marrow_healthy k562_obs p_perm 0.83 z -0.92
+marrow_healthy hepg2_obs p_perm 0.1 z 1.24
+marrow_healthy jurkat_obs p_perm 0.125 z 1.21
+marrow_healthy k562_cellgemma p_perm 0.925 z -1.52
+spleen_mpn k562_obs p_perm 0.02 z 2.51
+spleen_mpn hepg2_obs p_perm 0.01 z 4.07
+spleen_mpn jurkat_obs p_perm 0.03 z 2.18
+spleen_mpn k562_cellgemma p_perm 0.625 z -0.28
+spleen_control k562_obs p_perm 0.005 z 3.54
+spleen_control hepg2_obs p_perm 0.02 z 2.08
+spleen_control jurkat_obs p_perm 0.68 z -0.52
+spleen_control k562_cellgemma p_perm 0.95 z -1.77
+liver_metastasis k562_obs p_perm 0.005 z 3.3
+liver_metastasis hepg2_obs p_perm 0.015 z 1.8
+liver_metastasis jurkat_obs p_perm 0.085 z 1.33
+liver_metastasis k562_cellgemma p_perm 0.105 z 1.31
+{
+ "primary": {
+  "k562_obs in marrow_healthy": {
+   "p_perm": 0.83,
+   "pass": false
+  },
+  "k562_obs in spleen_mpn": {
+   "p_perm": 0.02,
+   "pass": false
+  },
+  "hepg2_obs in liver_metastasis": {
+   "p_perm": 0.015,
+   "pass": true
+  }
+ },
+ "alpha_primary": 0.016666666666666666,
+ "match_contrast": {
+  "marrow_healthy": {
+   "k562_obs minus hepg2_obs": {
+    "n": 60,
+    "mean": -0.002411289744945235,
+    "ci95": [
+     -0.004523987546276708,
+     -0.00022556952332686351
+    ],
+    "wins": 21
+   },
+   "k562_obs minus jurkat_obs": {
+    "n": 60,
+    "mean": -0.0021817156713651105,
+    "ci95": [
+     -0.005009856019587921,
+     0.00035021937904230154
+    ],
+    "wins": 24
+   }
+  },
+  "spleen_mpn": {
+   "k562_obs minus hepg2_obs": {
+    "n": 20,
+    "mean": -0.0015779807635746546,
+    "ci95": [
+     -0.003987997516082354,
+     0.0010681651951006124
+    ],
+    "wins": 6
+   },
+   "k562_obs minus jurkat_obs": {
+    "n": 20,
+    "mean": 0.00022851519215983385,
+    "ci95": [
+     -0.0028972547338428642,
+     0.0036436788692765327
+    ],
+    "wins": 9
+   }
+  },
+  "spleen_control": {
+   "jurkat_obs minus k562_obs": {
+    "n": 20,
+    "mean": -0.00361727933837791,
+    "ci95": [
+     -0.006639097353831517,
+     -0.001129022343682967
+    ],
+    "wins": 6
+   },
+   "jurkat_obs minus hepg2_obs": {
+    "n": 20,
+    "mean": -0.002295471119064213,
+    "ci95": [
+     -0.0049210960558937564,
+     -0.00032173255182161247
+    ],
+    "wins": 7
+   }
+  },
+  "liver_metastasis": {
+   "hepg2_obs minus k562_obs": {
+    "n": 20,
+    "mean": -0.00828303788403264,
+    "ci95": [
+     -0.020497324044839803,
+     0.002144113913794301
+    ],
+    "wins": 9
+   },
+   "hepg2_obs minus jurkat_obs": {
+    "n": 20,
+    "mean": 0.006389802186166804,
+    "ci95": [
+     -0.004651456211527807,
+     0.021145906085184636
+    ],
+    "wins": 10
+   }
+  }
+ },
+ "headline": "1 of 3 primary matched pairs pass at p <= 0.0167 (real signatures against gene-relabelled copies)"
+}
