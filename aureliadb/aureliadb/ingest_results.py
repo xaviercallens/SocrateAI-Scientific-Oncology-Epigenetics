@@ -39,6 +39,10 @@ MANUAL: dict[str, tuple[str, str]] = {
         "MIXED",
         "R1 baseline 1L NSCLC immune depression (+0.5996, perm/panel p 0.0005), R2 baseline upregulation asymmetry (19,867/26,451 probes, 62.44% up, perm p 0.0099), and R3a 1LIO 10/10 longitudinal upregulation (+0.2498, perm p 0.0005, panel p 0.0040) confirmed; R3b CHTIO downregulation and R5 Table 3 longitudinal quiescence refuted; R3c/R4 not confirmed vs matched panels",
     ),
+    "mbd2_kcc07_breast_replay_20261214": (
+        "MIXED",
+        "R0 siMbd2 knockdown (Mbd2 rank #1 genome-wide -1.1446 mod_q 0.00668; Plau -0.6489), R2 KCC-07 7-gene marker program (7/7 +0.9591, matched panels p 0.000500, Postn -2.759 q 0.040), R4a continuous genome-wide KCC-07 vs siMbd2 divergence (Spearman rho +0.0459), and R4b Fig. 5D 5/5 pattern confirmed; R1/R3 DEG counts/asymmetry not confirmed under conservative moderated-t",
+    ),
 }
 
 _TOKEN = re.compile(r"\b(PASS|FAIL|NULL|REGISTRABLE)\b")
@@ -69,7 +73,7 @@ def _tags(stem: str) -> tuple[list[str], list[str]]:
         return ["somatic mutations"], ["OrgaGemma"]
     if s.startswith(("d234", "orgasim", "random_panel")):
         return ["somatic mutations"], ["co-mutation graph curvature"]
-    if s.startswith(("mait", "nrts", "brd9_")):
+    if s.startswith(("mait", "nrts", "brd9_", "mbd2_", "mmrd_")):
         return ["bulk RNA-seq"], ["article replay"]
     if s.startswith("nsclc_blood_icb"):
         return ["blood microarray"], ["article replay"]
