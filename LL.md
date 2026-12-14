@@ -378,12 +378,60 @@ No preemption happened; a restart would have cost one row. Separately, a `pkill 
 
 ---
 
+## LL-44. Prove a decision threshold is reachable before it is registered
+
+**What happened (2026-12-13, replay `#454`, then `#467`, `#470`, `#471`).** A replay rule fixed a correlation threshold of 0.50 for a claim; a check after the result showed that the same bacterium measured twice on disjoint samples reached only r 0.39 and 0.14, so the threshold could not be met by any true effect and the verdict "not confirmed" said nothing about the claim. The next four replays ran a planted-signal or noise-ceiling check first, and two of them reported a low power in advance (about 53% and 83%).
+
+**Rule.** Before a pre-registration is committed, simulate the test with a planted signal of the claimed size, or measure the noise ceiling of the measure itself, and write the resulting power or ceiling in the rule. A negative verdict is allowed only if the threshold is reachable under that check; otherwise the outcome is "inconclusive by design".
+
+**Verification.** Instruction `16-13` (round 06); `results/*replay_20261213_facts.md` (planted-signal paragraphs).
+
+**Transferable to.** `Universal (any pre-registered test, benchmark or replication)`
+
+---
+
+## LL-45. A random control needs its own ceiling check
+
+**What happened (2026-12-13, replay `#470`).** A matched-random-panel control was beaten by the signature in 3.4% of draws and read "specific", although random panels transferred below chance (mean AUC 0.41) so beating them said little about the 0.54 result. The ceiling of the control had not been checked in advance, unlike the threshold of another claim of the same replay.
+
+**Rule.** For every control (random panel, permutation, baseline) state in the rule what a perfect and a null outcome of the control would look like, and check it on the planted-signal simulation. A control that cannot be beaten by a real signal, or that is beaten by a null one, is declared unusable before the run.
+
+**Verification.** Instruction `19-14`; `results/liquid_biopsy_mirna_lung_replay_20261213_facts.md`.
+
+**Transferable to.** `Universal (matched-control and permutation designs)`
+
+---
+
+## LL-46. Scrub tracebacks and logs before a public commit
+
+**What happened (2026-12-13, G4 result, `#465`).** A committed run log held a Python traceback with the full machine path and the account name of the host, which embeds a mail address. The mechanical self-check flagged an older file but not this log; it was found by reading the diff. The repository is public.
+
+**Rule.** Every added file, including logs and JSON, is scanned for host paths, account names and mail addresses before a push, and tracebacks are reduced to relative paths. The scan covers all added files, not only the known documents.
+
+**Verification.** `#465` (scrub commit); `#453`; instruction `15-12`; proposal `IM-04` in `program/IMPROVEMENT-LEDGER.psv`.
+
+**Transferable to.** `Universal (any public repository fed by automated runs)`
+
+---
+
+## LL-47. A self-improving loop improves the method, never the verdicts, and scores its own changes
+
+**What happened (2026-12-13/14).** The review loop ran eight rounds in two days; five of them found nothing new and only produced a feedback pull request, while four method failures (an unreachable threshold, an unchecked control ceiling, a verdict word never asserted in a self-test, a private string in a log) were each written down as an instruction but not tracked to see whether they recurred.
+
+**Rule.** After each round, sort failures into science (an honest null: never "fixed") and method (rule, control, threshold, script, review, loop); turn method failures into a mechanical check where possible; require the failure twice, or a lost run, before the standing text changes; cap changes at three per round; record each change with a check-by round and score it later as held, ineffective or reverted; never loosen a registered rule after a result.
+
+**Verification.** `.claude/skills/verify-merge-round/SKILL.md` step 5b; `program/IMPROVEMENT-LEDGER.psv`.
+
+**Transferable to.** `Universal (autonomous research and review loops)`
+
+---
+
 ## Cross-Project Transferability Index
 
 | Transfer Tier | Lesson IDs | Matching Portable Skills |
 | :--- | :--- | :--- |
-| **Universal (any software/ML project)** | `LL-1`, `LL-5`, `LL-6`, `LL-7`, `LL-8`, `LL-9`, `LL-10`, `LL-14`, `LL-18`, `LL-22`, `LL-23`, `LL-24`, `LL-25`, `LL-26`, `LL-27`, `LL-28`, `LL-29`, `LL-30`, `LL-31`, `LL-32`, `LL-33`, `LL-34`, `LL-37`, `LL-38`, `LL-39`, `LL-40`, `LL-41`, `LL-42`, `LL-43` | `lessons-learned-curator`, `methodological-rigor-and-baselines`, `elephant-goldfish-critic`, `closed-loop-peer-review`, `organon-ci-eval-harness`, `aureliadb-scientific-memory` |
-| **Statistical & Foundation-Model Research** | `LL-2`, `LL-3`, `LL-4`, `LL-11`, `LL-12`, `LL-15`, `LL-16`, `LL-17`, `LL-19`, `LL-20`, `LL-21`, `LL-35` | `neurosymbolic-ml-rigor`, `karpathy-autoresearch-and-external-discovery`, `topological-organ-simulator` |
+| **Universal (any software/ML project)** | `LL-1`, `LL-5`, `LL-6`, `LL-7`, `LL-8`, `LL-9`, `LL-10`, `LL-14`, `LL-18`, `LL-22`, `LL-23`, `LL-24`, `LL-25`, `LL-26`, `LL-27`, `LL-28`, `LL-29`, `LL-30`, `LL-31`, `LL-32`, `LL-33`, `LL-34`, `LL-37`, `LL-38`, `LL-39`, `LL-40`, `LL-41`, `LL-42`, `LL-43`, `LL-46`, `LL-47` | `lessons-learned-curator`, `methodological-rigor-and-baselines`, `elephant-goldfish-critic`, `closed-loop-peer-review`, `organon-ci-eval-harness`, `aureliadb-scientific-memory` |
+| **Statistical & Foundation-Model Research** | `LL-2`, `LL-3`, `LL-4`, `LL-11`, `LL-12`, `LL-15`, `LL-16`, `LL-17`, `LL-19`, `LL-20`, `LL-21`, `LL-35`, `LL-44`, `LL-45` | `neurosymbolic-ml-rigor`, `karpathy-autoresearch-and-external-discovery`, `topological-organ-simulator` |
 | **Formal Verification & Git Review Loops** | `LL-13`, `LL-36` | `lean4-formal-hygiene`, `closed-loop-peer-review` |
 
 ---
@@ -398,3 +446,4 @@ No preemption happened; a restart would have cost one row. Separately, a `pkill 
 | Waves 60–63 | 2026-12-09 – 2026-12-10 | `D226`–`D241`, `#334`, `#335`, `#346`, `REV-2026-12-09-05`..`REV-2026-12-10-03` | `LL-23`..`LL-36` | Added `lessons-learned-curator` & `methodological-rigor-and-baselines`; upgraded all 7 existing skills; exported cross-agent kit | `PASS (9 skills, 3 selftests, 0 err, 0 warn)` |
 | Wave 64 | 2026-12-10 | `D242`–`D245`, `feat/d234-d235-registered-run-scripts`, `#360`, `REV-2026-12-10-04`..`REV-2026-12-10-05` | `LL-37`..`LL-39` | Propagated `LL-37`..`LL-39` into `methodological-rigor-and-baselines`, `elephant-goldfish-critic`, `closed-loop-peer-review`, `lessons-learned-curator`; re-exported portable kit | `PASS (9 skills, 3 selftests, 0 err, 0 warn)` |
 | Wave 65 | 2026-12-10 | `D246`, `c34eff1`, `#367`–`#373`, `REV-2026-12-10-06`..`REV-2026-12-10-08`, `AureliaDB v1.0.0` | `LL-40`..`LL-43` | Propagated `LL-40`..`LL-43`; added `aureliadb-scientific-memory` skill (10 skills total); integrated `AureliaDB`/`lia`/MCP into autonomous loop & published v1.0.0 snapshot | `PASS (10 skills, 3 selftests, 0 err, 0 warn)` |
+| Wave 66 | 2026-12-13 – 2026-12-14 | `#454`, `#467`–`#471`, `#465`, `REV-2026-12-13-05`..`REV-2026-12-14-03` | `LL-44`..`LL-47` | `verify-merge-round` step 5b (self-improvement); `program/IMPROVEMENT-LEDGER.psv` | `proposed` |
