@@ -151,5 +151,6 @@ Made by a second language-model session that did not write the paper. Not human-
 | Number | Value | Source |
 |---|---|---|
 | Functions of this repository in BioLM's B1 tasks | 11 (7 train, 3 validation, 1 external test; the twelfth task is from the Genetic repository) | the task file `biolm_b1_tasks.json` of the HiveMind run (sha256 `8adc3b97…`), listed in `docs/JEPA-BIOLM-INTEGRATION-2026-12.md` |
-| BioLM's registered score | pending | the HiveMind session's single B1 scoring (E-JEPAX-BQ); it will be added when published |
+| BioLM B1 registered score | 78.3 (mean of 5 seeds; range 73.05–85.55), gate 89, NOT_MET | HiveMind `artifacts/experiments/E_JEPAX_BQ_B1_RESCORE_BIO_2026-12-13.json` (commit `3b04d81d`); recorded in `results/jepa_biolm_b1_external_20261213_facts.md` |
+| BioLM start checkpoint score | 85.48 (mean of 5 seeds) | HiveMind re-score of `jepa_bio_v2_7b_p0.pt`, same 8 tasks |
 

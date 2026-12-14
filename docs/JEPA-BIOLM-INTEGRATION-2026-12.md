@@ -18,7 +18,7 @@
 | Pre-registration | HiveMind `docs/E_JEPAX_BIO_QUANTUM_RESCORE_PREREGISTRATION.md` (E-JEPAX-BQ) |
 | Base model | Qwen2.5-Coder-7B, 4-bit, LoRA adapters |
 | Start checkpoint | `hivemind_lean4_jepa/jepa_bio_v2_7b_p0.pt` on the data disk, 40,119,835 bytes, sha256 `abbc6518…` |
-| B1 checkpoint | being trained (amendment B1, started 2026-12-13 19:54 UTC); sha256 to be added when its single scoring is published |
+| B1 checkpoint | `jepa_bio_b1_7b_p0.pt`, sha256 `f43ac16f…`; **verdict NOT_MET** (composite 78.30 against a gate of 89; start checkpoint 85.48), not promoted. See `results/jepa_biolm_b1_external_20261213_facts.md` |
 | Task file (B1) | `biolm_b1_tasks.json`, sha256 `8adc3b97…`: 12 tasks (7 train, 3 validation, 2 external test) |
 | Score | composite = 40·turn-1 pass + 30·turn-2 pass + 15·Sym R@5 + 15·local project pass, on 8 held-out bio tasks |
 
