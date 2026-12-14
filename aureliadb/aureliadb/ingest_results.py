@@ -31,6 +31,10 @@ MANUAL: dict[str, tuple[str, str]] = {
     "nrts_replay_20261213": ("RECOVERY", "published counts reproduced exactly; signature specific against matched random panels"),
     "d234_p1_third_cancer_20261213": ("FALSIFIED", "registered FAIL on TCGA breast: difference 0.000, matched panel null p 0.70"),
     "decode_length_diagnostic_20261213": ("NULL", "diagnostic: the token limit and early stop are not the cause of the CD4 failure"),
+    "brd9_crc_dual_axis_replay_20261214": (
+        "MIXED",
+        "R0 Brd9 knockdown (-1.0504, exact p 0.000137) and R5 KO specificity vs Limch1-KO/Rad51d-KO (exact p 0.0143/0.0286, Cdk4 -0.7121 BH q 0.00685, Cdkn1b +0.8512) confirmed; R1-R4 not confirmed vs matched random panels (p 0.134-0.411) and Jak2 rises (+0.8017, p 0.00142)",
+    ),
 }
 
 _TOKEN = re.compile(r"\b(PASS|FAIL|NULL|REGISTRABLE)\b")
@@ -61,8 +65,10 @@ def _tags(stem: str) -> tuple[list[str], list[str]]:
         return ["somatic mutations"], ["OrgaGemma"]
     if s.startswith(("d234", "orgasim", "random_panel")):
         return ["somatic mutations"], ["co-mutation graph curvature"]
-    if s.startswith(("mait", "nrts")):
+    if s.startswith(("mait", "nrts", "brd9_")):
         return ["bulk RNA-seq"], ["article replay"]
+    if s.startswith("nsclc_blood_icb"):
+        return ["blood microarray"], ["article replay"]
     if s.startswith("ext_"):
         return ["external data audit"], ["data collection or audit package"]
     return ["unspecified"], ["unspecified"]
