@@ -59,6 +59,8 @@ MODULES = [
     ("t4_cellgemma_jurkat.py", "JURKAT SELF-TEST"),
     ("cellgemma_g4_preflight.py", "G4 PREFLIGHT SELF-TEST"),
     ("t4_cellgemma_jurkat_g4.py", "G4 SELF-TEST"),
+    ("biolm_heldout_tasks.py", "BIOLM HELDOUT TASKS SELF-TEST"),
+    ("biolm_heldout_preflight.py", "BIOLM HELDOUT PREFLIGHT SELF-TEST"),
 ]
 
 

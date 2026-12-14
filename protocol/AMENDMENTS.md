@@ -3233,3 +3233,20 @@ Written by a language model (Claude). No G4 decode exists and no value was read.
 - **Script.** `sim/chromatin-methylation-spbc_replay.py`, sha256 `572efed162fb446ab962fe66967ab3842ed6f12e2ee50aefae6c3ce3236649d5`, self-test 13/13 on synthetic data.
 - **Read before the rule.** Labels, sample counts, formats, probe ids; one beta row of 5 values was printed by accident (cg07881041). No contrast or count computed. Known before the run: batch is confounded with group (all 13 SPBC on Array 1); GEO titles and the annotation file disagree for one sample; the paper's text and Figure 1 legend differ by 10 DMS.
 - **Command.** `python -I -B sim/chromatin-methylation-spbc_replay.py --run DATA_DIR --out results/chromatin-methylation-spbc_replay_20261213_result.json`. One run, one analysis.
+
+## BioLM held-out evaluation (B1 against its start checkpoint): preflight rule fixed before the run (2026-12-14, 17:50 UTC)
+Written by a language model (Claude). It was written before any held-out generation and before the preflight was run. Owner, 2026-12-13: « oui eval BioLM »; owner, 2026-12-14: « B ».
+
+The question is whether BioLM B1 writes this project's functions better or worse than its start checkpoint. B1 is the checkpoint that failed its own registered gate (`results/jepa_biolm_b1_external_20261213_facts.md`).
+
+- **Tasks.** They are built by `sim/biolm_heldout_tasks.py` (self-test 7/7); its rule is in its docstring.
+  - Sources: self-contained, documented functions of the self-tested `sim/` modules at `67d1d74`.
+  - Excluded: the 11 functions BioLM saw, and any near-duplicate (similarity ≥ 0.85) of its 12 B1 tasks.
+  - Each function is judged by exact values recorded during its module's own self-test.
+  - A trial build gave 48 tasks from 33 modules, with a highest similarity to the B1 tasks of 0.40. Duplicate functions between modules will be removed before registration. Functions that the HiveMind session reports as used to train the start checkpoint will also be removed.
+- **Preflight script.** `sim/biolm_heldout_preflight.py` (self-test 4/4). It reads no held-out result.
+  - Effect from outside the held-out data: the turn-1 pass rate on the 8 historical tests is 0.825 at the start checkpoint and 0.700 for B1, a difference of −0.125.
+  - Worlds: per-function pass probabilities follow a U-shaped Beta distribution with mean 0.6. There are 8 samples per model and function. The statistic is the paired mean difference, with a bootstrap interval.
+  - 2,000 worlds per setting, seed 20261214. Settings: n = 30 and n = 45, each under the null, the full effect and half the effect.
+- **Rule.** The evaluation is registrable at the smallest n that has false readings ≤ 0.05 under the null and power ≥ 0.80 for "B1 worse" at the full effect. If neither n qualifies, the evaluation is not run as a test.
+- **Command.** `python3 -I -B sim/biolm_heldout_preflight.py --run results/biolm_heldout_preflight_20261214.json`.
