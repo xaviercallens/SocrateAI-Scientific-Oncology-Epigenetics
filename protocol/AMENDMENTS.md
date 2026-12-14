@@ -3250,3 +3250,15 @@ The question is whether BioLM B1 writes this project's functions better or worse
   - 2,000 worlds per setting, seed 20261214. Settings: n = 30 and n = 45, each under the null, the full effect and half the effect.
 - **Rule.** The evaluation is registrable at the smallest n that has false readings ≤ 0.05 under the null and power ≥ 0.80 for "B1 worse" at the full effect. If neither n qualifies, the evaluation is not run as a test.
 - **Command.** `python3 -I -B sim/biolm_heldout_preflight.py --run results/biolm_heldout_preflight_20261214.json`.
+
+## BioLM held-out preflight after the run: NOT REGISTRABLE as designed (2026-12-14, 17:58 UTC)
+The preflight was run once with the rule above.
+
+| n | false readings under the null (worse + better) | power, "B1 worse", full effect | power, half effect |
+|---|---|---|---|
+| 30 | 0.067 | 0.957 | 0.474 |
+| 45 | 0.063 | 0.991 | 0.640 |
+
+- **Verdict: not registrable.** The false-reading rate exceeds 0.05 at both n. The percentile bootstrap over a few dozen discrete per-function rates is slightly too liberal. The threshold is not changed.
+- Result in `results/biolm_heldout_preflight_20261214.json`, log in `results/biolm_heldout_preflight_20261214_log.txt`.
+- **Next.** Only one second design will be preflighted, with its own rule written before its run: the same statistic, judged by an exact sign-flip permutation test on the per-function differences, which controls the false-reading rate exactly. There will be no third design.
