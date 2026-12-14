@@ -83,8 +83,7 @@ BioLM n'est pas une huitième couche. C'est un **outil des agents** qui écrit d
 - **Ce qu'il n'est pas.** Un modèle de biologie : il ne prédit aucun effet et ne peut pas améliorer CellGemma (C2).
 - **La précaution.** Son entraînement B1 contient déjà 11 fonctions de ce dépôt, prises à `d3e0aeb`. On ne l'évalue que sur des fonctions ajoutées après, hors de ces 11 et hors de leurs quasi-doublons.
 - **État au 2026-12-13.**
-  - L'entraînement B1 est terminé ou presque.
-  - Son unique notation enregistrée est **en attente** (seuil : moyenne ≥ 89 sur 8 tâches historiques).
+  - L'entraînement B1 est terminé. Son unique notation enregistrée est un **échec** : 78,3 pour un seuil de 89, sous le modèle de départ (85,5). Le choix du modèle sur 3 tâches de validation a sur-appris. Le modèle n'est pas promu (`results/jepa_biolm_b1_external_20261213_facts.md`, dans AureliaDB comme réfutation).
   - L'évaluation sur les fonctions de ce projet est acceptée par le propriétaire. Elle sera pré-enregistrée après un préflight, puis lancée par la session HiveMind.
 - **Détail.** `docs/JEPA-BIOLM-INTEGRATION-2026-12.md`.
 
