@@ -3262,3 +3262,14 @@ The preflight was run once with the rule above.
 - **Verdict: not registrable.** The false-reading rate exceeds 0.05 at both n. The percentile bootstrap over a few dozen discrete per-function rates is slightly too liberal. The threshold is not changed.
 - Result in `results/biolm_heldout_preflight_20261214.json`, log in `results/biolm_heldout_preflight_20261214_log.txt`.
 - **Next.** Only one second design will be preflighted, with its own rule written before its run: the same statistic, judged by an exact sign-flip permutation test on the per-function differences, which controls the false-reading rate exactly. There will be no third design.
+
+## BioLM held-out evaluation, second design (sign-flip permutation): preflight rule fixed before the run (2026-12-14, 17:58 UTC)
+Written by a language model (Claude), before this preflight was run and before any held-out generation.
+
+- **What changes.** Only the decision method. The statistic stays the paired mean difference of B1 minus the start checkpoint over functions.
+  - It is now judged by a sign-flip permutation test: p = (1 + number of flipped means at least as extreme) / (number of flips + 1).
+  - "B1 worse" or "B1 better" is read from the sign of the mean if p ≤ 0.05; otherwise "no difference shown".
+  - Its level is exact by construction.
+- **Unchanged.** The worlds, the effect (−0.125), n = 30 and 45, and 2,000 worlds per setting. The seed is 20261215, so it differs from the first design. The preflight uses 500 flips per world; the real test will use 10,000.
+- **Rule.** The same as before: registrable at the smallest n with false readings ≤ 0.05 under the null and power ≥ 0.80 for "B1 worse" at the full effect.
+- **Command.** `python3 -I -B sim/biolm_heldout_preflight.py --run-perm results/biolm_heldout_preflight_perm_20261214.json`.
