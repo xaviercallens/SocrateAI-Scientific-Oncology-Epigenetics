@@ -35,6 +35,10 @@ MANUAL: dict[str, tuple[str, str]] = {
         "MIXED",
         "R0 Brd9 knockdown (-1.0504, exact p 0.000137) and R5 KO specificity vs Limch1-KO/Rad51d-KO (exact p 0.0143/0.0286, Cdk4 -0.7121 BH q 0.00685, Cdkn1b +0.8512) confirmed; R1-R4 not confirmed vs matched random panels (p 0.134-0.411) and Jak2 rises (+0.8017, p 0.00142)",
     ),
+    "nsclc_blood_icb_replay_20261214": (
+        "MIXED",
+        "R1 baseline 1L NSCLC immune depression (+0.5996, perm/panel p 0.0005), R2 baseline upregulation asymmetry (19,867/26,451 probes, 62.44% up, perm p 0.0099), and R3a 1LIO 10/10 longitudinal upregulation (+0.2498, perm p 0.0005, panel p 0.0040) confirmed; R3b CHTIO downregulation and R5 Table 3 longitudinal quiescence refuted; R3c/R4 not confirmed vs matched panels",
+    ),
 }
 
 _TOKEN = re.compile(r"\b(PASS|FAIL|NULL|REGISTRABLE)\b")
