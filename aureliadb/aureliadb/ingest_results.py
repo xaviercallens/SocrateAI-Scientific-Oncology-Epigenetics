@@ -43,6 +43,10 @@ MANUAL: dict[str, tuple[str, str]] = {
         "MIXED",
         "R0 siMbd2 knockdown (Mbd2 rank #1 genome-wide -1.1446 mod_q 0.00668; Plau -0.6489), R2 KCC-07 7-gene marker program (7/7 +0.9591, matched panels p 0.000500, Postn -2.759 q 0.040), R4a continuous genome-wide KCC-07 vs siMbd2 divergence (Spearman rho +0.0459), and R4b Fig. 5D 5/5 pattern confirmed; R1/R3 DEG counts/asymmetry not confirmed under conservative moderated-t",
     ),
+    "mmrd_mhci_cicb_crc_replay_20261214": (
+        "MIXED",
+        "R0 Mlh1 deletion (-0.737, exact p 0.0238), R2a MMRp Wnt surge (9/9 +2.380, exact p 0.0143, panel p 0.000500), and R3a cICB cytotoxic CD8+ surge exceeding CD4+ in B2m-KO MHC-IKO CT26 (+2.389, Cd8a +3.83/Cd8b1 +3.20 > Cd4 +1.77, exact p 0.0143, panel p 0.000500) confirmed; R1a/R1b/R2b/R3b not confirmed (R1b and R2b beat panels p<=0.004 and miss exact perm at p=0.057/0.056)",
+    ),
 }
 
 _TOKEN = re.compile(r"\b(PASS|FAIL|NULL|REGISTRABLE)\b")
