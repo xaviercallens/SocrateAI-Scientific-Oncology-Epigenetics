@@ -3273,3 +3273,21 @@ Written by a language model (Claude), before this preflight was run and before a
 - **Unchanged.** The worlds, the effect (−0.125), n = 30 and 45, and 2,000 worlds per setting. The seed is 20261215, so it differs from the first design. The preflight uses 500 flips per world; the real test will use 10,000.
 - **Rule.** The same as before: registrable at the smallest n with false readings ≤ 0.05 under the null and power ≥ 0.80 for "B1 worse" at the full effect.
 - **Command.** `python3 -I -B sim/biolm_heldout_preflight.py --run-perm results/biolm_heldout_preflight_perm_20261214.json`.
+
+## BioLM held-out evaluation, second design: preflight after the run, REGISTRABLE (2026-12-14, 18:07 UTC)
+Run once with the rule above.
+
+| n | false readings under the null | power, "B1 worse", full effect | half effect |
+|---|---|---|---|
+| 30 | 0.043 | 0.926 | 0.389 |
+| 45 | 0.033 | 0.990 | 0.560 |
+
+**Registrable at n = 30**, the smallest n that meets the rule. The test will use every held-out function left after the exclusions, about 45 in the trial build, and at least 30. With fewer than 30 functions it is not run as a test.
+
+Result in `results/biolm_heldout_preflight_perm_20261214.json`, log in `results/biolm_heldout_preflight_perm_20261214_log.txt`.
+
+**Still to do before the pre-registration.**
+- Final task list: remove duplicate functions between modules, and the functions the HiveMind session reports as seen by the start checkpoint's training.
+- The HiveMind harness gains a `--tasks-file` option.
+- The pre-registration is committed alone.
+- The owner's word for the GPU run is already given (« oui eval BioLM »).
