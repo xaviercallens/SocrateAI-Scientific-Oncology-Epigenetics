@@ -304,6 +304,7 @@ def run_analysis(
     probe_mat: np.ndarray,
     *,
     input_hashes: dict[str, str],
+    dropped_incomplete_probes: list[str] | None = None,
     n_perms: int = N_PERMS,
     n_panels: int = N_PANELS,
     n_global_perms: int = N_GLOBAL_PERMS,
@@ -529,6 +530,7 @@ def run_analysis(
         },
         "feature_counts": {
             "probes_total": int(probe_mat.shape[0]),
+            "dropped_incomplete_probes": list(dropped_incomplete_probes or []),
             "unique_single_symbol_genes": len(genes),
             "matched_panel_universe": int(len(non_target_idx)),
         },
@@ -537,7 +539,7 @@ def run_analysis(
     }
 
 
-def load_real_data(data_dir: pathlib.Path) -> tuple[list[str], dict[str, str], list[str], dict[str, tuple[str, str]], np.ndarray, dict[str, str]]:
+def load_real_data(data_dir: pathlib.Path) -> tuple[list[str], dict[str, str], list[str], dict[str, tuple[str, str]], np.ndarray, dict[str, str], list[str]]:
     hashes: dict[str, str] = {}
     paths: dict[str, pathlib.Path] = {}
     for key, (fname, exp_sha) in EXPECTED_FILES.items():
@@ -586,18 +588,23 @@ def load_real_data(data_dir: pathlib.Path) -> tuple[list[str], dict[str, str], l
                     if s and "///" not in s:
                         probe_to_sym[parts[id_i]] = s
 
-    # Expression matrix
+    # Expression matrix (drop any truncated/incomplete rows with empty numeric fields)
     probe_ids: list[str] = []
     rows: list[list[float]] = []
+    dropped: list[str] = []
     with gzip.open(paths["matrix"], "rt", encoding="utf-8", errors="replace") as f:
         r = csv.reader(f, delimiter=";")
         col_names = next(r)[1:]
+        n_cols = len(col_names)
         for row in r:
             if not row:
                 continue
+            if len(row) != n_cols + 1 or any(x.strip() == "" for x in row[1:]):
+                dropped.append(row[0])
+                continue
             probe_ids.append(row[0])
             rows.append([float(x) for x in row[1:]])
-    return probe_ids, probe_to_sym, col_names, meta, np.array(rows, dtype=np.float64), hashes
+    return probe_ids, probe_to_sym, col_names, meta, np.array(rows, dtype=np.float64), hashes, dropped
 
 
 def _make_synth(
@@ -732,8 +739,8 @@ def main(argv: list[str]) -> int:
         ap.print_help()
         return 2
 
-    p_ids, p2s, cols, meta, mat, hashes = load_real_data(pathlib.Path(args.run))
-    result = run_analysis(p_ids, p2s, cols, meta, mat, input_hashes=hashes)
+    p_ids, p2s, cols, meta, mat, hashes, dropped = load_real_data(pathlib.Path(args.run))
+    result = run_analysis(p_ids, p2s, cols, meta, mat, input_hashes=hashes, dropped_incomplete_probes=dropped)
 
     out_path = pathlib.Path(args.out)
     out_path.parent.mkdir(parents=True, exist_ok=True)
