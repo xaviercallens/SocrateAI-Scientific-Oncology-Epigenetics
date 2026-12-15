@@ -1,0 +1,28 @@
+Feedback read: REV-2026-12-14-07 — changed: opened with Feedback read line (28-1), applied IM-07 full-file numeric completeness preflight across GSE39582 (54,675 x 585, 0 bad rows), coad_silu_2022 (18,355 x 348, 0 NA rows), and TCGA-COADREAD (caught 3,024 partial-NA rows beforehand and restricted to the 17,507 complete 0-NA gene universe with 25/25 target genes having 0 NAs), asserted all five claim IDs (P1, P2, P3, P4a, P4b) and all four verdict words in --selftest (IM-03/19-15, 22/22 pass), scrubbed all host paths/identities (IM-04/15-12), tested isolated -I -B and normal imports (13-11), and tested constant-vector handling (11-2); not changed: instructions specific to ext/D packages, Lean, GPU, CellGemma, or OrgaSim-Topo do not apply to a CPU bulk survival analysis.
+
+# Loop 6 Result: Stage-Independent RFS/PFS Prognostic Value of Surviving AureliaDB/OncoGraph Signals Inside pMMR/MSS CRC (2026-12-15)
+
+*Written 2026-12-15 by a language model (Antigravity / Gemini). Not human-checked. Research only; no clinical, diagnostic, prognostic, or therapeutic claim.*
+
+- **Pre-registration**: `protocol/PMMR-CRC-RFS-PROGNOSTIC-PREREG.md` (committed as `6abc803` before the run)
+- **Script**: `sim/pmmr_crc_rfs_prognostic.py` (sha256 `d22bc2b9d115ed48deaa4acfb88b8965fbe0a74454a286bc8368755f7be317f9`, `--selftest` `22/22` pass in isolated `-I -B` and normal import modes)
+- **Raw output**: `results/pmmr_crc_rfs_prognostic_20261215_result.json`, `results/pmmr_crc_rfs_prognostic_20261215_log.txt` (`38.04 s`, `seed = 20261215`, `B_perm = B_panel = 2,000`, `p_floor = 0.000500`)
+- **Evaluated cohorts (`n = 1,135` Stage I–IV pMMR/MSS/non-CMS1 primary CRCs, `365` relapse/progression events, `2` platforms)**:
+  - **France CIT Microarray (`GSE39582`, `GPL570`)**: `431` pMMR Stage I–IV colon cancers, `157` RFS events (`20,848` genes; stage-only Harrell `C = 0.682`).
+  - **USA/International TCGA-COADREAD Bulk RNA-seq (`coadread_tcga_pan_can_atlas_2018`)**: `438` MSS (`MANTIS < 0.4` or non-MSI subtype) Stage I–IV CRCs, `118` PFS events (`17,496` unique 0-NA genes; stage-only `C = 0.690`).
+  - **Netherlands Sidra-LUMC AC-ICAM Bulk RNA-seq (`coad_silu_2022`)**: `266` non-CMS1 & `TMB < 10` Stage I–IV colon cancers, `90` PFS events (`18,350` unique genes; stage-only `C = 0.767`).
+
+## Summary of Pre-Registered Verdicts (`P1`, `P2`, `P3`, `P4a`, `P4b`)
+
+| ID | Stage-Adjusted Predictor (per +1 SD) | GSE39582 France (`n=431, 157 ev`) | TCGA-COADREAD (`n=438, 118 ev`) | Sidra-LUMC NL (`n=266, 90 ev`) | Verdict |
+|---|---|---|---|---|---|
+| **P1** | `CYT_8` (protective) | `HR 0.881` (`0.747–1.039`, `z=-1.50`, `ΔC +0.014`, `p_perm=0.081`, `p_panel=0.113`) fail | `HR 0.875` (`0.728–1.052`, `z=-1.42`, `ΔC +0.009`, `p_perm=0.090`, `p_panel=0.016`) fail | `HR 0.806` (`0.655–0.992`, `z=-2.04`, `LRT p=0.046`, `ΔC +0.013`, `p_perm=0.030`, `p_panel=0.081`) fail | **NOT CONFIRMED** |
+| **P2** | `WNT_9` (two-sided) | `HR 0.891` (`z=-1.40`, `p_perm=0.183`, `p_panel=0.232`) fail | `HR 0.978` (`z=-0.22`, `p_perm=0.830`, `p_panel=0.809`) fail | `HR 1.079` (`z=+0.70`, `p_perm=0.485`, `p_panel=0.472`) fail | **NOT CONFIRMED** |
+| **P3** | `S_cross = z(CYT_8) − z(WNT_9)` (protective) | `HR 0.978` (`z=-0.27`, `ΔC +0.002`, `p_perm=0.481`, `p_panel=0.359`) fail | `HR 0.905` (`z=-1.03`, `ΔC +0.002`, `p_perm=0.203`, `p_panel=0.082`) fail | `HR 0.795` (`z=-1.96`, `LRT p=0.047`, `ΔC +0.010`, `p_perm=0.042`, `p_panel=0.071`) fail | **NOT CONFIRMED** |
+| **P4a** | `STROMA_6` (`POSTN/FAP/COL1A1/COL3A1/FN1/VIM`, adverse) | `HR 1.081` (`z=+0.96`, `p_perm=0.146`, `p_panel=0.117`) fail | `HR 1.055` (`z=+0.58`, `p_perm=0.264`, `p_panel=0.206`) fail | `HR 0.940` (`z=-0.64`, `p_perm=0.767`, `p_panel=0.861`) fail | **NOT CONFIRMED** |
+| **P4b** | `CYT_8` adjusted for **Stage + `STROMA_6`** (protective) | `HR 0.877` (`0.744–1.034`, `z=-1.57`, `p_perm=0.075`, `p_panel=0.077`) fail | `HR 0.847` (`0.698–1.029`, `z=-1.68`, `p_perm=0.053`, `p_panel=0.025`) fail | `HR 0.800` (`0.651–0.984`, `z=-2.12`, `LRT p=0.039`, `p_perm=0.030`, `p_panel=0.080`) fail | **NOT CONFIRMED** |
+
+## Descriptive Secondary Readouts & Honest Scientific Takeaways
+1. **Why a great classifier (`S_cross`, Loop 5 AUROC `0.861–0.916`) is not automatically a pMMR prognostic score (`P3 NOT CONFIRMED`)**: In France `GSE39582`, `WNT_9` leans slightly *protective* inside pMMR (`HR 0.891`, consistent with favorable canonical-Wnt CMS2), so subtracting `WNT_9` from `CYT_8` cancels `CYT_8`'s protective trend (`HR 0.978`, `ΔC +0.0017`). Furthermore, in Sidra-LUMC (`coad_silu_2022`), the top quartile of `S_cross` non-CMS1 tumors (`n = 67`) is depleted of `CMS2` (`10/67` vs `66/199`) and enriched in `CMS4` (`21/67`) and `mixed` (`22/67`).
+2. **Modest, directionally consistent `CYT_8` protection (`P1` / `P4b`) falls short of per-cohort dual-null bars**: Across all three independent cohorts, `CYT_8` shows a protective direction (`HR 0.806–0.881`), and adjusting for `STROMA_6` nudges `CYT_8` slightly stronger in **all three** cohorts (`HR 0.877` FR, `0.847` TCGA, `0.800` NL; GSE39582 further adjusted for sidedness + adjuvant chemo + stroma gives `HR 0.885`, `z = -1.47`; OS shows `HR 1.007` FR, `0.917` TCGA, `0.872` NL). *(Post-hoc descriptive note, not registered: inverse-variance pooling across all `1,135` patients gives `HR ~ 0.848` for `P4b`, showing single cohorts of `90–157` events are underpowered for a modest ~15% per-SD hazard reduction.)*
+3. **Value of the matched-random-panel control**: In Sidra-LUMC, `CYT_8` reached conventional `LRT p = 0.039` (`P4b`, `p_perm = 0.030`), yet `2,000` expression-matched random 8-gene panels had a shifted null mean (`z = -0.587`, `p_panel = 0.080`), preventing an overclaimed single-cohort positive.
