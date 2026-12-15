@@ -89,3 +89,20 @@ Pour dépasser la validation sur un contraste biologique déjà bien connu (dMMR
   2. **Pierre Laurent-Puig (Paris, cohorte CIT `GSE39582`)** et **Franck Pagès / Jérôme Galon (INSERM Paris, Immunoscore)** sur la Loop 5 et la conception de la Loop 6 (pMMR « chauds » et survie `RFS`).
   3. **Benjamin Haibe-Kains (UHN Toronto)** sur la méthodologie d'audit pré-enregistré, les parts nulles aléatoires et le contrôle anti-fuite d'`OncoGraph`.
 - Intégrer leurs retours critiques (facteurs de confusion manquants, cohortes prioritaires, seuils cliniquement pertinents) directement dans le protocole pré-enregistré de la Loop 6.
+
+---
+
+## 6. Mise à jour empirique (2026-12-15) : Résultats des Loops 6 et 7 (Pistes A et B exécutées)
+
+Les deux pistes prioritaires ci-dessus ont été pré-enregistrées et exécutées immédiatement après la Loop 5 :
+
+- **Loop 6 — Piste A (`pMMR/MSS` & survie `RFS`/`PFS`, `n = 1 135` patients stades I–IV, `365` événements sur `GSE39582`, `TCGA-COADREAD`, `Sidra-LUMC AC-ICAM`) :**
+  - **Verdict honnête : `0/5` hypothèses confirmées (`P1`, `P2`, `P3`, `P4a`, `P4b` toutes `NOT CONFIRMED`, enregistré `NULL` dans AureliaDB `R_PMMR_CRC_RFS_PROGNOSTIC_20261215`).**
+  - `CYT_8` conserve une tendance protectrice cohérente dans les 3 pays (`HR 0,881 / 0,875 / 0,806`, renforcée partout après ajustement `STROMA_6` : `HR 0,877 / 0,847 / 0,800`), mais trop modeste (`ΔC ≈ +0,009 à +0,014` au-dessus du stade) pour passer simultanément `p_perm < 0,05` et `p_panel < 0,05` au sein de cohortes individuelles. Surtout, `S_cross` s'annule en France (`HR = 0,978`) car `WNT_9` tend à être protecteur (`HR = 0,891`) dans les pMMR français.
+- **Loop 7 — Piste B (Transfert inter-plateformes `Microarray GPL570 → Bulk RNA-seq & Protéomique MS` + contrôle `STROMA_6`/`CMS4`, `n = 1 010` RNA-seq + `95` protéomique MS) :**
+  - **Verdict : `4/5` hypothèses `CONFIRMED` (`X1`, `X2`, `X3`, `X5`) et `1/5` `NOT CONFIRMED` (`X4`), intégré dans AureliaDB `R_CRC_RNASEQ_CROSSPLATFORM_STROMA_20261215` et OncoGraph.**
+  - **`X1` CONFIRMED (2/2) :** le modèle figé de la puce française `GSE39582` transfère tel quel en RNA-seq sur **TCGA-COADREAD (`n = 557`, `S_cross 0,848`, L2 figé `0,879`, part nulle `2,8 %`)** et **CPTAC-COAD (`n = 105`, `S_cross 0,868`, L2 figé `0,996`, part nulle `-7,3 %`)**.
+  - **`X2` CONFIRMED (2/2) :** après résidualisation non supervisée sur `STROMA_6`, `S_cross` reste à **`0,847` (TCGA)** et **`0,854` (CPTAC)** (`+0,23 à +0,24` au-dessus de `STROMA_6` seul) et fonctionne séparément dans les strates stroma-hautes (`0,896 / 0,876`) et stroma-basses (`0,773 / 0,838`).
+  - **`X3` CONFIRMED (Sidra-LUMC `n = 348`) :** sépare nettement la vraie immunité **`CMS1` de `CMS2` (`0,889` / L2 figé `0,986`) et du stroma mésenchymateux `CMS4` (`0,827` / L2 figé `0,888`)**, alors que `STROMA_6` est fortement plus haut en `CMS4` (`+0,59 z`).
+  - **`X4` NOT CONFIRMED (CPTAC Protéomique MS `n = 95`) :** la concordance ARN–Protéine pour `STROMA_6` passe (`X4a` : Spearman `+0,550`, `FAP +0,756`, `POSTN +0,648`, `p_panel = 0,011`), mais la protéomique DDA non ciblée échoue sur les récepteurs T rares (`CD8A`/`CD3E` `AUROC 0,474`, `X4b` FAIL) à cause des valeurs manquantes techniques par lot TMT.
+  - **`X5` CONFIRMED (TCGA `B2M`-bas) :** les MSI-H du quartile bas de `B2M` (`n = 22`) gardent un `CYT_8` nettement positif (`+0,633`, `8/8` gènes, `p_panel = 0,0005`), à la moitié de l'amplitude des `B2M`-hauts (`+1,267`), unifiant l'atténuation partielle vue en Loop 5.
