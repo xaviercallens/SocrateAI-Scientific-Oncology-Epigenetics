@@ -47,6 +47,10 @@ MANUAL: dict[str, tuple[str, str]] = {
         "MIXED",
         "R0 Mlh1 deletion (-0.737, exact p 0.0238), R2a MMRp Wnt surge (9/9 +2.380, exact p 0.0143, panel p 0.000500), and R3a cICB cytotoxic CD8+ surge exceeding CD4+ in B2m-KO MHC-IKO CT26 (+2.389, Cd8a +3.83/Cd8b1 +3.20 > Cd4 +1.77, exact p 0.0143, panel p 0.000500) confirmed; R1a/R1b/R2b/R3b not confirmed (R1b and R2b beat panels p<=0.004 and miss exact perm at p=0.057/0.056)",
     ),
+    "cross_cohort_crc_wnt_cyt_transfer_20261215": (
+        "MIXED",
+        "Cross-cohort synthesis of surviving AureliaDB/OncoGraph signals from Loops 1, 2, and 4 across 3 independent European human CRC cohorts (GSE39582 n=519, GSE13294 n=155, GSE18088 n=53; 727 primary tumours): H1 WNT_9 (+0.570/+0.957/+0.491), H2 CYT_8 (+0.450/+0.870/+0.410), and H4 zero-refit S_cross AUROC (0.861/0.905/0.895, negative matched-null shares -16.6% to -3.5%, 4/4 frozen L2 transfers 0.891-0.916, survives proximal/distal sidedness) CONFIRMED 3/3; H3 continuous Wnt-CD8 coupling (2/3, non-negative inside pMMR), H5 BRD9->CDK4/CDKN1B bulk co-expression (0/3), and H6 untreated B2M-low dMMR persistence (1/2, drops to +0.077 in GSE39582) NOT CONFIRMED",
+    ),
 }
 
 _TOKEN = re.compile(r"\b(PASS|FAIL|NULL|REGISTRABLE)\b")
@@ -81,6 +85,8 @@ def _tags(stem: str) -> tuple[list[str], list[str]]:
         return ["bulk RNA-seq"], ["article replay"]
     if s.startswith("nsclc_blood_icb"):
         return ["blood microarray"], ["article replay"]
+    if s.startswith("cross_cohort_"):
+        return ["tissue microarray"], ["cross-cohort synthesis"]
     if s.startswith("ext_"):
         return ["external data audit"], ["data collection or audit package"]
     return ["unspecified"], ["unspecified"]
