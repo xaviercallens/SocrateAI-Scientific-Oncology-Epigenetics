@@ -51,6 +51,10 @@ MANUAL: dict[str, tuple[str, str]] = {
         "MIXED",
         "Cross-cohort synthesis of surviving AureliaDB/OncoGraph signals from Loops 1, 2, and 4 across 3 independent European human CRC cohorts (GSE39582 n=519, GSE13294 n=155, GSE18088 n=53; 727 primary tumours): H1 WNT_9 (+0.570/+0.957/+0.491), H2 CYT_8 (+0.450/+0.870/+0.410), and H4 zero-refit S_cross AUROC (0.861/0.905/0.895, negative matched-null shares -16.6% to -3.5%, 4/4 frozen L2 transfers 0.891-0.916, survives proximal/distal sidedness) CONFIRMED 3/3; H3 continuous Wnt-CD8 coupling (2/3, non-negative inside pMMR), H5 BRD9->CDK4/CDKN1B bulk co-expression (0/3), and H6 untreated B2M-low dMMR persistence (1/2, drops to +0.077 in GSE39582) NOT CONFIRMED",
     ),
+    "pmmr_crc_rfs_prognostic_20261215": (
+        "NULL",
+        "Stage-adjusted RFS/PFS prognosis inside Stage I-IV pMMR/MSS/non-CMS1 CRC across 3 independent cohorts (GSE39582 n=431, TCGA-COADREAD n=438, Sidra-LUMC AC-ICAM n=266; 1,135 patients, 365 events): all 5 pre-registered hypotheses (P1 CYT_8, P2 WNT_9, P3 S_cross, P4a STROMA_6, P4b CYT_8 adj Stage+STROMA_6) NOT CONFIRMED under per-cohort dual-null bars; CYT_8 shows modest protective direction (HR 0.806-0.881; 0.800-0.877 after STROMA_6 adj) but fails simultaneous p_perm<0.05 and p_panel<0.05 in individual cohorts, while S_cross cancels in GSE39582 (HR 0.978)",
+    ),
 }
 
 _TOKEN = re.compile(r"\b(PASS|FAIL|NULL|REGISTRABLE)\b")
@@ -87,6 +91,8 @@ def _tags(stem: str) -> tuple[list[str], list[str]]:
         return ["blood microarray"], ["article replay"]
     if s.startswith("cross_cohort_"):
         return ["tissue microarray"], ["cross-cohort synthesis"]
+    if s.startswith("pmmr_crc_"):
+        return ["tissue microarray + bulk RNA-seq"], ["cross-cohort prognosis"]
     if s.startswith("ext_"):
         return ["external data audit"], ["data collection or audit package"]
     return ["unspecified"], ["unspecified"]
