@@ -67,6 +67,10 @@ MANUAL: dict[str, tuple[str, str]] = {
         "MIXED",
         "Single-cell compartment dissection across 107,394 cells (GSE132465 SMC Korea, GSE144735 KUL3 Belgium, GSE120575 melanoma CD45+ ICB): SC3 CONFIRMED (pure malignant epithelial B2M vs pure CD8+ T-cell CYT_8 rho=+0.427, p_perm 0.0205, p_panel_2000 0.0150, deconvolving ~40% bulk immune-mixing inflation from rho=+0.728); SC1b compartment localization STRONG PASS 3/3 (CYT_8 +0.918, STROMA_6 +1.548, LICENSE_4 +0.478, all p=0.0005) while SC1 overall NOT CONFIRMED strictly on SC1a paired Tumor-Normal WNT_9 (+0.1401 vs +0.15 cutoff despite 9/9 up in both countries, p=0.0005); SC2 pure epithelial test rules out bulk masking for Loop 1 BRD9->CDK4/CDKN1B (rho(BRD9,CDK4)=-0.567, D_BRD9=-0.577 across 28 tumors); SC4 GSE120575 raw CD45+ ICB AUROC REFUTED (0.131/0.133) with matched-panel null (0.211-0.253) exposing global library detection-rate shift (11.7% vs 14.7%), while paired Pre->Post CD45+ LICENSE_4 surges +0.591 (p_panel 0.0010)",
     ),
+    "clinical_pooled_crc_pancancer_20261216": (
+        "MIXED",
+        "Full clinical/mutation-adjusted pooled meta-analysis & pan-cancer extension across 3,071 patients in 4 cancers: C1 CONFIRMED in pooled pMMR/MSS CRC (n=1,135, 365 ev, adj Stage+Age+Sex+Sidedness+Chemo+KRAS+BRAF+TP53+STROMA_6: CYT_8 HR_FE=HR_RE=0.829, I2=0%, p_perm=0.002, p_panel=0.0005, strengthening monotonically vs Stage-only 0.855); C2a CONFIRMED (CRC LICENSE_4 HR_FE=0.844, p_panel=0.0125); C3a CONFIRMED (pan-cancer LUAD/BRCA/SKCM n=1,936 OS CYT_8 HR_FE=0.761, p_panel=0.0135, passes BRCA 0.728 & SKCM 0.669); C3b CONFIRMED with zero heterogeneity (pan-cancer LICENSE_4 OS HR_FE=HR_RE=0.720, I2=0%, p_panel=0.0015, passing 3/3 organs individually on BOTH OS and PFS: LUAD 0.756, BRCA 0.760, SKCM 0.662; 4-cancer grand OS HR 0.792 p=2.3e-10); C2b/C4 STROMA_6 NOT CONFIRMED universally (CRC 1.071, pan-can 1.092) yet specifically adverse in Breast Cancer (TCGA-BRCA OS HR 1.220 p_panel=0.028, PFS 1.243 p_panel=0.017)",
+    ),
 }
 
 _TOKEN = re.compile(r"\b(PASS|FAIL|NULL|REGISTRABLE)\b")
@@ -111,6 +115,8 @@ def _tags(stem: str) -> tuple[list[str], list[str]]:
         return ["bulk RNA-seq (ICB clinical)"], ["treated-patient immunotherapy"]
     if s.startswith("singlecell_"):
         return ["scRNA-seq (human patient compartments)"], ["single-cell compartment dissection"]
+    if s.startswith("clinical_pooled_"):
+        return ["microarray + bulk RNA-seq + somatic MAF"], ["pooled clinical & pan-cancer survival"]
     if s.startswith("ext_"):
         return ["external data audit"], ["data collection or audit package"]
     return ["unspecified"], ["unspecified"]
