@@ -59,6 +59,10 @@ MANUAL: dict[str, tuple[str, str]] = {
         "MIXED",
         "Cross-platform Microarray (GSE39582) to Bulk RNA-seq & MS Proteomics transfer + STROMA_6/CMS4 control across 1,010 RNA-seq and 95 MS proteomics CRCs: X1 RNA-seq transfer CONFIRMED 2/2 (TCGA S_cross 0.848 / frozen L2 0.879; CPTAC 0.868 / frozen L2 0.996), X2 STROMA_6 residualization CONFIRMED 2/2 (TCGA 0.847, CPTAC 0.854; works in stroma-high and stroma-low strata), X3 Sidra-LUMC CMS1 vs CMS2 (0.889/0.986) and CMS1 vs stromal CMS4 (0.827/0.888) CONFIRMED, X5 TCGA B2M-low MSI-H persistence (+0.633, 8/8 genes, p_panel 0.0005) CONFIRMED; X4 CPTAC MS proteomics NOT CONFIRMED (X4a STROMA_6 RNA-protein +0.550 PASS, X4b sparse DDA CD8A/CD3E 0.474 FAIL)",
     ),
+    "icb_treated_b2m_cd40_response_20261216": (
+        "MIXED",
+        "Human ICB-treated evaluation across 4 cohorts (mel_dfci_2019 n=121, GSE91061 n=109 paired Pre/On, GSE176307 urothelial n=88, GSE179351 MSS CRC/PDAC cICB n=54): I2b CONFIRMED (GSE91061 paired LICENSE_4 +0.286 p_panel 0.002 and On-treatment CYT_8+LICENSE_4 AUROC 0.716 > Pre 0.659, p_panel 0.0015), and I3a B2M-low melanoma paired surge PASS (CYT_8 +0.951 8/8, LICENSE_4 +0.767 4/4, both p_panel 0.0005); I1a/I1b pre-treatment RECIST (0/3), I2a/I3 overall (MSS CRC cICB LICENSE_4 drops -0.733; pre-tx B2M-low AUROC 0.456), and I4a OS (passes GSE176307 HR 0.666, misses mel_dfci OS HR 0.833; PFS passes both) NOT CONFIRMED; I4b STROMA_6 adverse OS under ICB REFUTED (HR 0.820/0.967)",
+    ),
 }
 
 _TOKEN = re.compile(r"\b(PASS|FAIL|NULL|REGISTRABLE)\b")
@@ -99,6 +103,8 @@ def _tags(stem: str) -> tuple[list[str], list[str]]:
         return ["tissue microarray + bulk RNA-seq"], ["cross-cohort prognosis"]
     if s.startswith("crc_rnaseq_"):
         return ["bulk RNA-seq + MS proteomics"], ["cross-platform transfer"]
+    if s.startswith("icb_treated_"):
+        return ["bulk RNA-seq (ICB clinical)"], ["treated-patient immunotherapy"]
     if s.startswith("ext_"):
         return ["external data audit"], ["data collection or audit package"]
     return ["unspecified"], ["unspecified"]
