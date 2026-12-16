@@ -63,6 +63,10 @@ MANUAL: dict[str, tuple[str, str]] = {
         "MIXED",
         "Human ICB-treated evaluation across 4 cohorts (mel_dfci_2019 n=121, GSE91061 n=109 paired Pre/On, GSE176307 urothelial n=88, GSE179351 MSS CRC/PDAC cICB n=54): I2b CONFIRMED (GSE91061 paired LICENSE_4 +0.286 p_panel 0.002 and On-treatment CYT_8+LICENSE_4 AUROC 0.716 > Pre 0.659, p_panel 0.0015), and I3a B2M-low melanoma paired surge PASS (CYT_8 +0.951 8/8, LICENSE_4 +0.767 4/4, both p_panel 0.0005); I1a/I1b pre-treatment RECIST (0/3), I2a/I3 overall (MSS CRC cICB LICENSE_4 drops -0.733; pre-tx B2M-low AUROC 0.456), and I4a OS (passes GSE176307 HR 0.666, misses mel_dfci OS HR 0.833; PFS passes both) NOT CONFIRMED; I4b STROMA_6 adverse OS under ICB REFUTED (HR 0.820/0.967)",
     ),
+    "singlecell_crc_icb_compartments_20261216": (
+        "MIXED",
+        "Single-cell compartment dissection across 107,394 cells (GSE132465 SMC Korea, GSE144735 KUL3 Belgium, GSE120575 melanoma CD45+ ICB): SC3 CONFIRMED (pure malignant epithelial B2M vs pure CD8+ T-cell CYT_8 rho=+0.427, p_perm 0.0205, p_panel_2000 0.0150, deconvolving ~40% bulk immune-mixing inflation from rho=+0.728); SC1b compartment localization STRONG PASS 3/3 (CYT_8 +0.918, STROMA_6 +1.548, LICENSE_4 +0.478, all p=0.0005) while SC1 overall NOT CONFIRMED strictly on SC1a paired Tumor-Normal WNT_9 (+0.1401 vs +0.15 cutoff despite 9/9 up in both countries, p=0.0005); SC2 pure epithelial test rules out bulk masking for Loop 1 BRD9->CDK4/CDKN1B (rho(BRD9,CDK4)=-0.567, D_BRD9=-0.577 across 28 tumors); SC4 GSE120575 raw CD45+ ICB AUROC REFUTED (0.131/0.133) with matched-panel null (0.211-0.253) exposing global library detection-rate shift (11.7% vs 14.7%), while paired Pre->Post CD45+ LICENSE_4 surges +0.591 (p_panel 0.0010)",
+    ),
 }
 
 _TOKEN = re.compile(r"\b(PASS|FAIL|NULL|REGISTRABLE)\b")
@@ -105,6 +109,8 @@ def _tags(stem: str) -> tuple[list[str], list[str]]:
         return ["bulk RNA-seq + MS proteomics"], ["cross-platform transfer"]
     if s.startswith("icb_treated_"):
         return ["bulk RNA-seq (ICB clinical)"], ["treated-patient immunotherapy"]
+    if s.startswith("singlecell_"):
+        return ["scRNA-seq (human patient compartments)"], ["single-cell compartment dissection"]
     if s.startswith("ext_"):
         return ["external data audit"], ["data collection or audit package"]
     return ["unspecified"], ["unspecified"]
