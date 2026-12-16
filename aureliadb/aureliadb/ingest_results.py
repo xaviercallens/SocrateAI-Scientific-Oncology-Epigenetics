@@ -31,6 +31,34 @@ MANUAL: dict[str, tuple[str, str]] = {
     "nrts_replay_20261213": ("RECOVERY", "published counts reproduced exactly; signature specific against matched random panels"),
     "d234_p1_third_cancer_20261213": ("FALSIFIED", "registered FAIL on TCGA breast: difference 0.000, matched panel null p 0.70"),
     "decode_length_diagnostic_20261213": ("NULL", "diagnostic: the token limit and early stop are not the cause of the CD4 failure"),
+    "brd9_crc_dual_axis_replay_20261214": (
+        "MIXED",
+        "R0 Brd9 knockdown (-1.0504, exact p 0.000137) and R5 KO specificity vs Limch1-KO/Rad51d-KO (exact p 0.0143/0.0286, Cdk4 -0.7121 BH q 0.00685, Cdkn1b +0.8512) confirmed; R1-R4 not confirmed vs matched random panels (p 0.134-0.411) and Jak2 rises (+0.8017, p 0.00142)",
+    ),
+    "nsclc_blood_icb_replay_20261214": (
+        "MIXED",
+        "R1 baseline 1L NSCLC immune depression (+0.5996, perm/panel p 0.0005), R2 baseline upregulation asymmetry (19,867/26,451 probes, 62.44% up, perm p 0.0099), and R3a 1LIO 10/10 longitudinal upregulation (+0.2498, perm p 0.0005, panel p 0.0040) confirmed; R3b CHTIO downregulation and R5 Table 3 longitudinal quiescence refuted; R3c/R4 not confirmed vs matched panels",
+    ),
+    "mbd2_kcc07_breast_replay_20261214": (
+        "MIXED",
+        "R0 siMbd2 knockdown (Mbd2 rank #1 genome-wide -1.1446 mod_q 0.00668; Plau -0.6489), R2 KCC-07 7-gene marker program (7/7 +0.9591, matched panels p 0.000500, Postn -2.759 q 0.040), R4a continuous genome-wide KCC-07 vs siMbd2 divergence (Spearman rho +0.0459), and R4b Fig. 5D 5/5 pattern confirmed; R1/R3 DEG counts/asymmetry not confirmed under conservative moderated-t",
+    ),
+    "mmrd_mhci_cicb_crc_replay_20261214": (
+        "MIXED",
+        "R0 Mlh1 deletion (-0.737, exact p 0.0238), R2a MMRp Wnt surge (9/9 +2.380, exact p 0.0143, panel p 0.000500), and R3a cICB cytotoxic CD8+ surge exceeding CD4+ in B2m-KO MHC-IKO CT26 (+2.389, Cd8a +3.83/Cd8b1 +3.20 > Cd4 +1.77, exact p 0.0143, panel p 0.000500) confirmed; R1a/R1b/R2b/R3b not confirmed (R1b and R2b beat panels p<=0.004 and miss exact perm at p=0.057/0.056)",
+    ),
+    "cross_cohort_crc_wnt_cyt_transfer_20261215": (
+        "MIXED",
+        "Cross-cohort synthesis of surviving AureliaDB/OncoGraph signals from Loops 1, 2, and 4 across 3 independent European human CRC cohorts (GSE39582 n=519, GSE13294 n=155, GSE18088 n=53; 727 primary tumours): H1 WNT_9 (+0.570/+0.957/+0.491), H2 CYT_8 (+0.450/+0.870/+0.410), and H4 zero-refit S_cross AUROC (0.861/0.905/0.895, negative matched-null shares -16.6% to -3.5%, 4/4 frozen L2 transfers 0.891-0.916, survives proximal/distal sidedness) CONFIRMED 3/3; H3 continuous Wnt-CD8 coupling (2/3, non-negative inside pMMR), H5 BRD9->CDK4/CDKN1B bulk co-expression (0/3), and H6 untreated B2M-low dMMR persistence (1/2, drops to +0.077 in GSE39582) NOT CONFIRMED",
+    ),
+    "pmmr_crc_rfs_prognostic_20261215": (
+        "NULL",
+        "Stage-adjusted RFS/PFS prognosis inside Stage I-IV pMMR/MSS/non-CMS1 CRC across 3 independent cohorts (GSE39582 n=431, TCGA-COADREAD n=438, Sidra-LUMC AC-ICAM n=266; 1,135 patients, 365 events): all 5 pre-registered hypotheses (P1 CYT_8, P2 WNT_9, P3 S_cross, P4a STROMA_6, P4b CYT_8 adj Stage+STROMA_6) NOT CONFIRMED under per-cohort dual-null bars; CYT_8 shows modest protective direction (HR 0.806-0.881; 0.800-0.877 after STROMA_6 adj) but fails simultaneous p_perm<0.05 and p_panel<0.05 in individual cohorts, while S_cross cancels in GSE39582 (HR 0.978)",
+    ),
+    "crc_rnaseq_crossplatform_stroma_20261215": (
+        "MIXED",
+        "Cross-platform Microarray (GSE39582) to Bulk RNA-seq & MS Proteomics transfer + STROMA_6/CMS4 control across 1,010 RNA-seq and 95 MS proteomics CRCs: X1 RNA-seq transfer CONFIRMED 2/2 (TCGA S_cross 0.848 / frozen L2 0.879; CPTAC 0.868 / frozen L2 0.996), X2 STROMA_6 residualization CONFIRMED 2/2 (TCGA 0.847, CPTAC 0.854; works in stroma-high and stroma-low strata), X3 Sidra-LUMC CMS1 vs CMS2 (0.889/0.986) and CMS1 vs stromal CMS4 (0.827/0.888) CONFIRMED, X5 TCGA B2M-low MSI-H persistence (+0.633, 8/8 genes, p_panel 0.0005) CONFIRMED; X4 CPTAC MS proteomics NOT CONFIRMED (X4a STROMA_6 RNA-protein +0.550 PASS, X4b sparse DDA CD8A/CD3E 0.474 FAIL)",
+    ),
 }
 
 _TOKEN = re.compile(r"\b(PASS|FAIL|NULL|REGISTRABLE)\b")
@@ -61,8 +89,16 @@ def _tags(stem: str) -> tuple[list[str], list[str]]:
         return ["somatic mutations"], ["OrgaGemma"]
     if s.startswith(("d234", "orgasim", "random_panel")):
         return ["somatic mutations"], ["co-mutation graph curvature"]
-    if s.startswith(("mait", "nrts")):
+    if s.startswith(("mait", "nrts", "brd9_", "mbd2_", "mmrd_")):
         return ["bulk RNA-seq"], ["article replay"]
+    if s.startswith("nsclc_blood_icb"):
+        return ["blood microarray"], ["article replay"]
+    if s.startswith("cross_cohort_"):
+        return ["tissue microarray"], ["cross-cohort synthesis"]
+    if s.startswith("pmmr_crc_"):
+        return ["tissue microarray + bulk RNA-seq"], ["cross-cohort prognosis"]
+    if s.startswith("crc_rnaseq_"):
+        return ["bulk RNA-seq + MS proteomics"], ["cross-platform transfer"]
     if s.startswith("ext_"):
         return ["external data audit"], ["data collection or audit package"]
     return ["unspecified"], ["unspecified"]
