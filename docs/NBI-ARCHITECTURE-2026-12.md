@@ -189,3 +189,45 @@ Chaque nouvelle itération (article récent, cohorte publique, nouvelle version 
 2. **Mise à jour `NBI-1` (2026-12-17, après fusions) :** `Oncology#490` (`d09475c`), `Oncology#491` (`e0c876f`), `Oncology#492` (`f75836d`), `AgoraSwarmHermes#11` (`8097d6b`) et `HiveMind#1183` (`2295a2f5`) sont toutes **fusionnées**. `AureliaDB` compte **`348`** expériences (`201` NULL, `57` FORMAL_PROOF, `35` MIXED, `30` FALSIFIED, `13` POSITIVE, `9` PROPOSAL_UNRUN, `3` RECOVERY). `NBI-BENCH-REGISTRY.psv` passe à **`29` cases** (`26` SHA-256 vérifiés, boucles 8–10 intégrées). La liste des `168` tâches Lean 4 ([`JEPA-LEANLM-HELDOUT-LIST-2026-12-17.md`](../protocol/JEPA-LEANLM-HELDOUT-LIST-2026-12-17.md)) et le pré-enregistrement ([`JEPA-LEANLM-ONCOLOGY-BENCH-PREREG.md`](../protocol/JEPA-LEANLM-ONCOLOGY-BENCH-PREREG.md), `test_ext n = 41`) sont publiés. Restent à exécuter sur matériel cible : la file T4 `JEPA-BioLM` B2 et le premier banc CPU `JEPA-LeanLM`.
 3. **Nœuds modèles/versions dans `OncoGraph` : fait** → `7` nœuds `onco:NBI_Architecture` / `onco:Model_*` + `27` arêtes ajoutés (`498` concepts, `1 191` arêtes, `0` erreur/avertissement).
 4. **Exécution `lake env lean` locale** : la chaîne Lean 4 (`elan`/`lake`) n'est pas installée sur cette VM CPU ; `sim/jepa_leanlm_bridge.py` réalise l'audit statique Tri-Axial, le *statement-lock* SHA-256 et le contrôle de sortie `#print axioms`, mais ne se substitue jamais à une compilation réelle du noyau Lean 4.
+
+---
+
+## 10. Intégration du socle Lean 4, du solveur CVODE et des couches métier `layers/` (2026-12-17)
+
+*Addendum ajouté le 2026-12-17 (PR empilée sur `PR #493`). **Non relu par un humain.** Recherche uniquement.*
+
+### 10.1 Distinction explicite des trois axes de couches
+
+Pour éviter toute confusion de vocabulaire, NBI sépare explicitement trois axes orthogonaux :
+
+| Axe | Valeurs | Rôle | Exemples |
+|---|---|---|---|
+| **Plans NBI** | `A`, `B`, `C` | Séparation épistémique modèles biologiques vs symbolique/preuve vs outils d'ingénierie | `A`: `CellGemma`/`CVODE` ; `B`: `OncoGraph`/`Lean`/`layers/` ; `C`: `JEPA-BioLM`/`JEPA-LeanLM` |
+| **Couches épistémiques Socrate** | `C0`–`C6` | Chaîne méthodologique de preuve ([`FRAMEWORK-SOCRATE-2026-12.md`](FRAMEWORK-SOCRATE-2026-12.md)) | `C0` données, `C1` protocole, `C2`–`C4` modèles, `C5` preuve formelle, `C6` mémoire/verdict |
+| **Couches métier `layers/`** | `L1`–`L6` + `intake` | Taxonomie de **`261` cases** thématiques en oncologie ([`layers/STATUS.md`](../layers/STATUS.md)) | `L1` biologie (`19`), `L2` organes (`41`), `L3` traitements (`46`), `L4` biomarqueurs (`45`), `L5` risque (`44`), `L6` prévention (`52`), `intake` (`14`) |
+
+### 10.2 Couverture réelle des journaux de porte Lean 4 (`results/lean_gate_*.txt`)
+
+L'audit mécanique `audit_lean_gate_logs` dans [`sim/nbi_architecture.py`](../sim/nbi_architecture.py) vérifie les **`21` fichiers** `results/lean_gate_*.txt` contre les **`19` fichiers** `lean/**/*.lean` (**empreinte SHA-256 exacte** sur disque ; aucune compilation `lake` exécutée localement sur cette VM) :
+
+- **`16` journaux `ESTABLISHED`** (producteur `v4.34.1` + examinateur `v4.34.0-rc2`, contrôles `1` positif + `3` négatifs `N1 sorry` / `N2 axiom` / `N3 no axioms line`), mais seulement **`10` fichiers `.lean` distincts** correspondent au **SHA-256 actuel sur disque** : `DualModel`, `MethylationHistone`, `MethylationNecessity`, `MethylationRegion`, `MethylationSwitch`, `MethylationThreshold`, `NetworkModel`, `ToySwitch`, `TopoStability_v2`, `TopoStability_v3`.
+- **`1` fichier à journal `ESTABLISHED` périmé (`stale`)** : `lean/VerdictArithmetic.lean` (les `6` journaux `v1`–`v6` portent `ESTABLISHED`, mais `v6` enregistre le SHA-256 `65552577bb…` alors que le fichier sur disque vaut `0bbb53c3f1…` → nécessite une re-porte `v7` sous `lake`). Le générateur Python [`sim/verdict_lean.py`](../sim/verdict_lean.py) passe `--selftest` **`9/9`** en direct.
+- **`1` fichier historique `NOT ESTABLISHED`** : `lean/TopoStability.lean` (`lean_gate_log.txt` + `lean_gate_diagnostic.txt`), remplacé par `_v2` et `_v3`.
+- **`3` journaux `NOT ESTABLISHED` et `1` `UNINFORMATIVE` conservés honnêtement** (runs 1 historiques).
+- **`7` fichiers `.lean` sans aucun journal `results/lean_gate_*.txt`** : `lean/MethylationInvariance.lean`, `lean/OncoDSL/{Core,Data,Examples}.lean`, `lean/Geometry/DiscreteRicciAndHodgePrimitives.lean`, `lean/compat_v4341/{PersistentHomologyAndPACBayes,RademacherHoeffdingAndStability}.lean` *(les trois derniers disposent de rapports `ext/D*` rédigés par l'auteur, distincts d'une porte producteur+examinateur `lean_gate_*.txt`)*.
+
+### 10.3 Solveur CVODE Rust et vérificateurs rationnels exacts (`cvode_solver`, Plan A · `C4`)
+
+- **Crates Rust** : `numerics/cvode_methylation` et `numerics/cvode_switch_dynamics` dépendent d'un checkout externe `rusty-sundials @ 122b6e8` **absent de cette VM** (`local_build_possible = false`, aucune compilation Rust affirmée ici).
+- **Journal enregistré [`results/switch_dynamics_20261212b_log.txt`](../results/switch_dynamics_20261212b_log.txt)** : **`4/4` contrôles d'exécution** adossés à Lean réussis (`C1` simplexe, `C2` bornes de vitesse, `C3` témoin à `theta = 1`, `C4` unicité pour `theta <= 2/3`), `rtol = 1e-10`, `atol = 1e-13`, sortie interpolée `Task::OneStep + get_dky` (contournant `ErrTestFailure` de `Task::Normal` à `rtol <= 1e-8`). Équations de modèle uniquement.
+- **Vérificateurs exacts** :
+  - [`sim/witness_check.py`](../sim/witness_check.py) (rejoué en direct) : **`1` positif + `4` négatifs `[PASS]`**, `ACCEPTED` (`P_lo = (1/2, 1/20)`, `P_mid = (3/10, 1/5)`, `P_hi = (1/10, 1/2)`).
+  - [`sim/solver_error.py`](../sim/solver_error.py) (rejoué en direct) : ratio maximal erreur vraie / tolérance **`7,824`** (`T_lo`, `rtol = 1e-8`, espèce `m` ; `exceeds 1: True`, `exceeds 10: False` ; lemme de norme logarithmique en prose, **Tier C**).
+  - [`sim/enclosure.py`](../sim/enclosure.py) (non relancé en entier car `1 822 s` et dépendance `numpy` ; vérifié via [`results/enclosure_log.txt`](../results/enclosure_log.txt)) : **`3` positifs + `3` négatifs `[PASS]`**, demi-largeur max `4,833e-26` (`T_lo`) et `6,320e-23` (`T_hi`) vs cible `1e-10` (**Tier C**, lemme en prose).
+
+### 10.4 État honnête des couches métier `layers/` (`261` cases)
+
+- **Structure (`layers/STATUS.md`)** : `7` couches, `261` cases (`0` `EMPTY`, `126` `DESIGNED`, `132` `PRIOR`, `3` `FITTED` [`l1_clonal_core`, `l2_colorectal`, `l3_repurposed_aspirin_nsaid`, chacune avec réserves explicites], **`0` `VALIDATED_INTERNAL`**, **`0` `VALIDATED_EXTERNAL`**).
+- **Porte de validation unitaire L1 ([`layers/unit_validation/GATE.md`](../layers/unit_validation/GATE.md))** : **`0/19` `TESTED-PASS`**, **`6` `TESTED-FAIL`** (`U0/U1/U2/U4/U5/U6/U9`), **`1` `TESTED-INCONCLUSIVE`** (`U3`), **`12` `UNTESTED`**. Aucun mécanisme L1 ne peut donc être revendiqué comme validé hors cancer.
+- **Contrôles positifs/négatifs automatisés (`--with-controls`)** : `layers/core/validate.py` (`--selftest` + `ACCEPTED`), `extra_lint.py` (`14/14` + `CLEAN`), `sim/layers_schema_check.py` (`17` fixtures valides + `101` invalides ; `21` tests unitaires ; `664/672` mutants tués, `8` équivalents, `0` survivant), `sim/layers_intake_validate.py` (`--selftest` + `ACCEPTED` : `38` cohortes dont `11` tier `X` uniquement, `17` ressources, `55` champs), `sim/layers_citation_audit.py` (`5/5` + `802/802` PMIDs enregistrés, `1` rétracté `PMID:35912147` **déjà signalé et exclu** dans les deux fiches concernées), `sim/check_ledger.py` (`1` positif + `8` négatifs + `ACCEPTED` `132` lignes), `sim/t4_readiness_check.py` (`--selftest` `8/8`), et `ontology/oncograph.py selftest` (`14/14`).
+- **Registre & `OncoGraph` mis à jour** : `OncoGraph` passe à **`508` concepts** (`+3` nœuds substrat + `+7` nœuds `onco:Layer_*`) et **`1 213` arêtes** (`+22` arêtes, `0` erreur/avertissement). `protocol/NBI-BENCH-REGISTRY.psv` passe à **`44` cases** (`41` SHA-256 vérifiés). Les besoins matériels Tesla T4 et CPU/Mathlib sont déclarés à `AgoraSwarmHermes` via PR dédiée (`docs/ONCOLOGY_T4_GPU_REQUIREMENTS_2026_12_17.md` + `workflows/oncology_t4_gpu_demand_manifest.yaml`).

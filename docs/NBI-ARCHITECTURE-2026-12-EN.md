@@ -187,3 +187,43 @@ Enforced **fail-closed** by [`sim/nbi_architecture.py`](../sim/nbi_architecture.
 2. **`NBI-1` update (2026-12-17, post-merge):** `Oncology#490` (`d09475c`), `Oncology#491` (`e0c876f`), `Oncology#492` (`f75836d`), `AgoraSwarmHermes#11` (`8097d6b`), and `HiveMind#1183` (`2295a2f5`) are all **merged**. `AureliaDB` holds **`348`** experiments (`201` NULL, `57` FORMAL_PROOF, `35` MIXED, `30` FALSIFIED, `13` POSITIVE, `9` PROPOSAL_UNRUN, `3` RECOVERY). `NBI-BENCH-REGISTRY.psv` holds **`29` slots** (`26` verified SHA-256 digests, Loops 8–10 included). The 168-task Lean 4 list ([`JEPA-LEANLM-HELDOUT-LIST-2026-12-17.md`](../protocol/JEPA-LEANLM-HELDOUT-LIST-2026-12-17.md)) and pre-registration ([`JEPA-LEANLM-ONCOLOGY-BENCH-PREREG.md`](../protocol/JEPA-LEANLM-ONCOLOGY-BENCH-PREREG.md), `test_ext n = 41`) are published. Remaining executions on target hardware: the T4 `JEPA-BioLM` B2 queue and the first CPU `JEPA-LeanLM` benchmark.
 3. **Model/version nodes inside `OncoGraph`: done** → `7` `onco:NBI_Architecture` / `onco:Model_*` nodes + `27` edges added (`498` concepts, `1,191` edges, `0` errors/warnings).
 4. **Local `lake env lean` execution**: the Lean 4 toolchain (`elan`/`lake`) is not installed on this CPU VM; `sim/jepa_leanlm_bridge.py` performs static Tri-Axial auditing, SHA-256 statement-lock checks, and `#print axioms` output checks, and never substitutes for real Lean 4 kernel compilation.
+
+---
+
+## 10. Lean 4 Base, CVODE Solver, and Domain Layers Integration (2026-12-17)
+
+*Addendum added 2026-12-17 (stacked on `PR #493`). **Not human-checked.** Research only.*
+
+### 10.1 Explicit Distinction Between Three Layer Axes
+
+| Axis | Values | Role | Examples |
+|---|---|---|---|
+| **NBI planes** | `A`, `B`, `C` | Epistemic boundary separating biological models, symbolic/formal/verdict, and agent tools | `A`: `CellGemma`/`CVODE`; `B`: `OncoGraph`/`Lean`/`layers/`; `C`: `JEPA-BioLM`/`JEPA-LeanLM` |
+| **Socrate epistemic layers** | `C0`–`C6` | Methodological evidence chain ([`FRAMEWORK-SOCRATE-2026-12-EN.md`](FRAMEWORK-SOCRATE-2026-12-EN.md)) | `C0` data, `C1` protocol, `C2`–`C4` models, `C5` formal proof, `C6` verdict store |
+| **Domain layers (`layers/`)** | `L1`–`L6` + `intake` | Oncology domain-slot taxonomy of **`261` slots** ([`layers/STATUS.md`](../layers/STATUS.md)) | `L1` biology (`19`), `L2` organs (`41`), `L3` treatments (`46`), `L4` diagnostics (`45`), `L5` risk (`44`), `L6` prevention (`52`), `intake` (`14`) |
+
+### 10.2 Actual Lean 4 Gate-Log Coverage (`results/lean_gate_*.txt`)
+
+`audit_lean_gate_logs` in [`sim/nbi_architecture.py`](../sim/nbi_architecture.py) checks all **`21`** `results/lean_gate_*.txt` files against the **`19`** `lean/**/*.lean` files using **exact on-disk SHA-256 matching** (no local `lake` compilation was executed on this CPU VM):
+
+- **`16` `ESTABLISHED` logs** (producer `v4.34.1` + examiner `v4.34.0-rc2`, `1` positive + `3` negative controls `N1 sorry` / `N2 axiom` / `N3 no axioms line`), of which **`10` distinct `.lean` files** match their **current on-disk SHA-256**: `DualModel`, `MethylationHistone`, `MethylationNecessity`, `MethylationRegion`, `MethylationSwitch`, `MethylationThreshold`, `NetworkModel`, `ToySwitch`, `TopoStability_v2`, `TopoStability_v3`.
+- **`1` file with stale `ESTABLISHED` logs**: `lean/VerdictArithmetic.lean` (`v1`–`v6` all record `ESTABLISHED`, yet `v6` logs SHA-256 `65552577bb…` vs `0bbb53c3f1…` currently on disk → requires a `v7` Lean 4 re-gate). The Python generator [`sim/verdict_lean.py`](../sim/verdict_lean.py) passes `--selftest` **`9/9`** live.
+- **`1` superseded `NOT ESTABLISHED` file**: `lean/TopoStability.lean` (`lean_gate_log.txt` + `lean_gate_diagnostic.txt`), superseded by `_v2` and `_v3`.
+- **`3` historical `NOT ESTABLISHED` and `1` `UNINFORMATIVE` logs** retained honestly.
+- **`7` `.lean` files with no `results/lean_gate_*.txt` file**: `lean/MethylationInvariance.lean`, `lean/OncoDSL/{Core,Data,Examples}.lean`, `lean/Geometry/DiscreteRicciAndHodgePrimitives.lean`, `lean/compat_v4341/{PersistentHomologyAndPACBayes,RademacherHoeffdingAndStability}.lean` *(the last three carry writer-reported `ext/D*` artifacts, distinct from producer+examiner `lean_gate_*.txt` logs)*.
+
+### 10.3 Rust CVODE Solver & Exact Rational Checkers (`cvode_solver`, Plane A · `C4`)
+
+- **Rust crates**: `numerics/cvode_methylation` and `numerics/cvode_switch_dynamics` depend on an external `rusty-sundials @ 122b6e8` checkout **not present on this VM** (`local_build_possible = false`; no local Rust build claimed).
+- **Recorded log [`results/switch_dynamics_20261212b_log.txt`](../results/switch_dynamics_20261212b_log.txt)**: **`4/4` Lean-backed runtime checks pass** (`C1` simplex, `C2` velocity bounds, `C3` witness at `theta = 1`, `C4` uniqueness for `theta <= 2/3`), `rtol = 1e-10`, `atol = 1e-13`, interpolated `Task::OneStep + get_dky` output (working around `Task::Normal` `ErrTestFailure` at `rtol <= 1e-8`). Model equations only.
+- **Exact checkers**:
+  - [`sim/witness_check.py`](../sim/witness_check.py) (re-run live): **`1` positive + `4` negative controls `[PASS]`**, `ACCEPTED`.
+  - [`sim/solver_error.py`](../sim/solver_error.py) (re-run live): max true error / tolerance ratio **`7.824`** (`T_lo`, `rtol = 1e-8`, species `m`; `exceeds 1: True`, `exceeds 10: False`; logarithmic-norm lemma in prose, **Tier C**).
+  - [`sim/enclosure.py`](../sim/enclosure.py) (not re-run in full: `1,822 s` wall time + requires `numpy`; verified via [`results/enclosure_log.txt`](../results/enclosure_log.txt)): **`3` positive + `3` negative controls `[PASS]`**, max half-width `4.833e-26` (`T_lo`) and `6.320e-23` (`T_hi`) vs `1e-10` target (**Tier C**, prose lemma).
+
+### 10.4 Honest State of Domain Layers `layers/` (`261` Slots)
+
+- **Structure (`layers/STATUS.md`)**: `7` layers, `261` slots (`0` `EMPTY`, `126` `DESIGNED`, `132` `PRIOR`, `3` `FITTED` [`l1_clonal_core`, `l2_colorectal`, `l3_repurposed_aspirin_nsaid`, each with explicit caveats], **`0` `VALIDATED_INTERNAL`**, **`0` `VALIDATED_EXTERNAL`**).
+- **L1 non-cancer unit-validation gate ([`layers/unit_validation/GATE.md`](../layers/unit_validation/GATE.md))**: **`0/19` `TESTED-PASS`**, **`6` `TESTED-FAIL`** (`U0/U1/U2/U4/U5/U6/U9`), **`1` `TESTED-INCONCLUSIVE`** (`U3`), **`12` `UNTESTED`**.
+- **Automated positive/negative control suite (`--with-controls`)**: `layers/core/validate.py` (`--selftest` + `ACCEPTED`), `extra_lint.py` (`14/14` + `CLEAN`), `sim/layers_schema_check.py` (`17` valid + `101` invalid fixtures; `21` unit tests; `664/672` mutants killed, `8` equivalent, `0` survivors), `sim/layers_intake_validate.py` (`--selftest` + `ACCEPTED`: `38` cohorts incl. `11` tier `X` only, `17` resources, `55` fields), `sim/layers_citation_audit.py` (`5/5` + `802/802` PMIDs registered; `1` retracted `PMID:35912147` **already flagged and excluded** in both cards), `sim/check_ledger.py` (`1` positive + `8` negative + `ACCEPTED` `132` rows), `sim/t4_readiness_check.py` (`--selftest` `8/8`), and `ontology/oncograph.py selftest` (`14/14`).
+- **Updated registry & `OncoGraph`**: `OncoGraph` now holds **`508` concepts** (`+3` substrate + `+7` `onco:Layer_*` nodes) and **`1,213` edges** (`+22` edges, `0` errors/warnings). `protocol/NBI-BENCH-REGISTRY.psv` holds **`44` slots** (`41` verified SHA-256 digests). Tesla T4 GPU and CPU/Mathlib resource needs are declared to `AgoraSwarmHermes` via a dedicated PR (`docs/ONCOLOGY_T4_GPU_REQUIREMENTS_2026_12_17.md` + `workflows/oncology_t4_gpu_demand_manifest.yaml`).

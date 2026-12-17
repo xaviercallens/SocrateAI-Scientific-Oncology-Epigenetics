@@ -115,3 +115,25 @@ own:crc_rnaseq_xplatform_pos|DERIVED_FROM|onco:Model_OncoGraph|source|Loop 7 cro
 own:icb_treated_ontx_pos|DERIVED_FROM|onco:Model_OncoGraph|source|Loop 8 human ICB translation tracked via OncoGraph R1-R3
 own:sc_crc_epi_b2m_pos|DERIVED_FROM|onco:Model_OncoGraph|source|Loop 9 single-cell compartment dissection tracked via OncoGraph R1-R3
 own:pooled_crc_pancan_imm_pos|DERIVED_FROM|onco:Model_OncoGraph|source|Loop 10 pooled clinical/pan-cancer meta-analysis tracked via OncoGraph R1-R3
+onco:Substrate_Lean4_Base|ASSOCIATED_WITH|onco:NBI_Architecture|source|NBI Plane B (C5) formal kernel base (lean/, results/lean_gate_*.txt, sim/verdict_lean.py)
+onco:Substrate_CVODE_Solver|ASSOCIATED_WITH|onco:NBI_Architecture|source|NBI Plane A (C4) numerical solver & exact rational witness/enclosure checkers (numerics/, sim/witness_check.py, sim/enclosure.py, sim/solver_error.py)
+onco:Substrate_Domain_Layers|ASSOCIATED_WITH|onco:NBI_Architecture|source|NBI Plane B (C0-C6) seven-layer domain taxonomy (layers/, 261 slots; distinct from epistemic C0-C6 and planes A/B/C)
+onco:Model_OncoGraph|ASSOCIATED_WITH|onco:Substrate_Lean4_Base|source|lean/OncoDSL/Core.lean formalizes R1-R3 anti-leak rules (17 theorems; no lean_gate_* log yet)
+onco:Model_JEPA_LeanLM|ASSOCIATED_WITH|onco:Substrate_Lean4_Base|source|Proposes Lean 4 tactic bodies only; external kernel verifies under firewall F2
+onco:Model_OrgaCell|ASSOCIATED_WITH|onco:Substrate_Lean4_Base|source|Discrete Ricci and Hodge primitives in lean/Geometry/DiscreteRicciAndHodgePrimitives.lean
+onco:EpiSwitch|ASSOCIATED_WITH|onco:Substrate_Lean4_Base|source|MethylationSwitch/Histone/Necessity/Region/Threshold SHA-matched ESTABLISHED lean_gate_* logs (plus MethylationInvariance)
+onco:EpiSwitch|ASSOCIATED_WITH|onco:Substrate_CVODE_Solver|source|Three-state methylation ODE integrated by numerics/cvode_switch_dynamics and bracketed by sim/enclosure.py
+onco:DualModel|ASSOCIATED_WITH|onco:Substrate_Lean4_Base|source|lean/DualModel.lean SHA-matched ESTABLISHED results/lean_gate_dual_log.txt
+onco:Substrate_CVODE_Solver|ASSOCIATED_WITH|onco:Substrate_Lean4_Base|source|Four CVODE runtime checks (C1 simplex, C2 velocity bounds, C3 witness, C4 uniqueness) backed by Lean statements
+own:switch_dynamics|TESTS|onco:Substrate_CVODE_Solver|source|results/switch_dynamics_20261212b_log.txt: 4/4 runtime checks pass at rtol 1e-10 (interpolated output, model equations only)
+onco:Layer_L1_Biology|ASSOCIATED_WITH|onco:Substrate_Domain_Layers|source|19 general-biology slots in layers/L1_general_biology (0/19 TESTED-PASS in GATE.md)
+onco:Layer_L2_Cancer_Organs|ASSOCIATED_WITH|onco:Substrate_Domain_Layers|source|41 cancer & organ-model slots in layers/L2_cancer_organ_models
+onco:Layer_L3_Treatments|ASSOCIATED_WITH|onco:Substrate_Domain_Layers|source|46 treatment slots in layers/L3_treatments
+onco:Layer_L4_Diagnostics|ASSOCIATED_WITH|onco:Substrate_Domain_Layers|source|45 diagnostic & biomarker slots in layers/L4_diagnostics_biomarkers
+onco:Layer_L5_Risk_Estimation|ASSOCIATED_WITH|onco:Substrate_Domain_Layers|source|44 risk-estimation slots in layers/L5_risk_estimation
+onco:Layer_L6_Prevention|ASSOCIATED_WITH|onco:Substrate_Domain_Layers|source|52 prevention & early-detection slots in layers/L6_prevention_early_detection
+onco:Layer_Intake|ASSOCIATED_WITH|onco:Substrate_Domain_Layers|source|14 intake-governance slots in layers/intake (38 cohorts, 17 resources, 55 dictionary fields)
+onco:Model_CellGemma_e4b|ASSOCIATED_WITH|onco:Layer_L1_Biology|source|Cellular perturbation prior maps to L1 general-biology slots (not validated; F3 guarded)
+onco:Model_OrgaCell|ASSOCIATED_WITH|onco:Layer_L2_Cancer_Organs|source|Spatial tissue projection and OrgaSim-Topo map to L2 organ/cancer slots
+onco:Model_OrgaGemma|ASSOCIATED_WITH|onco:Layer_L5_Risk_Estimation|source|Patient-level metastatic-tropism risk maps to L5 risk-estimation slots (research only, F5)
+onco:Model_OncoGraph|ASSOCIATED_WITH|onco:Substrate_Domain_Layers|source|Evidence graph and citation/cohort governance align with layers/ slot registry
