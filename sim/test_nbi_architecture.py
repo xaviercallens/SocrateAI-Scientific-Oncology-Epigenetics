@@ -39,20 +39,25 @@ def test_nbi_architecture_selftest_isolated() -> None:
 
 
 def test_nbi_live_audit_and_orgacell_selftest() -> None:
-    proc = _run_isolated(NBI_SCRIPT, "--audit", "--with-orgacell")
+    proc = _run_isolated(NBI_SCRIPT, "--audit", "--with-all")
     assert proc.returncode == 0, proc.stdout + proc.stderr
     report = json.loads(proc.stdout)
     assert report["status"] == "PASS"
     assert report["registry"]["ok"] is True
     assert report["registry"]["registry_path"] == "protocol/NBI-BENCH-REGISTRY.psv"
-    assert report["registry"]["row_count"] == 26
-    assert report["registry"]["verified_sha256_digests"] == 22
+    assert report["registry"]["row_count"] == 29
+    assert report["registry"]["verified_sha256_digests"] == 26
     assert report["firewall"]["ok"] is True
     assert report["lean"]["total_files"] >= 19
     assert report["lean"]["total_theorems"] >= 289
     assert report["lean"]["total_forbidden_files"] == 0
+    assert report["lean"]["heldout_list_sha_ok"] is True
+    assert report["aureliadb"]["experiments"] >= 348
     assert report["oncograph"]["ok"] is True
+    assert report["oncograph"]["nbi_nodes_ok"] is True
     assert report["orgacell"]["ok"] is True
+    assert report["biolm_bridge"]["ok"] is True
+    assert report["leanlm_bridge"]["ok"] is True
 
 
 def test_jepa_leanlm_export_dedup_and_no_proof_leak(tmp_path: Path) -> None:

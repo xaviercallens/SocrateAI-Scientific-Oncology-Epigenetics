@@ -155,8 +155,11 @@ COMPONENTS: dict[str, dict[str, Any]] = {
         "plane": "C",
         "layers": ["agent_tool"],
         "repo": "xaviercallens/HiveMind",
-        "local_anchors": ["docs/JEPA-BIOLM-INTEGRATION-2026-12.md"],
-        "optional_pending_anchors": ["sim/jepa_biolm_loop_bridge.py"],
+        "local_anchors": [
+            "docs/JEPA-BIOLM-INTEGRATION-2026-12.md",
+            "sim/jepa_biolm_loop_bridge.py",
+            "protocol/JEPA-BIOLM-B2-HELDOUT-LIST-2026-12-17.md",
+        ],
         "runtime": "HiveMind T4 4-bit NF4 LoRA training; CPU oracle/pytest (0 MiB VRAM)",
         "role": "Bioinformatics Python code model (Qwen2.5-Coder-7B). NOT a biological predictor.",
     },
@@ -166,7 +169,12 @@ COMPONENTS: dict[str, dict[str, Any]] = {
         "plane": "C",
         "layers": ["agent_tool"],
         "repo": "xaviercallens/HiveMind",
-        "local_anchors": ["docs/JEPA-LEANLM-INTEGRATION-2026-12.md", "sim/jepa_leanlm_bridge.py"],
+        "local_anchors": [
+            "docs/JEPA-LEANLM-INTEGRATION-2026-12.md",
+            "sim/jepa_leanlm_bridge.py",
+            "protocol/JEPA-LEANLM-HELDOUT-LIST-2026-12-17.md",
+            "protocol/JEPA-LEANLM-ONCOLOGY-BENCH-PREREG.md",
+        ],
         "runtime": "CPU-only Ollama :11434 / FastAPI :8094 / Cloud Run min-instances=0 (0 MiB VRAM)",
         "role": "Lean 4 proof-tactic proposer and trap discriminator. NOT a proof verifier or biology model.",
     },
@@ -504,12 +512,38 @@ def _firewall_self_matrix() -> dict[str, Any]:
     return {"ok": len(failures) == 0, "total": len(cases), "passed": len(cases) - len(failures), "failures": failures}
 
 
+REQUIRED_ONCOGRAPH_NBI_NODES: tuple[str, ...] = (
+    "onco:NBI_Architecture",
+    "onco:Model_CellGemma_e4b",
+    "onco:Model_OrgaCell",
+    "onco:Model_OrgaGemma",
+    "onco:Model_OncoGraph",
+    "onco:Model_JEPA_BioLM",
+    "onco:Model_JEPA_LeanLM",
+)
+
+
+def _run_selftest_subproc(repo_root: Path, rel_script: str) -> dict[str, Any]:
+    proc = subprocess.run(
+        [sys.executable, "-I", "-B", str(repo_root / rel_script), "--selftest"],
+        cwd=repo_root,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    lines = [ln for ln in proc.stdout.strip().splitlines() if ln.strip()]
+    last = lines[-1] if lines else proc.stderr.strip()
+    return {"skipped": False, "ok": proc.returncode == 0 and "PASS" in last, "summary": last}
+
+
 def run_audit(
     repo_root: Path = ROOT,
     registry_path: Path | None = None,
     *,
     with_oncograph: bool = True,
     with_orgacell: bool = False,
+    with_biolm: bool = False,
+    with_leanlm: bool = False,
 ) -> dict[str, Any]:
     """Run live repository-wide NBI architecture audit."""
     reg_path = registry_path if registry_path is not None else repo_root / "protocol" / "NBI-BENCH-REGISTRY.psv"
@@ -535,14 +569,35 @@ def run_audit(
 
     lean_mod = _load_lean_bridge(repo_root)
     lean_inv = lean_mod.inventory_lean_dir(repo_root / "lean", repo_root=repo_root)
+    heldout_list_path = repo_root / "protocol" / "JEPA-LEANLM-HELDOUT-LIST-2026-12-17.md"
+    live_tasks_sha = ""
+    heldout_list_sha_ok = False
+    with tempfile.TemporaryDirectory() as td:
+        exp_rep = lean_mod.export_tasks(
+            repo_root / "lean",
+            Path(td) / "tasks.jsonl",
+            repo_root=repo_root,
+            split_seed=20261217,
+            include_verdict_arithmetic=False,
+        )
+        live_tasks_sha = exp_rep["tasks_sha256"]
+    if heldout_list_path.is_file():
+        heldout_list_sha_ok = live_tasks_sha in heldout_list_path.read_text(encoding="utf-8")
+
     lean_summary = {
-        "ok": lean_inv["total_forbidden_files"] == 0 and not lean_inv["parse_warnings"],
+        "ok": (
+            lean_inv["total_forbidden_files"] == 0
+            and not lean_inv["parse_warnings"]
+            and heldout_list_sha_ok
+        ),
         "total_files": lean_inv["total_files"],
         "total_theorems": lean_inv["total_theorems"],
         "unique_statements": lean_inv["unique_statements"],
         "duplicate_statement_groups": lean_inv["duplicate_statement_groups"],
         "total_forbidden_files": lean_inv["total_forbidden_files"],
         "parse_warnings": lean_inv["parse_warnings"],
+        "live_tasks_sha256": live_tasks_sha,
+        "heldout_list_sha_ok": heldout_list_sha_ok,
     }
 
     manifest_path = repo_root / "aureliadb" / "data" / "manifest.json"
@@ -557,7 +612,20 @@ def run_audit(
             "schema_version": mdata.get("schema_version"),
         }
 
-    oncograph_summary: dict[str, Any] = {"skipped": not with_oncograph, "ok": True}
+    concepts_path = repo_root / "ontology" / "data" / "concepts.psv"
+    missing_nbi_nodes: list[str] = []
+    if concepts_path.is_file():
+        c_ids = {
+            ln.split("|", 1)[0].strip()
+            for ln in concepts_path.read_text(encoding="utf-8").splitlines()
+            if ln.strip() and not ln.lstrip().startswith("#")
+        }
+        missing_nbi_nodes = [nid for nid in REQUIRED_ONCOGRAPH_NBI_NODES if nid not in c_ids]
+    else:
+        missing_nbi_nodes = list(REQUIRED_ONCOGRAPH_NBI_NODES)
+    nbi_nodes_ok = not missing_nbi_nodes
+
+    oncograph_summary: dict[str, Any] = {"skipped": not with_oncograph, "ok": nbi_nodes_ok, "nbi_nodes_ok": nbi_nodes_ok, "missing_nbi_nodes": missing_nbi_nodes}
     if with_oncograph:
         val_p = subprocess.run(
             [sys.executable, "-I", "-B", str(repo_root / "ontology" / "oncograph.py"), "validate"],
@@ -575,22 +643,28 @@ def run_audit(
         )
         oncograph_summary = {
             "skipped": False,
-            "ok": val_p.returncode == 0 and "VALIDATE: PASS" in val_p.stdout and leak_p.returncode == 0 and "0 error(s)" in leak_p.stdout,
+            "ok": val_p.returncode == 0 and "VALIDATE: PASS" in val_p.stdout and leak_p.returncode == 0 and "0 error(s)" in leak_p.stdout and nbi_nodes_ok,
+            "nbi_nodes_ok": nbi_nodes_ok,
+            "missing_nbi_nodes": missing_nbi_nodes,
             "validate_line": (val_p.stdout.strip().splitlines()[0] if val_p.stdout.strip() else val_p.stderr.strip()),
             "leak_check_line": (leak_p.stdout.strip().splitlines()[-1] if leak_p.stdout.strip() else leak_p.stderr.strip()),
         }
 
-    orgacell_summary: dict[str, Any] = {"skipped": not with_orgacell, "ok": True}
-    if with_orgacell:
-        oc_p = subprocess.run(
-            [sys.executable, "-I", "-B", str(repo_root / "orgacell" / "topological_organ_simulator.py"), "--selftest"],
-            cwd=repo_root,
-            capture_output=True,
-            text=True,
-            check=False,
-        )
-        last = oc_p.stdout.strip().splitlines()[-1] if oc_p.stdout.strip() else oc_p.stderr.strip()
-        orgacell_summary = {"skipped": False, "ok": oc_p.returncode == 0 and "PASS" in last, "summary": last}
+    orgacell_summary = (
+        _run_selftest_subproc(repo_root, "orgacell/topological_organ_simulator.py")
+        if with_orgacell
+        else {"skipped": True, "ok": True}
+    )
+    biolm_summary = (
+        _run_selftest_subproc(repo_root, "sim/jepa_biolm_loop_bridge.py")
+        if with_biolm
+        else {"skipped": True, "ok": True}
+    )
+    leanlm_summary = (
+        _run_selftest_subproc(repo_root, "sim/jepa_leanlm_bridge.py")
+        if with_leanlm
+        else {"skipped": True, "ok": True}
+    )
 
     overall_ok = (
         reg["ok"]
@@ -600,6 +674,8 @@ def run_audit(
         and adb_summary["ok"]
         and oncograph_summary["ok"]
         and orgacell_summary["ok"]
+        and biolm_summary["ok"]
+        and leanlm_summary["ok"]
     )
 
     return {
@@ -614,6 +690,8 @@ def run_audit(
         "aureliadb": adb_summary,
         "oncograph": oncograph_summary,
         "orgacell": orgacell_summary,
+        "biolm_bridge": biolm_summary,
+        "leanlm_bridge": leanlm_summary,
     }
 
 
@@ -714,6 +792,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--check-edge", action="store_true", help="Check one edge against F1-F7.")
     parser.add_argument("--registry", type=Path, default=DEFAULT_REGISTRY, help="Bench registry PSV.")
     parser.add_argument("--with-orgacell", action="store_true", help="Also run OrgaCell --selftest.")
+    parser.add_argument("--with-biolm", action="store_true", help="Also run JEPA-BioLM bridge --selftest.")
+    parser.add_argument("--with-leanlm", action="store_true", help="Also run JEPA-LeanLM bridge --selftest.")
+    parser.add_argument("--with-all", action="store_true", help="Run OrgaCell, BioLM, and LeanLM selftests.")
     parser.add_argument("--skip-oncograph", action="store_true", help="Skip OncoGraph subprocess check.")
     parser.add_argument("--out-json", type=Path, default=None, help="Write audit JSON to file.")
     parser.add_argument("--src", type=str, default="")
@@ -754,7 +835,9 @@ def main(argv: list[str] | None = None) -> int:
             repo_root=ROOT,
             registry_path=args.registry,
             with_oncograph=not args.skip_oncograph,
-            with_orgacell=args.with_orgacell,
+            with_orgacell=args.with_orgacell or args.with_all,
+            with_biolm=args.with_biolm or args.with_all,
+            with_leanlm=args.with_leanlm or args.with_all,
         )
         if args.out_json is not None:
             args.out_json.parent.mkdir(parents=True, exist_ok=True)

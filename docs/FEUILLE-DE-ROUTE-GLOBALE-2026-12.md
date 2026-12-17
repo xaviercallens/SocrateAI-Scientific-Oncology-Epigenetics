@@ -101,13 +101,12 @@ Les trois dépôts sont publics (vérifié le 2026-12-13). La version du 2026-12
 
 *Ajouté le 2026-12-17 par un modèle de langage (Antigravity / Gemini). Non relu par un humain. `Feedback read: REV-2026-12-14-07`. Le texte historique des sections 1 à 6 (2026-12-13) est conservé intact ci-dessus. Spécification complète : [`docs/NBI-ARCHITECTURE-2026-12.md`](NBI-ARCHITECTURE-2026-12.md).*
 
-### Ce qui a avancé depuis le 2026-12-13
-- **Registre du banc figé (section 2.1) : fait** → [`protocol/NBI-BENCH-REGISTRY.psv`](../protocol/NBI-BENCH-REGISTRY.psv) (`26` cases couvrant les 6 composants NBI + le socle mécaniste, `22` empreintes SHA-256 vérifiées automatiquement par `python3 -I -B sim/nbi_architecture.py --audit`).
+### Ce qui a avancé depuis le 2026-12-13 (actualisé après fusions `NBI-1`)
+- **Registre du banc figé (section 2.1) : fait** → [`protocol/NBI-BENCH-REGISTRY.psv`](../protocol/NBI-BENCH-REGISTRY.psv) (**`29` cases** couvrant les 6 composants NBI, les boucles 8–10 et le socle mécaniste ; **`26` empreintes SHA-256** vérifiées automatiquement par `python3 -I -B sim/nbi_architecture.py --audit --with-all`).
 - **`CellGemma` G4 (5 vs 3 décodages, Jurkat) : fait** → **PASS** `+0,0012` `[+0,0001 ; +0,0022]`, mais ne bat pas la moyenne observée *leave-one-out* (`+0,016 [−0,006 ; +0,040]`) (`results/cellgemma_g4_five_decodes_20261213_facts.md`).
-- **Boucles empiriques 1 à 7 : fusionnées** sur `main` (`PR #485`, `31891a3`), dont les transferts inter-cohortes CRC (`n = 727`, `S_cross` AUROC `0,861`–`0,905`) et inter-plateformes microarray → RNA-seq/protéomique MS (`PR #489` ajoute aussi `cellmodel/methylation_entropy.py`). `AureliaDB` compte **`345`** expériences sur `main` (`fddc8f5`).
-- **Boucles 8 à 10 & note de relecture externe : en attente** dans `PR #490` (CI verte : cohortes humaines ICB, single-cell `107 394` cellules, méta-analyse clinique/pan-cancer `n = 3 071`).
-- **Intégration `JEPA-BioLM` (amendement B2) :** banque de `36` tâches stdlib post-`d3e0aeb` (`12/12/12`) + file T4 **fusionnée** dans `HiveMind#1183` (`2295a2f5`) ; `AgoraSwarmHermes#11` et `Oncology#491` ouverts (CI verte).
-- **Intégration `JEPA-LeanLM` : pont posé** → [`docs/JEPA-LEANLM-INTEGRATION-2026-12.md`](JEPA-LEANLM-INTEGRATION-2026-12.md) et [`sim/jepa_leanlm_bridge.py`](../sim/jepa_leanlm_bridge.py) (inventaire des `289` théorèmes / `247` énoncés uniques dans `19` fichiers `lean/`, export dédupliqué sans corps de preuve, audit Tri-Axial statique).
+- **Boucles empiriques 1 à 10 & note externe : fusionnées** sur `main` (`PR #485` `31891a3`, `PR #489` `fddc8f5`, `PR #490` `d09475c` — ICB humains, single-cell `107 394` cellules, méta-analyse clinique/pan-cancer `n = 3 071`). `AureliaDB` compte **`348`** expériences et `OncoGraph` **`498` concepts / `1 191` arêtes** (dont `7` nœuds NBI/modèles, `0` erreur/avertissement).
+- **Intégration `JEPA-BioLM` (amendement B2) : pile fusionnée** sur les 3 dépôts (`HiveMind#1183` `2295a2f5`, `AgoraSwarmHermes#11` `8097d6b`, `Oncology#491` `e0c876f`) ; en attente d'exécution sur la T4.
+- **Intégration `JEPA-LeanLM` : pont, liste & pré-enregistrement publiés** → [`docs/JEPA-LEANLM-INTEGRATION-2026-12.md`](JEPA-LEANLM-INTEGRATION-2026-12.md), [`sim/jepa_leanlm_bridge.py`](../sim/jepa_leanlm_bridge.py), [`protocol/JEPA-LEANLM-HELDOUT-LIST-2026-12-17.md`](../protocol/JEPA-LEANLM-HELDOUT-LIST-2026-12-17.md) (`168` tâches dédupliquées `85/42/41`, `tasks_sha256 = a6331eff…`) et [`protocol/JEPA-LEANLM-ONCOLOGY-BENCH-PREREG.md`](../protocol/JEPA-LEANLM-ONCOLOGY-BENCH-PREREG.md) (`test_ext n = 41`).
 
 ### Synergie étendue de trois à cinq dépôts (architecture NBI)
 
