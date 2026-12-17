@@ -72,3 +72,44 @@ The twelfth task comes from the Genetic repository.
 3. **Held-out list.** This project publishes the list (repo, `path::function`, commit) before any run. The HiveMind task miner excludes it, together with any near-duplicate of similarity 0.85 or more on prompt or code.
 4. **Not to be quoted:** the BioLM and QuantumLM AUROCs of the HiveMind v2 loop. They rest on 8 tasks, and the HiveMind session's own audit found them uninformative.
 
+
+---
+
+## 2026-12-17 — Closed-Loop Cross-Repo PR-Queue Integration (GCP Tesla T4)
+
+*Added 2026-12-17 by a language model (Antigravity / Gemini). Not human-checked. Feedback read: `REV-2026-12-14-07`. All 2026-12-13 constraints remain unchanged: BioLM is a **code model**, not a biology predictor; the 11 `d3e0aeb` functions stay permanently excluded; B1 (`78.30`, `NOT_MET`) remains unpromoted.*
+
+To integrate `JEPA-BioLM` cleanly into our ongoing oncology improvement loops **and** contribute back to improving the model on the shared GCP Tesla T4 PR queue (without ever mixing GPU code into this repository), the bridge now spans **three companion PRs** pinned to a single sealed task-bank digest (`tasks_sha256 = c3d6ea49770c994c1d6215a44e1ccf27958436c5dce22a94b5c420d0b6fcc3eb`):
+
+| Repository | PR | What It Contributes |
+|---|---|---|
+| `xaviercallens/HiveMind` | **PR `#1183`** | `scripts/biolm_b2_task_bank.py` (**36** pure-stdlib, post-`d3e0aeb` oncology tasks: `12 train` + `12 validation` + `12 test_ext`, subtle single-bug semantic negatives replacing `return None` stubs, `AUROC_len` `0.518–0.520`, `129` oracle-labelled held-out candidates), `artifacts/experiments/T4_biolm_b2_oncology_queue.json` (5-step queue for `scripts/run_t4_benchmark_queue.py`, `<= 9,000 s`, `>= 11,800 MiB` free VRAM / `>= 4,300 MiB` headroom floor), `docs/JEPA_BIOLM_B2_ONCOLOGY_DISPATCH_2026_12_17.md`, and pytest suite (`4 passed`, `PRSecurityScanner` `0` findings). |
+| `xaviercallens/AgoraSwarmHermes` | **PR `#11`** | `src/agora_control/integrations/oncology_biolm_catalog.py` (36-pair mirror, 100% coverage, dual-path AUROC, Elenchus E5 gate, strict **train-only** Lesson-I4 Dream exporter), `scripts/build_oncology_biolm_dream_and_auroc.py`, and backward-compatible `dream-job-5-jepa-biolm-7b-ker-v0` hook in `t4_gpu_execution.py`, `cli.py` (`--job biolm --oncology-repo`), and `workflows/gcp_t4_gpu_execution_workflow.yaml`. |
+| `xaviercallens/SocrateAI-Scientific-Oncology-Epigenetics` | **this PR** | Published pre-run held-out & split registry (`protocol/JEPA-BIOLM-B2-HELDOUT-LIST-2026-12-17.md`) and bidirectional loop bridge (`sim/jepa_biolm_loop_bridge.py`, `--selftest` `11/11` in `-I -B` and normal modes). |
+
+### Recurring 4-Step Loop Procedure (Starting at Loop 11+)
+At the end of every new oncology improvement loop (`Loop N`):
+1. **Screen new pure helper functions (CPU, zero leakage):**
+   ```bash
+   python3 sim/jepa_biolm_loop_bridge.py --extract-candidate --script sim/<loop_n>.py --fn <helper_name>
+   ```
+   Confirm `<helper_name>` is post-`d3e0aeb`, not in `CONTAMINATED_D3E0AEB_FUNCTIONS`, and not already listed in `protocol/JEPA-BIOLM-B2-HELDOUT-LIST-*.md`. Pair each accepted `reference_code` with a **length-matched, realistic single-bug `wrong_code`** (never `return None`) and deterministic `test_harness`.
+2. **Verify contamination & stage train-only shards locally:**
+   ```bash
+   python3 sim/jepa_biolm_loop_bridge.py --verify-and-stage --b2-json <exported_b2.json> --out-dir results/jepa_biolm
+   ```
+   Confirm `validation` and `test_ext` never leak into `lora_sft_biolm.jsonl` or `rl_dpo_biolm_pairs.jsonl`, and update the published held-out registry before pushing.
+3. **Open a disjoint PR into the GCP Tesla T4 queue (`HiveMind` + `AgoraSwarmHermes`):**
+   Update `scripts/biolm_b2_task_bank.py` + `T4_biolm_b2_oncology_queue.json` (and mirror into `AgoraSwarmHermes`'s `oncology_biolm_catalog.py`), keeping zero overlap with active T4 PRs. Do **not** count any validation score or CPU fallback as a result.
+4. **Ingest the sealed T4 receipt back into AureliaDB:**
+   Once the owner runs `scripts/run_t4_benchmark_queue.py --queue artifacts/experiments/T4_biolm_b2_oncology_queue.json` on the T4 and commits the sealed receipt in `HiveMind`:
+   ```bash
+   python3 sim/jepa_biolm_loop_bridge.py --ingest-t4-receipt \
+     --receipt E_JEPAX_BQ_B2_ONCOLOGY_RESCORE_YYYY-MM-DD.json \
+     --auroc-receipt E_JEPAX2_BIO_HONEST_AUROC_YYYY-MM-DD.json \
+     --hivemind-commit <sha> \
+     --out-facts results/jepa_biolm_b2_external_YYYYMMDD_facts.md
+   uv run --project aureliadb lia --data-dir aureliadb/data ingest-results --repo .
+   uv run --project aureliadb lia --data-dir aureliadb/data export-parquet
+   ```
+   Record both `PASS` and `FAIL` / `NOT_MET` verdicts honestly under the HiveMind external verdict label.
