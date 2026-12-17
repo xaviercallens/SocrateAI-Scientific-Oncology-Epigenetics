@@ -45,19 +45,47 @@ def test_nbi_live_audit_and_orgacell_selftest() -> None:
     assert report["status"] == "PASS"
     assert report["registry"]["ok"] is True
     assert report["registry"]["registry_path"] == "protocol/NBI-BENCH-REGISTRY.psv"
-    assert report["registry"]["row_count"] == 29
-    assert report["registry"]["verified_sha256_digests"] == 26
+    assert report["registry"]["row_count"] == 44
+    assert report["registry"]["verified_sha256_digests"] == 41
     assert report["firewall"]["ok"] is True
+    assert report["firewall"]["total"] == 23
     assert report["lean"]["total_files"] >= 19
     assert report["lean"]["total_theorems"] >= 289
     assert report["lean"]["total_forbidden_files"] == 0
     assert report["lean"]["heldout_list_sha_ok"] is True
+    assert report["lean_gates"]["ok"] is True
+    assert report["lean_gates"]["gate_log_count"] == 21
+    assert report["lean_gates"]["established_logs"] == 16
+    assert len(report["lean_gates"]["covered_sha_matched_files"]) == 10
+    assert "lean/VerdictArithmetic.lean" in report["lean_gates"]["stale_gate_log_files"]
+    assert "lean/TopoStability.lean" in report["lean_gates"]["failed_only_files"]
+    assert len(report["lean_gates"]["uncovered_files"]) == 7
+    assert report["solver"]["ok"] is True
+    assert report["solver"]["switch_dynamics_checks_passed"] is True
+    assert report["solver"]["enclosure_controls_passed"] == 6
+    assert report["solver"]["witness_accepted"] is True
+    assert report["solver"]["solver_error_max_ratio"] == 7.824
+    assert report["solver"]["solver_error_exceeds_10"] is False
+    assert report["domain_layers"]["ok"] is True
+    assert report["domain_layers"]["layer_count"] == 7
+    assert report["domain_layers"]["total_slots"] == 261
+    assert report["domain_layers"]["status_counts"]["FITTED"] == 3
+    assert report["domain_layers"]["status_counts"]["VALIDATED_INTERNAL"] == 0
+    assert report["domain_layers"]["status_counts"]["VALIDATED_EXTERNAL"] == 0
+    assert report["domain_layers"]["l1_gate_counts"]["TESTED-PASS"] == 0
+    assert report["domain_layers"]["l1_gate_counts"]["TESTED-FAIL"] == 6
+    assert report["domain_layers"]["l1_gate_counts"]["TESTED-INCONCLUSIVE"] == 1
+    assert report["domain_layers"]["l1_gate_counts"]["UNTESTED"] == 12
     assert report["aureliadb"]["experiments"] >= 348
     assert report["oncograph"]["ok"] is True
     assert report["oncograph"]["nbi_nodes_ok"] is True
     assert report["orgacell"]["ok"] is True
     assert report["biolm_bridge"]["ok"] is True
     assert report["leanlm_bridge"]["ok"] is True
+    assert report["controls"]["ok"] is True
+    assert report["controls"]["skipped"] is False
+    assert report["controls"]["passed"] == 16
+    assert report["controls"]["total"] == 16
 
 
 def test_jepa_leanlm_export_dedup_and_no_proof_leak(tmp_path: Path) -> None:
