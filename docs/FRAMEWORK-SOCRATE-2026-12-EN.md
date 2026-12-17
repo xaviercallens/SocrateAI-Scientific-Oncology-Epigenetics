@@ -69,6 +69,14 @@ Three remarks. (a) This counts declarations, not distinct statements: the three 
 
 **What dynamics adds.** The tests of layers C1 to C3 compare states: before and after, with and without. Layer C4 adds **time**: how long a mark holds, at which threshold it flips. It is a simulation. It is worth only what the equations and their constants are worth. Only a measurement can confirm it.
 
+### 2.1 Agent-side tool models: JEPA-BioLM and JEPA-LeanLM (added 2026-12-17)
+
+Neither `JEPA-BioLM` nor `JEPA-LeanLM` is an eighth layer. Both are **cross-cutting neural tools for agents** (**Plane C** in the global Neuro-Bio-Informatics architecture), never biological predictors:
+
+- **`JEPA-BioLM`** (`HiveMind`, `Qwen2.5-Coder-7B` 4-bit LoRA): drafts/checks bioinformatics Python code, gated by `python3 -I` / `pytest` and the `d3e0aeb` contamination list (NBI rule **`F1`**). Cannot improve `CellGemma`. Start checkpoint `85.48`; B1 `78.30` (**FAIL / `NOT_MET`**, unpromoted); B2 36-task post-`d3e0aeb` bank merged in `HiveMind#1183`. See [`docs/JEPA-BIOLM-INTEGRATION-2026-12.md`](JEPA-BIOLM-INTEGRATION-2026-12.md).
+- **`JEPA-LeanLM`** (`HiveMind`, `1.54B Q8_0` / `7.6B Q4_K_M`, **CPU-only `0 MiB` VRAM** via Ollama `:11434` / FastAPI `:8094`): drafts Lean 4 proof tactics and ranks formal traps, gated by `lake env lean` + `#print axioms` + SHA-256 statement-lock + human review (NBI rule **`F2`**). `HiveMind` (`bdcf84ec`) receipts: Trap v3 AUROC `0.638` `[0.582, 0.693]` (`tactic_reverse` `0.493`, chance), MiniF2F-Test `pass@1` `12.5%` (`6/48`, `0 sorry`); no Oncology `lean/` run yet. See [`docs/JEPA-LEANLM-INTEGRATION-2026-12.md`](JEPA-LEANLM-INTEGRATION-2026-12.md) and [`sim/jepa_leanlm_bridge.py`](../sim/jepa_leanlm_bridge.py).
+- **Full unified architecture:** [`docs/NBI-ARCHITECTURE-2026-12-EN.md`](NBI-ARCHITECTURE-2026-12-EN.md) and [`sim/nbi_architecture.py`](../sim/nbi_architecture.py).
+
 ## 3. How a weak result feeds the framework
 
 | Positive result, even weak | Layer | What it allows next | File |

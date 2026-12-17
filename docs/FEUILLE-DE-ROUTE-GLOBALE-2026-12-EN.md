@@ -94,3 +94,37 @@ The three repositories are public (checked on 2026-12-13). The version of 2026-1
 ## 6. Limits
 
 Written by the model that did part of the work. The axes of section 2 assume better models and a larger card, which are not secured. Section 5 assumes a medical partner that does not exist today. No calendar is a commitment. Three statements carried over from the version of 2026-12-12 were not found in a file by a quick search during this revision: the "5 cells" of control for CD4+ (section 5), the constant gene that made a flow computation loop, and the wrong D245 correction (section 1). They are left as they were and flagged here.
+
+---
+
+## 7. Update 2026-12-17: Global NBI Architecture and Five-Repository Synergy
+
+*Added 2026-12-17 by a language model (Antigravity / Gemini). Not human-checked. `Feedback read: REV-2026-12-14-07`. The historical 2026-12-13 text of sections 1–6 is preserved untouched above. Full specification: [`docs/NBI-ARCHITECTURE-2026-12-EN.md`](NBI-ARCHITECTURE-2026-12-EN.md).*
+
+### What moved since 2026-12-13
+- **Frozen-bench registry (section 2.1): done** → [`protocol/NBI-BENCH-REGISTRY.psv`](../protocol/NBI-BENCH-REGISTRY.psv) (`26` slots across all 6 NBI components + mechanistic core, `22` SHA-256 digests verified automatically by `python3 -I -B sim/nbi_architecture.py --audit`).
+- **`CellGemma` G4 (5 vs 3 decodes, Jurkat): done** → **PASS** `+0.0012` `[+0.0001, +0.0022]`, though still not beating the leave-one-out measured mean (`+0.016 [−0.006, +0.040]`) (`results/cellgemma_g4_five_decodes_20261213_facts.md`).
+- **Empirical Loops 1–7: merged** to `main` (`PR #485`, `31891a3`), including cross-cohort CRC transfers (`n = 727`, `S_cross` AUROC `0.861`–`0.905`) and cross-platform microarray → RNA-seq/MS proteomics (`PR #489` also added `cellmodel/methylation_entropy.py`). `AureliaDB` now holds **`345`** experiments on `main` (`fddc8f5`).
+- **Loops 8–10 & external review brief: pending** in `PR #490` (green CI: human ICB-treated cohorts, single-cell `107,394` cells, clinical/pan-cancer meta-analysis `n = 3,071`).
+- **`JEPA-BioLM` integration (Amendment B2):** `36`-task pure-stdlib post-`d3e0aeb` bank (`12/12/12`) + T4 queue **merged** in `HiveMind#1183` (`2295a2f5`); `AgoraSwarmHermes#11` and `Oncology#491` open (green CI).
+- **`JEPA-LeanLM` integration: bridge shipped** → [`docs/JEPA-LEANLM-INTEGRATION-2026-12.md`](JEPA-LEANLM-INTEGRATION-2026-12.md) and [`sim/jepa_leanlm_bridge.py`](../sim/jepa_leanlm_bridge.py) (inventory of `289` theorems / `247` unique statements across `19` `lean/` files, deduplicated proof-stripped export, static Tri-Axial audit).
+
+### Synergy expanded from three to five repositories (NBI architecture)
+
+Alongside the three repositories of section 3 (`Oncology-Epigenetics`, `OrganonBiosymbolicum`, `Genetic`), two **Plane C** engineering repositories join the loop (strictly separated from biological results by firewall rules `F1`–`F7` in [`sim/nbi_architecture.py`](../sim/nbi_architecture.py)):
+
+| Repository (`xaviercallens/...`) | NBI Plane | Role | Provides |
+|---|---|---|---|
+| `SocrateAI-Scientific-Oncology-Epigenetics` | A + B | Biological field, `OncoGraph`, `AureliaDB`, `lean/`, frozen bench | `CellGemma`/`OrgaCell`/`OrgaGemma`, decontaminated tasks, verdicts |
+| `SocrateAI-Scientific-OrganonBiosymbolicum` | Method (`C1`) | Generic `A1`–`A10` rules, generic benches | Protocol templates and anti-leak probes |
+| `SocrateAI-Scientific-Genetic` | B (`C5`) | Formal biology in Lean 4 | Reusable non-cancer-specific theorems |
+| `HiveMind` | C | T4 training & CPU serving for `JEPA-BioLM` and `JEPA-LeanLM` | 5-seed harnesses, honest AUROC (`N >= 48`), Ollama/FastAPI CPU (`0 MiB` VRAM), SHA-256 receipts |
+| `AgoraSwarmHermes` | C | Multi-agent orchestration, Elenchus gate (`44` Lean 4 theorems), Dream T4 | Train-only `Lesson I4` catalogs, `>= 4,300 MiB` VRAM guard |
+
+### NBI milestone summary (`NBI-0` → `NBI-4`, details in `docs/NBI-ARCHITECTURE-2026-12-EN.md` §8)
+- **`NBI-0` (done, this PR):** FR/EN NBI specs, `F1`–`F7` firewall contract, SHA-256 registry (`26` slots), `JEPA-LeanLM` bridge.
+- **`NBI-1` (0–1 month):** owner merges (`#490`, `#491`, `AgoraSwarmHermes#11`), T4 run of `JEPA-BioLM` B2, first CPU `JEPA-LeanLM` benchmark on `lean/` (`test_ext`), model/version nodes in `OncoGraph`.
+- **`NBI-2` (1–3 months):** Lean 4 formalization of decision rules themselves, `CellGemma` latent-neighbour test vs text (`0.094`), `OrgaCell` geometry on a high-TMB cancer (lung/melanoma), Loop 11+.
+- **`NBI-3` (3–12 months):** full bench replay on next-generation models at full precision (`> 16 GB` VRAM).
+- **`NBI-4` (6–18+ months):** external human review (oncologists/bioinformaticians), human check of 40 rows in `data/VERIFICATION-SHEET.md`, section 5 collection protocol if a medical partner and ethics approval exist.
+

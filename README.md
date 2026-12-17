@@ -358,10 +358,59 @@ course module 8 in [`cours/08-exposition-revenu-horloges.md`](cours/08-expositio
 | Framework: method in one page, seven layers, state of each | [`docs/FRAMEWORK-SOCRATE-2026-12.md`](docs/FRAMEWORK-SOCRATE-2026-12.md) | [`docs/FRAMEWORK-SOCRATE-2026-12-EN.md`](docs/FRAMEWORK-SOCRATE-2026-12-EN.md) |
 | Looking back, and roadmap | [`docs/PERSPECTIVE-ET-FEUILLE-DE-ROUTE-2026-12.md`](docs/PERSPECTIVE-ET-FEUILLE-DE-ROUTE-2026-12.md) | [`docs/PERSPECTIVE-ET-FEUILLE-DE-ROUTE-2026-12-EN.md`](docs/PERSPECTIVE-ET-FEUILLE-DE-ROUTE-2026-12-EN.md) |
 | Global roadmap and proposed collection protocol | [`docs/FEUILLE-DE-ROUTE-GLOBALE-2026-12.md`](docs/FEUILLE-DE-ROUTE-GLOBALE-2026-12.md) | [`docs/FEUILLE-DE-ROUTE-GLOBALE-2026-12-EN.md`](docs/FEUILLE-DE-ROUTE-GLOBALE-2026-12-EN.md) |
+| **NBI architecture, vision & 5-repo roadmap (2026-12-17)** | [`docs/NBI-ARCHITECTURE-2026-12.md`](docs/NBI-ARCHITECTURE-2026-12.md) | [`docs/NBI-ARCHITECTURE-2026-12-EN.md`](docs/NBI-ARCHITECTURE-2026-12-EN.md) |
+| Agent tool models: `JEPA-BioLM` & `JEPA-LeanLM` | [`docs/JEPA-BIOLM-INTEGRATION-2026-12.md`](docs/JEPA-BIOLM-INTEGRATION-2026-12.md) (FR brief) | [`docs/JEPA-LEANLM-INTEGRATION-2026-12.md`](docs/JEPA-LEANLM-INTEGRATION-2026-12.md) (FR brief) |
+| Frozen-bench registry (26 slots, SHA-256 pinned) | [`protocol/NBI-BENCH-REGISTRY.psv`](protocol/NBI-BENCH-REGISTRY.psv) | same file (machine-readable) |
 
 **State on 2026-12-13, with sources.** Registered results of 12 and 13 December: CellGemma on iPSC with three contexts, FAIL ([facts](results/cellgemma_ipsc_ctx3_20261212_facts.md)); latent probe, registered PASS at the last layer (rho +0.046) but below the text baseline (0.094) ([facts](results/cellgemma_latent_probe_20261213_facts.md)); length guard and decoders, no change ([facts](results/guard_replay_20261213_facts.md)); co-mutation geometry on a third cancer type (breast), FAIL, difference 0.000 ([facts](results/d234_p1_third_cancer_20261213_facts.md)); replay of two 2026 papers on their public data ([first](results/mait_enterococcus_replay_20261212_facts.md), [first, second test](results/mait_nb_replay_20261213_facts.md), [second](results/nrts_replay_20261213_facts.md)). Lean: 289 `theorem` declarations in 19 files under `lean/` (counted with `git grep -c -E '^\s*theorem ' -- '*.lean'`; the three versions of `TopoStability` carry the same 21 statements). Results database: [`aureliadb/`](aureliadb/README.md), 326 experiments.
 
 🇫🇷 **En français.** La méthode tient en une phrase : on écrit la règle avant de regarder le résultat. Règle écrite avant, script figé par son empreinte, un run, une analyse, trois rivaux (hasard apparié, mauvais objet, base sans modèle), échec publié comme la réussite. Lire d'abord [`docs/JOURNAL-SOCRATE-2026-12.md`](docs/JOURNAL-SOCRATE-2026-12.md), puis [`docs/FRAMEWORK-SOCRATE-2026-12.md`](docs/FRAMEWORK-SOCRATE-2026-12.md) (section 1 : la méthode en une page). Recherche uniquement : aucun conseil de santé.
+
+---
+
+## IX. Neuro-Bio-Informatics (NBI) — global architecture, vision and roadmap (2026-12-17)
+
+*Section added 2026-12-17 by a language model (Antigravity / Gemini); not human-checked. `Feedback read: REV-2026-12-14-07`. Architecture and roadmap only — no new biological result, no new GPU training run, and no clinical, diagnostic, prognostic, or therapeutic claim. Full bilingual specification: [français](docs/NBI-ARCHITECTURE-2026-12.md) · [English](docs/NBI-ARCHITECTURE-2026-12-EN.md).*
+
+**Vision.** Build an open, verifiable, falsifiable research chain from cellular perturbation to spatial tissue, organ, public cohort, and formal proof, where every neural model (biological or engineering) is subordinated to an independent oracle, a model-free baseline, and a cumulative store of successes, nulls, and refutations (`AureliaDB`, **345** experiments on `main`).
+
+The **NBI** architecture organizes six core components into **three strictly separated planes** over layers `C0`–`C6`, guarded by **seven fail-closed firewall rules (`F1`–`F7`)** verified by [`sim/nbi_architecture.py`](sim/nbi_architecture.py):
+
+```mermaid
+flowchart LR
+    subgraph A["Plane A — Biological & Empirical (C2–C4)"]
+        CG["CellGemma<br/>perturbation & latent"] -->|"guard F3"| OC["OrgaCell<br/>spatial & topology"] --> OG["OrgaGemma<br/>organ / metastasis"]
+    end
+    subgraph B["Plane B — Symbolic & Verdict (C3, C5, C6)"]
+        ONG["OncoGraph<br/>R1–R3 anti-leak"] <--> LEAN["Lean 4 (C5)<br/>289 thms / 247 unique"]
+        ONG --> ADB["AureliaDB (C6)<br/>345 experiments"]
+        LEAN --> ADB
+    end
+    subgraph C["Plane C — Agent Tools (non-biological)"]
+        BIO["JEPA-BioLM<br/>Python code"]
+        LLM["JEPA-LeanLM<br/>Lean 4 tactics (CPU)"]
+    end
+    C1["C1 Frozen Bench<br/>NBI-BENCH-REGISTRY.psv"] --> A
+    A -->|"3 rivals + F4"| ONG
+    A -->|"3 rivals"| ADB
+    BIO -->|"pytest + F1 (helpers only)"| C1
+    LLM -->|"lake env lean + F2"| LEAN
+    C1 -.->|"train-only post-d3e0aeb (F6)"| BIO
+    LEAN -.->|"statements only, train-only (F6)"| LLM
+```
+
+> **Firewall summary.** `JEPA-BioLM` (code) and `JEPA-LeanLM` (Lean 4 tactics) are **not** biological predictors: `JEPA-BioLM` cannot improve `CellGemma` (`F1`), `JEPA-LeanLM` never certifies Tier A without external `lake env lean` + `#print axioms` + human statement review (`F2`), raw `CellGemma` cannot flow downstream without a validation guard (`F3`), held-out splits never enter training (`F6`), synthetic `cpu_fallback` scores never enter `AureliaDB` (`F7`), and clinical outputs are strictly forbidden (`F5`).
+
+| Component | Plane / Layer | Role | Audited state on 2026-12-17 |
+|---|---|---|---|
+| **CellGemma** | A · `C2` (`C3` latent) | Knockdown prior & latent space (`google/cellgemma-e4b`, 16-bit T4, not trained here) | PASS on likely-seen lines (`K562` `+0.0067`, `Jurkat` `+0.0086`, G4 5-vs-3 `+0.0012`); **FAIL** on primary `CD4+` (`−0.0069`), `iPSC` (`−0.0093`, 3-ctx `−0.0358`, guard `= 0`); latent probe `+0.046` below text `0.094`. |
+| **OrgaCell** | A · `C3`–`C4` | Spatial bridge & discrete topology (`orgacell/`, `A2`, Ricci, `O(d)` sheaf, Hodge) | Measured signatures pass (`HepG2` liver `p = 0.015`); CellGemma-predicted signatures show **no signal** (thymus `p = 0.975`, liver `p = 0.25`); `D234` breast **FAIL** (`0.000`, `p = 1.0`). |
+| **OrgaGemma** | A · `C2`–`C3` | Organ / metastatic-site tropism (`orgagemma/`, MSK-MET holdout `n = 4,675`) | `v3` **FAIL** (`+0.003`); `v4` **PASS** (`+0.042`); `v5` **PASS** (`+0.029`, median `26.7%` random-panel share in `D235`). |
+| **OncoGraph** | B · `C3` | Ontology evidence graph (`ontology/`, `lean/OncoDSL/`, `R1`–`R3`, strict rollup) | `486` concepts, `73` cohorts, `50` claims, `994` edges, `0` leak errors on `main` *(pending `PR #490`: `491` concepts, `1,164` edges, `348` AureliaDB experiments)*. |
+| **JEPA-BioLM** | C · `agent_tool` | Bioinformatics Python code model (`HiveMind`, `Qwen2.5-Coder-7B` 4-bit LoRA) | Start `85.48`; B1 `78.30` (**FAIL / `NOT_MET`**, unpromoted); B2 36-task post-`d3e0aeb` bank merged in `HiveMind#1183` *(companion `AgoraSwarmHermes#11`, `Oncology#491` open, green CI)*. |
+| **JEPA-LeanLM** | C · `agent_tool` | Lean 4 tactic proposer & trap ranker (`HiveMind`, `1.54B`/`7.6B`, CPU `0 MiB` VRAM) | Trap v3 AUROC `0.638` (`tactic_reverse` `0.493`, chance); MiniF2F `pass@1` `12.5%` (`6/48`); bridge shipped ([`sim/jepa_leanlm_bridge.py`](sim/jepa_leanlm_bridge.py)), Oncology `lean/` bench pending. |
+
+**Five-repository ecosystem & roadmap (`NBI-0` → `NBI-4`):** extends the three-repo loop (`Oncology-Epigenetics`, `OrganonBiosymbolicum`, `Genetic`) with `HiveMind` and `AgoraSwarmHermes` (shared T4 queue `>= 4,300 MiB` free VRAM; CPU-only `JEPA-LeanLM` inference with Cloud Run `min-instances = 0`). See [`docs/FEUILLE-DE-ROUTE-GLOBALE-2026-12.md`](docs/FEUILLE-DE-ROUTE-GLOBALE-2026-12.md) §7 ([EN](docs/FEUILLE-DE-ROUTE-GLOBALE-2026-12-EN.md)) and [`docs/NBI-ARCHITECTURE-2026-12-EN.md`](docs/NBI-ARCHITECTURE-2026-12-EN.md) §8.
 
 ---
 
@@ -419,17 +468,19 @@ paper/direction-d1/   surrogacy determinacy study, both editions
 paper/en/ paper/fr/   main oncogenomics study
 paper/followup/       follow-up study
 paper/addendum/ review/ superseded/
-protocol/             pre-registrations, amendments, AI declaration
+protocol/             pre-registrations, amendments, AI declaration, NBI-BENCH-REGISTRY.psv
 data/                 extraction rows, query sets
-sim/                  all simulation and analysis scripts, fixed seeds
+sim/                  simulation, analysis, and NBI bridge scripts (nbi_architecture.py, jepa_leanlm_bridge.py), fixed seeds
 results/              raw output of every run
-lean/                 properties of formulas (DualModel, NetworkModel, ...); gate logs in results/lean_gate_*
+lean/                 properties of formulas (DualModel, NetworkModel, OncoDSL, ...); gate logs in results/lean_gate_*
 numerics/             the switch dynamics integrated with CVODE, checked at run time against Lean statements
 ontology/             the knowledge graph (OncoGraph): claims, cohorts, populations, replication links
-aureliadb/            the results database (326 experiments: positive, null and refuted stored the same way)
+aureliadb/            the results database (345 experiments on main: positive, null and refuted stored the same way)
+orgacell/             spatial/topological organ simulator primitives (OrgaSim-Topo: A2, Ricci, O(d) sheaf, Hodge)
+orgagemma/            metastatic-tropism pipeline (confidence-gated epistatic residual)
 callens_maurin/       the package: cell model M (kal), network model R (res), statistical model S and dual layer D (xav), level adjustment (lia)
 cellmodel/            the engines and the parameter registry (tissues.json)
-docs/                 the models explained (MODELE-DUAL.md, MODELE-RESEAU.md) and the memos
+docs/                 the models explained (MODELE-DUAL.md, MODELE-RESEAU.md), NBI architecture & roadmap, and the memos
 ```
 
 The four models fit as one chain: M → R → D → level adjustment, with S beside them as a check.
@@ -440,6 +491,8 @@ reference; its components, each with its test and status, are in `callens_maurin
 
 ```bash
 pip install numpy scipy matplotlib ripser persim
+python3 -I -B sim/nbi_architecture.py --audit --with-orgacell   # NBI contract, SHA-256 registry, F1-F7 firewall, OncoGraph, Lean inventory, OrgaCell
+python3 -I -B sim/jepa_leanlm_bridge.py --inventory             # Lean 4 theorem inventory & deduplication check (CPU, stdlib only)
 python3 -I sim/determinacy_study.py          # headline result
 python3 -I sim/determinacy_study.py data/determinacy_rows_pooled.psv
 python3 -I sim/required_n.py                 # refutes the sample-size story

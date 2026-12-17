@@ -87,6 +87,13 @@ BioLM n'est pas une huitième couche. C'est un **outil des agents** qui écrit d
   - L'évaluation sur les fonctions de ce projet est acceptée par le propriétaire. Elle sera pré-enregistrée après un préflight, puis lancée par la session HiveMind.
 - **Détail.** `docs/JEPA-BIOLM-INTEGRATION-2026-12.md`.
 
+### 2.2 Un second outil des agents : JEPA-LeanLM, et vue d'ensemble NBI (ajouté le 2026-12-17)
+
+Comme `JEPA-BioLM`, `JEPA-LeanLM` (`HiveMind`, `jepa-leanlm:v3` `1.54B Q8_0` et `jepa-leanlm-7b:v3` `7.6B Q4_K_M`, inférence **CPU pure `0 MiB` VRAM** via Ollama `:11434` / FastAPI `:8094`) n'est pas une couche supplémentaire mais un **outil neuronal des agents** (**Plan C**). Il propose des tactiques de preuve Lean 4 et classe des pièges formels ; il ne certifie rien seul et ne prouve rien sur la biologie (règle de pare-feu NBI **`F2`** : seul `lake env lean` + `#print axioms` + *statement-lock* SHA-256 + relecture humaine autorisent Tier A).
+
+- **Reçus `HiveMind` (`bdcf84ec`) :** Trap v3 AUROC global `0,638` `[0,582 ; 0,693]` (`192` pièges non vus ; `tactic_reverse` `0,493` au niveau du hasard, correctif Run 4 en cours) ; MiniF2F-Test `pass@1` `12,5 %` (`6/48`, `0 sorry`) ; aucun banc exécuté encore sur les `19` fichiers `lean/` de ce dépôt (`289` théorèmes, `247` énoncés uniques).
+- **Pont & spécification :** [`docs/JEPA-LEANLM-INTEGRATION-2026-12.md`](JEPA-LEANLM-INTEGRATION-2026-12.md), [`sim/jepa_leanlm_bridge.py`](../sim/jepa_leanlm_bridge.py), et l'architecture unifiée à trois plans **Neuro-Bio-Informatique (NBI)** dans [`docs/NBI-ARCHITECTURE-2026-12.md`](NBI-ARCHITECTURE-2026-12.md) (avec audit mécanique `sim/nbi_architecture.py --audit`).
+
 ## 3. Comment un résultat faible alimente le cadre
 
 | Résultat positif, même faible | Couche | Ce qu'il permet ensuite | Fichier |

@@ -4,6 +4,8 @@
 
 *Draft text, written on 2026-12-12 and revised on 2026-12-13 by a language model (Claude), at the request of the head of the laboratory (Socrate AI Lab, an independent French non-profit association under the law of 1901). Not human-checked. It states an intention and a discipline. It reports no new result and makes no clinical claim: this is research, not health advice. It complements `MANIFESTO.md` (2026-11-17) and does not replace it. It agrees with `docs/JOURNAL-SOCRATE-2026-12.md` (six-step loop, seven layers C0 to C6). Each fact quoted points to a file, in the "Sources" part.*
 
+*Note 2026-12-17 : ces onze principes (en particulier 5, 6, 7, 10 et 11) sont désormais opérationnalisés dans l'architecture globale **Neuro-Bio-Informatique (NBI)** réunissant `CellGemma`, `OrgaCell`, `OrgaGemma`, `OncoGraph`, `JEPA-BioLM` et `JEPA-LeanLM` : [`docs/NBI-ARCHITECTURE-2026-12.md`](NBI-ARCHITECTURE-2026-12.md) · [`docs/NBI-ARCHITECTURE-2026-12-EN.md`](NBI-ARCHITECTURE-2026-12-EN.md).*
+
 ---
 
 ## Français
