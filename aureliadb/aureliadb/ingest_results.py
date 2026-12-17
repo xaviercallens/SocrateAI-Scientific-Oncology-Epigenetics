@@ -59,6 +59,18 @@ MANUAL: dict[str, tuple[str, str]] = {
         "MIXED",
         "Cross-platform Microarray (GSE39582) to Bulk RNA-seq & MS Proteomics transfer + STROMA_6/CMS4 control across 1,010 RNA-seq and 95 MS proteomics CRCs: X1 RNA-seq transfer CONFIRMED 2/2 (TCGA S_cross 0.848 / frozen L2 0.879; CPTAC 0.868 / frozen L2 0.996), X2 STROMA_6 residualization CONFIRMED 2/2 (TCGA 0.847, CPTAC 0.854; works in stroma-high and stroma-low strata), X3 Sidra-LUMC CMS1 vs CMS2 (0.889/0.986) and CMS1 vs stromal CMS4 (0.827/0.888) CONFIRMED, X5 TCGA B2M-low MSI-H persistence (+0.633, 8/8 genes, p_panel 0.0005) CONFIRMED; X4 CPTAC MS proteomics NOT CONFIRMED (X4a STROMA_6 RNA-protein +0.550 PASS, X4b sparse DDA CD8A/CD3E 0.474 FAIL)",
     ),
+    "icb_treated_b2m_cd40_response_20261216": (
+        "MIXED",
+        "Human ICB-treated evaluation across 4 cohorts (mel_dfci_2019 n=121, GSE91061 n=109 paired Pre/On, GSE176307 urothelial n=88, GSE179351 MSS CRC/PDAC cICB n=54): I2b CONFIRMED (GSE91061 paired LICENSE_4 +0.286 p_panel 0.002 and On-treatment CYT_8+LICENSE_4 AUROC 0.716 > Pre 0.659, p_panel 0.0015), and I3a B2M-low melanoma paired surge PASS (CYT_8 +0.951 8/8, LICENSE_4 +0.767 4/4, both p_panel 0.0005); I1a/I1b pre-treatment RECIST (0/3), I2a/I3 overall (MSS CRC cICB LICENSE_4 drops -0.733; pre-tx B2M-low AUROC 0.456), and I4a OS (passes GSE176307 HR 0.666, misses mel_dfci OS HR 0.833; PFS passes both) NOT CONFIRMED; I4b STROMA_6 adverse OS under ICB REFUTED (HR 0.820/0.967)",
+    ),
+    "singlecell_crc_icb_compartments_20261216": (
+        "MIXED",
+        "Single-cell compartment dissection across 107,394 cells (GSE132465 SMC Korea, GSE144735 KUL3 Belgium, GSE120575 melanoma CD45+ ICB): SC3 CONFIRMED (pure malignant epithelial B2M vs pure CD8+ T-cell CYT_8 rho=+0.427, p_perm 0.0205, p_panel_2000 0.0150, deconvolving ~40% bulk immune-mixing inflation from rho=+0.728); SC1b compartment localization STRONG PASS 3/3 (CYT_8 +0.918, STROMA_6 +1.548, LICENSE_4 +0.478, all p=0.0005) while SC1 overall NOT CONFIRMED strictly on SC1a paired Tumor-Normal WNT_9 (+0.1401 vs +0.15 cutoff despite 9/9 up in both countries, p=0.0005); SC2 pure epithelial test rules out bulk masking for Loop 1 BRD9->CDK4/CDKN1B (rho(BRD9,CDK4)=-0.567, D_BRD9=-0.577 across 28 tumors); SC4 GSE120575 raw CD45+ ICB AUROC REFUTED (0.131/0.133) with matched-panel null (0.211-0.253) exposing global library detection-rate shift (11.7% vs 14.7%), while paired Pre->Post CD45+ LICENSE_4 surges +0.591 (p_panel 0.0010)",
+    ),
+    "clinical_pooled_crc_pancancer_20261216": (
+        "MIXED",
+        "Full clinical/mutation-adjusted pooled meta-analysis & pan-cancer extension across 3,071 patients in 4 cancers: C1 CONFIRMED in pooled pMMR/MSS CRC (n=1,135, 365 ev, adj Stage+Age+Sex+Sidedness+Chemo+KRAS+BRAF+TP53+STROMA_6: CYT_8 HR_FE=HR_RE=0.829, I2=0%, p_perm=0.002, p_panel=0.0005, strengthening monotonically vs Stage-only 0.855); C2a CONFIRMED (CRC LICENSE_4 HR_FE=0.844, p_panel=0.0125); C3a CONFIRMED (pan-cancer LUAD/BRCA/SKCM n=1,936 OS CYT_8 HR_FE=0.761, p_panel=0.0135, passes BRCA 0.728 & SKCM 0.669); C3b CONFIRMED with zero heterogeneity (pan-cancer LICENSE_4 OS HR_FE=HR_RE=0.720, I2=0%, p_panel=0.0015, passing 3/3 organs individually on BOTH OS and PFS: LUAD 0.756, BRCA 0.760, SKCM 0.662; 4-cancer grand OS HR 0.792 p=2.3e-10); C2b/C4 STROMA_6 NOT CONFIRMED universally (CRC 1.071, pan-can 1.092) yet specifically adverse in Breast Cancer (TCGA-BRCA OS HR 1.220 p_panel=0.028, PFS 1.243 p_panel=0.017)",
+    ),
 }
 
 _TOKEN = re.compile(r"\b(PASS|FAIL|NULL|REGISTRABLE)\b")
@@ -99,6 +111,12 @@ def _tags(stem: str) -> tuple[list[str], list[str]]:
         return ["tissue microarray + bulk RNA-seq"], ["cross-cohort prognosis"]
     if s.startswith("crc_rnaseq_"):
         return ["bulk RNA-seq + MS proteomics"], ["cross-platform transfer"]
+    if s.startswith("icb_treated_"):
+        return ["bulk RNA-seq (ICB clinical)"], ["treated-patient immunotherapy"]
+    if s.startswith("singlecell_"):
+        return ["scRNA-seq (human patient compartments)"], ["single-cell compartment dissection"]
+    if s.startswith("clinical_pooled_"):
+        return ["microarray + bulk RNA-seq + somatic MAF"], ["pooled clinical & pan-cancer survival"]
     if s.startswith("ext_"):
         return ["external data audit"], ["data collection or audit package"]
     return ["unspecified"], ["unspecified"]
