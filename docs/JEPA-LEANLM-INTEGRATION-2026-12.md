@@ -90,3 +90,11 @@ python3 -I -B sim/jepa_leanlm_bridge.py --ingest-receipt \
 ```
 
 Both `PASS` and `FAIL` / `NOT_MET` outcomes are recorded honestly in `AureliaDB` under the `HiveMind` external verdict label.
+
+---
+
+## 5. Published Split & Pre-Registration (`NBI-1`, 2026-12-17)
+
+- **Published 168-task split registry**: [`protocol/JEPA-LEANLM-HELDOUT-LIST-2026-12-17.md`](../protocol/JEPA-LEANLM-HELDOUT-LIST-2026-12-17.md) (`85 train`, `42 validation`, `41 test_ext`, proof bodies stripped, `21` `TopoStability` duplicates collapsed to `TopoStability_v3.lean`, sealed `tasks_sha256 = a6331eff9e1cf535cda9cb5cb60fc908346b6128dee71a6653d880614de6c0c2`).
+- **Pre-registration**: [`protocol/JEPA-LEANLM-ONCOLOGY-BENCH-PREREG.md`](../protocol/JEPA-LEANLM-ONCOLOGY-BENCH-PREREG.md) (primary `test_ext` `n = 41`, paired `jepa-leanlm-7b:v3` vs `baseline_trivial`, in-file proof splicing + positive/negative controls, exact one-sided McNemar `p < 0.05` & `b - c >= 5`).
+- **Companion `HiveMind` runner**: `scripts/run_jepa_leanlm_oncology_bench.py` + `artifacts/experiments/CPU_jepa_leanlm_oncology_bench_queue.json` + `artifacts/experiments/oncology_leanlm_bench_tasks_168.jsonl` (`0 MiB` GPU VRAM, `CUDA_VISIBLE_DEVICES=""`).

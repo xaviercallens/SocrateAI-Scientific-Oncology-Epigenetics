@@ -144,3 +144,10 @@ NCBIGene:3122|HLA-DRA (MHC class II DR alpha)|Gene|NCBIGene:3122|Loop 8 human IC
 NCBIGene:3105|HLA-A (MHC class I A)|Gene|NCBIGene:3105|Loop 8 human ICB MHC-I axis
 onco:LICENSE_4_CD40|4-gene CD4+/CD40/MHC-II licensing panel (CD4, CD40, CD40LG, HLA-DRA)|Meta||Loop 8 human ICB translation of Loop 4 Requesens 2026 CD4+/CD40 licensing
 MONDO:0007254|breast cancer|Disease|MONDO:0007254|OLS4-verified in curie_check.psv; TCGA-BRCA PanCan Atlas cohort (Loop 10)
+onco:NBI_Architecture|Neuro-Bio-Informatics (NBI) 3-plane global architecture|Meta||Organizes CellGemma, OrgaCell, OrgaGemma (Plane A), OncoGraph/AureliaDB/Lean (Plane B), and JEPA-BioLM/JEPA-LeanLM (Plane C) under fail-closed firewall rules F1-F7 (docs/NBI-ARCHITECTURE-2026-12.md); no ontology CURIE claimed
+onco:Model_CellGemma_e4b|CellGemma (google/cellgemma-e4b, commit 6212145e)|Model||Plane A (C2/C3) external cellular perturbation and latent foundation model (not trained here); 16-bit T4 inference; must run under validation guard (F3)
+onco:Model_OrgaCell|OrgaCell (spatial bridge & OrgaSim-Topo)|Model||Plane A (C3-C4) spatial tissue projection and discrete topological/Ricci/sheaf simulator (orgacell/topological_organ_simulator.py)
+onco:Model_OrgaGemma|OrgaGemma (v3/v4/v5 metastatic-tropism pipeline)|Model||Plane A (C2-C3) patient-level organ/metastatic-site tropism model with confidence-gated residual (orgagemma/v4_confidence_gated_pipeline.py)
+onco:Model_OncoGraph|OncoGraph (OLS4/NCBI evidence & anti-leak graph)|Model||Plane B (C3) ontology-grounded evidence graph enforcing R1/R2/R3 and strict rollup (ontology/oncograph.py, lean/OncoDSL/)
+onco:Model_JEPA_BioLM|JEPA-BioLM (Qwen2.5-Coder-7B 4-bit LoRA, HiveMind)|Model||Plane C (agent_tool) bioinformatics Python code model; NOT a biological predictor and cannot improve CellGemma (F1); HiveMind#1183 merged (2295a2f5)
+onco:Model_JEPA_LeanLM|JEPA-LeanLM (jepa-leanlm:v3 1.54B / 7.6B CPU, HiveMind)|Model||Plane C (agent_tool) Lean 4 proof-tactic proposer and trap ranker (0 MiB VRAM CPU); NOT a proof verifier or biological predictor (F2)

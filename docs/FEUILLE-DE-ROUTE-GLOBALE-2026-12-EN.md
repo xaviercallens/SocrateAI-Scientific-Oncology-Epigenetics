@@ -101,13 +101,12 @@ Written by the model that did part of the work. The axes of section 2 assume bet
 
 *Added 2026-12-17 by a language model (Antigravity / Gemini). Not human-checked. `Feedback read: REV-2026-12-14-07`. The historical 2026-12-13 text of sections 1–6 is preserved untouched above. Full specification: [`docs/NBI-ARCHITECTURE-2026-12-EN.md`](NBI-ARCHITECTURE-2026-12-EN.md).*
 
-### What moved since 2026-12-13
-- **Frozen-bench registry (section 2.1): done** → [`protocol/NBI-BENCH-REGISTRY.psv`](../protocol/NBI-BENCH-REGISTRY.psv) (`26` slots across all 6 NBI components + mechanistic core, `22` SHA-256 digests verified automatically by `python3 -I -B sim/nbi_architecture.py --audit`).
+### What moved since 2026-12-13 (updated post-merge `NBI-1`)
+- **Frozen-bench registry (section 2.1): done** → [`protocol/NBI-BENCH-REGISTRY.psv`](../protocol/NBI-BENCH-REGISTRY.psv) (**`29` slots** across all 6 NBI components, Loops 8–10, and mechanistic core; **`26` SHA-256 digests** verified automatically by `python3 -I -B sim/nbi_architecture.py --audit --with-all`).
 - **`CellGemma` G4 (5 vs 3 decodes, Jurkat): done** → **PASS** `+0.0012` `[+0.0001, +0.0022]`, though still not beating the leave-one-out measured mean (`+0.016 [−0.006, +0.040]`) (`results/cellgemma_g4_five_decodes_20261213_facts.md`).
-- **Empirical Loops 1–7: merged** to `main` (`PR #485`, `31891a3`), including cross-cohort CRC transfers (`n = 727`, `S_cross` AUROC `0.861`–`0.905`) and cross-platform microarray → RNA-seq/MS proteomics (`PR #489` also added `cellmodel/methylation_entropy.py`). `AureliaDB` now holds **`345`** experiments on `main` (`fddc8f5`).
-- **Loops 8–10 & external review brief: pending** in `PR #490` (green CI: human ICB-treated cohorts, single-cell `107,394` cells, clinical/pan-cancer meta-analysis `n = 3,071`).
-- **`JEPA-BioLM` integration (Amendment B2):** `36`-task pure-stdlib post-`d3e0aeb` bank (`12/12/12`) + T4 queue **merged** in `HiveMind#1183` (`2295a2f5`); `AgoraSwarmHermes#11` and `Oncology#491` open (green CI).
-- **`JEPA-LeanLM` integration: bridge shipped** → [`docs/JEPA-LEANLM-INTEGRATION-2026-12.md`](JEPA-LEANLM-INTEGRATION-2026-12.md) and [`sim/jepa_leanlm_bridge.py`](../sim/jepa_leanlm_bridge.py) (inventory of `289` theorems / `247` unique statements across `19` `lean/` files, deduplicated proof-stripped export, static Tri-Axial audit).
+- **Empirical Loops 1–10 & external brief: merged** to `main` (`PR #485` `31891a3`, `PR #489` `fddc8f5`, `PR #490` `d09475c` — human ICB-treated cohorts, single-cell `107,394` cells, clinical/pan-cancer meta-analysis `n = 3,071`). `AureliaDB` holds **`348`** experiments and `OncoGraph` holds **`498` concepts / `1,191` edges** (incl. `7` NBI/model nodes, `0` errors/warnings).
+- **`JEPA-BioLM` integration (Amendment B2): stack merged** across all 3 repos (`HiveMind#1183` `2295a2f5`, `AgoraSwarmHermes#11` `8097d6b`, `Oncology#491` `e0c876f`); awaiting T4 execution.
+- **`JEPA-LeanLM` integration: bridge, list & pre-registration published** → [`docs/JEPA-LEANLM-INTEGRATION-2026-12.md`](JEPA-LEANLM-INTEGRATION-2026-12.md), [`sim/jepa_leanlm_bridge.py`](../sim/jepa_leanlm_bridge.py), [`protocol/JEPA-LEANLM-HELDOUT-LIST-2026-12-17.md`](../protocol/JEPA-LEANLM-HELDOUT-LIST-2026-12-17.md) (`168` deduplicated tasks `85/42/41`, `tasks_sha256 = a6331eff…`), and [`protocol/JEPA-LEANLM-ONCOLOGY-BENCH-PREREG.md`](../protocol/JEPA-LEANLM-ONCOLOGY-BENCH-PREREG.md) (`test_ext n = 41`).
 
 ### Synergy expanded from three to five repositories (NBI architecture)
 
