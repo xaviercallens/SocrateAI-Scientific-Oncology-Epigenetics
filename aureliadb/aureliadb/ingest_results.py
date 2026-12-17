@@ -71,6 +71,10 @@ MANUAL: dict[str, tuple[str, str]] = {
         "MIXED",
         "Full clinical/mutation-adjusted pooled meta-analysis & pan-cancer extension across 3,071 patients in 4 cancers: C1 CONFIRMED in pooled pMMR/MSS CRC (n=1,135, 365 ev, adj Stage+Age+Sex+Sidedness+Chemo+KRAS+BRAF+TP53+STROMA_6: CYT_8 HR_FE=HR_RE=0.829, I2=0%, p_perm=0.002, p_panel=0.0005, strengthening monotonically vs Stage-only 0.855); C2a CONFIRMED (CRC LICENSE_4 HR_FE=0.844, p_panel=0.0125); C3a CONFIRMED (pan-cancer LUAD/BRCA/SKCM n=1,936 OS CYT_8 HR_FE=0.761, p_panel=0.0135, passes BRCA 0.728 & SKCM 0.669); C3b CONFIRMED with zero heterogeneity (pan-cancer LICENSE_4 OS HR_FE=HR_RE=0.720, I2=0%, p_panel=0.0015, passing 3/3 organs individually on BOTH OS and PFS: LUAD 0.756, BRCA 0.760, SKCM 0.662; 4-cancer grand OS HR 0.792 p=2.3e-10); C2b/C4 STROMA_6 NOT CONFIRMED universally (CRC 1.071, pan-can 1.092) yet specifically adverse in Breast Cancer (TCGA-BRCA OS HR 1.220 p_panel=0.028, PFS 1.243 p_panel=0.017)",
     ),
+    "nb_sting_plasticity_replay_20261217": (
+        "MIXED",
+        "Loop 11 replay of Di Giulio et al. EMBO Rep 2026 (PMID:43143519, GSE316865, n=40, 10x4 neuroblastoma bulk RNA-seq): 9/10 CONFIRMED vs exact C(8,4)=70 / 4,900 permutations and 2,000 matched PC panels — R0a-R0c checks PASS (STING1 OE +7.988, MYCN +8.287, MES-ADRN +8.563/+6.769, CTA_DEMETH_8 +1.836); R1 STING1 MES>ADRN (+5.616 vs LAN-1, +4.980 vs SK-N-MYC; caveat CGAS near-zero/opposite -0.23/-0.04); R2 MES-selective diABZI ISG_IFN_12 (+4.143 vs -0.003/+0.002, int +4.146/+4.141, p_pan=0.0005); R4a GSK-3484862 STING1 (+2.180, MYCN -0.01, MES-ADRN +0.807 = 11.9% of gap); R4b GSK-3484862 x diABZI synergy (+4.392, int +4.390, 106.0% of SK-N-SH, p_pan=0.0005, vs non-specific basal ISG +0.290 p_pan=0.228); R5 MHCI_APM_6 (+1.310 SK-N-SH; +1.166 GSK + +1.086 diABZI = +2.252); R6 frozen STROMA_6 tracks tumor-intrinsic MES in pure NB cells with 0 CAFs (+7.304/+4.391). R3 strict refractoriness after STING1 OE NOT CONFIRMED: reproducible partial rescue in LAN-1 STING+ (+1.383, 33.4% of SK-N-SH, p_ex=0.0143, p_pan=0.0005, 17 up/0 dn DEGs, tonic +0.034; exploratory ISG15 +4.14/IFIT1 +3.84 vs flat STAT1/IRF7/OAS1/RSAD2/CCL5/CXCL10)",
+    ),
 }
 
 _TOKEN = re.compile(r"\b(PASS|FAIL|NULL|REGISTRABLE)\b")
@@ -101,7 +105,7 @@ def _tags(stem: str) -> tuple[list[str], list[str]]:
         return ["somatic mutations"], ["OrgaGemma"]
     if s.startswith(("d234", "orgasim", "random_panel")):
         return ["somatic mutations"], ["co-mutation graph curvature"]
-    if s.startswith(("mait", "nrts", "brd9_", "mbd2_", "mmrd_")):
+    if s.startswith(("mait", "nrts", "brd9_", "mbd2_", "mmrd_", "nb_sting_")):
         return ["bulk RNA-seq"], ["article replay"]
     if s.startswith("nsclc_blood_icb"):
         return ["blood microarray"], ["article replay"]
