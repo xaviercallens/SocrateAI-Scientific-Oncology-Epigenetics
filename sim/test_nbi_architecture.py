@@ -1,0 +1,104 @@
+"""Pytest suite for the Neuro-Bio-Informatics (NBI) architecture and JEPA-LeanLM bridge.
+
+Written 2026-12-17 by a language model (Antigravity / Gemini). Not human-checked.
+Research only; no clinical, diagnostic, prognostic, or therapeutic claim.
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parent.parent
+NBI_SCRIPT = ROOT / "sim" / "nbi_architecture.py"
+LEAN_BRIDGE = ROOT / "sim" / "jepa_leanlm_bridge.py"
+
+
+def _run_isolated(script: Path, *args: str) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(
+        [sys.executable, "-I", "-B", str(script), *args],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+
+
+def test_jepa_leanlm_bridge_selftest_isolated() -> None:
+    proc = _run_isolated(LEAN_BRIDGE, "--selftest")
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+    assert "JEPA_LEANLM_BRIDGE_SELFTEST: PASS" in proc.stdout
+
+
+def test_nbi_architecture_selftest_isolated() -> None:
+    proc = _run_isolated(NBI_SCRIPT, "--selftest")
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+    assert "NBI_ARCHITECTURE_SELFTEST: PASS" in proc.stdout
+
+
+def test_nbi_live_audit_and_orgacell_selftest() -> None:
+    proc = _run_isolated(NBI_SCRIPT, "--audit", "--with-orgacell")
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+    report = json.loads(proc.stdout)
+    assert report["status"] == "PASS"
+    assert report["registry"]["ok"] is True
+    assert report["registry"]["registry_path"] == "protocol/NBI-BENCH-REGISTRY.psv"
+    assert report["registry"]["row_count"] == 26
+    assert report["registry"]["verified_sha256_digests"] == 22
+    assert report["firewall"]["ok"] is True
+    assert report["lean"]["total_files"] >= 19
+    assert report["lean"]["total_theorems"] >= 289
+    assert report["lean"]["total_forbidden_files"] == 0
+    assert report["oncograph"]["ok"] is True
+    assert report["orgacell"]["ok"] is True
+
+
+def test_jepa_leanlm_export_dedup_and_no_proof_leak(tmp_path: Path) -> None:
+    out_jsonl = tmp_path / "tasks.jsonl"
+    proc = _run_isolated(LEAN_BRIDGE, "--export-tasks", "--out-jsonl", str(out_jsonl))
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+    summary = json.loads(proc.stdout)
+    assert summary["proof_stripped"] is True
+    rows = [json.loads(ln) for ln in out_jsonl.read_text(encoding="utf-8").splitlines()]
+    assert len(rows) == summary["total_tasks"]
+    # Every statement_sha256 must appear strictly once (zero cross-split duplicate leakage).
+    hashes = [r["statement_sha256"] for r in rows]
+    assert len(hashes) == len(set(hashes))
+    splits = {r["split"] for r in rows}
+    assert splits == {"train", "validation", "test_ext"}
+    for r in rows:
+        assert r["ollama_payload"]["raw"] is True
+        assert r["ollama_payload"]["options"]["num_gpu"] == 0
+        assert "reference_proof" not in r
+
+
+def test_nbi_cli_check_edge_firewall() -> None:
+    deny = _run_isolated(
+        NBI_SCRIPT,
+        "--check-edge",
+        "--src",
+        "jepa_biolm",
+        "--dst",
+        "cellgemma",
+        "--artifact",
+        "bio_prediction",
+        "--oracle-verified",
+    )
+    assert deny.returncode == 1
+    assert json.loads(deny.stdout)["rule_id"] == "F1"
+
+    allow = _run_isolated(
+        NBI_SCRIPT,
+        "--check-edge",
+        "--src",
+        "cellgemma",
+        "--dst",
+        "orgacell",
+        "--artifact",
+        "signature",
+        "--guard-verified",
+    )
+    assert allow.returncode == 0
+    assert json.loads(allow.stdout)["decision"] == "ALLOW"

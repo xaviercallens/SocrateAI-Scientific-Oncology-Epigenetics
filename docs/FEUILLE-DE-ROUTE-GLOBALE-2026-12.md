@@ -94,3 +94,37 @@ Les trois dépôts sont publics (vérifié le 2026-12-13). La version du 2026-12
 ## 6. Limites
 
 Écrit par le modèle qui a fait une partie du travail. Les axes de la section 2 supposent des modèles meilleurs et une carte plus grande, qui ne sont pas acquis. La section 5 suppose un partenaire médical qui n'existe pas aujourd'hui. Aucun calendrier n'est un engagement. Trois mentions reprises de la version du 2026-12-12 n'ont pas été retrouvées dans un fichier par une recherche rapide lors de cette révision : « 5 cellules » de contrôle pour CD4+ (section 5), le gène constant qui a fait boucler un calcul de flot, et la correction D245 fausse (section 1). Elles sont laissées telles quelles et signalées ici.
+
+---
+
+## 7. Mise à jour 2026-12-17 : architecture globale NBI et synergie à cinq dépôts
+
+*Ajouté le 2026-12-17 par un modèle de langage (Antigravity / Gemini). Non relu par un humain. `Feedback read: REV-2026-12-14-07`. Le texte historique des sections 1 à 6 (2026-12-13) est conservé intact ci-dessus. Spécification complète : [`docs/NBI-ARCHITECTURE-2026-12.md`](NBI-ARCHITECTURE-2026-12.md).*
+
+### Ce qui a avancé depuis le 2026-12-13
+- **Registre du banc figé (section 2.1) : fait** → [`protocol/NBI-BENCH-REGISTRY.psv`](../protocol/NBI-BENCH-REGISTRY.psv) (`26` cases couvrant les 6 composants NBI + le socle mécaniste, `22` empreintes SHA-256 vérifiées automatiquement par `python3 -I -B sim/nbi_architecture.py --audit`).
+- **`CellGemma` G4 (5 vs 3 décodages, Jurkat) : fait** → **PASS** `+0,0012` `[+0,0001 ; +0,0022]`, mais ne bat pas la moyenne observée *leave-one-out* (`+0,016 [−0,006 ; +0,040]`) (`results/cellgemma_g4_five_decodes_20261213_facts.md`).
+- **Boucles empiriques 1 à 7 : fusionnées** sur `main` (`PR #485`, `31891a3`), dont les transferts inter-cohortes CRC (`n = 727`, `S_cross` AUROC `0,861`–`0,905`) et inter-plateformes microarray → RNA-seq/protéomique MS (`PR #489` ajoute aussi `cellmodel/methylation_entropy.py`). `AureliaDB` compte **`345`** expériences sur `main` (`fddc8f5`).
+- **Boucles 8 à 10 & note de relecture externe : en attente** dans `PR #490` (CI verte : cohortes humaines ICB, single-cell `107 394` cellules, méta-analyse clinique/pan-cancer `n = 3 071`).
+- **Intégration `JEPA-BioLM` (amendement B2) :** banque de `36` tâches stdlib post-`d3e0aeb` (`12/12/12`) + file T4 **fusionnée** dans `HiveMind#1183` (`2295a2f5`) ; `AgoraSwarmHermes#11` et `Oncology#491` ouverts (CI verte).
+- **Intégration `JEPA-LeanLM` : pont posé** → [`docs/JEPA-LEANLM-INTEGRATION-2026-12.md`](JEPA-LEANLM-INTEGRATION-2026-12.md) et [`sim/jepa_leanlm_bridge.py`](../sim/jepa_leanlm_bridge.py) (inventaire des `289` théorèmes / `247` énoncés uniques dans `19` fichiers `lean/`, export dédupliqué sans corps de preuve, audit Tri-Axial statique).
+
+### Synergie étendue de trois à cinq dépôts (architecture NBI)
+
+Aux trois dépôts historiques de la section 3 (`Oncology-Epigenetics`, `OrganonBiosymbolicum`, `Genetic`) s'ajoutent désormais deux dépôts d'ingénierie du **Plan C** (outils des agents, strictement séparés des résultats biologiques par les règles de pare-feu `F1`–`F7` de [`sim/nbi_architecture.py`](../sim/nbi_architecture.py)) :
+
+| Dépôt (`xaviercallens/...`) | Plan NBI | Rôle | Ce qu'il fournit |
+|---|---|---|---|
+| `SocrateAI-Scientific-Oncology-Epigenetics` | A + B | Terrain biologique, `OncoGraph`, `AureliaDB`, `lean/`, banc figé | Modèles `CellGemma`/`OrgaCell`/`OrgaGemma`, tâches décontaminées, verdicts |
+| `SocrateAI-Scientific-OrganonBiosymbolicum` | Méthode (`C1`) | Règles `A1`–`A10`, bancs génériques | Protocoles et sondes anti-fuites |
+| `SocrateAI-Scientific-Genetic` | B (`C5`) | Biologie formelle en Lean 4 | Théorèmes réutilisables hors cancer |
+| `HiveMind` | C | Entraînement T4 et service CPU de `JEPA-BioLM` et `JEPA-LeanLM` | Harnais 5 graines, AUROC honnête (`N >= 48`), Ollama/FastAPI CPU (`0 MiB` VRAM), reçus SHA-256 |
+| `AgoraSwarmHermes` | C | Orchestration multi-agents, pare-feu Elenchus (`44` théorèmes Lean 4), Dream T4 | Catalogues `train` seuls (`Lesson I4`), garde VRAM `>= 4 300 MiB` |
+
+### Jalons NBI résumés (`NBI-0` → `NBI-4`, détail dans `docs/NBI-ARCHITECTURE-2026-12.md` §8)
+- **`NBI-0` (fait, cette PR) :** spécifications NBI FR/EN, contrat `F1`–`F7`, registre SHA-256 (`26` cases), pont `JEPA-LeanLM`.
+- **`NBI-1` (0–1 mois) :** fusion propriétaire (`#490`, `#491`, `AgoraSwarmHermes#11`), exécution T4 `JEPA-BioLM` B2, premier banc CPU `JEPA-LeanLM` sur `lean/` (`test_ext`), nœuds modèles/versions dans `OncoGraph`.
+- **`NBI-2` (1–3 mois) :** formalisation Lean 4 des règles de décision, voisinage latent `CellGemma` vs texte (`0,094`), géométrie `OrgaCell` sur cancer à forte charge mutationnelle (poumon/mélanome), boucle 11+.
+- **`NBI-3` (3–12 mois) :** rejeu complet du banc sur la génération suivante de modèles et en pleine précision (`> 16 Go` VRAM).
+- **`NBI-4` (6–18+ mois) :** relecture humaine externe (oncologues/bio-informaticiens), vérification des `40` lignes de `data/VERIFICATION-SHEET.md`, protocole de collecte de la section 5 si un partenaire médical et un avis éthique sont réunis.
+
