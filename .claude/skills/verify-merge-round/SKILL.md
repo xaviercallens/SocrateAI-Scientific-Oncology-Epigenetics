@@ -66,7 +66,42 @@ Row in `program/REVIEW-ROUNDS.psv`: `id|date|packages|PRs|merged|held|main-hash-
 Branch `feedback/<id>` from `origin/main`, **cherry-pick earlier open feedback rounds first** (LL-13), one PR
 `[Owner Review] Feedback <id>`, not merged unless the owner orders it.
 
+## 5b. Improve from the failures (self-improvement step, every round)
+
+The aim is that the approach is a little better after each round, measured, never assumed. A round with no failure
+says so in one line and changes nothing.
+
+1. **Harvest.** List every failure the round touched: gate or self-check blockers (by kind), verdicts that came out
+   REFUTED / NOT CONFIRMED / INCONCLUSIVE / FAIL, defects a writer disclosed (unreachable threshold, mis-calibrated
+   control, coding error in a script, a result file with a private string), defects that came back after being
+   written down, and failures of the loop itself (a merge race, a short sha, a missing `env -u GITHUB_TOKEN`, an idle round).
+2. **Sort method from science.** A claim that fails honestly under a rule written before the run is a *result*, not a
+   defect: it improves nothing and is never "fixed". Only **method failures** (the rule, the control, the threshold,
+   the script, the review, the loop) drive a change. Never change a verdict, and never loosen a registered rule
+   after seeing a result; tightening a future rule is allowed, loosening needs the owner.
+3. **Prefer a check to a sentence.** For each method failure ask which mechanical check would have caught it
+   (a line in `sim/writer_selfcheck.py` or `sim/ext_pr_check.py`, a required assertion in `--selftest`, a field in the
+   pre-registration template). Write the check as a proposal; write an instruction `<nn>-k` only when no check is possible.
+4. **Evidence bar.** Change the standing text only for a failure seen at least twice, or one that cost a run. A
+   single odd event becomes a *watch* item with a `check-by` round, and is dropped if it does not return. At most
+   three changes per round, so the loop does not churn.
+5. **Record.** One row per change in `program/IMPROVEMENT-LEDGER.psv`:
+   `id|round|failure class|evidence (PR or file)|change|kind (LL/check/instruction/skill)|status|check-by|outcome`.
+   Status is `proposed` (in the owner-review feedback PR), `adopted` (merged), `watch`, `ineffective` or `reverted`.
+   A new class of failure also gets a numbered entry in `LL.md` (taxonomy in the `lessons-learned-curator` skill).
+6. **Score the earlier changes.** At the start of 5b, for every row whose `check-by` round has come: did the failure
+   class recur in this round's packages? Mark `held` (no recurrence), `ineffective` (it recurred: rewrite the change
+   or replace the sentence by a check), or `reverted` (it caused a worse failure). Report the count in the feedback file.
+7. **Where changes go.** Text changes (feedback file, ledger, `LL.md`, instructions) ship in the round's
+   `[Owner Review]` feedback PR. A change to an executable (`sim/*.py`) goes in a separate PR that the loop never merges.
+   The loop does not edit its own gate to make a PR pass.
+
+*Idle rounds (owner to confirm).* When no package and no new commit on any open branch appeared since the previous
+round, harvesting finds nothing and the round only adds a feedback pull request (rounds 10-11 of 2026-12-13 and 01-03
+of 2026-12-14 did). Until the owner decides otherwise the owner's prompt rule applies (one feedback PR per round); the
+feedback file then states "idle round, no failure, no change" and the report recommends stopping the loop.
+
 ## 6. Report
 
 Merged / rejected with gate reasons / held; the feedback PR number; whether writers answered the last round;
-decisions for the owner. Update the "Parallel loop state" line of `MEMORY.md`.
+decisions for the owner; the improvements proposed and the earlier ones scored (step 5b). Update the "Parallel loop state" line of `MEMORY.md`.
