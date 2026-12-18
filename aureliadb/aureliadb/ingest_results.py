@@ -75,6 +75,10 @@ MANUAL: dict[str, tuple[str, str]] = {
         "MIXED",
         "Loop 11 replay of Di Giulio et al. EMBO Rep 2026 (PMID:43143519, GSE316865, n=40, 10x4 neuroblastoma bulk RNA-seq): 9/10 CONFIRMED vs exact C(8,4)=70 / 4,900 permutations and 2,000 matched PC panels — R0a-R0c checks PASS (STING1 OE +7.988, MYCN +8.287, MES-ADRN +8.563/+6.769, CTA_DEMETH_8 +1.836); R1 STING1 MES>ADRN (+5.616 vs LAN-1, +4.980 vs SK-N-MYC; caveat CGAS near-zero/opposite -0.23/-0.04); R2 MES-selective diABZI ISG_IFN_12 (+4.143 vs -0.003/+0.002, int +4.146/+4.141, p_pan=0.0005); R4a GSK-3484862 STING1 (+2.180, MYCN -0.01, MES-ADRN +0.807 = 11.9% of gap); R4b GSK-3484862 x diABZI synergy (+4.392, int +4.390, 106.0% of SK-N-SH, p_pan=0.0005, vs non-specific basal ISG +0.290 p_pan=0.228); R5 MHCI_APM_6 (+1.310 SK-N-SH; +1.166 GSK + +1.086 diABZI = +2.252); R6 frozen STROMA_6 tracks tumor-intrinsic MES in pure NB cells with 0 CAFs (+7.304/+4.391). R3 strict refractoriness after STING1 OE NOT CONFIRMED: reproducible partial rescue in LAN-1 STING+ (+1.383, 33.4% of SK-N-SH, p_ex=0.0143, p_pan=0.0005, 17 up/0 dn DEGs, tonic +0.034; exploratory ISG15 +4.14/IFIT1 +3.84 vs flat STAT1/IRF7/OAS1/RSAD2/CCL5/CXCL10)",
     ),
+    "jepa_biolm_b2_external_20261218": (
+        "FALSIFIED",
+        "External HiveMind PR #1194 (ff2c61e4) JEPA-BioLM Amendment B2 on 36 post-d3e0aeb Oncology tasks (tasks_sha256 c3d6ea49, 12/12/12): NOT_MET, recorded as FAIL; it1 validation 62.11 < start 65.56 (12 tasks), iter 0 retained (max weight diff 1.5e-8), 5-seed rescore 85.73 (80.98-89.73, RankMe 54.619) vs gate >= 89.0; unpromoted, no re-run",
+    ),
 }
 
 _TOKEN = re.compile(r"\b(PASS|FAIL|NULL|REGISTRABLE)\b")
@@ -121,6 +125,8 @@ def _tags(stem: str) -> tuple[list[str], list[str]]:
         return ["scRNA-seq (human patient compartments)"], ["single-cell compartment dissection"]
     if s.startswith("clinical_pooled_"):
         return ["microarray + bulk RNA-seq + somatic MAF"], ["pooled clinical & pan-cancer survival"]
+    if s.startswith("jepa_biolm_"):
+        return ["code generation (Python bio)"], ["JEPA-BioLM external benchmark"]
     if s.startswith("ext_"):
         return ["external data audit"], ["data collection or audit package"]
     return ["unspecified"], ["unspecified"]

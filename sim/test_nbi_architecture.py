@@ -76,7 +76,7 @@ def test_nbi_live_audit_and_orgacell_selftest() -> None:
     assert report["domain_layers"]["l1_gate_counts"]["TESTED-FAIL"] == 6
     assert report["domain_layers"]["l1_gate_counts"]["TESTED-INCONCLUSIVE"] == 1
     assert report["domain_layers"]["l1_gate_counts"]["UNTESTED"] == 12
-    assert report["aureliadb"]["experiments"] >= 349
+    assert report["aureliadb"]["experiments"] >= 350
     assert report["oncograph"]["ok"] is True
     assert report["oncograph"]["nbi_nodes_ok"] is True
     assert report["orgacell"]["ok"] is True
