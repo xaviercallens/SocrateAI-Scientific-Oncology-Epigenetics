@@ -372,7 +372,7 @@ course module 8 in [`cours/08-exposition-revenu-horloges.md`](cours/08-expositio
 
 *Section added 2026-12-17 by a language model (Antigravity / Gemini); not human-checked. `Feedback read: REV-2026-12-14-07`. Architecture and roadmap only — no new biological result, no new GPU training run, and no clinical, diagnostic, prognostic, or therapeutic claim. Full bilingual specification: [français](docs/NBI-ARCHITECTURE-2026-12.md) · [English](docs/NBI-ARCHITECTURE-2026-12-EN.md).*
 
-**Vision.** Build an open, verifiable, falsifiable research chain from cellular perturbation to spatial tissue, organ, public cohort, and formal proof, where every neural model (biological or engineering) is subordinated to an independent oracle, a model-free baseline, and a cumulative store of successes, nulls, and refutations (`AureliaDB`, **350** experiments on `main`).
+**Vision.** Build an open, verifiable, falsifiable research chain from cellular perturbation to spatial tissue, organ, public cohort, and formal proof, where every neural model (biological or engineering) is subordinated to an independent oracle, a model-free baseline, and a cumulative store of successes, nulls, and refutations (`AureliaDB`, **351** experiments on `main`).
 
 The **NBI** architecture organizes six core components into **three strictly separated planes** over layers `C0`–`C6`, guarded by **seven fail-closed firewall rules (`F1`–`F7`)** verified by [`sim/nbi_architecture.py`](sim/nbi_architecture.py):
 
