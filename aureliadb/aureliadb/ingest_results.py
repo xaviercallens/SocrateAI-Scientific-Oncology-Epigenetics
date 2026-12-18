@@ -79,6 +79,10 @@ MANUAL: dict[str, tuple[str, str]] = {
         "FALSIFIED",
         "External HiveMind PR #1194 (ff2c61e4) JEPA-BioLM Amendment B2 on 36 post-d3e0aeb Oncology tasks (tasks_sha256 c3d6ea49, 12/12/12): NOT_MET, recorded as FAIL; it1 validation 62.11 < start 65.56 (12 tasks), iter 0 retained (max weight diff 1.5e-8), 5-seed rescore 85.73 (80.98-89.73, RankMe 54.619) vs gate >= 89.0; unpromoted, no re-run",
     ),
+    "frustrated_protein_geometry_20261218": (
+        "NULL",
+        "Loop 12 pre-registered Frustrated-Optimality -> AWSEM-2015 protein local-frustration test on 30 X-ray PDB chains (4,375 residues; 10 classic, 10 oncology, 10 epigenetic; lock 6b134c1, results e1463f3): 2/13 CONFIRMED (H0a preflight, H3 evolved core-vs-surface sorting +0.2448 matched by plain B_negZ10 +0.2477), 11/13 NOT CONFIRMED. Memo <0.30 kill criterion fired on L_sr_elec (G_dZeta12_ns +0.2527, G_Q6def_ns +0.0355, G_dualscale_ns +0.2334, G_Zraw_neg +0.2127); secondary L_mut_noelec barely crosses +0.30 (+0.3012/+0.3199) yet loses to plain B_negZ10 (+0.3782). Partial rho collapses after 5 burial covariates (+0.0818/+0.0253) and hits +0.0010 (G_dZeta12_ns) after adding 19 AA-identity dummies. H6a 17 complexes null (+0.0369 L_sr, -0.0497 dZeta); H6b 11 hotspots null (G_dZeta12_ns -0.2858, 9/11 negative; exploratory L_mut +0.5493 p=0.032)",
+    ),
 }
 
 _TOKEN = re.compile(r"\b(PASS|FAIL|NULL|REGISTRABLE)\b")
@@ -127,6 +131,8 @@ def _tags(stem: str) -> tuple[list[str], list[str]]:
         return ["microarray + bulk RNA-seq + somatic MAF"], ["pooled clinical & pan-cancer survival"]
     if s.startswith("jepa_biolm_"):
         return ["code generation (Python bio)"], ["JEPA-BioLM external benchmark"]
+    if s.startswith("frustrated_protein_"):
+        return ["X-ray crystallography (PDB)"], ["AWSEM local frustration & 3D C-alpha geometry"]
     if s.startswith("ext_"):
         return ["external data audit"], ["data collection or audit package"]
     return ["unspecified"], ["unspecified"]
