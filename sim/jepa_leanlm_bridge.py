@@ -220,6 +220,8 @@ def classify_module_family(rel_path: str) -> str:
         return "epigenetic_switch"
     if stem == "VerdictArithmetic":
         return "verdict_arithmetic"
+    if stem.startswith("BioAlgorithms"):
+        return "bio_algorithms"
     if stem in {"DualModel", "NetworkModel"}:
         return "dual_network"
     return "other"
@@ -416,12 +418,15 @@ def export_tasks(
     repo_root: Path | None = None,
     split_seed: int = 20261217,
     include_verdict_arithmetic: bool = False,
+    include_bio_algorithms: bool = False,
 ) -> dict[str, Any]:
     """Export deduplicated, statement-locked JEPA-LeanLM tasks (proof bodies stripped)."""
     inv = inventory_lean_dir(lean_dir, repo_root=repo_root)
     grouped: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for rec in inv["theorems"]:
         if not include_verdict_arithmetic and rec["module_family"] == "verdict_arithmetic":
+            continue
+        if not include_bio_algorithms and rec["module_family"] == "bio_algorithms":
             continue
         grouped[rec["statement_sha256"]].append(rec)
 
@@ -490,6 +495,7 @@ def export_tasks(
         "tasks_sha256": digest,
         "split_seed": split_seed,
         "include_verdict_arithmetic": include_verdict_arithmetic,
+        "include_bio_algorithms": include_bio_algorithms,
         "total_tasks": len(tasks),
         "split_counts": dict(sorted(split_counts.items())),
         "proof_stripped": True,
@@ -800,6 +806,20 @@ def run_selftest() -> bool:
     cleaned = scrub_text(dirty)
     check("scrub_text", "alice" not in cleaned and "<REDACTED_HOME_PATH>" in cleaned and "<REDACTED_EMAIL>" in cleaned)
 
+    # 7. bio_algorithms family classification & default exclusion (preserving frozen 2026-12-17 SHA).
+    check("classify_bio_algorithms", classify_module_family("lean/BioAlgorithms.lean") == "bio_algorithms")
+    with tempfile.TemporaryDirectory() as td2:
+        tdir = Path(td2)
+        (tdir / "ToySwitch.lean").write_text("theorem t_base : True := by\n  trivial\n", encoding="utf-8")
+        (tdir / "BioAlgorithms.lean").write_text("theorem t_bio : 1 + 1 = 2 := by\n  rfl\n", encoding="utf-8")
+        r_excl = export_tasks(tdir, tdir / "e0.jsonl", include_bio_algorithms=False)
+        r_incl = export_tasks(tdir, tdir / "e1.jsonl", include_bio_algorithms=True)
+        check(
+            "bio_algorithms_export_toggle",
+            r_excl["total_tasks"] == 1 and r_incl["total_tasks"] == 2 and r_incl["include_bio_algorithms"] is True,
+            f"excl={r_excl['total_tasks']}, incl={r_incl['total_tasks']}",
+        )
+
     passed = sum(1 for _, ok, _ in checks if ok)
     for name, ok, detail in checks:
         tag = "PASS" if ok else "FAIL"
@@ -824,6 +844,11 @@ def main(argv: list[str] | None = None) -> int:
         "--include-verdict-arithmetic",
         action="store_true",
         help="Include auto-generated VerdictArithmetic.lean rational checks in export.",
+    )
+    parser.add_argument(
+        "--include-bio-algorithms",
+        action="store_true",
+        help="Include post-2026-12-17 BioAlgorithms.lean B3 formalizations in export.",
     )
     parser.add_argument("--statement-sha256", type=str, default=None, help="Expected locked SHA-256.")
     parser.add_argument("--proof-file", type=Path, default=None, help="Candidate Lean proof file.")
@@ -854,6 +879,7 @@ def main(argv: list[str] | None = None) -> int:
             repo_root=ROOT if args.lean_dir.is_relative_to(ROOT) else None,
             split_seed=args.split_seed,
             include_verdict_arithmetic=args.include_verdict_arithmetic,
+            include_bio_algorithms=args.include_bio_algorithms,
         )
         print(json.dumps(rep, indent=2))
         return 0
