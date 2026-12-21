@@ -87,6 +87,10 @@ MANUAL: dict[str, tuple[str, str]] = {
         "MIXED",
         "Loop 13 pre-registered replay of GSE343570 / NCT02638090 randomized phase 2 metastatic NSCLC trial (Saltos et al. 2026; 45 unique patients, 67 biopsies, 21 paired Pre->On: 10 Arm A Pembro vs 11 Arm B Pembro+Vorinostat; lock 1877b1f, results 2fa79c5; pre-run panel-drift disclosure: LICENSE_4 verbatim, 6/7 other panels had pre-run gene substitutions vs prior loops before any GSE343570 read): 2/10 CONFIRMED (V0 preflight 67/67 exact, V1b pooled on-treatment ISG_IFN_12 +0.5306 p=0.0106/0.0005 & MHCI_APM_6 +0.3274 p=0.0427/0.0005 alongside CYT_8 +0.9783 p=0.0005/0.0005 & CHECKPOINT_5 +0.6358), 8/10 NOT CONFIRMED, 0 REFUTED. Vorinostat add-on interaction V2b NOT CONFIRMED (1/5 hit: MHCI_APM_6 +0.6292 p=0.0258/0.0395, Arm A -0.0022 vs Arm B +0.6270 p_exact=0.0020, attenuates to +0.4634 p=0.0760 in n=17 same-site pairs and +52.6% null share; CYT_8 same-site -0.0745 p=0.859; CD8A +0.971 vs +0.970). V3 CTA_DEMETH_8 null (-0.2023 Arm B; 4/8 CTA diff vs Loop 11 DNMT1i +1.836). V4a/V4b response vs plain CD274 (Pre 0.6704, On 0.6174), V5 dynamic (p>=0.60), and V6 STROMA_6/WNT_9 all NOT CONFIRMED (STROMA_6 +1.108 interaction collapses to +0.066 in same-site pairs). Exploratory Arm B - Arm A single-gene shifts: CDKN1A +1.124 (p=0.0127), TMEM173/STING1 +0.888 (p=0.0201), UHRF1 +1.565 (p=0.0093); exploratory Pre MHCI_APM_6 AUROC 0.7222 (PR vs PD 0.8500) and On CYT_8 PR vs PD 0.8455",
     ),
+    "loop14_alcohol_hnscc_20261221": (
+        "MIXED",
+        "Loop 14 pre-registered replay of Wu T et al. J Biol Chem Oct 2026 (PMID:42906687) & alcohol dose-response across 2 independent non-TCGA German HNSCC cohorts (GSE65858 n=270, GSE117973 n=77; GPL10558, lock 8defad7): 4/10 CONFIRMED. H10 controls PASS (CDKN2A/HPV AUROC 0.8911/0.9412; alcohol-smoking r=+0.2991 p=0.0005). H1 & H2 CONFIRMED 2/2: ALDH2 positively correlates with AureliaDB CYT_8 beyond alcohol, smoking, HPV, age, sex, subsite & purity (GSE65858 r_part=+0.3080 p_perm=0.0005 p_panel=0.0115; GSE117973 r_part=+0.3084 p_perm_1s=0.0050 p_panel_1s=0.0310). H5 CONFIRMED in GSE65858: ordinal alcohol dose downregulates ETOH_DETOX_6 (r_part=-0.1623 p_perm=0.0060 p_panel=0.0155; ALDH2 -0.1353; null in binary GSE117973 +0.0581). 6/10 NOT CONFIRMED: H3 ALDH2->CXCL12 pooled r=+0.0848 p=0.1255 (dissociated from CXCR4 +0.2352 p=0.0005 / +0.2921 p=0.0150); H4 alcohol->CYT_8 adj r=-0.0334 p_perm_1s=0.2844; H6 FA_REPAIR_8 (+0.0112 p=0.8536) & ONECARBON_EPI_8 (+0.1027 p=0.1034) null; H7 alcohol Cox OS HR=1.142 p=0.2348 / PFS HR=1.218 p=0.0416 > 0.025 Bonferroni; H8 pan-HNSCC ALDH2 PFS HR=0.884/1.009 null (exploratory Larynx LSCC n=48 PFS HR=0.589 p=0.0145); H9 frozen cross-cohort alcohol prediction -(z(ALDH2)+z(CYT_8)) AUROC 0.3354 / L2 0.3772 (p_panel=0.9195, sign reversal across centers)",
+    ),
 }
 
 _TOKEN = re.compile(r"\b(PASS|FAIL|NULL|REGISTRABLE)\b")
@@ -139,6 +143,8 @@ def _tags(stem: str) -> tuple[list[str], list[str]]:
         return ["X-ray crystallography (PDB)"], ["AWSEM local frustration & 3D C-alpha geometry"]
     if s.startswith("nsclc_pembro_vorinostat_"):
         return ["bulk RNA-seq (RSEM raw counts)"], ["randomized phase 2 NSCLC ICB + HDACi trial"]
+    if s.startswith("loop14_alcohol_"):
+        return ["gene-expression microarray (GPL10558)"], ["alcohol-cancer replay & multi-cohort synthesis"]
     if s.startswith("ext_"):
         return ["external data audit"], ["data collection or audit package"]
     return ["unspecified"], ["unspecified"]
