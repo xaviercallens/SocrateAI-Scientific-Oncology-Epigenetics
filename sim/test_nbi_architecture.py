@@ -45,8 +45,8 @@ def test_nbi_live_audit_and_orgacell_selftest() -> None:
     assert report["status"] == "PASS"
     assert report["registry"]["ok"] is True
     assert report["registry"]["registry_path"] == "protocol/NBI-BENCH-REGISTRY.psv"
-    assert report["registry"]["row_count"] == 46
-    assert report["registry"]["verified_sha256_digests"] == 43
+    assert report["registry"]["row_count"] == 47
+    assert report["registry"]["verified_sha256_digests"] == 44
     assert report["firewall"]["ok"] is True
     assert report["firewall"]["total"] == 23
     assert report["lean"]["total_files"] >= 19
@@ -76,7 +76,7 @@ def test_nbi_live_audit_and_orgacell_selftest() -> None:
     assert report["domain_layers"]["l1_gate_counts"]["TESTED-FAIL"] == 6
     assert report["domain_layers"]["l1_gate_counts"]["TESTED-INCONCLUSIVE"] == 1
     assert report["domain_layers"]["l1_gate_counts"]["UNTESTED"] == 12
-    assert report["aureliadb"]["experiments"] >= 351
+    assert report["aureliadb"]["experiments"] >= 352
     assert report["oncograph"]["ok"] is True
     assert report["oncograph"]["nbi_nodes_ok"] is True
     assert report["orgacell"]["ok"] is True
