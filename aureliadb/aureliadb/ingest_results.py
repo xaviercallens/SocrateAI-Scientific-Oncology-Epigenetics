@@ -83,6 +83,10 @@ MANUAL: dict[str, tuple[str, str]] = {
         "NULL",
         "Loop 12 pre-registered Frustrated-Optimality -> AWSEM-2015 protein local-frustration test on 30 X-ray PDB chains (4,375 residues; 10 classic, 10 oncology, 10 epigenetic; lock 6b134c1, results e1463f3): 2/13 CONFIRMED (H0a preflight, H3 evolved core-vs-surface sorting +0.2448 matched by plain B_negZ10 +0.2477), 11/13 NOT CONFIRMED. Memo <0.30 kill criterion fired on L_sr_elec (G_dZeta12_ns +0.2527, G_Q6def_ns +0.0355, G_dualscale_ns +0.2334, G_Zraw_neg +0.2127); secondary L_mut_noelec barely crosses +0.30 (+0.3012/+0.3199) yet loses to plain B_negZ10 (+0.3782). Partial rho collapses after 5 burial covariates (+0.0818/+0.0253) and hits +0.0010 (G_dZeta12_ns) after adding 19 AA-identity dummies. H6a 17 complexes null (+0.0369 L_sr, -0.0497 dZeta); H6b 11 hotspots null (G_dZeta12_ns -0.2858, 9/11 negative; exploratory L_mut +0.5493 p=0.032)",
     ),
+    "nsclc_pembro_vorinostat_rct_20261220": (
+        "MIXED",
+        "Loop 13 pre-registered replay of GSE343570 / NCT02638090 randomized phase 2 metastatic NSCLC trial (Saltos et al. 2026; 45 unique patients, 67 biopsies, 21 paired Pre->On: 10 Arm A Pembro vs 11 Arm B Pembro+Vorinostat; lock 1877b1f, results 2fa79c5; pre-run panel-drift disclosure: LICENSE_4 verbatim, 6/7 other panels had pre-run gene substitutions vs prior loops before any GSE343570 read): 2/10 CONFIRMED (V0 preflight 67/67 exact, V1b pooled on-treatment ISG_IFN_12 +0.5306 p=0.0106/0.0005 & MHCI_APM_6 +0.3274 p=0.0427/0.0005 alongside CYT_8 +0.9783 p=0.0005/0.0005 & CHECKPOINT_5 +0.6358), 8/10 NOT CONFIRMED, 0 REFUTED. Vorinostat add-on interaction V2b NOT CONFIRMED (1/5 hit: MHCI_APM_6 +0.6292 p=0.0258/0.0395, Arm A -0.0022 vs Arm B +0.6270 p_exact=0.0020, attenuates to +0.4634 p=0.0760 in n=17 same-site pairs and +52.6% null share; CYT_8 same-site -0.0745 p=0.859; CD8A +0.971 vs +0.970). V3 CTA_DEMETH_8 null (-0.2023 Arm B; 4/8 CTA diff vs Loop 11 DNMT1i +1.836). V4a/V4b response vs plain CD274 (Pre 0.6704, On 0.6174), V5 dynamic (p>=0.60), and V6 STROMA_6/WNT_9 all NOT CONFIRMED (STROMA_6 +1.108 interaction collapses to +0.066 in same-site pairs). Exploratory Arm B - Arm A single-gene shifts: CDKN1A +1.124 (p=0.0127), TMEM173/STING1 +0.888 (p=0.0201), UHRF1 +1.565 (p=0.0093); exploratory Pre MHCI_APM_6 AUROC 0.7222 (PR vs PD 0.8500) and On CYT_8 PR vs PD 0.8455",
+    ),
 }
 
 _TOKEN = re.compile(r"\b(PASS|FAIL|NULL|REGISTRABLE)\b")
@@ -133,6 +137,8 @@ def _tags(stem: str) -> tuple[list[str], list[str]]:
         return ["code generation (Python bio)"], ["JEPA-BioLM external benchmark"]
     if s.startswith("frustrated_protein_"):
         return ["X-ray crystallography (PDB)"], ["AWSEM local frustration & 3D C-alpha geometry"]
+    if s.startswith("nsclc_pembro_vorinostat_"):
+        return ["bulk RNA-seq (RSEM raw counts)"], ["randomized phase 2 NSCLC ICB + HDACi trial"]
     if s.startswith("ext_"):
         return ["external data audit"], ["data collection or audit package"]
     return ["unspecified"], ["unspecified"]
