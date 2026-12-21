@@ -59,9 +59,10 @@ def test_nbi_live_audit_and_orgacell_selftest() -> None:
     assert len(report["lean_gates"]["covered_sha_matched_files"]) == 10
     assert "lean/VerdictArithmetic.lean" in report["lean_gates"]["stale_gate_log_files"]
     assert "lean/TopoStability.lean" in report["lean_gates"]["failed_only_files"]
-    assert len(report["lean_gates"]["uncovered_files"]) == 9
+    assert len(report["lean_gates"]["uncovered_files"]) == 10
     assert "lean/BioAlgorithms.lean" in report["lean_gates"]["uncovered_files"]
     assert "lean/AlcoholCancerModel.lean" in report["lean_gates"]["uncovered_files"]
+    assert "lean/ExposomeCancerModel.lean" in report["lean_gates"]["uncovered_files"]
     assert report["solver"]["ok"] is True
     assert report["solver"]["switch_dynamics_checks_passed"] is True
     assert report["solver"]["enclosure_controls_passed"] == 6
