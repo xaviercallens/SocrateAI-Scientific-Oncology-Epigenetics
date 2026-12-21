@@ -91,6 +91,10 @@ MANUAL: dict[str, tuple[str, str]] = {
         "MIXED",
         "Loop 14 pre-registered replay of Wu T et al. J Biol Chem Oct 2026 (PMID:42906687) & alcohol dose-response across 2 independent non-TCGA German HNSCC cohorts (GSE65858 n=270, GSE117973 n=77; GPL10558, lock 8defad7): 4/10 CONFIRMED. H10 controls PASS (CDKN2A/HPV AUROC 0.8911/0.9412; alcohol-smoking r=+0.2991 p=0.0005). H1 & H2 CONFIRMED 2/2: ALDH2 positively correlates with AureliaDB CYT_8 beyond alcohol, smoking, HPV, age, sex, subsite & purity (GSE65858 r_part=+0.3080 p_perm=0.0005 p_panel=0.0115; GSE117973 r_part=+0.3084 p_perm_1s=0.0050 p_panel_1s=0.0310). H5 CONFIRMED in GSE65858: ordinal alcohol dose downregulates ETOH_DETOX_6 (r_part=-0.1623 p_perm=0.0060 p_panel=0.0155; ALDH2 -0.1353; null in binary GSE117973 +0.0581). 6/10 NOT CONFIRMED: H3 ALDH2->CXCL12 pooled r=+0.0848 p=0.1255 (dissociated from CXCR4 +0.2352 p=0.0005 / +0.2921 p=0.0150); H4 alcohol->CYT_8 adj r=-0.0334 p_perm_1s=0.2844; H6 FA_REPAIR_8 (+0.0112 p=0.8536) & ONECARBON_EPI_8 (+0.1027 p=0.1034) null; H7 alcohol Cox OS HR=1.142 p=0.2348 / PFS HR=1.218 p=0.0416 > 0.025 Bonferroni; H8 pan-HNSCC ALDH2 PFS HR=0.884/1.009 null (exploratory Larynx LSCC n=48 PFS HR=0.589 p=0.0145); H9 frozen cross-cohort alcohol prediction -(z(ALDH2)+z(CYT_8)) AUROC 0.3354 / L2 0.3772 (p_panel=0.9195, sign reversal across centers)",
     ),
+    "loop15_alcohol_epigenetics_formal_20261221": (
+        "MIXED",
+        "Loop 15 formal Lean 4 model (lean/AlcoholCancerModel.lean: 11 defs, 19 theorems, 19/19 numerical oracle PASS, uncompiled on CPU VM) + 3-cohort Illumina 450K epigenetic alcohol-cancer replay (GSE110043 n=94 WB, GSE57853 n=92 LC incl. 26 paired T1->T2 cessation, GSE70977 n=223 oral rinse OPSCC; lock e0f20de): 3/10 CONFIRMED. M3 CONFIRMED (solves Loop 14 H9): frozen L2 transfer on 10 common blood alcohol CpGs achieves zero-refit AUROC 0.9265 [0.8557, 0.9770] (GSE110043->GSE57853, null 0.5804, p_panel=0.0005) and 0.9538 [0.9088, 0.9877] (GSE57853->GSE110043, null 0.5598, p_panel=0.0005), with standalone LIU_ALC_8 AUROC 0.8579 (r=+0.6003, p=0.0005) and 0.8246 (r=+0.5318, p=0.0005/0.0015). M6 CONFIRMED (GSE70977 n=214 adj packyrs+age+sex): ordinal alcohol OR=2.0058 [1.1918, 3.3756] (Wald p=0.0088, Freedman-Lane p_perm_1s=0.0055) + super-additive alcohol x heavy-smoking synergy (OR_10=1.728, OR_01=1.523, OR_11=3.740, RERI=+1.488). M9 CONFIRMED: oral-rinse cg05575921 AHRR smoking r=-0.3069 p=0.0005 vs alcohol -0.1837. 7/10 NOT CONFIRMED: M1/M2 joint AND gates fail strictly from equal-sign -mean(ATS_4) cancellation (2 hypo cg02583484/cg09935388 vs 2 hyper cg04987734/cg04583842); M4 4-week cessation LIU_ALC_8 delta=-0.0896 p_sf=0.0555 (exploratory reversals cg04987734 +0.6584, acute cg07375256 +0.8135); M5 equal-sign ATS_4 vs acute null; M7 oral-rinse LIU_ALC_8 r=+0.1275 p=0.0350 > 0.025; M8 oral-rinse OPSCC beyond self-report null (-0.0469/-0.0917); M10 strict 13/13 gate fails from cg13729116 QC-absence in GSE110043 (12/13; r(alc,packyrs)=+0.3413 p=0.0005; Lean 19/19). Smoking co-exposure unmeasured in GSE110043/GSE57853 (AHRR cg05575921 r=+0.8019/+0.5786)",
+    ),
 }
 
 _TOKEN = re.compile(r"\b(PASS|FAIL|NULL|REGISTRABLE)\b")
@@ -145,6 +149,8 @@ def _tags(stem: str) -> tuple[list[str], list[str]]:
         return ["bulk RNA-seq (RSEM raw counts)"], ["randomized phase 2 NSCLC ICB + HDACi trial"]
     if s.startswith("loop14_alcohol_"):
         return ["gene-expression microarray (GPL10558)"], ["alcohol-cancer replay & multi-cohort synthesis"]
+    if s.startswith("loop15_alcohol_"):
+        return ["Illumina 450K DNA methylation (GPL13534) + Lean 4 formalization"], ["alcohol epigenetics, OPSCC synergy & formal model"]
     if s.startswith("ext_"):
         return ["external data audit"], ["data collection or audit package"]
     return ["unspecified"], ["unspecified"]
