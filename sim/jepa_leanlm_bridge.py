@@ -220,7 +220,7 @@ def classify_module_family(rel_path: str) -> str:
         return "epigenetic_switch"
     if stem == "VerdictArithmetic":
         return "verdict_arithmetic"
-    if stem.startswith("BioAlgorithms") or stem.startswith("ExposomeCancerModel"):
+    if stem.startswith("BioAlgorithms") or stem.startswith("AlcoholCancerModel") or stem.startswith("ExposomeCancerModel"):
         return "bio_algorithms"
     if stem in {"DualModel", "NetworkModel"}:
         return "dual_network"
