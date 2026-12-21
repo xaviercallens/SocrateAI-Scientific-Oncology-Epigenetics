@@ -37,7 +37,7 @@ cleared.**
 | Effect class, realistic counts | Topology | Topology-free baseline |
 |---|---|---|
 | Module strength (70 % reactivated) | 0.07–0.27 | **0.88** |
-| Loop (18 % disrupted, 120 studies) | 0.74 | 0.72 |
+| Loop (18% disrupted, 120 studies) | 0.74 | 0.72 |
 
 Version 2 had reported a decisive topological advantage on loop effects — 4 %
 disruption against 18 %. That advantage was an artefact of the Gaussian
