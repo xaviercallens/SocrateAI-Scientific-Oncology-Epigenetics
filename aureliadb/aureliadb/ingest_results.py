@@ -91,6 +91,10 @@ MANUAL: dict[str, tuple[str, str]] = {
         "MIXED",
         "Loop 14 pre-registered replay of Wu T et al. J Biol Chem Oct 2026 (PMID:42906687) & alcohol dose-response across 2 independent non-TCGA German HNSCC cohorts (GSE65858 n=270, GSE117973 n=77; GPL10558, lock 8defad7): 4/10 CONFIRMED. H10 controls PASS (CDKN2A/HPV AUROC 0.8911/0.9412; alcohol-smoking r=+0.2991 p=0.0005). H1 & H2 CONFIRMED 2/2: ALDH2 positively correlates with AureliaDB CYT_8 beyond alcohol, smoking, HPV, age, sex, subsite & purity (GSE65858 r_part=+0.3080 p_perm=0.0005 p_panel=0.0115; GSE117973 r_part=+0.3084 p_perm_1s=0.0050 p_panel_1s=0.0310). H5 CONFIRMED in GSE65858: ordinal alcohol dose downregulates ETOH_DETOX_6 (r_part=-0.1623 p_perm=0.0060 p_panel=0.0155; ALDH2 -0.1353; null in binary GSE117973 +0.0581). 6/10 NOT CONFIRMED: H3 ALDH2->CXCL12 pooled r=+0.0848 p=0.1255 (dissociated from CXCR4 +0.2352 p=0.0005 / +0.2921 p=0.0150); H4 alcohol->CYT_8 adj r=-0.0334 p_perm_1s=0.2844; H6 FA_REPAIR_8 (+0.0112 p=0.8536) & ONECARBON_EPI_8 (+0.1027 p=0.1034) null; H7 alcohol Cox OS HR=1.142 p=0.2348 / PFS HR=1.218 p=0.0416 > 0.025 Bonferroni; H8 pan-HNSCC ALDH2 PFS HR=0.884/1.009 null (exploratory Larynx LSCC n=48 PFS HR=0.589 p=0.0145); H9 frozen cross-cohort alcohol prediction -(z(ALDH2)+z(CYT_8)) AUROC 0.3354 / L2 0.3772 (p_panel=0.9195, sign reversal across centers)",
     ),
+    "loop16_exposome_psychosocial_formal_20261221": (
+        "MIXED",
+        "Loop 16 formal Lean 4 model (lean/ExposomeCancerModel.lean: 12 defs, 20 theorems, 20/20 numerical oracle PASS, uncompiled on CPU VM) + prospective CDC NHANES 2005-2014 NDI cancer mortality audit (24,359 cancer-free adults, 497 cancer deaths; complete Model 2 n=14,437, 258 cancer deaths vs 1,061 all-cause deaths; Bonferroni alpha=0.00625; lock 371cce9): 2/10 CONFIRMED. E7 CONFIRMED: blood Cadmium HR=1.693 (p=2.96e-17) M1, HR=1.451 [1.209, 1.743] (p=6.66e-05) M2, HR=1.486 (p=4.49e-05) 2-yr landmark (Lead collapses 1.250->0.979). Objective serum cotinine M2 HR=1.359 (p=0.00317) absorbs collinear self-reported curr_smk (M1 HR=2.757 p=5.55e-11 -> M2 0.692, Cotinine-Smoking AUROC=0.9611; E1 strict curr_smk M2 gate NOT CONFIRMED). E10 CONFIRMED (52/52 CDC files, Age HR=1.0846/yr, low-income clustering with smoking +0.196 / depression +0.176 / poor diet +0.059 / BMI +0.035, Lean 20/20). E4 PHQ-9 depression collapses 103% on cancer death (1.354->0.991 p=0.969, replicating van Tuijl 2023/2024) despite all-cause HR=1.474 (p=0.0001). E5 unmarried attenuates 57.7% (1.550->1.204 p=0.178 vs all-cause 1.386 p=1.44e-06; SSQ no emotional support M2 HR=1.739 p=0.0252). E6 low income attenuates 40.5% (1.827 p=6.05e-06 -> nominal 1.431 p=0.0113 > 0.00625; all-cause 1.573 p=6.74e-11). E2 obesity (1.204; waist LM24 1.182 p=0.0326; underweight HR=2.031 p=0.0050), E3 24h diet (0.972), E8 pooled alcohol (1.457->1.034 replicating C-029), and E9 OOT 2005-2010->2011-2014 C-index (+0.0195 p=0.088 on 66 events) NOT CONFIRMED",
+    ),
 }
 
 _TOKEN = re.compile(r"\b(PASS|FAIL|NULL|REGISTRABLE)\b")
@@ -145,6 +149,8 @@ def _tags(stem: str) -> tuple[list[str], list[str]]:
         return ["bulk RNA-seq (RSEM raw counts)"], ["randomized phase 2 NSCLC ICB + HDACi trial"]
     if s.startswith("loop14_alcohol_"):
         return ["gene-expression microarray (GPL10558)"], ["alcohol-cancer replay & multi-cohort synthesis"]
+    if s.startswith("loop16_exposome_"):
+        return ["NHANES survey + lab biomarkers + NDI mortality + Lean 4"], ["multi-factor cancer exposome & psychosocial confounding"]
     if s.startswith("ext_"):
         return ["external data audit"], ["data collection or audit package"]
     return ["unspecified"], ["unspecified"]
