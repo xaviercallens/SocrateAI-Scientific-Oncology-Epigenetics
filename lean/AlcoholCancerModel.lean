@@ -43,12 +43,15 @@
   individual clinical risk prediction.
 -/
 import Mathlib.Data.Real.Basic
+import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
 namespace SocrateBio.AlcoholCancer
+
+noncomputable section
 
 -- ============================================================================
 -- Section 1: Ethanol -> Acetaldehyde -> Acetate Steady-State Pharmacokinetics
@@ -241,7 +244,7 @@ theorem cessation_half_life_exact (E0 kappa : ℝ) (hk : 0 < kappa) :
   unfold postCessationExcess
   have hne : kappa ≠ 0 := ne_of_gt hk
   have harg : -kappa * (Real.log 2 / kappa) = -Real.log 2 := by
-    field_simp [hne]
+    rw [neg_mul, mul_div_cancel₀ _ hne]
   rw [harg, Real.exp_neg, Real.exp_log (by linarith : (0 : ℝ) < 2)]
   ring
 
@@ -283,5 +286,7 @@ theorem ovb_zero_of_uncorrelated (beta_s var_a : ℝ) :
     omittedVarBias beta_s 0 var_a = 0 := by
   unfold omittedVarBias
   simp
+
+end
 
 end SocrateBio.AlcoholCancer
