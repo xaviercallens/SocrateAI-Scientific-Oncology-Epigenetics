@@ -83,6 +83,10 @@ MANUAL: dict[str, tuple[str, str]] = {
         "NULL",
         "Loop 12 pre-registered Frustrated-Optimality -> AWSEM-2015 protein local-frustration test on 30 X-ray PDB chains (4,375 residues; 10 classic, 10 oncology, 10 epigenetic; lock 6b134c1, results e1463f3): 2/13 CONFIRMED (H0a preflight, H3 evolved core-vs-surface sorting +0.2448 matched by plain B_negZ10 +0.2477), 11/13 NOT CONFIRMED. Memo <0.30 kill criterion fired on L_sr_elec (G_dZeta12_ns +0.2527, G_Q6def_ns +0.0355, G_dualscale_ns +0.2334, G_Zraw_neg +0.2127); secondary L_mut_noelec barely crosses +0.30 (+0.3012/+0.3199) yet loses to plain B_negZ10 (+0.3782). Partial rho collapses after 5 burial covariates (+0.0818/+0.0253) and hits +0.0010 (G_dZeta12_ns) after adding 19 AA-identity dummies. H6a 17 complexes null (+0.0369 L_sr, -0.0497 dZeta); H6b 11 hotspots null (G_dZeta12_ns -0.2858, 9/11 negative; exploratory L_mut +0.5493 p=0.032)",
     ),
+    "loop14_alcohol_hnscc_20261221": (
+        "MIXED",
+        "Loop 14 pre-registered replay of Wu T et al. J Biol Chem Oct 2026 (PMID:42906687) & alcohol dose-response across 2 independent non-TCGA German HNSCC cohorts (GSE65858 n=270, GSE117973 n=77; GPL10558, lock 8defad7): 4/10 CONFIRMED. H10 controls PASS (CDKN2A/HPV AUROC 0.8911/0.9412; alcohol-smoking r=+0.2991 p=0.0005). H1 & H2 CONFIRMED 2/2: ALDH2 positively correlates with AureliaDB CYT_8 beyond alcohol, smoking, HPV, age, sex, subsite & purity (GSE65858 r_part=+0.3080 p_perm=0.0005 p_panel=0.0115; GSE117973 r_part=+0.3084 p_perm_1s=0.0050 p_panel_1s=0.0310). H5 CONFIRMED in GSE65858: ordinal alcohol dose downregulates ETOH_DETOX_6 (r_part=-0.1623 p_perm=0.0060 p_panel=0.0155; ALDH2 -0.1353; null in binary GSE117973 +0.0581). 6/10 NOT CONFIRMED: H3 ALDH2->CXCL12 pooled r=+0.0848 p=0.1255 (dissociated from CXCR4 +0.2352 p=0.0005 / +0.2921 p=0.0150); H4 alcohol->CYT_8 adj r=-0.0334 p_perm_1s=0.2844; H6 FA_REPAIR_8 (+0.0112 p=0.8536) & ONECARBON_EPI_8 (+0.1027 p=0.1034) null; H7 alcohol Cox OS HR=1.142 p=0.2348 / PFS HR=1.218 p=0.0416 > 0.025 Bonferroni; H8 pan-HNSCC ALDH2 PFS HR=0.884/1.009 null (exploratory Larynx LSCC n=48 PFS HR=0.589 p=0.0145); H9 frozen cross-cohort alcohol prediction -(z(ALDH2)+z(CYT_8)) AUROC 0.3354 / L2 0.3772 (p_panel=0.9195, sign reversal across centers)",
+    ),
 }
 
 _TOKEN = re.compile(r"\b(PASS|FAIL|NULL|REGISTRABLE)\b")
@@ -133,6 +137,8 @@ def _tags(stem: str) -> tuple[list[str], list[str]]:
         return ["code generation (Python bio)"], ["JEPA-BioLM external benchmark"]
     if s.startswith("frustrated_protein_"):
         return ["X-ray crystallography (PDB)"], ["AWSEM local frustration & 3D C-alpha geometry"]
+    if s.startswith("loop14_alcohol_"):
+        return ["gene-expression microarray (GPL10558)"], ["alcohol-cancer replay & multi-cohort synthesis"]
     if s.startswith("ext_"):
         return ["external data audit"], ["data collection or audit package"]
     return ["unspecified"], ["unspecified"]

@@ -202,6 +202,35 @@ def residualize_vector(v: list[float], Z: list[list[float]]) -> list[float]:
     return ols_fit(Z, v)["residuals"]
 
 
+def gram_schmidt_cols(Z_rows: list[list[float]]) -> list[list[float]]:
+    """Orthonormal column basis Q for covariate matrix Z."""
+    n_r = len(Z_rows)
+    k_c = len(Z_rows[0])
+    basis: list[list[float]] = []
+    for col in range(k_c):
+        v = [Z_rows[i][col] for i in range(n_r)]
+        for q in basis:
+            dot = sum(v[i] * q[i] for i in range(n_r))
+            for i in range(n_r):
+                v[i] -= dot * q[i]
+        norm = math.sqrt(sum(a * a for a in v))
+        if norm > 1e-10:
+            inv = 1.0 / norm
+            basis.append([a * inv for a in v])
+    return basis
+
+
+def fast_resid(vec: list[float], q_basis: list[list[float]]) -> list[float]:
+    """Project vector onto orthogonal complement M_Z = I - Q Q^T."""
+    out = vec[:]
+    n_r = len(out)
+    for q in q_basis:
+        dot = sum(out[i] * q[i] for i in range(n_r))
+        for i in range(n_r):
+            out[i] -= dot * q[i]
+    return out
+
+
 def partial_ols_with_perm(
     x: list[float],
     y: list[float],
@@ -210,16 +239,18 @@ def partial_ols_with_perm(
     *,
     b_perm: int = B_PERM,
     direction: str = "two_sided",
+    q_basis: list[list[float]] | None = None,
 ) -> dict[str, Any]:
-    """Partial regression of y on x adjusting for covariates Z via Frisch-Waugh-Lovell + exact permutation.
+    """Partial regression of y on x adjusting for Z via Frisch-Waugh-Lovell + exact Freedman-Lane permutation.
 
-    FWL guarantees exact equivalence of the slope on x, partial r, and fast exact Freedman-Lane
-    permutation of residualized y against residualized x (Phipson-Smyth (b+1)/(B+1)).
+    In each draw, the permuted reduced-model residual vector is re-projected onto M_Z = I - Q Q^T
+    (true Freedman-Lane, preserving exact df = n - k_cov - 1 null variance) with Phipson-Smyth (b+1)/(B+1).
     """
-    rx = residualize_vector(x, Z)
-    ry = residualize_vector(y, Z)
+    qb = q_basis if q_basis is not None else gram_schmidt_cols(Z)
+    rx = fast_resid(x, qb)
+    ry = fast_resid(y, qb)
     n = len(y)
-    k_cov = len(Z[0])
+    k_cov = len(qb)
     sxx = sum(a * a for a in rx)
     syy = sum(b * b for b in ry)
     sxy = sum(a * b for a, b in zip(rx, ry))
@@ -232,13 +263,19 @@ def partial_ols_with_perm(
     se = math.sqrt((sse / float(df)) / sxx) if sxx > 0 else 0.0
     t_val = beta / se if se > 1e-15 else 0.0
 
-    # Permute ry against fixed rx (exact FWL null for x -> y | Z)
+    # Exact Freedman-Lane: permute reduced-model residuals ry, then re-project onto M_Z
+    sqrt_sxx = math.sqrt(sxx)
     ry_perm = ry[:]
     ge = 0
     for _ in range(b_perm):
         rng.shuffle(ry_perm)
-        sxy_p = sum(a * b for a, b in zip(rx, ry_perm))
-        r_p = sxy_p / math.sqrt(sxx * syy)
+        ry_p = fast_resid(ry_perm, qb)
+        syy_p = sum(b * b for b in ry_p)
+        if syy_p <= 1e-15:
+            r_p = 0.0
+        else:
+            sxy_p = sum(rx[i] * ry_p[i] for i in range(n))
+            r_p = sxy_p / (sqrt_sxx * math.sqrt(syy_p))
         if direction == "greater":
             if r_p >= r_part - 1e-15:
                 ge += 1
@@ -727,34 +764,6 @@ def run_loop14(data_dir: Path) -> dict[str, Any]:
         for i in range(n2)
     ]
 
-    # Sample 4000 genes (deterministic sorted list) for fast matched-random-panel residualization
-    # Actually we can residualize ALL genes or a deterministic sorted universe! Let's check speed:
-    # With orthogonal projection Q (QR / Gram-Schmidt of Z), residualizing ALL ~20,000 genes takes < 0.8s!
-    def gram_schmidt_cols(Z_rows: list[list[float]]) -> list[list[float]]:
-        n_r = len(Z_rows)
-        k_c = len(Z_rows[0])
-        basis: list[list[float]] = []
-        for col in range(k_c):
-            v = [Z_rows[i][col] for i in range(n_r)]
-            for q in basis:
-                dot = sum(v[i] * q[i] for i in range(n_r))
-                for i in range(n_r):
-                    v[i] -= dot * q[i]
-            norm = math.sqrt(sum(a * a for a in v))
-            if norm > 1e-10:
-                inv = 1.0 / norm
-                basis.append([a * inv for a in v])
-        return basis
-
-    def fast_resid(vec: list[float], q_basis: list[list[float]]) -> list[float]:
-        out = vec[:]
-        n_r = len(out)
-        for q in q_basis:
-            dot = sum(out[i] * q[i] for i in range(n_r))
-            for i in range(n_r):
-                out[i] -= dot * q[i]
-        return out
-
     q1_all = gram_schmidt_cols(Z1_all)
     q1_no_alc = gram_schmidt_cols(Z1_no_alc)
     q2_all = gram_schmidt_cols(Z2_all)
@@ -762,7 +771,6 @@ def run_loop14(data_dir: Path) -> dict[str, Any]:
 
     all_g1_names = sorted(d1["genes_z"].keys())
     all_g2_names = sorted(d2["genes_z"].keys())
-    # Precompute fast residualized transcriptome for exact matched random-gene-panel nulls (full measured genome!)
     res1_all = [fast_resid(d1["genes_z"][g], q1_all) for g in all_g1_names]
     res1_no_alc = [fast_resid(d1["genes_z"][g], q1_no_alc) for g in all_g1_names]
     res2_all = [fast_resid(d2["genes_z"][g], q2_all) for g in all_g2_names]
@@ -778,7 +786,6 @@ def run_loop14(data_dir: Path) -> dict[str, Any]:
     p1_auroc_1, p1_lo_1, p1_hi_1 = bootstrap_auroc_ci(hpv1_y, p1["CDKN2A"], rng, b_boot=B_BOOT)
     p1_auroc_2, p1_lo_2, p1_hi_2 = bootstrap_auroc_ci(hpv2_y, p2["CDKN2A"], rng, b_boot=B_BOOT)
     r_alc_smk_1 = spearman_r(c1["alcohol"], c1["smoking"])
-    # Exact permutation p for alcohol vs smoking in GSE65858
     smk_shuf = c1["smoking"][:]
     ge_as = 0
     for _ in range(B_PERM):
@@ -798,13 +805,13 @@ def run_loop14(data_dir: Path) -> dict[str, Any]:
     }
 
     # -------------------------------------------------------------------------
-    # H1: Wu 2026 Core Claim 1 — ALDH2 <-> CYT_8 in GSE65858 (n=270)
+    # H1: Wu 2026 Core Claim 1 — ALDH2 <-> CYT_8 in GSE65858 (n=270, two-sided perm & panel)
     # -------------------------------------------------------------------------
     rho_h1 = spearman_r(p1["ALDH2"], p1["CYT_8"])
     rho_h1_cd8a = spearman_r(p1["ALDH2"], d1["genes_z"]["CD8A"])
-    ols_h1 = partial_ols_with_perm(p1["ALDH2"], p1["CYT_8"], Z1_all, rng, b_perm=B_PERM, direction="two_sided")
+    ols_h1 = partial_ols_with_perm(p1["ALDH2"], p1["CYT_8"], Z1_all, rng, b_perm=B_PERM, direction="two_sided", q_basis=q1_all)
     rx_aldh2_1 = fast_resid(p1["ALDH2"], q1_all)
-    pan_h1 = matched_random_panel_p(rx_aldh2_1, res1_all, panel_cov["CYT_8"]["gse65858_present"], ols_h1["partial_r"], rng, b_panel=B_PANEL, direction="greater")
+    pan_h1 = matched_random_panel_p(rx_aldh2_1, res1_all, panel_cov["CYT_8"]["gse65858_present"], ols_h1["partial_r"], rng, b_panel=B_PANEL, direction="two_sided")
     h1_ok = (rho_h1 > 0.0) and (ols_h1["beta"] > 0.0) and (ols_h1["p_perm"] < 0.05) and (pan_h1["p_panel"] < 0.05)
     verdicts["H1"] = "CONFIRMED" if h1_ok else "NOT_CONFIRMED"
     h1_res = {
@@ -816,11 +823,11 @@ def run_loop14(data_dir: Path) -> dict[str, Any]:
     }
 
     # -------------------------------------------------------------------------
-    # H2: Wu 2026 External Replication — ALDH2 <-> CYT_8 in GSE117973 (n=77, purity-adjusted)
+    # H2: Wu 2026 External Replication — ALDH2 <-> CYT_8 in GSE117973 (n=77, purity + subsite adjusted)
     # -------------------------------------------------------------------------
     rho_h2 = spearman_r(p2["ALDH2"], p2["CYT_8"])
     rho_h2_cd8a = spearman_r(p2["ALDH2"], d2["genes_z"]["CD8A"])
-    ols_h2 = partial_ols_with_perm(p2["ALDH2"], p2["CYT_8"], Z2_all, rng, b_perm=B_PERM, direction="greater")
+    ols_h2 = partial_ols_with_perm(p2["ALDH2"], p2["CYT_8"], Z2_all, rng, b_perm=B_PERM, direction="greater", q_basis=q2_all)
     rx_aldh2_2 = fast_resid(p2["ALDH2"], q2_all)
     pan_h2 = matched_random_panel_p(rx_aldh2_2, res2_all, panel_cov["CYT_8"]["gse117973_present"], ols_h2["partial_r"], rng, b_panel=B_PANEL, direction="greater")
     h2_ok = (ols_h2["beta"] > 0.0) and (ols_h2["p_perm"] < 0.05) and (pan_h2["p_panel"] < 0.05)
@@ -834,18 +841,21 @@ def run_loop14(data_dir: Path) -> dict[str, Any]:
     }
 
     # -------------------------------------------------------------------------
-    # H3: Wu 2026 Mechanism — ALDH2 <-> CXCL12 & CXCL12_CXCR4_2 (Meta-analysis n=347)
+    # H3: Wu 2026 Mechanism — ALDH2 <-> CXCL12 & CXCL12_CXCR4_2 (Meta-analysis n=347, exact partial-r DF)
     # -------------------------------------------------------------------------
-    ols_h3_cxcl12_1 = partial_ols_with_perm(p1["ALDH2"], p1["CXCL12"], Z1_all, rng, b_perm=B_PERM, direction="two_sided")
-    ols_h3_cxcl12_2 = partial_ols_with_perm(p2["ALDH2"], p2["CXCL12"], Z2_all, rng, b_perm=B_PERM, direction="two_sided")
-    meta_cxcl12 = dersimonian_laird_r([ols_h3_cxcl12_1["partial_r"], ols_h3_cxcl12_2["partial_r"]], [n1 - len(Z1_all[0]), n2 - len(Z2_all[0])])
+    ols_h3_cxcl12_1 = partial_ols_with_perm(p1["ALDH2"], p1["CXCL12"], Z1_all, rng, b_perm=B_PERM, direction="two_sided", q_basis=q1_all)
+    ols_h3_cxcl12_2 = partial_ols_with_perm(p2["ALDH2"], p2["CXCL12"], Z2_all, rng, b_perm=B_PERM, direction="two_sided", q_basis=q2_all)
+    # Fisher partial-r variance is 1/(n - q - 3), where q = number of non-intercept covariates = len(Z[0]) - 1.
+    eff_n1 = n1 - (len(Z1_all[0]) - 1)
+    eff_n2 = n2 - (len(Z2_all[0]) - 1)
+    meta_cxcl12 = dersimonian_laird_r([ols_h3_cxcl12_1["partial_r"], ols_h3_cxcl12_2["partial_r"]], [eff_n1, eff_n2])
 
-    ols_h3_pair_1 = partial_ols_with_perm(p1["ALDH2"], p1["CXCL12_CXCR4_2"], Z1_all, rng, b_perm=B_PERM, direction="two_sided")
-    ols_h3_pair_2 = partial_ols_with_perm(p2["ALDH2"], p2["CXCL12_CXCR4_2"], Z2_all, rng, b_perm=B_PERM, direction="two_sided")
-    meta_pair = dersimonian_laird_r([ols_h3_pair_1["partial_r"], ols_h3_pair_2["partial_r"]], [n1 - len(Z1_all[0]), n2 - len(Z2_all[0])])
+    ols_h3_pair_1 = partial_ols_with_perm(p1["ALDH2"], p1["CXCL12_CXCR4_2"], Z1_all, rng, b_perm=B_PERM, direction="two_sided", q_basis=q1_all)
+    ols_h3_pair_2 = partial_ols_with_perm(p2["ALDH2"], p2["CXCL12_CXCR4_2"], Z2_all, rng, b_perm=B_PERM, direction="two_sided", q_basis=q2_all)
+    meta_pair = dersimonian_laird_r([ols_h3_pair_1["partial_r"], ols_h3_pair_2["partial_r"]], [eff_n1, eff_n2])
 
-    ols_h3_cxcr4_1 = partial_ols_with_perm(p1["ALDH2"], p1["CXCR4"], Z1_all, rng, b_perm=B_PERM, direction="two_sided")
-    ols_h3_cxcr4_2 = partial_ols_with_perm(p2["ALDH2"], p2["CXCR4"], Z2_all, rng, b_perm=B_PERM, direction="two_sided")
+    ols_h3_cxcr4_1 = partial_ols_with_perm(p1["ALDH2"], p1["CXCR4"], Z1_all, rng, b_perm=B_PERM, direction="two_sided", q_basis=q1_all)
+    ols_h3_cxcr4_2 = partial_ols_with_perm(p2["ALDH2"], p2["CXCR4"], Z2_all, rng, b_perm=B_PERM, direction="two_sided", q_basis=q2_all)
 
     h3_ok = (meta_cxcl12["r_pooled"] > 0.0) and (meta_cxcl12["p"] < 0.05) and (ols_h3_cxcl12_1["partial_r"] > 0.0) and (ols_h3_cxcl12_2["partial_r"] > 0.0)
     verdicts["H3"] = "CONFIRMED" if h3_ok else "NOT_CONFIRMED"
@@ -866,9 +876,9 @@ def run_loop14(data_dir: Path) -> dict[str, Any]:
     # -------------------------------------------------------------------------
     rx_alc_1 = fast_resid(c1["alcohol"], q1_no_alc)
     rx_alc_2 = fast_resid(c2["alcohol"], q2_no_alc)
-    ols_h4_1 = partial_ols_with_perm(c1["alcohol"], p1["CYT_8"], Z1_no_alc, rng, b_perm=B_PERM, direction="less")
+    ols_h4_1 = partial_ols_with_perm(c1["alcohol"], p1["CYT_8"], Z1_no_alc, rng, b_perm=B_PERM, direction="less", q_basis=q1_no_alc)
     pan_h4_1 = matched_random_panel_p(rx_alc_1, res1_no_alc, panel_cov["CYT_8"]["gse65858_present"], ols_h4_1["partial_r"], rng, b_panel=B_PANEL, direction="less")
-    ols_h4_2 = partial_ols_with_perm(c2["alcohol"], p2["CYT_8"], Z2_no_alc, rng, b_perm=B_PERM, direction="less")
+    ols_h4_2 = partial_ols_with_perm(c2["alcohol"], p2["CYT_8"], Z2_no_alc, rng, b_perm=B_PERM, direction="less", q_basis=q2_no_alc)
     pan_h4_2 = matched_random_panel_p(rx_alc_2, res2_no_alc, panel_cov["CYT_8"]["gse117973_present"], ols_h4_2["partial_r"], rng, b_panel=B_PANEL, direction="less")
     h4_ok = (ols_h4_1["beta"] < 0.0) and (ols_h4_1["p_perm"] < 0.05) and (pan_h4_1["p_panel"] < 0.05)
     verdicts["H4"] = "CONFIRMED" if h4_ok else "NOT_CONFIRMED"
@@ -885,12 +895,16 @@ def run_loop14(data_dir: Path) -> dict[str, Any]:
     # -------------------------------------------------------------------------
     # H5: Direct Alcohol Dose -> ALDH2 & ETOH_DETOX_6 Beyond Smoking & HPV
     # -------------------------------------------------------------------------
-    ols_h5_detox_1 = partial_ols_with_perm(c1["alcohol"], p1["ETOH_DETOX_6"], Z1_no_alc, rng, b_perm=B_PERM, direction="two_sided")
+    ols_h5_detox_1 = partial_ols_with_perm(c1["alcohol"], p1["ETOH_DETOX_6"], Z1_no_alc, rng, b_perm=B_PERM, direction="two_sided", q_basis=q1_no_alc)
     pan_h5_detox_1 = matched_random_panel_p(rx_alc_1, res1_no_alc, panel_cov["ETOH_DETOX_6"]["gse65858_present"], ols_h5_detox_1["partial_r"], rng, b_panel=B_PANEL, direction="two_sided")
-    ols_h5_aldh2_1 = partial_ols_with_perm(c1["alcohol"], p1["ALDH2"], Z1_no_alc, rng, b_perm=B_PERM, direction="two_sided")
-    ols_h5_detox_2 = partial_ols_with_perm(c2["alcohol"], p2["ETOH_DETOX_6"], Z2_no_alc, rng, b_perm=B_PERM, direction="two_sided")
-    ols_h5_aldh2_2 = partial_ols_with_perm(c2["alcohol"], p2["ALDH2"], Z2_no_alc, rng, b_perm=B_PERM, direction="two_sided")
-    h5_ok = (ols_h5_detox_1["p_perm"] < 0.05) and (pan_h5_detox_1["p_panel"] < 0.05)
+    ols_h5_aldh2_1 = partial_ols_with_perm(c1["alcohol"], p1["ALDH2"], Z1_no_alc, rng, b_perm=B_PERM, direction="two_sided", q_basis=q1_no_alc)
+    ols_h5_detox_2 = partial_ols_with_perm(c2["alcohol"], p2["ETOH_DETOX_6"], Z2_no_alc, rng, b_perm=B_PERM, direction="two_sided", q_basis=q2_no_alc)
+    ols_h5_aldh2_2 = partial_ols_with_perm(c2["alcohol"], p2["ALDH2"], Z2_no_alc, rng, b_perm=B_PERM, direction="two_sided", q_basis=q2_no_alc)
+    h5_ok = (
+        (ols_h5_detox_1["p_perm"] < 0.05)
+        and (pan_h5_detox_1["p_panel"] < 0.05)
+        and (ols_h5_detox_1["partial_r"] * ols_h5_aldh2_1["partial_r"] > 0.0)
+    )
     verdicts["H5"] = "CONFIRMED" if h5_ok else "NOT_CONFIRMED"
     h5_res = {
         "verdict": verdicts["H5"],
@@ -904,13 +918,13 @@ def run_loop14(data_dir: Path) -> dict[str, Any]:
     # -------------------------------------------------------------------------
     # H6: Direct Alcohol Dose -> FA_REPAIR_8 or ONECARBON_EPI_8 (Bonferroni < 0.025)
     # -------------------------------------------------------------------------
-    ols_h6_fa_1 = partial_ols_with_perm(c1["alcohol"], p1["FA_REPAIR_8"], Z1_no_alc, rng, b_perm=B_PERM, direction="two_sided")
+    ols_h6_fa_1 = partial_ols_with_perm(c1["alcohol"], p1["FA_REPAIR_8"], Z1_no_alc, rng, b_perm=B_PERM, direction="two_sided", q_basis=q1_no_alc)
     pan_h6_fa_1 = matched_random_panel_p(rx_alc_1, res1_no_alc, panel_cov["FA_REPAIR_8"]["gse65858_present"], ols_h6_fa_1["partial_r"], rng, b_panel=B_PANEL, direction="two_sided")
-    ols_h6_oc_1 = partial_ols_with_perm(c1["alcohol"], p1["ONECARBON_EPI_8"], Z1_no_alc, rng, b_perm=B_PERM, direction="two_sided")
+    ols_h6_oc_1 = partial_ols_with_perm(c1["alcohol"], p1["ONECARBON_EPI_8"], Z1_no_alc, rng, b_perm=B_PERM, direction="two_sided", q_basis=q1_no_alc)
     pan_h6_oc_1 = matched_random_panel_p(rx_alc_1, res1_no_alc, panel_cov["ONECARBON_EPI_8"]["gse65858_present"], ols_h6_oc_1["partial_r"], rng, b_panel=B_PANEL, direction="two_sided")
-    ols_h6_fa_2 = partial_ols_with_perm(c2["alcohol"], p2["FA_REPAIR_8"], Z2_no_alc, rng, b_perm=B_PERM, direction="two_sided")
-    ols_h6_oc_2 = partial_ols_with_perm(c2["alcohol"], p2["ONECARBON_EPI_8"], Z2_no_alc, rng, b_perm=B_PERM, direction="two_sided")
-    ols_wnt_1 = partial_ols_with_perm(c1["alcohol"], p1["WNT_9"], Z1_no_alc, rng, b_perm=B_PERM, direction="two_sided")
+    ols_h6_fa_2 = partial_ols_with_perm(c2["alcohol"], p2["FA_REPAIR_8"], Z2_no_alc, rng, b_perm=B_PERM, direction="two_sided", q_basis=q2_no_alc)
+    ols_h6_oc_2 = partial_ols_with_perm(c2["alcohol"], p2["ONECARBON_EPI_8"], Z2_no_alc, rng, b_perm=B_PERM, direction="two_sided", q_basis=q2_no_alc)
+    ols_wnt_1 = partial_ols_with_perm(c1["alcohol"], p1["WNT_9"], Z1_no_alc, rng, b_perm=B_PERM, direction="two_sided", q_basis=q1_no_alc)
     h6_ok = (
         (ols_h6_fa_1["p_perm"] < 0.025 and pan_h6_fa_1["p_panel"] < 0.025)
         or (ols_h6_oc_1["p_perm"] < 0.025 and pan_h6_oc_1["p_panel"] < 0.025)
@@ -936,7 +950,6 @@ def run_loop14(data_dir: Path) -> dict[str, Any]:
     ]
     cox_h7_os = cox_ph_breslow(c1["os_t"], c1["os_e"], X_cox_h7)
     cox_h7_pfs = cox_ph_breslow(c1["pfs_t"], c1["pfs_e"], X_cox_h7)
-    # Also replication check in GSE117973 (PFS & DSS)
     X_cox_h7_2 = [
         [c2["alcohol"][i], c2["smoking"][i], c2["hpv"][i], c2["age_z"][i], c2["sex_m"][i]]
         for i in range(n2)
@@ -978,7 +991,6 @@ def run_loop14(data_dir: Path) -> dict[str, Any]:
     cox_h8_pfs_2 = cox_ph_breslow(c2["pfs_t"], c2["pfs_e"], X_cox_h8_aldh2_2)
     cox_h8_dss_2 = cox_ph_breslow(c2["dss_t"], c2["dss_e"], X_cox_h8_aldh2_2)
 
-    # Exploratory Larynx (LSCC) subgroup highlighted in Wu et al. 2026 (n=48 in GSE65858)
     lar_idxs = [i for i in range(n1) if c1["site_lar"][i] == 1.0]
     X_lar = [[p1["ALDH2"][i], c1["age_z"][i], c1["stage_high"][i]] for i in lar_idxs]
     cox_lar_pfs = cox_ph_breslow([c1["pfs_t"][i] for i in lar_idxs], [c1["pfs_e"][i] for i in lar_idxs], X_lar)
@@ -1004,13 +1016,12 @@ def run_loop14(data_dir: Path) -> dict[str, Any]:
     }
 
     # -------------------------------------------------------------------------
-    # H9: Cross-Cohort Frozen Transfer (Train GSE65858 -> Test GSE117973, Zero Refit)
+    # H9: Cross-Cohort Frozen Transfer (Train GSE65858 -> Test GSE117973, Zero Refit, full B_PANEL=2000)
     # -------------------------------------------------------------------------
-    # Binary target: heavy/moderate alcohol (>30 g/d = levels 2,3 vs 0,1 in GSE65858) -> alcohol=yes vs no in GSE117973
     y1_alc_bin = [1 if v >= 2.0 else 0 for v in c1["alcohol"]]
     y2_alc_bin = [int(v) for v in c2["alcohol"]]
 
-    # (a) Zero-parameter fixed score S_alc_imm = -(z(ALDH2) + z(CYT_8)) (predicting alcohol=yes if suppressed)
+    # (a) Zero-parameter fixed suppression score -(z(ALDH2) + z(CYT_8)) aligned with GSE65858 alcohol-suppression direction
     s_fixed_2 = [-(p2["ALDH2"][i] + p2["CYT_8"][i]) for i in range(n2)]
     au_fix, lo_fix, hi_fix = bootstrap_auroc_ci(y2_alc_bin, s_fixed_2, rng, b_boot=B_BOOT)
 
@@ -1022,9 +1033,9 @@ def run_loop14(data_dir: Path) -> dict[str, Any]:
     scores_l2_2 = [sum(X2_te[i][j] * w_frozen[j] for j in range(len(w_frozen))) for i in range(n2)]
     au_l2, lo_l2, hi_l2 = bootstrap_auroc_ci(y2_alc_bin, scores_l2_2, rng, b_boot=B_BOOT)
 
-    # Matched random 9-gene panels trained on GSE65858 and evaluated frozen on GSE117973 (B=500 for fast exact null)
+    # Full prereg B_PANEL = 2,000 matched random 9-gene panels trained on GSE65858 and frozen on GSE117973
     common_genes = sorted(set(all_g1_names) & set(all_g2_names))
-    b_l2_null = 500
+    b_l2_null = B_PANEL
     rand_aus: list[float] = []
     ge_l2 = 0
     best_au = max(au_fix, au_l2)
@@ -1032,7 +1043,7 @@ def run_loop14(data_dir: Path) -> dict[str, Any]:
         rg = rng.sample(common_genes, len(shared_9))
         Xr1 = [[1.0] + [d1["genes_z"][g][i] for g in rg] for i in range(n1)]
         Xr2 = [[1.0] + [d2["genes_z"][g][i] for g in rg] for i in range(n2)]
-        wr = fit_l2_logistic(Xr1, y1_alc_bin, l2=5.0, max_iter=15)
+        wr = fit_l2_logistic(Xr1, y1_alc_bin, l2=5.0, max_iter=10)
         sr2 = [sum(Xr2[i][j] * wr[j] for j in range(len(wr))) for i in range(n2)]
         ar = auroc_mw(y2_alc_bin, sr2)
         rand_aus.append(ar)
@@ -1116,7 +1127,7 @@ def render_facts_md(res: dict[str, Any]) -> str:
         "| ID | Hypothesis | Key Metric(s) | Permutation / Panel / Model p | Verdict |",
         "|---|---|---|---|---|",
         f"| **H1** | Wu 2026: `ALDH2 -> CYT_8` (`GSE65858`, n=270, adjusted) | Spearman `r={h['H1']['spearman_aldh2_cyt8']:.4f}` (`CD8A r={h['H1']['spearman_aldh2_cd8a']:.4f}`); partial `r={h['H1']['partial_ols']['partial_r']:.4f}`, `beta={h['H1']['partial_ols']['beta']:.4f}` | `p_perm={h['H1']['partial_ols']['p_perm']:.4f}`, `p_panel={h['H1']['random_panel_null']['p_panel']:.4f}` | **{h['H1']['verdict']}** |",
-        f"| **H2** | Wu 2026: `ALDH2 -> CYT_8` external replication (`GSE117973`, n=77, purity-adjusted) | Spearman `r={h['H2']['spearman_aldh2_cyt8']:.4f}` (`CD8A r={h['H2']['spearman_aldh2_cd8a']:.4f}`); partial `r={h['H2']['partial_ols_1s']['partial_r']:.4f}`, `beta={h['H2']['partial_ols_1s']['beta']:.4f}` | `p_perm_1s={h['H2']['partial_ols_1s']['p_perm']:.4f}`, `p_panel_1s={h['H2']['random_panel_null_1s']['p_panel']:.4f}` | **{h['H2']['verdict']}** |",
+        f"| **H2** | Wu 2026: `ALDH2 -> CYT_8` external replication (`GSE117973`, n=77, purity+subsite-adjusted) | Spearman `r={h['H2']['spearman_aldh2_cyt8']:.4f}` (`CD8A r={h['H2']['spearman_aldh2_cd8a']:.4f}`); partial `r={h['H2']['partial_ols_1s']['partial_r']:.4f}`, `beta={h['H2']['partial_ols_1s']['beta']:.4f}` | `p_perm_1s={h['H2']['partial_ols_1s']['p_perm']:.4f}`, `p_panel_1s={h['H2']['random_panel_null_1s']['p_panel']:.4f}` | **{h['H2']['verdict']}** |",
         f"| **H3** | Wu 2026: `ALDH2 -> CXCL12` mechanism (meta-analysis n=347) | `r_1={h['H3']['aldh2_cxcl12_gse65858']['partial_r']:.4f}`, `r_2={h['H3']['aldh2_cxcl12_gse117973']['partial_r']:.4f}`; DL pooled `r={h['H3']['meta_aldh2_cxcl12']['r_pooled']:.4f}` (`I2={h['H3']['meta_aldh2_cxcl12']['i2_pct']:.1f}%`) | `p_meta={h['H3']['meta_aldh2_cxcl12']['p']:.4g}` (`CXCL12_CXCR4_2 p_meta={h['H3']['meta_aldh2_cxcl12_cxcr4']['p']:.4g}`) | **{h['H3']['verdict']}** |",
         f"| **H4** | Alcohol dose -> `CYT_8` suppression (beyond smoking & HPV) | `GSE65858`: unadj `r={h['H4']['gse65858_unadj_spearman']:.4f}`, adj `beta={h['H4']['gse65858_adjusted']['beta']:.4f}`, partial `r={h['H4']['gse65858_adjusted']['partial_r']:.4f}`; `GSE117973`: adj `r={h['H4']['gse117973_adjusted']['partial_r']:.4f}` | `p_perm_1s={h['H4']['gse65858_adjusted']['p_perm']:.4f}`, `p_panel_1s={h['H4']['gse65858_random_panel']['p_panel']:.4f}` | **{h['H4']['verdict']}** |",
         f"| **H5** | Alcohol dose -> `ETOH_DETOX_6` / `ALDH2` (beyond smoking & HPV) | `GSE65858`: `ETOH_DETOX_6` adj `r={h['H5']['gse65858_etoh_detox6']['partial_r']:.4f}`, `ALDH2` adj `r={h['H5']['gse65858_aldh2']['partial_r']:.4f}`; `GSE117973`: `ETOH_DETOX_6` adj `r={h['H5']['gse117973_etoh_detox6']['partial_r']:.4f}` | `p_perm={h['H5']['gse65858_etoh_detox6']['p_perm']:.4f}`, `p_panel={h['H5']['gse65858_etoh_detox6_panel']['p_panel']:.4f}` | **{h['H5']['verdict']}** |",
