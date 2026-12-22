@@ -27,4 +27,4 @@
 - **OncoGraph**: `546` concepts, `92` cohorts, `68` claims, `59` external results, `1,447` edges (`validate` PASS, `0` errors)
 - **Claim Ledger (`program/CLAIMS.psv`)**: `132` rows (`A:10, C:99, L:5, X:18`, `ACCEPTED`)
 - **Lean 4 (`lean/`)**: `22` files (`361` theorem declarations; `3` December 2026 modules uncompiled on CPU VM, Tier X)
-- **Zenodo Concept DOI**: `10.5281/zenodo.24307466` (Version 6 accompanies this release)
+- **Zenodo Version 6 DOI**: [`10.5281/zenodo.25517575`](https://doi.org/10.5281/zenodo.25517575) (Concept DOI: [`10.5281/zenodo.24307466`](https://doi.org/10.5281/zenodo.24307466); published 2026-12-22 with all 6 rebuilt PDFs and `repository-snapshot-26c5018.zip`)
