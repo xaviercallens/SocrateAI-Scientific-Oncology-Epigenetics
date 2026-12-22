@@ -9,11 +9,12 @@
 \title{\vspace{-1.2cm}\textbf{Propose, check, record:\\ a verifiable neuro-symbolic bioinformatics}\\[6pt]
 \large Coupling geometry, topology, neural models, GPU computing,\\ solvers, graphs and ontologies,\\
 with positive and negative results on cancer and epigenetics}
-\author{SocrateAI Lab (independent non-profit association, France)\thanks{The text and the analyses
-were produced by language models (Claude) under the direction of the laboratory's owner. They are not
+\author{SocrateAI Lab (independent non-profit association, France)\thanks{The 13 December 2026 draft
+was produced by language models (Claude) and the 22 December 2026 continuation by AI coding agents
+(Antigravity / Gemini and Claude) under the direction of the laboratory's owner. They are not
 peer-reviewed and no human has checked this paper. The author list will be set by the owner before any
 publication.}}
-\date{Draft of 13 December 2026}
+\date{Draft of 22 December 2026 (updated from 13 December 2026)}
 
 \begin{document}
 \maketitle
@@ -613,6 +614,49 @@ of a baseline that ignores the perturbed gene. The article did not claim to beat
   to find a usable candidate several times; each dropped candidate is listed in the facts files.
 \end{itemize}
 
+\subsection*{December 2026 continuation: Loops 1--16, NBI architecture, and exposome audits}
+
+Between 15 and 22 December 2026, sixteen pre-registered audit loops (\emph{Loops 1--16}) extended
+the replay programme from single-paper checks to cross-cohort transfer, single-cell dissection,
+randomized epigenetic trials, alcohol oncology/methylation, and a simultaneous NHANES exposome
+audit, integrated into a three-plane Neuro-Bioinformatics (NBI) architecture
+(\texttt{CellGemma}/\texttt{OrgaCell}/\texttt{OrgaGemma} $\cdot$
+\texttt{OncoGraph}/\texttt{AureliaDB}/\texttt{Lean 4} $\cdot$
+\texttt{JEPA-BioLM}/\texttt{JEPA-LeanLM}; see \f{docs/NBI-ARCHITECTURE-2026-12-EN.md}).
+
+{\small
+\begin{tabularx}{\textwidth}{@{}L{2.8cm}L{3.7cm}YL{2.6cm}@{}}
+\toprule
+\textbf{Loop / Track} & \textbf{Data \& Scope} & \textbf{Principal Audited Outcome} & \textbf{Verdict}\\
+\midrule
+Loops 1--10 (CRC \& pan-cancer) & $n=727$ EU CRC; $n=3{,}071$ 4-cancer; $107{,}394$ scRNA cells &
+  Zero-refit $S_{\text{cross}}$ AUROC $0.861$--$0.905$; frozen L2 $0.891$--$0.916$;
+  \texttt{LICENSE\_4} 4-cancer OS $\text{HR}=0.792$ ($p=2.3\times 10^{-10}$); scRNA removes
+  $\sim 40\%$ mixing inflation & Confirmed / Mixed\\
+Loop 11 (Neuroblastoma) & \texttt{GSE316865} ($n=40$), Di Giulio et al.\ \cite{digiulio2026} &
+  DNMT1i \texttt{GSK-3484862} + STING \texttt{diABZI} IFN synergy $+4.392$ ($106.0\%$ MES
+  ceiling, $p_{\text{panel}}=0.0005$); \texttt{LAN-1 STING+} $33.4\%$ rescue & $9/10$ Confirmed\\
+Loop 12 (Protein frustration) & $30$ PDB chains ($4{,}375$ residues), AWSEM &
+  Finite-zeta and $Q_6$ fail $<0.30$ gate and collapse to $\rho=+0.0010$ after burial + AA
+  controls & Honest Null ($2/13$)\\
+Loop 13 (NSCLC RCT) & \texttt{GSE343570} / \texttt{NCT02638090} ($45$ pts, $21$ paired) \cite{gray2025} &
+  Pooled on-Tx \texttt{CYT\_8} ($+0.978$), \texttt{ISG\_IFN\_12} ($+0.531$) confirmed;
+  vorinostat add-on and \texttt{CTA\_DEMETH\_8} ($-0.202$) not confirmed & Mixed ($2/10$)\\
+Loops 14--15 (Alcohol HNSCC \& 450K) & \texttt{GSE65858}+\texttt{GSE117973} ($n=347$) \cite{wu2026};
+  3 450K cohorts ($n=409$) \cite{liu2018,beach2026} &
+  \texttt{ALDH2}--\texttt{CYT\_8} $2/2$ ($r=+0.308$); frozen 10-CpG blood transfer AUROC
+  $0.927/0.954$ (with \texttt{AHRR} smoking co-exposure); OPSCC alcohol $\text{OR}=2.006$ and
+  alcohol$\times$smoking $\text{RERI}=+1.488$ & Mixed ($4/10$ \& $3/10$)\\
+Loop 16 (NHANES exposome) & CDC NHANES 2005--2014 ($n=24{,}359$; M2 $n=14{,}437$, $258$ cancer deaths) &
+  Blood Cadmium ($\text{HR}=1.451$, $p=6.66\times 10^{-5}$) and Cotinine ($1.359$, $p=0.0032$)
+  survive; \texttt{PHQ-9} depression collapses ($0.991$, replicating \cite{vantuijl2023}); low
+  income ($1.431$) clusters hazards & Mixed ($2/10$)\\
+BioLM B2/B3 \& Lean 4 & T4 GPU B2 ($5$ seeds) + B3 36-algo bank + 3 Lean files &
+  BioLM B2 fails $\ge 89$ gate ($85.73$, unpromoted); B3 adds $212$ length-balanced DPO pairs;
+  $72$ new Lean theorems ($100\%$ numerical oracle, uncompiled on CPU VM) & B2 Fail; B3/Lean staged\\
+\bottomrule
+\end{tabularx}}
+
 % ---------------------------------------------------------------------------
 \section{The memory of the laboratory}\label{sec:db}
 \onesentence{In one sentence.}{An open database keeps every experiment, including the failed ones, so
@@ -626,15 +670,20 @@ exists. One rule is built into it: a result is called a \emph{replication} only 
 patients. Repeating a computation on the same data is a \emph{reproduction}.
 
 \emph{AureliaDB} is a database of experiments stored in open files and queried with DuckDB
-\cite{duckdb}. It holds 326 experiments: 248 from its first release and 78 later rows read from the
-facts files. Figure~\ref{fig:balance} shows their outcome classes.
+\cite{duckdb}. At the 13 December 2026 baseline plotted in Figure~\ref{fig:balance}, it held 326
+experiments (248 from its first release and 78 later rows read from facts files). By 22 December
+2026 (after Loops 1--16), \emph{AureliaDB} holds \textbf{356 experiments} and \textbf{2,563 edges},
+\emph{OncoGraph} holds \textbf{546 concepts}, \textbf{92 cohorts}, \textbf{68 claims},
+\textbf{59 external results}, and \textbf{1,447 edges} ($0$ validation errors), and the repository
+claim ledger holds \textbf{132 rows} (10 Tier~A, 99 Tier~C, 5 Tier~L, 18 Tier~X).
 
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\textwidth]{fig5_outcome_balance_en.pdf}
-\caption{Outcome class of the 326 experiments in the database. Each bar label gives the total, then
-(first release + later rows). Source: \protect\path{aureliadb/data/parquet/experiments.parquet}, checked
-against \protect\path{aureliadb/data/manifest.json}.}
+\caption{Outcome class of the 326 experiments in the database at the 13 December 2026 snapshot
+(grown to 356 experiments by 22 December 2026). Each bar label gives the snapshot total, then
+(first release + later rows). Source: \protect\path{aureliadb/data/parquet/experiments.parquet},
+checked against \protect\path{aureliadb/data/manifest.json}.}
 \label{fig:balance}
 \end{figure}
 
@@ -932,6 +981,20 @@ contains no medical advice.
 \bibitem{zeng2025} Zeng Y, Xie J, Shangguan N, et al. CellFM: a large-scale foundation model
   pre-trained on transcriptomics of 100 million human cells. \emph{Nat Commun} 2025;16:4679.
   doi:10.1038/s41467-025-59926-5. PMID 40393991.
+\bibitem{digiulio2026} Di Giulio M, et al. Combined DNMT1 inhibition and STING agonism in
+  neuroblastoma. \emph{EMBO Rep} 2026. Data: GEO \texttt{GSE316865}.
+\bibitem{gray2025} Gray JE, Saltos A, Welsh EA, et al. Randomized phase 2 trial of pembrolizumab
+  with or without vorinostat in advanced NSCLC (NCT02638090). Data: GEO \texttt{GSE343570}.
+\bibitem{wu2026} Wu X, et al. ALDH2 and alcohol-associated head and neck squamous cell carcinoma
+  immunity. \emph{J Biol Chem} 2026. PMID 42906687. Data: GEO \texttt{GSE65858}, \texttt{GSE117973}.
+\bibitem{liu2018} Liu C, Marioni RE, Hedman AK, et al. A DNA methylation biomarker of alcohol
+  consumption. \emph{Mol Psychiatry} 2018;23:422--433. Data: GEO \texttt{GSE110043},
+  \texttt{GSE57853}, \texttt{GSE70977}.
+\bibitem{beach2026} Beach SRH, Philibert RA, et al. Acute alcohol-responsive DNA methylation
+  dynamics. 2026. PMID 41595490.
+\bibitem{vantuijl2023} van Tuijl LA, Basten M, Pan KY, et al. Depression, anxiety, and the risk of
+  cancer: an individual participant data meta-analysis. \emph{Cancer} 2023;129(20):3287--3299.
+  PMID 37545248.
 \end{thebibliography}
 
 \end{document}

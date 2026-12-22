@@ -28,7 +28,7 @@ et ce qu'il faudrait prouver\\ avant d'en faire un outil pour une personne\par}
 \vspace{1.2cm}
 {\large AUTHORBLOCK\par}
 \vspace{0.9cm}
-{\large Prépublication, version 1, brouillon du 22 novembre 2026\par}
+{\large Prépublication, version 2, brouillon du 22 décembre 2026\par}
 \vspace{0.8cm}
 \begin{warnbox}{Statut de ce document --- à lire en premier}
 \raggedright
@@ -40,9 +40,10 @@ Pour toute décision de santé, la personne compétente est un médecin.
 \textbf{Non évalué par les pairs.} À la date ci-dessus, \textbf{aucune personne indépendante n'a relu}
 ce texte. STATUSLINE Le premier auteur déclare avoir lu les documents et participé à leur élaboration, et rapporte qu'il en est de même pour le Dr Maurin ; ces déclarations viennent des auteurs eux-mêmes, ne sont pas une relecture indépendante et ne couvrent pas une vérification ligne à ligne des scripts, des démonstrations ou des journaux (voir \texttt{docs/CONTRIBUTION-HUMAINE.md} dans le dépôt). Le Dr Maurin a aussi commenté de vive voix les mémos du 21 novembre 2026 (section « Les réponses du Dr Maurin »).
 
-\textbf{Rédigé par une IA.} Le texte et les calculs ont été produits par un grand modèle de
-langage (Claude, Anthropic) travaillant sous la direction du premier auteur. Le modèle
-n'est pas auteur. Chaque affirmation porte un niveau qui dit comment elle a été contrôlée.
+\textbf{Rédigé par des agents IA.} Le texte et les calculs de novembre 2026 ont été produits par un grand
+modèle de langage (Claude, Anthropic) et la mise à jour de décembre 2026 (chapitre~\ref{ch:dec2026})
+par des agents IA (Antigravity / Gemini et Claude) travaillant sous la direction du premier auteur.
+Aucun modèle n'est auteur. Chaque affirmation porte un niveau qui dit comment elle a été contrôlée.
 \end{warnbox}
 \vfill
 {\small Dépôt : \repo\\ révision \texttt{COMMITHASH}. Texte : CC BY 4.0. Code : MIT.}
@@ -2597,6 +2598,194 @@ les autorités de santé, sans que nous l'ayons vérifié : le reste de la liste
 tout bénéfice d'un suivi par horloge ou par prise de sang.
 \end{keybox}
 
+\chapter{Mise à jour de décembre 2026 : seize boucles d'audit, alcool et exposome multifactoriel}
+\label{ch:dec2026}
+
+Entre le 15 et le 22 décembre 2026, seize boucles d'audit pré-enregistrées (\emph{Loops 1--16}) ont
+étendu ce programme des modèles NHANES initiaux vers le transfert immunitaire inter-cohortes, la
+dissection cellule par cellule, les essais de thérapie épigénétique, l'impact de l'alcool en
+oncologie ORL et sur la méthylation de l'ADN, ainsi qu'un audit multifactoriel simultané du tabac,
+de l'obésité, de l'alimentation, de la dépression, de l'isolement social, des métaux lourds, du bas
+revenu et de l'alcool. Tous les calculs ci-dessous relèvent du niveau \tierC{} sauf mention
+explicite \tierL{} (littérature publiée) ou \tierX{} (modules formels non compilés). Aucune
+recommandation clinique, diagnostique, pronostique ou thérapeutique n'en découle.
+
+\section{Immunité tumorale inter-cohortes, cellule unique et thérapie épigénétique (boucles 1--13)}
+
+L'épreuve centrale de ce programme consiste à vérifier si les signaux qui survivent à nos doubles
+contrôles (permutations d'étiquettes et panels aléatoires appariés) se transfèrent sans
+réajustement vers des cohortes humaines indépendantes.
+
+\begin{itemize}[leftmargin=1.4em]
+\item \textbf{Transfert inter-pays sans réajustement dans le cancer colorectal (boucles 1--7, \tierC{}).}
+  En combinant une signature immunitaire cytotoxique de 8 gènes (\texttt{CYT\_8}) et une signature
+  de la voie Wnt de 9 gènes (\texttt{WNT\_9}) issues d'audits antérieurs (sang humain poumon et
+  souris), le score non entraîné $S_{\text{cross}} = z(\texttt{CYT\_8}) - z(\texttt{WNT\_9})$
+  distingue les tumeurs colorectales dMMR/MSI des pMMR/MSS dans trois cohortes européennes
+  indépendantes (\texttt{GSE39582}, \texttt{GSE13294}, \texttt{GSE18088} ; $n = 727$) avec une
+  AUROC de $0{,}861$ à $0{,}905$ ($p_{\text{panel}} = 0{,}0005$ ; part nulle aléatoire négative
+  de $-16{,}6\,\%$ à $-3{,}5\,\%$). Les modèles $L_2$ figés inter-pays atteignent $0{,}891$--$0{,}916$,
+  résistent séparément en côlon proximal ($0{,}848$) et distal ($0{,}807$), et se transfèrent au
+  RNA-seq (TCGA $n=557$, AUROC $0{,}848/0{,}879$ ; CPTAC $n=105$).
+\item \textbf{Méta-analyse pan-cancer ajustée sur la clinique et les mutations (boucles 8--10, \tierC{}).}
+  Sur $n = 3\,071$ patients dans quatre cancers, les tumeurs colorectales pMMR/MSS ($n = 1\,135$,
+  $365$ événements) conservent une association de survie ajustée pour \texttt{CYT\_8}
+  ($\text{HR} = 0{,}829$, $I^2 = 0\,\%$, $p_{\text{panel}} = 0{,}0005$) et le module de coopération
+  CD4/CD40 \texttt{LICENSE\_4} ($\text{HR} = 0{,}844$). Dans LUAD, BRCA et SKCM ($n = 1\,936$),
+  \texttt{LICENSE\_4} suit la survie globale ($\text{HR} = 0{,}720$, $I^2 = 0\,\%$,
+  $p_{\text{panel}} = 0{,}0015$ ; méta-analyse 4 cancers $\text{HR} = 0{,}792$,
+  $p = 2{,}3 \times 10^{-10}$). Sous anti-PD-1 dans le mélanome (\texttt{GSE91061}), l'induction
+  sous traitement de \texttt{LICENSE\_4} atteint $+0{,}2865$ ($p_{\text{panel}} = 0{,}0020$), mais
+  la prédiction pré-traitement en \emph{bulk} échoue dans $0/3$ cohortes. La dissection sur
+  $107\,394$ cellules uniques (\texttt{GSE132465}, \texttt{GSE144735}, \texttt{GSE120575}) retire
+  environ $40\,\%$ d'inflation due au mélange tissulaire et falsifie la piste
+  \texttt{BRD9}$\to$\texttt{CDK4/CDKN1B} dans l'épithélium colorectal pur.
+\item \textbf{Bascule épigénétique, résultat nul géométrique et essai randomisé poumon
+  (boucles 11--13, \tierC{}).} Dans le neuroblastome (\texttt{GSE316865}, $n = 40$, rejeu de Di
+  Giulio et coll.\ \cite{digiulio2026}), la combinaison inhibiteur DNMT1 (GSK-3484862) + agoniste
+  STING (diABZI) confirme $9/10$ hypothèses pré-enregistrées : synergie interféron $+4{,}392$
+  ($106{,}0\,\%$ du plafond mésenchymateux, $p_{\text{panel}} = 0{,}0005$), induction
+  \texttt{MHCI\_APM\_6} $+2{,}252$, et sauvetage partiel dans \texttt{LAN-1 STING+} ($33{,}4\,\%$,
+  $p_{\text{ex}} = 0{,}0143$). À l'inverse, l'audit de frustration géométrique sur $30$ chaînes PDB
+  ($4\,375$ résidus, boucle 12) conclut à un résultat nul honnête ($2/13$ confirmées ; effondrement
+  à $\rho = +0{,}0010$ après contrôle de l'enfouissement et de l'identité des acides aminés). Dans
+  l'essai randomisé de phase~2 NSCLC pembrolizumab $\pm$ vorinostat (\texttt{GSE343570} /
+  \texttt{NCT02638090}, $45$ patients, $67$ biopsies, $21$ appariées, boucle 13, \cite{gray2025}),
+  l'activation sous traitement de \texttt{CYT\_8} ($+0{,}978$), \texttt{ISG\_IFN\_12} ($+0{,}531$)
+  et \texttt{MHCI\_APM\_6} ($+0{,}327$) est confirmée ($2/10$), mais l'interaction additionnelle du
+  vorinostat et la déméthylation \texttt{CTA\_DEMETH\_8} ($-0{,}202$) ne sont pas confirmées.
+\end{itemize}
+
+\section{Alcool, méthylation de l'ADN et cancers ORL (boucles 14--15)}
+
+Les autorités sanitaires classent l'éthanol comme cancérogène avéré (groupe~1) sans seuil de risque
+nul établi \tierL{} \cite{who2023}. Les boucles 14 et 15 ont testé ce qui est mesurable directement
+dans les cohortes publiques humaines de carcinomes épidermoïdes ORL (HNSCC) et de méthylation
+sanguine Illumina 450K (\tierC{}) :
+
+\begin{itemize}[leftmargin=1.4em]
+\item \textbf{Transcriptomes HNSCC (boucle 14, $n = 347$ ; \texttt{GSE65858} $n=270$ +
+  \texttt{GSE117973} $n=77$, rejeu de Wu et coll.\ \cite{wu2026} ; $4/10$ confirmées).} La
+  corrélation \texttt{ALDH2}--\texttt{CYT\_8} se réplique dans les deux centres indépendants
+  ($r_{\text{part}} = +0{,}3080$ à Leipzig, $p_{\text{perm}} = 0{,}0005$, $p_{\text{panel}} = 0{,}0115$ ;
+  $+0{,}3084$ à Heidelberg après ajustement pureté et sous-site, $p_{\text{perm,1s}} = 0{,}0050$,
+  $p_{\text{panel,1s}} = 0{,}0310$). La dose ordinale d'alcool réduit le module de détoxification
+  \texttt{ETOH\_DETOX\_6} ($r_{\text{part}} = -0{,}1623$, $p_{\text{perm}} = 0{,}0060$) et
+  \texttt{ALDH2} ($-0{,}1353$) dans \texttt{GSE65858}. En \emph{bulk}, \texttt{CXCL12} reste nul
+  ($r_{\text{pool}} = +0{,}0848$, $p = 0{,}1255$, dissocié de \texttt{CXCR4}), la survie pan-HNSCC
+  est nulle (piste exploratoire larynx PFS $\text{HR} = 0{,}589$, $n=48$, $p=0{,}0145$), et la
+  prédiction inter-centres de l'alcool par ARN échoue ($\text{AUROC} = 0{,}335/0{,}377$).
+\item \textbf{Méthylation sanguine 450K et synergie OPSCC (boucle 15, $n = 409$ ;
+  \texttt{GSE110043} $n=94$, \texttt{GSE57853} $n=92$, \texttt{GSE70977} $n=223$,
+  \cite{liu2018,beach2026} ; $3/10$ confirmées).} Là où l'ARN tumoral échoue entre centres, un
+  classifieur $L_2$ figé sur $10$ sites CpG sanguins se transfère entre \texttt{GSE110043} et
+  \texttt{GSE57853} à $\text{AUROC} = 0{,}9265$ et $0{,}9538$ ($p_{\text{panel}} = 0{,}0005$), avec
+  divulgation explicite de la co-exposition tabac via \texttt{AHRR} (\texttt{cg05575921},
+  $r = +0{,}8019/+0{,}5786$) ; le panel alcool seul \texttt{LIU\_ALC\_8} atteint déjà
+  $0{,}8579/0{,}8246$. Dans le cancer oropharyngé humain (\texttt{GSE70977}, $n=214$, ajusté sur
+  paquets-années, âge et sexe), l'alcool ordinal double la cote par palier
+  ($\text{OR} = 2{,}0058$, IC $95\,\%$ $[1{,}1918, 3{,}3756]$, Freedman--Lane
+  $p_{\text{perm,1s}} = 0{,}0055$) avec une synergie super-additive alcool $\times$ tabac fort
+  ($\text{OR}_{10} = 1{,}728$, $\text{OR}_{01} = 1{,}523$, $\text{OR}_{11} = 3{,}740$,
+  $\text{RERI} = +1{,}488$). Après 4 semaines de sevrage hospitalier, l'atténuation globale de
+  \texttt{LIU\_ALC\_8} est limite ($\Delta = -0{,}0896$, $p = 0{,}0555$), avec des réversions
+  rapides exploratoires sur \texttt{cg04987734} ($+0{,}6584$) et \texttt{cg07375256} ($+0{,}8135$).
+\end{itemize}
+
+\section{Audit multifactoriel simultané de l'exposome (boucle 16, NHANES 2005--2014)}
+
+Pour comparer côte à côte les grands facteurs intuitifs sous un contrôle identique des facteurs de
+confusion (tabac, cotinine sérique, revenu, IMC, alimentation, métaux lourds, dépression, statut
+marital et alcool), la boucle~16 a audité $52$ fichiers publics CDC NHANES 2005--2014 appariés à
+la mortalité jusqu'en 2019 ($n = 24\,359$ adultes sans cancer initial, $497$ décès par cancer ;
+modèle complet M2 $n = 14\,437$, $258$ décès par cancer et $1\,061$ décès toutes causes ; seuil de
+Bonferroni $p < 0{,}00625$ sur huit facteurs primaires ; $2/10$ hypothèses pré-enregistrées
+confirmées, verdict \texttt{MIXED}, \tierC{}).
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Audit de Cox multifactoriel simultané de la boucle~16 dans NHANES 2005--2014
+($n = 14\,437$ en modèle complet M2 ; $258$ décès par cancer, $1\,061$ décès toutes causes ;
+\tierC{}). M1 ajuste sur âge et sexe ; M2 ajuste simultanément sur l'ensemble des expositions,
+l'éducation et l'origine ; LM24 exclut les 24 premiers mois de suivi.}
+\label{tab:loop16}
+\begin{tabular}{@{}p{4.5cm}cccc@{}}
+\toprule
+Facteur & HR M1 & HR M2 ($p$) & HR LM24 & HR toutes causes M2 \\
+\midrule
+Cadmium sanguin (par ET log) & $1{,}693$ & $\mathbf{1{,}451}$ ($6{,}66\times 10^{-5}$) & $1{,}486$ & $1{,}317$ \\
+Plomb sanguin (par ET log) & $1{,}250$ & $0{,}979$ ($0{,}759$) & $0{,}988$ & $1{,}019$ \\
+Cotinine sérique (par ET log) & $1{,}662$ & $\mathbf{1{,}359}$ ($0{,}0032$) & $1{,}384$ & $1{,}224$ \\
+Tabagisme actuel (déclaré)$^\dagger$ & $2{,}757$ & $0{,}692$ ($0{,}242$) & $0{,}753$ & $1{,}035$ \\
+Bas revenu (\texttt{PIR} $< 1{,}3$) & $1{,}827$ & $1{,}431$ ($0{,}0113$) & $1{,}344$ & $\mathbf{1{,}573}$ \\
+Dépression (\texttt{PHQ-9} $\ge 10$) & $1{,}354$ & $0{,}991$ ($0{,}969$) & $0{,}938$ & $\mathbf{1{,}474}$ \\
+Non marié / vivant seul & $1{,}550$ & $1{,}204$ ($0{,}178$) & $1{,}169$ & $\mathbf{1{,}386}$ \\
+Obésité ($\text{IMC} \ge 30$) & $1{,}168$ & $1{,}204$ ($0{,}242$) & $1{,}205$ & $1{,}087$ \\
+Alimentation 24\,h (\texttt{POOR\_DIET\_4}) & $1{,}132$ & $0{,}972$ ($0{,}659$) & $0{,}985$ & $1{,}033$ \\
+Alcool agrégé (tous cancers) & $1{,}457$ & $1{,}034$ ($0{,}785$) & $1{,}018$ & $0{,}986$ \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\footnotesize $^\dagger$La cotinine sérique et le tabagisme déclaré sont fortement colinéaires
+($\text{AUROC} = 0{,}9611$) ; entrés ensemble en M2, la cotinine objective absorbe le signal tabac.
+\end{table}
+
+Quatre enseignements structurants ressortent du tableau~\ref{tab:loop16} :
+\begin{enumerate}[leftmargin=1.6em]
+\item \textbf{Les biomarqueurs objectifs surpassent les questionnaires.} Le cadmium sanguin
+  résiste à l'ajustement complet et à l'exclusion des 24 premiers mois ($\text{HR} = 1{,}451$,
+  $p = 6{,}66 \times 10^{-5}$ ; LM24 $1{,}486$), alors que le plomb s'effondre ($1{,}250 \to 0{,}979$).
+  La cotinine sérique ($\text{HR} = 1{,}359$, $p = 0{,}0032$) absorbe le tabagisme déclaré
+  ($\text{AUROC} = 0{,}9611$).
+\item \textbf{Dépression et isolement pèsent sur la mortalité toutes causes, pas de façon
+  indépendante sur le décès par cancer ici.} La dépression \texttt{PHQ-9} s'atténue de $103{,}0\,\%$
+  sur le décès par cancer ($1{,}354 \to 0{,}991$, $p = 0{,}969$), répliquant la méta-analyse
+  individuelle de van Tuijl et coll.\ ($n = 319\,613$, \cite{vantuijl2023}), tout en restant
+  fortement liée aux décès toutes causes ($\text{HR} = 1{,}474$, $p = 0{,}0001$). Le fait de ne pas
+  être marié s'atténue de $57{,}7\,\%$ ($1{,}550 \to 1{,}204$, $p = 0{,}178$ ; toutes causes $1{,}386$,
+  $p = 1{,}44 \times 10^{-6}$) ; dans les deux vagues \texttt{SSQ}, l'absence de soutien émotionnel
+  montre une piste nominale ($\text{HR} = 1{,}739$, $p = 0{,}0252$).
+\item \textbf{Le bas revenu agit comme un concentrateur d'expositions en aval.} Un revenu sous
+  $1{,}3\times$ le seuil de pauvreté s'atténue de $40{,}5\,\%$ après ajustement ($1{,}827 \to 1{,}431$,
+  nominal $p = 0{,}0113 > 0{,}00625$ ; LM24 $1{,}344$ ; toutes causes $1{,}573$,
+  $p = 6{,}74 \times 10^{-11}$) car il concentre tabagisme ($+0{,}196$), dépression ($+0{,}176$),
+  mauvaise alimentation ($+0{,}059$) et IMC ($+0{,}035$) sur $n = 14\,258$.
+\item \textbf{Bruit de mesure et causalité inverse restent décisifs.} Un rappel alimentaire de
+  24\,h (\texttt{POOR\_DIET\_4}, $\text{HR} = 0{,}972$) et l'alcool agrégé tous cancers
+  ($1{,}457 \to 1{,}034$, répliquant C-029) se diluent hors organes cibles ; la maigreur reflète la
+  cachexie ($\text{HR} = 2{,}031$, $p = 0{,}0050$ ; tour de taille LM24 $1{,}182$, $p = 0{,}0326$), et
+  la concordance hors temps sur 2013--2014 progresse modérément ($C = 0{,}8252$ contre $0{,}8057$,
+  $\Delta C = +0{,}0195$, $p = 0{,}088$ sur $66$ événements).
+\end{enumerate}
+
+\section{Brouillons formels Lean 4 et état de la mémoire du laboratoire (\tierX{} / \tierC{})}
+
+Les boucles 15 et 16 s'accompagnent de deux modèles structurels en Lean~4 :
+\texttt{lean/AlcoholCancerModel.lean} ($11$ définitions, $19$ théorèmes, oracle numérique Python
+$19/19$ : cinétique acétaldéhyde, synergie alcool--tabac, bornes de réversion épigénétique) et
+\texttt{lean/ExposomeCancerModel.lean} ($12$ définitions, $20$ théorèmes, oracle numérique $20/20$ :
+atténuation par confusion, absorption par colinéarité, landmark de causalité inverse, regroupement
+d'expositions), complétant \texttt{lean/BioAlgorithms.lean} ($17$ définitions, $33$ théorèmes).
+\textbf{Statut honnête (\tierX{}) :} aucun outil \texttt{elan}/\texttt{lake} n'étant installé sur la
+machine CPU d'écriture, ces trois fichiers sont \textbf{non compilés} et ne sont \emph{pas}
+revendiqués au niveau~A tant qu'une vérification externe \texttt{lake env lean} +
+\texttt{\#print axioms} n'a pas été exécutée. Au 22 décembre 2026, AureliaDB rassemble $356$
+expériences ($2\,563$ arêtes), OncoGraph $546$ concepts, $92$ cohortes, $68$ affirmations et
+$1\,447$ arêtes ($0$ erreur de validation), et le registre \texttt{CLAIMS.psv} compte $132$ lignes
+($10$ niveau~A, $99$ niveau~C, $5$ niveau~L, $18$ niveau~X).
+
+\begin{keybox}{Établi, et non établi, dans cette mise à jour de décembre 2026}
+Établi (\tierC{}) : transfert inter-pays \texttt{CYT\_8}/\texttt{WNT\_9} et \texttt{LICENSE\_4} sur
+$3\,071$ patients ; synergie neuroblastome DNMT1i+STING ; transfert sanguin 10 CpG alcool
+($\text{AUROC} = 0{,}927$--$0{,}954$, avec co-exposition tabac) ; synergie OPSCC alcool $\times$
+tabac ($\text{RERI} = +1{,}488$) ; signaux cadmium et cotinine dans NHANES ; effondrement de la
+dépression sur la mortalité cancer ajustée malgré une forte mortalité toutes causes. Non confirmé ou
+nul (\tierC{}) : frustration géométrique des protéines ; ajout de vorinostat dans le NSCLC ;
+\texttt{CXCL12} en \emph{bulk} ; rappel alimentaire de 24\,h ; alcool agrégé tous cancers. Non
+compilé (\tierX{}) : les trois nouveaux modules Lean~4.
+\end{keybox}
+
 \chapter{Limites, et ce qui reste à faire par des personnes}
 \label{ch:limites}
 \begin{itemize}[leftmargin=1.4em]
@@ -2681,7 +2870,7 @@ donnée.
 le construire, de préférence ailleurs et plus tard.
 \end{description}
 
-\begin{thebibliography}{9}\raggedright\sloppy
+\begin{thebibliography}{99}\raggedright\sloppy
 \bibitem{nhanes} National Center for Health Statistics. National Health and Nutrition
 Examination Survey : fichiers publics 1999--2014, fichiers publics de mortalité (jusqu'en
 2019) et biomarqueurs épigénétiques de méthylation de l'ADN 1999--2002. Centers for Disease
@@ -2700,6 +2889,34 @@ interrupteur}. Prépublication, 2026, même dépôt. \emph{Non relu par une pers
 
 \bibitem{code} Centre international de recherche sur le cancer. \emph{Code européen contre
 le cancer}, 4\ieme{} édition. \emph{Cité de mémoire par l'IA ; non ouvert pour ce livre.}
+
+\bibitem{who2023} B.O. Anderson, M. Berdzuli, A. Ilbawi, et al. Health and cancer risks
+associated with low levels of alcohol consumption. \emph{Lancet Public Health} 8(1):e6--e7,
+2023. doi:10.1016/S2468-2667(22)00317-6. \emph{Notice PubMed vérifiée par l'IA.}
+
+\bibitem{vantuijl2023} L.A. van Tuijl, M. Basten, K.-Y. Pan, et al. Depression, anxiety, and
+the risk of cancer: An individual participant data meta-analysis. \emph{Cancer}
+129(20):3287--3299, 2023. PMID 37545248. \emph{Résumé PubMed lu par l'IA.}
+
+\bibitem{liu2018} C. Liu, R.E. Marioni, A.K. Hedman, et al. A DNA methylation biomarker of
+alcohol consumption. \emph{Mol. Psychiatry} 23:422--433, 2018. \emph{Cohortes GEO GSE110043,
+GSE57853, GSE70977 analysées directement.}
+
+\bibitem{gray2025} J.E. Gray, A. Saltos, E.A. Welsh, et al. Randomized phase 2 trial of
+pembrolizumab with or without vorinostat in advanced NSCLC (NCT02638090). Données : GEO
+\texttt{GSE343570}. \emph{Série GEO analysée directement.}
+
+\bibitem{digiulio2026} M. Di Giulio, et al. Combined DNMT1 inhibition and STING agonism in
+neuroblastoma. \emph{EMBO Reports}, 2026. Données : GEO \texttt{GSE316865}. \emph{Série GEO
+analysée directement.}
+
+\bibitem{wu2026} X. Wu, et al. ALDH2 and alcohol-associated head and neck squamous cell
+carcinoma immunity. \emph{J. Biol. Chem.}, octobre 2026. PMID 42906687. Données : GEO
+\texttt{GSE65858}, \texttt{GSE117973}. \emph{Résumé PubMed et cohortes GEO analysés directement.}
+
+\bibitem{beach2026} S.R.H. Beach, R.A. Philibert, et al. Acute alcohol-responsive DNA
+methylation dynamics. 2026. PMID 41595490. \emph{Résumé PubMed lu ; sonde testée dans
+GSE110043.}
 \end{thebibliography}
 
 \end{document}
