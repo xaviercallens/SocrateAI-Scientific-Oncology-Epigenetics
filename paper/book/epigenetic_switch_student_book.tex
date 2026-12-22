@@ -28,7 +28,7 @@
 \vspace{1.4cm}
 {\large AUTHORBLOCK\par}
 \vspace{1.0cm}
-{\large Preprint, version 1, draft of 22 November 2026\par}
+{\large Preprint, version 2, draft of 22 December 2026\par}
 \vspace{1.0cm}
 \begin{warnbox}{Status of this document --- read first}
 \raggedright
@@ -36,9 +36,11 @@
 \textbf{no independent person has reviewed} the text, the transcription of the published model it uses,
 the proofs, the scripts or the logs. STATUSLINE The first author states that he has read the documents and taken part in their elaboration, and reports that Dr Maurin did too; these declarations come from the authors themselves, are not independent review, and do not cover a line-by-line check of the scripts, proofs or logs (see \texttt{docs/CONTRIBUTION-HUMAINE.md} in the repository). Dr Maurin also commented orally on the memos of 21 November 2026 (section ``Dr Maurin's answers'').
 
-\textbf{Drafted by an AI.} The text, code, literature readings and proofs were produced by a
-large language model (Claude, Anthropic) working under the direction of the first author.
-The model is not an author. Every claim carries a tier that says how it was checked.
+\textbf{Drafted by AI agents.} The November 2026 text, code, literature readings and proofs were
+produced by a large language model (Claude, Anthropic), and the December 2026 postscript
+(Chapter~\ref{ch:postscript2026}) by AI coding agents (Antigravity / Gemini and Claude) working
+under the direction of the first author. No model is an author. Every claim carries a tier that
+says how it was checked.
 
 \textbf{No clinical content.} Nothing here is a diagnostic or therapeutic recommendation.
 The results are statements about equations and about public data.
@@ -74,8 +76,9 @@ reproducible by a stated command.\\
 \tierX & Unverified.\\
 \end{tabular}
 
-The phrase ``formally verified'' is used only for tier~A. At the date of this version the
-ledger holds 7 claims at tier A, 33 at tier C, 5 at tier L and 6 at tier X.
+The phrase ``formally verified'' is used only for tier~A. As of 22 December 2026, the ledger
+holds 132 claims (10 at tier~A, 99 at tier~C, 5 at tier~L, and 18 at tier~X); AureliaDB records
+356 experiments and OncoGraph links 546 concepts across 92 cohorts.
 \end{keybox}
 
 Each chapter ends with a short list of what it established and what it did not. Exercises
@@ -1219,6 +1222,56 @@ author. The scripts' logs carried the right identifier; the name had come from t
 memory. \emph{Caught while checking references for this book.}
 \end{enumerate}
 
+\chapter{December 2026 postscript: pharmacological switching, alcohol methylation, and new formal modules}
+\label{ch:postscript2026}
+
+In December 2026, sixteen pre-registered audit loops (\emph{Loops 1--16}) extended this programme
+beyond the initial November studies. Three developments connect directly to the epigenetic switch
+and formal-verification themes of this book:
+
+\begin{enumerate}[leftmargin=1.6em]
+\item \textbf{Pharmacological epigenetic switching in neuroblastoma vs.\ randomized NSCLC therapy
+  (Loops 11 and 13, \tierC{}).} Replaying Di Giulio et al.\ on neuroblastoma
+  (\texttt{GSE316865}, $n = 40$, \cite{digiulio2026}), combining the non-covalent DNMT1 inhibitor
+  GSK-3484862 with the STING agonist diABZI confirms $9/10$ pre-registered hypotheses: interferon
+  synergy reaches $+4.392$ ($106.0\%$ of the mesenchymal ceiling, $p_{\text{panel}} = 0.0005$),
+  antigen-presentation \texttt{MHCI\_APM\_6} rises by $+2.252$, and partial rescue is observed in
+  \texttt{LAN-1 STING+} ($33.4\%$, $p_{\text{ex}} = 0.0143$), falsifying strict adrenergic
+  refractoriness. By contrast, in a randomized phase~2 NSCLC trial of pembrolizumab with or
+  without the HDAC inhibitor vorinostat (\texttt{GSE343570} / \texttt{NCT02638090}, $45$ patients,
+  $67$ biopsies, $21$ paired, \cite{gray2025}), pooled on-treatment immune activation is confirmed
+  (\texttt{CYT\_8} $+0.978$, \texttt{ISG\_IFN\_12} $+0.531$, \texttt{MHCI\_APM\_6} $+0.327$),
+  whereas the vorinostat add-on interaction and cancer-testis antigen demethylation
+  (\texttt{CTA\_DEMETH\_8}, $-0.202$) are not confirmed ($2/10$, verdict \texttt{MIXED}).
+\item \textbf{Human 450K blood methylation of alcohol exposure and cessation (Loop 15, \tierC{}).}
+  Across three independent human Illumina 450K cohorts (\texttt{GSE110043} $n=94$,
+  \texttt{GSE57853} $n=92$, \texttt{GSE70977} $n=223$; total $n = 409$, \cite{liu2018,beach2026}),
+  a frozen $L_2$ classifier on $10$ shared blood CpGs transfers across independent centres without
+  refitting at $\text{AUROC} = 0.9265$ and $0.9538$ ($p_{\text{panel}} = 0.0005$; with explicit
+  disclosure of smoking co-exposure via \texttt{AHRR} \texttt{cg05575921}, $r = +0.8019/+0.5786$,
+  and standalone \texttt{LIU\_ALC\_8} AUROC $0.8579/0.8246$). In oropharyngeal cancer
+  (\texttt{GSE70977}, $n=214$), ordinal alcohol doubles odds per step ($\text{OR} = 2.0058$,
+  $p_{\text{perm,1s}} = 0.0055$) with super-additive alcohol $\times$ smoking synergy
+  ($\text{RERI} = +1.488$). Four-week inpatient cessation yields borderline attenuation of
+  \texttt{LIU\_ALC\_8} ($\Delta = -0.0896$, $p = 0.0555$) alongside exploratory single-probe
+  reversals (\texttt{cg04987734}, \texttt{cg07375256}).
+\item \textbf{Three new Lean 4 modules (honest uncompiled status, \tierX{}).} {\sloppy Three
+  structural formalizations were added in December 2026: \texttt{lean/\allowbreak BioAlgorithms.lean}
+  ($17$ definitions, $33$ theorems), \texttt{lean/\allowbreak AlcoholCancerModel.lean} ($11$
+  definitions, $19$ theorems), and \texttt{lean/\allowbreak ExposomeCancerModel.lean} ($12$
+  definitions, $20$ theorems), paired with $100\%$ passing Python numerical oracles. Because no
+  \texttt{elan}/\texttt{lake} toolchain was available on the CPU virtual machine where they were
+  written, these three modules are \textbf{uncompiled} and remain at tier~\tierX{} until
+  independently verified with \texttt{lake env lean} and \texttt{\#print axioms}.\par}
+\end{enumerate}
+
+The full sixteen-loop record --- including cross-country colorectal and pan-cancer immune transfer
+($n = 3{,}071$), single-cell epithelial dissection ($107{,}394$ cells), the protein geometric
+frustration null ($30$ PDB chains), head-and-neck alcohol transcriptomics (\cite{wu2026}, $n=347$),
+and the simultaneous NHANES 2005--2014 multi-factor exposome audit ($n = 24{,}359$, replicating
+\cite{vantuijl2023}) --- is documented in the companion book, \emph{Can One Predict One's Own
+Cancer Risk?} (version~2, December 2026).
+
 \chapter{Limits, and what remains to be done by people}
 \label{ch:limits}
 
@@ -1444,6 +1497,24 @@ the DNA methyltransferase inhibitor 5-azacitidine in common human epithelial can
 \bibitem{lognorm} G. S\"oderlind. The logarithmic norm. History and modern theory.
 \emph{BIT Numer. Math.} 46:631--652, 2006. \emph{Cited from the AI's memory for the lemma of
 Chapter~\ref{ch:computing}; not opened.}
+\bibitem{digiulio2026} M. Di Giulio, et al. Combined DNMT1 inhibition and STING agonism in
+neuroblastoma. \emph{EMBO Reports}, 2026. Data: GEO \texttt{GSE316865}. \emph{GEO series
+analysed directly.}
+\bibitem{gray2025} J.E. Gray, A. Saltos, E.A. Welsh, et al. Randomized phase 2 trial of
+pembrolizumab with or without vorinostat in advanced NSCLC (NCT02638090). Data: GEO
+\texttt{GSE343570}. \emph{GEO series analysed directly.}
+\bibitem{liu2018} C. Liu, R.E. Marioni, A.K. Hedman, et al. A DNA methylation biomarker of
+alcohol consumption. \emph{Mol. Psychiatry} 23:422--433, 2018. \emph{GEO cohorts GSE110043,
+GSE57853, GSE70977 analysed directly.}
+\bibitem{beach2026} S.R.H. Beach, R.A. Philibert, et al. Acute alcohol-responsive DNA
+methylation dynamics. 2026. PMID 41595490. \emph{PubMed abstract read; probe tested in
+GSE110043.}
+\bibitem{wu2026} X. Wu, et al. ALDH2 and alcohol-associated head and neck squamous cell
+carcinoma immunity. \emph{J. Biol. Chem.}, October 2026. PMID 42906687. Data: GEO
+\texttt{GSE65858}, \texttt{GSE117973}. \emph{PubMed abstract and GEO cohorts analysed directly.}
+\bibitem{vantuijl2023} L.A. van Tuijl, M. Basten, K.-Y. Pan, et al. Depression, anxiety, and
+the risk of cancer: An individual participant data meta-analysis. \emph{Cancer}
+129(20):3287--3299, 2023. PMID 37545248. \emph{PubMed abstract read by the AI.}
 \end{thebibliography}
 
 \end{document}
