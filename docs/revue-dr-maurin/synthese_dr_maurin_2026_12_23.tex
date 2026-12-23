@@ -16,6 +16,8 @@
 \usepackage{array}
 \usepackage{amssymb}
 \usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, fit, backgrounds}
 \usepackage{hyperref}
 
 \definecolor{Navy}{HTML}{1B365D}
@@ -25,6 +27,8 @@
 \definecolor{WarnBorder}{HTML}{B86B11}
 \definecolor{OkBg}{HTML}{EEF7F2}
 \definecolor{OkBorder}{HTML}{226640}
+\definecolor{RedSoft}{HTML}{FCEEEF}
+\definecolor{RedBorder}{HTML}{A62639}
 \definecolor{TextDark}{HTML}{1E242B}
 
 \color{TextDark}
@@ -36,7 +40,7 @@
   colorlinks=true,
   linkcolor=Navy,
   urlcolor=Slate,
-  pdftitle={Synthèse médicale pour le Docteur Henry Maurin — Programme Oncologie et Épigénétique},
+  pdftitle={Synthèse médicale et approche neuro-symbolique pour le Docteur Henry Maurin},
   pdfauthor={Xavier Callens}
 }
 
@@ -59,7 +63,7 @@
   {}{0pt}{}
 \titlespacing*{\subsection}{0pt}{6pt}{3pt}
 
-% Encadrés à fort contraste (texte blanc sur bandeau foncé) et sécables si besoin
+% Encadrés à fort contraste (texte blanc sur bandeau foncé)
 \newtcolorbox{cadreinfo}[1][]{
   breakable,
   colback=SoftBg, colframe=Navy, coltitle=white,
@@ -82,15 +86,32 @@
   fonttitle=\bfseries, title=#1
 }
 
+% Styles TikZ communs (lisibles en gros caractères)
+\tikzset{
+  boxnavy/.style={rectangle, rounded corners=4pt, draw=Navy, fill=SoftBg, line width=1pt,
+    align=center, font=\footnotesize\bfseries\color{Navy}, inner sep=5pt},
+  boxgreen/.style={rectangle, rounded corners=4pt, draw=OkBorder, fill=OkBg, line width=1pt,
+    align=center, font=\footnotesize\bfseries\color{OkBorder!90!black}, inner sep=5pt},
+  boxamber/.style={rectangle, rounded corners=4pt, draw=WarnBorder, fill=WarnBg, line width=1pt,
+    align=center, font=\footnotesize\bfseries\color{WarnBorder!90!black}, inner sep=5pt},
+  boxred/.style={rectangle, rounded corners=4pt, draw=RedBorder, fill=RedSoft, line width=1pt,
+    align=center, font=\footnotesize\bfseries\color{RedBorder}, inner sep=5pt},
+  boxdoc/.style={rectangle, rounded corners=5pt, draw=Navy, fill=Navy, line width=1.2pt,
+    align=center, font=\small\bfseries\color{white}, inner sep=7pt},
+  arr/.style={-{Stealth[length=6pt,width=5pt]}, line width=1.1pt, color=Navy},
+  arrgreen/.style={-{Stealth[length=6pt,width=5pt]}, line width=1.1pt, color=OkBorder},
+  arrred/.style={-{Stealth[length=6pt,width=5pt]}, line width=1.1pt, color=RedBorder},
+}
+
 \setlist[itemize]{leftmargin=1.25em, itemsep=2.5pt, topsep=2pt, parsep=0pt}
 \setlist[enumerate]{leftmargin=1.45em, itemsep=3.5pt, topsep=2pt, parsep=1pt}
 
 \begin{document}
 
-% ==================== TITRE ====================
+% ==================== TITRE (PARTIE I : PAGES 1-5) ====================
 \begin{center}
   {\Large\bfseries\color{Navy} Ce qui est réellement prouvé\\et ce qui ne l'est pas}\\[4pt]
-  {\normalsize\color{Slate} Bilan biologique et médical du projet depuis son lancement}\\[4pt]
+  {\normalsize\color{Slate} Bilan biologique, médical et méthode neuro-symbolique du projet}\\[4pt]
   {\small\color{TextDark}
     \textbf{Destinataire :} Docteur Henry Maurin (relecture médicale et regard de terrain)\\
     \textbf{Auteur :} Xavier Callens \quad|\quad \textbf{Date :} 23 décembre 2026
@@ -98,7 +119,7 @@
 \end{center}
 
 \begin{cadreprudence}[Cadre de cette note — à garder en tête]
-Ce bilan résume en mots simples, sans aucune partie informatique, nos vérifications biologiques et épidémiologiques sur données publiques. \textbf{Aucune recommandation diagnostique ni thérapeutique n'en découle.} Rien n'est présenté comme validé par vous tant que vous ne l'aurez pas relu et corrigé.
+Ce document présente en mots simples, sans jargon informatique, nos résultats biologiques vérifiés (pages 1 à 5) puis notre approche neuro-symbolique illustrée par des schémas (pages 6 à 10). \textbf{Aucune recommandation diagnostique ni thérapeutique n'en découle.} Rien n'est présenté comme validé par vous avant votre relecture.
 \end{cadreprudence}
 
 Cher Henry, lors de notre échange du 22 novembre, vous exprimiez un scepticisme franc envers de nombreuses études publiées en oncologie et en épidémiologie. Après dix-neuf boucles complètes de relecture indépendante d'articles récents, les chiffres confirment pleinement votre intuition : \textbf{très peu d'annonces résistent à une vraie vérification statistique}, et cette fragilité constitue l'un des principaux freins aux avancées réelles.
@@ -155,7 +176,7 @@ Sur les grandes enquêtes américaines suivies environ 11 ans (24 359 à 37 763 
 % ==================== SECTION 4 ====================
 \section{Ce que nos relectures ont écarté ou nuancé}
 
-\renewcommand{\arraystretch}{1.16}
+\renewcommand{\arraystretch}{1.15}
 {\small
 \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.6cm} X@{}}
   \toprule
@@ -180,9 +201,9 @@ Sur les grandes enquêtes américaines suivies environ 11 ans (24 359 à 37 763 
   \item \textbf{Niveau de preuve minimal en médecine :} sachant que près de trois quarts des conclusions sur critères intermédiaires sont statistiquement fragiles, quelle preuve minimale (taille d'essai, réplication indépendante, survie réelle) doit exiger un clinicien avant de faire confiance à un biomarqueur ?
 \end{enumerate}
 
-% ==================== SECTION 6 ====================
+% ==================== SECTION 6 (PAGE 5) ====================
 \newpage
-\section{Trois directions proposées — votre accord}
+\section{Trois directions proposées pour la suite}
 
 Pour la suite du programme, nous vous proposons de concentrer tout l'effort sur trois axes précis, tous soumis exactement aux mêmes règles anti-illusion :
 
@@ -193,19 +214,251 @@ Pour la suite du programme, nous vous proposons de concentrer tout l'effort sur 
 \end{enumerate}
 
 \vspace{8pt}
+\begin{cadreinfo}[Suite du document — Partie II (pages 6 à 10)]
+Pour que vous puissiez aussi juger \textbf{comment} ces vérifications sont construites sans jamais dépendre d'une « boîte noire », les cinq pages suivantes expliquent en mots simples et en schémas notre \textbf{approche neuro-symbolique} :
+\begin{itemize}
+  \item \textbf{Page 6 :} Le principe neuro-symbolique — marier intuition et preuve.
+  \item \textbf{Page 7 :} De la cellule à l'organe (\emph{CellGemma / GemmaCell}, \emph{OrgaCell}, \emph{OrgaGemma}).
+  \item \textbf{Page 8 :} Le graphe médical anti-doublon (\emph{OrgaGraph / OncoGraph}) et le simulateur dynamique avec solveur contrôlé.
+  \item \textbf{Page 9 :} Le vérificateur formel \emph{Lean} — un « notaire mathématique » contre les raccourcis logiques.
+  \item \textbf{Page 10 :} Pourquoi l'IA doit rester un outil au service du médecin — jamais le remplacer — suivi de votre encadré d'accord et de signature.
+\end{itemize}
+\end{cadreinfo}
+
+% =====================================================================
+%                    PARTIE II : PAGES 6 A 10
+% =====================================================================
+
+% ==================== PAGE 6 ====================
+\newpage
+\vspace*{-8pt}
+\begin{center}
+  {\Large\bfseries\color{Navy} Partie II — Comprendre notre approche neuro-symbolique}\\[2pt]
+  {\normalsize\color{Slate} Des outils transparents et contrôlés, mis à la disposition du médecin}
+\end{center}
+\vspace*{-4pt}
+
+\section{Pourquoi «~neuro-symbolique~» ? Marier deux façons de réfléchir}
+
+L'intelligence artificielle classique est presque toujours \textbf{purement neuronale} : elle apprend par imitation statistique sur des millions d'exemples. Elle repère vite des pistes, mais fonctionne en \emph{boîte noire} : elle peut se tromper avec assurance, confondre corrélation et cause, ou s'effondrer d'un hôpital à l'autre.
+
+À l'inverse, la médecine scientifique et les mathématiques reposent sur des règles \textbf{symboliques} : connaissances structurées (maladies, organes, gènes), équations d'évolution et preuves logiques vérifiables ligne par ligne. Seules, ces règles ne savent pas fouiller d'immenses jeux de données.
+
+\textbf{Notre approche neuro-symbolique réunit les deux} : la partie neuronale \emph{propose} des pistes ; la partie symbolique \emph{vérifie, encadre et bloque} tout ce qui ne résiste pas aux faits.
+
+\vspace{2pt}
+\begin{center}
+\begin{tikzpicture}
+  \node[boxamber, text width=3.15cm, minimum height=1.35cm] (n1) {1. Cellule\\{\scriptsize \emph{CellGemma} (GemmaCell)\\Propose des pistes}};
+  \node[boxred, right=0.35cm of n1, text width=1.85cm, minimum height=1.1cm] (g1) {Garde-fou\\{\scriptsize Bloque\\si échec}};
+  \node[boxamber, right=0.35cm of g1, text width=3.2cm, minimum height=1.35cm] (n2) {2. Tissu \& Organe\\{\scriptsize \emph{OrgaCell} /\\ \emph{OrgaGemma}\\Relie à la tumeur}};
+  \node[boxgreen, right=0.35cm of n2, text width=3.45cm, minimum height=1.35cm] (n3) {3. Graphe médical\\{\scriptsize \emph{OrgaGraph} (\emph{OncoGraph})\\Mémoire anti-doublon}};
+
+  \node[boxgreen, below=0.58cm of n1, xshift=2.2cm, text width=5.4cm, minimum height=1.25cm] (n4) {4. Simulateur \& Solveur\\{\scriptsize Équations biologiques contrôlées\\(clones, mémoire épigénétique)}};
+  \node[boxnavy, right=0.65cm of n4, text width=5.3cm, minimum height=1.25cm] (n5) {5. Vérificateur formel \emph{Lean}\\{\scriptsize Relit la logique mathématique\\et refuse tout raccourci}};
+
+  \node[boxdoc, below=0.55cm of n4, xshift=3.0cm, text width=12.0cm, minimum height=1.0cm] (doc) {6. Synthèse lisible remise au MÉDECIN\\{\footnotesize Seul le médecin interprète, critique et décide pour son patient}};
+
+  \draw[arr] (n1) -- (g1);
+  \draw[arr] (g1) -- (n2);
+  \draw[arr] (n2) -- (n3);
+  \draw[arr] (n3.south) |- ([yshift=0.28cm]n5.north) -- (n5.north);
+  \draw[arr] (n2.south) |- ([yshift=0.28cm]n4.north) -- (n4.north);
+  \draw[arrgreen] (n4.south) -- (n4.south |- doc.north);
+  \draw[arr] (n5.south) -- (n5.south |- doc.north);
+\end{tikzpicture}
+\end{center}
+\vspace{1pt}
+
+\begin{cadreinfo}[Le principe des pare-feux : droit de veto à chaque étage]
+Dans notre architecture, \textbf{aucun outil ne peut en convaincre un autre sans preuve}. Si un modèle neuronal échoue sur un contrôle indépendant, le pare-feu coupe aussitôt son passage vers l'étage suivant. Et même un signal qui franchit tous les filtres reste présenté avec ses limites — jamais comme un ordre clinique.
+\end{cadreinfo}
+
+% ==================== PAGE 7 ====================
+\newpage
+\section{Trois échelles : \emph{CellGemma}, \emph{OrgaCell} et \emph{OrgaGemma}}
+
+Un cancer ne se résume jamais à une seule échelle : une anomalie naît dans une cellule, se développe dans un tissu entouré de cellules immunitaires, puis touche un organe entier. Notre volet biologique suit donc trois étages emboîtés, chacun contrôlé séparément.
+
+\vspace{4pt}
+\begin{center}
+\begin{tikzpicture}
+  \node[boxamber, text width=4.0cm, minimum height=2.35cm] (c1) at (0,0)
+    {\textbf{ÉCHELLE 1 : CELLULE}\\[3pt]
+     \textbf{\emph{CellGemma} (GemmaCell)}\\[3pt]
+     {\scriptsize Estime la réaction\\d'une cellule quand\\on perturbe un gène\\(lignées \& primaires).}};
+
+  \node[boxnavy, text width=4.0cm, minimum height=2.35cm] (c2) at (6.2,0)
+    {\textbf{ÉCHELLE 2 : TISSU}\\[3pt]
+     \textbf{\emph{OrgaCell}}\\[3pt]
+     {\scriptsize Relie les cellules isolées\\à l'architecture du tissu\\(tumeur, immunité,\\stroma, spatial).}};
+
+  \node[boxgreen, text width=4.0cm, minimum height=2.35cm] (c3) at (12.4,0)
+    {\textbf{ÉCHELLE 3 : ORGANE}\\[3pt]
+     \textbf{\emph{OrgaGemma}}\\[3pt]
+     {\scriptsize Étudie le comportement\\à l'échelle des organes\\et des métastases\\(4\,675 patients externes).}};
+
+  \draw[arr, line width=1.4pt] (c1.east) -- node[above=2pt, align=center, font=\scriptsize\bfseries\color{RedBorder}] {Garde-fou} (c2.west);
+  \draw[arr, line width=1.4pt] (c2.east) -- node[above=2pt, align=center, font=\scriptsize\bfseries\color{OkBorder}] {Contrôle} (c3.west);
+\end{tikzpicture}
+\end{center}
+\vspace{4pt}
+
+\begin{itemize}
+  \item \textbf{\emph{CellGemma} (parfois appelé \emph{GemmaCell}) — le microscope d'hypothèses cellulaires :} ce modèle neuronal aide à prévoir quels gènes bougent quand une cellule est perturbée. \textbf{Bilan honnête :} nos tests pré-enregistrés montrent un petit gain réel sur deux lignées sanguines très étudiées (\emph{K562} et \emph{Jurkat}, gain de $+0{,}007$ à $+0{,}009$), mais un \textbf{échec net} dès qu'on change de terrain (cellules immunitaires \emph{CD4+} primaires ou cellules souches, jusqu'à $-0{,}036$). Grâce au garde-fou, ses prédictions défaillantes sont mises à zéro au lieu de polluer la suite.
+  \item \textbf{\emph{OrgaCell} — le pont entre cellule et tissu :} une cellule isolée dans une boîte de culture ne vit pas comme une tumeur dans un organe. \emph{OrgaCell} vérifie si les signaux cellulaires s'organisent de façon cohérente dans un vrai tissu (cellules tumorales, lymphocytes, vaisseaux). Sur des mesures réelles (foie), le pont fonctionne ($p = 0{,}015$) ; sur des prédictions neuronales non confirmées, il reste muet — prouvant qu'il n'invente pas de faux positifs.
+  \item \textbf{\emph{OrgaGemma} — la lecture à l'échelle de l'organe :} il évalue si des signatures moléculaires restent liées au tropisme d'organe sur de grandes cohortes externes (4\,675 patients), toujours comparées à des groupes de gènes tirés au hasard.
+\end{itemize}
+
+\begin{cadreprudence}[Leçon médicale clé de ces trois étages]
+Les modèles neuronaux actuels restent \textbf{fragiles dès qu'on s'éloigne de leurs exemples d'apprentissage}. Les utiliser sans garde-fou serait dangereux ; les utiliser comme générateurs de pistes strictement filtrés permet d'éviter bien des fausses routes.
+\end{cadreprudence}
+
+% ==================== PAGE 8 ====================
+\newpage
+\section{La mémoire vérifiée (\emph{OrgaGraph}) et le simulateur dynamique + solveur}
+
+Pour éviter à la fois l'amnésie scientifique (répéter les mêmes pistes ratées) et les raisonnements flous, notre méthode repose sur deux piliers complémentaires : une \textbf{carte de mémoire} et un \textbf{simulateur mathématique}.
+
+\vspace{4pt}
+\begin{center}
+\begin{tikzpicture}
+  \node[boxgreen, text width=6.9cm, minimum height=3.1cm, align=left] (g) at (0,0) {
+    \centering\textbf{PILIER A : \emph{OrgaGraph} (\emph{OncoGraph})}\\[4pt]
+    \raggedright{\scriptsize
+    $\bullet$ \textbf{561} concepts médicaux et biologiques\\
+    $\bullet$ \textbf{96} cohortes et \textbf{91} populations de patients\\
+    $\bullet$ \textbf{74} bilans maison + \textbf{63} articles publiés\\
+    $\bullet$ Conserve \textbf{les échecs} autant que les succès\\
+    $\bullet$ \textbf{Alerte anti-doublon} : empêche de compter\\
+    \phantom{$\bullet$ }deux fois les mêmes patients comme\\
+    \phantom{$\bullet$ }une «~réplication indépendante~».}};
+
+  \node[boxnavy, text width=6.9cm, minimum height=3.1cm, align=left] (s) at (8.45,0) {
+    \centering\textbf{PILIER B : Simulateur \& Solveur}\\[4pt]
+    \raggedright{\scriptsize
+    $\bullet$ \textbf{Simulateur clonal} : croissance des clones\\
+    \phantom{$\bullet$ }cellulaires au fil de l'âge, du tabac et de\\
+    \phantom{$\bullet$ }l'inflammation.\\
+    $\bullet$ \textbf{Simulateur épigénétique} : interrupteur\\
+    \phantom{$\bullet$ }à deux états stables (mémoire cellulaire).\\
+    $\bullet$ \textbf{Solveur contrôlé} : encadre strictement\\
+    \phantom{$\bullet$ }l'erreur numérique de chaque trajectoire.}};
+
+  \draw[arr, <->, line width=1.4pt] (g.east) -- (s.west);
+\end{tikzpicture}
+\end{center}
+\vspace{4pt}
+
+\subsection{1. \emph{OrgaGraph} (\emph{OncoGraph}) : ne plus oublier les résultats négatifs}
+En recherche médicale, les études négatives sont rarement publiées et vite oubliées, ce qui pousse d'autres équipes à refaire les mêmes essais infructueux. Notre graphe médical (et notre registre associé de 359 expériences) relie chaque maladie, chaque gène et chaque cohorte à \textbf{l'ensemble des résultats obtenus — positifs, mixtes, nuls ou réfutés}. Surtout, il vérifie automatiquement si deux analyses partagent les mêmes malades afin d'interdire toute fausse réplication.
+
+\subsection{2. Le simulateur biologique et le solveur à erreur encadrée}
+Au lieu de traiter le risque de cancer comme une simple formule statistique opaque, le \textbf{simulateur} écrit en clair des mécanismes biologiques plausibles : apparition d'une cellule mutée, vitesse de croissance d'un clone sous tabac ou inflammation, ou bascule épigénétique d'un gène entre état actif et éteint.
+
+Le \textbf{solveur} est l'instrument qui calcule l'évolution de ces équations dans le temps. Pour qu'un résultat ne soit jamais un artefact de calcul, nous utilisons un solveur vérifié par \textbf{encadrement rigoureux d'erreur} (précision certifiée sur nos trajectoires de référence, et écart contrôlé sur le solveur rapide).
+
+\begin{cadrepositif}[Vérification sur 31\,275 adultes]
+Confronté aux données de mortalité sur 31\,275 adultes, notre modèle biologique de croissance cellulaire rejoint presque exactement le modèle statistique classique (concordance \textbf{0,794} contre \textbf{0,796}), tout en restant compréhensible mécanisme par mécanisme pour un médecin.
+\end{cadrepositif}
+
+% ==================== PAGE 9 ====================
+\newpage
+\section{Le vérificateur \emph{Lean} : un «~notaire mathématique~»}
+
+Pourquoi utiliser un vérificateur formel appelé \emph{Lean} dans un projet de cancérologie ? Pas pour remplacer la biologie, mais pour \textbf{éliminer les erreurs de raisonnement et les raccourcis cachés} qui faussent trop souvent les modèles scientifiques.
+
+Imaginez un \textbf{notaire mathématique extrêmement pointilleux} : vous lui présentez une formule biologique (par exemple la condition pour qu'une cellule garde la mémoire d'une modification épigénétique, ou la règle qui décide si un test statistique est réussi). \emph{Lean} vérifie chaque passage d'une ligne à l'autre. S'il manque une seule condition — par exemple un cas limite oublié ou une division risquée — \textbf{il rejette le raisonnement immédiatement}.
+
+\vspace{4pt}
+\begin{center}
+\begin{tikzpicture}
+  \node[boxamber, text width=3.8cm, minimum height=1.85cm] (e1) at (0,0)
+    {\textbf{Raisonnement proposé}\\[3pt]
+     {\scriptsize Équation biologique\\ou règle de verdict\\(proposée par l'équipe)}};
+
+  \node[boxnavy, text width=4.0cm, minimum height=1.85cm] (e2) at (5.3,0)
+    {\textbf{Vérificateur \emph{Lean}}\\[3pt]
+     {\scriptsize Contrôle chaque étape\\logique sans exception\\(aucun raccourci toléré)}};
+
+  \node[boxgreen, text width=4.3cm, minimum height=1.2cm] (ok) at (11.1,0.85)
+    {\textbf{VALIDÉ (logique sûre)}\\{\scriptsize Aucune faille de calcul\\ni hypothèse cachée}};
+
+  \node[boxred, text width=4.3cm, minimum height=1.2cm] (ko) at (11.1,-0.85)
+    {\textbf{REJETÉ (à corriger)}\\{\scriptsize Étape manquante,\\cas limite ou erreur}};
+
+  \draw[arr, line width=1.3pt] (e1.east) -- (e2.west);
+  \draw[arrgreen, line width=1.3pt] (e2.east) -- ++(0.45,0) |- (ok.west);
+  \draw[arrred, line width=1.3pt] (e2.east) -- ++(0.45,0) |- (ko.west);
+\end{tikzpicture}
+\end{center}
+\vspace{4pt}
+
+\subsection{Ce que \emph{Lean} vérifie concrètement dans notre programme}
+\begin{itemize}
+  \item \textbf{La stabilité de la mémoire épigénétique :} preuve mathématique exacte des conditions sous lesquelles un interrupteur cellulaire peut rester durablement bloqué sur «~allumé~» ou «~éteint~» (et quand il perd cette mémoire).
+  \item \textbf{La cohérence de nos modèles de risque et de croissance :} vérification que le temps de doublement d'un clone, le risque cumulé (toujours compris entre 0 et 1) et l'effet d'une baisse d'immunité obéissent exactement aux propriétés annoncées.
+  \item \textbf{L'exactitude des verdicts :} contrôle arithmétique direct de 76 comparaisons de seuils, afin qu'un résultat proche de la limite ne soit jamais basculé par erreur.
+\end{itemize}
+
+\begin{cadreprudence}[Ce que \emph{Lean} prouve — et ce qu'il ne prouve JAMAIS]
+\emph{Lean} prouve qu'un raisonnement est \textbf{logiquement impeccable} (10 blocs majeurs déjà contrôlés, et 3 modules récents de décembre 2026 prêts pour leur vérification finale). Mais \textbf{\emph{Lean} ne prouve jamais qu'une théorie correspond à la réalité biologique} : seules les données de vrais patients, l'expérience clinique et la réplication indépendante peuvent trancher.
+\end{cadreprudence}
+
+% ==================== PAGE 10 ====================
+\newpage
+\section{L'IA au service du médecin — jamais pour le remplacer}
+
+C'est la conviction centrale de tout notre projet : \textbf{l'intelligence artificielle en médecine doit avoir le même statut que le stéthoscope, la radiographie ou le bilan biologique}. C'est un instrument d'aide au tri, à la vérification et à la vigilance. Prétendre qu'une machine pourrait remplacer le médecin serait à la fois scientifiquement faux et humainement dangereux.
+
+\vspace{1pt}
+\begin{center}
+\begin{tikzpicture}
+  % 4 outils périphériques
+  \node[boxamber, text width=3.65cm, minimum height=0.95cm] (t1) at (-5.65, 1.15) {\emph{CellGemma}\\\& \emph{OrgaCell}\\{\scriptsize Pistes cellulaires\\strictement filtrées}};
+  \node[boxgreen, text width=3.65cm, minimum height=0.95cm] (t2) at (-5.65,-1.15) {\emph{OrgaGraph} (mémoire)\\{\scriptsize Échecs conservés\\\& anti-doublon}};
+  \node[boxnavy,  text width=3.8cm,  minimum height=0.85cm] (t3) at (-0.35, 1.95) {Simulateur \& Solveur\\{\scriptsize Scénarios contrôlés}};
+  \node[boxnavy,  text width=3.8cm,  minimum height=0.85cm] (t4) at (-0.35,-1.95) {Vérificateur \emph{Lean}\\{\scriptsize Logique sans erreur}};
+
+  % Bloc central : LE MEDECIN
+  \node[boxdoc, text width=3.8cm, minimum height=1.25cm] (med) at (-0.35,0) {LE MÉDECIN\\{\scriptsize Synthèse, jugement\\et décision clinique}};
+
+  % Patient à droite
+  \node[boxgreen, text width=3.45cm, minimum height=1.25cm, line width=1.4pt] (pat) at (5.65,0) {\textbf{LE PATIENT}\\{\scriptsize Histoire singulière,\\dialogue et soin}};
+
+  \draw[arr, line width=1.1pt] (t1.east) -- (med.west);
+  \draw[arr, line width=1.1pt] (t2.east) -- (med.west);
+  \draw[arr, line width=1.1pt] (t3.south) -- (med.north);
+  \draw[arr, line width=1.1pt] (t4.north) -- (med.south);
+  \draw[arrgreen, <->, line width=1.6pt] (med.east) -- node[above=2pt, align=center, font=\scriptsize\bfseries\color{OkBorder}] {Relation\\de soin} (pat.west);
+\end{tikzpicture}
+\end{center}
+\vspace{1pt}
+
+\renewcommand{\arraystretch}{1.1}
+{\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+  \toprule
+  \textbf{Ce que fait notre outil neuro-symbolique} & \textbf{Ce qui appartient au seul médecin} \\
+  \midrule
+  Relire et vérifier les chiffres d'une étude publiée, détecter les biais de lot ou de profondeur. & Écouter, examiner et comprendre une personne unique dans son histoire et son milieu. \\
+  Tester une piste contre 2\,000 tirages au hasard et rappeler les résultats négatifs oubliés. & Peser les bénéfices, les risques, les comorbidités et les préférences du malade. \\
+  Afficher clairement les marges d'incertitude et signaler quand la preuve est insuffisante. & Assumer la décision partagée, le suivi humain et la responsabilité éthique du soin. \\
+  \bottomrule
+\end{tabularx}
+}
+
+\vspace{4pt}
 \begin{cadreinfo}[Votre accord et vos remarques (Docteur Henry Maurin)]
-  $\square$ \textbf{Accord sur les 3 directions}\\[5pt]
-  $\square$ \textbf{Accord avec réserves ou ajustements notés ci-dessous :}\\[10pt]
-  \rule{\linewidth}{0.4pt}\\[22pt]
-  \rule{\linewidth}{0.4pt}\\[22pt]
-  \rule{\linewidth}{0.4pt}\\[22pt]
+  $\square$ \textbf{Accord sur les 3 directions (page 5) et cette philosophie d'outil}\\[4pt]
+  $\square$ \textbf{Accord avec réserves ou ajustements notés ci-dessous :}\\[6pt]
   \rule{\linewidth}{0.4pt}\\[16pt]
+  \rule{\linewidth}{0.4pt}\\[16pt]
+  \rule{\linewidth}{0.4pt}\\[10pt]
   \textbf{Date :} \underline{\hspace{3.6cm}} \hfill \textbf{Signature :} \underline{\hspace{5.4cm}}
 \end{cadreinfo}
 
-\vspace{8pt}
-\noindent Merci chaleureusement pour le temps et la liberté de ton que vous apportez à ce travail.\\[4pt]
-Bien amicalement,\\
-\textbf{Xavier Callens}
+\vspace{2pt}
+\noindent Merci chaleureusement, Henry, pour votre regard exigeant et votre liberté de ton. Bien amicalement, \textbf{Xavier Callens}.
 
 \end{document}
