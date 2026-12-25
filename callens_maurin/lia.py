@@ -27,6 +27,11 @@ def observed_expected(observed, expected):
 def follow(observed_by_wave, expected_by_wave, strength=50.0):
     """Wave after wave: the level learnt from the waves already seen is applied to the next one.
     -> (O/E without adjustment, O/E with adjustment, level in force at each wave)."""
+    if len(observed_by_wave) != len(expected_by_wave):
+        raise ValueError(f"Series lengths differ: {len(observed_by_wave)} vs {len(expected_by_wave)}.")
+    for i, e in enumerate(expected_by_wave):
+        if e <= 0.0:
+            raise ValueError(f"Expected count at wave {i} is not positive ({e}).")
     level, without, with_, levels = 1.0, [], [], []
     for o, e in zip(observed_by_wave, expected_by_wave):
         levels.append(level)
