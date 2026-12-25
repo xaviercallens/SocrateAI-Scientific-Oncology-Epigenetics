@@ -10,7 +10,6 @@ is given is one external multiplier per person, computed from E and a margin Gam
 With R's factor equal to 1 everywhere (E = 1), S is the same model, to the last bit.
 """
 import numpy as np
-import dual as _dual
 from dual import intervals, poisson_fit, poisson_loglik, poisson_mean, rcs  # noqa: F401
 
 __all__ = ["rcs", "intervals", "poisson_fit", "poisson_mean", "poisson_loglik", "fit_statistical", "fit_dual", "predict",
