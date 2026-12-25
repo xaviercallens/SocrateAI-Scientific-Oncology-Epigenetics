@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import math
 import pytest
 
 from cellmodel.methylation_entropy import cpg_methylation_entropy_bits, mean_locus_entropy_bits
