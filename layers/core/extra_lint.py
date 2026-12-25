@@ -47,7 +47,7 @@ def near_negation(line, m):
     return bool(NEG_WORDS.search(s))
 
 
-def advice_hits(text, quoted_ok=True):
+def advice_hits(text):
     out = []
     if re.search(r"trial arms?, not advice", text, re.I):
         return out
