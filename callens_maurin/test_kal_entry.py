@@ -15,8 +15,10 @@ E2 = REF.smoking_log_effect                                    # 0.219, printed 
 
 
 def _outputs(g, r=REF.r, rho=REF.rho):
-    h = lambda a, per=(): float(kal.hazard(np.array([a]), r, g, rho, per, REF.lag)[0])
-    smoke = lambda stop: [kal.Period(18, stop, "g", E2)]
+    def h(a, per=()):
+        return float(kal.hazard(np.array([a]), r, g, rho, per, REF.lag)[0])
+    def smoke(stop):
+        return [kal.Period(18, stop, "g", E2)]
     return np.array([float(kal.doubling_time(g)), float(kal.doubling_time(g * np.exp(E2))),
                      h(60, smoke(np.inf)) / h(60), h(60, smoke(50)) / h(60), h(60, smoke(40)) / h(60),
                      h(65) / h(55), h(85) / h(75)])
