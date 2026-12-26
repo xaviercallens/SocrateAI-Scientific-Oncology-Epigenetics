@@ -26,7 +26,10 @@ def commands(text):
     out = {}
     for line in text.splitlines():
         if line.strip() and not line.startswith("#"):
-            name, minutes, cmd, log = line.split("|")
+            fields = line.split("|")
+            if len(fields) != 4:
+                raise ValueError(f"command table: 4 fields separated by | expected, {len(fields)} found in line {line!r}")
+            name, minutes, cmd, log = fields
             out[name] = (minutes, cmd, log)
     return out
 
