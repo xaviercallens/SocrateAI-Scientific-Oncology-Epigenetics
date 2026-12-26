@@ -6,7 +6,7 @@ Each file: a JSON list of {"layer": "L2_cancer_organ_models", "id": "l2_lung", .
 (status, tier, evidence, title, inputs_needed, outputs, acceptance, next_data_request, validation_card, depends_on). Missing slot: created, needs all required
 fields. A slot with a status_cap (set by the owner through the main session) is never raised above it and keeps its title. Update files already merged live in results/layers_updates/applied/ and are not applied again. A status may never be lowered by an update and never raised above PRIOR here (FITTED and above only come from a ledger row written by the main session).
 """
-import json, sys, shutil
+import json, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import validate as V

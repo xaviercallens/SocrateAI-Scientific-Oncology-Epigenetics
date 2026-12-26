@@ -29,6 +29,9 @@ def steps(ages, levels, site, slope, shape="log-linear"):
         raise ValueError("ages and levels must have the same length")
     if shape not in ("log-linear", "power"):
         raise ValueError("shape must be 'log-linear' or 'power'")
+    for earlier, later in zip(ages, ages[1:]):
+        if np.any(np.asarray(later, float) < np.asarray(earlier, float)):
+            raise ValueError("ages must not decrease")
     out = []
     for i, (a, level) in enumerate(zip(ages, levels)):
         stop = ages[i + 1] if i + 1 < len(ages) else np.inf

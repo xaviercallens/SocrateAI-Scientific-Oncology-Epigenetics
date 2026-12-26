@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """One-off seed of the layer manifests (honest initial state). Agents extend the manifests afterwards; never rerun over a filled manifest (refuses)."""
-import json, sys
+import json
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 

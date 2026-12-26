@@ -32,7 +32,7 @@ import math
 import sys
 from collections import deque
 from dataclasses import dataclass
-from typing import Any, Dict, List, Optional, Sequence, Set, Tuple
+from typing import Any, Dict, List, Sequence, Set, Tuple
 
 import numpy as np
 
@@ -589,7 +589,6 @@ def bifiltration_mobius_signed_barcode(
                 R[i, j] = 0
                 continue
             # Count connected components via BFS
-            active_set = set(active)
             seen: Set[int] = set()
             comps = 0
             for src in active:
