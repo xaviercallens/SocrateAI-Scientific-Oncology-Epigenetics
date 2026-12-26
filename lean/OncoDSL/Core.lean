@@ -136,6 +136,11 @@ theorem r1Ok_sound (g : G) (h : g.r1Ok = true) :
     rw [he] at hmem
     simp at hmem
 
+/-- `r1Ok` holds exactly when no replication link breaks R1. -/
+theorem r1Ok_iff (g : G) : g.r1Ok = true ↔ g.r1Errors = [] := by
+  unfold r1Ok
+  exact List.isEmpty_iff
+
 theorem generalises_sound (g : G) (c : String) (h : g.generalises c = true) :
     ∃ a b, a ∈ g.supportingChildren c ∧ b ∈ g.supportingChildren c ∧ a ≠ b := by
   unfold generalises at h
