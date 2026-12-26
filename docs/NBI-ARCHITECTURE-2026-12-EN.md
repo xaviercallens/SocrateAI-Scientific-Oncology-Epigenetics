@@ -227,3 +227,33 @@ Enforced **fail-closed** by [`sim/nbi_architecture.py`](../sim/nbi_architecture.
 - **L1 non-cancer unit-validation gate ([`layers/unit_validation/GATE.md`](../layers/unit_validation/GATE.md))**: **`0/19` `TESTED-PASS`**, **`6` `TESTED-FAIL`** (`U0/U1/U2/U4/U5/U6/U9`), **`1` `TESTED-INCONCLUSIVE`** (`U3`), **`12` `UNTESTED`**.
 - **Automated positive/negative control suite (`--with-controls`)**: `layers/core/validate.py` (`--selftest` + `ACCEPTED`), `extra_lint.py` (`14/14` + `CLEAN`), `sim/layers_schema_check.py` (`17` valid + `101` invalid fixtures; `21` unit tests; `664/672` mutants killed, `8` equivalent, `0` survivors), `sim/layers_intake_validate.py` (`--selftest` + `ACCEPTED`: `38` cohorts incl. `11` tier `X` only, `17` resources, `55` fields), `sim/layers_citation_audit.py` (`5/5` + `802/802` PMIDs registered; `1` retracted `PMID:35912147` **already flagged and excluded** in both cards), `sim/check_ledger.py` (`1` positive + `8` negative + `ACCEPTED` `132` rows), `sim/t4_readiness_check.py` (`--selftest` `8/8`), and `ontology/oncograph.py selftest` (`14/14`).
 - **Updated registry & `OncoGraph`**: `OncoGraph` now holds **`508` concepts** (`+3` substrate + `+7` `onco:Layer_*` nodes) and **`1,213` edges** (`+22` edges, `0` errors/warnings). `protocol/NBI-BENCH-REGISTRY.psv` holds **`44` slots** (`41` verified SHA-256 digests). Tesla T4 GPU and CPU/Mathlib resource needs are declared to `AgoraSwarmHermes` via a dedicated PR (`docs/ONCOLOGY_T4_GPU_REQUIREMENTS_2026_12_17.md` + `workflows/oncology_t4_gpu_demand_manifest.yaml`).
+
+---
+
+## 11. Update 2026-12-26: `JEPA-Gene` (Plane A · `C2-DNA`), Guard `F3b`, and `JEPA-DNA` / `HiveMind` (`JEPA-X²` & `LeJEPA`) Convergence
+
+*Addendum added 2026-12-26 by a language model (Antigravity / Gemini). **Not human-checked.** Research only: no clinical claims (`F5`). Complete specification & implementation plan: [`docs/JEPA-GENE-ARCHITECTURE-AND-IMPLEMENTATION-PLAN-2026-12.md`](JEPA-GENE-ARCHITECTURE-AND-IMPLEMENTATION-PLAN-2026-12.md).*
+
+### 11.1 Seventh Canonical Component: `JEPA-Gene` (Plane A · `C2-DNA`) vs `JEPA-BioLM` (Plane C)
+
+To close the missing link between **DNA sequence / CpG methylation** and the cellular/tissue layers (`CellGemma` → `OrgaCell` → `OrgaGemma`), the NBI architecture expands from **six** to **seven canonical components**, keeping epistemic rule **`F1`** strictly intact:
+
+- **`JEPA-Gene` (Plane A · `C2-DNA`)**: biological genomic and epigenetic sequence foundation model grounded in `NVIDIA-BioNeMo/JEPA-DNA` (Larey et al., `arXiv:2602.17162v4`, Apache-2.0: `nvidia/NV-JEPA-DNA-NTv3` `100M`, `nvidia/NV-JEPA-DNA-DNABERT2` `117M`, `nvidia/NV-JEPA-DNA-HyenaDNA`).
+  - **New firewall rule `F3b`** (`sim/nbi_architecture.py`): raw `JEPA-Gene` embeddings/scores cannot flow downstream to `CellGemma`, `OrgaCell`, `OrgaGemma`, or `mechanistic_core` without `--guard-verified` learned on validation chromosomes (`chr18–19`) against **three mandatory rivals**: plain model-free **`GC + CpG O/E + k-mer`** (`k = 1..4`) baseline, exact ungrounded backbone (`NTv3`/`DNABERT-2`), and dinucleotide-preserving shuffle (`2,000` permutations). **Zero weight mandatory** whenever it fails to beat the plain baseline.
+  - **Explicit clinical exclusion (`F5`)**: zero-shot clinical variant pathogenicity (`ClinVar 0.527`, `BRCA1 0.527` in `arXiv:2602.17162v4` Table 1) is explicitly out of scope.
+  - **Local anchors**: [`protocol/PREREG-NBI-DNA-1-JEPA-GENE-EPIGENETIC-MEMORY.md`](../protocol/PREREG-NBI-DNA-1-JEPA-GENE-EPIGENETIC-MEMORY.md), [`sim/jepa_gene_scaffold.py`](../sim/jepa_gene_scaffold.py) (`--selftest` `12/12`, `0 MiB` VRAM), [`lean/JepaGeneInvariants.lean`](../lean/JepaGeneInvariants.lean) (`15` theorems, `0 sorry`, writer-reported **uncompiled** draft on this CPU VM — Tier `X`), `OncoGraph` node `onco:Model_JEPA_Gene`, and reference `ext:larey2026jepadna`.
+- **`JEPA-BioLM` (Plane C · `agent_tool`)**: remains strictly a **bioinformatics Python code model** (`Qwen2.5-Coder-7B` LoRA; B2 failed `85.73` vs `89` gate; `DPO v4` `3/3` Bio seeds `MET` in `HiveMind` as of `2026-12-23`; B3 bank staged). `jepa_biolm → jepa_gene` is **denied (`F1`)** as a biological predictor.
+
+### 11.2 Cross-Repo Convergence: `JEPA-DNA` → `HiveMind` (`JEPA-X²` / `Gwaya2` / `LeJEPA`)
+
+Table 3 ablations in `arXiv:2602.17162v4` directly target the two blocking `NOT_MET` gates on **`HiveMind` / `Gwaya2`** (`E_GWAYA2_JEPAX2_FIRST_LOOP_INTEGRATION_2026-12-24.json`: `E17_good_views = NOT_MET`, `M4.2 RankMe > 20 = NOT_MET`):
+1. **Deterministic `VICReg` branch + non-vanishing pairwise-cosine `diversity_loss`** (lower bound $-\frac{1}{B-1}$), paired with a controlled **`VICReg` vs `LeJEPA` (Balestriero 2025)** factorial.
+2. **2-stage `freeze_encoder_steps` warmup + 4-layer Transformer predictor + latent re-masking**, transferable to code/proof views inside `<= 6,656 MiB` WDDM (`8 GB` consumer GPUs) and `>= 4,300 MiB` free T4 floor.
+3. **`SGDM (momentum = 0.9)` vs `AdamW` ablation** targeting `Rust B` inter-seed variance (`±3.23`).
+
+### 11.3 Live Audited State (2026-12-26) & Milestone **`NBI-2b`**
+
+- **Merged empirical loops (`main @ 0423082`)**: **Loops 1–20** (including Loop 17 PARPi+ICB `MEDIOLA-WOO`, Loop 18 CAR-T plasma `cfRNA` across 3 DFCI cohorts, Loop 19 HPV vaccine `PRGN-2009 ± pembrolizumab` `468,930` scRNA cells, Loop 20 SCLC `tarlatamab` APEX `cfEpigenome` `GSE324850` `MIXED 6/10`). **Loop 21** (`GSE330106`, `144`-library 4-HDACi factorial, `NOT_CONFIRMED_SCIENTIFIC 0/8 | H10 QC CONFIRMED`) is open in `PR #539` (CI green `2/2`, awaiting owner merge).
+- **Live memory & mechanical audit (`2026-12-26`)**: `AureliaDB` **`360`** experiments (`2,575` edges), `OncoGraph` **`569`** concepts / **`99`** cohorts / **`76`** claims / **`65`** external results / **`1,577`** edges (`0` errors/warnings), `protocol/NBI-BENCH-REGISTRY.psv` **`49`** slots (`46` SHA-256 verified), `lean/` **`23`** files (`376` `theorem` declarations, `0 sorry`, of which `4` December 2026 modules are uncompiled on this CPU VM), firewall **`26/26`**.
+- **New milestone `NBI-2b` (0–3 months, parallel to `NBI-2`)**: run `NBI-DNA-1` (`G1`, `< 500 MiB` VRAM via `AgoraSwarmHermes` PR) and unblock `E17_good_views` + `M4.2 RankMe > 20` on `HiveMind` (Axe 1) before deciding on `G2` (`NTv3_8M` LoRA).
+

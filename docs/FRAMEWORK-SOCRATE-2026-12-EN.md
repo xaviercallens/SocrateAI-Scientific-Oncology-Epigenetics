@@ -77,6 +77,10 @@ Neither `JEPA-BioLM` nor `JEPA-LeanLM` is an eighth layer. Both are **cross-cutt
 - **`JEPA-LeanLM`** (`HiveMind`, `1.54B Q8_0` / `7.6B Q4_K_M`, **CPU-only `0 MiB` VRAM** via Ollama `:11434` / FastAPI `:8094`): drafts Lean 4 proof tactics and ranks formal traps, gated by `lake env lean` + `#print axioms` + SHA-256 statement-lock + human review (NBI rule **`F2`**). `HiveMind` (`bdcf84ec`) receipts: Trap v3 AUROC `0.638` `[0.582, 0.693]` (`tactic_reverse` `0.493`, chance), MiniF2F-Test `pass@1` `12.5%` (`6/48`, `0 sorry`); no Oncology `lean/` run yet. See [`docs/JEPA-LEANLM-INTEGRATION-2026-12.md`](JEPA-LEANLM-INTEGRATION-2026-12.md) and [`sim/jepa_leanlm_bridge.py`](../sim/jepa_leanlm_bridge.py).
 - **Full unified architecture:** [`docs/NBI-ARCHITECTURE-2026-12-EN.md`](NBI-ARCHITECTURE-2026-12-EN.md) and [`sim/nbi_architecture.py`](../sim/nbi_architecture.py).
 
+### 2.2 Biological DNA/epigenetic sub-layer: `JEPA-Gene` (`C2-DNA`, added 2026-12-26)
+
+Unlike `JEPA-BioLM` (Python code) and `JEPA-LeanLM` (Lean 4 tactics) in **Plane C**, **`JEPA-Gene`** sits inside biological **layer `C2` (`C2-DNA`, Plane A)**. Grounded in open Apache-2.0 `JEPA-DNA` checkpoints (Larey et al., `arXiv:2602.17162v4`, `NVIDIA-BioNeMo/JEPA-DNA`), it operates on **DNA sequences and CpG/chromatin windows** (`< 500 MiB` FP16 frozen embeddings; `<= 4–6 GiB` `NTv3_8M` LoRA). It is governed by Firewall Guard **`F3b`**: mandatory zero downstream weight whenever it fails to beat the plain `GC + CpG O/E + k-mer` baseline on held-out chromosomes (`chr20–22`), with zero-shot clinical variant scoring (`ClinVar`/`BRCA1`) explicitly excluded (`F5`). See [`docs/JEPA-GENE-ARCHITECTURE-AND-IMPLEMENTATION-PLAN-2026-12.md`](JEPA-GENE-ARCHITECTURE-AND-IMPLEMENTATION-PLAN-2026-12.md), [`protocol/PREREG-NBI-DNA-1-JEPA-GENE-EPIGENETIC-MEMORY.md`](../protocol/PREREG-NBI-DNA-1-JEPA-GENE-EPIGENETIC-MEMORY.md), [`sim/jepa_gene_scaffold.py`](../sim/jepa_gene_scaffold.py), and [`lean/JepaGeneInvariants.lean`](../lean/JepaGeneInvariants.lean).
+
 ## 3. How a weak result feeds the framework
 
 | Positive result, even weak | Layer | What it allows next | File |
