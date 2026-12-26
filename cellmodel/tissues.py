@@ -78,7 +78,11 @@ def load(path=_FILE, replace=True):
     data = json.loads(pathlib.Path(path).read_text(encoding="utf-8"))
     for name, fields in data.items():
         if not name.startswith("_"):
-            register(Tissue(name=name, **fields), replace=replace)
+            try:
+                tissue = Tissue(name=name, **fields)
+            except (TypeError, ValueError) as exc:
+                raise ValueError(f"{path}: parameter set {name!r} cannot be read: {exc}") from exc
+            register(tissue, replace=replace)
     return names()
 
 
