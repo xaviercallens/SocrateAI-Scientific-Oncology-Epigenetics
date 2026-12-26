@@ -32,13 +32,13 @@ def commands(text):
 
 
 def strip(text):
-    return [l.rstrip() for l in text.splitlines() if not TIMING.search(l)]
+    return [line.rstrip() for line in text.splitlines() if not TIMING.search(line)]
 
 
 def compare(old, new):
     """-> list of differing lines (empty if the two logs agree once durations are set aside)."""
-    return [l for l in difflib.unified_diff(strip(old), strip(new), "committed", "reproduced", lineterm="", n=0)
-            if l[:1] in "+-" and l[:3] not in ("+++", "---")]
+    return [line for line in difflib.unified_diff(strip(old), strip(new), "committed", "reproduced", lineterm="", n=0)
+            if line[:1] in "+-" and line[:3] not in ("+++", "---")]
 
 
 def selftest():
@@ -81,8 +81,8 @@ def main():
             if diff:
                 bad += 1
                 print(f"[DIFF] {name}: {len(diff)} line(s) differ from the committed log")
-                for l in diff[:12]:
-                    print("    " + l[:200])
+                for line in diff[:12]:
+                    print("    " + line[:200])
             else:
                 print(f"[SAME] {name}: the reproduced log equals the committed one, durations aside")
     print("REPRODUCTION " + ("AGREES" if not bad else f"DIFFERS for {bad} test(s)"))
