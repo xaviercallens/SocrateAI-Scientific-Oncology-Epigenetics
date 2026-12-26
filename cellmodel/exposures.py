@@ -43,6 +43,10 @@ def fading(start, stop, site, log_effect, half_life, pieces=6, horizon=None):
 
     The fading is cut into `pieces` steps over `horizon` years (default: five half-lives), each
     at the mean level of its step, because the engines read constant stretches."""
+    if np.any(np.asarray(half_life, float) <= 0):
+        raise ValueError("half_life must be positive")
+    if pieces < 1:
+        raise ValueError("pieces must be at least 1")
     horizon = 5.0 * half_life if horizon is None else horizon
     out = [Period(start, stop, site, log_effect)]
     edges = np.linspace(0.0, horizon, pieces + 1)
