@@ -29,6 +29,8 @@ oncograph Toy where
 /-- R1 catches b replicating a: P1 and P2 overlap partly. -/
 theorem toy_r1_catches : Toy.r1Errors = [("b", "a")] := by decide +kernel
 theorem toy_r1_not_ok : Toy.r1Ok = false := by decide +kernel
+/-- All overlaps in Toy are declared, so no unknown overlaps trigger warnings. -/
+theorem toy_r1_warnings_empty : Toy.r1Warnings = [] := by decide +kernel
 /-- R2: e trains and tests inside P1. -/
 theorem toy_r2 : Toy.sharedTrainTest "e" = ["P1"] := by decide +kernel
 /-- R3: two null claims on one evaluation sample are one unit. -/
