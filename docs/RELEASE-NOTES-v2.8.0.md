@@ -32,4 +32,4 @@
 - **Frozen-Bench Registry (`protocol/NBI-BENCH-REGISTRY.psv`)**: `49` slots (`46` SHA-256 digests verified)
 - **Claim Ledger (`program/CLAIMS.psv`)**: `132` rows (`A:10, C:99, L:5, X:18`, `ACCEPTED`)
 - **Lean 4 (`lean/`)**: `23` files (`376` theorem declarations, `0 sorry`; `4` December 2026 drafts uncompiled on CPU VM, Tier X)
-- **Zenodo Concept DOI**: [`10.5281/zenodo.24307466`](https://doi.org/10.5281/zenodo.24307466) (Version 7 DOI updated upon publication)
+- **Zenodo Version 7 DOI**: [`10.5281/zenodo.25652482`](https://doi.org/10.5281/zenodo.25652482) ([record](https://zenodo.org/records/25652482); Concept DOI: [`10.5281/zenodo.24307466`](https://doi.org/10.5281/zenodo.24307466); published 2026-12-26 with updated Founding & Vision PDFs EN/FR, all 4 Student Books, `JEPA-GENE-ARCHITECTURE-AND-IMPLEMENTATION-PLAN-2026-12.md`, and `repository-snapshot-6a7d118.zip`)
