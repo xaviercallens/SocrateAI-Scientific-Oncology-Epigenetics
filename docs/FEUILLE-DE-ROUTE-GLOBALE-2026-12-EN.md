@@ -127,3 +127,21 @@ Alongside the three repositories of section 3 (`Oncology-Epigenetics`, `OrganonB
 - **`NBI-3` (3–12 months):** full bench replay on next-generation models at full precision (`> 16 GB` VRAM).
 - **`NBI-4` (6–18+ months):** external human review (oncologists/bioinformaticians), human check of 40 rows in `data/VERIFICATION-SHEET.md`, section 5 collection protocol if a medical partner and ethics approval exist.
 
+---
+
+## 8. Update 2026-12-26: `JEPA-Gene` (`C2-DNA`), `JEPA-DNA` / `JEPA-X²` / `LeJEPA` Convergence, and Loops 11–21
+
+*Added 2026-12-26 by a language model (Antigravity / Gemini). **Not human-checked.** Research only (`F5`). Complete implementation plan: [`docs/JEPA-GENE-ARCHITECTURE-AND-IMPLEMENTATION-PLAN-2026-12.md`](JEPA-GENE-ARCHITECTURE-AND-IMPLEMENTATION-PLAN-2026-12.md).*
+
+### Completed since 2026-12-17
+- **Empirical Loops 11–20 merged** on `main` (`0423082`): neuroblastoma DNMT1i+STING (`9/10`), protein frustration honest null (`2/13`), NSCLC pembro±vorinostat RCT (`2/10`), HNSCC alcohol + 3-cohort 450K methylation (`n = 409`), simultaneous NHANES exposome (`n = 24,359`), `MEDIOLA-WOO` PARPi+ICB (Loop 17), CAR-T plasma `cfRNA` (`3` cohorts, Loop 18), `PRGN-2009 ± pembrolizumab` scRNA (`468,930` cells, Loop 19), and SCLC `tarlatamab` APEX `cfEpigenome` (`GSE324850`, Loop 20, `MIXED 6/10`). **Loop 21** (`GSE330106`, `144`-library 4-HDACi audit, `NOT_CONFIRMED_SCIENTIFIC 0/8 | H10 QC CONFIRMED`) is open in `PR #539` (CI green, awaiting owner merge).
+- **`JEPA-BioLM` (Plane C, Python code)**: B2 failed `>= 89` gate (`85.73`, unpromoted, archived); B3 bank (`36` algorithms + `212` length-balanced DPO pairs) staged; `HiveMind` `DPO v4` (`2026-12-23`) reports `3/3` Bio seeds `MET`.
+- **Plain-language physician review brief (`18` pages, `4` cohort-grounded illustrative cases, `PR #521` merged)**: ready for external physician critique.
+- **`JEPA-Gene` added (Plane A · `C2-DNA`)**: biological DNA/epigenetic sequence model strictly separated from `JEPA-BioLM` (`F1`), protected by new Guard **`F3b`** (`sim/nbi_architecture.py`), with CPU scaffold `sim/jepa_gene_scaffold.py` (`12/12`), pre-registration `NBI-DNA-1`, and uncompiled Lean 4 draft `lean/JepaGeneInvariants.lean` (`15` theorems, `0 sorry`).
+
+### Next Immediate Tracks (`NBI-2b`, 0–3 months)
+1. **Track 1 (`HiveMind` / `JEPA-X²` / `Gwaya2`, Plane C)**: transfer `JEPA-DNA` ablations (`arXiv:2602.17162v4`: deterministic `VICReg` + pairwise cosine `diversity_loss` + 2-stage `freeze_encoder_steps` + `SGDM` vs `AdamW` + `VICReg` vs `LeJEPA` factorial) to unblock `E17_good_views` and `M4.2 RankMe > 20` within `<= 6,656 MiB` WDDM (`8 GB`) and `>= 4,300 MiB` free T4 floor.
+2. **Track 2 (`JEPA-Gene` Phase `G1`, Plane A · `C2-DNA`, `< 500 MiB` VRAM via `AgoraSwarmHermes`)**: execute `NBI-DNA-1` (frozen `NV-JEPA-DNA-NTv3/DNABERT2` vs ungrounded backbones vs `GC/CpG/k-mer` baseline vs dinucleotide shuffle on held-out `chr20–22`; clinical variants excluded). Proceed to Phase `G2` (`NTv3_8M` LoRA `<= 4–6 GiB` VRAM) only if `G1` beats the plain baseline.
+3. **Track 3 (Formalization & external human critique)**: compile the `4` December 2026 Lean 4 drafts on a `lake` host and dispatch the external physician/author review briefs.
+
+

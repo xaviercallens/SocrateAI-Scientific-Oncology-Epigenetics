@@ -70,7 +70,9 @@ REGISTRY_COLUMNS: tuple[str, ...] = (
 )
 
 VALID_PLANES = frozenset({"A", "B", "C"})
-VALID_LAYERS = frozenset({"C0", "C1", "C2", "C3", "C4", "C5", "C6", "C0-C6", "C2-C3", "C3-C4", "agent_tool"})
+VALID_LAYERS = frozenset(
+    {"C0", "C1", "C2", "C2-DNA", "C3", "C4", "C5", "C6", "C0-C6", "C2-C3", "C3-C4", "agent_tool"}
+)
 VALID_VERDICTS = frozenset(
     {
         "PASS",
@@ -102,11 +104,26 @@ CLINICAL_ARTIFACTS = frozenset(
     {"diagnosis", "prognosis", "treatment", "clinical_advice", "dosing", "patient_decision"}
 )
 HELD_OUT_SPLITS = frozenset({"validation", "val", "test", "test_ext", "heldout", "holdout"})
-BIOLOGICAL_TARGETS = frozenset({"cellgemma", "orgacell", "orgagemma", "mechanistic_core", "cvode_solver"})
+BIOLOGICAL_TARGETS = frozenset({"jepa_gene", "cellgemma", "orgacell", "orgagemma", "mechanistic_core", "cvode_solver"})
 TRAINING_TARGETS = frozenset({"jepa_biolm", "jepa_leanlm", "hivemind_t4", "agoraswarm_dream"})
 
-# Canonical six NBI components plus the five repository substrate pillars.
+# Canonical seven NBI components plus the five repository substrate pillars.
 COMPONENTS: dict[str, dict[str, Any]] = {
+    "jepa_gene": {
+        "name": "JEPA-Gene",
+        "kind": "core_component",
+        "plane": "A",
+        "layers": ["C2-DNA"],
+        "repo": "xaviercallens/SocrateAI-Scientific-Oncology-Epigenetics",
+        "local_anchors": [
+            "docs/JEPA-GENE-ARCHITECTURE-AND-IMPLEMENTATION-PLAN-2026-12.md",
+            "protocol/PREREG-NBI-DNA-1-JEPA-GENE-EPIGENETIC-MEMORY.md",
+            "sim/jepa_gene_scaffold.py",
+            "lean/JepaGeneInvariants.lean",
+        ],
+        "runtime": "CPU stdlib scaffold (0 MiB VRAM); Phase G1 frozen NV-JEPA-DNA FP16 (< 500 MiB VRAM); Phase G2 NTv3_8M LoRA (<= 4-6 GiB)",
+        "role": "Biological DNA/epigenetic sequence model (JEPA-DNA arXiv:2602.17162v4). Strictly separated from Plane C JEPA-BioLM code model (F1) and guarded against plain GC/CpG/k-mer baseline (F3b; weight 0 allowed).",
+    },
     "cellgemma": {
         "name": "CellGemma",
         "kind": "core_component",
@@ -362,6 +379,20 @@ def evaluate_edge(
             return {"decision": "ALLOW", "rule_id": "F3_OK", "reason": "validation-guarded CellGemma output allowed downstream"}
         return {"decision": "DENY", "rule_id": "F3", "reason": "raw CellGemma output requires guard_verified=True (zero weight allowed)"}
 
+    # F3b: Raw JEPA-Gene (C2-DNA) outputs cannot flow downstream without a chromosome-held-out guard vs plain GC/CpG/k-mer baseline.
+    if s == "jepa_gene" and d in {"cellgemma", "orgacell", "orgagemma", "mechanistic_core"}:
+        if guard_verified:
+            return {
+                "decision": "ALLOW",
+                "rule_id": "F3b_OK",
+                "reason": "validation-guarded JEPA-Gene output allowed downstream",
+            }
+        return {
+            "decision": "DENY",
+            "rule_id": "F3b",
+            "reason": "raw JEPA-Gene output requires guard_verified=True against plain GC/CpG/k-mer baseline (zero weight allowed)",
+        }
+
     # F4: Replication / claim links into OncoGraph require R1/R2/R3 oracle check.
     if d == "oncograph":
         if oracle_verified and a != "silent_rollup":
@@ -376,6 +407,7 @@ def evaluate_edge(
 
     # Declared structural/research edges (fail-closed otherwise).
     allowed_pairs = {
+        ("bench_c1", "jepa_gene"),
         ("bench_c1", "cellgemma"),
         ("bench_c1", "orgacell"),
         ("bench_c1", "orgagemma"),
@@ -383,6 +415,7 @@ def evaluate_edge(
         ("bench_c1", "cvode_solver"),
         ("bench_c1", "hivemind_t4"),
         ("bench_c1", "agoraswarm_dream"),
+        ("jepa_gene", "lean_kernel"),
         ("orgacell", "orgagemma"),
         ("mechanistic_core", "orgagemma"),
         ("mechanistic_core", "cvode_solver"),
@@ -553,6 +586,9 @@ def _firewall_self_matrix() -> dict[str, Any]:
         ("F7_allow_sealed_receipt", dict(src="hivemind_t4", dst="aureliadb", artifact="receipt", oracle_verified=True, is_cpu_fallback=False), "ALLOW"),
         ("F0_deny_undeclared", dict(src="jepa_biolm", dst="jepa_leanlm", artifact="weights"), "DENY"),
         ("F1_deny_bio_to_solver", dict(src="jepa_biolm", dst="cvode_solver", artifact="bio_prediction", oracle_verified=True), "DENY"),
+        ("F1_deny_bio_to_jepagene", dict(src="jepa_biolm", dst="jepa_gene", artifact="bio_prediction", oracle_verified=True), "DENY"),
+        ("F3b_deny_raw_jepagene", dict(src="jepa_gene", dst="cellgemma", artifact="dna_embedding", guard_verified=False), "DENY"),
+        ("F3b_allow_guarded_jepagene", dict(src="jepa_gene", dst="cellgemma", artifact="dna_embedding", guard_verified=True), "ALLOW"),
         ("F5_deny_layers_to_clinical", dict(src="domain_layers", dst="clinical_output", artifact="dosing", oracle_verified=True), "DENY"),
         ("F4_allow_layers_to_oncograph_verified", dict(src="domain_layers", dst="oncograph", artifact="claim", oracle_verified=True), "ALLOW"),
         ("EDGE_allow_solver_to_lean", dict(src="cvode_solver", dst="lean_kernel", artifact="runtime_invariant"), "ALLOW"),
@@ -567,6 +603,7 @@ def _firewall_self_matrix() -> dict[str, Any]:
 
 REQUIRED_ONCOGRAPH_NBI_NODES: tuple[str, ...] = (
     "onco:NBI_Architecture",
+    "onco:Model_JEPA_Gene",
     "onco:Model_CellGemma_e4b",
     "onco:Model_OrgaCell",
     "onco:Model_OrgaGemma",
@@ -879,6 +916,7 @@ def run_audit(
     *,
     with_oncograph: bool = True,
     with_orgacell: bool = False,
+    with_jepagene: bool = False,
     with_biolm: bool = False,
     with_leanlm: bool = False,
     with_controls: bool = False,
@@ -994,6 +1032,11 @@ def run_audit(
         if with_orgacell
         else {"skipped": True, "ok": True}
     )
+    jepagene_summary = (
+        _run_selftest_subproc(repo_root, "sim/jepa_gene_scaffold.py")
+        if with_jepagene
+        else {"skipped": True, "ok": True}
+    )
     biolm_summary = (
         _run_selftest_subproc(repo_root, "sim/jepa_biolm_loop_bridge.py")
         if with_biolm
@@ -1024,6 +1067,7 @@ def run_audit(
         and adb_summary["ok"]
         and oncograph_summary["ok"]
         and orgacell_summary["ok"]
+        and jepagene_summary["ok"]
         and biolm_summary["ok"]
         and leanlm_summary["ok"]
         and controls_summary["ok"]
@@ -1044,6 +1088,7 @@ def run_audit(
         "aureliadb": adb_summary,
         "oncograph": oncograph_summary,
         "orgacell": orgacell_summary,
+        "jepagene_scaffold": jepagene_summary,
         "biolm_bridge": biolm_summary,
         "leanlm_bridge": leanlm_summary,
         "controls": controls_summary,
@@ -1057,7 +1102,7 @@ def build_manifest() -> dict[str, Any]:
         "research_only": True,
         "human_checked": False,
         "planes": {
-            "A": "Biological & empirical models (C2-C4): CellGemma, OrgaCell, OrgaGemma + mechanistic_core + cvode_solver",
+            "A": "Biological & empirical models (C2-DNA, C2-C4): JEPA-Gene, CellGemma, OrgaCell, OrgaGemma + mechanistic_core + cvode_solver",
             "B": "Symbolic evidence, formal kernel, domain layers & verdict memory (C0-C6): OncoGraph, lean_kernel, domain_layers, AureliaDB",
             "C": "Cross-cutting agent tool models (not C7/C8, non-biological): JEPA-BioLM, JEPA-LeanLM",
         },
@@ -1066,7 +1111,7 @@ def build_manifest() -> dict[str, Any]:
             "epistemic_layers": "C0-C6 methodological evidence chain (data, protocol, models, proof, verdict)",
             "domain_layers": "L1-L6 + intake oncology slot taxonomy in layers/ (261 slots; distinct from C0-C6)",
         },
-        "firewall_rules": ["F1", "F2", "F3", "F4", "F5", "F6", "F7"],
+        "firewall_rules": ["F1", "F2", "F3", "F3b", "F4", "F5", "F6", "F7"],
         "components": COMPONENTS,
         "ecosystem_repositories": list(ECOSYSTEM_REPOS),
     }
@@ -1080,12 +1125,12 @@ def run_selftest() -> bool:
         checks.append((name, bool(cond), detail))
 
     fw = _firewall_self_matrix()
-    check("firewall_matrix_23", fw["ok"] and fw["total"] == 23, str(fw["failures"]))
+    check("firewall_matrix_26", fw["ok"] and fw["total"] == 26, str(fw["failures"]))
 
     man = build_manifest()
     core = [k for k, v in man["components"].items() if v["kind"] == "core_component"]
     subs = [k for k, v in man["components"].items() if v["kind"] == "substrate"]
-    check("manifest_six_core_components", len(core) == 6, str(core))
+    check("manifest_seven_core_components", len(core) == 7, str(core))
     check("manifest_five_substrates", len(subs) == 5, str(subs))
     check("manifest_five_repos", len(man["ecosystem_repositories"]) == 5)
 
@@ -1112,8 +1157,9 @@ def run_selftest() -> bool:
         good_sha = _sha256_file(tmp / "sim" / "s.py")
         hdr = "|".join(REGISTRY_COLUMNS)
 
-        # Build minimal 6-component registry (valid).
+        # Build minimal 7-component registry (valid).
         base_rows = [
+            f"r0|jepa_gene|C2-DNA|A|epigenetic|chr20_22|protocol/P.md|sim/s.py|{good_sha}|pending:t4|delta_auroc|-|-|PLAIN_GC_CPG_KMER|-|PENDING_T4|unseen_by_us_public|ok",
             f"r1|cellgemma|C2|A|pert|k562|protocol/P.md|sim/s.py|{good_sha}|results/f.md|dr|+0.0067|0|mean|0.25|PASS|likely_seen|ok",
             f"r2|orgacell|C3|A|spatial|liver|protocol/P.md|sim/s.py|{good_sha}|results/f.md|p|0.015|0.05|null|-|PASS|unseen_by_us_public|ok",
             f"r3|orgagemma|C2-C3|A|met|msk|protocol/P.md|sim/s.py|{good_sha}|results/f.md|auroc|+0.029|0|base|0.267|PASS|heldout_split|ok",
@@ -1124,7 +1170,7 @@ def run_selftest() -> bool:
         reg_p = tmp / "protocol" / "R.psv"
         reg_p.write_text("# comment\n" + hdr + "\n" + "\n".join(base_rows) + "\n", encoding="utf-8")
         res_ok = load_and_verify_registry(reg_p, tmp)
-        check("registry_valid_6comp", res_ok["ok"] and res_ok["verified_sha256_digests"] == 4, str(res_ok))
+        check("registry_valid_7comp", res_ok["ok"] and res_ok["verified_sha256_digests"] == 5, str(res_ok))
 
         # Negative control 1: tampered script fails SHA-256 verification.
         (tmp / "sim" / "s.py").write_text("x = 2\n", encoding="utf-8")
@@ -1134,14 +1180,14 @@ def run_selftest() -> bool:
 
         # Negative control 2: Plane C component tagged as layer C2 is rejected.
         bad_plane = base_rows[:]
-        bad_plane[4] = bad_plane[4].replace("|agent_tool|", "|C2|")
+        bad_plane[5] = bad_plane[5].replace("|agent_tool|", "|C2|")
         reg_p.write_text(hdr + "\n" + "\n".join(bad_plane) + "\n", encoding="utf-8")
         res_plane = load_and_verify_registry(reg_p, tmp)
         check("registry_detects_plane_c_layer_violation", not res_plane["ok"])
 
         # Negative control 3: path traversal rejected.
         bad_esc = base_rows[:]
-        bad_esc[0] = bad_esc[0].replace("results/f.md", "../outside.md")
+        bad_esc[1] = bad_esc[1].replace("results/f.md", "../outside.md")
         reg_p.write_text(hdr + "\n" + "\n".join(bad_esc) + "\n", encoding="utf-8")
         res_esc = load_and_verify_registry(reg_p, tmp)
         check("registry_detects_path_escape", not res_esc["ok"])
@@ -1164,14 +1210,15 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--selftest", action="store_true", help="Run isolated self-tests.")
     parser.add_argument("--audit", action="store_true", help="Run live repository NBI audit.")
     parser.add_argument("--manifest", action="store_true", help="Print NBI manifest JSON.")
-    parser.add_argument("--check-edge", action="store_true", help="Check one edge against F1-F7.")
+    parser.add_argument("--check-edge", action="store_true", help="Check one edge against F1-F7 (incl. F3b).")
     parser.add_argument("--registry", type=Path, default=DEFAULT_REGISTRY, help="Bench registry PSV.")
     parser.add_argument("--with-orgacell", action="store_true", help="Also run OrgaCell --selftest.")
+    parser.add_argument("--with-jepagene", action="store_true", help="Also run JEPA-Gene scaffold --selftest.")
     parser.add_argument("--with-biolm", action="store_true", help="Also run JEPA-BioLM bridge --selftest.")
     parser.add_argument("--with-leanlm", action="store_true", help="Also run JEPA-LeanLM bridge --selftest.")
     parser.add_argument("--with-controls", action="store_true", help="Also run 16 fast positive/negative control suites.")
     parser.add_argument("--with-mutation", action="store_true", help="Include ~37 s 672-mutant schema selftest inside --with-controls.")
-    parser.add_argument("--with-all", action="store_true", help="Run OrgaCell, BioLM, LeanLM selftests and 16 fast controls.")
+    parser.add_argument("--with-all", action="store_true", help="Run OrgaCell, JEPA-Gene, BioLM, LeanLM selftests and 16 fast controls.")
     parser.add_argument("--skip-oncograph", action="store_true", help="Skip OncoGraph subprocess check.")
     parser.add_argument("--out-json", type=Path, default=None, help="Write audit JSON to file.")
     parser.add_argument("--src", type=str, default="")
@@ -1213,6 +1260,7 @@ def main(argv: list[str] | None = None) -> int:
             registry_path=args.registry,
             with_oncograph=not args.skip_oncograph,
             with_orgacell=args.with_orgacell or args.with_all,
+            with_jepagene=args.with_jepagene or args.with_all,
             with_biolm=args.with_biolm or args.with_all,
             with_leanlm=args.with_leanlm or args.with_all,
             with_controls=args.with_controls or args.with_mutation or args.with_all,

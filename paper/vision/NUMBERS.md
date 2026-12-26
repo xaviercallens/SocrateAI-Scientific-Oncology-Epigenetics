@@ -154,3 +154,18 @@ Made by a second language-model session that did not write the paper. Not human-
 | BioLM B1 registered score | 78.3 (mean of 5 seeds; range 73.05–85.55), gate 89, NOT_MET | HiveMind `artifacts/experiments/E_JEPAX_BQ_B1_RESCORE_BIO_2026-12-13.json` (commit `3b04d81d`); recorded in `results/jepa_biolm_b1_external_20261213_facts.md` |
 | BioLM start checkpoint score | 85.48 (mean of 5 seeds) | HiveMind re-score of `jepa_bio_v2_7b_p0.pt`, same 8 tasks |
 
+## 12. Added on 2026-12-26 (Loops 17--21, `JEPA-Gene`, and live memory totals)
+
+| Number | Value | Source |
+|---|---|---|
+| Live AureliaDB totals (2026-12-26) | 360 experiments, 2,575 edges | `aureliadb/data/manifest.json` (`graph`) |
+| Live OncoGraph totals (2026-12-26) | 569 concepts, 99 cohorts, 76 claims, 65 external results, 1,577 edges (0 errors) | `python3 -I -B ontology/oncograph.py validate` + `leak-check` |
+| Live Lean 4 inventory (2026-12-26) | 23 `.lean` files, 376 theorem declarations, 0 `sorry` (4 Dec-2026 drafts uncompiled on CPU VM, incl. 15 theorems in `lean/JepaGeneInvariants.lean`) | `python3 -I -B sim/jepa_leanlm_bridge.py --inventory` |
+| Live NBI frozen bench registry | 49 slots, 46 SHA-256 digests verified, 26/26 firewall checks (`F1`--`F7` + `F3b`) | `protocol/NBI-BENCH-REGISTRY.psv`, `sim/nbi_architecture.py --audit --with-all` |
+| Loop 17--19 highlights (`GSE341672`, `GSE325315`, `GSE350364`) | `TLS_CXCL13_6` TNBC→CAR-T plasma AUC `0.714`; cfRNA depth NR>R AUC `0.697`; pure epithelial `MHCI_APM_6` rises in `14/15` vaccine+pembro patients (`+0.616`, GPL24676 DiD `+0.763`; `468,930` QC cells) | `ontology/data/concepts.psv`, `ontology/data/edges.psv`, Loops 17--19 facts files on `main` |
+| Loop 20 (`GSE324850` SCLC tarlatamab) | `46` DFCI patients (`177` draws + `10` healthy), baseline APEX `DLL3` vs Day-15 TFx clearance `r_part = +0.480`, AUC `0.839` vs `0.652`, `MIXED 6/10` | `results/sclc_tarlatamab_cfepigenome_20261225_facts.md`, `ontology/data/external_results.psv` |
+| Loop 21 (`GSE330106` 4-HDACi, open `PR #539`) | `144` libraries, `NOT_CONFIRMED_SCIENTIFIC 0/8`, `H10` QC confirmed | `PR #539` (`improve/loop21-hdaci-zabadinostat-immune-tumor-2026-12-25`, unmerged) |
+| `JEPA-DNA` reference metrics & hardware (`arXiv:2602.17162v4`) | `meQTL +6.77%`, Promoters `0.937`, TF binding `0.849`, ClinVar/BRCA1 zero-shot `0.527`; full continual pretraining `49.4--71.8 GiB`, frozen inference `1.00x` (`< 500 MiB` FP16) | Larey et al. `arXiv:2602.17162v4` Tables 1, 3, 4 (`ext:larey2026jepadna`); `docs/JEPA-GENE-ARCHITECTURE-AND-IMPLEMENTATION-PLAN-2026-12.md` |
+| `JEPA-Gene` CPU scaffold & `NBI-DNA-1` gate | `12/12` self-tests (`sim/jepa_gene_scaffold.py`), primary `chr20--22` gate `delta_AUROC >= +0.030` vs plain `GC/CpG/k-mer` | `protocol/PREREG-NBI-DNA-1-JEPA-GENE-EPIGENETIC-MEMORY.md`, `sim/jepa_gene_scaffold.py` |
+
+

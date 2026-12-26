@@ -45,12 +45,12 @@ def test_nbi_live_audit_and_orgacell_selftest() -> None:
     assert report["status"] == "PASS"
     assert report["registry"]["ok"] is True
     assert report["registry"]["registry_path"] == "protocol/NBI-BENCH-REGISTRY.psv"
-    assert report["registry"]["row_count"] == 47
-    assert report["registry"]["verified_sha256_digests"] == 44
+    assert report["registry"]["row_count"] == 49
+    assert report["registry"]["verified_sha256_digests"] == 46
     assert report["firewall"]["ok"] is True
-    assert report["firewall"]["total"] == 23
-    assert report["lean"]["total_files"] >= 19
-    assert report["lean"]["total_theorems"] >= 289
+    assert report["firewall"]["total"] == 26
+    assert report["lean"]["total_files"] >= 23
+    assert report["lean"]["total_theorems"] >= 376
     assert report["lean"]["total_forbidden_files"] == 0
     assert report["lean"]["heldout_list_sha_ok"] is True
     assert report["lean_gates"]["ok"] is True
@@ -59,10 +59,11 @@ def test_nbi_live_audit_and_orgacell_selftest() -> None:
     assert len(report["lean_gates"]["covered_sha_matched_files"]) == 10
     assert "lean/VerdictArithmetic.lean" in report["lean_gates"]["stale_gate_log_files"]
     assert "lean/TopoStability.lean" in report["lean_gates"]["failed_only_files"]
-    assert len(report["lean_gates"]["uncovered_files"]) == 10
+    assert len(report["lean_gates"]["uncovered_files"]) == 11
     assert "lean/BioAlgorithms.lean" in report["lean_gates"]["uncovered_files"]
     assert "lean/AlcoholCancerModel.lean" in report["lean_gates"]["uncovered_files"]
     assert "lean/ExposomeCancerModel.lean" in report["lean_gates"]["uncovered_files"]
+    assert "lean/JepaGeneInvariants.lean" in report["lean_gates"]["uncovered_files"]
     assert report["solver"]["ok"] is True
     assert report["solver"]["switch_dynamics_checks_passed"] is True
     assert report["solver"]["enclosure_controls_passed"] == 6
@@ -83,6 +84,7 @@ def test_nbi_live_audit_and_orgacell_selftest() -> None:
     assert report["oncograph"]["ok"] is True
     assert report["oncograph"]["nbi_nodes_ok"] is True
     assert report["orgacell"]["ok"] is True
+    assert report["jepagene_scaffold"]["ok"] is True
     assert report["biolm_bridge"]["ok"] is True
     assert report["leanlm_bridge"]["ok"] is True
     assert report["controls"]["ok"] is True
@@ -124,6 +126,47 @@ def test_nbi_cli_check_edge_firewall() -> None:
     )
     assert deny.returncode == 1
     assert json.loads(deny.stdout)["rule_id"] == "F1"
+
+    deny_f1_jg = _run_isolated(
+        NBI_SCRIPT,
+        "--check-edge",
+        "--src",
+        "jepa_biolm",
+        "--dst",
+        "jepa_gene",
+        "--artifact",
+        "bio_prediction",
+        "--oracle-verified",
+    )
+    assert deny_f1_jg.returncode == 1
+    assert json.loads(deny_f1_jg.stdout)["rule_id"] == "F1"
+
+    deny_f3b = _run_isolated(
+        NBI_SCRIPT,
+        "--check-edge",
+        "--src",
+        "jepa_gene",
+        "--dst",
+        "cellgemma",
+        "--artifact",
+        "dna_embedding",
+    )
+    assert deny_f3b.returncode == 1
+    assert json.loads(deny_f3b.stdout)["rule_id"] == "F3b"
+
+    allow_f3b = _run_isolated(
+        NBI_SCRIPT,
+        "--check-edge",
+        "--src",
+        "jepa_gene",
+        "--dst",
+        "cellgemma",
+        "--artifact",
+        "dna_embedding",
+        "--guard-verified",
+    )
+    assert allow_f3b.returncode == 0
+    assert json.loads(allow_f3b.stdout)["rule_id"] == "F3b_OK"
 
     allow = _run_isolated(
         NBI_SCRIPT,

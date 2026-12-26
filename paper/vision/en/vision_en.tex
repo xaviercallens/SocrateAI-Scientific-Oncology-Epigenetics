@@ -10,11 +10,11 @@
 \large Coupling geometry, topology, neural models, GPU computing,\\ solvers, graphs and ontologies,\\
 with positive and negative results on cancer and epigenetics}
 \author{SocrateAI Lab (independent non-profit association, France)\thanks{The 13 December 2026 draft
-was produced by language models (Claude) and the 22 December 2026 continuation by AI coding agents
+was produced by language models (Claude) and the 22--26 December 2026 continuations by AI coding agents
 (Antigravity / Gemini and Claude) under the direction of the laboratory's owner. They are not
 peer-reviewed and no human has checked this paper. The author list will be set by the owner before any
 publication.}}
-\date{Draft of 22 December 2026 (updated from 13 December 2026)}
+\date{Draft of 26 December 2026 (updated from 13 and 22 December 2026)}
 
 \begin{document}
 \maketitle
@@ -614,13 +614,13 @@ of a baseline that ignores the perturbed gene. The article did not claim to beat
   to find a usable candidate several times; each dropped candidate is listed in the facts files.
 \end{itemize}
 
-\subsection*{December 2026 continuation: Loops 1--16, NBI architecture, and exposome audits}
+\subsection*{December 2026 continuation: Loops 1--21, NBI architecture, exposome, and \texttt{JEPA-Gene}}
 
-Between 15 and 22 December 2026, sixteen pre-registered audit loops (\emph{Loops 1--16}) extended
-the replay programme from single-paper checks to cross-cohort transfer, single-cell dissection,
-randomized epigenetic trials, alcohol oncology/methylation, and a simultaneous NHANES exposome
-audit, integrated into a three-plane Neuro-Bioinformatics (NBI) architecture
-(\texttt{CellGemma}/\texttt{OrgaCell}/\texttt{OrgaGemma} $\cdot$
+Between 15 and 26 December 2026, twenty-one pre-registered audit loops (\emph{Loops 1--20} merged on
+\texttt{main}; \emph{Loop 21} open in \texttt{PR \#539}) extended the replay programme to cross-cohort
+transfer, single-cell deconvolution, randomized epigenetic trials, plasma cfRNA/cfEpigenome liquid
+biopsies, alcohol/exposome epidemiology, and a seven-component Neuro-Bioinformatics (NBI) architecture
+(\texttt{JEPA-Gene}/\texttt{CellGemma}/\texttt{OrgaCell}/\texttt{OrgaGemma} $\cdot$
 \texttt{OncoGraph}/\texttt{AureliaDB}/\texttt{Lean 4} $\cdot$
 \texttt{JEPA-BioLM}/\texttt{JEPA-LeanLM}; see \f{docs/NBI-ARCHITECTURE-2026-12-EN.md}).
 
@@ -651,9 +651,19 @@ Loop 16 (NHANES exposome) & CDC NHANES 2005--2014 ($n=24{,}359$; M2 $n=14{,}437$
   Blood Cadmium ($\text{HR}=1.451$, $p=6.66\times 10^{-5}$) and Cotinine ($1.359$, $p=0.0032$)
   survive; \texttt{PHQ-9} depression collapses ($0.991$, replicating \cite{vantuijl2023}); low
   income ($1.431$) clusters hazards & Mixed ($2/10$)\\
-BioLM B2/B3 \& Lean 4 & T4 GPU B2 ($5$ seeds) + B3 36-algo bank + 3 Lean files &
-  BioLM B2 fails $\ge 89$ gate ($85.73$, unpromoted); B3 adds $212$ length-balanced DPO pairs;
-  $72$ new Lean theorems ($100\%$ numerical oracle, uncompiled on CPU VM) & B2 Fail; B3/Lean staged\\
+Loops 17--19 (PARPi, CAR-T, Vaccine) & \texttt{GSE341672} TNBC; \texttt{GSE325315} ($3$ LBCL cfRNA);
+  \texttt{GSE350364} ($468{,}930$ scRNA cells) \cite{koh2026,loy2026,sievers2026} &
+  \texttt{TLS\_CXCL13\_6} transfers zero-refit TNBC$\to$CAR-T plasma (AUC $0.714$); cfRNA depth
+  confounds NR$>$R (AUC $0.697$); pure epithelial \texttt{MHCI\_APM\_6} rises in $14/15$
+  vaccine+pembro pts ($+0.616$, DiD $+0.763$) & Mixed / Confirmed\\
+Loops 20--21 (SCLC cfEpigenome \& HDACi) & \texttt{GSE324850} ($46$ pts + mouse + scRNA) \cite{vasseur2026};
+  \texttt{GSE330106} ($144$ libs, \texttt{PR \#539}) \cite{pitts2026} &
+  Baseline APEX \texttt{DLL3} predicts Day-15 TFx clearance beyond plain TFx ($r_{\text{part}}=+0.480$,
+  AUC $0.839$ vs $0.652$); Loop 21 4-HDACi immune/tumor audit yields $0/8$ scientific hits ($H_{10}$ QC pass) & L20 Mixed ($6/10$); L21 Null ($0/8$)\\
+\texttt{JEPA-BioLM} \& \texttt{JEPA-Gene} & HiveMind T4/WDDM (\texttt{JEPA-X$^2$}) + \texttt{NBI-DNA-1}
+  (\texttt{JEPA-DNA} \cite{larey2026}) &
+  BioLM B2 fails $\ge 89$ ($85.73$); DPO v4 $3/3$ Bio seeds MET; \texttt{JEPA-Gene} (Plane~A \texttt{C2-DNA})
+  scaffold ($12/12$), Guard \texttt{F3b}, \texttt{NBI-DNA-1} prereg, and $15$ uncompiled Lean invariants staged & Staged (\texttt{G0} done; \texttt{G1} T4)\\
 \bottomrule
 \end{tabularx}}
 
@@ -671,17 +681,20 @@ patients. Repeating a computation on the same data is a \emph{reproduction}.
 
 \emph{AureliaDB} is a database of experiments stored in open files and queried with DuckDB
 \cite{duckdb}. At the 13 December 2026 baseline plotted in Figure~\ref{fig:balance}, it held 326
-experiments (248 from its first release and 78 later rows read from facts files). By 22 December
-2026 (after Loops 1--16), \emph{AureliaDB} holds \textbf{356 experiments} and \textbf{2,563 edges},
-\emph{OncoGraph} holds \textbf{546 concepts}, \textbf{92 cohorts}, \textbf{68 claims},
-\textbf{59 external results}, and \textbf{1,447 edges} ($0$ validation errors), and the repository
-claim ledger holds \textbf{132 rows} (10 Tier~A, 99 Tier~C, 5 Tier~L, 18 Tier~X).
+experiments (248 from its first release and 78 later rows read from facts files). By 26 December
+2026 (after Loops 1--20 and \texttt{JEPA-Gene} integration), \emph{AureliaDB} holds \textbf{360
+experiments} and \textbf{2,575 edges}, \emph{OncoGraph} holds \textbf{569 concepts}, \textbf{99
+cohorts}, \textbf{76 claims}, \textbf{65 external results}, and \textbf{1,577 edges} ($0$ validation
+errors), \texttt{lean/} holds \textbf{23 files} (\textbf{376} theorem declarations, $0$ \texttt{sorry},
+$4$ December 2026 drafts uncompiled on the CPU VM), \texttt{NBI-BENCH-REGISTRY.psv} holds \textbf{49
+slots} ($46$ SHA-256 verified), and the repository claim ledger holds \textbf{132 rows} (10 Tier~A,
+99 Tier~C, 5 Tier~L, 18 Tier~X).
 
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\textwidth]{fig5_outcome_balance_en.pdf}
 \caption{Outcome class of the 326 experiments in the database at the 13 December 2026 snapshot
-(grown to 356 experiments by 22 December 2026). Each bar label gives the snapshot total, then
+(grown to 360 experiments by 26 December 2026). Each bar label gives the snapshot total, then
 (first release + later rows). Source: \protect\path{aureliadb/data/parquet/experiments.parquet},
 checked against \protect\path{aureliadb/data/manifest.json}.}
 \label{fig:balance}
@@ -810,12 +823,35 @@ is recorded as inconclusive, neither confirmed nor refuted.
 \emph{Data needed:} period-level or individual-level tables from randomised trials.
 \researchonly{Research only; nothing here says whether anyone should take or stop any medicine.}
 
+\textbf{Track 11 (added 26 December 2026). DNA/epigenetic grounding (\texttt{JEPA-Gene}, \texttt{C2-DNA}) and \texttt{JEPA-X$^2$}/\texttt{LeJEPA} convergence.}
+\emph{In hand:} a pure-stdlib CPU scaffold (\f{sim/jepa_gene_scaffold.py}, $12/12$ controls passing:
+deterministic \texttt{VICReg}, non-vanishing pairwise-cosine \texttt{diversity\_loss} with exact
+$-1/(B-1)$ lower bound, \texttt{RankMe}, dinucleotide-preserving Eulerian shuffle, scheduled span
+masking, chromosome-disjoint split guard, and Guard \texttt{F3b}), $15$ uncompiled Lean~4 algebraic
+invariants (\f{lean/JepaGeneInvariants.lean}, $0$ \texttt{sorry}, Tier~X), and the pre-registration
+\f{protocol/PREREG-NBI-DNA-1-JEPA-GENE-EPIGENETIC-MEMORY.md} grounded in Apache-2.0
+\texttt{JEPA-DNA} checkpoints \cite{larey2026}.
+\emph{Next registered test:} frozen-embedding evaluation ($<500$\,MiB FP16 VRAM on T4 or CPU) of
+\texttt{NV-JEPA-DNA-NTv3}/\texttt{DNABERT2} on held-out chromosomes \texttt{chr20--22} against
+three mandatory rivals: a plain \texttt{GC + CpG O/E + k-mer} ($k=1..4$) baseline, the exact
+ungrounded backbone, and dinucleotide-shuffled sequences; in parallel on \texttt{HiveMind} (Plane~C,
+strictly separated by rule \texttt{F1}), transfer deterministic \texttt{VICReg},
+\texttt{diversity\_loss}, \texttt{SGDM}, and \texttt{LeJEPA} to unblock \texttt{E17\_good\_views}
+and \texttt{RankMe > 20}.
+\emph{What would refute it:} \texttt{JEPA-Gene} failing to beat the plain \texttt{GC/CpG/k-mer}
+baseline by $+0.030$ AUROC on \texttt{chr20--22} (Guard \texttt{F3b} then mandates weight $0$ and
+logs an honest failure); zero-shot clinical variant scoring (\texttt{ClinVar}, \texttt{BRCA1}) is
+explicitly excluded.
+\researchonly{Research only; zero clinical or diagnostic claim (Firewall \texttt{F5}).}
+
 \textbf{A chain to build.} The tracks meet in one chain that does not exist yet. A tissue section
-shows a region where cells lose their identity (C0). A cell model proposes which silenced genes could
-produce that profile (C2). The co-mutation graph says whether these genes form a bridge (C3). The
-solver simulates whether a small loss of writing efficiency tips the region (C4). Lean guarantees the
-thresholds used (C5). The verdict compares the whole with chance and files it (C6). Each link can
-fail, and must be able to fail.
+shows a region where cells lose their identity (C0). A genomic/epigenetic sequence model
+(\texttt{JEPA-Gene}, \texttt{C2-DNA}, under Guard \texttt{F3b}) and a cell model (\texttt{CellGemma},
+\texttt{C2}, under Guard \texttt{F3}) propose which regulatory loci and silenced genes could produce
+that profile. The co-mutation graph says whether these genes form a bridge (C3). The solver simulates
+whether a small loss of writing efficiency tips the region (C4). Lean guarantees the thresholds used
+(C5). The verdict compares the whole with chance and files it (C6). Each link can fail, and must be
+able to fail.
 
 % ---------------------------------------------------------------------------
 \section{Limits}\label{sec:limits}
@@ -995,6 +1031,21 @@ contains no medical advice.
 \bibitem{vantuijl2023} van Tuijl LA, Basten M, Pan KY, et al. Depression, anxiety, and the risk of
   cancer: an individual participant data meta-analysis. \emph{Cancer} 2023;129(20):3287--3299.
   PMID 37545248.
+\bibitem{koh2026} Koh J, Im SA, et al. Olaparib plus durvalumab window-of-opportunity trial in
+  triple-negative breast cancer (MEDIOLA-WOO). 2026. Data: GEO \texttt{GSE341672}.
+\bibitem{loy2026} Loy CJ, Agun P, et al. Pre-treatment plasma cell-free RNA tumour microenvironment
+  archetypes and anti-CD19 CAR-T response in large B-cell lymphoma. 2026. Data: GEO \texttt{GSE325315}.
+\bibitem{sievers2026} Sievers C, Allen CT, et al. PRGN-2009 HPV therapeutic vaccine with or without
+  single-dose pembrolizumab in newly diagnosed p16+ oropharyngeal carcinoma. 2026. Data: GEO
+  \texttt{GSE350364}.
+\bibitem{vasseur2026} Vasseur D, Saito M, et al. Transcription factor subtype governs response and
+  resistance to DLL3-directed T cell engagement in small cell lung cancer. \emph{Cancer Cell} 2026.
+  doi:10.1016/j.ccell.2026.10.015. PMID 43072366. Data: GEO \texttt{GSE324850}.
+\bibitem{pitts2026} Pitts S, Celades M, Schlom J, Donahue RN. Comparative four-HDAC inhibitor
+  transcriptomic profiling in tumour and immune cells. \emph{Mol Oncol} 2026. Data: GEO \texttt{GSE330106}.
+\bibitem{larey2026} Larey A, et al. JEPA-DNA: Grounding genomic foundation models through
+  joint-embedding predictive architectures. \emph{arXiv preprint} 2026; arXiv:2602.17162v4.
+  doi:10.48550/arXiv.2602.17162. Code: \texttt{NVIDIA-BioNeMo/JEPA-DNA} (Apache-2.0).
 \end{thebibliography}
 
 \end{document}

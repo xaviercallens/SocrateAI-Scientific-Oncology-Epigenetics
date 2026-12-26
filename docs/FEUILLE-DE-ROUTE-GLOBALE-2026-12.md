@@ -127,3 +127,21 @@ Aux trois dépôts historiques de la section 3 (`Oncology-Epigenetics`, `Organon
 - **`NBI-3` (3–12 mois) :** rejeu complet du banc sur la génération suivante de modèles et en pleine précision (`> 16 Go` VRAM).
 - **`NBI-4` (6–18+ mois) :** relecture humaine externe (oncologues/bio-informaticiens), vérification des `40` lignes de `data/VERIFICATION-SHEET.md`, protocole de collecte de la section 5 si un partenaire médical et un avis éthique sont réunis.
 
+---
+
+## 8. Mise à jour 2026-12-26 : `JEPA-Gene` (`C2-DNA`), convergence `JEPA-DNA` / `JEPA-X²` / `LeJEPA` et boucles 11–21
+
+*Ajouté le 2026-12-26 par un modèle de langage (Antigravity / Gemini). **Non relu par un humain.** Recherche uniquement (`F5`). Plan détaillé : [`docs/JEPA-GENE-ARCHITECTURE-AND-IMPLEMENTATION-PLAN-2026-12.md`](JEPA-GENE-ARCHITECTURE-AND-IMPLEMENTATION-PLAN-2026-12.md).*
+
+### Ce qui a été exécuté depuis le 2026-12-17
+- **Boucles empiriques 11 à 20 fusionnées** sur `main` (`0423082`) : neuroblastome DNMT1i+STING (`9/10`), frustration protéique (nul honnête `2/13`), essai randomisé NSCLC pembro±vorinostat (`2/10`), alcool ORL + 3 cohortes 450K (`n = 409`), exposome simultané NHANES (`n = 24 359`), PARPi+ICB `MEDIOLA-WOO` (Boucle 17), `CAR-T` `cfRNA` plasmatique (`3` cohortes, Boucle 18), vaccin HPV `PRGN-2009 ± pembrolizumab` (`468 930` cellules scRNA, Boucle 19) et SCLC `tarlatamab` APEX `cfEpigenome` (`GSE324850`, Boucle 20, `MIXED 6/10`). La **Boucle 21** (`GSE330106`, `144` bibliothèques 4-HDACi, `NOT_CONFIRMED_SCIENTIFIC 0/8 | H10 QC CONFIRMED`) est ouverte dans `PR #539` (CI verte, en attente de fusion propriétaire).
+- **`JEPA-BioLM` (Plan C, code Python)** : B2 a échoué au seuil `>= 89` (`85,73`, non promu, archivé) ; la banque B3 (`36` algorithmes + `212` paires DPO équilibrées) est prête et le registre `HiveMind` `DPO v4` (`2026-12-23`) confirme `3/3` graines Bio `MET`.
+- **Synthèse vulgarisée Dr Maurin (`18` pages, `4` cas fictifs chiffrés, `PR #521` fusionnée)** : livrée en TeX/PDF pour briser le vase clos via relecture médicale externe.
+- **Ajout de **`JEPA-Gene`** (Plan A · `C2-DNA`)** : modèle biologique de séquences ADN/épigénétiques distinct de `JEPA-BioLM` (`F1`), protégé par la nouvelle garde **`F3b`** (`sim/nbi_architecture.py`), avec socle CPU `sim/jepa_gene_scaffold.py` (`12/12`), pré-enregistrement `NBI-DNA-1` (`protocol/PREREG-NBI-DNA-1-JEPA-GENE-EPIGENETIC-MEMORY.md`), et brouillon Lean 4 `lean/JepaGeneInvariants.lean` (`15` théorèmes, `0 sorry`, non compilé sur VM CPU).
+
+### Nouveaux axes immédiats (`NBI-2b`, 0–3 mois)
+1. **Axe 1 (`HiveMind` / `JEPA-X²` / `Gwaya2`, Plan C)** : transférer les ablations prouvées de `JEPA-DNA` (`arXiv:2602.17162v4` : `VICReg` déterministe + `diversity_loss` cosinus par paires + démarrage 2 phases `freeze_encoder_steps` + `SGDM` vs `AdamW` + factorielle `VICReg` vs `LeJEPA`) pour débloquer `E17_good_views` et `M4.2 RankMe > 20` sous `<= 6 656 MiB` WDDM (`8 Go`) et `>= 4 300 MiB` libre sur T4.
+2. **Axe 2 (`JEPA-Gene` Phase `G1`, Plan A · `C2-DNA`, `< 500 MiB` VRAM via `AgoraSwarmHermes`)** : exécuter le pré-enregistrement `NBI-DNA-1` (embeddings gelés `NV-JEPA-DNA-NTv3/DNABERT2` vs backbones bruts vs base `GC/CpG/k-mer` vs mélange dinucléotidique sur `chr20–22`, variants cliniques exclus). Si et seulement si `G1` bat la base simple, lancer Phase `G2` (`NTv3_8M` LoRA `<= 4–6 Gio` VRAM).
+3. **Axe 3 (Formalisation & relecture externe)** : compiler les `4` nouveaux modules Lean 4 de décembre 2026 (`BioAlgorithms`, `AlcoholCancerModel`, `ExposomeCancerModel`, `JepaGeneInvariants`) sur un hôte `lake`, et transmettre la synthèse Dr Maurin + les fiches de dialogue externe aux auteurs/cliniciens.
+
+

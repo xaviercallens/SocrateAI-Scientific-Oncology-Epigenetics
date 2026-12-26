@@ -358,9 +358,10 @@ course module 8 in [`cours/08-exposition-revenu-horloges.md`](cours/08-expositio
 | Framework: method in one page, seven layers, state of each | [`docs/FRAMEWORK-SOCRATE-2026-12.md`](docs/FRAMEWORK-SOCRATE-2026-12.md) | [`docs/FRAMEWORK-SOCRATE-2026-12-EN.md`](docs/FRAMEWORK-SOCRATE-2026-12-EN.md) |
 | Looking back, and roadmap | [`docs/PERSPECTIVE-ET-FEUILLE-DE-ROUTE-2026-12.md`](docs/PERSPECTIVE-ET-FEUILLE-DE-ROUTE-2026-12.md) | [`docs/PERSPECTIVE-ET-FEUILLE-DE-ROUTE-2026-12-EN.md`](docs/PERSPECTIVE-ET-FEUILLE-DE-ROUTE-2026-12-EN.md) |
 | Global roadmap and proposed collection protocol | [`docs/FEUILLE-DE-ROUTE-GLOBALE-2026-12.md`](docs/FEUILLE-DE-ROUTE-GLOBALE-2026-12.md) | [`docs/FEUILLE-DE-ROUTE-GLOBALE-2026-12-EN.md`](docs/FEUILLE-DE-ROUTE-GLOBALE-2026-12-EN.md) |
-| **NBI architecture, vision & 5-repo roadmap (2026-12-17)** | [`docs/NBI-ARCHITECTURE-2026-12.md`](docs/NBI-ARCHITECTURE-2026-12.md) | [`docs/NBI-ARCHITECTURE-2026-12-EN.md`](docs/NBI-ARCHITECTURE-2026-12-EN.md) |
-| Agent tool models: `JEPA-BioLM` & `JEPA-LeanLM` | [`docs/JEPA-BIOLM-INTEGRATION-2026-12.md`](docs/JEPA-BIOLM-INTEGRATION-2026-12.md) (FR brief) | [`docs/JEPA-LEANLM-INTEGRATION-2026-12.md`](docs/JEPA-LEANLM-INTEGRATION-2026-12.md) (FR brief) |
-| Frozen-bench registry (45 slots, 42 SHA-256 pinned) | [`protocol/NBI-BENCH-REGISTRY.psv`](protocol/NBI-BENCH-REGISTRY.psv) | same file (machine-readable) |
+| **NBI architecture, vision & 5-repo roadmap (2026-12-26)** | [`docs/NBI-ARCHITECTURE-2026-12.md`](docs/NBI-ARCHITECTURE-2026-12.md) | [`docs/NBI-ARCHITECTURE-2026-12-EN.md`](docs/NBI-ARCHITECTURE-2026-12-EN.md) |
+| **`JEPA-Gene` (Plan A · `C2-DNA`) plan & `NBI-DNA-1` prereg** | [`docs/JEPA-GENE-ARCHITECTURE-AND-IMPLEMENTATION-PLAN-2026-12.md`](docs/JEPA-GENE-ARCHITECTURE-AND-IMPLEMENTATION-PLAN-2026-12.md) | [`protocol/PREREG-NBI-DNA-1-JEPA-GENE-EPIGENETIC-MEMORY.md`](protocol/PREREG-NBI-DNA-1-JEPA-GENE-EPIGENETIC-MEMORY.md) |
+| Agent tool models (Plane C): `JEPA-BioLM` & `JEPA-LeanLM` | [`docs/JEPA-BIOLM-INTEGRATION-2026-12.md`](docs/JEPA-BIOLM-INTEGRATION-2026-12.md) (FR brief) | [`docs/JEPA-LEANLM-INTEGRATION-2026-12.md`](docs/JEPA-LEANLM-INTEGRATION-2026-12.md) (FR brief) |
+| Frozen-bench registry (49 slots, 46 SHA-256 pinned) | [`protocol/NBI-BENCH-REGISTRY.psv`](protocol/NBI-BENCH-REGISTRY.psv) | same file (machine-readable) |
 
 **State on 2026-12-13, with sources.** Registered results of 12 and 13 December: CellGemma on iPSC with three contexts, FAIL ([facts](results/cellgemma_ipsc_ctx3_20261212_facts.md)); latent probe, registered PASS at the last layer (rho +0.046) but below the text baseline (0.094) ([facts](results/cellgemma_latent_probe_20261213_facts.md)); length guard and decoders, no change ([facts](results/guard_replay_20261213_facts.md)); co-mutation geometry on a third cancer type (breast), FAIL, difference 0.000 ([facts](results/d234_p1_third_cancer_20261213_facts.md)); replay of two 2026 papers on their public data ([first](results/mait_enterococcus_replay_20261212_facts.md), [first, second test](results/mait_nb_replay_20261213_facts.md), [second](results/nrts_replay_20261213_facts.md)). Lean: 289 `theorem` declarations in 19 files under `lean/` (counted with `git grep -c -E '^\s*theorem ' -- '*.lean'`; the three versions of `TopoStability` carry the same 21 statements). Results database: [`aureliadb/`](aureliadb/README.md), 326 experiments.
 
@@ -368,29 +369,29 @@ course module 8 in [`cours/08-exposition-revenu-horloges.md`](cours/08-expositio
 
 ---
 
-## IX. Neuro-Bio-Informatics (NBI) — global architecture, vision and roadmap (2026-12-17)
+## IX. Neuro-Bio-Informatics (NBI) — global architecture, vision and roadmap (updated 2026-12-26)
 
-*Section added 2026-12-17 by a language model (Antigravity / Gemini); not human-checked. `Feedback read: REV-2026-12-14-07`. Architecture and roadmap only — no new biological result, no new GPU training run, and no clinical, diagnostic, prognostic, or therapeutic claim. Full bilingual specification: [français](docs/NBI-ARCHITECTURE-2026-12.md) · [English](docs/NBI-ARCHITECTURE-2026-12-EN.md).*
+*Section added 2026-12-17 and updated 2026-12-26 by a language model (Antigravity / Gemini); not human-checked. `Feedback read: REV-2026-12-14-07`. Architecture and roadmap only — no new biological result, no new GPU training run, and no clinical, diagnostic, prognostic, or therapeutic claim. Full bilingual specification: [français](docs/NBI-ARCHITECTURE-2026-12.md) · [English](docs/NBI-ARCHITECTURE-2026-12-EN.md).*
 
-**Vision.** Build an open, verifiable, falsifiable research chain from cellular perturbation to spatial tissue, organ, public cohort, and formal proof, where every neural model (biological or engineering) is subordinated to an independent oracle, a model-free baseline, and a cumulative store of successes, nulls, and refutations (`AureliaDB`, **352** experiments on `main`).
+**Vision.** Build an open, verifiable, falsifiable research chain from DNA/epigenetic sequence (`JEPA-Gene`) and cellular perturbation (`CellGemma`) to spatial tissue (`OrgaCell`), organ (`OrgaGemma`), public cohort, and formal proof, where every neural model (biological or engineering) is subordinated to an independent oracle, a model-free baseline, and a cumulative store of successes, nulls, and refutations (`AureliaDB`, **360** experiments on `main`).
 
-The **NBI** architecture organizes six core components into **three strictly separated planes** over layers `C0`–`C6`, guarded by **seven fail-closed firewall rules (`F1`–`F7`)** verified by [`sim/nbi_architecture.py`](sim/nbi_architecture.py):
+The **NBI** architecture organizes **seven** core components into **three strictly separated planes** over layers `C0`–`C6`, guarded by **fail-closed firewall rules (`F1`–`F7` + `F3b`)** verified by [`sim/nbi_architecture.py`](sim/nbi_architecture.py) (`26/26` checks):
 
 ```mermaid
 flowchart LR
-    subgraph A["Plane A — Biological & Empirical (C2–C4)"]
-        CG["CellGemma<br/>perturbation & latent"] -->|"guard F3"| OC["OrgaCell<br/>spatial & topology"] --> OG["OrgaGemma<br/>organ / metastasis"]
+    subgraph A["Plane A — Biological & Empirical (C2-DNA, C2–C4)"]
+        JG["JEPA-Gene (C2-DNA)<br/>DNA / CpG grounding"] -->|"guard F3b"| CG["CellGemma<br/>perturbation & latent"] -->|"guard F3"| OC["OrgaCell<br/>spatial & topology"] --> OG["OrgaGemma<br/>organ / metastasis"]
     end
     subgraph B["Plane B — Symbolic & Verdict (C3, C5, C6)"]
-        ONG["OncoGraph<br/>R1–R3 anti-leak"] <--> LEAN["Lean 4 (C5)<br/>289 thms / 247 unique"]
-        ONG --> ADB["AureliaDB (C6)<br/>348 experiments"]
+        ONG["OncoGraph<br/>R1–R3 anti-leak (569c/1577e)"] <--> LEAN["Lean 4 (C5)<br/>23 files · 376 thms"]
+        ONG --> ADB["AureliaDB (C6)<br/>360 experiments"]
         LEAN --> ADB
     end
     subgraph C["Plane C — Agent Tools (non-biological)"]
         BIO["JEPA-BioLM<br/>Python code"]
         LLM["JEPA-LeanLM<br/>Lean 4 tactics (CPU)"]
     end
-    C1["C1 Frozen Bench<br/>NBI-BENCH-REGISTRY.psv"] --> A
+    C1["C1 Frozen Bench<br/>NBI-BENCH-REGISTRY.psv (49 slots)"] --> A
     A -->|"3 rivals + F4"| ONG
     A -->|"3 rivals"| ADB
     BIO -->|"pytest + F1 (helpers only)"| C1
@@ -399,24 +400,25 @@ flowchart LR
     LEAN -.->|"statements only, train-only (F6)"| LLM
 ```
 
-> **Firewall summary.** `JEPA-BioLM` (code) and `JEPA-LeanLM` (Lean 4 tactics) are **not** biological predictors: `JEPA-BioLM` cannot improve `CellGemma` (`F1`), `JEPA-LeanLM` never certifies Tier A without external `lake env lean` + `#print axioms` + human statement review (`F2`), raw `CellGemma` cannot flow downstream without a validation guard (`F3`), held-out splits never enter training (`F6`), synthetic `cpu_fallback` scores never enter `AureliaDB` (`F7`), and clinical outputs are strictly forbidden (`F5`).
+> **Firewall summary.** `JEPA-Gene` (Plan A · `C2-DNA`, biological DNA/epigenetic sequence model) is strictly separated from `JEPA-BioLM` (Plan C · `agent_tool`, Python bioinformatics code model): `JEPA-BioLM` cannot predict biology or feed `JEPA-Gene`/`CellGemma` (`F1`), raw `JEPA-Gene` cannot flow downstream without Guard `F3b` beating plain `GC/CpG/k-mer` on held-out chromosomes (weight `0` allowed), `JEPA-LeanLM` never certifies Tier A without external `lake env lean` + `#print axioms` + human statement review (`F2`), raw `CellGemma` requires Guard `F3`, held-out splits never enter training (`F6`), synthetic `cpu_fallback` scores never enter `AureliaDB` (`F7`), and clinical outputs are strictly forbidden (`F5`).
 
-| Component | Plane / Layer | Role | Audited state on 2026-12-22 |
+| Component | Plane / Layer | Role | Audited state on 2026-12-26 |
 |---|---|---|---|
+| **JEPA-Gene** | A · `C2-DNA` | Biological DNA/epigenetic sequence model grounded in Apache-2.0 `JEPA-DNA` (`arXiv:2602.17162v4`) | Phase `G0` done: CPU scaffold ([`sim/jepa_gene_scaffold.py`](sim/jepa_gene_scaffold.py), `12/12`), Guard `F3b`, pre-reg [`NBI-DNA-1`](protocol/PREREG-NBI-DNA-1-JEPA-GENE-EPIGENETIC-MEMORY.md) (`< 500 MiB` FP16 on `chr20–22` vs `GC/CpG/k-mer` & ungrounded backbone; clinical variants excluded), and `15` uncompiled Lean invariants ([`lean/JepaGeneInvariants.lean`](lean/JepaGeneInvariants.lean), Tier X). Phase `G1` pending T4/CPU run. |
 | **CellGemma** | A · `C2` (`C3` latent) | Knockdown prior & latent space (`google/cellgemma-e4b`, 16-bit T4, not trained here) | PASS on likely-seen lines (`K562` `+0.0067`, `Jurkat` `+0.0086`, G4 5-vs-3 `+0.0012`); **FAIL** on primary `CD4+` (`−0.0069`), `iPSC` (`−0.0093`, 3-ctx `−0.0358`, guard `= 0`); latent probe `+0.046` below text `0.094`. |
 | **OrgaCell** | A · `C3`–`C4` | Spatial bridge & discrete topology (`orgacell/`, `A2`, Ricci, `O(d)` sheaf, Hodge) | Measured signatures pass (`HepG2` liver `p = 0.015`); CellGemma-predicted signatures show **no signal** (thymus `p = 0.975`, liver `p = 0.25`); `D234` breast **FAIL** (`0.000`, `p = 1.0`). |
 | **OrgaGemma** | A · `C2`–`C3` | Organ / metastatic-site tropism (`orgagemma/`, MSK-MET holdout `n = 4,675`) | `v3` **FAIL** (`+0.003`); `v4` **PASS** (`+0.042`); `v5` **PASS** (`+0.029`, median `26.7%` random-panel share in `D235`). |
-| **OncoGraph** | B · `C3` | Ontology evidence graph (`ontology/`, `lean/OncoDSL/`, `R1`–`R3`, strict rollup) | `546` concepts, `92` cohorts, `68` claims, `59` external results, `1,447` edges, `0` leak errors (**Loops 1–16** merged through `PR #504`; **AureliaDB** `356` experiments / `2,563` edges). |
-| **JEPA-BioLM** | C · `agent_tool` | Bioinformatics Python code model (`HiveMind`, `Qwen2.5-Coder-7B` 4-bit LoRA) | Start `85.48`; B1 `78.30` (**FAIL**, unpromoted); B2 `85.73` (`5` seeds, **FAIL / `NOT_MET`** vs `>= 89`, unpromoted); **B3** realistic prereg (`PR #498`) + 36-algorithm bank (`212` length-balanced DPO pairs, `PR #500`) staged. |
+| **OncoGraph** | B · `C3` | Ontology evidence graph (`ontology/`, `lean/OncoDSL/`, `R1`–`R3`, strict rollup) | `569` concepts, `99` cohorts, `76` claims, `65` external results, `1,577` edges, `0` leak errors (**Loops 1–20** merged on `main`, **Loop 21** open in `PR #539`; **AureliaDB** `360` experiments / `2,575` edges). |
+| **JEPA-BioLM** | C · `agent_tool` | Bioinformatics Python code model (`HiveMind`, `Qwen2.5-Coder-7B` 4-bit LoRA) | Start `85.48`; B1 `78.30` (**FAIL**, unpromoted); B2 `85.73` (`5` seeds, **FAIL / `NOT_MET`** vs `>= 89`, unpromoted); `HiveMind` `DPO v4` (`2026-12-23`) `3/3` Bio seeds `MET`; **B3** 36-algorithm bank (`212` DPO pairs) staged; Axe 1 (`VICReg` + `diversity_loss` + `SGDM` + `LeJEPA`) prepared for `JEPA-X²`. |
 | **JEPA-LeanLM** | C · `agent_tool` | Lean 4 tactic proposer & trap ranker (`HiveMind`, `1.54B`/`7.6B`, CPU `0 MiB` VRAM) | Trap v3 AUROC `0.638` (`tactic_reverse` `0.493`, chance); MiniF2F `pass@1` `12.5%` (`6/48`); bridge shipped ([`sim/jepa_leanlm_bridge.py`](sim/jepa_leanlm_bridge.py)), 168-task split published & `41`-task `test_ext` CPU benchmark pre-registered ([`JEPA-LEANLM-ONCOLOGY-BENCH-PREREG.md`](protocol/JEPA-LEANLM-ONCOLOGY-BENCH-PREREG.md)). |
 
-**Integrated substrates & control suites (updated 2026-12-22, see §10 of NBI spec):**
-- **Lean 4 base** (`lean/`, Plane B · `C5`): `22` files (`361` thms, `0 sorry`). Across `21` `results/lean_gate_*.txt` logs, **`10/19`** original files have SHA-256-matched `ESTABLISHED` producer+examiner logs; `VerdictArithmetic.lean` awaits `v7` re-gate; **`3` new December 2026 modules** (`lean/BioAlgorithms.lean` `33` thms, `lean/AlcoholCancerModel.lean` `19` thms, `lean/ExposomeCancerModel.lean` `20` thms) pass `100%` of Python numerical oracles but are **uncompiled on this CPU VM** (Tier X until external `lake env lean` + `#print axioms`).
+**Integrated substrates & control suites (updated 2026-12-26, see §§10–11 of NBI spec):**
+- **Lean 4 base** (`lean/`, Plane B · `C5`): `23` files (`376` thms, `0 sorry`). Across `21` `results/lean_gate_*.txt` logs, **`10/19`** original files have SHA-256-matched `ESTABLISHED` producer+examiner logs; `VerdictArithmetic.lean` awaits `v7` re-gate; **`4` December 2026 modules** (`BioAlgorithms.lean` `33`, `AlcoholCancerModel.lean` `19`, `ExposomeCancerModel.lean` `20`, `JepaGeneInvariants.lean` `15` thms) are **uncompiled on this CPU VM** (Tier X until external `lake env lean` + `#print axioms`).
 - **CVODE solver & exact checkers** (`numerics/`, `sim/{witness_check,enclosure,solver_error}.py`, Plane A · `C4`): external `rusty-sundials @ 122b6e8` checkout absent locally; recorded `switch_dynamics_20261212b_log.txt` passes `4/4` Lean-backed runtime checks at `rtol = 1e-10`; live `witness_check.py` `5/5` (`1` pos + `4` neg); live `solver_error.py` max error/tol `7.824` (`< 10`, Tier C prose lemma); recorded `enclosure_log.txt` `6/6` (`3` pos + `3` neg, `1,822 s`, Tier C).
 - **Domain layers** (`layers/`, `L1`–`L6` + `intake`, Plane B · distinct from epistemic `C0`–`C6` and planes `A`/`B`/`C`): `261` slots (`126` `DESIGNED`, `132` `PRIOR`, `3` `FITTED`, **`0` validated**); L1 `GATE.md` **`0/19` `TESTED-PASS`** (`6` `TESTED-FAIL`, `1` `TESTED-INCONCLUSIVE`, `12` `UNTESTED`). Live controls pass (`validate`, `extra_lint` `14/14`, `layers_schema_check` `17` valid + `101` invalid / `664/672` mutants killed, `layers_intake_validate` `ACCEPTED`, `layers_citation_audit` `802/802` PMIDs with `1` retracted `PMID:35912147` already flagged & excluded).
-- **Updated Books, Vision Papers & Zenodo (`v2.6.0`, 2026-12-22)**: Student Books 1 & 2 (EN/FR) and Vision Papers (EN/FR) updated through **Loops 1–16** (cross-cohort CRC/pan-cancer immunity, single-cell, Neuroblastoma DNMT1i+STING `GSE316865`, protein frustration null, NSCLC Pembrolizumab±Vorinostat RCT `GSE343570`, Alcohol HNSCC `n = 347` + 3-cohort 450K methylation/OPSCC synergy `n = 409`, and NHANES 2005–2014 multi-factor exposome audit `n = 24,359`). **Zenodo Version 6 DOI**: [`10.5281/zenodo.25517575`](https://doi.org/10.5281/zenodo.25517575) (Concept DOI: `10.5281/zenodo.24307466`).
+- **Updated Founding & Vision Papers, Books & Zenodo (`v2.8.0`, 2026-12-26)**: Founding Papers ([EN](paper/foundation/en/foundation_en.pdf) · [FR](paper/foundation/fr/foundation_fr.pdf)) and Vision Papers ([EN](paper/vision/en/vision_en.pdf) · [FR](paper/vision/fr/vision_fr.pdf)) updated through **Loops 1–21**, **`JEPA-Gene` (`C2-DNA`)**, and **`JEPA-DNA` (`arXiv:2602.17162v4`) / `HiveMind` (`JEPA-X²` & `LeJEPA`)** convergence (alongside Student Books 1 & 2 EN/FR). **Zenodo Concept DOI**: [`10.5281/zenodo.24307466`](https://doi.org/10.5281/zenodo.24307466) (Version 6 DOI: [`10.5281/zenodo.25517575`](https://doi.org/10.5281/zenodo.25517575); Version 7 publication tracked in `paper/book/ZENODO-DRAFT.json`).
 
-**Five-repository ecosystem & roadmap (`NBI-0` → `NBI-4`):** extends the three-repo loop (`Oncology-Epigenetics`, `OrganonBiosymbolicum`, `Genetic`) with `HiveMind` and `AgoraSwarmHermes` (shared T4 queue `>= 4,300 MiB` free VRAM; CPU-only `JEPA-LeanLM` inference with Cloud Run `min-instances = 0`; explicit Tesla T4 & CPU/Mathlib resource demand declared via `AgoraSwarmHermes` PR `docs/ONCOLOGY_T4_GPU_REQUIREMENTS_2026_12_17.md`). See [`docs/FEUILLE-DE-ROUTE-GLOBALE-2026-12.md`](docs/FEUILLE-DE-ROUTE-GLOBALE-2026-12.md) §7 ([EN](docs/FEUILLE-DE-ROUTE-GLOBALE-2026-12-EN.md)) and [`docs/NBI-ARCHITECTURE-2026-12-EN.md`](docs/NBI-ARCHITECTURE-2026-12-EN.md) §8.
+**Five-repository ecosystem & roadmap (`NBI-0` → `NBI-4`, incl. `NBI-2b`):** extends the three-repo loop (`Oncology-Epigenetics`, `OrganonBiosymbolicum`, `Genetic`) with `HiveMind` and `AgoraSwarmHermes` (shared T4 queue `>= 4,300 MiB` free VRAM; CPU-only `JEPA-LeanLM` inference with Cloud Run `min-instances = 0`; `JEPA-Gene` `< 500 MiB` FP16 + `JEPA-X²` `VICReg`/`LeJEPA` evolution request declared via `AgoraSwarmHermes` PR). See [`docs/FEUILLE-DE-ROUTE-GLOBALE-2026-12.md`](docs/FEUILLE-DE-ROUTE-GLOBALE-2026-12.md) §§7–8 ([EN](docs/FEUILLE-DE-ROUTE-GLOBALE-2026-12-EN.md)) and [`docs/NBI-ARCHITECTURE-2026-12-EN.md`](docs/NBI-ARCHITECTURE-2026-12-EN.md) §§8 & 11.
 
 ---
 
