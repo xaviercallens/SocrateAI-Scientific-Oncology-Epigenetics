@@ -31,6 +31,8 @@ theorem toy_r1_catches : Toy.r1Errors = [("b", "a")] := by decide +kernel
 theorem toy_r1_not_ok : Toy.r1Ok = false := by decide +kernel
 /-- R2: e trains and tests inside P1. -/
 theorem toy_r2 : Toy.sharedTrainTest "e" = ["P1"] := by decide +kernel
+/-- R2 negative control: a uses c1 as discovery only, so no train/test overlap. -/
+theorem toy_r2_negative : Toy.sharedTrainTest "a" = [] := by decide +kernel
 /-- R3: two null claims on one evaluation sample are one unit. -/
 theorem toy_r3 : Toy.evidenceUnits "tnbc" .null = 1 := by decide +kernel
 /-- Generalising to cancer works (breast and lung both supported); TNBC alone does not generalise. -/
