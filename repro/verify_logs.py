@@ -31,11 +31,11 @@ def commands(text):
     return out
 
 
-def strip(text):
+def strip(text: str) -> list[str]:
     return [line.rstrip() for line in text.splitlines() if not TIMING.search(line)]
 
 
-def compare(old, new):
+def compare(old: str, new: str) -> list[str]:
     """-> list of differing lines (empty if the two logs agree once durations are set aside)."""
     return [line for line in difflib.unified_diff(strip(old), strip(new), "committed", "reproduced", lineterm="", n=0)
             if line[:1] in "+-" and line[:3] not in ("+++", "---")]
