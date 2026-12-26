@@ -244,7 +244,14 @@ def rrf_fuse(
     k_rrf: float = 40.0,
     top_k: int = 10,
 ) -> list[dict[str, Any]]:
-    """Reciprocal Rank Fusion combining HNSW cosine similarity + BM25 full-text scores."""
+    """Reciprocal Rank Fusion combining HNSW cosine similarity + BM25 full-text scores.
+
+    A negative ``k_rrf`` or a negative ``top_k`` raises ``ValueError``.
+    """
+    if k_rrf < 0:
+        raise ValueError(f"k_rrf must not be negative, got {k_rrf}")
+    if top_k < 0:
+        raise ValueError(f"top_k must not be negative, got {top_k}")
     v_rank = {doc_id: (i + 1, score) for i, (doc_id, score) in enumerate(vector_hits)}
     f_rank = {doc_id: (i + 1, score) for i, (doc_id, score) in enumerate(fts_hits)}
     all_ids = set(v_rank) | set(f_rank)
