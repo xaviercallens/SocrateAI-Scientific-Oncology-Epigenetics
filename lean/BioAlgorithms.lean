@@ -50,7 +50,7 @@ namespace SocrateBio.Algorithms
 -- ============================================================================
 
 /-- Argument `1 - (4/3) p` inside the Jukes-Cantor (JC69) logarithm. -/
-def jc69Arg (p : ℝ) : ℝ := 1 - (4 / 3) * p
+noncomputable def jc69Arg (p : ℝ) : ℝ := 1 - (4 / 3) * p
 
 /-- For nonsaturated mismatch proportion `p < 3/4`, the JC69 log argument is strictly positive. -/
 theorem jc69_arg_pos (p : ℝ) (hp : p < 3 / 4) : 0 < jc69Arg p := by
@@ -104,10 +104,10 @@ theorem wahlund_het_deficit_nonneg (p1 p2 : ℝ) :
   linarith
 
 /-- Pooled biallelic allele frequency across two equal-weight subpopulations. -/
-def pBar (p1 p2 : ℝ) : ℝ := (p1 + p2) / 2
+noncomputable def pBar (p1 p2 : ℝ) : ℝ := (p1 + p2) / 2
 
 /-- Wright's two-subpopulation biallelic fixation index `F_ST`. -/
-def wrightFst (p1 p2 : ℝ) : ℝ :=
+noncomputable def wrightFst (p1 p2 : ℝ) : ℝ :=
   (p1 - p2) ^ 2 / (4 * pBar p1 p2 * (1 - pBar p1 p2))
 
 /-- Wright's `F_ST` is non-negative whenever the pooled locus is polymorphic (`0 < pBar < 1`). -/
@@ -160,7 +160,7 @@ theorem wright_fst_eq_zero_iff (p1 p2 : ℝ) (h0 : 0 < pBar p1 p2) (h1 : pBar p1
     ring
 
 /-- Squared correlation `r^2` of two-locus haplotype linkage disequilibrium. -/
-def ldRSq (p11 p10 p01 p00 : ℝ) : ℝ :=
+noncomputable def ldRSq (p11 p10 p01 p00 : ℝ) : ℝ :=
   (p11 * p00 - p10 * p01) ^ 2 /
     ((p11 + p10) * (p01 + p00) * (p11 + p01) * (p10 + p00))
 
@@ -204,7 +204,7 @@ theorem ld_zero_of_independent (p11 p10 p01 p00 : ℝ) (hind : p11 * p00 = p10 *
 -- ============================================================================
 
 /-- Single Kaplan-Meier multiplicative survival update `S * (1 - d / n)`. -/
-def kmStep (s d n : ℝ) : ℝ := s * (1 - d / n)
+noncomputable def kmStep (s d n : ℝ) : ℝ := s * (1 - d / n)
 
 /-- A Kaplan-Meier survival step remains non-negative when `0 ≤ d ≤ n` and `n > 0`, `s ≥ 0`. -/
 theorem km_step_nonneg (s d n : ℝ) (hs : 0 ≤ s) (hdn : d ≤ n) (hn : 0 < n) :
@@ -222,7 +222,7 @@ theorem km_step_le_prev (s d n : ℝ) (hs : 0 ≤ s) (hd : 0 ≤ d) (hn : 0 < n)
   linarith
 
 /-- Unclamped Cancer Cell Fraction (CCF) under diploid normal contamination (`CN_normal = 2`). -/
-def ccfRaw (vaf purity cn mult : ℝ) : ℝ :=
+noncomputable def ccfRaw (vaf purity cn mult : ℝ) : ℝ :=
   vaf * (purity * cn + 2 * (1 - purity)) / (purity * mult)
 
 /-- Unclamped CCF is non-negative for valid non-negative VAF, purity in `(0, 1]`, and positive CN/multiplicity. -/
@@ -299,7 +299,7 @@ theorem bliss_ge_left (ea eb : ℝ) (ha1 : ea ≤ 1) (hb0 : 0 ≤ eb) :
 -- ============================================================================
 
 /-- Illumina array DNA methylation Beta-value `m / (m + u + offset)`. -/
-def methBeta (m u offset : ℝ) : ℝ := m / (m + u + offset)
+noncomputable def methBeta (m u offset : ℝ) : ℝ := m / (m + u + offset)
 
 /-- Methylation Beta-value is non-negative for non-negative intensities and positive offset. -/
 theorem beta_nonneg (m u offset : ℝ) (hm : 0 ≤ m) (hu : 0 ≤ u) (ho : 0 < offset) :
@@ -327,7 +327,7 @@ theorem beta_mono_meth (m1 m2 u offset : ℝ)
   linarith
 
 /-- Gardiner-Garden & Frommer CpG observed-over-expected ratio `(nCG * L) / (nC * nG)`. -/
-def cpgObsExp (nCG nC nG L : ℝ) : ℝ := (nCG * L) / (nC * nG)
+noncomputable def cpgObsExp (nCG nC nG L : ℝ) : ℝ := (nCG * L) / (nC * nG)
 
 /-- CpG observed-over-expected ratio is non-negative for non-negative counts and positive `nC, nG`. -/
 theorem cpg_oe_nonneg (nCG nC nG L : ℝ) (hcg : 0 ≤ nCG) (hL : 0 ≤ L) (hc : 0 < nC) (hg : 0 < nG) :
@@ -380,7 +380,7 @@ theorem dodd_inward_a (kw ke kn u m : ℝ) (hkw : 0 ≤ kw) (hke : 0 ≤ ke) (hk
 -- ============================================================================
 
 /-- Harmonic F1 score `2 * p * r / (p + r)`. -/
-def f1Score (p r : ℝ) : ℝ := 2 * p * r / (p + r)
+noncomputable def f1Score (p r : ℝ) : ℝ := 2 * p * r / (p + r)
 
 /-- The F1 score never exceeds the arithmetic mean `(p + r) / 2` for positive `p + r`. -/
 theorem f1_le_arith_mean (p r : ℝ) (hpos : 0 < p + r) :
@@ -392,7 +392,7 @@ theorem f1_le_arith_mean (p r : ℝ) (hpos : 0 < p + r) :
   linarith
 
 /-- Phipson & Smyth (2010) exact permutation p-value `(b + 1) / (m + 1)`. -/
-def phipsonSmythP (b m : ℝ) : ℝ := (b + 1) / (m + 1)
+noncomputable def phipsonSmythP (b m : ℝ) : ℝ := (b + 1) / (m + 1)
 
 /-- Exact permutation p-value is strictly bounded below by `1 / (m + 1)` and above by `1`. -/
 theorem phipson_smyth_pos_floor (b m : ℝ) (hb0 : 0 ≤ b) (hbm : b ≤ m) (hm : 0 ≤ m) :
@@ -404,7 +404,7 @@ theorem phipson_smyth_pos_floor (b m : ℝ) (hb0 : 0 ≤ b) (hbm : b ≤ m) (hm 
   · exact (div_le_one hden).mpr (by linarith)
 
 /-- Cochran heterogeneity fraction `(Q - df) / Q` when `Q > df > 0`. -/
-def cochranI2 (q df : ℝ) : ℝ := (q - df) / q
+noncomputable def cochranI2 (q df : ℝ) : ℝ := (q - df) / q
 
 /-- When `0 < df ≤ Q`, Cochran's `I^2 = (Q - df) / Q` lies strictly below `1` and is non-negative. -/
 theorem cochran_i2_in_unit_interval (q df : ℝ) (hdf : 0 < df) (hq : df ≤ q) :
