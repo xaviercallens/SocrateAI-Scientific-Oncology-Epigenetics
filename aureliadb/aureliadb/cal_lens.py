@@ -86,7 +86,6 @@ def random_effects_meta(effects: list[float], ses: list[float]) -> dict[str, Any
     w_fe = 1.0 / v
     mu_fe = float(np.sum(w_fe * y) / np.sum(w_fe))
     q_stat = float(np.sum(w_fe * (y - mu_fe) ** 2))
-    df = max(k - 1, 1)
     c_denom = float(np.sum(w_fe) - np.sum(w_fe ** 2) / np.sum(w_fe))
     tau2 = max(0.0, (q_stat - (k - 1)) / c_denom) if k > 1 and c_denom > 0 else 0.0
     w_re = 1.0 / (v + tau2)
