@@ -1,0 +1,9 @@
+# Improvement ledger of the review loop (written by a language model, not human-checked). Step 5b of .claude/skills/verify-merge-round/SKILL.md.
+# Columns: id|round|failure class|evidence|change|kind|status|check-by|outcome
+# status: proposed (in an owner-review feedback PR) | adopted (merged) | watch | ineffective | reverted. outcome: held | ineffective | reverted | open.
+# A change never alters a verdict and never loosens a registered rule after a result.
+IM-01|REV-2026-12-13-06|threshold unreachable by construction|#454 R1 (noise ceiling r 0.39 against a 0.50 threshold)|instruction 16-13 and LL-44: planted signal or ceiling check before registering|instruction|adopted|REV-2026-12-14-04|held (5 of 5 later replays ran the check: #467 #468 #469 #470 #471)
+IM-02|REV-2026-12-13-09|control with no ceiling check|#470 R6a (random panels transfer below chance, mean AUC 0.41)|instruction 19-14 and LL-45: state perfect and null outcome of each control|instruction|adopted|REV-2026-12-14-04|open
+IM-03|REV-2026-12-13-09|verdict word never asserted in the self-test|#469 R3 (script always printed NOT CONFIRMED; disclosed after the run)|instruction 19-15; proposed check in sim/writer_selfcheck.py: each claim id in the pre-registration must appear in an assertion of --selftest|check|proposed|REV-2026-12-14-04|open
+IM-04|REV-2026-12-14-04|private string in a committed log|#465 (traceback with host path and account name, found by reading the diff, not by the self-check)|LL-46; proposed check in sim/writer_selfcheck.py: scan every added file (logs, JSON) for host paths, account names and mail addresses|check|proposed|REV-2026-12-14-06|open
+IM-05|REV-2026-12-14-04|idle rounds produce only feedback PRs|rounds REV-2026-12-13-10, -11 and REV-2026-12-14-01..03 (no package, no new commit)|owner decision: idle rounds add no new feedback PR (comment on the open one) and recommend stopping the loop|skill|watch|REV-2026-12-14-06|open
