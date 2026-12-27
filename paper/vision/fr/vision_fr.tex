@@ -12,11 +12,11 @@
 \large Coupler géométrie, topologie, modèles neuronaux, calcul sur GPU,\\ solveurs, graphes et ontologies,\\
 avec des résultats positifs et négatifs sur le cancer et l'épigénétique}
 \author{SocrateAI Lab (association indépendante à but non lucratif, France)\thanks{Le brouillon du
-13 décembre 2026 a été produit par des modèles de langage (Claude) et la mise à jour du 22 décembre
-2026 par des agents IA (Antigravity / Gemini et Claude), sous la direction du responsable du
+13 décembre 2026 a été produit par des modèles de langage (Claude) et les mises à jour des 22--26
+décembre 2026 par des agents IA (Antigravity / Gemini et Claude), sous la direction du responsable du
 laboratoire. Ils n'ont pas été évalués par des pairs et aucun humain n'a vérifié cet article. La liste
 des auteurs sera fixée par le responsable avant toute publication.}}
-\date{Brouillon du 22 décembre 2026 (mis à jour du 13 décembre 2026)}
+\date{Brouillon du 26 décembre 2026 (mis à jour des 13 et 22 décembre 2026)}
 
 \begin{document}
 \maketitle
@@ -674,15 +674,16 @@ distribution d'une base qui ignore le gène perturbé. L'article n'affirmait pas
   dans les fichiers de faits.
 \end{itemize}
 
-\subsection*{Suite de décembre 2026 : boucles 1--16, architecture NBI et audits d'exposome}
+\subsection*{Suite de décembre 2026 : boucles 1--21, architecture NBI, exposome et \texttt{JEPA-Gene}}
 
-Entre le 15 et le 22 décembre 2026, seize boucles d'audit pré-enregistrées (\emph{Loops 1--16}) ont
-étendu le programme de rejeu vers le transfert inter-cohortes, la cellule unique, les essais
-épigénétiques randomisés, l'alcool en oncologie ORL et méthylation sanguine, ainsi qu'un audit
-simultané de l'exposome dans NHANES, intégrés dans une architecture neuro-bio-informatique (NBI)
-à trois plans (\texttt{CellGemma}/\allowbreak\texttt{OrgaCell}/\allowbreak\texttt{OrgaGemma}
+Entre le 15 et le 26 décembre 2026, vingt-et-une boucles d'audit pré-enregistrées (\emph{Boucles 1--20}
+fusionnées sur \texttt{main} ; \emph{Boucle 21} ouverte dans \texttt{PR \#539}) ont étendu le programme
+de rejeu vers le transfert inter-cohortes, la cellule unique, les essais épigénétiques randomisés,
+les biopsies liquides \texttt{cfRNA}/\texttt{cfEpigenome}, l'alcool/exposome, et une architecture
+neuro-bio-informatique (NBI) à sept composants
+(\texttt{JEPA-Gene}/\allowbreak\texttt{CellGemma}/\allowbreak\texttt{OrgaCell}/\allowbreak\texttt{OrgaGemma}
 $\cdot$ \texttt{OncoGraph}/\allowbreak\texttt{AureliaDB}/\allowbreak\texttt{Lean 4} $\cdot$
-\texttt{JEPA-BioLM}/\allowbreak\texttt{JEPA-LeanLM} ; voir \f{docs/NBI-ARCHITECTURE-2026-12-EN.md}).
+\texttt{JEPA-BioLM}/\allowbreak\texttt{JEPA-LeanLM} ; voir \f{docs/NBI-ARCHITECTURE-2026-12.md}).
 
 {\small
 \begin{tabularx}{\textwidth}{@{}L{2.8cm}L{3.7cm}YL{2.6cm}@{}}
@@ -711,9 +712,19 @@ Boucle 16 (Exposome NHANES) & CDC NHANES 2005--2014 ($n=24\,359$ ; M2 $n=14\,437
   Cadmium sanguin ($\text{HR}=1{,}451$, $p=6{,}66\times 10^{-5}$) et cotinine ($1{,}359$,
   $p=0{,}0032$) résistent ; dépression \texttt{PHQ-9} s'effondre ($0{,}991$, répliquant
   \cite{vantuijl2023}) ; bas revenu ($1{,}431$) concentre les risques & Mixte ($2/10$)\\
-BioLM B2/B3 \& Lean 4 & T4 GPU B2 ($5$ graines) + banque B3 36 algos + 3 modules Lean &
-  BioLM B2 échoue au seuil $\ge 89$ ($85{,}73$, non promu) ; B3 ajoute $212$ paires DPO
-  équilibrées ; $72$ nouveaux théorèmes Lean (oracle $100\,\%$, non compilés sur VM CPU) & B2 Échec ; B3/Lean prêts\\
+Boucles 17--19 (PARPi, CAR-T, Vaccin) & \texttt{GSE341672} TNBC ; \texttt{GSE325315} ($3$ cohortes cfRNA) ;
+  \texttt{GSE350364} ($468\,930$ cellules scRNA) \cite{koh2026,loy2026,sievers2026} &
+  Transfert sans réajustement \texttt{TLS\_CXCL13\_6} TNBC$\to$CAR-T plasma (AUC $0{,}714$) ; profondeur
+  cfRNA confond NR$>$R (AUC $0{,}697$) ; \texttt{MHCI\_APM\_6} épithélial pur monte chez $14/15$ pts
+  vaccin+pembro ($+0{,}616$, DiD $+0{,}763$) & Mixte / Confirmé\\
+Boucles 20--21 (SCLC cfEpigenome \& HDACi) & \texttt{GSE324850} ($46$ pts + souris + scRNA) \cite{vasseur2026} ;
+  \texttt{GSE330106} ($144$ libs, \texttt{PR \#539}) \cite{pitts2026} &
+  APEX \texttt{DLL3} initial prédit la clairance TFx J15 au-delà du TFx seul ($r_{\text{part}}=+0{,}480$,
+  AUC $0{,}839$ vs $0{,}652$) ; audit 4-HDACi Boucle 21 donne $0/8$ signal scientifique ($H_{10}$ QC OK) & L20 Mixte ($6/10$) ; L21 Nul ($0/8$)\\
+\texttt{JEPA-BioLM} \& \texttt{JEPA-Gene} & HiveMind T4/WDDM (\texttt{JEPA-X$^2$}) + \texttt{NBI-DNA-1}
+  (\texttt{JEPA-DNA} \cite{larey2026}) &
+  BioLM B2 échoue $\ge 89$ ($85{,}73$) ; DPO v4 $3/3$ graines Bio MET ; \texttt{JEPA-Gene} (Plan~A \texttt{C2-DNA}) :
+  socle CPU ($12/12$), garde \texttt{F3b}, pré-enregistrement \texttt{NBI-DNA-1} et $15$ théorèmes Lean non compilés & Prêt (\texttt{G0} fait ; \texttt{G1} T4)\\
 \bottomrule
 \end{tabularx}}
 
@@ -732,17 +743,21 @@ est une \emph{reproduction}.
 
 \emph{AureliaDB} est une base d'expériences stockée dans des fichiers ouverts et interrogée avec
 DuckDB \cite{duckdb}. Au relevé du 13 décembre 2026 tracé sur la figure~\ref{fig:balance}, elle
-contenait 326 expériences (248 de sa première version et 78 lignes ultérieures). Au 22 décembre 2026
-(après les boucles 1--16), \emph{AureliaDB} contient \textbf{356 expériences} et \textbf{2\,563
-arêtes}, \emph{OncoGraph} relie \textbf{546 concepts}, \textbf{92 cohortes}, \textbf{68 affirmations},
-\textbf{59 résultats externes} et \textbf{1\,447 arêtes} ($0$ erreur de validation), et le registre
-\texttt{CLAIMS.psv} compte \textbf{132 lignes} (10 niveau~A, 99 niveau~C, 5 niveau~L, 18 niveau~X).
+contenait 326 expériences (248 de sa première version et 78 lignes ultérieures). Au 26 décembre 2026
+(après les boucles 1--20 et l'intégration \texttt{JEPA-Gene}), \emph{AureliaDB} contient \textbf{360
+expériences} et \textbf{2\,575 arêtes}, \emph{OncoGraph} relie \textbf{569 concepts}, \textbf{99
+cohortes}, \textbf{76 affirmations}, \textbf{65 résultats externes} et \textbf{1\,577 arêtes} ($0$
+erreur de validation), \texttt{lean/} compte \textbf{23 fichiers} (\textbf{376} déclarations
+\texttt{theorem}, $0$ \texttt{sorry}, $4$ brouillons de décembre 2026 non compilés sur VM CPU),
+\texttt{NBI-BENCH-REGISTRY.psv} compte \textbf{49 cases} ($46$ empreintes SHA-256 vérifiées), et le
+registre \texttt{CLAIMS.psv} compte \textbf{132 lignes} (10 niveau~A, 99 niveau~C, 5 niveau~L, 18
+niveau~X).
 
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\textwidth]{fig5_outcome_balance_fr.pdf}
-\caption{Classe d'issue des 326 expériences de la base au relevé du 13 décembre 2026 (portée à 356
-expériences au 22 décembre 2026). Chaque étiquette donne le total du relevé, puis (première version +
+\caption{Classe d'issue des 326 expériences de la base au relevé du 13 décembre 2026 (portée à 360
+expériences au 26 décembre 2026). Chaque étiquette donne le total du relevé, puis (première version +
 lignes ultérieures). Source : \protect\path{aureliadb/data/parquet/experiments.parquet}, vérifiée
 contre \protect\path{aureliadb/data/manifest.json}.}
 \label{fig:balance}
@@ -892,12 +907,34 @@ enregistrable} ; la piste est consignée comme non concluante, ni confirmée ni 
 \researchonly{Recherche uniquement ; rien ici ne dit si quiconque doit prendre ou arrêter un
 médicament.}
 
+\textbf{Piste 11 (ajoutée le 26 décembre 2026). Ancrage ADN/épigénétique (\texttt{JEPA-Gene}, \texttt{C2-DNA}) et convergence \texttt{JEPA-X$^2$}/\texttt{LeJEPA}.}
+\emph{En main :} un socle CPU pur (\f{sim/jepa_gene_scaffold.py}, $12/12$ contrôles réussis :
+\texttt{VICReg} déterministe, perte \texttt{diversity\_loss} cosinus par paires à borne exacte
+$-1/(B-1)$, \texttt{RankMe}, mélange eulérien préservant les dinucléotides, masquage d'intervalles
+programmé, contrôle anti-fuite chromosomique et garde \texttt{F3b}), $15$ invariants algébriques
+Lean~4 non compilés (\f{lean/JepaGeneInvariants.lean}, $0$ \texttt{sorry}, palier~X), et le
+pré-enregistrement \f{protocol/PREREG-NBI-DNA-1-JEPA-GENE-EPIGENETIC-MEMORY.md} adossé aux poids
+Apache-2.0 \texttt{JEPA-DNA} \cite{larey2026}.
+\emph{Prochain test enregistré :} évaluation à embeddings gelés ($<500$\,MiB VRAM FP16 sur T4 ou CPU)
+de \texttt{NV-JEPA-DNA-NTv3}/\texttt{DNABERT2} sur chromosomes tenus à l'écart \texttt{chr20--22} face
+aux trois rivaux obligatoires : base simple \texttt{GC + CpG O/E + k-mers} ($k=1..4$), backbone brut
+non-JEPA et séquences mélangées en préservant les dinucléotides ; en parallèle dans \texttt{HiveMind}
+(Plan~C, strictement séparé par \texttt{F1}), transfert de \texttt{VICReg}, \texttt{diversity\_loss},
+\texttt{SGDM} et \texttt{LeJEPA} pour débloquer \texttt{E17\_good\_views} et \texttt{RankMe > 20}.
+\emph{Ce qui la réfuterait :} \texttt{JEPA-Gene} ne dépassant pas la base \texttt{GC/CpG/k-mer} d'au
+moins $+0{,}030$ d'AUROC sur \texttt{chr20--22} (la garde \texttt{F3b} impose alors un poids nul et
+consigne un échec honnête) ; le scoring \emph{zero-shot} de variants cliniques (\texttt{ClinVar},
+\texttt{BRCA1}) est explicitement exclu.
+\researchonly{Recherche uniquement ; aucune revendication clinique ou diagnostique (pare-feu \texttt{F5}).}
+
 \textbf{Une chaîne à construire.} Les pistes se rejoignent dans une chaîne qui n'existe pas encore.
-Une coupe de tissu montre une région où des cellules perdent leur identité (C0). Un modèle de cellule
-propose quels gènes éteints pourraient produire ce profil (C2). Le graphe de co-mutations dit si ces
-gènes forment un pont (C3). Le solveur simule si une petite perte d'efficacité d'écriture fait
-basculer la région (C4). Lean garantit les seuils utilisés (C5). Le verdict compare l'ensemble au
-hasard et le range (C6). Chaque maillon peut échouer, et doit pouvoir échouer.
+Une coupe de tissu montre une région où des cellules perdent leur identité (C0). Un modèle de
+séquence ADN/épigénétique (\texttt{JEPA-Gene}, \texttt{C2-DNA}, sous garde \texttt{F3b}) et un modèle
+de cellule (\texttt{CellGemma}, \texttt{C2}, sous garde \texttt{F3}) proposent quels loci régulateurs
+et quels gènes éteints pourraient produire ce profil. Le graphe de co-mutations dit si ces gènes
+forment un pont (C3). Le solveur simule si une petite perte d'efficacité d'écriture fait basculer la
+région (C4). Lean garantit les seuils utilisés (C5). Le verdict compare l'ensemble au hasard et le
+range (C6). Chaque maillon peut échouer, et doit pouvoir échouer.
 
 % ---------------------------------------------------------------------------
 \section{Limites}\label{sec:limits}
@@ -1088,6 +1125,21 @@ contient aucun conseil médical.
 \bibitem{vantuijl2023} van Tuijl LA, Basten M, Pan KY, et al. Depression, anxiety, and the risk of
   cancer: an individual participant data meta-analysis. \emph{Cancer} 2023;129(20):3287--3299.
   PMID 37545248.
+\bibitem{koh2026} Koh J, Im SA, et al. Olaparib plus durvalumab window-of-opportunity trial in
+  triple-negative breast cancer (MEDIOLA-WOO). 2026. Données : GEO \texttt{GSE341672}.
+\bibitem{loy2026} Loy CJ, Agun P, et al. Pre-treatment plasma cell-free RNA tumour microenvironment
+  archetypes and anti-CD19 CAR-T response in large B-cell lymphoma. 2026. Données : GEO \texttt{GSE325315}.
+\bibitem{sievers2026} Sievers C, Allen CT, et al. PRGN-2009 HPV therapeutic vaccine with or without
+  single-dose pembrolizumab in newly diagnosed p16+ oropharyngeal carcinoma. 2026. Données : GEO
+  \texttt{GSE350364}.
+\bibitem{vasseur2026} Vasseur D, Saito M, et al. Transcription factor subtype governs response and
+  resistance to DLL3-directed T cell engagement in small cell lung cancer. \emph{Cancer Cell} 2026.
+  doi:10.1016/j.ccell.2026.10.015. PMID 43072366. Données : GEO \texttt{GSE324850}.
+\bibitem{pitts2026} Pitts S, Celades M, Schlom J, Donahue RN. Comparative four-HDAC inhibitor
+  transcriptomic profiling in tumour and immune cells. \emph{Mol Oncol} 2026. Données : GEO \texttt{GSE330106}.
+\bibitem{larey2026} Larey A, et al. JEPA-DNA: Grounding genomic foundation models through
+  joint-embedding predictive architectures. \emph{arXiv preprint} 2026 ; arXiv:2602.17162v4.
+  doi:10.48550/arXiv.2602.17162. Code : \texttt{NVIDIA-BioNeMo/JEPA-DNA} (Apache-2.0).
 \end{thebibliography}
 
 \end{document}

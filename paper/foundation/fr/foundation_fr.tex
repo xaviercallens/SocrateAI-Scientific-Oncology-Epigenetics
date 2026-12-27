@@ -29,8 +29,8 @@
 \large Méthode, six couches de modèles et bilan complet des résultats,\\
 y compris les résultats négatifs}
 \author{Programme SocrateAI Scientific Oncology and Epigenetics\\
-\small Direction : X.~Callens. Texte, code et lecture de la littérature : un modèle de langage (Claude, Anthropic).}
-\date{Version de travail du 3 décembre 2026 \quad (état du dépôt \code{6d79eb4}, après l'étiquette \code{v1.8.1})}
+\small Direction : X.~Callens. Texte initial du 3 déc. : Claude (Anthropic) ; addendum du 26 déc. : Antigravity / Gemini.}
+\date{Version de travail du 3 décembre 2026 (\code{6d79eb4}, \code{v1.8.1}) avec addendum du 26 décembre 2026}
 
 \begin{document}
 \maketitle
@@ -591,17 +591,71 @@ procédure de test enregistré ;
 (6) une barrière à deux environnements sur le sous-ensemble des modules formels qui énoncent des propriétés de modèle ;
 (7) l'exécution sur GPU de la section~7, après que le porteur a commité son fichier de barrières.
 
+\section{Addendum du 26 décembre 2026 : architecture NBI à trois plans, boucles 1--21 et \code{JEPA-Gene} (\code{C2-DNA})}
+
+\emph{Ajouté le 26 décembre 2026 par un agent IA (Antigravity / Gemini) à la demande du porteur du projet ; le texte
+fondateur du 3 décembre 2026 ci-dessus est conservé intact. \textbf{Non relu par un humain.} Recherche uniquement :
+aucune recommandation clinique, diagnostique, pronostique ou thérapeutique.}
+
+Entre le 4 et le 26 décembre 2026, la fondation en couches a progressé sur quatre axes audités tout en conservant
+intactes les réserves des sections~1 à~9 ($0$ emplacement métier validé sur $261$ ; $0$ ligne de registre relue par
+un humain sur $132$) :
+
+\begin{enumerate}
+\item \textbf{Séparation neuro-bio-informatique (NBI) en trois plans (\code{docs/NBI-ARCHITECTURE-2026-12.md},
+  \code{sim/nbi\_architecture.py}).} Pour éviter toute confusion entre outils d'ingénierie et résultats biologiques,
+  sept composants canoniques sont séparés en trois plans \emph{fail-closed} vérifiés par $26$ contrôles de pare-feu
+  (\code{F1}--\code{F7} et \code{F3b}) :
+  \emph{Plan~A} (modèles biologiques, \code{C2-DNA} et \code{C2}--\code{C4} : \code{JEPA-Gene}, \code{CellGemma},
+  \code{OrgaCell}, \code{OrgaGemma} et socle mécaniste/CVODE) ;
+  \emph{Plan~B} (mémoire symbolique, formelle et verdicts, \code{C0}--\code{C6} : \code{OncoGraph} [$569$ concepts,
+  $99$ cohortes, $76$ affirmations, $65$ résultats externes, $1\,577$ arêtes, $0$ erreur], noyau \code{lean/} [$23$
+  fichiers, $376$ déclarations \code{theorem}, $0$ \code{sorry}, dont $4$ brouillons de décembre 2026 non compilés sur
+  cette VM CPU], $261$ emplacements \code{L1}--\code{L6} et \code{AureliaDB} [$360$ expériences, $2\,575$ arêtes]) ;
+  \emph{Plan~C} (outils non biologiques des agents : \code{JEPA-BioLM} pour le code Python bio-informatique et
+  \code{JEPA-LeanLM} pour les tactiques Lean~4, interdits de prédiction biologique par \code{F1}/\code{F2}).
+\item \textbf{Vingt-et-une boucles empiriques pré-enregistrées (Boucles~1--20 fusionnées sur \code{main} ; Boucle~21
+  ouverte dans \code{PR~\#539}).} Les signaux audités incluent le transfert inter-pays colorectal sans réajustement
+  ($n=727$, $S_{\text{cross}}$ AUROC $0{,}861$--$0{,}905$ ; L2 figé $0{,}891$--$0{,}916$), la survie pan-cancer
+  (\code{LICENSE\_4}, $n=3\,071$, $\text{HR}=0{,}792$), la déconvolution cellule unique retirant $\sim 40\,\%$
+  d'inflation de mélange ($107\,394$ cellules) et confirmant la hausse épithéliale pure de \code{MHCI\_APM\_6} sous
+  vaccin HPV + pembrolizumab ($468\,930$ cellules, Boucle~19), la synergie DNMT1i+STING en neuroblastome ($9/10$,
+  Boucle~11), le cadmium/cotinine sanguins vs l'effondrement de la dépression \code{PHQ-9} dans NHANES ($n=24\,359$,
+  Boucle~16), la prédiction plasmatique APEX \code{DLL3} au-delà du TFx dans le CBPC sous tarlatamab
+  ($r_{\text{part}}=+0{,}480$, Boucle~20, \code{MIXTE 6/10}), ainsi que des résultats nuls honnêtes : frustration
+  protéique ($2/13$, Boucle~12), ajout vorinostat en CBNPC ($2/10$, Boucle~13) et audit 4-HDACi sur $144$
+  bibliothèques ($0/8$ scientifique, Boucle~21 \code{PR~\#539}).
+\item \textbf{Nouvelle couche ADN/épigénétique : \code{JEPA-Gene} (Plan~A $\cdot$ \code{C2-DNA}).} Adossé à Larey
+  et coll.\ (\emph{JEPA-DNA}, \code{arXiv:2602.17162v4}, licence Apache-2.0 \code{NVIDIA-BioNeMo/JEPA-DNA}),
+  \code{JEPA-Gene} ajoute la représentation de séquences ADN/CpG/chromatine, strictement séparée de \code{JEPA-BioLM}
+  (code, Plan~C). Le pré-entraînement continu complet exigeant $49{,}4$--$71{,}8$\,Gio de VRAM, la phase~\code{G0}
+  livre un socle CPU pur (\code{sim/jepa\_gene\_scaffold.py}, $12/12$ contrôles), $15$ invariants algébriques Lean~4
+  non compilés (\code{lean/JepaGeneInvariants.lean}, palier~X) et le pré-enregistrement \code{NBI-DNA-1}
+  (\code{protocol/PREREG-NBI-DNA-1-JEPA-GENE-EPIGENETIC-MEMORY.md}). La phase~\code{G1} évalue les embeddings gelés
+  \code{NV-JEPA-DNA-NTv3}/\code{DNABERT2} ($<500$\,MiB FP16) sur chromosomes tenus à l'écart \code{chr20--22} face
+  aux trois rivaux obligatoires : base simple \code{GC + CpG O/E + k-mers}, backbone brut non-JEPA et mélange
+  préservant les dinucléotides. La garde~\code{F3b} impose un poids nul dès que la base simple n'est pas battue ;
+  le scoring clinique de variants (\code{ClinVar}/\code{BRCA1}) est explicitement exclu.
+\item \textbf{Convergence inter-dépôts avec \code{HiveMind} (\code{JEPA-X$^2$} / \code{LeJEPA}) et
+  \code{AgoraSwarmHermes}.} La branche \code{VICReg} déterministe, la perte \code{diversity\_loss} cosinus à gradient
+  non nul, le démarrage en deux temps (\code{freeze\_encoder\_steps}), l'ablation \code{SGDM} vs \code{AdamW} et la
+  factorielle \code{VICReg} vs \code{LeJEPA} issus de \code{JEPA-DNA} ciblent directement les deux verrous Plan~C de
+  \code{HiveMind} (\code{E17\_good\_views} et \code{M4.2 RankMe > 20}) dans les budgets WDDM $8$\,Go
+  ($\le 6\,656$\,MiB) et T4 partagée ($\ge 4\,300$\,MiB libres), orchestrés par PR dédiée sur \code{AgoraSwarmHermes}.
+\end{enumerate}
+
 \section*{Disponibilité}
-Dépôt : SocrateAI-Scientific-Oncology-Epigenetics, état \code{6d79eb4}. Registre : \code{program/CLAIMS.psv},
-\code{program/VERDICTS.psv}. Pré-enregistrements et amendements : \code{protocol/}. Couches : \code{layers/}. Piste
-parallèle : \code{results/ext\_*}. Les versions antérieures sont archivées sur Zenodo (DOI de concept
-10.5281/zenodo.24307466), marquées comme pré-publication et non évaluées par les pairs. Manuscrits CC BY 4.0 ; code et
-fichiers Lean MIT.
+Dépôt : SocrateAI-Scientific-Oncology-Epigenetics (état initial du 3 décembre \code{6d79eb4} ; addendum du
+26 décembre sur \code{main} post-\code{0423082}). Registres : \code{program/CLAIMS.psv}, \code{program/VERDICTS.psv},
+\code{protocol/NBI-BENCH-REGISTRY.psv}. Pré-enregistrements et amendements : \code{protocol/}. Couches :
+\code{layers/}. Piste parallèle : \code{results/ext\_*}. Archivé sur Zenodo (DOI de concept
+\code{10.5281/zenodo.24307466}), marqué comme pré-publication et non évalué par les pairs. Manuscrits CC BY 4.0 ;
+code et fichiers Lean MIT.
 
 \section*{Usage de l'IA}
-Tous les textes, le code, le criblage et l'extraction de la littérature et les passes de relecture ont été réalisés par
-des modèles de langage (Claude, Anthropic, pour la session principale et les relectures ; le système d'un autre éditeur
-pour les paquets parallèles). Deux instances d'une même famille de modèles ne sont pas deux évaluateurs indépendants. Le
-modèle n'est pas auteur.
+Tous les textes, le code, le criblage, l'extraction de la littérature et les passes de relecture ont été réalisés par
+des modèles de langage (Claude, Anthropic, pour le texte fondateur du 3 décembre et les relectures ; Antigravity /
+Gemini pour la poursuite de décembre et l'addendum du 26 décembre). Deux instances d'IA ne remplacent pas une
+relecture humaine indépendante. Aucun modèle n'est auteur.
 
 \end{document}

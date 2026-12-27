@@ -89,3 +89,16 @@ Sharing rule: a file goes where its statement stays true without the word "cance
 ## 7. Limits of this document
 
 Written by the model that did part of the work: this is not an outside view. Sections 3 to 6 are reasoned bets, not results. The projection assumes that better models and better data will exist and will be accessible to us; neither is guaranteed. The paper replays bear on public datasets, not on patients followed by the laboratory.
+
+---
+
+## 8. Update 2026-12-26: `JEPA-Gene` (`C2-DNA`) Horizon and `JEPA-DNA` / `JEPA-X²` / `LeJEPA` Convergence
+
+*Added 2026-12-26 by a language model (Antigravity / Gemini). **Not human-checked.** Research only.*
+
+Three new falsifiable expectations join Section 5, anchored in `arXiv:2602.17162v4` (`NVIDIA-BioNeMo/JEPA-DNA`, Apache-2.0) and late-December 2026 `HiveMind` receipts:
+
+1. **DNA/Epigenetic sequence layer (`JEPA-Gene`, Plane A · `C2-DNA`, [`protocol/PREREG-NBI-DNA-1-JEPA-GENE-EPIGENETIC-MEMORY.md`](../protocol/PREREG-NBI-DNA-1-JEPA-GENE-EPIGENETIC-MEMORY.md)):** do frozen `NV-JEPA-DNA-NTv3/DNABERT2` embeddings (`< 500 MiB` FP16) beat the plain `GC + CpG O/E + k-mer` baseline by `>= +0.030` AUROC on held-out `chr20–22` **and** beat the exact ungrounded backbone? Otherwise, Guard **`F3b`** forces weight `0` and logs the honest failure.
+2. **Engineering representation health (`HiveMind` Track 1, Plane C):** do deterministic `VICReg` + pairwise cosine `diversity_loss` + `SGDM`/`LeJEPA` unblock `E17_good_views` (`Gwaya2`) and `M4.2 RankMe > 20` inside `<= 6,656 MiB` WDDM (`8 GB`)?
+3. **External human critique:** do the prepared review notes (including the 18-page physician brief and Loops 1–21 author-dialogue files) withstand independent medical and methodological critique?
+

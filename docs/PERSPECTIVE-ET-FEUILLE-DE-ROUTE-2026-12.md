@@ -89,3 +89,16 @@ Règle de partage : un fichier va là où son énoncé reste vrai sans le mot «
 ## 7. Limites de ce document
 
 Écrit par le modèle qui a fait une partie du travail : ce n'est pas un regard extérieur. Les sections 3 à 6 sont des paris raisonnés, pas des résultats. La projection suppose que des modèles et des données meilleurs existeront et nous seront accessibles ; ni l'un ni l'autre n'est garanti. Les rejeux d'articles portent sur des jeux de données publics, pas sur des patients suivis par le laboratoire.
+
+---
+
+## 8. Mise à jour 2026-12-26 : horizon `JEPA-Gene` (`C2-DNA`) et convergence `JEPA-DNA` / `JEPA-X²` / `LeJEPA`
+
+*Ajouté le 2026-12-26 par un modèle de langage (Antigravity / Gemini). **Non relu par un humain.** Recherche uniquement.*
+
+Les attentes réfutables de la section 5 s'enrichissent de trois nouveaux points mesurables, directement ancrés dans `arXiv:2602.17162v4` (`NVIDIA-BioNeMo/JEPA-DNA`, Apache-2.0) et dans les reçus `HiveMind` de fin décembre 2026 :
+
+1. **Séquence ADN / épigénétique (`JEPA-Gene`, Plan A · `C2-DNA`, [`protocol/PREREG-NBI-DNA-1-JEPA-GENE-EPIGENETIC-MEMORY.md`](../protocol/PREREG-NBI-DNA-1-JEPA-GENE-EPIGENETIC-MEMORY.md)) :** des embeddings gelés `NV-JEPA-DNA-NTv3/DNABERT2` (`< 500 MiB` FP16) battent-ils d'au moins `+0,030` d'AUROC sur `chr20–22` la base sans modèle `GC + CpG O/E + k-mers` **et** le backbone brut non-JEPA ? Sinon, la garde **`F3b`** fixe le poids à `0` et l'échec est publié.
+2. **Stabilité des représentations d'ingénierie (`HiveMind` Axe 1, Plan C) :** l'ajout de `VICReg` déterministe + `diversity_loss` cosinus + `SGDM`/`LeJEPA` débloque-t-il `E17_good_views` (`Gwaya2`) et `M4.2 RankMe > 20` sous `<= 6 656 MiB` WDDM (`8 Go`) ?
+3. **Regard humain externe :** les synthèses préparées (dont les `18` pages vulgarisées pour le Dr Maurin et les notes de dialogue externe des Boucles 1–21) franchiront-elles l'épreuve de la relecture par des médecins et des auteurs d'articles ?
+
