@@ -456,6 +456,9 @@ def compute_spectral_ipr(state: OrgaComplexState, n_iter: int = 40) -> float:
     """Compute Inverse Participation Ratio (IPR = sum_i v_i^4) of the top non-trivial
     normalized Laplacian mode via deterministic power iteration (DualScale E0 bridge).
     """
+    if n_iter < 1:
+        raise ValueError("n_iter must be at least 1; no iterations performed for smaller values.")
+
     n = len(state.coords)
     deg = [0.0] * n
     for u, v in state.edges:
