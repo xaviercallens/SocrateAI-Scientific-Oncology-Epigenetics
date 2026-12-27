@@ -15,11 +15,11 @@ def world(n=60000, hidden=1.5, seed=SEED):
     smoker = rng.random(n) < 0.25
     stop = np.where(smoker, age + 10, 18.0)                       # smokers smoke from 18 to the end of follow-up
     periods = [kal.Period(start=18.0, stop=stop, site="g", log_effect=np.log(1.25))]
-    args = dict(r=ref.r, g=ref.g, rho=ref.rho, periods=periods, lag=ref.lag)
+    args = {"r": ref.r, "g": ref.g, "rho": ref.rho, "periods": periods, "lag": ref.lag}
     m = kal.expected(age, age + 10, **args)                       # what M expects: it knows age and tobacco
     x = rng.random(n) < 0.3
     events = (rng.random(n) < 1 - np.exp(-m * np.where(x, hidden, 1.0))).astype(float)
-    return dict(age=age, smoker=smoker.astype(float), x=x.astype(float), m=m, events=events, years=np.full(n, 10.0))
+    return {"age": age, "smoker": smoker.astype(float), "x": x.astype(float), "m": m, "events": events, "years": np.full(n, 10.0)}
 
 
 def run(n=60000, hidden=1.5, seed=SEED, show=True):
@@ -34,12 +34,12 @@ def run(n=60000, hidden=1.5, seed=SEED, show=True):
     bD, _ = xav.fit_dual(XD[learn], w["events"][learn], w["m"][learn])
     lr, df = xav.likelihood_ratio(XD[learn], w["events"][learn], w["m"][learn])
     pred = {"M": w["m"], "S": xav.predict(XS, bS, w["years"]), "D": xav.predict(XD, bD, w["m"])}
-    O = w["events"][read].sum()
-    out = {"observed": float(O), "alteration_hidden_factor": float(np.exp(bD[2])), "alteration_smoker": float(np.exp(bD[1])),
+    count_observed = w["events"][read].sum()
+    out = {"observed": float(count_observed), "alteration_hidden_factor": float(np.exp(bD[2])), "alteration_smoker": float(np.exp(bD[1])),
            "likelihood_ratio": lr, "degrees_of_freedom": df, "seed": seed}
     for k, p in pred.items():
-        out["OE_" + k] = lia.observed_expected(O, p[read].sum())
-    out["lia_factor_for_M"] = lia.factor(O, pred["M"][read].sum())
+        out["OE_" + k] = lia.observed_expected(count_observed, p[read].sum())
+    out["lia_factor_for_M"] = lia.factor(count_observed, pred["M"][read].sum())
     if show:
         print("Callens-Maurin dual model - a simulated world (nothing here is data)")
         print(f"  {n} invented adults, ten years ; a factor unknown to M multiplies initiation by {hidden} in 3 of 10")
