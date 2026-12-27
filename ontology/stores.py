@@ -245,7 +245,7 @@ def search(q, k=5, kinds=("claim", "external")):
     col = chromadb.PersistentClient(path=CHROMA_DIR).get_collection(COLLECTION)
     res = col.query(query_texts=[q], n_results=k, where={"kind": {"$in": list(kinds)}})
     notes = {}
-    for lvl, rule, text in g.leak_check():
+    for _lvl, rule, text in g.leak_check():
         for nid in g.nodes:
             if nid in text and "Claim" in g.nodes[nid]["labels"]:
                 notes.setdefault(nid, []).append(f"{rule}: {text[:110]}")
@@ -264,7 +264,7 @@ def show(hits):
         print(f"[{h['distance']}] {h['id']}  ({h['kind']}, {h['direction']}, tier {h['tier']})")
         print("   ", h["statement"][:220])
         if h["limits"]: print("    limits:", h["limits"])
-        print("    concepts:", "; ".join(f"{c} {l}" for c, l in h["concepts"])[:200])
+        print("    concepts:", "; ".join(f"{c} {label}" for c, label in h["concepts"])[:200])
         for n in h["leak_notes"]: print("    LEAK-RULE", n)
 
 
