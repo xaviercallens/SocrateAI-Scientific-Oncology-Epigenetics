@@ -223,7 +223,7 @@ def main() -> int:
             for k, v in words.items():
                 src = src.replace("@" + k + "@", v)
             assert "@" not in src, (name, src[src.index("@"):][:30])
-            assert max(len(l) for l in src.split("\n")) <= 98, (name, max(src.split("\n"), key=len))
+            assert max(len(line) for line in src.split("\n")) <= 98, (name, max(src.split("\n"), key=len))
             (d / (name + ".py")).write_text(src)
             r = subprocess.run([sys.executable, "-P", name + ".py"], cwd=d, capture_output=True, text=True,
                                env={"MPLBACKEND": "Agg", "PATH": "/usr/bin:/bin", "HOME": str(pathlib.Path.home())})
