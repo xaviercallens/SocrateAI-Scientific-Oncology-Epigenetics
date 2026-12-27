@@ -768,7 +768,7 @@ def ingest_repository(
             "sim/t4_cellgemma_blend_secondary.py",
         ),
     ]
-    for eid, enum, jrel, frel, cid_b, btitle, srel in blend_specs:
+    for eid, enum, jrel, frel, cid_b, btitle, _srel in blend_specs:
         jraw = _git_show_text(repo_path, "origin/main", jrel)
         fraw = _git_show_text(repo_path, "origin/main", frel)
         if not jraw:
@@ -989,8 +989,8 @@ def ingest_repository(
         f"{e['exp_id']} {e['title']} {' '.join(e['cohort_ids'])} {' '.join(e['modalities'])} {' '.join(e['methods'])} {e['outcome_class']} {e['headline']} {e['opposite_findings']}"
         for e in experiments_rows
     ] + [
-        f"{l['lesson_id']} {l['title']} {l['what_happened']} {l['rule_text']} {l['transfer_tier']}"
-        for l in lessons_rows
+        f"{lesson['lesson_id']} {lesson['title']} {lesson['what_happened']} {lesson['rule_text']} {lesson['transfer_tier']}"
+        for lesson in lessons_rows
     ]
     embedder = HybridScientificEmbedder.fit(corpus_texts)
 
@@ -1108,11 +1108,11 @@ def ingest_repository(
             "INSERT INTO lessons VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
             [
                 (
-                    l["lesson_id"], l["lesson_num"], l["title"], l["what_happened"], l["rule_text"],
-                    l["verification"], l["transfer_tier"], json.dumps(l["linked_exps"]),
-                    embedder.embed_record(f"{l['lesson_id']} {l['title']} {l['what_happened']} {l['rule_text']} {l['transfer_tier']}"),
+                    lesson["lesson_id"], lesson["lesson_num"], lesson["title"], lesson["what_happened"], lesson["rule_text"],
+                    lesson["verification"], lesson["transfer_tier"], json.dumps(lesson["linked_exps"]),
+                    embedder.embed_record(f"{lesson['lesson_id']} {lesson['title']} {lesson['what_happened']} {lesson['rule_text']} {lesson['transfer_tier']}"),
                 )
-                for l in lessons_rows
+                for lesson in lessons_rows
             ],
         )
 
