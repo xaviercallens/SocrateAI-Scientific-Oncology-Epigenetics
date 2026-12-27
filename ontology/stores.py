@@ -20,7 +20,11 @@ its own folder, not the other projects' collections. Semantic similarity finds c
 every hit is shown with its design, limits, tier and the leakage notes of the graph.
 Drafted 2026-12-09 by a language model; not human-reviewed.
 """
-import os, socket, sys, pathlib, time
+import os
+import socket
+import sys
+import pathlib
+import time
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import oncograph as og
 
@@ -169,8 +173,10 @@ DOCS_COLLECTION = "oncograph_docs_v1"
 
 def chroma_index_docs(bundle_dir):
     """Index the result-text sections of an open bundle (ontology/open_bundle.py build DIR) into a second collection."""
-    import chromadb, json
-    rows = [json.loads(l) for l in open(os.path.join(bundle_dir, "docs.jsonl"), encoding="utf-8")]
+    import chromadb
+    import json
+    with open(os.path.join(bundle_dir, "docs.jsonl"), encoding="utf-8") as f:
+        rows = [json.loads(line) for line in f]
     cl = chromadb.PersistentClient(path=CHROMA_DIR)
     try: cl.delete_collection(DOCS_COLLECTION)
     except Exception: pass
@@ -200,9 +206,11 @@ def _latent_vectors(npz_path):
 
 def chroma_index_latent(npz_path):
     """CellGemma hidden states of the 392 iPSC gene sentences (latent probe, 2026-12-13) and their text baseline, one collection each."""
-    import chromadb, hashlib
+    import chromadb
+    import hashlib
     genes, vecs = _latent_vectors(npz_path)
-    sha = hashlib.sha256(open(npz_path, "rb").read()).hexdigest()
+    with open(npz_path, "rb") as f:
+        sha = hashlib.sha256(f.read()).hexdigest()
     cl = chromadb.PersistentClient(path=CHROMA_DIR)
     for key, name in LATENT_COLLECTIONS.items():
         try: cl.delete_collection(name)
